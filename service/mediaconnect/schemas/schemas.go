@@ -4,8336 +4,9107 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AddBridgeOutputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeOutputs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/bridges/{BridgeArn}/outputs",
-	Code: 202})
-
-var AddBridgeSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeSources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/bridges/{BridgeArn}/sources",
-	Code: 202})
-
-var AddFlowMediaStreams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowMediaStreams",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/flows/{FlowArn}/mediaStreams",
-	Code: 201})
-
-var AddFlowOutputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowOutputs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/flows/{FlowArn}/outputs",
-	Code: 201})
-
-var AddFlowSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowSources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/flows/{FlowArn}/source",
-	Code: 201})
-
-var AddFlowVpcInterfaces = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowVpcInterfaces",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/flows/{FlowArn}/vpcInterfaces",
-	Code: 201})
-
-var BatchGetRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterInput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/routerInputs",
-	Code: 200})
-
-var BatchGetRouterNetworkInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterNetworkInterface",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/routerNetworkInterfaces",
-	Code: 200})
-
-var BatchGetRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/routerOutputs",
-	Code: 200})
-
-var CreateBridge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateBridge",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/bridges",
-	Code: 201})
-
-var CreateFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/flows",
-	Code: 201})
-
-var CreateGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/gateways",
-	Code: 201})
-
-var CreateRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateRouterInput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerInput",
-	Code: 201})
-
-var CreateRouterNetworkInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateRouterNetworkInterface",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerNetworkInterface",
-	Code: 201})
-
-var CreateRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateRouterOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerOutput",
-	Code: 201})
-
-var DeleteBridge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteBridge",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/bridges/{BridgeArn}",
-	Code: 200})
-
-var DeleteFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/flows/{FlowArn}",
-	Code: 202})
-
-var DeleteGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/gateways/{GatewayArn}",
-	Code: 200})
-
-var DeleteRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteRouterInput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/routerInput/{Arn}",
-	Code: 200})
-
-var DeleteRouterNetworkInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteRouterNetworkInterface",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/routerNetworkInterface/{Arn}",
-	Code: 200})
-
-var DeleteRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteRouterOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/routerOutput/{Arn}",
-	Code: 200})
-
-var DeregisterGatewayInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeregisterGatewayInstance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/gateway-instances/{GatewayInstanceArn}",
-	Code: 202})
-
-var DescribeBridge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeBridge",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/bridges/{BridgeArn}",
-	Code: 200})
-
-var DescribeFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/flows/{FlowArn}",
-	Code: 200})
-
-var DescribeFlowSourceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeFlowSourceMetadata",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/flows/{FlowArn}/source-metadata",
-	Code: 200})
-
-var DescribeFlowSourceThumbnail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeFlowSourceThumbnail",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/flows/{FlowArn}/source-thumbnail",
-	Code: 200})
-
-var DescribeGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/gateways/{GatewayArn}",
-	Code: 200})
-
-var DescribeGatewayInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeGatewayInstance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/gateway-instances/{GatewayInstanceArn}",
-	Code: 200})
-
-var DescribeOffering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeOffering",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/offerings/{OfferingArn}",
-	Code: 200})
-
-var DescribeReservation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeReservation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/reservations/{ReservationArn}",
-	Code: 200})
-
-var GetRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterInput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/routerInput/{Arn}",
-	Code: 200})
-
-var GetRouterInputSourceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterInputSourceMetadata",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/routerInput/{Arn}/source-metadata",
-	Code: 200})
-
-var GetRouterInputThumbnail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterInputThumbnail",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/routerInput/{Arn}/thumbnail",
-	Code: 200})
-
-var GetRouterNetworkInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterNetworkInterface",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/routerNetworkInterface/{Arn}",
-	Code: 200})
-
-var GetRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/routerOutput/{Arn}",
-	Code: 200})
-
-var GrantFlowEntitlements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GrantFlowEntitlements",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/flows/{FlowArn}/entitlements",
-	Code: 200})
-
-var ListBridges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListBridges",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/bridges",
-	Code: 200})
-
-var ListEntitlements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListEntitlements",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/entitlements",
-	Code: 200})
-
-var ListFlows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListFlows",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/flows",
-	Code: 200})
-
-var ListGatewayInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListGatewayInstances",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/gateway-instances",
-	Code: 200})
-
-var ListGateways = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListGateways",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/gateways",
-	Code: 200})
-
-var ListOfferings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListOfferings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/offerings",
-	Code: 200})
-
-var ListReservations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListReservations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/reservations",
-	Code: 200})
-
-var ListRouterInputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListRouterInputs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerInputs",
-	Code: 200})
-
-var ListRouterNetworkInterfaces = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListRouterNetworkInterfaces",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerNetworkInterfaces",
-	Code: 200})
-
-var ListRouterOutputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListRouterOutputs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerOutputs",
-	Code: 200})
-
-var ListTagsForGlobalResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListTagsForGlobalResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/global/{ResourceArn}",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var PurchaseOffering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "PurchaseOffering",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/offerings/{OfferingArn}",
-	Code: 201})
-
-var RemoveBridgeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveBridgeOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/bridges/{BridgeArn}/outputs/{OutputName}",
-	Code: 202})
-
-var RemoveBridgeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveBridgeSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/bridges/{BridgeArn}/sources/{SourceName}",
-	Code: 202})
-
-var RemoveFlowMediaStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowMediaStream",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/flows/{FlowArn}/mediaStreams/{MediaStreamName}",
-	Code: 200})
-
-var RemoveFlowOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/flows/{FlowArn}/outputs/{OutputArn}",
-	Code: 202})
-
-var RemoveFlowSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/flows/{FlowArn}/source/{SourceArn}",
-	Code: 202})
-
-var RemoveFlowVpcInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowVpcInterface",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/flows/{FlowArn}/vpcInterfaces/{VpcInterfaceName}",
-	Code: 200})
-
-var RestartRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RestartRouterInput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerInput/restart/{Arn}",
-	Code: 202})
-
-var RestartRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RestartRouterOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerOutput/restart/{Arn}",
-	Code: 202})
-
-var RevokeFlowEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RevokeFlowEntitlement",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/flows/{FlowArn}/entitlements/{EntitlementArn}",
-	Code: 202})
-
-var StartFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StartFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/flows/start/{FlowArn}",
-	Code: 202})
-
-var StartRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StartRouterInput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerInput/start/{Arn}",
-	Code: 202})
-
-var StartRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StartRouterOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerOutput/start/{Arn}",
-	Code: 202})
-
-var StopFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StopFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/flows/stop/{FlowArn}",
-	Code: 202})
-
-var StopRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StopRouterInput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerInput/stop/{Arn}",
-	Code: 202})
-
-var StopRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StopRouterOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/routerOutput/stop/{Arn}",
-	Code: 202})
-
-var TagGlobalResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TagGlobalResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/global/{ResourceArn}",
-	Code: 204})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var TakeRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TakeRouterInput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/routerOutput/takeRouterInput/{RouterOutputArn}",
-	Code: 202})
-
-var UntagGlobalResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UntagGlobalResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/global/{ResourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var UpdateBridge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridge",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/bridges/{BridgeArn}",
-	Code: 202})
-
-var UpdateBridgeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/bridges/{BridgeArn}/outputs/{OutputName}",
-	Code: 202})
-
-var UpdateBridgeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/bridges/{BridgeArn}/sources/{SourceName}",
-	Code: 202})
-
-var UpdateBridgeState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeState",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/bridges/{BridgeArn}/state",
-	Code: 202})
-
-var UpdateFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/flows/{FlowArn}",
-	Code: 202})
-
-var UpdateFlowEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowEntitlement",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/flows/{FlowArn}/entitlements/{EntitlementArn}",
-	Code: 202})
-
-var UpdateFlowMediaStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowMediaStream",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/flows/{FlowArn}/mediaStreams/{MediaStreamName}",
-	Code: 202})
-
-var UpdateFlowOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/flows/{FlowArn}/outputs/{OutputArn}",
-	Code: 202})
-
-var UpdateFlowSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/flows/{FlowArn}/source/{SourceArn}",
-	Code: 202})
-
-var UpdateGatewayInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateGatewayInstance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/gateway-instances/{GatewayInstanceArn}",
-	Code: 200})
-
-var UpdateRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateRouterInput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/routerInput/{Arn}",
-	Code: 202})
-
-var UpdateRouterNetworkInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateRouterNetworkInterface",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/routerNetworkInterface/{Arn}",
-	Code: 202})
-
-var UpdateRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateRouterOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/routerOutput/{Arn}",
-	Code: 202})
-
-var _MediaConnect = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaConnect",
-}, smithy.ShapeTypeService, 0)
-
-var MediaConnect = smithy.NewServiceSchema(_MediaConnect, "2018-11-14")
-
-var ___listOfAddBridgeOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfAddBridgeOutputRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfAddBridgeOutputRequest_member *smithy.Schema
-
-var ___listOfAddBridgeSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfAddBridgeSourceRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfAddBridgeSourceRequest_member *smithy.Schema
-
-var ___listOfAddMediaStreamRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfAddMediaStreamRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfAddMediaStreamRequest_member *smithy.Schema
-
-var ___listOfAddOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfAddOutputRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfAddOutputRequest_member *smithy.Schema
-
-var ___listOfAudioMonitoringSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfAudioMonitoringSetting",
-}, smithy.ShapeTypeList, 1)
-var ___listOfAudioMonitoringSetting_member *smithy.Schema
-
-var ___listOfBridgeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfBridgeOutput",
-}, smithy.ShapeTypeList, 1)
-var ___listOfBridgeOutput_member *smithy.Schema
-
-var ___listOfBridgeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfBridgeSource",
-}, smithy.ShapeTypeList, 1)
-var ___listOfBridgeSource_member *smithy.Schema
-
-var ___listOfDestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfDestinationConfiguration",
-}, smithy.ShapeTypeList, 1)
-var ___listOfDestinationConfiguration_member *smithy.Schema
-
-var ___listOfDestinationConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfDestinationConfigurationRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfDestinationConfigurationRequest_member *smithy.Schema
-
-var ___listOfEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfEntitlement",
-}, smithy.ShapeTypeList, 1)
-var ___listOfEntitlement_member *smithy.Schema
-
-var ___listOfGatewayNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfGatewayNetwork",
-}, smithy.ShapeTypeList, 1)
-var ___listOfGatewayNetwork_member *smithy.Schema
-
-var ___listOfGrantEntitlementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfGrantEntitlementRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfGrantEntitlementRequest_member *smithy.Schema
-
-var ___listOfInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfInputConfiguration",
-}, smithy.ShapeTypeList, 1)
-var ___listOfInputConfiguration_member *smithy.Schema
-
-var ___listOfInputConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfInputConfigurationRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfInputConfigurationRequest_member *smithy.Schema
-
-var ___listOfInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfInteger",
-}, smithy.ShapeTypeList, 1)
-var ___listOfInteger_member *smithy.Schema
-
-var ___listOfListedBridge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfListedBridge",
-}, smithy.ShapeTypeList, 1)
-var ___listOfListedBridge_member *smithy.Schema
-
-var ___listOfListedEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfListedEntitlement",
-}, smithy.ShapeTypeList, 1)
-var ___listOfListedEntitlement_member *smithy.Schema
-
-var ___listOfListedFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfListedFlow",
-}, smithy.ShapeTypeList, 1)
-var ___listOfListedFlow_member *smithy.Schema
-
-var ___listOfListedGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfListedGateway",
-}, smithy.ShapeTypeList, 1)
-var ___listOfListedGateway_member *smithy.Schema
-
-var ___listOfListedGatewayInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfListedGatewayInstance",
-}, smithy.ShapeTypeList, 1)
-var ___listOfListedGatewayInstance_member *smithy.Schema
-
-var ___listOfMediaStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfMediaStream",
-}, smithy.ShapeTypeList, 1)
-var ___listOfMediaStream_member *smithy.Schema
-
-var ___listOfMediaStreamOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfMediaStreamOutputConfiguration",
-}, smithy.ShapeTypeList, 1)
-var ___listOfMediaStreamOutputConfiguration_member *smithy.Schema
-
-var ___listOfMediaStreamOutputConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfMediaStreamOutputConfigurationRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfMediaStreamOutputConfigurationRequest_member *smithy.Schema
-
-var ___listOfMediaStreamSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfMediaStreamSourceConfiguration",
-}, smithy.ShapeTypeList, 1)
-var ___listOfMediaStreamSourceConfiguration_member *smithy.Schema
-
-var ___listOfMediaStreamSourceConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfMediaStreamSourceConfigurationRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfMediaStreamSourceConfigurationRequest_member *smithy.Schema
-
-var ___listOfMessageDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfMessageDetail",
-}, smithy.ShapeTypeList, 1)
-var ___listOfMessageDetail_member *smithy.Schema
-
-var ___listOfNdiDiscoveryServerConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfNdiDiscoveryServerConfig",
-}, smithy.ShapeTypeList, 1)
-var ___listOfNdiDiscoveryServerConfig_member *smithy.Schema
-
-var ___listOfNdiMediaStreamInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfNdiMediaStreamInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfNdiMediaStreamInfo_member *smithy.Schema
-
-var ___listOfNdiSourceInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfNdiSourceInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfNdiSourceInfo_member *smithy.Schema
-
-var ___listOfOffering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfOffering",
-}, smithy.ShapeTypeList, 1)
-var ___listOfOffering_member *smithy.Schema
-
-var ___listOfOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfOutput",
-}, smithy.ShapeTypeList, 1)
-var ___listOfOutput_member *smithy.Schema
-
-var ___listOfReservation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfReservation",
-}, smithy.ShapeTypeList, 1)
-var ___listOfReservation_member *smithy.Schema
-
-var ___listOfSetSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfSetSourceRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfSetSourceRequest_member *smithy.Schema
-
-var ___listOfSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfSource",
-}, smithy.ShapeTypeList, 1)
-var ___listOfSource_member *smithy.Schema
-
-var ___listOfString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfString",
-}, smithy.ShapeTypeList, 1)
-var ___listOfString_member *smithy.Schema
-
-var ___listOfTransportStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfTransportStream",
-}, smithy.ShapeTypeList, 1)
-var ___listOfTransportStream_member *smithy.Schema
-
-var ___listOfTransportStreamProgram = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfTransportStreamProgram",
-}, smithy.ShapeTypeList, 1)
-var ___listOfTransportStreamProgram_member *smithy.Schema
-
-var ___listOfVideoMonitoringSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfVideoMonitoringSetting",
-}, smithy.ShapeTypeList, 1)
-var ___listOfVideoMonitoringSetting_member *smithy.Schema
-
-var ___listOfVpcInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfVpcInterface",
-}, smithy.ShapeTypeList, 1)
-var ___listOfVpcInterface_member *smithy.Schema
-
-var ___listOfVpcInterfaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__listOfVpcInterfaceRequest",
-}, smithy.ShapeTypeList, 1)
-var ___listOfVpcInterfaceRequest_member *smithy.Schema
-
-var ___mapOfString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "__mapOfString",
-}, smithy.ShapeTypeMap, 2)
-var ___mapOfString_key *smithy.Schema
-
-var ___mapOfString_value *smithy.Schema
-
-var AddBridgeFlowSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeFlowSourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AddBridgeFlowSourceRequest_FlowArn *smithy.Schema
-
-var AddBridgeFlowSourceRequest_FlowVpcInterfaceAttachment *smithy.Schema
-
-var AddBridgeFlowSourceRequest_Name *smithy.Schema
-
-var AddBridgeNetworkOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeNetworkOutputRequest",
-}, smithy.ShapeTypeStructure, 6)
-var AddBridgeNetworkOutputRequest_IpAddress *smithy.Schema
-
-var AddBridgeNetworkOutputRequest_Name *smithy.Schema
-
-var AddBridgeNetworkOutputRequest_NetworkName *smithy.Schema
-
-var AddBridgeNetworkOutputRequest_Port *smithy.Schema
-
-var AddBridgeNetworkOutputRequest_Protocol *smithy.Schema
-
-var AddBridgeNetworkOutputRequest_Ttl *smithy.Schema
-
-var AddBridgeNetworkSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeNetworkSourceRequest",
-}, smithy.ShapeTypeStructure, 6)
-var AddBridgeNetworkSourceRequest_MulticastIp *smithy.Schema
-
-var AddBridgeNetworkSourceRequest_MulticastSourceSettings *smithy.Schema
-
-var AddBridgeNetworkSourceRequest_Name *smithy.Schema
-
-var AddBridgeNetworkSourceRequest_NetworkName *smithy.Schema
-
-var AddBridgeNetworkSourceRequest_Port *smithy.Schema
-
-var AddBridgeNetworkSourceRequest_Protocol *smithy.Schema
-
-var AddBridgeOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeOutputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AddBridgeOutputRequest_NetworkOutput *smithy.Schema
-
-var AddBridgeSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddBridgeSourceRequest_FlowSource *smithy.Schema
-
-var AddBridgeSourceRequest_NetworkSource *smithy.Schema
-
-var AddEgressGatewayBridgeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddEgressGatewayBridgeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AddEgressGatewayBridgeRequest_MaxBitrate *smithy.Schema
-
-var AddFlowOutputs420Exception = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowOutputs420Exception",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 420})
-var AddFlowOutputs420Exception_Message *smithy.Schema
-
-var AddIngressGatewayBridgeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddIngressGatewayBridgeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddIngressGatewayBridgeRequest_MaxBitrate *smithy.Schema
-
-var AddIngressGatewayBridgeRequest_MaxOutputs *smithy.Schema
-
-var AddMaintenance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddMaintenance",
-}, smithy.ShapeTypeStructure, 2)
-var AddMaintenance_MaintenanceDay *smithy.Schema
-
-var AddMaintenance_MaintenanceStartHour *smithy.Schema
-
-var AddMediaStreamRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddMediaStreamRequest",
-}, smithy.ShapeTypeStructure, 8)
-var AddMediaStreamRequest_Attributes *smithy.Schema
-
-var AddMediaStreamRequest_ClockRate *smithy.Schema
-
-var AddMediaStreamRequest_Description *smithy.Schema
-
-var AddMediaStreamRequest_MediaStreamId *smithy.Schema
-
-var AddMediaStreamRequest_MediaStreamName *smithy.Schema
-
-var AddMediaStreamRequest_MediaStreamType *smithy.Schema
-
-var AddMediaStreamRequest_VideoFormat *smithy.Schema
-
-var AddMediaStreamRequest_MediaStreamTags *smithy.Schema
-
-var AddOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddOutputRequest",
-}, smithy.ShapeTypeStructure, 22)
-var AddOutputRequest_CidrAllowList *smithy.Schema
-
-var AddOutputRequest_Description *smithy.Schema
-
-var AddOutputRequest_Destination *smithy.Schema
-
-var AddOutputRequest_Encryption *smithy.Schema
-
-var AddOutputRequest_MaxLatency *smithy.Schema
-
-var AddOutputRequest_MediaStreamOutputConfigurations *smithy.Schema
-
-var AddOutputRequest_MinLatency *smithy.Schema
-
-var AddOutputRequest_Name *smithy.Schema
-
-var AddOutputRequest_Port *smithy.Schema
-
-var AddOutputRequest_Protocol *smithy.Schema
-
-var AddOutputRequest_RemoteId *smithy.Schema
-
-var AddOutputRequest_SenderControlPort *smithy.Schema
-
-var AddOutputRequest_SmoothingLatency *smithy.Schema
-
-var AddOutputRequest_StreamId *smithy.Schema
-
-var AddOutputRequest_VpcInterfaceAttachment *smithy.Schema
-
-var AddOutputRequest_OutputStatus *smithy.Schema
-
-var AddOutputRequest_NdiSpeedHqQuality *smithy.Schema
-
-var AddOutputRequest_NdiProgramName *smithy.Schema
-
-var AddOutputRequest_OutputTags *smithy.Schema
-
-var AddOutputRequest_RouterIntegrationState *smithy.Schema
-
-var AddOutputRequest_RouterIntegrationTransitEncryption *smithy.Schema
-
-var AddOutputRequest_NdiOutputTimecodeSource *smithy.Schema
-
-var Algorithm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Algorithm",
-}, smithy.ShapeTypeEnum, 3)
-var Algorithm_aes128 *smithy.Schema
-
-var Algorithm_aes192 *smithy.Schema
-
-var Algorithm_aes256 *smithy.Schema
-
-var AudioMonitoringSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AudioMonitoringSetting",
-}, smithy.ShapeTypeStructure, 1)
-var AudioMonitoringSetting_SilentAudio *smithy.Schema
-
-var AutomaticEncryptionKeyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AutomaticEncryptionKeyConfiguration",
-}, smithy.ShapeTypeStructure, 0)
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_Message *smithy.Schema
-
-var BatchGetRouterInputError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterInputError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetRouterInputError_Arn *smithy.Schema
-
-var BatchGetRouterInputError_Code *smithy.Schema
-
-var BatchGetRouterInputError_Message *smithy.Schema
-
-var _BatchGetRouterInputErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterInputErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetRouterInputErrorList_member *smithy.Schema
-
-var BatchGetRouterNetworkInterfaceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterNetworkInterfaceError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetRouterNetworkInterfaceError_Arn *smithy.Schema
-
-var BatchGetRouterNetworkInterfaceError_Code *smithy.Schema
-
-var BatchGetRouterNetworkInterfaceError_Message *smithy.Schema
-
-var _BatchGetRouterNetworkInterfaceErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterNetworkInterfaceErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetRouterNetworkInterfaceErrorList_member *smithy.Schema
-
-var BatchGetRouterOutputError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterOutputError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetRouterOutputError_Arn *smithy.Schema
-
-var BatchGetRouterOutputError_Code *smithy.Schema
-
-var BatchGetRouterOutputError_Message *smithy.Schema
-
-var _BatchGetRouterOutputErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterOutputErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetRouterOutputErrorList_member *smithy.Schema
-
-var BlackFrames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BlackFrames",
-}, smithy.ShapeTypeStructure, 2)
-var BlackFrames_State *smithy.Schema
-
-var BlackFrames_ThresholdSeconds *smithy.Schema
-
-var BlackFramesConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BlackFramesConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var BlackFramesConfiguration_State *smithy.Schema
-
-var BlackFramesConfiguration_ThresholdSeconds *smithy.Schema
-
-var Bridge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Bridge",
-}, smithy.ShapeTypeStructure, 10)
-var Bridge_BridgeArn *smithy.Schema
-
-var Bridge_BridgeMessages *smithy.Schema
-
-var Bridge_BridgeState *smithy.Schema
-
-var Bridge_EgressGatewayBridge *smithy.Schema
-
-var Bridge_IngressGatewayBridge *smithy.Schema
-
-var Bridge_Name *smithy.Schema
-
-var Bridge_Outputs *smithy.Schema
-
-var Bridge_PlacementArn *smithy.Schema
-
-var Bridge_SourceFailoverConfig *smithy.Schema
-
-var Bridge_Sources *smithy.Schema
-
-var _BridgeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BridgeArn",
-}, smithy.ShapeTypeString, 0)
-
-var BridgeFlowOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BridgeFlowOutput",
-}, smithy.ShapeTypeStructure, 3)
-var BridgeFlowOutput_FlowArn *smithy.Schema
-
-var BridgeFlowOutput_FlowSourceArn *smithy.Schema
-
-var BridgeFlowOutput_Name *smithy.Schema
-
-var BridgeFlowSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BridgeFlowSource",
-}, smithy.ShapeTypeStructure, 4)
-var BridgeFlowSource_FlowArn *smithy.Schema
-
-var BridgeFlowSource_FlowVpcInterfaceAttachment *smithy.Schema
-
-var BridgeFlowSource_Name *smithy.Schema
-
-var BridgeFlowSource_OutputArn *smithy.Schema
-
-var BridgeNetworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BridgeNetworkOutput",
-}, smithy.ShapeTypeStructure, 6)
-var BridgeNetworkOutput_IpAddress *smithy.Schema
-
-var BridgeNetworkOutput_Name *smithy.Schema
-
-var BridgeNetworkOutput_NetworkName *smithy.Schema
-
-var BridgeNetworkOutput_Port *smithy.Schema
-
-var BridgeNetworkOutput_Protocol *smithy.Schema
-
-var BridgeNetworkOutput_Ttl *smithy.Schema
-
-var BridgeNetworkSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BridgeNetworkSource",
-}, smithy.ShapeTypeStructure, 6)
-var BridgeNetworkSource_MulticastIp *smithy.Schema
-
-var BridgeNetworkSource_MulticastSourceSettings *smithy.Schema
-
-var BridgeNetworkSource_Name *smithy.Schema
-
-var BridgeNetworkSource_NetworkName *smithy.Schema
-
-var BridgeNetworkSource_Port *smithy.Schema
-
-var BridgeNetworkSource_Protocol *smithy.Schema
-
-var BridgeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BridgeOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BridgeOutput_FlowOutput *smithy.Schema
-
-var BridgeOutput_NetworkOutput *smithy.Schema
-
-var BridgePlacement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BridgePlacement",
-}, smithy.ShapeTypeEnum, 2)
-var BridgePlacement_AVAILABLE *smithy.Schema
-
-var BridgePlacement_LOCKED *smithy.Schema
-
-var BridgeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BridgeSource",
-}, smithy.ShapeTypeStructure, 2)
-var BridgeSource_FlowSource *smithy.Schema
-
-var BridgeSource_NetworkSource *smithy.Schema
-
-var BridgeState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BridgeState",
-}, smithy.ShapeTypeEnum, 12)
-var BridgeState_CREATING *smithy.Schema
-
-var BridgeState_STANDBY *smithy.Schema
-
-var BridgeState_STARTING *smithy.Schema
-
-var BridgeState_DEPLOYING *smithy.Schema
-
-var BridgeState_ACTIVE *smithy.Schema
-
-var BridgeState_STOPPING *smithy.Schema
-
-var BridgeState_DELETING *smithy.Schema
-
-var BridgeState_DELETED *smithy.Schema
-
-var BridgeState_START_FAILED *smithy.Schema
-
-var BridgeState_START_PENDING *smithy.Schema
-
-var BridgeState_STOP_FAILED *smithy.Schema
-
-var BridgeState_UPDATING *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var Colorimetry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Colorimetry",
-}, smithy.ShapeTypeEnum, 7)
-var Colorimetry_BT601 *smithy.Schema
-
-var Colorimetry_BT709 *smithy.Schema
-
-var Colorimetry_BT2020 *smithy.Schema
-
-var Colorimetry_BT2100 *smithy.Schema
-
-var Colorimetry_ST2065_1 *smithy.Schema
-
-var Colorimetry_ST2065_3 *smithy.Schema
-
-var Colorimetry_XYZ *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConnectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ConnectionStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ConnectionStatus_CONNECTED *smithy.Schema
-
-var ConnectionStatus_DISCONNECTED *smithy.Schema
-
-var ContentQualityAnalysisFeatureConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ContentQualityAnalysisFeatureConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ContentQualityAnalysisFeatureConfiguration_BlackFrames *smithy.Schema
-
-var ContentQualityAnalysisFeatureConfiguration_FrozenFrames *smithy.Schema
-
-var ContentQualityAnalysisFeatureConfiguration_SilentAudio *smithy.Schema
-
-var ContentQualityAnalysisState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ContentQualityAnalysisState",
-}, smithy.ShapeTypeEnum, 2)
-var ContentQualityAnalysisState_ENABLED *smithy.Schema
-
-var ContentQualityAnalysisState_DISABLED *smithy.Schema
-
-var CreateBridge420Exception = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateBridge420Exception",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 420})
-var CreateBridge420Exception_Message *smithy.Schema
-
-var CreateFlow420Exception = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateFlow420Exception",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 420})
-var CreateFlow420Exception_Message *smithy.Schema
-
-var CreateGateway420Exception = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateGateway420Exception",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 420})
-var CreateGateway420Exception_Message *smithy.Schema
-
-var Day = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Day",
-}, smithy.ShapeTypeEnum, 7)
-var Day_MONDAY *smithy.Schema
-
-var Day_TUESDAY *smithy.Schema
-
-var Day_WEDNESDAY *smithy.Schema
-
-var Day_THURSDAY *smithy.Schema
-
-var Day_FRIDAY *smithy.Schema
-
-var Day_SATURDAY *smithy.Schema
-
-var Day_SUNDAY *smithy.Schema
-
-var DefaultMaintenanceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DefaultMaintenanceConfiguration",
-}, smithy.ShapeTypeStructure, 0)
-
-var DesiredState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DesiredState",
-}, smithy.ShapeTypeEnum, 3)
-var DesiredState_ACTIVE *smithy.Schema
-
-var DesiredState_STANDBY *smithy.Schema
-
-var DesiredState_DELETED *smithy.Schema
-
-var DestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DestinationConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var DestinationConfiguration_DestinationIp *smithy.Schema
-
-var DestinationConfiguration_DestinationPort *smithy.Schema
-
-var DestinationConfiguration_Interface *smithy.Schema
-
-var DestinationConfiguration_OutboundIp *smithy.Schema
-
-var DestinationConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DestinationConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DestinationConfigurationRequest_DestinationIp *smithy.Schema
-
-var DestinationConfigurationRequest_DestinationPort *smithy.Schema
-
-var DestinationConfigurationRequest_Interface *smithy.Schema
-
-var DurationUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DurationUnits",
-}, smithy.ShapeTypeEnum, 1)
-var DurationUnits_MONTHS *smithy.Schema
-
-var EgressGatewayBridge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "EgressGatewayBridge",
-}, smithy.ShapeTypeStructure, 2)
-var EgressGatewayBridge_InstanceId *smithy.Schema
-
-var EgressGatewayBridge_MaxBitrate *smithy.Schema
-
-var EncoderProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "EncoderProfile",
-}, smithy.ShapeTypeEnum, 2)
-var EncoderProfile_main *smithy.Schema
-
-var EncoderProfile_high *smithy.Schema
-
-var EncodingConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "EncodingConfig",
-}, smithy.ShapeTypeStructure, 2)
-var EncodingConfig_EncodingProfile *smithy.Schema
-
-var EncodingConfig_VideoMaxBitrate *smithy.Schema
-
-var EncodingName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "EncodingName",
-}, smithy.ShapeTypeEnum, 4)
-var EncodingName_jxsv *smithy.Schema
-
-var EncodingName_raw *smithy.Schema
-
-var EncodingName_smpte291 *smithy.Schema
-
-var EncodingName_pcm *smithy.Schema
-
-var EncodingParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "EncodingParameters",
-}, smithy.ShapeTypeStructure, 2)
-var EncodingParameters_CompressionFactor *smithy.Schema
-
-var EncodingParameters_EncoderProfile *smithy.Schema
-
-var EncodingParametersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "EncodingParametersRequest",
-}, smithy.ShapeTypeStructure, 2)
-var EncodingParametersRequest_CompressionFactor *smithy.Schema
-
-var EncodingParametersRequest_EncoderProfile *smithy.Schema
-
-var EncodingProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "EncodingProfile",
-}, smithy.ShapeTypeEnum, 2)
-var EncodingProfile_DISTRIBUTION_H264_DEFAULT *smithy.Schema
-
-var EncodingProfile_CONTRIBUTION_H264_DEFAULT *smithy.Schema
-
-var Encryption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Encryption",
-}, smithy.ShapeTypeStructure, 9)
-var Encryption_Algorithm *smithy.Schema
-
-var Encryption_ConstantInitializationVector *smithy.Schema
-
-var Encryption_DeviceId *smithy.Schema
-
-var Encryption_KeyType *smithy.Schema
-
-var Encryption_Region *smithy.Schema
-
-var Encryption_ResourceId *smithy.Schema
-
-var Encryption_RoleArn *smithy.Schema
-
-var Encryption_SecretArn *smithy.Schema
-
-var Encryption_Url *smithy.Schema
-
-var Entitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Entitlement",
-}, smithy.ShapeTypeStructure, 7)
-var Entitlement_DataTransferSubscriberFeePercent *smithy.Schema
-
-var Entitlement_Description *smithy.Schema
-
-var Entitlement_Encryption *smithy.Schema
-
-var Entitlement_EntitlementArn *smithy.Schema
-
-var Entitlement_EntitlementStatus *smithy.Schema
-
-var Entitlement_Name *smithy.Schema
-
-var Entitlement_Subscribers *smithy.Schema
-
-var EntitlementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "EntitlementStatus",
-}, smithy.ShapeTypeEnum, 2)
-var EntitlementStatus_ENABLED *smithy.Schema
-
-var EntitlementStatus_DISABLED *smithy.Schema
-
-var FabricConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FabricConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var FabricConfiguration_RecoveryLatencyMode *smithy.Schema
-
-var FabricLatencyMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FabricLatencyMode",
-}, smithy.ShapeTypeEnum, 2)
-var FabricLatencyMode_BALANCED *smithy.Schema
-
-var FabricLatencyMode_LOW_LATENCY *smithy.Schema
-
-var FailoverConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FailoverConfig",
-}, smithy.ShapeTypeStructure, 4)
-var FailoverConfig_FailoverMode *smithy.Schema
-
-var FailoverConfig_RecoveryWindow *smithy.Schema
-
-var FailoverConfig_SourcePriority *smithy.Schema
-
-var FailoverConfig_State *smithy.Schema
-
-var FailoverInputSourcePriorityMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FailoverInputSourcePriorityMode",
-}, smithy.ShapeTypeEnum, 2)
-var FailoverInputSourcePriorityMode_NO_PRIORITY *smithy.Schema
-
-var FailoverInputSourcePriorityMode_PRIMARY_SECONDARY *smithy.Schema
-
-var FailoverMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FailoverMode",
-}, smithy.ShapeTypeEnum, 2)
-var FailoverMode_MERGE *smithy.Schema
-
-var FailoverMode_FAILOVER *smithy.Schema
-
-var FailoverRouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FailoverRouterInputConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var FailoverRouterInputConfiguration_NetworkInterfaceArn *smithy.Schema
-
-var FailoverRouterInputConfiguration_ProtocolConfigurations *smithy.Schema
-
-var FailoverRouterInputConfiguration_SourcePriorityMode *smithy.Schema
-
-var FailoverRouterInputConfiguration_PrimarySourceIndex *smithy.Schema
-
-var FailoverRouterInputIndexedStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FailoverRouterInputIndexedStreamDetails",
-}, smithy.ShapeTypeStructure, 2)
-var FailoverRouterInputIndexedStreamDetails_SourceIndex *smithy.Schema
-
-var FailoverRouterInputIndexedStreamDetails_SourceIpAddress *smithy.Schema
-
-var FailoverRouterInputProtocolConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FailoverRouterInputProtocolConfiguration",
-}, smithy.ShapeTypeUnion, 4)
-var FailoverRouterInputProtocolConfiguration_Rist *smithy.Schema
-
-var FailoverRouterInputProtocolConfiguration_SrtListener *smithy.Schema
-
-var FailoverRouterInputProtocolConfiguration_SrtCaller *smithy.Schema
-
-var FailoverRouterInputProtocolConfiguration_Rtp *smithy.Schema
-
-var _FailoverRouterInputProtocolConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FailoverRouterInputProtocolConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _FailoverRouterInputProtocolConfigurationList_member *smithy.Schema
-
-var FailoverRouterInputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FailoverRouterInputStreamDetails",
-}, smithy.ShapeTypeStructure, 2)
-var FailoverRouterInputStreamDetails_SourceIndexZeroStreamDetails *smithy.Schema
-
-var FailoverRouterInputStreamDetails_SourceIndexOneStreamDetails *smithy.Schema
-
-var Flow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Flow",
-}, smithy.ShapeTypeStructure, 18)
-var Flow_AvailabilityZone *smithy.Schema
-
-var Flow_Description *smithy.Schema
-
-var Flow_EgressIp *smithy.Schema
-
-var Flow_Entitlements *smithy.Schema
-
-var Flow_FlowArn *smithy.Schema
-
-var Flow_MediaStreams *smithy.Schema
-
-var Flow_Name *smithy.Schema
-
-var Flow_Outputs *smithy.Schema
-
-var Flow_Source *smithy.Schema
-
-var Flow_SourceFailoverConfig *smithy.Schema
-
-var Flow_Sources *smithy.Schema
-
-var Flow_Status *smithy.Schema
-
-var Flow_VpcInterfaces *smithy.Schema
-
-var Flow_Maintenance *smithy.Schema
-
-var Flow_SourceMonitoringConfig *smithy.Schema
-
-var Flow_FlowSize *smithy.Schema
-
-var Flow_NdiConfig *smithy.Schema
-
-var Flow_EncodingConfig *smithy.Schema
-
-var _FlowArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FlowArn",
-}, smithy.ShapeTypeString, 0)
-
-var _FlowOutputArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FlowOutputArn",
-}, smithy.ShapeTypeString, 0)
-
-var FlowSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FlowSize",
-}, smithy.ShapeTypeEnum, 3)
-var FlowSize_MEDIUM *smithy.Schema
-
-var FlowSize_LARGE *smithy.Schema
-
-var FlowSize_LARGE_4X *smithy.Schema
-
-var _FlowSourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FlowSourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var FlowTransitEncryption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FlowTransitEncryption",
-}, smithy.ShapeTypeStructure, 2)
-var FlowTransitEncryption_EncryptionKeyType *smithy.Schema
-
-var FlowTransitEncryption_EncryptionKeyConfiguration *smithy.Schema
-
-var FlowTransitEncryptionKeyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FlowTransitEncryptionKeyConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var FlowTransitEncryptionKeyConfiguration_SecretsManager *smithy.Schema
-
-var FlowTransitEncryptionKeyConfiguration_Automatic *smithy.Schema
-
-var FlowTransitEncryptionKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FlowTransitEncryptionKeyType",
-}, smithy.ShapeTypeEnum, 2)
-var FlowTransitEncryptionKeyType_SECRETS_MANAGER *smithy.Schema
-
-var FlowTransitEncryptionKeyType_AUTOMATIC *smithy.Schema
-
-var Fmtp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Fmtp",
-}, smithy.ShapeTypeStructure, 7)
-var Fmtp_ChannelOrder *smithy.Schema
-
-var Fmtp_Colorimetry *smithy.Schema
-
-var Fmtp_ExactFramerate *smithy.Schema
-
-var Fmtp_Par *smithy.Schema
-
-var Fmtp_Range *smithy.Schema
-
-var Fmtp_ScanMode *smithy.Schema
-
-var Fmtp_Tcs *smithy.Schema
-
-var FmtpRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FmtpRequest",
-}, smithy.ShapeTypeStructure, 7)
-var FmtpRequest_ChannelOrder *smithy.Schema
-
-var FmtpRequest_Colorimetry *smithy.Schema
-
-var FmtpRequest_ExactFramerate *smithy.Schema
-
-var FmtpRequest_Par *smithy.Schema
-
-var FmtpRequest_Range *smithy.Schema
-
-var FmtpRequest_ScanMode *smithy.Schema
-
-var FmtpRequest_Tcs *smithy.Schema
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_Message *smithy.Schema
-
-var ForwardErrorCorrectionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ForwardErrorCorrectionState",
-}, smithy.ShapeTypeEnum, 2)
-var ForwardErrorCorrectionState_ENABLED *smithy.Schema
-
-var ForwardErrorCorrectionState_DISABLED *smithy.Schema
-
-var FrameResolution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FrameResolution",
-}, smithy.ShapeTypeStructure, 2)
-var FrameResolution_FrameHeight *smithy.Schema
-
-var FrameResolution_FrameWidth *smithy.Schema
-
-var FrozenFrames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FrozenFrames",
-}, smithy.ShapeTypeStructure, 2)
-var FrozenFrames_State *smithy.Schema
-
-var FrozenFrames_ThresholdSeconds *smithy.Schema
-
-var FrozenFramesConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "FrozenFramesConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var FrozenFramesConfiguration_State *smithy.Schema
-
-var FrozenFramesConfiguration_ThresholdSeconds *smithy.Schema
-
-var Gateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Gateway",
-}, smithy.ShapeTypeStructure, 6)
-var Gateway_EgressCidrBlocks *smithy.Schema
-
-var Gateway_GatewayArn *smithy.Schema
-
-var Gateway_GatewayMessages *smithy.Schema
-
-var Gateway_GatewayState *smithy.Schema
-
-var Gateway_Name *smithy.Schema
-
-var Gateway_Networks *smithy.Schema
-
-var _GatewayArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GatewayArn",
-}, smithy.ShapeTypeString, 0)
-
-var GatewayBridgeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GatewayBridgeSource",
-}, smithy.ShapeTypeStructure, 2)
-var GatewayBridgeSource_BridgeArn *smithy.Schema
-
-var GatewayBridgeSource_VpcInterfaceAttachment *smithy.Schema
-
-var GatewayInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GatewayInstance",
-}, smithy.ShapeTypeStructure, 8)
-var GatewayInstance_BridgePlacement *smithy.Schema
-
-var GatewayInstance_ConnectionStatus *smithy.Schema
-
-var GatewayInstance_GatewayArn *smithy.Schema
-
-var GatewayInstance_GatewayInstanceArn *smithy.Schema
-
-var GatewayInstance_InstanceId *smithy.Schema
-
-var GatewayInstance_InstanceMessages *smithy.Schema
-
-var GatewayInstance_InstanceState *smithy.Schema
-
-var GatewayInstance_RunningBridgeCount *smithy.Schema
-
-var _GatewayInstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GatewayInstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var GatewayNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GatewayNetwork",
-}, smithy.ShapeTypeStructure, 2)
-var GatewayNetwork_CidrBlock *smithy.Schema
-
-var GatewayNetwork_Name *smithy.Schema
-
-var GatewayState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GatewayState",
-}, smithy.ShapeTypeEnum, 6)
-var GatewayState_CREATING *smithy.Schema
-
-var GatewayState_ACTIVE *smithy.Schema
-
-var GatewayState_UPDATING *smithy.Schema
-
-var GatewayState_ERROR *smithy.Schema
-
-var GatewayState_DELETING *smithy.Schema
-
-var GatewayState_DELETED *smithy.Schema
-
-var GrantEntitlementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GrantEntitlementRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GrantEntitlementRequest_DataTransferSubscriberFeePercent *smithy.Schema
-
-var GrantEntitlementRequest_Description *smithy.Schema
-
-var GrantEntitlementRequest_Encryption *smithy.Schema
-
-var GrantEntitlementRequest_EntitlementStatus *smithy.Schema
-
-var GrantEntitlementRequest_Name *smithy.Schema
-
-var GrantEntitlementRequest_Subscribers *smithy.Schema
-
-var GrantEntitlementRequest_EntitlementTags *smithy.Schema
-
-var GrantFlowEntitlements420Exception = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GrantFlowEntitlements420Exception",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 420})
-var GrantFlowEntitlements420Exception_Message *smithy.Schema
-
-var IngressGatewayBridge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "IngressGatewayBridge",
-}, smithy.ShapeTypeStructure, 3)
-var IngressGatewayBridge_InstanceId *smithy.Schema
-
-var IngressGatewayBridge_MaxBitrate *smithy.Schema
-
-var IngressGatewayBridge_MaxOutputs *smithy.Schema
-
-var InputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "InputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var InputConfiguration_InputIp *smithy.Schema
-
-var InputConfiguration_InputPort *smithy.Schema
-
-var InputConfiguration_Interface *smithy.Schema
-
-var InputConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "InputConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var InputConfigurationRequest_InputPort *smithy.Schema
-
-var InputConfigurationRequest_Interface *smithy.Schema
-
-var InstanceState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "InstanceState",
-}, smithy.ShapeTypeEnum, 6)
-var InstanceState_REGISTERING *smithy.Schema
-
-var InstanceState_ACTIVE *smithy.Schema
-
-var InstanceState_DEREGISTERING *smithy.Schema
-
-var InstanceState_DEREGISTERED *smithy.Schema
-
-var InstanceState_REGISTRATION_ERROR *smithy.Schema
-
-var InstanceState_DEREGISTRATION_ERROR *smithy.Schema
-
-var Interface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Interface",
-}, smithy.ShapeTypeStructure, 1)
-var Interface_Name *smithy.Schema
-
-var InterfaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "InterfaceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var InterfaceRequest_Name *smithy.Schema
-
-var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "InternalServerErrorException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerErrorException_Message *smithy.Schema
-
-var KeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "KeyType",
-}, smithy.ShapeTypeEnum, 3)
-var KeyType_speke *smithy.Schema
-
-var KeyType_static_key *smithy.Schema
-
-var KeyType_srt_password *smithy.Schema
-
-var ListedBridge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedBridge",
-}, smithy.ShapeTypeStructure, 5)
-var ListedBridge_BridgeArn *smithy.Schema
-
-var ListedBridge_BridgeState *smithy.Schema
-
-var ListedBridge_BridgeType *smithy.Schema
-
-var ListedBridge_Name *smithy.Schema
-
-var ListedBridge_PlacementArn *smithy.Schema
-
-var ListedEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedEntitlement",
-}, smithy.ShapeTypeStructure, 3)
-var ListedEntitlement_DataTransferSubscriberFeePercent *smithy.Schema
-
-var ListedEntitlement_EntitlementArn *smithy.Schema
-
-var ListedEntitlement_EntitlementName *smithy.Schema
-
-var ListedFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedFlow",
-}, smithy.ShapeTypeStructure, 7)
-var ListedFlow_AvailabilityZone *smithy.Schema
-
-var ListedFlow_Description *smithy.Schema
-
-var ListedFlow_FlowArn *smithy.Schema
-
-var ListedFlow_Name *smithy.Schema
-
-var ListedFlow_SourceType *smithy.Schema
-
-var ListedFlow_Status *smithy.Schema
-
-var ListedFlow_Maintenance *smithy.Schema
-
-var ListedGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedGateway",
-}, smithy.ShapeTypeStructure, 3)
-var ListedGateway_GatewayArn *smithy.Schema
-
-var ListedGateway_GatewayState *smithy.Schema
-
-var ListedGateway_Name *smithy.Schema
-
-var ListedGatewayInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedGatewayInstance",
-}, smithy.ShapeTypeStructure, 4)
-var ListedGatewayInstance_GatewayArn *smithy.Schema
-
-var ListedGatewayInstance_GatewayInstanceArn *smithy.Schema
-
-var ListedGatewayInstance_InstanceId *smithy.Schema
-
-var ListedGatewayInstance_InstanceState *smithy.Schema
-
-var ListedRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedRouterInput",
-}, smithy.ShapeTypeStructure, 16)
-var ListedRouterInput_Name *smithy.Schema
-
-var ListedRouterInput_Arn *smithy.Schema
-
-var ListedRouterInput_Id *smithy.Schema
-
-var ListedRouterInput_InputType *smithy.Schema
-
-var ListedRouterInput_State *smithy.Schema
-
-var ListedRouterInput_RoutedOutputs *smithy.Schema
-
-var ListedRouterInput_RegionName *smithy.Schema
-
-var ListedRouterInput_AvailabilityZone *smithy.Schema
-
-var ListedRouterInput_MaximumBitrate *smithy.Schema
-
-var ListedRouterInput_RoutingScope *smithy.Schema
-
-var ListedRouterInput_CreatedAt *smithy.Schema
-
-var ListedRouterInput_UpdatedAt *smithy.Schema
-
-var ListedRouterInput_MessageCount *smithy.Schema
-
-var ListedRouterInput_NetworkInterfaceArn *smithy.Schema
-
-var ListedRouterInput_MaintenanceScheduleType *smithy.Schema
-
-var ListedRouterInput_MaintenanceSchedule *smithy.Schema
-
-var _ListedRouterInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedRouterInputList",
-}, smithy.ShapeTypeList, 1)
-var _ListedRouterInputList_member *smithy.Schema
-
-var ListedRouterNetworkInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedRouterNetworkInterface",
-}, smithy.ShapeTypeStructure, 10)
-var ListedRouterNetworkInterface_Name *smithy.Schema
-
-var ListedRouterNetworkInterface_Arn *smithy.Schema
-
-var ListedRouterNetworkInterface_Id *smithy.Schema
-
-var ListedRouterNetworkInterface_NetworkInterfaceType *smithy.Schema
-
-var ListedRouterNetworkInterface_AssociatedOutputCount *smithy.Schema
-
-var ListedRouterNetworkInterface_AssociatedInputCount *smithy.Schema
-
-var ListedRouterNetworkInterface_State *smithy.Schema
-
-var ListedRouterNetworkInterface_RegionName *smithy.Schema
-
-var ListedRouterNetworkInterface_CreatedAt *smithy.Schema
-
-var ListedRouterNetworkInterface_UpdatedAt *smithy.Schema
-
-var _ListedRouterNetworkInterfaceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedRouterNetworkInterfaceList",
-}, smithy.ShapeTypeList, 1)
-var _ListedRouterNetworkInterfaceList_member *smithy.Schema
-
-var ListedRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedRouterOutput",
-}, smithy.ShapeTypeStructure, 17)
-var ListedRouterOutput_Name *smithy.Schema
-
-var ListedRouterOutput_Arn *smithy.Schema
-
-var ListedRouterOutput_Id *smithy.Schema
-
-var ListedRouterOutput_OutputType *smithy.Schema
-
-var ListedRouterOutput_State *smithy.Schema
-
-var ListedRouterOutput_RoutedState *smithy.Schema
-
-var ListedRouterOutput_RegionName *smithy.Schema
-
-var ListedRouterOutput_AvailabilityZone *smithy.Schema
-
-var ListedRouterOutput_MaximumBitrate *smithy.Schema
-
-var ListedRouterOutput_RoutingScope *smithy.Schema
-
-var ListedRouterOutput_CreatedAt *smithy.Schema
-
-var ListedRouterOutput_UpdatedAt *smithy.Schema
-
-var ListedRouterOutput_MessageCount *smithy.Schema
-
-var ListedRouterOutput_RoutedInputArn *smithy.Schema
-
-var ListedRouterOutput_NetworkInterfaceArn *smithy.Schema
-
-var ListedRouterOutput_MaintenanceScheduleType *smithy.Schema
-
-var ListedRouterOutput_MaintenanceSchedule *smithy.Schema
-
-var _ListedRouterOutputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListedRouterOutputList",
-}, smithy.ShapeTypeList, 1)
-var _ListedRouterOutputList_member *smithy.Schema
-
-var Maintenance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Maintenance",
-}, smithy.ShapeTypeStructure, 4)
-var Maintenance_MaintenanceDay *smithy.Schema
-
-var Maintenance_MaintenanceDeadline *smithy.Schema
-
-var Maintenance_MaintenanceScheduledDate *smithy.Schema
-
-var Maintenance_MaintenanceStartHour *smithy.Schema
-
-var MaintenanceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MaintenanceConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var MaintenanceConfiguration_PreferredDayTime *smithy.Schema
-
-var MaintenanceConfiguration_Default *smithy.Schema
-
-var MaintenanceDay = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MaintenanceDay",
-}, smithy.ShapeTypeEnum, 7)
-var MaintenanceDay_Monday *smithy.Schema
-
-var MaintenanceDay_Tuesday *smithy.Schema
-
-var MaintenanceDay_Wednesday *smithy.Schema
-
-var MaintenanceDay_Thursday *smithy.Schema
-
-var MaintenanceDay_Friday *smithy.Schema
-
-var MaintenanceDay_Saturday *smithy.Schema
-
-var MaintenanceDay_Sunday *smithy.Schema
-
-var MaintenanceSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MaintenanceSchedule",
-}, smithy.ShapeTypeUnion, 1)
-var MaintenanceSchedule_Window *smithy.Schema
-
-var MaintenanceScheduleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MaintenanceScheduleType",
-}, smithy.ShapeTypeEnum, 1)
-var MaintenanceScheduleType_WINDOW *smithy.Schema
-
-var MaintenanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MaintenanceType",
-}, smithy.ShapeTypeEnum, 2)
-var MaintenanceType_PREFERRED_DAY_TIME *smithy.Schema
-
-var MaintenanceType_DEFAULT *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MediaConnectFlowRouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaConnectFlowRouterInputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var MediaConnectFlowRouterInputConfiguration_FlowArn *smithy.Schema
-
-var MediaConnectFlowRouterInputConfiguration_FlowOutputArn *smithy.Schema
-
-var MediaConnectFlowRouterInputConfiguration_SourceTransitDecryption *smithy.Schema
-
-var MediaConnectFlowRouterInputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaConnectFlowRouterInputStreamDetails",
-}, smithy.ShapeTypeStructure, 0)
-
-var MediaConnectFlowRouterOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaConnectFlowRouterOutputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var MediaConnectFlowRouterOutputConfiguration_FlowArn *smithy.Schema
-
-var MediaConnectFlowRouterOutputConfiguration_FlowSourceArn *smithy.Schema
-
-var MediaConnectFlowRouterOutputConfiguration_DestinationTransitEncryption *smithy.Schema
-
-var MediaConnectFlowRouterOutputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaConnectFlowRouterOutputStreamDetails",
-}, smithy.ShapeTypeStructure, 0)
-
-var _MediaLiveChannelArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveChannelArn",
-}, smithy.ShapeTypeString, 0)
-
-var MediaLiveChannelPipelineId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveChannelPipelineId",
-}, smithy.ShapeTypeEnum, 2)
-var MediaLiveChannelPipelineId_PIPELINE_0 *smithy.Schema
-
-var MediaLiveChannelPipelineId_PIPELINE_1 *smithy.Schema
-
-var MediaLiveChannelRouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveChannelRouterInputConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var MediaLiveChannelRouterInputConfiguration_MediaLiveChannelArn *smithy.Schema
-
-var MediaLiveChannelRouterInputConfiguration_MediaLivePipelineId *smithy.Schema
-
-var MediaLiveChannelRouterInputConfiguration_MediaLiveChannelOutputName *smithy.Schema
-
-var MediaLiveChannelRouterInputConfiguration_SourceTransitDecryption *smithy.Schema
-
-var MediaLiveChannelRouterInputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveChannelRouterInputStreamDetails",
-}, smithy.ShapeTypeStructure, 0)
-
-var _MediaLiveInputArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveInputArn",
-}, smithy.ShapeTypeString, 0)
-
-var MediaLiveInputPipelineId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveInputPipelineId",
-}, smithy.ShapeTypeEnum, 2)
-var MediaLiveInputPipelineId_PIPELINE_0 *smithy.Schema
-
-var MediaLiveInputPipelineId_PIPELINE_1 *smithy.Schema
-
-var MediaLiveInputRouterOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveInputRouterOutputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var MediaLiveInputRouterOutputConfiguration_MediaLiveInputArn *smithy.Schema
-
-var MediaLiveInputRouterOutputConfiguration_MediaLivePipelineId *smithy.Schema
-
-var MediaLiveInputRouterOutputConfiguration_DestinationTransitEncryption *smithy.Schema
-
-var MediaLiveInputRouterOutputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveInputRouterOutputStreamDetails",
-}, smithy.ShapeTypeStructure, 0)
-
-var MediaLiveTransitEncryption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveTransitEncryption",
-}, smithy.ShapeTypeStructure, 2)
-var MediaLiveTransitEncryption_EncryptionKeyType *smithy.Schema
-
-var MediaLiveTransitEncryption_EncryptionKeyConfiguration *smithy.Schema
-
-var MediaLiveTransitEncryptionKeyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveTransitEncryptionKeyConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var MediaLiveTransitEncryptionKeyConfiguration_SecretsManager *smithy.Schema
-
-var MediaLiveTransitEncryptionKeyConfiguration_Automatic *smithy.Schema
-
-var MediaLiveTransitEncryptionKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaLiveTransitEncryptionKeyType",
-}, smithy.ShapeTypeEnum, 2)
-var MediaLiveTransitEncryptionKeyType_SECRETS_MANAGER *smithy.Schema
-
-var MediaLiveTransitEncryptionKeyType_AUTOMATIC *smithy.Schema
-
-var MediaStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaStream",
-}, smithy.ShapeTypeStructure, 8)
-var MediaStream_Attributes *smithy.Schema
-
-var MediaStream_ClockRate *smithy.Schema
-
-var MediaStream_Description *smithy.Schema
-
-var MediaStream_Fmt *smithy.Schema
-
-var MediaStream_MediaStreamId *smithy.Schema
-
-var MediaStream_MediaStreamName *smithy.Schema
-
-var MediaStream_MediaStreamType *smithy.Schema
-
-var MediaStream_VideoFormat *smithy.Schema
-
-var MediaStreamAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaStreamAttributes",
-}, smithy.ShapeTypeStructure, 2)
-var MediaStreamAttributes_Fmtp *smithy.Schema
-
-var MediaStreamAttributes_Lang *smithy.Schema
-
-var MediaStreamAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaStreamAttributesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var MediaStreamAttributesRequest_Fmtp *smithy.Schema
-
-var MediaStreamAttributesRequest_Lang *smithy.Schema
-
-var MediaStreamOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaStreamOutputConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var MediaStreamOutputConfiguration_DestinationConfigurations *smithy.Schema
-
-var MediaStreamOutputConfiguration_EncodingName *smithy.Schema
-
-var MediaStreamOutputConfiguration_EncodingParameters *smithy.Schema
-
-var MediaStreamOutputConfiguration_MediaStreamName *smithy.Schema
-
-var MediaStreamOutputConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaStreamOutputConfigurationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var MediaStreamOutputConfigurationRequest_DestinationConfigurations *smithy.Schema
-
-var MediaStreamOutputConfigurationRequest_EncodingName *smithy.Schema
-
-var MediaStreamOutputConfigurationRequest_EncodingParameters *smithy.Schema
-
-var MediaStreamOutputConfigurationRequest_MediaStreamName *smithy.Schema
-
-var MediaStreamSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaStreamSourceConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var MediaStreamSourceConfiguration_EncodingName *smithy.Schema
-
-var MediaStreamSourceConfiguration_InputConfigurations *smithy.Schema
-
-var MediaStreamSourceConfiguration_MediaStreamName *smithy.Schema
-
-var MediaStreamSourceConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaStreamSourceConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var MediaStreamSourceConfigurationRequest_EncodingName *smithy.Schema
-
-var MediaStreamSourceConfigurationRequest_InputConfigurations *smithy.Schema
-
-var MediaStreamSourceConfigurationRequest_MediaStreamName *smithy.Schema
-
-var MediaStreamType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MediaStreamType",
-}, smithy.ShapeTypeEnum, 3)
-var MediaStreamType_video *smithy.Schema
-
-var MediaStreamType_audio *smithy.Schema
-
-var MediaStreamType_ancillary_data *smithy.Schema
-
-var MergeRouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MergeRouterInputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var MergeRouterInputConfiguration_NetworkInterfaceArn *smithy.Schema
-
-var MergeRouterInputConfiguration_ProtocolConfigurations *smithy.Schema
-
-var MergeRouterInputConfiguration_MergeRecoveryWindowMilliseconds *smithy.Schema
-
-var MergeRouterInputIndexedStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MergeRouterInputIndexedStreamDetails",
-}, smithy.ShapeTypeStructure, 2)
-var MergeRouterInputIndexedStreamDetails_SourceIndex *smithy.Schema
-
-var MergeRouterInputIndexedStreamDetails_SourceIpAddress *smithy.Schema
-
-var MergeRouterInputProtocolConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MergeRouterInputProtocolConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var MergeRouterInputProtocolConfiguration_Rtp *smithy.Schema
-
-var MergeRouterInputProtocolConfiguration_Rist *smithy.Schema
-
-var _MergeRouterInputProtocolConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MergeRouterInputProtocolConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _MergeRouterInputProtocolConfigurationList_member *smithy.Schema
-
-var MergeRouterInputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MergeRouterInputStreamDetails",
-}, smithy.ShapeTypeStructure, 2)
-var MergeRouterInputStreamDetails_SourceIndexZeroStreamDetails *smithy.Schema
-
-var MergeRouterInputStreamDetails_SourceIndexOneStreamDetails *smithy.Schema
-
-var MessageDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MessageDetail",
-}, smithy.ShapeTypeStructure, 3)
-var MessageDetail_Code *smithy.Schema
-
-var MessageDetail_Message *smithy.Schema
-
-var MessageDetail_ResourceName *smithy.Schema
-
-var Messages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Messages",
-}, smithy.ShapeTypeStructure, 1)
-var Messages_Errors *smithy.Schema
-
-var MonitoringConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MonitoringConfig",
-}, smithy.ShapeTypeStructure, 4)
-var MonitoringConfig_ThumbnailState *smithy.Schema
-
-var MonitoringConfig_AudioMonitoringSettings *smithy.Schema
-
-var MonitoringConfig_ContentQualityAnalysisState *smithy.Schema
-
-var MonitoringConfig_VideoMonitoringSettings *smithy.Schema
-
-var MulticastSourceSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "MulticastSourceSettings",
-}, smithy.ShapeTypeStructure, 1)
-var MulticastSourceSettings_MulticastSourceIp *smithy.Schema
-
-var NdiConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NdiConfig",
-}, smithy.ShapeTypeStructure, 3)
-var NdiConfig_NdiState *smithy.Schema
-
-var NdiConfig_MachineName *smithy.Schema
-
-var NdiConfig_NdiDiscoveryServers *smithy.Schema
-
-var NdiDiscoveryServerConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NdiDiscoveryServerConfig",
-}, smithy.ShapeTypeStructure, 3)
-var NdiDiscoveryServerConfig_DiscoveryServerAddress *smithy.Schema
-
-var NdiDiscoveryServerConfig_DiscoveryServerPort *smithy.Schema
-
-var NdiDiscoveryServerConfig_VpcInterfaceAdapter *smithy.Schema
-
-var NdiMediaInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NdiMediaInfo",
-}, smithy.ShapeTypeStructure, 1)
-var NdiMediaInfo_Streams *smithy.Schema
-
-var NdiMediaStreamInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NdiMediaStreamInfo",
-}, smithy.ShapeTypeStructure, 8)
-var NdiMediaStreamInfo_StreamType *smithy.Schema
-
-var NdiMediaStreamInfo_Codec *smithy.Schema
-
-var NdiMediaStreamInfo_StreamId *smithy.Schema
-
-var NdiMediaStreamInfo_ScanMode *smithy.Schema
-
-var NdiMediaStreamInfo_FrameResolution *smithy.Schema
-
-var NdiMediaStreamInfo_FrameRate *smithy.Schema
-
-var NdiMediaStreamInfo_Channels *smithy.Schema
-
-var NdiMediaStreamInfo_SampleRate *smithy.Schema
-
-var NdiOutputTimecodeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NdiOutputTimecodeSource",
-}, smithy.ShapeTypeEnum, 2)
-var NdiOutputTimecodeSource_EMBEDDED_TIMECODE *smithy.Schema
-
-var NdiOutputTimecodeSource_UTC_SYSTEM_TIME *smithy.Schema
-
-var NdiSourceInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NdiSourceInfo",
-}, smithy.ShapeTypeStructure, 1)
-var NdiSourceInfo_SourceName *smithy.Schema
-
-var NdiSourceMetadataInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NdiSourceMetadataInfo",
-}, smithy.ShapeTypeStructure, 4)
-var NdiSourceMetadataInfo_ActiveSource *smithy.Schema
-
-var NdiSourceMetadataInfo_DiscoveredSources *smithy.Schema
-
-var NdiSourceMetadataInfo_MediaInfo *smithy.Schema
-
-var NdiSourceMetadataInfo_Messages *smithy.Schema
-
-var NdiSourceSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NdiSourceSettings",
-}, smithy.ShapeTypeStructure, 1)
-var NdiSourceSettings_SourceName *smithy.Schema
-
-var NdiState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NdiState",
-}, smithy.ShapeTypeEnum, 2)
-var NdiState_ENABLED *smithy.Schema
-
-var NdiState_DISABLED *smithy.Schema
-
-var _NetworkInterfaceRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NetworkInterfaceRuleList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkInterfaceRuleList_member *smithy.Schema
-
-var NetworkInterfaceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NetworkInterfaceType",
-}, smithy.ShapeTypeEnum, 2)
-var NetworkInterfaceType_ena *smithy.Schema
-
-var NetworkInterfaceType_efa *smithy.Schema
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Message *smithy.Schema
-
-var Offering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Offering",
-}, smithy.ShapeTypeStructure, 8)
-var Offering_CurrencyCode *smithy.Schema
-
-var Offering_Duration *smithy.Schema
-
-var Offering_DurationUnits *smithy.Schema
-
-var Offering_OfferingArn *smithy.Schema
-
-var Offering_OfferingDescription *smithy.Schema
-
-var Offering_PricePerUnit *smithy.Schema
-
-var Offering_PriceUnits *smithy.Schema
-
-var Offering_ResourceSpecification *smithy.Schema
-
-var _OfferingArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "OfferingArn",
-}, smithy.ShapeTypeString, 0)
-
-var Output = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Output",
-}, smithy.ShapeTypeStructure, 20)
-var Output_DataTransferSubscriberFeePercent *smithy.Schema
-
-var Output_Description *smithy.Schema
-
-var Output_Destination *smithy.Schema
-
-var Output_Encryption *smithy.Schema
-
-var Output_EntitlementArn *smithy.Schema
-
-var Output_ListenerAddress *smithy.Schema
-
-var Output_MediaLiveInputArn *smithy.Schema
-
-var Output_MediaStreamOutputConfigurations *smithy.Schema
-
-var Output_Name *smithy.Schema
-
-var Output_OutputArn *smithy.Schema
-
-var Output_Port *smithy.Schema
-
-var Output_Transport *smithy.Schema
-
-var Output_VpcInterfaceAttachment *smithy.Schema
-
-var Output_BridgeArn *smithy.Schema
-
-var Output_BridgePorts *smithy.Schema
-
-var Output_OutputStatus *smithy.Schema
-
-var Output_PeerIpAddress *smithy.Schema
-
-var Output_RouterIntegrationState *smithy.Schema
-
-var Output_RouterIntegrationTransitEncryption *smithy.Schema
-
-var Output_ConnectedRouterInputArn *smithy.Schema
-
-var OutputStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "OutputStatus",
-}, smithy.ShapeTypeEnum, 2)
-var OutputStatus_ENABLED *smithy.Schema
-
-var OutputStatus_DISABLED *smithy.Schema
-
-var PreferredDayTimeMaintenanceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "PreferredDayTimeMaintenanceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var PreferredDayTimeMaintenanceConfiguration_Day *smithy.Schema
-
-var PreferredDayTimeMaintenanceConfiguration_Time *smithy.Schema
-
-var PriceUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "PriceUnits",
-}, smithy.ShapeTypeEnum, 1)
-var PriceUnits_HOURLY *smithy.Schema
-
-var Protocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Protocol",
-}, smithy.ShapeTypeEnum, 12)
-var Protocol_zixi_push *smithy.Schema
-
-var Protocol_rtp_fec *smithy.Schema
-
-var Protocol_rtp *smithy.Schema
-
-var Protocol_zixi_pull *smithy.Schema
-
-var Protocol_rist *smithy.Schema
-
-var Protocol_st2110_jpegxs *smithy.Schema
-
-var Protocol_cdi *smithy.Schema
-
-var Protocol_srt_listener *smithy.Schema
-
-var Protocol_srt_caller *smithy.Schema
-
-var Protocol_fujitsu_qos *smithy.Schema
-
-var Protocol_udp *smithy.Schema
-
-var Protocol_ndi_speed_hq *smithy.Schema
-
-var PublicRouterNetworkInterfaceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "PublicRouterNetworkInterfaceConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var PublicRouterNetworkInterfaceConfiguration_AllowRules *smithy.Schema
-
-var PublicRouterNetworkInterfaceRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "PublicRouterNetworkInterfaceRule",
-}, smithy.ShapeTypeStructure, 1)
-var PublicRouterNetworkInterfaceRule_Cidr *smithy.Schema
-
-var PublicTlsEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "PublicTlsEncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 0)
-
-var Range = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Range",
-}, smithy.ShapeTypeEnum, 3)
-var Range_NARROW *smithy.Schema
-
-var Range_FULL *smithy.Schema
-
-var Range_FULLPROTECT *smithy.Schema
-
-var Reservation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Reservation",
-}, smithy.ShapeTypeStructure, 13)
-var Reservation_CurrencyCode *smithy.Schema
-
-var Reservation_Duration *smithy.Schema
-
-var Reservation_DurationUnits *smithy.Schema
-
-var Reservation_End *smithy.Schema
-
-var Reservation_OfferingArn *smithy.Schema
-
-var Reservation_OfferingDescription *smithy.Schema
-
-var Reservation_PricePerUnit *smithy.Schema
-
-var Reservation_PriceUnits *smithy.Schema
-
-var Reservation_ReservationArn *smithy.Schema
-
-var Reservation_ReservationName *smithy.Schema
-
-var Reservation_ReservationState *smithy.Schema
-
-var Reservation_ResourceSpecification *smithy.Schema
-
-var Reservation_Start *smithy.Schema
-
-var _ReservationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ReservationArn",
-}, smithy.ShapeTypeString, 0)
-
-var ReservationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ReservationState",
-}, smithy.ShapeTypeEnum, 4)
-var ReservationState_ACTIVE *smithy.Schema
-
-var ReservationState_EXPIRED *smithy.Schema
-
-var ReservationState_PROCESSING *smithy.Schema
-
-var ReservationState_CANCELED *smithy.Schema
-
-var ResourceSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ResourceSpecification",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceSpecification_ReservedBitrate *smithy.Schema
-
-var ResourceSpecification_ResourceType *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 1)
-var ResourceType_Mbps_Outbound_Bandwidth *smithy.Schema
-
-var RistRouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RistRouterInputConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var RistRouterInputConfiguration_Port *smithy.Schema
-
-var RistRouterInputConfiguration_RecoveryLatencyMilliseconds *smithy.Schema
-
-var RistRouterOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RistRouterOutputConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var RistRouterOutputConfiguration_DestinationAddress *smithy.Schema
-
-var RistRouterOutputConfiguration_DestinationPort *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var RouterContentQualityAnalysisConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterContentQualityAnalysisConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var RouterContentQualityAnalysisConfiguration_ContentLevel *smithy.Schema
-
-var RouterContentQualityAnalysisType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterContentQualityAnalysisType",
-}, smithy.ShapeTypeEnum, 1)
-var RouterContentQualityAnalysisType_CONTENT_LEVEL *smithy.Schema
-
-var _RouterCqaThresholdSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterCqaThresholdSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var RouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInput",
-}, smithy.ShapeTypeStructure, 26)
-var RouterInput_Name *smithy.Schema
-
-var RouterInput_Arn *smithy.Schema
-
-var RouterInput_Id *smithy.Schema
-
-var RouterInput_State *smithy.Schema
-
-var RouterInput_InputType *smithy.Schema
-
-var RouterInput_Configuration *smithy.Schema
-
-var RouterInput_RoutedOutputs *smithy.Schema
-
-var RouterInput_MaximumRoutedOutputs *smithy.Schema
-
-var RouterInput_RegionName *smithy.Schema
-
-var RouterInput_AvailabilityZone *smithy.Schema
-
-var RouterInput_MaximumBitrate *smithy.Schema
-
-var RouterInput_Tier *smithy.Schema
-
-var RouterInput_RoutingScope *smithy.Schema
-
-var RouterInput_CreatedAt *smithy.Schema
-
-var RouterInput_UpdatedAt *smithy.Schema
-
-var RouterInput_Messages *smithy.Schema
-
-var RouterInput_TransitEncryption *smithy.Schema
-
-var RouterInput_Tags *smithy.Schema
-
-var RouterInput_StreamDetails *smithy.Schema
-
-var RouterInput_IpAddress *smithy.Schema
-
-var RouterInput_MaintenanceType *smithy.Schema
-
-var RouterInput_MaintenanceConfiguration *smithy.Schema
-
-var RouterInput_MaintenanceScheduleType *smithy.Schema
-
-var RouterInput_MaintenanceSchedule *smithy.Schema
-
-var RouterInput_ContentQualityAnalysisType *smithy.Schema
-
-var RouterInput_ContentQualityAnalysisConfiguration *smithy.Schema
-
-var _RouterInputArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RouterInputArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputArnList",
-}, smithy.ShapeTypeList, 1)
-var _RouterInputArnList_member *smithy.Schema
-
-var RouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputConfiguration",
-}, smithy.ShapeTypeUnion, 5)
-var RouterInputConfiguration_Standard *smithy.Schema
-
-var RouterInputConfiguration_MediaLiveChannel *smithy.Schema
-
-var RouterInputConfiguration_Failover *smithy.Schema
-
-var RouterInputConfiguration_MediaConnectFlow *smithy.Schema
-
-var RouterInputConfiguration_Merge *smithy.Schema
-
-var RouterInputFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputFilter",
-}, smithy.ShapeTypeUnion, 5)
-var RouterInputFilter_NameContains *smithy.Schema
-
-var RouterInputFilter_RegionNames *smithy.Schema
-
-var RouterInputFilter_NetworkInterfaceArns *smithy.Schema
-
-var RouterInputFilter_RoutingScopes *smithy.Schema
-
-var RouterInputFilter_InputTypes *smithy.Schema
-
-var _RouterInputFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RouterInputFilterList_member *smithy.Schema
-
-var _RouterInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputList",
-}, smithy.ShapeTypeList, 1)
-var _RouterInputList_member *smithy.Schema
-
-var RouterInputMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputMessage",
-}, smithy.ShapeTypeStructure, 2)
-var RouterInputMessage_Code *smithy.Schema
-
-var RouterInputMessage_Message *smithy.Schema
-
-var _RouterInputMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputMessages",
-}, smithy.ShapeTypeList, 1)
-var _RouterInputMessages_member *smithy.Schema
-
-var RouterInputMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputMetadata",
-}, smithy.ShapeTypeUnion, 1)
-var RouterInputMetadata_TransportStreamMediaInfo *smithy.Schema
-
-var RouterInputProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputProtocol",
-}, smithy.ShapeTypeEnum, 4)
-var RouterInputProtocol_RTP *smithy.Schema
-
-var RouterInputProtocol_RIST *smithy.Schema
-
-var RouterInputProtocol_SRT_CALLER *smithy.Schema
-
-var RouterInputProtocol_SRT_LISTENER *smithy.Schema
-
-var RouterInputProtocolConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputProtocolConfiguration",
-}, smithy.ShapeTypeUnion, 4)
-var RouterInputProtocolConfiguration_Rist *smithy.Schema
-
-var RouterInputProtocolConfiguration_SrtListener *smithy.Schema
-
-var RouterInputProtocolConfiguration_SrtCaller *smithy.Schema
-
-var RouterInputProtocolConfiguration_Rtp *smithy.Schema
-
-var RouterInputServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 420})
-var RouterInputServiceQuotaExceededException_Message *smithy.Schema
-
-var RouterInputSourceMetadataDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputSourceMetadataDetails",
-}, smithy.ShapeTypeStructure, 3)
-var RouterInputSourceMetadataDetails_SourceMetadataMessages *smithy.Schema
-
-var RouterInputSourceMetadataDetails_Timestamp *smithy.Schema
-
-var RouterInputSourceMetadataDetails_RouterInputMetadata *smithy.Schema
-
-var RouterInputState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputState",
-}, smithy.ShapeTypeEnum, 10)
-var RouterInputState_CREATING *smithy.Schema
-
-var RouterInputState_STANDBY *smithy.Schema
-
-var RouterInputState_STARTING *smithy.Schema
-
-var RouterInputState_ACTIVE *smithy.Schema
-
-var RouterInputState_STOPPING *smithy.Schema
-
-var RouterInputState_DELETING *smithy.Schema
-
-var RouterInputState_UPDATING *smithy.Schema
-
-var RouterInputState_ERROR *smithy.Schema
-
-var RouterInputState_RECOVERING *smithy.Schema
-
-var RouterInputState_MIGRATING *smithy.Schema
-
-var RouterInputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputStreamDetails",
-}, smithy.ShapeTypeUnion, 5)
-var RouterInputStreamDetails_Standard *smithy.Schema
-
-var RouterInputStreamDetails_MediaLiveChannel *smithy.Schema
-
-var RouterInputStreamDetails_Failover *smithy.Schema
-
-var RouterInputStreamDetails_MediaConnectFlow *smithy.Schema
-
-var RouterInputStreamDetails_Merge *smithy.Schema
-
-var RouterInputThumbnailDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputThumbnailDetails",
-}, smithy.ShapeTypeStructure, 4)
-var RouterInputThumbnailDetails_ThumbnailMessages *smithy.Schema
-
-var RouterInputThumbnailDetails_Thumbnail *smithy.Schema
-
-var RouterInputThumbnailDetails_Timecode *smithy.Schema
-
-var RouterInputThumbnailDetails_Timestamp *smithy.Schema
-
-var RouterInputTier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputTier",
-}, smithy.ShapeTypeEnum, 3)
-var RouterInputTier_INPUT_100 *smithy.Schema
-
-var RouterInputTier_INPUT_50 *smithy.Schema
-
-var RouterInputTier_INPUT_20 *smithy.Schema
-
-var RouterInputTransitEncryption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputTransitEncryption",
-}, smithy.ShapeTypeStructure, 2)
-var RouterInputTransitEncryption_EncryptionKeyType *smithy.Schema
-
-var RouterInputTransitEncryption_EncryptionKeyConfiguration *smithy.Schema
-
-var RouterInputTransitEncryptionKeyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputTransitEncryptionKeyConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var RouterInputTransitEncryptionKeyConfiguration_SecretsManager *smithy.Schema
-
-var RouterInputTransitEncryptionKeyConfiguration_Automatic *smithy.Schema
-
-var RouterInputTransitEncryptionKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputTransitEncryptionKeyType",
-}, smithy.ShapeTypeEnum, 2)
-var RouterInputTransitEncryptionKeyType_SECRETS_MANAGER *smithy.Schema
-
-var RouterInputTransitEncryptionKeyType_AUTOMATIC *smithy.Schema
-
-var RouterInputType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputType",
-}, smithy.ShapeTypeEnum, 5)
-var RouterInputType_STANDARD *smithy.Schema
-
-var RouterInputType_FAILOVER *smithy.Schema
-
-var RouterInputType_MERGE *smithy.Schema
-
-var RouterInputType_MEDIACONNECT_FLOW *smithy.Schema
-
-var RouterInputType_MEDIALIVE_CHANNEL *smithy.Schema
-
-var _RouterInputTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterInputTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RouterInputTypeList_member *smithy.Schema
-
-var RouterNetworkInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterface",
-}, smithy.ShapeTypeStructure, 12)
-var RouterNetworkInterface_Name *smithy.Schema
-
-var RouterNetworkInterface_Arn *smithy.Schema
-
-var RouterNetworkInterface_Id *smithy.Schema
-
-var RouterNetworkInterface_State *smithy.Schema
-
-var RouterNetworkInterface_NetworkInterfaceType *smithy.Schema
-
-var RouterNetworkInterface_Configuration *smithy.Schema
-
-var RouterNetworkInterface_AssociatedOutputCount *smithy.Schema
-
-var RouterNetworkInterface_AssociatedInputCount *smithy.Schema
-
-var RouterNetworkInterface_RegionName *smithy.Schema
-
-var RouterNetworkInterface_CreatedAt *smithy.Schema
-
-var RouterNetworkInterface_UpdatedAt *smithy.Schema
-
-var RouterNetworkInterface_Tags *smithy.Schema
-
-var _RouterNetworkInterfaceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RouterNetworkInterfaceArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceArnList",
-}, smithy.ShapeTypeList, 1)
-var _RouterNetworkInterfaceArnList_member *smithy.Schema
-
-var RouterNetworkInterfaceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var RouterNetworkInterfaceConfiguration_Public *smithy.Schema
-
-var RouterNetworkInterfaceConfiguration_Vpc *smithy.Schema
-
-var RouterNetworkInterfaceFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceFilter",
-}, smithy.ShapeTypeUnion, 3)
-var RouterNetworkInterfaceFilter_RegionNames *smithy.Schema
-
-var RouterNetworkInterfaceFilter_NetworkInterfaceTypes *smithy.Schema
-
-var RouterNetworkInterfaceFilter_NameContains *smithy.Schema
-
-var _RouterNetworkInterfaceFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RouterNetworkInterfaceFilterList_member *smithy.Schema
-
-var _RouterNetworkInterfaceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceList",
-}, smithy.ShapeTypeList, 1)
-var _RouterNetworkInterfaceList_member *smithy.Schema
-
-var RouterNetworkInterfaceServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 420})
-var RouterNetworkInterfaceServiceQuotaExceededException_Message *smithy.Schema
-
-var RouterNetworkInterfaceState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceState",
-}, smithy.ShapeTypeEnum, 6)
-var RouterNetworkInterfaceState_CREATING *smithy.Schema
-
-var RouterNetworkInterfaceState_ACTIVE *smithy.Schema
-
-var RouterNetworkInterfaceState_UPDATING *smithy.Schema
-
-var RouterNetworkInterfaceState_DELETING *smithy.Schema
-
-var RouterNetworkInterfaceState_ERROR *smithy.Schema
-
-var RouterNetworkInterfaceState_RECOVERING *smithy.Schema
-
-var RouterNetworkInterfaceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceType",
-}, smithy.ShapeTypeEnum, 2)
-var RouterNetworkInterfaceType_PUBLIC *smithy.Schema
-
-var RouterNetworkInterfaceType_VPC *smithy.Schema
-
-var _RouterNetworkInterfaceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterNetworkInterfaceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RouterNetworkInterfaceTypeList_member *smithy.Schema
-
-var RouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutput",
-}, smithy.ShapeTypeStructure, 24)
-var RouterOutput_Name *smithy.Schema
-
-var RouterOutput_Arn *smithy.Schema
-
-var RouterOutput_Id *smithy.Schema
-
-var RouterOutput_State *smithy.Schema
-
-var RouterOutput_OutputType *smithy.Schema
-
-var RouterOutput_Configuration *smithy.Schema
-
-var RouterOutput_RoutedState *smithy.Schema
-
-var RouterOutput_RegionName *smithy.Schema
-
-var RouterOutput_AvailabilityZone *smithy.Schema
-
-var RouterOutput_MaximumBitrate *smithy.Schema
-
-var RouterOutput_RoutingScope *smithy.Schema
-
-var RouterOutput_Tier *smithy.Schema
-
-var RouterOutput_CreatedAt *smithy.Schema
-
-var RouterOutput_UpdatedAt *smithy.Schema
-
-var RouterOutput_Messages *smithy.Schema
-
-var RouterOutput_Tags *smithy.Schema
-
-var RouterOutput_StreamDetails *smithy.Schema
-
-var RouterOutput_IpAddress *smithy.Schema
-
-var RouterOutput_RoutedInputArn *smithy.Schema
-
-var RouterOutput_MaintenanceType *smithy.Schema
-
-var RouterOutput_MaintenanceConfiguration *smithy.Schema
-
-var RouterOutput_MaintenanceScheduleType *smithy.Schema
-
-var RouterOutput_MaintenanceSchedule *smithy.Schema
-
-var RouterOutput_FabricConfiguration *smithy.Schema
-
-var _RouterOutputArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RouterOutputArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputArnList",
-}, smithy.ShapeTypeList, 1)
-var _RouterOutputArnList_member *smithy.Schema
-
-var RouterOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputConfiguration",
-}, smithy.ShapeTypeUnion, 3)
-var RouterOutputConfiguration_Standard *smithy.Schema
-
-var RouterOutputConfiguration_MediaConnectFlow *smithy.Schema
-
-var RouterOutputConfiguration_MediaLiveInput *smithy.Schema
-
-var RouterOutputFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputFilter",
-}, smithy.ShapeTypeUnion, 6)
-var RouterOutputFilter_RegionNames *smithy.Schema
-
-var RouterOutputFilter_NetworkInterfaceArns *smithy.Schema
-
-var RouterOutputFilter_RoutingScopes *smithy.Schema
-
-var RouterOutputFilter_OutputTypes *smithy.Schema
-
-var RouterOutputFilter_RoutedInputArns *smithy.Schema
-
-var RouterOutputFilter_NameContains *smithy.Schema
-
-var _RouterOutputFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RouterOutputFilterList_member *smithy.Schema
-
-var _RouterOutputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputList",
-}, smithy.ShapeTypeList, 1)
-var _RouterOutputList_member *smithy.Schema
-
-var RouterOutputMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputMessage",
-}, smithy.ShapeTypeStructure, 2)
-var RouterOutputMessage_Code *smithy.Schema
-
-var RouterOutputMessage_Message *smithy.Schema
-
-var _RouterOutputMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputMessages",
-}, smithy.ShapeTypeList, 1)
-var _RouterOutputMessages_member *smithy.Schema
-
-var RouterOutputProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputProtocol",
-}, smithy.ShapeTypeEnum, 5)
-var RouterOutputProtocol_RTP *smithy.Schema
-
-var RouterOutputProtocol_RIST *smithy.Schema
-
-var RouterOutputProtocol_SRT_CALLER *smithy.Schema
-
-var RouterOutputProtocol_SRT_LISTENER *smithy.Schema
-
-var RouterOutputProtocol_RTMP_PUSH *smithy.Schema
-
-var RouterOutputProtocolConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputProtocolConfiguration",
-}, smithy.ShapeTypeUnion, 5)
-var RouterOutputProtocolConfiguration_Rist *smithy.Schema
-
-var RouterOutputProtocolConfiguration_SrtListener *smithy.Schema
-
-var RouterOutputProtocolConfiguration_RtmpPush *smithy.Schema
-
-var RouterOutputProtocolConfiguration_SrtCaller *smithy.Schema
-
-var RouterOutputProtocolConfiguration_Rtp *smithy.Schema
-
-var RouterOutputRoutedState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputRoutedState",
-}, smithy.ShapeTypeEnum, 3)
-var RouterOutputRoutedState_ROUTED *smithy.Schema
-
-var RouterOutputRoutedState_ROUTING *smithy.Schema
-
-var RouterOutputRoutedState_UNROUTED *smithy.Schema
-
-var RouterOutputServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 420})
-var RouterOutputServiceQuotaExceededException_Message *smithy.Schema
-
-var RouterOutputState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputState",
-}, smithy.ShapeTypeEnum, 10)
-var RouterOutputState_CREATING *smithy.Schema
-
-var RouterOutputState_STANDBY *smithy.Schema
-
-var RouterOutputState_STARTING *smithy.Schema
-
-var RouterOutputState_ACTIVE *smithy.Schema
-
-var RouterOutputState_STOPPING *smithy.Schema
-
-var RouterOutputState_DELETING *smithy.Schema
-
-var RouterOutputState_UPDATING *smithy.Schema
-
-var RouterOutputState_ERROR *smithy.Schema
-
-var RouterOutputState_RECOVERING *smithy.Schema
-
-var RouterOutputState_MIGRATING *smithy.Schema
-
-var RouterOutputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputStreamDetails",
-}, smithy.ShapeTypeUnion, 3)
-var RouterOutputStreamDetails_Standard *smithy.Schema
-
-var RouterOutputStreamDetails_MediaConnectFlow *smithy.Schema
-
-var RouterOutputStreamDetails_MediaLiveInput *smithy.Schema
-
-var RouterOutputTier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputTier",
-}, smithy.ShapeTypeEnum, 3)
-var RouterOutputTier_OUTPUT_100 *smithy.Schema
-
-var RouterOutputTier_OUTPUT_50 *smithy.Schema
-
-var RouterOutputTier_OUTPUT_20 *smithy.Schema
-
-var RouterOutputType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputType",
-}, smithy.ShapeTypeEnum, 3)
-var RouterOutputType_STANDARD *smithy.Schema
-
-var RouterOutputType_MEDIACONNECT_FLOW *smithy.Schema
-
-var RouterOutputType_MEDIALIVE_INPUT *smithy.Schema
-
-var _RouterOutputTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RouterOutputTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RouterOutputTypeList_member *smithy.Schema
-
-var RoutingScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RoutingScope",
-}, smithy.ShapeTypeEnum, 2)
-var RoutingScope_REGIONAL *smithy.Schema
-
-var RoutingScope_GLOBAL *smithy.Schema
-
-var _RoutingScopeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RoutingScopeList",
-}, smithy.ShapeTypeList, 1)
-var _RoutingScopeList_member *smithy.Schema
-
-var RtmpPushRouterOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RtmpPushRouterOutputConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var RtmpPushRouterOutputConfiguration_DestinationAddress *smithy.Schema
-
-var RtmpPushRouterOutputConfiguration_DestinationPort *smithy.Schema
-
-var RtmpPushRouterOutputConfiguration_ApplicationName *smithy.Schema
-
-var RtmpPushRouterOutputConfiguration_StreamName *smithy.Schema
-
-var RtmpPushRouterOutputConfiguration_TlsEncryption *smithy.Schema
-
-var RtpRouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RtpRouterInputConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var RtpRouterInputConfiguration_Port *smithy.Schema
-
-var RtpRouterInputConfiguration_ForwardErrorCorrection *smithy.Schema
-
-var RtpRouterOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RtpRouterOutputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var RtpRouterOutputConfiguration_DestinationAddress *smithy.Schema
-
-var RtpRouterOutputConfiguration_DestinationPort *smithy.Schema
-
-var RtpRouterOutputConfiguration_ForwardErrorCorrection *smithy.Schema
-
-var ScanMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ScanMode",
-}, smithy.ShapeTypeEnum, 3)
-var ScanMode_progressive *smithy.Schema
-
-var ScanMode_interlace *smithy.Schema
-
-var ScanMode_progressive_segmented_frame *smithy.Schema
-
-var _SecretArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SecretArn",
-}, smithy.ShapeTypeString, 0)
-
-var SecretsManagerEncryptionKeyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SecretsManagerEncryptionKeyConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SecretsManagerEncryptionKeyConfiguration_SecretArn *smithy.Schema
-
-var SecretsManagerEncryptionKeyConfiguration_RoleArn *smithy.Schema
-
-var _SecurityGroupIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SecurityGroupIdList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIdList_member *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_Message *smithy.Schema
-
-var SetGatewayBridgeSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SetGatewayBridgeSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SetGatewayBridgeSourceRequest_BridgeArn *smithy.Schema
-
-var SetGatewayBridgeSourceRequest_VpcInterfaceAttachment *smithy.Schema
-
-var SetSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SetSourceRequest",
-}, smithy.ShapeTypeStructure, 23)
-var SetSourceRequest_Decryption *smithy.Schema
-
-var SetSourceRequest_Description *smithy.Schema
-
-var SetSourceRequest_EntitlementArn *smithy.Schema
-
-var SetSourceRequest_IngestPort *smithy.Schema
-
-var SetSourceRequest_MaxBitrate *smithy.Schema
-
-var SetSourceRequest_MaxLatency *smithy.Schema
-
-var SetSourceRequest_MaxSyncBuffer *smithy.Schema
-
-var SetSourceRequest_MediaStreamSourceConfigurations *smithy.Schema
-
-var SetSourceRequest_MinLatency *smithy.Schema
-
-var SetSourceRequest_Name *smithy.Schema
-
-var SetSourceRequest_Protocol *smithy.Schema
-
-var SetSourceRequest_SenderControlPort *smithy.Schema
-
-var SetSourceRequest_SenderIpAddress *smithy.Schema
-
-var SetSourceRequest_SourceListenerAddress *smithy.Schema
-
-var SetSourceRequest_SourceListenerPort *smithy.Schema
-
-var SetSourceRequest_StreamId *smithy.Schema
-
-var SetSourceRequest_VpcInterfaceName *smithy.Schema
-
-var SetSourceRequest_WhitelistCidr *smithy.Schema
-
-var SetSourceRequest_GatewayBridgeSource *smithy.Schema
-
-var SetSourceRequest_NdiSourceSettings *smithy.Schema
-
-var SetSourceRequest_SourceTags *smithy.Schema
-
-var SetSourceRequest_RouterIntegrationState *smithy.Schema
-
-var SetSourceRequest_RouterIntegrationTransitDecryption *smithy.Schema
-
-var SilentAudio = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SilentAudio",
-}, smithy.ShapeTypeStructure, 2)
-var SilentAudio_State *smithy.Schema
-
-var SilentAudio_ThresholdSeconds *smithy.Schema
-
-var SilentAudioConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SilentAudioConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SilentAudioConfiguration_State *smithy.Schema
-
-var SilentAudioConfiguration_ThresholdSeconds *smithy.Schema
-
-var Source = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Source",
-}, smithy.ShapeTypeStructure, 19)
-var Source_DataTransferSubscriberFeePercent *smithy.Schema
-
-var Source_Decryption *smithy.Schema
-
-var Source_Description *smithy.Schema
-
-var Source_EntitlementArn *smithy.Schema
-
-var Source_IngestIp *smithy.Schema
-
-var Source_IngestPort *smithy.Schema
-
-var Source_MediaStreamSourceConfigurations *smithy.Schema
-
-var Source_Name *smithy.Schema
-
-var Source_SenderControlPort *smithy.Schema
-
-var Source_SenderIpAddress *smithy.Schema
-
-var Source_SourceArn *smithy.Schema
-
-var Source_Transport *smithy.Schema
-
-var Source_VpcInterfaceName *smithy.Schema
-
-var Source_WhitelistCidr *smithy.Schema
-
-var Source_GatewayBridgeSource *smithy.Schema
-
-var Source_PeerIpAddress *smithy.Schema
-
-var Source_RouterIntegrationState *smithy.Schema
-
-var Source_RouterIntegrationTransitDecryption *smithy.Schema
-
-var Source_ConnectedRouterOutputArn *smithy.Schema
-
-var SourcePriority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SourcePriority",
-}, smithy.ShapeTypeStructure, 1)
-var SourcePriority_PrimarySource *smithy.Schema
-
-var SourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SourceType",
-}, smithy.ShapeTypeEnum, 2)
-var SourceType_OWNED *smithy.Schema
-
-var SourceType_ENTITLED *smithy.Schema
-
-var SrtCallerRouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SrtCallerRouterInputConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var SrtCallerRouterInputConfiguration_SourceAddress *smithy.Schema
-
-var SrtCallerRouterInputConfiguration_SourcePort *smithy.Schema
-
-var SrtCallerRouterInputConfiguration_MinimumLatencyMilliseconds *smithy.Schema
-
-var SrtCallerRouterInputConfiguration_StreamId *smithy.Schema
-
-var SrtCallerRouterInputConfiguration_DecryptionConfiguration *smithy.Schema
-
-var SrtCallerRouterOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SrtCallerRouterOutputConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var SrtCallerRouterOutputConfiguration_DestinationAddress *smithy.Schema
-
-var SrtCallerRouterOutputConfiguration_DestinationPort *smithy.Schema
-
-var SrtCallerRouterOutputConfiguration_MinimumLatencyMilliseconds *smithy.Schema
-
-var SrtCallerRouterOutputConfiguration_StreamId *smithy.Schema
-
-var SrtCallerRouterOutputConfiguration_EncryptionConfiguration *smithy.Schema
-
-var SrtDecryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SrtDecryptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SrtDecryptionConfiguration_EncryptionKey *smithy.Schema
-
-var SrtEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SrtEncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SrtEncryptionConfiguration_EncryptionKey *smithy.Schema
-
-var SrtListenerRouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SrtListenerRouterInputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var SrtListenerRouterInputConfiguration_Port *smithy.Schema
-
-var SrtListenerRouterInputConfiguration_MinimumLatencyMilliseconds *smithy.Schema
-
-var SrtListenerRouterInputConfiguration_DecryptionConfiguration *smithy.Schema
-
-var SrtListenerRouterOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "SrtListenerRouterOutputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var SrtListenerRouterOutputConfiguration_Port *smithy.Schema
-
-var SrtListenerRouterOutputConfiguration_MinimumLatencyMilliseconds *smithy.Schema
-
-var SrtListenerRouterOutputConfiguration_EncryptionConfiguration *smithy.Schema
-
-var StandardRouterInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StandardRouterInputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var StandardRouterInputConfiguration_NetworkInterfaceArn *smithy.Schema
-
-var StandardRouterInputConfiguration_ProtocolConfiguration *smithy.Schema
-
-var StandardRouterInputConfiguration_Protocol *smithy.Schema
-
-var StandardRouterInputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StandardRouterInputStreamDetails",
-}, smithy.ShapeTypeStructure, 1)
-var StandardRouterInputStreamDetails_SourceIpAddress *smithy.Schema
-
-var StandardRouterOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StandardRouterOutputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var StandardRouterOutputConfiguration_NetworkInterfaceArn *smithy.Schema
-
-var StandardRouterOutputConfiguration_ProtocolConfiguration *smithy.Schema
-
-var StandardRouterOutputConfiguration_Protocol *smithy.Schema
-
-var StandardRouterOutputStreamDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StandardRouterOutputStreamDetails",
-}, smithy.ShapeTypeStructure, 1)
-var StandardRouterOutputStreamDetails_DestinationIpAddress *smithy.Schema
-
-var State = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "State",
-}, smithy.ShapeTypeEnum, 2)
-var State_ENABLED *smithy.Schema
-
-var State_DISABLED *smithy.Schema
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Status",
-}, smithy.ShapeTypeEnum, 7)
-var Status_STANDBY *smithy.Schema
-
-var Status_ACTIVE *smithy.Schema
-
-var Status_UPDATING *smithy.Schema
-
-var Status_DELETING *smithy.Schema
-
-var Status_STARTING *smithy.Schema
-
-var Status_STOPPING *smithy.Schema
-
-var Status_ERROR *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var Tcs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Tcs",
-}, smithy.ShapeTypeEnum, 9)
-var Tcs_SDR *smithy.Schema
-
-var Tcs_PQ *smithy.Schema
-
-var Tcs_HLG *smithy.Schema
-
-var Tcs_LINEAR *smithy.Schema
-
-var Tcs_BT2100LINPQ *smithy.Schema
-
-var Tcs_BT2100LINHLG *smithy.Schema
-
-var Tcs_ST2065_1 *smithy.Schema
-
-var Tcs_ST428_1 *smithy.Schema
-
-var Tcs_DENSITY *smithy.Schema
-
-var ThumbnailDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ThumbnailDetails",
-}, smithy.ShapeTypeStructure, 5)
-var ThumbnailDetails_FlowArn *smithy.Schema
-
-var ThumbnailDetails_Thumbnail *smithy.Schema
-
-var ThumbnailDetails_ThumbnailMessages *smithy.Schema
-
-var ThumbnailDetails_Timecode *smithy.Schema
-
-var ThumbnailDetails_Timestamp *smithy.Schema
-
-var ThumbnailState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ThumbnailState",
-}, smithy.ShapeTypeEnum, 2)
-var ThumbnailState_ENABLED *smithy.Schema
-
-var ThumbnailState_DISABLED *smithy.Schema
-
-var TlsEncryption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TlsEncryption",
-}, smithy.ShapeTypeStructure, 2)
-var TlsEncryption_EncryptionType *smithy.Schema
-
-var TlsEncryption_EncryptionConfiguration *smithy.Schema
-
-var TlsEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TlsEncryptionConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var TlsEncryptionConfiguration_Public *smithy.Schema
-
-var TlsEncryptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TlsEncryptionType",
-}, smithy.ShapeTypeEnum, 1)
-var TlsEncryptionType_PUBLIC *smithy.Schema
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_Message *smithy.Schema
-
-var Transport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "Transport",
-}, smithy.ShapeTypeStructure, 17)
-var Transport_CidrAllowList *smithy.Schema
-
-var Transport_MaxBitrate *smithy.Schema
-
-var Transport_MaxLatency *smithy.Schema
-
-var Transport_MaxSyncBuffer *smithy.Schema
-
-var Transport_MinLatency *smithy.Schema
-
-var Transport_Protocol *smithy.Schema
-
-var Transport_RemoteId *smithy.Schema
-
-var Transport_SenderControlPort *smithy.Schema
-
-var Transport_SenderIpAddress *smithy.Schema
-
-var Transport_SmoothingLatency *smithy.Schema
-
-var Transport_SourceListenerAddress *smithy.Schema
-
-var Transport_SourceListenerPort *smithy.Schema
-
-var Transport_StreamId *smithy.Schema
-
-var Transport_NdiSpeedHqQuality *smithy.Schema
-
-var Transport_NdiProgramName *smithy.Schema
-
-var Transport_NdiSourceSettings *smithy.Schema
-
-var Transport_NdiOutputTimecodeSource *smithy.Schema
-
-var TransportMediaInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TransportMediaInfo",
-}, smithy.ShapeTypeStructure, 1)
-var TransportMediaInfo_Programs *smithy.Schema
-
-var TransportStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TransportStream",
-}, smithy.ShapeTypeStructure, 8)
-var TransportStream_Channels *smithy.Schema
-
-var TransportStream_Codec *smithy.Schema
-
-var TransportStream_FrameRate *smithy.Schema
-
-var TransportStream_FrameResolution *smithy.Schema
-
-var TransportStream_Pid *smithy.Schema
-
-var TransportStream_SampleRate *smithy.Schema
-
-var TransportStream_SampleSize *smithy.Schema
-
-var TransportStream_StreamType *smithy.Schema
-
-var TransportStreamProgram = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TransportStreamProgram",
-}, smithy.ShapeTypeStructure, 5)
-var TransportStreamProgram_PcrPid *smithy.Schema
-
-var TransportStreamProgram_ProgramName *smithy.Schema
-
-var TransportStreamProgram_ProgramNumber *smithy.Schema
-
-var TransportStreamProgram_ProgramPid *smithy.Schema
-
-var TransportStreamProgram_Streams *smithy.Schema
-
-var UpdateBridgeFlowSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeFlowSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBridgeFlowSourceRequest_FlowArn *smithy.Schema
-
-var UpdateBridgeFlowSourceRequest_FlowVpcInterfaceAttachment *smithy.Schema
-
-var UpdateBridgeNetworkOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeNetworkOutputRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateBridgeNetworkOutputRequest_IpAddress *smithy.Schema
-
-var UpdateBridgeNetworkOutputRequest_NetworkName *smithy.Schema
-
-var UpdateBridgeNetworkOutputRequest_Port *smithy.Schema
-
-var UpdateBridgeNetworkOutputRequest_Protocol *smithy.Schema
-
-var UpdateBridgeNetworkOutputRequest_Ttl *smithy.Schema
-
-var UpdateBridgeNetworkSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeNetworkSourceRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateBridgeNetworkSourceRequest_MulticastIp *smithy.Schema
-
-var UpdateBridgeNetworkSourceRequest_MulticastSourceSettings *smithy.Schema
-
-var UpdateBridgeNetworkSourceRequest_NetworkName *smithy.Schema
-
-var UpdateBridgeNetworkSourceRequest_Port *smithy.Schema
-
-var UpdateBridgeNetworkSourceRequest_Protocol *smithy.Schema
-
-var UpdateEgressGatewayBridgeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateEgressGatewayBridgeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateEgressGatewayBridgeRequest_MaxBitrate *smithy.Schema
-
-var UpdateEncryption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateEncryption",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateEncryption_Algorithm *smithy.Schema
-
-var UpdateEncryption_ConstantInitializationVector *smithy.Schema
-
-var UpdateEncryption_DeviceId *smithy.Schema
-
-var UpdateEncryption_KeyType *smithy.Schema
-
-var UpdateEncryption_Region *smithy.Schema
-
-var UpdateEncryption_ResourceId *smithy.Schema
-
-var UpdateEncryption_RoleArn *smithy.Schema
-
-var UpdateEncryption_SecretArn *smithy.Schema
-
-var UpdateEncryption_Url *smithy.Schema
-
-var UpdateFailoverConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFailoverConfig",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateFailoverConfig_FailoverMode *smithy.Schema
-
-var UpdateFailoverConfig_RecoveryWindow *smithy.Schema
-
-var UpdateFailoverConfig_SourcePriority *smithy.Schema
-
-var UpdateFailoverConfig_State *smithy.Schema
-
-var UpdateGatewayBridgeSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateGatewayBridgeSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateGatewayBridgeSourceRequest_BridgeArn *smithy.Schema
-
-var UpdateGatewayBridgeSourceRequest_VpcInterfaceAttachment *smithy.Schema
-
-var UpdateIngressGatewayBridgeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateIngressGatewayBridgeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateIngressGatewayBridgeRequest_MaxBitrate *smithy.Schema
-
-var UpdateIngressGatewayBridgeRequest_MaxOutputs *smithy.Schema
-
-var UpdateMaintenance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateMaintenance",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateMaintenance_MaintenanceDay *smithy.Schema
-
-var UpdateMaintenance_MaintenanceScheduledDate *smithy.Schema
-
-var UpdateMaintenance_MaintenanceStartHour *smithy.Schema
-
-var VideoMonitoringSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "VideoMonitoringSetting",
-}, smithy.ShapeTypeStructure, 2)
-var VideoMonitoringSetting_BlackFrames *smithy.Schema
-
-var VideoMonitoringSetting_FrozenFrames *smithy.Schema
-
-var VpcInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "VpcInterface",
-}, smithy.ShapeTypeStructure, 6)
-var VpcInterface_Name *smithy.Schema
-
-var VpcInterface_NetworkInterfaceIds *smithy.Schema
-
-var VpcInterface_NetworkInterfaceType *smithy.Schema
-
-var VpcInterface_RoleArn *smithy.Schema
-
-var VpcInterface_SecurityGroupIds *smithy.Schema
-
-var VpcInterface_SubnetId *smithy.Schema
-
-var VpcInterfaceAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "VpcInterfaceAttachment",
-}, smithy.ShapeTypeStructure, 1)
-var VpcInterfaceAttachment_VpcInterfaceName *smithy.Schema
-
-var VpcInterfaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "VpcInterfaceRequest",
-}, smithy.ShapeTypeStructure, 6)
-var VpcInterfaceRequest_Name *smithy.Schema
-
-var VpcInterfaceRequest_NetworkInterfaceType *smithy.Schema
-
-var VpcInterfaceRequest_RoleArn *smithy.Schema
-
-var VpcInterfaceRequest_SecurityGroupIds *smithy.Schema
-
-var VpcInterfaceRequest_SubnetId *smithy.Schema
-
-var VpcInterfaceRequest_VpcInterfaceTags *smithy.Schema
-
-var VpcRouterNetworkInterfaceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "VpcRouterNetworkInterfaceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var VpcRouterNetworkInterfaceConfiguration_SecurityGroupIds *smithy.Schema
-
-var VpcRouterNetworkInterfaceConfiguration_SubnetId *smithy.Schema
-
-var WindowMaintenanceSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "WindowMaintenanceSchedule",
-}, smithy.ShapeTypeStructure, 3)
-var WindowMaintenanceSchedule_Start *smithy.Schema
-
-var WindowMaintenanceSchedule_End *smithy.Schema
-
-var WindowMaintenanceSchedule_ScheduledTime *smithy.Schema
-
-var AddBridgeOutputsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeOutputsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddBridgeOutputsRequest_BridgeArn *smithy.Schema
-
-var AddBridgeOutputsRequest_Outputs *smithy.Schema
-
-var AddBridgeOutputsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeOutputsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AddBridgeOutputsResponse_BridgeArn *smithy.Schema
-
-var AddBridgeOutputsResponse_Outputs *smithy.Schema
-
-var AddBridgeSourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeSourcesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddBridgeSourcesRequest_BridgeArn *smithy.Schema
-
-var AddBridgeSourcesRequest_Sources *smithy.Schema
-
-var AddBridgeSourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddBridgeSourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AddBridgeSourcesResponse_BridgeArn *smithy.Schema
-
-var AddBridgeSourcesResponse_Sources *smithy.Schema
-
-var AddFlowMediaStreamsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowMediaStreamsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddFlowMediaStreamsRequest_FlowArn *smithy.Schema
-
-var AddFlowMediaStreamsRequest_MediaStreams *smithy.Schema
-
-var AddFlowMediaStreamsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowMediaStreamsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AddFlowMediaStreamsResponse_FlowArn *smithy.Schema
-
-var AddFlowMediaStreamsResponse_MediaStreams *smithy.Schema
-
-var AddFlowOutputsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowOutputsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddFlowOutputsRequest_FlowArn *smithy.Schema
-
-var AddFlowOutputsRequest_Outputs *smithy.Schema
-
-var AddFlowOutputsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowOutputsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AddFlowOutputsResponse_FlowArn *smithy.Schema
-
-var AddFlowOutputsResponse_Outputs *smithy.Schema
-
-var AddFlowSourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowSourcesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddFlowSourcesRequest_FlowArn *smithy.Schema
-
-var AddFlowSourcesRequest_Sources *smithy.Schema
-
-var AddFlowSourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowSourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AddFlowSourcesResponse_FlowArn *smithy.Schema
-
-var AddFlowSourcesResponse_Sources *smithy.Schema
-
-var AddFlowVpcInterfacesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowVpcInterfacesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddFlowVpcInterfacesRequest_FlowArn *smithy.Schema
-
-var AddFlowVpcInterfacesRequest_VpcInterfaces *smithy.Schema
-
-var AddFlowVpcInterfacesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "AddFlowVpcInterfacesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AddFlowVpcInterfacesResponse_FlowArn *smithy.Schema
-
-var AddFlowVpcInterfacesResponse_VpcInterfaces *smithy.Schema
-
-var BatchGetRouterInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterInputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetRouterInputRequest_Arns *smithy.Schema
-
-var BatchGetRouterInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterInputResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetRouterInputResponse_RouterInputs *smithy.Schema
-
-var BatchGetRouterInputResponse_Errors *smithy.Schema
-
-var BatchGetRouterNetworkInterfaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterNetworkInterfaceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetRouterNetworkInterfaceRequest_Arns *smithy.Schema
-
-var BatchGetRouterNetworkInterfaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterNetworkInterfaceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetRouterNetworkInterfaceResponse_RouterNetworkInterfaces *smithy.Schema
-
-var BatchGetRouterNetworkInterfaceResponse_Errors *smithy.Schema
-
-var BatchGetRouterOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterOutputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetRouterOutputRequest_Arns *smithy.Schema
-
-var BatchGetRouterOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "BatchGetRouterOutputResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetRouterOutputResponse_RouterOutputs *smithy.Schema
-
-var BatchGetRouterOutputResponse_Errors *smithy.Schema
-
-var CreateBridgeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateBridgeRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateBridgeRequest_EgressGatewayBridge *smithy.Schema
-
-var CreateBridgeRequest_IngressGatewayBridge *smithy.Schema
-
-var CreateBridgeRequest_Name *smithy.Schema
-
-var CreateBridgeRequest_Outputs *smithy.Schema
-
-var CreateBridgeRequest_PlacementArn *smithy.Schema
-
-var CreateBridgeRequest_SourceFailoverConfig *smithy.Schema
-
-var CreateBridgeRequest_Sources *smithy.Schema
-
-var CreateBridgeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateBridgeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateBridgeResponse_Bridge *smithy.Schema
-
-var CreateFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateFlowRequest",
-}, smithy.ShapeTypeStructure, 15)
-var CreateFlowRequest_AvailabilityZone *smithy.Schema
-
-var CreateFlowRequest_Entitlements *smithy.Schema
-
-var CreateFlowRequest_MediaStreams *smithy.Schema
-
-var CreateFlowRequest_Name *smithy.Schema
-
-var CreateFlowRequest_Outputs *smithy.Schema
-
-var CreateFlowRequest_Source *smithy.Schema
-
-var CreateFlowRequest_SourceFailoverConfig *smithy.Schema
-
-var CreateFlowRequest_Sources *smithy.Schema
-
-var CreateFlowRequest_VpcInterfaces *smithy.Schema
-
-var CreateFlowRequest_Maintenance *smithy.Schema
-
-var CreateFlowRequest_SourceMonitoringConfig *smithy.Schema
-
-var CreateFlowRequest_FlowSize *smithy.Schema
-
-var CreateFlowRequest_NdiConfig *smithy.Schema
-
-var CreateFlowRequest_EncodingConfig *smithy.Schema
-
-var CreateFlowRequest_FlowTags *smithy.Schema
-
-var CreateFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateFlowResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFlowResponse_Flow *smithy.Schema
-
-var CreateGatewayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateGatewayRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateGatewayRequest_EgressCidrBlocks *smithy.Schema
-
-var CreateGatewayRequest_Name *smithy.Schema
-
-var CreateGatewayRequest_Networks *smithy.Schema
-
-var CreateGatewayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateGatewayResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGatewayResponse_Gateway *smithy.Schema
-
-var CreateRouterInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateRouterInputRequest",
-}, smithy.ShapeTypeStructure, 12)
-var CreateRouterInputRequest_Name *smithy.Schema
-
-var CreateRouterInputRequest_Configuration *smithy.Schema
-
-var CreateRouterInputRequest_MaximumBitrate *smithy.Schema
-
-var CreateRouterInputRequest_RoutingScope *smithy.Schema
-
-var CreateRouterInputRequest_Tier *smithy.Schema
-
-var CreateRouterInputRequest_RegionName *smithy.Schema
-
-var CreateRouterInputRequest_AvailabilityZone *smithy.Schema
-
-var CreateRouterInputRequest_TransitEncryption *smithy.Schema
-
-var CreateRouterInputRequest_MaintenanceConfiguration *smithy.Schema
-
-var CreateRouterInputRequest_Tags *smithy.Schema
-
-var CreateRouterInputRequest_ClientToken *smithy.Schema
-
-var CreateRouterInputRequest_ContentQualityAnalysisConfiguration *smithy.Schema
-
-var CreateRouterInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateRouterInputResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRouterInputResponse_RouterInput *smithy.Schema
-
-var CreateRouterNetworkInterfaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateRouterNetworkInterfaceRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRouterNetworkInterfaceRequest_Name *smithy.Schema
-
-var CreateRouterNetworkInterfaceRequest_Configuration *smithy.Schema
-
-var CreateRouterNetworkInterfaceRequest_RegionName *smithy.Schema
-
-var CreateRouterNetworkInterfaceRequest_Tags *smithy.Schema
-
-var CreateRouterNetworkInterfaceRequest_ClientToken *smithy.Schema
-
-var CreateRouterNetworkInterfaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateRouterNetworkInterfaceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRouterNetworkInterfaceResponse_RouterNetworkInterface *smithy.Schema
-
-var CreateRouterOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateRouterOutputRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateRouterOutputRequest_Name *smithy.Schema
-
-var CreateRouterOutputRequest_Configuration *smithy.Schema
-
-var CreateRouterOutputRequest_MaximumBitrate *smithy.Schema
-
-var CreateRouterOutputRequest_RoutingScope *smithy.Schema
-
-var CreateRouterOutputRequest_Tier *smithy.Schema
-
-var CreateRouterOutputRequest_RegionName *smithy.Schema
-
-var CreateRouterOutputRequest_AvailabilityZone *smithy.Schema
-
-var CreateRouterOutputRequest_MaintenanceConfiguration *smithy.Schema
-
-var CreateRouterOutputRequest_Tags *smithy.Schema
-
-var CreateRouterOutputRequest_FabricConfiguration *smithy.Schema
-
-var CreateRouterOutputRequest_ClientToken *smithy.Schema
-
-var CreateRouterOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "CreateRouterOutputResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRouterOutputResponse_RouterOutput *smithy.Schema
-
-var DeleteBridgeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteBridgeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBridgeRequest_BridgeArn *smithy.Schema
-
-var DeleteBridgeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteBridgeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBridgeResponse_BridgeArn *smithy.Schema
-
-var DeleteFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteFlowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFlowRequest_FlowArn *smithy.Schema
-
-var DeleteFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteFlowResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFlowResponse_FlowArn *smithy.Schema
-
-var DeleteFlowResponse_Status *smithy.Schema
-
-var DeleteGatewayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteGatewayRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGatewayRequest_GatewayArn *smithy.Schema
-
-var DeleteGatewayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteGatewayResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGatewayResponse_GatewayArn *smithy.Schema
-
-var DeleteRouterInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteRouterInputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRouterInputRequest_Arn *smithy.Schema
-
-var DeleteRouterInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteRouterInputResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRouterInputResponse_Arn *smithy.Schema
-
-var DeleteRouterInputResponse_Name *smithy.Schema
-
-var DeleteRouterInputResponse_State *smithy.Schema
-
-var DeleteRouterNetworkInterfaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteRouterNetworkInterfaceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRouterNetworkInterfaceRequest_Arn *smithy.Schema
-
-var DeleteRouterNetworkInterfaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteRouterNetworkInterfaceResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRouterNetworkInterfaceResponse_Arn *smithy.Schema
-
-var DeleteRouterNetworkInterfaceResponse_Name *smithy.Schema
-
-var DeleteRouterNetworkInterfaceResponse_State *smithy.Schema
-
-var DeleteRouterOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteRouterOutputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRouterOutputRequest_Arn *smithy.Schema
-
-var DeleteRouterOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeleteRouterOutputResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRouterOutputResponse_Arn *smithy.Schema
-
-var DeleteRouterOutputResponse_Name *smithy.Schema
-
-var DeleteRouterOutputResponse_State *smithy.Schema
-
-var DeregisterGatewayInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeregisterGatewayInstanceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeregisterGatewayInstanceRequest_Force *smithy.Schema
-
-var DeregisterGatewayInstanceRequest_GatewayInstanceArn *smithy.Schema
-
-var DeregisterGatewayInstanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DeregisterGatewayInstanceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeregisterGatewayInstanceResponse_GatewayInstanceArn *smithy.Schema
-
-var DeregisterGatewayInstanceResponse_InstanceState *smithy.Schema
-
-var DescribeBridgeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeBridgeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeBridgeRequest_BridgeArn *smithy.Schema
-
-var DescribeBridgeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeBridgeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeBridgeResponse_Bridge *smithy.Schema
-
-var DescribeFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeFlowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFlowRequest_FlowArn *smithy.Schema
-
-var DescribeFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeFlowResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFlowResponse_Flow *smithy.Schema
-
-var DescribeFlowResponse_Messages *smithy.Schema
-
-var DescribeFlowSourceMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeFlowSourceMetadataRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFlowSourceMetadataRequest_FlowArn *smithy.Schema
-
-var DescribeFlowSourceMetadataResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeFlowSourceMetadataResponse",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeFlowSourceMetadataResponse_FlowArn *smithy.Schema
-
-var DescribeFlowSourceMetadataResponse_Messages *smithy.Schema
-
-var DescribeFlowSourceMetadataResponse_Timestamp *smithy.Schema
-
-var DescribeFlowSourceMetadataResponse_TransportMediaInfo *smithy.Schema
-
-var DescribeFlowSourceMetadataResponse_NdiInfo *smithy.Schema
-
-var DescribeFlowSourceThumbnailRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeFlowSourceThumbnailRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFlowSourceThumbnailRequest_FlowArn *smithy.Schema
-
-var DescribeFlowSourceThumbnailResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeFlowSourceThumbnailResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFlowSourceThumbnailResponse_ThumbnailDetails *smithy.Schema
-
-var DescribeGatewayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeGatewayRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGatewayRequest_GatewayArn *smithy.Schema
-
-var DescribeGatewayInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeGatewayInstanceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGatewayInstanceRequest_GatewayInstanceArn *smithy.Schema
-
-var DescribeGatewayInstanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeGatewayInstanceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGatewayInstanceResponse_GatewayInstance *smithy.Schema
-
-var DescribeGatewayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeGatewayResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGatewayResponse_Gateway *smithy.Schema
-
-var DescribeOfferingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeOfferingRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeOfferingRequest_OfferingArn *smithy.Schema
-
-var DescribeOfferingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeOfferingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeOfferingResponse_Offering *smithy.Schema
-
-var DescribeReservationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeReservationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeReservationRequest_ReservationArn *smithy.Schema
-
-var DescribeReservationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "DescribeReservationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeReservationResponse_Reservation *smithy.Schema
-
-var GetRouterInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterInputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRouterInputRequest_Arn *smithy.Schema
-
-var GetRouterInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterInputResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetRouterInputResponse_RouterInput *smithy.Schema
-
-var GetRouterInputSourceMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterInputSourceMetadataRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRouterInputSourceMetadataRequest_Arn *smithy.Schema
-
-var GetRouterInputSourceMetadataResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterInputSourceMetadataResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetRouterInputSourceMetadataResponse_Arn *smithy.Schema
-
-var GetRouterInputSourceMetadataResponse_Name *smithy.Schema
-
-var GetRouterInputSourceMetadataResponse_SourceMetadataDetails *smithy.Schema
-
-var GetRouterInputThumbnailRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterInputThumbnailRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRouterInputThumbnailRequest_Arn *smithy.Schema
-
-var GetRouterInputThumbnailResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterInputThumbnailResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetRouterInputThumbnailResponse_Arn *smithy.Schema
-
-var GetRouterInputThumbnailResponse_Name *smithy.Schema
-
-var GetRouterInputThumbnailResponse_ThumbnailDetails *smithy.Schema
-
-var GetRouterNetworkInterfaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterNetworkInterfaceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRouterNetworkInterfaceRequest_Arn *smithy.Schema
-
-var GetRouterNetworkInterfaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterNetworkInterfaceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetRouterNetworkInterfaceResponse_RouterNetworkInterface *smithy.Schema
-
-var GetRouterOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterOutputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRouterOutputRequest_Arn *smithy.Schema
-
-var GetRouterOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GetRouterOutputResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetRouterOutputResponse_RouterOutput *smithy.Schema
-
-var GrantFlowEntitlementsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GrantFlowEntitlementsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GrantFlowEntitlementsRequest_Entitlements *smithy.Schema
-
-var GrantFlowEntitlementsRequest_FlowArn *smithy.Schema
-
-var GrantFlowEntitlementsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "GrantFlowEntitlementsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GrantFlowEntitlementsResponse_Entitlements *smithy.Schema
-
-var GrantFlowEntitlementsResponse_FlowArn *smithy.Schema
-
-var ListBridgesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListBridgesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListBridgesRequest_FilterArn *smithy.Schema
-
-var ListBridgesRequest_MaxResults *smithy.Schema
-
-var ListBridgesRequest_NextToken *smithy.Schema
-
-var ListBridgesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListBridgesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListBridgesResponse_Bridges *smithy.Schema
-
-var ListBridgesResponse_NextToken *smithy.Schema
-
-var ListEntitlementsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListEntitlementsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntitlementsRequest_MaxResults *smithy.Schema
-
-var ListEntitlementsRequest_NextToken *smithy.Schema
-
-var ListEntitlementsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListEntitlementsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntitlementsResponse_Entitlements *smithy.Schema
-
-var ListEntitlementsResponse_NextToken *smithy.Schema
-
-var ListFlowsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListFlowsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListFlowsRequest_MaxResults *smithy.Schema
-
-var ListFlowsRequest_NextToken *smithy.Schema
-
-var ListFlowsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListFlowsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFlowsResponse_Flows *smithy.Schema
-
-var ListFlowsResponse_NextToken *smithy.Schema
-
-var ListGatewayInstancesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListGatewayInstancesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListGatewayInstancesRequest_FilterArn *smithy.Schema
-
-var ListGatewayInstancesRequest_MaxResults *smithy.Schema
-
-var ListGatewayInstancesRequest_NextToken *smithy.Schema
-
-var ListGatewayInstancesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListGatewayInstancesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGatewayInstancesResponse_Instances *smithy.Schema
-
-var ListGatewayInstancesResponse_NextToken *smithy.Schema
-
-var ListGatewaysRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListGatewaysRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListGatewaysRequest_MaxResults *smithy.Schema
-
-var ListGatewaysRequest_NextToken *smithy.Schema
-
-var ListGatewaysResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListGatewaysResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGatewaysResponse_Gateways *smithy.Schema
-
-var ListGatewaysResponse_NextToken *smithy.Schema
-
-var ListOfferingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListOfferingsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListOfferingsRequest_MaxResults *smithy.Schema
-
-var ListOfferingsRequest_NextToken *smithy.Schema
-
-var ListOfferingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListOfferingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListOfferingsResponse_NextToken *smithy.Schema
-
-var ListOfferingsResponse_Offerings *smithy.Schema
-
-var ListReservationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListReservationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListReservationsRequest_MaxResults *smithy.Schema
-
-var ListReservationsRequest_NextToken *smithy.Schema
-
-var ListReservationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListReservationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListReservationsResponse_NextToken *smithy.Schema
-
-var ListReservationsResponse_Reservations *smithy.Schema
-
-var ListRouterInputsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListRouterInputsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListRouterInputsRequest_MaxResults *smithy.Schema
-
-var ListRouterInputsRequest_NextToken *smithy.Schema
-
-var ListRouterInputsRequest_Filters *smithy.Schema
-
-var ListRouterInputsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListRouterInputsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRouterInputsResponse_RouterInputs *smithy.Schema
-
-var ListRouterInputsResponse_NextToken *smithy.Schema
-
-var ListRouterNetworkInterfacesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListRouterNetworkInterfacesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListRouterNetworkInterfacesRequest_MaxResults *smithy.Schema
-
-var ListRouterNetworkInterfacesRequest_NextToken *smithy.Schema
-
-var ListRouterNetworkInterfacesRequest_Filters *smithy.Schema
-
-var ListRouterNetworkInterfacesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListRouterNetworkInterfacesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRouterNetworkInterfacesResponse_RouterNetworkInterfaces *smithy.Schema
-
-var ListRouterNetworkInterfacesResponse_NextToken *smithy.Schema
-
-var ListRouterOutputsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListRouterOutputsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListRouterOutputsRequest_MaxResults *smithy.Schema
-
-var ListRouterOutputsRequest_NextToken *smithy.Schema
-
-var ListRouterOutputsRequest_Filters *smithy.Schema
-
-var ListRouterOutputsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListRouterOutputsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRouterOutputsResponse_RouterOutputs *smithy.Schema
-
-var ListRouterOutputsResponse_NextToken *smithy.Schema
-
-var ListTagsForGlobalResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListTagsForGlobalResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForGlobalResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForGlobalResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListTagsForGlobalResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForGlobalResourceResponse_Tags *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var PurchaseOfferingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "PurchaseOfferingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PurchaseOfferingRequest_OfferingArn *smithy.Schema
-
-var PurchaseOfferingRequest_ReservationName *smithy.Schema
-
-var PurchaseOfferingRequest_Start *smithy.Schema
-
-var PurchaseOfferingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "PurchaseOfferingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PurchaseOfferingResponse_Reservation *smithy.Schema
-
-var RemoveBridgeOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveBridgeOutputRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveBridgeOutputRequest_BridgeArn *smithy.Schema
-
-var RemoveBridgeOutputRequest_OutputName *smithy.Schema
-
-var RemoveBridgeOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveBridgeOutputResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveBridgeOutputResponse_BridgeArn *smithy.Schema
-
-var RemoveBridgeOutputResponse_OutputName *smithy.Schema
-
-var RemoveBridgeSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveBridgeSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveBridgeSourceRequest_BridgeArn *smithy.Schema
-
-var RemoveBridgeSourceRequest_SourceName *smithy.Schema
-
-var RemoveBridgeSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveBridgeSourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveBridgeSourceResponse_BridgeArn *smithy.Schema
-
-var RemoveBridgeSourceResponse_SourceName *smithy.Schema
-
-var RemoveFlowMediaStreamRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowMediaStreamRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveFlowMediaStreamRequest_FlowArn *smithy.Schema
-
-var RemoveFlowMediaStreamRequest_MediaStreamName *smithy.Schema
-
-var RemoveFlowMediaStreamResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowMediaStreamResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveFlowMediaStreamResponse_FlowArn *smithy.Schema
-
-var RemoveFlowMediaStreamResponse_MediaStreamName *smithy.Schema
-
-var RemoveFlowOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowOutputRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveFlowOutputRequest_FlowArn *smithy.Schema
-
-var RemoveFlowOutputRequest_OutputArn *smithy.Schema
-
-var RemoveFlowOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowOutputResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveFlowOutputResponse_FlowArn *smithy.Schema
-
-var RemoveFlowOutputResponse_OutputArn *smithy.Schema
-
-var RemoveFlowSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveFlowSourceRequest_FlowArn *smithy.Schema
-
-var RemoveFlowSourceRequest_SourceArn *smithy.Schema
-
-var RemoveFlowSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowSourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveFlowSourceResponse_FlowArn *smithy.Schema
-
-var RemoveFlowSourceResponse_SourceArn *smithy.Schema
-
-var RemoveFlowVpcInterfaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowVpcInterfaceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveFlowVpcInterfaceRequest_FlowArn *smithy.Schema
-
-var RemoveFlowVpcInterfaceRequest_VpcInterfaceName *smithy.Schema
-
-var RemoveFlowVpcInterfaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RemoveFlowVpcInterfaceResponse",
-}, smithy.ShapeTypeStructure, 3)
-var RemoveFlowVpcInterfaceResponse_FlowArn *smithy.Schema
-
-var RemoveFlowVpcInterfaceResponse_NonDeletedNetworkInterfaceIds *smithy.Schema
-
-var RemoveFlowVpcInterfaceResponse_VpcInterfaceName *smithy.Schema
-
-var RestartRouterInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RestartRouterInputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RestartRouterInputRequest_Arn *smithy.Schema
-
-var RestartRouterInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RestartRouterInputResponse",
-}, smithy.ShapeTypeStructure, 3)
-var RestartRouterInputResponse_Arn *smithy.Schema
-
-var RestartRouterInputResponse_Name *smithy.Schema
-
-var RestartRouterInputResponse_State *smithy.Schema
-
-var RestartRouterOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RestartRouterOutputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RestartRouterOutputRequest_Arn *smithy.Schema
-
-var RestartRouterOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RestartRouterOutputResponse",
-}, smithy.ShapeTypeStructure, 3)
-var RestartRouterOutputResponse_Arn *smithy.Schema
-
-var RestartRouterOutputResponse_Name *smithy.Schema
-
-var RestartRouterOutputResponse_State *smithy.Schema
-
-var RevokeFlowEntitlementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RevokeFlowEntitlementRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RevokeFlowEntitlementRequest_EntitlementArn *smithy.Schema
-
-var RevokeFlowEntitlementRequest_FlowArn *smithy.Schema
-
-var RevokeFlowEntitlementResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "RevokeFlowEntitlementResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RevokeFlowEntitlementResponse_EntitlementArn *smithy.Schema
-
-var RevokeFlowEntitlementResponse_FlowArn *smithy.Schema
-
-var StartFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StartFlowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartFlowRequest_FlowArn *smithy.Schema
-
-var StartFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StartFlowResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StartFlowResponse_FlowArn *smithy.Schema
-
-var StartFlowResponse_Status *smithy.Schema
-
-var StartRouterInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StartRouterInputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartRouterInputRequest_Arn *smithy.Schema
-
-var StartRouterInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StartRouterInputResponse",
-}, smithy.ShapeTypeStructure, 5)
-var StartRouterInputResponse_Arn *smithy.Schema
-
-var StartRouterInputResponse_Name *smithy.Schema
-
-var StartRouterInputResponse_State *smithy.Schema
-
-var StartRouterInputResponse_MaintenanceScheduleType *smithy.Schema
-
-var StartRouterInputResponse_MaintenanceSchedule *smithy.Schema
-
-var StartRouterOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StartRouterOutputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartRouterOutputRequest_Arn *smithy.Schema
-
-var StartRouterOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StartRouterOutputResponse",
-}, smithy.ShapeTypeStructure, 5)
-var StartRouterOutputResponse_Arn *smithy.Schema
-
-var StartRouterOutputResponse_Name *smithy.Schema
-
-var StartRouterOutputResponse_State *smithy.Schema
-
-var StartRouterOutputResponse_MaintenanceScheduleType *smithy.Schema
-
-var StartRouterOutputResponse_MaintenanceSchedule *smithy.Schema
-
-var StopFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StopFlowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopFlowRequest_FlowArn *smithy.Schema
-
-var StopFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StopFlowResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopFlowResponse_FlowArn *smithy.Schema
-
-var StopFlowResponse_Status *smithy.Schema
-
-var StopRouterInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StopRouterInputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopRouterInputRequest_Arn *smithy.Schema
-
-var StopRouterInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StopRouterInputResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StopRouterInputResponse_Arn *smithy.Schema
-
-var StopRouterInputResponse_Name *smithy.Schema
-
-var StopRouterInputResponse_State *smithy.Schema
-
-var StopRouterOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StopRouterOutputRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopRouterOutputRequest_Arn *smithy.Schema
-
-var StopRouterOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "StopRouterOutputResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StopRouterOutputResponse_Arn *smithy.Schema
-
-var StopRouterOutputResponse_Name *smithy.Schema
-
-var StopRouterOutputResponse_State *smithy.Schema
-
-var TagGlobalResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TagGlobalResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagGlobalResourceRequest_ResourceArn *smithy.Schema
-
-var TagGlobalResourceRequest_Tags *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TakeRouterInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TakeRouterInputRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TakeRouterInputRequest_RouterOutputArn *smithy.Schema
-
-var TakeRouterInputRequest_RouterInputArn *smithy.Schema
-
-var TakeRouterInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "TakeRouterInputResponse",
-}, smithy.ShapeTypeStructure, 5)
-var TakeRouterInputResponse_RoutedState *smithy.Schema
-
-var TakeRouterInputResponse_RouterOutputArn *smithy.Schema
-
-var TakeRouterInputResponse_RouterOutputName *smithy.Schema
-
-var TakeRouterInputResponse_RouterInputArn *smithy.Schema
-
-var TakeRouterInputResponse_RouterInputName *smithy.Schema
-
-var UntagGlobalResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UntagGlobalResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagGlobalResourceRequest_ResourceArn *smithy.Schema
-
-var UntagGlobalResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateBridgeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateBridgeRequest_BridgeArn *smithy.Schema
-
-var UpdateBridgeRequest_EgressGatewayBridge *smithy.Schema
-
-var UpdateBridgeRequest_IngressGatewayBridge *smithy.Schema
-
-var UpdateBridgeRequest_SourceFailoverConfig *smithy.Schema
-
-var UpdateBridgeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateBridgeResponse_Bridge *smithy.Schema
-
-var UpdateBridgeOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeOutputRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateBridgeOutputRequest_BridgeArn *smithy.Schema
-
-var UpdateBridgeOutputRequest_NetworkOutput *smithy.Schema
-
-var UpdateBridgeOutputRequest_OutputName *smithy.Schema
-
-var UpdateBridgeOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeOutputResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBridgeOutputResponse_BridgeArn *smithy.Schema
-
-var UpdateBridgeOutputResponse_Output *smithy.Schema
-
-var UpdateBridgeSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeSourceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateBridgeSourceRequest_BridgeArn *smithy.Schema
-
-var UpdateBridgeSourceRequest_FlowSource *smithy.Schema
-
-var UpdateBridgeSourceRequest_NetworkSource *smithy.Schema
-
-var UpdateBridgeSourceRequest_SourceName *smithy.Schema
-
-var UpdateBridgeSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeSourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBridgeSourceResponse_BridgeArn *smithy.Schema
-
-var UpdateBridgeSourceResponse_Source *smithy.Schema
-
-var UpdateBridgeStateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeStateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBridgeStateRequest_BridgeArn *smithy.Schema
-
-var UpdateBridgeStateRequest_DesiredState *smithy.Schema
-
-var UpdateBridgeStateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateBridgeStateResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBridgeStateResponse_BridgeArn *smithy.Schema
-
-var UpdateBridgeStateResponse_DesiredState *smithy.Schema
-
-var UpdateFlowEntitlementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowEntitlementRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateFlowEntitlementRequest_Description *smithy.Schema
-
-var UpdateFlowEntitlementRequest_Encryption *smithy.Schema
-
-var UpdateFlowEntitlementRequest_EntitlementArn *smithy.Schema
-
-var UpdateFlowEntitlementRequest_EntitlementStatus *smithy.Schema
-
-var UpdateFlowEntitlementRequest_FlowArn *smithy.Schema
-
-var UpdateFlowEntitlementRequest_Subscribers *smithy.Schema
-
-var UpdateFlowEntitlementResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowEntitlementResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFlowEntitlementResponse_Entitlement *smithy.Schema
-
-var UpdateFlowEntitlementResponse_FlowArn *smithy.Schema
-
-var UpdateFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateFlowRequest_FlowArn *smithy.Schema
-
-var UpdateFlowRequest_SourceFailoverConfig *smithy.Schema
-
-var UpdateFlowRequest_Maintenance *smithy.Schema
-
-var UpdateFlowRequest_SourceMonitoringConfig *smithy.Schema
-
-var UpdateFlowRequest_NdiConfig *smithy.Schema
-
-var UpdateFlowRequest_FlowSize *smithy.Schema
-
-var UpdateFlowRequest_EncodingConfig *smithy.Schema
-
-var UpdateFlowMediaStreamRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowMediaStreamRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateFlowMediaStreamRequest_Attributes *smithy.Schema
-
-var UpdateFlowMediaStreamRequest_ClockRate *smithy.Schema
-
-var UpdateFlowMediaStreamRequest_Description *smithy.Schema
-
-var UpdateFlowMediaStreamRequest_FlowArn *smithy.Schema
-
-var UpdateFlowMediaStreamRequest_MediaStreamName *smithy.Schema
-
-var UpdateFlowMediaStreamRequest_MediaStreamType *smithy.Schema
-
-var UpdateFlowMediaStreamRequest_VideoFormat *smithy.Schema
-
-var UpdateFlowMediaStreamResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowMediaStreamResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFlowMediaStreamResponse_FlowArn *smithy.Schema
-
-var UpdateFlowMediaStreamResponse_MediaStream *smithy.Schema
-
-var UpdateFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFlowResponse_Flow *smithy.Schema
-
-var UpdateFlowOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowOutputRequest",
-}, smithy.ShapeTypeStructure, 23)
-var UpdateFlowOutputRequest_CidrAllowList *smithy.Schema
-
-var UpdateFlowOutputRequest_Description *smithy.Schema
-
-var UpdateFlowOutputRequest_Destination *smithy.Schema
-
-var UpdateFlowOutputRequest_Encryption *smithy.Schema
-
-var UpdateFlowOutputRequest_FlowArn *smithy.Schema
-
-var UpdateFlowOutputRequest_MaxLatency *smithy.Schema
-
-var UpdateFlowOutputRequest_MediaStreamOutputConfigurations *smithy.Schema
-
-var UpdateFlowOutputRequest_MinLatency *smithy.Schema
-
-var UpdateFlowOutputRequest_OutputArn *smithy.Schema
-
-var UpdateFlowOutputRequest_Port *smithy.Schema
-
-var UpdateFlowOutputRequest_Protocol *smithy.Schema
-
-var UpdateFlowOutputRequest_RemoteId *smithy.Schema
-
-var UpdateFlowOutputRequest_SenderControlPort *smithy.Schema
-
-var UpdateFlowOutputRequest_SenderIpAddress *smithy.Schema
-
-var UpdateFlowOutputRequest_SmoothingLatency *smithy.Schema
-
-var UpdateFlowOutputRequest_StreamId *smithy.Schema
-
-var UpdateFlowOutputRequest_VpcInterfaceAttachment *smithy.Schema
-
-var UpdateFlowOutputRequest_OutputStatus *smithy.Schema
-
-var UpdateFlowOutputRequest_NdiProgramName *smithy.Schema
-
-var UpdateFlowOutputRequest_NdiSpeedHqQuality *smithy.Schema
-
-var UpdateFlowOutputRequest_RouterIntegrationState *smithy.Schema
-
-var UpdateFlowOutputRequest_RouterIntegrationTransitEncryption *smithy.Schema
-
-var UpdateFlowOutputRequest_NdiOutputTimecodeSource *smithy.Schema
-
-var UpdateFlowOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowOutputResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFlowOutputResponse_FlowArn *smithy.Schema
-
-var UpdateFlowOutputResponse_Output *smithy.Schema
-
-var UpdateFlowSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowSourceRequest",
-}, smithy.ShapeTypeStructure, 23)
-var UpdateFlowSourceRequest_Decryption *smithy.Schema
-
-var UpdateFlowSourceRequest_Description *smithy.Schema
-
-var UpdateFlowSourceRequest_EntitlementArn *smithy.Schema
-
-var UpdateFlowSourceRequest_FlowArn *smithy.Schema
-
-var UpdateFlowSourceRequest_IngestPort *smithy.Schema
-
-var UpdateFlowSourceRequest_MaxBitrate *smithy.Schema
-
-var UpdateFlowSourceRequest_MaxLatency *smithy.Schema
-
-var UpdateFlowSourceRequest_MaxSyncBuffer *smithy.Schema
-
-var UpdateFlowSourceRequest_MediaStreamSourceConfigurations *smithy.Schema
-
-var UpdateFlowSourceRequest_MinLatency *smithy.Schema
-
-var UpdateFlowSourceRequest_Protocol *smithy.Schema
-
-var UpdateFlowSourceRequest_SenderControlPort *smithy.Schema
-
-var UpdateFlowSourceRequest_SenderIpAddress *smithy.Schema
-
-var UpdateFlowSourceRequest_SourceArn *smithy.Schema
-
-var UpdateFlowSourceRequest_SourceListenerAddress *smithy.Schema
-
-var UpdateFlowSourceRequest_SourceListenerPort *smithy.Schema
-
-var UpdateFlowSourceRequest_StreamId *smithy.Schema
-
-var UpdateFlowSourceRequest_VpcInterfaceName *smithy.Schema
-
-var UpdateFlowSourceRequest_WhitelistCidr *smithy.Schema
-
-var UpdateFlowSourceRequest_GatewayBridgeSource *smithy.Schema
-
-var UpdateFlowSourceRequest_NdiSourceSettings *smithy.Schema
-
-var UpdateFlowSourceRequest_RouterIntegrationState *smithy.Schema
-
-var UpdateFlowSourceRequest_RouterIntegrationTransitDecryption *smithy.Schema
-
-var UpdateFlowSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateFlowSourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFlowSourceResponse_FlowArn *smithy.Schema
-
-var UpdateFlowSourceResponse_Source *smithy.Schema
-
-var UpdateGatewayInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateGatewayInstanceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateGatewayInstanceRequest_BridgePlacement *smithy.Schema
-
-var UpdateGatewayInstanceRequest_GatewayInstanceArn *smithy.Schema
-
-var UpdateGatewayInstanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateGatewayInstanceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateGatewayInstanceResponse_BridgePlacement *smithy.Schema
-
-var UpdateGatewayInstanceResponse_GatewayInstanceArn *smithy.Schema
-
-var UpdateRouterInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateRouterInputRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateRouterInputRequest_Arn *smithy.Schema
-
-var UpdateRouterInputRequest_Name *smithy.Schema
-
-var UpdateRouterInputRequest_Configuration *smithy.Schema
-
-var UpdateRouterInputRequest_MaximumBitrate *smithy.Schema
-
-var UpdateRouterInputRequest_RoutingScope *smithy.Schema
-
-var UpdateRouterInputRequest_Tier *smithy.Schema
-
-var UpdateRouterInputRequest_TransitEncryption *smithy.Schema
-
-var UpdateRouterInputRequest_MaintenanceConfiguration *smithy.Schema
-
-var UpdateRouterInputRequest_ContentQualityAnalysisConfiguration *smithy.Schema
-
-var UpdateRouterInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateRouterInputResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateRouterInputResponse_RouterInput *smithy.Schema
-
-var UpdateRouterNetworkInterfaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateRouterNetworkInterfaceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateRouterNetworkInterfaceRequest_Arn *smithy.Schema
-
-var UpdateRouterNetworkInterfaceRequest_Name *smithy.Schema
-
-var UpdateRouterNetworkInterfaceRequest_Configuration *smithy.Schema
-
-var UpdateRouterNetworkInterfaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateRouterNetworkInterfaceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateRouterNetworkInterfaceResponse_RouterNetworkInterface *smithy.Schema
-
-var UpdateRouterOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateRouterOutputRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateRouterOutputRequest_Arn *smithy.Schema
-
-var UpdateRouterOutputRequest_Name *smithy.Schema
-
-var UpdateRouterOutputRequest_Configuration *smithy.Schema
-
-var UpdateRouterOutputRequest_MaximumBitrate *smithy.Schema
-
-var UpdateRouterOutputRequest_RoutingScope *smithy.Schema
-
-var UpdateRouterOutputRequest_Tier *smithy.Schema
-
-var UpdateRouterOutputRequest_MaintenanceConfiguration *smithy.Schema
-
-var UpdateRouterOutputRequest_FabricConfiguration *smithy.Schema
-
-var UpdateRouterOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediaconnect",
-	Name:      "UpdateRouterOutputResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateRouterOutputResponse_RouterOutput *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	Protocol_zixi_push = Protocol.AddMember("zixi_push", smithyprelude.Unit)
-
-	Protocol_rtp_fec = Protocol.AddMember("rtp_fec", smithyprelude.Unit)
-
-	Protocol_rtp = Protocol.AddMember("rtp", smithyprelude.Unit)
-
-	Protocol_zixi_pull = Protocol.AddMember("zixi_pull", smithyprelude.Unit)
-
-	Protocol_rist = Protocol.AddMember("rist", smithyprelude.Unit)
-
-	Protocol_st2110_jpegxs = Protocol.AddMember("st2110_jpegxs", smithyprelude.Unit)
-
-	Protocol_cdi = Protocol.AddMember("cdi", smithyprelude.Unit)
-
-	Protocol_srt_listener = Protocol.AddMember("srt_listener", smithyprelude.Unit)
-
-	Protocol_srt_caller = Protocol.AddMember("srt_caller", smithyprelude.Unit)
-
-	Protocol_fujitsu_qos = Protocol.AddMember("fujitsu_qos", smithyprelude.Unit)
-
-	Protocol_udp = Protocol.AddMember("udp", smithyprelude.Unit)
-
-	Protocol_ndi_speed_hq = Protocol.AddMember("ndi_speed_hq", smithyprelude.Unit)
-
-	AddBridgeNetworkOutputRequest_IpAddress = AddBridgeNetworkOutputRequest.AddMember("IpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "ipAddress"})
-
-	AddBridgeNetworkOutputRequest_Name = AddBridgeNetworkOutputRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	AddBridgeNetworkOutputRequest_NetworkName = AddBridgeNetworkOutputRequest.AddMember("NetworkName", smithyprelude.String, &smithytraits.JSONName{Name: "networkName"})
-
-	AddBridgeNetworkOutputRequest_Port = AddBridgeNetworkOutputRequest.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	AddBridgeNetworkOutputRequest_Protocol = AddBridgeNetworkOutputRequest.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	AddBridgeNetworkOutputRequest_Ttl = AddBridgeNetworkOutputRequest.AddMember("Ttl", smithyprelude.Integer, &smithytraits.JSONName{Name: "ttl"})
-
-	AddBridgeOutputRequest_NetworkOutput = AddBridgeOutputRequest.AddMember("NetworkOutput", AddBridgeNetworkOutputRequest, &smithytraits.JSONName{Name: "networkOutput"})
-
-	___listOfAddBridgeOutputRequest_member = ___listOfAddBridgeOutputRequest.AddMember("member", AddBridgeOutputRequest)
-
-	VpcInterfaceAttachment_VpcInterfaceName = VpcInterfaceAttachment.AddMember("VpcInterfaceName", smithyprelude.String, &smithytraits.JSONName{Name: "vpcInterfaceName"})
-
-	AddBridgeFlowSourceRequest_FlowArn = AddBridgeFlowSourceRequest.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	AddBridgeFlowSourceRequest_FlowVpcInterfaceAttachment = AddBridgeFlowSourceRequest.AddMember("FlowVpcInterfaceAttachment", VpcInterfaceAttachment, &smithytraits.JSONName{Name: "flowVpcInterfaceAttachment"})
-
-	AddBridgeFlowSourceRequest_Name = AddBridgeFlowSourceRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	MulticastSourceSettings_MulticastSourceIp = MulticastSourceSettings.AddMember("MulticastSourceIp", smithyprelude.String, &smithytraits.JSONName{Name: "multicastSourceIp"})
-
-	AddBridgeNetworkSourceRequest_MulticastIp = AddBridgeNetworkSourceRequest.AddMember("MulticastIp", smithyprelude.String, &smithytraits.JSONName{Name: "multicastIp"})
-
-	AddBridgeNetworkSourceRequest_MulticastSourceSettings = AddBridgeNetworkSourceRequest.AddMember("MulticastSourceSettings", MulticastSourceSettings, &smithytraits.JSONName{Name: "multicastSourceSettings"})
-
-	AddBridgeNetworkSourceRequest_Name = AddBridgeNetworkSourceRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	AddBridgeNetworkSourceRequest_NetworkName = AddBridgeNetworkSourceRequest.AddMember("NetworkName", smithyprelude.String, &smithytraits.JSONName{Name: "networkName"})
-
-	AddBridgeNetworkSourceRequest_Port = AddBridgeNetworkSourceRequest.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	AddBridgeNetworkSourceRequest_Protocol = AddBridgeNetworkSourceRequest.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	AddBridgeSourceRequest_FlowSource = AddBridgeSourceRequest.AddMember("FlowSource", AddBridgeFlowSourceRequest, &smithytraits.JSONName{Name: "flowSource"})
-
-	AddBridgeSourceRequest_NetworkSource = AddBridgeSourceRequest.AddMember("NetworkSource", AddBridgeNetworkSourceRequest, &smithytraits.JSONName{Name: "networkSource"})
-
-	___listOfAddBridgeSourceRequest_member = ___listOfAddBridgeSourceRequest.AddMember("member", AddBridgeSourceRequest)
-
-	Colorimetry_BT601 = Colorimetry.AddMember("BT601", smithyprelude.Unit)
-
-	Colorimetry_BT709 = Colorimetry.AddMember("BT709", smithyprelude.Unit)
-
-	Colorimetry_BT2020 = Colorimetry.AddMember("BT2020", smithyprelude.Unit)
-
-	Colorimetry_BT2100 = Colorimetry.AddMember("BT2100", smithyprelude.Unit)
-
-	Colorimetry_ST2065_1 = Colorimetry.AddMember("ST2065_1", smithyprelude.Unit)
-
-	Colorimetry_ST2065_3 = Colorimetry.AddMember("ST2065_3", smithyprelude.Unit)
-
-	Colorimetry_XYZ = Colorimetry.AddMember("XYZ", smithyprelude.Unit)
-
-	Range_NARROW = Range.AddMember("NARROW", smithyprelude.Unit)
-
-	Range_FULL = Range.AddMember("FULL", smithyprelude.Unit)
-
-	Range_FULLPROTECT = Range.AddMember("FULLPROTECT", smithyprelude.Unit)
-
-	ScanMode_progressive = ScanMode.AddMember("progressive", smithyprelude.Unit)
-
-	ScanMode_interlace = ScanMode.AddMember("interlace", smithyprelude.Unit)
-
-	ScanMode_progressive_segmented_frame = ScanMode.AddMember("progressive_segmented_frame", smithyprelude.Unit)
-
-	Tcs_SDR = Tcs.AddMember("SDR", smithyprelude.Unit)
-
-	Tcs_PQ = Tcs.AddMember("PQ", smithyprelude.Unit)
-
-	Tcs_HLG = Tcs.AddMember("HLG", smithyprelude.Unit)
-
-	Tcs_LINEAR = Tcs.AddMember("LINEAR", smithyprelude.Unit)
-
-	Tcs_BT2100LINPQ = Tcs.AddMember("BT2100LINPQ", smithyprelude.Unit)
-
-	Tcs_BT2100LINHLG = Tcs.AddMember("BT2100LINHLG", smithyprelude.Unit)
-
-	Tcs_ST2065_1 = Tcs.AddMember("ST2065_1", smithyprelude.Unit)
-
-	Tcs_ST428_1 = Tcs.AddMember("ST428_1", smithyprelude.Unit)
-
-	Tcs_DENSITY = Tcs.AddMember("DENSITY", smithyprelude.Unit)
-
-	FmtpRequest_ChannelOrder = FmtpRequest.AddMember("ChannelOrder", smithyprelude.String, &smithytraits.JSONName{Name: "channelOrder"})
-
-	FmtpRequest_Colorimetry = FmtpRequest.AddMember("Colorimetry", Colorimetry, &smithytraits.JSONName{Name: "colorimetry"})
-
-	FmtpRequest_ExactFramerate = FmtpRequest.AddMember("ExactFramerate", smithyprelude.String, &smithytraits.JSONName{Name: "exactFramerate"})
-
-	FmtpRequest_Par = FmtpRequest.AddMember("Par", smithyprelude.String, &smithytraits.JSONName{Name: "par"})
-
-	FmtpRequest_Range = FmtpRequest.AddMember("Range", Range, &smithytraits.JSONName{Name: "range"})
-
-	FmtpRequest_ScanMode = FmtpRequest.AddMember("ScanMode", ScanMode, &smithytraits.JSONName{Name: "scanMode"})
-
-	FmtpRequest_Tcs = FmtpRequest.AddMember("Tcs", Tcs, &smithytraits.JSONName{Name: "tcs"})
-
-	MediaStreamAttributesRequest_Fmtp = MediaStreamAttributesRequest.AddMember("Fmtp", FmtpRequest, &smithytraits.JSONName{Name: "fmtp"})
-
-	MediaStreamAttributesRequest_Lang = MediaStreamAttributesRequest.AddMember("Lang", smithyprelude.String, &smithytraits.JSONName{Name: "lang"})
-
-	MediaStreamType_video = MediaStreamType.AddMember("video", smithyprelude.Unit)
-
-	MediaStreamType_audio = MediaStreamType.AddMember("audio", smithyprelude.Unit)
-
-	MediaStreamType_ancillary_data = MediaStreamType.AddMember("ancillary_data", smithyprelude.Unit)
-
-	___mapOfString_key = ___mapOfString.AddMember("key", smithyprelude.String)
-
-	___mapOfString_value = ___mapOfString.AddMember("value", smithyprelude.String)
-
-	AddMediaStreamRequest_Attributes = AddMediaStreamRequest.AddMember("Attributes", MediaStreamAttributesRequest, &smithytraits.JSONName{Name: "attributes"})
-
-	AddMediaStreamRequest_ClockRate = AddMediaStreamRequest.AddMember("ClockRate", smithyprelude.Integer, &smithytraits.JSONName{Name: "clockRate"})
-
-	AddMediaStreamRequest_Description = AddMediaStreamRequest.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	AddMediaStreamRequest_MediaStreamId = AddMediaStreamRequest.AddMember("MediaStreamId", smithyprelude.Integer, &smithytraits.JSONName{Name: "mediaStreamId"})
-
-	AddMediaStreamRequest_MediaStreamName = AddMediaStreamRequest.AddMember("MediaStreamName", smithyprelude.String, &smithytraits.JSONName{Name: "mediaStreamName"})
-
-	AddMediaStreamRequest_MediaStreamType = AddMediaStreamRequest.AddMember("MediaStreamType", MediaStreamType, &smithytraits.JSONName{Name: "mediaStreamType"})
-
-	AddMediaStreamRequest_VideoFormat = AddMediaStreamRequest.AddMember("VideoFormat", smithyprelude.String, &smithytraits.JSONName{Name: "videoFormat"})
-
-	AddMediaStreamRequest_MediaStreamTags = AddMediaStreamRequest.AddMember("MediaStreamTags", ___mapOfString, &smithytraits.JSONName{Name: "mediaStreamTags"})
-
-	___listOfAddMediaStreamRequest_member = ___listOfAddMediaStreamRequest.AddMember("member", AddMediaStreamRequest)
-
-	___listOfString_member = ___listOfString.AddMember("member", smithyprelude.String)
-
-	Algorithm_aes128 = Algorithm.AddMember("aes128", smithyprelude.Unit)
-
-	Algorithm_aes192 = Algorithm.AddMember("aes192", smithyprelude.Unit)
-
-	Algorithm_aes256 = Algorithm.AddMember("aes256", smithyprelude.Unit)
-
-	KeyType_speke = KeyType.AddMember("speke", smithyprelude.Unit)
-
-	KeyType_static_key = KeyType.AddMember("static_key", smithyprelude.Unit)
-
-	KeyType_srt_password = KeyType.AddMember("srt_password", smithyprelude.Unit)
-
-	Encryption_Algorithm = Encryption.AddMember("Algorithm", Algorithm, &smithytraits.JSONName{Name: "algorithm"})
-
-	Encryption_ConstantInitializationVector = Encryption.AddMember("ConstantInitializationVector", smithyprelude.String, &smithytraits.JSONName{Name: "constantInitializationVector"})
-
-	Encryption_DeviceId = Encryption.AddMember("DeviceId", smithyprelude.String, &smithytraits.JSONName{Name: "deviceId"})
-
-	Encryption_KeyType = Encryption.AddMember("KeyType", KeyType, &smithytraits.JSONName{Name: "keyType"})
-
-	Encryption_Region = Encryption.AddMember("Region", smithyprelude.String, &smithytraits.JSONName{Name: "region"})
-
-	Encryption_ResourceId = Encryption.AddMember("ResourceId", smithyprelude.String, &smithytraits.JSONName{Name: "resourceId"})
-
-	Encryption_RoleArn = Encryption.AddMember("RoleArn", smithyprelude.String, &smithytraits.JSONName{Name: "roleArn"})
-
-	Encryption_SecretArn = Encryption.AddMember("SecretArn", smithyprelude.String, &smithytraits.JSONName{Name: "secretArn"})
-
-	Encryption_Url = Encryption.AddMember("Url", smithyprelude.String, &smithytraits.JSONName{Name: "url"})
-
-	InterfaceRequest_Name = InterfaceRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	DestinationConfigurationRequest_DestinationIp = DestinationConfigurationRequest.AddMember("DestinationIp", smithyprelude.String, &smithytraits.JSONName{Name: "destinationIp"})
-
-	DestinationConfigurationRequest_DestinationPort = DestinationConfigurationRequest.AddMember("DestinationPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "destinationPort"})
-
-	DestinationConfigurationRequest_Interface = DestinationConfigurationRequest.AddMember("Interface", InterfaceRequest, &smithytraits.JSONName{Name: "interface"})
-
-	___listOfDestinationConfigurationRequest_member = ___listOfDestinationConfigurationRequest.AddMember("member", DestinationConfigurationRequest)
-
-	EncodingName_jxsv = EncodingName.AddMember("jxsv", smithyprelude.Unit)
-
-	EncodingName_raw = EncodingName.AddMember("raw", smithyprelude.Unit)
-
-	EncodingName_smpte291 = EncodingName.AddMember("smpte291", smithyprelude.Unit)
-
-	EncodingName_pcm = EncodingName.AddMember("pcm", smithyprelude.Unit)
-
-	EncoderProfile_main = EncoderProfile.AddMember("main", smithyprelude.Unit)
-
-	EncoderProfile_high = EncoderProfile.AddMember("high", smithyprelude.Unit)
-
-	EncodingParametersRequest_CompressionFactor = EncodingParametersRequest.AddMember("CompressionFactor", smithyprelude.Double, &smithytraits.JSONName{Name: "compressionFactor"})
-
-	EncodingParametersRequest_EncoderProfile = EncodingParametersRequest.AddMember("EncoderProfile", EncoderProfile, &smithytraits.JSONName{Name: "encoderProfile"})
-
-	MediaStreamOutputConfigurationRequest_DestinationConfigurations = MediaStreamOutputConfigurationRequest.AddMember("DestinationConfigurations", ___listOfDestinationConfigurationRequest, &smithytraits.JSONName{Name: "destinationConfigurations"})
-
-	MediaStreamOutputConfigurationRequest_EncodingName = MediaStreamOutputConfigurationRequest.AddMember("EncodingName", EncodingName, &smithytraits.JSONName{Name: "encodingName"})
-
-	MediaStreamOutputConfigurationRequest_EncodingParameters = MediaStreamOutputConfigurationRequest.AddMember("EncodingParameters", EncodingParametersRequest, &smithytraits.JSONName{Name: "encodingParameters"})
-
-	MediaStreamOutputConfigurationRequest_MediaStreamName = MediaStreamOutputConfigurationRequest.AddMember("MediaStreamName", smithyprelude.String, &smithytraits.JSONName{Name: "mediaStreamName"})
-
-	___listOfMediaStreamOutputConfigurationRequest_member = ___listOfMediaStreamOutputConfigurationRequest.AddMember("member", MediaStreamOutputConfigurationRequest)
-
-	OutputStatus_ENABLED = OutputStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	OutputStatus_DISABLED = OutputStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	State_ENABLED = State.AddMember("ENABLED", smithyprelude.Unit)
-
-	State_DISABLED = State.AddMember("DISABLED", smithyprelude.Unit)
-
-	FlowTransitEncryptionKeyType_SECRETS_MANAGER = FlowTransitEncryptionKeyType.AddMember("SECRETS_MANAGER", smithyprelude.Unit)
-
-	FlowTransitEncryptionKeyType_AUTOMATIC = FlowTransitEncryptionKeyType.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	SecretsManagerEncryptionKeyConfiguration_SecretArn = SecretsManagerEncryptionKeyConfiguration.AddMember("SecretArn", _SecretArn, &smithytraits.JSONName{Name: "secretArn"})
-
-	SecretsManagerEncryptionKeyConfiguration_RoleArn = SecretsManagerEncryptionKeyConfiguration.AddMember("RoleArn", _RoleArn, &smithytraits.JSONName{Name: "roleArn"})
-
-	FlowTransitEncryptionKeyConfiguration_SecretsManager = FlowTransitEncryptionKeyConfiguration.AddMember("SecretsManager", SecretsManagerEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "secretsManager"})
-
-	FlowTransitEncryptionKeyConfiguration_Automatic = FlowTransitEncryptionKeyConfiguration.AddMember("Automatic", AutomaticEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "automatic"})
-
-	FlowTransitEncryption_EncryptionKeyType = FlowTransitEncryption.AddMember("EncryptionKeyType", FlowTransitEncryptionKeyType, &smithytraits.JSONName{Name: "encryptionKeyType"})
-
-	FlowTransitEncryption_EncryptionKeyConfiguration = FlowTransitEncryption.AddMember("EncryptionKeyConfiguration", FlowTransitEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "encryptionKeyConfiguration"})
-
-	NdiOutputTimecodeSource_EMBEDDED_TIMECODE = NdiOutputTimecodeSource.AddMember("EMBEDDED_TIMECODE", smithyprelude.Unit)
-
-	NdiOutputTimecodeSource_UTC_SYSTEM_TIME = NdiOutputTimecodeSource.AddMember("UTC_SYSTEM_TIME", smithyprelude.Unit)
-
-	AddOutputRequest_CidrAllowList = AddOutputRequest.AddMember("CidrAllowList", ___listOfString, &smithytraits.JSONName{Name: "cidrAllowList"})
-
-	AddOutputRequest_Description = AddOutputRequest.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	AddOutputRequest_Destination = AddOutputRequest.AddMember("Destination", smithyprelude.String, &smithytraits.JSONName{Name: "destination"})
-
-	AddOutputRequest_Encryption = AddOutputRequest.AddMember("Encryption", Encryption, &smithytraits.JSONName{Name: "encryption"})
-
-	AddOutputRequest_MaxLatency = AddOutputRequest.AddMember("MaxLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxLatency"})
-
-	AddOutputRequest_MediaStreamOutputConfigurations = AddOutputRequest.AddMember("MediaStreamOutputConfigurations", ___listOfMediaStreamOutputConfigurationRequest, &smithytraits.JSONName{Name: "mediaStreamOutputConfigurations"})
-
-	AddOutputRequest_MinLatency = AddOutputRequest.AddMember("MinLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "minLatency"})
-
-	AddOutputRequest_Name = AddOutputRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	AddOutputRequest_Port = AddOutputRequest.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	AddOutputRequest_Protocol = AddOutputRequest.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	AddOutputRequest_RemoteId = AddOutputRequest.AddMember("RemoteId", smithyprelude.String, &smithytraits.JSONName{Name: "remoteId"})
-
-	AddOutputRequest_SenderControlPort = AddOutputRequest.AddMember("SenderControlPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "senderControlPort"})
-
-	AddOutputRequest_SmoothingLatency = AddOutputRequest.AddMember("SmoothingLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "smoothingLatency"})
-
-	AddOutputRequest_StreamId = AddOutputRequest.AddMember("StreamId", smithyprelude.String, &smithytraits.JSONName{Name: "streamId"})
-
-	AddOutputRequest_VpcInterfaceAttachment = AddOutputRequest.AddMember("VpcInterfaceAttachment", VpcInterfaceAttachment, &smithytraits.JSONName{Name: "vpcInterfaceAttachment"})
-
-	AddOutputRequest_OutputStatus = AddOutputRequest.AddMember("OutputStatus", OutputStatus, &smithytraits.JSONName{Name: "outputStatus"})
-
-	AddOutputRequest_NdiSpeedHqQuality = AddOutputRequest.AddMember("NdiSpeedHqQuality", smithyprelude.Integer, &smithytraits.JSONName{Name: "ndiSpeedHqQuality"})
-
-	AddOutputRequest_NdiProgramName = AddOutputRequest.AddMember("NdiProgramName", smithyprelude.String, &smithytraits.JSONName{Name: "ndiProgramName"})
-
-	AddOutputRequest_OutputTags = AddOutputRequest.AddMember("OutputTags", ___mapOfString, &smithytraits.JSONName{Name: "outputTags"})
-
-	AddOutputRequest_RouterIntegrationState = AddOutputRequest.AddMember("RouterIntegrationState", State, &smithytraits.JSONName{Name: "routerIntegrationState"})
-
-	AddOutputRequest_RouterIntegrationTransitEncryption = AddOutputRequest.AddMember("RouterIntegrationTransitEncryption", FlowTransitEncryption, &smithytraits.JSONName{Name: "routerIntegrationTransitEncryption"})
-
-	AddOutputRequest_NdiOutputTimecodeSource = AddOutputRequest.AddMember("NdiOutputTimecodeSource", NdiOutputTimecodeSource, &smithytraits.JSONName{Name: "ndiOutputTimecodeSource"})
-
-	___listOfAddOutputRequest_member = ___listOfAddOutputRequest.AddMember("member", AddOutputRequest)
-
-	SilentAudio_State = SilentAudio.AddMember("State", State, &smithytraits.JSONName{Name: "state"})
-
-	SilentAudio_ThresholdSeconds = SilentAudio.AddMember("ThresholdSeconds", smithyprelude.Integer, &smithytraits.JSONName{Name: "thresholdSeconds"})
-
-	AudioMonitoringSetting_SilentAudio = AudioMonitoringSetting.AddMember("SilentAudio", SilentAudio, &smithytraits.JSONName{Name: "silentAudio"})
-
-	___listOfAudioMonitoringSetting_member = ___listOfAudioMonitoringSetting.AddMember("member", AudioMonitoringSetting)
-
-	BridgeFlowOutput_FlowArn = BridgeFlowOutput.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	BridgeFlowOutput_FlowSourceArn = BridgeFlowOutput.AddMember("FlowSourceArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowSourceArn"})
-
-	BridgeFlowOutput_Name = BridgeFlowOutput.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	BridgeNetworkOutput_IpAddress = BridgeNetworkOutput.AddMember("IpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "ipAddress"})
-
-	BridgeNetworkOutput_Name = BridgeNetworkOutput.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	BridgeNetworkOutput_NetworkName = BridgeNetworkOutput.AddMember("NetworkName", smithyprelude.String, &smithytraits.JSONName{Name: "networkName"})
-
-	BridgeNetworkOutput_Port = BridgeNetworkOutput.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	BridgeNetworkOutput_Protocol = BridgeNetworkOutput.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	BridgeNetworkOutput_Ttl = BridgeNetworkOutput.AddMember("Ttl", smithyprelude.Integer, &smithytraits.JSONName{Name: "ttl"})
-
-	BridgeOutput_FlowOutput = BridgeOutput.AddMember("FlowOutput", BridgeFlowOutput, &smithytraits.JSONName{Name: "flowOutput"})
-
-	BridgeOutput_NetworkOutput = BridgeOutput.AddMember("NetworkOutput", BridgeNetworkOutput, &smithytraits.JSONName{Name: "networkOutput"})
-
-	___listOfBridgeOutput_member = ___listOfBridgeOutput.AddMember("member", BridgeOutput)
-
-	BridgeFlowSource_FlowArn = BridgeFlowSource.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	BridgeFlowSource_FlowVpcInterfaceAttachment = BridgeFlowSource.AddMember("FlowVpcInterfaceAttachment", VpcInterfaceAttachment, &smithytraits.JSONName{Name: "flowVpcInterfaceAttachment"})
-
-	BridgeFlowSource_Name = BridgeFlowSource.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	BridgeFlowSource_OutputArn = BridgeFlowSource.AddMember("OutputArn", smithyprelude.String, &smithytraits.JSONName{Name: "outputArn"})
-
-	BridgeNetworkSource_MulticastIp = BridgeNetworkSource.AddMember("MulticastIp", smithyprelude.String, &smithytraits.JSONName{Name: "multicastIp"})
-
-	BridgeNetworkSource_MulticastSourceSettings = BridgeNetworkSource.AddMember("MulticastSourceSettings", MulticastSourceSettings, &smithytraits.JSONName{Name: "multicastSourceSettings"})
-
-	BridgeNetworkSource_Name = BridgeNetworkSource.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	BridgeNetworkSource_NetworkName = BridgeNetworkSource.AddMember("NetworkName", smithyprelude.String, &smithytraits.JSONName{Name: "networkName"})
-
-	BridgeNetworkSource_Port = BridgeNetworkSource.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	BridgeNetworkSource_Protocol = BridgeNetworkSource.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	BridgeSource_FlowSource = BridgeSource.AddMember("FlowSource", BridgeFlowSource, &smithytraits.JSONName{Name: "flowSource"})
-
-	BridgeSource_NetworkSource = BridgeSource.AddMember("NetworkSource", BridgeNetworkSource, &smithytraits.JSONName{Name: "networkSource"})
-
-	___listOfBridgeSource_member = ___listOfBridgeSource.AddMember("member", BridgeSource)
-
-	Interface_Name = Interface.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	DestinationConfiguration_DestinationIp = DestinationConfiguration.AddMember("DestinationIp", smithyprelude.String, &smithytraits.JSONName{Name: "destinationIp"})
-
-	DestinationConfiguration_DestinationPort = DestinationConfiguration.AddMember("DestinationPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "destinationPort"})
-
-	DestinationConfiguration_Interface = DestinationConfiguration.AddMember("Interface", Interface, &smithytraits.JSONName{Name: "interface"})
-
-	DestinationConfiguration_OutboundIp = DestinationConfiguration.AddMember("OutboundIp", smithyprelude.String, &smithytraits.JSONName{Name: "outboundIp"})
-
-	___listOfDestinationConfiguration_member = ___listOfDestinationConfiguration.AddMember("member", DestinationConfiguration)
-
-	EntitlementStatus_ENABLED = EntitlementStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	EntitlementStatus_DISABLED = EntitlementStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	Entitlement_DataTransferSubscriberFeePercent = Entitlement.AddMember("DataTransferSubscriberFeePercent", smithyprelude.Integer, &smithytraits.JSONName{Name: "dataTransferSubscriberFeePercent"})
-
-	Entitlement_Description = Entitlement.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	Entitlement_Encryption = Entitlement.AddMember("Encryption", Encryption, &smithytraits.JSONName{Name: "encryption"})
-
-	Entitlement_EntitlementArn = Entitlement.AddMember("EntitlementArn", smithyprelude.String, &smithytraits.JSONName{Name: "entitlementArn"})
-
-	Entitlement_EntitlementStatus = Entitlement.AddMember("EntitlementStatus", EntitlementStatus, &smithytraits.JSONName{Name: "entitlementStatus"})
-
-	Entitlement_Name = Entitlement.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	Entitlement_Subscribers = Entitlement.AddMember("Subscribers", ___listOfString, &smithytraits.JSONName{Name: "subscribers"})
-
-	___listOfEntitlement_member = ___listOfEntitlement.AddMember("member", Entitlement)
-
-	GatewayNetwork_CidrBlock = GatewayNetwork.AddMember("CidrBlock", smithyprelude.String, &smithytraits.JSONName{Name: "cidrBlock"})
-
-	GatewayNetwork_Name = GatewayNetwork.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	___listOfGatewayNetwork_member = ___listOfGatewayNetwork.AddMember("member", GatewayNetwork)
-
-	GrantEntitlementRequest_DataTransferSubscriberFeePercent = GrantEntitlementRequest.AddMember("DataTransferSubscriberFeePercent", smithyprelude.Integer, &smithytraits.JSONName{Name: "dataTransferSubscriberFeePercent"})
-
-	GrantEntitlementRequest_Description = GrantEntitlementRequest.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	GrantEntitlementRequest_Encryption = GrantEntitlementRequest.AddMember("Encryption", Encryption, &smithytraits.JSONName{Name: "encryption"})
-
-	GrantEntitlementRequest_EntitlementStatus = GrantEntitlementRequest.AddMember("EntitlementStatus", EntitlementStatus, &smithytraits.JSONName{Name: "entitlementStatus"})
-
-	GrantEntitlementRequest_Name = GrantEntitlementRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	GrantEntitlementRequest_Subscribers = GrantEntitlementRequest.AddMember("Subscribers", ___listOfString, &smithytraits.JSONName{Name: "subscribers"})
-
-	GrantEntitlementRequest_EntitlementTags = GrantEntitlementRequest.AddMember("EntitlementTags", ___mapOfString, &smithytraits.JSONName{Name: "entitlementTags"})
-
-	___listOfGrantEntitlementRequest_member = ___listOfGrantEntitlementRequest.AddMember("member", GrantEntitlementRequest)
-
-	InputConfiguration_InputIp = InputConfiguration.AddMember("InputIp", smithyprelude.String, &smithytraits.JSONName{Name: "inputIp"})
-
-	InputConfiguration_InputPort = InputConfiguration.AddMember("InputPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "inputPort"})
-
-	InputConfiguration_Interface = InputConfiguration.AddMember("Interface", Interface, &smithytraits.JSONName{Name: "interface"})
-
-	___listOfInputConfiguration_member = ___listOfInputConfiguration.AddMember("member", InputConfiguration)
-
-	InputConfigurationRequest_InputPort = InputConfigurationRequest.AddMember("InputPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "inputPort"})
-
-	InputConfigurationRequest_Interface = InputConfigurationRequest.AddMember("Interface", InterfaceRequest, &smithytraits.JSONName{Name: "interface"})
-
-	___listOfInputConfigurationRequest_member = ___listOfInputConfigurationRequest.AddMember("member", InputConfigurationRequest)
-
-	___listOfInteger_member = ___listOfInteger.AddMember("member", smithyprelude.Integer)
-
-	BridgeState_CREATING = BridgeState.AddMember("CREATING", smithyprelude.Unit)
-
-	BridgeState_STANDBY = BridgeState.AddMember("STANDBY", smithyprelude.Unit)
-
-	BridgeState_STARTING = BridgeState.AddMember("STARTING", smithyprelude.Unit)
-
-	BridgeState_DEPLOYING = BridgeState.AddMember("DEPLOYING", smithyprelude.Unit)
-
-	BridgeState_ACTIVE = BridgeState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	BridgeState_STOPPING = BridgeState.AddMember("STOPPING", smithyprelude.Unit)
-
-	BridgeState_DELETING = BridgeState.AddMember("DELETING", smithyprelude.Unit)
-
-	BridgeState_DELETED = BridgeState.AddMember("DELETED", smithyprelude.Unit)
-
-	BridgeState_START_FAILED = BridgeState.AddMember("START_FAILED", smithyprelude.Unit)
-
-	BridgeState_START_PENDING = BridgeState.AddMember("START_PENDING", smithyprelude.Unit)
-
-	BridgeState_STOP_FAILED = BridgeState.AddMember("STOP_FAILED", smithyprelude.Unit)
-
-	BridgeState_UPDATING = BridgeState.AddMember("UPDATING", smithyprelude.Unit)
-
-	ListedBridge_BridgeArn = ListedBridge.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	ListedBridge_BridgeState = ListedBridge.AddMember("BridgeState", BridgeState, &smithytraits.JSONName{Name: "bridgeState"})
-
-	ListedBridge_BridgeType = ListedBridge.AddMember("BridgeType", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeType"})
-
-	ListedBridge_Name = ListedBridge.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	ListedBridge_PlacementArn = ListedBridge.AddMember("PlacementArn", smithyprelude.String, &smithytraits.JSONName{Name: "placementArn"})
-
-	___listOfListedBridge_member = ___listOfListedBridge.AddMember("member", ListedBridge)
-
-	ListedEntitlement_DataTransferSubscriberFeePercent = ListedEntitlement.AddMember("DataTransferSubscriberFeePercent", smithyprelude.Integer, &smithytraits.JSONName{Name: "dataTransferSubscriberFeePercent"})
-
-	ListedEntitlement_EntitlementArn = ListedEntitlement.AddMember("EntitlementArn", smithyprelude.String, &smithytraits.JSONName{Name: "entitlementArn"})
-
-	ListedEntitlement_EntitlementName = ListedEntitlement.AddMember("EntitlementName", smithyprelude.String, &smithytraits.JSONName{Name: "entitlementName"})
-
-	___listOfListedEntitlement_member = ___listOfListedEntitlement.AddMember("member", ListedEntitlement)
-
-	SourceType_OWNED = SourceType.AddMember("OWNED", smithyprelude.Unit)
-
-	SourceType_ENTITLED = SourceType.AddMember("ENTITLED", smithyprelude.Unit)
-
-	Status_STANDBY = Status.AddMember("STANDBY", smithyprelude.Unit)
-
-	Status_ACTIVE = Status.AddMember("ACTIVE", smithyprelude.Unit)
-
-	Status_UPDATING = Status.AddMember("UPDATING", smithyprelude.Unit)
-
-	Status_DELETING = Status.AddMember("DELETING", smithyprelude.Unit)
-
-	Status_STARTING = Status.AddMember("STARTING", smithyprelude.Unit)
-
-	Status_STOPPING = Status.AddMember("STOPPING", smithyprelude.Unit)
-
-	Status_ERROR = Status.AddMember("ERROR", smithyprelude.Unit)
-
-	MaintenanceDay_Monday = MaintenanceDay.AddMember("Monday", smithyprelude.Unit)
-
-	MaintenanceDay_Tuesday = MaintenanceDay.AddMember("Tuesday", smithyprelude.Unit)
-
-	MaintenanceDay_Wednesday = MaintenanceDay.AddMember("Wednesday", smithyprelude.Unit)
-
-	MaintenanceDay_Thursday = MaintenanceDay.AddMember("Thursday", smithyprelude.Unit)
-
-	MaintenanceDay_Friday = MaintenanceDay.AddMember("Friday", smithyprelude.Unit)
-
-	MaintenanceDay_Saturday = MaintenanceDay.AddMember("Saturday", smithyprelude.Unit)
-
-	MaintenanceDay_Sunday = MaintenanceDay.AddMember("Sunday", smithyprelude.Unit)
-
-	Maintenance_MaintenanceDay = Maintenance.AddMember("MaintenanceDay", MaintenanceDay, &smithytraits.JSONName{Name: "maintenanceDay"})
-
-	Maintenance_MaintenanceDeadline = Maintenance.AddMember("MaintenanceDeadline", smithyprelude.String, &smithytraits.JSONName{Name: "maintenanceDeadline"})
-
-	Maintenance_MaintenanceScheduledDate = Maintenance.AddMember("MaintenanceScheduledDate", smithyprelude.String, &smithytraits.JSONName{Name: "maintenanceScheduledDate"})
-
-	Maintenance_MaintenanceStartHour = Maintenance.AddMember("MaintenanceStartHour", smithyprelude.String, &smithytraits.JSONName{Name: "maintenanceStartHour"})
-
-	ListedFlow_AvailabilityZone = ListedFlow.AddMember("AvailabilityZone", smithyprelude.String, &smithytraits.JSONName{Name: "availabilityZone"})
-
-	ListedFlow_Description = ListedFlow.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	ListedFlow_FlowArn = ListedFlow.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	ListedFlow_Name = ListedFlow.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	ListedFlow_SourceType = ListedFlow.AddMember("SourceType", SourceType, &smithytraits.JSONName{Name: "sourceType"})
-
-	ListedFlow_Status = ListedFlow.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	ListedFlow_Maintenance = ListedFlow.AddMember("Maintenance", Maintenance, &smithytraits.JSONName{Name: "maintenance"})
-
-	___listOfListedFlow_member = ___listOfListedFlow.AddMember("member", ListedFlow)
-
-	GatewayState_CREATING = GatewayState.AddMember("CREATING", smithyprelude.Unit)
-
-	GatewayState_ACTIVE = GatewayState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	GatewayState_UPDATING = GatewayState.AddMember("UPDATING", smithyprelude.Unit)
-
-	GatewayState_ERROR = GatewayState.AddMember("ERROR", smithyprelude.Unit)
-
-	GatewayState_DELETING = GatewayState.AddMember("DELETING", smithyprelude.Unit)
-
-	GatewayState_DELETED = GatewayState.AddMember("DELETED", smithyprelude.Unit)
-
-	ListedGateway_GatewayArn = ListedGateway.AddMember("GatewayArn", smithyprelude.String, &smithytraits.JSONName{Name: "gatewayArn"})
-
-	ListedGateway_GatewayState = ListedGateway.AddMember("GatewayState", GatewayState, &smithytraits.JSONName{Name: "gatewayState"})
-
-	ListedGateway_Name = ListedGateway.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	___listOfListedGateway_member = ___listOfListedGateway.AddMember("member", ListedGateway)
-
-	InstanceState_REGISTERING = InstanceState.AddMember("REGISTERING", smithyprelude.Unit)
-
-	InstanceState_ACTIVE = InstanceState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	InstanceState_DEREGISTERING = InstanceState.AddMember("DEREGISTERING", smithyprelude.Unit)
-
-	InstanceState_DEREGISTERED = InstanceState.AddMember("DEREGISTERED", smithyprelude.Unit)
-
-	InstanceState_REGISTRATION_ERROR = InstanceState.AddMember("REGISTRATION_ERROR", smithyprelude.Unit)
-
-	InstanceState_DEREGISTRATION_ERROR = InstanceState.AddMember("DEREGISTRATION_ERROR", smithyprelude.Unit)
-
-	ListedGatewayInstance_GatewayArn = ListedGatewayInstance.AddMember("GatewayArn", smithyprelude.String, &smithytraits.JSONName{Name: "gatewayArn"})
-
-	ListedGatewayInstance_GatewayInstanceArn = ListedGatewayInstance.AddMember("GatewayInstanceArn", smithyprelude.String, &smithytraits.JSONName{Name: "gatewayInstanceArn"})
-
-	ListedGatewayInstance_InstanceId = ListedGatewayInstance.AddMember("InstanceId", smithyprelude.String, &smithytraits.JSONName{Name: "instanceId"})
-
-	ListedGatewayInstance_InstanceState = ListedGatewayInstance.AddMember("InstanceState", InstanceState, &smithytraits.JSONName{Name: "instanceState"})
-
-	___listOfListedGatewayInstance_member = ___listOfListedGatewayInstance.AddMember("member", ListedGatewayInstance)
-
-	Fmtp_ChannelOrder = Fmtp.AddMember("ChannelOrder", smithyprelude.String, &smithytraits.JSONName{Name: "channelOrder"})
-
-	Fmtp_Colorimetry = Fmtp.AddMember("Colorimetry", Colorimetry, &smithytraits.JSONName{Name: "colorimetry"})
-
-	Fmtp_ExactFramerate = Fmtp.AddMember("ExactFramerate", smithyprelude.String, &smithytraits.JSONName{Name: "exactFramerate"})
-
-	Fmtp_Par = Fmtp.AddMember("Par", smithyprelude.String, &smithytraits.JSONName{Name: "par"})
-
-	Fmtp_Range = Fmtp.AddMember("Range", Range, &smithytraits.JSONName{Name: "range"})
-
-	Fmtp_ScanMode = Fmtp.AddMember("ScanMode", ScanMode, &smithytraits.JSONName{Name: "scanMode"})
-
-	Fmtp_Tcs = Fmtp.AddMember("Tcs", Tcs, &smithytraits.JSONName{Name: "tcs"})
-
-	MediaStreamAttributes_Fmtp = MediaStreamAttributes.AddMember("Fmtp", Fmtp, &smithytraits.JSONName{Name: "fmtp"})
-
-	MediaStreamAttributes_Lang = MediaStreamAttributes.AddMember("Lang", smithyprelude.String, &smithytraits.JSONName{Name: "lang"})
-
-	MediaStream_Attributes = MediaStream.AddMember("Attributes", MediaStreamAttributes, &smithytraits.JSONName{Name: "attributes"})
-
-	MediaStream_ClockRate = MediaStream.AddMember("ClockRate", smithyprelude.Integer, &smithytraits.JSONName{Name: "clockRate"})
-
-	MediaStream_Description = MediaStream.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	MediaStream_Fmt = MediaStream.AddMember("Fmt", smithyprelude.Integer, &smithytraits.JSONName{Name: "fmt"})
-
-	MediaStream_MediaStreamId = MediaStream.AddMember("MediaStreamId", smithyprelude.Integer, &smithytraits.JSONName{Name: "mediaStreamId"})
-
-	MediaStream_MediaStreamName = MediaStream.AddMember("MediaStreamName", smithyprelude.String, &smithytraits.JSONName{Name: "mediaStreamName"})
-
-	MediaStream_MediaStreamType = MediaStream.AddMember("MediaStreamType", MediaStreamType, &smithytraits.JSONName{Name: "mediaStreamType"})
-
-	MediaStream_VideoFormat = MediaStream.AddMember("VideoFormat", smithyprelude.String, &smithytraits.JSONName{Name: "videoFormat"})
-
-	___listOfMediaStream_member = ___listOfMediaStream.AddMember("member", MediaStream)
-
-	EncodingParameters_CompressionFactor = EncodingParameters.AddMember("CompressionFactor", smithyprelude.Double, &smithytraits.JSONName{Name: "compressionFactor"})
-
-	EncodingParameters_EncoderProfile = EncodingParameters.AddMember("EncoderProfile", EncoderProfile, &smithytraits.JSONName{Name: "encoderProfile"})
-
-	MediaStreamOutputConfiguration_DestinationConfigurations = MediaStreamOutputConfiguration.AddMember("DestinationConfigurations", ___listOfDestinationConfiguration, &smithytraits.JSONName{Name: "destinationConfigurations"})
-
-	MediaStreamOutputConfiguration_EncodingName = MediaStreamOutputConfiguration.AddMember("EncodingName", EncodingName, &smithytraits.JSONName{Name: "encodingName"})
-
-	MediaStreamOutputConfiguration_EncodingParameters = MediaStreamOutputConfiguration.AddMember("EncodingParameters", EncodingParameters, &smithytraits.JSONName{Name: "encodingParameters"})
-
-	MediaStreamOutputConfiguration_MediaStreamName = MediaStreamOutputConfiguration.AddMember("MediaStreamName", smithyprelude.String, &smithytraits.JSONName{Name: "mediaStreamName"})
-
-	___listOfMediaStreamOutputConfiguration_member = ___listOfMediaStreamOutputConfiguration.AddMember("member", MediaStreamOutputConfiguration)
-
-	MediaStreamSourceConfiguration_EncodingName = MediaStreamSourceConfiguration.AddMember("EncodingName", EncodingName, &smithytraits.JSONName{Name: "encodingName"})
-
-	MediaStreamSourceConfiguration_InputConfigurations = MediaStreamSourceConfiguration.AddMember("InputConfigurations", ___listOfInputConfiguration, &smithytraits.JSONName{Name: "inputConfigurations"})
-
-	MediaStreamSourceConfiguration_MediaStreamName = MediaStreamSourceConfiguration.AddMember("MediaStreamName", smithyprelude.String, &smithytraits.JSONName{Name: "mediaStreamName"})
-
-	___listOfMediaStreamSourceConfiguration_member = ___listOfMediaStreamSourceConfiguration.AddMember("member", MediaStreamSourceConfiguration)
-
-	MediaStreamSourceConfigurationRequest_EncodingName = MediaStreamSourceConfigurationRequest.AddMember("EncodingName", EncodingName, &smithytraits.JSONName{Name: "encodingName"})
-
-	MediaStreamSourceConfigurationRequest_InputConfigurations = MediaStreamSourceConfigurationRequest.AddMember("InputConfigurations", ___listOfInputConfigurationRequest, &smithytraits.JSONName{Name: "inputConfigurations"})
-
-	MediaStreamSourceConfigurationRequest_MediaStreamName = MediaStreamSourceConfigurationRequest.AddMember("MediaStreamName", smithyprelude.String, &smithytraits.JSONName{Name: "mediaStreamName"})
-
-	___listOfMediaStreamSourceConfigurationRequest_member = ___listOfMediaStreamSourceConfigurationRequest.AddMember("member", MediaStreamSourceConfigurationRequest)
-
-	MessageDetail_Code = MessageDetail.AddMember("Code", smithyprelude.String, &smithytraits.JSONName{Name: "code"})
-
-	MessageDetail_Message = MessageDetail.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	MessageDetail_ResourceName = MessageDetail.AddMember("ResourceName", smithyprelude.String, &smithytraits.JSONName{Name: "resourceName"})
-
-	___listOfMessageDetail_member = ___listOfMessageDetail.AddMember("member", MessageDetail)
-
-	NdiDiscoveryServerConfig_DiscoveryServerAddress = NdiDiscoveryServerConfig.AddMember("DiscoveryServerAddress", smithyprelude.String, &smithytraits.JSONName{Name: "discoveryServerAddress"})
-
-	NdiDiscoveryServerConfig_DiscoveryServerPort = NdiDiscoveryServerConfig.AddMember("DiscoveryServerPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "discoveryServerPort"})
-
-	NdiDiscoveryServerConfig_VpcInterfaceAdapter = NdiDiscoveryServerConfig.AddMember("VpcInterfaceAdapter", smithyprelude.String, &smithytraits.JSONName{Name: "vpcInterfaceAdapter"})
-
-	___listOfNdiDiscoveryServerConfig_member = ___listOfNdiDiscoveryServerConfig.AddMember("member", NdiDiscoveryServerConfig)
-
-	FrameResolution_FrameHeight = FrameResolution.AddMember("FrameHeight", smithyprelude.Integer, &smithytraits.JSONName{Name: "frameHeight"})
-
-	FrameResolution_FrameWidth = FrameResolution.AddMember("FrameWidth", smithyprelude.Integer, &smithytraits.JSONName{Name: "frameWidth"})
-
-	NdiMediaStreamInfo_StreamType = NdiMediaStreamInfo.AddMember("StreamType", smithyprelude.String, &smithytraits.JSONName{Name: "streamType"})
-
-	NdiMediaStreamInfo_Codec = NdiMediaStreamInfo.AddMember("Codec", smithyprelude.String, &smithytraits.JSONName{Name: "codec"})
-
-	NdiMediaStreamInfo_StreamId = NdiMediaStreamInfo.AddMember("StreamId", smithyprelude.Integer, &smithytraits.JSONName{Name: "streamId"})
-
-	NdiMediaStreamInfo_ScanMode = NdiMediaStreamInfo.AddMember("ScanMode", ScanMode, &smithytraits.JSONName{Name: "scanMode"})
-
-	NdiMediaStreamInfo_FrameResolution = NdiMediaStreamInfo.AddMember("FrameResolution", FrameResolution, &smithytraits.JSONName{Name: "frameResolution"})
-
-	NdiMediaStreamInfo_FrameRate = NdiMediaStreamInfo.AddMember("FrameRate", smithyprelude.String, &smithytraits.JSONName{Name: "frameRate"})
-
-	NdiMediaStreamInfo_Channels = NdiMediaStreamInfo.AddMember("Channels", smithyprelude.Integer, &smithytraits.JSONName{Name: "channels"})
-
-	NdiMediaStreamInfo_SampleRate = NdiMediaStreamInfo.AddMember("SampleRate", smithyprelude.Integer, &smithytraits.JSONName{Name: "sampleRate"})
-
-	___listOfNdiMediaStreamInfo_member = ___listOfNdiMediaStreamInfo.AddMember("member", NdiMediaStreamInfo)
-
-	NdiSourceInfo_SourceName = NdiSourceInfo.AddMember("SourceName", smithyprelude.String, &smithytraits.JSONName{Name: "sourceName"})
-
-	___listOfNdiSourceInfo_member = ___listOfNdiSourceInfo.AddMember("member", NdiSourceInfo)
-
-	DurationUnits_MONTHS = DurationUnits.AddMember("MONTHS", smithyprelude.Unit)
-
-	PriceUnits_HOURLY = PriceUnits.AddMember("HOURLY", smithyprelude.Unit)
-
-	ResourceType_Mbps_Outbound_Bandwidth = ResourceType.AddMember("Mbps_Outbound_Bandwidth", smithyprelude.Unit)
-
-	ResourceSpecification_ReservedBitrate = ResourceSpecification.AddMember("ReservedBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "reservedBitrate"})
-
-	ResourceSpecification_ResourceType = ResourceSpecification.AddMember("ResourceType", ResourceType, &smithytraits.JSONName{Name: "resourceType"})
-
-	Offering_CurrencyCode = Offering.AddMember("CurrencyCode", smithyprelude.String, &smithytraits.JSONName{Name: "currencyCode"})
-
-	Offering_Duration = Offering.AddMember("Duration", smithyprelude.Integer, &smithytraits.JSONName{Name: "duration"})
-
-	Offering_DurationUnits = Offering.AddMember("DurationUnits", DurationUnits, &smithytraits.JSONName{Name: "durationUnits"})
-
-	Offering_OfferingArn = Offering.AddMember("OfferingArn", smithyprelude.String, &smithytraits.JSONName{Name: "offeringArn"})
-
-	Offering_OfferingDescription = Offering.AddMember("OfferingDescription", smithyprelude.String, &smithytraits.JSONName{Name: "offeringDescription"})
-
-	Offering_PricePerUnit = Offering.AddMember("PricePerUnit", smithyprelude.String, &smithytraits.JSONName{Name: "pricePerUnit"})
-
-	Offering_PriceUnits = Offering.AddMember("PriceUnits", PriceUnits, &smithytraits.JSONName{Name: "priceUnits"})
-
-	Offering_ResourceSpecification = Offering.AddMember("ResourceSpecification", ResourceSpecification, &smithytraits.JSONName{Name: "resourceSpecification"})
-
-	___listOfOffering_member = ___listOfOffering.AddMember("member", Offering)
-
-	NdiSourceSettings_SourceName = NdiSourceSettings.AddMember("SourceName", smithyprelude.String, &smithytraits.JSONName{Name: "sourceName"})
-
-	Transport_CidrAllowList = Transport.AddMember("CidrAllowList", ___listOfString, &smithytraits.JSONName{Name: "cidrAllowList"})
-
-	Transport_MaxBitrate = Transport.AddMember("MaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxBitrate"})
-
-	Transport_MaxLatency = Transport.AddMember("MaxLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxLatency"})
-
-	Transport_MaxSyncBuffer = Transport.AddMember("MaxSyncBuffer", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxSyncBuffer"})
-
-	Transport_MinLatency = Transport.AddMember("MinLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "minLatency"})
-
-	Transport_Protocol = Transport.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	Transport_RemoteId = Transport.AddMember("RemoteId", smithyprelude.String, &smithytraits.JSONName{Name: "remoteId"})
-
-	Transport_SenderControlPort = Transport.AddMember("SenderControlPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "senderControlPort"})
-
-	Transport_SenderIpAddress = Transport.AddMember("SenderIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "senderIpAddress"})
-
-	Transport_SmoothingLatency = Transport.AddMember("SmoothingLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "smoothingLatency"})
-
-	Transport_SourceListenerAddress = Transport.AddMember("SourceListenerAddress", smithyprelude.String, &smithytraits.JSONName{Name: "sourceListenerAddress"})
-
-	Transport_SourceListenerPort = Transport.AddMember("SourceListenerPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "sourceListenerPort"})
-
-	Transport_StreamId = Transport.AddMember("StreamId", smithyprelude.String, &smithytraits.JSONName{Name: "streamId"})
-
-	Transport_NdiSpeedHqQuality = Transport.AddMember("NdiSpeedHqQuality", smithyprelude.Integer, &smithytraits.JSONName{Name: "ndiSpeedHqQuality"})
-
-	Transport_NdiProgramName = Transport.AddMember("NdiProgramName", smithyprelude.String, &smithytraits.JSONName{Name: "ndiProgramName"})
-
-	Transport_NdiSourceSettings = Transport.AddMember("NdiSourceSettings", NdiSourceSettings, &smithytraits.JSONName{Name: "ndiSourceSettings"})
-
-	Transport_NdiOutputTimecodeSource = Transport.AddMember("NdiOutputTimecodeSource", NdiOutputTimecodeSource, &smithytraits.JSONName{Name: "ndiOutputTimecodeSource"})
-
-	Output_DataTransferSubscriberFeePercent = Output.AddMember("DataTransferSubscriberFeePercent", smithyprelude.Integer, &smithytraits.JSONName{Name: "dataTransferSubscriberFeePercent"})
-
-	Output_Description = Output.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	Output_Destination = Output.AddMember("Destination", smithyprelude.String, &smithytraits.JSONName{Name: "destination"})
-
-	Output_Encryption = Output.AddMember("Encryption", Encryption, &smithytraits.JSONName{Name: "encryption"})
-
-	Output_EntitlementArn = Output.AddMember("EntitlementArn", smithyprelude.String, &smithytraits.JSONName{Name: "entitlementArn"})
-
-	Output_ListenerAddress = Output.AddMember("ListenerAddress", smithyprelude.String, &smithytraits.JSONName{Name: "listenerAddress"})
-
-	Output_MediaLiveInputArn = Output.AddMember("MediaLiveInputArn", smithyprelude.String, &smithytraits.JSONName{Name: "mediaLiveInputArn"})
-
-	Output_MediaStreamOutputConfigurations = Output.AddMember("MediaStreamOutputConfigurations", ___listOfMediaStreamOutputConfiguration, &smithytraits.JSONName{Name: "mediaStreamOutputConfigurations"})
-
-	Output_Name = Output.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	Output_OutputArn = Output.AddMember("OutputArn", smithyprelude.String, &smithytraits.JSONName{Name: "outputArn"})
-
-	Output_Port = Output.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	Output_Transport = Output.AddMember("Transport", Transport, &smithytraits.JSONName{Name: "transport"})
-
-	Output_VpcInterfaceAttachment = Output.AddMember("VpcInterfaceAttachment", VpcInterfaceAttachment, &smithytraits.JSONName{Name: "vpcInterfaceAttachment"})
-
-	Output_BridgeArn = Output.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	Output_BridgePorts = Output.AddMember("BridgePorts", ___listOfInteger, &smithytraits.JSONName{Name: "bridgePorts"})
-
-	Output_OutputStatus = Output.AddMember("OutputStatus", OutputStatus, &smithytraits.JSONName{Name: "outputStatus"})
-
-	Output_PeerIpAddress = Output.AddMember("PeerIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "peerIpAddress"})
-
-	Output_RouterIntegrationState = Output.AddMember("RouterIntegrationState", State, &smithytraits.JSONName{Name: "routerIntegrationState"})
-
-	Output_RouterIntegrationTransitEncryption = Output.AddMember("RouterIntegrationTransitEncryption", FlowTransitEncryption, &smithytraits.JSONName{Name: "routerIntegrationTransitEncryption"})
-
-	Output_ConnectedRouterInputArn = Output.AddMember("ConnectedRouterInputArn", smithyprelude.String, &smithytraits.JSONName{Name: "connectedRouterInputArn"})
-
-	___listOfOutput_member = ___listOfOutput.AddMember("member", Output)
-
-	ReservationState_ACTIVE = ReservationState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ReservationState_EXPIRED = ReservationState.AddMember("EXPIRED", smithyprelude.Unit)
-
-	ReservationState_PROCESSING = ReservationState.AddMember("PROCESSING", smithyprelude.Unit)
-
-	ReservationState_CANCELED = ReservationState.AddMember("CANCELED", smithyprelude.Unit)
-
-	Reservation_CurrencyCode = Reservation.AddMember("CurrencyCode", smithyprelude.String, &smithytraits.JSONName{Name: "currencyCode"})
-
-	Reservation_Duration = Reservation.AddMember("Duration", smithyprelude.Integer, &smithytraits.JSONName{Name: "duration"})
-
-	Reservation_DurationUnits = Reservation.AddMember("DurationUnits", DurationUnits, &smithytraits.JSONName{Name: "durationUnits"})
-
-	Reservation_End = Reservation.AddMember("End", smithyprelude.String, &smithytraits.JSONName{Name: "end"})
-
-	Reservation_OfferingArn = Reservation.AddMember("OfferingArn", smithyprelude.String, &smithytraits.JSONName{Name: "offeringArn"})
-
-	Reservation_OfferingDescription = Reservation.AddMember("OfferingDescription", smithyprelude.String, &smithytraits.JSONName{Name: "offeringDescription"})
-
-	Reservation_PricePerUnit = Reservation.AddMember("PricePerUnit", smithyprelude.String, &smithytraits.JSONName{Name: "pricePerUnit"})
-
-	Reservation_PriceUnits = Reservation.AddMember("PriceUnits", PriceUnits, &smithytraits.JSONName{Name: "priceUnits"})
-
-	Reservation_ReservationArn = Reservation.AddMember("ReservationArn", smithyprelude.String, &smithytraits.JSONName{Name: "reservationArn"})
-
-	Reservation_ReservationName = Reservation.AddMember("ReservationName", smithyprelude.String, &smithytraits.JSONName{Name: "reservationName"})
-
-	Reservation_ReservationState = Reservation.AddMember("ReservationState", ReservationState, &smithytraits.JSONName{Name: "reservationState"})
-
-	Reservation_ResourceSpecification = Reservation.AddMember("ResourceSpecification", ResourceSpecification, &smithytraits.JSONName{Name: "resourceSpecification"})
-
-	Reservation_Start = Reservation.AddMember("Start", smithyprelude.String, &smithytraits.JSONName{Name: "start"})
-
-	___listOfReservation_member = ___listOfReservation.AddMember("member", Reservation)
-
-	SetGatewayBridgeSourceRequest_BridgeArn = SetGatewayBridgeSourceRequest.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	SetGatewayBridgeSourceRequest_VpcInterfaceAttachment = SetGatewayBridgeSourceRequest.AddMember("VpcInterfaceAttachment", VpcInterfaceAttachment, &smithytraits.JSONName{Name: "vpcInterfaceAttachment"})
-
-	SetSourceRequest_Decryption = SetSourceRequest.AddMember("Decryption", Encryption, &smithytraits.JSONName{Name: "decryption"})
-
-	SetSourceRequest_Description = SetSourceRequest.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	SetSourceRequest_EntitlementArn = SetSourceRequest.AddMember("EntitlementArn", smithyprelude.String, &smithytraits.JSONName{Name: "entitlementArn"})
-
-	SetSourceRequest_IngestPort = SetSourceRequest.AddMember("IngestPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "ingestPort"})
-
-	SetSourceRequest_MaxBitrate = SetSourceRequest.AddMember("MaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxBitrate"})
-
-	SetSourceRequest_MaxLatency = SetSourceRequest.AddMember("MaxLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxLatency"})
-
-	SetSourceRequest_MaxSyncBuffer = SetSourceRequest.AddMember("MaxSyncBuffer", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxSyncBuffer"})
-
-	SetSourceRequest_MediaStreamSourceConfigurations = SetSourceRequest.AddMember("MediaStreamSourceConfigurations", ___listOfMediaStreamSourceConfigurationRequest, &smithytraits.JSONName{Name: "mediaStreamSourceConfigurations"})
-
-	SetSourceRequest_MinLatency = SetSourceRequest.AddMember("MinLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "minLatency"})
-
-	SetSourceRequest_Name = SetSourceRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	SetSourceRequest_Protocol = SetSourceRequest.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	SetSourceRequest_SenderControlPort = SetSourceRequest.AddMember("SenderControlPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "senderControlPort"})
-
-	SetSourceRequest_SenderIpAddress = SetSourceRequest.AddMember("SenderIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "senderIpAddress"})
-
-	SetSourceRequest_SourceListenerAddress = SetSourceRequest.AddMember("SourceListenerAddress", smithyprelude.String, &smithytraits.JSONName{Name: "sourceListenerAddress"})
-
-	SetSourceRequest_SourceListenerPort = SetSourceRequest.AddMember("SourceListenerPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "sourceListenerPort"})
-
-	SetSourceRequest_StreamId = SetSourceRequest.AddMember("StreamId", smithyprelude.String, &smithytraits.JSONName{Name: "streamId"})
-
-	SetSourceRequest_VpcInterfaceName = SetSourceRequest.AddMember("VpcInterfaceName", smithyprelude.String, &smithytraits.JSONName{Name: "vpcInterfaceName"})
-
-	SetSourceRequest_WhitelistCidr = SetSourceRequest.AddMember("WhitelistCidr", smithyprelude.String, &smithytraits.JSONName{Name: "whitelistCidr"})
-
-	SetSourceRequest_GatewayBridgeSource = SetSourceRequest.AddMember("GatewayBridgeSource", SetGatewayBridgeSourceRequest, &smithytraits.JSONName{Name: "gatewayBridgeSource"})
-
-	SetSourceRequest_NdiSourceSettings = SetSourceRequest.AddMember("NdiSourceSettings", NdiSourceSettings, &smithytraits.JSONName{Name: "ndiSourceSettings"})
-
-	SetSourceRequest_SourceTags = SetSourceRequest.AddMember("SourceTags", ___mapOfString, &smithytraits.JSONName{Name: "sourceTags"})
-
-	SetSourceRequest_RouterIntegrationState = SetSourceRequest.AddMember("RouterIntegrationState", State, &smithytraits.JSONName{Name: "routerIntegrationState"})
-
-	SetSourceRequest_RouterIntegrationTransitDecryption = SetSourceRequest.AddMember("RouterIntegrationTransitDecryption", FlowTransitEncryption, &smithytraits.JSONName{Name: "routerIntegrationTransitDecryption"})
-
-	___listOfSetSourceRequest_member = ___listOfSetSourceRequest.AddMember("member", SetSourceRequest)
-
-	GatewayBridgeSource_BridgeArn = GatewayBridgeSource.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	GatewayBridgeSource_VpcInterfaceAttachment = GatewayBridgeSource.AddMember("VpcInterfaceAttachment", VpcInterfaceAttachment, &smithytraits.JSONName{Name: "vpcInterfaceAttachment"})
-
-	Source_DataTransferSubscriberFeePercent = Source.AddMember("DataTransferSubscriberFeePercent", smithyprelude.Integer, &smithytraits.JSONName{Name: "dataTransferSubscriberFeePercent"})
-
-	Source_Decryption = Source.AddMember("Decryption", Encryption, &smithytraits.JSONName{Name: "decryption"})
-
-	Source_Description = Source.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	Source_EntitlementArn = Source.AddMember("EntitlementArn", smithyprelude.String, &smithytraits.JSONName{Name: "entitlementArn"})
-
-	Source_IngestIp = Source.AddMember("IngestIp", smithyprelude.String, &smithytraits.JSONName{Name: "ingestIp"})
-
-	Source_IngestPort = Source.AddMember("IngestPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "ingestPort"})
-
-	Source_MediaStreamSourceConfigurations = Source.AddMember("MediaStreamSourceConfigurations", ___listOfMediaStreamSourceConfiguration, &smithytraits.JSONName{Name: "mediaStreamSourceConfigurations"})
-
-	Source_Name = Source.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	Source_SenderControlPort = Source.AddMember("SenderControlPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "senderControlPort"})
-
-	Source_SenderIpAddress = Source.AddMember("SenderIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "senderIpAddress"})
-
-	Source_SourceArn = Source.AddMember("SourceArn", smithyprelude.String, &smithytraits.JSONName{Name: "sourceArn"})
-
-	Source_Transport = Source.AddMember("Transport", Transport, &smithytraits.JSONName{Name: "transport"})
-
-	Source_VpcInterfaceName = Source.AddMember("VpcInterfaceName", smithyprelude.String, &smithytraits.JSONName{Name: "vpcInterfaceName"})
-
-	Source_WhitelistCidr = Source.AddMember("WhitelistCidr", smithyprelude.String, &smithytraits.JSONName{Name: "whitelistCidr"})
-
-	Source_GatewayBridgeSource = Source.AddMember("GatewayBridgeSource", GatewayBridgeSource, &smithytraits.JSONName{Name: "gatewayBridgeSource"})
-
-	Source_PeerIpAddress = Source.AddMember("PeerIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "peerIpAddress"})
-
-	Source_RouterIntegrationState = Source.AddMember("RouterIntegrationState", State, &smithytraits.JSONName{Name: "routerIntegrationState"})
-
-	Source_RouterIntegrationTransitDecryption = Source.AddMember("RouterIntegrationTransitDecryption", FlowTransitEncryption, &smithytraits.JSONName{Name: "routerIntegrationTransitDecryption"})
-
-	Source_ConnectedRouterOutputArn = Source.AddMember("ConnectedRouterOutputArn", smithyprelude.String, &smithytraits.JSONName{Name: "connectedRouterOutputArn"})
-
-	___listOfSource_member = ___listOfSource.AddMember("member", Source)
-
-	TransportStream_Channels = TransportStream.AddMember("Channels", smithyprelude.Integer, &smithytraits.JSONName{Name: "channels"})
-
-	TransportStream_Codec = TransportStream.AddMember("Codec", smithyprelude.String, &smithytraits.JSONName{Name: "codec"})
-
-	TransportStream_FrameRate = TransportStream.AddMember("FrameRate", smithyprelude.String, &smithytraits.JSONName{Name: "frameRate"})
-
-	TransportStream_FrameResolution = TransportStream.AddMember("FrameResolution", FrameResolution, &smithytraits.JSONName{Name: "frameResolution"})
-
-	TransportStream_Pid = TransportStream.AddMember("Pid", smithyprelude.Integer, &smithytraits.JSONName{Name: "pid"})
-
-	TransportStream_SampleRate = TransportStream.AddMember("SampleRate", smithyprelude.Integer, &smithytraits.JSONName{Name: "sampleRate"})
-
-	TransportStream_SampleSize = TransportStream.AddMember("SampleSize", smithyprelude.Integer, &smithytraits.JSONName{Name: "sampleSize"})
-
-	TransportStream_StreamType = TransportStream.AddMember("StreamType", smithyprelude.String, &smithytraits.JSONName{Name: "streamType"})
-
-	___listOfTransportStream_member = ___listOfTransportStream.AddMember("member", TransportStream)
-
-	TransportStreamProgram_PcrPid = TransportStreamProgram.AddMember("PcrPid", smithyprelude.Integer, &smithytraits.JSONName{Name: "pcrPid"})
-
-	TransportStreamProgram_ProgramName = TransportStreamProgram.AddMember("ProgramName", smithyprelude.String, &smithytraits.JSONName{Name: "programName"})
-
-	TransportStreamProgram_ProgramNumber = TransportStreamProgram.AddMember("ProgramNumber", smithyprelude.Integer, &smithytraits.JSONName{Name: "programNumber"})
-
-	TransportStreamProgram_ProgramPid = TransportStreamProgram.AddMember("ProgramPid", smithyprelude.Integer, &smithytraits.JSONName{Name: "programPid"})
-
-	TransportStreamProgram_Streams = TransportStreamProgram.AddMember("Streams", ___listOfTransportStream, &smithytraits.JSONName{Name: "streams"})
-
-	___listOfTransportStreamProgram_member = ___listOfTransportStreamProgram.AddMember("member", TransportStreamProgram)
-
-	BlackFrames_State = BlackFrames.AddMember("State", State, &smithytraits.JSONName{Name: "state"})
-
-	BlackFrames_ThresholdSeconds = BlackFrames.AddMember("ThresholdSeconds", smithyprelude.Integer, &smithytraits.JSONName{Name: "thresholdSeconds"})
-
-	FrozenFrames_State = FrozenFrames.AddMember("State", State, &smithytraits.JSONName{Name: "state"})
-
-	FrozenFrames_ThresholdSeconds = FrozenFrames.AddMember("ThresholdSeconds", smithyprelude.Integer, &smithytraits.JSONName{Name: "thresholdSeconds"})
-
-	VideoMonitoringSetting_BlackFrames = VideoMonitoringSetting.AddMember("BlackFrames", BlackFrames, &smithytraits.JSONName{Name: "blackFrames"})
-
-	VideoMonitoringSetting_FrozenFrames = VideoMonitoringSetting.AddMember("FrozenFrames", FrozenFrames, &smithytraits.JSONName{Name: "frozenFrames"})
-
-	___listOfVideoMonitoringSetting_member = ___listOfVideoMonitoringSetting.AddMember("member", VideoMonitoringSetting)
-
-	NetworkInterfaceType_ena = NetworkInterfaceType.AddMember("ena", smithyprelude.Unit)
-
-	NetworkInterfaceType_efa = NetworkInterfaceType.AddMember("efa", smithyprelude.Unit)
-
-	VpcInterface_Name = VpcInterface.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	VpcInterface_NetworkInterfaceIds = VpcInterface.AddMember("NetworkInterfaceIds", ___listOfString, &smithytraits.JSONName{Name: "networkInterfaceIds"})
-
-	VpcInterface_NetworkInterfaceType = VpcInterface.AddMember("NetworkInterfaceType", NetworkInterfaceType, &smithytraits.JSONName{Name: "networkInterfaceType"})
-
-	VpcInterface_RoleArn = VpcInterface.AddMember("RoleArn", smithyprelude.String, &smithytraits.JSONName{Name: "roleArn"})
-
-	VpcInterface_SecurityGroupIds = VpcInterface.AddMember("SecurityGroupIds", ___listOfString, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	VpcInterface_SubnetId = VpcInterface.AddMember("SubnetId", smithyprelude.String, &smithytraits.JSONName{Name: "subnetId"})
-
-	___listOfVpcInterface_member = ___listOfVpcInterface.AddMember("member", VpcInterface)
-
-	VpcInterfaceRequest_Name = VpcInterfaceRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	VpcInterfaceRequest_NetworkInterfaceType = VpcInterfaceRequest.AddMember("NetworkInterfaceType", NetworkInterfaceType, &smithytraits.JSONName{Name: "networkInterfaceType"})
-
-	VpcInterfaceRequest_RoleArn = VpcInterfaceRequest.AddMember("RoleArn", smithyprelude.String, &smithytraits.JSONName{Name: "roleArn"})
-
-	VpcInterfaceRequest_SecurityGroupIds = VpcInterfaceRequest.AddMember("SecurityGroupIds", ___listOfString, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	VpcInterfaceRequest_SubnetId = VpcInterfaceRequest.AddMember("SubnetId", smithyprelude.String, &smithytraits.JSONName{Name: "subnetId"})
-
-	VpcInterfaceRequest_VpcInterfaceTags = VpcInterfaceRequest.AddMember("VpcInterfaceTags", ___mapOfString, &smithytraits.JSONName{Name: "vpcInterfaceTags"})
-
-	___listOfVpcInterfaceRequest_member = ___listOfVpcInterfaceRequest.AddMember("member", VpcInterfaceRequest)
-
-	AddEgressGatewayBridgeRequest_MaxBitrate = AddEgressGatewayBridgeRequest.AddMember("MaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxBitrate"})
-
-	AddFlowOutputs420Exception_Message = AddFlowOutputs420Exception.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	AddIngressGatewayBridgeRequest_MaxBitrate = AddIngressGatewayBridgeRequest.AddMember("MaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxBitrate"})
-
-	AddIngressGatewayBridgeRequest_MaxOutputs = AddIngressGatewayBridgeRequest.AddMember("MaxOutputs", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxOutputs"})
-
-	AddMaintenance_MaintenanceDay = AddMaintenance.AddMember("MaintenanceDay", MaintenanceDay, &smithytraits.JSONName{Name: "maintenanceDay"})
-
-	AddMaintenance_MaintenanceStartHour = AddMaintenance.AddMember("MaintenanceStartHour", smithyprelude.String, &smithytraits.JSONName{Name: "maintenanceStartHour"})
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	BatchGetRouterInputError_Arn = BatchGetRouterInputError.AddMember("Arn", _RouterInputArn, &smithytraits.JSONName{Name: "arn"})
-
-	BatchGetRouterInputError_Code = BatchGetRouterInputError.AddMember("Code", smithyprelude.String, &smithytraits.JSONName{Name: "code"})
-
-	BatchGetRouterInputError_Message = BatchGetRouterInputError.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	_BatchGetRouterInputErrorList_member = _BatchGetRouterInputErrorList.AddMember("member", BatchGetRouterInputError)
-
-	BatchGetRouterNetworkInterfaceError_Arn = BatchGetRouterNetworkInterfaceError.AddMember("Arn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "arn"})
-
-	BatchGetRouterNetworkInterfaceError_Code = BatchGetRouterNetworkInterfaceError.AddMember("Code", smithyprelude.String, &smithytraits.JSONName{Name: "code"})
-
-	BatchGetRouterNetworkInterfaceError_Message = BatchGetRouterNetworkInterfaceError.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	_BatchGetRouterNetworkInterfaceErrorList_member = _BatchGetRouterNetworkInterfaceErrorList.AddMember("member", BatchGetRouterNetworkInterfaceError)
-
-	BatchGetRouterOutputError_Arn = BatchGetRouterOutputError.AddMember("Arn", _RouterOutputArn, &smithytraits.JSONName{Name: "arn"})
-
-	BatchGetRouterOutputError_Code = BatchGetRouterOutputError.AddMember("Code", smithyprelude.String, &smithytraits.JSONName{Name: "code"})
-
-	BatchGetRouterOutputError_Message = BatchGetRouterOutputError.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	_BatchGetRouterOutputErrorList_member = _BatchGetRouterOutputErrorList.AddMember("member", BatchGetRouterOutputError)
-
-	ContentQualityAnalysisState_ENABLED = ContentQualityAnalysisState.AddMember("ENABLED", smithyprelude.Unit)
-
-	ContentQualityAnalysisState_DISABLED = ContentQualityAnalysisState.AddMember("DISABLED", smithyprelude.Unit)
-
-	BlackFramesConfiguration_State = BlackFramesConfiguration.AddMember("State", ContentQualityAnalysisState, &smithytraits.JSONName{Name: "state"})
-
-	BlackFramesConfiguration_ThresholdSeconds = BlackFramesConfiguration.AddMember("ThresholdSeconds", _RouterCqaThresholdSeconds, &smithytraits.JSONName{Name: "thresholdSeconds"})
-
-	EgressGatewayBridge_InstanceId = EgressGatewayBridge.AddMember("InstanceId", smithyprelude.String, &smithytraits.JSONName{Name: "instanceId"})
-
-	EgressGatewayBridge_MaxBitrate = EgressGatewayBridge.AddMember("MaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxBitrate"})
-
-	IngressGatewayBridge_InstanceId = IngressGatewayBridge.AddMember("InstanceId", smithyprelude.String, &smithytraits.JSONName{Name: "instanceId"})
-
-	IngressGatewayBridge_MaxBitrate = IngressGatewayBridge.AddMember("MaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxBitrate"})
-
-	IngressGatewayBridge_MaxOutputs = IngressGatewayBridge.AddMember("MaxOutputs", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxOutputs"})
-
-	FailoverMode_MERGE = FailoverMode.AddMember("MERGE", smithyprelude.Unit)
-
-	FailoverMode_FAILOVER = FailoverMode.AddMember("FAILOVER", smithyprelude.Unit)
-
-	SourcePriority_PrimarySource = SourcePriority.AddMember("PrimarySource", smithyprelude.String, &smithytraits.JSONName{Name: "primarySource"})
-
-	FailoverConfig_FailoverMode = FailoverConfig.AddMember("FailoverMode", FailoverMode, &smithytraits.JSONName{Name: "failoverMode"})
-
-	FailoverConfig_RecoveryWindow = FailoverConfig.AddMember("RecoveryWindow", smithyprelude.Integer, &smithytraits.JSONName{Name: "recoveryWindow"})
-
-	FailoverConfig_SourcePriority = FailoverConfig.AddMember("SourcePriority", SourcePriority, &smithytraits.JSONName{Name: "sourcePriority"})
-
-	FailoverConfig_State = FailoverConfig.AddMember("State", State, &smithytraits.JSONName{Name: "state"})
-
-	Bridge_BridgeArn = Bridge.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	Bridge_BridgeMessages = Bridge.AddMember("BridgeMessages", ___listOfMessageDetail, &smithytraits.JSONName{Name: "bridgeMessages"})
-
-	Bridge_BridgeState = Bridge.AddMember("BridgeState", BridgeState, &smithytraits.JSONName{Name: "bridgeState"})
-
-	Bridge_EgressGatewayBridge = Bridge.AddMember("EgressGatewayBridge", EgressGatewayBridge, &smithytraits.JSONName{Name: "egressGatewayBridge"})
-
-	Bridge_IngressGatewayBridge = Bridge.AddMember("IngressGatewayBridge", IngressGatewayBridge, &smithytraits.JSONName{Name: "ingressGatewayBridge"})
-
-	Bridge_Name = Bridge.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	Bridge_Outputs = Bridge.AddMember("Outputs", ___listOfBridgeOutput, &smithytraits.JSONName{Name: "outputs"})
-
-	Bridge_PlacementArn = Bridge.AddMember("PlacementArn", smithyprelude.String, &smithytraits.JSONName{Name: "placementArn"})
-
-	Bridge_SourceFailoverConfig = Bridge.AddMember("SourceFailoverConfig", FailoverConfig, &smithytraits.JSONName{Name: "sourceFailoverConfig"})
-
-	Bridge_Sources = Bridge.AddMember("Sources", ___listOfBridgeSource, &smithytraits.JSONName{Name: "sources"})
-
-	BridgePlacement_AVAILABLE = BridgePlacement.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	BridgePlacement_LOCKED = BridgePlacement.AddMember("LOCKED", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	ConnectionStatus_CONNECTED = ConnectionStatus.AddMember("CONNECTED", smithyprelude.Unit)
-
-	ConnectionStatus_DISCONNECTED = ConnectionStatus.AddMember("DISCONNECTED", smithyprelude.Unit)
-
-	FrozenFramesConfiguration_State = FrozenFramesConfiguration.AddMember("State", ContentQualityAnalysisState, &smithytraits.JSONName{Name: "state"})
-
-	FrozenFramesConfiguration_ThresholdSeconds = FrozenFramesConfiguration.AddMember("ThresholdSeconds", _RouterCqaThresholdSeconds, &smithytraits.JSONName{Name: "thresholdSeconds"})
-
-	SilentAudioConfiguration_State = SilentAudioConfiguration.AddMember("State", ContentQualityAnalysisState, &smithytraits.JSONName{Name: "state"})
-
-	SilentAudioConfiguration_ThresholdSeconds = SilentAudioConfiguration.AddMember("ThresholdSeconds", _RouterCqaThresholdSeconds, &smithytraits.JSONName{Name: "thresholdSeconds"})
-
-	ContentQualityAnalysisFeatureConfiguration_BlackFrames = ContentQualityAnalysisFeatureConfiguration.AddMember("BlackFrames", BlackFramesConfiguration, &smithytraits.JSONName{Name: "blackFrames"})
-
-	ContentQualityAnalysisFeatureConfiguration_FrozenFrames = ContentQualityAnalysisFeatureConfiguration.AddMember("FrozenFrames", FrozenFramesConfiguration, &smithytraits.JSONName{Name: "frozenFrames"})
-
-	ContentQualityAnalysisFeatureConfiguration_SilentAudio = ContentQualityAnalysisFeatureConfiguration.AddMember("SilentAudio", SilentAudioConfiguration, &smithytraits.JSONName{Name: "silentAudio"})
-
-	CreateBridge420Exception_Message = CreateBridge420Exception.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	CreateFlow420Exception_Message = CreateFlow420Exception.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	CreateGateway420Exception_Message = CreateGateway420Exception.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	Day_MONDAY = Day.AddMember("MONDAY", smithyprelude.Unit)
-
-	Day_TUESDAY = Day.AddMember("TUESDAY", smithyprelude.Unit)
-
-	Day_WEDNESDAY = Day.AddMember("WEDNESDAY", smithyprelude.Unit)
-
-	Day_THURSDAY = Day.AddMember("THURSDAY", smithyprelude.Unit)
-
-	Day_FRIDAY = Day.AddMember("FRIDAY", smithyprelude.Unit)
-
-	Day_SATURDAY = Day.AddMember("SATURDAY", smithyprelude.Unit)
-
-	Day_SUNDAY = Day.AddMember("SUNDAY", smithyprelude.Unit)
-
-	DesiredState_ACTIVE = DesiredState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	DesiredState_STANDBY = DesiredState.AddMember("STANDBY", smithyprelude.Unit)
-
-	DesiredState_DELETED = DesiredState.AddMember("DELETED", smithyprelude.Unit)
-
-	EncodingProfile_DISTRIBUTION_H264_DEFAULT = EncodingProfile.AddMember("DISTRIBUTION_H264_DEFAULT", smithyprelude.Unit)
-
-	EncodingProfile_CONTRIBUTION_H264_DEFAULT = EncodingProfile.AddMember("CONTRIBUTION_H264_DEFAULT", smithyprelude.Unit)
-
-	EncodingConfig_EncodingProfile = EncodingConfig.AddMember("EncodingProfile", EncodingProfile, &smithytraits.JSONName{Name: "encodingProfile"})
-
-	EncodingConfig_VideoMaxBitrate = EncodingConfig.AddMember("VideoMaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "videoMaxBitrate"})
-
-	FabricLatencyMode_BALANCED = FabricLatencyMode.AddMember("BALANCED", smithyprelude.Unit)
-
-	FabricLatencyMode_LOW_LATENCY = FabricLatencyMode.AddMember("LOW_LATENCY", smithyprelude.Unit)
-
-	FabricConfiguration_RecoveryLatencyMode = FabricConfiguration.AddMember("RecoveryLatencyMode", FabricLatencyMode, &smithytraits.JSONName{Name: "recoveryLatencyMode"})
-
-	FailoverInputSourcePriorityMode_NO_PRIORITY = FailoverInputSourcePriorityMode.AddMember("NO_PRIORITY", smithyprelude.Unit)
-
-	FailoverInputSourcePriorityMode_PRIMARY_SECONDARY = FailoverInputSourcePriorityMode.AddMember("PRIMARY_SECONDARY", smithyprelude.Unit)
-
-	RistRouterInputConfiguration_Port = RistRouterInputConfiguration.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	RistRouterInputConfiguration_RecoveryLatencyMilliseconds = RistRouterInputConfiguration.AddMember("RecoveryLatencyMilliseconds", smithyprelude.Long, &smithytraits.JSONName{Name: "recoveryLatencyMilliseconds"})
-
-	SrtDecryptionConfiguration_EncryptionKey = SrtDecryptionConfiguration.AddMember("EncryptionKey", SecretsManagerEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "encryptionKey"})
-
-	SrtListenerRouterInputConfiguration_Port = SrtListenerRouterInputConfiguration.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	SrtListenerRouterInputConfiguration_MinimumLatencyMilliseconds = SrtListenerRouterInputConfiguration.AddMember("MinimumLatencyMilliseconds", smithyprelude.Long, &smithytraits.JSONName{Name: "minimumLatencyMilliseconds"})
-
-	SrtListenerRouterInputConfiguration_DecryptionConfiguration = SrtListenerRouterInputConfiguration.AddMember("DecryptionConfiguration", SrtDecryptionConfiguration, &smithytraits.JSONName{Name: "decryptionConfiguration"})
-
-	SrtCallerRouterInputConfiguration_SourceAddress = SrtCallerRouterInputConfiguration.AddMember("SourceAddress", smithyprelude.String, &smithytraits.JSONName{Name: "sourceAddress"})
-
-	SrtCallerRouterInputConfiguration_SourcePort = SrtCallerRouterInputConfiguration.AddMember("SourcePort", smithyprelude.Integer, &smithytraits.JSONName{Name: "sourcePort"})
-
-	SrtCallerRouterInputConfiguration_MinimumLatencyMilliseconds = SrtCallerRouterInputConfiguration.AddMember("MinimumLatencyMilliseconds", smithyprelude.Long, &smithytraits.JSONName{Name: "minimumLatencyMilliseconds"})
-
-	SrtCallerRouterInputConfiguration_StreamId = SrtCallerRouterInputConfiguration.AddMember("StreamId", smithyprelude.String, &smithytraits.JSONName{Name: "streamId"})
-
-	SrtCallerRouterInputConfiguration_DecryptionConfiguration = SrtCallerRouterInputConfiguration.AddMember("DecryptionConfiguration", SrtDecryptionConfiguration, &smithytraits.JSONName{Name: "decryptionConfiguration"})
-
-	ForwardErrorCorrectionState_ENABLED = ForwardErrorCorrectionState.AddMember("ENABLED", smithyprelude.Unit)
-
-	ForwardErrorCorrectionState_DISABLED = ForwardErrorCorrectionState.AddMember("DISABLED", smithyprelude.Unit)
-
-	RtpRouterInputConfiguration_Port = RtpRouterInputConfiguration.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	RtpRouterInputConfiguration_ForwardErrorCorrection = RtpRouterInputConfiguration.AddMember("ForwardErrorCorrection", ForwardErrorCorrectionState, &smithytraits.JSONName{Name: "forwardErrorCorrection"})
-
-	FailoverRouterInputProtocolConfiguration_Rist = FailoverRouterInputProtocolConfiguration.AddMember("Rist", RistRouterInputConfiguration, &smithytraits.JSONName{Name: "rist"})
-
-	FailoverRouterInputProtocolConfiguration_SrtListener = FailoverRouterInputProtocolConfiguration.AddMember("SrtListener", SrtListenerRouterInputConfiguration, &smithytraits.JSONName{Name: "srtListener"})
-
-	FailoverRouterInputProtocolConfiguration_SrtCaller = FailoverRouterInputProtocolConfiguration.AddMember("SrtCaller", SrtCallerRouterInputConfiguration, &smithytraits.JSONName{Name: "srtCaller"})
-
-	FailoverRouterInputProtocolConfiguration_Rtp = FailoverRouterInputProtocolConfiguration.AddMember("Rtp", RtpRouterInputConfiguration, &smithytraits.JSONName{Name: "rtp"})
-
-	_FailoverRouterInputProtocolConfigurationList_member = _FailoverRouterInputProtocolConfigurationList.AddMember("member", FailoverRouterInputProtocolConfiguration)
-
-	FailoverRouterInputConfiguration_NetworkInterfaceArn = FailoverRouterInputConfiguration.AddMember("NetworkInterfaceArn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "networkInterfaceArn"})
-
-	FailoverRouterInputConfiguration_ProtocolConfigurations = FailoverRouterInputConfiguration.AddMember("ProtocolConfigurations", _FailoverRouterInputProtocolConfigurationList, &smithytraits.JSONName{Name: "protocolConfigurations"})
-
-	FailoverRouterInputConfiguration_SourcePriorityMode = FailoverRouterInputConfiguration.AddMember("SourcePriorityMode", FailoverInputSourcePriorityMode, &smithytraits.JSONName{Name: "sourcePriorityMode"})
-
-	FailoverRouterInputConfiguration_PrimarySourceIndex = FailoverRouterInputConfiguration.AddMember("PrimarySourceIndex", smithyprelude.Integer, &smithytraits.JSONName{Name: "primarySourceIndex"})
-
-	FailoverRouterInputIndexedStreamDetails_SourceIndex = FailoverRouterInputIndexedStreamDetails.AddMember("SourceIndex", smithyprelude.Integer, &smithytraits.JSONName{Name: "sourceIndex"})
-
-	FailoverRouterInputIndexedStreamDetails_SourceIpAddress = FailoverRouterInputIndexedStreamDetails.AddMember("SourceIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "sourceIpAddress"})
-
-	FailoverRouterInputStreamDetails_SourceIndexZeroStreamDetails = FailoverRouterInputStreamDetails.AddMember("SourceIndexZeroStreamDetails", FailoverRouterInputIndexedStreamDetails, &smithytraits.JSONName{Name: "sourceIndexZeroStreamDetails"})
-
-	FailoverRouterInputStreamDetails_SourceIndexOneStreamDetails = FailoverRouterInputStreamDetails.AddMember("SourceIndexOneStreamDetails", FailoverRouterInputIndexedStreamDetails, &smithytraits.JSONName{Name: "sourceIndexOneStreamDetails"})
-
-	ThumbnailState_ENABLED = ThumbnailState.AddMember("ENABLED", smithyprelude.Unit)
-
-	ThumbnailState_DISABLED = ThumbnailState.AddMember("DISABLED", smithyprelude.Unit)
-
-	MonitoringConfig_ThumbnailState = MonitoringConfig.AddMember("ThumbnailState", ThumbnailState, &smithytraits.JSONName{Name: "thumbnailState"})
-
-	MonitoringConfig_AudioMonitoringSettings = MonitoringConfig.AddMember("AudioMonitoringSettings", ___listOfAudioMonitoringSetting, &smithytraits.JSONName{Name: "audioMonitoringSettings"})
-
-	MonitoringConfig_ContentQualityAnalysisState = MonitoringConfig.AddMember("ContentQualityAnalysisState", ContentQualityAnalysisState, &smithytraits.JSONName{Name: "contentQualityAnalysisState"})
-
-	MonitoringConfig_VideoMonitoringSettings = MonitoringConfig.AddMember("VideoMonitoringSettings", ___listOfVideoMonitoringSetting, &smithytraits.JSONName{Name: "videoMonitoringSettings"})
-
-	FlowSize_MEDIUM = FlowSize.AddMember("MEDIUM", smithyprelude.Unit)
-
-	FlowSize_LARGE = FlowSize.AddMember("LARGE", smithyprelude.Unit)
-
-	FlowSize_LARGE_4X = FlowSize.AddMember("LARGE_4X", smithyprelude.Unit)
-
-	NdiState_ENABLED = NdiState.AddMember("ENABLED", smithyprelude.Unit)
-
-	NdiState_DISABLED = NdiState.AddMember("DISABLED", smithyprelude.Unit)
-
-	NdiConfig_NdiState = NdiConfig.AddMember("NdiState", NdiState, &smithytraits.JSONName{Name: "ndiState"})
-
-	NdiConfig_MachineName = NdiConfig.AddMember("MachineName", smithyprelude.String, &smithytraits.JSONName{Name: "machineName"})
-
-	NdiConfig_NdiDiscoveryServers = NdiConfig.AddMember("NdiDiscoveryServers", ___listOfNdiDiscoveryServerConfig, &smithytraits.JSONName{Name: "ndiDiscoveryServers"})
-
-	Flow_AvailabilityZone = Flow.AddMember("AvailabilityZone", smithyprelude.String, &smithytraits.JSONName{Name: "availabilityZone"})
-
-	Flow_Description = Flow.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	Flow_EgressIp = Flow.AddMember("EgressIp", smithyprelude.String, &smithytraits.JSONName{Name: "egressIp"})
-
-	Flow_Entitlements = Flow.AddMember("Entitlements", ___listOfEntitlement, &smithytraits.JSONName{Name: "entitlements"})
-
-	Flow_FlowArn = Flow.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	Flow_MediaStreams = Flow.AddMember("MediaStreams", ___listOfMediaStream, &smithytraits.JSONName{Name: "mediaStreams"})
-
-	Flow_Name = Flow.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	Flow_Outputs = Flow.AddMember("Outputs", ___listOfOutput, &smithytraits.JSONName{Name: "outputs"})
-
-	Flow_Source = Flow.AddMember("Source", Source, &smithytraits.JSONName{Name: "source"})
-
-	Flow_SourceFailoverConfig = Flow.AddMember("SourceFailoverConfig", FailoverConfig, &smithytraits.JSONName{Name: "sourceFailoverConfig"})
-
-	Flow_Sources = Flow.AddMember("Sources", ___listOfSource, &smithytraits.JSONName{Name: "sources"})
-
-	Flow_Status = Flow.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	Flow_VpcInterfaces = Flow.AddMember("VpcInterfaces", ___listOfVpcInterface, &smithytraits.JSONName{Name: "vpcInterfaces"})
-
-	Flow_Maintenance = Flow.AddMember("Maintenance", Maintenance, &smithytraits.JSONName{Name: "maintenance"})
-
-	Flow_SourceMonitoringConfig = Flow.AddMember("SourceMonitoringConfig", MonitoringConfig, &smithytraits.JSONName{Name: "sourceMonitoringConfig"})
-
-	Flow_FlowSize = Flow.AddMember("FlowSize", FlowSize, &smithytraits.JSONName{Name: "flowSize"})
-
-	Flow_NdiConfig = Flow.AddMember("NdiConfig", NdiConfig, &smithytraits.JSONName{Name: "ndiConfig"})
-
-	Flow_EncodingConfig = Flow.AddMember("EncodingConfig", EncodingConfig, &smithytraits.JSONName{Name: "encodingConfig"})
-
-	ForbiddenException_Message = ForbiddenException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	Gateway_EgressCidrBlocks = Gateway.AddMember("EgressCidrBlocks", ___listOfString, &smithytraits.JSONName{Name: "egressCidrBlocks"})
-
-	Gateway_GatewayArn = Gateway.AddMember("GatewayArn", smithyprelude.String, &smithytraits.JSONName{Name: "gatewayArn"})
-
-	Gateway_GatewayMessages = Gateway.AddMember("GatewayMessages", ___listOfMessageDetail, &smithytraits.JSONName{Name: "gatewayMessages"})
-
-	Gateway_GatewayState = Gateway.AddMember("GatewayState", GatewayState, &smithytraits.JSONName{Name: "gatewayState"})
-
-	Gateway_Name = Gateway.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	Gateway_Networks = Gateway.AddMember("Networks", ___listOfGatewayNetwork, &smithytraits.JSONName{Name: "networks"})
-
-	GatewayInstance_BridgePlacement = GatewayInstance.AddMember("BridgePlacement", BridgePlacement, &smithytraits.JSONName{Name: "bridgePlacement"})
-
-	GatewayInstance_ConnectionStatus = GatewayInstance.AddMember("ConnectionStatus", ConnectionStatus, &smithytraits.JSONName{Name: "connectionStatus"})
-
-	GatewayInstance_GatewayArn = GatewayInstance.AddMember("GatewayArn", smithyprelude.String, &smithytraits.JSONName{Name: "gatewayArn"})
-
-	GatewayInstance_GatewayInstanceArn = GatewayInstance.AddMember("GatewayInstanceArn", smithyprelude.String, &smithytraits.JSONName{Name: "gatewayInstanceArn"})
-
-	GatewayInstance_InstanceId = GatewayInstance.AddMember("InstanceId", smithyprelude.String, &smithytraits.JSONName{Name: "instanceId"})
-
-	GatewayInstance_InstanceMessages = GatewayInstance.AddMember("InstanceMessages", ___listOfMessageDetail, &smithytraits.JSONName{Name: "instanceMessages"})
-
-	GatewayInstance_InstanceState = GatewayInstance.AddMember("InstanceState", InstanceState, &smithytraits.JSONName{Name: "instanceState"})
-
-	GatewayInstance_RunningBridgeCount = GatewayInstance.AddMember("RunningBridgeCount", smithyprelude.Integer, &smithytraits.JSONName{Name: "runningBridgeCount"})
-
-	GrantFlowEntitlements420Exception_Message = GrantFlowEntitlements420Exception.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	InternalServerErrorException_Message = InternalServerErrorException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	RouterInputType_STANDARD = RouterInputType.AddMember("STANDARD", smithyprelude.Unit)
-
-	RouterInputType_FAILOVER = RouterInputType.AddMember("FAILOVER", smithyprelude.Unit)
-
-	RouterInputType_MERGE = RouterInputType.AddMember("MERGE", smithyprelude.Unit)
-
-	RouterInputType_MEDIACONNECT_FLOW = RouterInputType.AddMember("MEDIACONNECT_FLOW", smithyprelude.Unit)
-
-	RouterInputType_MEDIALIVE_CHANNEL = RouterInputType.AddMember("MEDIALIVE_CHANNEL", smithyprelude.Unit)
-
-	RouterInputState_CREATING = RouterInputState.AddMember("CREATING", smithyprelude.Unit)
-
-	RouterInputState_STANDBY = RouterInputState.AddMember("STANDBY", smithyprelude.Unit)
-
-	RouterInputState_STARTING = RouterInputState.AddMember("STARTING", smithyprelude.Unit)
-
-	RouterInputState_ACTIVE = RouterInputState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RouterInputState_STOPPING = RouterInputState.AddMember("STOPPING", smithyprelude.Unit)
-
-	RouterInputState_DELETING = RouterInputState.AddMember("DELETING", smithyprelude.Unit)
-
-	RouterInputState_UPDATING = RouterInputState.AddMember("UPDATING", smithyprelude.Unit)
-
-	RouterInputState_ERROR = RouterInputState.AddMember("ERROR", smithyprelude.Unit)
-
-	RouterInputState_RECOVERING = RouterInputState.AddMember("RECOVERING", smithyprelude.Unit)
-
-	RouterInputState_MIGRATING = RouterInputState.AddMember("MIGRATING", smithyprelude.Unit)
-
-	RoutingScope_REGIONAL = RoutingScope.AddMember("REGIONAL", smithyprelude.Unit)
-
-	RoutingScope_GLOBAL = RoutingScope.AddMember("GLOBAL", smithyprelude.Unit)
-
-	MaintenanceScheduleType_WINDOW = MaintenanceScheduleType.AddMember("WINDOW", smithyprelude.Unit)
-
-	WindowMaintenanceSchedule_Start = WindowMaintenanceSchedule.AddMember("Start", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "start"})
-
-	WindowMaintenanceSchedule_End = WindowMaintenanceSchedule.AddMember("End", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "end"})
-
-	WindowMaintenanceSchedule_ScheduledTime = WindowMaintenanceSchedule.AddMember("ScheduledTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "scheduledTime"})
-
-	MaintenanceSchedule_Window = MaintenanceSchedule.AddMember("Window", WindowMaintenanceSchedule, &smithytraits.JSONName{Name: "window"})
-
-	ListedRouterInput_Name = ListedRouterInput.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	ListedRouterInput_Arn = ListedRouterInput.AddMember("Arn", _RouterInputArn, &smithytraits.JSONName{Name: "arn"})
-
-	ListedRouterInput_Id = ListedRouterInput.AddMember("Id", smithyprelude.String, &smithytraits.JSONName{Name: "id"})
-
-	ListedRouterInput_InputType = ListedRouterInput.AddMember("InputType", RouterInputType, &smithytraits.JSONName{Name: "inputType"})
-
-	ListedRouterInput_State = ListedRouterInput.AddMember("State", RouterInputState, &smithytraits.JSONName{Name: "state"})
-
-	ListedRouterInput_RoutedOutputs = ListedRouterInput.AddMember("RoutedOutputs", smithyprelude.Integer, &smithytraits.JSONName{Name: "routedOutputs"})
-
-	ListedRouterInput_RegionName = ListedRouterInput.AddMember("RegionName", smithyprelude.String, &smithytraits.JSONName{Name: "regionName"})
-
-	ListedRouterInput_AvailabilityZone = ListedRouterInput.AddMember("AvailabilityZone", smithyprelude.String, &smithytraits.JSONName{Name: "availabilityZone"})
-
-	ListedRouterInput_MaximumBitrate = ListedRouterInput.AddMember("MaximumBitrate", smithyprelude.Long, &smithytraits.JSONName{Name: "maximumBitrate"})
-
-	ListedRouterInput_RoutingScope = ListedRouterInput.AddMember("RoutingScope", RoutingScope, &smithytraits.JSONName{Name: "routingScope"})
-
-	ListedRouterInput_CreatedAt = ListedRouterInput.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "createdAt"})
-
-	ListedRouterInput_UpdatedAt = ListedRouterInput.AddMember("UpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "updatedAt"})
-
-	ListedRouterInput_MessageCount = ListedRouterInput.AddMember("MessageCount", smithyprelude.Integer, &smithytraits.JSONName{Name: "messageCount"})
-
-	ListedRouterInput_NetworkInterfaceArn = ListedRouterInput.AddMember("NetworkInterfaceArn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "networkInterfaceArn"})
-
-	ListedRouterInput_MaintenanceScheduleType = ListedRouterInput.AddMember("MaintenanceScheduleType", MaintenanceScheduleType, &smithytraits.JSONName{Name: "maintenanceScheduleType"})
-
-	ListedRouterInput_MaintenanceSchedule = ListedRouterInput.AddMember("MaintenanceSchedule", MaintenanceSchedule, &smithytraits.JSONName{Name: "maintenanceSchedule"})
-
-	_ListedRouterInputList_member = _ListedRouterInputList.AddMember("member", ListedRouterInput)
-
-	RouterNetworkInterfaceType_PUBLIC = RouterNetworkInterfaceType.AddMember("PUBLIC", smithyprelude.Unit)
-
-	RouterNetworkInterfaceType_VPC = RouterNetworkInterfaceType.AddMember("VPC", smithyprelude.Unit)
-
-	RouterNetworkInterfaceState_CREATING = RouterNetworkInterfaceState.AddMember("CREATING", smithyprelude.Unit)
-
-	RouterNetworkInterfaceState_ACTIVE = RouterNetworkInterfaceState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RouterNetworkInterfaceState_UPDATING = RouterNetworkInterfaceState.AddMember("UPDATING", smithyprelude.Unit)
-
-	RouterNetworkInterfaceState_DELETING = RouterNetworkInterfaceState.AddMember("DELETING", smithyprelude.Unit)
-
-	RouterNetworkInterfaceState_ERROR = RouterNetworkInterfaceState.AddMember("ERROR", smithyprelude.Unit)
-
-	RouterNetworkInterfaceState_RECOVERING = RouterNetworkInterfaceState.AddMember("RECOVERING", smithyprelude.Unit)
-
-	ListedRouterNetworkInterface_Name = ListedRouterNetworkInterface.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	ListedRouterNetworkInterface_Arn = ListedRouterNetworkInterface.AddMember("Arn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "arn"})
-
-	ListedRouterNetworkInterface_Id = ListedRouterNetworkInterface.AddMember("Id", smithyprelude.String, &smithytraits.JSONName{Name: "id"})
-
-	ListedRouterNetworkInterface_NetworkInterfaceType = ListedRouterNetworkInterface.AddMember("NetworkInterfaceType", RouterNetworkInterfaceType, &smithytraits.JSONName{Name: "networkInterfaceType"})
-
-	ListedRouterNetworkInterface_AssociatedOutputCount = ListedRouterNetworkInterface.AddMember("AssociatedOutputCount", smithyprelude.Integer, &smithytraits.JSONName{Name: "associatedOutputCount"})
-
-	ListedRouterNetworkInterface_AssociatedInputCount = ListedRouterNetworkInterface.AddMember("AssociatedInputCount", smithyprelude.Integer, &smithytraits.JSONName{Name: "associatedInputCount"})
-
-	ListedRouterNetworkInterface_State = ListedRouterNetworkInterface.AddMember("State", RouterNetworkInterfaceState, &smithytraits.JSONName{Name: "state"})
-
-	ListedRouterNetworkInterface_RegionName = ListedRouterNetworkInterface.AddMember("RegionName", smithyprelude.String, &smithytraits.JSONName{Name: "regionName"})
-
-	ListedRouterNetworkInterface_CreatedAt = ListedRouterNetworkInterface.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "createdAt"})
-
-	ListedRouterNetworkInterface_UpdatedAt = ListedRouterNetworkInterface.AddMember("UpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "updatedAt"})
-
-	_ListedRouterNetworkInterfaceList_member = _ListedRouterNetworkInterfaceList.AddMember("member", ListedRouterNetworkInterface)
-
-	RouterOutputType_STANDARD = RouterOutputType.AddMember("STANDARD", smithyprelude.Unit)
-
-	RouterOutputType_MEDIACONNECT_FLOW = RouterOutputType.AddMember("MEDIACONNECT_FLOW", smithyprelude.Unit)
-
-	RouterOutputType_MEDIALIVE_INPUT = RouterOutputType.AddMember("MEDIALIVE_INPUT", smithyprelude.Unit)
-
-	RouterOutputState_CREATING = RouterOutputState.AddMember("CREATING", smithyprelude.Unit)
-
-	RouterOutputState_STANDBY = RouterOutputState.AddMember("STANDBY", smithyprelude.Unit)
-
-	RouterOutputState_STARTING = RouterOutputState.AddMember("STARTING", smithyprelude.Unit)
-
-	RouterOutputState_ACTIVE = RouterOutputState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RouterOutputState_STOPPING = RouterOutputState.AddMember("STOPPING", smithyprelude.Unit)
-
-	RouterOutputState_DELETING = RouterOutputState.AddMember("DELETING", smithyprelude.Unit)
-
-	RouterOutputState_UPDATING = RouterOutputState.AddMember("UPDATING", smithyprelude.Unit)
-
-	RouterOutputState_ERROR = RouterOutputState.AddMember("ERROR", smithyprelude.Unit)
-
-	RouterOutputState_RECOVERING = RouterOutputState.AddMember("RECOVERING", smithyprelude.Unit)
-
-	RouterOutputState_MIGRATING = RouterOutputState.AddMember("MIGRATING", smithyprelude.Unit)
-
-	RouterOutputRoutedState_ROUTED = RouterOutputRoutedState.AddMember("ROUTED", smithyprelude.Unit)
-
-	RouterOutputRoutedState_ROUTING = RouterOutputRoutedState.AddMember("ROUTING", smithyprelude.Unit)
-
-	RouterOutputRoutedState_UNROUTED = RouterOutputRoutedState.AddMember("UNROUTED", smithyprelude.Unit)
-
-	ListedRouterOutput_Name = ListedRouterOutput.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	ListedRouterOutput_Arn = ListedRouterOutput.AddMember("Arn", _RouterOutputArn, &smithytraits.JSONName{Name: "arn"})
-
-	ListedRouterOutput_Id = ListedRouterOutput.AddMember("Id", smithyprelude.String, &smithytraits.JSONName{Name: "id"})
-
-	ListedRouterOutput_OutputType = ListedRouterOutput.AddMember("OutputType", RouterOutputType, &smithytraits.JSONName{Name: "outputType"})
-
-	ListedRouterOutput_State = ListedRouterOutput.AddMember("State", RouterOutputState, &smithytraits.JSONName{Name: "state"})
-
-	ListedRouterOutput_RoutedState = ListedRouterOutput.AddMember("RoutedState", RouterOutputRoutedState, &smithytraits.JSONName{Name: "routedState"})
-
-	ListedRouterOutput_RegionName = ListedRouterOutput.AddMember("RegionName", smithyprelude.String, &smithytraits.JSONName{Name: "regionName"})
-
-	ListedRouterOutput_AvailabilityZone = ListedRouterOutput.AddMember("AvailabilityZone", smithyprelude.String, &smithytraits.JSONName{Name: "availabilityZone"})
-
-	ListedRouterOutput_MaximumBitrate = ListedRouterOutput.AddMember("MaximumBitrate", smithyprelude.Long, &smithytraits.JSONName{Name: "maximumBitrate"})
-
-	ListedRouterOutput_RoutingScope = ListedRouterOutput.AddMember("RoutingScope", RoutingScope, &smithytraits.JSONName{Name: "routingScope"})
-
-	ListedRouterOutput_CreatedAt = ListedRouterOutput.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "createdAt"})
-
-	ListedRouterOutput_UpdatedAt = ListedRouterOutput.AddMember("UpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "updatedAt"})
-
-	ListedRouterOutput_MessageCount = ListedRouterOutput.AddMember("MessageCount", smithyprelude.Integer, &smithytraits.JSONName{Name: "messageCount"})
-
-	ListedRouterOutput_RoutedInputArn = ListedRouterOutput.AddMember("RoutedInputArn", _RouterInputArn, &smithytraits.JSONName{Name: "routedInputArn"})
-
-	ListedRouterOutput_NetworkInterfaceArn = ListedRouterOutput.AddMember("NetworkInterfaceArn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "networkInterfaceArn"})
-
-	ListedRouterOutput_MaintenanceScheduleType = ListedRouterOutput.AddMember("MaintenanceScheduleType", MaintenanceScheduleType, &smithytraits.JSONName{Name: "maintenanceScheduleType"})
-
-	ListedRouterOutput_MaintenanceSchedule = ListedRouterOutput.AddMember("MaintenanceSchedule", MaintenanceSchedule, &smithytraits.JSONName{Name: "maintenanceSchedule"})
-
-	_ListedRouterOutputList_member = _ListedRouterOutputList.AddMember("member", ListedRouterOutput)
-
-	PreferredDayTimeMaintenanceConfiguration_Day = PreferredDayTimeMaintenanceConfiguration.AddMember("Day", Day, &smithytraits.JSONName{Name: "day"})
-
-	PreferredDayTimeMaintenanceConfiguration_Time = PreferredDayTimeMaintenanceConfiguration.AddMember("Time", smithyprelude.String, &smithytraits.JSONName{Name: "time"})
-
-	MaintenanceConfiguration_PreferredDayTime = MaintenanceConfiguration.AddMember("PreferredDayTime", PreferredDayTimeMaintenanceConfiguration, &smithytraits.JSONName{Name: "preferredDayTime"})
-
-	MaintenanceConfiguration_Default = MaintenanceConfiguration.AddMember("Default", DefaultMaintenanceConfiguration, &smithytraits.JSONName{Name: "default"})
-
-	MaintenanceType_PREFERRED_DAY_TIME = MaintenanceType.AddMember("PREFERRED_DAY_TIME", smithyprelude.Unit)
-
-	MaintenanceType_DEFAULT = MaintenanceType.AddMember("DEFAULT", smithyprelude.Unit)
-
-	MediaConnectFlowRouterInputConfiguration_FlowArn = MediaConnectFlowRouterInputConfiguration.AddMember("FlowArn", _FlowArn, &smithytraits.JSONName{Name: "flowArn"})
-
-	MediaConnectFlowRouterInputConfiguration_FlowOutputArn = MediaConnectFlowRouterInputConfiguration.AddMember("FlowOutputArn", _FlowOutputArn, &smithytraits.JSONName{Name: "flowOutputArn"})
-
-	MediaConnectFlowRouterInputConfiguration_SourceTransitDecryption = MediaConnectFlowRouterInputConfiguration.AddMember("SourceTransitDecryption", FlowTransitEncryption, &smithytraits.JSONName{Name: "sourceTransitDecryption"})
-
-	MediaConnectFlowRouterOutputConfiguration_FlowArn = MediaConnectFlowRouterOutputConfiguration.AddMember("FlowArn", _FlowArn, &smithytraits.JSONName{Name: "flowArn"})
-
-	MediaConnectFlowRouterOutputConfiguration_FlowSourceArn = MediaConnectFlowRouterOutputConfiguration.AddMember("FlowSourceArn", _FlowSourceArn, &smithytraits.JSONName{Name: "flowSourceArn"})
-
-	MediaConnectFlowRouterOutputConfiguration_DestinationTransitEncryption = MediaConnectFlowRouterOutputConfiguration.AddMember("DestinationTransitEncryption", FlowTransitEncryption, &smithytraits.JSONName{Name: "destinationTransitEncryption"})
-
-	MediaLiveChannelPipelineId_PIPELINE_0 = MediaLiveChannelPipelineId.AddMember("PIPELINE_0", smithyprelude.Unit)
-
-	MediaLiveChannelPipelineId_PIPELINE_1 = MediaLiveChannelPipelineId.AddMember("PIPELINE_1", smithyprelude.Unit)
-
-	MediaLiveTransitEncryptionKeyType_SECRETS_MANAGER = MediaLiveTransitEncryptionKeyType.AddMember("SECRETS_MANAGER", smithyprelude.Unit)
-
-	MediaLiveTransitEncryptionKeyType_AUTOMATIC = MediaLiveTransitEncryptionKeyType.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	MediaLiveTransitEncryptionKeyConfiguration_SecretsManager = MediaLiveTransitEncryptionKeyConfiguration.AddMember("SecretsManager", SecretsManagerEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "secretsManager"})
-
-	MediaLiveTransitEncryptionKeyConfiguration_Automatic = MediaLiveTransitEncryptionKeyConfiguration.AddMember("Automatic", AutomaticEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "automatic"})
-
-	MediaLiveTransitEncryption_EncryptionKeyType = MediaLiveTransitEncryption.AddMember("EncryptionKeyType", MediaLiveTransitEncryptionKeyType, &smithytraits.JSONName{Name: "encryptionKeyType"})
-
-	MediaLiveTransitEncryption_EncryptionKeyConfiguration = MediaLiveTransitEncryption.AddMember("EncryptionKeyConfiguration", MediaLiveTransitEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "encryptionKeyConfiguration"})
-
-	MediaLiveChannelRouterInputConfiguration_MediaLiveChannelArn = MediaLiveChannelRouterInputConfiguration.AddMember("MediaLiveChannelArn", _MediaLiveChannelArn, &smithytraits.JSONName{Name: "mediaLiveChannelArn"})
-
-	MediaLiveChannelRouterInputConfiguration_MediaLivePipelineId = MediaLiveChannelRouterInputConfiguration.AddMember("MediaLivePipelineId", MediaLiveChannelPipelineId, &smithytraits.JSONName{Name: "mediaLivePipelineId"})
-
-	MediaLiveChannelRouterInputConfiguration_MediaLiveChannelOutputName = MediaLiveChannelRouterInputConfiguration.AddMember("MediaLiveChannelOutputName", smithyprelude.String, &smithytraits.JSONName{Name: "mediaLiveChannelOutputName"})
-
-	MediaLiveChannelRouterInputConfiguration_SourceTransitDecryption = MediaLiveChannelRouterInputConfiguration.AddMember("SourceTransitDecryption", MediaLiveTransitEncryption, &smithytraits.JSONName{Name: "sourceTransitDecryption"})
-
-	MediaLiveInputPipelineId_PIPELINE_0 = MediaLiveInputPipelineId.AddMember("PIPELINE_0", smithyprelude.Unit)
-
-	MediaLiveInputPipelineId_PIPELINE_1 = MediaLiveInputPipelineId.AddMember("PIPELINE_1", smithyprelude.Unit)
-
-	MediaLiveInputRouterOutputConfiguration_MediaLiveInputArn = MediaLiveInputRouterOutputConfiguration.AddMember("MediaLiveInputArn", _MediaLiveInputArn, &smithytraits.JSONName{Name: "mediaLiveInputArn"})
-
-	MediaLiveInputRouterOutputConfiguration_MediaLivePipelineId = MediaLiveInputRouterOutputConfiguration.AddMember("MediaLivePipelineId", MediaLiveInputPipelineId, &smithytraits.JSONName{Name: "mediaLivePipelineId"})
-
-	MediaLiveInputRouterOutputConfiguration_DestinationTransitEncryption = MediaLiveInputRouterOutputConfiguration.AddMember("DestinationTransitEncryption", MediaLiveTransitEncryption, &smithytraits.JSONName{Name: "destinationTransitEncryption"})
-
-	MergeRouterInputProtocolConfiguration_Rtp = MergeRouterInputProtocolConfiguration.AddMember("Rtp", RtpRouterInputConfiguration, &smithytraits.JSONName{Name: "rtp"})
-
-	MergeRouterInputProtocolConfiguration_Rist = MergeRouterInputProtocolConfiguration.AddMember("Rist", RistRouterInputConfiguration, &smithytraits.JSONName{Name: "rist"})
-
-	_MergeRouterInputProtocolConfigurationList_member = _MergeRouterInputProtocolConfigurationList.AddMember("member", MergeRouterInputProtocolConfiguration)
-
-	MergeRouterInputConfiguration_NetworkInterfaceArn = MergeRouterInputConfiguration.AddMember("NetworkInterfaceArn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "networkInterfaceArn"})
-
-	MergeRouterInputConfiguration_ProtocolConfigurations = MergeRouterInputConfiguration.AddMember("ProtocolConfigurations", _MergeRouterInputProtocolConfigurationList, &smithytraits.JSONName{Name: "protocolConfigurations"})
-
-	MergeRouterInputConfiguration_MergeRecoveryWindowMilliseconds = MergeRouterInputConfiguration.AddMember("MergeRecoveryWindowMilliseconds", smithyprelude.Long, &smithytraits.JSONName{Name: "mergeRecoveryWindowMilliseconds"})
-
-	MergeRouterInputIndexedStreamDetails_SourceIndex = MergeRouterInputIndexedStreamDetails.AddMember("SourceIndex", smithyprelude.Integer, &smithytraits.JSONName{Name: "sourceIndex"})
-
-	MergeRouterInputIndexedStreamDetails_SourceIpAddress = MergeRouterInputIndexedStreamDetails.AddMember("SourceIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "sourceIpAddress"})
-
-	MergeRouterInputStreamDetails_SourceIndexZeroStreamDetails = MergeRouterInputStreamDetails.AddMember("SourceIndexZeroStreamDetails", MergeRouterInputIndexedStreamDetails, &smithytraits.JSONName{Name: "sourceIndexZeroStreamDetails"})
-
-	MergeRouterInputStreamDetails_SourceIndexOneStreamDetails = MergeRouterInputStreamDetails.AddMember("SourceIndexOneStreamDetails", MergeRouterInputIndexedStreamDetails, &smithytraits.JSONName{Name: "sourceIndexOneStreamDetails"})
-
-	Messages_Errors = Messages.AddMember("Errors", ___listOfString, &smithytraits.JSONName{Name: "errors"})
-
-	NdiMediaInfo_Streams = NdiMediaInfo.AddMember("Streams", ___listOfNdiMediaStreamInfo, &smithytraits.JSONName{Name: "streams"})
-
-	NdiSourceMetadataInfo_ActiveSource = NdiSourceMetadataInfo.AddMember("ActiveSource", NdiSourceInfo, &smithytraits.JSONName{Name: "activeSource"})
-
-	NdiSourceMetadataInfo_DiscoveredSources = NdiSourceMetadataInfo.AddMember("DiscoveredSources", ___listOfNdiSourceInfo, &smithytraits.JSONName{Name: "discoveredSources"})
-
-	NdiSourceMetadataInfo_MediaInfo = NdiSourceMetadataInfo.AddMember("MediaInfo", NdiMediaInfo, &smithytraits.JSONName{Name: "mediaInfo"})
-
-	NdiSourceMetadataInfo_Messages = NdiSourceMetadataInfo.AddMember("Messages", ___listOfMessageDetail, &smithytraits.JSONName{Name: "messages"})
-
-	PublicRouterNetworkInterfaceRule_Cidr = PublicRouterNetworkInterfaceRule.AddMember("Cidr", smithyprelude.String, &smithytraits.JSONName{Name: "cidr"})
-
-	_NetworkInterfaceRuleList_member = _NetworkInterfaceRuleList.AddMember("member", PublicRouterNetworkInterfaceRule)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	PublicRouterNetworkInterfaceConfiguration_AllowRules = PublicRouterNetworkInterfaceConfiguration.AddMember("AllowRules", _NetworkInterfaceRuleList, &smithytraits.JSONName{Name: "allowRules"})
-
-	RistRouterOutputConfiguration_DestinationAddress = RistRouterOutputConfiguration.AddMember("DestinationAddress", smithyprelude.String, &smithytraits.JSONName{Name: "destinationAddress"})
-
-	RistRouterOutputConfiguration_DestinationPort = RistRouterOutputConfiguration.AddMember("DestinationPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "destinationPort"})
-
-	RouterContentQualityAnalysisConfiguration_ContentLevel = RouterContentQualityAnalysisConfiguration.AddMember("ContentLevel", ContentQualityAnalysisFeatureConfiguration, &smithytraits.JSONName{Name: "contentLevel"})
-
-	RouterContentQualityAnalysisType_CONTENT_LEVEL = RouterContentQualityAnalysisType.AddMember("CONTENT_LEVEL", smithyprelude.Unit)
-
-	RouterInputProtocolConfiguration_Rist = RouterInputProtocolConfiguration.AddMember("Rist", RistRouterInputConfiguration, &smithytraits.JSONName{Name: "rist"})
-
-	RouterInputProtocolConfiguration_SrtListener = RouterInputProtocolConfiguration.AddMember("SrtListener", SrtListenerRouterInputConfiguration, &smithytraits.JSONName{Name: "srtListener"})
-
-	RouterInputProtocolConfiguration_SrtCaller = RouterInputProtocolConfiguration.AddMember("SrtCaller", SrtCallerRouterInputConfiguration, &smithytraits.JSONName{Name: "srtCaller"})
-
-	RouterInputProtocolConfiguration_Rtp = RouterInputProtocolConfiguration.AddMember("Rtp", RtpRouterInputConfiguration, &smithytraits.JSONName{Name: "rtp"})
-
-	RouterInputProtocol_RTP = RouterInputProtocol.AddMember("RTP", smithyprelude.Unit)
-
-	RouterInputProtocol_RIST = RouterInputProtocol.AddMember("RIST", smithyprelude.Unit)
-
-	RouterInputProtocol_SRT_CALLER = RouterInputProtocol.AddMember("SRT_CALLER", smithyprelude.Unit)
-
-	RouterInputProtocol_SRT_LISTENER = RouterInputProtocol.AddMember("SRT_LISTENER", smithyprelude.Unit)
-
-	StandardRouterInputConfiguration_NetworkInterfaceArn = StandardRouterInputConfiguration.AddMember("NetworkInterfaceArn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "networkInterfaceArn"})
-
-	StandardRouterInputConfiguration_ProtocolConfiguration = StandardRouterInputConfiguration.AddMember("ProtocolConfiguration", RouterInputProtocolConfiguration, &smithytraits.JSONName{Name: "protocolConfiguration"})
-
-	StandardRouterInputConfiguration_Protocol = StandardRouterInputConfiguration.AddMember("Protocol", RouterInputProtocol, &smithytraits.JSONName{Name: "protocol"})
-
-	RouterInputConfiguration_Standard = RouterInputConfiguration.AddMember("Standard", StandardRouterInputConfiguration, &smithytraits.JSONName{Name: "standard"})
-
-	RouterInputConfiguration_MediaLiveChannel = RouterInputConfiguration.AddMember("MediaLiveChannel", MediaLiveChannelRouterInputConfiguration, &smithytraits.JSONName{Name: "mediaLiveChannel"})
-
-	RouterInputConfiguration_Failover = RouterInputConfiguration.AddMember("Failover", FailoverRouterInputConfiguration, &smithytraits.JSONName{Name: "failover"})
-
-	RouterInputConfiguration_MediaConnectFlow = RouterInputConfiguration.AddMember("MediaConnectFlow", MediaConnectFlowRouterInputConfiguration, &smithytraits.JSONName{Name: "mediaConnectFlow"})
-
-	RouterInputConfiguration_Merge = RouterInputConfiguration.AddMember("Merge", MergeRouterInputConfiguration, &smithytraits.JSONName{Name: "merge"})
-
-	RouterInputTier_INPUT_100 = RouterInputTier.AddMember("INPUT_100", smithyprelude.Unit)
-
-	RouterInputTier_INPUT_50 = RouterInputTier.AddMember("INPUT_50", smithyprelude.Unit)
-
-	RouterInputTier_INPUT_20 = RouterInputTier.AddMember("INPUT_20", smithyprelude.Unit)
-
-	RouterInputMessage_Code = RouterInputMessage.AddMember("Code", smithyprelude.String, &smithytraits.JSONName{Name: "code"})
-
-	RouterInputMessage_Message = RouterInputMessage.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	_RouterInputMessages_member = _RouterInputMessages.AddMember("member", RouterInputMessage)
-
-	RouterInputTransitEncryptionKeyType_SECRETS_MANAGER = RouterInputTransitEncryptionKeyType.AddMember("SECRETS_MANAGER", smithyprelude.Unit)
-
-	RouterInputTransitEncryptionKeyType_AUTOMATIC = RouterInputTransitEncryptionKeyType.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	RouterInputTransitEncryptionKeyConfiguration_SecretsManager = RouterInputTransitEncryptionKeyConfiguration.AddMember("SecretsManager", SecretsManagerEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "secretsManager"})
-
-	RouterInputTransitEncryptionKeyConfiguration_Automatic = RouterInputTransitEncryptionKeyConfiguration.AddMember("Automatic", AutomaticEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "automatic"})
-
-	RouterInputTransitEncryption_EncryptionKeyType = RouterInputTransitEncryption.AddMember("EncryptionKeyType", RouterInputTransitEncryptionKeyType, &smithytraits.JSONName{Name: "encryptionKeyType"})
-
-	RouterInputTransitEncryption_EncryptionKeyConfiguration = RouterInputTransitEncryption.AddMember("EncryptionKeyConfiguration", RouterInputTransitEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "encryptionKeyConfiguration"})
-
-	StandardRouterInputStreamDetails_SourceIpAddress = StandardRouterInputStreamDetails.AddMember("SourceIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "sourceIpAddress"})
-
-	RouterInputStreamDetails_Standard = RouterInputStreamDetails.AddMember("Standard", StandardRouterInputStreamDetails, &smithytraits.JSONName{Name: "standard"})
-
-	RouterInputStreamDetails_MediaLiveChannel = RouterInputStreamDetails.AddMember("MediaLiveChannel", MediaLiveChannelRouterInputStreamDetails, &smithytraits.JSONName{Name: "mediaLiveChannel"})
-
-	RouterInputStreamDetails_Failover = RouterInputStreamDetails.AddMember("Failover", FailoverRouterInputStreamDetails, &smithytraits.JSONName{Name: "failover"})
-
-	RouterInputStreamDetails_MediaConnectFlow = RouterInputStreamDetails.AddMember("MediaConnectFlow", MediaConnectFlowRouterInputStreamDetails, &smithytraits.JSONName{Name: "mediaConnectFlow"})
-
-	RouterInputStreamDetails_Merge = RouterInputStreamDetails.AddMember("Merge", MergeRouterInputStreamDetails, &smithytraits.JSONName{Name: "merge"})
-
-	RouterInput_Name = RouterInput.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	RouterInput_Arn = RouterInput.AddMember("Arn", _RouterInputArn, &smithytraits.JSONName{Name: "arn"})
-
-	RouterInput_Id = RouterInput.AddMember("Id", smithyprelude.String, &smithytraits.JSONName{Name: "id"})
-
-	RouterInput_State = RouterInput.AddMember("State", RouterInputState, &smithytraits.JSONName{Name: "state"})
-
-	RouterInput_InputType = RouterInput.AddMember("InputType", RouterInputType, &smithytraits.JSONName{Name: "inputType"})
-
-	RouterInput_Configuration = RouterInput.AddMember("Configuration", RouterInputConfiguration, &smithytraits.JSONName{Name: "configuration"})
-
-	RouterInput_RoutedOutputs = RouterInput.AddMember("RoutedOutputs", smithyprelude.Integer, &smithytraits.JSONName{Name: "routedOutputs"})
-
-	RouterInput_MaximumRoutedOutputs = RouterInput.AddMember("MaximumRoutedOutputs", smithyprelude.Integer, &smithytraits.JSONName{Name: "maximumRoutedOutputs"})
-
-	RouterInput_RegionName = RouterInput.AddMember("RegionName", smithyprelude.String, &smithytraits.JSONName{Name: "regionName"})
-
-	RouterInput_AvailabilityZone = RouterInput.AddMember("AvailabilityZone", smithyprelude.String, &smithytraits.JSONName{Name: "availabilityZone"})
-
-	RouterInput_MaximumBitrate = RouterInput.AddMember("MaximumBitrate", smithyprelude.Long, &smithytraits.JSONName{Name: "maximumBitrate"})
-
-	RouterInput_Tier = RouterInput.AddMember("Tier", RouterInputTier, &smithytraits.JSONName{Name: "tier"})
-
-	RouterInput_RoutingScope = RouterInput.AddMember("RoutingScope", RoutingScope, &smithytraits.JSONName{Name: "routingScope"})
-
-	RouterInput_CreatedAt = RouterInput.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "createdAt"})
-
-	RouterInput_UpdatedAt = RouterInput.AddMember("UpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "updatedAt"})
-
-	RouterInput_Messages = RouterInput.AddMember("Messages", _RouterInputMessages, &smithytraits.JSONName{Name: "messages"})
-
-	RouterInput_TransitEncryption = RouterInput.AddMember("TransitEncryption", RouterInputTransitEncryption, &smithytraits.JSONName{Name: "transitEncryption"})
-
-	RouterInput_Tags = RouterInput.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	RouterInput_StreamDetails = RouterInput.AddMember("StreamDetails", RouterInputStreamDetails, &smithytraits.JSONName{Name: "streamDetails"})
-
-	RouterInput_IpAddress = RouterInput.AddMember("IpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "ipAddress"})
-
-	RouterInput_MaintenanceType = RouterInput.AddMember("MaintenanceType", MaintenanceType, &smithytraits.JSONName{Name: "maintenanceType"})
-
-	RouterInput_MaintenanceConfiguration = RouterInput.AddMember("MaintenanceConfiguration", MaintenanceConfiguration, &smithytraits.JSONName{Name: "maintenanceConfiguration"})
-
-	RouterInput_MaintenanceScheduleType = RouterInput.AddMember("MaintenanceScheduleType", MaintenanceScheduleType, &smithytraits.JSONName{Name: "maintenanceScheduleType"})
-
-	RouterInput_MaintenanceSchedule = RouterInput.AddMember("MaintenanceSchedule", MaintenanceSchedule, &smithytraits.JSONName{Name: "maintenanceSchedule"})
-
-	RouterInput_ContentQualityAnalysisType = RouterInput.AddMember("ContentQualityAnalysisType", RouterContentQualityAnalysisType, &smithytraits.JSONName{Name: "contentQualityAnalysisType"})
-
-	RouterInput_ContentQualityAnalysisConfiguration = RouterInput.AddMember("ContentQualityAnalysisConfiguration", RouterContentQualityAnalysisConfiguration, &smithytraits.JSONName{Name: "contentQualityAnalysisConfiguration"})
-
-	_RouterInputArnList_member = _RouterInputArnList.AddMember("member", _RouterInputArn)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	_RouterNetworkInterfaceArnList_member = _RouterNetworkInterfaceArnList.AddMember("member", _RouterNetworkInterfaceArn)
-
-	_RoutingScopeList_member = _RoutingScopeList.AddMember("member", RoutingScope)
-
-	_RouterInputTypeList_member = _RouterInputTypeList.AddMember("member", RouterInputType)
-
-	RouterInputFilter_NameContains = RouterInputFilter.AddMember("NameContains", _StringList, &smithytraits.JSONName{Name: "nameContains"})
-
-	RouterInputFilter_RegionNames = RouterInputFilter.AddMember("RegionNames", _StringList, &smithytraits.JSONName{Name: "regionNames"})
-
-	RouterInputFilter_NetworkInterfaceArns = RouterInputFilter.AddMember("NetworkInterfaceArns", _RouterNetworkInterfaceArnList, &smithytraits.JSONName{Name: "networkInterfaceArns"})
-
-	RouterInputFilter_RoutingScopes = RouterInputFilter.AddMember("RoutingScopes", _RoutingScopeList, &smithytraits.JSONName{Name: "routingScopes"})
-
-	RouterInputFilter_InputTypes = RouterInputFilter.AddMember("InputTypes", _RouterInputTypeList, &smithytraits.JSONName{Name: "inputTypes"})
-
-	_RouterInputFilterList_member = _RouterInputFilterList.AddMember("member", RouterInputFilter)
-
-	_RouterInputList_member = _RouterInputList.AddMember("member", RouterInput)
-
-	TransportMediaInfo_Programs = TransportMediaInfo.AddMember("Programs", ___listOfTransportStreamProgram, &smithytraits.JSONName{Name: "programs"})
-
-	RouterInputMetadata_TransportStreamMediaInfo = RouterInputMetadata.AddMember("TransportStreamMediaInfo", TransportMediaInfo, &smithytraits.JSONName{Name: "transportStreamMediaInfo"})
-
-	RouterInputServiceQuotaExceededException_Message = RouterInputServiceQuotaExceededException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	RouterInputSourceMetadataDetails_SourceMetadataMessages = RouterInputSourceMetadataDetails.AddMember("SourceMetadataMessages", _RouterInputMessages, &smithytraits.JSONName{Name: "sourceMetadataMessages"})
-
-	RouterInputSourceMetadataDetails_Timestamp = RouterInputSourceMetadataDetails.AddMember("Timestamp", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "timestamp"})
-
-	RouterInputSourceMetadataDetails_RouterInputMetadata = RouterInputSourceMetadataDetails.AddMember("RouterInputMetadata", RouterInputMetadata, &smithytraits.JSONName{Name: "routerInputMetadata"})
-
-	RouterInputThumbnailDetails_ThumbnailMessages = RouterInputThumbnailDetails.AddMember("ThumbnailMessages", _RouterInputMessages, &smithytraits.JSONName{Name: "thumbnailMessages"})
-
-	RouterInputThumbnailDetails_Thumbnail = RouterInputThumbnailDetails.AddMember("Thumbnail", smithyprelude.Blob, &smithytraits.JSONName{Name: "thumbnail"})
-
-	RouterInputThumbnailDetails_Timecode = RouterInputThumbnailDetails.AddMember("Timecode", smithyprelude.String, &smithytraits.JSONName{Name: "timecode"})
-
-	RouterInputThumbnailDetails_Timestamp = RouterInputThumbnailDetails.AddMember("Timestamp", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "timestamp"})
-
-	_SecurityGroupIdList_member = _SecurityGroupIdList.AddMember("member", smithyprelude.String)
-
-	VpcRouterNetworkInterfaceConfiguration_SecurityGroupIds = VpcRouterNetworkInterfaceConfiguration.AddMember("SecurityGroupIds", _SecurityGroupIdList, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	VpcRouterNetworkInterfaceConfiguration_SubnetId = VpcRouterNetworkInterfaceConfiguration.AddMember("SubnetId", smithyprelude.String, &smithytraits.JSONName{Name: "subnetId"})
-
-	RouterNetworkInterfaceConfiguration_Public = RouterNetworkInterfaceConfiguration.AddMember("Public", PublicRouterNetworkInterfaceConfiguration, &smithytraits.JSONName{Name: "public"})
-
-	RouterNetworkInterfaceConfiguration_Vpc = RouterNetworkInterfaceConfiguration.AddMember("Vpc", VpcRouterNetworkInterfaceConfiguration, &smithytraits.JSONName{Name: "vpc"})
-
-	RouterNetworkInterface_Name = RouterNetworkInterface.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	RouterNetworkInterface_Arn = RouterNetworkInterface.AddMember("Arn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "arn"})
-
-	RouterNetworkInterface_Id = RouterNetworkInterface.AddMember("Id", smithyprelude.String, &smithytraits.JSONName{Name: "id"})
-
-	RouterNetworkInterface_State = RouterNetworkInterface.AddMember("State", RouterNetworkInterfaceState, &smithytraits.JSONName{Name: "state"})
-
-	RouterNetworkInterface_NetworkInterfaceType = RouterNetworkInterface.AddMember("NetworkInterfaceType", RouterNetworkInterfaceType, &smithytraits.JSONName{Name: "networkInterfaceType"})
-
-	RouterNetworkInterface_Configuration = RouterNetworkInterface.AddMember("Configuration", RouterNetworkInterfaceConfiguration, &smithytraits.JSONName{Name: "configuration"})
-
-	RouterNetworkInterface_AssociatedOutputCount = RouterNetworkInterface.AddMember("AssociatedOutputCount", smithyprelude.Integer, &smithytraits.JSONName{Name: "associatedOutputCount"})
-
-	RouterNetworkInterface_AssociatedInputCount = RouterNetworkInterface.AddMember("AssociatedInputCount", smithyprelude.Integer, &smithytraits.JSONName{Name: "associatedInputCount"})
-
-	RouterNetworkInterface_RegionName = RouterNetworkInterface.AddMember("RegionName", smithyprelude.String, &smithytraits.JSONName{Name: "regionName"})
-
-	RouterNetworkInterface_CreatedAt = RouterNetworkInterface.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "createdAt"})
-
-	RouterNetworkInterface_UpdatedAt = RouterNetworkInterface.AddMember("UpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "updatedAt"})
-
-	RouterNetworkInterface_Tags = RouterNetworkInterface.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	_RouterNetworkInterfaceTypeList_member = _RouterNetworkInterfaceTypeList.AddMember("member", RouterNetworkInterfaceType)
-
-	RouterNetworkInterfaceFilter_RegionNames = RouterNetworkInterfaceFilter.AddMember("RegionNames", _StringList, &smithytraits.JSONName{Name: "regionNames"})
-
-	RouterNetworkInterfaceFilter_NetworkInterfaceTypes = RouterNetworkInterfaceFilter.AddMember("NetworkInterfaceTypes", _RouterNetworkInterfaceTypeList, &smithytraits.JSONName{Name: "networkInterfaceTypes"})
-
-	RouterNetworkInterfaceFilter_NameContains = RouterNetworkInterfaceFilter.AddMember("NameContains", _StringList, &smithytraits.JSONName{Name: "nameContains"})
-
-	_RouterNetworkInterfaceFilterList_member = _RouterNetworkInterfaceFilterList.AddMember("member", RouterNetworkInterfaceFilter)
-
-	_RouterNetworkInterfaceList_member = _RouterNetworkInterfaceList.AddMember("member", RouterNetworkInterface)
-
-	RouterNetworkInterfaceServiceQuotaExceededException_Message = RouterNetworkInterfaceServiceQuotaExceededException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	SrtEncryptionConfiguration_EncryptionKey = SrtEncryptionConfiguration.AddMember("EncryptionKey", SecretsManagerEncryptionKeyConfiguration, &smithytraits.JSONName{Name: "encryptionKey"})
-
-	SrtListenerRouterOutputConfiguration_Port = SrtListenerRouterOutputConfiguration.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	SrtListenerRouterOutputConfiguration_MinimumLatencyMilliseconds = SrtListenerRouterOutputConfiguration.AddMember("MinimumLatencyMilliseconds", smithyprelude.Long, &smithytraits.JSONName{Name: "minimumLatencyMilliseconds"})
-
-	SrtListenerRouterOutputConfiguration_EncryptionConfiguration = SrtListenerRouterOutputConfiguration.AddMember("EncryptionConfiguration", SrtEncryptionConfiguration, &smithytraits.JSONName{Name: "encryptionConfiguration"})
-
-	TlsEncryptionType_PUBLIC = TlsEncryptionType.AddMember("PUBLIC", smithyprelude.Unit)
-
-	TlsEncryptionConfiguration_Public = TlsEncryptionConfiguration.AddMember("Public", PublicTlsEncryptionConfiguration, &smithytraits.JSONName{Name: "public"})
-
-	TlsEncryption_EncryptionType = TlsEncryption.AddMember("EncryptionType", TlsEncryptionType, &smithytraits.JSONName{Name: "encryptionType"})
-
-	TlsEncryption_EncryptionConfiguration = TlsEncryption.AddMember("EncryptionConfiguration", TlsEncryptionConfiguration, &smithytraits.JSONName{Name: "encryptionConfiguration"})
-
-	RtmpPushRouterOutputConfiguration_DestinationAddress = RtmpPushRouterOutputConfiguration.AddMember("DestinationAddress", smithyprelude.String, &smithytraits.JSONName{Name: "destinationAddress"})
-
-	RtmpPushRouterOutputConfiguration_DestinationPort = RtmpPushRouterOutputConfiguration.AddMember("DestinationPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "destinationPort"})
-
-	RtmpPushRouterOutputConfiguration_ApplicationName = RtmpPushRouterOutputConfiguration.AddMember("ApplicationName", smithyprelude.String, &smithytraits.JSONName{Name: "applicationName"})
-
-	RtmpPushRouterOutputConfiguration_StreamName = RtmpPushRouterOutputConfiguration.AddMember("StreamName", smithyprelude.String, &smithytraits.JSONName{Name: "streamName"})
-
-	RtmpPushRouterOutputConfiguration_TlsEncryption = RtmpPushRouterOutputConfiguration.AddMember("TlsEncryption", TlsEncryption, &smithytraits.JSONName{Name: "tlsEncryption"})
-
-	SrtCallerRouterOutputConfiguration_DestinationAddress = SrtCallerRouterOutputConfiguration.AddMember("DestinationAddress", smithyprelude.String, &smithytraits.JSONName{Name: "destinationAddress"})
-
-	SrtCallerRouterOutputConfiguration_DestinationPort = SrtCallerRouterOutputConfiguration.AddMember("DestinationPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "destinationPort"})
-
-	SrtCallerRouterOutputConfiguration_MinimumLatencyMilliseconds = SrtCallerRouterOutputConfiguration.AddMember("MinimumLatencyMilliseconds", smithyprelude.Long, &smithytraits.JSONName{Name: "minimumLatencyMilliseconds"})
-
-	SrtCallerRouterOutputConfiguration_StreamId = SrtCallerRouterOutputConfiguration.AddMember("StreamId", smithyprelude.String, &smithytraits.JSONName{Name: "streamId"})
-
-	SrtCallerRouterOutputConfiguration_EncryptionConfiguration = SrtCallerRouterOutputConfiguration.AddMember("EncryptionConfiguration", SrtEncryptionConfiguration, &smithytraits.JSONName{Name: "encryptionConfiguration"})
-
-	RtpRouterOutputConfiguration_DestinationAddress = RtpRouterOutputConfiguration.AddMember("DestinationAddress", smithyprelude.String, &smithytraits.JSONName{Name: "destinationAddress"})
-
-	RtpRouterOutputConfiguration_DestinationPort = RtpRouterOutputConfiguration.AddMember("DestinationPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "destinationPort"})
-
-	RtpRouterOutputConfiguration_ForwardErrorCorrection = RtpRouterOutputConfiguration.AddMember("ForwardErrorCorrection", ForwardErrorCorrectionState, &smithytraits.JSONName{Name: "forwardErrorCorrection"})
-
-	RouterOutputProtocolConfiguration_Rist = RouterOutputProtocolConfiguration.AddMember("Rist", RistRouterOutputConfiguration, &smithytraits.JSONName{Name: "rist"})
-
-	RouterOutputProtocolConfiguration_SrtListener = RouterOutputProtocolConfiguration.AddMember("SrtListener", SrtListenerRouterOutputConfiguration, &smithytraits.JSONName{Name: "srtListener"})
-
-	RouterOutputProtocolConfiguration_RtmpPush = RouterOutputProtocolConfiguration.AddMember("RtmpPush", RtmpPushRouterOutputConfiguration, &smithytraits.JSONName{Name: "rtmpPush"})
-
-	RouterOutputProtocolConfiguration_SrtCaller = RouterOutputProtocolConfiguration.AddMember("SrtCaller", SrtCallerRouterOutputConfiguration, &smithytraits.JSONName{Name: "srtCaller"})
-
-	RouterOutputProtocolConfiguration_Rtp = RouterOutputProtocolConfiguration.AddMember("Rtp", RtpRouterOutputConfiguration, &smithytraits.JSONName{Name: "rtp"})
-
-	RouterOutputProtocol_RTP = RouterOutputProtocol.AddMember("RTP", smithyprelude.Unit)
-
-	RouterOutputProtocol_RIST = RouterOutputProtocol.AddMember("RIST", smithyprelude.Unit)
-
-	RouterOutputProtocol_SRT_CALLER = RouterOutputProtocol.AddMember("SRT_CALLER", smithyprelude.Unit)
-
-	RouterOutputProtocol_SRT_LISTENER = RouterOutputProtocol.AddMember("SRT_LISTENER", smithyprelude.Unit)
-
-	RouterOutputProtocol_RTMP_PUSH = RouterOutputProtocol.AddMember("RTMP_PUSH", smithyprelude.Unit)
-
-	StandardRouterOutputConfiguration_NetworkInterfaceArn = StandardRouterOutputConfiguration.AddMember("NetworkInterfaceArn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "networkInterfaceArn"})
-
-	StandardRouterOutputConfiguration_ProtocolConfiguration = StandardRouterOutputConfiguration.AddMember("ProtocolConfiguration", RouterOutputProtocolConfiguration, &smithytraits.JSONName{Name: "protocolConfiguration"})
-
-	StandardRouterOutputConfiguration_Protocol = StandardRouterOutputConfiguration.AddMember("Protocol", RouterOutputProtocol, &smithytraits.JSONName{Name: "protocol"})
-
-	RouterOutputConfiguration_Standard = RouterOutputConfiguration.AddMember("Standard", StandardRouterOutputConfiguration, &smithytraits.JSONName{Name: "standard"})
-
-	RouterOutputConfiguration_MediaConnectFlow = RouterOutputConfiguration.AddMember("MediaConnectFlow", MediaConnectFlowRouterOutputConfiguration, &smithytraits.JSONName{Name: "mediaConnectFlow"})
-
-	RouterOutputConfiguration_MediaLiveInput = RouterOutputConfiguration.AddMember("MediaLiveInput", MediaLiveInputRouterOutputConfiguration, &smithytraits.JSONName{Name: "mediaLiveInput"})
-
-	RouterOutputTier_OUTPUT_100 = RouterOutputTier.AddMember("OUTPUT_100", smithyprelude.Unit)
-
-	RouterOutputTier_OUTPUT_50 = RouterOutputTier.AddMember("OUTPUT_50", smithyprelude.Unit)
-
-	RouterOutputTier_OUTPUT_20 = RouterOutputTier.AddMember("OUTPUT_20", smithyprelude.Unit)
-
-	RouterOutputMessage_Code = RouterOutputMessage.AddMember("Code", smithyprelude.String, &smithytraits.JSONName{Name: "code"})
-
-	RouterOutputMessage_Message = RouterOutputMessage.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	_RouterOutputMessages_member = _RouterOutputMessages.AddMember("member", RouterOutputMessage)
-
-	StandardRouterOutputStreamDetails_DestinationIpAddress = StandardRouterOutputStreamDetails.AddMember("DestinationIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "destinationIpAddress"})
-
-	RouterOutputStreamDetails_Standard = RouterOutputStreamDetails.AddMember("Standard", StandardRouterOutputStreamDetails, &smithytraits.JSONName{Name: "standard"})
-
-	RouterOutputStreamDetails_MediaConnectFlow = RouterOutputStreamDetails.AddMember("MediaConnectFlow", MediaConnectFlowRouterOutputStreamDetails, &smithytraits.JSONName{Name: "mediaConnectFlow"})
-
-	RouterOutputStreamDetails_MediaLiveInput = RouterOutputStreamDetails.AddMember("MediaLiveInput", MediaLiveInputRouterOutputStreamDetails, &smithytraits.JSONName{Name: "mediaLiveInput"})
-
-	RouterOutput_Name = RouterOutput.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	RouterOutput_Arn = RouterOutput.AddMember("Arn", _RouterOutputArn, &smithytraits.JSONName{Name: "arn"})
-
-	RouterOutput_Id = RouterOutput.AddMember("Id", smithyprelude.String, &smithytraits.JSONName{Name: "id"})
-
-	RouterOutput_State = RouterOutput.AddMember("State", RouterOutputState, &smithytraits.JSONName{Name: "state"})
-
-	RouterOutput_OutputType = RouterOutput.AddMember("OutputType", RouterOutputType, &smithytraits.JSONName{Name: "outputType"})
-
-	RouterOutput_Configuration = RouterOutput.AddMember("Configuration", RouterOutputConfiguration, &smithytraits.JSONName{Name: "configuration"})
-
-	RouterOutput_RoutedState = RouterOutput.AddMember("RoutedState", RouterOutputRoutedState, &smithytraits.JSONName{Name: "routedState"})
-
-	RouterOutput_RegionName = RouterOutput.AddMember("RegionName", smithyprelude.String, &smithytraits.JSONName{Name: "regionName"})
-
-	RouterOutput_AvailabilityZone = RouterOutput.AddMember("AvailabilityZone", smithyprelude.String, &smithytraits.JSONName{Name: "availabilityZone"})
-
-	RouterOutput_MaximumBitrate = RouterOutput.AddMember("MaximumBitrate", smithyprelude.Long, &smithytraits.JSONName{Name: "maximumBitrate"})
-
-	RouterOutput_RoutingScope = RouterOutput.AddMember("RoutingScope", RoutingScope, &smithytraits.JSONName{Name: "routingScope"})
-
-	RouterOutput_Tier = RouterOutput.AddMember("Tier", RouterOutputTier, &smithytraits.JSONName{Name: "tier"})
-
-	RouterOutput_CreatedAt = RouterOutput.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "createdAt"})
-
-	RouterOutput_UpdatedAt = RouterOutput.AddMember("UpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "updatedAt"})
-
-	RouterOutput_Messages = RouterOutput.AddMember("Messages", _RouterOutputMessages, &smithytraits.JSONName{Name: "messages"})
-
-	RouterOutput_Tags = RouterOutput.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	RouterOutput_StreamDetails = RouterOutput.AddMember("StreamDetails", RouterOutputStreamDetails, &smithytraits.JSONName{Name: "streamDetails"})
-
-	RouterOutput_IpAddress = RouterOutput.AddMember("IpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "ipAddress"})
-
-	RouterOutput_RoutedInputArn = RouterOutput.AddMember("RoutedInputArn", _RouterInputArn, &smithytraits.JSONName{Name: "routedInputArn"})
-
-	RouterOutput_MaintenanceType = RouterOutput.AddMember("MaintenanceType", MaintenanceType, &smithytraits.JSONName{Name: "maintenanceType"})
-
-	RouterOutput_MaintenanceConfiguration = RouterOutput.AddMember("MaintenanceConfiguration", MaintenanceConfiguration, &smithytraits.JSONName{Name: "maintenanceConfiguration"})
-
-	RouterOutput_MaintenanceScheduleType = RouterOutput.AddMember("MaintenanceScheduleType", MaintenanceScheduleType, &smithytraits.JSONName{Name: "maintenanceScheduleType"})
-
-	RouterOutput_MaintenanceSchedule = RouterOutput.AddMember("MaintenanceSchedule", MaintenanceSchedule, &smithytraits.JSONName{Name: "maintenanceSchedule"})
-
-	RouterOutput_FabricConfiguration = RouterOutput.AddMember("FabricConfiguration", FabricConfiguration, &smithytraits.JSONName{Name: "fabricConfiguration"})
-
-	_RouterOutputArnList_member = _RouterOutputArnList.AddMember("member", _RouterOutputArn)
-
-	_RouterOutputTypeList_member = _RouterOutputTypeList.AddMember("member", RouterOutputType)
-
-	RouterOutputFilter_RegionNames = RouterOutputFilter.AddMember("RegionNames", _StringList, &smithytraits.JSONName{Name: "regionNames"})
-
-	RouterOutputFilter_NetworkInterfaceArns = RouterOutputFilter.AddMember("NetworkInterfaceArns", _RouterNetworkInterfaceArnList, &smithytraits.JSONName{Name: "networkInterfaceArns"})
-
-	RouterOutputFilter_RoutingScopes = RouterOutputFilter.AddMember("RoutingScopes", _RoutingScopeList, &smithytraits.JSONName{Name: "routingScopes"})
-
-	RouterOutputFilter_OutputTypes = RouterOutputFilter.AddMember("OutputTypes", _RouterOutputTypeList, &smithytraits.JSONName{Name: "outputTypes"})
-
-	RouterOutputFilter_RoutedInputArns = RouterOutputFilter.AddMember("RoutedInputArns", _RouterInputArnList, &smithytraits.JSONName{Name: "routedInputArns"})
-
-	RouterOutputFilter_NameContains = RouterOutputFilter.AddMember("NameContains", _StringList, &smithytraits.JSONName{Name: "nameContains"})
-
-	_RouterOutputFilterList_member = _RouterOutputFilterList.AddMember("member", RouterOutputFilter)
-
-	_RouterOutputList_member = _RouterOutputList.AddMember("member", RouterOutput)
-
-	RouterOutputServiceQuotaExceededException_Message = RouterOutputServiceQuotaExceededException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	ThumbnailDetails_FlowArn = ThumbnailDetails.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	ThumbnailDetails_Thumbnail = ThumbnailDetails.AddMember("Thumbnail", smithyprelude.String, &smithytraits.JSONName{Name: "thumbnail"})
-
-	ThumbnailDetails_ThumbnailMessages = ThumbnailDetails.AddMember("ThumbnailMessages", ___listOfMessageDetail, &smithytraits.JSONName{Name: "thumbnailMessages"})
-
-	ThumbnailDetails_Timecode = ThumbnailDetails.AddMember("Timecode", smithyprelude.String, &smithytraits.JSONName{Name: "timecode"})
-
-	ThumbnailDetails_Timestamp = ThumbnailDetails.AddMember("Timestamp", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "timestamp"})
-
-	TooManyRequestsException_Message = TooManyRequestsException.AddMember("Message", smithyprelude.String, &smithytraits.JSONName{Name: "message"})
-
-	UpdateBridgeFlowSourceRequest_FlowArn = UpdateBridgeFlowSourceRequest.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	UpdateBridgeFlowSourceRequest_FlowVpcInterfaceAttachment = UpdateBridgeFlowSourceRequest.AddMember("FlowVpcInterfaceAttachment", VpcInterfaceAttachment, &smithytraits.JSONName{Name: "flowVpcInterfaceAttachment"})
-
-	UpdateBridgeNetworkOutputRequest_IpAddress = UpdateBridgeNetworkOutputRequest.AddMember("IpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "ipAddress"})
-
-	UpdateBridgeNetworkOutputRequest_NetworkName = UpdateBridgeNetworkOutputRequest.AddMember("NetworkName", smithyprelude.String, &smithytraits.JSONName{Name: "networkName"})
-
-	UpdateBridgeNetworkOutputRequest_Port = UpdateBridgeNetworkOutputRequest.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	UpdateBridgeNetworkOutputRequest_Protocol = UpdateBridgeNetworkOutputRequest.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	UpdateBridgeNetworkOutputRequest_Ttl = UpdateBridgeNetworkOutputRequest.AddMember("Ttl", smithyprelude.Integer, &smithytraits.JSONName{Name: "ttl"})
-
-	UpdateBridgeNetworkSourceRequest_MulticastIp = UpdateBridgeNetworkSourceRequest.AddMember("MulticastIp", smithyprelude.String, &smithytraits.JSONName{Name: "multicastIp"})
-
-	UpdateBridgeNetworkSourceRequest_MulticastSourceSettings = UpdateBridgeNetworkSourceRequest.AddMember("MulticastSourceSettings", MulticastSourceSettings, &smithytraits.JSONName{Name: "multicastSourceSettings"})
-
-	UpdateBridgeNetworkSourceRequest_NetworkName = UpdateBridgeNetworkSourceRequest.AddMember("NetworkName", smithyprelude.String, &smithytraits.JSONName{Name: "networkName"})
-
-	UpdateBridgeNetworkSourceRequest_Port = UpdateBridgeNetworkSourceRequest.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	UpdateBridgeNetworkSourceRequest_Protocol = UpdateBridgeNetworkSourceRequest.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	UpdateEgressGatewayBridgeRequest_MaxBitrate = UpdateEgressGatewayBridgeRequest.AddMember("MaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxBitrate"})
-
-	UpdateEncryption_Algorithm = UpdateEncryption.AddMember("Algorithm", Algorithm, &smithytraits.JSONName{Name: "algorithm"})
-
-	UpdateEncryption_ConstantInitializationVector = UpdateEncryption.AddMember("ConstantInitializationVector", smithyprelude.String, &smithytraits.JSONName{Name: "constantInitializationVector"})
-
-	UpdateEncryption_DeviceId = UpdateEncryption.AddMember("DeviceId", smithyprelude.String, &smithytraits.JSONName{Name: "deviceId"})
-
-	UpdateEncryption_KeyType = UpdateEncryption.AddMember("KeyType", KeyType, &smithytraits.JSONName{Name: "keyType"})
-
-	UpdateEncryption_Region = UpdateEncryption.AddMember("Region", smithyprelude.String, &smithytraits.JSONName{Name: "region"})
-
-	UpdateEncryption_ResourceId = UpdateEncryption.AddMember("ResourceId", smithyprelude.String, &smithytraits.JSONName{Name: "resourceId"})
-
-	UpdateEncryption_RoleArn = UpdateEncryption.AddMember("RoleArn", smithyprelude.String, &smithytraits.JSONName{Name: "roleArn"})
-
-	UpdateEncryption_SecretArn = UpdateEncryption.AddMember("SecretArn", smithyprelude.String, &smithytraits.JSONName{Name: "secretArn"})
-
-	UpdateEncryption_Url = UpdateEncryption.AddMember("Url", smithyprelude.String, &smithytraits.JSONName{Name: "url"})
-
-	UpdateFailoverConfig_FailoverMode = UpdateFailoverConfig.AddMember("FailoverMode", FailoverMode, &smithytraits.JSONName{Name: "failoverMode"})
-
-	UpdateFailoverConfig_RecoveryWindow = UpdateFailoverConfig.AddMember("RecoveryWindow", smithyprelude.Integer, &smithytraits.JSONName{Name: "recoveryWindow"})
-
-	UpdateFailoverConfig_SourcePriority = UpdateFailoverConfig.AddMember("SourcePriority", SourcePriority, &smithytraits.JSONName{Name: "sourcePriority"})
-
-	UpdateFailoverConfig_State = UpdateFailoverConfig.AddMember("State", State, &smithytraits.JSONName{Name: "state"})
-
-	UpdateGatewayBridgeSourceRequest_BridgeArn = UpdateGatewayBridgeSourceRequest.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	UpdateGatewayBridgeSourceRequest_VpcInterfaceAttachment = UpdateGatewayBridgeSourceRequest.AddMember("VpcInterfaceAttachment", VpcInterfaceAttachment, &smithytraits.JSONName{Name: "vpcInterfaceAttachment"})
-
-	UpdateIngressGatewayBridgeRequest_MaxBitrate = UpdateIngressGatewayBridgeRequest.AddMember("MaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxBitrate"})
-
-	UpdateIngressGatewayBridgeRequest_MaxOutputs = UpdateIngressGatewayBridgeRequest.AddMember("MaxOutputs", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxOutputs"})
-
-	UpdateMaintenance_MaintenanceDay = UpdateMaintenance.AddMember("MaintenanceDay", MaintenanceDay, &smithytraits.JSONName{Name: "maintenanceDay"})
-
-	UpdateMaintenance_MaintenanceScheduledDate = UpdateMaintenance.AddMember("MaintenanceScheduledDate", smithyprelude.String, &smithytraits.JSONName{Name: "maintenanceScheduledDate"})
-
-	UpdateMaintenance_MaintenanceStartHour = UpdateMaintenance.AddMember("MaintenanceStartHour", smithyprelude.String, &smithytraits.JSONName{Name: "maintenanceStartHour"})
-
-	AddBridgeOutputsRequest_BridgeArn = AddBridgeOutputsRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	AddBridgeOutputsRequest_Outputs = AddBridgeOutputsRequest.AddMember("Outputs", ___listOfAddBridgeOutputRequest, &smithytraits.JSONName{Name: "outputs"})
-
-	AddBridgeOutputsResponse_BridgeArn = AddBridgeOutputsResponse.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	AddBridgeOutputsResponse_Outputs = AddBridgeOutputsResponse.AddMember("Outputs", ___listOfBridgeOutput, &smithytraits.JSONName{Name: "outputs"})
-
-	AddBridgeSourcesRequest_BridgeArn = AddBridgeSourcesRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	AddBridgeSourcesRequest_Sources = AddBridgeSourcesRequest.AddMember("Sources", ___listOfAddBridgeSourceRequest, &smithytraits.JSONName{Name: "sources"})
-
-	AddBridgeSourcesResponse_BridgeArn = AddBridgeSourcesResponse.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	AddBridgeSourcesResponse_Sources = AddBridgeSourcesResponse.AddMember("Sources", ___listOfBridgeSource, &smithytraits.JSONName{Name: "sources"})
-
-	AddFlowMediaStreamsRequest_FlowArn = AddFlowMediaStreamsRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	AddFlowMediaStreamsRequest_MediaStreams = AddFlowMediaStreamsRequest.AddMember("MediaStreams", ___listOfAddMediaStreamRequest, &smithytraits.JSONName{Name: "mediaStreams"})
-
-	AddFlowMediaStreamsResponse_FlowArn = AddFlowMediaStreamsResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	AddFlowMediaStreamsResponse_MediaStreams = AddFlowMediaStreamsResponse.AddMember("MediaStreams", ___listOfMediaStream, &smithytraits.JSONName{Name: "mediaStreams"})
-
-	AddFlowOutputsRequest_FlowArn = AddFlowOutputsRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	AddFlowOutputsRequest_Outputs = AddFlowOutputsRequest.AddMember("Outputs", ___listOfAddOutputRequest, &smithytraits.JSONName{Name: "outputs"})
-
-	AddFlowOutputsResponse_FlowArn = AddFlowOutputsResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	AddFlowOutputsResponse_Outputs = AddFlowOutputsResponse.AddMember("Outputs", ___listOfOutput, &smithytraits.JSONName{Name: "outputs"})
-
-	AddFlowSourcesRequest_FlowArn = AddFlowSourcesRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	AddFlowSourcesRequest_Sources = AddFlowSourcesRequest.AddMember("Sources", ___listOfSetSourceRequest, &smithytraits.JSONName{Name: "sources"})
-
-	AddFlowSourcesResponse_FlowArn = AddFlowSourcesResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	AddFlowSourcesResponse_Sources = AddFlowSourcesResponse.AddMember("Sources", ___listOfSource, &smithytraits.JSONName{Name: "sources"})
-
-	AddFlowVpcInterfacesRequest_FlowArn = AddFlowVpcInterfacesRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	AddFlowVpcInterfacesRequest_VpcInterfaces = AddFlowVpcInterfacesRequest.AddMember("VpcInterfaces", ___listOfVpcInterfaceRequest, &smithytraits.JSONName{Name: "vpcInterfaces"})
-
-	AddFlowVpcInterfacesResponse_FlowArn = AddFlowVpcInterfacesResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	AddFlowVpcInterfacesResponse_VpcInterfaces = AddFlowVpcInterfacesResponse.AddMember("VpcInterfaces", ___listOfVpcInterface, &smithytraits.JSONName{Name: "vpcInterfaces"})
-
-	BatchGetRouterInputRequest_Arns = BatchGetRouterInputRequest.AddMember("Arns", _RouterInputArnList, &smithytraits.HTTPQuery{Name: "arns"})
-
-	BatchGetRouterInputResponse_RouterInputs = BatchGetRouterInputResponse.AddMember("RouterInputs", _RouterInputList, &smithytraits.JSONName{Name: "routerInputs"})
-
-	BatchGetRouterInputResponse_Errors = BatchGetRouterInputResponse.AddMember("Errors", _BatchGetRouterInputErrorList, &smithytraits.JSONName{Name: "errors"})
-
-	BatchGetRouterNetworkInterfaceRequest_Arns = BatchGetRouterNetworkInterfaceRequest.AddMember("Arns", _RouterNetworkInterfaceArnList, &smithytraits.HTTPQuery{Name: "arns"})
-
-	BatchGetRouterNetworkInterfaceResponse_RouterNetworkInterfaces = BatchGetRouterNetworkInterfaceResponse.AddMember("RouterNetworkInterfaces", _RouterNetworkInterfaceList, &smithytraits.JSONName{Name: "routerNetworkInterfaces"})
-
-	BatchGetRouterNetworkInterfaceResponse_Errors = BatchGetRouterNetworkInterfaceResponse.AddMember("Errors", _BatchGetRouterNetworkInterfaceErrorList, &smithytraits.JSONName{Name: "errors"})
-
-	BatchGetRouterOutputRequest_Arns = BatchGetRouterOutputRequest.AddMember("Arns", _RouterOutputArnList, &smithytraits.HTTPQuery{Name: "arns"})
-
-	BatchGetRouterOutputResponse_RouterOutputs = BatchGetRouterOutputResponse.AddMember("RouterOutputs", _RouterOutputList, &smithytraits.JSONName{Name: "routerOutputs"})
-
-	BatchGetRouterOutputResponse_Errors = BatchGetRouterOutputResponse.AddMember("Errors", _BatchGetRouterOutputErrorList, &smithytraits.JSONName{Name: "errors"})
-
-	CreateBridgeRequest_EgressGatewayBridge = CreateBridgeRequest.AddMember("EgressGatewayBridge", AddEgressGatewayBridgeRequest, &smithytraits.JSONName{Name: "egressGatewayBridge"})
-
-	CreateBridgeRequest_IngressGatewayBridge = CreateBridgeRequest.AddMember("IngressGatewayBridge", AddIngressGatewayBridgeRequest, &smithytraits.JSONName{Name: "ingressGatewayBridge"})
-
-	CreateBridgeRequest_Name = CreateBridgeRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	CreateBridgeRequest_Outputs = CreateBridgeRequest.AddMember("Outputs", ___listOfAddBridgeOutputRequest, &smithytraits.JSONName{Name: "outputs"})
-
-	CreateBridgeRequest_PlacementArn = CreateBridgeRequest.AddMember("PlacementArn", smithyprelude.String, &smithytraits.JSONName{Name: "placementArn"})
-
-	CreateBridgeRequest_SourceFailoverConfig = CreateBridgeRequest.AddMember("SourceFailoverConfig", FailoverConfig, &smithytraits.JSONName{Name: "sourceFailoverConfig"})
-
-	CreateBridgeRequest_Sources = CreateBridgeRequest.AddMember("Sources", ___listOfAddBridgeSourceRequest, &smithytraits.JSONName{Name: "sources"})
-
-	CreateBridgeResponse_Bridge = CreateBridgeResponse.AddMember("Bridge", Bridge, &smithytraits.JSONName{Name: "bridge"})
-
-	CreateFlowRequest_AvailabilityZone = CreateFlowRequest.AddMember("AvailabilityZone", smithyprelude.String, &smithytraits.JSONName{Name: "availabilityZone"})
-
-	CreateFlowRequest_Entitlements = CreateFlowRequest.AddMember("Entitlements", ___listOfGrantEntitlementRequest, &smithytraits.JSONName{Name: "entitlements"})
-
-	CreateFlowRequest_MediaStreams = CreateFlowRequest.AddMember("MediaStreams", ___listOfAddMediaStreamRequest, &smithytraits.JSONName{Name: "mediaStreams"})
-
-	CreateFlowRequest_Name = CreateFlowRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	CreateFlowRequest_Outputs = CreateFlowRequest.AddMember("Outputs", ___listOfAddOutputRequest, &smithytraits.JSONName{Name: "outputs"})
-
-	CreateFlowRequest_Source = CreateFlowRequest.AddMember("Source", SetSourceRequest, &smithytraits.JSONName{Name: "source"})
-
-	CreateFlowRequest_SourceFailoverConfig = CreateFlowRequest.AddMember("SourceFailoverConfig", FailoverConfig, &smithytraits.JSONName{Name: "sourceFailoverConfig"})
-
-	CreateFlowRequest_Sources = CreateFlowRequest.AddMember("Sources", ___listOfSetSourceRequest, &smithytraits.JSONName{Name: "sources"})
-
-	CreateFlowRequest_VpcInterfaces = CreateFlowRequest.AddMember("VpcInterfaces", ___listOfVpcInterfaceRequest, &smithytraits.JSONName{Name: "vpcInterfaces"})
-
-	CreateFlowRequest_Maintenance = CreateFlowRequest.AddMember("Maintenance", AddMaintenance, &smithytraits.JSONName{Name: "maintenance"})
-
-	CreateFlowRequest_SourceMonitoringConfig = CreateFlowRequest.AddMember("SourceMonitoringConfig", MonitoringConfig, &smithytraits.JSONName{Name: "sourceMonitoringConfig"})
-
-	CreateFlowRequest_FlowSize = CreateFlowRequest.AddMember("FlowSize", FlowSize, &smithytraits.JSONName{Name: "flowSize"})
-
-	CreateFlowRequest_NdiConfig = CreateFlowRequest.AddMember("NdiConfig", NdiConfig, &smithytraits.JSONName{Name: "ndiConfig"})
-
-	CreateFlowRequest_EncodingConfig = CreateFlowRequest.AddMember("EncodingConfig", EncodingConfig, &smithytraits.JSONName{Name: "encodingConfig"})
-
-	CreateFlowRequest_FlowTags = CreateFlowRequest.AddMember("FlowTags", ___mapOfString, &smithytraits.JSONName{Name: "flowTags"})
-
-	CreateFlowResponse_Flow = CreateFlowResponse.AddMember("Flow", Flow, &smithytraits.JSONName{Name: "flow"})
-
-	CreateGatewayRequest_EgressCidrBlocks = CreateGatewayRequest.AddMember("EgressCidrBlocks", ___listOfString, &smithytraits.JSONName{Name: "egressCidrBlocks"})
-
-	CreateGatewayRequest_Name = CreateGatewayRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	CreateGatewayRequest_Networks = CreateGatewayRequest.AddMember("Networks", ___listOfGatewayNetwork, &smithytraits.JSONName{Name: "networks"})
-
-	CreateGatewayResponse_Gateway = CreateGatewayResponse.AddMember("Gateway", Gateway, &smithytraits.JSONName{Name: "gateway"})
-
-	CreateRouterInputRequest_Name = CreateRouterInputRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	CreateRouterInputRequest_Configuration = CreateRouterInputRequest.AddMember("Configuration", RouterInputConfiguration, &smithytraits.JSONName{Name: "configuration"})
-
-	CreateRouterInputRequest_MaximumBitrate = CreateRouterInputRequest.AddMember("MaximumBitrate", smithyprelude.Long, &smithytraits.JSONName{Name: "maximumBitrate"})
-
-	CreateRouterInputRequest_RoutingScope = CreateRouterInputRequest.AddMember("RoutingScope", RoutingScope, &smithytraits.JSONName{Name: "routingScope"})
-
-	CreateRouterInputRequest_Tier = CreateRouterInputRequest.AddMember("Tier", RouterInputTier, &smithytraits.JSONName{Name: "tier"})
-
-	CreateRouterInputRequest_RegionName = CreateRouterInputRequest.AddMember("RegionName", smithyprelude.String, &smithytraits.JSONName{Name: "regionName"})
-
-	CreateRouterInputRequest_AvailabilityZone = CreateRouterInputRequest.AddMember("AvailabilityZone", smithyprelude.String, &smithytraits.JSONName{Name: "availabilityZone"})
-
-	CreateRouterInputRequest_TransitEncryption = CreateRouterInputRequest.AddMember("TransitEncryption", RouterInputTransitEncryption, &smithytraits.JSONName{Name: "transitEncryption"})
-
-	CreateRouterInputRequest_MaintenanceConfiguration = CreateRouterInputRequest.AddMember("MaintenanceConfiguration", MaintenanceConfiguration, &smithytraits.JSONName{Name: "maintenanceConfiguration"})
-
-	CreateRouterInputRequest_Tags = CreateRouterInputRequest.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	CreateRouterInputRequest_ClientToken = CreateRouterInputRequest.AddMember("ClientToken", _ClientToken, &smithytraits.JSONName{Name: "clientToken"})
-
-	CreateRouterInputRequest_ContentQualityAnalysisConfiguration = CreateRouterInputRequest.AddMember("ContentQualityAnalysisConfiguration", RouterContentQualityAnalysisConfiguration, &smithytraits.JSONName{Name: "contentQualityAnalysisConfiguration"})
-
-	CreateRouterInputResponse_RouterInput = CreateRouterInputResponse.AddMember("RouterInput", RouterInput, &smithytraits.JSONName{Name: "routerInput"})
-
-	CreateRouterNetworkInterfaceRequest_Name = CreateRouterNetworkInterfaceRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	CreateRouterNetworkInterfaceRequest_Configuration = CreateRouterNetworkInterfaceRequest.AddMember("Configuration", RouterNetworkInterfaceConfiguration, &smithytraits.JSONName{Name: "configuration"})
-
-	CreateRouterNetworkInterfaceRequest_RegionName = CreateRouterNetworkInterfaceRequest.AddMember("RegionName", smithyprelude.String, &smithytraits.JSONName{Name: "regionName"})
-
-	CreateRouterNetworkInterfaceRequest_Tags = CreateRouterNetworkInterfaceRequest.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	CreateRouterNetworkInterfaceRequest_ClientToken = CreateRouterNetworkInterfaceRequest.AddMember("ClientToken", _ClientToken, &smithytraits.JSONName{Name: "clientToken"})
-
-	CreateRouterNetworkInterfaceResponse_RouterNetworkInterface = CreateRouterNetworkInterfaceResponse.AddMember("RouterNetworkInterface", RouterNetworkInterface, &smithytraits.JSONName{Name: "routerNetworkInterface"})
-
-	CreateRouterOutputRequest_Name = CreateRouterOutputRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	CreateRouterOutputRequest_Configuration = CreateRouterOutputRequest.AddMember("Configuration", RouterOutputConfiguration, &smithytraits.JSONName{Name: "configuration"})
-
-	CreateRouterOutputRequest_MaximumBitrate = CreateRouterOutputRequest.AddMember("MaximumBitrate", smithyprelude.Long, &smithytraits.JSONName{Name: "maximumBitrate"})
-
-	CreateRouterOutputRequest_RoutingScope = CreateRouterOutputRequest.AddMember("RoutingScope", RoutingScope, &smithytraits.JSONName{Name: "routingScope"})
-
-	CreateRouterOutputRequest_Tier = CreateRouterOutputRequest.AddMember("Tier", RouterOutputTier, &smithytraits.JSONName{Name: "tier"})
-
-	CreateRouterOutputRequest_RegionName = CreateRouterOutputRequest.AddMember("RegionName", smithyprelude.String, &smithytraits.JSONName{Name: "regionName"})
-
-	CreateRouterOutputRequest_AvailabilityZone = CreateRouterOutputRequest.AddMember("AvailabilityZone", smithyprelude.String, &smithytraits.JSONName{Name: "availabilityZone"})
-
-	CreateRouterOutputRequest_MaintenanceConfiguration = CreateRouterOutputRequest.AddMember("MaintenanceConfiguration", MaintenanceConfiguration, &smithytraits.JSONName{Name: "maintenanceConfiguration"})
-
-	CreateRouterOutputRequest_Tags = CreateRouterOutputRequest.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	CreateRouterOutputRequest_FabricConfiguration = CreateRouterOutputRequest.AddMember("FabricConfiguration", FabricConfiguration, &smithytraits.JSONName{Name: "fabricConfiguration"})
-
-	CreateRouterOutputRequest_ClientToken = CreateRouterOutputRequest.AddMember("ClientToken", _ClientToken, &smithytraits.JSONName{Name: "clientToken"})
-
-	CreateRouterOutputResponse_RouterOutput = CreateRouterOutputResponse.AddMember("RouterOutput", RouterOutput, &smithytraits.JSONName{Name: "routerOutput"})
-
-	DeleteBridgeRequest_BridgeArn = DeleteBridgeRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	DeleteBridgeResponse_BridgeArn = DeleteBridgeResponse.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	DeleteFlowRequest_FlowArn = DeleteFlowRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	DeleteFlowResponse_FlowArn = DeleteFlowResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	DeleteFlowResponse_Status = DeleteFlowResponse.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	DeleteGatewayRequest_GatewayArn = DeleteGatewayRequest.AddMember("GatewayArn", _GatewayArn, &smithytraits.HTTPLabel{})
-
-	DeleteGatewayResponse_GatewayArn = DeleteGatewayResponse.AddMember("GatewayArn", smithyprelude.String, &smithytraits.JSONName{Name: "gatewayArn"})
-
-	DeleteRouterInputRequest_Arn = DeleteRouterInputRequest.AddMember("Arn", _RouterInputArn, &smithytraits.HTTPLabel{})
-
-	DeleteRouterInputResponse_Arn = DeleteRouterInputResponse.AddMember("Arn", _RouterInputArn, &smithytraits.JSONName{Name: "arn"})
-
-	DeleteRouterInputResponse_Name = DeleteRouterInputResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	DeleteRouterInputResponse_State = DeleteRouterInputResponse.AddMember("State", RouterInputState, &smithytraits.JSONName{Name: "state"})
-
-	DeleteRouterNetworkInterfaceRequest_Arn = DeleteRouterNetworkInterfaceRequest.AddMember("Arn", _RouterNetworkInterfaceArn, &smithytraits.HTTPLabel{})
-
-	DeleteRouterNetworkInterfaceResponse_Arn = DeleteRouterNetworkInterfaceResponse.AddMember("Arn", _RouterNetworkInterfaceArn, &smithytraits.JSONName{Name: "arn"})
-
-	DeleteRouterNetworkInterfaceResponse_Name = DeleteRouterNetworkInterfaceResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	DeleteRouterNetworkInterfaceResponse_State = DeleteRouterNetworkInterfaceResponse.AddMember("State", RouterNetworkInterfaceState, &smithytraits.JSONName{Name: "state"})
-
-	DeleteRouterOutputRequest_Arn = DeleteRouterOutputRequest.AddMember("Arn", _RouterOutputArn, &smithytraits.HTTPLabel{})
-
-	DeleteRouterOutputResponse_Arn = DeleteRouterOutputResponse.AddMember("Arn", _RouterOutputArn, &smithytraits.JSONName{Name: "arn"})
-
-	DeleteRouterOutputResponse_Name = DeleteRouterOutputResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	DeleteRouterOutputResponse_State = DeleteRouterOutputResponse.AddMember("State", RouterOutputState, &smithytraits.JSONName{Name: "state"})
-
-	DeregisterGatewayInstanceRequest_Force = DeregisterGatewayInstanceRequest.AddMember("Force", smithyprelude.Boolean, &smithytraits.HTTPQuery{Name: "force"})
-
-	DeregisterGatewayInstanceRequest_GatewayInstanceArn = DeregisterGatewayInstanceRequest.AddMember("GatewayInstanceArn", _GatewayInstanceArn, &smithytraits.HTTPLabel{})
-
-	DeregisterGatewayInstanceResponse_GatewayInstanceArn = DeregisterGatewayInstanceResponse.AddMember("GatewayInstanceArn", smithyprelude.String, &smithytraits.JSONName{Name: "gatewayInstanceArn"})
-
-	DeregisterGatewayInstanceResponse_InstanceState = DeregisterGatewayInstanceResponse.AddMember("InstanceState", InstanceState, &smithytraits.JSONName{Name: "instanceState"})
-
-	DescribeBridgeRequest_BridgeArn = DescribeBridgeRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	DescribeBridgeResponse_Bridge = DescribeBridgeResponse.AddMember("Bridge", Bridge, &smithytraits.JSONName{Name: "bridge"})
-
-	DescribeFlowRequest_FlowArn = DescribeFlowRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	DescribeFlowResponse_Flow = DescribeFlowResponse.AddMember("Flow", Flow, &smithytraits.JSONName{Name: "flow"})
-
-	DescribeFlowResponse_Messages = DescribeFlowResponse.AddMember("Messages", Messages, &smithytraits.JSONName{Name: "messages"})
-
-	DescribeFlowSourceMetadataRequest_FlowArn = DescribeFlowSourceMetadataRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	DescribeFlowSourceMetadataResponse_FlowArn = DescribeFlowSourceMetadataResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	DescribeFlowSourceMetadataResponse_Messages = DescribeFlowSourceMetadataResponse.AddMember("Messages", ___listOfMessageDetail, &smithytraits.JSONName{Name: "messages"})
-
-	DescribeFlowSourceMetadataResponse_Timestamp = DescribeFlowSourceMetadataResponse.AddMember("Timestamp", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.JSONName{Name: "timestamp"})
-
-	DescribeFlowSourceMetadataResponse_TransportMediaInfo = DescribeFlowSourceMetadataResponse.AddMember("TransportMediaInfo", TransportMediaInfo, &smithytraits.JSONName{Name: "transportMediaInfo"})
-
-	DescribeFlowSourceMetadataResponse_NdiInfo = DescribeFlowSourceMetadataResponse.AddMember("NdiInfo", NdiSourceMetadataInfo, &smithytraits.JSONName{Name: "ndiInfo"})
-
-	DescribeFlowSourceThumbnailRequest_FlowArn = DescribeFlowSourceThumbnailRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	DescribeFlowSourceThumbnailResponse_ThumbnailDetails = DescribeFlowSourceThumbnailResponse.AddMember("ThumbnailDetails", ThumbnailDetails, &smithytraits.JSONName{Name: "thumbnailDetails"})
-
-	DescribeGatewayRequest_GatewayArn = DescribeGatewayRequest.AddMember("GatewayArn", _GatewayArn, &smithytraits.HTTPLabel{})
-
-	DescribeGatewayInstanceRequest_GatewayInstanceArn = DescribeGatewayInstanceRequest.AddMember("GatewayInstanceArn", _GatewayInstanceArn, &smithytraits.HTTPLabel{})
-
-	DescribeGatewayInstanceResponse_GatewayInstance = DescribeGatewayInstanceResponse.AddMember("GatewayInstance", GatewayInstance, &smithytraits.JSONName{Name: "gatewayInstance"})
-
-	DescribeGatewayResponse_Gateway = DescribeGatewayResponse.AddMember("Gateway", Gateway, &smithytraits.JSONName{Name: "gateway"})
-
-	DescribeOfferingRequest_OfferingArn = DescribeOfferingRequest.AddMember("OfferingArn", _OfferingArn, &smithytraits.HTTPLabel{})
-
-	DescribeOfferingResponse_Offering = DescribeOfferingResponse.AddMember("Offering", Offering, &smithytraits.JSONName{Name: "offering"})
-
-	DescribeReservationRequest_ReservationArn = DescribeReservationRequest.AddMember("ReservationArn", _ReservationArn, &smithytraits.HTTPLabel{})
-
-	DescribeReservationResponse_Reservation = DescribeReservationResponse.AddMember("Reservation", Reservation, &smithytraits.JSONName{Name: "reservation"})
-
-	GetRouterInputRequest_Arn = GetRouterInputRequest.AddMember("Arn", _RouterInputArn, &smithytraits.HTTPLabel{})
-
-	GetRouterInputResponse_RouterInput = GetRouterInputResponse.AddMember("RouterInput", RouterInput, &smithytraits.JSONName{Name: "routerInput"})
-
-	GetRouterInputSourceMetadataRequest_Arn = GetRouterInputSourceMetadataRequest.AddMember("Arn", _RouterInputArn, &smithytraits.HTTPLabel{})
-
-	GetRouterInputSourceMetadataResponse_Arn = GetRouterInputSourceMetadataResponse.AddMember("Arn", _RouterInputArn, &smithytraits.JSONName{Name: "arn"})
-
-	GetRouterInputSourceMetadataResponse_Name = GetRouterInputSourceMetadataResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	GetRouterInputSourceMetadataResponse_SourceMetadataDetails = GetRouterInputSourceMetadataResponse.AddMember("SourceMetadataDetails", RouterInputSourceMetadataDetails, &smithytraits.JSONName{Name: "sourceMetadataDetails"})
-
-	GetRouterInputThumbnailRequest_Arn = GetRouterInputThumbnailRequest.AddMember("Arn", _RouterInputArn, &smithytraits.HTTPLabel{})
-
-	GetRouterInputThumbnailResponse_Arn = GetRouterInputThumbnailResponse.AddMember("Arn", _RouterInputArn, &smithytraits.JSONName{Name: "arn"})
-
-	GetRouterInputThumbnailResponse_Name = GetRouterInputThumbnailResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	GetRouterInputThumbnailResponse_ThumbnailDetails = GetRouterInputThumbnailResponse.AddMember("ThumbnailDetails", RouterInputThumbnailDetails, &smithytraits.JSONName{Name: "thumbnailDetails"})
-
-	GetRouterNetworkInterfaceRequest_Arn = GetRouterNetworkInterfaceRequest.AddMember("Arn", _RouterNetworkInterfaceArn, &smithytraits.HTTPLabel{})
-
-	GetRouterNetworkInterfaceResponse_RouterNetworkInterface = GetRouterNetworkInterfaceResponse.AddMember("RouterNetworkInterface", RouterNetworkInterface, &smithytraits.JSONName{Name: "routerNetworkInterface"})
-
-	GetRouterOutputRequest_Arn = GetRouterOutputRequest.AddMember("Arn", _RouterOutputArn, &smithytraits.HTTPLabel{})
-
-	GetRouterOutputResponse_RouterOutput = GetRouterOutputResponse.AddMember("RouterOutput", RouterOutput, &smithytraits.JSONName{Name: "routerOutput"})
-
-	GrantFlowEntitlementsRequest_Entitlements = GrantFlowEntitlementsRequest.AddMember("Entitlements", ___listOfGrantEntitlementRequest, &smithytraits.JSONName{Name: "entitlements"})
-
-	GrantFlowEntitlementsRequest_FlowArn = GrantFlowEntitlementsRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	GrantFlowEntitlementsResponse_Entitlements = GrantFlowEntitlementsResponse.AddMember("Entitlements", ___listOfEntitlement, &smithytraits.JSONName{Name: "entitlements"})
-
-	GrantFlowEntitlementsResponse_FlowArn = GrantFlowEntitlementsResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	ListBridgesRequest_FilterArn = ListBridgesRequest.AddMember("FilterArn", smithyprelude.String, &smithytraits.HTTPQuery{Name: "filterArn"})
-
-	ListBridgesRequest_MaxResults = ListBridgesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListBridgesRequest_NextToken = ListBridgesRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListBridgesResponse_Bridges = ListBridgesResponse.AddMember("Bridges", ___listOfListedBridge, &smithytraits.JSONName{Name: "bridges"})
-
-	ListBridgesResponse_NextToken = ListBridgesResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListEntitlementsRequest_MaxResults = ListEntitlementsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListEntitlementsRequest_NextToken = ListEntitlementsRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListEntitlementsResponse_Entitlements = ListEntitlementsResponse.AddMember("Entitlements", ___listOfListedEntitlement, &smithytraits.JSONName{Name: "entitlements"})
-
-	ListEntitlementsResponse_NextToken = ListEntitlementsResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListFlowsRequest_MaxResults = ListFlowsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFlowsRequest_NextToken = ListFlowsRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFlowsResponse_Flows = ListFlowsResponse.AddMember("Flows", ___listOfListedFlow, &smithytraits.JSONName{Name: "flows"})
-
-	ListFlowsResponse_NextToken = ListFlowsResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListGatewayInstancesRequest_FilterArn = ListGatewayInstancesRequest.AddMember("FilterArn", smithyprelude.String, &smithytraits.HTTPQuery{Name: "filterArn"})
-
-	ListGatewayInstancesRequest_MaxResults = ListGatewayInstancesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListGatewayInstancesRequest_NextToken = ListGatewayInstancesRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListGatewayInstancesResponse_Instances = ListGatewayInstancesResponse.AddMember("Instances", ___listOfListedGatewayInstance, &smithytraits.JSONName{Name: "instances"})
-
-	ListGatewayInstancesResponse_NextToken = ListGatewayInstancesResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListGatewaysRequest_MaxResults = ListGatewaysRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListGatewaysRequest_NextToken = ListGatewaysRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListGatewaysResponse_Gateways = ListGatewaysResponse.AddMember("Gateways", ___listOfListedGateway, &smithytraits.JSONName{Name: "gateways"})
-
-	ListGatewaysResponse_NextToken = ListGatewaysResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListOfferingsRequest_MaxResults = ListOfferingsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListOfferingsRequest_NextToken = ListOfferingsRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListOfferingsResponse_NextToken = ListOfferingsResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListOfferingsResponse_Offerings = ListOfferingsResponse.AddMember("Offerings", ___listOfOffering, &smithytraits.JSONName{Name: "offerings"})
-
-	ListReservationsRequest_MaxResults = ListReservationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListReservationsRequest_NextToken = ListReservationsRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListReservationsResponse_NextToken = ListReservationsResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListReservationsResponse_Reservations = ListReservationsResponse.AddMember("Reservations", ___listOfReservation, &smithytraits.JSONName{Name: "reservations"})
-
-	ListRouterInputsRequest_MaxResults = ListRouterInputsRequest.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRouterInputsRequest_NextToken = ListRouterInputsRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRouterInputsRequest_Filters = ListRouterInputsRequest.AddMember("Filters", _RouterInputFilterList, &smithytraits.JSONName{Name: "filters"})
-
-	ListRouterInputsResponse_RouterInputs = ListRouterInputsResponse.AddMember("RouterInputs", _ListedRouterInputList, &smithytraits.JSONName{Name: "routerInputs"})
-
-	ListRouterInputsResponse_NextToken = ListRouterInputsResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListRouterNetworkInterfacesRequest_MaxResults = ListRouterNetworkInterfacesRequest.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRouterNetworkInterfacesRequest_NextToken = ListRouterNetworkInterfacesRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRouterNetworkInterfacesRequest_Filters = ListRouterNetworkInterfacesRequest.AddMember("Filters", _RouterNetworkInterfaceFilterList, &smithytraits.JSONName{Name: "filters"})
-
-	ListRouterNetworkInterfacesResponse_RouterNetworkInterfaces = ListRouterNetworkInterfacesResponse.AddMember("RouterNetworkInterfaces", _ListedRouterNetworkInterfaceList, &smithytraits.JSONName{Name: "routerNetworkInterfaces"})
-
-	ListRouterNetworkInterfacesResponse_NextToken = ListRouterNetworkInterfacesResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListRouterOutputsRequest_MaxResults = ListRouterOutputsRequest.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRouterOutputsRequest_NextToken = ListRouterOutputsRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRouterOutputsRequest_Filters = ListRouterOutputsRequest.AddMember("Filters", _RouterOutputFilterList, &smithytraits.JSONName{Name: "filters"})
-
-	ListRouterOutputsResponse_RouterOutputs = ListRouterOutputsResponse.AddMember("RouterOutputs", _ListedRouterOutputList, &smithytraits.JSONName{Name: "routerOutputs"})
-
-	ListRouterOutputsResponse_NextToken = ListRouterOutputsResponse.AddMember("NextToken", smithyprelude.String, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListTagsForGlobalResourceRequest_ResourceArn = ListTagsForGlobalResourceRequest.AddMember("ResourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	ListTagsForGlobalResourceResponse_Tags = ListTagsForGlobalResourceResponse.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	PurchaseOfferingRequest_OfferingArn = PurchaseOfferingRequest.AddMember("OfferingArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	PurchaseOfferingRequest_ReservationName = PurchaseOfferingRequest.AddMember("ReservationName", smithyprelude.String, &smithytraits.JSONName{Name: "reservationName"})
-
-	PurchaseOfferingRequest_Start = PurchaseOfferingRequest.AddMember("Start", smithyprelude.String, &smithytraits.JSONName{Name: "start"})
-
-	PurchaseOfferingResponse_Reservation = PurchaseOfferingResponse.AddMember("Reservation", Reservation, &smithytraits.JSONName{Name: "reservation"})
-
-	RemoveBridgeOutputRequest_BridgeArn = RemoveBridgeOutputRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	RemoveBridgeOutputRequest_OutputName = RemoveBridgeOutputRequest.AddMember("OutputName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	RemoveBridgeOutputResponse_BridgeArn = RemoveBridgeOutputResponse.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	RemoveBridgeOutputResponse_OutputName = RemoveBridgeOutputResponse.AddMember("OutputName", smithyprelude.String, &smithytraits.JSONName{Name: "outputName"})
-
-	RemoveBridgeSourceRequest_BridgeArn = RemoveBridgeSourceRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	RemoveBridgeSourceRequest_SourceName = RemoveBridgeSourceRequest.AddMember("SourceName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	RemoveBridgeSourceResponse_BridgeArn = RemoveBridgeSourceResponse.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	RemoveBridgeSourceResponse_SourceName = RemoveBridgeSourceResponse.AddMember("SourceName", smithyprelude.String, &smithytraits.JSONName{Name: "sourceName"})
-
-	RemoveFlowMediaStreamRequest_FlowArn = RemoveFlowMediaStreamRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	RemoveFlowMediaStreamRequest_MediaStreamName = RemoveFlowMediaStreamRequest.AddMember("MediaStreamName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	RemoveFlowMediaStreamResponse_FlowArn = RemoveFlowMediaStreamResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	RemoveFlowMediaStreamResponse_MediaStreamName = RemoveFlowMediaStreamResponse.AddMember("MediaStreamName", smithyprelude.String, &smithytraits.JSONName{Name: "mediaStreamName"})
-
-	RemoveFlowOutputRequest_FlowArn = RemoveFlowOutputRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	RemoveFlowOutputRequest_OutputArn = RemoveFlowOutputRequest.AddMember("OutputArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	RemoveFlowOutputResponse_FlowArn = RemoveFlowOutputResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	RemoveFlowOutputResponse_OutputArn = RemoveFlowOutputResponse.AddMember("OutputArn", smithyprelude.String, &smithytraits.JSONName{Name: "outputArn"})
-
-	RemoveFlowSourceRequest_FlowArn = RemoveFlowSourceRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	RemoveFlowSourceRequest_SourceArn = RemoveFlowSourceRequest.AddMember("SourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	RemoveFlowSourceResponse_FlowArn = RemoveFlowSourceResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	RemoveFlowSourceResponse_SourceArn = RemoveFlowSourceResponse.AddMember("SourceArn", smithyprelude.String, &smithytraits.JSONName{Name: "sourceArn"})
-
-	RemoveFlowVpcInterfaceRequest_FlowArn = RemoveFlowVpcInterfaceRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	RemoveFlowVpcInterfaceRequest_VpcInterfaceName = RemoveFlowVpcInterfaceRequest.AddMember("VpcInterfaceName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	RemoveFlowVpcInterfaceResponse_FlowArn = RemoveFlowVpcInterfaceResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	RemoveFlowVpcInterfaceResponse_NonDeletedNetworkInterfaceIds = RemoveFlowVpcInterfaceResponse.AddMember("NonDeletedNetworkInterfaceIds", ___listOfString, &smithytraits.JSONName{Name: "nonDeletedNetworkInterfaceIds"})
-
-	RemoveFlowVpcInterfaceResponse_VpcInterfaceName = RemoveFlowVpcInterfaceResponse.AddMember("VpcInterfaceName", smithyprelude.String, &smithytraits.JSONName{Name: "vpcInterfaceName"})
-
-	RestartRouterInputRequest_Arn = RestartRouterInputRequest.AddMember("Arn", _RouterInputArn, &smithytraits.HTTPLabel{})
-
-	RestartRouterInputResponse_Arn = RestartRouterInputResponse.AddMember("Arn", _RouterInputArn, &smithytraits.JSONName{Name: "arn"})
-
-	RestartRouterInputResponse_Name = RestartRouterInputResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	RestartRouterInputResponse_State = RestartRouterInputResponse.AddMember("State", RouterInputState, &smithytraits.JSONName{Name: "state"})
-
-	RestartRouterOutputRequest_Arn = RestartRouterOutputRequest.AddMember("Arn", _RouterOutputArn, &smithytraits.HTTPLabel{})
-
-	RestartRouterOutputResponse_Arn = RestartRouterOutputResponse.AddMember("Arn", _RouterOutputArn, &smithytraits.JSONName{Name: "arn"})
-
-	RestartRouterOutputResponse_Name = RestartRouterOutputResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	RestartRouterOutputResponse_State = RestartRouterOutputResponse.AddMember("State", RouterOutputState, &smithytraits.JSONName{Name: "state"})
-
-	RevokeFlowEntitlementRequest_EntitlementArn = RevokeFlowEntitlementRequest.AddMember("EntitlementArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	RevokeFlowEntitlementRequest_FlowArn = RevokeFlowEntitlementRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	RevokeFlowEntitlementResponse_EntitlementArn = RevokeFlowEntitlementResponse.AddMember("EntitlementArn", smithyprelude.String, &smithytraits.JSONName{Name: "entitlementArn"})
-
-	RevokeFlowEntitlementResponse_FlowArn = RevokeFlowEntitlementResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	StartFlowRequest_FlowArn = StartFlowRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	StartFlowResponse_FlowArn = StartFlowResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	StartFlowResponse_Status = StartFlowResponse.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	StartRouterInputRequest_Arn = StartRouterInputRequest.AddMember("Arn", _RouterInputArn, &smithytraits.HTTPLabel{})
-
-	StartRouterInputResponse_Arn = StartRouterInputResponse.AddMember("Arn", _RouterInputArn, &smithytraits.JSONName{Name: "arn"})
-
-	StartRouterInputResponse_Name = StartRouterInputResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	StartRouterInputResponse_State = StartRouterInputResponse.AddMember("State", RouterInputState, &smithytraits.JSONName{Name: "state"})
-
-	StartRouterInputResponse_MaintenanceScheduleType = StartRouterInputResponse.AddMember("MaintenanceScheduleType", MaintenanceScheduleType, &smithytraits.JSONName{Name: "maintenanceScheduleType"})
-
-	StartRouterInputResponse_MaintenanceSchedule = StartRouterInputResponse.AddMember("MaintenanceSchedule", MaintenanceSchedule, &smithytraits.JSONName{Name: "maintenanceSchedule"})
-
-	StartRouterOutputRequest_Arn = StartRouterOutputRequest.AddMember("Arn", _RouterOutputArn, &smithytraits.HTTPLabel{})
-
-	StartRouterOutputResponse_Arn = StartRouterOutputResponse.AddMember("Arn", _RouterOutputArn, &smithytraits.JSONName{Name: "arn"})
-
-	StartRouterOutputResponse_Name = StartRouterOutputResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	StartRouterOutputResponse_State = StartRouterOutputResponse.AddMember("State", RouterOutputState, &smithytraits.JSONName{Name: "state"})
-
-	StartRouterOutputResponse_MaintenanceScheduleType = StartRouterOutputResponse.AddMember("MaintenanceScheduleType", MaintenanceScheduleType, &smithytraits.JSONName{Name: "maintenanceScheduleType"})
-
-	StartRouterOutputResponse_MaintenanceSchedule = StartRouterOutputResponse.AddMember("MaintenanceSchedule", MaintenanceSchedule, &smithytraits.JSONName{Name: "maintenanceSchedule"})
-
-	StopFlowRequest_FlowArn = StopFlowRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	StopFlowResponse_FlowArn = StopFlowResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	StopFlowResponse_Status = StopFlowResponse.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	StopRouterInputRequest_Arn = StopRouterInputRequest.AddMember("Arn", _RouterInputArn, &smithytraits.HTTPLabel{})
-
-	StopRouterInputResponse_Arn = StopRouterInputResponse.AddMember("Arn", _RouterInputArn, &smithytraits.JSONName{Name: "arn"})
-
-	StopRouterInputResponse_Name = StopRouterInputResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	StopRouterInputResponse_State = StopRouterInputResponse.AddMember("State", RouterInputState, &smithytraits.JSONName{Name: "state"})
-
-	StopRouterOutputRequest_Arn = StopRouterOutputRequest.AddMember("Arn", _RouterOutputArn, &smithytraits.HTTPLabel{})
-
-	StopRouterOutputResponse_Arn = StopRouterOutputResponse.AddMember("Arn", _RouterOutputArn, &smithytraits.JSONName{Name: "arn"})
-
-	StopRouterOutputResponse_Name = StopRouterOutputResponse.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	StopRouterOutputResponse_State = StopRouterOutputResponse.AddMember("State", RouterOutputState, &smithytraits.JSONName{Name: "state"})
-
-	TagGlobalResourceRequest_ResourceArn = TagGlobalResourceRequest.AddMember("ResourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	TagGlobalResourceRequest_Tags = TagGlobalResourceRequest.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", ___mapOfString, &smithytraits.JSONName{Name: "tags"})
-
-	TakeRouterInputRequest_RouterOutputArn = TakeRouterInputRequest.AddMember("RouterOutputArn", _RouterOutputArn, &smithytraits.HTTPLabel{})
-
-	TakeRouterInputRequest_RouterInputArn = TakeRouterInputRequest.AddMember("RouterInputArn", _RouterInputArn, &smithytraits.JSONName{Name: "routerInputArn"})
-
-	TakeRouterInputResponse_RoutedState = TakeRouterInputResponse.AddMember("RoutedState", RouterOutputRoutedState, &smithytraits.JSONName{Name: "routedState"})
-
-	TakeRouterInputResponse_RouterOutputArn = TakeRouterInputResponse.AddMember("RouterOutputArn", _RouterOutputArn, &smithytraits.JSONName{Name: "routerOutputArn"})
-
-	TakeRouterInputResponse_RouterOutputName = TakeRouterInputResponse.AddMember("RouterOutputName", smithyprelude.String, &smithytraits.JSONName{Name: "routerOutputName"})
-
-	TakeRouterInputResponse_RouterInputArn = TakeRouterInputResponse.AddMember("RouterInputArn", _RouterInputArn, &smithytraits.JSONName{Name: "routerInputArn"})
-
-	TakeRouterInputResponse_RouterInputName = TakeRouterInputResponse.AddMember("RouterInputName", smithyprelude.String, &smithytraits.JSONName{Name: "routerInputName"})
-
-	UntagGlobalResourceRequest_ResourceArn = UntagGlobalResourceRequest.AddMember("ResourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UntagGlobalResourceRequest_TagKeys = UntagGlobalResourceRequest.AddMember("TagKeys", ___listOfString, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", ___listOfString, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateBridgeRequest_BridgeArn = UpdateBridgeRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	UpdateBridgeRequest_EgressGatewayBridge = UpdateBridgeRequest.AddMember("EgressGatewayBridge", UpdateEgressGatewayBridgeRequest, &smithytraits.JSONName{Name: "egressGatewayBridge"})
-
-	UpdateBridgeRequest_IngressGatewayBridge = UpdateBridgeRequest.AddMember("IngressGatewayBridge", UpdateIngressGatewayBridgeRequest, &smithytraits.JSONName{Name: "ingressGatewayBridge"})
-
-	UpdateBridgeRequest_SourceFailoverConfig = UpdateBridgeRequest.AddMember("SourceFailoverConfig", UpdateFailoverConfig, &smithytraits.JSONName{Name: "sourceFailoverConfig"})
-
-	UpdateBridgeResponse_Bridge = UpdateBridgeResponse.AddMember("Bridge", Bridge, &smithytraits.JSONName{Name: "bridge"})
-
-	UpdateBridgeOutputRequest_BridgeArn = UpdateBridgeOutputRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	UpdateBridgeOutputRequest_NetworkOutput = UpdateBridgeOutputRequest.AddMember("NetworkOutput", UpdateBridgeNetworkOutputRequest, &smithytraits.JSONName{Name: "networkOutput"})
-
-	UpdateBridgeOutputRequest_OutputName = UpdateBridgeOutputRequest.AddMember("OutputName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateBridgeOutputResponse_BridgeArn = UpdateBridgeOutputResponse.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	UpdateBridgeOutputResponse_Output = UpdateBridgeOutputResponse.AddMember("Output", BridgeOutput, &smithytraits.JSONName{Name: "output"})
-
-	UpdateBridgeSourceRequest_BridgeArn = UpdateBridgeSourceRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	UpdateBridgeSourceRequest_FlowSource = UpdateBridgeSourceRequest.AddMember("FlowSource", UpdateBridgeFlowSourceRequest, &smithytraits.JSONName{Name: "flowSource"})
-
-	UpdateBridgeSourceRequest_NetworkSource = UpdateBridgeSourceRequest.AddMember("NetworkSource", UpdateBridgeNetworkSourceRequest, &smithytraits.JSONName{Name: "networkSource"})
-
-	UpdateBridgeSourceRequest_SourceName = UpdateBridgeSourceRequest.AddMember("SourceName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateBridgeSourceResponse_BridgeArn = UpdateBridgeSourceResponse.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	UpdateBridgeSourceResponse_Source = UpdateBridgeSourceResponse.AddMember("Source", BridgeSource, &smithytraits.JSONName{Name: "source"})
-
-	UpdateBridgeStateRequest_BridgeArn = UpdateBridgeStateRequest.AddMember("BridgeArn", _BridgeArn, &smithytraits.HTTPLabel{})
-
-	UpdateBridgeStateRequest_DesiredState = UpdateBridgeStateRequest.AddMember("DesiredState", DesiredState, &smithytraits.JSONName{Name: "desiredState"})
-
-	UpdateBridgeStateResponse_BridgeArn = UpdateBridgeStateResponse.AddMember("BridgeArn", smithyprelude.String, &smithytraits.JSONName{Name: "bridgeArn"})
-
-	UpdateBridgeStateResponse_DesiredState = UpdateBridgeStateResponse.AddMember("DesiredState", DesiredState, &smithytraits.JSONName{Name: "desiredState"})
-
-	UpdateFlowEntitlementRequest_Description = UpdateFlowEntitlementRequest.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	UpdateFlowEntitlementRequest_Encryption = UpdateFlowEntitlementRequest.AddMember("Encryption", UpdateEncryption, &smithytraits.JSONName{Name: "encryption"})
-
-	UpdateFlowEntitlementRequest_EntitlementArn = UpdateFlowEntitlementRequest.AddMember("EntitlementArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateFlowEntitlementRequest_EntitlementStatus = UpdateFlowEntitlementRequest.AddMember("EntitlementStatus", EntitlementStatus, &smithytraits.JSONName{Name: "entitlementStatus"})
-
-	UpdateFlowEntitlementRequest_FlowArn = UpdateFlowEntitlementRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	UpdateFlowEntitlementRequest_Subscribers = UpdateFlowEntitlementRequest.AddMember("Subscribers", ___listOfString, &smithytraits.JSONName{Name: "subscribers"})
-
-	UpdateFlowEntitlementResponse_Entitlement = UpdateFlowEntitlementResponse.AddMember("Entitlement", Entitlement, &smithytraits.JSONName{Name: "entitlement"})
-
-	UpdateFlowEntitlementResponse_FlowArn = UpdateFlowEntitlementResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	UpdateFlowRequest_FlowArn = UpdateFlowRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	UpdateFlowRequest_SourceFailoverConfig = UpdateFlowRequest.AddMember("SourceFailoverConfig", UpdateFailoverConfig, &smithytraits.JSONName{Name: "sourceFailoverConfig"})
-
-	UpdateFlowRequest_Maintenance = UpdateFlowRequest.AddMember("Maintenance", UpdateMaintenance, &smithytraits.JSONName{Name: "maintenance"})
-
-	UpdateFlowRequest_SourceMonitoringConfig = UpdateFlowRequest.AddMember("SourceMonitoringConfig", MonitoringConfig, &smithytraits.JSONName{Name: "sourceMonitoringConfig"})
-
-	UpdateFlowRequest_NdiConfig = UpdateFlowRequest.AddMember("NdiConfig", NdiConfig, &smithytraits.JSONName{Name: "ndiConfig"})
-
-	UpdateFlowRequest_FlowSize = UpdateFlowRequest.AddMember("FlowSize", FlowSize, &smithytraits.JSONName{Name: "flowSize"})
-
-	UpdateFlowRequest_EncodingConfig = UpdateFlowRequest.AddMember("EncodingConfig", EncodingConfig, &smithytraits.JSONName{Name: "encodingConfig"})
-
-	UpdateFlowMediaStreamRequest_Attributes = UpdateFlowMediaStreamRequest.AddMember("Attributes", MediaStreamAttributesRequest, &smithytraits.JSONName{Name: "attributes"})
-
-	UpdateFlowMediaStreamRequest_ClockRate = UpdateFlowMediaStreamRequest.AddMember("ClockRate", smithyprelude.Integer, &smithytraits.JSONName{Name: "clockRate"})
-
-	UpdateFlowMediaStreamRequest_Description = UpdateFlowMediaStreamRequest.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	UpdateFlowMediaStreamRequest_FlowArn = UpdateFlowMediaStreamRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	UpdateFlowMediaStreamRequest_MediaStreamName = UpdateFlowMediaStreamRequest.AddMember("MediaStreamName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateFlowMediaStreamRequest_MediaStreamType = UpdateFlowMediaStreamRequest.AddMember("MediaStreamType", MediaStreamType, &smithytraits.JSONName{Name: "mediaStreamType"})
-
-	UpdateFlowMediaStreamRequest_VideoFormat = UpdateFlowMediaStreamRequest.AddMember("VideoFormat", smithyprelude.String, &smithytraits.JSONName{Name: "videoFormat"})
-
-	UpdateFlowMediaStreamResponse_FlowArn = UpdateFlowMediaStreamResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	UpdateFlowMediaStreamResponse_MediaStream = UpdateFlowMediaStreamResponse.AddMember("MediaStream", MediaStream, &smithytraits.JSONName{Name: "mediaStream"})
-
-	UpdateFlowResponse_Flow = UpdateFlowResponse.AddMember("Flow", Flow, &smithytraits.JSONName{Name: "flow"})
-
-	UpdateFlowOutputRequest_CidrAllowList = UpdateFlowOutputRequest.AddMember("CidrAllowList", ___listOfString, &smithytraits.JSONName{Name: "cidrAllowList"})
-
-	UpdateFlowOutputRequest_Description = UpdateFlowOutputRequest.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	UpdateFlowOutputRequest_Destination = UpdateFlowOutputRequest.AddMember("Destination", smithyprelude.String, &smithytraits.JSONName{Name: "destination"})
-
-	UpdateFlowOutputRequest_Encryption = UpdateFlowOutputRequest.AddMember("Encryption", UpdateEncryption, &smithytraits.JSONName{Name: "encryption"})
-
-	UpdateFlowOutputRequest_FlowArn = UpdateFlowOutputRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	UpdateFlowOutputRequest_MaxLatency = UpdateFlowOutputRequest.AddMember("MaxLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxLatency"})
-
-	UpdateFlowOutputRequest_MediaStreamOutputConfigurations = UpdateFlowOutputRequest.AddMember("MediaStreamOutputConfigurations", ___listOfMediaStreamOutputConfigurationRequest, &smithytraits.JSONName{Name: "mediaStreamOutputConfigurations"})
-
-	UpdateFlowOutputRequest_MinLatency = UpdateFlowOutputRequest.AddMember("MinLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "minLatency"})
-
-	UpdateFlowOutputRequest_OutputArn = UpdateFlowOutputRequest.AddMember("OutputArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateFlowOutputRequest_Port = UpdateFlowOutputRequest.AddMember("Port", smithyprelude.Integer, &smithytraits.JSONName{Name: "port"})
-
-	UpdateFlowOutputRequest_Protocol = UpdateFlowOutputRequest.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	UpdateFlowOutputRequest_RemoteId = UpdateFlowOutputRequest.AddMember("RemoteId", smithyprelude.String, &smithytraits.JSONName{Name: "remoteId"})
-
-	UpdateFlowOutputRequest_SenderControlPort = UpdateFlowOutputRequest.AddMember("SenderControlPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "senderControlPort"})
-
-	UpdateFlowOutputRequest_SenderIpAddress = UpdateFlowOutputRequest.AddMember("SenderIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "senderIpAddress"})
-
-	UpdateFlowOutputRequest_SmoothingLatency = UpdateFlowOutputRequest.AddMember("SmoothingLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "smoothingLatency"})
-
-	UpdateFlowOutputRequest_StreamId = UpdateFlowOutputRequest.AddMember("StreamId", smithyprelude.String, &smithytraits.JSONName{Name: "streamId"})
-
-	UpdateFlowOutputRequest_VpcInterfaceAttachment = UpdateFlowOutputRequest.AddMember("VpcInterfaceAttachment", VpcInterfaceAttachment, &smithytraits.JSONName{Name: "vpcInterfaceAttachment"})
-
-	UpdateFlowOutputRequest_OutputStatus = UpdateFlowOutputRequest.AddMember("OutputStatus", OutputStatus, &smithytraits.JSONName{Name: "outputStatus"})
-
-	UpdateFlowOutputRequest_NdiProgramName = UpdateFlowOutputRequest.AddMember("NdiProgramName", smithyprelude.String, &smithytraits.JSONName{Name: "ndiProgramName"})
-
-	UpdateFlowOutputRequest_NdiSpeedHqQuality = UpdateFlowOutputRequest.AddMember("NdiSpeedHqQuality", smithyprelude.Integer, &smithytraits.JSONName{Name: "ndiSpeedHqQuality"})
-
-	UpdateFlowOutputRequest_RouterIntegrationState = UpdateFlowOutputRequest.AddMember("RouterIntegrationState", State, &smithytraits.JSONName{Name: "routerIntegrationState"})
-
-	UpdateFlowOutputRequest_RouterIntegrationTransitEncryption = UpdateFlowOutputRequest.AddMember("RouterIntegrationTransitEncryption", FlowTransitEncryption, &smithytraits.JSONName{Name: "routerIntegrationTransitEncryption"})
-
-	UpdateFlowOutputRequest_NdiOutputTimecodeSource = UpdateFlowOutputRequest.AddMember("NdiOutputTimecodeSource", NdiOutputTimecodeSource, &smithytraits.JSONName{Name: "ndiOutputTimecodeSource"})
-
-	UpdateFlowOutputResponse_FlowArn = UpdateFlowOutputResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	UpdateFlowOutputResponse_Output = UpdateFlowOutputResponse.AddMember("Output", Output, &smithytraits.JSONName{Name: "output"})
-
-	UpdateFlowSourceRequest_Decryption = UpdateFlowSourceRequest.AddMember("Decryption", UpdateEncryption, &smithytraits.JSONName{Name: "decryption"})
-
-	UpdateFlowSourceRequest_Description = UpdateFlowSourceRequest.AddMember("Description", smithyprelude.String, &smithytraits.JSONName{Name: "description"})
-
-	UpdateFlowSourceRequest_EntitlementArn = UpdateFlowSourceRequest.AddMember("EntitlementArn", smithyprelude.String, &smithytraits.JSONName{Name: "entitlementArn"})
-
-	UpdateFlowSourceRequest_FlowArn = UpdateFlowSourceRequest.AddMember("FlowArn", _FlowArn, &smithytraits.HTTPLabel{})
-
-	UpdateFlowSourceRequest_IngestPort = UpdateFlowSourceRequest.AddMember("IngestPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "ingestPort"})
-
-	UpdateFlowSourceRequest_MaxBitrate = UpdateFlowSourceRequest.AddMember("MaxBitrate", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxBitrate"})
-
-	UpdateFlowSourceRequest_MaxLatency = UpdateFlowSourceRequest.AddMember("MaxLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxLatency"})
-
-	UpdateFlowSourceRequest_MaxSyncBuffer = UpdateFlowSourceRequest.AddMember("MaxSyncBuffer", smithyprelude.Integer, &smithytraits.JSONName{Name: "maxSyncBuffer"})
-
-	UpdateFlowSourceRequest_MediaStreamSourceConfigurations = UpdateFlowSourceRequest.AddMember("MediaStreamSourceConfigurations", ___listOfMediaStreamSourceConfigurationRequest, &smithytraits.JSONName{Name: "mediaStreamSourceConfigurations"})
-
-	UpdateFlowSourceRequest_MinLatency = UpdateFlowSourceRequest.AddMember("MinLatency", smithyprelude.Integer, &smithytraits.JSONName{Name: "minLatency"})
-
-	UpdateFlowSourceRequest_Protocol = UpdateFlowSourceRequest.AddMember("Protocol", Protocol, &smithytraits.JSONName{Name: "protocol"})
-
-	UpdateFlowSourceRequest_SenderControlPort = UpdateFlowSourceRequest.AddMember("SenderControlPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "senderControlPort"})
-
-	UpdateFlowSourceRequest_SenderIpAddress = UpdateFlowSourceRequest.AddMember("SenderIpAddress", smithyprelude.String, &smithytraits.JSONName{Name: "senderIpAddress"})
-
-	UpdateFlowSourceRequest_SourceArn = UpdateFlowSourceRequest.AddMember("SourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateFlowSourceRequest_SourceListenerAddress = UpdateFlowSourceRequest.AddMember("SourceListenerAddress", smithyprelude.String, &smithytraits.JSONName{Name: "sourceListenerAddress"})
-
-	UpdateFlowSourceRequest_SourceListenerPort = UpdateFlowSourceRequest.AddMember("SourceListenerPort", smithyprelude.Integer, &smithytraits.JSONName{Name: "sourceListenerPort"})
-
-	UpdateFlowSourceRequest_StreamId = UpdateFlowSourceRequest.AddMember("StreamId", smithyprelude.String, &smithytraits.JSONName{Name: "streamId"})
-
-	UpdateFlowSourceRequest_VpcInterfaceName = UpdateFlowSourceRequest.AddMember("VpcInterfaceName", smithyprelude.String, &smithytraits.JSONName{Name: "vpcInterfaceName"})
-
-	UpdateFlowSourceRequest_WhitelistCidr = UpdateFlowSourceRequest.AddMember("WhitelistCidr", smithyprelude.String, &smithytraits.JSONName{Name: "whitelistCidr"})
-
-	UpdateFlowSourceRequest_GatewayBridgeSource = UpdateFlowSourceRequest.AddMember("GatewayBridgeSource", UpdateGatewayBridgeSourceRequest, &smithytraits.JSONName{Name: "gatewayBridgeSource"})
-
-	UpdateFlowSourceRequest_NdiSourceSettings = UpdateFlowSourceRequest.AddMember("NdiSourceSettings", NdiSourceSettings, &smithytraits.JSONName{Name: "ndiSourceSettings"})
-
-	UpdateFlowSourceRequest_RouterIntegrationState = UpdateFlowSourceRequest.AddMember("RouterIntegrationState", State, &smithytraits.JSONName{Name: "routerIntegrationState"})
-
-	UpdateFlowSourceRequest_RouterIntegrationTransitDecryption = UpdateFlowSourceRequest.AddMember("RouterIntegrationTransitDecryption", FlowTransitEncryption, &smithytraits.JSONName{Name: "routerIntegrationTransitDecryption"})
-
-	UpdateFlowSourceResponse_FlowArn = UpdateFlowSourceResponse.AddMember("FlowArn", smithyprelude.String, &smithytraits.JSONName{Name: "flowArn"})
-
-	UpdateFlowSourceResponse_Source = UpdateFlowSourceResponse.AddMember("Source", Source, &smithytraits.JSONName{Name: "source"})
-
-	UpdateGatewayInstanceRequest_BridgePlacement = UpdateGatewayInstanceRequest.AddMember("BridgePlacement", BridgePlacement, &smithytraits.JSONName{Name: "bridgePlacement"})
-
-	UpdateGatewayInstanceRequest_GatewayInstanceArn = UpdateGatewayInstanceRequest.AddMember("GatewayInstanceArn", _GatewayInstanceArn, &smithytraits.HTTPLabel{})
-
-	UpdateGatewayInstanceResponse_BridgePlacement = UpdateGatewayInstanceResponse.AddMember("BridgePlacement", BridgePlacement, &smithytraits.JSONName{Name: "bridgePlacement"})
-
-	UpdateGatewayInstanceResponse_GatewayInstanceArn = UpdateGatewayInstanceResponse.AddMember("GatewayInstanceArn", smithyprelude.String, &smithytraits.JSONName{Name: "gatewayInstanceArn"})
-
-	UpdateRouterInputRequest_Arn = UpdateRouterInputRequest.AddMember("Arn", _RouterInputArn, &smithytraits.HTTPLabel{})
-
-	UpdateRouterInputRequest_Name = UpdateRouterInputRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	UpdateRouterInputRequest_Configuration = UpdateRouterInputRequest.AddMember("Configuration", RouterInputConfiguration, &smithytraits.JSONName{Name: "configuration"})
-
-	UpdateRouterInputRequest_MaximumBitrate = UpdateRouterInputRequest.AddMember("MaximumBitrate", smithyprelude.Long, &smithytraits.JSONName{Name: "maximumBitrate"})
-
-	UpdateRouterInputRequest_RoutingScope = UpdateRouterInputRequest.AddMember("RoutingScope", RoutingScope, &smithytraits.JSONName{Name: "routingScope"})
-
-	UpdateRouterInputRequest_Tier = UpdateRouterInputRequest.AddMember("Tier", RouterInputTier, &smithytraits.JSONName{Name: "tier"})
-
-	UpdateRouterInputRequest_TransitEncryption = UpdateRouterInputRequest.AddMember("TransitEncryption", RouterInputTransitEncryption, &smithytraits.JSONName{Name: "transitEncryption"})
-
-	UpdateRouterInputRequest_MaintenanceConfiguration = UpdateRouterInputRequest.AddMember("MaintenanceConfiguration", MaintenanceConfiguration, &smithytraits.JSONName{Name: "maintenanceConfiguration"})
-
-	UpdateRouterInputRequest_ContentQualityAnalysisConfiguration = UpdateRouterInputRequest.AddMember("ContentQualityAnalysisConfiguration", RouterContentQualityAnalysisConfiguration, &smithytraits.JSONName{Name: "contentQualityAnalysisConfiguration"})
-
-	UpdateRouterInputResponse_RouterInput = UpdateRouterInputResponse.AddMember("RouterInput", RouterInput, &smithytraits.JSONName{Name: "routerInput"})
-
-	UpdateRouterNetworkInterfaceRequest_Arn = UpdateRouterNetworkInterfaceRequest.AddMember("Arn", _RouterNetworkInterfaceArn, &smithytraits.HTTPLabel{})
-
-	UpdateRouterNetworkInterfaceRequest_Name = UpdateRouterNetworkInterfaceRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	UpdateRouterNetworkInterfaceRequest_Configuration = UpdateRouterNetworkInterfaceRequest.AddMember("Configuration", RouterNetworkInterfaceConfiguration, &smithytraits.JSONName{Name: "configuration"})
-
-	UpdateRouterNetworkInterfaceResponse_RouterNetworkInterface = UpdateRouterNetworkInterfaceResponse.AddMember("RouterNetworkInterface", RouterNetworkInterface, &smithytraits.JSONName{Name: "routerNetworkInterface"})
-
-	UpdateRouterOutputRequest_Arn = UpdateRouterOutputRequest.AddMember("Arn", _RouterOutputArn, &smithytraits.HTTPLabel{})
-
-	UpdateRouterOutputRequest_Name = UpdateRouterOutputRequest.AddMember("Name", smithyprelude.String, &smithytraits.JSONName{Name: "name"})
-
-	UpdateRouterOutputRequest_Configuration = UpdateRouterOutputRequest.AddMember("Configuration", RouterOutputConfiguration, &smithytraits.JSONName{Name: "configuration"})
-
-	UpdateRouterOutputRequest_MaximumBitrate = UpdateRouterOutputRequest.AddMember("MaximumBitrate", smithyprelude.Long, &smithytraits.JSONName{Name: "maximumBitrate"})
-
-	UpdateRouterOutputRequest_RoutingScope = UpdateRouterOutputRequest.AddMember("RoutingScope", RoutingScope, &smithytraits.JSONName{Name: "routingScope"})
-
-	UpdateRouterOutputRequest_Tier = UpdateRouterOutputRequest.AddMember("Tier", RouterOutputTier, &smithytraits.JSONName{Name: "tier"})
-
-	UpdateRouterOutputRequest_MaintenanceConfiguration = UpdateRouterOutputRequest.AddMember("MaintenanceConfiguration", MaintenanceConfiguration, &smithytraits.JSONName{Name: "maintenanceConfiguration"})
-
-	UpdateRouterOutputRequest_FabricConfiguration = UpdateRouterOutputRequest.AddMember("FabricConfiguration", FabricConfiguration, &smithytraits.JSONName{Name: "fabricConfiguration"})
-
-	UpdateRouterOutputResponse_RouterOutput = UpdateRouterOutputResponse.AddMember("RouterOutput", RouterOutput, &smithytraits.JSONName{Name: "routerOutput"})
-
+const ns = "com.amazonaws.mediaconnect"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eqXCg,
+	exJKI,
+	eHMYq,
+	eigWe,
+	enxW3,
+	ebdhO,
+	eW9ZZ,
+	eRndr,
+	eplzY,
+	eH2kq,
+	eJrlF,
+	e69kX,
+	e2v7X,
+	eIGnA,
+	emIHu,
+	ea9Q0,
+	eUd6O,
+	eJ72X,
+	eP0dg,
+	eFZbA,
+	eDoWN,
+	eOZdg,
+	eIYxW,
+	e7mKL,
+	eaAN1,
+	eNKUw,
+	ebJpT,
+	exeGX,
+	eQ0Wc,
+	eDwn2,
+	eQxWh,
+	eYE48,
+	ewdGE,
+	eGaCA,
+	eMWin,
+	e7qpP,
+	edbmB,
+	eMd7p,
+	eTjfM,
+	e2GWB,
+	e4egU,
+	en8fV,
+	eXuVh,
+	efqOm,
+	ewC7Z,
+	emD7f,
+	ehGpT,
+	eaeQD,
+	eSc7x,
+	eupte,
+	engcT,
+	eJKLM,
+	eXFgb,
+	e4V6e,
+	eiS3d,
+	eoM2u,
+	e0bIl,
+	eM9Sf,
+	eVlPv,
+	ebEvJ,
+	e58KN,
+	e0GmJ,
+	emUdy,
+	emcJp,
+	eBZTU,
+	e3Edu,
+	euQ1n,
+	eqt21,
+	eAIA7,
+	ezmZr,
+	eYPRu,
+	eKVU2,
+	emo8U,
+	eMCcy,
+	elWhK,
+	edSHU,
+	edPLS,
+	eTF9d,
+	eolz9,
+	eqyaU,
+	edZFM,
+	e2XFW,
+	epOwu,
+	eMMqa,
+	eLnQn,
+	esnJL,
+	eYjLi,
+	eDgq3,
+	ezsVn,
+	el9Qn,
+	eXptt,
+	e0Ui9,
+	enoT0,
+	ej3Rj,
+	eTSFa,
+	eykuh,
+	eF9B8,
+	enOhz, eaNoB,
+	e5IiY, ej8Nw,
+	esOVo, eIUPC,
+	epTIx, eDuXg,
+	e3NS0, eAXDI,
+	exeFd, eNZfq,
+	eC7SK, eEoYf,
+	ePAII, esVQr,
+	etrwx, eWrwH,
+	e10Xg, e4wxA,
+	ey0tT, eq8qc,
+	eOqfQ, e6qqH,
+	e9LpL, enmyv,
+	ewj4g, ezQ0A,
+	eRbK7, eO8YP,
+	elfyf, ePYac,
+	eJzzV, eeTCP,
+	eOChK, ewb78,
+	eBXUA, e9XkV,
+	eRp8n, ekeUk,
+	eyGk0, egl0S,
+	ekimV, eeS7V,
+	e17Qn, eKYJY,
+	epJlQ, eLe80,
+	e6rkE, eCzzX,
+	eQjbR, efpK4,
+	ebyRf, e9Rx3,
+	eMjSs, e4uZ1,
+	eRlBF, elPlW,
+	eTbI8, e2TFt,
+	e2qcX, eAeDT,
+	eC1ZE, e6HQe,
+	eVKnn, ehOkN,
+	epUQG, e907A,
+	e6GzZ, e44Nw,
+	eaz1r, ekUUa,
+	eMxrg, eQrdP,
+	egbex, eQg18,
+	exnI6, e3zUJ,
+	ezbM8, eDt1j,
+	exlkq, e0mr3, emJFI,
+	eByYZ,
+	eF7RH, edyIg, e2yK2, e81nb,
+	e3p6f, eJi3K, e5zf0, eQhhd, eRlTj, eNWxv, e4Zj3,
+	exc5Z, e0YJF, eBj8D, eQmgO, eXJwf, e7Aok, eLwQg,
+	eJxgK, eLJnQ,
+	eZbWp, eVANz, egxzT,
+	eE2nb, exzc6,
+	eP21O, eb9aD,
+	e10c4, etVox, ewfn6,
+	eq0Lk, eFOlb, ey72E,
+	eV1zm, eBuPn, ePNoW, e1Xe6, evsVG, eE6yF, exe0F, eruoZ, eVgow,
+	eVeFA, eFNmZ, eTzu6, eG62U, ephPj, eXyO9, ecUN9, etxhQ, e4lJc, eKgMo, eN17D, elY3A, eMu74, eK5OK, eifSN, ejHvC, eJIsy, eGt2o, eukYt, efrS6, eah1k, e9QPP, e5H3K, ejJbH, eqCZP,
+	eE1p3, eMEeP, eOR6n, eEAkP,
+	eY2Qj, eWV79,
+	eWsy9,
+	ejJlk,
+	emFBF,
+	ezZd6, e1KrT, eZ8mB,
+	efMKj, eAEtf,
+	etKHG, eLBP8, euJXi, eBXAe,
+	eFk7s, erqv2,
+	eRpIg, etXiK, eXseC, e3JXx,
+	e0giJ, eM8AA,
+	eQZqA, eEXpu, eAIFb, eZU00,
+	eamXv, e3Q5P,
+	ewQeG, ertiA, eoCLn, eMu5y,
+	ejHE6, eEWKH,
+	erTYY, ewGAw, eHwiZ, eT1cP,
+	eTOUp, ekhDm,
+	eV7zo, e4BLq, evC2d,
+	eAVzJ, eKSxs, eOn0W,
+	ePcSC, emDb9, eO22I, eVp4b, ekV2z, eEzvv, eWOcW, eXW6J, el9Ly, e4Oh6, eYO4K,
+	eOJQr,
+	eyuYd, eqEkL, eeCxt, eZDYj,
+	e7n0C, e7fr6, exnwK, enYgA, eS2nV,
+	eLPjh, eeYwc, e0sF2, ew6uW, eXNbN, e0rv7, eur0E,
+	eIup2, ecskC, euyUW, eMV6N, e071f, eQada, enCSO,
+	eTQSx, eXRBk, eLG5f,
+	eh7pe, e1BeW, ecHlE,
+	e6CR1, eZXxd, eLQlu,
+	eikPL, eGQX7, emyYX, eMiZW, e4wGr, exDrr, eJBWj, ebbaK, eL9Cd, e7JrC, ecAvA, eEcmf, eTKEl,
+	eMQq9,
+	emqHx, eAwbR, e4kbw, e0tmA, ey5Lv, ebewf, ezWWD, eb8sA,
+	eU3xT, eTdSt, emqh8, eKjqx,
+	erXRE, eNc7w,
+	eKKyN, e0gZ8, eP9CF,
+	elsiG, e1KoZ,
+	eoZcq, ePPXM, eUx1H, enKe1,
+	eJBhq, ekMTb, eKpOT,
+	eb0re, eMvhG,
+	eYxV4, eQoJw,
+	e5WjN, ef5sZ,
+	eqK87, etWeg, eggJu, egUzU, eClUX, ewGL1, e4shH, e60Q0,
+	ezz6V,
+	eX2rl, eKSeU, e8cWb, eWSty,
+	ebQK4, e20WW, eInGo, esINY, eeWRR,
+	e3aQl, edNTv, eQMAy, eqloX,
+	en1hO, eL9A1, eWmUx, eHoct, ewxxc, epawW, e9cSz, e6SIJ, e8Hcm, ep22N, eg3Zq, eUKp5, e3bPU, evUaX, eZnEP, eM2lH, elPvj, eVcvr, eaiSD, eyOc2, eUvVB, ebJ34, ebkV2, eqeu8,
+	e7XDz,
+	eeHWh, eBcEU,
+	e5oOY, ezQHK, eoYJ5,
+	eEUz2, eWxqR, ePlPQ,
+	es50e, ebgqr, ecShk,
+	e0AbW, eXrOd, eH1oG, ehQli, etHnE,
+	ekCfw, eIE5y, eCWej, esSWY,
+	eN7dn, ehhoR,
+	exiKk, ewMr5,
+	errh9, ethXW, eWq8O,
+	e9hwI, e1et4,
+	e4eXK, e7gEI, eNFzz,
+	ebO4S, enrgI, eE8UB, eQ1jO, exIrV,
+	enr3L, eE7qC, e6pMj, ealLC, eRKHY,
+	eRWy2, eTSic, eCN2h, e1ppJ,
+	ekKOy,
+	eU4Z7, edpZl,
+	eQYGk, ef0Li, epJza,
+	eMBCF, e445H,
+	eobnK, etfuk,
+	eORgT, eZmrW, ezLCF,
+	eDjqV, eUdgx, e5VgJ,
+	et0Yw, ezmJH, e3HCm,
+	ejIb7, eyoR4, eW4Io, ekhSp, eWfyw,
+	eboua, eMKk8, e0A71,
+	e3f85, esiqO, eKUEt,
+	e6QNL, eJbZk, e8tdR,
+	eyPeB, eGmrR, e1f6S, ejWDH, efXcS, eoAAL, eDlWK, eKpjo, ePRSj, ezJOO,
+	eIY0O, eLdwL, eH52j,
+	eQOtS, e1Ow6,
+	e31oy, eQJRj, e3s26, eXybT, enVT2,
+	eUPpg, eLnPB, e7Osq,
+	enQoD, ezcGH, ezb9F,
+	e1h5i, ePuGY, eJ5gA, ehThn, eLTwe, eCRRM, ecGlH, et5F0,
+	eGvAW, eCMjB, eAKxK,
+	eSP8i, ev98h, eyMl2, e49pe,
+	e5ExN, eie0J, e1b1p,
+	ejRrc, ecOZ6, etEnO,
+	eL3jL, e1l8f, emtoA,
+	et3NI, eTuAP, eUTrR, ebJUz, eCWCJ,
+	e2YZv, ebxEz, eF2zh,
+	eZmue, eDr8d, ekwgz,
+	e2HcW, e7TED, epPxw, eXjEM, eT1QB,
+	egjAP, ewV3l, e2u88, e5SE3,
+	ecYaR, ejHPv, eLyAZ, eAsPQ, eo2jx, eJt4W,
+	eq6OU, eIYRj,
+	ekn5m, eNbhT, eo0cW,
+	e5WqO, e2fDC, eeO9s, eHMLp, eNUVY, e0bJs, erMHk, eeUeg, evPnC, eBA5l, erwGO, ekNVZ, ejleW, ehWyj, ehASc, eFEQP, eq46I, eC9Rv, eyDbA,
+	eWfx9,
+	eihuj,
+	e7Bst, ee8zR, eMBxL, eqO5W,
+	eslMV,
+	e5dQX, eraHL, eGV95,
+	e3gbz, eU9LK, eV6pD,
+	erI7o, eFfbi, eg7NH,
+	eyb3G, ed3qo, e6eOP, euxwr, eIbBN, eJ7Re, eeMcZ, elod5,
+	e9clh, emS01, epowJ, eQPhp, eM65u, eWV4l, e7cMT, epLhC,
+	ejwP3, eoMT2,
+	eE174, eEb8h, e6f71,
+	eHAaV, eXv40, e3IPl,
+	eIJs6, e6ql0, eQVTJ,
+	ehFWq, efZOu, etjOf,
+	eBGoM, ekiTc, eCvJi, eXAHn, evDlC, eLhkj, er0dd,
+	eC14m,
+	eMO6H, ebf7j, eXzdB,
+	e7A4T, e1tHB, e8di1, eRMg8, e1SCd, eHpCt, eKgJL, eSbWA, ezko6,
+	exWqu,
+	ekAYf, eyFtt, eXVSS,
+	es1nb, espVf, ebCax, eOPqA, eP42y, e1O3X, eKyph,
+	emZ7p, emzvN, ef6ri, evvel, eJ0JI, ewsez, eyKwf, e3H4D,
+	eZ8o4, elUOF,
+	eMHfQ,
+	ejKaa, eejSQ, eoMay, eT9yH,
+	ePLdu, eHIHq, eVDNt, espI0,
+	ec3q6, eWPTN, ezBnz,
+	eU9t0, esjFv, epuHa, eC9E5, eNFWQ, e1ZDo, e00Lw,
+	eCElI, ekoQA,
+	eU0BA, e0wW8,
+	eZcOk, eBb3j,
+	eg5PT, eaTrZ,
+	efzFe, erYEj, eoDvJ, e3ubg,
+	ekDX1, eBMWu, eQNK4, e5Rkc, etVyV, egi3N,
+	eW6l9, eah12, ey3Ph, erAKz, eA8wZ, erVyw, eKap2, eobX8, euued, eoX4X, ejRj8, ef2xR, etDeb, eUD7A, eaKXw, eKEuB, ebrRX, eFvDx, eNoJJ,
+	eU8fw, e0jan,
+	e8QGT, euhQt, eR5Bp, eLcU2,
+	e9nkl, eISbF, ejyVh, eSR6s, ee24G, egL4A, ezdHQ, ecze8,
+	egOTd, eYAdQ, e7Hs8, euceo,
+	eLAZh, eH15l, eCNhK, e6uuV, edMHf,
+	eFEK9, efgtB, e45N6, eI3Sd, e0U6B, eOQ2X, ec9Gv, e1uQg, epnAQ, eQVbT, eT0Ql, eqDdT, epH1X, e2eQm, efP0F, e5G8z, ewliM,
+	eYPhC, evjDj,
+	e8QuO, eKz8o, ejUzc, e7dBO, eFYeP, eRIf6, e5HRM, eT348, e2GP6, eq1V6, ejcfu,
+	em6ud, eZVIQ,
+	ed10X, eA7jU, eIaef, eZPcH, eKYDi, eSGkE, ehDeI, eHJyu, e3fKe, e1ewn, eoN6t, eIeNy, eNnCd, eJ39R, eBkFZ, eJx68, e7R6A, eJnnp,
+	eyOem, eyLvP,
+	exiEU, ej8Ly, eu757, exUrf, eWjuJ, eMR2u, eloHs, eypCu, egeSq, eGWsw, eQO0w, eR8nl, eEgrb, eJazI, euZiF, eDC92, eFCZD, ehELb, etliA,
+	eFC4J, eeYc3,
+	e1k6L, e5agM, eFsHl, eRs6T, eAMtv,
+	eLMJx, eTWGo, eUuGC,
+	epxpq, e6373, eB7jT, e1b7W, ekyTE, eDYz3, e2Iav, elqyK,
+	eFmG4, eaZzu,
+	esW9D, erZbI,
+	eD7XY, eL0lW, eu7ZF,
+	efByd, e9L7f, enyEH,
+	eXYwW,
+	eiIbj, e3s9C, emFl5, eDRFW,
+	emZgZ,
+	e2saf, eKSqk, etpq3, epw6k,
+	e3NHc,
+	eefd6,
+	e6UqM, eAXuS, ejxuE,
+	eACVY, euH1m, e4Nbf, eNgOk, ewky0,
+	etJaH,
+	emCJR,
+	eIWTw, eziI7, eWoUv,
+	epQTh, e8wdJ, eCUcy, eUATJ,
+	eLXtg,
+	e3qpD, evZJy, eoH8W,
+	eVHge, efHXm, e81Ff,
+	ey0pF, ezydz, eAhFM,
+	e7ao8, eVyT6, esNwu, eSxhD, eL2TE, eeCEI, eDcPw, eE6eS, eDFKi,
+	eITJa, eEWMt, e6abu,
+	edEcc, eUnGM, eT7E4,
+	eztYT, eAmIS, elBO1, emN5X, eVmjW,
+	eVw3D, ejPNZ, eA2Aa, eLlXb, eV0yA,
+	eS6Nq, em1rg, eV4ny, eesfq,
+	eALaJ, e18Ai, eeV28, eqJjU,
+	etTfU, eCjYq, ebLUr, eNdgU,
+	ePlzY, eQPeE, eGa4g, eamIB,
+	esRZl, ea3Ba, eKY9F,
+	eLJIK, exLu5, edbp9, eLHQ8, e6gnV,
+	e7hFH, ea08K,
+	e8hNd, eJPAK, eDy0C,
+	ei3Yo, e5IUR, e0z13, eNxye,
+	etTKK, ex5pS,
+	eSGS9, e1p46, eLFC8, edq74, epBlg,
+	enj3y, eLSUQ,
+	eiXQd,
+	e4V0R, einJT, eJzbb, eaKnT,
+	ezqdg, eLZRv, e887C, eXn24,
+	ewmFz, esoBE,
+	eLJgh, erd1c, eP4Cl, egVhs, er4e9, eAjil, eY0yT, ec5mP, eYZiO, ebmJF,
+	eVf8p, e3Nly, eG6XQ,
+	eZty6, eUkiW,
+	eZubc, eMc13, eRuLY, e94vB, eLy50,
+	e24xE, ekaxS, ezsN8,
+	eWOsr, ejc0x, eH7u2,
+	efw3X, eiBGE,
+	egVy5, efCMK, erO0S,
+	eoXX2, eXmQ2,
+	e43Pa, eSbhc, eeNxY, e1epF, etxoX, eAcVI, exBKq, eccie, eTc1F,
+	edhDO,
+	eMUT4, e0908, ei1XZ, eaXIy, ebNbV, eFoQq, eAFmG, eTIkh, ew9dn, eHUHQ, eN2Xn, ex9BI, e4gV4, esyIx, ezh2p, etk73, ejYmp, elYlB, emOPa, esjBb, eYUCw,
+	e7eDj, e5UZT, eZagY,
+	ebpZ2, ezBlW,
+	eUyKB,
+	eD9oQ,
+	ef857, e5DOD, eIuH7,
+	es7m6, enpLq,
+	eZhdO, e9pLh, e3KDr,
+	e0cYu, eAFZi,
+	ehVxD, etHGj, eA9b6,
+	euwVc, ea7I7, evJYH,
+	e1GkB, eXA2c, eCs8l,
+	efxsP, e9vaP, eiyvu, elRP0, eRSNn, eOolA, eiMlD, eJy5g, egMBd, e2NPT, eyzWF, e0jax, ekQ7z, e4zJu,
+	ehkIP, eZHNq,
+	eHzfJ, esxFv,
+	eS2FC, eNAFd,
+	eytvt, eHZwa,
+	eEyI2, eTwpF,
+	eKTtK, ey1Ea,
+	ejziq, eSzNq,
+	eimdA, eGvoU,
+	e4B0U,
+	eFH08, ele86, ehH3f, eJWrh,
+	egEK8, eFn26, eCmUh, ekEJE, eLKwh, eXrzy, eRxQF, evvo7, eeAIv, eXKMf, eMbxQ, eIn3f, edPSy, eA8jX,
+	ehAax,
+	eYlq4, eeubZ, e5puF, e83xZ, em6rF,
+	eyQJY, emibJ, eDTU3,
+	eOP3c, epMNV, eElZk,
+	ecjqD, e9mYm, etMFf,
+	eTbvi, ev5jZ, eEOGn,
+	e7i0o, eDpeq,
+	e2oOD, e3kbG, e8QIF,
+	eutLi, eBx7A, eha7a,
+	eU8Ex, ewHb1, eHsvt,
+	exzR9, eL2to, ezEPk,
+	eRsV6,
+	eBga2, e3bKj,
+	e6oWH, e5Z5K,
+	eMHbD,
+	e0Nuf, eavTU, edsDH, e5HsD, epnoN, eyAcD, eosvd, esDk5, eSUcP, eqTtk, eurdx, eW3aw, eAfcV, eTtEN, elgWl, edD9T, el9W4, eO1ve, eCWpX, eraeQ, eAIWY, ecuJj, eCHWY, eZLgp, eKh7h, eACzg, eM0Bv, e8ySg,
+	e4cgp,
+	eJhpB, eELWy,
+	eiv9e, ewPl4, e1Ykt, eEZO3, eQxPH, e41af, egYDj,
+	eZBiz, eNBZQ, e4RHR, eA3OS, ew1QT,
+	eHJZ9, eP34f,
+	eilom, eel6b, eMXmw, emjgK,
+	eLl1C, evH5P, evK9i, e0b5l, eNIRP, eJI9l,
+	eE8qv, eCOdu,
+	evwv6, eeY6q,
+	eZ5yb, eijzq, eDIXo,
+	eYK9W, eXdWO,
+	eDSlP, es6Ob, e5ien,
+	e8see, e6jGA, edxp6, eTX2z, elbld, enWEl,
+	e3Tjg, ekdXt, eKoFp, exeOI, eKbMG, eSV7p,
+	eAlae, eYzxw,
+	evk3s, eebaN, eU93X, ezJhS,
+	eA78r, el9cI, ereJm, ekCqS, eZLXC, ebCcf, eNbzs, ePZIw, emzMi, e0PkV, ef9Fc,
+	ebZTs, ehaVi, eQLLM, ecYSZ, eFU25, eVHFK, ew9AE,
+	eoPiG, eXiGM, eIqAx, eTzjq, eV7FV,
+	eLW01, evIXj, eFF30, eA32D, eNw8P, eGTD3,
+	eG5j5, ejR3h, ejc3X,
+	e9Vuw, eO9vY, e2cCA,
+	e7ldS, elE5h, eruxI,
+	eOeUk, e28lM, eJ3Dd, enZJr, eAd67, e62TF, eyQ5V,
+	e4818, ePGpu,
+	eLRUI, eGiMa, e9jwp, eBb1L, e7MQw, eWQCx, eltvE, eb1ta, eESVQ, eAfcy, e0NOA, eRloR, eUo4W,
+	egAxu,
+	eyBDP, euii5,
+	ehNxY, eh4hj, eESfa,
+	eCWaE, eRwsf, e8rC9, eVi5m,
+	eaEPJ, eOIN1,
+	eNYMK, elvJD,
+	erUth, eCjU9,
+	et5DE, eznxD, eqSin, eVieQ, eseTf, ealui, eBA2e,
+	eN4Fu, esjgp, eVEMR,
+	eUiaU, ewKcV,
+	eOpwc, e1NiY, eOIW6, e9jbN, ec0km, e3RY3, ebRor, ebiyr, eOdPJ, e4LgI, etFVI, ed7AR, eNIfD, eyEII, eUDyl, eKAGK, eqZLO, eyCcS, ep5R0, eWWIU, e204m, eQjaH, evgRS, eHq4S, efOCI, eIrxQ, eZK0U,
+	ei25I,
+	e8B4t, ePADa,
+	eNnyZ, eM0Fz, eTGFb, ewKKf, eUYSn,
+	esPWM, eR3S3, eUkLp, eCfNf, eCqwm, ecncg, eY0Dw,
+	eC0Hb, eVn62,
+	eHTNA, etRYq,
+	eGGDA, eZjk1, eSGrl,
+	eDL8L, e3USd,
+	eNlWi, elOwp,
+	eUw5p, eI4b1, eM1ov, ebK9o, e2LNj, eaV9i,
+	e9PY5, eXjrF, ebLgR, edUMy, e8MJI, e6yFB,
+	emONq, eBanx, etUib, elIKb,
+	eNlZT, eKHET,
+	eIYAA, eBK84, eQJwr, eqaUL, eJQrl,
+	ePlt1, eJhgJ,
+	e08IX, epc5Z, ecm72, escSm,
+	ehAHi, eMGrt, efrV8, eXZbt, e0wAE, eluFe, evMhE, e5JUL, et0G7, eOzqi, eJKCU,
+	eoUJZ, eeooo, eYInD, eLHYE, e9LCM,
+	eePv4, eBUvX, eAMw8, e86Sj, e0n1j, eOQvy,
+	eqFRj, eVKmm, eEk02, emRUN, efBkW,
+	evWuo, e1GrF,
+	eZmYa, eQyat, eLLKB,
+	ej60k, eo6pT,
+	eGJWd, ebgMe,
+	ehtlK, e8eqq, emroM, e0ylx, eVe34, emFi1, egYTO, esz1m, eO4e7, erqbU, euy2c, eIsfW,
+	eVPGr, eNQYv,
+	eP2AG, eOxCV, e5e36,
+	eGd5c, ek0mA, ekRjJ,
+	eBTRu, eoJiv, evdGT, eeqkI,
+	eo3Si, ew8Hn, elQJl, e9Rpa,
+	e7sOt, epSzX, eZMbV, enaT0, eaqkQ, eSUaV,
+	eLSBE, eWpB9, ezpjC, eZsva,
+	evBjC, ep25A, erWW0,
+	e7sGv, eheGM, eIZ49, eEjNJ,
+	ekmTV, eJ7M4, eqwbD,
+	eEGIW, e7RjY, ewXiy, eeZY7,
+	eUP44, eZMdH, eq3tT, eLzgg,
+	e7YeW, e2FHT, eEQnS,
+	evQbf, eSuvS, ePbMa, ePvhB,
+	eyanT,
+	eAmU0, eiDRo, eubtb,
+	e7cKt, eTTbr, eU8wa,
+	eUtfC, eLJFp,
+	eywKk, edz7I,
+	e7B4h, eP6Vq, evrH1,
+	esD2u, e3H1c,
+	enenj, etHMr, eoESu, esr32, eBsMd, e9WbY, eLggj, eylnP, eneN3, eZqiz, elnEd, ebRfT, eSzz1, eFgOy, ehXkD, eY7eA, eu9XX, esApU, ecIlU, ewAZt, eJuJF, eM80a, enXDz, e3TjL, eJlSi,
+	eFzyJ, e32HE, eaYBN,
+	e2TpY, e9g8e, eEbZv,
+	eUmBs, eV63D, eIfCi, eKb2x, ekRVD, eqNNC, enIUS, eiECB,
+	eGj5T, eUY7f, etHNz, ebcUq, eZhdg, e7L5f, eJYwM, eUIKp, e2jby, e6PvK, eQEEp, eP2PU, erVxc, ez2lp, eoX7i, euJso, evz7k, edHE5, ef8oV, eXL8a,
+	ehaLy, e7C2i, eQATl, el6t8, eBuUd, eVd7a, eTf2f, eMgxJ, eAPs6, eJ3Bq, ehxVG, eOmrM, e9Jrn, eqhmR, ew9dP, e7CrM, eiWWa, e6wYQ, e8Juw, eBORG, eZyAw, eCq7D, evuK0, eeRhC,
+	eLhz0,
+	eMreH, e9yNh,
+	eJaKG, edOld, e2THQ,
+	e78Ne, eJ7iS, eF12n,
+	ekYmM, eajuD, eYRii,
+	eyiSo, eyoep, eeEdv, ewwbT, eqKP2,
+	eYo7s, eDKVY, eEtfN, e6kAp,
+	e3WVj, ennyl,
+	eY1Y6, eLOXq,
+	eHWUb, eQAIv, eMKay,
+	eRq8j, emVS3,
+	ewIWq, eMcLy, eduuv,
+	e7q2V, eOG9M, ejOMc, eVDsu, ech0a,
+	eZkn8, eTlpp, enhhP, eUWmJ, eYGuQ,
+	eEDsA, ezETU, eCJCm, eeUrd,
+	eMwgd,
+	esccw, eKGsb,
+	ejrLw, eHBzh, eN8Tp,
+	eGwNN, eomG7,
+	eNJXw, ePaVg, ePtKS, eW5W6, e2wfk,
+	eJPA7, eZ815,
+	ecspI, e4S5Z, eCG1k,
+	eQ090, eZbzv, exC6x, eTKSc, eaL1H, eg5Z5,
+	ef5Oq, ewxwd, eWcfy, eVsQf, eSXbl, ecvB7,
+	eXhJ2, eXqgL, eNCoj, easpE,
+	ekhdG, ezfeB, eOTLB, erNVz,
+	emDuz, eDnq7,
+	evit6, eXYeW,
+	endku, efqqT, eX5iL, ewOds,
+	ekfe5, etgo1, eGAxQ, eUi0S,
+	eMydi, elOBo, eXx7Y, eifgY, eEfei, eAxhw,
+	eLm83, ek5Hw, eDcDx, ejpN2, exti7, emTga,
+	eBhoi,
+	eC3aH, eVMWu, eL83y, e1SEe, e2nEN, ez3gJ,
+	eYTNX, estSO, e9S37, eH5nF, eNKNu, eA4V0,
+	eGPhG, eOF46, e6ndV,
+	ePpUx, ePV1c, eSCCn, eoJKZ, e4zVf,
+	eHOoG, eZOl2, evF9d, e0KoR,
+	eaCJs, eeDqe, ew6q4,
+	e5XF0, ePPhF, eJDeE, eoIXO,
+	efx4R, eaoEF,
+	eccQN,
+	eXSlc, e7D25, eXNt7, eiMBs, eRx4z, e1hHe,
+	ees46, e9cq1, eqePS, esLHi, evAkz, e9fhb,
+	euOyp, eaNCh, ecIyO,
+	e2svt, epcGW, eJwLT, ej4uw, eCTxp,
+	einni, epeq1, eaT3v,
+	ec8Ol, e4FTj, ePmoZ, e3GSM, eMV68, ekxd5, emaqv, exIP4,
+	e8AwC, eC1Gl,
+	eSrsM, eQ5un, e1oBP, eiTBt, ebJuK, eMcwE, eRBVr, e65UY, eT4Ka, ezuJ8,
+	eCPd4, e6vyj, eYlCd, eRV4e, e7uPE, evGjI,
+	exDfl, e92dD, e7oUk,
+	erxT3, eXeb3, eAHh2,
+	exVK7, ewoSc,
+	e17cW, e54W3,
+	erBxz, euCcj,
+	eIg8e, easWI, eevvp, eeB1J, eneFt, eEO2W, ebcKC, ewLPM, eyUeH, eKqWy, e79Lh, e4Zp8, e6roK, edWxP, em4q2, eoSIl, eWcFg, eTn6p, eTnwQ, ekPnE, eDEng,
+	eGGSW, e9zpj, eUjZc,
+	epnHO, e49Ih, edZJM, evF97, ePs7L, eS8C2, eHm2f, eY135, eEcN4, exitN, essEZ, ekLaB,
+	eNewg, eO2HQ, euRfb,
+	e6z3V, eMtPS, erYOK, eADao, e7CBp, ej1pQ,
+	ekJdf, eFb53, e5OdY,
+	euAZG, e7df3, esxgY, eXHe6, ewiWL, eB3Es,
+	eLhUm, eM2Fe, entCz, euHPQ, eyMef, ehToy,
+	edAX3, e7I7m,
+	e1CrB, eEZvT, eHkRs, eejOR, eb45R, eZovT, eBz01, ezUPf, efYNS, eIZFT,
+	eemRe, eOTB8, ezVa1, eHFkP, eP9J8,
+	ezltN, e0OJV, eeNNK,
+	eg91x, eM08s, eN4Gb,
+	emYoK, evcah, evV4p, eGOFY,
+	e4lkJ, eOwe4, emt2D, eYAnz, efCdO, e7b8m, eJhn6, evzan, e78id, ezgEU, eOBpP,
+	eoURC, eGZGt, esVLf, e6d50, eWLQ9, eejdT, eaFwC, ehXsC, e3F0L, eAn6b, evWM0, erFGQ, ecinB, eRytP, efSet,
+	e8L10, ebqS0, eOC9c,
+	e2v80, eFbqf, eMGOJ, eNEJv, eKww7, e0sEA, e5JKX, ew1gr, e4hDA, erPT1, eidVU, eJuFK, e3Mek, eUCiz, ecl6y, e9Npk, eRjR0,
+	ezXLJ, eqMcW, eLlBJ,
+	eP94H, eslOq, ejC59, eXlL9, e7Rsq, eqQ1F, e1PUQ,
+	efwzW, eqik1,
+	e8L7A, eoLGI, e0i3k, eqC1n, eBjrJ, eAHUv, eDjBX,
+	eomAO, ec9ff, eyx8K,
+	emZGw, e1orI, ewKqM,
+	eV4DP, eOUCL, ed6N4, ezUqJ,
+	eytod, eU4Uk, eeZTt,
+	eB4gb, ePiu8, ewtQy,
+	ekIcM, efXga, e372f,
+	eCYzc, eoK8x, eGkEk,
+	ezUpD, ezeTO, encXf,
+	eqvXB, e5xqE, eP3yL,
+	e1Cvq, eVK3s, er6OA,
+	eudUS, eimln, eRseI,
+	ePUIv, eXact, etP4w,
+	euuD3, eGZWR, ea6fC,
+	eSgnP, etHJo, evJ2F,
+	e3lqF, e8zMl, e2QNf,
+	exDtG, eHNSF,
+	e0mCW, eANFA, enpMT,
+	ea0vt, evn15,
+	eeweN, eEzZA, eaCRJ,
+	eKL1J, e5hK8,
+	eEhSI, eZV6x, eNJku,
+	e31tY, e8aVz,
+	ewMx4, eoxFl, eDNMF,
+	eNtCw, e6WQW,
+	e5g4J, e0jm2, ezF23,
+	edGHy, eiC1C, e5rFG,
+	eLOTr, eoTRy, eWz8t, eH97Y, eRu9N,
+	ezAvc, eaTDi, eIu5n, egOMe, ezIdn, eRwPe, eP0Ji, enynO,
+	ePRNF, eKeO3,
+	e1Ulm, eHZps, enS9K, e1kZL, eESWC, eYzX0, eqEV0, eRgIY, e5xgd, e0Ayc, e6xCE, eZXZ7, eJTEl, erITP, eDehs, eVFax,
+	eqJO2, eEOFb,
+	ey53g, evq22, eo52J, e4LNC,
+	edHXi, ehbhI,
+	edWAY, eluRn, e9UOP, eTzYr, eJEeT, eJXiZ, eA9Ox, eN3zR, e7g5N, eUZ5k, enRfV, e0GQt, ezMOE,
+	eLqkH, elZkd,
+	eqPBz, eyYpj, esJHp, e0TQ2, exAvK, eLmpw,
+	eI1cA, eeeos,
+	et8ie, eLxHL, edwPI, eEJjg, eBefS, ec7jT, elDb6, e4KVD, egFlX, e25bG, eeiog, eFCZC, eGcfC,
+	eMpn6, eJrQv,
+	e4PDQ, evdXL,
+	er0vB, esqVJ,
+	efEQW, ecnwm,
+	eTTMl, eHx6Y, eIHUQ,
+	eD1FP, eahnh,
+	eQMfQ, eSSUr,
+	e6foz, ehA4P,
+	eUqPs, eNxb5, eNpbe, e9rCB,
+	eKGBI, eyQqi,
+	eTfuw, eqteK, eLZ6a, ewShc,
+	eF9eK, eaXIx,
+	eak4q, eawnI, exzHS, eB5Wr,
+	eKsiD, eTcPL,
+	ed3Yl, e0IG1, eRaJT,
+	ekQsJ, egzBs, eLF9j,
+	e2wtn, eR1n8, e0QLh,
+	emOYG, eLKVv,
+	eELxh, eKMDr, e3fuf,
+	eCHFQ, eLKet,
+	eiYvs, e0h4P,
+	edcdR, eO7FW,
+	e7Za7, eQypM, ew7Ss,
+	exadH, eOjmP,
+	enHFW, e41Pt, ejtPl, eYSWN, eHhVd, ekS94, eDw8c,
+	eTBW1, eZ7te,
+	eWwZx, epjNw,
+	e9I8b, eszJr,
+	eVnxj, eQun8,
+	erv3c, ekVPI,
+	eXbMx, ei5Pm,
+	elFZR, eHhG5,
+	eoxIC, e1zKz,
+	e09h1, eddaI,
+	ebGV2, eBjll,
+	eoYgP, eRwqb, e7jt8,
+	egAwG, eneCS, ebBV8, eJqmI, eVFzb,
+	el2tJ, e53VU,
+	eCEp3, eQl3f,
+	enieO, eFFmW,
+	eiLCV, eUToB,
+	e3Z14, e3Tgf,
+	eGI7n, eqOQx, e7UBk, eT5jQ,
+	eO6kD, ed52S,
+	eyPFt, eDL15, ebfto, egyD4,
+	eYtM1, e0BTy,
+	eItyf, edGLn,
+	edT04, eLxwQ,
+	eB4lW, est96,
+	eCygR, ee8nB,
+	eZ0oN, eQgWE,
+	e9dvk, e6jHP, ehDEH,
+	emvau, eWoVu, eZogG,
+	eH0HU, eZDtI, eyl62, eOs5S,
+	eKECE, ek40a, eZYdf,
+	eQaHy, e5Ay0, eIokv, eAxhf,
+	eiBtz, ecHIU, ev73i,
+	eespi, e7I2C, emI3q,
+	eCKB9, ewuji, eQyWl,
+	eq4hX, e5a7U, euJGZ,
+	eFtyE, eSh3c, e4stu,
+	e5dEJ, ePTR2, eYMQH, e68K3,
+	etUXD, ekFvz, ePaVl,
+	ehxL9, eVSyP, eZWGX,
+	epqlR, eUk9V, eV4T5,
+	enqdx, eULsZ, ekpzP,
+	ebFGg, eYk7k, e5agu,
+	e3gTv, e0qm1, ewvma,
+	euCHc, e9wje, emznu,
+	es2BD, egCcZ, eCS5u, efEBb,
+	eNJvC, eysgZ, eVKDV,
+	e7mYz, e8He4, eE261, eayzA,
+	ewfJb, em9CQ, eqqtK,
+	edq2Z, epgEC, elUPd, eruK8,
+	eTJcu, e2EN2, ezqwC,
+	eNhGx, eu5Qn, eg3d9, exfPF,
+	eVX2x, edTMl, eFDcf,
+	eX81c, eU9JS,
+	e1nDC, eNMS1,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	e9T9Z, edDgz, epdUu, e6OB9,
+	eDDF5, ehRj1,
+	eGAY1, eIUE8, eXE8L, eGVMG, e5CVP, ehDHu,
+	eNxT7, enYdh,
+	eVIb8, eYF6T, eKHzi, eH7Ym, eIDjo, eOkGi,
+	eGVs4, elEL8,
+	elRSk, eSdq9, e0B5B,
+	e8tD0, epD1C, e53HK,
+	e1eYB, eJQIa, etRNR,
+	eXKCL, eMkZx, eIuJZ,
+	esdpy, eqoBH, eyGLP,
+	eU18y, eNIeQ, evgL2,
+	evEtk, e9WpH, ejj3U,
+	e0TcW, eKeIA, elUyv,
+	eJKH6, e4jh0, eSDup,
+	eQ0Nx, e40cv, eTSPY,
+	eh2jM, ejFec, eRd7D,
+	ejwPb, eRStb, eCsqA, e1TU3,
+	ebsSp, e6mA5,
+	eEjIu, exaUO, enMUV, eKK1D,
+	epEdl, eN00f,
+	eijlH, esING, eRd78, ez8D4,
+	eAzNE, eveks, emSZt,
+	ezxod, eWNpA, eEvlV,
+	eQEKp, eDfso,
+	eEt0Z, eX2Rx, eXnfg,
+	eJWA2, eiPKm,
+	ewgIf, elv42, eTqTg, egh8k, e9dwp, etRHc,
+	euxzj, escIv,
+	evDwb, e8T7R, ej0UV, eL2k2, eK2Hg, eGOOM,
+	ejMrK, ezvzW,
+	er0nY, ew1IF, erG2z,
+	e9pDs, e5vp7,
+	e2i1n, eEQen, eiEJV, e68W1,
+	efNxy, edAdz,
+	eMJvj, euq2O, eAqw1, emvNM,
+	eZM9z, ei9UX, eCsMo,
+	eHpCO, eRXzc, eeLaW,
+	e0rGQ, e1NIw, eJN26,
+	eYWea, egsF8, eT0ZU, eJ35n, eAL7r, eKqiz,
+	ejdNV, e0TRU, eVroN,
+	eHL0K, etqNI, eK3Vp,
+	eDMXo, eQydR, e2zZx, eNrKg, e1CFB,
+	en71j, e8RNS,
+	e8TgN, eKoXU, evmVh, eH3fO,
+	eBzBU, egmP7, e2HB7,
+	eZuMX, e5yOd, eOAXl, e5DFT, erpDu,
+	ewv1t, ecIPB, eI7Vu,
+	ebmHb, eLO86, eiITW,
+	eif5a, e9h0P, eWKg3,
+	eKWql, eB2jm, eyCuI, e1qtI,
+	eVkRc, ej62D,
+	ew4l8, ehxym, eCkoS, e0qmU, eCCsz, e1Jn4, eo3hB,
+	eTok0, etGU3, eq0lR,
+	eZ7HY, eAbyR, ebE5M, e5qpu, eyeDT, e8E0m, ehlHv, eiAPu,
+	eA7oT, eYXJx, edDeU, eBaQt, eWAI7, ek0b9, e37fm, ejQQ5,
+	eJu7I, ebnHs, eNq26,
+	ei8Ai, eD1gQ,
+	evq8K, eEGWE, elhKH, eSOVu, eNNSn, eFPdv, eo5uq, eCPgp, e7Upa, eewGB, eY21I, eJxt2, ehz9m, exMKF, eQx2A, eqTe6, e9fg1, eh2qQ, e09jH, egpWr, eLwgu, e4H5u, eOm75, eRng8, e1XCa, e8ofm,
+	eP0hY, e5qOy, eWqS2,
+	eBwzF, e982n, ezrAj, eumGD, eQoNB, eNhFw, euzF6, eH4R5, epQv0, eBDG5, eIfrj, eWicr, ehOoo, eS4NN, eFy3S, eMHPC, eW0z4, elEbH, eH3tZ, ekuhv, e7RUr, eYDSf, eDqGb, ePbQy, eeMRD,
+	eYBuV, eex8m, eJ6gO,
+	e7CX3, eudSK, ePuUe,
+	eP7Oq, eQduM, e5J0h,
+	eo9KB, eZOJi, e5iRL, et4Mc, ejii8, ekrgO, e3YZB, eFs9z, e9hs7, ebn8A,
+	eZHPz, ea5uz,
+	e4oBN, e6Csz, ea9Gv, efjqu,
+	eJoaG, e8h8X,
+	eRuZA, edCp1, eoLQj, eg9b3, eCvxP, eCOt9, eZmgd, eGifG, e9mXD, eIyLp,
+	e00zX, emc0m,
+	ee4Ho, eMla4, ekRfD, e66vk,
+	eF85o, eNmtB smithy.SchemaExtensions
+
+var iqXCg = n("AddBridgeOutputs")
+var ixJKI = n("AddBridgeSources")
+var iHMYq = n("AddFlowMediaStreams")
+var iigWe = n("AddFlowOutputs")
+var inxW3 = n("AddFlowSources")
+var ibdhO = n("AddFlowVpcInterfaces")
+var iW9ZZ = n("BatchGetDestinationEndpoint")
+var iRndr = n("BatchGetRouterInput")
+var iplzY = n("BatchGetRouterNetworkInterface")
+var iH2kq = n("BatchGetRouterOutput")
+var iJrlF = n("BatchGetSourceEndpoint")
+var i69kX = n("ConnectEndpoints")
+var i2v7X = n("CreateBridge")
+var iIGnA = n("CreateFlow")
+var imIHu = n("CreateGateway")
+var ia9Q0 = n("CreateRouterInput")
+var iUd6O = n("CreateRouterNetworkInterface")
+var iJ72X = n("CreateRouterOutput")
+var iP0dg = n("DeleteBridge")
+var iFZbA = n("DeleteFlow")
+var iDoWN = n("DeleteGateway")
+var iOZdg = n("DeleteRouterInput")
+var iIYxW = n("DeleteRouterNetworkInterface")
+var i7mKL = n("DeleteRouterOutput")
+var iaAN1 = n("DeregisterDestinationEndpoint")
+var iNKUw = n("DeregisterGatewayInstance")
+var ibJpT = n("DeregisterSourceEndpoint")
+var ixeGX = n("DescribeBridge")
+var iQ0Wc = n("DescribeFlow")
+var iDwn2 = n("DescribeFlowSourceMetadata")
+var iQxWh = n("DescribeFlowSourceThumbnail")
+var iYE48 = n("DescribeGateway")
+var iwdGE = n("DescribeGatewayInstance")
+var iGaCA = n("DescribeOffering")
+var iMWin = n("DescribeReservation")
+var i7qpP = n("DisconnectEndpoints")
+var idbmB = n("GetDestinationEndpoint")
+var iMd7p = n("GetRouterInput")
+var iTjfM = n("GetRouterInputSourceMetadata")
+var i2GWB = n("GetRouterInputThumbnail")
+var i4egU = n("GetRouterNetworkInterface")
+var in8fV = n("GetRouterOutput")
+var iXuVh = n("GetSourceEndpoint")
+var ifqOm = n("GrantFlowEntitlements")
+var iwC7Z = n("ListBridges")
+var imD7f = n("ListDestinationEndpoints")
+var ihGpT = n("ListEntitlements")
+var iaeQD = n("ListFlows")
+var iSc7x = n("ListGatewayInstances")
+var iupte = n("ListGateways")
+var ingcT = n("ListOfferings")
+var iJKLM = n("ListReservations")
+var iXFgb = n("ListRouterInputs")
+var i4V6e = n("ListRouterNetworkInterfaces")
+var iiS3d = n("ListRouterOutputs")
+var ioM2u = n("ListSourceEndpoints")
+var i0bIl = n("ListTagsForGlobalResource")
+var iM9Sf = n("ListTagsForResource")
+var iVlPv = n("PurchaseOffering")
+var ibEvJ = n("RegisterDestinationEndpoint")
+var i58KN = n("RegisterSourceEndpoint")
+var i0GmJ = n("RemoveBridgeOutput")
+var imUdy = n("RemoveBridgeSource")
+var imcJp = n("RemoveFlowMediaStream")
+var iBZTU = n("RemoveFlowOutput")
+var i3Edu = n("RemoveFlowSource")
+var iuQ1n = n("RemoveFlowVpcInterface")
+var iqt21 = n("RestartRouterInput")
+var iAIA7 = n("RestartRouterOutput")
+var izmZr = n("RevokeFlowEntitlement")
+var iYPRu = n("StartFlow")
+var iKVU2 = n("StartRouterInput")
+var imo8U = n("StartRouterOutput")
+var iMCcy = n("StopFlow")
+var ilWhK = n("StopRouterInput")
+var idSHU = n("StopRouterOutput")
+var idPLS = n("TagGlobalResource")
+var iTF9d = n("TagResource")
+var iolz9 = n("TakeRouterInput")
+var iqyaU = n("UntagGlobalResource")
+var idZFM = n("UntagResource")
+var i2XFW = n("UpdateBridge")
+var ipOwu = n("UpdateBridgeOutput")
+var iMMqa = n("UpdateBridgeSource")
+var iLnQn = n("UpdateBridgeState")
+var isnJL = n("UpdateDestinationEndpoint")
+var iYjLi = n("UpdateFlow")
+var iDgq3 = n("UpdateFlowEntitlement")
+var izsVn = n("UpdateFlowMediaStream")
+var il9Qn = n("UpdateFlowOutput")
+var iXptt = n("UpdateFlowSource")
+var i0Ui9 = n("UpdateGatewayInstance")
+var inoT0 = n("UpdateRouterInput")
+var ij3Rj = n("UpdateRouterNetworkInterface")
+var iTSFa = n("UpdateRouterOutput")
+var iykuh = n("UpdateSourceEndpoint")
+var iF9B8 = n("MediaConnect")
+var inOhz = n("__listOfAddBridgeOutputRequest")
+var i5IiY = n("__listOfAddBridgeSourceRequest")
+var isOVo = n("__listOfAddMediaStreamRequest")
+var ipTIx = n("__listOfAddOutputRequest")
+var i3NS0 = n("__listOfAudioMonitoringSetting")
+var ixeFd = n("__listOfBridgeOutput")
+var iC7SK = n("__listOfBridgeSource")
+var iPAII = n("__listOfDestinationConfiguration")
+var itrwx = n("__listOfDestinationConfigurationRequest")
+var i10Xg = n("__listOfEntitlement")
+var iy0tT = n("__listOfGatewayNetwork")
+var iOqfQ = n("__listOfGrantEntitlementRequest")
+var i9LpL = n("__listOfInputConfiguration")
+var iwj4g = n("__listOfInputConfigurationRequest")
+var iRbK7 = n("__listOfInteger")
+var ilfyf = n("__listOfListedBridge")
+var iJzzV = n("__listOfListedEntitlement")
+var iOChK = n("__listOfListedFlow")
+var iBXUA = n("__listOfListedGateway")
+var iRp8n = n("__listOfListedGatewayInstance")
+var iyGk0 = n("__listOfMediaStream")
+var ikimV = n("__listOfMediaStreamOutputConfiguration")
+var i17Qn = n("__listOfMediaStreamOutputConfigurationRequest")
+var ipJlQ = n("__listOfMediaStreamSourceConfiguration")
+var i6rkE = n("__listOfMediaStreamSourceConfigurationRequest")
+var iQjbR = n("__listOfMessageDetail")
+var ibyRf = n("__listOfNdiDiscoveryServerConfig")
+var iMjSs = n("__listOfNdiMediaStreamInfo")
+var iRlBF = n("__listOfNdiSourceInfo")
+var iTbI8 = n("__listOfOffering")
+var i2qcX = n("__listOfOutput")
+var iC1ZE = n("__listOfReservation")
+var iVKnn = n("__listOfSetSourceRequest")
+var ipUQG = n("__listOfSource")
+var i6GzZ = n("__listOfString")
+var iaz1r = n("__listOfTransportStream")
+var iMxrg = n("__listOfTransportStreamProgram")
+var igbex = n("__listOfVideoMonitoringSetting")
+var ixnI6 = n("__listOfVpcInterface")
+var izbM8 = n("__listOfVpcInterfaceRequest")
+var ixlkq = n("__mapOfString")
+var iByYZ = n("ActionString")
+var iF7RH = n("AddBridgeFlowSourceRequest")
+var i3p6f = n("AddBridgeNetworkOutputRequest")
+var ixc5Z = n("AddBridgeNetworkSourceRequest")
+var iJxgK = n("AddBridgeOutputRequest")
+var iZbWp = n("AddBridgeSourceRequest")
+var iE2nb = n("AddEgressGatewayBridgeRequest")
+var iP21O = n("AddFlowOutputs420Exception")
+var i10c4 = n("AddIngressGatewayBridgeRequest")
+var iq0Lk = n("AddMaintenance")
+var iV1zm = n("AddMediaStreamRequest")
+var iVeFA = n("AddOutputRequest")
+var iE1p3 = n("Algorithm")
+var iY2Qj = n("AudioMonitoringSetting")
+var iWsy9 = n("AutomaticEncryptionKeyConfiguration")
+var ijJlk = n("AutomaticEndpointEncryptionConfiguration")
+var imFBF = n("AutomaticRtmpPushNamingConfiguration")
+var izZd6 = n("AutoPidMapConfiguration")
+var ifMKj = n("BadRequestException")
+var itKHG = n("BatchGetDestinationEndpointError")
+var iFk7s = n("BatchGetDestinationEndpointErrorList")
+var iRpIg = n("BatchGetRouterInputError")
+var i0giJ = n("BatchGetRouterInputErrorList")
+var iQZqA = n("BatchGetRouterNetworkInterfaceError")
+var iamXv = n("BatchGetRouterNetworkInterfaceErrorList")
+var iwQeG = n("BatchGetRouterOutputError")
+var ijHE6 = n("BatchGetRouterOutputErrorList")
+var irTYY = n("BatchGetSourceEndpointError")
+var iTOUp = n("BatchGetSourceEndpointErrorList")
+var iV7zo = n("BlackFrames")
+var iAVzJ = n("BlackFramesConfiguration")
+var iPcSC = n("Bridge")
+var iOJQr = n("BridgeArn")
+var iyuYd = n("BridgeFlowOutput")
+var i7n0C = n("BridgeFlowSource")
+var iLPjh = n("BridgeNetworkOutput")
+var iIup2 = n("BridgeNetworkSource")
+var iTQSx = n("BridgeOutput")
+var ih7pe = n("BridgePlacement")
+var i6CR1 = n("BridgeSource")
+var iikPL = n("BridgeState")
+var iMQq9 = n("ClientToken")
+var imqHx = n("Colorimetry")
+var iU3xT = n("ColorInformation")
+var irXRE = n("ConflictException")
+var iKKyN = n("ConnectionStatus")
+var ilsiG = n("ConsumedResourceShareDetails")
+var ioZcq = n("ContentQualityAnalysisFeatureConfiguration")
+var iJBhq = n("ContentQualityAnalysisState")
+var ib0re = n("CreateBridge420Exception")
+var iYxV4 = n("CreateFlow420Exception")
+var i5WjN = n("CreateGateway420Exception")
+var iqK87 = n("Day")
+var izz6V = n("DefaultMaintenanceConfiguration")
+var iX2rl = n("DesiredState")
+var ibQK4 = n("DestinationConfiguration")
+var i3aQl = n("DestinationConfigurationRequest")
+var in1hO = n("DestinationEndpoint")
+var i7XDz = n("DestinationEndpointArn")
+var ieHWh = n("DestinationEndpointArnList")
+var i5oOY = n("DestinationEndpointAssociatedResourceDetails")
+var iEUz2 = n("DestinationEndpointConfiguration")
+var is50e = n("DestinationEndpointConnectionDetails")
+var i0AbW = n("DestinationEndpointConnectionState")
+var ikCfw = n("DestinationEndpointFilter")
+var iN7dn = n("DestinationEndpointFilterList")
+var ixiKk = n("DestinationEndpointList")
+var irrh9 = n("DestinationEndpointMessage")
+var i9hwI = n("DestinationEndpointMessageList")
+var i4eXK = n("DestinationEndpointNetworkingType")
+var ibO4S = n("DestinationEndpointProtocol")
+var inr3L = n("DestinationEndpointRegistrationState")
+var iRWy2 = n("DestinationEndpointRouterInputConfiguration")
+var ikKOy = n("DestinationEndpointRouterInputStreamDetails")
+var iU4Z7 = n("DestinationEndpointServiceQuotaExceededException")
+var iQYGk = n("DestinationEndpointType")
+var iMBCF = n("DestinationEndpointTypeList")
+var iobnK = n("DurationUnits")
+var iORgT = n("EgressGatewayBridge")
+var iDjqV = n("EncoderProfile")
+var it0Yw = n("EncodingConfig")
+var ijIb7 = n("EncodingName")
+var iboua = n("EncodingParameters")
+var i3f85 = n("EncodingParametersRequest")
+var i6QNL = n("EncodingProfile")
+var iyPeB = n("Encryption")
+var iIY0O = n("EndpointEncryptionConfiguration")
+var iQOtS = n("EndpointEncryptionSecretConfiguration")
+var i31oy = n("EndpointEncryptionSecretType")
+var iUPpg = n("EndpointEncryptionType")
+var inQoD = n("EndpointLifecycle")
+var i1h5i = n("Entitlement")
+var iGvAW = n("EntitlementStatus")
+var iSP8i = n("FabricConfiguration")
+var i5ExN = n("FabricLatencyMode")
+var ijRrc = n("FabricSwitchingConfiguration")
+var iL3jL = n("FabricSwitchingMode")
+var it3NI = n("FailoverConfig")
+var i2YZv = n("FailoverInputSourcePriorityMode")
+var iZmue = n("FailoverMode")
+var i2HcW = n("FailoverRouterInputConfiguration")
+var igjAP = n("FailoverRouterInputIndexedStreamDetails")
+var icYaR = n("FailoverRouterInputProtocolConfiguration")
+var iq6OU = n("FailoverRouterInputProtocolConfigurationList")
+var ikn5m = n("FailoverRouterInputStreamDetails")
+var i5WqO = n("Flow")
+var iWfx9 = n("FlowArn")
+var iihuj = n("FlowOutputArn")
+var i7Bst = n("FlowSize")
+var islMV = n("FlowSourceArn")
+var i5dQX = n("FlowTransitEncryption")
+var i3gbz = n("FlowTransitEncryptionKeyConfiguration")
+var irI7o = n("FlowTransitEncryptionKeyType")
+var iyb3G = n("Fmtp")
+var i9clh = n("FmtpRequest")
+var ijwP3 = n("ForbiddenException")
+var iE174 = n("ForwardErrorCorrectionState")
+var iHAaV = n("FrameResolution")
+var iIJs6 = n("FrozenFrames")
+var ihFWq = n("FrozenFramesConfiguration")
+var iBGoM = n("Gateway")
+var iC14m = n("GatewayArn")
+var iMO6H = n("GatewayBridgeSource")
+var i7A4T = n("GatewayInstance")
+var ixWqu = n("GatewayInstanceArn")
+var ikAYf = n("GatewayNetwork")
+var is1nb = n("GatewayState")
+var imZ7p = n("GrantEntitlementRequest")
+var iZ8o4 = n("GrantFlowEntitlements420Exception")
+var iMHfQ = n("ImmediateFabricSwitchingConfiguration")
+var ijKaa = n("IngressGatewayBridge")
+var iPLdu = n("InputConfiguration")
+var ic3q6 = n("InputConfigurationRequest")
+var iU9t0 = n("InstanceState")
+var iCElI = n("Interface")
+var iU0BA = n("InterfaceRequest")
+var iZcOk = n("InternalServerErrorException")
+var ig5PT = n("KeyFrameFabricSwitchingConfiguration")
+var ifzFe = n("KeyType")
+var ikDX1 = n("ListedBridge")
+var iW6l9 = n("ListedDestinationEndpoint")
+var iU8fw = n("ListedDestinationEndpointList")
+var i8QGT = n("ListedEntitlement")
+var i9nkl = n("ListedFlow")
+var igOTd = n("ListedGateway")
+var iLAZh = n("ListedGatewayInstance")
+var iFEK9 = n("ListedRouterInput")
+var iYPhC = n("ListedRouterInputList")
+var i8QuO = n("ListedRouterNetworkInterface")
+var im6ud = n("ListedRouterNetworkInterfaceList")
+var id10X = n("ListedRouterOutput")
+var iyOem = n("ListedRouterOutputList")
+var ixiEU = n("ListedSourceEndpoint")
+var iFC4J = n("ListedSourceEndpointList")
+var i1k6L = n("Maintenance")
+var iLMJx = n("MaintenanceConfiguration")
+var ipxpq = n("MaintenanceDay")
+var iFmG4 = n("MaintenanceSchedule")
+var isW9D = n("MaintenanceScheduleType")
+var iD7XY = n("MaintenanceType")
+var ifByd = n("ManualRtmpPushNamingConfiguration")
+var iXYwW = n("MaxResults")
+var iiIbj = n("MediaConnectFlowRouterInputConfiguration")
+var imZgZ = n("MediaConnectFlowRouterInputStreamDetails")
+var i2saf = n("MediaConnectFlowRouterOutputConfiguration")
+var i3NHc = n("MediaConnectFlowRouterOutputStreamDetails")
+var iefd6 = n("MediaLiveChannelArn")
+var i6UqM = n("MediaLiveChannelPipelineId")
+var iACVY = n("MediaLiveChannelRouterInputConfiguration")
+var itJaH = n("MediaLiveChannelRouterInputStreamDetails")
+var imCJR = n("MediaLiveInputArn")
+var iIWTw = n("MediaLiveInputPipelineId")
+var ipQTh = n("MediaLiveInputRouterOutputConfiguration")
+var iLXtg = n("MediaLiveInputRouterOutputStreamDetails")
+var i3qpD = n("MediaLiveTransitEncryption")
+var iVHge = n("MediaLiveTransitEncryptionKeyConfiguration")
+var iy0pF = n("MediaLiveTransitEncryptionKeyType")
+var i7ao8 = n("MediaStream")
+var iITJa = n("MediaStreamAttributes")
+var idEcc = n("MediaStreamAttributesRequest")
+var iztYT = n("MediaStreamOutputConfiguration")
+var iVw3D = n("MediaStreamOutputConfigurationRequest")
+var iS6Nq = n("MediaStreamSourceConfiguration")
+var iALaJ = n("MediaStreamSourceConfigurationRequest")
+var itTfU = n("MediaStreamType")
+var iPlzY = n("MergeRouterInputConfiguration")
+var isRZl = n("MergeRouterInputIndexedStreamDetails")
+var iLJIK = n("MergeRouterInputProtocolConfiguration")
+var i7hFH = n("MergeRouterInputProtocolConfigurationList")
+var i8hNd = n("MergeRouterInputStreamDetails")
+var ii3Yo = n("MessageDetail")
+var itTKK = n("Messages")
+var iSGS9 = n("MonitoringConfig")
+var inj3y = n("MulticastSourceSettings")
+var iiXQd = n("NdiAudioReferenceLevel")
+var i4V0R = n("NdiConfig")
+var izqdg = n("NdiDiscoveryServerConfig")
+var iwmFz = n("NdiMediaInfo")
+var iLJgh = n("NdiMediaStreamInfo")
+var iVf8p = n("NdiOutputTimecodeSource")
+var iZty6 = n("NdiSourceInfo")
+var iZubc = n("NdiSourceMetadataInfo")
+var i24xE = n("NdiSourceSettings")
+var iWOsr = n("NdiState")
+var ifw3X = n("NetworkInterfaceRuleList")
+var igVy5 = n("NetworkInterfaceType")
+var ioXX2 = n("NotFoundException")
+var i43Pa = n("Offering")
+var idhDO = n("OfferingArn")
+var iMUT4 = n("Output")
+var i7eDj = n("OutputStatus")
+var ibpZ2 = n("OwnedResourceShareDetails")
+var iUyKB = n("Passthrough")
+var iD9oQ = n("Pid")
+var if857 = n("PidMapRule")
+var is7m6 = n("PidMapRules")
+var iZhdO = n("PreferredDayTimeMaintenanceConfiguration")
+var i0cYu = n("PriceUnits")
+var ihVxD = n("ProgramClockReferencePidConfiguration")
+var iuwVc = n("ProgramMapTablePidConfiguration")
+var i1GkB = n("ProgramNumberConfiguration")
+var ifxsP = n("Protocol")
+var ihkIP = n("PublicDestinationEndpointNetworkingConfiguration")
+var iHzfJ = n("PublicDestinationEndpointNetworkingConfigurationAllowRule")
+var iS2FC = n("PublicDestinationEndpointNetworkingConfigurationAllowRuleList")
+var iytvt = n("PublicRouterNetworkInterfaceConfiguration")
+var iEyI2 = n("PublicRouterNetworkInterfaceRule")
+var iKTtK = n("PublicSourceEndpointNetworkingConfiguration")
+var ijziq = n("PublicSourceEndpointNetworkingConfigurationAllowRule")
+var iimdA = n("PublicSourceEndpointNetworkingConfigurationAllowRuleList")
+var i4B0U = n("PublicTlsEncryptionConfiguration")
+var iFH08 = n("Range")
+var igEK8 = n("Reservation")
+var ihAax = n("ReservationArn")
+var iYlq4 = n("ReservationState")
+var iyQJY = n("ResourceShareDetails")
+var iOP3c = n("ResourceShareOwnership")
+var icjqD = n("ResourceShareState")
+var iTbvi = n("ResourceSpecification")
+var i7i0o = n("ResourceType")
+var i2oOD = n("RistRouterInputConfiguration")
+var iutLi = n("RistRouterOutputConfiguration")
+var iU8Ex = n("RistStandardDestinationEndpointConfiguration")
+var ixzR9 = n("RistStandardSourceEndpointConfiguration")
+var iRsV6 = n("RoleArn")
+var iBga2 = n("RouterContentQualityAnalysisConfiguration")
+var i6oWH = n("RouterContentQualityAnalysisType")
+var iMHbD = n("RouterCqaThresholdSeconds")
+var i0Nuf = n("RouterInput")
+var i4cgp = n("RouterInputArn")
+var iJhpB = n("RouterInputArnList")
+var iiv9e = n("RouterInputConfiguration")
+var iZBiz = n("RouterInputDestinationEndpointAssociatedResourceDetails")
+var iHJZ9 = n("RouterInputDestinationEndpointConfiguration")
+var iilom = n("RouterInputDestinationEndpointConnectionDetails")
+var iLl1C = n("RouterInputFilter")
+var iE8qv = n("RouterInputFilterList")
+var ivwv6 = n("RouterInputList")
+var iZ5yb = n("RouterInputMessage")
+var iYK9W = n("RouterInputMessages")
+var iDSlP = n("RouterInputMetadata")
+var i8see = n("RouterInputProtocol")
+var i3Tjg = n("RouterInputProtocolConfiguration")
+var iAlae = n("RouterInputServiceQuotaExceededException")
+var ivk3s = n("RouterInputSourceMetadataDetails")
+var iA78r = n("RouterInputState")
+var ibZTs = n("RouterInputStreamDetails")
+var ioPiG = n("RouterInputThumbnailDetails")
+var iLW01 = n("RouterInputTier")
+var iG5j5 = n("RouterInputTransitEncryption")
+var i9Vuw = n("RouterInputTransitEncryptionKeyConfiguration")
+var i7ldS = n("RouterInputTransitEncryptionKeyType")
+var iOeUk = n("RouterInputType")
+var i4818 = n("RouterInputTypeList")
+var iLRUI = n("RouterNetworkInterface")
+var igAxu = n("RouterNetworkInterfaceArn")
+var iyBDP = n("RouterNetworkInterfaceArnList")
+var ihNxY = n("RouterNetworkInterfaceConfiguration")
+var iCWaE = n("RouterNetworkInterfaceFilter")
+var iaEPJ = n("RouterNetworkInterfaceFilterList")
+var iNYMK = n("RouterNetworkInterfaceList")
+var irUth = n("RouterNetworkInterfaceServiceQuotaExceededException")
+var it5DE = n("RouterNetworkInterfaceState")
+var iN4Fu = n("RouterNetworkInterfaceType")
+var iUiaU = n("RouterNetworkInterfaceTypeList")
+var iOpwc = n("RouterOutput")
+var ii25I = n("RouterOutputArn")
+var i8B4t = n("RouterOutputArnList")
+var iNnyZ = n("RouterOutputConfiguration")
+var isPWM = n("RouterOutputFilter")
+var iC0Hb = n("RouterOutputFilterList")
+var iHTNA = n("RouterOutputList")
+var iGGDA = n("RouterOutputMessage")
+var iDL8L = n("RouterOutputMessages")
+var iNlWi = n("RouterOutputProcessors")
+var iUw5p = n("RouterOutputProtocol")
+var i9PY5 = n("RouterOutputProtocolConfiguration")
+var imONq = n("RouterOutputRoutedState")
+var iNlZT = n("RouterOutputServiceQuotaExceededException")
+var iIYAA = n("RouterOutputSourceEndpointAssociatedResourceDetails")
+var iPlt1 = n("RouterOutputSourceEndpointConfiguration")
+var i08IX = n("RouterOutputSourceEndpointConnectionDetails")
+var ihAHi = n("RouterOutputState")
+var ioUJZ = n("RouterOutputStreamDetails")
+var iePv4 = n("RouterOutputTier")
+var iqFRj = n("RouterOutputType")
+var ivWuo = n("RouterOutputTypeList")
+var iZmYa = n("RoutingScope")
+var ij60k = n("RoutingScopeList")
+var iGJWd = n("RtmpMediaInfo")
+var ihtlK = n("RtmpMediaStreamInfo")
+var iVPGr = n("RtmpMediaStreamInfoList")
+var iP2AG = n("RtmpPushNamingConfiguration")
+var iGd5c = n("RtmpPushNamingType")
+var iBTRu = n("RtmpPushOutputSettings")
+var io3Si = n("RtmpPushRouterInputConfiguration")
+var i7sOt = n("RtmpPushRouterOutputConfiguration")
+var iLSBE = n("RtmpPushSourceSettings")
+var ivBjC = n("RtmpPushStreamDetails")
+var i7sGv = n("RtmpSourceMetadataInfo")
+var ikmTV = n("RtpRouterInputConfiguration")
+var iEGIW = n("RtpRouterOutputConfiguration")
+var iUP44 = n("RtpStandardDestinationEndpointConfiguration")
+var i7YeW = n("RtpStandardSourceEndpointConfiguration")
+var ivQbf = n("ScanMode")
+var iyanT = n("SecretArn")
+var iAmU0 = n("SecretsManagerEncryptionKeyConfiguration")
+var i7cKt = n("SecretsManagerEndpointEncryptionConfiguration")
+var iUtfC = n("SecurityGroupIdList")
+var iywKk = n("ServiceUnavailableException")
+var i7B4h = n("SetGatewayBridgeSourceRequest")
+var isD2u = n("SetRtmpPushSourceSettings")
+var inenj = n("SetSourceRequest")
+var iFzyJ = n("SilentAudio")
+var i2TpY = n("SilentAudioConfiguration")
+var iUmBs = n("SingleProgramTransportStreamPidMapConfiguration")
+var iGj5T = n("Source")
+var ihaLy = n("SourceEndpoint")
+var iLhz0 = n("SourceEndpointArn")
+var iMreH = n("SourceEndpointArnList")
+var iJaKG = n("SourceEndpointAssociatedResourceDetails")
+var i78Ne = n("SourceEndpointConfiguration")
+var ikYmM = n("SourceEndpointConnectionDetails")
+var iyiSo = n("SourceEndpointConnectionState")
+var iYo7s = n("SourceEndpointFilter")
+var i3WVj = n("SourceEndpointFilterList")
+var iY1Y6 = n("SourceEndpointList")
+var iHWUb = n("SourceEndpointMessage")
+var iRq8j = n("SourceEndpointMessageList")
+var iwIWq = n("SourceEndpointNetworkingType")
+var i7q2V = n("SourceEndpointProtocol")
+var iZkn8 = n("SourceEndpointRegistrationState")
+var iEDsA = n("SourceEndpointRouterOutputConfiguration")
+var iMwgd = n("SourceEndpointRouterOutputStreamDetails")
+var isccw = n("SourceEndpointServiceQuotaExceededException")
+var ijrLw = n("SourceEndpointType")
+var iGwNN = n("SourceEndpointTypeList")
+var iNJXw = n("SourceMediaStreamType")
+var iJPA7 = n("SourcePriority")
+var icspI = n("SourceType")
+var iQ090 = n("SrtCallerRouterInputConfiguration")
+var if5Oq = n("SrtCallerRouterOutputConfiguration")
+var iXhJ2 = n("SrtCallerStandardDestinationEndpointConfiguration")
+var ikhdG = n("SrtCallerStandardSourceEndpointConfiguration")
+var imDuz = n("SrtDecryptionConfiguration")
+var ivit6 = n("SrtEncryptionConfiguration")
+var indku = n("SrtListenerRouterInputConfiguration")
+var ikfe5 = n("SrtListenerRouterOutputConfiguration")
+var iMydi = n("SrtListenerStandardDestinationEndpointConfiguration")
+var iLm83 = n("SrtListenerStandardSourceEndpointConfiguration")
+var iBhoi = n("StandardDestinationEndpointAssociatedResourceDetails")
+var iC3aH = n("StandardDestinationEndpointConfiguration")
+var iYTNX = n("StandardDestinationEndpointConnectionDetails")
+var iGPhG = n("StandardDestinationEndpointNetworkingConfiguration")
+var iPpUx = n("StandardDestinationEndpointProtocolConfiguration")
+var iHOoG = n("StandardRouterInputConfiguration")
+var iaCJs = n("StandardRouterInputStreamDetails")
+var i5XF0 = n("StandardRouterOutputConfiguration")
+var ifx4R = n("StandardRouterOutputStreamDetails")
+var iccQN = n("StandardSourceEndpointAssociatedResourceDetails")
+var iXSlc = n("StandardSourceEndpointConfiguration")
+var ies46 = n("StandardSourceEndpointConnectionDetails")
+var iuOyp = n("StandardSourceEndpointNetworkingConfiguration")
+var i2svt = n("StandardSourceEndpointProtocolConfiguration")
+var iinni = n("State")
+var ic8Ol = n("Status")
+var i8AwC = n("StringList")
+var iSrsM = n("Tcs")
+var iCPd4 = n("ThumbnailDetails")
+var ixDfl = n("ThumbnailState")
+var irxT3 = n("TlsEncryption")
+var ixVK7 = n("TlsEncryptionConfiguration")
+var i17cW = n("TlsEncryptionType")
+var irBxz = n("TooManyRequestsException")
+var iIg8e = n("Transport")
+var iGGSW = n("TransportMediaInfo")
+var ipnHO = n("TransportStream")
+var iNewg = n("TransportStreamIdConfiguration")
+var i6z3V = n("TransportStreamProgram")
+var ikJdf = n("UpdateBridgeFlowSourceRequest")
+var iuAZG = n("UpdateBridgeNetworkOutputRequest")
+var iLhUm = n("UpdateBridgeNetworkSourceRequest")
+var idAX3 = n("UpdateEgressGatewayBridgeRequest")
+var i1CrB = n("UpdateEncryption")
+var iemRe = n("UpdateFailoverConfig")
+var izltN = n("UpdateGatewayBridgeSourceRequest")
+var ig91x = n("UpdateIngressGatewayBridgeRequest")
+var imYoK = n("UpdateMaintenance")
+var i4lkJ = n("VideoColorimetry")
+var ioURC = n("VideoMatrixCoefficients")
+var i8L10 = n("VideoMonitoringSetting")
+var i2v80 = n("VideoTransferCharacteristics")
+var izXLJ = n("VpcDestinationEndpointNetworkingConfiguration")
+var iP94H = n("VpcInterface")
+var ifwzW = n("VpcInterfaceAttachment")
+var i8L7A = n("VpcInterfaceRequest")
+var iomAO = n("VpcRouterNetworkInterfaceConfiguration")
+var imZGw = n("VpcSourceEndpointNetworkingConfiguration")
+var iV4DP = n("WindowMaintenanceSchedule")
+var iytod = n("AddBridgeOutputsRequest")
+var iB4gb = n("AddBridgeOutputsResponse")
+var ikIcM = n("AddBridgeSourcesRequest")
+var iCYzc = n("AddBridgeSourcesResponse")
+var izUpD = n("AddFlowMediaStreamsRequest")
+var iqvXB = n("AddFlowMediaStreamsResponse")
+var i1Cvq = n("AddFlowOutputsRequest")
+var iudUS = n("AddFlowOutputsResponse")
+var iPUIv = n("AddFlowSourcesRequest")
+var iuuD3 = n("AddFlowSourcesResponse")
+var iSgnP = n("AddFlowVpcInterfacesRequest")
+var i3lqF = n("AddFlowVpcInterfacesResponse")
+var ixDtG = n("BatchGetDestinationEndpointRequest")
+var i0mCW = n("BatchGetDestinationEndpointResponse")
+var ia0vt = n("BatchGetRouterInputRequest")
+var ieweN = n("BatchGetRouterInputResponse")
+var iKL1J = n("BatchGetRouterNetworkInterfaceRequest")
+var iEhSI = n("BatchGetRouterNetworkInterfaceResponse")
+var i31tY = n("BatchGetRouterOutputRequest")
+var iwMx4 = n("BatchGetRouterOutputResponse")
+var iNtCw = n("BatchGetSourceEndpointRequest")
+var i5g4J = n("BatchGetSourceEndpointResponse")
+var idGHy = n("ConnectEndpointsRequest")
+var iLOTr = n("ConnectEndpointsResponse")
+var izAvc = n("CreateBridgeRequest")
+var iPRNF = n("CreateBridgeResponse")
+var i1Ulm = n("CreateFlowRequest")
+var iqJO2 = n("CreateFlowResponse")
+var iy53g = n("CreateGatewayRequest")
+var idHXi = n("CreateGatewayResponse")
+var idWAY = n("CreateRouterInputRequest")
+var iLqkH = n("CreateRouterInputResponse")
+var iqPBz = n("CreateRouterNetworkInterfaceRequest")
+var iI1cA = n("CreateRouterNetworkInterfaceResponse")
+var it8ie = n("CreateRouterOutputRequest")
+var iMpn6 = n("CreateRouterOutputResponse")
+var i4PDQ = n("DeleteBridgeRequest")
+var ir0vB = n("DeleteBridgeResponse")
+var ifEQW = n("DeleteFlowRequest")
+var iTTMl = n("DeleteFlowResponse")
+var iD1FP = n("DeleteGatewayRequest")
+var iQMfQ = n("DeleteGatewayResponse")
+var i6foz = n("DeleteRouterInputRequest")
+var iUqPs = n("DeleteRouterInputResponse")
+var iKGBI = n("DeleteRouterNetworkInterfaceRequest")
+var iTfuw = n("DeleteRouterNetworkInterfaceResponse")
+var iF9eK = n("DeleteRouterOutputRequest")
+var iak4q = n("DeleteRouterOutputResponse")
+var iKsiD = n("DeregisterDestinationEndpointRequest")
+var id3Yl = n("DeregisterDestinationEndpointResponse")
+var ikQsJ = n("DeregisterGatewayInstanceRequest")
+var i2wtn = n("DeregisterGatewayInstanceResponse")
+var imOYG = n("DeregisterSourceEndpointRequest")
+var iELxh = n("DeregisterSourceEndpointResponse")
+var iCHFQ = n("DescribeBridgeRequest")
+var iiYvs = n("DescribeBridgeResponse")
+var idcdR = n("DescribeFlowRequest")
+var i7Za7 = n("DescribeFlowResponse")
+var ixadH = n("DescribeFlowSourceMetadataRequest")
+var inHFW = n("DescribeFlowSourceMetadataResponse")
+var iTBW1 = n("DescribeFlowSourceThumbnailRequest")
+var iWwZx = n("DescribeFlowSourceThumbnailResponse")
+var i9I8b = n("DescribeGatewayRequest")
+var iVnxj = n("DescribeGatewayInstanceRequest")
+var irv3c = n("DescribeGatewayInstanceResponse")
+var iXbMx = n("DescribeGatewayResponse")
+var ilFZR = n("DescribeOfferingRequest")
+var ioxIC = n("DescribeOfferingResponse")
+var i09h1 = n("DescribeReservationRequest")
+var ibGV2 = n("DescribeReservationResponse")
+var ioYgP = n("DisconnectEndpointsRequest")
+var igAwG = n("DisconnectEndpointsResponse")
+var il2tJ = n("GetDestinationEndpointRequest")
+var iCEp3 = n("GetDestinationEndpointResponse")
+var inieO = n("GetRouterInputRequest")
+var iiLCV = n("GetRouterInputResponse")
+var i3Z14 = n("GetRouterInputSourceMetadataRequest")
+var iGI7n = n("GetRouterInputSourceMetadataResponse")
+var iO6kD = n("GetRouterInputThumbnailRequest")
+var iyPFt = n("GetRouterInputThumbnailResponse")
+var iYtM1 = n("GetRouterNetworkInterfaceRequest")
+var iItyf = n("GetRouterNetworkInterfaceResponse")
+var idT04 = n("GetRouterOutputRequest")
+var iB4lW = n("GetRouterOutputResponse")
+var iCygR = n("GetSourceEndpointRequest")
+var iZ0oN = n("GetSourceEndpointResponse")
+var i9dvk = n("GrantFlowEntitlementsRequest")
+var imvau = n("GrantFlowEntitlementsResponse")
+var iH0HU = n("ListBridgesRequest")
+var iKECE = n("ListBridgesResponse")
+var iQaHy = n("ListDestinationEndpointsRequest")
+var iiBtz = n("ListDestinationEndpointsResponse")
+var iespi = n("ListEntitlementsRequest")
+var iCKB9 = n("ListEntitlementsResponse")
+var iq4hX = n("ListFlowsRequest")
+var iFtyE = n("ListFlowsResponse")
+var i5dEJ = n("ListGatewayInstancesRequest")
+var itUXD = n("ListGatewayInstancesResponse")
+var ihxL9 = n("ListGatewaysRequest")
+var ipqlR = n("ListGatewaysResponse")
+var inqdx = n("ListOfferingsRequest")
+var ibFGg = n("ListOfferingsResponse")
+var i3gTv = n("ListReservationsRequest")
+var iuCHc = n("ListReservationsResponse")
+var is2BD = n("ListRouterInputsRequest")
+var iNJvC = n("ListRouterInputsResponse")
+var i7mYz = n("ListRouterNetworkInterfacesRequest")
+var iwfJb = n("ListRouterNetworkInterfacesResponse")
+var idq2Z = n("ListRouterOutputsRequest")
+var iTJcu = n("ListRouterOutputsResponse")
+var iNhGx = n("ListSourceEndpointsRequest")
+var iVX2x = n("ListSourceEndpointsResponse")
+var iX81c = n("ListTagsForGlobalResourceRequest")
+var i1nDC = n("ListTagsForGlobalResourceResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i9T9Z = n("PurchaseOfferingRequest")
+var iDDF5 = n("PurchaseOfferingResponse")
+var iGAY1 = n("RegisterDestinationEndpointRequest")
+var iNxT7 = n("RegisterDestinationEndpointResponse")
+var iVIb8 = n("RegisterSourceEndpointRequest")
+var iGVs4 = n("RegisterSourceEndpointResponse")
+var ilRSk = n("RemoveBridgeOutputRequest")
+var i8tD0 = n("RemoveBridgeOutputResponse")
+var i1eYB = n("RemoveBridgeSourceRequest")
+var iXKCL = n("RemoveBridgeSourceResponse")
+var isdpy = n("RemoveFlowMediaStreamRequest")
+var iU18y = n("RemoveFlowMediaStreamResponse")
+var ivEtk = n("RemoveFlowOutputRequest")
+var i0TcW = n("RemoveFlowOutputResponse")
+var iJKH6 = n("RemoveFlowSourceRequest")
+var iQ0Nx = n("RemoveFlowSourceResponse")
+var ih2jM = n("RemoveFlowVpcInterfaceRequest")
+var ijwPb = n("RemoveFlowVpcInterfaceResponse")
+var ibsSp = n("RestartRouterInputRequest")
+var iEjIu = n("RestartRouterInputResponse")
+var ipEdl = n("RestartRouterOutputRequest")
+var iijlH = n("RestartRouterOutputResponse")
+var iAzNE = n("RevokeFlowEntitlementRequest")
+var izxod = n("RevokeFlowEntitlementResponse")
+var iQEKp = n("StartFlowRequest")
+var iEt0Z = n("StartFlowResponse")
+var iJWA2 = n("StartRouterInputRequest")
+var iwgIf = n("StartRouterInputResponse")
+var iuxzj = n("StartRouterOutputRequest")
+var ivDwb = n("StartRouterOutputResponse")
+var ijMrK = n("StopFlowRequest")
+var ir0nY = n("StopFlowResponse")
+var i9pDs = n("StopRouterInputRequest")
+var i2i1n = n("StopRouterInputResponse")
+var ifNxy = n("StopRouterOutputRequest")
+var iMJvj = n("StopRouterOutputResponse")
+var iZM9z = n("TagGlobalResourceRequest")
+var iHpCO = n("TagResourceRequest")
+var i0rGQ = n("TakeRouterInputRequest")
+var iYWea = n("TakeRouterInputResponse")
+var ijdNV = n("UntagGlobalResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var iDMXo = n("UpdateBridgeRequest")
+var in71j = n("UpdateBridgeResponse")
+var i8TgN = n("UpdateBridgeOutputRequest")
+var iBzBU = n("UpdateBridgeOutputResponse")
+var iZuMX = n("UpdateBridgeSourceRequest")
+var iwv1t = n("UpdateBridgeSourceResponse")
+var ibmHb = n("UpdateBridgeStateRequest")
+var iif5a = n("UpdateBridgeStateResponse")
+var iKWql = n("UpdateDestinationEndpointRequest")
+var iVkRc = n("UpdateDestinationEndpointResponse")
+var iw4l8 = n("UpdateFlowEntitlementRequest")
+var iTok0 = n("UpdateFlowEntitlementResponse")
+var iZ7HY = n("UpdateFlowRequest")
+var iA7oT = n("UpdateFlowMediaStreamRequest")
+var iJu7I = n("UpdateFlowMediaStreamResponse")
+var ii8Ai = n("UpdateFlowResponse")
+var ivq8K = n("UpdateFlowOutputRequest")
+var iP0hY = n("UpdateFlowOutputResponse")
+var iBwzF = n("UpdateFlowSourceRequest")
+var iYBuV = n("UpdateFlowSourceResponse")
+var i7CX3 = n("UpdateGatewayInstanceRequest")
+var iP7Oq = n("UpdateGatewayInstanceResponse")
+var io9KB = n("UpdateRouterInputRequest")
+var iZHPz = n("UpdateRouterInputResponse")
+var i4oBN = n("UpdateRouterNetworkInterfaceRequest")
+var iJoaG = n("UpdateRouterNetworkInterfaceResponse")
+var iRuZA = n("UpdateRouterOutputRequest")
+var i00zX = n("UpdateRouterOutputResponse")
+var ie4Ho = n("UpdateSourceEndpointRequest")
+var iF85o = n("UpdateSourceEndpointResponse")
+var pInteger = p("Integer")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pDouble = p("Double")
+var pLong = p("Long")
+var pBlob = p("Blob")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/bridges/{BridgeArn}/outputs",
+	Code: 202}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/bridges/{BridgeArn}/sources",
+	Code: 202}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/flows/{FlowArn}/mediaStreams",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/flows/{FlowArn}/outputs",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/flows/{FlowArn}/source",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/flows/{FlowArn}/vpcInterfaces",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/destinationEndpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/routerInputs",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/routerNetworkInterfaces",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/routerOutputs",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/sourceEndpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/connectEndpoints/{DestinationEndpointArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/bridges",
+	Code: 201}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/flows",
+	Code: 201}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/gateways",
+	Code: 201}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerInput",
+	Code: 201}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerNetworkInterface",
+	Code: 201}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerOutput",
+	Code: 201}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/bridges/{BridgeArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/flows/{FlowArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/gateways/{GatewayArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/routerInput/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/routerNetworkInterface/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/routerOutput/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/destinationEndpoint/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/gateway-instances/{GatewayInstanceArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/sourceEndpoint/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/bridges/{BridgeArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/flows/{FlowArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/flows/{FlowArn}/source-metadata",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/flows/{FlowArn}/source-thumbnail",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/gateways/{GatewayArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/gateway-instances/{GatewayInstanceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/offerings/{OfferingArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/reservations/{ReservationArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/disconnectEndpoints/{DestinationEndpointArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/destinationEndpoint/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/routerInput/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/routerInput/{Arn}/source-metadata",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/routerInput/{Arn}/thumbnail",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/routerNetworkInterface/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/routerOutput/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/sourceEndpoint/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/flows/{FlowArn}/entitlements",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/bridges",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/destinationEndpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/entitlements",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/flows",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/gateway-instances",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/gateways",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/offerings",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/reservations",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerInputs",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerNetworkInterfaces",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerOutputs",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/sourceEndpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/global/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/offerings/{OfferingArn}",
+	Code: 201}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/destinationEndpoint",
+	Code: 201}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/sourceEndpoint",
+	Code: 201}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/bridges/{BridgeArn}/outputs/{OutputName}",
+	Code: 202}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/bridges/{BridgeArn}/sources/{SourceName}",
+	Code: 202}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/flows/{FlowArn}/mediaStreams/{MediaStreamName}",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/flows/{FlowArn}/outputs/{OutputArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/flows/{FlowArn}/source/{SourceArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/flows/{FlowArn}/vpcInterfaces/{VpcInterfaceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerInput/restart/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerOutput/restart/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/flows/{FlowArn}/entitlements/{EntitlementArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/flows/start/{FlowArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerInput/start/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerOutput/start/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/flows/stop/{FlowArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerInput/stop/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/routerOutput/stop/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/global/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/routerOutput/takeRouterInput/{RouterOutputArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/global/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/bridges/{BridgeArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/bridges/{BridgeArn}/outputs/{OutputName}",
+	Code: 202}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/bridges/{BridgeArn}/sources/{SourceName}",
+	Code: 202}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/bridges/{BridgeArn}/state",
+	Code: 202}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/destinationEndpoint/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/flows/{FlowArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/flows/{FlowArn}/entitlements/{EntitlementArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/flows/{FlowArn}/mediaStreams/{MediaStreamName}",
+	Code: 202}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/flows/{FlowArn}/outputs/{OutputArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/flows/{FlowArn}/source/{SourceArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/gateway-instances/{GatewayInstanceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/routerInput/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/routerNetworkInterface/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/routerOutput/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/sourceEndpoint/{Arn}",
+	Code: 202}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flowArn"}}, DirectMask: 0x1}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flowVpcInterfaceAttachment"}}, DirectMask: 0x1}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ipAddress"}}, DirectMask: 0x1}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networkName"}}, DirectMask: 0x1}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "port"}}, DirectMask: 0x1}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "protocol"}}, DirectMask: 0x1}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ttl"}}, DirectMask: 0x1}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "multicastIp"}}, DirectMask: 0x1}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "multicastSourceSettings"}}, DirectMask: 0x1}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networkOutput"}}, DirectMask: 0x1}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flowSource"}}, DirectMask: 0x1}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networkSource"}}, DirectMask: 0x1}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxBitrate"}}, DirectMask: 0x1}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 420}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxOutputs"}}, DirectMask: 0x1}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenanceDay"}}, DirectMask: 0x1}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenanceStartHour"}}, DirectMask: 0x1}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "attributes"}}, DirectMask: 0x1}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clockRate"}}, DirectMask: 0x1}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "description"}}, DirectMask: 0x1}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaStreamId"}}, DirectMask: 0x1}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaStreamName"}}, DirectMask: 0x1}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaStreamType"}}, DirectMask: 0x1}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "videoFormat"}}, DirectMask: 0x1}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaStreamTags"}}, DirectMask: 0x1}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cidrAllowList"}}, DirectMask: 0x1}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destination"}}, DirectMask: 0x1}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryption"}}, DirectMask: 0x1}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxLatency"}}, DirectMask: 0x1}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaStreamOutputConfigurations"}}, DirectMask: 0x1}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "minLatency"}}, DirectMask: 0x1}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "remoteId"}}, DirectMask: 0x1}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "senderControlPort"}}, DirectMask: 0x1}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "smoothingLatency"}}, DirectMask: 0x1}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "streamId"}}, DirectMask: 0x1}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcInterfaceAttachment"}}, DirectMask: 0x1}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outputStatus"}}, DirectMask: 0x1}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ndiSpeedHqQuality"}}, DirectMask: 0x1}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ndiProgramName"}}, DirectMask: 0x1}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outputTags"}}, DirectMask: 0x1}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerIntegrationState"}}, DirectMask: 0x1}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerIntegrationTransitEncryption"}}, DirectMask: 0x1}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ndiOutputTimecodeSource"}}, DirectMask: 0x1}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ndiAudioReferenceLevel"}}, DirectMask: 0x1}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rtmpPushSettings"}}, DirectMask: 0x1}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "silentAudio"}}, DirectMask: 0x1}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "startPid"}}, DirectMask: 0x1}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pidsPerProgram"}}, DirectMask: 0x1}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "arn"}}, DirectMask: 0x1}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "code"}}, DirectMask: 0x1}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "state"}}, DirectMask: 0x1}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "thresholdSeconds"}}, DirectMask: 0x1}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bridgeArn"}}, DirectMask: 0x1}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bridgeMessages"}}, DirectMask: 0x1}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bridgeState"}}, DirectMask: 0x1}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "egressGatewayBridge"}}, DirectMask: 0x1}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ingressGatewayBridge"}}, DirectMask: 0x1}
+var t157 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outputs"}}, DirectMask: 0x1}
+var t158 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "placementArn"}}, DirectMask: 0x1}
+var t159 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceFailoverConfig"}}, DirectMask: 0x1}
+var t160 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sources"}}, DirectMask: 0x1}
+var t161 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flowSourceArn"}}, DirectMask: 0x1}
+var t162 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outputArn"}}, DirectMask: 0x1}
+var t163 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flowOutput"}}, DirectMask: 0x1}
+var t164 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "colorimetry"}}, DirectMask: 0x1}
+var t165 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "transferCharacteristics"}}, DirectMask: 0x1}
+var t166 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "matrixCoefficients"}}, DirectMask: 0x1}
+var t167 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t168 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ownerAccountId"}}, DirectMask: 0x1}
+var t169 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "blackFrames"}}, DirectMask: 0x1}
+var t170 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "frozenFrames"}}, DirectMask: 0x1}
+var t171 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationIp"}}, DirectMask: 0x1}
+var t172 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationPort"}}, DirectMask: 0x1}
+var t173 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "interface"}}, DirectMask: 0x1}
+var t174 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outboundIp"}}, DirectMask: 0x1}
+var t175 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "id"}}, DirectMask: 0x1}
+var t176 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "regionName"}}, DirectMask: 0x1}
+var t177 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "availabilityZone"}}, DirectMask: 0x1}
+var t178 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "availabilityZoneId"}}, DirectMask: 0x1}
+var t179 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "createdAt"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x401}
+var t180 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "updatedAt"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x401}
+var t181 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lifecycleManagement"}}, DirectMask: 0x1}
+var t182 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "messages"}}, DirectMask: 0x1}
+var t183 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationType"}}, DirectMask: 0x1}
+var t184 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "configuration"}}, DirectMask: 0x1}
+var t185 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceShareOwnership"}}, DirectMask: 0x1}
+var t186 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceShareDetails"}}, DirectMask: 0x1}
+var t187 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "registrationState"}}, DirectMask: 0x1}
+var t188 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectionDetails"}}, DirectMask: 0x1}
+var t189 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectionState"}}, DirectMask: 0x1}
+var t190 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectedSource"}}, DirectMask: 0x1}
+var t191 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "decryptionType"}}, DirectMask: 0x1}
+var t192 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "decryptionConfiguration"}}, DirectMask: 0x1}
+var t193 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "associatedResourceDetails"}}, DirectMask: 0x1}
+var t194 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
+var t195 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "standard"}}, DirectMask: 0x1}
+var t196 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerInput"}}, DirectMask: 0x1}
+var t197 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "regionNames"}}, DirectMask: 0x1}
+var t198 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationTypes"}}, DirectMask: 0x1}
+var t199 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nameContains"}}, DirectMask: 0x1}
+var t200 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "endpointLifecycleManagement"}}, DirectMask: 0x1}
+var t201 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceTransitDecryptionType"}}, DirectMask: 0x1}
+var t202 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceTransitDecryption"}}, DirectMask: 0x1}
+var t203 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "instanceId"}}, DirectMask: 0x1}
+var t204 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encodingProfile"}}, DirectMask: 0x1}
+var t205 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "videoMaxBitrate"}}, DirectMask: 0x1}
+var t206 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "compressionFactor"}}, DirectMask: 0x1}
+var t207 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encoderProfile"}}, DirectMask: 0x1}
+var t208 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "algorithm"}}, DirectMask: 0x1}
+var t209 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "constantInitializationVector"}}, DirectMask: 0x1}
+var t210 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deviceId"}}, DirectMask: 0x1}
+var t211 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "keyType"}}, DirectMask: 0x1}
+var t212 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "region"}}, DirectMask: 0x1}
+var t213 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceId"}}, DirectMask: 0x1}
+var t214 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "roleArn"}}, DirectMask: 0x1}
+var t215 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "secretArn"}}, DirectMask: 0x1}
+var t216 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "url"}}, DirectMask: 0x1}
+var t217 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "secretsManager"}}, DirectMask: 0x1}
+var t218 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "automatic"}}, DirectMask: 0x1}
+var t219 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dataTransferSubscriberFeePercent"}}, DirectMask: 0x1}
+var t220 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "entitlementArn"}}, DirectMask: 0x1}
+var t221 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "entitlementStatus"}}, DirectMask: 0x1}
+var t222 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "subscribers"}}, DirectMask: 0x1}
+var t223 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recoveryLatencyMode"}}, DirectMask: 0x1}
+var t224 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "switchingMode"}}, DirectMask: 0x1}
+var t225 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "switchingConfiguration"}}, DirectMask: 0x1}
+var t226 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "immediate"}}, DirectMask: 0x1}
+var t227 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "keyFrame"}}, DirectMask: 0x1}
+var t228 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "failoverMode"}}, DirectMask: 0x1}
+var t229 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recoveryWindow"}}, DirectMask: 0x1}
+var t230 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourcePriority"}}, DirectMask: 0x1}
+var t231 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networkInterfaceArn"}}, DirectMask: 0x1}
+var t232 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "protocolConfigurations"}}, DirectMask: 0x1}
+var t233 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourcePriorityMode"}}, DirectMask: 0x1}
+var t234 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "primarySourceIndex"}}, DirectMask: 0x1}
+var t235 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceIndex"}}, DirectMask: 0x1}
+var t236 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceIpAddress"}}, DirectMask: 0x1}
+var t237 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rtmpPush"}}, DirectMask: 0x1}
+var t238 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rist"}}, DirectMask: 0x1}
+var t239 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "srtListener"}}, DirectMask: 0x1}
+var t240 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "srtCaller"}}, DirectMask: 0x1}
+var t241 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rtp"}}, DirectMask: 0x1}
+var t242 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceIndexZeroStreamDetails"}}, DirectMask: 0x1}
+var t243 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceIndexOneStreamDetails"}}, DirectMask: 0x1}
+var t244 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "egressIp"}}, DirectMask: 0x1}
+var t245 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "entitlements"}}, DirectMask: 0x1}
+var t246 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaStreams"}}, DirectMask: 0x1}
+var t247 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "source"}}, DirectMask: 0x1}
+var t248 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "status"}}, DirectMask: 0x1}
+var t249 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcInterfaces"}}, DirectMask: 0x1}
+var t250 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenance"}}, DirectMask: 0x1}
+var t251 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceMonitoringConfig"}}, DirectMask: 0x1}
+var t252 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flowSize"}}, DirectMask: 0x1}
+var t253 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ndiConfig"}}, DirectMask: 0x1}
+var t254 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encodingConfig"}}, DirectMask: 0x1}
+var t255 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionKeyType"}}, DirectMask: 0x1}
+var t256 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionKeyConfiguration"}}, DirectMask: 0x1}
+var t257 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "channelOrder"}}, DirectMask: 0x1}
+var t258 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "exactFramerate"}}, DirectMask: 0x1}
+var t259 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "par"}}, DirectMask: 0x1}
+var t260 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "range"}}, DirectMask: 0x1}
+var t261 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "scanMode"}}, DirectMask: 0x1}
+var t262 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tcs"}}, DirectMask: 0x1}
+var t263 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t264 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "frameHeight"}}, DirectMask: 0x1}
+var t265 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "frameWidth"}}, DirectMask: 0x1}
+var t266 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "egressCidrBlocks"}}, DirectMask: 0x1}
+var t267 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "gatewayArn"}}, DirectMask: 0x1}
+var t268 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "gatewayMessages"}}, DirectMask: 0x1}
+var t269 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "gatewayState"}}, DirectMask: 0x1}
+var t270 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networks"}}, DirectMask: 0x1}
+var t271 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bridgePlacement"}}, DirectMask: 0x1}
+var t272 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectionStatus"}}, DirectMask: 0x1}
+var t273 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "gatewayInstanceArn"}}, DirectMask: 0x1}
+var t274 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "instanceMessages"}}, DirectMask: 0x1}
+var t275 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "instanceState"}}, DirectMask: 0x1}
+var t276 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "runningBridgeCount"}}, DirectMask: 0x1}
+var t277 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cidrBlock"}}, DirectMask: 0x1}
+var t278 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "entitlementTags"}}, DirectMask: 0x1}
+var t279 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "inputIp"}}, DirectMask: 0x1}
+var t280 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "inputPort"}}, DirectMask: 0x1}
+var t281 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t282 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "keyFrameWaitMilliseconds"}}, DirectMask: 0x1}
+var t283 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bridgeType"}}, DirectMask: 0x1}
+var t284 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "messageCount"}}, DirectMask: 0x1}
+var t285 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceShareState"}}, DirectMask: 0x1}
+var t286 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "associatedResourceArn"}}, DirectMask: 0x1}
+var t287 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "entitlementName"}}, DirectMask: 0x1}
+var t288 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceType"}}, DirectMask: 0x1}
+var t289 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "inputType"}}, DirectMask: 0x1}
+var t290 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routedOutputs"}}, DirectMask: 0x1}
+var t291 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maximumBitrate"}}, DirectMask: 0x1}
+var t292 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routingScope"}}, DirectMask: 0x1}
+var t293 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenanceScheduleType"}}, DirectMask: 0x1}
+var t294 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenanceSchedule"}}, DirectMask: 0x1}
+var t295 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networkInterfaceType"}}, DirectMask: 0x1}
+var t296 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "associatedOutputCount"}}, DirectMask: 0x1}
+var t297 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "associatedInputCount"}}, DirectMask: 0x1}
+var t298 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outputType"}}, DirectMask: 0x1}
+var t299 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routedState"}}, DirectMask: 0x1}
+var t300 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routedInputArn"}}, DirectMask: 0x1}
+var t301 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionType"}}, DirectMask: 0x1}
+var t302 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectedDestinationCount"}}, DirectMask: 0x1}
+var t303 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenanceDeadline"}}, DirectMask: 0x1}
+var t304 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenanceScheduledDate"}}, DirectMask: 0x1}
+var t305 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "preferredDayTime"}}, DirectMask: 0x1}
+var t306 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "default"}}, DirectMask: 0x1}
+var t307 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "window"}}, DirectMask: 0x1}
+var t308 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "applicationName"}}, DirectMask: 0x1}
+var t309 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "streamName"}}, DirectMask: 0x1}
+var t310 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flowOutputArn"}}, DirectMask: 0x1}
+var t311 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationTransitEncryption"}}, DirectMask: 0x1}
+var t312 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaLiveChannelArn"}}, DirectMask: 0x1}
+var t313 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaLivePipelineId"}}, DirectMask: 0x1}
+var t314 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaLiveChannelOutputName"}}, DirectMask: 0x1}
+var t315 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaLiveInputArn"}}, DirectMask: 0x1}
+var t316 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "fmt"}}, DirectMask: 0x1}
+var t317 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "fmtp"}}, DirectMask: 0x1}
+var t318 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lang"}}, DirectMask: 0x1}
+var t319 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationConfigurations"}}, DirectMask: 0x1}
+var t320 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encodingName"}}, DirectMask: 0x1}
+var t321 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encodingParameters"}}, DirectMask: 0x1}
+var t322 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "inputConfigurations"}}, DirectMask: 0x1}
+var t323 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mergeRecoveryWindowMilliseconds"}}, DirectMask: 0x1}
+var t324 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceName"}}, DirectMask: 0x1}
+var t325 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errors"}}, DirectMask: 0x1}
+var t326 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "thumbnailState"}}, DirectMask: 0x1}
+var t327 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "audioMonitoringSettings"}}, DirectMask: 0x1}
+var t328 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "contentQualityAnalysisState"}}, DirectMask: 0x1}
+var t329 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "videoMonitoringSettings"}}, DirectMask: 0x1}
+var t330 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "multicastSourceIp"}}, DirectMask: 0x1}
+var t331 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ndiState"}}, DirectMask: 0x1}
+var t332 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "machineName"}}, DirectMask: 0x1}
+var t333 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ndiDiscoveryServers"}}, DirectMask: 0x1}
+var t334 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "discoveryServerAddress"}}, DirectMask: 0x1}
+var t335 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "discoveryServerPort"}}, DirectMask: 0x1}
+var t336 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcInterfaceAdapter"}}, DirectMask: 0x1}
+var t337 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "streams"}}, DirectMask: 0x1}
+var t338 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "streamType"}}, DirectMask: 0x1}
+var t339 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "codec"}}, DirectMask: 0x1}
+var t340 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "color"}}, DirectMask: 0x1}
+var t341 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "frameResolution"}}, DirectMask: 0x1}
+var t342 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "frameRate"}}, DirectMask: 0x1}
+var t343 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "channels"}}, DirectMask: 0x1}
+var t344 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sampleRate"}}, DirectMask: 0x1}
+var t345 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceName"}}, DirectMask: 0x1}
+var t346 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "activeSource"}}, DirectMask: 0x1}
+var t347 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "discoveredSources"}}, DirectMask: 0x1}
+var t348 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaInfo"}}, DirectMask: 0x1}
+var t349 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "audioReferenceLevel"}}, DirectMask: 0x1}
+var t350 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t351 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "currencyCode"}}, DirectMask: 0x1}
+var t352 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "duration"}}, DirectMask: 0x1}
+var t353 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "durationUnits"}}, DirectMask: 0x1}
+var t354 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "offeringArn"}}, DirectMask: 0x1}
+var t355 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "offeringDescription"}}, DirectMask: 0x1}
+var t356 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pricePerUnit"}}, DirectMask: 0x1}
+var t357 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "priceUnits"}}, DirectMask: 0x1}
+var t358 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSpecification"}}, DirectMask: 0x1}
+var t359 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "listenerAddress"}}, DirectMask: 0x1}
+var t360 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "transport"}}, DirectMask: 0x1}
+var t361 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bridgePorts"}}, DirectMask: 0x1}
+var t362 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "peerIpAddress"}}, DirectMask: 0x1}
+var t363 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectedRouterInputArn"}}, DirectMask: 0x1}
+var t364 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "shareState"}}, DirectMask: 0x1}
+var t365 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "matchExpression"}}, DirectMask: 0x1}
+var t366 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "action"}}, DirectMask: 0x1}
+var t367 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "day"}}, DirectMask: 0x1}
+var t368 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "time"}}, DirectMask: 0x1}
+var t369 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "passthrough"}}, DirectMask: 0x1}
+var t370 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "set"}}, DirectMask: 0x1}
+var t371 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationAllowRules"}}, DirectMask: 0x1}
+var t372 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cidr"}}, DirectMask: 0x1}
+var t373 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "allowRules"}}, DirectMask: 0x1}
+var t374 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceAllowRules"}}, DirectMask: 0x1}
+var t375 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "end"}}, DirectMask: 0x1}
+var t376 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reservationArn"}}, DirectMask: 0x1}
+var t377 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reservationName"}}, DirectMask: 0x1}
+var t378 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reservationState"}}, DirectMask: 0x1}
+var t379 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "start"}}, DirectMask: 0x1}
+var t380 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "owned"}}, DirectMask: 0x1}
+var t381 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "consumed"}}, DirectMask: 0x1}
+var t382 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reservedBitrate"}}, DirectMask: 0x1}
+var t383 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceType"}}, DirectMask: 0x1}
+var t384 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recoveryLatencyMilliseconds"}}, DirectMask: 0x1}
+var t385 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationAddress"}}, DirectMask: 0x1}
+var t386 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationIngestPort"}}, DirectMask: 0x1}
+var t387 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "contentLevel"}}, DirectMask: 0x1}
+var t388 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maximumRoutedOutputs"}}, DirectMask: 0x1}
+var t389 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tier"}}, DirectMask: 0x1}
+var t390 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "transitEncryption"}}, DirectMask: 0x1}
+var t391 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "streamDetails"}}, DirectMask: 0x1}
+var t392 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenanceType"}}, DirectMask: 0x1}
+var t393 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenanceConfiguration"}}, DirectMask: 0x1}
+var t394 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "contentQualityAnalysisType"}}, DirectMask: 0x1}
+var t395 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "contentQualityAnalysisConfiguration"}}, DirectMask: 0x1}
+var t396 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "associatedDestinationEndpointArns"}}, DirectMask: 0x1}
+var t397 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationEndpoint"}}, DirectMask: 0x1}
+var t398 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaLiveChannel"}}, DirectMask: 0x1}
+var t399 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "failover"}}, DirectMask: 0x1}
+var t400 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaConnectFlow"}}, DirectMask: 0x1}
+var t401 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "merge"}}, DirectMask: 0x1}
+var t402 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerInputArn"}}, DirectMask: 0x1}
+var t403 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceEncryptionType"}}, DirectMask: 0x1}
+var t404 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceEncryptionConfiguration"}}, DirectMask: 0x1}
+var t405 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceEndpointType"}}, DirectMask: 0x1}
+var t406 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networkInterfaceArns"}}, DirectMask: 0x1}
+var t407 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routingScopes"}}, DirectMask: 0x1}
+var t408 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "inputTypes"}}, DirectMask: 0x1}
+var t409 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "transportStreamMediaInfo"}}, DirectMask: 0x1}
+var t410 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rtmpInfo"}}, DirectMask: 0x1}
+var t411 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceMetadataMessages"}}, DirectMask: 0x1}
+var t412 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "timestamp"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x401}
+var t413 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerInputMetadata"}}, DirectMask: 0x1}
+var t414 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "thumbnailMessages"}}, DirectMask: 0x1}
+var t415 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "thumbnail"}}, DirectMask: 0x1}
+var t416 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "timecode"}}, DirectMask: 0x1}
+var t417 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "public"}}, DirectMask: 0x1}
+var t418 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpc"}}, DirectMask: 0x1}
+var t419 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networkInterfaceTypes"}}, DirectMask: 0x1}
+var t420 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "fabricConfiguration"}}, DirectMask: 0x1}
+var t421 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "processors"}}, DirectMask: 0x1}
+var t422 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "associatedSourceEndpointArns"}}, DirectMask: 0x1}
+var t423 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaLiveInput"}}, DirectMask: 0x1}
+var t424 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceEndpoint"}}, DirectMask: 0x1}
+var t425 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outputTypes"}}, DirectMask: 0x1}
+var t426 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routedInputArns"}}, DirectMask: 0x1}
+var t427 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "singleProgramTransportStreamPidMap"}}, DirectMask: 0x1}
+var t428 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerOutputArn"}}, DirectMask: 0x1}
+var t429 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationDecryptionType"}}, DirectMask: 0x1}
+var t430 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationDecryptionConfiguration"}}, DirectMask: 0x1}
+var t431 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationEndpointType"}}, DirectMask: 0x1}
+var t432 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sampleSize"}}, DirectMask: 0x1}
+var t433 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "language"}}, DirectMask: 0x1}
+var t434 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "manual"}}, DirectMask: 0x1}
+var t435 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tlsEncryption"}}, DirectMask: 0x1}
+var t436 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "namingType"}}, DirectMask: 0x1}
+var t437 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "namingConfiguration"}}, DirectMask: 0x1}
+var t438 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "forwardErrorCorrection"}}, DirectMask: 0x1}
+var t439 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "forwardErrorCorrectionState"}}, DirectMask: 0x1}
+var t440 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionSecretType"}}, DirectMask: 0x1}
+var t441 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionSecret"}}, DirectMask: 0x1}
+var t442 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t443 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "decryption"}}, DirectMask: 0x1}
+var t444 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ingestPort"}}, DirectMask: 0x1}
+var t445 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxSyncBuffer"}}, DirectMask: 0x1}
+var t446 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaStreamSourceConfigurations"}}, DirectMask: 0x1}
+var t447 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "senderIpAddress"}}, DirectMask: 0x1}
+var t448 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceListenerAddress"}}, DirectMask: 0x1}
+var t449 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceListenerPort"}}, DirectMask: 0x1}
+var t450 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcInterfaceName"}}, DirectMask: 0x1}
+var t451 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "whitelistCidr"}}, DirectMask: 0x1}
+var t452 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "gatewayBridgeSource"}}, DirectMask: 0x1}
+var t453 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ndiSourceSettings"}}, DirectMask: 0x1}
+var t454 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceTags"}}, DirectMask: 0x1}
+var t455 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerIntegrationTransitDecryption"}}, DirectMask: 0x1}
+var t456 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rules"}}, DirectMask: 0x1}
+var t457 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "defaultAction"}}, DirectMask: 0x1}
+var t458 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "transportStreamId"}}, DirectMask: 0x1}
+var t459 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "programNumber"}}, DirectMask: 0x1}
+var t460 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "programMapTablePid"}}, DirectMask: 0x1}
+var t461 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "programClockReferencePid"}}, DirectMask: 0x1}
+var t462 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "auto"}}, DirectMask: 0x1}
+var t463 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ingestIp"}}, DirectMask: 0x1}
+var t464 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceArn"}}, DirectMask: 0x1}
+var t465 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectedRouterOutputArn"}}, DirectMask: 0x1}
+var t466 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectedDestinations"}}, DirectMask: 0x1}
+var t467 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionConfiguration"}}, DirectMask: 0x1}
+var t468 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerOutput"}}, DirectMask: 0x1}
+var t469 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceTypes"}}, DirectMask: 0x1}
+var t470 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationTransitEncryptionType"}}, DirectMask: 0x1}
+var t471 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "primarySource"}}, DirectMask: 0x1}
+var t472 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceAddress"}}, DirectMask: 0x1}
+var t473 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourcePort"}}, DirectMask: 0x1}
+var t474 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "minimumLatencyMilliseconds"}}, DirectMask: 0x1}
+var t475 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionPassphrase"}}, DirectMask: 0x1}
+var t476 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionKey"}}, DirectMask: 0x1}
+var t477 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationNetworkingConfiguration"}}, DirectMask: 0x1}
+var t478 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "protocolConfiguration"}}, DirectMask: 0x1}
+var t479 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationNetworkingType"}}, DirectMask: 0x1}
+var t480 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationIpAddress"}}, DirectMask: 0x1}
+var t481 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceNetworkingConfiguration"}}, DirectMask: 0x1}
+var t482 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceNetworkingType"}}, DirectMask: 0x1}
+var t483 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t484 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rtmpPushSourceSettings"}}, DirectMask: 0x1}
+var t485 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rtmpPushOutputSettings"}}, DirectMask: 0x1}
+var t486 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "programs"}}, DirectMask: 0x1}
+var t487 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tsId"}}, DirectMask: 0x1}
+var t488 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pid"}}, DirectMask: 0x1}
+var t489 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pcrPid"}}, DirectMask: 0x1}
+var t490 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "programName"}}, DirectMask: 0x1}
+var t491 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "programPid"}}, DirectMask: 0x1}
+var t492 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "securityGroupIds"}}, DirectMask: 0x1}
+var t493 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "subnetId"}}, DirectMask: 0x1}
+var t494 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networkInterfaceIds"}}, DirectMask: 0x1}
+var t495 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcInterfaceTags"}}, DirectMask: 0x1}
+var t496 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "start"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x401}
+var t497 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "end"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x401}
+var t498 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "scheduledTime"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x401}
+var t499 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t500 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arns"}}, DirectMask: 0x10}
+var t501 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationEndpoints"}}, DirectMask: 0x1}
+var t502 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerInputs"}}, DirectMask: 0x1}
+var t503 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerNetworkInterfaces"}}, DirectMask: 0x1}
+var t504 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerOutputs"}}, DirectMask: 0x1}
+var t505 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceEndpoints"}}, DirectMask: 0x1}
+var t506 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceEndpointArn"}}, DirectMask: 0x1}
+var t507 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationEndpointArn"}}, DirectMask: 0x1}
+var t508 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationEndpointName"}}, DirectMask: 0x1}
+var t509 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceEndpointName"}}, DirectMask: 0x1}
+var t510 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bridge"}}, DirectMask: 0x1}
+var t511 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flowTags"}}, DirectMask: 0x1}
+var t512 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flow"}}, DirectMask: 0x1}
+var t513 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "gateway"}}, DirectMask: 0x1}
+var t514 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientToken"}}, DirectMask: 0x1}
+var t515 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerNetworkInterface"}}, DirectMask: 0x1}
+var t516 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "force"}}, DirectMask: 0x10}
+var t517 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "transportMediaInfo"}}, DirectMask: 0x1}
+var t518 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ndiInfo"}}, DirectMask: 0x1}
+var t519 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "thumbnailDetails"}}, DirectMask: 0x1}
+var t520 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "gatewayInstance"}}, DirectMask: 0x1}
+var t521 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "offering"}}, DirectMask: 0x1}
+var t522 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reservation"}}, DirectMask: 0x1}
+var t523 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceMetadataDetails"}}, DirectMask: 0x1}
+var t524 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filterArn"}}, DirectMask: 0x10}
+var t525 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t526 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t527 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bridges"}}, DirectMask: 0x1}
+var t528 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nextToken"}}, DirectMask: 0x1}
+var t529 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "filters"}}, DirectMask: 0x1}
+var t530 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "flows"}}, DirectMask: 0x1}
+var t531 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "instances"}}, DirectMask: 0x1}
+var t532 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "gateways"}}, DirectMask: 0x1}
+var t533 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "offerings"}}, DirectMask: 0x1}
+var t534 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reservations"}}, DirectMask: 0x1}
+var t535 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outputName"}}, DirectMask: 0x1}
+var t536 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nonDeletedNetworkInterfaceIds"}}, DirectMask: 0x1}
+var t537 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerOutputName"}}, DirectMask: 0x1}
+var t538 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routerInputName"}}, DirectMask: 0x1}
+var t539 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t540 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "output"}}, DirectMask: 0x1}
+var t541 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "desiredState"}}, DirectMask: 0x1}
+var t542 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "entitlement"}}, DirectMask: 0x1}
+var t543 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mediaStream"}}, DirectMask: 0x1}
+
+var mnOhz = l(&saNoB)
+var m5IiY = l(&sj8Nw)
+var msOVo = l(&sIUPC)
+var mpTIx = l(&sDuXg)
+var m3NS0 = l(&sAXDI)
+var mxeFd = l(&sNZfq)
+var mC7SK = l(&sEoYf)
+var mPAII = l(&ssVQr)
+var mtrwx = l(&sWrwH)
+var m10Xg = l(&s4wxA)
+var my0tT = l(&sq8qc)
+var mOqfQ = l(&s6qqH)
+var m9LpL = l(&snmyv)
+var mwj4g = l(&szQ0A)
+var mRbK7 = l(&sO8YP)
+var mlfyf = l(&sPYac)
+var mJzzV = l(&seTCP)
+var mOChK = l(&swb78)
+var mBXUA = l(&s9XkV)
+var mRp8n = l(&skeUk)
+var myGk0 = l(&sgl0S)
+var mkimV = l(&seS7V)
+var m17Qn = l(&sKYJY)
+var mpJlQ = l(&sLe80)
+var m6rkE = l(&sCzzX)
+var mQjbR = l(&sfpK4)
+var mbyRf = l(&s9Rx3)
+var mMjSs = l(&s4uZ1)
+var mRlBF = l(&slPlW)
+var mTbI8 = l(&s2TFt)
+var m2qcX = l(&sAeDT)
+var mC1ZE = l(&s6HQe)
+var mVKnn = l(&shOkN)
+var mpUQG = l(&s907A)
+var m6GzZ = l(&s44Nw)
+var maz1r = l(&skUUa)
+var mMxrg = l(&sQrdP)
+var mgbex = l(&sQg18)
+var mxnI6 = l(&s3zUJ)
+var mzbM8 = l(&sDt1j)
+var mxlkq = l(&s0mr3, &smJFI)
+var mF7RH = l(&sdyIg, &s2yK2, &s81nb)
+var m3p6f = l(&sJi3K, &s5zf0, &sQhhd, &sRlTj, &sNWxv, &s4Zj3)
+var mxc5Z = l(&s0YJF, &sBj8D, &sQmgO, &sXJwf, &s7Aok, &sLwQg)
+var mJxgK = l(&sLJnQ)
+var mZbWp = l(&sVANz, &sgxzT)
+var mE2nb = l(&sxzc6)
+var mP21O = l(&sb9aD)
+var m10c4 = l(&stVox, &swfn6)
+var mq0Lk = l(&sFOlb, &sy72E)
+var mV1zm = l(&sBuPn, &sPNoW, &s1Xe6, &svsVG, &sE6yF, &sxe0F, &sruoZ, &sVgow)
+var mVeFA = lh(&hVeFA, &sFNmZ, &sTzu6, &sG62U, &sphPj, &sXyO9, &scUN9, &stxhQ, &s4lJc, &sKgMo, &sN17D, &slY3A, &sMu74, &sK5OK, &sifSN, &sjHvC, &sJIsy, &sGt2o, &sukYt, &sfrS6, &sah1k, &s9QPP, &s5H3K, &sjJbH, &sqCZP)
+var mE1p3 = l(&sMEeP, &sOR6n, &sEAkP)
+var mY2Qj = l(&sWV79)
+var mzZd6 = l(&s1KrT, &sZ8mB)
+var mfMKj = l(&sAEtf)
+var mtKHG = l(&sLBP8, &suJXi, &sBXAe)
+var mFk7s = l(&srqv2)
+var mRpIg = l(&stXiK, &sXseC, &s3JXx)
+var m0giJ = l(&sM8AA)
+var mQZqA = l(&sEXpu, &sAIFb, &sZU00)
+var mamXv = l(&s3Q5P)
+var mwQeG = l(&srtiA, &soCLn, &sMu5y)
+var mjHE6 = l(&sEWKH)
+var mrTYY = l(&swGAw, &sHwiZ, &sT1cP)
+var mTOUp = l(&skhDm)
+var mV7zo = l(&s4BLq, &svC2d)
+var mAVzJ = l(&sKSxs, &sOn0W)
+var mPcSC = lh(&hPcSC, &smDb9, &sO22I, &sVp4b, &skV2z, &sEzvv, &sWOcW, &sXW6J, &sl9Ly, &s4Oh6, &sYO4K)
+var myuYd = l(&sqEkL, &seCxt, &sZDYj)
+var m7n0C = l(&s7fr6, &sxnwK, &snYgA, &sS2nV)
+var mLPjh = l(&seYwc, &s0sF2, &sw6uW, &sXNbN, &s0rv7, &sur0E)
+var mIup2 = l(&scskC, &suyUW, &sMV6N, &s071f, &sQada, &snCSO)
+var mTQSx = l(&sXRBk, &sLG5f)
+var mh7pe = l(&s1BeW, &scHlE)
+var m6CR1 = l(&sZXxd, &sLQlu)
+var mikPL = lh(&hikPL, &sGQX7, &smyYX, &sMiZW, &s4wGr, &sxDrr, &sJBWj, &sbbaK, &sL9Cd, &s7JrC, &scAvA, &sEcmf, &sTKEl)
+var mmqHx = l(&sAwbR, &s4kbw, &s0tmA, &sy5Lv, &sbewf, &szWWD, &sb8sA)
+var mU3xT = l(&sTdSt, &smqh8, &sKjqx)
+var mrXRE = l(&sNc7w)
+var mKKyN = l(&s0gZ8, &sP9CF)
+var mlsiG = l(&s1KoZ)
+var moZcq = l(&sPPXM, &sUx1H, &snKe1)
+var mJBhq = l(&skMTb, &sKpOT)
+var mb0re = l(&sMvhG)
+var mYxV4 = l(&sQoJw)
+var m5WjN = l(&sf5sZ)
+var mqK87 = l(&stWeg, &sggJu, &sgUzU, &sClUX, &swGL1, &s4shH, &s60Q0)
+var mX2rl = l(&sKSeU, &s8cWb, &sWSty)
+var mbQK4 = l(&s20WW, &sInGo, &ssINY, &seWRR)
+var m3aQl = l(&sdNTv, &sQMAy, &sqloX)
+var mn1hO = lh(&hn1hO, &sL9A1, &sWmUx, &sHoct, &swxxc, &spawW, &s9cSz, &s6SIJ, &s8Hcm, &sp22N, &sg3Zq, &sUKp5, &s3bPU, &svUaX, &sZnEP, &sM2lH, &slPvj, &sVcvr, &saiSD, &syOc2, &sUvVB, &sbJ34, &sbkV2, &sqeu8)
+var meHWh = l(&sBcEU)
+var m5oOY = l(&szQHK, &soYJ5)
+var mEUz2 = l(&sWxqR, &sPlPQ)
+var ms50e = l(&sbgqr, &scShk)
+var m0AbW = l(&sXrOd, &sH1oG, &shQli, &stHnE)
+var mkCfw = l(&sIE5y, &sCWej, &ssSWY)
+var mN7dn = l(&shhoR)
+var mxiKk = l(&swMr5)
+var mrrh9 = l(&sthXW, &sWq8O)
+var m9hwI = l(&s1et4)
+var m4eXK = l(&s7gEI, &sNFzz)
+var mbO4S = l(&snrgI, &sE8UB, &sQ1jO, &sxIrV)
+var mnr3L = l(&sE7qC, &s6pMj, &salLC, &sRKHY)
+var mRWy2 = l(&sTSic, &sCN2h, &s1ppJ)
+var mU4Z7 = l(&sdpZl)
+var mQYGk = l(&sf0Li, &spJza)
+var mMBCF = l(&s445H)
+var mobnK = l(&stfuk)
+var mORgT = l(&sZmrW, &szLCF)
+var mDjqV = l(&sUdgx, &s5VgJ)
+var mt0Yw = l(&szmJH, &s3HCm)
+var mjIb7 = l(&syoR4, &sW4Io, &skhSp, &sWfyw)
+var mboua = l(&sMKk8, &s0A71)
+var m3f85 = l(&ssiqO, &sKUEt)
+var m6QNL = l(&sJbZk, &s8tdR)
+var myPeB = lh(&hyPeB, &sGmrR, &s1f6S, &sjWDH, &sfXcS, &soAAL, &sDlWK, &sKpjo, &sPRSj, &szJOO)
+var mIY0O = l(&sLdwL, &sH52j)
+var mQOtS = l(&s1Ow6)
+var m31oy = l(&sQJRj, &s3s26, &sXybT, &snVT2)
+var mUPpg = l(&sLnPB, &s7Osq)
+var mnQoD = l(&szcGH, &szb9F)
+var m1h5i = l(&sPuGY, &sJ5gA, &shThn, &sLTwe, &sCRRM, &scGlH, &st5F0)
+var mGvAW = l(&sCMjB, &sAKxK)
+var mSP8i = l(&sv98h, &syMl2, &s49pe)
+var m5ExN = l(&sie0J, &s1b1p)
+var mjRrc = l(&scOZ6, &stEnO)
+var mL3jL = l(&s1l8f, &smtoA)
+var mt3NI = l(&sTuAP, &sUTrR, &sbJUz, &sCWCJ)
+var m2YZv = l(&sbxEz, &sF2zh)
+var mZmue = l(&sDr8d, &skwgz)
+var m2HcW = l(&s7TED, &spPxw, &sXjEM, &sT1QB)
+var mgjAP = l(&swV3l, &s2u88, &s5SE3)
+var mcYaR = l(&sjHPv, &sLyAZ, &sAsPQ, &so2jx, &sJt4W)
+var mq6OU = l(&sIYRj)
+var mkn5m = l(&sNbhT, &so0cW)
+var m5WqO = lh(&h5WqO, &s2fDC, &seO9s, &sHMLp, &sNUVY, &s0bJs, &srMHk, &seUeg, &svPnC, &sBA5l, &srwGO, &skNVZ, &sjleW, &shWyj, &shASc, &sFEQP, &sq46I, &sC9Rv, &syDbA)
+var m7Bst = l(&se8zR, &sMBxL, &sqO5W)
+var m5dQX = l(&sraHL, &sGV95)
+var m3gbz = l(&sU9LK, &sV6pD)
+var mrI7o = l(&sFfbi, &sg7NH)
+var myb3G = l(&sd3qo, &s6eOP, &suxwr, &sIbBN, &sJ7Re, &seMcZ, &slod5)
+var m9clh = l(&smS01, &spowJ, &sQPhp, &sM65u, &sWV4l, &s7cMT, &spLhC)
+var mjwP3 = l(&soMT2)
+var mE174 = l(&sEb8h, &s6f71)
+var mHAaV = l(&sXv40, &s3IPl)
+var mIJs6 = l(&s6ql0, &sQVTJ)
+var mhFWq = l(&sfZOu, &stjOf)
+var mBGoM = l(&skiTc, &sCvJi, &sXAHn, &svDlC, &sLhkj, &sr0dd)
+var mMO6H = l(&sbf7j, &sXzdB)
+var m7A4T = l(&s1tHB, &s8di1, &sRMg8, &s1SCd, &sHpCt, &sKgJL, &sSbWA, &szko6)
+var mkAYf = l(&syFtt, &sXVSS)
+var ms1nb = l(&sspVf, &sbCax, &sOPqA, &sP42y, &s1O3X, &sKyph)
+var mmZ7p = l(&smzvN, &sf6ri, &svvel, &sJ0JI, &swsez, &syKwf, &s3H4D)
+var mZ8o4 = l(&slUOF)
+var mjKaa = l(&sejSQ, &soMay, &sT9yH)
+var mPLdu = l(&sHIHq, &sVDNt, &sspI0)
+var mc3q6 = l(&sWPTN, &szBnz)
+var mU9t0 = l(&ssjFv, &spuHa, &sC9E5, &sNFWQ, &s1ZDo, &s00Lw)
+var mCElI = l(&skoQA)
+var mU0BA = l(&s0wW8)
+var mZcOk = l(&sBb3j)
+var mg5PT = l(&saTrZ)
+var mfzFe = l(&srYEj, &soDvJ, &s3ubg)
+var mkDX1 = l(&sBMWu, &sQNK4, &s5Rkc, &stVyV, &sgi3N)
+var mW6l9 = lh(&hW6l9, &sah12, &sy3Ph, &srAKz, &sA8wZ, &srVyw, &sKap2, &sobX8, &suued, &soX4X, &sjRj8, &sf2xR, &stDeb, &sUD7A, &saKXw, &sKEuB, &sbrRX, &sFvDx, &sNoJJ)
+var mU8fw = l(&s0jan)
+var m8QGT = l(&suhQt, &sR5Bp, &sLcU2)
+var m9nkl = l(&sISbF, &sjyVh, &sSR6s, &se24G, &sgL4A, &szdHQ, &scze8)
+var mgOTd = l(&sYAdQ, &s7Hs8, &suceo)
+var mLAZh = l(&sH15l, &sCNhK, &s6uuV, &sdMHf)
+var mFEK9 = lh(&hFEK9, &sfgtB, &s45N6, &sI3Sd, &s0U6B, &sOQ2X, &sc9Gv, &s1uQg, &spnAQ, &sQVbT, &sT0Ql, &sqDdT, &spH1X, &s2eQm, &sfP0F, &s5G8z, &swliM)
+var mYPhC = l(&svjDj)
+var m8QuO = lh(&h8QuO, &sKz8o, &sjUzc, &s7dBO, &sFYeP, &sRIf6, &s5HRM, &sT348, &s2GP6, &sq1V6, &sjcfu)
+var mm6ud = l(&sZVIQ)
+var md10X = lh(&hd10X, &sA7jU, &sIaef, &sZPcH, &sKYDi, &sSGkE, &shDeI, &sHJyu, &s3fKe, &s1ewn, &soN6t, &sIeNy, &sNnCd, &sJ39R, &sBkFZ, &sJx68, &s7R6A, &sJnnp)
+var myOem = l(&syLvP)
+var mxiEU = lh(&hxiEU, &sj8Ly, &su757, &sxUrf, &sWjuJ, &sMR2u, &sloHs, &sypCu, &sgeSq, &sGWsw, &sQO0w, &sR8nl, &sEgrb, &sJazI, &suZiF, &sDC92, &sFCZD, &shELb, &stliA)
+var mFC4J = l(&seYc3)
+var m1k6L = l(&s5agM, &sFsHl, &sRs6T, &sAMtv)
+var mLMJx = l(&sTWGo, &sUuGC)
+var mpxpq = l(&s6373, &sB7jT, &s1b7W, &skyTE, &sDYz3, &s2Iav, &slqyK)
+var mFmG4 = l(&saZzu)
+var msW9D = l(&srZbI)
+var mD7XY = l(&sL0lW, &su7ZF)
+var mfByd = l(&s9L7f, &snyEH)
+var miIbj = l(&s3s9C, &smFl5, &sDRFW)
+var m2saf = l(&sKSqk, &stpq3, &spw6k)
+var m6UqM = l(&sAXuS, &sjxuE)
+var mACVY = l(&suH1m, &s4Nbf, &sNgOk, &swky0)
+var mIWTw = l(&sziI7, &sWoUv)
+var mpQTh = l(&s8wdJ, &sCUcy, &sUATJ)
+var m3qpD = l(&svZJy, &soH8W)
+var mVHge = l(&sfHXm, &s81Ff)
+var my0pF = l(&szydz, &sAhFM)
+var m7ao8 = l(&sVyT6, &ssNwu, &sSxhD, &sL2TE, &seCEI, &sDcPw, &sE6eS, &sDFKi)
+var mITJa = l(&sEWMt, &s6abu)
+var mdEcc = l(&sUnGM, &sT7E4)
+var mztYT = l(&sAmIS, &slBO1, &smN5X, &sVmjW)
+var mVw3D = l(&sjPNZ, &sA2Aa, &sLlXb, &sV0yA)
+var mS6Nq = l(&sm1rg, &sV4ny, &sesfq)
+var mALaJ = l(&s18Ai, &seV28, &sqJjU)
+var mtTfU = l(&sCjYq, &sbLUr, &sNdgU)
+var mPlzY = l(&sQPeE, &sGa4g, &samIB)
+var msRZl = l(&sa3Ba, &sKY9F)
+var mLJIK = l(&sxLu5, &sdbp9, &sLHQ8, &s6gnV)
+var m7hFH = l(&sa08K)
+var m8hNd = l(&sJPAK, &sDy0C)
+var mi3Yo = l(&s5IUR, &s0z13, &sNxye)
+var mtTKK = l(&sx5pS)
+var mSGS9 = l(&s1p46, &sLFC8, &sdq74, &spBlg)
+var mnj3y = l(&sLSUQ)
+var m4V0R = l(&sinJT, &sJzbb, &saKnT)
+var mzqdg = l(&sLZRv, &s887C, &sXn24)
+var mwmFz = l(&ssoBE)
+var mLJgh = lh(&hLJgh, &srd1c, &sP4Cl, &sgVhs, &sr4e9, &sAjil, &sY0yT, &sc5mP, &sYZiO, &sbmJF)
+var mVf8p = l(&s3Nly, &sG6XQ)
+var mZty6 = l(&sUkiW)
+var mZubc = l(&sMc13, &sRuLY, &s94vB, &sLy50)
+var m24xE = l(&skaxS, &szsN8)
+var mWOsr = l(&sjc0x, &sH7u2)
+var mfw3X = l(&siBGE)
+var mgVy5 = l(&sfCMK, &srO0S)
+var moXX2 = l(&sXmQ2)
+var m43Pa = l(&sSbhc, &seNxY, &s1epF, &stxoX, &sAcVI, &sxBKq, &sccie, &sTc1F)
+var mMUT4 = lh(&hMUT4, &s0908, &si1XZ, &saXIy, &sbNbV, &sFoQq, &sAFmG, &sTIkh, &sw9dn, &sHUHQ, &sN2Xn, &sx9BI, &s4gV4, &ssyIx, &szh2p, &stk73, &sjYmp, &slYlB, &smOPa, &ssjBb, &sYUCw)
+var m7eDj = l(&s5UZT, &sZagY)
+var mbpZ2 = l(&szBlW)
+var mf857 = l(&s5DOD, &sIuH7)
+var ms7m6 = l(&snpLq)
+var mZhdO = l(&s9pLh, &s3KDr)
+var m0cYu = l(&sAFZi)
+var mhVxD = l(&stHGj, &sA9b6)
+var muwVc = l(&sa7I7, &svJYH)
+var m1GkB = l(&sXA2c, &sCs8l)
+var mfxsP = lh(&hfxsP, &s9vaP, &siyvu, &slRP0, &sRSNn, &sOolA, &siMlD, &sJy5g, &sgMBd, &s2NPT, &syzWF, &s0jax, &skQ7z, &s4zJu)
+var mhkIP = l(&sZHNq)
+var mHzfJ = l(&ssxFv)
+var mS2FC = l(&sNAFd)
+var mytvt = l(&sHZwa)
+var mEyI2 = l(&sTwpF)
+var mKTtK = l(&sy1Ea)
+var mjziq = l(&sSzNq)
+var mimdA = l(&sGvoU)
+var mFH08 = l(&sle86, &shH3f, &sJWrh)
+var mgEK8 = lh(&hgEK8, &sFn26, &sCmUh, &skEJE, &sLKwh, &sXrzy, &sRxQF, &svvo7, &seAIv, &sXKMf, &sMbxQ, &sIn3f, &sdPSy, &sA8jX)
+var mYlq4 = l(&seubZ, &s5puF, &s83xZ, &sm6rF)
+var myQJY = l(&smibJ, &sDTU3)
+var mOP3c = l(&spMNV, &sElZk)
+var mcjqD = l(&s9mYm, &stMFf)
+var mTbvi = l(&sv5jZ, &sEOGn)
+var m7i0o = l(&sDpeq)
+var m2oOD = l(&s3kbG, &s8QIF)
+var mutLi = l(&sBx7A, &sha7a)
+var mU8Ex = l(&swHb1, &sHsvt)
+var mxzR9 = l(&sL2to, &szEPk)
+var mBga2 = l(&s3bKj)
+var m6oWH = l(&s5Z5K)
+var m0Nuf = lh(&h0Nuf, &savTU, &sdsDH, &s5HsD, &spnoN, &syAcD, &sosvd, &ssDk5, &sSUcP, &sqTtk, &surdx, &sW3aw, &sAfcV, &sTtEN, &slgWl, &sdD9T, &sl9W4, &sO1ve, &sCWpX, &sraeQ, &sAIWY, &scuJj, &sCHWY, &sZLgp, &sKh7h, &sACzg, &sM0Bv, &s8ySg)
+var mJhpB = l(&sELWy)
+var miv9e = l(&swPl4, &s1Ykt, &sEZO3, &sQxPH, &s41af, &sgYDj)
+var mZBiz = l(&sNBZQ, &s4RHR, &sA3OS, &sw1QT)
+var mHJZ9 = l(&sP34f)
+var milom = l(&sel6b, &sMXmw, &smjgK)
+var mLl1C = l(&svH5P, &svK9i, &s0b5l, &sNIRP, &sJI9l)
+var mE8qv = l(&sCOdu)
+var mvwv6 = l(&seY6q)
+var mZ5yb = l(&sijzq, &sDIXo)
+var mYK9W = l(&sXdWO)
+var mDSlP = l(&ss6Ob, &s5ien)
+var m8see = l(&s6jGA, &sdxp6, &sTX2z, &slbld, &snWEl)
+var m3Tjg = l(&skdXt, &sKoFp, &sxeOI, &sKbMG, &sSV7p)
+var mAlae = l(&sYzxw)
+var mvk3s = l(&sebaN, &sU93X, &szJhS)
+var mA78r = lh(&hA78r, &sl9cI, &sreJm, &skCqS, &sZLXC, &sbCcf, &sNbzs, &sPZIw, &smzMi, &s0PkV, &sf9Fc)
+var mbZTs = l(&shaVi, &sQLLM, &scYSZ, &sFU25, &sVHFK, &sw9AE)
+var moPiG = l(&sXiGM, &sIqAx, &sTzjq, &sV7FV)
+var mLW01 = l(&svIXj, &sFF30, &sA32D, &sNw8P, &sGTD3)
+var mG5j5 = l(&sjR3h, &sjc3X)
+var m9Vuw = l(&sO9vY, &s2cCA)
+var m7ldS = l(&slE5h, &sruxI)
+var mOeUk = l(&s28lM, &sJ3Dd, &snZJr, &sAd67, &s62TF, &syQ5V)
+var m4818 = l(&sPGpu)
+var mLRUI = lh(&hLRUI, &sGiMa, &s9jwp, &sBb1L, &s7MQw, &sWQCx, &sltvE, &sb1ta, &sESVQ, &sAfcy, &s0NOA, &sRloR, &sUo4W)
+var myBDP = l(&suii5)
+var mhNxY = l(&sh4hj, &sESfa)
+var mCWaE = l(&sRwsf, &s8rC9, &sVi5m)
+var maEPJ = l(&sOIN1)
+var mNYMK = l(&slvJD)
+var mrUth = l(&sCjU9)
+var mt5DE = l(&sznxD, &sqSin, &sVieQ, &sseTf, &salui, &sBA2e)
+var mN4Fu = l(&ssjgp, &sVEMR)
+var mUiaU = l(&swKcV)
+var mOpwc = lh(&hOpwc, &s1NiY, &sOIW6, &s9jbN, &sc0km, &s3RY3, &sbRor, &sbiyr, &sOdPJ, &s4LgI, &stFVI, &sd7AR, &sNIfD, &syEII, &sUDyl, &sKAGK, &sqZLO, &syCcS, &sp5R0, &sWWIU, &s204m, &sQjaH, &svgRS, &sHq4S, &sfOCI, &sIrxQ, &sZK0U)
+var m8B4t = l(&sPADa)
+var mNnyZ = l(&sM0Fz, &sTGFb, &swKKf, &sUYSn)
+var msPWM = l(&sR3S3, &sUkLp, &sCfNf, &sCqwm, &scncg, &sY0Dw)
+var mC0Hb = l(&sVn62)
+var mHTNA = l(&stRYq)
+var mGGDA = l(&sZjk1, &sSGrl)
+var mDL8L = l(&s3USd)
+var mNlWi = l(&slOwp)
+var mUw5p = l(&sI4b1, &sM1ov, &sbK9o, &s2LNj, &saV9i)
+var m9PY5 = l(&sXjrF, &sbLgR, &sdUMy, &s8MJI, &s6yFB)
+var mmONq = l(&sBanx, &stUib, &slIKb)
+var mNlZT = l(&sKHET)
+var mIYAA = l(&sBK84, &sQJwr, &sqaUL, &sJQrl)
+var mPlt1 = l(&sJhgJ)
+var m08IX = l(&spc5Z, &scm72, &sscSm)
+var mhAHi = lh(&hhAHi, &sMGrt, &sfrV8, &sXZbt, &s0wAE, &sluFe, &svMhE, &s5JUL, &st0G7, &sOzqi, &sJKCU)
+var moUJZ = l(&seooo, &sYInD, &sLHYE, &s9LCM)
+var mePv4 = l(&sBUvX, &sAMw8, &s86Sj, &s0n1j, &sOQvy)
+var mqFRj = l(&sVKmm, &sEk02, &smRUN, &sfBkW)
+var mvWuo = l(&s1GrF)
+var mZmYa = l(&sQyat, &sLLKB)
+var mj60k = l(&so6pT)
+var mGJWd = l(&sbgMe)
+var mhtlK = lh(&hhtlK, &s8eqq, &smroM, &s0ylx, &sVe34, &smFi1, &sgYTO, &ssz1m, &sO4e7, &srqbU, &suy2c, &sIsfW)
+var mVPGr = l(&sNQYv)
+var mP2AG = l(&sOxCV, &s5e36)
+var mGd5c = l(&sk0mA, &skRjJ)
+var mBTRu = l(&soJiv, &svdGT, &seqkI)
+var mo3Si = l(&sw8Hn, &slQJl, &s9Rpa)
+var m7sOt = l(&spSzX, &sZMbV, &snaT0, &saqkQ, &sSUaV)
+var mLSBE = l(&sWpB9, &szpjC, &sZsva)
+var mvBjC = l(&sp25A, &srWW0)
+var m7sGv = l(&sheGM, &sIZ49, &sEjNJ)
+var mkmTV = l(&sJ7M4, &sqwbD)
+var mEGIW = l(&s7RjY, &swXiy, &seZY7)
+var mUP44 = l(&sZMdH, &sq3tT, &sLzgg)
+var m7YeW = l(&s2FHT, &sEQnS)
+var mvQbf = l(&sSuvS, &sPbMa, &sPvhB)
+var mAmU0 = l(&siDRo, &subtb)
+var m7cKt = l(&sTTbr, &sU8wa)
+var mUtfC = l(&sLJFp)
+var mywKk = l(&sdz7I)
+var m7B4h = l(&sP6Vq, &svrH1)
+var msD2u = l(&s3H1c)
+var mnenj = lh(&hnenj, &stHMr, &soESu, &ssr32, &sBsMd, &s9WbY, &sLggj, &sylnP, &sneN3, &sZqiz, &slnEd, &sbRfT, &sSzz1, &sFgOy, &shXkD, &sY7eA, &su9XX, &ssApU, &scIlU, &swAZt, &sJuJF, &sM80a, &snXDz, &s3TjL, &sJlSi)
+var mFzyJ = l(&s32HE, &saYBN)
+var m2TpY = l(&s9g8e, &sEbZv)
+var mUmBs = l(&sV63D, &sIfCi, &sKb2x, &skRVD, &sqNNC, &snIUS, &siECB)
+var mGj5T = lh(&hGj5T, &sUY7f, &stHNz, &sbcUq, &sZhdg, &s7L5f, &sJYwM, &sUIKp, &s2jby, &s6PvK, &sQEEp, &sP2PU, &srVxc, &sz2lp, &soX7i, &suJso, &svz7k, &sdHE5, &sf8oV, &sXL8a)
+var mhaLy = lh(&hhaLy, &s7C2i, &sQATl, &sl6t8, &sBuUd, &sVd7a, &sTf2f, &sMgxJ, &sAPs6, &sJ3Bq, &shxVG, &sOmrM, &s9Jrn, &sqhmR, &sw9dP, &s7CrM, &siWWa, &s6wYQ, &s8Juw, &sBORG, &sZyAw, &sCq7D, &svuK0, &seRhC)
+var mMreH = l(&s9yNh)
+var mJaKG = l(&sdOld, &s2THQ)
+var m78Ne = l(&sJ7iS, &sF12n)
+var mkYmM = l(&sajuD, &sYRii)
+var myiSo = l(&syoep, &seEdv, &swwbT, &sqKP2)
+var mYo7s = l(&sDKVY, &sEtfN, &s6kAp)
+var m3WVj = l(&snnyl)
+var mY1Y6 = l(&sLOXq)
+var mHWUb = l(&sQAIv, &sMKay)
+var mRq8j = l(&smVS3)
+var mwIWq = l(&sMcLy, &sduuv)
+var m7q2V = l(&sOG9M, &sjOMc, &sVDsu, &sch0a)
+var mZkn8 = l(&sTlpp, &snhhP, &sUWmJ, &sYGuQ)
+var mEDsA = l(&szETU, &sCJCm, &seUrd)
+var msccw = l(&sKGsb)
+var mjrLw = l(&sHBzh, &sN8Tp)
+var mGwNN = l(&somG7)
+var mNJXw = l(&sPaVg, &sPtKS, &sW5W6, &s2wfk)
+var mJPA7 = l(&sZ815)
+var mcspI = l(&s4S5Z, &sCG1k)
+var mQ090 = l(&sZbzv, &sxC6x, &sTKSc, &saL1H, &sg5Z5)
+var mf5Oq = l(&swxwd, &sWcfy, &sVsQf, &sSXbl, &scvB7)
+var mXhJ2 = l(&sXqgL, &sNCoj, &saspE)
+var mkhdG = l(&szfeB, &sOTLB, &srNVz)
+var mmDuz = l(&sDnq7)
+var mvit6 = l(&sXYeW)
+var mndku = l(&sfqqT, &sX5iL, &swOds)
+var mkfe5 = l(&stgo1, &sGAxQ, &sUi0S)
+var mMydi = l(&slOBo, &sXx7Y, &sifgY, &sEfei, &sAxhw)
+var mLm83 = l(&sk5Hw, &sDcDx, &sjpN2, &sxti7, &smTga)
+var mC3aH = l(&sVMWu, &sL83y, &s1SEe, &s2nEN, &sz3gJ)
+var mYTNX = l(&sstSO, &s9S37, &sH5nF, &sNKNu, &sA4V0)
+var mGPhG = l(&sOF46, &s6ndV)
+var mPpUx = l(&sPV1c, &sSCCn, &soJKZ, &s4zVf)
+var mHOoG = l(&sZOl2, &svF9d, &s0KoR)
+var maCJs = l(&seDqe, &sw6q4)
+var m5XF0 = l(&sPPhF, &sJDeE, &soIXO)
+var mfx4R = l(&saoEF)
+var mXSlc = l(&s7D25, &sXNt7, &siMBs, &sRx4z, &s1hHe)
+var mes46 = l(&s9cq1, &sqePS, &ssLHi, &svAkz, &s9fhb)
+var muOyp = l(&saNCh, &scIyO)
+var m2svt = l(&spcGW, &sJwLT, &sj4uw, &sCTxp)
+var minni = l(&speq1, &saT3v)
+var mc8Ol = l(&s4FTj, &sPmoZ, &s3GSM, &sMV68, &skxd5, &smaqv, &sxIP4)
+var m8AwC = l(&sC1Gl)
+var mSrsM = lh(&hSrsM, &sQ5un, &s1oBP, &siTBt, &sbJuK, &sMcwE, &sRBVr, &s65UY, &sT4Ka, &szuJ8)
+var mCPd4 = l(&s6vyj, &sYlCd, &sRV4e, &s7uPE, &svGjI)
+var mxDfl = l(&s92dD, &s7oUk)
+var mrxT3 = l(&sXeb3, &sAHh2)
+var mxVK7 = l(&swoSc)
+var m17cW = l(&s54W3)
+var mrBxz = l(&suCcj)
+var mIg8e = lh(&hIg8e, &sasWI, &sevvp, &seB1J, &sneFt, &sEO2W, &sbcKC, &swLPM, &syUeH, &sKqWy, &s79Lh, &s4Zp8, &s6roK, &sdWxP, &sm4q2, &soSIl, &sWcFg, &sTn6p, &sTnwQ, &skPnE, &sDEng)
+var mGGSW = l(&s9zpj, &sUjZc)
+var mpnHO = lh(&hpnHO, &s49Ih, &sdZJM, &svF97, &sPs7L, &sS8C2, &sHm2f, &sY135, &sEcN4, &sxitN, &sssEZ, &skLaB)
+var mNewg = l(&sO2HQ, &suRfb)
+var m6z3V = l(&sMtPS, &srYOK, &sADao, &s7CBp, &sj1pQ)
+var mkJdf = l(&sFb53, &s5OdY)
+var muAZG = l(&s7df3, &ssxgY, &sXHe6, &swiWL, &sB3Es)
+var mLhUm = l(&sM2Fe, &sntCz, &suHPQ, &syMef, &shToy)
+var mdAX3 = l(&s7I7m)
+var m1CrB = lh(&h1CrB, &sEZvT, &sHkRs, &sejOR, &sb45R, &sZovT, &sBz01, &szUPf, &sfYNS, &sIZFT)
+var memRe = l(&sOTB8, &szVa1, &sHFkP, &sP9J8)
+var mzltN = l(&s0OJV, &seNNK)
+var mg91x = l(&sM08s, &sN4Gb)
+var mmYoK = l(&svcah, &svV4p, &sGOFY)
+var m4lkJ = lh(&h4lkJ, &sOwe4, &smt2D, &sYAnz, &sfCdO, &s7b8m, &sJhn6, &svzan, &s78id, &szgEU, &sOBpP)
+var moURC = lh(&hoURC, &sGZGt, &ssVLf, &s6d50, &sWLQ9, &sejdT, &saFwC, &shXsC, &s3F0L, &sAn6b, &svWM0, &srFGQ, &scinB, &sRytP, &sfSet)
+var m8L10 = l(&sbqS0, &sOC9c)
+var m2v80 = lh(&h2v80, &sFbqf, &sMGOJ, &sNEJv, &sKww7, &s0sEA, &s5JKX, &sw1gr, &s4hDA, &srPT1, &sidVU, &sJuFK, &s3Mek, &sUCiz, &scl6y, &s9Npk, &sRjR0)
+var mzXLJ = l(&sqMcW, &sLlBJ)
+var mP94H = l(&sslOq, &sjC59, &sXlL9, &s7Rsq, &sqQ1F, &s1PUQ)
+var mfwzW = l(&sqik1)
+var m8L7A = l(&soLGI, &s0i3k, &sqC1n, &sBjrJ, &sAHUv, &sDjBX)
+var momAO = l(&sc9ff, &syx8K)
+var mmZGw = l(&s1orI, &swKqM)
+var mV4DP = l(&sOUCL, &sd6N4, &szUqJ)
+var mytod = l(&sU4Uk, &seZTt)
+var mB4gb = l(&sPiu8, &swtQy)
+var mkIcM = l(&sfXga, &s372f)
+var mCYzc = l(&soK8x, &sGkEk)
+var mzUpD = l(&szeTO, &sncXf)
+var mqvXB = l(&s5xqE, &sP3yL)
+var m1Cvq = l(&sVK3s, &sr6OA)
+var mudUS = l(&simln, &sRseI)
+var mPUIv = l(&sXact, &stP4w)
+var muuD3 = l(&sGZWR, &sa6fC)
+var mSgnP = l(&stHJo, &svJ2F)
+var m3lqF = l(&s8zMl, &s2QNf)
+var mxDtG = l(&sHNSF)
+var m0mCW = l(&sANFA, &snpMT)
+var ma0vt = l(&svn15)
+var meweN = l(&sEzZA, &saCRJ)
+var mKL1J = l(&s5hK8)
+var mEhSI = l(&sZV6x, &sNJku)
+var m31tY = l(&s8aVz)
+var mwMx4 = l(&soxFl, &sDNMF)
+var mNtCw = l(&s6WQW)
+var m5g4J = l(&s0jm2, &szF23)
+var mdGHy = l(&siC1C, &s5rFG)
+var mLOTr = l(&soTRy, &sWz8t, &sH97Y, &sRu9N)
+var mzAvc = l(&saTDi, &sIu5n, &sgOMe, &szIdn, &sRwPe, &sP0Ji, &snynO)
+var mPRNF = l(&sKeO3)
+var m1Ulm = lh(&h1Ulm, &sHZps, &snS9K, &s1kZL, &sESWC, &sYzX0, &sqEV0, &sRgIY, &s5xgd, &s0Ayc, &s6xCE, &sZXZ7, &sJTEl, &srITP, &sDehs, &sVFax)
+var mqJO2 = l(&sEOFb)
+var my53g = l(&svq22, &so52J, &s4LNC)
+var mdHXi = l(&shbhI)
+var mdWAY = lh(&hdWAY, &sluRn, &s9UOP, &sTzYr, &sJEeT, &sJXiZ, &sA9Ox, &sN3zR, &s7g5N, &sUZ5k, &snRfV, &s0GQt, &szMOE)
+var mLqkH = l(&slZkd)
+var mqPBz = l(&syYpj, &ssJHp, &s0TQ2, &sxAvK, &sLmpw)
+var mI1cA = l(&seeos)
+var mt8ie = lh(&ht8ie, &sLxHL, &sdwPI, &sEJjg, &sBefS, &sc7jT, &slDb6, &s4KVD, &sgFlX, &s25bG, &seiog, &sFCZC, &sGcfC)
+var mMpn6 = l(&sJrQv)
+var m4PDQ = l(&svdXL)
+var mr0vB = l(&ssqVJ)
+var mfEQW = l(&scnwm)
+var mTTMl = l(&sHx6Y, &sIHUQ)
+var mD1FP = l(&sahnh)
+var mQMfQ = l(&sSSUr)
+var m6foz = l(&shA4P)
+var mUqPs = l(&sNxb5, &sNpbe, &s9rCB)
+var mKGBI = l(&syQqi)
+var mTfuw = l(&sqteK, &sLZ6a, &swShc)
+var mF9eK = l(&saXIx)
+var mak4q = l(&sawnI, &sxzHS, &sB5Wr)
+var mKsiD = l(&sTcPL)
+var md3Yl = l(&s0IG1, &sRaJT)
+var mkQsJ = l(&sgzBs, &sLF9j)
+var m2wtn = l(&sR1n8, &s0QLh)
+var mmOYG = l(&sLKVv)
+var mELxh = l(&sKMDr, &s3fuf)
+var mCHFQ = l(&sLKet)
+var miYvs = l(&s0h4P)
+var mdcdR = l(&sO7FW)
+var m7Za7 = l(&sQypM, &sw7Ss)
+var mxadH = l(&sOjmP)
+var mnHFW = l(&s41Pt, &sjtPl, &sYSWN, &sHhVd, &skS94, &sDw8c)
+var mTBW1 = l(&sZ7te)
+var mWwZx = l(&spjNw)
+var m9I8b = l(&sszJr)
+var mVnxj = l(&sQun8)
+var mrv3c = l(&skVPI)
+var mXbMx = l(&si5Pm)
+var mlFZR = l(&sHhG5)
+var moxIC = l(&s1zKz)
+var m09h1 = l(&sddaI)
+var mbGV2 = l(&sBjll)
+var moYgP = l(&sRwqb, &s7jt8)
+var mgAwG = l(&sneCS, &sbBV8, &sJqmI, &sVFzb)
+var ml2tJ = l(&s53VU)
+var mCEp3 = l(&sQl3f)
+var mnieO = l(&sFFmW)
+var miLCV = l(&sUToB)
+var m3Z14 = l(&s3Tgf)
+var mGI7n = l(&sqOQx, &s7UBk, &sT5jQ)
+var mO6kD = l(&sd52S)
+var myPFt = l(&sDL15, &sbfto, &sgyD4)
+var mYtM1 = l(&s0BTy)
+var mItyf = l(&sdGLn)
+var mdT04 = l(&sLxwQ)
+var mB4lW = l(&sst96)
+var mCygR = l(&se8nB)
+var mZ0oN = l(&sQgWE)
+var m9dvk = l(&s6jHP, &shDEH)
+var mmvau = l(&sWoVu, &sZogG)
+var mH0HU = l(&sZDtI, &syl62, &sOs5S)
+var mKECE = l(&sk40a, &sZYdf)
+var mQaHy = l(&s5Ay0, &sIokv, &sAxhf)
+var miBtz = l(&scHIU, &sv73i)
+var mespi = l(&s7I2C, &smI3q)
+var mCKB9 = l(&swuji, &sQyWl)
+var mq4hX = l(&s5a7U, &suJGZ)
+var mFtyE = l(&sSh3c, &s4stu)
+var m5dEJ = l(&sPTR2, &sYMQH, &s68K3)
+var mtUXD = l(&skFvz, &sPaVl)
+var mhxL9 = l(&sVSyP, &sZWGX)
+var mpqlR = l(&sUk9V, &sV4T5)
+var mnqdx = l(&sULsZ, &skpzP)
+var mbFGg = l(&sYk7k, &s5agu)
+var m3gTv = l(&s0qm1, &swvma)
+var muCHc = l(&s9wje, &smznu)
+var ms2BD = l(&sgCcZ, &sCS5u, &sfEBb)
+var mNJvC = l(&sysgZ, &sVKDV)
+var m7mYz = l(&s8He4, &sE261, &sayzA)
+var mwfJb = l(&sm9CQ, &sqqtK)
+var mdq2Z = l(&spgEC, &slUPd, &sruK8)
+var mTJcu = l(&s2EN2, &szqwC)
+var mNhGx = l(&su5Qn, &sg3d9, &sxfPF)
+var mVX2x = l(&sdTMl, &sFDcf)
+var mX81c = l(&sU9JS)
+var m1nDC = l(&sNMS1)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var m9T9Z = l(&sdDgz, &spdUu, &s6OB9)
+var mDDF5 = l(&shRj1)
+var mGAY1 = l(&sIUE8, &sXE8L, &sGVMG, &s5CVP, &shDHu)
+var mNxT7 = l(&snYdh)
+var mVIb8 = l(&sYF6T, &sKHzi, &sH7Ym, &sIDjo, &sOkGi)
+var mGVs4 = l(&slEL8)
+var mlRSk = l(&sSdq9, &s0B5B)
+var m8tD0 = l(&spD1C, &s53HK)
+var m1eYB = l(&sJQIa, &stRNR)
+var mXKCL = l(&sMkZx, &sIuJZ)
+var msdpy = l(&sqoBH, &syGLP)
+var mU18y = l(&sNIeQ, &svgL2)
+var mvEtk = l(&s9WpH, &sjj3U)
+var m0TcW = l(&sKeIA, &slUyv)
+var mJKH6 = l(&s4jh0, &sSDup)
+var mQ0Nx = l(&s40cv, &sTSPY)
+var mh2jM = l(&sjFec, &sRd7D)
+var mjwPb = l(&sRStb, &sCsqA, &s1TU3)
+var mbsSp = l(&s6mA5)
+var mEjIu = l(&sxaUO, &snMUV, &sKK1D)
+var mpEdl = l(&sN00f)
+var mijlH = l(&ssING, &sRd78, &sz8D4)
+var mAzNE = l(&sveks, &smSZt)
+var mzxod = l(&sWNpA, &sEvlV)
+var mQEKp = l(&sDfso)
+var mEt0Z = l(&sX2Rx, &sXnfg)
+var mJWA2 = l(&siPKm)
+var mwgIf = l(&slv42, &sTqTg, &sgh8k, &s9dwp, &stRHc)
+var muxzj = l(&sscIv)
+var mvDwb = l(&s8T7R, &sj0UV, &sL2k2, &sK2Hg, &sGOOM)
+var mjMrK = l(&szvzW)
+var mr0nY = l(&sw1IF, &srG2z)
+var m9pDs = l(&s5vp7)
+var m2i1n = l(&sEQen, &siEJV, &s68W1)
+var mfNxy = l(&sdAdz)
+var mMJvj = l(&suq2O, &sAqw1, &smvNM)
+var mZM9z = l(&si9UX, &sCsMo)
+var mHpCO = l(&sRXzc, &seLaW)
+var m0rGQ = l(&s1NIw, &sJN26)
+var mYWea = l(&sgsF8, &sT0ZU, &sJ35n, &sAL7r, &sKqiz)
+var mjdNV = l(&s0TRU, &sVroN)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mDMXo = l(&sQydR, &s2zZx, &sNrKg, &s1CFB)
+var mn71j = l(&s8RNS)
+var m8TgN = l(&sKoXU, &svmVh, &sH3fO)
+var mBzBU = l(&sgmP7, &s2HB7)
+var mZuMX = l(&s5yOd, &sOAXl, &s5DFT, &srpDu)
+var mwv1t = l(&scIPB, &sI7Vu)
+var mbmHb = l(&sLO86, &siITW)
+var mif5a = l(&s9h0P, &sWKg3)
+var mKWql = l(&sB2jm, &syCuI, &s1qtI)
+var mVkRc = l(&sj62D)
+var mw4l8 = l(&shxym, &sCkoS, &s0qmU, &sCCsz, &s1Jn4, &so3hB)
+var mTok0 = l(&stGU3, &sq0lR)
+var mZ7HY = l(&sAbyR, &sbE5M, &s5qpu, &syeDT, &s8E0m, &shlHv, &siAPu)
+var mA7oT = l(&sYXJx, &sdDeU, &sBaQt, &sWAI7, &sk0b9, &s37fm, &sjQQ5)
+var mJu7I = l(&sbnHs, &sNq26)
+var mi8Ai = l(&sD1gQ)
+var mvq8K = lh(&hvq8K, &sEGWE, &slhKH, &sSOVu, &sNNSn, &sFPdv, &so5uq, &sCPgp, &s7Upa, &sewGB, &sY21I, &sJxt2, &shz9m, &sxMKF, &sQx2A, &sqTe6, &s9fg1, &sh2qQ, &s09jH, &sgpWr, &sLwgu, &s4H5u, &sOm75, &sRng8, &s1XCa, &s8ofm)
+var mP0hY = l(&s5qOy, &sWqS2)
+var mBwzF = lh(&hBwzF, &s982n, &szrAj, &sumGD, &sQoNB, &sNhFw, &suzF6, &sH4R5, &spQv0, &sBDG5, &sIfrj, &sWicr, &shOoo, &sS4NN, &sFy3S, &sMHPC, &sW0z4, &slEbH, &sH3tZ, &skuhv, &s7RUr, &sYDSf, &sDqGb, &sPbQy, &seMRD)
+var mYBuV = l(&sex8m, &sJ6gO)
+var m7CX3 = l(&sudSK, &sPuUe)
+var mP7Oq = l(&sQduM, &s5J0h)
+var mo9KB = lh(&ho9KB, &sZOJi, &s5iRL, &st4Mc, &sjii8, &skrgO, &s3YZB, &sFs9z, &s9hs7, &sbn8A)
+var mZHPz = l(&sa5uz)
+var m4oBN = l(&s6Csz, &sa9Gv, &sfjqu)
+var mJoaG = l(&s8h8X)
+var mRuZA = lh(&hRuZA, &sdCp1, &soLQj, &sg9b3, &sCvxP, &sCOt9, &sZmgd, &sGifG, &s9mXD, &sIyLp)
+var m00zX = l(&smc0m)
+var me4Ho = l(&sMla4, &skRfD, &s66vk)
+var mF85o = l(&sNmtB)
+
+var hVeFA = smithy.MemberHash{Seed: 111, Slots: []uint16{
+	0, 0, 0, 0, 0, 18, 0, 0, 11, 0, 0, 0, 22, 0, 0, 0, 9, 0, 17, 0, 0, 3, 7, 4,
+	0, 0, 0, 19, 0, 21, 0, 16, 0, 24, 0, 0, 8, 0, 0, 12, 23, 5, 13, 1, 0, 0, 2, 0,
+	6, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 20, 0, 10, 15, 0,
+}}
+var hPcSC = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 0, 0, 6, 9, 0, 3, 0, 0, 1, 7, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 2, 0,
+	0, 0, 0, 4, 0, 0, 10, 5,
+}}
+var hikPL = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 1, 0, 11, 0, 4, 0, 0, 0, 7, 0, 0, 0, 10, 0, 3, 0, 0, 0, 0, 8, 0, 5,
+	0, 6, 0, 2, 0, 12, 0, 9,
+}}
+var hn1hO = smithy.MemberHash{Seed: 47, Slots: []uint16{
+	0, 11, 0, 0, 0, 16, 13, 0, 0, 0, 0, 0, 20, 0, 0, 10, 9, 0, 0, 14, 0, 0, 0, 12,
+	0, 7, 0, 4, 1, 0, 0, 0, 0, 0, 23, 21, 0, 0, 0, 0, 3, 0, 15, 0, 0, 5, 0, 0,
+	0, 0, 0, 0, 0, 18, 0, 22, 19, 17, 0, 8, 6, 0, 0, 2,
+}}
+var hyPeB = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	8, 0, 5, 0, 0, 0, 0, 0, 4, 7, 0, 3, 0, 9, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0,
+	0, 0, 0, 2, 0, 0, 1, 0,
+}}
+var h5WqO = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 10, 6, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 11, 0,
+	0, 15, 0, 13, 1, 0, 0, 0, 0, 0, 0, 16, 14, 0, 8, 9, 0, 0, 0, 0, 0, 18, 7, 0,
+	0, 0, 17, 0, 0, 0, 0, 0, 12, 0, 0, 0, 5, 0, 3, 0,
+}}
+var hW6l9 = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	3, 0, 0, 0, 18, 0, 0, 5, 0, 0, 0, 13, 0, 0, 4, 0, 1, 0, 16, 0, 0, 0, 0, 0,
+	12, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 10, 0, 6, 0, 0, 7, 0, 0, 0, 0, 0, 0, 2,
+	15, 0, 0, 0, 0, 0, 0, 0, 11, 9, 0, 8, 0, 0, 0, 17,
+}}
+var hFEK9 = smithy.MemberHash{Seed: 84, Slots: []uint16{
+	0, 3, 0, 2, 4, 13, 0, 10, 7, 8, 0, 14, 0, 5, 12, 0, 0, 0, 0, 0, 0, 0, 1, 15,
+	0, 0, 11, 0, 9, 16, 0, 6,
+}}
+var h8QuO = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	7, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 0, 0, 0, 10, 0, 6, 2, 5, 3, 0, 8, 0, 0,
+	0, 0, 0, 0, 4, 0, 0, 0,
+}}
+var hd10X = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	6, 0, 0, 0, 0, 1, 0, 12, 3, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 17, 0, 0,
+	0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 2,
+	0, 0, 0, 7, 10, 15, 16, 0, 0, 13, 0, 0, 8, 0, 0, 14,
+}}
+var hxiEU = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	3, 0, 16, 0, 18, 0, 0, 5, 0, 0, 0, 13, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+	12, 0, 17, 0, 0, 0, 0, 14, 0, 0, 0, 10, 0, 6, 0, 0, 7, 0, 0, 0, 0, 0, 0, 2,
+	15, 0, 0, 0, 0, 0, 4, 0, 11, 9, 0, 8, 0, 0, 0, 0,
+}}
+var hLJgh = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	6, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 0, 0, 9, 2, 0, 0, 0, 4, 0, 0,
+	0, 8, 0, 0, 1, 0, 7, 0,
+}}
+var hMUT4 = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 7, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0, 2, 0,
+	20, 0, 4, 0, 0, 19, 0, 0, 8, 0, 15, 0, 0, 9, 5, 0, 0, 13, 0, 0, 3, 0, 0, 0,
+	0, 17, 0, 0, 14, 0, 6, 16, 12, 0, 0, 0, 0, 11, 0, 0,
+}}
+var hfxsP = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 0, 0, 9, 0, 0, 10, 0, 2, 12, 11, 0, 0, 0, 0, 0, 7, 3, 0, 0, 4, 0, 5,
+	0, 0, 6, 13, 0, 0, 1, 8,
+}}
+var hgEK8 = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	11, 0, 0, 1, 4, 7, 0, 0, 0, 0, 8, 0, 5, 0, 0, 0, 13, 0, 0, 0, 6, 9, 0, 0,
+	2, 0, 0, 3, 12, 10, 0, 0,
+}}
+var h0Nuf = smithy.MemberHash{Seed: 191, Slots: []uint16{
+	0, 27, 22, 0, 20, 25, 17, 0, 0, 19, 1, 0, 16, 0, 0, 0, 9, 4, 0, 0, 18, 15, 21, 0,
+	14, 0, 0, 0, 0, 26, 3, 8, 0, 24, 0, 0, 10, 0, 0, 0, 0, 13, 6, 0, 7, 0, 12, 0,
+	5, 0, 0, 0, 0, 2, 11, 0, 0, 0, 0, 0, 0, 0, 0, 23,
+}}
+var hA78r = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	10, 0, 1, 0, 0, 9, 0, 0, 0, 0, 6, 8, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 4,
+	0, 5, 0, 2, 0, 7, 0, 0,
+}}
+var hLRUI = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	4, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 0, 0, 0, 11, 0, 8, 2, 7, 3, 0, 9, 0, 0,
+	0, 0, 0, 0, 5, 6, 0, 12,
+}}
+var hOpwc = smithy.MemberHash{Seed: 79, Slots: []uint16{
+	0, 0, 10, 24, 23, 0, 0, 0, 0, 26, 0, 9, 3, 19, 0, 4, 0, 12, 0, 0, 0, 20, 0, 0,
+	25, 5, 0, 2, 0, 0, 0, 0, 11, 0, 21, 0, 0, 0, 13, 0, 1, 7, 0, 0, 0, 22, 15, 0,
+	0, 0, 0, 0, 0, 8, 0, 0, 0, 18, 17, 14, 6, 0, 16, 0,
+}}
+var hhAHi = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	10, 0, 1, 0, 0, 9, 0, 0, 0, 0, 6, 8, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 4,
+	0, 5, 0, 2, 0, 7, 0, 0,
+}}
+var hhtlK = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 5, 10, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 0, 0, 3, 1,
+	0, 11, 9, 0, 0, 0, 0, 6,
+}}
+var hnenj = smithy.MemberHash{Seed: 160, Slots: []uint16{
+	22, 0, 15, 1, 9, 0, 0, 23, 0, 11, 0, 0, 16, 3, 0, 18, 0, 4, 0, 0, 0, 8, 0, 0,
+	17, 12, 0, 0, 0, 0, 14, 24, 0, 0, 20, 0, 0, 0, 10, 0, 0, 0, 0, 13, 0, 0, 0, 7,
+	5, 0, 0, 0, 0, 0, 0, 19, 6, 0, 0, 0, 21, 0, 0, 2,
+}}
+var hGj5T = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 11, 0, 0, 0, 0, 0, 17, 1, 0, 0, 3, 0,
+	9, 0, 0, 13, 6, 0, 0, 0, 0, 0, 0, 0, 0, 8, 4, 2, 0, 7, 0, 19, 0, 0, 14, 0,
+	15, 16, 0, 10, 0, 0, 0, 0, 12, 0, 0, 5, 0, 0, 0, 0,
+}}
+var hhaLy = smithy.MemberHash{Seed: 47, Slots: []uint16{
+	0, 11, 0, 21, 0, 16, 13, 0, 0, 0, 0, 20, 0, 0, 19, 10, 9, 0, 0, 14, 0, 0, 0, 0,
+	0, 7, 0, 4, 1, 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 3, 0, 15, 0, 0, 5, 0, 0,
+	0, 0, 0, 12, 0, 17, 0, 22, 0, 18, 0, 8, 6, 0, 0, 2,
+}}
+var hSrsM = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	8, 5, 0, 0, 0, 0, 1, 0, 0, 0, 4, 2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3,
+	0, 0, 0, 7, 0, 0, 9, 0,
+}}
+var hIg8e = smithy.MemberHash{Seed: 27, Slots: []uint16{
+	0, 9, 5, 0, 0, 0, 0, 0, 0, 0, 0, 19, 4, 6, 0, 0, 0, 0, 17, 0, 18, 15, 0, 11,
+	0, 0, 0, 0, 0, 0, 7, 0, 2, 0, 8, 0, 0, 20, 0, 0, 16, 0, 0, 0, 14, 0, 0, 0,
+	0, 3, 0, 0, 0, 0, 0, 10, 0, 0, 0, 12, 0, 13, 0, 1,
+}}
+var hpnHO = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 9, 11, 3, 4, 8, 10, 0, 0, 0, 0, 0, 7, 0, 0,
+	0, 0, 0, 0, 0, 0, 5, 6,
+}}
+var h1CrB = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	8, 0, 5, 0, 0, 0, 0, 0, 4, 7, 0, 3, 0, 9, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0,
+	0, 0, 0, 2, 0, 0, 1, 0,
+}}
+var h4lkJ = smithy.MemberHash{Seed: 49, Slots: []uint16{
+	0, 0, 0, 7, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 8, 9, 0, 0, 0, 0, 2, 1, 4, 0,
+	0, 10, 0, 0, 6, 0, 0, 0,
+}}
+var hoURC = smithy.MemberHash{Seed: 261, Slots: []uint16{
+	0, 0, 0, 0, 9, 0, 13, 0, 14, 0, 0, 10, 4, 11, 0, 0, 0, 1, 6, 8, 0, 3, 7, 0,
+	0, 0, 12, 0, 0, 2, 5, 0,
+}}
+var h2v80 = smithy.MemberHash{Seed: 270, Slots: []uint16{
+	0, 0, 0, 0, 3, 10, 7, 0, 0, 0, 16, 5, 8, 0, 14, 0, 12, 13, 0, 11, 0, 4, 1, 9,
+	0, 6, 0, 15, 2, 0, 0, 0,
+}}
+var h1Ulm = smithy.MemberHash{Seed: 64, Slots: []uint16{
+	1, 12, 15, 9, 0, 8, 14, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 0, 10, 3, 11, 0, 2,
+	0, 0, 4, 7, 0, 0, 0, 5,
+}}
+var hdWAY = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	4, 0, 0, 7, 1, 0, 2, 0, 0, 0, 0, 0, 9, 0, 0, 0, 10, 0, 3, 11, 0, 0, 12, 0,
+	0, 5, 0, 8, 0, 6, 0, 0,
+}}
+var ht8ie = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	7, 1, 2, 0, 5, 0, 0, 0, 3, 0, 0, 4, 0, 0, 6, 0, 10, 12, 0, 0, 0, 0, 11, 0,
+	0, 0, 0, 8, 0, 9, 0, 0,
+}}
+var hvq8K = smithy.MemberHash{Seed: 111, Slots: []uint16{
+	0, 0, 0, 0, 0, 19, 0, 9, 12, 0, 0, 0, 23, 0, 0, 0, 10, 0, 20, 0, 0, 3, 8, 4,
+	0, 0, 0, 0, 0, 22, 0, 18, 0, 25, 0, 0, 0, 0, 0, 13, 24, 6, 15, 1, 0, 14, 2, 0,
+	7, 0, 5, 16, 0, 0, 0, 0, 0, 0, 0, 21, 0, 11, 17, 0,
+}}
+var hBwzF = smithy.MemberHash{Seed: 58, Slots: []uint16{
+	22, 0, 0, 8, 3, 9, 12, 0, 11, 0, 0, 5, 0, 0, 0, 21, 16, 0, 0, 19, 0, 0, 20, 0,
+	2, 0, 17, 0, 0, 0, 10, 0, 13, 18, 0, 24, 23, 0, 0, 0, 0, 6, 15, 4, 14, 0, 1, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0,
+}}
+var ho9KB = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	8, 0, 0, 2, 0, 0, 0, 0, 6, 9, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3,
+	0, 0, 7, 0, 4, 0, 0, 0,
+}}
+var hRuZA = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 5, 0, 2, 0, 0, 7, 0, 0, 0, 0, 4, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
+	8, 0, 0, 0, 0, 3, 6, 0,
+}}
+
+var sqXCg = s(&iqXCg, nil, &t1, kO, &eqXCg)
+var sxJKI = s(&ixJKI, nil, &t2, kO, &exJKI)
+var sHMYq = s(&iHMYq, nil, &t3, kO, &eHMYq)
+var sigWe = s(&iigWe, nil, &t4, kO, &eigWe)
+var snxW3 = s(&inxW3, nil, &t5, kO, &enxW3)
+var sbdhO = s(&ibdhO, nil, &t6, kO, &ebdhO)
+var sW9ZZ = s(&iW9ZZ, nil, &t7, kO, &eW9ZZ)
+var sRndr = s(&iRndr, nil, &t8, kO, &eRndr)
+var splzY = s(&iplzY, nil, &t9, kO, &eplzY)
+var sH2kq = s(&iH2kq, nil, &t10, kO, &eH2kq)
+var sJrlF = s(&iJrlF, nil, &t11, kO, &eJrlF)
+var s69kX = s(&i69kX, nil, &t12, kO, &e69kX)
+var s2v7X = s(&i2v7X, nil, &t13, kO, &e2v7X)
+var sIGnA = s(&iIGnA, nil, &t14, kO, &eIGnA)
+var smIHu = s(&imIHu, nil, &t15, kO, &emIHu)
+var sa9Q0 = s(&ia9Q0, nil, &t16, kO, &ea9Q0)
+var sUd6O = s(&iUd6O, nil, &t17, kO, &eUd6O)
+var sJ72X = s(&iJ72X, nil, &t18, kO, &eJ72X)
+var sP0dg = s(&iP0dg, nil, &t19, kO, &eP0dg)
+var sFZbA = s(&iFZbA, nil, &t20, kO, &eFZbA)
+var sDoWN = s(&iDoWN, nil, &t21, kO, &eDoWN)
+var sOZdg = s(&iOZdg, nil, &t22, kO, &eOZdg)
+var sIYxW = s(&iIYxW, nil, &t23, kO, &eIYxW)
+var s7mKL = s(&i7mKL, nil, &t24, kO, &e7mKL)
+var saAN1 = s(&iaAN1, nil, &t25, kO, &eaAN1)
+var sNKUw = s(&iNKUw, nil, &t26, kO, &eNKUw)
+var sbJpT = s(&ibJpT, nil, &t27, kO, &ebJpT)
+var sxeGX = s(&ixeGX, nil, &t28, kO, &exeGX)
+var sQ0Wc = s(&iQ0Wc, nil, &t29, kO, &eQ0Wc)
+var sDwn2 = s(&iDwn2, nil, &t30, kO, &eDwn2)
+var sQxWh = s(&iQxWh, nil, &t31, kO, &eQxWh)
+var sYE48 = s(&iYE48, nil, &t32, kO, &eYE48)
+var swdGE = s(&iwdGE, nil, &t33, kO, &ewdGE)
+var sGaCA = s(&iGaCA, nil, &t34, kO, &eGaCA)
+var sMWin = s(&iMWin, nil, &t35, kO, &eMWin)
+var s7qpP = s(&i7qpP, nil, &t36, kO, &e7qpP)
+var sdbmB = s(&idbmB, nil, &t37, kO, &edbmB)
+var sMd7p = s(&iMd7p, nil, &t38, kO, &eMd7p)
+var sTjfM = s(&iTjfM, nil, &t39, kO, &eTjfM)
+var s2GWB = s(&i2GWB, nil, &t40, kO, &e2GWB)
+var s4egU = s(&i4egU, nil, &t41, kO, &e4egU)
+var sn8fV = s(&in8fV, nil, &t42, kO, &en8fV)
+var sXuVh = s(&iXuVh, nil, &t43, kO, &eXuVh)
+var sfqOm = s(&ifqOm, nil, &t44, kO, &efqOm)
+var swC7Z = s(&iwC7Z, nil, &t45, kO, &ewC7Z)
+var smD7f = s(&imD7f, nil, &t46, kO, &emD7f)
+var shGpT = s(&ihGpT, nil, &t47, kO, &ehGpT)
+var saeQD = s(&iaeQD, nil, &t48, kO, &eaeQD)
+var sSc7x = s(&iSc7x, nil, &t49, kO, &eSc7x)
+var supte = s(&iupte, nil, &t50, kO, &eupte)
+var sngcT = s(&ingcT, nil, &t51, kO, &engcT)
+var sJKLM = s(&iJKLM, nil, &t52, kO, &eJKLM)
+var sXFgb = s(&iXFgb, nil, &t53, kO, &eXFgb)
+var s4V6e = s(&i4V6e, nil, &t54, kO, &e4V6e)
+var siS3d = s(&iiS3d, nil, &t55, kO, &eiS3d)
+var soM2u = s(&ioM2u, nil, &t56, kO, &eoM2u)
+var s0bIl = s(&i0bIl, nil, &t57, kO, &e0bIl)
+var sM9Sf = s(&iM9Sf, nil, &t58, kO, &eM9Sf)
+var sVlPv = s(&iVlPv, nil, &t59, kO, &eVlPv)
+var sbEvJ = s(&ibEvJ, nil, &t60, kO, &ebEvJ)
+var s58KN = s(&i58KN, nil, &t61, kO, &e58KN)
+var s0GmJ = s(&i0GmJ, nil, &t62, kO, &e0GmJ)
+var smUdy = s(&imUdy, nil, &t63, kO, &emUdy)
+var smcJp = s(&imcJp, nil, &t64, kO, &emcJp)
+var sBZTU = s(&iBZTU, nil, &t65, kO, &eBZTU)
+var s3Edu = s(&i3Edu, nil, &t66, kO, &e3Edu)
+var suQ1n = s(&iuQ1n, nil, &t67, kO, &euQ1n)
+var sqt21 = s(&iqt21, nil, &t68, kO, &eqt21)
+var sAIA7 = s(&iAIA7, nil, &t69, kO, &eAIA7)
+var szmZr = s(&izmZr, nil, &t70, kO, &ezmZr)
+var sYPRu = s(&iYPRu, nil, &t71, kO, &eYPRu)
+var sKVU2 = s(&iKVU2, nil, &t72, kO, &eKVU2)
+var smo8U = s(&imo8U, nil, &t73, kO, &emo8U)
+var sMCcy = s(&iMCcy, nil, &t74, kO, &eMCcy)
+var slWhK = s(&ilWhK, nil, &t75, kO, &elWhK)
+var sdSHU = s(&idSHU, nil, &t76, kO, &edSHU)
+var sdPLS = s(&idPLS, nil, &t77, kO, &edPLS)
+var sTF9d = s(&iTF9d, nil, &t78, kO, &eTF9d)
+var solz9 = s(&iolz9, nil, &t79, kO, &eolz9)
+var sqyaU = s(&iqyaU, nil, &t80, kO, &eqyaU)
+var sdZFM = s(&idZFM, nil, &t81, kO, &edZFM)
+var s2XFW = s(&i2XFW, nil, &t82, kO, &e2XFW)
+var spOwu = s(&ipOwu, nil, &t83, kO, &epOwu)
+var sMMqa = s(&iMMqa, nil, &t84, kO, &eMMqa)
+var sLnQn = s(&iLnQn, nil, &t85, kO, &eLnQn)
+var ssnJL = s(&isnJL, nil, &t86, kO, &esnJL)
+var sYjLi = s(&iYjLi, nil, &t87, kO, &eYjLi)
+var sDgq3 = s(&iDgq3, nil, &t88, kO, &eDgq3)
+var szsVn = s(&izsVn, nil, &t89, kO, &ezsVn)
+var sl9Qn = s(&il9Qn, nil, &t90, kO, &el9Qn)
+var sXptt = s(&iXptt, nil, &t91, kO, &eXptt)
+var s0Ui9 = s(&i0Ui9, nil, &t92, kO, &e0Ui9)
+var snoT0 = s(&inoT0, nil, &t93, kO, &enoT0)
+var sj3Rj = s(&ij3Rj, nil, &t94, kO, &ej3Rj)
+var sTSFa = s(&iTSFa, nil, &t95, kO, &eTSFa)
+var sykuh = s(&iykuh, nil, &t96, kO, &eykuh)
+var sF9B8 = s(&iF9B8, nil, nil, kV, &eF9B8)
+var snOhz = s(&inOhz, &mnOhz, nil, kL, &enOhz)
+var saNoB = f("member", &iJxgK, &mJxgK, nil, kT, &eaNoB)
+var s5IiY = s(&i5IiY, &m5IiY, nil, kL, &e5IiY)
+var sj8Nw = f("member", &iZbWp, &mZbWp, nil, kT, &ej8Nw)
+var ssOVo = s(&isOVo, &msOVo, nil, kL, &esOVo)
+var sIUPC = f("member", &iV1zm, &mV1zm, nil, kT, &eIUPC)
+var spTIx = s(&ipTIx, &mpTIx, nil, kL, &epTIx)
+var sDuXg = f("member", &iVeFA, &mVeFA, nil, kT, &eDuXg)
+var s3NS0 = s(&i3NS0, &m3NS0, nil, kL, &e3NS0)
+var sAXDI = f("member", &iY2Qj, &mY2Qj, nil, kT, &eAXDI)
+var sxeFd = s(&ixeFd, &mxeFd, nil, kL, &exeFd)
+var sNZfq = f("member", &iTQSx, &mTQSx, nil, kT, &eNZfq)
+var sC7SK = s(&iC7SK, &mC7SK, nil, kL, &eC7SK)
+var sEoYf = f("member", &i6CR1, &m6CR1, nil, kT, &eEoYf)
+var sPAII = s(&iPAII, &mPAII, nil, kL, &ePAII)
+var ssVQr = f("member", &ibQK4, &mbQK4, nil, kT, &esVQr)
+var strwx = s(&itrwx, &mtrwx, nil, kL, &etrwx)
+var sWrwH = f("member", &i3aQl, &m3aQl, nil, kT, &eWrwH)
+var s10Xg = s(&i10Xg, &m10Xg, nil, kL, &e10Xg)
+var s4wxA = f("member", &i1h5i, &m1h5i, nil, kT, &e4wxA)
+var sy0tT = s(&iy0tT, &my0tT, nil, kL, &ey0tT)
+var sq8qc = f("member", &ikAYf, &mkAYf, nil, kT, &eq8qc)
+var sOqfQ = s(&iOqfQ, &mOqfQ, nil, kL, &eOqfQ)
+var s6qqH = f("member", &imZ7p, &mmZ7p, nil, kT, &e6qqH)
+var s9LpL = s(&i9LpL, &m9LpL, nil, kL, &e9LpL)
+var snmyv = f("member", &iPLdu, &mPLdu, nil, kT, &enmyv)
+var swj4g = s(&iwj4g, &mwj4g, nil, kL, &ewj4g)
+var szQ0A = f("member", &ic3q6, &mc3q6, nil, kT, &ezQ0A)
+var sRbK7 = s(&iRbK7, &mRbK7, nil, kL, &eRbK7)
+var sO8YP = f("member", &pInteger, nil, nil, ki, &eO8YP)
+var slfyf = s(&ilfyf, &mlfyf, nil, kL, &elfyf)
+var sPYac = f("member", &ikDX1, &mkDX1, nil, kT, &ePYac)
+var sJzzV = s(&iJzzV, &mJzzV, nil, kL, &eJzzV)
+var seTCP = f("member", &i8QGT, &m8QGT, nil, kT, &eeTCP)
+var sOChK = s(&iOChK, &mOChK, nil, kL, &eOChK)
+var swb78 = f("member", &i9nkl, &m9nkl, nil, kT, &ewb78)
+var sBXUA = s(&iBXUA, &mBXUA, nil, kL, &eBXUA)
+var s9XkV = f("member", &igOTd, &mgOTd, nil, kT, &e9XkV)
+var sRp8n = s(&iRp8n, &mRp8n, nil, kL, &eRp8n)
+var skeUk = f("member", &iLAZh, &mLAZh, nil, kT, &ekeUk)
+var syGk0 = s(&iyGk0, &myGk0, nil, kL, &eyGk0)
+var sgl0S = f("member", &i7ao8, &m7ao8, nil, kT, &egl0S)
+var skimV = s(&ikimV, &mkimV, nil, kL, &ekimV)
+var seS7V = f("member", &iztYT, &mztYT, nil, kT, &eeS7V)
+var s17Qn = s(&i17Qn, &m17Qn, nil, kL, &e17Qn)
+var sKYJY = f("member", &iVw3D, &mVw3D, nil, kT, &eKYJY)
+var spJlQ = s(&ipJlQ, &mpJlQ, nil, kL, &epJlQ)
+var sLe80 = f("member", &iS6Nq, &mS6Nq, nil, kT, &eLe80)
+var s6rkE = s(&i6rkE, &m6rkE, nil, kL, &e6rkE)
+var sCzzX = f("member", &iALaJ, &mALaJ, nil, kT, &eCzzX)
+var sQjbR = s(&iQjbR, &mQjbR, nil, kL, &eQjbR)
+var sfpK4 = f("member", &ii3Yo, &mi3Yo, nil, kT, &efpK4)
+var sbyRf = s(&ibyRf, &mbyRf, nil, kL, &ebyRf)
+var s9Rx3 = f("member", &izqdg, &mzqdg, nil, kT, &e9Rx3)
+var sMjSs = s(&iMjSs, &mMjSs, nil, kL, &eMjSs)
+var s4uZ1 = f("member", &iLJgh, &mLJgh, nil, kT, &e4uZ1)
+var sRlBF = s(&iRlBF, &mRlBF, nil, kL, &eRlBF)
+var slPlW = f("member", &iZty6, &mZty6, nil, kT, &elPlW)
+var sTbI8 = s(&iTbI8, &mTbI8, nil, kL, &eTbI8)
+var s2TFt = f("member", &i43Pa, &m43Pa, nil, kT, &e2TFt)
+var s2qcX = s(&i2qcX, &m2qcX, nil, kL, &e2qcX)
+var sAeDT = f("member", &iMUT4, &mMUT4, nil, kT, &eAeDT)
+var sC1ZE = s(&iC1ZE, &mC1ZE, nil, kL, &eC1ZE)
+var s6HQe = f("member", &igEK8, &mgEK8, nil, kT, &e6HQe)
+var sVKnn = s(&iVKnn, &mVKnn, nil, kL, &eVKnn)
+var shOkN = f("member", &inenj, &mnenj, nil, kT, &ehOkN)
+var spUQG = s(&ipUQG, &mpUQG, nil, kL, &epUQG)
+var s907A = f("member", &iGj5T, &mGj5T, nil, kT, &e907A)
+var s6GzZ = s(&i6GzZ, &m6GzZ, nil, kL, &e6GzZ)
+var s44Nw = f("member", &pString, nil, nil, ks, &e44Nw)
+var saz1r = s(&iaz1r, &maz1r, nil, kL, &eaz1r)
+var skUUa = f("member", &ipnHO, &mpnHO, nil, kT, &ekUUa)
+var sMxrg = s(&iMxrg, &mMxrg, nil, kL, &eMxrg)
+var sQrdP = f("member", &i6z3V, &m6z3V, nil, kT, &eQrdP)
+var sgbex = s(&igbex, &mgbex, nil, kL, &egbex)
+var sQg18 = f("member", &i8L10, &m8L10, nil, kT, &eQg18)
+var sxnI6 = s(&ixnI6, &mxnI6, nil, kL, &exnI6)
+var s3zUJ = f("member", &iP94H, &mP94H, nil, kT, &e3zUJ)
+var szbM8 = s(&izbM8, &mzbM8, nil, kL, &ezbM8)
+var sDt1j = f("member", &i8L7A, &m8L7A, nil, kT, &eDt1j)
+var sxlkq = s(&ixlkq, &mxlkq, nil, kM, &exlkq)
+var s0mr3 = f("key", &pString, nil, nil, ks, &e0mr3)
+var smJFI = f("value", &pString, nil, nil, ks, &emJFI)
+var sByYZ = s(&iByYZ, nil, nil, ks, &eByYZ)
+var sF7RH = s(&iF7RH, &mF7RH, nil, kT, &eF7RH)
+var sdyIg = f("FlowArn", &pString, nil, &t97, ks, &edyIg)
+var s2yK2 = f("FlowVpcInterfaceAttachment", &ifwzW, &mfwzW, &t98, kT, &e2yK2)
+var s81nb = f("Name", &pString, nil, &t99, ks, &e81nb)
+var s3p6f = s(&i3p6f, &m3p6f, nil, kT, &e3p6f)
+var sJi3K = f("IpAddress", &pString, nil, &t100, ks, &eJi3K)
+var s5zf0 = f("Name", &pString, nil, &t99, ks, &e5zf0)
+var sQhhd = f("NetworkName", &pString, nil, &t101, ks, &eQhhd)
+var sRlTj = f("Port", &pInteger, nil, &t102, ki, &eRlTj)
+var sNWxv = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &eNWxv)
+var s4Zj3 = f("Ttl", &pInteger, nil, &t104, ki, &e4Zj3)
+var sxc5Z = s(&ixc5Z, &mxc5Z, nil, kT, &exc5Z)
+var s0YJF = f("MulticastIp", &pString, nil, &t105, ks, &e0YJF)
+var sBj8D = f("MulticastSourceSettings", &inj3y, &mnj3y, &t106, kT, &eBj8D)
+var sQmgO = f("Name", &pString, nil, &t99, ks, &eQmgO)
+var sXJwf = f("NetworkName", &pString, nil, &t101, ks, &eXJwf)
+var s7Aok = f("Port", &pInteger, nil, &t102, ki, &e7Aok)
+var sLwQg = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &eLwQg)
+var sJxgK = s(&iJxgK, &mJxgK, nil, kT, &eJxgK)
+var sLJnQ = f("NetworkOutput", &i3p6f, &m3p6f, &t107, kT, &eLJnQ)
+var sZbWp = s(&iZbWp, &mZbWp, nil, kT, &eZbWp)
+var sVANz = f("FlowSource", &iF7RH, &mF7RH, &t108, kT, &eVANz)
+var sgxzT = f("NetworkSource", &ixc5Z, &mxc5Z, &t109, kT, &egxzT)
+var sE2nb = s(&iE2nb, &mE2nb, nil, kT, &eE2nb)
+var sxzc6 = f("MaxBitrate", &pInteger, nil, &t110, ki, &exzc6)
+var sP21O = s(&iP21O, &mP21O, &t111, kT, &eP21O)
+var sb9aD = f("Message", &pString, nil, &t112, ks, &eb9aD)
+var s10c4 = s(&i10c4, &m10c4, nil, kT, &e10c4)
+var stVox = f("MaxBitrate", &pInteger, nil, &t110, ki, &etVox)
+var swfn6 = f("MaxOutputs", &pInteger, nil, &t113, ki, &ewfn6)
+var sq0Lk = s(&iq0Lk, &mq0Lk, nil, kT, &eq0Lk)
+var sFOlb = f("MaintenanceDay", &ipxpq, &mpxpq, &t114, ke, &eFOlb)
+var sy72E = f("MaintenanceStartHour", &pString, nil, &t115, ks, &ey72E)
+var sV1zm = s(&iV1zm, &mV1zm, nil, kT, &eV1zm)
+var sBuPn = f("Attributes", &idEcc, &mdEcc, &t116, kT, &eBuPn)
+var sPNoW = f("ClockRate", &pInteger, nil, &t117, ki, &ePNoW)
+var s1Xe6 = f("Description", &pString, nil, &t118, ks, &e1Xe6)
+var svsVG = f("MediaStreamId", &pInteger, nil, &t119, ki, &evsVG)
+var sE6yF = f("MediaStreamName", &pString, nil, &t120, ks, &eE6yF)
+var sxe0F = f("MediaStreamType", &itTfU, &mtTfU, &t121, ke, &exe0F)
+var sruoZ = f("VideoFormat", &pString, nil, &t122, ks, &eruoZ)
+var sVgow = f("MediaStreamTags", &ixlkq, &mxlkq, &t123, kM, &eVgow)
+var sVeFA = s(&iVeFA, &mVeFA, nil, kT, &eVeFA)
+var sFNmZ = f("CidrAllowList", &i6GzZ, &m6GzZ, &t124, kL, &eFNmZ)
+var sTzu6 = f("Description", &pString, nil, &t118, ks, &eTzu6)
+var sG62U = f("Destination", &pString, nil, &t125, ks, &eG62U)
+var sphPj = f("Encryption", &iyPeB, &myPeB, &t126, kT, &ephPj)
+var sXyO9 = f("MaxLatency", &pInteger, nil, &t127, ki, &eXyO9)
+var scUN9 = f("MediaStreamOutputConfigurations", &i17Qn, &m17Qn, &t128, kL, &ecUN9)
+var stxhQ = f("MinLatency", &pInteger, nil, &t129, ki, &etxhQ)
+var s4lJc = f("Name", &pString, nil, &t99, ks, &e4lJc)
+var sKgMo = f("Port", &pInteger, nil, &t102, ki, &eKgMo)
+var sN17D = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &eN17D)
+var slY3A = f("RemoteId", &pString, nil, &t130, ks, &elY3A)
+var sMu74 = f("SenderControlPort", &pInteger, nil, &t131, ki, &eMu74)
+var sK5OK = f("SmoothingLatency", &pInteger, nil, &t132, ki, &eK5OK)
+var sifSN = f("StreamId", &pString, nil, &t133, ks, &eifSN)
+var sjHvC = f("VpcInterfaceAttachment", &ifwzW, &mfwzW, &t134, kT, &ejHvC)
+var sJIsy = f("OutputStatus", &i7eDj, &m7eDj, &t135, ke, &eJIsy)
+var sGt2o = f("NdiSpeedHqQuality", &pInteger, nil, &t136, ki, &eGt2o)
+var sukYt = f("NdiProgramName", &pString, nil, &t137, ks, &eukYt)
+var sfrS6 = f("OutputTags", &ixlkq, &mxlkq, &t138, kM, &efrS6)
+var sah1k = f("RouterIntegrationState", &iinni, &minni, &t139, ke, &eah1k)
+var s9QPP = f("RouterIntegrationTransitEncryption", &i5dQX, &m5dQX, &t140, kT, &e9QPP)
+var s5H3K = f("NdiOutputTimecodeSource", &iVf8p, &mVf8p, &t141, ke, &e5H3K)
+var sjJbH = f("NdiAudioReferenceLevel", &iiXQd, nil, &t142, ki, &ejJbH)
+var sqCZP = f("RtmpPushSettings", &iBTRu, &mBTRu, &t143, kT, &eqCZP)
+var sE1p3 = s(&iE1p3, &mE1p3, nil, ke, &eE1p3)
+var sMEeP = f("aes128", &pUnit, nil, nil, kT, &eMEeP)
+var sOR6n = f("aes192", &pUnit, nil, nil, kT, &eOR6n)
+var sEAkP = f("aes256", &pUnit, nil, nil, kT, &eEAkP)
+var sY2Qj = s(&iY2Qj, &mY2Qj, nil, kT, &eY2Qj)
+var sWV79 = f("SilentAudio", &iFzyJ, &mFzyJ, &t144, kT, &eWV79)
+var sWsy9 = s(&iWsy9, nil, nil, kT, &eWsy9)
+var sjJlk = s(&ijJlk, nil, nil, kT, &ejJlk)
+var smFBF = s(&imFBF, nil, nil, kT, &emFBF)
+var szZd6 = s(&izZd6, &mzZd6, nil, kT, &ezZd6)
+var s1KrT = f("StartPid", &iD9oQ, nil, &t145, ki, &e1KrT)
+var sZ8mB = f("PidsPerProgram", &pInteger, nil, &t146, ki, &eZ8mB)
+var sfMKj = s(&ifMKj, &mfMKj, &t147, kT, &efMKj)
+var sAEtf = f("Message", &pString, nil, &t112, ks, &eAEtf)
+var stKHG = s(&itKHG, &mtKHG, nil, kT, &etKHG)
+var sLBP8 = f("Arn", &i7XDz, nil, &t148, ks, &eLBP8)
+var suJXi = f("Code", &pString, nil, &t149, ks, &euJXi)
+var sBXAe = f("Message", &pString, nil, &t112, ks, &eBXAe)
+var sFk7s = s(&iFk7s, &mFk7s, nil, kL, &eFk7s)
+var srqv2 = f("member", &itKHG, &mtKHG, nil, kT, &erqv2)
+var sRpIg = s(&iRpIg, &mRpIg, nil, kT, &eRpIg)
+var stXiK = f("Arn", &i4cgp, nil, &t148, ks, &etXiK)
+var sXseC = f("Code", &pString, nil, &t149, ks, &eXseC)
+var s3JXx = f("Message", &pString, nil, &t112, ks, &e3JXx)
+var s0giJ = s(&i0giJ, &m0giJ, nil, kL, &e0giJ)
+var sM8AA = f("member", &iRpIg, &mRpIg, nil, kT, &eM8AA)
+var sQZqA = s(&iQZqA, &mQZqA, nil, kT, &eQZqA)
+var sEXpu = f("Arn", &igAxu, nil, &t148, ks, &eEXpu)
+var sAIFb = f("Code", &pString, nil, &t149, ks, &eAIFb)
+var sZU00 = f("Message", &pString, nil, &t112, ks, &eZU00)
+var samXv = s(&iamXv, &mamXv, nil, kL, &eamXv)
+var s3Q5P = f("member", &iQZqA, &mQZqA, nil, kT, &e3Q5P)
+var swQeG = s(&iwQeG, &mwQeG, nil, kT, &ewQeG)
+var srtiA = f("Arn", &ii25I, nil, &t148, ks, &ertiA)
+var soCLn = f("Code", &pString, nil, &t149, ks, &eoCLn)
+var sMu5y = f("Message", &pString, nil, &t112, ks, &eMu5y)
+var sjHE6 = s(&ijHE6, &mjHE6, nil, kL, &ejHE6)
+var sEWKH = f("member", &iwQeG, &mwQeG, nil, kT, &eEWKH)
+var srTYY = s(&irTYY, &mrTYY, nil, kT, &erTYY)
+var swGAw = f("Arn", &iLhz0, nil, &t148, ks, &ewGAw)
+var sHwiZ = f("Code", &pString, nil, &t149, ks, &eHwiZ)
+var sT1cP = f("Message", &pString, nil, &t112, ks, &eT1cP)
+var sTOUp = s(&iTOUp, &mTOUp, nil, kL, &eTOUp)
+var skhDm = f("member", &irTYY, &mrTYY, nil, kT, &ekhDm)
+var sV7zo = s(&iV7zo, &mV7zo, nil, kT, &eV7zo)
+var s4BLq = f("State", &iinni, &minni, &t150, ke, &e4BLq)
+var svC2d = f("ThresholdSeconds", &pInteger, nil, &t151, ki, &evC2d)
+var sAVzJ = s(&iAVzJ, &mAVzJ, nil, kT, &eAVzJ)
+var sKSxs = f("State", &iJBhq, &mJBhq, &t150, ke, &eKSxs)
+var sOn0W = f("ThresholdSeconds", &iMHbD, nil, &t151, ki, &eOn0W)
+var sPcSC = s(&iPcSC, &mPcSC, nil, kT, &ePcSC)
+var smDb9 = f("BridgeArn", &pString, nil, &t152, ks, &emDb9)
+var sO22I = f("BridgeMessages", &iQjbR, &mQjbR, &t153, kL, &eO22I)
+var sVp4b = f("BridgeState", &iikPL, &mikPL, &t154, ke, &eVp4b)
+var skV2z = f("EgressGatewayBridge", &iORgT, &mORgT, &t155, kT, &ekV2z)
+var sEzvv = f("IngressGatewayBridge", &ijKaa, &mjKaa, &t156, kT, &eEzvv)
+var sWOcW = f("Name", &pString, nil, &t99, ks, &eWOcW)
+var sXW6J = f("Outputs", &ixeFd, &mxeFd, &t157, kL, &eXW6J)
+var sl9Ly = f("PlacementArn", &pString, nil, &t158, ks, &el9Ly)
+var s4Oh6 = f("SourceFailoverConfig", &it3NI, &mt3NI, &t159, kT, &e4Oh6)
+var sYO4K = f("Sources", &iC7SK, &mC7SK, &t160, kL, &eYO4K)
+var sOJQr = s(&iOJQr, nil, nil, ks, &eOJQr)
+var syuYd = s(&iyuYd, &myuYd, nil, kT, &eyuYd)
+var sqEkL = f("FlowArn", &pString, nil, &t97, ks, &eqEkL)
+var seCxt = f("FlowSourceArn", &pString, nil, &t161, ks, &eeCxt)
+var sZDYj = f("Name", &pString, nil, &t99, ks, &eZDYj)
+var s7n0C = s(&i7n0C, &m7n0C, nil, kT, &e7n0C)
+var s7fr6 = f("FlowArn", &pString, nil, &t97, ks, &e7fr6)
+var sxnwK = f("FlowVpcInterfaceAttachment", &ifwzW, &mfwzW, &t98, kT, &exnwK)
+var snYgA = f("Name", &pString, nil, &t99, ks, &enYgA)
+var sS2nV = f("OutputArn", &pString, nil, &t162, ks, &eS2nV)
+var sLPjh = s(&iLPjh, &mLPjh, nil, kT, &eLPjh)
+var seYwc = f("IpAddress", &pString, nil, &t100, ks, &eeYwc)
+var s0sF2 = f("Name", &pString, nil, &t99, ks, &e0sF2)
+var sw6uW = f("NetworkName", &pString, nil, &t101, ks, &ew6uW)
+var sXNbN = f("Port", &pInteger, nil, &t102, ki, &eXNbN)
+var s0rv7 = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &e0rv7)
+var sur0E = f("Ttl", &pInteger, nil, &t104, ki, &eur0E)
+var sIup2 = s(&iIup2, &mIup2, nil, kT, &eIup2)
+var scskC = f("MulticastIp", &pString, nil, &t105, ks, &ecskC)
+var suyUW = f("MulticastSourceSettings", &inj3y, &mnj3y, &t106, kT, &euyUW)
+var sMV6N = f("Name", &pString, nil, &t99, ks, &eMV6N)
+var s071f = f("NetworkName", &pString, nil, &t101, ks, &e071f)
+var sQada = f("Port", &pInteger, nil, &t102, ki, &eQada)
+var snCSO = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &enCSO)
+var sTQSx = s(&iTQSx, &mTQSx, nil, kT, &eTQSx)
+var sXRBk = f("FlowOutput", &iyuYd, &myuYd, &t163, kT, &eXRBk)
+var sLG5f = f("NetworkOutput", &iLPjh, &mLPjh, &t107, kT, &eLG5f)
+var sh7pe = s(&ih7pe, &mh7pe, nil, ke, &eh7pe)
+var s1BeW = f("AVAILABLE", &pUnit, nil, nil, kT, &e1BeW)
+var scHlE = f("LOCKED", &pUnit, nil, nil, kT, &ecHlE)
+var s6CR1 = s(&i6CR1, &m6CR1, nil, kT, &e6CR1)
+var sZXxd = f("FlowSource", &i7n0C, &m7n0C, &t108, kT, &eZXxd)
+var sLQlu = f("NetworkSource", &iIup2, &mIup2, &t109, kT, &eLQlu)
+var sikPL = s(&iikPL, &mikPL, nil, ke, &eikPL)
+var sGQX7 = f("CREATING", &pUnit, nil, nil, kT, &eGQX7)
+var smyYX = f("STANDBY", &pUnit, nil, nil, kT, &emyYX)
+var sMiZW = f("STARTING", &pUnit, nil, nil, kT, &eMiZW)
+var s4wGr = f("DEPLOYING", &pUnit, nil, nil, kT, &e4wGr)
+var sxDrr = f("ACTIVE", &pUnit, nil, nil, kT, &exDrr)
+var sJBWj = f("STOPPING", &pUnit, nil, nil, kT, &eJBWj)
+var sbbaK = f("DELETING", &pUnit, nil, nil, kT, &ebbaK)
+var sL9Cd = f("DELETED", &pUnit, nil, nil, kT, &eL9Cd)
+var s7JrC = f("START_FAILED", &pUnit, nil, nil, kT, &e7JrC)
+var scAvA = f("START_PENDING", &pUnit, nil, nil, kT, &ecAvA)
+var sEcmf = f("STOP_FAILED", &pUnit, nil, nil, kT, &eEcmf)
+var sTKEl = f("UPDATING", &pUnit, nil, nil, kT, &eTKEl)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var smqHx = s(&imqHx, &mmqHx, nil, ke, &emqHx)
+var sAwbR = f("BT601", &pUnit, nil, nil, kT, &eAwbR)
+var s4kbw = f("BT709", &pUnit, nil, nil, kT, &e4kbw)
+var s0tmA = f("BT2020", &pUnit, nil, nil, kT, &e0tmA)
+var sy5Lv = f("BT2100", &pUnit, nil, nil, kT, &ey5Lv)
+var sbewf = f("ST2065_1", &pUnit, nil, nil, kT, &ebewf)
+var szWWD = f("ST2065_3", &pUnit, nil, nil, kT, &ezWWD)
+var sb8sA = f("XYZ", &pUnit, nil, nil, kT, &eb8sA)
+var sU3xT = s(&iU3xT, &mU3xT, nil, kT, &eU3xT)
+var sTdSt = f("Colorimetry", &i4lkJ, &m4lkJ, &t164, ke, &eTdSt)
+var smqh8 = f("TransferCharacteristics", &i2v80, &m2v80, &t165, ke, &emqh8)
+var sKjqx = f("MatrixCoefficients", &ioURC, &moURC, &t166, ke, &eKjqx)
+var srXRE = s(&irXRE, &mrXRE, &t167, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, &t112, ks, &eNc7w)
+var sKKyN = s(&iKKyN, &mKKyN, nil, ke, &eKKyN)
+var s0gZ8 = f("CONNECTED", &pUnit, nil, nil, kT, &e0gZ8)
+var sP9CF = f("DISCONNECTED", &pUnit, nil, nil, kT, &eP9CF)
+var slsiG = s(&ilsiG, &mlsiG, nil, kT, &elsiG)
+var s1KoZ = f("OwnerAccountId", &pString, nil, &t168, ks, &e1KoZ)
+var soZcq = s(&ioZcq, &moZcq, nil, kT, &eoZcq)
+var sPPXM = f("BlackFrames", &iAVzJ, &mAVzJ, &t169, kT, &ePPXM)
+var sUx1H = f("FrozenFrames", &ihFWq, &mhFWq, &t170, kT, &eUx1H)
+var snKe1 = f("SilentAudio", &i2TpY, &m2TpY, &t144, kT, &enKe1)
+var sJBhq = s(&iJBhq, &mJBhq, nil, ke, &eJBhq)
+var skMTb = f("ENABLED", &pUnit, nil, nil, kT, &ekMTb)
+var sKpOT = f("DISABLED", &pUnit, nil, nil, kT, &eKpOT)
+var sb0re = s(&ib0re, &mb0re, &t111, kT, &eb0re)
+var sMvhG = f("Message", &pString, nil, &t112, ks, &eMvhG)
+var sYxV4 = s(&iYxV4, &mYxV4, &t111, kT, &eYxV4)
+var sQoJw = f("Message", &pString, nil, &t112, ks, &eQoJw)
+var s5WjN = s(&i5WjN, &m5WjN, &t111, kT, &e5WjN)
+var sf5sZ = f("Message", &pString, nil, &t112, ks, &ef5sZ)
+var sqK87 = s(&iqK87, &mqK87, nil, ke, &eqK87)
+var stWeg = f("MONDAY", &pUnit, nil, nil, kT, &etWeg)
+var sggJu = f("TUESDAY", &pUnit, nil, nil, kT, &eggJu)
+var sgUzU = f("WEDNESDAY", &pUnit, nil, nil, kT, &egUzU)
+var sClUX = f("THURSDAY", &pUnit, nil, nil, kT, &eClUX)
+var swGL1 = f("FRIDAY", &pUnit, nil, nil, kT, &ewGL1)
+var s4shH = f("SATURDAY", &pUnit, nil, nil, kT, &e4shH)
+var s60Q0 = f("SUNDAY", &pUnit, nil, nil, kT, &e60Q0)
+var szz6V = s(&izz6V, nil, nil, kT, &ezz6V)
+var sX2rl = s(&iX2rl, &mX2rl, nil, ke, &eX2rl)
+var sKSeU = f("ACTIVE", &pUnit, nil, nil, kT, &eKSeU)
+var s8cWb = f("STANDBY", &pUnit, nil, nil, kT, &e8cWb)
+var sWSty = f("DELETED", &pUnit, nil, nil, kT, &eWSty)
+var sbQK4 = s(&ibQK4, &mbQK4, nil, kT, &ebQK4)
+var s20WW = f("DestinationIp", &pString, nil, &t171, ks, &e20WW)
+var sInGo = f("DestinationPort", &pInteger, nil, &t172, ki, &eInGo)
+var ssINY = f("Interface", &iCElI, &mCElI, &t173, kT, &esINY)
+var seWRR = f("OutboundIp", &pString, nil, &t174, ks, &eeWRR)
+var s3aQl = s(&i3aQl, &m3aQl, nil, kT, &e3aQl)
+var sdNTv = f("DestinationIp", &pString, nil, &t171, ks, &edNTv)
+var sQMAy = f("DestinationPort", &pInteger, nil, &t172, ki, &eQMAy)
+var sqloX = f("Interface", &iU0BA, &mU0BA, &t173, kT, &eqloX)
+var sn1hO = s(&in1hO, &mn1hO, nil, kT, &en1hO)
+var sL9A1 = f("Name", &pString, nil, &t99, ks, &eL9A1)
+var sWmUx = f("Arn", &i7XDz, nil, &t148, ks, &eWmUx)
+var sHoct = f("Id", &pString, nil, &t175, ks, &eHoct)
+var swxxc = f("Description", &pString, nil, &t118, ks, &ewxxc)
+var spawW = f("RegionName", &pString, nil, &t176, ks, &epawW)
+var s9cSz = f("AvailabilityZone", &pString, nil, &t177, ks, &e9cSz)
+var s6SIJ = f("AvailabilityZoneId", &pString, nil, &t178, ks, &e6SIJ)
+var s8Hcm = f("CreatedAt", &pTimestamp, nil, &t179, kt, &e8Hcm)
+var sp22N = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &ep22N)
+var sg3Zq = f("LifecycleManagement", &inQoD, &mnQoD, &t181, ke, &eg3Zq)
+var sUKp5 = f("Messages", &i9hwI, &m9hwI, &t182, kL, &eUKp5)
+var s3bPU = f("DestinationType", &iQYGk, &mQYGk, &t183, ke, &e3bPU)
+var svUaX = f("Configuration", &iEUz2, &mEUz2, &t184, kU, &evUaX)
+var sZnEP = f("ResourceShareOwnership", &iOP3c, &mOP3c, &t185, ke, &eZnEP)
+var sM2lH = f("ResourceShareDetails", &iyQJY, &myQJY, &t186, kU, &eM2lH)
+var slPvj = f("RegistrationState", &inr3L, &mnr3L, &t187, ke, &elPvj)
+var sVcvr = f("ConnectionDetails", &is50e, &ms50e, &t188, kU, &eVcvr)
+var saiSD = f("ConnectionState", &i0AbW, &m0AbW, &t189, ke, &eaiSD)
+var syOc2 = f("ConnectedSource", &iLhz0, nil, &t190, ks, &eyOc2)
+var sUvVB = f("DecryptionType", &iUPpg, &mUPpg, &t191, ke, &eUvVB)
+var sbJ34 = f("DecryptionConfiguration", &iIY0O, &mIY0O, &t192, kU, &ebJ34)
+var sbkV2 = f("AssociatedResourceDetails", &i5oOY, &m5oOY, &t193, kU, &ebkV2)
+var sqeu8 = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eqeu8)
+var s7XDz = s(&i7XDz, nil, nil, ks, &e7XDz)
+var seHWh = s(&ieHWh, &meHWh, nil, kL, &eeHWh)
+var sBcEU = f("member", &i7XDz, nil, nil, ks, &eBcEU)
+var s5oOY = s(&i5oOY, &m5oOY, nil, kU, &e5oOY)
+var szQHK = f("Standard", &iBhoi, nil, &t195, kT, &ezQHK)
+var soYJ5 = f("RouterInput", &iZBiz, &mZBiz, &t196, kT, &eoYJ5)
+var sEUz2 = s(&iEUz2, &mEUz2, nil, kU, &eEUz2)
+var sWxqR = f("Standard", &iC3aH, &mC3aH, &t195, kT, &eWxqR)
+var sPlPQ = f("RouterInput", &iHJZ9, &mHJZ9, &t196, kT, &ePlPQ)
+var ss50e = s(&is50e, &ms50e, nil, kU, &es50e)
+var sbgqr = f("Standard", &iYTNX, &mYTNX, &t195, kT, &ebgqr)
+var scShk = f("RouterInput", &iilom, &milom, &t196, kT, &ecShk)
+var s0AbW = s(&i0AbW, &m0AbW, nil, ke, &e0AbW)
+var sXrOd = f("CONNECTED", &pUnit, nil, nil, kT, &eXrOd)
+var sH1oG = f("DISCONNECTED", &pUnit, nil, nil, kT, &eH1oG)
+var shQli = f("CONNECTING", &pUnit, nil, nil, kT, &ehQli)
+var stHnE = f("DISCONNECTING", &pUnit, nil, nil, kT, &etHnE)
+var skCfw = s(&ikCfw, &mkCfw, nil, kU, &ekCfw)
+var sIE5y = f("RegionNames", &i8AwC, &m8AwC, &t197, kL, &eIE5y)
+var sCWej = f("DestinationTypes", &iMBCF, &mMBCF, &t198, kL, &eCWej)
+var ssSWY = f("NameContains", &i8AwC, &m8AwC, &t199, kL, &esSWY)
+var sN7dn = s(&iN7dn, &mN7dn, nil, kL, &eN7dn)
+var shhoR = f("member", &ikCfw, &mkCfw, nil, kU, &ehhoR)
+var sxiKk = s(&ixiKk, &mxiKk, nil, kL, &exiKk)
+var swMr5 = f("member", &in1hO, &mn1hO, nil, kT, &ewMr5)
+var srrh9 = s(&irrh9, &mrrh9, nil, kT, &errh9)
+var sthXW = f("Code", &pString, nil, &t149, ks, &ethXW)
+var sWq8O = f("Message", &pString, nil, &t112, ks, &eWq8O)
+var s9hwI = s(&i9hwI, &m9hwI, nil, kL, &e9hwI)
+var s1et4 = f("member", &irrh9, &mrrh9, nil, kT, &e1et4)
+var s4eXK = s(&i4eXK, &m4eXK, nil, ke, &e4eXK)
+var s7gEI = f("PUBLIC", &pUnit, nil, nil, kT, &e7gEI)
+var sNFzz = f("VPC", &pUnit, nil, nil, kT, &eNFzz)
+var sbO4S = s(&ibO4S, &mbO4S, nil, ke, &ebO4S)
+var snrgI = f("RTP", &pUnit, nil, nil, kT, &enrgI)
+var sE8UB = f("RIST", &pUnit, nil, nil, kT, &eE8UB)
+var sQ1jO = f("SRT_CALLER", &pUnit, nil, nil, kT, &eQ1jO)
+var sxIrV = f("SRT_LISTENER", &pUnit, nil, nil, kT, &exIrV)
+var snr3L = s(&inr3L, &mnr3L, nil, ke, &enr3L)
+var sE7qC = f("REGISTERED", &pUnit, nil, nil, kT, &eE7qC)
+var s6pMj = f("REGISTERING", &pUnit, nil, nil, kT, &e6pMj)
+var salLC = f("DEREGISTERING", &pUnit, nil, nil, kT, &ealLC)
+var sRKHY = f("REGISTRATION_FAILED", &pUnit, nil, nil, kT, &eRKHY)
+var sRWy2 = s(&iRWy2, &mRWy2, nil, kT, &eRWy2)
+var sTSic = f("EndpointLifecycleManagement", &inQoD, &mnQoD, &t200, ke, &eTSic)
+var sCN2h = f("SourceTransitDecryptionType", &iUPpg, &mUPpg, &t201, ke, &eCN2h)
+var s1ppJ = f("SourceTransitDecryption", &iIY0O, &mIY0O, &t202, kU, &e1ppJ)
+var skKOy = s(&ikKOy, nil, nil, kT, &ekKOy)
+var sU4Z7 = s(&iU4Z7, &mU4Z7, &t111, kT, &eU4Z7)
+var sdpZl = f("Message", &pString, nil, &t112, ks, &edpZl)
+var sQYGk = s(&iQYGk, &mQYGk, nil, ke, &eQYGk)
+var sf0Li = f("STANDARD", &pUnit, nil, nil, kT, &ef0Li)
+var spJza = f("ROUTER_INPUT", &pUnit, nil, nil, kT, &epJza)
+var sMBCF = s(&iMBCF, &mMBCF, nil, kL, &eMBCF)
+var s445H = f("member", &iQYGk, &mQYGk, nil, ke, &e445H)
+var sobnK = s(&iobnK, &mobnK, nil, ke, &eobnK)
+var stfuk = f("MONTHS", &pUnit, nil, nil, kT, &etfuk)
+var sORgT = s(&iORgT, &mORgT, nil, kT, &eORgT)
+var sZmrW = f("InstanceId", &pString, nil, &t203, ks, &eZmrW)
+var szLCF = f("MaxBitrate", &pInteger, nil, &t110, ki, &ezLCF)
+var sDjqV = s(&iDjqV, &mDjqV, nil, ke, &eDjqV)
+var sUdgx = f("main", &pUnit, nil, nil, kT, &eUdgx)
+var s5VgJ = f("high", &pUnit, nil, nil, kT, &e5VgJ)
+var st0Yw = s(&it0Yw, &mt0Yw, nil, kT, &et0Yw)
+var szmJH = f("EncodingProfile", &i6QNL, &m6QNL, &t204, ke, &ezmJH)
+var s3HCm = f("VideoMaxBitrate", &pInteger, nil, &t205, ki, &e3HCm)
+var sjIb7 = s(&ijIb7, &mjIb7, nil, ke, &ejIb7)
+var syoR4 = f("jxsv", &pUnit, nil, nil, kT, &eyoR4)
+var sW4Io = f("raw", &pUnit, nil, nil, kT, &eW4Io)
+var skhSp = f("smpte291", &pUnit, nil, nil, kT, &ekhSp)
+var sWfyw = f("pcm", &pUnit, nil, nil, kT, &eWfyw)
+var sboua = s(&iboua, &mboua, nil, kT, &eboua)
+var sMKk8 = f("CompressionFactor", &pDouble, nil, &t206, kx, &eMKk8)
+var s0A71 = f("EncoderProfile", &iDjqV, &mDjqV, &t207, ke, &e0A71)
+var s3f85 = s(&i3f85, &m3f85, nil, kT, &e3f85)
+var ssiqO = f("CompressionFactor", &pDouble, nil, &t206, kx, &esiqO)
+var sKUEt = f("EncoderProfile", &iDjqV, &mDjqV, &t207, ke, &eKUEt)
+var s6QNL = s(&i6QNL, &m6QNL, nil, ke, &e6QNL)
+var sJbZk = f("DISTRIBUTION_H264_DEFAULT", &pUnit, nil, nil, kT, &eJbZk)
+var s8tdR = f("CONTRIBUTION_H264_DEFAULT", &pUnit, nil, nil, kT, &e8tdR)
+var syPeB = s(&iyPeB, &myPeB, nil, kT, &eyPeB)
+var sGmrR = f("Algorithm", &iE1p3, &mE1p3, &t208, ke, &eGmrR)
+var s1f6S = f("ConstantInitializationVector", &pString, nil, &t209, ks, &e1f6S)
+var sjWDH = f("DeviceId", &pString, nil, &t210, ks, &ejWDH)
+var sfXcS = f("KeyType", &ifzFe, &mfzFe, &t211, ke, &efXcS)
+var soAAL = f("Region", &pString, nil, &t212, ks, &eoAAL)
+var sDlWK = f("ResourceId", &pString, nil, &t213, ks, &eDlWK)
+var sKpjo = f("RoleArn", &pString, nil, &t214, ks, &eKpjo)
+var sPRSj = f("SecretArn", &pString, nil, &t215, ks, &ePRSj)
+var szJOO = f("Url", &pString, nil, &t216, ks, &ezJOO)
+var sIY0O = s(&iIY0O, &mIY0O, nil, kU, &eIY0O)
+var sLdwL = f("SecretsManager", &i7cKt, &m7cKt, &t217, kT, &eLdwL)
+var sH52j = f("Automatic", &ijJlk, nil, &t218, kT, &eH52j)
+var sQOtS = s(&iQOtS, &mQOtS, nil, kT, &eQOtS)
+var s1Ow6 = f("SecretArn", &iyanT, nil, &t215, ks, &e1Ow6)
+var s31oy = s(&i31oy, &m31oy, nil, ke, &e31oy)
+var sQJRj = f("AES_128_KEY", &pUnit, nil, nil, kT, &eQJRj)
+var s3s26 = f("AES_192_KEY", &pUnit, nil, nil, kT, &e3s26)
+var sXybT = f("AES_256_KEY", &pUnit, nil, nil, kT, &eXybT)
+var snVT2 = f("SRT_PASSPHRASE", &pUnit, nil, nil, kT, &enVT2)
+var sUPpg = s(&iUPpg, &mUPpg, nil, ke, &eUPpg)
+var sLnPB = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &eLnPB)
+var s7Osq = f("AUTOMATIC", &pUnit, nil, nil, kT, &e7Osq)
+var snQoD = s(&inQoD, &mnQoD, nil, ke, &enQoD)
+var szcGH = f("MANAGED", &pUnit, nil, nil, kT, &ezcGH)
+var szb9F = f("UNMANAGED", &pUnit, nil, nil, kT, &ezb9F)
+var s1h5i = s(&i1h5i, &m1h5i, nil, kT, &e1h5i)
+var sPuGY = f("DataTransferSubscriberFeePercent", &pInteger, nil, &t219, ki, &ePuGY)
+var sJ5gA = f("Description", &pString, nil, &t118, ks, &eJ5gA)
+var shThn = f("Encryption", &iyPeB, &myPeB, &t126, kT, &ehThn)
+var sLTwe = f("EntitlementArn", &pString, nil, &t220, ks, &eLTwe)
+var sCRRM = f("EntitlementStatus", &iGvAW, &mGvAW, &t221, ke, &eCRRM)
+var scGlH = f("Name", &pString, nil, &t99, ks, &ecGlH)
+var st5F0 = f("Subscribers", &i6GzZ, &m6GzZ, &t222, kL, &et5F0)
+var sGvAW = s(&iGvAW, &mGvAW, nil, ke, &eGvAW)
+var sCMjB = f("ENABLED", &pUnit, nil, nil, kT, &eCMjB)
+var sAKxK = f("DISABLED", &pUnit, nil, nil, kT, &eAKxK)
+var sSP8i = s(&iSP8i, &mSP8i, nil, kT, &eSP8i)
+var sv98h = f("RecoveryLatencyMode", &i5ExN, &m5ExN, &t223, ke, &ev98h)
+var syMl2 = f("SwitchingMode", &iL3jL, &mL3jL, &t224, ke, &eyMl2)
+var s49pe = f("SwitchingConfiguration", &ijRrc, &mjRrc, &t225, kU, &e49pe)
+var s5ExN = s(&i5ExN, &m5ExN, nil, ke, &e5ExN)
+var sie0J = f("BALANCED", &pUnit, nil, nil, kT, &eie0J)
+var s1b1p = f("LOW_LATENCY", &pUnit, nil, nil, kT, &e1b1p)
+var sjRrc = s(&ijRrc, &mjRrc, nil, kU, &ejRrc)
+var scOZ6 = f("Immediate", &iMHfQ, nil, &t226, kT, &ecOZ6)
+var stEnO = f("KeyFrame", &ig5PT, &mg5PT, &t227, kT, &etEnO)
+var sL3jL = s(&iL3jL, &mL3jL, nil, ke, &eL3jL)
+var s1l8f = f("IMMEDIATE", &pUnit, nil, nil, kT, &e1l8f)
+var smtoA = f("KEY_FRAME", &pUnit, nil, nil, kT, &emtoA)
+var st3NI = s(&it3NI, &mt3NI, nil, kT, &et3NI)
+var sTuAP = f("FailoverMode", &iZmue, &mZmue, &t228, ke, &eTuAP)
+var sUTrR = f("RecoveryWindow", &pInteger, nil, &t229, ki, &eUTrR)
+var sbJUz = f("SourcePriority", &iJPA7, &mJPA7, &t230, kT, &ebJUz)
+var sCWCJ = f("State", &iinni, &minni, &t150, ke, &eCWCJ)
+var s2YZv = s(&i2YZv, &m2YZv, nil, ke, &e2YZv)
+var sbxEz = f("NO_PRIORITY", &pUnit, nil, nil, kT, &ebxEz)
+var sF2zh = f("PRIMARY_SECONDARY", &pUnit, nil, nil, kT, &eF2zh)
+var sZmue = s(&iZmue, &mZmue, nil, ke, &eZmue)
+var sDr8d = f("MERGE", &pUnit, nil, nil, kT, &eDr8d)
+var skwgz = f("FAILOVER", &pUnit, nil, nil, kT, &ekwgz)
+var s2HcW = s(&i2HcW, &m2HcW, nil, kT, &e2HcW)
+var s7TED = f("NetworkInterfaceArn", &igAxu, nil, &t231, ks, &e7TED)
+var spPxw = f("ProtocolConfigurations", &iq6OU, &mq6OU, &t232, kL, &epPxw)
+var sXjEM = f("SourcePriorityMode", &i2YZv, &m2YZv, &t233, ke, &eXjEM)
+var sT1QB = f("PrimarySourceIndex", &pInteger, nil, &t234, ki, &eT1QB)
+var sgjAP = s(&igjAP, &mgjAP, nil, kT, &egjAP)
+var swV3l = f("SourceIndex", &pInteger, nil, &t235, ki, &ewV3l)
+var s2u88 = f("SourceIpAddress", &pString, nil, &t236, ks, &e2u88)
+var s5SE3 = f("RtmpPush", &ivBjC, &mvBjC, &t237, kT, &e5SE3)
+var scYaR = s(&icYaR, &mcYaR, nil, kU, &ecYaR)
+var sjHPv = f("Rist", &i2oOD, &m2oOD, &t238, kT, &ejHPv)
+var sLyAZ = f("SrtListener", &indku, &mndku, &t239, kT, &eLyAZ)
+var sAsPQ = f("RtmpPush", &io3Si, &mo3Si, &t237, kT, &eAsPQ)
+var so2jx = f("SrtCaller", &iQ090, &mQ090, &t240, kT, &eo2jx)
+var sJt4W = f("Rtp", &ikmTV, &mkmTV, &t241, kT, &eJt4W)
+var sq6OU = s(&iq6OU, &mq6OU, nil, kL, &eq6OU)
+var sIYRj = f("member", &icYaR, &mcYaR, nil, kU, &eIYRj)
+var skn5m = s(&ikn5m, &mkn5m, nil, kT, &ekn5m)
+var sNbhT = f("SourceIndexZeroStreamDetails", &igjAP, &mgjAP, &t242, kT, &eNbhT)
+var so0cW = f("SourceIndexOneStreamDetails", &igjAP, &mgjAP, &t243, kT, &eo0cW)
+var s5WqO = s(&i5WqO, &m5WqO, nil, kT, &e5WqO)
+var s2fDC = f("AvailabilityZone", &pString, nil, &t177, ks, &e2fDC)
+var seO9s = f("Description", &pString, nil, &t118, ks, &eeO9s)
+var sHMLp = f("EgressIp", &pString, nil, &t244, ks, &eHMLp)
+var sNUVY = f("Entitlements", &i10Xg, &m10Xg, &t245, kL, &eNUVY)
+var s0bJs = f("FlowArn", &pString, nil, &t97, ks, &e0bJs)
+var srMHk = f("MediaStreams", &iyGk0, &myGk0, &t246, kL, &erMHk)
+var seUeg = f("Name", &pString, nil, &t99, ks, &eeUeg)
+var svPnC = f("Outputs", &i2qcX, &m2qcX, &t157, kL, &evPnC)
+var sBA5l = f("Source", &iGj5T, &mGj5T, &t247, kT, &eBA5l)
+var srwGO = f("SourceFailoverConfig", &it3NI, &mt3NI, &t159, kT, &erwGO)
+var skNVZ = f("Sources", &ipUQG, &mpUQG, &t160, kL, &ekNVZ)
+var sjleW = f("Status", &ic8Ol, &mc8Ol, &t248, ke, &ejleW)
+var shWyj = f("VpcInterfaces", &ixnI6, &mxnI6, &t249, kL, &ehWyj)
+var shASc = f("Maintenance", &i1k6L, &m1k6L, &t250, kT, &ehASc)
+var sFEQP = f("SourceMonitoringConfig", &iSGS9, &mSGS9, &t251, kT, &eFEQP)
+var sq46I = f("FlowSize", &i7Bst, &m7Bst, &t252, ke, &eq46I)
+var sC9Rv = f("NdiConfig", &i4V0R, &m4V0R, &t253, kT, &eC9Rv)
+var syDbA = f("EncodingConfig", &it0Yw, &mt0Yw, &t254, kT, &eyDbA)
+var sWfx9 = s(&iWfx9, nil, nil, ks, &eWfx9)
+var sihuj = s(&iihuj, nil, nil, ks, &eihuj)
+var s7Bst = s(&i7Bst, &m7Bst, nil, ke, &e7Bst)
+var se8zR = f("MEDIUM", &pUnit, nil, nil, kT, &ee8zR)
+var sMBxL = f("LARGE", &pUnit, nil, nil, kT, &eMBxL)
+var sqO5W = f("LARGE_4X", &pUnit, nil, nil, kT, &eqO5W)
+var sslMV = s(&islMV, nil, nil, ks, &eslMV)
+var s5dQX = s(&i5dQX, &m5dQX, nil, kT, &e5dQX)
+var sraHL = f("EncryptionKeyType", &irI7o, &mrI7o, &t255, ke, &eraHL)
+var sGV95 = f("EncryptionKeyConfiguration", &i3gbz, &m3gbz, &t256, kU, &eGV95)
+var s3gbz = s(&i3gbz, &m3gbz, nil, kU, &e3gbz)
+var sU9LK = f("SecretsManager", &iAmU0, &mAmU0, &t217, kT, &eU9LK)
+var sV6pD = f("Automatic", &iWsy9, nil, &t218, kT, &eV6pD)
+var srI7o = s(&irI7o, &mrI7o, nil, ke, &erI7o)
+var sFfbi = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &eFfbi)
+var sg7NH = f("AUTOMATIC", &pUnit, nil, nil, kT, &eg7NH)
+var syb3G = s(&iyb3G, &myb3G, nil, kT, &eyb3G)
+var sd3qo = f("ChannelOrder", &pString, nil, &t257, ks, &ed3qo)
+var s6eOP = f("Colorimetry", &imqHx, &mmqHx, &t164, ke, &e6eOP)
+var suxwr = f("ExactFramerate", &pString, nil, &t258, ks, &euxwr)
+var sIbBN = f("Par", &pString, nil, &t259, ks, &eIbBN)
+var sJ7Re = f("Range", &iFH08, &mFH08, &t260, ke, &eJ7Re)
+var seMcZ = f("ScanMode", &ivQbf, &mvQbf, &t261, ke, &eeMcZ)
+var slod5 = f("Tcs", &iSrsM, &mSrsM, &t262, ke, &elod5)
+var s9clh = s(&i9clh, &m9clh, nil, kT, &e9clh)
+var smS01 = f("ChannelOrder", &pString, nil, &t257, ks, &emS01)
+var spowJ = f("Colorimetry", &imqHx, &mmqHx, &t164, ke, &epowJ)
+var sQPhp = f("ExactFramerate", &pString, nil, &t258, ks, &eQPhp)
+var sM65u = f("Par", &pString, nil, &t259, ks, &eM65u)
+var sWV4l = f("Range", &iFH08, &mFH08, &t260, ke, &eWV4l)
+var s7cMT = f("ScanMode", &ivQbf, &mvQbf, &t261, ke, &e7cMT)
+var spLhC = f("Tcs", &iSrsM, &mSrsM, &t262, ke, &epLhC)
+var sjwP3 = s(&ijwP3, &mjwP3, &t263, kT, &ejwP3)
+var soMT2 = f("Message", &pString, nil, &t112, ks, &eoMT2)
+var sE174 = s(&iE174, &mE174, nil, ke, &eE174)
+var sEb8h = f("ENABLED", &pUnit, nil, nil, kT, &eEb8h)
+var s6f71 = f("DISABLED", &pUnit, nil, nil, kT, &e6f71)
+var sHAaV = s(&iHAaV, &mHAaV, nil, kT, &eHAaV)
+var sXv40 = f("FrameHeight", &pInteger, nil, &t264, ki, &eXv40)
+var s3IPl = f("FrameWidth", &pInteger, nil, &t265, ki, &e3IPl)
+var sIJs6 = s(&iIJs6, &mIJs6, nil, kT, &eIJs6)
+var s6ql0 = f("State", &iinni, &minni, &t150, ke, &e6ql0)
+var sQVTJ = f("ThresholdSeconds", &pInteger, nil, &t151, ki, &eQVTJ)
+var shFWq = s(&ihFWq, &mhFWq, nil, kT, &ehFWq)
+var sfZOu = f("State", &iJBhq, &mJBhq, &t150, ke, &efZOu)
+var stjOf = f("ThresholdSeconds", &iMHbD, nil, &t151, ki, &etjOf)
+var sBGoM = s(&iBGoM, &mBGoM, nil, kT, &eBGoM)
+var skiTc = f("EgressCidrBlocks", &i6GzZ, &m6GzZ, &t266, kL, &ekiTc)
+var sCvJi = f("GatewayArn", &pString, nil, &t267, ks, &eCvJi)
+var sXAHn = f("GatewayMessages", &iQjbR, &mQjbR, &t268, kL, &eXAHn)
+var svDlC = f("GatewayState", &is1nb, &ms1nb, &t269, ke, &evDlC)
+var sLhkj = f("Name", &pString, nil, &t99, ks, &eLhkj)
+var sr0dd = f("Networks", &iy0tT, &my0tT, &t270, kL, &er0dd)
+var sC14m = s(&iC14m, nil, nil, ks, &eC14m)
+var sMO6H = s(&iMO6H, &mMO6H, nil, kT, &eMO6H)
+var sbf7j = f("BridgeArn", &pString, nil, &t152, ks, &ebf7j)
+var sXzdB = f("VpcInterfaceAttachment", &ifwzW, &mfwzW, &t134, kT, &eXzdB)
+var s7A4T = s(&i7A4T, &m7A4T, nil, kT, &e7A4T)
+var s1tHB = f("BridgePlacement", &ih7pe, &mh7pe, &t271, ke, &e1tHB)
+var s8di1 = f("ConnectionStatus", &iKKyN, &mKKyN, &t272, ke, &e8di1)
+var sRMg8 = f("GatewayArn", &pString, nil, &t267, ks, &eRMg8)
+var s1SCd = f("GatewayInstanceArn", &pString, nil, &t273, ks, &e1SCd)
+var sHpCt = f("InstanceId", &pString, nil, &t203, ks, &eHpCt)
+var sKgJL = f("InstanceMessages", &iQjbR, &mQjbR, &t274, kL, &eKgJL)
+var sSbWA = f("InstanceState", &iU9t0, &mU9t0, &t275, ke, &eSbWA)
+var szko6 = f("RunningBridgeCount", &pInteger, nil, &t276, ki, &ezko6)
+var sxWqu = s(&ixWqu, nil, nil, ks, &exWqu)
+var skAYf = s(&ikAYf, &mkAYf, nil, kT, &ekAYf)
+var syFtt = f("CidrBlock", &pString, nil, &t277, ks, &eyFtt)
+var sXVSS = f("Name", &pString, nil, &t99, ks, &eXVSS)
+var ss1nb = s(&is1nb, &ms1nb, nil, ke, &es1nb)
+var sspVf = f("CREATING", &pUnit, nil, nil, kT, &espVf)
+var sbCax = f("ACTIVE", &pUnit, nil, nil, kT, &ebCax)
+var sOPqA = f("UPDATING", &pUnit, nil, nil, kT, &eOPqA)
+var sP42y = f("ERROR", &pUnit, nil, nil, kT, &eP42y)
+var s1O3X = f("DELETING", &pUnit, nil, nil, kT, &e1O3X)
+var sKyph = f("DELETED", &pUnit, nil, nil, kT, &eKyph)
+var smZ7p = s(&imZ7p, &mmZ7p, nil, kT, &emZ7p)
+var smzvN = f("DataTransferSubscriberFeePercent", &pInteger, nil, &t219, ki, &emzvN)
+var sf6ri = f("Description", &pString, nil, &t118, ks, &ef6ri)
+var svvel = f("Encryption", &iyPeB, &myPeB, &t126, kT, &evvel)
+var sJ0JI = f("EntitlementStatus", &iGvAW, &mGvAW, &t221, ke, &eJ0JI)
+var swsez = f("Name", &pString, nil, &t99, ks, &ewsez)
+var syKwf = f("Subscribers", &i6GzZ, &m6GzZ, &t222, kL, &eyKwf)
+var s3H4D = f("EntitlementTags", &ixlkq, &mxlkq, &t278, kM, &e3H4D)
+var sZ8o4 = s(&iZ8o4, &mZ8o4, &t111, kT, &eZ8o4)
+var slUOF = f("Message", &pString, nil, &t112, ks, &elUOF)
+var sMHfQ = s(&iMHfQ, nil, nil, kT, &eMHfQ)
+var sjKaa = s(&ijKaa, &mjKaa, nil, kT, &ejKaa)
+var sejSQ = f("InstanceId", &pString, nil, &t203, ks, &eejSQ)
+var soMay = f("MaxBitrate", &pInteger, nil, &t110, ki, &eoMay)
+var sT9yH = f("MaxOutputs", &pInteger, nil, &t113, ki, &eT9yH)
+var sPLdu = s(&iPLdu, &mPLdu, nil, kT, &ePLdu)
+var sHIHq = f("InputIp", &pString, nil, &t279, ks, &eHIHq)
+var sVDNt = f("InputPort", &pInteger, nil, &t280, ki, &eVDNt)
+var sspI0 = f("Interface", &iCElI, &mCElI, &t173, kT, &espI0)
+var sc3q6 = s(&ic3q6, &mc3q6, nil, kT, &ec3q6)
+var sWPTN = f("InputPort", &pInteger, nil, &t280, ki, &eWPTN)
+var szBnz = f("Interface", &iU0BA, &mU0BA, &t173, kT, &ezBnz)
+var sU9t0 = s(&iU9t0, &mU9t0, nil, ke, &eU9t0)
+var ssjFv = f("REGISTERING", &pUnit, nil, nil, kT, &esjFv)
+var spuHa = f("ACTIVE", &pUnit, nil, nil, kT, &epuHa)
+var sC9E5 = f("DEREGISTERING", &pUnit, nil, nil, kT, &eC9E5)
+var sNFWQ = f("DEREGISTERED", &pUnit, nil, nil, kT, &eNFWQ)
+var s1ZDo = f("REGISTRATION_ERROR", &pUnit, nil, nil, kT, &e1ZDo)
+var s00Lw = f("DEREGISTRATION_ERROR", &pUnit, nil, nil, kT, &e00Lw)
+var sCElI = s(&iCElI, &mCElI, nil, kT, &eCElI)
+var skoQA = f("Name", &pString, nil, &t99, ks, &ekoQA)
+var sU0BA = s(&iU0BA, &mU0BA, nil, kT, &eU0BA)
+var s0wW8 = f("Name", &pString, nil, &t99, ks, &e0wW8)
+var sZcOk = s(&iZcOk, &mZcOk, &t281, kT, &eZcOk)
+var sBb3j = f("Message", &pString, nil, &t112, ks, &eBb3j)
+var sg5PT = s(&ig5PT, &mg5PT, nil, kT, &eg5PT)
+var saTrZ = f("KeyFrameWaitMilliseconds", &pLong, nil, &t282, kl, &eaTrZ)
+var sfzFe = s(&ifzFe, &mfzFe, nil, ke, &efzFe)
+var srYEj = f("speke", &pUnit, nil, nil, kT, &erYEj)
+var soDvJ = f("static_key", &pUnit, nil, nil, kT, &eoDvJ)
+var s3ubg = f("srt_password", &pUnit, nil, nil, kT, &e3ubg)
+var skDX1 = s(&ikDX1, &mkDX1, nil, kT, &ekDX1)
+var sBMWu = f("BridgeArn", &pString, nil, &t152, ks, &eBMWu)
+var sQNK4 = f("BridgeState", &iikPL, &mikPL, &t154, ke, &eQNK4)
+var s5Rkc = f("BridgeType", &pString, nil, &t283, ks, &e5Rkc)
+var stVyV = f("Name", &pString, nil, &t99, ks, &etVyV)
+var sgi3N = f("PlacementArn", &pString, nil, &t158, ks, &egi3N)
+var sW6l9 = s(&iW6l9, &mW6l9, nil, kT, &eW6l9)
+var sah12 = f("Name", &pString, nil, &t99, ks, &eah12)
+var sy3Ph = f("Arn", &i7XDz, nil, &t148, ks, &ey3Ph)
+var srAKz = f("Id", &pString, nil, &t175, ks, &erAKz)
+var sA8wZ = f("DestinationType", &iQYGk, &mQYGk, &t183, ke, &eA8wZ)
+var srVyw = f("RegionName", &pString, nil, &t176, ks, &erVyw)
+var sKap2 = f("AvailabilityZone", &pString, nil, &t177, ks, &eKap2)
+var sobX8 = f("AvailabilityZoneId", &pString, nil, &t178, ks, &eobX8)
+var suued = f("CreatedAt", &pTimestamp, nil, &t179, kt, &euued)
+var soX4X = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &eoX4X)
+var sjRj8 = f("LifecycleManagement", &inQoD, &mnQoD, &t181, ke, &ejRj8)
+var sf2xR = f("MessageCount", &pInteger, nil, &t284, ki, &ef2xR)
+var stDeb = f("ResourceShareOwnership", &iOP3c, &mOP3c, &t185, ke, &etDeb)
+var sUD7A = f("ResourceShareState", &icjqD, &mcjqD, &t285, ke, &eUD7A)
+var saKXw = f("RegistrationState", &inr3L, &mnr3L, &t187, ke, &eaKXw)
+var sKEuB = f("ConnectionState", &i0AbW, &m0AbW, &t189, ke, &eKEuB)
+var sbrRX = f("DecryptionType", &iUPpg, &mUPpg, &t191, ke, &ebrRX)
+var sFvDx = f("ConnectedSource", &iLhz0, nil, &t190, ks, &eFvDx)
+var sNoJJ = f("AssociatedResourceArn", &pString, nil, &t286, ks, &eNoJJ)
+var sU8fw = s(&iU8fw, &mU8fw, nil, kL, &eU8fw)
+var s0jan = f("member", &iW6l9, &mW6l9, nil, kT, &e0jan)
+var s8QGT = s(&i8QGT, &m8QGT, nil, kT, &e8QGT)
+var suhQt = f("DataTransferSubscriberFeePercent", &pInteger, nil, &t219, ki, &euhQt)
+var sR5Bp = f("EntitlementArn", &pString, nil, &t220, ks, &eR5Bp)
+var sLcU2 = f("EntitlementName", &pString, nil, &t287, ks, &eLcU2)
+var s9nkl = s(&i9nkl, &m9nkl, nil, kT, &e9nkl)
+var sISbF = f("AvailabilityZone", &pString, nil, &t177, ks, &eISbF)
+var sjyVh = f("Description", &pString, nil, &t118, ks, &ejyVh)
+var sSR6s = f("FlowArn", &pString, nil, &t97, ks, &eSR6s)
+var se24G = f("Name", &pString, nil, &t99, ks, &ee24G)
+var sgL4A = f("SourceType", &icspI, &mcspI, &t288, ke, &egL4A)
+var szdHQ = f("Status", &ic8Ol, &mc8Ol, &t248, ke, &ezdHQ)
+var scze8 = f("Maintenance", &i1k6L, &m1k6L, &t250, kT, &ecze8)
+var sgOTd = s(&igOTd, &mgOTd, nil, kT, &egOTd)
+var sYAdQ = f("GatewayArn", &pString, nil, &t267, ks, &eYAdQ)
+var s7Hs8 = f("GatewayState", &is1nb, &ms1nb, &t269, ke, &e7Hs8)
+var suceo = f("Name", &pString, nil, &t99, ks, &euceo)
+var sLAZh = s(&iLAZh, &mLAZh, nil, kT, &eLAZh)
+var sH15l = f("GatewayArn", &pString, nil, &t267, ks, &eH15l)
+var sCNhK = f("GatewayInstanceArn", &pString, nil, &t273, ks, &eCNhK)
+var s6uuV = f("InstanceId", &pString, nil, &t203, ks, &e6uuV)
+var sdMHf = f("InstanceState", &iU9t0, &mU9t0, &t275, ke, &edMHf)
+var sFEK9 = s(&iFEK9, &mFEK9, nil, kT, &eFEK9)
+var sfgtB = f("Name", &pString, nil, &t99, ks, &efgtB)
+var s45N6 = f("Arn", &i4cgp, nil, &t148, ks, &e45N6)
+var sI3Sd = f("Id", &pString, nil, &t175, ks, &eI3Sd)
+var s0U6B = f("InputType", &iOeUk, &mOeUk, &t289, ke, &e0U6B)
+var sOQ2X = f("State", &iA78r, &mA78r, &t150, ke, &eOQ2X)
+var sc9Gv = f("RoutedOutputs", &pInteger, nil, &t290, ki, &ec9Gv)
+var s1uQg = f("RegionName", &pString, nil, &t176, ks, &e1uQg)
+var spnAQ = f("AvailabilityZone", &pString, nil, &t177, ks, &epnAQ)
+var sQVbT = f("MaximumBitrate", &pLong, nil, &t291, kl, &eQVbT)
+var sT0Ql = f("RoutingScope", &iZmYa, &mZmYa, &t292, ke, &eT0Ql)
+var sqDdT = f("CreatedAt", &pTimestamp, nil, &t179, kt, &eqDdT)
+var spH1X = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &epH1X)
+var s2eQm = f("MessageCount", &pInteger, nil, &t284, ki, &e2eQm)
+var sfP0F = f("NetworkInterfaceArn", &igAxu, nil, &t231, ks, &efP0F)
+var s5G8z = f("MaintenanceScheduleType", &isW9D, &msW9D, &t293, ke, &e5G8z)
+var swliM = f("MaintenanceSchedule", &iFmG4, &mFmG4, &t294, kU, &ewliM)
+var sYPhC = s(&iYPhC, &mYPhC, nil, kL, &eYPhC)
+var svjDj = f("member", &iFEK9, &mFEK9, nil, kT, &evjDj)
+var s8QuO = s(&i8QuO, &m8QuO, nil, kT, &e8QuO)
+var sKz8o = f("Name", &pString, nil, &t99, ks, &eKz8o)
+var sjUzc = f("Arn", &igAxu, nil, &t148, ks, &ejUzc)
+var s7dBO = f("Id", &pString, nil, &t175, ks, &e7dBO)
+var sFYeP = f("NetworkInterfaceType", &iN4Fu, &mN4Fu, &t295, ke, &eFYeP)
+var sRIf6 = f("AssociatedOutputCount", &pInteger, nil, &t296, ki, &eRIf6)
+var s5HRM = f("AssociatedInputCount", &pInteger, nil, &t297, ki, &e5HRM)
+var sT348 = f("State", &it5DE, &mt5DE, &t150, ke, &eT348)
+var s2GP6 = f("RegionName", &pString, nil, &t176, ks, &e2GP6)
+var sq1V6 = f("CreatedAt", &pTimestamp, nil, &t179, kt, &eq1V6)
+var sjcfu = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &ejcfu)
+var sm6ud = s(&im6ud, &mm6ud, nil, kL, &em6ud)
+var sZVIQ = f("member", &i8QuO, &m8QuO, nil, kT, &eZVIQ)
+var sd10X = s(&id10X, &md10X, nil, kT, &ed10X)
+var sA7jU = f("Name", &pString, nil, &t99, ks, &eA7jU)
+var sIaef = f("Arn", &ii25I, nil, &t148, ks, &eIaef)
+var sZPcH = f("Id", &pString, nil, &t175, ks, &eZPcH)
+var sKYDi = f("OutputType", &iqFRj, &mqFRj, &t298, ke, &eKYDi)
+var sSGkE = f("State", &ihAHi, &mhAHi, &t150, ke, &eSGkE)
+var shDeI = f("RoutedState", &imONq, &mmONq, &t299, ke, &ehDeI)
+var sHJyu = f("RegionName", &pString, nil, &t176, ks, &eHJyu)
+var s3fKe = f("AvailabilityZone", &pString, nil, &t177, ks, &e3fKe)
+var s1ewn = f("MaximumBitrate", &pLong, nil, &t291, kl, &e1ewn)
+var soN6t = f("RoutingScope", &iZmYa, &mZmYa, &t292, ke, &eoN6t)
+var sIeNy = f("CreatedAt", &pTimestamp, nil, &t179, kt, &eIeNy)
+var sNnCd = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &eNnCd)
+var sJ39R = f("MessageCount", &pInteger, nil, &t284, ki, &eJ39R)
+var sBkFZ = f("RoutedInputArn", &i4cgp, nil, &t300, ks, &eBkFZ)
+var sJx68 = f("NetworkInterfaceArn", &igAxu, nil, &t231, ks, &eJx68)
+var s7R6A = f("MaintenanceScheduleType", &isW9D, &msW9D, &t293, ke, &e7R6A)
+var sJnnp = f("MaintenanceSchedule", &iFmG4, &mFmG4, &t294, kU, &eJnnp)
+var syOem = s(&iyOem, &myOem, nil, kL, &eyOem)
+var syLvP = f("member", &id10X, &md10X, nil, kT, &eyLvP)
+var sxiEU = s(&ixiEU, &mxiEU, nil, kT, &exiEU)
+var sj8Ly = f("Name", &pString, nil, &t99, ks, &ej8Ly)
+var su757 = f("Arn", &iLhz0, nil, &t148, ks, &eu757)
+var sxUrf = f("Id", &pString, nil, &t175, ks, &exUrf)
+var sWjuJ = f("SourceType", &ijrLw, &mjrLw, &t288, ke, &eWjuJ)
+var sMR2u = f("RegionName", &pString, nil, &t176, ks, &eMR2u)
+var sloHs = f("AvailabilityZone", &pString, nil, &t177, ks, &eloHs)
+var sypCu = f("AvailabilityZoneId", &pString, nil, &t178, ks, &eypCu)
+var sgeSq = f("CreatedAt", &pTimestamp, nil, &t179, kt, &egeSq)
+var sGWsw = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &eGWsw)
+var sQO0w = f("LifecycleManagement", &inQoD, &mnQoD, &t181, ke, &eQO0w)
+var sR8nl = f("MessageCount", &pInteger, nil, &t284, ki, &eR8nl)
+var sEgrb = f("ResourceShareOwnership", &iOP3c, &mOP3c, &t185, ke, &eEgrb)
+var sJazI = f("ResourceShareState", &icjqD, &mcjqD, &t285, ke, &eJazI)
+var suZiF = f("RegistrationState", &iZkn8, &mZkn8, &t187, ke, &euZiF)
+var sDC92 = f("ConnectionState", &iyiSo, &myiSo, &t189, ke, &eDC92)
+var sFCZD = f("EncryptionType", &iUPpg, &mUPpg, &t301, ke, &eFCZD)
+var shELb = f("ConnectedDestinationCount", &pInteger, nil, &t302, ki, &ehELb)
+var stliA = f("AssociatedResourceArn", &pString, nil, &t286, ks, &etliA)
+var sFC4J = s(&iFC4J, &mFC4J, nil, kL, &eFC4J)
+var seYc3 = f("member", &ixiEU, &mxiEU, nil, kT, &eeYc3)
+var s1k6L = s(&i1k6L, &m1k6L, nil, kT, &e1k6L)
+var s5agM = f("MaintenanceDay", &ipxpq, &mpxpq, &t114, ke, &e5agM)
+var sFsHl = f("MaintenanceDeadline", &pString, nil, &t303, ks, &eFsHl)
+var sRs6T = f("MaintenanceScheduledDate", &pString, nil, &t304, ks, &eRs6T)
+var sAMtv = f("MaintenanceStartHour", &pString, nil, &t115, ks, &eAMtv)
+var sLMJx = s(&iLMJx, &mLMJx, nil, kU, &eLMJx)
+var sTWGo = f("PreferredDayTime", &iZhdO, &mZhdO, &t305, kT, &eTWGo)
+var sUuGC = f("Default", &izz6V, nil, &t306, kT, &eUuGC)
+var spxpq = s(&ipxpq, &mpxpq, nil, ke, &epxpq)
+var s6373 = f("Monday", &pUnit, nil, nil, kT, &e6373)
+var sB7jT = f("Tuesday", &pUnit, nil, nil, kT, &eB7jT)
+var s1b7W = f("Wednesday", &pUnit, nil, nil, kT, &e1b7W)
+var skyTE = f("Thursday", &pUnit, nil, nil, kT, &ekyTE)
+var sDYz3 = f("Friday", &pUnit, nil, nil, kT, &eDYz3)
+var s2Iav = f("Saturday", &pUnit, nil, nil, kT, &e2Iav)
+var slqyK = f("Sunday", &pUnit, nil, nil, kT, &elqyK)
+var sFmG4 = s(&iFmG4, &mFmG4, nil, kU, &eFmG4)
+var saZzu = f("Window", &iV4DP, &mV4DP, &t307, kT, &eaZzu)
+var ssW9D = s(&isW9D, &msW9D, nil, ke, &esW9D)
+var srZbI = f("WINDOW", &pUnit, nil, nil, kT, &erZbI)
+var sD7XY = s(&iD7XY, &mD7XY, nil, ke, &eD7XY)
+var sL0lW = f("PREFERRED_DAY_TIME", &pUnit, nil, nil, kT, &eL0lW)
+var su7ZF = f("DEFAULT", &pUnit, nil, nil, kT, &eu7ZF)
+var sfByd = s(&ifByd, &mfByd, nil, kT, &efByd)
+var s9L7f = f("ApplicationName", &pString, nil, &t308, ks, &e9L7f)
+var snyEH = f("StreamName", &pString, nil, &t309, ks, &enyEH)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var siIbj = s(&iiIbj, &miIbj, nil, kT, &eiIbj)
+var s3s9C = f("FlowArn", &iWfx9, nil, &t97, ks, &e3s9C)
+var smFl5 = f("FlowOutputArn", &iihuj, nil, &t310, ks, &emFl5)
+var sDRFW = f("SourceTransitDecryption", &i5dQX, &m5dQX, &t202, kT, &eDRFW)
+var smZgZ = s(&imZgZ, nil, nil, kT, &emZgZ)
+var s2saf = s(&i2saf, &m2saf, nil, kT, &e2saf)
+var sKSqk = f("FlowArn", &iWfx9, nil, &t97, ks, &eKSqk)
+var stpq3 = f("FlowSourceArn", &islMV, nil, &t161, ks, &etpq3)
+var spw6k = f("DestinationTransitEncryption", &i5dQX, &m5dQX, &t311, kT, &epw6k)
+var s3NHc = s(&i3NHc, nil, nil, kT, &e3NHc)
+var sefd6 = s(&iefd6, nil, nil, ks, &eefd6)
+var s6UqM = s(&i6UqM, &m6UqM, nil, ke, &e6UqM)
+var sAXuS = f("PIPELINE_0", &pUnit, nil, nil, kT, &eAXuS)
+var sjxuE = f("PIPELINE_1", &pUnit, nil, nil, kT, &ejxuE)
+var sACVY = s(&iACVY, &mACVY, nil, kT, &eACVY)
+var suH1m = f("MediaLiveChannelArn", &iefd6, nil, &t312, ks, &euH1m)
+var s4Nbf = f("MediaLivePipelineId", &i6UqM, &m6UqM, &t313, ke, &e4Nbf)
+var sNgOk = f("MediaLiveChannelOutputName", &pString, nil, &t314, ks, &eNgOk)
+var swky0 = f("SourceTransitDecryption", &i3qpD, &m3qpD, &t202, kT, &ewky0)
+var stJaH = s(&itJaH, nil, nil, kT, &etJaH)
+var smCJR = s(&imCJR, nil, nil, ks, &emCJR)
+var sIWTw = s(&iIWTw, &mIWTw, nil, ke, &eIWTw)
+var sziI7 = f("PIPELINE_0", &pUnit, nil, nil, kT, &eziI7)
+var sWoUv = f("PIPELINE_1", &pUnit, nil, nil, kT, &eWoUv)
+var spQTh = s(&ipQTh, &mpQTh, nil, kT, &epQTh)
+var s8wdJ = f("MediaLiveInputArn", &imCJR, nil, &t315, ks, &e8wdJ)
+var sCUcy = f("MediaLivePipelineId", &iIWTw, &mIWTw, &t313, ke, &eCUcy)
+var sUATJ = f("DestinationTransitEncryption", &i3qpD, &m3qpD, &t311, kT, &eUATJ)
+var sLXtg = s(&iLXtg, nil, nil, kT, &eLXtg)
+var s3qpD = s(&i3qpD, &m3qpD, nil, kT, &e3qpD)
+var svZJy = f("EncryptionKeyType", &iy0pF, &my0pF, &t255, ke, &evZJy)
+var soH8W = f("EncryptionKeyConfiguration", &iVHge, &mVHge, &t256, kU, &eoH8W)
+var sVHge = s(&iVHge, &mVHge, nil, kU, &eVHge)
+var sfHXm = f("SecretsManager", &iAmU0, &mAmU0, &t217, kT, &efHXm)
+var s81Ff = f("Automatic", &iWsy9, nil, &t218, kT, &e81Ff)
+var sy0pF = s(&iy0pF, &my0pF, nil, ke, &ey0pF)
+var szydz = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &ezydz)
+var sAhFM = f("AUTOMATIC", &pUnit, nil, nil, kT, &eAhFM)
+var s7ao8 = s(&i7ao8, &m7ao8, nil, kT, &e7ao8)
+var sVyT6 = f("Attributes", &iITJa, &mITJa, &t116, kT, &eVyT6)
+var ssNwu = f("ClockRate", &pInteger, nil, &t117, ki, &esNwu)
+var sSxhD = f("Description", &pString, nil, &t118, ks, &eSxhD)
+var sL2TE = f("Fmt", &pInteger, nil, &t316, ki, &eL2TE)
+var seCEI = f("MediaStreamId", &pInteger, nil, &t119, ki, &eeCEI)
+var sDcPw = f("MediaStreamName", &pString, nil, &t120, ks, &eDcPw)
+var sE6eS = f("MediaStreamType", &itTfU, &mtTfU, &t121, ke, &eE6eS)
+var sDFKi = f("VideoFormat", &pString, nil, &t122, ks, &eDFKi)
+var sITJa = s(&iITJa, &mITJa, nil, kT, &eITJa)
+var sEWMt = f("Fmtp", &iyb3G, &myb3G, &t317, kT, &eEWMt)
+var s6abu = f("Lang", &pString, nil, &t318, ks, &e6abu)
+var sdEcc = s(&idEcc, &mdEcc, nil, kT, &edEcc)
+var sUnGM = f("Fmtp", &i9clh, &m9clh, &t317, kT, &eUnGM)
+var sT7E4 = f("Lang", &pString, nil, &t318, ks, &eT7E4)
+var sztYT = s(&iztYT, &mztYT, nil, kT, &eztYT)
+var sAmIS = f("DestinationConfigurations", &iPAII, &mPAII, &t319, kL, &eAmIS)
+var slBO1 = f("EncodingName", &ijIb7, &mjIb7, &t320, ke, &elBO1)
+var smN5X = f("EncodingParameters", &iboua, &mboua, &t321, kT, &emN5X)
+var sVmjW = f("MediaStreamName", &pString, nil, &t120, ks, &eVmjW)
+var sVw3D = s(&iVw3D, &mVw3D, nil, kT, &eVw3D)
+var sjPNZ = f("DestinationConfigurations", &itrwx, &mtrwx, &t319, kL, &ejPNZ)
+var sA2Aa = f("EncodingName", &ijIb7, &mjIb7, &t320, ke, &eA2Aa)
+var sLlXb = f("EncodingParameters", &i3f85, &m3f85, &t321, kT, &eLlXb)
+var sV0yA = f("MediaStreamName", &pString, nil, &t120, ks, &eV0yA)
+var sS6Nq = s(&iS6Nq, &mS6Nq, nil, kT, &eS6Nq)
+var sm1rg = f("EncodingName", &ijIb7, &mjIb7, &t320, ke, &em1rg)
+var sV4ny = f("InputConfigurations", &i9LpL, &m9LpL, &t322, kL, &eV4ny)
+var sesfq = f("MediaStreamName", &pString, nil, &t120, ks, &eesfq)
+var sALaJ = s(&iALaJ, &mALaJ, nil, kT, &eALaJ)
+var s18Ai = f("EncodingName", &ijIb7, &mjIb7, &t320, ke, &e18Ai)
+var seV28 = f("InputConfigurations", &iwj4g, &mwj4g, &t322, kL, &eeV28)
+var sqJjU = f("MediaStreamName", &pString, nil, &t120, ks, &eqJjU)
+var stTfU = s(&itTfU, &mtTfU, nil, ke, &etTfU)
+var sCjYq = f("video", &pUnit, nil, nil, kT, &eCjYq)
+var sbLUr = f("audio", &pUnit, nil, nil, kT, &ebLUr)
+var sNdgU = f("ancillary_data", &pUnit, nil, nil, kT, &eNdgU)
+var sPlzY = s(&iPlzY, &mPlzY, nil, kT, &ePlzY)
+var sQPeE = f("NetworkInterfaceArn", &igAxu, nil, &t231, ks, &eQPeE)
+var sGa4g = f("ProtocolConfigurations", &i7hFH, &m7hFH, &t232, kL, &eGa4g)
+var samIB = f("MergeRecoveryWindowMilliseconds", &pLong, nil, &t323, kl, &eamIB)
+var ssRZl = s(&isRZl, &msRZl, nil, kT, &esRZl)
+var sa3Ba = f("SourceIndex", &pInteger, nil, &t235, ki, &ea3Ba)
+var sKY9F = f("SourceIpAddress", &pString, nil, &t236, ks, &eKY9F)
+var sLJIK = s(&iLJIK, &mLJIK, nil, kU, &eLJIK)
+var sxLu5 = f("Rtp", &ikmTV, &mkmTV, &t241, kT, &exLu5)
+var sdbp9 = f("Rist", &i2oOD, &m2oOD, &t238, kT, &edbp9)
+var sLHQ8 = f("SrtListener", &indku, &mndku, &t239, kT, &eLHQ8)
+var s6gnV = f("SrtCaller", &iQ090, &mQ090, &t240, kT, &e6gnV)
+var s7hFH = s(&i7hFH, &m7hFH, nil, kL, &e7hFH)
+var sa08K = f("member", &iLJIK, &mLJIK, nil, kU, &ea08K)
+var s8hNd = s(&i8hNd, &m8hNd, nil, kT, &e8hNd)
+var sJPAK = f("SourceIndexZeroStreamDetails", &isRZl, &msRZl, &t242, kT, &eJPAK)
+var sDy0C = f("SourceIndexOneStreamDetails", &isRZl, &msRZl, &t243, kT, &eDy0C)
+var si3Yo = s(&ii3Yo, &mi3Yo, nil, kT, &ei3Yo)
+var s5IUR = f("Code", &pString, nil, &t149, ks, &e5IUR)
+var s0z13 = f("Message", &pString, nil, &t112, ks, &e0z13)
+var sNxye = f("ResourceName", &pString, nil, &t324, ks, &eNxye)
+var stTKK = s(&itTKK, &mtTKK, nil, kT, &etTKK)
+var sx5pS = f("Errors", &i6GzZ, &m6GzZ, &t325, kL, &ex5pS)
+var sSGS9 = s(&iSGS9, &mSGS9, nil, kT, &eSGS9)
+var s1p46 = f("ThumbnailState", &ixDfl, &mxDfl, &t326, ke, &e1p46)
+var sLFC8 = f("AudioMonitoringSettings", &i3NS0, &m3NS0, &t327, kL, &eLFC8)
+var sdq74 = f("ContentQualityAnalysisState", &iJBhq, &mJBhq, &t328, ke, &edq74)
+var spBlg = f("VideoMonitoringSettings", &igbex, &mgbex, &t329, kL, &epBlg)
+var snj3y = s(&inj3y, &mnj3y, nil, kT, &enj3y)
+var sLSUQ = f("MulticastSourceIp", &pString, nil, &t330, ks, &eLSUQ)
+var siXQd = s(&iiXQd, nil, nil, ki, &eiXQd)
+var s4V0R = s(&i4V0R, &m4V0R, nil, kT, &e4V0R)
+var sinJT = f("NdiState", &iWOsr, &mWOsr, &t331, ke, &einJT)
+var sJzbb = f("MachineName", &pString, nil, &t332, ks, &eJzbb)
+var saKnT = f("NdiDiscoveryServers", &ibyRf, &mbyRf, &t333, kL, &eaKnT)
+var szqdg = s(&izqdg, &mzqdg, nil, kT, &ezqdg)
+var sLZRv = f("DiscoveryServerAddress", &pString, nil, &t334, ks, &eLZRv)
+var s887C = f("DiscoveryServerPort", &pInteger, nil, &t335, ki, &e887C)
+var sXn24 = f("VpcInterfaceAdapter", &pString, nil, &t336, ks, &eXn24)
+var swmFz = s(&iwmFz, &mwmFz, nil, kT, &ewmFz)
+var ssoBE = f("Streams", &iMjSs, &mMjSs, &t337, kL, &esoBE)
+var sLJgh = s(&iLJgh, &mLJgh, nil, kT, &eLJgh)
+var srd1c = f("StreamType", &pString, nil, &t338, ks, &erd1c)
+var sP4Cl = f("Codec", &pString, nil, &t339, ks, &eP4Cl)
+var sgVhs = f("StreamId", &pInteger, nil, &t133, ki, &egVhs)
+var sr4e9 = f("ScanMode", &ivQbf, &mvQbf, &t261, ke, &er4e9)
+var sAjil = f("Color", &iU3xT, &mU3xT, &t340, kT, &eAjil)
+var sY0yT = f("FrameResolution", &iHAaV, &mHAaV, &t341, kT, &eY0yT)
+var sc5mP = f("FrameRate", &pString, nil, &t342, ks, &ec5mP)
+var sYZiO = f("Channels", &pInteger, nil, &t343, ki, &eYZiO)
+var sbmJF = f("SampleRate", &pInteger, nil, &t344, ki, &ebmJF)
+var sVf8p = s(&iVf8p, &mVf8p, nil, ke, &eVf8p)
+var s3Nly = f("EMBEDDED_TIMECODE", &pUnit, nil, nil, kT, &e3Nly)
+var sG6XQ = f("UTC_SYSTEM_TIME", &pUnit, nil, nil, kT, &eG6XQ)
+var sZty6 = s(&iZty6, &mZty6, nil, kT, &eZty6)
+var sUkiW = f("SourceName", &pString, nil, &t345, ks, &eUkiW)
+var sZubc = s(&iZubc, &mZubc, nil, kT, &eZubc)
+var sMc13 = f("ActiveSource", &iZty6, &mZty6, &t346, kT, &eMc13)
+var sRuLY = f("DiscoveredSources", &iRlBF, &mRlBF, &t347, kL, &eRuLY)
+var s94vB = f("MediaInfo", &iwmFz, &mwmFz, &t348, kT, &e94vB)
+var sLy50 = f("Messages", &iQjbR, &mQjbR, &t182, kL, &eLy50)
+var s24xE = s(&i24xE, &m24xE, nil, kT, &e24xE)
+var skaxS = f("SourceName", &pString, nil, &t345, ks, &ekaxS)
+var szsN8 = f("AudioReferenceLevel", &iiXQd, nil, &t349, ki, &ezsN8)
+var sWOsr = s(&iWOsr, &mWOsr, nil, ke, &eWOsr)
+var sjc0x = f("ENABLED", &pUnit, nil, nil, kT, &ejc0x)
+var sH7u2 = f("DISABLED", &pUnit, nil, nil, kT, &eH7u2)
+var sfw3X = s(&ifw3X, &mfw3X, nil, kL, &efw3X)
+var siBGE = f("member", &iEyI2, &mEyI2, nil, kT, &eiBGE)
+var sgVy5 = s(&igVy5, &mgVy5, nil, ke, &egVy5)
+var sfCMK = f("ena", &pUnit, nil, nil, kT, &efCMK)
+var srO0S = f("efa", &pUnit, nil, nil, kT, &erO0S)
+var soXX2 = s(&ioXX2, &moXX2, &t350, kT, &eoXX2)
+var sXmQ2 = f("Message", &pString, nil, &t112, ks, &eXmQ2)
+var s43Pa = s(&i43Pa, &m43Pa, nil, kT, &e43Pa)
+var sSbhc = f("CurrencyCode", &pString, nil, &t351, ks, &eSbhc)
+var seNxY = f("Duration", &pInteger, nil, &t352, ki, &eeNxY)
+var s1epF = f("DurationUnits", &iobnK, &mobnK, &t353, ke, &e1epF)
+var stxoX = f("OfferingArn", &pString, nil, &t354, ks, &etxoX)
+var sAcVI = f("OfferingDescription", &pString, nil, &t355, ks, &eAcVI)
+var sxBKq = f("PricePerUnit", &pString, nil, &t356, ks, &exBKq)
+var sccie = f("PriceUnits", &i0cYu, &m0cYu, &t357, ke, &eccie)
+var sTc1F = f("ResourceSpecification", &iTbvi, &mTbvi, &t358, kT, &eTc1F)
+var sdhDO = s(&idhDO, nil, nil, ks, &edhDO)
+var sMUT4 = s(&iMUT4, &mMUT4, nil, kT, &eMUT4)
+var s0908 = f("DataTransferSubscriberFeePercent", &pInteger, nil, &t219, ki, &e0908)
+var si1XZ = f("Description", &pString, nil, &t118, ks, &ei1XZ)
+var saXIy = f("Destination", &pString, nil, &t125, ks, &eaXIy)
+var sbNbV = f("Encryption", &iyPeB, &myPeB, &t126, kT, &ebNbV)
+var sFoQq = f("EntitlementArn", &pString, nil, &t220, ks, &eFoQq)
+var sAFmG = f("ListenerAddress", &pString, nil, &t359, ks, &eAFmG)
+var sTIkh = f("MediaLiveInputArn", &pString, nil, &t315, ks, &eTIkh)
+var sw9dn = f("MediaStreamOutputConfigurations", &ikimV, &mkimV, &t128, kL, &ew9dn)
+var sHUHQ = f("Name", &pString, nil, &t99, ks, &eHUHQ)
+var sN2Xn = f("OutputArn", &pString, nil, &t162, ks, &eN2Xn)
+var sx9BI = f("Port", &pInteger, nil, &t102, ki, &ex9BI)
+var s4gV4 = f("Transport", &iIg8e, &mIg8e, &t360, kT, &e4gV4)
+var ssyIx = f("VpcInterfaceAttachment", &ifwzW, &mfwzW, &t134, kT, &esyIx)
+var szh2p = f("BridgeArn", &pString, nil, &t152, ks, &ezh2p)
+var stk73 = f("BridgePorts", &iRbK7, &mRbK7, &t361, kL, &etk73)
+var sjYmp = f("OutputStatus", &i7eDj, &m7eDj, &t135, ke, &ejYmp)
+var slYlB = f("PeerIpAddress", &pString, nil, &t362, ks, &elYlB)
+var smOPa = f("RouterIntegrationState", &iinni, &minni, &t139, ke, &emOPa)
+var ssjBb = f("RouterIntegrationTransitEncryption", &i5dQX, &m5dQX, &t140, kT, &esjBb)
+var sYUCw = f("ConnectedRouterInputArn", &pString, nil, &t363, ks, &eYUCw)
+var s7eDj = s(&i7eDj, &m7eDj, nil, ke, &e7eDj)
+var s5UZT = f("ENABLED", &pUnit, nil, nil, kT, &e5UZT)
+var sZagY = f("DISABLED", &pUnit, nil, nil, kT, &eZagY)
+var sbpZ2 = s(&ibpZ2, &mbpZ2, nil, kT, &ebpZ2)
+var szBlW = f("ShareState", &icjqD, &mcjqD, &t364, ke, &ezBlW)
+var sUyKB = s(&iUyKB, nil, nil, kT, &eUyKB)
+var sD9oQ = s(&iD9oQ, nil, nil, ki, &eD9oQ)
+var sf857 = s(&if857, &mf857, nil, kT, &ef857)
+var s5DOD = f("MatchExpression", &pString, nil, &t365, ks, &e5DOD)
+var sIuH7 = f("Action", &iByYZ, nil, &t366, ks, &eIuH7)
+var ss7m6 = s(&is7m6, &ms7m6, nil, kL, &es7m6)
+var snpLq = f("member", &if857, &mf857, nil, kT, &enpLq)
+var sZhdO = s(&iZhdO, &mZhdO, nil, kT, &eZhdO)
+var s9pLh = f("Day", &iqK87, &mqK87, &t367, ke, &e9pLh)
+var s3KDr = f("Time", &pString, nil, &t368, ks, &e3KDr)
+var s0cYu = s(&i0cYu, &m0cYu, nil, ke, &e0cYu)
+var sAFZi = f("HOURLY", &pUnit, nil, nil, kT, &eAFZi)
+var shVxD = s(&ihVxD, &mhVxD, nil, kU, &ehVxD)
+var stHGj = f("Passthrough", &iUyKB, nil, &t369, kT, &etHGj)
+var sA9b6 = f("Set", &iD9oQ, nil, &t370, ki, &eA9b6)
+var suwVc = s(&iuwVc, &muwVc, nil, kU, &euwVc)
+var sa7I7 = f("Passthrough", &iUyKB, nil, &t369, kT, &ea7I7)
+var svJYH = f("Set", &iD9oQ, nil, &t370, ki, &evJYH)
+var s1GkB = s(&i1GkB, &m1GkB, nil, kU, &e1GkB)
+var sXA2c = f("Passthrough", &iUyKB, nil, &t369, kT, &eXA2c)
+var sCs8l = f("Set", &pInteger, nil, &t370, ki, &eCs8l)
+var sfxsP = s(&ifxsP, &mfxsP, nil, ke, &efxsP)
+var s9vaP = f("zixi_push", &pUnit, nil, nil, kT, &e9vaP)
+var siyvu = f("rtp_fec", &pUnit, nil, nil, kT, &eiyvu)
+var slRP0 = f("rtp", &pUnit, nil, nil, kT, &elRP0)
+var sRSNn = f("zixi_pull", &pUnit, nil, nil, kT, &eRSNn)
+var sOolA = f("rist", &pUnit, nil, nil, kT, &eOolA)
+var siMlD = f("st2110_jpegxs", &pUnit, nil, nil, kT, &eiMlD)
+var sJy5g = f("cdi", &pUnit, nil, nil, kT, &eJy5g)
+var sgMBd = f("srt_listener", &pUnit, nil, nil, kT, &egMBd)
+var s2NPT = f("srt_caller", &pUnit, nil, nil, kT, &e2NPT)
+var syzWF = f("fujitsu_qos", &pUnit, nil, nil, kT, &eyzWF)
+var s0jax = f("udp", &pUnit, nil, nil, kT, &e0jax)
+var skQ7z = f("ndi_speed_hq", &pUnit, nil, nil, kT, &ekQ7z)
+var s4zJu = f("rtmp_push", &pUnit, nil, nil, kT, &e4zJu)
+var shkIP = s(&ihkIP, &mhkIP, nil, kT, &ehkIP)
+var sZHNq = f("DestinationAllowRules", &iS2FC, &mS2FC, &t371, kL, &eZHNq)
+var sHzfJ = s(&iHzfJ, &mHzfJ, nil, kT, &eHzfJ)
+var ssxFv = f("Cidr", &pString, nil, &t372, ks, &esxFv)
+var sS2FC = s(&iS2FC, &mS2FC, nil, kL, &eS2FC)
+var sNAFd = f("member", &iHzfJ, &mHzfJ, nil, kT, &eNAFd)
+var sytvt = s(&iytvt, &mytvt, nil, kT, &eytvt)
+var sHZwa = f("AllowRules", &ifw3X, &mfw3X, &t373, kL, &eHZwa)
+var sEyI2 = s(&iEyI2, &mEyI2, nil, kT, &eEyI2)
+var sTwpF = f("Cidr", &pString, nil, &t372, ks, &eTwpF)
+var sKTtK = s(&iKTtK, &mKTtK, nil, kT, &eKTtK)
+var sy1Ea = f("SourceAllowRules", &iimdA, &mimdA, &t374, kL, &ey1Ea)
+var sjziq = s(&ijziq, &mjziq, nil, kT, &ejziq)
+var sSzNq = f("Cidr", &pString, nil, &t372, ks, &eSzNq)
+var simdA = s(&iimdA, &mimdA, nil, kL, &eimdA)
+var sGvoU = f("member", &ijziq, &mjziq, nil, kT, &eGvoU)
+var s4B0U = s(&i4B0U, nil, nil, kT, &e4B0U)
+var sFH08 = s(&iFH08, &mFH08, nil, ke, &eFH08)
+var sle86 = f("NARROW", &pUnit, nil, nil, kT, &ele86)
+var shH3f = f("FULL", &pUnit, nil, nil, kT, &ehH3f)
+var sJWrh = f("FULLPROTECT", &pUnit, nil, nil, kT, &eJWrh)
+var sgEK8 = s(&igEK8, &mgEK8, nil, kT, &egEK8)
+var sFn26 = f("CurrencyCode", &pString, nil, &t351, ks, &eFn26)
+var sCmUh = f("Duration", &pInteger, nil, &t352, ki, &eCmUh)
+var skEJE = f("DurationUnits", &iobnK, &mobnK, &t353, ke, &ekEJE)
+var sLKwh = f("End", &pString, nil, &t375, ks, &eLKwh)
+var sXrzy = f("OfferingArn", &pString, nil, &t354, ks, &eXrzy)
+var sRxQF = f("OfferingDescription", &pString, nil, &t355, ks, &eRxQF)
+var svvo7 = f("PricePerUnit", &pString, nil, &t356, ks, &evvo7)
+var seAIv = f("PriceUnits", &i0cYu, &m0cYu, &t357, ke, &eeAIv)
+var sXKMf = f("ReservationArn", &pString, nil, &t376, ks, &eXKMf)
+var sMbxQ = f("ReservationName", &pString, nil, &t377, ks, &eMbxQ)
+var sIn3f = f("ReservationState", &iYlq4, &mYlq4, &t378, ke, &eIn3f)
+var sdPSy = f("ResourceSpecification", &iTbvi, &mTbvi, &t358, kT, &edPSy)
+var sA8jX = f("Start", &pString, nil, &t379, ks, &eA8jX)
+var shAax = s(&ihAax, nil, nil, ks, &ehAax)
+var sYlq4 = s(&iYlq4, &mYlq4, nil, ke, &eYlq4)
+var seubZ = f("ACTIVE", &pUnit, nil, nil, kT, &eeubZ)
+var s5puF = f("EXPIRED", &pUnit, nil, nil, kT, &e5puF)
+var s83xZ = f("PROCESSING", &pUnit, nil, nil, kT, &e83xZ)
+var sm6rF = f("CANCELED", &pUnit, nil, nil, kT, &em6rF)
+var syQJY = s(&iyQJY, &myQJY, nil, kU, &eyQJY)
+var smibJ = f("Owned", &ibpZ2, &mbpZ2, &t380, kT, &emibJ)
+var sDTU3 = f("Consumed", &ilsiG, &mlsiG, &t381, kT, &eDTU3)
+var sOP3c = s(&iOP3c, &mOP3c, nil, ke, &eOP3c)
+var spMNV = f("OWNED", &pUnit, nil, nil, kT, &epMNV)
+var sElZk = f("CONSUMED", &pUnit, nil, nil, kT, &eElZk)
+var scjqD = s(&icjqD, &mcjqD, nil, ke, &ecjqD)
+var s9mYm = f("SHARED", &pUnit, nil, nil, kT, &e9mYm)
+var stMFf = f("UNSHARED", &pUnit, nil, nil, kT, &etMFf)
+var sTbvi = s(&iTbvi, &mTbvi, nil, kT, &eTbvi)
+var sv5jZ = f("ReservedBitrate", &pInteger, nil, &t382, ki, &ev5jZ)
+var sEOGn = f("ResourceType", &i7i0o, &m7i0o, &t383, ke, &eEOGn)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sDpeq = f("Mbps_Outbound_Bandwidth", &pUnit, nil, nil, kT, &eDpeq)
+var s2oOD = s(&i2oOD, &m2oOD, nil, kT, &e2oOD)
+var s3kbG = f("Port", &pInteger, nil, &t102, ki, &e3kbG)
+var s8QIF = f("RecoveryLatencyMilliseconds", &pLong, nil, &t384, kl, &e8QIF)
+var sutLi = s(&iutLi, &mutLi, nil, kT, &eutLi)
+var sBx7A = f("DestinationAddress", &pString, nil, &t385, ks, &eBx7A)
+var sha7a = f("DestinationPort", &pInteger, nil, &t172, ki, &eha7a)
+var sU8Ex = s(&iU8Ex, &mU8Ex, nil, kT, &eU8Ex)
+var swHb1 = f("DestinationAddress", &pString, nil, &t385, ks, &ewHb1)
+var sHsvt = f("DestinationIngestPort", &pInteger, nil, &t386, ki, &eHsvt)
+var sxzR9 = s(&ixzR9, &mxzR9, nil, kT, &exzR9)
+var sL2to = f("DestinationIngestPort", &pInteger, nil, &t386, ki, &eL2to)
+var szEPk = f("RecoveryLatencyMilliseconds", &pLong, nil, &t384, kl, &ezEPk)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sBga2 = s(&iBga2, &mBga2, nil, kU, &eBga2)
+var s3bKj = f("ContentLevel", &ioZcq, &moZcq, &t387, kT, &e3bKj)
+var s6oWH = s(&i6oWH, &m6oWH, nil, ke, &e6oWH)
+var s5Z5K = f("CONTENT_LEVEL", &pUnit, nil, nil, kT, &e5Z5K)
+var sMHbD = s(&iMHbD, nil, nil, ki, &eMHbD)
+var s0Nuf = s(&i0Nuf, &m0Nuf, nil, kT, &e0Nuf)
+var savTU = f("Name", &pString, nil, &t99, ks, &eavTU)
+var sdsDH = f("Arn", &i4cgp, nil, &t148, ks, &edsDH)
+var s5HsD = f("Id", &pString, nil, &t175, ks, &e5HsD)
+var spnoN = f("State", &iA78r, &mA78r, &t150, ke, &epnoN)
+var syAcD = f("InputType", &iOeUk, &mOeUk, &t289, ke, &eyAcD)
+var sosvd = f("Configuration", &iiv9e, &miv9e, &t184, kU, &eosvd)
+var ssDk5 = f("RoutedOutputs", &pInteger, nil, &t290, ki, &esDk5)
+var sSUcP = f("MaximumRoutedOutputs", &pInteger, nil, &t388, ki, &eSUcP)
+var sqTtk = f("RegionName", &pString, nil, &t176, ks, &eqTtk)
+var surdx = f("AvailabilityZone", &pString, nil, &t177, ks, &eurdx)
+var sW3aw = f("MaximumBitrate", &pLong, nil, &t291, kl, &eW3aw)
+var sAfcV = f("Tier", &iLW01, &mLW01, &t389, ke, &eAfcV)
+var sTtEN = f("RoutingScope", &iZmYa, &mZmYa, &t292, ke, &eTtEN)
+var slgWl = f("CreatedAt", &pTimestamp, nil, &t179, kt, &elgWl)
+var sdD9T = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &edD9T)
+var sl9W4 = f("Messages", &iYK9W, &mYK9W, &t182, kL, &el9W4)
+var sO1ve = f("TransitEncryption", &iG5j5, &mG5j5, &t390, kT, &eO1ve)
+var sCWpX = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eCWpX)
+var sraeQ = f("StreamDetails", &ibZTs, &mbZTs, &t391, kU, &eraeQ)
+var sAIWY = f("IpAddress", &pString, nil, &t100, ks, &eAIWY)
+var scuJj = f("MaintenanceType", &iD7XY, &mD7XY, &t392, ke, &ecuJj)
+var sCHWY = f("MaintenanceConfiguration", &iLMJx, &mLMJx, &t393, kU, &eCHWY)
+var sZLgp = f("MaintenanceScheduleType", &isW9D, &msW9D, &t293, ke, &eZLgp)
+var sKh7h = f("MaintenanceSchedule", &iFmG4, &mFmG4, &t294, kU, &eKh7h)
+var sACzg = f("ContentQualityAnalysisType", &i6oWH, &m6oWH, &t394, ke, &eACzg)
+var sM0Bv = f("ContentQualityAnalysisConfiguration", &iBga2, &mBga2, &t395, kU, &eM0Bv)
+var s8ySg = f("AssociatedDestinationEndpointArns", &ieHWh, &meHWh, &t396, kL, &e8ySg)
+var s4cgp = s(&i4cgp, nil, nil, ks, &e4cgp)
+var sJhpB = s(&iJhpB, &mJhpB, nil, kL, &eJhpB)
+var sELWy = f("member", &i4cgp, nil, nil, ks, &eELWy)
+var siv9e = s(&iiv9e, &miv9e, nil, kU, &eiv9e)
+var swPl4 = f("DestinationEndpoint", &iRWy2, &mRWy2, &t397, kT, &ewPl4)
+var s1Ykt = f("Standard", &iHOoG, &mHOoG, &t195, kT, &e1Ykt)
+var sEZO3 = f("MediaLiveChannel", &iACVY, &mACVY, &t398, kT, &eEZO3)
+var sQxPH = f("Failover", &i2HcW, &m2HcW, &t399, kT, &eQxPH)
+var s41af = f("MediaConnectFlow", &iiIbj, &miIbj, &t400, kT, &e41af)
+var sgYDj = f("Merge", &iPlzY, &mPlzY, &t401, kT, &egYDj)
+var sZBiz = s(&iZBiz, &mZBiz, nil, kT, &eZBiz)
+var sNBZQ = f("Name", &pString, nil, &t99, ks, &eNBZQ)
+var s4RHR = f("MaximumBitrate", &pLong, nil, &t291, kl, &e4RHR)
+var sA3OS = f("State", &iA78r, &mA78r, &t150, ke, &eA3OS)
+var sw1QT = f("Messages", &iYK9W, &mYK9W, &t182, kL, &ew1QT)
+var sHJZ9 = s(&iHJZ9, &mHJZ9, nil, kT, &eHJZ9)
+var sP34f = f("RouterInputArn", &i4cgp, nil, &t402, ks, &eP34f)
+var silom = s(&iilom, &milom, nil, kT, &eilom)
+var sel6b = f("SourceEncryptionType", &iUPpg, &mUPpg, &t403, ke, &eel6b)
+var sMXmw = f("SourceEncryptionConfiguration", &iIY0O, &mIY0O, &t404, kU, &eMXmw)
+var smjgK = f("SourceEndpointType", &ijrLw, &mjrLw, &t405, ke, &emjgK)
+var sLl1C = s(&iLl1C, &mLl1C, nil, kU, &eLl1C)
+var svH5P = f("NameContains", &i8AwC, &m8AwC, &t199, kL, &evH5P)
+var svK9i = f("RegionNames", &i8AwC, &m8AwC, &t197, kL, &evK9i)
+var s0b5l = f("NetworkInterfaceArns", &iyBDP, &myBDP, &t406, kL, &e0b5l)
+var sNIRP = f("RoutingScopes", &ij60k, &mj60k, &t407, kL, &eNIRP)
+var sJI9l = f("InputTypes", &i4818, &m4818, &t408, kL, &eJI9l)
+var sE8qv = s(&iE8qv, &mE8qv, nil, kL, &eE8qv)
+var sCOdu = f("member", &iLl1C, &mLl1C, nil, kU, &eCOdu)
+var svwv6 = s(&ivwv6, &mvwv6, nil, kL, &evwv6)
+var seY6q = f("member", &i0Nuf, &m0Nuf, nil, kT, &eeY6q)
+var sZ5yb = s(&iZ5yb, &mZ5yb, nil, kT, &eZ5yb)
+var sijzq = f("Code", &pString, nil, &t149, ks, &eijzq)
+var sDIXo = f("Message", &pString, nil, &t112, ks, &eDIXo)
+var sYK9W = s(&iYK9W, &mYK9W, nil, kL, &eYK9W)
+var sXdWO = f("member", &iZ5yb, &mZ5yb, nil, kT, &eXdWO)
+var sDSlP = s(&iDSlP, &mDSlP, nil, kU, &eDSlP)
+var ss6Ob = f("TransportStreamMediaInfo", &iGGSW, &mGGSW, &t409, kT, &es6Ob)
+var s5ien = f("RtmpInfo", &i7sGv, &m7sGv, &t410, kT, &e5ien)
+var s8see = s(&i8see, &m8see, nil, ke, &e8see)
+var s6jGA = f("RTP", &pUnit, nil, nil, kT, &e6jGA)
+var sdxp6 = f("RIST", &pUnit, nil, nil, kT, &edxp6)
+var sTX2z = f("SRT_CALLER", &pUnit, nil, nil, kT, &eTX2z)
+var slbld = f("SRT_LISTENER", &pUnit, nil, nil, kT, &elbld)
+var snWEl = f("RTMP_PUSH", &pUnit, nil, nil, kT, &enWEl)
+var s3Tjg = s(&i3Tjg, &m3Tjg, nil, kU, &e3Tjg)
+var skdXt = f("Rist", &i2oOD, &m2oOD, &t238, kT, &ekdXt)
+var sKoFp = f("SrtListener", &indku, &mndku, &t239, kT, &eKoFp)
+var sxeOI = f("RtmpPush", &io3Si, &mo3Si, &t237, kT, &exeOI)
+var sKbMG = f("SrtCaller", &iQ090, &mQ090, &t240, kT, &eKbMG)
+var sSV7p = f("Rtp", &ikmTV, &mkmTV, &t241, kT, &eSV7p)
+var sAlae = s(&iAlae, &mAlae, &t111, kT, &eAlae)
+var sYzxw = f("Message", &pString, nil, &t112, ks, &eYzxw)
+var svk3s = s(&ivk3s, &mvk3s, nil, kT, &evk3s)
+var sebaN = f("SourceMetadataMessages", &iYK9W, &mYK9W, &t411, kL, &eebaN)
+var sU93X = f("Timestamp", &pTimestamp, nil, &t412, kt, &eU93X)
+var szJhS = f("RouterInputMetadata", &iDSlP, &mDSlP, &t413, kU, &ezJhS)
+var sA78r = s(&iA78r, &mA78r, nil, ke, &eA78r)
+var sl9cI = f("CREATING", &pUnit, nil, nil, kT, &el9cI)
+var sreJm = f("STANDBY", &pUnit, nil, nil, kT, &ereJm)
+var skCqS = f("STARTING", &pUnit, nil, nil, kT, &ekCqS)
+var sZLXC = f("ACTIVE", &pUnit, nil, nil, kT, &eZLXC)
+var sbCcf = f("STOPPING", &pUnit, nil, nil, kT, &ebCcf)
+var sNbzs = f("DELETING", &pUnit, nil, nil, kT, &eNbzs)
+var sPZIw = f("UPDATING", &pUnit, nil, nil, kT, &ePZIw)
+var smzMi = f("ERROR", &pUnit, nil, nil, kT, &emzMi)
+var s0PkV = f("RECOVERING", &pUnit, nil, nil, kT, &e0PkV)
+var sf9Fc = f("MIGRATING", &pUnit, nil, nil, kT, &ef9Fc)
+var sbZTs = s(&ibZTs, &mbZTs, nil, kU, &ebZTs)
+var shaVi = f("DestinationEndpoint", &ikKOy, nil, &t397, kT, &ehaVi)
+var sQLLM = f("Standard", &iaCJs, &maCJs, &t195, kT, &eQLLM)
+var scYSZ = f("MediaLiveChannel", &itJaH, nil, &t398, kT, &ecYSZ)
+var sFU25 = f("Failover", &ikn5m, &mkn5m, &t399, kT, &eFU25)
+var sVHFK = f("MediaConnectFlow", &imZgZ, nil, &t400, kT, &eVHFK)
+var sw9AE = f("Merge", &i8hNd, &m8hNd, &t401, kT, &ew9AE)
+var soPiG = s(&ioPiG, &moPiG, nil, kT, &eoPiG)
+var sXiGM = f("ThumbnailMessages", &iYK9W, &mYK9W, &t414, kL, &eXiGM)
+var sIqAx = f("Thumbnail", &pBlob, nil, &t415, kb, &eIqAx)
+var sTzjq = f("Timecode", &pString, nil, &t416, ks, &eTzjq)
+var sV7FV = f("Timestamp", &pTimestamp, nil, &t412, kt, &eV7FV)
+var sLW01 = s(&iLW01, &mLW01, nil, ke, &eLW01)
+var svIXj = f("INPUT_100", &pUnit, nil, nil, kT, &evIXj)
+var sFF30 = f("INPUT_50", &pUnit, nil, nil, kT, &eFF30)
+var sA32D = f("INPUT_20", &pUnit, nil, nil, kT, &eA32D)
+var sNw8P = f("INPUT_500", &pUnit, nil, nil, kT, &eNw8P)
+var sGTD3 = f("INPUT_250", &pUnit, nil, nil, kT, &eGTD3)
+var sG5j5 = s(&iG5j5, &mG5j5, nil, kT, &eG5j5)
+var sjR3h = f("EncryptionKeyType", &i7ldS, &m7ldS, &t255, ke, &ejR3h)
+var sjc3X = f("EncryptionKeyConfiguration", &i9Vuw, &m9Vuw, &t256, kU, &ejc3X)
+var s9Vuw = s(&i9Vuw, &m9Vuw, nil, kU, &e9Vuw)
+var sO9vY = f("SecretsManager", &iAmU0, &mAmU0, &t217, kT, &eO9vY)
+var s2cCA = f("Automatic", &iWsy9, nil, &t218, kT, &e2cCA)
+var s7ldS = s(&i7ldS, &m7ldS, nil, ke, &e7ldS)
+var slE5h = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &elE5h)
+var sruxI = f("AUTOMATIC", &pUnit, nil, nil, kT, &eruxI)
+var sOeUk = s(&iOeUk, &mOeUk, nil, ke, &eOeUk)
+var s28lM = f("STANDARD", &pUnit, nil, nil, kT, &e28lM)
+var sJ3Dd = f("FAILOVER", &pUnit, nil, nil, kT, &eJ3Dd)
+var snZJr = f("MERGE", &pUnit, nil, nil, kT, &enZJr)
+var sAd67 = f("MEDIACONNECT_FLOW", &pUnit, nil, nil, kT, &eAd67)
+var s62TF = f("MEDIALIVE_CHANNEL", &pUnit, nil, nil, kT, &e62TF)
+var syQ5V = f("DESTINATION_ENDPOINT", &pUnit, nil, nil, kT, &eyQ5V)
+var s4818 = s(&i4818, &m4818, nil, kL, &e4818)
+var sPGpu = f("member", &iOeUk, &mOeUk, nil, ke, &ePGpu)
+var sLRUI = s(&iLRUI, &mLRUI, nil, kT, &eLRUI)
+var sGiMa = f("Name", &pString, nil, &t99, ks, &eGiMa)
+var s9jwp = f("Arn", &igAxu, nil, &t148, ks, &e9jwp)
+var sBb1L = f("Id", &pString, nil, &t175, ks, &eBb1L)
+var s7MQw = f("State", &it5DE, &mt5DE, &t150, ke, &e7MQw)
+var sWQCx = f("NetworkInterfaceType", &iN4Fu, &mN4Fu, &t295, ke, &eWQCx)
+var sltvE = f("Configuration", &ihNxY, &mhNxY, &t184, kU, &eltvE)
+var sb1ta = f("AssociatedOutputCount", &pInteger, nil, &t296, ki, &eb1ta)
+var sESVQ = f("AssociatedInputCount", &pInteger, nil, &t297, ki, &eESVQ)
+var sAfcy = f("RegionName", &pString, nil, &t176, ks, &eAfcy)
+var s0NOA = f("CreatedAt", &pTimestamp, nil, &t179, kt, &e0NOA)
+var sRloR = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &eRloR)
+var sUo4W = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eUo4W)
+var sgAxu = s(&igAxu, nil, nil, ks, &egAxu)
+var syBDP = s(&iyBDP, &myBDP, nil, kL, &eyBDP)
+var suii5 = f("member", &igAxu, nil, nil, ks, &euii5)
+var shNxY = s(&ihNxY, &mhNxY, nil, kU, &ehNxY)
+var sh4hj = f("Public", &iytvt, &mytvt, &t417, kT, &eh4hj)
+var sESfa = f("Vpc", &iomAO, &momAO, &t418, kT, &eESfa)
+var sCWaE = s(&iCWaE, &mCWaE, nil, kU, &eCWaE)
+var sRwsf = f("RegionNames", &i8AwC, &m8AwC, &t197, kL, &eRwsf)
+var s8rC9 = f("NetworkInterfaceTypes", &iUiaU, &mUiaU, &t419, kL, &e8rC9)
+var sVi5m = f("NameContains", &i8AwC, &m8AwC, &t199, kL, &eVi5m)
+var saEPJ = s(&iaEPJ, &maEPJ, nil, kL, &eaEPJ)
+var sOIN1 = f("member", &iCWaE, &mCWaE, nil, kU, &eOIN1)
+var sNYMK = s(&iNYMK, &mNYMK, nil, kL, &eNYMK)
+var slvJD = f("member", &iLRUI, &mLRUI, nil, kT, &elvJD)
+var srUth = s(&irUth, &mrUth, &t111, kT, &erUth)
+var sCjU9 = f("Message", &pString, nil, &t112, ks, &eCjU9)
+var st5DE = s(&it5DE, &mt5DE, nil, ke, &et5DE)
+var sznxD = f("CREATING", &pUnit, nil, nil, kT, &eznxD)
+var sqSin = f("ACTIVE", &pUnit, nil, nil, kT, &eqSin)
+var sVieQ = f("UPDATING", &pUnit, nil, nil, kT, &eVieQ)
+var sseTf = f("DELETING", &pUnit, nil, nil, kT, &eseTf)
+var salui = f("ERROR", &pUnit, nil, nil, kT, &ealui)
+var sBA2e = f("RECOVERING", &pUnit, nil, nil, kT, &eBA2e)
+var sN4Fu = s(&iN4Fu, &mN4Fu, nil, ke, &eN4Fu)
+var ssjgp = f("PUBLIC", &pUnit, nil, nil, kT, &esjgp)
+var sVEMR = f("VPC", &pUnit, nil, nil, kT, &eVEMR)
+var sUiaU = s(&iUiaU, &mUiaU, nil, kL, &eUiaU)
+var swKcV = f("member", &iN4Fu, &mN4Fu, nil, ke, &ewKcV)
+var sOpwc = s(&iOpwc, &mOpwc, nil, kT, &eOpwc)
+var s1NiY = f("Name", &pString, nil, &t99, ks, &e1NiY)
+var sOIW6 = f("Arn", &ii25I, nil, &t148, ks, &eOIW6)
+var s9jbN = f("Id", &pString, nil, &t175, ks, &e9jbN)
+var sc0km = f("State", &ihAHi, &mhAHi, &t150, ke, &ec0km)
+var s3RY3 = f("OutputType", &iqFRj, &mqFRj, &t298, ke, &e3RY3)
+var sbRor = f("Configuration", &iNnyZ, &mNnyZ, &t184, kU, &ebRor)
+var sbiyr = f("RoutedState", &imONq, &mmONq, &t299, ke, &ebiyr)
+var sOdPJ = f("RegionName", &pString, nil, &t176, ks, &eOdPJ)
+var s4LgI = f("AvailabilityZone", &pString, nil, &t177, ks, &e4LgI)
+var stFVI = f("MaximumBitrate", &pLong, nil, &t291, kl, &etFVI)
+var sd7AR = f("RoutingScope", &iZmYa, &mZmYa, &t292, ke, &ed7AR)
+var sNIfD = f("Tier", &iePv4, &mePv4, &t389, ke, &eNIfD)
+var syEII = f("CreatedAt", &pTimestamp, nil, &t179, kt, &eyEII)
+var sUDyl = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &eUDyl)
+var sKAGK = f("Messages", &iDL8L, &mDL8L, &t182, kL, &eKAGK)
+var sqZLO = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eqZLO)
+var syCcS = f("StreamDetails", &ioUJZ, &moUJZ, &t391, kU, &eyCcS)
+var sp5R0 = f("IpAddress", &pString, nil, &t100, ks, &ep5R0)
+var sWWIU = f("RoutedInputArn", &i4cgp, nil, &t300, ks, &eWWIU)
+var s204m = f("MaintenanceType", &iD7XY, &mD7XY, &t392, ke, &e204m)
+var sQjaH = f("MaintenanceConfiguration", &iLMJx, &mLMJx, &t393, kU, &eQjaH)
+var svgRS = f("MaintenanceScheduleType", &isW9D, &msW9D, &t293, ke, &evgRS)
+var sHq4S = f("MaintenanceSchedule", &iFmG4, &mFmG4, &t294, kU, &eHq4S)
+var sfOCI = f("FabricConfiguration", &iSP8i, &mSP8i, &t420, kT, &efOCI)
+var sIrxQ = f("Processors", &iNlWi, &mNlWi, &t421, kT, &eIrxQ)
+var sZK0U = f("AssociatedSourceEndpointArns", &iMreH, &mMreH, &t422, kL, &eZK0U)
+var si25I = s(&ii25I, nil, nil, ks, &ei25I)
+var s8B4t = s(&i8B4t, &m8B4t, nil, kL, &e8B4t)
+var sPADa = f("member", &ii25I, nil, nil, ks, &ePADa)
+var sNnyZ = s(&iNnyZ, &mNnyZ, nil, kU, &eNnyZ)
+var sM0Fz = f("Standard", &i5XF0, &m5XF0, &t195, kT, &eM0Fz)
+var sTGFb = f("MediaConnectFlow", &i2saf, &m2saf, &t400, kT, &eTGFb)
+var swKKf = f("MediaLiveInput", &ipQTh, &mpQTh, &t423, kT, &ewKKf)
+var sUYSn = f("SourceEndpoint", &iEDsA, &mEDsA, &t424, kT, &eUYSn)
+var ssPWM = s(&isPWM, &msPWM, nil, kU, &esPWM)
+var sR3S3 = f("RegionNames", &i8AwC, &m8AwC, &t197, kL, &eR3S3)
+var sUkLp = f("NetworkInterfaceArns", &iyBDP, &myBDP, &t406, kL, &eUkLp)
+var sCfNf = f("RoutingScopes", &ij60k, &mj60k, &t407, kL, &eCfNf)
+var sCqwm = f("OutputTypes", &ivWuo, &mvWuo, &t425, kL, &eCqwm)
+var scncg = f("RoutedInputArns", &iJhpB, &mJhpB, &t426, kL, &ecncg)
+var sY0Dw = f("NameContains", &i8AwC, &m8AwC, &t199, kL, &eY0Dw)
+var sC0Hb = s(&iC0Hb, &mC0Hb, nil, kL, &eC0Hb)
+var sVn62 = f("member", &isPWM, &msPWM, nil, kU, &eVn62)
+var sHTNA = s(&iHTNA, &mHTNA, nil, kL, &eHTNA)
+var stRYq = f("member", &iOpwc, &mOpwc, nil, kT, &etRYq)
+var sGGDA = s(&iGGDA, &mGGDA, nil, kT, &eGGDA)
+var sZjk1 = f("Code", &pString, nil, &t149, ks, &eZjk1)
+var sSGrl = f("Message", &pString, nil, &t112, ks, &eSGrl)
+var sDL8L = s(&iDL8L, &mDL8L, nil, kL, &eDL8L)
+var s3USd = f("member", &iGGDA, &mGGDA, nil, kT, &e3USd)
+var sNlWi = s(&iNlWi, &mNlWi, nil, kT, &eNlWi)
+var slOwp = f("SingleProgramTransportStreamPidMap", &iUmBs, &mUmBs, &t427, kT, &elOwp)
+var sUw5p = s(&iUw5p, &mUw5p, nil, ke, &eUw5p)
+var sI4b1 = f("RTP", &pUnit, nil, nil, kT, &eI4b1)
+var sM1ov = f("RIST", &pUnit, nil, nil, kT, &eM1ov)
+var sbK9o = f("SRT_CALLER", &pUnit, nil, nil, kT, &ebK9o)
+var s2LNj = f("SRT_LISTENER", &pUnit, nil, nil, kT, &e2LNj)
+var saV9i = f("RTMP_PUSH", &pUnit, nil, nil, kT, &eaV9i)
+var s9PY5 = s(&i9PY5, &m9PY5, nil, kU, &e9PY5)
+var sXjrF = f("Rist", &iutLi, &mutLi, &t238, kT, &eXjrF)
+var sbLgR = f("SrtListener", &ikfe5, &mkfe5, &t239, kT, &ebLgR)
+var sdUMy = f("RtmpPush", &i7sOt, &m7sOt, &t237, kT, &edUMy)
+var s8MJI = f("SrtCaller", &if5Oq, &mf5Oq, &t240, kT, &e8MJI)
+var s6yFB = f("Rtp", &iEGIW, &mEGIW, &t241, kT, &e6yFB)
+var smONq = s(&imONq, &mmONq, nil, ke, &emONq)
+var sBanx = f("ROUTED", &pUnit, nil, nil, kT, &eBanx)
+var stUib = f("ROUTING", &pUnit, nil, nil, kT, &etUib)
+var slIKb = f("UNROUTED", &pUnit, nil, nil, kT, &elIKb)
+var sNlZT = s(&iNlZT, &mNlZT, &t111, kT, &eNlZT)
+var sKHET = f("Message", &pString, nil, &t112, ks, &eKHET)
+var sIYAA = s(&iIYAA, &mIYAA, nil, kT, &eIYAA)
+var sBK84 = f("Name", &pString, nil, &t99, ks, &eBK84)
+var sQJwr = f("MaximumBitrate", &pLong, nil, &t291, kl, &eQJwr)
+var sqaUL = f("State", &ihAHi, &mhAHi, &t150, ke, &eqaUL)
+var sJQrl = f("Messages", &iDL8L, &mDL8L, &t182, kL, &eJQrl)
+var sPlt1 = s(&iPlt1, &mPlt1, nil, kT, &ePlt1)
+var sJhgJ = f("RouterOutputArn", &ii25I, nil, &t428, ks, &eJhgJ)
+var s08IX = s(&i08IX, &m08IX, nil, kT, &e08IX)
+var spc5Z = f("DestinationDecryptionType", &iUPpg, &mUPpg, &t429, ke, &epc5Z)
+var scm72 = f("DestinationDecryptionConfiguration", &iIY0O, &mIY0O, &t430, kU, &ecm72)
+var sscSm = f("DestinationEndpointType", &iQYGk, &mQYGk, &t431, ke, &escSm)
+var shAHi = s(&ihAHi, &mhAHi, nil, ke, &ehAHi)
+var sMGrt = f("CREATING", &pUnit, nil, nil, kT, &eMGrt)
+var sfrV8 = f("STANDBY", &pUnit, nil, nil, kT, &efrV8)
+var sXZbt = f("STARTING", &pUnit, nil, nil, kT, &eXZbt)
+var s0wAE = f("ACTIVE", &pUnit, nil, nil, kT, &e0wAE)
+var sluFe = f("STOPPING", &pUnit, nil, nil, kT, &eluFe)
+var svMhE = f("DELETING", &pUnit, nil, nil, kT, &evMhE)
+var s5JUL = f("UPDATING", &pUnit, nil, nil, kT, &e5JUL)
+var st0G7 = f("ERROR", &pUnit, nil, nil, kT, &et0G7)
+var sOzqi = f("RECOVERING", &pUnit, nil, nil, kT, &eOzqi)
+var sJKCU = f("MIGRATING", &pUnit, nil, nil, kT, &eJKCU)
+var soUJZ = s(&ioUJZ, &moUJZ, nil, kU, &eoUJZ)
+var seooo = f("Standard", &ifx4R, &mfx4R, &t195, kT, &eeooo)
+var sYInD = f("MediaConnectFlow", &i3NHc, nil, &t400, kT, &eYInD)
+var sLHYE = f("MediaLiveInput", &iLXtg, nil, &t423, kT, &eLHYE)
+var s9LCM = f("SourceEndpoint", &iMwgd, nil, &t424, kT, &e9LCM)
+var sePv4 = s(&iePv4, &mePv4, nil, ke, &eePv4)
+var sBUvX = f("OUTPUT_100", &pUnit, nil, nil, kT, &eBUvX)
+var sAMw8 = f("OUTPUT_50", &pUnit, nil, nil, kT, &eAMw8)
+var s86Sj = f("OUTPUT_20", &pUnit, nil, nil, kT, &e86Sj)
+var s0n1j = f("OUTPUT_500", &pUnit, nil, nil, kT, &e0n1j)
+var sOQvy = f("OUTPUT_250", &pUnit, nil, nil, kT, &eOQvy)
+var sqFRj = s(&iqFRj, &mqFRj, nil, ke, &eqFRj)
+var sVKmm = f("STANDARD", &pUnit, nil, nil, kT, &eVKmm)
+var sEk02 = f("MEDIACONNECT_FLOW", &pUnit, nil, nil, kT, &eEk02)
+var smRUN = f("MEDIALIVE_INPUT", &pUnit, nil, nil, kT, &emRUN)
+var sfBkW = f("SOURCE_ENDPOINT", &pUnit, nil, nil, kT, &efBkW)
+var svWuo = s(&ivWuo, &mvWuo, nil, kL, &evWuo)
+var s1GrF = f("member", &iqFRj, &mqFRj, nil, ke, &e1GrF)
+var sZmYa = s(&iZmYa, &mZmYa, nil, ke, &eZmYa)
+var sQyat = f("REGIONAL", &pUnit, nil, nil, kT, &eQyat)
+var sLLKB = f("GLOBAL", &pUnit, nil, nil, kT, &eLLKB)
+var sj60k = s(&ij60k, &mj60k, nil, kL, &ej60k)
+var so6pT = f("member", &iZmYa, &mZmYa, nil, ke, &eo6pT)
+var sGJWd = s(&iGJWd, &mGJWd, nil, kT, &eGJWd)
+var sbgMe = f("Streams", &iVPGr, &mVPGr, &t337, kL, &ebgMe)
+var shtlK = s(&ihtlK, &mhtlK, nil, kT, &ehtlK)
+var s8eqq = f("StreamId", &pInteger, nil, &t133, ki, &e8eqq)
+var smroM = f("StreamType", &iNJXw, &mNJXw, &t338, ke, &emroM)
+var s0ylx = f("Codec", &pString, nil, &t339, ks, &e0ylx)
+var sVe34 = f("FrameRate", &pString, nil, &t342, ks, &eVe34)
+var smFi1 = f("FrameResolution", &iHAaV, &mHAaV, &t341, kT, &emFi1)
+var sgYTO = f("ScanMode", &ivQbf, &mvQbf, &t261, ke, &egYTO)
+var ssz1m = f("Color", &iU3xT, &mU3xT, &t340, kT, &esz1m)
+var sO4e7 = f("Channels", &pInteger, nil, &t343, ki, &eO4e7)
+var srqbU = f("SampleRate", &pInteger, nil, &t344, ki, &erqbU)
+var suy2c = f("SampleSize", &pInteger, nil, &t432, ki, &euy2c)
+var sIsfW = f("Language", &pString, nil, &t433, ks, &eIsfW)
+var sVPGr = s(&iVPGr, &mVPGr, nil, kL, &eVPGr)
+var sNQYv = f("member", &ihtlK, &mhtlK, nil, kT, &eNQYv)
+var sP2AG = s(&iP2AG, &mP2AG, nil, kU, &eP2AG)
+var sOxCV = f("Manual", &ifByd, &mfByd, &t434, kT, &eOxCV)
+var s5e36 = f("Automatic", &imFBF, nil, &t218, kT, &e5e36)
+var sGd5c = s(&iGd5c, &mGd5c, nil, ke, &eGd5c)
+var sk0mA = f("MANUAL", &pUnit, nil, nil, kT, &ek0mA)
+var skRjJ = f("AUTOMATIC", &pUnit, nil, nil, kT, &ekRjJ)
+var sBTRu = s(&iBTRu, &mBTRu, nil, kT, &eBTRu)
+var soJiv = f("ApplicationName", &pString, nil, &t308, ks, &eoJiv)
+var svdGT = f("StreamName", &pString, nil, &t309, ks, &evdGT)
+var seqkI = f("TlsEncryption", &irxT3, &mrxT3, &t435, kT, &eeqkI)
+var so3Si = s(&io3Si, &mo3Si, nil, kT, &eo3Si)
+var sw8Hn = f("Port", &pInteger, nil, &t102, ki, &ew8Hn)
+var slQJl = f("NamingType", &iGd5c, &mGd5c, &t436, ke, &elQJl)
+var s9Rpa = f("NamingConfiguration", &iP2AG, &mP2AG, &t437, kU, &e9Rpa)
+var s7sOt = s(&i7sOt, &m7sOt, nil, kT, &e7sOt)
+var spSzX = f("DestinationAddress", &pString, nil, &t385, ks, &epSzX)
+var sZMbV = f("DestinationPort", &pInteger, nil, &t172, ki, &eZMbV)
+var snaT0 = f("ApplicationName", &pString, nil, &t308, ks, &enaT0)
+var saqkQ = f("StreamName", &pString, nil, &t309, ks, &eaqkQ)
+var sSUaV = f("TlsEncryption", &irxT3, &mrxT3, &t435, kT, &eSUaV)
+var sLSBE = s(&iLSBE, &mLSBE, nil, kT, &eLSBE)
+var sWpB9 = f("ApplicationName", &pString, nil, &t308, ks, &eWpB9)
+var szpjC = f("StreamName", &pString, nil, &t309, ks, &ezpjC)
+var sZsva = f("NamingType", &iGd5c, &mGd5c, &t436, ke, &eZsva)
+var svBjC = s(&ivBjC, &mvBjC, nil, kT, &evBjC)
+var sp25A = f("ApplicationName", &pString, nil, &t308, ks, &ep25A)
+var srWW0 = f("StreamName", &pString, nil, &t309, ks, &erWW0)
+var s7sGv = s(&i7sGv, &m7sGv, nil, kT, &e7sGv)
+var sheGM = f("ApplicationName", &pString, nil, &t308, ks, &eheGM)
+var sIZ49 = f("StreamName", &pString, nil, &t309, ks, &eIZ49)
+var sEjNJ = f("MediaInfo", &iGJWd, &mGJWd, &t348, kT, &eEjNJ)
+var skmTV = s(&ikmTV, &mkmTV, nil, kT, &ekmTV)
+var sJ7M4 = f("Port", &pInteger, nil, &t102, ki, &eJ7M4)
+var sqwbD = f("ForwardErrorCorrection", &iE174, &mE174, &t438, ke, &eqwbD)
+var sEGIW = s(&iEGIW, &mEGIW, nil, kT, &eEGIW)
+var s7RjY = f("DestinationAddress", &pString, nil, &t385, ks, &e7RjY)
+var swXiy = f("DestinationPort", &pInteger, nil, &t172, ki, &ewXiy)
+var seZY7 = f("ForwardErrorCorrection", &iE174, &mE174, &t438, ke, &eeZY7)
+var sUP44 = s(&iUP44, &mUP44, nil, kT, &eUP44)
+var sZMdH = f("DestinationAddress", &pString, nil, &t385, ks, &eZMdH)
+var sq3tT = f("DestinationIngestPort", &pInteger, nil, &t386, ki, &eq3tT)
+var sLzgg = f("ForwardErrorCorrectionState", &iE174, &mE174, &t439, ke, &eLzgg)
+var s7YeW = s(&i7YeW, &m7YeW, nil, kT, &e7YeW)
+var s2FHT = f("DestinationIngestPort", &pInteger, nil, &t386, ki, &e2FHT)
+var sEQnS = f("ForwardErrorCorrectionState", &iE174, &mE174, &t439, ke, &eEQnS)
+var svQbf = s(&ivQbf, &mvQbf, nil, ke, &evQbf)
+var sSuvS = f("progressive", &pUnit, nil, nil, kT, &eSuvS)
+var sPbMa = f("interlace", &pUnit, nil, nil, kT, &ePbMa)
+var sPvhB = f("progressive_segmented_frame", &pUnit, nil, nil, kT, &ePvhB)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
+var sAmU0 = s(&iAmU0, &mAmU0, nil, kT, &eAmU0)
+var siDRo = f("SecretArn", &iyanT, nil, &t215, ks, &eiDRo)
+var subtb = f("RoleArn", &iRsV6, nil, &t214, ks, &eubtb)
+var s7cKt = s(&i7cKt, &m7cKt, nil, kT, &e7cKt)
+var sTTbr = f("EncryptionSecretType", &i31oy, &m31oy, &t440, ke, &eTTbr)
+var sU8wa = f("EncryptionSecret", &iQOtS, &mQOtS, &t441, kT, &eU8wa)
+var sUtfC = s(&iUtfC, &mUtfC, nil, kL, &eUtfC)
+var sLJFp = f("member", &pString, nil, nil, ks, &eLJFp)
+var sywKk = s(&iywKk, &mywKk, &t442, kT, &eywKk)
+var sdz7I = f("Message", &pString, nil, &t112, ks, &edz7I)
+var s7B4h = s(&i7B4h, &m7B4h, nil, kT, &e7B4h)
+var sP6Vq = f("BridgeArn", &pString, nil, &t152, ks, &eP6Vq)
+var svrH1 = f("VpcInterfaceAttachment", &ifwzW, &mfwzW, &t134, kT, &evrH1)
+var ssD2u = s(&isD2u, &msD2u, nil, kT, &esD2u)
+var s3H1c = f("NamingConfiguration", &iP2AG, &mP2AG, &t437, kU, &e3H1c)
+var snenj = s(&inenj, &mnenj, nil, kT, &enenj)
+var stHMr = f("Decryption", &iyPeB, &myPeB, &t443, kT, &etHMr)
+var soESu = f("Description", &pString, nil, &t118, ks, &eoESu)
+var ssr32 = f("EntitlementArn", &pString, nil, &t220, ks, &esr32)
+var sBsMd = f("IngestPort", &pInteger, nil, &t444, ki, &eBsMd)
+var s9WbY = f("MaxBitrate", &pInteger, nil, &t110, ki, &e9WbY)
+var sLggj = f("MaxLatency", &pInteger, nil, &t127, ki, &eLggj)
+var sylnP = f("MaxSyncBuffer", &pInteger, nil, &t445, ki, &eylnP)
+var sneN3 = f("MediaStreamSourceConfigurations", &i6rkE, &m6rkE, &t446, kL, &eneN3)
+var sZqiz = f("MinLatency", &pInteger, nil, &t129, ki, &eZqiz)
+var slnEd = f("Name", &pString, nil, &t99, ks, &elnEd)
+var sbRfT = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &ebRfT)
+var sSzz1 = f("SenderControlPort", &pInteger, nil, &t131, ki, &eSzz1)
+var sFgOy = f("SenderIpAddress", &pString, nil, &t447, ks, &eFgOy)
+var shXkD = f("SourceListenerAddress", &pString, nil, &t448, ks, &ehXkD)
+var sY7eA = f("SourceListenerPort", &pInteger, nil, &t449, ki, &eY7eA)
+var su9XX = f("StreamId", &pString, nil, &t133, ks, &eu9XX)
+var ssApU = f("VpcInterfaceName", &pString, nil, &t450, ks, &esApU)
+var scIlU = f("WhitelistCidr", &pString, nil, &t451, ks, &ecIlU)
+var swAZt = f("GatewayBridgeSource", &i7B4h, &m7B4h, &t452, kT, &ewAZt)
+var sJuJF = f("NdiSourceSettings", &i24xE, &m24xE, &t453, kT, &eJuJF)
+var sM80a = f("SourceTags", &ixlkq, &mxlkq, &t454, kM, &eM80a)
+var snXDz = f("RouterIntegrationState", &iinni, &minni, &t139, ke, &enXDz)
+var s3TjL = f("RouterIntegrationTransitDecryption", &i5dQX, &m5dQX, &t455, kT, &e3TjL)
+var sJlSi = f("RtmpPushSettings", &isD2u, &msD2u, &t143, kT, &eJlSi)
+var sFzyJ = s(&iFzyJ, &mFzyJ, nil, kT, &eFzyJ)
+var s32HE = f("State", &iinni, &minni, &t150, ke, &e32HE)
+var saYBN = f("ThresholdSeconds", &pInteger, nil, &t151, ki, &eaYBN)
+var s2TpY = s(&i2TpY, &m2TpY, nil, kT, &e2TpY)
+var s9g8e = f("State", &iJBhq, &mJBhq, &t150, ke, &e9g8e)
+var sEbZv = f("ThresholdSeconds", &iMHbD, nil, &t151, ki, &eEbZv)
+var sUmBs = s(&iUmBs, &mUmBs, nil, kT, &eUmBs)
+var sV63D = f("Rules", &is7m6, &ms7m6, &t456, kL, &eV63D)
+var sIfCi = f("DefaultAction", &iByYZ, nil, &t457, ks, &eIfCi)
+var sKb2x = f("TransportStreamId", &iNewg, &mNewg, &t458, kU, &eKb2x)
+var skRVD = f("ProgramNumber", &i1GkB, &m1GkB, &t459, kU, &ekRVD)
+var sqNNC = f("ProgramMapTablePid", &iuwVc, &muwVc, &t460, kU, &eqNNC)
+var snIUS = f("ProgramClockReferencePid", &ihVxD, &mhVxD, &t461, kU, &enIUS)
+var siECB = f("Auto", &izZd6, &mzZd6, &t462, kT, &eiECB)
+var sGj5T = s(&iGj5T, &mGj5T, nil, kT, &eGj5T)
+var sUY7f = f("DataTransferSubscriberFeePercent", &pInteger, nil, &t219, ki, &eUY7f)
+var stHNz = f("Decryption", &iyPeB, &myPeB, &t443, kT, &etHNz)
+var sbcUq = f("Description", &pString, nil, &t118, ks, &ebcUq)
+var sZhdg = f("EntitlementArn", &pString, nil, &t220, ks, &eZhdg)
+var s7L5f = f("IngestIp", &pString, nil, &t463, ks, &e7L5f)
+var sJYwM = f("IngestPort", &pInteger, nil, &t444, ki, &eJYwM)
+var sUIKp = f("MediaStreamSourceConfigurations", &ipJlQ, &mpJlQ, &t446, kL, &eUIKp)
+var s2jby = f("Name", &pString, nil, &t99, ks, &e2jby)
+var s6PvK = f("SenderControlPort", &pInteger, nil, &t131, ki, &e6PvK)
+var sQEEp = f("SenderIpAddress", &pString, nil, &t447, ks, &eQEEp)
+var sP2PU = f("SourceArn", &pString, nil, &t464, ks, &eP2PU)
+var srVxc = f("Transport", &iIg8e, &mIg8e, &t360, kT, &erVxc)
+var sz2lp = f("VpcInterfaceName", &pString, nil, &t450, ks, &ez2lp)
+var soX7i = f("WhitelistCidr", &pString, nil, &t451, ks, &eoX7i)
+var suJso = f("GatewayBridgeSource", &iMO6H, &mMO6H, &t452, kT, &euJso)
+var svz7k = f("PeerIpAddress", &pString, nil, &t362, ks, &evz7k)
+var sdHE5 = f("RouterIntegrationState", &iinni, &minni, &t139, ke, &edHE5)
+var sf8oV = f("RouterIntegrationTransitDecryption", &i5dQX, &m5dQX, &t455, kT, &ef8oV)
+var sXL8a = f("ConnectedRouterOutputArn", &pString, nil, &t465, ks, &eXL8a)
+var shaLy = s(&ihaLy, &mhaLy, nil, kT, &ehaLy)
+var s7C2i = f("Name", &pString, nil, &t99, ks, &e7C2i)
+var sQATl = f("Arn", &iLhz0, nil, &t148, ks, &eQATl)
+var sl6t8 = f("Id", &pString, nil, &t175, ks, &el6t8)
+var sBuUd = f("Description", &pString, nil, &t118, ks, &eBuUd)
+var sVd7a = f("RegionName", &pString, nil, &t176, ks, &eVd7a)
+var sTf2f = f("AvailabilityZone", &pString, nil, &t177, ks, &eTf2f)
+var sMgxJ = f("AvailabilityZoneId", &pString, nil, &t178, ks, &eMgxJ)
+var sAPs6 = f("CreatedAt", &pTimestamp, nil, &t179, kt, &eAPs6)
+var sJ3Bq = f("UpdatedAt", &pTimestamp, nil, &t180, kt, &eJ3Bq)
+var shxVG = f("LifecycleManagement", &inQoD, &mnQoD, &t181, ke, &ehxVG)
+var sOmrM = f("Messages", &iRq8j, &mRq8j, &t182, kL, &eOmrM)
+var s9Jrn = f("SourceType", &ijrLw, &mjrLw, &t288, ke, &e9Jrn)
+var sqhmR = f("Configuration", &i78Ne, &m78Ne, &t184, kU, &eqhmR)
+var sw9dP = f("ResourceShareOwnership", &iOP3c, &mOP3c, &t185, ke, &ew9dP)
+var s7CrM = f("ResourceShareDetails", &iyQJY, &myQJY, &t186, kU, &e7CrM)
+var siWWa = f("RegistrationState", &iZkn8, &mZkn8, &t187, ke, &eiWWa)
+var s6wYQ = f("ConnectionState", &iyiSo, &myiSo, &t189, ke, &e6wYQ)
+var s8Juw = f("ConnectionDetails", &ikYmM, &mkYmM, &t188, kU, &e8Juw)
+var sBORG = f("ConnectedDestinations", &ieHWh, &meHWh, &t466, kL, &eBORG)
+var sZyAw = f("EncryptionType", &iUPpg, &mUPpg, &t301, ke, &eZyAw)
+var sCq7D = f("EncryptionConfiguration", &iIY0O, &mIY0O, &t467, kU, &eCq7D)
+var svuK0 = f("AssociatedResourceDetails", &iJaKG, &mJaKG, &t193, kU, &evuK0)
+var seRhC = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eeRhC)
+var sLhz0 = s(&iLhz0, nil, nil, ks, &eLhz0)
+var sMreH = s(&iMreH, &mMreH, nil, kL, &eMreH)
+var s9yNh = f("member", &iLhz0, nil, nil, ks, &e9yNh)
+var sJaKG = s(&iJaKG, &mJaKG, nil, kU, &eJaKG)
+var sdOld = f("Standard", &iccQN, nil, &t195, kT, &edOld)
+var s2THQ = f("RouterOutput", &iIYAA, &mIYAA, &t468, kT, &e2THQ)
+var s78Ne = s(&i78Ne, &m78Ne, nil, kU, &e78Ne)
+var sJ7iS = f("Standard", &iXSlc, &mXSlc, &t195, kT, &eJ7iS)
+var sF12n = f("RouterOutput", &iPlt1, &mPlt1, &t468, kT, &eF12n)
+var skYmM = s(&ikYmM, &mkYmM, nil, kU, &ekYmM)
+var sajuD = f("Standard", &ies46, &mes46, &t195, kT, &eajuD)
+var sYRii = f("RouterOutput", &i08IX, &m08IX, &t468, kT, &eYRii)
+var syiSo = s(&iyiSo, &myiSo, nil, ke, &eyiSo)
+var syoep = f("CONNECTED", &pUnit, nil, nil, kT, &eyoep)
+var seEdv = f("DISCONNECTED", &pUnit, nil, nil, kT, &eeEdv)
+var swwbT = f("CONNECTING", &pUnit, nil, nil, kT, &ewwbT)
+var sqKP2 = f("DISCONNECTING", &pUnit, nil, nil, kT, &eqKP2)
+var sYo7s = s(&iYo7s, &mYo7s, nil, kU, &eYo7s)
+var sDKVY = f("RegionNames", &i8AwC, &m8AwC, &t197, kL, &eDKVY)
+var sEtfN = f("SourceTypes", &iGwNN, &mGwNN, &t469, kL, &eEtfN)
+var s6kAp = f("NameContains", &i8AwC, &m8AwC, &t199, kL, &e6kAp)
+var s3WVj = s(&i3WVj, &m3WVj, nil, kL, &e3WVj)
+var snnyl = f("member", &iYo7s, &mYo7s, nil, kU, &ennyl)
+var sY1Y6 = s(&iY1Y6, &mY1Y6, nil, kL, &eY1Y6)
+var sLOXq = f("member", &ihaLy, &mhaLy, nil, kT, &eLOXq)
+var sHWUb = s(&iHWUb, &mHWUb, nil, kT, &eHWUb)
+var sQAIv = f("Code", &pString, nil, &t149, ks, &eQAIv)
+var sMKay = f("Message", &pString, nil, &t112, ks, &eMKay)
+var sRq8j = s(&iRq8j, &mRq8j, nil, kL, &eRq8j)
+var smVS3 = f("member", &iHWUb, &mHWUb, nil, kT, &emVS3)
+var swIWq = s(&iwIWq, &mwIWq, nil, ke, &ewIWq)
+var sMcLy = f("PUBLIC", &pUnit, nil, nil, kT, &eMcLy)
+var sduuv = f("VPC", &pUnit, nil, nil, kT, &eduuv)
+var s7q2V = s(&i7q2V, &m7q2V, nil, ke, &e7q2V)
+var sOG9M = f("RTP", &pUnit, nil, nil, kT, &eOG9M)
+var sjOMc = f("RIST", &pUnit, nil, nil, kT, &ejOMc)
+var sVDsu = f("SRT_CALLER", &pUnit, nil, nil, kT, &eVDsu)
+var sch0a = f("SRT_LISTENER", &pUnit, nil, nil, kT, &ech0a)
+var sZkn8 = s(&iZkn8, &mZkn8, nil, ke, &eZkn8)
+var sTlpp = f("REGISTERED", &pUnit, nil, nil, kT, &eTlpp)
+var snhhP = f("REGISTERING", &pUnit, nil, nil, kT, &enhhP)
+var sUWmJ = f("DEREGISTERING", &pUnit, nil, nil, kT, &eUWmJ)
+var sYGuQ = f("REGISTRATION_FAILED", &pUnit, nil, nil, kT, &eYGuQ)
+var sEDsA = s(&iEDsA, &mEDsA, nil, kT, &eEDsA)
+var szETU = f("EndpointLifecycleManagement", &inQoD, &mnQoD, &t200, ke, &ezETU)
+var sCJCm = f("DestinationTransitEncryptionType", &iUPpg, &mUPpg, &t470, ke, &eCJCm)
+var seUrd = f("DestinationTransitEncryption", &iIY0O, &mIY0O, &t311, kU, &eeUrd)
+var sMwgd = s(&iMwgd, nil, nil, kT, &eMwgd)
+var ssccw = s(&isccw, &msccw, &t111, kT, &esccw)
+var sKGsb = f("Message", &pString, nil, &t112, ks, &eKGsb)
+var sjrLw = s(&ijrLw, &mjrLw, nil, ke, &ejrLw)
+var sHBzh = f("STANDARD", &pUnit, nil, nil, kT, &eHBzh)
+var sN8Tp = f("ROUTER_OUTPUT", &pUnit, nil, nil, kT, &eN8Tp)
+var sGwNN = s(&iGwNN, &mGwNN, nil, kL, &eGwNN)
+var somG7 = f("member", &ijrLw, &mjrLw, nil, ke, &eomG7)
+var sNJXw = s(&iNJXw, &mNJXw, nil, ke, &eNJXw)
+var sPaVg = f("VIDEO", &pUnit, nil, nil, kT, &ePaVg)
+var sPtKS = f("AUDIO", &pUnit, nil, nil, kT, &ePtKS)
+var sW5W6 = f("DATA", &pUnit, nil, nil, kT, &eW5W6)
+var s2wfk = f("UNKNOWN", &pUnit, nil, nil, kT, &e2wfk)
+var sJPA7 = s(&iJPA7, &mJPA7, nil, kT, &eJPA7)
+var sZ815 = f("PrimarySource", &pString, nil, &t471, ks, &eZ815)
+var scspI = s(&icspI, &mcspI, nil, ke, &ecspI)
+var s4S5Z = f("OWNED", &pUnit, nil, nil, kT, &e4S5Z)
+var sCG1k = f("ENTITLED", &pUnit, nil, nil, kT, &eCG1k)
+var sQ090 = s(&iQ090, &mQ090, nil, kT, &eQ090)
+var sZbzv = f("SourceAddress", &pString, nil, &t472, ks, &eZbzv)
+var sxC6x = f("SourcePort", &pInteger, nil, &t473, ki, &exC6x)
+var sTKSc = f("MinimumLatencyMilliseconds", &pLong, nil, &t474, kl, &eTKSc)
+var saL1H = f("StreamId", &pString, nil, &t133, ks, &eaL1H)
+var sg5Z5 = f("DecryptionConfiguration", &imDuz, &mmDuz, &t192, kT, &eg5Z5)
+var sf5Oq = s(&if5Oq, &mf5Oq, nil, kT, &ef5Oq)
+var swxwd = f("DestinationAddress", &pString, nil, &t385, ks, &ewxwd)
+var sWcfy = f("DestinationPort", &pInteger, nil, &t172, ki, &eWcfy)
+var sVsQf = f("MinimumLatencyMilliseconds", &pLong, nil, &t474, kl, &eVsQf)
+var sSXbl = f("StreamId", &pString, nil, &t133, ks, &eSXbl)
+var scvB7 = f("EncryptionConfiguration", &ivit6, &mvit6, &t467, kT, &ecvB7)
+var sXhJ2 = s(&iXhJ2, &mXhJ2, nil, kT, &eXhJ2)
+var sXqgL = f("SourceListenerPort", &pInteger, nil, &t449, ki, &eXqgL)
+var sNCoj = f("MinimumLatencyMilliseconds", &pLong, nil, &t474, kl, &eNCoj)
+var saspE = f("EncryptionPassphrase", &iQOtS, &mQOtS, &t475, kT, &easpE)
+var skhdG = s(&ikhdG, &mkhdG, nil, kT, &ekhdG)
+var szfeB = f("DestinationIngestPort", &pInteger, nil, &t386, ki, &ezfeB)
+var sOTLB = f("MinimumLatencyMilliseconds", &pLong, nil, &t474, kl, &eOTLB)
+var srNVz = f("EncryptionPassphrase", &iQOtS, &mQOtS, &t475, kT, &erNVz)
+var smDuz = s(&imDuz, &mmDuz, nil, kT, &emDuz)
+var sDnq7 = f("EncryptionKey", &iAmU0, &mAmU0, &t476, kT, &eDnq7)
+var svit6 = s(&ivit6, &mvit6, nil, kT, &evit6)
+var sXYeW = f("EncryptionKey", &iAmU0, &mAmU0, &t476, kT, &eXYeW)
+var sndku = s(&indku, &mndku, nil, kT, &endku)
+var sfqqT = f("Port", &pInteger, nil, &t102, ki, &efqqT)
+var sX5iL = f("MinimumLatencyMilliseconds", &pLong, nil, &t474, kl, &eX5iL)
+var swOds = f("DecryptionConfiguration", &imDuz, &mmDuz, &t192, kT, &ewOds)
+var skfe5 = s(&ikfe5, &mkfe5, nil, kT, &ekfe5)
+var stgo1 = f("Port", &pInteger, nil, &t102, ki, &etgo1)
+var sGAxQ = f("MinimumLatencyMilliseconds", &pLong, nil, &t474, kl, &eGAxQ)
+var sUi0S = f("EncryptionConfiguration", &ivit6, &mvit6, &t467, kT, &eUi0S)
+var sMydi = s(&iMydi, &mMydi, nil, kT, &eMydi)
+var slOBo = f("DestinationAddress", &pString, nil, &t385, ks, &elOBo)
+var sXx7Y = f("DestinationIngestPort", &pInteger, nil, &t386, ki, &eXx7Y)
+var sifgY = f("MinimumLatencyMilliseconds", &pLong, nil, &t474, kl, &eifgY)
+var sEfei = f("StreamId", &pString, nil, &t133, ks, &eEfei)
+var sAxhw = f("EncryptionPassphrase", &iQOtS, &mQOtS, &t475, kT, &eAxhw)
+var sLm83 = s(&iLm83, &mLm83, nil, kT, &eLm83)
+var sk5Hw = f("SourceListenerPort", &pInteger, nil, &t449, ki, &ek5Hw)
+var sDcDx = f("SourceAddress", &pString, nil, &t472, ks, &eDcDx)
+var sjpN2 = f("MinimumLatencyMilliseconds", &pLong, nil, &t474, kl, &ejpN2)
+var sxti7 = f("StreamId", &pString, nil, &t133, ks, &exti7)
+var smTga = f("EncryptionPassphrase", &iQOtS, &mQOtS, &t475, kT, &emTga)
+var sBhoi = s(&iBhoi, nil, nil, kT, &eBhoi)
+var sC3aH = s(&iC3aH, &mC3aH, nil, kT, &eC3aH)
+var sVMWu = f("Name", &pString, nil, &t99, ks, &eVMWu)
+var sL83y = f("DestinationNetworkingConfiguration", &iGPhG, &mGPhG, &t477, kU, &eL83y)
+var s1SEe = f("ProtocolConfiguration", &iPpUx, &mPpUx, &t478, kU, &e1SEe)
+var s2nEN = f("DestinationNetworkingType", &i4eXK, &m4eXK, &t479, ke, &e2nEN)
+var sz3gJ = f("Protocol", &ibO4S, &mbO4S, &t103, ke, &ez3gJ)
+var sYTNX = s(&iYTNX, &mYTNX, nil, kT, &eYTNX)
+var sstSO = f("SourceIpAddress", &pString, nil, &t236, ks, &estSO)
+var s9S37 = f("SourceListenerPort", &pInteger, nil, &t449, ki, &e9S37)
+var sH5nF = f("SourceEncryptionType", &iUPpg, &mUPpg, &t403, ke, &eH5nF)
+var sNKNu = f("SourceEncryptionConfiguration", &iIY0O, &mIY0O, &t404, kU, &eNKNu)
+var sA4V0 = f("SourceEndpointType", &ijrLw, &mjrLw, &t405, ke, &eA4V0)
+var sGPhG = s(&iGPhG, &mGPhG, nil, kU, &eGPhG)
+var sOF46 = f("Public", &ihkIP, &mhkIP, &t417, kT, &eOF46)
+var s6ndV = f("Vpc", &izXLJ, &mzXLJ, &t418, kT, &e6ndV)
+var sPpUx = s(&iPpUx, &mPpUx, nil, kU, &ePpUx)
+var sPV1c = f("Rist", &iU8Ex, &mU8Ex, &t238, kT, &ePV1c)
+var sSCCn = f("SrtListener", &iMydi, &mMydi, &t239, kT, &eSCCn)
+var soJKZ = f("SrtCaller", &iXhJ2, &mXhJ2, &t240, kT, &eoJKZ)
+var s4zVf = f("Rtp", &iUP44, &mUP44, &t241, kT, &e4zVf)
+var sHOoG = s(&iHOoG, &mHOoG, nil, kT, &eHOoG)
+var sZOl2 = f("NetworkInterfaceArn", &igAxu, nil, &t231, ks, &eZOl2)
+var svF9d = f("ProtocolConfiguration", &i3Tjg, &m3Tjg, &t478, kU, &evF9d)
+var s0KoR = f("Protocol", &i8see, &m8see, &t103, ke, &e0KoR)
+var saCJs = s(&iaCJs, &maCJs, nil, kT, &eaCJs)
+var seDqe = f("SourceIpAddress", &pString, nil, &t236, ks, &eeDqe)
+var sw6q4 = f("RtmpPush", &ivBjC, &mvBjC, &t237, kT, &ew6q4)
+var s5XF0 = s(&i5XF0, &m5XF0, nil, kT, &e5XF0)
+var sPPhF = f("NetworkInterfaceArn", &igAxu, nil, &t231, ks, &ePPhF)
+var sJDeE = f("ProtocolConfiguration", &i9PY5, &m9PY5, &t478, kU, &eJDeE)
+var soIXO = f("Protocol", &iUw5p, &mUw5p, &t103, ke, &eoIXO)
+var sfx4R = s(&ifx4R, &mfx4R, nil, kT, &efx4R)
+var saoEF = f("DestinationIpAddress", &pString, nil, &t480, ks, &eaoEF)
+var sccQN = s(&iccQN, nil, nil, kT, &eccQN)
+var sXSlc = s(&iXSlc, &mXSlc, nil, kT, &eXSlc)
+var s7D25 = f("Name", &pString, nil, &t99, ks, &e7D25)
+var sXNt7 = f("SourceNetworkingConfiguration", &iuOyp, &muOyp, &t481, kU, &eXNt7)
+var siMBs = f("ProtocolConfiguration", &i2svt, &m2svt, &t478, kU, &eiMBs)
+var sRx4z = f("SourceNetworkingType", &iwIWq, &mwIWq, &t482, ke, &eRx4z)
+var s1hHe = f("Protocol", &i7q2V, &m7q2V, &t103, ke, &e1hHe)
+var ses46 = s(&ies46, &mes46, nil, kT, &ees46)
+var s9cq1 = f("DestinationIpAddress", &pString, nil, &t480, ks, &e9cq1)
+var sqePS = f("DestinationIngestPort", &pInteger, nil, &t386, ki, &eqePS)
+var ssLHi = f("DestinationDecryptionType", &iUPpg, &mUPpg, &t429, ke, &esLHi)
+var svAkz = f("DestinationDecryptionConfiguration", &iIY0O, &mIY0O, &t430, kU, &evAkz)
+var s9fhb = f("DestinationEndpointType", &iQYGk, &mQYGk, &t431, ke, &e9fhb)
+var suOyp = s(&iuOyp, &muOyp, nil, kU, &euOyp)
+var saNCh = f("Public", &iKTtK, &mKTtK, &t417, kT, &eaNCh)
+var scIyO = f("Vpc", &imZGw, &mmZGw, &t418, kT, &ecIyO)
+var s2svt = s(&i2svt, &m2svt, nil, kU, &e2svt)
+var spcGW = f("Rist", &ixzR9, &mxzR9, &t238, kT, &epcGW)
+var sJwLT = f("SrtListener", &iLm83, &mLm83, &t239, kT, &eJwLT)
+var sj4uw = f("SrtCaller", &ikhdG, &mkhdG, &t240, kT, &ej4uw)
+var sCTxp = f("Rtp", &i7YeW, &m7YeW, &t241, kT, &eCTxp)
+var sinni = s(&iinni, &minni, nil, ke, &einni)
+var speq1 = f("ENABLED", &pUnit, nil, nil, kT, &epeq1)
+var saT3v = f("DISABLED", &pUnit, nil, nil, kT, &eaT3v)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var s4FTj = f("STANDBY", &pUnit, nil, nil, kT, &e4FTj)
+var sPmoZ = f("ACTIVE", &pUnit, nil, nil, kT, &ePmoZ)
+var s3GSM = f("UPDATING", &pUnit, nil, nil, kT, &e3GSM)
+var sMV68 = f("DELETING", &pUnit, nil, nil, kT, &eMV68)
+var skxd5 = f("STARTING", &pUnit, nil, nil, kT, &ekxd5)
+var smaqv = f("STOPPING", &pUnit, nil, nil, kT, &emaqv)
+var sxIP4 = f("ERROR", &pUnit, nil, nil, kT, &exIP4)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sSrsM = s(&iSrsM, &mSrsM, nil, ke, &eSrsM)
+var sQ5un = f("SDR", &pUnit, nil, nil, kT, &eQ5un)
+var s1oBP = f("PQ", &pUnit, nil, nil, kT, &e1oBP)
+var siTBt = f("HLG", &pUnit, nil, nil, kT, &eiTBt)
+var sbJuK = f("LINEAR", &pUnit, nil, nil, kT, &ebJuK)
+var sMcwE = f("BT2100LINPQ", &pUnit, nil, nil, kT, &eMcwE)
+var sRBVr = f("BT2100LINHLG", &pUnit, nil, nil, kT, &eRBVr)
+var s65UY = f("ST2065_1", &pUnit, nil, nil, kT, &e65UY)
+var sT4Ka = f("ST428_1", &pUnit, nil, nil, kT, &eT4Ka)
+var szuJ8 = f("DENSITY", &pUnit, nil, nil, kT, &ezuJ8)
+var sCPd4 = s(&iCPd4, &mCPd4, nil, kT, &eCPd4)
+var s6vyj = f("FlowArn", &pString, nil, &t97, ks, &e6vyj)
+var sYlCd = f("Thumbnail", &pString, nil, &t415, ks, &eYlCd)
+var sRV4e = f("ThumbnailMessages", &iQjbR, &mQjbR, &t414, kL, &eRV4e)
+var s7uPE = f("Timecode", &pString, nil, &t416, ks, &e7uPE)
+var svGjI = f("Timestamp", &pTimestamp, nil, &t412, kt, &evGjI)
+var sxDfl = s(&ixDfl, &mxDfl, nil, ke, &exDfl)
+var s92dD = f("ENABLED", &pUnit, nil, nil, kT, &e92dD)
+var s7oUk = f("DISABLED", &pUnit, nil, nil, kT, &e7oUk)
+var srxT3 = s(&irxT3, &mrxT3, nil, kT, &erxT3)
+var sXeb3 = f("EncryptionType", &i17cW, &m17cW, &t301, ke, &eXeb3)
+var sAHh2 = f("EncryptionConfiguration", &ixVK7, &mxVK7, &t467, kU, &eAHh2)
+var sxVK7 = s(&ixVK7, &mxVK7, nil, kU, &exVK7)
+var swoSc = f("Public", &i4B0U, nil, &t417, kT, &ewoSc)
+var s17cW = s(&i17cW, &m17cW, nil, ke, &e17cW)
+var s54W3 = f("PUBLIC", &pUnit, nil, nil, kT, &e54W3)
+var srBxz = s(&irBxz, &mrBxz, &t483, kT, &erBxz)
+var suCcj = f("Message", &pString, nil, &t112, ks, &euCcj)
+var sIg8e = s(&iIg8e, &mIg8e, nil, kT, &eIg8e)
+var sasWI = f("CidrAllowList", &i6GzZ, &m6GzZ, &t124, kL, &easWI)
+var sevvp = f("MaxBitrate", &pInteger, nil, &t110, ki, &eevvp)
+var seB1J = f("MaxLatency", &pInteger, nil, &t127, ki, &eeB1J)
+var sneFt = f("MaxSyncBuffer", &pInteger, nil, &t445, ki, &eneFt)
+var sEO2W = f("MinLatency", &pInteger, nil, &t129, ki, &eEO2W)
+var sbcKC = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &ebcKC)
+var swLPM = f("RemoteId", &pString, nil, &t130, ks, &ewLPM)
+var syUeH = f("SenderControlPort", &pInteger, nil, &t131, ki, &eyUeH)
+var sKqWy = f("SenderIpAddress", &pString, nil, &t447, ks, &eKqWy)
+var s79Lh = f("SmoothingLatency", &pInteger, nil, &t132, ki, &e79Lh)
+var s4Zp8 = f("SourceListenerAddress", &pString, nil, &t448, ks, &e4Zp8)
+var s6roK = f("SourceListenerPort", &pInteger, nil, &t449, ki, &e6roK)
+var sdWxP = f("StreamId", &pString, nil, &t133, ks, &edWxP)
+var sm4q2 = f("NdiSpeedHqQuality", &pInteger, nil, &t136, ki, &em4q2)
+var soSIl = f("NdiProgramName", &pString, nil, &t137, ks, &eoSIl)
+var sWcFg = f("NdiSourceSettings", &i24xE, &m24xE, &t453, kT, &eWcFg)
+var sTn6p = f("NdiOutputTimecodeSource", &iVf8p, &mVf8p, &t141, ke, &eTn6p)
+var sTnwQ = f("NdiAudioReferenceLevel", &iiXQd, nil, &t142, ki, &eTnwQ)
+var skPnE = f("RtmpPushSourceSettings", &iLSBE, &mLSBE, &t484, kT, &ekPnE)
+var sDEng = f("RtmpPushOutputSettings", &iBTRu, &mBTRu, &t485, kT, &eDEng)
+var sGGSW = s(&iGGSW, &mGGSW, nil, kT, &eGGSW)
+var s9zpj = f("Programs", &iMxrg, &mMxrg, &t486, kL, &e9zpj)
+var sUjZc = f("TsId", &pInteger, nil, &t487, ki, &eUjZc)
+var spnHO = s(&ipnHO, &mpnHO, nil, kT, &epnHO)
+var s49Ih = f("Channels", &pInteger, nil, &t343, ki, &e49Ih)
+var sdZJM = f("Codec", &pString, nil, &t339, ks, &edZJM)
+var svF97 = f("Color", &iU3xT, &mU3xT, &t340, kT, &evF97)
+var sPs7L = f("FrameRate", &pString, nil, &t342, ks, &ePs7L)
+var sS8C2 = f("FrameResolution", &iHAaV, &mHAaV, &t341, kT, &eS8C2)
+var sHm2f = f("Pid", &pInteger, nil, &t488, ki, &eHm2f)
+var sY135 = f("SampleRate", &pInteger, nil, &t344, ki, &eY135)
+var sEcN4 = f("SampleSize", &pInteger, nil, &t432, ki, &eEcN4)
+var sxitN = f("ScanMode", &ivQbf, &mvQbf, &t261, ke, &exitN)
+var sssEZ = f("StreamType", &pString, nil, &t338, ks, &essEZ)
+var skLaB = f("Language", &pString, nil, &t433, ks, &ekLaB)
+var sNewg = s(&iNewg, &mNewg, nil, kU, &eNewg)
+var sO2HQ = f("Passthrough", &iUyKB, nil, &t369, kT, &eO2HQ)
+var suRfb = f("Set", &pInteger, nil, &t370, ki, &euRfb)
+var s6z3V = s(&i6z3V, &m6z3V, nil, kT, &e6z3V)
+var sMtPS = f("PcrPid", &pInteger, nil, &t489, ki, &eMtPS)
+var srYOK = f("ProgramName", &pString, nil, &t490, ks, &erYOK)
+var sADao = f("ProgramNumber", &pInteger, nil, &t459, ki, &eADao)
+var s7CBp = f("ProgramPid", &pInteger, nil, &t491, ki, &e7CBp)
+var sj1pQ = f("Streams", &iaz1r, &maz1r, &t337, kL, &ej1pQ)
+var skJdf = s(&ikJdf, &mkJdf, nil, kT, &ekJdf)
+var sFb53 = f("FlowArn", &pString, nil, &t97, ks, &eFb53)
+var s5OdY = f("FlowVpcInterfaceAttachment", &ifwzW, &mfwzW, &t98, kT, &e5OdY)
+var suAZG = s(&iuAZG, &muAZG, nil, kT, &euAZG)
+var s7df3 = f("IpAddress", &pString, nil, &t100, ks, &e7df3)
+var ssxgY = f("NetworkName", &pString, nil, &t101, ks, &esxgY)
+var sXHe6 = f("Port", &pInteger, nil, &t102, ki, &eXHe6)
+var swiWL = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &ewiWL)
+var sB3Es = f("Ttl", &pInteger, nil, &t104, ki, &eB3Es)
+var sLhUm = s(&iLhUm, &mLhUm, nil, kT, &eLhUm)
+var sM2Fe = f("MulticastIp", &pString, nil, &t105, ks, &eM2Fe)
+var sntCz = f("MulticastSourceSettings", &inj3y, &mnj3y, &t106, kT, &entCz)
+var suHPQ = f("NetworkName", &pString, nil, &t101, ks, &euHPQ)
+var syMef = f("Port", &pInteger, nil, &t102, ki, &eyMef)
+var shToy = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &ehToy)
+var sdAX3 = s(&idAX3, &mdAX3, nil, kT, &edAX3)
+var s7I7m = f("MaxBitrate", &pInteger, nil, &t110, ki, &e7I7m)
+var s1CrB = s(&i1CrB, &m1CrB, nil, kT, &e1CrB)
+var sEZvT = f("Algorithm", &iE1p3, &mE1p3, &t208, ke, &eEZvT)
+var sHkRs = f("ConstantInitializationVector", &pString, nil, &t209, ks, &eHkRs)
+var sejOR = f("DeviceId", &pString, nil, &t210, ks, &eejOR)
+var sb45R = f("KeyType", &ifzFe, &mfzFe, &t211, ke, &eb45R)
+var sZovT = f("Region", &pString, nil, &t212, ks, &eZovT)
+var sBz01 = f("ResourceId", &pString, nil, &t213, ks, &eBz01)
+var szUPf = f("RoleArn", &pString, nil, &t214, ks, &ezUPf)
+var sfYNS = f("SecretArn", &pString, nil, &t215, ks, &efYNS)
+var sIZFT = f("Url", &pString, nil, &t216, ks, &eIZFT)
+var semRe = s(&iemRe, &memRe, nil, kT, &eemRe)
+var sOTB8 = f("FailoverMode", &iZmue, &mZmue, &t228, ke, &eOTB8)
+var szVa1 = f("RecoveryWindow", &pInteger, nil, &t229, ki, &ezVa1)
+var sHFkP = f("SourcePriority", &iJPA7, &mJPA7, &t230, kT, &eHFkP)
+var sP9J8 = f("State", &iinni, &minni, &t150, ke, &eP9J8)
+var szltN = s(&izltN, &mzltN, nil, kT, &ezltN)
+var s0OJV = f("BridgeArn", &pString, nil, &t152, ks, &e0OJV)
+var seNNK = f("VpcInterfaceAttachment", &ifwzW, &mfwzW, &t134, kT, &eeNNK)
+var sg91x = s(&ig91x, &mg91x, nil, kT, &eg91x)
+var sM08s = f("MaxBitrate", &pInteger, nil, &t110, ki, &eM08s)
+var sN4Gb = f("MaxOutputs", &pInteger, nil, &t113, ki, &eN4Gb)
+var smYoK = s(&imYoK, &mmYoK, nil, kT, &emYoK)
+var svcah = f("MaintenanceDay", &ipxpq, &mpxpq, &t114, ke, &evcah)
+var svV4p = f("MaintenanceScheduledDate", &pString, nil, &t304, ks, &evV4p)
+var sGOFY = f("MaintenanceStartHour", &pString, nil, &t115, ks, &eGOFY)
+var s4lkJ = s(&i4lkJ, &m4lkJ, nil, ke, &e4lkJ)
+var sOwe4 = f("BT709", &pUnit, nil, nil, kT, &eOwe4)
+var smt2D = f("BT470M", &pUnit, nil, nil, kT, &emt2D)
+var sYAnz = f("BT470BG", &pUnit, nil, nil, kT, &eYAnz)
+var sfCdO = f("BT601", &pUnit, nil, nil, kT, &efCdO)
+var s7b8m = f("SMPTE240M", &pUnit, nil, nil, kT, &e7b8m)
+var sJhn6 = f("GENERIC_FILM", &pUnit, nil, nil, kT, &eJhn6)
+var svzan = f("BT2020", &pUnit, nil, nil, kT, &evzan)
+var s78id = f("SMPTE428", &pUnit, nil, nil, kT, &e78id)
+var szgEU = f("SMPTE431", &pUnit, nil, nil, kT, &ezgEU)
+var sOBpP = f("SMPTE432", &pUnit, nil, nil, kT, &eOBpP)
+var soURC = s(&ioURC, &moURC, nil, ke, &eoURC)
+var sGZGt = f("IDENTITY", &pUnit, nil, nil, kT, &eGZGt)
+var ssVLf = f("BT709", &pUnit, nil, nil, kT, &esVLf)
+var s6d50 = f("FCC", &pUnit, nil, nil, kT, &e6d50)
+var sWLQ9 = f("BT470BG", &pUnit, nil, nil, kT, &eWLQ9)
+var sejdT = f("BT601", &pUnit, nil, nil, kT, &eejdT)
+var saFwC = f("SMPTE240M", &pUnit, nil, nil, kT, &eaFwC)
+var shXsC = f("YCGCO", &pUnit, nil, nil, kT, &ehXsC)
+var s3F0L = f("BT2020_NCL", &pUnit, nil, nil, kT, &e3F0L)
+var sAn6b = f("BT2020_CL", &pUnit, nil, nil, kT, &eAn6b)
+var svWM0 = f("SMPTE2085", &pUnit, nil, nil, kT, &evWM0)
+var srFGQ = f("CHROMATICITY_DERIVED_NCL", &pUnit, nil, nil, kT, &erFGQ)
+var scinB = f("CHROMATICITY_DERIVED_CL", &pUnit, nil, nil, kT, &ecinB)
+var sRytP = f("BT2100_ICTCP", &pUnit, nil, nil, kT, &eRytP)
+var sfSet = f("IPT_C2", &pUnit, nil, nil, kT, &efSet)
+var s8L10 = s(&i8L10, &m8L10, nil, kT, &e8L10)
+var sbqS0 = f("BlackFrames", &iV7zo, &mV7zo, &t169, kT, &ebqS0)
+var sOC9c = f("FrozenFrames", &iIJs6, &mIJs6, &t170, kT, &eOC9c)
+var s2v80 = s(&i2v80, &m2v80, nil, ke, &e2v80)
+var sFbqf = f("BT709", &pUnit, nil, nil, kT, &eFbqf)
+var sMGOJ = f("BT470M", &pUnit, nil, nil, kT, &eMGOJ)
+var sNEJv = f("BT470BG", &pUnit, nil, nil, kT, &eNEJv)
+var sKww7 = f("BT601", &pUnit, nil, nil, kT, &eKww7)
+var s0sEA = f("SMPTE240M", &pUnit, nil, nil, kT, &e0sEA)
+var s5JKX = f("LINEAR", &pUnit, nil, nil, kT, &e5JKX)
+var sw1gr = f("LOG100", &pUnit, nil, nil, kT, &ew1gr)
+var s4hDA = f("LOG316", &pUnit, nil, nil, kT, &e4hDA)
+var srPT1 = f("IEC61966_2_4", &pUnit, nil, nil, kT, &erPT1)
+var sidVU = f("BT1361_ECG", &pUnit, nil, nil, kT, &eidVU)
+var sJuFK = f("IEC61966_2_1", &pUnit, nil, nil, kT, &eJuFK)
+var s3Mek = f("BT2020_10", &pUnit, nil, nil, kT, &e3Mek)
+var sUCiz = f("BT2020_12", &pUnit, nil, nil, kT, &eUCiz)
+var scl6y = f("BT2100_PQ", &pUnit, nil, nil, kT, &ecl6y)
+var s9Npk = f("SMPTE428", &pUnit, nil, nil, kT, &e9Npk)
+var sRjR0 = f("BT2100_HLG", &pUnit, nil, nil, kT, &eRjR0)
+var szXLJ = s(&izXLJ, &mzXLJ, nil, kT, &ezXLJ)
+var sqMcW = f("SecurityGroupIds", &iUtfC, &mUtfC, &t492, kL, &eqMcW)
+var sLlBJ = f("SubnetId", &pString, nil, &t493, ks, &eLlBJ)
+var sP94H = s(&iP94H, &mP94H, nil, kT, &eP94H)
+var sslOq = f("Name", &pString, nil, &t99, ks, &eslOq)
+var sjC59 = f("NetworkInterfaceIds", &i6GzZ, &m6GzZ, &t494, kL, &ejC59)
+var sXlL9 = f("NetworkInterfaceType", &igVy5, &mgVy5, &t295, ke, &eXlL9)
+var s7Rsq = f("RoleArn", &pString, nil, &t214, ks, &e7Rsq)
+var sqQ1F = f("SecurityGroupIds", &i6GzZ, &m6GzZ, &t492, kL, &eqQ1F)
+var s1PUQ = f("SubnetId", &pString, nil, &t493, ks, &e1PUQ)
+var sfwzW = s(&ifwzW, &mfwzW, nil, kT, &efwzW)
+var sqik1 = f("VpcInterfaceName", &pString, nil, &t450, ks, &eqik1)
+var s8L7A = s(&i8L7A, &m8L7A, nil, kT, &e8L7A)
+var soLGI = f("Name", &pString, nil, &t99, ks, &eoLGI)
+var s0i3k = f("NetworkInterfaceType", &igVy5, &mgVy5, &t295, ke, &e0i3k)
+var sqC1n = f("RoleArn", &pString, nil, &t214, ks, &eqC1n)
+var sBjrJ = f("SecurityGroupIds", &i6GzZ, &m6GzZ, &t492, kL, &eBjrJ)
+var sAHUv = f("SubnetId", &pString, nil, &t493, ks, &eAHUv)
+var sDjBX = f("VpcInterfaceTags", &ixlkq, &mxlkq, &t495, kM, &eDjBX)
+var somAO = s(&iomAO, &momAO, nil, kT, &eomAO)
+var sc9ff = f("SecurityGroupIds", &iUtfC, &mUtfC, &t492, kL, &ec9ff)
+var syx8K = f("SubnetId", &pString, nil, &t493, ks, &eyx8K)
+var smZGw = s(&imZGw, &mmZGw, nil, kT, &emZGw)
+var s1orI = f("SecurityGroupIds", &iUtfC, &mUtfC, &t492, kL, &e1orI)
+var swKqM = f("SubnetId", &pString, nil, &t493, ks, &ewKqM)
+var sV4DP = s(&iV4DP, &mV4DP, nil, kT, &eV4DP)
+var sOUCL = f("Start", &pTimestamp, nil, &t496, kt, &eOUCL)
+var sd6N4 = f("End", &pTimestamp, nil, &t497, kt, &ed6N4)
+var szUqJ = f("ScheduledTime", &pTimestamp, nil, &t498, kt, &ezUqJ)
+var sytod = s(&iytod, &mytod, nil, kT, &eytod)
+var sU4Uk = f("BridgeArn", &iOJQr, nil, &t499, ks, &eU4Uk)
+var seZTt = f("Outputs", &inOhz, &mnOhz, &t157, kL, &eeZTt)
+var sB4gb = s(&iB4gb, &mB4gb, nil, kT, &eB4gb)
+var sPiu8 = f("BridgeArn", &pString, nil, &t152, ks, &ePiu8)
+var swtQy = f("Outputs", &ixeFd, &mxeFd, &t157, kL, &ewtQy)
+var skIcM = s(&ikIcM, &mkIcM, nil, kT, &ekIcM)
+var sfXga = f("BridgeArn", &iOJQr, nil, &t499, ks, &efXga)
+var s372f = f("Sources", &i5IiY, &m5IiY, &t160, kL, &e372f)
+var sCYzc = s(&iCYzc, &mCYzc, nil, kT, &eCYzc)
+var soK8x = f("BridgeArn", &pString, nil, &t152, ks, &eoK8x)
+var sGkEk = f("Sources", &iC7SK, &mC7SK, &t160, kL, &eGkEk)
+var szUpD = s(&izUpD, &mzUpD, nil, kT, &ezUpD)
+var szeTO = f("FlowArn", &iWfx9, nil, &t499, ks, &ezeTO)
+var sncXf = f("MediaStreams", &isOVo, &msOVo, &t246, kL, &encXf)
+var sqvXB = s(&iqvXB, &mqvXB, nil, kT, &eqvXB)
+var s5xqE = f("FlowArn", &pString, nil, &t97, ks, &e5xqE)
+var sP3yL = f("MediaStreams", &iyGk0, &myGk0, &t246, kL, &eP3yL)
+var s1Cvq = s(&i1Cvq, &m1Cvq, nil, kT, &e1Cvq)
+var sVK3s = f("FlowArn", &iWfx9, nil, &t499, ks, &eVK3s)
+var sr6OA = f("Outputs", &ipTIx, &mpTIx, &t157, kL, &er6OA)
+var sudUS = s(&iudUS, &mudUS, nil, kT, &eudUS)
+var simln = f("FlowArn", &pString, nil, &t97, ks, &eimln)
+var sRseI = f("Outputs", &i2qcX, &m2qcX, &t157, kL, &eRseI)
+var sPUIv = s(&iPUIv, &mPUIv, nil, kT, &ePUIv)
+var sXact = f("FlowArn", &iWfx9, nil, &t499, ks, &eXact)
+var stP4w = f("Sources", &iVKnn, &mVKnn, &t160, kL, &etP4w)
+var suuD3 = s(&iuuD3, &muuD3, nil, kT, &euuD3)
+var sGZWR = f("FlowArn", &pString, nil, &t97, ks, &eGZWR)
+var sa6fC = f("Sources", &ipUQG, &mpUQG, &t160, kL, &ea6fC)
+var sSgnP = s(&iSgnP, &mSgnP, nil, kT, &eSgnP)
+var stHJo = f("FlowArn", &iWfx9, nil, &t499, ks, &etHJo)
+var svJ2F = f("VpcInterfaces", &izbM8, &mzbM8, &t249, kL, &evJ2F)
+var s3lqF = s(&i3lqF, &m3lqF, nil, kT, &e3lqF)
+var s8zMl = f("FlowArn", &pString, nil, &t97, ks, &e8zMl)
+var s2QNf = f("VpcInterfaces", &ixnI6, &mxnI6, &t249, kL, &e2QNf)
+var sxDtG = s(&ixDtG, &mxDtG, nil, kT, &exDtG)
+var sHNSF = f("Arns", &ieHWh, &meHWh, &t500, kL, &eHNSF)
+var s0mCW = s(&i0mCW, &m0mCW, nil, kT, &e0mCW)
+var sANFA = f("DestinationEndpoints", &ixiKk, &mxiKk, &t501, kL, &eANFA)
+var snpMT = f("Errors", &iFk7s, &mFk7s, &t325, kL, &enpMT)
+var sa0vt = s(&ia0vt, &ma0vt, nil, kT, &ea0vt)
+var svn15 = f("Arns", &iJhpB, &mJhpB, &t500, kL, &evn15)
+var seweN = s(&ieweN, &meweN, nil, kT, &eeweN)
+var sEzZA = f("RouterInputs", &ivwv6, &mvwv6, &t502, kL, &eEzZA)
+var saCRJ = f("Errors", &i0giJ, &m0giJ, &t325, kL, &eaCRJ)
+var sKL1J = s(&iKL1J, &mKL1J, nil, kT, &eKL1J)
+var s5hK8 = f("Arns", &iyBDP, &myBDP, &t500, kL, &e5hK8)
+var sEhSI = s(&iEhSI, &mEhSI, nil, kT, &eEhSI)
+var sZV6x = f("RouterNetworkInterfaces", &iNYMK, &mNYMK, &t503, kL, &eZV6x)
+var sNJku = f("Errors", &iamXv, &mamXv, &t325, kL, &eNJku)
+var s31tY = s(&i31tY, &m31tY, nil, kT, &e31tY)
+var s8aVz = f("Arns", &i8B4t, &m8B4t, &t500, kL, &e8aVz)
+var swMx4 = s(&iwMx4, &mwMx4, nil, kT, &ewMx4)
+var soxFl = f("RouterOutputs", &iHTNA, &mHTNA, &t504, kL, &eoxFl)
+var sDNMF = f("Errors", &ijHE6, &mjHE6, &t325, kL, &eDNMF)
+var sNtCw = s(&iNtCw, &mNtCw, nil, kT, &eNtCw)
+var s6WQW = f("Arns", &iMreH, &mMreH, &t500, kL, &e6WQW)
+var s5g4J = s(&i5g4J, &m5g4J, nil, kT, &e5g4J)
+var s0jm2 = f("SourceEndpoints", &iY1Y6, &mY1Y6, &t505, kL, &e0jm2)
+var szF23 = f("Errors", &iTOUp, &mTOUp, &t325, kL, &ezF23)
+var sdGHy = s(&idGHy, &mdGHy, nil, kT, &edGHy)
+var siC1C = f("DestinationEndpointArn", &i7XDz, nil, &t499, ks, &eiC1C)
+var s5rFG = f("SourceEndpointArn", &iLhz0, nil, &t506, ks, &e5rFG)
+var sLOTr = s(&iLOTr, &mLOTr, nil, kT, &eLOTr)
+var soTRy = f("DestinationEndpointArn", &i7XDz, nil, &t507, ks, &eoTRy)
+var sWz8t = f("DestinationEndpointName", &pString, nil, &t508, ks, &eWz8t)
+var sH97Y = f("SourceEndpointArn", &iLhz0, nil, &t506, ks, &eH97Y)
+var sRu9N = f("SourceEndpointName", &pString, nil, &t509, ks, &eRu9N)
+var szAvc = s(&izAvc, &mzAvc, nil, kT, &ezAvc)
+var saTDi = f("EgressGatewayBridge", &iE2nb, &mE2nb, &t155, kT, &eaTDi)
+var sIu5n = f("IngressGatewayBridge", &i10c4, &m10c4, &t156, kT, &eIu5n)
+var sgOMe = f("Name", &pString, nil, &t99, ks, &egOMe)
+var szIdn = f("Outputs", &inOhz, &mnOhz, &t157, kL, &ezIdn)
+var sRwPe = f("PlacementArn", &pString, nil, &t158, ks, &eRwPe)
+var sP0Ji = f("SourceFailoverConfig", &it3NI, &mt3NI, &t159, kT, &eP0Ji)
+var snynO = f("Sources", &i5IiY, &m5IiY, &t160, kL, &enynO)
+var sPRNF = s(&iPRNF, &mPRNF, nil, kT, &ePRNF)
+var sKeO3 = f("Bridge", &iPcSC, &mPcSC, &t510, kT, &eKeO3)
+var s1Ulm = s(&i1Ulm, &m1Ulm, nil, kT, &e1Ulm)
+var sHZps = f("AvailabilityZone", &pString, nil, &t177, ks, &eHZps)
+var snS9K = f("Entitlements", &iOqfQ, &mOqfQ, &t245, kL, &enS9K)
+var s1kZL = f("MediaStreams", &isOVo, &msOVo, &t246, kL, &e1kZL)
+var sESWC = f("Name", &pString, nil, &t99, ks, &eESWC)
+var sYzX0 = f("Outputs", &ipTIx, &mpTIx, &t157, kL, &eYzX0)
+var sqEV0 = f("Source", &inenj, &mnenj, &t247, kT, &eqEV0)
+var sRgIY = f("SourceFailoverConfig", &it3NI, &mt3NI, &t159, kT, &eRgIY)
+var s5xgd = f("Sources", &iVKnn, &mVKnn, &t160, kL, &e5xgd)
+var s0Ayc = f("VpcInterfaces", &izbM8, &mzbM8, &t249, kL, &e0Ayc)
+var s6xCE = f("Maintenance", &iq0Lk, &mq0Lk, &t250, kT, &e6xCE)
+var sZXZ7 = f("SourceMonitoringConfig", &iSGS9, &mSGS9, &t251, kT, &eZXZ7)
+var sJTEl = f("FlowSize", &i7Bst, &m7Bst, &t252, ke, &eJTEl)
+var srITP = f("NdiConfig", &i4V0R, &m4V0R, &t253, kT, &erITP)
+var sDehs = f("EncodingConfig", &it0Yw, &mt0Yw, &t254, kT, &eDehs)
+var sVFax = f("FlowTags", &ixlkq, &mxlkq, &t511, kM, &eVFax)
+var sqJO2 = s(&iqJO2, &mqJO2, nil, kT, &eqJO2)
+var sEOFb = f("Flow", &i5WqO, &m5WqO, &t512, kT, &eEOFb)
+var sy53g = s(&iy53g, &my53g, nil, kT, &ey53g)
+var svq22 = f("EgressCidrBlocks", &i6GzZ, &m6GzZ, &t266, kL, &evq22)
+var so52J = f("Name", &pString, nil, &t99, ks, &eo52J)
+var s4LNC = f("Networks", &iy0tT, &my0tT, &t270, kL, &e4LNC)
+var sdHXi = s(&idHXi, &mdHXi, nil, kT, &edHXi)
+var shbhI = f("Gateway", &iBGoM, &mBGoM, &t513, kT, &ehbhI)
+var sdWAY = s(&idWAY, &mdWAY, nil, kT, &edWAY)
+var sluRn = f("Name", &pString, nil, &t99, ks, &eluRn)
+var s9UOP = f("Configuration", &iiv9e, &miv9e, &t184, kU, &e9UOP)
+var sTzYr = f("MaximumBitrate", &pLong, nil, &t291, kl, &eTzYr)
+var sJEeT = f("RoutingScope", &iZmYa, &mZmYa, &t292, ke, &eJEeT)
+var sJXiZ = f("Tier", &iLW01, &mLW01, &t389, ke, &eJXiZ)
+var sA9Ox = f("RegionName", &pString, nil, &t176, ks, &eA9Ox)
+var sN3zR = f("AvailabilityZone", &pString, nil, &t177, ks, &eN3zR)
+var s7g5N = f("TransitEncryption", &iG5j5, &mG5j5, &t390, kT, &e7g5N)
+var sUZ5k = f("MaintenanceConfiguration", &iLMJx, &mLMJx, &t393, kU, &eUZ5k)
+var snRfV = f("Tags", &ixlkq, &mxlkq, &t194, kM, &enRfV)
+var s0GQt = f("ClientToken", &iMQq9, nil, &t514, ks, &e0GQt)
+var szMOE = f("ContentQualityAnalysisConfiguration", &iBga2, &mBga2, &t395, kU, &ezMOE)
+var sLqkH = s(&iLqkH, &mLqkH, nil, kT, &eLqkH)
+var slZkd = f("RouterInput", &i0Nuf, &m0Nuf, &t196, kT, &elZkd)
+var sqPBz = s(&iqPBz, &mqPBz, nil, kT, &eqPBz)
+var syYpj = f("Name", &pString, nil, &t99, ks, &eyYpj)
+var ssJHp = f("Configuration", &ihNxY, &mhNxY, &t184, kU, &esJHp)
+var s0TQ2 = f("RegionName", &pString, nil, &t176, ks, &e0TQ2)
+var sxAvK = f("Tags", &ixlkq, &mxlkq, &t194, kM, &exAvK)
+var sLmpw = f("ClientToken", &iMQq9, nil, &t514, ks, &eLmpw)
+var sI1cA = s(&iI1cA, &mI1cA, nil, kT, &eI1cA)
+var seeos = f("RouterNetworkInterface", &iLRUI, &mLRUI, &t515, kT, &eeeos)
+var st8ie = s(&it8ie, &mt8ie, nil, kT, &et8ie)
+var sLxHL = f("Name", &pString, nil, &t99, ks, &eLxHL)
+var sdwPI = f("Configuration", &iNnyZ, &mNnyZ, &t184, kU, &edwPI)
+var sEJjg = f("MaximumBitrate", &pLong, nil, &t291, kl, &eEJjg)
+var sBefS = f("RoutingScope", &iZmYa, &mZmYa, &t292, ke, &eBefS)
+var sc7jT = f("Tier", &iePv4, &mePv4, &t389, ke, &ec7jT)
+var slDb6 = f("RegionName", &pString, nil, &t176, ks, &elDb6)
+var s4KVD = f("AvailabilityZone", &pString, nil, &t177, ks, &e4KVD)
+var sgFlX = f("MaintenanceConfiguration", &iLMJx, &mLMJx, &t393, kU, &egFlX)
+var s25bG = f("Tags", &ixlkq, &mxlkq, &t194, kM, &e25bG)
+var seiog = f("FabricConfiguration", &iSP8i, &mSP8i, &t420, kT, &eeiog)
+var sFCZC = f("ClientToken", &iMQq9, nil, &t514, ks, &eFCZC)
+var sGcfC = f("Processors", &iNlWi, &mNlWi, &t421, kT, &eGcfC)
+var sMpn6 = s(&iMpn6, &mMpn6, nil, kT, &eMpn6)
+var sJrQv = f("RouterOutput", &iOpwc, &mOpwc, &t468, kT, &eJrQv)
+var s4PDQ = s(&i4PDQ, &m4PDQ, nil, kT, &e4PDQ)
+var svdXL = f("BridgeArn", &iOJQr, nil, &t499, ks, &evdXL)
+var sr0vB = s(&ir0vB, &mr0vB, nil, kT, &er0vB)
+var ssqVJ = f("BridgeArn", &pString, nil, &t152, ks, &esqVJ)
+var sfEQW = s(&ifEQW, &mfEQW, nil, kT, &efEQW)
+var scnwm = f("FlowArn", &iWfx9, nil, &t499, ks, &ecnwm)
+var sTTMl = s(&iTTMl, &mTTMl, nil, kT, &eTTMl)
+var sHx6Y = f("FlowArn", &pString, nil, &t97, ks, &eHx6Y)
+var sIHUQ = f("Status", &ic8Ol, &mc8Ol, &t248, ke, &eIHUQ)
+var sD1FP = s(&iD1FP, &mD1FP, nil, kT, &eD1FP)
+var sahnh = f("GatewayArn", &iC14m, nil, &t499, ks, &eahnh)
+var sQMfQ = s(&iQMfQ, &mQMfQ, nil, kT, &eQMfQ)
+var sSSUr = f("GatewayArn", &pString, nil, &t267, ks, &eSSUr)
+var s6foz = s(&i6foz, &m6foz, nil, kT, &e6foz)
+var shA4P = f("Arn", &i4cgp, nil, &t499, ks, &ehA4P)
+var sUqPs = s(&iUqPs, &mUqPs, nil, kT, &eUqPs)
+var sNxb5 = f("Arn", &i4cgp, nil, &t148, ks, &eNxb5)
+var sNpbe = f("Name", &pString, nil, &t99, ks, &eNpbe)
+var s9rCB = f("State", &iA78r, &mA78r, &t150, ke, &e9rCB)
+var sKGBI = s(&iKGBI, &mKGBI, nil, kT, &eKGBI)
+var syQqi = f("Arn", &igAxu, nil, &t499, ks, &eyQqi)
+var sTfuw = s(&iTfuw, &mTfuw, nil, kT, &eTfuw)
+var sqteK = f("Arn", &igAxu, nil, &t148, ks, &eqteK)
+var sLZ6a = f("Name", &pString, nil, &t99, ks, &eLZ6a)
+var swShc = f("State", &it5DE, &mt5DE, &t150, ke, &ewShc)
+var sF9eK = s(&iF9eK, &mF9eK, nil, kT, &eF9eK)
+var saXIx = f("Arn", &ii25I, nil, &t499, ks, &eaXIx)
+var sak4q = s(&iak4q, &mak4q, nil, kT, &eak4q)
+var sawnI = f("Arn", &ii25I, nil, &t148, ks, &eawnI)
+var sxzHS = f("Name", &pString, nil, &t99, ks, &exzHS)
+var sB5Wr = f("State", &ihAHi, &mhAHi, &t150, ke, &eB5Wr)
+var sKsiD = s(&iKsiD, &mKsiD, nil, kT, &eKsiD)
+var sTcPL = f("Arn", &i7XDz, nil, &t499, ks, &eTcPL)
+var sd3Yl = s(&id3Yl, &md3Yl, nil, kT, &ed3Yl)
+var s0IG1 = f("Arn", &i7XDz, nil, &t148, ks, &e0IG1)
+var sRaJT = f("Name", &pString, nil, &t99, ks, &eRaJT)
+var skQsJ = s(&ikQsJ, &mkQsJ, nil, kT, &ekQsJ)
+var sgzBs = f("Force", &pBoolean, nil, &t516, kz, &egzBs)
+var sLF9j = f("GatewayInstanceArn", &ixWqu, nil, &t499, ks, &eLF9j)
+var s2wtn = s(&i2wtn, &m2wtn, nil, kT, &e2wtn)
+var sR1n8 = f("GatewayInstanceArn", &pString, nil, &t273, ks, &eR1n8)
+var s0QLh = f("InstanceState", &iU9t0, &mU9t0, &t275, ke, &e0QLh)
+var smOYG = s(&imOYG, &mmOYG, nil, kT, &emOYG)
+var sLKVv = f("Arn", &iLhz0, nil, &t499, ks, &eLKVv)
+var sELxh = s(&iELxh, &mELxh, nil, kT, &eELxh)
+var sKMDr = f("Arn", &iLhz0, nil, &t148, ks, &eKMDr)
+var s3fuf = f("Name", &pString, nil, &t99, ks, &e3fuf)
+var sCHFQ = s(&iCHFQ, &mCHFQ, nil, kT, &eCHFQ)
+var sLKet = f("BridgeArn", &iOJQr, nil, &t499, ks, &eLKet)
+var siYvs = s(&iiYvs, &miYvs, nil, kT, &eiYvs)
+var s0h4P = f("Bridge", &iPcSC, &mPcSC, &t510, kT, &e0h4P)
+var sdcdR = s(&idcdR, &mdcdR, nil, kT, &edcdR)
+var sO7FW = f("FlowArn", &iWfx9, nil, &t499, ks, &eO7FW)
+var s7Za7 = s(&i7Za7, &m7Za7, nil, kT, &e7Za7)
+var sQypM = f("Flow", &i5WqO, &m5WqO, &t512, kT, &eQypM)
+var sw7Ss = f("Messages", &itTKK, &mtTKK, &t182, kT, &ew7Ss)
+var sxadH = s(&ixadH, &mxadH, nil, kT, &exadH)
+var sOjmP = f("FlowArn", &iWfx9, nil, &t499, ks, &eOjmP)
+var snHFW = s(&inHFW, &mnHFW, nil, kT, &enHFW)
+var s41Pt = f("FlowArn", &pString, nil, &t97, ks, &e41Pt)
+var sjtPl = f("Messages", &iQjbR, &mQjbR, &t182, kL, &ejtPl)
+var sYSWN = f("Timestamp", &pTimestamp, nil, &t412, kt, &eYSWN)
+var sHhVd = f("TransportMediaInfo", &iGGSW, &mGGSW, &t517, kT, &eHhVd)
+var skS94 = f("NdiInfo", &iZubc, &mZubc, &t518, kT, &ekS94)
+var sDw8c = f("RtmpInfo", &i7sGv, &m7sGv, &t410, kT, &eDw8c)
+var sTBW1 = s(&iTBW1, &mTBW1, nil, kT, &eTBW1)
+var sZ7te = f("FlowArn", &iWfx9, nil, &t499, ks, &eZ7te)
+var sWwZx = s(&iWwZx, &mWwZx, nil, kT, &eWwZx)
+var spjNw = f("ThumbnailDetails", &iCPd4, &mCPd4, &t519, kT, &epjNw)
+var s9I8b = s(&i9I8b, &m9I8b, nil, kT, &e9I8b)
+var sszJr = f("GatewayArn", &iC14m, nil, &t499, ks, &eszJr)
+var sVnxj = s(&iVnxj, &mVnxj, nil, kT, &eVnxj)
+var sQun8 = f("GatewayInstanceArn", &ixWqu, nil, &t499, ks, &eQun8)
+var srv3c = s(&irv3c, &mrv3c, nil, kT, &erv3c)
+var skVPI = f("GatewayInstance", &i7A4T, &m7A4T, &t520, kT, &ekVPI)
+var sXbMx = s(&iXbMx, &mXbMx, nil, kT, &eXbMx)
+var si5Pm = f("Gateway", &iBGoM, &mBGoM, &t513, kT, &ei5Pm)
+var slFZR = s(&ilFZR, &mlFZR, nil, kT, &elFZR)
+var sHhG5 = f("OfferingArn", &idhDO, nil, &t499, ks, &eHhG5)
+var soxIC = s(&ioxIC, &moxIC, nil, kT, &eoxIC)
+var s1zKz = f("Offering", &i43Pa, &m43Pa, &t521, kT, &e1zKz)
+var s09h1 = s(&i09h1, &m09h1, nil, kT, &e09h1)
+var sddaI = f("ReservationArn", &ihAax, nil, &t499, ks, &eddaI)
+var sbGV2 = s(&ibGV2, &mbGV2, nil, kT, &ebGV2)
+var sBjll = f("Reservation", &igEK8, &mgEK8, &t522, kT, &eBjll)
+var soYgP = s(&ioYgP, &moYgP, nil, kT, &eoYgP)
+var sRwqb = f("DestinationEndpointArn", &i7XDz, nil, &t499, ks, &eRwqb)
+var s7jt8 = f("SourceEndpointArn", &iLhz0, nil, &t506, ks, &e7jt8)
+var sgAwG = s(&igAwG, &mgAwG, nil, kT, &egAwG)
+var sneCS = f("DestinationEndpointArn", &i7XDz, nil, &t507, ks, &eneCS)
+var sbBV8 = f("DestinationEndpointName", &pString, nil, &t508, ks, &ebBV8)
+var sJqmI = f("SourceEndpointArn", &iLhz0, nil, &t506, ks, &eJqmI)
+var sVFzb = f("SourceEndpointName", &pString, nil, &t509, ks, &eVFzb)
+var sl2tJ = s(&il2tJ, &ml2tJ, nil, kT, &el2tJ)
+var s53VU = f("Arn", &i7XDz, nil, &t499, ks, &e53VU)
+var sCEp3 = s(&iCEp3, &mCEp3, nil, kT, &eCEp3)
+var sQl3f = f("DestinationEndpoint", &in1hO, &mn1hO, &t397, kT, &eQl3f)
+var snieO = s(&inieO, &mnieO, nil, kT, &enieO)
+var sFFmW = f("Arn", &i4cgp, nil, &t499, ks, &eFFmW)
+var siLCV = s(&iiLCV, &miLCV, nil, kT, &eiLCV)
+var sUToB = f("RouterInput", &i0Nuf, &m0Nuf, &t196, kT, &eUToB)
+var s3Z14 = s(&i3Z14, &m3Z14, nil, kT, &e3Z14)
+var s3Tgf = f("Arn", &i4cgp, nil, &t499, ks, &e3Tgf)
+var sGI7n = s(&iGI7n, &mGI7n, nil, kT, &eGI7n)
+var sqOQx = f("Arn", &i4cgp, nil, &t148, ks, &eqOQx)
+var s7UBk = f("Name", &pString, nil, &t99, ks, &e7UBk)
+var sT5jQ = f("SourceMetadataDetails", &ivk3s, &mvk3s, &t523, kT, &eT5jQ)
+var sO6kD = s(&iO6kD, &mO6kD, nil, kT, &eO6kD)
+var sd52S = f("Arn", &i4cgp, nil, &t499, ks, &ed52S)
+var syPFt = s(&iyPFt, &myPFt, nil, kT, &eyPFt)
+var sDL15 = f("Arn", &i4cgp, nil, &t148, ks, &eDL15)
+var sbfto = f("Name", &pString, nil, &t99, ks, &ebfto)
+var sgyD4 = f("ThumbnailDetails", &ioPiG, &moPiG, &t519, kT, &egyD4)
+var sYtM1 = s(&iYtM1, &mYtM1, nil, kT, &eYtM1)
+var s0BTy = f("Arn", &igAxu, nil, &t499, ks, &e0BTy)
+var sItyf = s(&iItyf, &mItyf, nil, kT, &eItyf)
+var sdGLn = f("RouterNetworkInterface", &iLRUI, &mLRUI, &t515, kT, &edGLn)
+var sdT04 = s(&idT04, &mdT04, nil, kT, &edT04)
+var sLxwQ = f("Arn", &ii25I, nil, &t499, ks, &eLxwQ)
+var sB4lW = s(&iB4lW, &mB4lW, nil, kT, &eB4lW)
+var sst96 = f("RouterOutput", &iOpwc, &mOpwc, &t468, kT, &est96)
+var sCygR = s(&iCygR, &mCygR, nil, kT, &eCygR)
+var se8nB = f("Arn", &iLhz0, nil, &t499, ks, &ee8nB)
+var sZ0oN = s(&iZ0oN, &mZ0oN, nil, kT, &eZ0oN)
+var sQgWE = f("SourceEndpoint", &ihaLy, &mhaLy, &t424, kT, &eQgWE)
+var s9dvk = s(&i9dvk, &m9dvk, nil, kT, &e9dvk)
+var s6jHP = f("Entitlements", &iOqfQ, &mOqfQ, &t245, kL, &e6jHP)
+var shDEH = f("FlowArn", &iWfx9, nil, &t499, ks, &ehDEH)
+var smvau = s(&imvau, &mmvau, nil, kT, &emvau)
+var sWoVu = f("Entitlements", &i10Xg, &m10Xg, &t245, kL, &eWoVu)
+var sZogG = f("FlowArn", &pString, nil, &t97, ks, &eZogG)
+var sH0HU = s(&iH0HU, &mH0HU, nil, kT, &eH0HU)
+var sZDtI = f("FilterArn", &pString, nil, &t524, ks, &eZDtI)
+var syl62 = f("MaxResults", &iXYwW, nil, &t525, ki, &eyl62)
+var sOs5S = f("NextToken", &pString, nil, &t526, ks, &eOs5S)
+var sKECE = s(&iKECE, &mKECE, nil, kT, &eKECE)
+var sk40a = f("Bridges", &ilfyf, &mlfyf, &t527, kL, &ek40a)
+var sZYdf = f("NextToken", &pString, nil, &t528, ks, &eZYdf)
+var sQaHy = s(&iQaHy, &mQaHy, nil, kT, &eQaHy)
+var s5Ay0 = f("MaxResults", &pInteger, nil, &t525, ki, &e5Ay0)
+var sIokv = f("NextToken", &pString, nil, &t526, ks, &eIokv)
+var sAxhf = f("Filters", &iN7dn, &mN7dn, &t529, kL, &eAxhf)
+var siBtz = s(&iiBtz, &miBtz, nil, kT, &eiBtz)
+var scHIU = f("DestinationEndpoints", &iU8fw, &mU8fw, &t501, kL, &ecHIU)
+var sv73i = f("NextToken", &pString, nil, &t528, ks, &ev73i)
+var sespi = s(&iespi, &mespi, nil, kT, &eespi)
+var s7I2C = f("MaxResults", &iXYwW, nil, &t525, ki, &e7I2C)
+var smI3q = f("NextToken", &pString, nil, &t526, ks, &emI3q)
+var sCKB9 = s(&iCKB9, &mCKB9, nil, kT, &eCKB9)
+var swuji = f("Entitlements", &iJzzV, &mJzzV, &t245, kL, &ewuji)
+var sQyWl = f("NextToken", &pString, nil, &t528, ks, &eQyWl)
+var sq4hX = s(&iq4hX, &mq4hX, nil, kT, &eq4hX)
+var s5a7U = f("MaxResults", &iXYwW, nil, &t525, ki, &e5a7U)
+var suJGZ = f("NextToken", &pString, nil, &t526, ks, &euJGZ)
+var sFtyE = s(&iFtyE, &mFtyE, nil, kT, &eFtyE)
+var sSh3c = f("Flows", &iOChK, &mOChK, &t530, kL, &eSh3c)
+var s4stu = f("NextToken", &pString, nil, &t528, ks, &e4stu)
+var s5dEJ = s(&i5dEJ, &m5dEJ, nil, kT, &e5dEJ)
+var sPTR2 = f("FilterArn", &pString, nil, &t524, ks, &ePTR2)
+var sYMQH = f("MaxResults", &iXYwW, nil, &t525, ki, &eYMQH)
+var s68K3 = f("NextToken", &pString, nil, &t526, ks, &e68K3)
+var stUXD = s(&itUXD, &mtUXD, nil, kT, &etUXD)
+var skFvz = f("Instances", &iRp8n, &mRp8n, &t531, kL, &ekFvz)
+var sPaVl = f("NextToken", &pString, nil, &t528, ks, &ePaVl)
+var shxL9 = s(&ihxL9, &mhxL9, nil, kT, &ehxL9)
+var sVSyP = f("MaxResults", &iXYwW, nil, &t525, ki, &eVSyP)
+var sZWGX = f("NextToken", &pString, nil, &t526, ks, &eZWGX)
+var spqlR = s(&ipqlR, &mpqlR, nil, kT, &epqlR)
+var sUk9V = f("Gateways", &iBXUA, &mBXUA, &t532, kL, &eUk9V)
+var sV4T5 = f("NextToken", &pString, nil, &t528, ks, &eV4T5)
+var snqdx = s(&inqdx, &mnqdx, nil, kT, &enqdx)
+var sULsZ = f("MaxResults", &iXYwW, nil, &t525, ki, &eULsZ)
+var skpzP = f("NextToken", &pString, nil, &t526, ks, &ekpzP)
+var sbFGg = s(&ibFGg, &mbFGg, nil, kT, &ebFGg)
+var sYk7k = f("NextToken", &pString, nil, &t528, ks, &eYk7k)
+var s5agu = f("Offerings", &iTbI8, &mTbI8, &t533, kL, &e5agu)
+var s3gTv = s(&i3gTv, &m3gTv, nil, kT, &e3gTv)
+var s0qm1 = f("MaxResults", &iXYwW, nil, &t525, ki, &e0qm1)
+var swvma = f("NextToken", &pString, nil, &t526, ks, &ewvma)
+var suCHc = s(&iuCHc, &muCHc, nil, kT, &euCHc)
+var s9wje = f("NextToken", &pString, nil, &t528, ks, &e9wje)
+var smznu = f("Reservations", &iC1ZE, &mC1ZE, &t534, kL, &emznu)
+var ss2BD = s(&is2BD, &ms2BD, nil, kT, &es2BD)
+var sgCcZ = f("MaxResults", &pInteger, nil, &t525, ki, &egCcZ)
+var sCS5u = f("NextToken", &pString, nil, &t526, ks, &eCS5u)
+var sfEBb = f("Filters", &iE8qv, &mE8qv, &t529, kL, &efEBb)
+var sNJvC = s(&iNJvC, &mNJvC, nil, kT, &eNJvC)
+var sysgZ = f("RouterInputs", &iYPhC, &mYPhC, &t502, kL, &eysgZ)
+var sVKDV = f("NextToken", &pString, nil, &t528, ks, &eVKDV)
+var s7mYz = s(&i7mYz, &m7mYz, nil, kT, &e7mYz)
+var s8He4 = f("MaxResults", &pInteger, nil, &t525, ki, &e8He4)
+var sE261 = f("NextToken", &pString, nil, &t526, ks, &eE261)
+var sayzA = f("Filters", &iaEPJ, &maEPJ, &t529, kL, &eayzA)
+var swfJb = s(&iwfJb, &mwfJb, nil, kT, &ewfJb)
+var sm9CQ = f("RouterNetworkInterfaces", &im6ud, &mm6ud, &t503, kL, &em9CQ)
+var sqqtK = f("NextToken", &pString, nil, &t528, ks, &eqqtK)
+var sdq2Z = s(&idq2Z, &mdq2Z, nil, kT, &edq2Z)
+var spgEC = f("MaxResults", &pInteger, nil, &t525, ki, &epgEC)
+var slUPd = f("NextToken", &pString, nil, &t526, ks, &elUPd)
+var sruK8 = f("Filters", &iC0Hb, &mC0Hb, &t529, kL, &eruK8)
+var sTJcu = s(&iTJcu, &mTJcu, nil, kT, &eTJcu)
+var s2EN2 = f("RouterOutputs", &iyOem, &myOem, &t504, kL, &e2EN2)
+var szqwC = f("NextToken", &pString, nil, &t528, ks, &ezqwC)
+var sNhGx = s(&iNhGx, &mNhGx, nil, kT, &eNhGx)
+var su5Qn = f("MaxResults", &pInteger, nil, &t525, ki, &eu5Qn)
+var sg3d9 = f("NextToken", &pString, nil, &t526, ks, &eg3d9)
+var sxfPF = f("Filters", &i3WVj, &m3WVj, &t529, kL, &exfPF)
+var sVX2x = s(&iVX2x, &mVX2x, nil, kT, &eVX2x)
+var sdTMl = f("SourceEndpoints", &iFC4J, &mFC4J, &t505, kL, &edTMl)
+var sFDcf = f("NextToken", &pString, nil, &t528, ks, &eFDcf)
+var sX81c = s(&iX81c, &mX81c, nil, kT, &eX81c)
+var sU9JS = f("ResourceArn", &pString, nil, &t499, ks, &eU9JS)
+var s1nDC = s(&i1nDC, &m1nDC, nil, kT, &e1nDC)
+var sNMS1 = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eNMS1)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &pString, nil, &t499, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eXaSM)
+var s9T9Z = s(&i9T9Z, &m9T9Z, nil, kT, &e9T9Z)
+var sdDgz = f("OfferingArn", &pString, nil, &t499, ks, &edDgz)
+var spdUu = f("ReservationName", &pString, nil, &t377, ks, &epdUu)
+var s6OB9 = f("Start", &pString, nil, &t379, ks, &e6OB9)
+var sDDF5 = s(&iDDF5, &mDDF5, nil, kT, &eDDF5)
+var shRj1 = f("Reservation", &igEK8, &mgEK8, &t522, kT, &ehRj1)
+var sGAY1 = s(&iGAY1, &mGAY1, nil, kT, &eGAY1)
+var sIUE8 = f("Description", &pString, nil, &t118, ks, &eIUE8)
+var sXE8L = f("Configuration", &iEUz2, &mEUz2, &t184, kU, &eXE8L)
+var sGVMG = f("RegionName", &pString, nil, &t176, ks, &eGVMG)
+var s5CVP = f("Tags", &ixlkq, &mxlkq, &t194, kM, &e5CVP)
+var shDHu = f("ClientToken", &iMQq9, nil, &t514, ks, &ehDHu)
+var sNxT7 = s(&iNxT7, &mNxT7, nil, kT, &eNxT7)
+var snYdh = f("DestinationEndpoint", &in1hO, &mn1hO, &t397, kT, &enYdh)
+var sVIb8 = s(&iVIb8, &mVIb8, nil, kT, &eVIb8)
+var sYF6T = f("RegionName", &pString, nil, &t176, ks, &eYF6T)
+var sKHzi = f("Description", &pString, nil, &t118, ks, &eKHzi)
+var sH7Ym = f("Configuration", &i78Ne, &m78Ne, &t184, kU, &eH7Ym)
+var sIDjo = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eIDjo)
+var sOkGi = f("ClientToken", &iMQq9, nil, &t514, ks, &eOkGi)
+var sGVs4 = s(&iGVs4, &mGVs4, nil, kT, &eGVs4)
+var slEL8 = f("SourceEndpoint", &ihaLy, &mhaLy, &t424, kT, &elEL8)
+var slRSk = s(&ilRSk, &mlRSk, nil, kT, &elRSk)
+var sSdq9 = f("BridgeArn", &iOJQr, nil, &t499, ks, &eSdq9)
+var s0B5B = f("OutputName", &pString, nil, &t499, ks, &e0B5B)
+var s8tD0 = s(&i8tD0, &m8tD0, nil, kT, &e8tD0)
+var spD1C = f("BridgeArn", &pString, nil, &t152, ks, &epD1C)
+var s53HK = f("OutputName", &pString, nil, &t535, ks, &e53HK)
+var s1eYB = s(&i1eYB, &m1eYB, nil, kT, &e1eYB)
+var sJQIa = f("BridgeArn", &iOJQr, nil, &t499, ks, &eJQIa)
+var stRNR = f("SourceName", &pString, nil, &t499, ks, &etRNR)
+var sXKCL = s(&iXKCL, &mXKCL, nil, kT, &eXKCL)
+var sMkZx = f("BridgeArn", &pString, nil, &t152, ks, &eMkZx)
+var sIuJZ = f("SourceName", &pString, nil, &t345, ks, &eIuJZ)
+var ssdpy = s(&isdpy, &msdpy, nil, kT, &esdpy)
+var sqoBH = f("FlowArn", &iWfx9, nil, &t499, ks, &eqoBH)
+var syGLP = f("MediaStreamName", &pString, nil, &t499, ks, &eyGLP)
+var sU18y = s(&iU18y, &mU18y, nil, kT, &eU18y)
+var sNIeQ = f("FlowArn", &pString, nil, &t97, ks, &eNIeQ)
+var svgL2 = f("MediaStreamName", &pString, nil, &t120, ks, &evgL2)
+var svEtk = s(&ivEtk, &mvEtk, nil, kT, &evEtk)
+var s9WpH = f("FlowArn", &iWfx9, nil, &t499, ks, &e9WpH)
+var sjj3U = f("OutputArn", &pString, nil, &t499, ks, &ejj3U)
+var s0TcW = s(&i0TcW, &m0TcW, nil, kT, &e0TcW)
+var sKeIA = f("FlowArn", &pString, nil, &t97, ks, &eKeIA)
+var slUyv = f("OutputArn", &pString, nil, &t162, ks, &elUyv)
+var sJKH6 = s(&iJKH6, &mJKH6, nil, kT, &eJKH6)
+var s4jh0 = f("FlowArn", &iWfx9, nil, &t499, ks, &e4jh0)
+var sSDup = f("SourceArn", &pString, nil, &t499, ks, &eSDup)
+var sQ0Nx = s(&iQ0Nx, &mQ0Nx, nil, kT, &eQ0Nx)
+var s40cv = f("FlowArn", &pString, nil, &t97, ks, &e40cv)
+var sTSPY = f("SourceArn", &pString, nil, &t464, ks, &eTSPY)
+var sh2jM = s(&ih2jM, &mh2jM, nil, kT, &eh2jM)
+var sjFec = f("FlowArn", &iWfx9, nil, &t499, ks, &ejFec)
+var sRd7D = f("VpcInterfaceName", &pString, nil, &t499, ks, &eRd7D)
+var sjwPb = s(&ijwPb, &mjwPb, nil, kT, &ejwPb)
+var sRStb = f("FlowArn", &pString, nil, &t97, ks, &eRStb)
+var sCsqA = f("NonDeletedNetworkInterfaceIds", &i6GzZ, &m6GzZ, &t536, kL, &eCsqA)
+var s1TU3 = f("VpcInterfaceName", &pString, nil, &t450, ks, &e1TU3)
+var sbsSp = s(&ibsSp, &mbsSp, nil, kT, &ebsSp)
+var s6mA5 = f("Arn", &i4cgp, nil, &t499, ks, &e6mA5)
+var sEjIu = s(&iEjIu, &mEjIu, nil, kT, &eEjIu)
+var sxaUO = f("Arn", &i4cgp, nil, &t148, ks, &exaUO)
+var snMUV = f("Name", &pString, nil, &t99, ks, &enMUV)
+var sKK1D = f("State", &iA78r, &mA78r, &t150, ke, &eKK1D)
+var spEdl = s(&ipEdl, &mpEdl, nil, kT, &epEdl)
+var sN00f = f("Arn", &ii25I, nil, &t499, ks, &eN00f)
+var sijlH = s(&iijlH, &mijlH, nil, kT, &eijlH)
+var ssING = f("Arn", &ii25I, nil, &t148, ks, &esING)
+var sRd78 = f("Name", &pString, nil, &t99, ks, &eRd78)
+var sz8D4 = f("State", &ihAHi, &mhAHi, &t150, ke, &ez8D4)
+var sAzNE = s(&iAzNE, &mAzNE, nil, kT, &eAzNE)
+var sveks = f("EntitlementArn", &pString, nil, &t499, ks, &eveks)
+var smSZt = f("FlowArn", &iWfx9, nil, &t499, ks, &emSZt)
+var szxod = s(&izxod, &mzxod, nil, kT, &ezxod)
+var sWNpA = f("EntitlementArn", &pString, nil, &t220, ks, &eWNpA)
+var sEvlV = f("FlowArn", &pString, nil, &t97, ks, &eEvlV)
+var sQEKp = s(&iQEKp, &mQEKp, nil, kT, &eQEKp)
+var sDfso = f("FlowArn", &iWfx9, nil, &t499, ks, &eDfso)
+var sEt0Z = s(&iEt0Z, &mEt0Z, nil, kT, &eEt0Z)
+var sX2Rx = f("FlowArn", &pString, nil, &t97, ks, &eX2Rx)
+var sXnfg = f("Status", &ic8Ol, &mc8Ol, &t248, ke, &eXnfg)
+var sJWA2 = s(&iJWA2, &mJWA2, nil, kT, &eJWA2)
+var siPKm = f("Arn", &i4cgp, nil, &t499, ks, &eiPKm)
+var swgIf = s(&iwgIf, &mwgIf, nil, kT, &ewgIf)
+var slv42 = f("Arn", &i4cgp, nil, &t148, ks, &elv42)
+var sTqTg = f("Name", &pString, nil, &t99, ks, &eTqTg)
+var sgh8k = f("State", &iA78r, &mA78r, &t150, ke, &egh8k)
+var s9dwp = f("MaintenanceScheduleType", &isW9D, &msW9D, &t293, ke, &e9dwp)
+var stRHc = f("MaintenanceSchedule", &iFmG4, &mFmG4, &t294, kU, &etRHc)
+var suxzj = s(&iuxzj, &muxzj, nil, kT, &euxzj)
+var sscIv = f("Arn", &ii25I, nil, &t499, ks, &escIv)
+var svDwb = s(&ivDwb, &mvDwb, nil, kT, &evDwb)
+var s8T7R = f("Arn", &ii25I, nil, &t148, ks, &e8T7R)
+var sj0UV = f("Name", &pString, nil, &t99, ks, &ej0UV)
+var sL2k2 = f("State", &ihAHi, &mhAHi, &t150, ke, &eL2k2)
+var sK2Hg = f("MaintenanceScheduleType", &isW9D, &msW9D, &t293, ke, &eK2Hg)
+var sGOOM = f("MaintenanceSchedule", &iFmG4, &mFmG4, &t294, kU, &eGOOM)
+var sjMrK = s(&ijMrK, &mjMrK, nil, kT, &ejMrK)
+var szvzW = f("FlowArn", &iWfx9, nil, &t499, ks, &ezvzW)
+var sr0nY = s(&ir0nY, &mr0nY, nil, kT, &er0nY)
+var sw1IF = f("FlowArn", &pString, nil, &t97, ks, &ew1IF)
+var srG2z = f("Status", &ic8Ol, &mc8Ol, &t248, ke, &erG2z)
+var s9pDs = s(&i9pDs, &m9pDs, nil, kT, &e9pDs)
+var s5vp7 = f("Arn", &i4cgp, nil, &t499, ks, &e5vp7)
+var s2i1n = s(&i2i1n, &m2i1n, nil, kT, &e2i1n)
+var sEQen = f("Arn", &i4cgp, nil, &t148, ks, &eEQen)
+var siEJV = f("Name", &pString, nil, &t99, ks, &eiEJV)
+var s68W1 = f("State", &iA78r, &mA78r, &t150, ke, &e68W1)
+var sfNxy = s(&ifNxy, &mfNxy, nil, kT, &efNxy)
+var sdAdz = f("Arn", &ii25I, nil, &t499, ks, &edAdz)
+var sMJvj = s(&iMJvj, &mMJvj, nil, kT, &eMJvj)
+var suq2O = f("Arn", &ii25I, nil, &t148, ks, &euq2O)
+var sAqw1 = f("Name", &pString, nil, &t99, ks, &eAqw1)
+var smvNM = f("State", &ihAHi, &mhAHi, &t150, ke, &emvNM)
+var sZM9z = s(&iZM9z, &mZM9z, nil, kT, &eZM9z)
+var si9UX = f("ResourceArn", &pString, nil, &t499, ks, &ei9UX)
+var sCsMo = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eCsMo)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &pString, nil, &t499, ks, &eRXzc)
+var seLaW = f("Tags", &ixlkq, &mxlkq, &t194, kM, &eeLaW)
+var s0rGQ = s(&i0rGQ, &m0rGQ, nil, kT, &e0rGQ)
+var s1NIw = f("RouterOutputArn", &ii25I, nil, &t499, ks, &e1NIw)
+var sJN26 = f("RouterInputArn", &i4cgp, nil, &t402, ks, &eJN26)
+var sYWea = s(&iYWea, &mYWea, nil, kT, &eYWea)
+var sgsF8 = f("RoutedState", &imONq, &mmONq, &t299, ke, &egsF8)
+var sT0ZU = f("RouterOutputArn", &ii25I, nil, &t428, ks, &eT0ZU)
+var sJ35n = f("RouterOutputName", &pString, nil, &t537, ks, &eJ35n)
+var sAL7r = f("RouterInputArn", &i4cgp, nil, &t402, ks, &eAL7r)
+var sKqiz = f("RouterInputName", &pString, nil, &t538, ks, &eKqiz)
+var sjdNV = s(&ijdNV, &mjdNV, nil, kT, &ejdNV)
+var s0TRU = f("ResourceArn", &pString, nil, &t499, ks, &e0TRU)
+var sVroN = f("TagKeys", &i6GzZ, &m6GzZ, &t539, kL, &eVroN)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &pString, nil, &t499, ks, &etqNI)
+var sK3Vp = f("TagKeys", &i6GzZ, &m6GzZ, &t539, kL, &eK3Vp)
+var sDMXo = s(&iDMXo, &mDMXo, nil, kT, &eDMXo)
+var sQydR = f("BridgeArn", &iOJQr, nil, &t499, ks, &eQydR)
+var s2zZx = f("EgressGatewayBridge", &idAX3, &mdAX3, &t155, kT, &e2zZx)
+var sNrKg = f("IngressGatewayBridge", &ig91x, &mg91x, &t156, kT, &eNrKg)
+var s1CFB = f("SourceFailoverConfig", &iemRe, &memRe, &t159, kT, &e1CFB)
+var sn71j = s(&in71j, &mn71j, nil, kT, &en71j)
+var s8RNS = f("Bridge", &iPcSC, &mPcSC, &t510, kT, &e8RNS)
+var s8TgN = s(&i8TgN, &m8TgN, nil, kT, &e8TgN)
+var sKoXU = f("BridgeArn", &iOJQr, nil, &t499, ks, &eKoXU)
+var svmVh = f("NetworkOutput", &iuAZG, &muAZG, &t107, kT, &evmVh)
+var sH3fO = f("OutputName", &pString, nil, &t499, ks, &eH3fO)
+var sBzBU = s(&iBzBU, &mBzBU, nil, kT, &eBzBU)
+var sgmP7 = f("BridgeArn", &pString, nil, &t152, ks, &egmP7)
+var s2HB7 = f("Output", &iTQSx, &mTQSx, &t540, kT, &e2HB7)
+var sZuMX = s(&iZuMX, &mZuMX, nil, kT, &eZuMX)
+var s5yOd = f("BridgeArn", &iOJQr, nil, &t499, ks, &e5yOd)
+var sOAXl = f("FlowSource", &ikJdf, &mkJdf, &t108, kT, &eOAXl)
+var s5DFT = f("NetworkSource", &iLhUm, &mLhUm, &t109, kT, &e5DFT)
+var srpDu = f("SourceName", &pString, nil, &t499, ks, &erpDu)
+var swv1t = s(&iwv1t, &mwv1t, nil, kT, &ewv1t)
+var scIPB = f("BridgeArn", &pString, nil, &t152, ks, &ecIPB)
+var sI7Vu = f("Source", &i6CR1, &m6CR1, &t247, kT, &eI7Vu)
+var sbmHb = s(&ibmHb, &mbmHb, nil, kT, &ebmHb)
+var sLO86 = f("BridgeArn", &iOJQr, nil, &t499, ks, &eLO86)
+var siITW = f("DesiredState", &iX2rl, &mX2rl, &t541, ke, &eiITW)
+var sif5a = s(&iif5a, &mif5a, nil, kT, &eif5a)
+var s9h0P = f("BridgeArn", &pString, nil, &t152, ks, &e9h0P)
+var sWKg3 = f("DesiredState", &iX2rl, &mX2rl, &t541, ke, &eWKg3)
+var sKWql = s(&iKWql, &mKWql, nil, kT, &eKWql)
+var sB2jm = f("Arn", &i7XDz, nil, &t499, ks, &eB2jm)
+var syCuI = f("Description", &pString, nil, &t118, ks, &eyCuI)
+var s1qtI = f("Configuration", &iEUz2, &mEUz2, &t184, kU, &e1qtI)
+var sVkRc = s(&iVkRc, &mVkRc, nil, kT, &eVkRc)
+var sj62D = f("DestinationEndpoint", &in1hO, &mn1hO, &t397, kT, &ej62D)
+var sw4l8 = s(&iw4l8, &mw4l8, nil, kT, &ew4l8)
+var shxym = f("Description", &pString, nil, &t118, ks, &ehxym)
+var sCkoS = f("Encryption", &i1CrB, &m1CrB, &t126, kT, &eCkoS)
+var s0qmU = f("EntitlementArn", &pString, nil, &t499, ks, &e0qmU)
+var sCCsz = f("EntitlementStatus", &iGvAW, &mGvAW, &t221, ke, &eCCsz)
+var s1Jn4 = f("FlowArn", &iWfx9, nil, &t499, ks, &e1Jn4)
+var so3hB = f("Subscribers", &i6GzZ, &m6GzZ, &t222, kL, &eo3hB)
+var sTok0 = s(&iTok0, &mTok0, nil, kT, &eTok0)
+var stGU3 = f("Entitlement", &i1h5i, &m1h5i, &t542, kT, &etGU3)
+var sq0lR = f("FlowArn", &pString, nil, &t97, ks, &eq0lR)
+var sZ7HY = s(&iZ7HY, &mZ7HY, nil, kT, &eZ7HY)
+var sAbyR = f("FlowArn", &iWfx9, nil, &t499, ks, &eAbyR)
+var sbE5M = f("SourceFailoverConfig", &iemRe, &memRe, &t159, kT, &ebE5M)
+var s5qpu = f("Maintenance", &imYoK, &mmYoK, &t250, kT, &e5qpu)
+var syeDT = f("SourceMonitoringConfig", &iSGS9, &mSGS9, &t251, kT, &eyeDT)
+var s8E0m = f("NdiConfig", &i4V0R, &m4V0R, &t253, kT, &e8E0m)
+var shlHv = f("FlowSize", &i7Bst, &m7Bst, &t252, ke, &ehlHv)
+var siAPu = f("EncodingConfig", &it0Yw, &mt0Yw, &t254, kT, &eiAPu)
+var sA7oT = s(&iA7oT, &mA7oT, nil, kT, &eA7oT)
+var sYXJx = f("Attributes", &idEcc, &mdEcc, &t116, kT, &eYXJx)
+var sdDeU = f("ClockRate", &pInteger, nil, &t117, ki, &edDeU)
+var sBaQt = f("Description", &pString, nil, &t118, ks, &eBaQt)
+var sWAI7 = f("FlowArn", &iWfx9, nil, &t499, ks, &eWAI7)
+var sk0b9 = f("MediaStreamName", &pString, nil, &t499, ks, &ek0b9)
+var s37fm = f("MediaStreamType", &itTfU, &mtTfU, &t121, ke, &e37fm)
+var sjQQ5 = f("VideoFormat", &pString, nil, &t122, ks, &ejQQ5)
+var sJu7I = s(&iJu7I, &mJu7I, nil, kT, &eJu7I)
+var sbnHs = f("FlowArn", &pString, nil, &t97, ks, &ebnHs)
+var sNq26 = f("MediaStream", &i7ao8, &m7ao8, &t543, kT, &eNq26)
+var si8Ai = s(&ii8Ai, &mi8Ai, nil, kT, &ei8Ai)
+var sD1gQ = f("Flow", &i5WqO, &m5WqO, &t512, kT, &eD1gQ)
+var svq8K = s(&ivq8K, &mvq8K, nil, kT, &evq8K)
+var sEGWE = f("CidrAllowList", &i6GzZ, &m6GzZ, &t124, kL, &eEGWE)
+var slhKH = f("Description", &pString, nil, &t118, ks, &elhKH)
+var sSOVu = f("Destination", &pString, nil, &t125, ks, &eSOVu)
+var sNNSn = f("Encryption", &i1CrB, &m1CrB, &t126, kT, &eNNSn)
+var sFPdv = f("FlowArn", &iWfx9, nil, &t499, ks, &eFPdv)
+var so5uq = f("MaxLatency", &pInteger, nil, &t127, ki, &eo5uq)
+var sCPgp = f("MediaStreamOutputConfigurations", &i17Qn, &m17Qn, &t128, kL, &eCPgp)
+var s7Upa = f("MinLatency", &pInteger, nil, &t129, ki, &e7Upa)
+var sewGB = f("OutputArn", &pString, nil, &t499, ks, &eewGB)
+var sY21I = f("Port", &pInteger, nil, &t102, ki, &eY21I)
+var sJxt2 = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &eJxt2)
+var shz9m = f("RemoteId", &pString, nil, &t130, ks, &ehz9m)
+var sxMKF = f("SenderControlPort", &pInteger, nil, &t131, ki, &exMKF)
+var sQx2A = f("SenderIpAddress", &pString, nil, &t447, ks, &eQx2A)
+var sqTe6 = f("SmoothingLatency", &pInteger, nil, &t132, ki, &eqTe6)
+var s9fg1 = f("StreamId", &pString, nil, &t133, ks, &e9fg1)
+var sh2qQ = f("VpcInterfaceAttachment", &ifwzW, &mfwzW, &t134, kT, &eh2qQ)
+var s09jH = f("OutputStatus", &i7eDj, &m7eDj, &t135, ke, &e09jH)
+var sgpWr = f("NdiProgramName", &pString, nil, &t137, ks, &egpWr)
+var sLwgu = f("NdiSpeedHqQuality", &pInteger, nil, &t136, ki, &eLwgu)
+var s4H5u = f("RouterIntegrationState", &iinni, &minni, &t139, ke, &e4H5u)
+var sOm75 = f("RouterIntegrationTransitEncryption", &i5dQX, &m5dQX, &t140, kT, &eOm75)
+var sRng8 = f("NdiOutputTimecodeSource", &iVf8p, &mVf8p, &t141, ke, &eRng8)
+var s1XCa = f("NdiAudioReferenceLevel", &iiXQd, nil, &t142, ki, &e1XCa)
+var s8ofm = f("RtmpPushSettings", &iBTRu, &mBTRu, &t143, kT, &e8ofm)
+var sP0hY = s(&iP0hY, &mP0hY, nil, kT, &eP0hY)
+var s5qOy = f("FlowArn", &pString, nil, &t97, ks, &e5qOy)
+var sWqS2 = f("Output", &iMUT4, &mMUT4, &t540, kT, &eWqS2)
+var sBwzF = s(&iBwzF, &mBwzF, nil, kT, &eBwzF)
+var s982n = f("Decryption", &i1CrB, &m1CrB, &t443, kT, &e982n)
+var szrAj = f("Description", &pString, nil, &t118, ks, &ezrAj)
+var sumGD = f("EntitlementArn", &pString, nil, &t220, ks, &eumGD)
+var sQoNB = f("FlowArn", &iWfx9, nil, &t499, ks, &eQoNB)
+var sNhFw = f("IngestPort", &pInteger, nil, &t444, ki, &eNhFw)
+var suzF6 = f("MaxBitrate", &pInteger, nil, &t110, ki, &euzF6)
+var sH4R5 = f("MaxLatency", &pInteger, nil, &t127, ki, &eH4R5)
+var spQv0 = f("MaxSyncBuffer", &pInteger, nil, &t445, ki, &epQv0)
+var sBDG5 = f("MediaStreamSourceConfigurations", &i6rkE, &m6rkE, &t446, kL, &eBDG5)
+var sIfrj = f("MinLatency", &pInteger, nil, &t129, ki, &eIfrj)
+var sWicr = f("Protocol", &ifxsP, &mfxsP, &t103, ke, &eWicr)
+var shOoo = f("SenderControlPort", &pInteger, nil, &t131, ki, &ehOoo)
+var sS4NN = f("SenderIpAddress", &pString, nil, &t447, ks, &eS4NN)
+var sFy3S = f("SourceArn", &pString, nil, &t499, ks, &eFy3S)
+var sMHPC = f("SourceListenerAddress", &pString, nil, &t448, ks, &eMHPC)
+var sW0z4 = f("SourceListenerPort", &pInteger, nil, &t449, ki, &eW0z4)
+var slEbH = f("StreamId", &pString, nil, &t133, ks, &elEbH)
+var sH3tZ = f("VpcInterfaceName", &pString, nil, &t450, ks, &eH3tZ)
+var skuhv = f("WhitelistCidr", &pString, nil, &t451, ks, &ekuhv)
+var s7RUr = f("GatewayBridgeSource", &izltN, &mzltN, &t452, kT, &e7RUr)
+var sYDSf = f("NdiSourceSettings", &i24xE, &m24xE, &t453, kT, &eYDSf)
+var sDqGb = f("RouterIntegrationState", &iinni, &minni, &t139, ke, &eDqGb)
+var sPbQy = f("RouterIntegrationTransitDecryption", &i5dQX, &m5dQX, &t455, kT, &ePbQy)
+var seMRD = f("RtmpPushSettings", &isD2u, &msD2u, &t143, kT, &eeMRD)
+var sYBuV = s(&iYBuV, &mYBuV, nil, kT, &eYBuV)
+var sex8m = f("FlowArn", &pString, nil, &t97, ks, &eex8m)
+var sJ6gO = f("Source", &iGj5T, &mGj5T, &t247, kT, &eJ6gO)
+var s7CX3 = s(&i7CX3, &m7CX3, nil, kT, &e7CX3)
+var sudSK = f("BridgePlacement", &ih7pe, &mh7pe, &t271, ke, &eudSK)
+var sPuUe = f("GatewayInstanceArn", &ixWqu, nil, &t499, ks, &ePuUe)
+var sP7Oq = s(&iP7Oq, &mP7Oq, nil, kT, &eP7Oq)
+var sQduM = f("BridgePlacement", &ih7pe, &mh7pe, &t271, ke, &eQduM)
+var s5J0h = f("GatewayInstanceArn", &pString, nil, &t273, ks, &e5J0h)
+var so9KB = s(&io9KB, &mo9KB, nil, kT, &eo9KB)
+var sZOJi = f("Arn", &i4cgp, nil, &t499, ks, &eZOJi)
+var s5iRL = f("Name", &pString, nil, &t99, ks, &e5iRL)
+var st4Mc = f("Configuration", &iiv9e, &miv9e, &t184, kU, &et4Mc)
+var sjii8 = f("MaximumBitrate", &pLong, nil, &t291, kl, &ejii8)
+var skrgO = f("RoutingScope", &iZmYa, &mZmYa, &t292, ke, &ekrgO)
+var s3YZB = f("Tier", &iLW01, &mLW01, &t389, ke, &e3YZB)
+var sFs9z = f("TransitEncryption", &iG5j5, &mG5j5, &t390, kT, &eFs9z)
+var s9hs7 = f("MaintenanceConfiguration", &iLMJx, &mLMJx, &t393, kU, &e9hs7)
+var sbn8A = f("ContentQualityAnalysisConfiguration", &iBga2, &mBga2, &t395, kU, &ebn8A)
+var sZHPz = s(&iZHPz, &mZHPz, nil, kT, &eZHPz)
+var sa5uz = f("RouterInput", &i0Nuf, &m0Nuf, &t196, kT, &ea5uz)
+var s4oBN = s(&i4oBN, &m4oBN, nil, kT, &e4oBN)
+var s6Csz = f("Arn", &igAxu, nil, &t499, ks, &e6Csz)
+var sa9Gv = f("Name", &pString, nil, &t99, ks, &ea9Gv)
+var sfjqu = f("Configuration", &ihNxY, &mhNxY, &t184, kU, &efjqu)
+var sJoaG = s(&iJoaG, &mJoaG, nil, kT, &eJoaG)
+var s8h8X = f("RouterNetworkInterface", &iLRUI, &mLRUI, &t515, kT, &e8h8X)
+var sRuZA = s(&iRuZA, &mRuZA, nil, kT, &eRuZA)
+var sdCp1 = f("Arn", &ii25I, nil, &t499, ks, &edCp1)
+var soLQj = f("Name", &pString, nil, &t99, ks, &eoLQj)
+var sg9b3 = f("Configuration", &iNnyZ, &mNnyZ, &t184, kU, &eg9b3)
+var sCvxP = f("MaximumBitrate", &pLong, nil, &t291, kl, &eCvxP)
+var sCOt9 = f("RoutingScope", &iZmYa, &mZmYa, &t292, ke, &eCOt9)
+var sZmgd = f("Tier", &iePv4, &mePv4, &t389, ke, &eZmgd)
+var sGifG = f("MaintenanceConfiguration", &iLMJx, &mLMJx, &t393, kU, &eGifG)
+var s9mXD = f("FabricConfiguration", &iSP8i, &mSP8i, &t420, kT, &e9mXD)
+var sIyLp = f("Processors", &iNlWi, &mNlWi, &t421, kT, &eIyLp)
+var s00zX = s(&i00zX, &m00zX, nil, kT, &e00zX)
+var smc0m = f("RouterOutput", &iOpwc, &mOpwc, &t468, kT, &emc0m)
+var se4Ho = s(&ie4Ho, &me4Ho, nil, kT, &ee4Ho)
+var sMla4 = f("Arn", &iLhz0, nil, &t499, ks, &eMla4)
+var skRfD = f("Description", &pString, nil, &t118, ks, &ekRfD)
+var s66vk = f("Configuration", &i78Ne, &m78Ne, &t184, kU, &e66vk)
+var sF85o = s(&iF85o, &mF85o, nil, kT, &eF85o)
+var sNmtB = f("SourceEndpoint", &ihaLy, &mhaLy, &t424, kT, &eNmtB)
+
+var AddBridgeOutputs = &sqXCg
+
+var AddBridgeSources = &sxJKI
+
+var AddFlowMediaStreams = &sHMYq
+
+var AddFlowOutputs = &sigWe
+
+var AddFlowSources = &snxW3
+
+var AddFlowVpcInterfaces = &sbdhO
+
+var BatchGetDestinationEndpoint = &sW9ZZ
+
+var BatchGetRouterInput = &sRndr
+
+var BatchGetRouterNetworkInterface = &splzY
+
+var BatchGetRouterOutput = &sH2kq
+
+var BatchGetSourceEndpoint = &sJrlF
+
+var ConnectEndpoints = &s69kX
+
+var CreateBridge = &s2v7X
+
+var CreateFlow = &sIGnA
+
+var CreateGateway = &smIHu
+
+var CreateRouterInput = &sa9Q0
+
+var CreateRouterNetworkInterface = &sUd6O
+
+var CreateRouterOutput = &sJ72X
+
+var DeleteBridge = &sP0dg
+
+var DeleteFlow = &sFZbA
+
+var DeleteGateway = &sDoWN
+
+var DeleteRouterInput = &sOZdg
+
+var DeleteRouterNetworkInterface = &sIYxW
+
+var DeleteRouterOutput = &s7mKL
+
+var DeregisterDestinationEndpoint = &saAN1
+
+var DeregisterGatewayInstance = &sNKUw
+
+var DeregisterSourceEndpoint = &sbJpT
+
+var DescribeBridge = &sxeGX
+
+var DescribeFlow = &sQ0Wc
+
+var DescribeFlowSourceMetadata = &sDwn2
+
+var DescribeFlowSourceThumbnail = &sQxWh
+
+var DescribeGateway = &sYE48
+
+var DescribeGatewayInstance = &swdGE
+
+var DescribeOffering = &sGaCA
+
+var DescribeReservation = &sMWin
+
+var DisconnectEndpoints = &s7qpP
+
+var GetDestinationEndpoint = &sdbmB
+
+var GetRouterInput = &sMd7p
+
+var GetRouterInputSourceMetadata = &sTjfM
+
+var GetRouterInputThumbnail = &s2GWB
+
+var GetRouterNetworkInterface = &s4egU
+
+var GetRouterOutput = &sn8fV
+
+var GetSourceEndpoint = &sXuVh
+
+var GrantFlowEntitlements = &sfqOm
+
+var ListBridges = &swC7Z
+
+var ListDestinationEndpoints = &smD7f
+
+var ListEntitlements = &shGpT
+
+var ListFlows = &saeQD
+
+var ListGatewayInstances = &sSc7x
+
+var ListGateways = &supte
+
+var ListOfferings = &sngcT
+
+var ListReservations = &sJKLM
+
+var ListRouterInputs = &sXFgb
+
+var ListRouterNetworkInterfaces = &s4V6e
+
+var ListRouterOutputs = &siS3d
+
+var ListSourceEndpoints = &soM2u
+
+var ListTagsForGlobalResource = &s0bIl
+
+var ListTagsForResource = &sM9Sf
+
+var PurchaseOffering = &sVlPv
+
+var RegisterDestinationEndpoint = &sbEvJ
+
+var RegisterSourceEndpoint = &s58KN
+
+var RemoveBridgeOutput = &s0GmJ
+
+var RemoveBridgeSource = &smUdy
+
+var RemoveFlowMediaStream = &smcJp
+
+var RemoveFlowOutput = &sBZTU
+
+var RemoveFlowSource = &s3Edu
+
+var RemoveFlowVpcInterface = &suQ1n
+
+var RestartRouterInput = &sqt21
+
+var RestartRouterOutput = &sAIA7
+
+var RevokeFlowEntitlement = &szmZr
+
+var StartFlow = &sYPRu
+
+var StartRouterInput = &sKVU2
+
+var StartRouterOutput = &smo8U
+
+var StopFlow = &sMCcy
+
+var StopRouterInput = &slWhK
+
+var StopRouterOutput = &sdSHU
+
+var TagGlobalResource = &sdPLS
+
+var TagResource = &sTF9d
+
+var TakeRouterInput = &solz9
+
+var UntagGlobalResource = &sqyaU
+
+var UntagResource = &sdZFM
+
+var UpdateBridge = &s2XFW
+
+var UpdateBridgeOutput = &spOwu
+
+var UpdateBridgeSource = &sMMqa
+
+var UpdateBridgeState = &sLnQn
+
+var UpdateDestinationEndpoint = &ssnJL
+
+var UpdateFlow = &sYjLi
+
+var UpdateFlowEntitlement = &sDgq3
+
+var UpdateFlowMediaStream = &szsVn
+
+var UpdateFlowOutput = &sl9Qn
+
+var UpdateFlowSource = &sXptt
+
+var UpdateGatewayInstance = &s0Ui9
+
+var UpdateRouterInput = &snoT0
+
+var UpdateRouterNetworkInterface = &sj3Rj
+
+var UpdateRouterOutput = &sTSFa
+
+var UpdateSourceEndpoint = &sykuh
+
+var _MediaConnect = &sF9B8
+
+var ___listOfAddBridgeOutputRequest = &snOhz
+var ___listOfAddBridgeOutputRequest_member = &saNoB
+
+var ___listOfAddBridgeSourceRequest = &s5IiY
+var ___listOfAddBridgeSourceRequest_member = &sj8Nw
+
+var ___listOfAddMediaStreamRequest = &ssOVo
+var ___listOfAddMediaStreamRequest_member = &sIUPC
+
+var ___listOfAddOutputRequest = &spTIx
+var ___listOfAddOutputRequest_member = &sDuXg
+
+var ___listOfAudioMonitoringSetting = &s3NS0
+var ___listOfAudioMonitoringSetting_member = &sAXDI
+
+var ___listOfBridgeOutput = &sxeFd
+var ___listOfBridgeOutput_member = &sNZfq
+
+var ___listOfBridgeSource = &sC7SK
+var ___listOfBridgeSource_member = &sEoYf
+
+var ___listOfDestinationConfiguration = &sPAII
+var ___listOfDestinationConfiguration_member = &ssVQr
+
+var ___listOfDestinationConfigurationRequest = &strwx
+var ___listOfDestinationConfigurationRequest_member = &sWrwH
+
+var ___listOfEntitlement = &s10Xg
+var ___listOfEntitlement_member = &s4wxA
+
+var ___listOfGatewayNetwork = &sy0tT
+var ___listOfGatewayNetwork_member = &sq8qc
+
+var ___listOfGrantEntitlementRequest = &sOqfQ
+var ___listOfGrantEntitlementRequest_member = &s6qqH
+
+var ___listOfInputConfiguration = &s9LpL
+var ___listOfInputConfiguration_member = &snmyv
+
+var ___listOfInputConfigurationRequest = &swj4g
+var ___listOfInputConfigurationRequest_member = &szQ0A
+
+var ___listOfInteger = &sRbK7
+var ___listOfInteger_member = &sO8YP
+
+var ___listOfListedBridge = &slfyf
+var ___listOfListedBridge_member = &sPYac
+
+var ___listOfListedEntitlement = &sJzzV
+var ___listOfListedEntitlement_member = &seTCP
+
+var ___listOfListedFlow = &sOChK
+var ___listOfListedFlow_member = &swb78
+
+var ___listOfListedGateway = &sBXUA
+var ___listOfListedGateway_member = &s9XkV
+
+var ___listOfListedGatewayInstance = &sRp8n
+var ___listOfListedGatewayInstance_member = &skeUk
+
+var ___listOfMediaStream = &syGk0
+var ___listOfMediaStream_member = &sgl0S
+
+var ___listOfMediaStreamOutputConfiguration = &skimV
+var ___listOfMediaStreamOutputConfiguration_member = &seS7V
+
+var ___listOfMediaStreamOutputConfigurationRequest = &s17Qn
+var ___listOfMediaStreamOutputConfigurationRequest_member = &sKYJY
+
+var ___listOfMediaStreamSourceConfiguration = &spJlQ
+var ___listOfMediaStreamSourceConfiguration_member = &sLe80
+
+var ___listOfMediaStreamSourceConfigurationRequest = &s6rkE
+var ___listOfMediaStreamSourceConfigurationRequest_member = &sCzzX
+
+var ___listOfMessageDetail = &sQjbR
+var ___listOfMessageDetail_member = &sfpK4
+
+var ___listOfNdiDiscoveryServerConfig = &sbyRf
+var ___listOfNdiDiscoveryServerConfig_member = &s9Rx3
+
+var ___listOfNdiMediaStreamInfo = &sMjSs
+var ___listOfNdiMediaStreamInfo_member = &s4uZ1
+
+var ___listOfNdiSourceInfo = &sRlBF
+var ___listOfNdiSourceInfo_member = &slPlW
+
+var ___listOfOffering = &sTbI8
+var ___listOfOffering_member = &s2TFt
+
+var ___listOfOutput = &s2qcX
+var ___listOfOutput_member = &sAeDT
+
+var ___listOfReservation = &sC1ZE
+var ___listOfReservation_member = &s6HQe
+
+var ___listOfSetSourceRequest = &sVKnn
+var ___listOfSetSourceRequest_member = &shOkN
+
+var ___listOfSource = &spUQG
+var ___listOfSource_member = &s907A
+
+var ___listOfString = &s6GzZ
+var ___listOfString_member = &s44Nw
+
+var ___listOfTransportStream = &saz1r
+var ___listOfTransportStream_member = &skUUa
+
+var ___listOfTransportStreamProgram = &sMxrg
+var ___listOfTransportStreamProgram_member = &sQrdP
+
+var ___listOfVideoMonitoringSetting = &sgbex
+var ___listOfVideoMonitoringSetting_member = &sQg18
+
+var ___listOfVpcInterface = &sxnI6
+var ___listOfVpcInterface_member = &s3zUJ
+
+var ___listOfVpcInterfaceRequest = &szbM8
+var ___listOfVpcInterfaceRequest_member = &sDt1j
+
+var ___mapOfString = &sxlkq
+var ___mapOfString_key = &s0mr3
+var ___mapOfString_value = &smJFI
+
+var _ActionString = &sByYZ
+
+var AddBridgeFlowSourceRequest = &sF7RH
+var AddBridgeFlowSourceRequest_FlowArn = &sdyIg
+var AddBridgeFlowSourceRequest_FlowVpcInterfaceAttachment = &s2yK2
+var AddBridgeFlowSourceRequest_Name = &s81nb
+
+var AddBridgeNetworkOutputRequest = &s3p6f
+var AddBridgeNetworkOutputRequest_IpAddress = &sJi3K
+var AddBridgeNetworkOutputRequest_Name = &s5zf0
+var AddBridgeNetworkOutputRequest_NetworkName = &sQhhd
+var AddBridgeNetworkOutputRequest_Port = &sRlTj
+var AddBridgeNetworkOutputRequest_Protocol = &sNWxv
+var AddBridgeNetworkOutputRequest_Ttl = &s4Zj3
+
+var AddBridgeNetworkSourceRequest = &sxc5Z
+var AddBridgeNetworkSourceRequest_MulticastIp = &s0YJF
+var AddBridgeNetworkSourceRequest_MulticastSourceSettings = &sBj8D
+var AddBridgeNetworkSourceRequest_Name = &sQmgO
+var AddBridgeNetworkSourceRequest_NetworkName = &sXJwf
+var AddBridgeNetworkSourceRequest_Port = &s7Aok
+var AddBridgeNetworkSourceRequest_Protocol = &sLwQg
+
+var AddBridgeOutputRequest = &sJxgK
+var AddBridgeOutputRequest_NetworkOutput = &sLJnQ
+
+var AddBridgeSourceRequest = &sZbWp
+var AddBridgeSourceRequest_FlowSource = &sVANz
+var AddBridgeSourceRequest_NetworkSource = &sgxzT
+
+var AddEgressGatewayBridgeRequest = &sE2nb
+var AddEgressGatewayBridgeRequest_MaxBitrate = &sxzc6
+
+var AddFlowOutputs420Exception = &sP21O
+var AddFlowOutputs420Exception_Message = &sb9aD
+
+var AddIngressGatewayBridgeRequest = &s10c4
+var AddIngressGatewayBridgeRequest_MaxBitrate = &stVox
+var AddIngressGatewayBridgeRequest_MaxOutputs = &swfn6
+
+var AddMaintenance = &sq0Lk
+var AddMaintenance_MaintenanceDay = &sFOlb
+var AddMaintenance_MaintenanceStartHour = &sy72E
+
+var AddMediaStreamRequest = &sV1zm
+var AddMediaStreamRequest_Attributes = &sBuPn
+var AddMediaStreamRequest_ClockRate = &sPNoW
+var AddMediaStreamRequest_Description = &s1Xe6
+var AddMediaStreamRequest_MediaStreamId = &svsVG
+var AddMediaStreamRequest_MediaStreamName = &sE6yF
+var AddMediaStreamRequest_MediaStreamType = &sxe0F
+var AddMediaStreamRequest_VideoFormat = &sruoZ
+var AddMediaStreamRequest_MediaStreamTags = &sVgow
+
+var AddOutputRequest = &sVeFA
+var AddOutputRequest_CidrAllowList = &sFNmZ
+var AddOutputRequest_Description = &sTzu6
+var AddOutputRequest_Destination = &sG62U
+var AddOutputRequest_Encryption = &sphPj
+var AddOutputRequest_MaxLatency = &sXyO9
+var AddOutputRequest_MediaStreamOutputConfigurations = &scUN9
+var AddOutputRequest_MinLatency = &stxhQ
+var AddOutputRequest_Name = &s4lJc
+var AddOutputRequest_Port = &sKgMo
+var AddOutputRequest_Protocol = &sN17D
+var AddOutputRequest_RemoteId = &slY3A
+var AddOutputRequest_SenderControlPort = &sMu74
+var AddOutputRequest_SmoothingLatency = &sK5OK
+var AddOutputRequest_StreamId = &sifSN
+var AddOutputRequest_VpcInterfaceAttachment = &sjHvC
+var AddOutputRequest_OutputStatus = &sJIsy
+var AddOutputRequest_NdiSpeedHqQuality = &sGt2o
+var AddOutputRequest_NdiProgramName = &sukYt
+var AddOutputRequest_OutputTags = &sfrS6
+var AddOutputRequest_RouterIntegrationState = &sah1k
+var AddOutputRequest_RouterIntegrationTransitEncryption = &s9QPP
+var AddOutputRequest_NdiOutputTimecodeSource = &s5H3K
+var AddOutputRequest_NdiAudioReferenceLevel = &sjJbH
+var AddOutputRequest_RtmpPushSettings = &sqCZP
+
+var Algorithm = &sE1p3
+var Algorithm_aes128 = &sMEeP
+var Algorithm_aes192 = &sOR6n
+var Algorithm_aes256 = &sEAkP
+
+var AudioMonitoringSetting = &sY2Qj
+var AudioMonitoringSetting_SilentAudio = &sWV79
+
+var AutomaticEncryptionKeyConfiguration = &sWsy9
+
+var AutomaticEndpointEncryptionConfiguration = &sjJlk
+
+var AutomaticRtmpPushNamingConfiguration = &smFBF
+
+var AutoPidMapConfiguration = &szZd6
+var AutoPidMapConfiguration_StartPid = &s1KrT
+var AutoPidMapConfiguration_PidsPerProgram = &sZ8mB
+
+var BadRequestException = &sfMKj
+var BadRequestException_Message = &sAEtf
+
+var BatchGetDestinationEndpointError = &stKHG
+var BatchGetDestinationEndpointError_Arn = &sLBP8
+var BatchGetDestinationEndpointError_Code = &suJXi
+var BatchGetDestinationEndpointError_Message = &sBXAe
+
+var _BatchGetDestinationEndpointErrorList = &sFk7s
+var _BatchGetDestinationEndpointErrorList_member = &srqv2
+
+var BatchGetRouterInputError = &sRpIg
+var BatchGetRouterInputError_Arn = &stXiK
+var BatchGetRouterInputError_Code = &sXseC
+var BatchGetRouterInputError_Message = &s3JXx
+
+var _BatchGetRouterInputErrorList = &s0giJ
+var _BatchGetRouterInputErrorList_member = &sM8AA
+
+var BatchGetRouterNetworkInterfaceError = &sQZqA
+var BatchGetRouterNetworkInterfaceError_Arn = &sEXpu
+var BatchGetRouterNetworkInterfaceError_Code = &sAIFb
+var BatchGetRouterNetworkInterfaceError_Message = &sZU00
+
+var _BatchGetRouterNetworkInterfaceErrorList = &samXv
+var _BatchGetRouterNetworkInterfaceErrorList_member = &s3Q5P
+
+var BatchGetRouterOutputError = &swQeG
+var BatchGetRouterOutputError_Arn = &srtiA
+var BatchGetRouterOutputError_Code = &soCLn
+var BatchGetRouterOutputError_Message = &sMu5y
+
+var _BatchGetRouterOutputErrorList = &sjHE6
+var _BatchGetRouterOutputErrorList_member = &sEWKH
+
+var BatchGetSourceEndpointError = &srTYY
+var BatchGetSourceEndpointError_Arn = &swGAw
+var BatchGetSourceEndpointError_Code = &sHwiZ
+var BatchGetSourceEndpointError_Message = &sT1cP
+
+var _BatchGetSourceEndpointErrorList = &sTOUp
+var _BatchGetSourceEndpointErrorList_member = &skhDm
+
+var BlackFrames = &sV7zo
+var BlackFrames_State = &s4BLq
+var BlackFrames_ThresholdSeconds = &svC2d
+
+var BlackFramesConfiguration = &sAVzJ
+var BlackFramesConfiguration_State = &sKSxs
+var BlackFramesConfiguration_ThresholdSeconds = &sOn0W
+
+var Bridge = &sPcSC
+var Bridge_BridgeArn = &smDb9
+var Bridge_BridgeMessages = &sO22I
+var Bridge_BridgeState = &sVp4b
+var Bridge_EgressGatewayBridge = &skV2z
+var Bridge_IngressGatewayBridge = &sEzvv
+var Bridge_Name = &sWOcW
+var Bridge_Outputs = &sXW6J
+var Bridge_PlacementArn = &sl9Ly
+var Bridge_SourceFailoverConfig = &s4Oh6
+var Bridge_Sources = &sYO4K
+
+var _BridgeArn = &sOJQr
+
+var BridgeFlowOutput = &syuYd
+var BridgeFlowOutput_FlowArn = &sqEkL
+var BridgeFlowOutput_FlowSourceArn = &seCxt
+var BridgeFlowOutput_Name = &sZDYj
+
+var BridgeFlowSource = &s7n0C
+var BridgeFlowSource_FlowArn = &s7fr6
+var BridgeFlowSource_FlowVpcInterfaceAttachment = &sxnwK
+var BridgeFlowSource_Name = &snYgA
+var BridgeFlowSource_OutputArn = &sS2nV
+
+var BridgeNetworkOutput = &sLPjh
+var BridgeNetworkOutput_IpAddress = &seYwc
+var BridgeNetworkOutput_Name = &s0sF2
+var BridgeNetworkOutput_NetworkName = &sw6uW
+var BridgeNetworkOutput_Port = &sXNbN
+var BridgeNetworkOutput_Protocol = &s0rv7
+var BridgeNetworkOutput_Ttl = &sur0E
+
+var BridgeNetworkSource = &sIup2
+var BridgeNetworkSource_MulticastIp = &scskC
+var BridgeNetworkSource_MulticastSourceSettings = &suyUW
+var BridgeNetworkSource_Name = &sMV6N
+var BridgeNetworkSource_NetworkName = &s071f
+var BridgeNetworkSource_Port = &sQada
+var BridgeNetworkSource_Protocol = &snCSO
+
+var BridgeOutput = &sTQSx
+var BridgeOutput_FlowOutput = &sXRBk
+var BridgeOutput_NetworkOutput = &sLG5f
+
+var BridgePlacement = &sh7pe
+var BridgePlacement_AVAILABLE = &s1BeW
+var BridgePlacement_LOCKED = &scHlE
+
+var BridgeSource = &s6CR1
+var BridgeSource_FlowSource = &sZXxd
+var BridgeSource_NetworkSource = &sLQlu
+
+var BridgeState = &sikPL
+var BridgeState_CREATING = &sGQX7
+var BridgeState_STANDBY = &smyYX
+var BridgeState_STARTING = &sMiZW
+var BridgeState_DEPLOYING = &s4wGr
+var BridgeState_ACTIVE = &sxDrr
+var BridgeState_STOPPING = &sJBWj
+var BridgeState_DELETING = &sbbaK
+var BridgeState_DELETED = &sL9Cd
+var BridgeState_START_FAILED = &s7JrC
+var BridgeState_START_PENDING = &scAvA
+var BridgeState_STOP_FAILED = &sEcmf
+var BridgeState_UPDATING = &sTKEl
+
+var _ClientToken = &sMQq9
+
+var Colorimetry = &smqHx
+var Colorimetry_BT601 = &sAwbR
+var Colorimetry_BT709 = &s4kbw
+var Colorimetry_BT2020 = &s0tmA
+var Colorimetry_BT2100 = &sy5Lv
+var Colorimetry_ST2065_1 = &sbewf
+var Colorimetry_ST2065_3 = &szWWD
+var Colorimetry_XYZ = &sb8sA
+
+var ColorInformation = &sU3xT
+var ColorInformation_Colorimetry = &sTdSt
+var ColorInformation_TransferCharacteristics = &smqh8
+var ColorInformation_MatrixCoefficients = &sKjqx
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConnectionStatus = &sKKyN
+var ConnectionStatus_CONNECTED = &s0gZ8
+var ConnectionStatus_DISCONNECTED = &sP9CF
+
+var ConsumedResourceShareDetails = &slsiG
+var ConsumedResourceShareDetails_OwnerAccountId = &s1KoZ
+
+var ContentQualityAnalysisFeatureConfiguration = &soZcq
+var ContentQualityAnalysisFeatureConfiguration_BlackFrames = &sPPXM
+var ContentQualityAnalysisFeatureConfiguration_FrozenFrames = &sUx1H
+var ContentQualityAnalysisFeatureConfiguration_SilentAudio = &snKe1
+
+var ContentQualityAnalysisState = &sJBhq
+var ContentQualityAnalysisState_ENABLED = &skMTb
+var ContentQualityAnalysisState_DISABLED = &sKpOT
+
+var CreateBridge420Exception = &sb0re
+var CreateBridge420Exception_Message = &sMvhG
+
+var CreateFlow420Exception = &sYxV4
+var CreateFlow420Exception_Message = &sQoJw
+
+var CreateGateway420Exception = &s5WjN
+var CreateGateway420Exception_Message = &sf5sZ
+
+var Day = &sqK87
+var Day_MONDAY = &stWeg
+var Day_TUESDAY = &sggJu
+var Day_WEDNESDAY = &sgUzU
+var Day_THURSDAY = &sClUX
+var Day_FRIDAY = &swGL1
+var Day_SATURDAY = &s4shH
+var Day_SUNDAY = &s60Q0
+
+var DefaultMaintenanceConfiguration = &szz6V
+
+var DesiredState = &sX2rl
+var DesiredState_ACTIVE = &sKSeU
+var DesiredState_STANDBY = &s8cWb
+var DesiredState_DELETED = &sWSty
+
+var DestinationConfiguration = &sbQK4
+var DestinationConfiguration_DestinationIp = &s20WW
+var DestinationConfiguration_DestinationPort = &sInGo
+var DestinationConfiguration_Interface = &ssINY
+var DestinationConfiguration_OutboundIp = &seWRR
+
+var DestinationConfigurationRequest = &s3aQl
+var DestinationConfigurationRequest_DestinationIp = &sdNTv
+var DestinationConfigurationRequest_DestinationPort = &sQMAy
+var DestinationConfigurationRequest_Interface = &sqloX
+
+var DestinationEndpoint = &sn1hO
+var DestinationEndpoint_Name = &sL9A1
+var DestinationEndpoint_Arn = &sWmUx
+var DestinationEndpoint_Id = &sHoct
+var DestinationEndpoint_Description = &swxxc
+var DestinationEndpoint_RegionName = &spawW
+var DestinationEndpoint_AvailabilityZone = &s9cSz
+var DestinationEndpoint_AvailabilityZoneId = &s6SIJ
+var DestinationEndpoint_CreatedAt = &s8Hcm
+var DestinationEndpoint_UpdatedAt = &sp22N
+var DestinationEndpoint_LifecycleManagement = &sg3Zq
+var DestinationEndpoint_Messages = &sUKp5
+var DestinationEndpoint_DestinationType = &s3bPU
+var DestinationEndpoint_Configuration = &svUaX
+var DestinationEndpoint_ResourceShareOwnership = &sZnEP
+var DestinationEndpoint_ResourceShareDetails = &sM2lH
+var DestinationEndpoint_RegistrationState = &slPvj
+var DestinationEndpoint_ConnectionDetails = &sVcvr
+var DestinationEndpoint_ConnectionState = &saiSD
+var DestinationEndpoint_ConnectedSource = &syOc2
+var DestinationEndpoint_DecryptionType = &sUvVB
+var DestinationEndpoint_DecryptionConfiguration = &sbJ34
+var DestinationEndpoint_AssociatedResourceDetails = &sbkV2
+var DestinationEndpoint_Tags = &sqeu8
+
+var _DestinationEndpointArn = &s7XDz
+
+var _DestinationEndpointArnList = &seHWh
+var _DestinationEndpointArnList_member = &sBcEU
+
+var DestinationEndpointAssociatedResourceDetails = &s5oOY
+var DestinationEndpointAssociatedResourceDetails_Standard = &szQHK
+var DestinationEndpointAssociatedResourceDetails_RouterInput = &soYJ5
+
+var DestinationEndpointConfiguration = &sEUz2
+var DestinationEndpointConfiguration_Standard = &sWxqR
+var DestinationEndpointConfiguration_RouterInput = &sPlPQ
+
+var DestinationEndpointConnectionDetails = &ss50e
+var DestinationEndpointConnectionDetails_Standard = &sbgqr
+var DestinationEndpointConnectionDetails_RouterInput = &scShk
+
+var DestinationEndpointConnectionState = &s0AbW
+var DestinationEndpointConnectionState_CONNECTED = &sXrOd
+var DestinationEndpointConnectionState_DISCONNECTED = &sH1oG
+var DestinationEndpointConnectionState_CONNECTING = &shQli
+var DestinationEndpointConnectionState_DISCONNECTING = &stHnE
+
+var DestinationEndpointFilter = &skCfw
+var DestinationEndpointFilter_RegionNames = &sIE5y
+var DestinationEndpointFilter_DestinationTypes = &sCWej
+var DestinationEndpointFilter_NameContains = &ssSWY
+
+var _DestinationEndpointFilterList = &sN7dn
+var _DestinationEndpointFilterList_member = &shhoR
+
+var _DestinationEndpointList = &sxiKk
+var _DestinationEndpointList_member = &swMr5
+
+var DestinationEndpointMessage = &srrh9
+var DestinationEndpointMessage_Code = &sthXW
+var DestinationEndpointMessage_Message = &sWq8O
+
+var _DestinationEndpointMessageList = &s9hwI
+var _DestinationEndpointMessageList_member = &s1et4
+
+var DestinationEndpointNetworkingType = &s4eXK
+var DestinationEndpointNetworkingType_PUBLIC = &s7gEI
+var DestinationEndpointNetworkingType_VPC = &sNFzz
+
+var DestinationEndpointProtocol = &sbO4S
+var DestinationEndpointProtocol_RTP = &snrgI
+var DestinationEndpointProtocol_RIST = &sE8UB
+var DestinationEndpointProtocol_SRT_CALLER = &sQ1jO
+var DestinationEndpointProtocol_SRT_LISTENER = &sxIrV
+
+var DestinationEndpointRegistrationState = &snr3L
+var DestinationEndpointRegistrationState_REGISTERED = &sE7qC
+var DestinationEndpointRegistrationState_REGISTERING = &s6pMj
+var DestinationEndpointRegistrationState_DEREGISTERING = &salLC
+var DestinationEndpointRegistrationState_REGISTRATION_FAILED = &sRKHY
+
+var DestinationEndpointRouterInputConfiguration = &sRWy2
+var DestinationEndpointRouterInputConfiguration_EndpointLifecycleManagement = &sTSic
+var DestinationEndpointRouterInputConfiguration_SourceTransitDecryptionType = &sCN2h
+var DestinationEndpointRouterInputConfiguration_SourceTransitDecryption = &s1ppJ
+
+var DestinationEndpointRouterInputStreamDetails = &skKOy
+
+var DestinationEndpointServiceQuotaExceededException = &sU4Z7
+var DestinationEndpointServiceQuotaExceededException_Message = &sdpZl
+
+var DestinationEndpointType = &sQYGk
+var DestinationEndpointType_STANDARD = &sf0Li
+var DestinationEndpointType_ROUTER_INPUT = &spJza
+
+var _DestinationEndpointTypeList = &sMBCF
+var _DestinationEndpointTypeList_member = &s445H
+
+var DurationUnits = &sobnK
+var DurationUnits_MONTHS = &stfuk
+
+var EgressGatewayBridge = &sORgT
+var EgressGatewayBridge_InstanceId = &sZmrW
+var EgressGatewayBridge_MaxBitrate = &szLCF
+
+var EncoderProfile = &sDjqV
+var EncoderProfile_main = &sUdgx
+var EncoderProfile_high = &s5VgJ
+
+var EncodingConfig = &st0Yw
+var EncodingConfig_EncodingProfile = &szmJH
+var EncodingConfig_VideoMaxBitrate = &s3HCm
+
+var EncodingName = &sjIb7
+var EncodingName_jxsv = &syoR4
+var EncodingName_raw = &sW4Io
+var EncodingName_smpte291 = &skhSp
+var EncodingName_pcm = &sWfyw
+
+var EncodingParameters = &sboua
+var EncodingParameters_CompressionFactor = &sMKk8
+var EncodingParameters_EncoderProfile = &s0A71
+
+var EncodingParametersRequest = &s3f85
+var EncodingParametersRequest_CompressionFactor = &ssiqO
+var EncodingParametersRequest_EncoderProfile = &sKUEt
+
+var EncodingProfile = &s6QNL
+var EncodingProfile_DISTRIBUTION_H264_DEFAULT = &sJbZk
+var EncodingProfile_CONTRIBUTION_H264_DEFAULT = &s8tdR
+
+var Encryption = &syPeB
+var Encryption_Algorithm = &sGmrR
+var Encryption_ConstantInitializationVector = &s1f6S
+var Encryption_DeviceId = &sjWDH
+var Encryption_KeyType = &sfXcS
+var Encryption_Region = &soAAL
+var Encryption_ResourceId = &sDlWK
+var Encryption_RoleArn = &sKpjo
+var Encryption_SecretArn = &sPRSj
+var Encryption_Url = &szJOO
+
+var EndpointEncryptionConfiguration = &sIY0O
+var EndpointEncryptionConfiguration_SecretsManager = &sLdwL
+var EndpointEncryptionConfiguration_Automatic = &sH52j
+
+var EndpointEncryptionSecretConfiguration = &sQOtS
+var EndpointEncryptionSecretConfiguration_SecretArn = &s1Ow6
+
+var EndpointEncryptionSecretType = &s31oy
+var EndpointEncryptionSecretType_AES_128_KEY = &sQJRj
+var EndpointEncryptionSecretType_AES_192_KEY = &s3s26
+var EndpointEncryptionSecretType_AES_256_KEY = &sXybT
+var EndpointEncryptionSecretType_SRT_PASSPHRASE = &snVT2
+
+var EndpointEncryptionType = &sUPpg
+var EndpointEncryptionType_SECRETS_MANAGER = &sLnPB
+var EndpointEncryptionType_AUTOMATIC = &s7Osq
+
+var EndpointLifecycle = &snQoD
+var EndpointLifecycle_MANAGED = &szcGH
+var EndpointLifecycle_UNMANAGED = &szb9F
+
+var Entitlement = &s1h5i
+var Entitlement_DataTransferSubscriberFeePercent = &sPuGY
+var Entitlement_Description = &sJ5gA
+var Entitlement_Encryption = &shThn
+var Entitlement_EntitlementArn = &sLTwe
+var Entitlement_EntitlementStatus = &sCRRM
+var Entitlement_Name = &scGlH
+var Entitlement_Subscribers = &st5F0
+
+var EntitlementStatus = &sGvAW
+var EntitlementStatus_ENABLED = &sCMjB
+var EntitlementStatus_DISABLED = &sAKxK
+
+var FabricConfiguration = &sSP8i
+var FabricConfiguration_RecoveryLatencyMode = &sv98h
+var FabricConfiguration_SwitchingMode = &syMl2
+var FabricConfiguration_SwitchingConfiguration = &s49pe
+
+var FabricLatencyMode = &s5ExN
+var FabricLatencyMode_BALANCED = &sie0J
+var FabricLatencyMode_LOW_LATENCY = &s1b1p
+
+var FabricSwitchingConfiguration = &sjRrc
+var FabricSwitchingConfiguration_Immediate = &scOZ6
+var FabricSwitchingConfiguration_KeyFrame = &stEnO
+
+var FabricSwitchingMode = &sL3jL
+var FabricSwitchingMode_IMMEDIATE = &s1l8f
+var FabricSwitchingMode_KEY_FRAME = &smtoA
+
+var FailoverConfig = &st3NI
+var FailoverConfig_FailoverMode = &sTuAP
+var FailoverConfig_RecoveryWindow = &sUTrR
+var FailoverConfig_SourcePriority = &sbJUz
+var FailoverConfig_State = &sCWCJ
+
+var FailoverInputSourcePriorityMode = &s2YZv
+var FailoverInputSourcePriorityMode_NO_PRIORITY = &sbxEz
+var FailoverInputSourcePriorityMode_PRIMARY_SECONDARY = &sF2zh
+
+var FailoverMode = &sZmue
+var FailoverMode_MERGE = &sDr8d
+var FailoverMode_FAILOVER = &skwgz
+
+var FailoverRouterInputConfiguration = &s2HcW
+var FailoverRouterInputConfiguration_NetworkInterfaceArn = &s7TED
+var FailoverRouterInputConfiguration_ProtocolConfigurations = &spPxw
+var FailoverRouterInputConfiguration_SourcePriorityMode = &sXjEM
+var FailoverRouterInputConfiguration_PrimarySourceIndex = &sT1QB
+
+var FailoverRouterInputIndexedStreamDetails = &sgjAP
+var FailoverRouterInputIndexedStreamDetails_SourceIndex = &swV3l
+var FailoverRouterInputIndexedStreamDetails_SourceIpAddress = &s2u88
+var FailoverRouterInputIndexedStreamDetails_RtmpPush = &s5SE3
+
+var FailoverRouterInputProtocolConfiguration = &scYaR
+var FailoverRouterInputProtocolConfiguration_Rist = &sjHPv
+var FailoverRouterInputProtocolConfiguration_SrtListener = &sLyAZ
+var FailoverRouterInputProtocolConfiguration_RtmpPush = &sAsPQ
+var FailoverRouterInputProtocolConfiguration_SrtCaller = &so2jx
+var FailoverRouterInputProtocolConfiguration_Rtp = &sJt4W
+
+var _FailoverRouterInputProtocolConfigurationList = &sq6OU
+var _FailoverRouterInputProtocolConfigurationList_member = &sIYRj
+
+var FailoverRouterInputStreamDetails = &skn5m
+var FailoverRouterInputStreamDetails_SourceIndexZeroStreamDetails = &sNbhT
+var FailoverRouterInputStreamDetails_SourceIndexOneStreamDetails = &so0cW
+
+var Flow = &s5WqO
+var Flow_AvailabilityZone = &s2fDC
+var Flow_Description = &seO9s
+var Flow_EgressIp = &sHMLp
+var Flow_Entitlements = &sNUVY
+var Flow_FlowArn = &s0bJs
+var Flow_MediaStreams = &srMHk
+var Flow_Name = &seUeg
+var Flow_Outputs = &svPnC
+var Flow_Source = &sBA5l
+var Flow_SourceFailoverConfig = &srwGO
+var Flow_Sources = &skNVZ
+var Flow_Status = &sjleW
+var Flow_VpcInterfaces = &shWyj
+var Flow_Maintenance = &shASc
+var Flow_SourceMonitoringConfig = &sFEQP
+var Flow_FlowSize = &sq46I
+var Flow_NdiConfig = &sC9Rv
+var Flow_EncodingConfig = &syDbA
+
+var _FlowArn = &sWfx9
+
+var _FlowOutputArn = &sihuj
+
+var FlowSize = &s7Bst
+var FlowSize_MEDIUM = &se8zR
+var FlowSize_LARGE = &sMBxL
+var FlowSize_LARGE_4X = &sqO5W
+
+var _FlowSourceArn = &sslMV
+
+var FlowTransitEncryption = &s5dQX
+var FlowTransitEncryption_EncryptionKeyType = &sraHL
+var FlowTransitEncryption_EncryptionKeyConfiguration = &sGV95
+
+var FlowTransitEncryptionKeyConfiguration = &s3gbz
+var FlowTransitEncryptionKeyConfiguration_SecretsManager = &sU9LK
+var FlowTransitEncryptionKeyConfiguration_Automatic = &sV6pD
+
+var FlowTransitEncryptionKeyType = &srI7o
+var FlowTransitEncryptionKeyType_SECRETS_MANAGER = &sFfbi
+var FlowTransitEncryptionKeyType_AUTOMATIC = &sg7NH
+
+var Fmtp = &syb3G
+var Fmtp_ChannelOrder = &sd3qo
+var Fmtp_Colorimetry = &s6eOP
+var Fmtp_ExactFramerate = &suxwr
+var Fmtp_Par = &sIbBN
+var Fmtp_Range = &sJ7Re
+var Fmtp_ScanMode = &seMcZ
+var Fmtp_Tcs = &slod5
+
+var FmtpRequest = &s9clh
+var FmtpRequest_ChannelOrder = &smS01
+var FmtpRequest_Colorimetry = &spowJ
+var FmtpRequest_ExactFramerate = &sQPhp
+var FmtpRequest_Par = &sM65u
+var FmtpRequest_Range = &sWV4l
+var FmtpRequest_ScanMode = &s7cMT
+var FmtpRequest_Tcs = &spLhC
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_Message = &soMT2
+
+var ForwardErrorCorrectionState = &sE174
+var ForwardErrorCorrectionState_ENABLED = &sEb8h
+var ForwardErrorCorrectionState_DISABLED = &s6f71
+
+var FrameResolution = &sHAaV
+var FrameResolution_FrameHeight = &sXv40
+var FrameResolution_FrameWidth = &s3IPl
+
+var FrozenFrames = &sIJs6
+var FrozenFrames_State = &s6ql0
+var FrozenFrames_ThresholdSeconds = &sQVTJ
+
+var FrozenFramesConfiguration = &shFWq
+var FrozenFramesConfiguration_State = &sfZOu
+var FrozenFramesConfiguration_ThresholdSeconds = &stjOf
+
+var Gateway = &sBGoM
+var Gateway_EgressCidrBlocks = &skiTc
+var Gateway_GatewayArn = &sCvJi
+var Gateway_GatewayMessages = &sXAHn
+var Gateway_GatewayState = &svDlC
+var Gateway_Name = &sLhkj
+var Gateway_Networks = &sr0dd
+
+var _GatewayArn = &sC14m
+
+var GatewayBridgeSource = &sMO6H
+var GatewayBridgeSource_BridgeArn = &sbf7j
+var GatewayBridgeSource_VpcInterfaceAttachment = &sXzdB
+
+var GatewayInstance = &s7A4T
+var GatewayInstance_BridgePlacement = &s1tHB
+var GatewayInstance_ConnectionStatus = &s8di1
+var GatewayInstance_GatewayArn = &sRMg8
+var GatewayInstance_GatewayInstanceArn = &s1SCd
+var GatewayInstance_InstanceId = &sHpCt
+var GatewayInstance_InstanceMessages = &sKgJL
+var GatewayInstance_InstanceState = &sSbWA
+var GatewayInstance_RunningBridgeCount = &szko6
+
+var _GatewayInstanceArn = &sxWqu
+
+var GatewayNetwork = &skAYf
+var GatewayNetwork_CidrBlock = &syFtt
+var GatewayNetwork_Name = &sXVSS
+
+var GatewayState = &ss1nb
+var GatewayState_CREATING = &sspVf
+var GatewayState_ACTIVE = &sbCax
+var GatewayState_UPDATING = &sOPqA
+var GatewayState_ERROR = &sP42y
+var GatewayState_DELETING = &s1O3X
+var GatewayState_DELETED = &sKyph
+
+var GrantEntitlementRequest = &smZ7p
+var GrantEntitlementRequest_DataTransferSubscriberFeePercent = &smzvN
+var GrantEntitlementRequest_Description = &sf6ri
+var GrantEntitlementRequest_Encryption = &svvel
+var GrantEntitlementRequest_EntitlementStatus = &sJ0JI
+var GrantEntitlementRequest_Name = &swsez
+var GrantEntitlementRequest_Subscribers = &syKwf
+var GrantEntitlementRequest_EntitlementTags = &s3H4D
+
+var GrantFlowEntitlements420Exception = &sZ8o4
+var GrantFlowEntitlements420Exception_Message = &slUOF
+
+var ImmediateFabricSwitchingConfiguration = &sMHfQ
+
+var IngressGatewayBridge = &sjKaa
+var IngressGatewayBridge_InstanceId = &sejSQ
+var IngressGatewayBridge_MaxBitrate = &soMay
+var IngressGatewayBridge_MaxOutputs = &sT9yH
+
+var InputConfiguration = &sPLdu
+var InputConfiguration_InputIp = &sHIHq
+var InputConfiguration_InputPort = &sVDNt
+var InputConfiguration_Interface = &sspI0
+
+var InputConfigurationRequest = &sc3q6
+var InputConfigurationRequest_InputPort = &sWPTN
+var InputConfigurationRequest_Interface = &szBnz
+
+var InstanceState = &sU9t0
+var InstanceState_REGISTERING = &ssjFv
+var InstanceState_ACTIVE = &spuHa
+var InstanceState_DEREGISTERING = &sC9E5
+var InstanceState_DEREGISTERED = &sNFWQ
+var InstanceState_REGISTRATION_ERROR = &s1ZDo
+var InstanceState_DEREGISTRATION_ERROR = &s00Lw
+
+var Interface = &sCElI
+var Interface_Name = &skoQA
+
+var InterfaceRequest = &sU0BA
+var InterfaceRequest_Name = &s0wW8
+
+var InternalServerErrorException = &sZcOk
+var InternalServerErrorException_Message = &sBb3j
+
+var KeyFrameFabricSwitchingConfiguration = &sg5PT
+var KeyFrameFabricSwitchingConfiguration_KeyFrameWaitMilliseconds = &saTrZ
+
+var KeyType = &sfzFe
+var KeyType_speke = &srYEj
+var KeyType_static_key = &soDvJ
+var KeyType_srt_password = &s3ubg
+
+var ListedBridge = &skDX1
+var ListedBridge_BridgeArn = &sBMWu
+var ListedBridge_BridgeState = &sQNK4
+var ListedBridge_BridgeType = &s5Rkc
+var ListedBridge_Name = &stVyV
+var ListedBridge_PlacementArn = &sgi3N
+
+var ListedDestinationEndpoint = &sW6l9
+var ListedDestinationEndpoint_Name = &sah12
+var ListedDestinationEndpoint_Arn = &sy3Ph
+var ListedDestinationEndpoint_Id = &srAKz
+var ListedDestinationEndpoint_DestinationType = &sA8wZ
+var ListedDestinationEndpoint_RegionName = &srVyw
+var ListedDestinationEndpoint_AvailabilityZone = &sKap2
+var ListedDestinationEndpoint_AvailabilityZoneId = &sobX8
+var ListedDestinationEndpoint_CreatedAt = &suued
+var ListedDestinationEndpoint_UpdatedAt = &soX4X
+var ListedDestinationEndpoint_LifecycleManagement = &sjRj8
+var ListedDestinationEndpoint_MessageCount = &sf2xR
+var ListedDestinationEndpoint_ResourceShareOwnership = &stDeb
+var ListedDestinationEndpoint_ResourceShareState = &sUD7A
+var ListedDestinationEndpoint_RegistrationState = &saKXw
+var ListedDestinationEndpoint_ConnectionState = &sKEuB
+var ListedDestinationEndpoint_DecryptionType = &sbrRX
+var ListedDestinationEndpoint_ConnectedSource = &sFvDx
+var ListedDestinationEndpoint_AssociatedResourceArn = &sNoJJ
+
+var _ListedDestinationEndpointList = &sU8fw
+var _ListedDestinationEndpointList_member = &s0jan
+
+var ListedEntitlement = &s8QGT
+var ListedEntitlement_DataTransferSubscriberFeePercent = &suhQt
+var ListedEntitlement_EntitlementArn = &sR5Bp
+var ListedEntitlement_EntitlementName = &sLcU2
+
+var ListedFlow = &s9nkl
+var ListedFlow_AvailabilityZone = &sISbF
+var ListedFlow_Description = &sjyVh
+var ListedFlow_FlowArn = &sSR6s
+var ListedFlow_Name = &se24G
+var ListedFlow_SourceType = &sgL4A
+var ListedFlow_Status = &szdHQ
+var ListedFlow_Maintenance = &scze8
+
+var ListedGateway = &sgOTd
+var ListedGateway_GatewayArn = &sYAdQ
+var ListedGateway_GatewayState = &s7Hs8
+var ListedGateway_Name = &suceo
+
+var ListedGatewayInstance = &sLAZh
+var ListedGatewayInstance_GatewayArn = &sH15l
+var ListedGatewayInstance_GatewayInstanceArn = &sCNhK
+var ListedGatewayInstance_InstanceId = &s6uuV
+var ListedGatewayInstance_InstanceState = &sdMHf
+
+var ListedRouterInput = &sFEK9
+var ListedRouterInput_Name = &sfgtB
+var ListedRouterInput_Arn = &s45N6
+var ListedRouterInput_Id = &sI3Sd
+var ListedRouterInput_InputType = &s0U6B
+var ListedRouterInput_State = &sOQ2X
+var ListedRouterInput_RoutedOutputs = &sc9Gv
+var ListedRouterInput_RegionName = &s1uQg
+var ListedRouterInput_AvailabilityZone = &spnAQ
+var ListedRouterInput_MaximumBitrate = &sQVbT
+var ListedRouterInput_RoutingScope = &sT0Ql
+var ListedRouterInput_CreatedAt = &sqDdT
+var ListedRouterInput_UpdatedAt = &spH1X
+var ListedRouterInput_MessageCount = &s2eQm
+var ListedRouterInput_NetworkInterfaceArn = &sfP0F
+var ListedRouterInput_MaintenanceScheduleType = &s5G8z
+var ListedRouterInput_MaintenanceSchedule = &swliM
+
+var _ListedRouterInputList = &sYPhC
+var _ListedRouterInputList_member = &svjDj
+
+var ListedRouterNetworkInterface = &s8QuO
+var ListedRouterNetworkInterface_Name = &sKz8o
+var ListedRouterNetworkInterface_Arn = &sjUzc
+var ListedRouterNetworkInterface_Id = &s7dBO
+var ListedRouterNetworkInterface_NetworkInterfaceType = &sFYeP
+var ListedRouterNetworkInterface_AssociatedOutputCount = &sRIf6
+var ListedRouterNetworkInterface_AssociatedInputCount = &s5HRM
+var ListedRouterNetworkInterface_State = &sT348
+var ListedRouterNetworkInterface_RegionName = &s2GP6
+var ListedRouterNetworkInterface_CreatedAt = &sq1V6
+var ListedRouterNetworkInterface_UpdatedAt = &sjcfu
+
+var _ListedRouterNetworkInterfaceList = &sm6ud
+var _ListedRouterNetworkInterfaceList_member = &sZVIQ
+
+var ListedRouterOutput = &sd10X
+var ListedRouterOutput_Name = &sA7jU
+var ListedRouterOutput_Arn = &sIaef
+var ListedRouterOutput_Id = &sZPcH
+var ListedRouterOutput_OutputType = &sKYDi
+var ListedRouterOutput_State = &sSGkE
+var ListedRouterOutput_RoutedState = &shDeI
+var ListedRouterOutput_RegionName = &sHJyu
+var ListedRouterOutput_AvailabilityZone = &s3fKe
+var ListedRouterOutput_MaximumBitrate = &s1ewn
+var ListedRouterOutput_RoutingScope = &soN6t
+var ListedRouterOutput_CreatedAt = &sIeNy
+var ListedRouterOutput_UpdatedAt = &sNnCd
+var ListedRouterOutput_MessageCount = &sJ39R
+var ListedRouterOutput_RoutedInputArn = &sBkFZ
+var ListedRouterOutput_NetworkInterfaceArn = &sJx68
+var ListedRouterOutput_MaintenanceScheduleType = &s7R6A
+var ListedRouterOutput_MaintenanceSchedule = &sJnnp
+
+var _ListedRouterOutputList = &syOem
+var _ListedRouterOutputList_member = &syLvP
+
+var ListedSourceEndpoint = &sxiEU
+var ListedSourceEndpoint_Name = &sj8Ly
+var ListedSourceEndpoint_Arn = &su757
+var ListedSourceEndpoint_Id = &sxUrf
+var ListedSourceEndpoint_SourceType = &sWjuJ
+var ListedSourceEndpoint_RegionName = &sMR2u
+var ListedSourceEndpoint_AvailabilityZone = &sloHs
+var ListedSourceEndpoint_AvailabilityZoneId = &sypCu
+var ListedSourceEndpoint_CreatedAt = &sgeSq
+var ListedSourceEndpoint_UpdatedAt = &sGWsw
+var ListedSourceEndpoint_LifecycleManagement = &sQO0w
+var ListedSourceEndpoint_MessageCount = &sR8nl
+var ListedSourceEndpoint_ResourceShareOwnership = &sEgrb
+var ListedSourceEndpoint_ResourceShareState = &sJazI
+var ListedSourceEndpoint_RegistrationState = &suZiF
+var ListedSourceEndpoint_ConnectionState = &sDC92
+var ListedSourceEndpoint_EncryptionType = &sFCZD
+var ListedSourceEndpoint_ConnectedDestinationCount = &shELb
+var ListedSourceEndpoint_AssociatedResourceArn = &stliA
+
+var _ListedSourceEndpointList = &sFC4J
+var _ListedSourceEndpointList_member = &seYc3
+
+var Maintenance = &s1k6L
+var Maintenance_MaintenanceDay = &s5agM
+var Maintenance_MaintenanceDeadline = &sFsHl
+var Maintenance_MaintenanceScheduledDate = &sRs6T
+var Maintenance_MaintenanceStartHour = &sAMtv
+
+var MaintenanceConfiguration = &sLMJx
+var MaintenanceConfiguration_PreferredDayTime = &sTWGo
+var MaintenanceConfiguration_Default = &sUuGC
+
+var MaintenanceDay = &spxpq
+var MaintenanceDay_Monday = &s6373
+var MaintenanceDay_Tuesday = &sB7jT
+var MaintenanceDay_Wednesday = &s1b7W
+var MaintenanceDay_Thursday = &skyTE
+var MaintenanceDay_Friday = &sDYz3
+var MaintenanceDay_Saturday = &s2Iav
+var MaintenanceDay_Sunday = &slqyK
+
+var MaintenanceSchedule = &sFmG4
+var MaintenanceSchedule_Window = &saZzu
+
+var MaintenanceScheduleType = &ssW9D
+var MaintenanceScheduleType_WINDOW = &srZbI
+
+var MaintenanceType = &sD7XY
+var MaintenanceType_PREFERRED_DAY_TIME = &sL0lW
+var MaintenanceType_DEFAULT = &su7ZF
+
+var ManualRtmpPushNamingConfiguration = &sfByd
+var ManualRtmpPushNamingConfiguration_ApplicationName = &s9L7f
+var ManualRtmpPushNamingConfiguration_StreamName = &snyEH
+
+var _MaxResults = &sXYwW
+
+var MediaConnectFlowRouterInputConfiguration = &siIbj
+var MediaConnectFlowRouterInputConfiguration_FlowArn = &s3s9C
+var MediaConnectFlowRouterInputConfiguration_FlowOutputArn = &smFl5
+var MediaConnectFlowRouterInputConfiguration_SourceTransitDecryption = &sDRFW
+
+var MediaConnectFlowRouterInputStreamDetails = &smZgZ
+
+var MediaConnectFlowRouterOutputConfiguration = &s2saf
+var MediaConnectFlowRouterOutputConfiguration_FlowArn = &sKSqk
+var MediaConnectFlowRouterOutputConfiguration_FlowSourceArn = &stpq3
+var MediaConnectFlowRouterOutputConfiguration_DestinationTransitEncryption = &spw6k
+
+var MediaConnectFlowRouterOutputStreamDetails = &s3NHc
+
+var _MediaLiveChannelArn = &sefd6
+
+var MediaLiveChannelPipelineId = &s6UqM
+var MediaLiveChannelPipelineId_PIPELINE_0 = &sAXuS
+var MediaLiveChannelPipelineId_PIPELINE_1 = &sjxuE
+
+var MediaLiveChannelRouterInputConfiguration = &sACVY
+var MediaLiveChannelRouterInputConfiguration_MediaLiveChannelArn = &suH1m
+var MediaLiveChannelRouterInputConfiguration_MediaLivePipelineId = &s4Nbf
+var MediaLiveChannelRouterInputConfiguration_MediaLiveChannelOutputName = &sNgOk
+var MediaLiveChannelRouterInputConfiguration_SourceTransitDecryption = &swky0
+
+var MediaLiveChannelRouterInputStreamDetails = &stJaH
+
+var _MediaLiveInputArn = &smCJR
+
+var MediaLiveInputPipelineId = &sIWTw
+var MediaLiveInputPipelineId_PIPELINE_0 = &sziI7
+var MediaLiveInputPipelineId_PIPELINE_1 = &sWoUv
+
+var MediaLiveInputRouterOutputConfiguration = &spQTh
+var MediaLiveInputRouterOutputConfiguration_MediaLiveInputArn = &s8wdJ
+var MediaLiveInputRouterOutputConfiguration_MediaLivePipelineId = &sCUcy
+var MediaLiveInputRouterOutputConfiguration_DestinationTransitEncryption = &sUATJ
+
+var MediaLiveInputRouterOutputStreamDetails = &sLXtg
+
+var MediaLiveTransitEncryption = &s3qpD
+var MediaLiveTransitEncryption_EncryptionKeyType = &svZJy
+var MediaLiveTransitEncryption_EncryptionKeyConfiguration = &soH8W
+
+var MediaLiveTransitEncryptionKeyConfiguration = &sVHge
+var MediaLiveTransitEncryptionKeyConfiguration_SecretsManager = &sfHXm
+var MediaLiveTransitEncryptionKeyConfiguration_Automatic = &s81Ff
+
+var MediaLiveTransitEncryptionKeyType = &sy0pF
+var MediaLiveTransitEncryptionKeyType_SECRETS_MANAGER = &szydz
+var MediaLiveTransitEncryptionKeyType_AUTOMATIC = &sAhFM
+
+var MediaStream = &s7ao8
+var MediaStream_Attributes = &sVyT6
+var MediaStream_ClockRate = &ssNwu
+var MediaStream_Description = &sSxhD
+var MediaStream_Fmt = &sL2TE
+var MediaStream_MediaStreamId = &seCEI
+var MediaStream_MediaStreamName = &sDcPw
+var MediaStream_MediaStreamType = &sE6eS
+var MediaStream_VideoFormat = &sDFKi
+
+var MediaStreamAttributes = &sITJa
+var MediaStreamAttributes_Fmtp = &sEWMt
+var MediaStreamAttributes_Lang = &s6abu
+
+var MediaStreamAttributesRequest = &sdEcc
+var MediaStreamAttributesRequest_Fmtp = &sUnGM
+var MediaStreamAttributesRequest_Lang = &sT7E4
+
+var MediaStreamOutputConfiguration = &sztYT
+var MediaStreamOutputConfiguration_DestinationConfigurations = &sAmIS
+var MediaStreamOutputConfiguration_EncodingName = &slBO1
+var MediaStreamOutputConfiguration_EncodingParameters = &smN5X
+var MediaStreamOutputConfiguration_MediaStreamName = &sVmjW
+
+var MediaStreamOutputConfigurationRequest = &sVw3D
+var MediaStreamOutputConfigurationRequest_DestinationConfigurations = &sjPNZ
+var MediaStreamOutputConfigurationRequest_EncodingName = &sA2Aa
+var MediaStreamOutputConfigurationRequest_EncodingParameters = &sLlXb
+var MediaStreamOutputConfigurationRequest_MediaStreamName = &sV0yA
+
+var MediaStreamSourceConfiguration = &sS6Nq
+var MediaStreamSourceConfiguration_EncodingName = &sm1rg
+var MediaStreamSourceConfiguration_InputConfigurations = &sV4ny
+var MediaStreamSourceConfiguration_MediaStreamName = &sesfq
+
+var MediaStreamSourceConfigurationRequest = &sALaJ
+var MediaStreamSourceConfigurationRequest_EncodingName = &s18Ai
+var MediaStreamSourceConfigurationRequest_InputConfigurations = &seV28
+var MediaStreamSourceConfigurationRequest_MediaStreamName = &sqJjU
+
+var MediaStreamType = &stTfU
+var MediaStreamType_video = &sCjYq
+var MediaStreamType_audio = &sbLUr
+var MediaStreamType_ancillary_data = &sNdgU
+
+var MergeRouterInputConfiguration = &sPlzY
+var MergeRouterInputConfiguration_NetworkInterfaceArn = &sQPeE
+var MergeRouterInputConfiguration_ProtocolConfigurations = &sGa4g
+var MergeRouterInputConfiguration_MergeRecoveryWindowMilliseconds = &samIB
+
+var MergeRouterInputIndexedStreamDetails = &ssRZl
+var MergeRouterInputIndexedStreamDetails_SourceIndex = &sa3Ba
+var MergeRouterInputIndexedStreamDetails_SourceIpAddress = &sKY9F
+
+var MergeRouterInputProtocolConfiguration = &sLJIK
+var MergeRouterInputProtocolConfiguration_Rtp = &sxLu5
+var MergeRouterInputProtocolConfiguration_Rist = &sdbp9
+var MergeRouterInputProtocolConfiguration_SrtListener = &sLHQ8
+var MergeRouterInputProtocolConfiguration_SrtCaller = &s6gnV
+
+var _MergeRouterInputProtocolConfigurationList = &s7hFH
+var _MergeRouterInputProtocolConfigurationList_member = &sa08K
+
+var MergeRouterInputStreamDetails = &s8hNd
+var MergeRouterInputStreamDetails_SourceIndexZeroStreamDetails = &sJPAK
+var MergeRouterInputStreamDetails_SourceIndexOneStreamDetails = &sDy0C
+
+var MessageDetail = &si3Yo
+var MessageDetail_Code = &s5IUR
+var MessageDetail_Message = &s0z13
+var MessageDetail_ResourceName = &sNxye
+
+var Messages = &stTKK
+var Messages_Errors = &sx5pS
+
+var MonitoringConfig = &sSGS9
+var MonitoringConfig_ThumbnailState = &s1p46
+var MonitoringConfig_AudioMonitoringSettings = &sLFC8
+var MonitoringConfig_ContentQualityAnalysisState = &sdq74
+var MonitoringConfig_VideoMonitoringSettings = &spBlg
+
+var MulticastSourceSettings = &snj3y
+var MulticastSourceSettings_MulticastSourceIp = &sLSUQ
+
+var _NdiAudioReferenceLevel = &siXQd
+
+var NdiConfig = &s4V0R
+var NdiConfig_NdiState = &sinJT
+var NdiConfig_MachineName = &sJzbb
+var NdiConfig_NdiDiscoveryServers = &saKnT
+
+var NdiDiscoveryServerConfig = &szqdg
+var NdiDiscoveryServerConfig_DiscoveryServerAddress = &sLZRv
+var NdiDiscoveryServerConfig_DiscoveryServerPort = &s887C
+var NdiDiscoveryServerConfig_VpcInterfaceAdapter = &sXn24
+
+var NdiMediaInfo = &swmFz
+var NdiMediaInfo_Streams = &ssoBE
+
+var NdiMediaStreamInfo = &sLJgh
+var NdiMediaStreamInfo_StreamType = &srd1c
+var NdiMediaStreamInfo_Codec = &sP4Cl
+var NdiMediaStreamInfo_StreamId = &sgVhs
+var NdiMediaStreamInfo_ScanMode = &sr4e9
+var NdiMediaStreamInfo_Color = &sAjil
+var NdiMediaStreamInfo_FrameResolution = &sY0yT
+var NdiMediaStreamInfo_FrameRate = &sc5mP
+var NdiMediaStreamInfo_Channels = &sYZiO
+var NdiMediaStreamInfo_SampleRate = &sbmJF
+
+var NdiOutputTimecodeSource = &sVf8p
+var NdiOutputTimecodeSource_EMBEDDED_TIMECODE = &s3Nly
+var NdiOutputTimecodeSource_UTC_SYSTEM_TIME = &sG6XQ
+
+var NdiSourceInfo = &sZty6
+var NdiSourceInfo_SourceName = &sUkiW
+
+var NdiSourceMetadataInfo = &sZubc
+var NdiSourceMetadataInfo_ActiveSource = &sMc13
+var NdiSourceMetadataInfo_DiscoveredSources = &sRuLY
+var NdiSourceMetadataInfo_MediaInfo = &s94vB
+var NdiSourceMetadataInfo_Messages = &sLy50
+
+var NdiSourceSettings = &s24xE
+var NdiSourceSettings_SourceName = &skaxS
+var NdiSourceSettings_AudioReferenceLevel = &szsN8
+
+var NdiState = &sWOsr
+var NdiState_ENABLED = &sjc0x
+var NdiState_DISABLED = &sH7u2
+
+var _NetworkInterfaceRuleList = &sfw3X
+var _NetworkInterfaceRuleList_member = &siBGE
+
+var NetworkInterfaceType = &sgVy5
+var NetworkInterfaceType_ena = &sfCMK
+var NetworkInterfaceType_efa = &srO0S
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+
+var Offering = &s43Pa
+var Offering_CurrencyCode = &sSbhc
+var Offering_Duration = &seNxY
+var Offering_DurationUnits = &s1epF
+var Offering_OfferingArn = &stxoX
+var Offering_OfferingDescription = &sAcVI
+var Offering_PricePerUnit = &sxBKq
+var Offering_PriceUnits = &sccie
+var Offering_ResourceSpecification = &sTc1F
+
+var _OfferingArn = &sdhDO
+
+var Output = &sMUT4
+var Output_DataTransferSubscriberFeePercent = &s0908
+var Output_Description = &si1XZ
+var Output_Destination = &saXIy
+var Output_Encryption = &sbNbV
+var Output_EntitlementArn = &sFoQq
+var Output_ListenerAddress = &sAFmG
+var Output_MediaLiveInputArn = &sTIkh
+var Output_MediaStreamOutputConfigurations = &sw9dn
+var Output_Name = &sHUHQ
+var Output_OutputArn = &sN2Xn
+var Output_Port = &sx9BI
+var Output_Transport = &s4gV4
+var Output_VpcInterfaceAttachment = &ssyIx
+var Output_BridgeArn = &szh2p
+var Output_BridgePorts = &stk73
+var Output_OutputStatus = &sjYmp
+var Output_PeerIpAddress = &slYlB
+var Output_RouterIntegrationState = &smOPa
+var Output_RouterIntegrationTransitEncryption = &ssjBb
+var Output_ConnectedRouterInputArn = &sYUCw
+
+var OutputStatus = &s7eDj
+var OutputStatus_ENABLED = &s5UZT
+var OutputStatus_DISABLED = &sZagY
+
+var OwnedResourceShareDetails = &sbpZ2
+var OwnedResourceShareDetails_ShareState = &szBlW
+
+var Passthrough = &sUyKB
+
+var _Pid = &sD9oQ
+
+var PidMapRule = &sf857
+var PidMapRule_MatchExpression = &s5DOD
+var PidMapRule_Action = &sIuH7
+
+var _PidMapRules = &ss7m6
+var _PidMapRules_member = &snpLq
+
+var PreferredDayTimeMaintenanceConfiguration = &sZhdO
+var PreferredDayTimeMaintenanceConfiguration_Day = &s9pLh
+var PreferredDayTimeMaintenanceConfiguration_Time = &s3KDr
+
+var PriceUnits = &s0cYu
+var PriceUnits_HOURLY = &sAFZi
+
+var ProgramClockReferencePidConfiguration = &shVxD
+var ProgramClockReferencePidConfiguration_Passthrough = &stHGj
+var ProgramClockReferencePidConfiguration_Set = &sA9b6
+
+var ProgramMapTablePidConfiguration = &suwVc
+var ProgramMapTablePidConfiguration_Passthrough = &sa7I7
+var ProgramMapTablePidConfiguration_Set = &svJYH
+
+var ProgramNumberConfiguration = &s1GkB
+var ProgramNumberConfiguration_Passthrough = &sXA2c
+var ProgramNumberConfiguration_Set = &sCs8l
+
+var Protocol = &sfxsP
+var Protocol_zixi_push = &s9vaP
+var Protocol_rtp_fec = &siyvu
+var Protocol_rtp = &slRP0
+var Protocol_zixi_pull = &sRSNn
+var Protocol_rist = &sOolA
+var Protocol_st2110_jpegxs = &siMlD
+var Protocol_cdi = &sJy5g
+var Protocol_srt_listener = &sgMBd
+var Protocol_srt_caller = &s2NPT
+var Protocol_fujitsu_qos = &syzWF
+var Protocol_udp = &s0jax
+var Protocol_ndi_speed_hq = &skQ7z
+var Protocol_rtmp_push = &s4zJu
+
+var PublicDestinationEndpointNetworkingConfiguration = &shkIP
+var PublicDestinationEndpointNetworkingConfiguration_DestinationAllowRules = &sZHNq
+
+var PublicDestinationEndpointNetworkingConfigurationAllowRule = &sHzfJ
+var PublicDestinationEndpointNetworkingConfigurationAllowRule_Cidr = &ssxFv
+
+var _PublicDestinationEndpointNetworkingConfigurationAllowRuleList = &sS2FC
+var _PublicDestinationEndpointNetworkingConfigurationAllowRuleList_member = &sNAFd
+
+var PublicRouterNetworkInterfaceConfiguration = &sytvt
+var PublicRouterNetworkInterfaceConfiguration_AllowRules = &sHZwa
+
+var PublicRouterNetworkInterfaceRule = &sEyI2
+var PublicRouterNetworkInterfaceRule_Cidr = &sTwpF
+
+var PublicSourceEndpointNetworkingConfiguration = &sKTtK
+var PublicSourceEndpointNetworkingConfiguration_SourceAllowRules = &sy1Ea
+
+var PublicSourceEndpointNetworkingConfigurationAllowRule = &sjziq
+var PublicSourceEndpointNetworkingConfigurationAllowRule_Cidr = &sSzNq
+
+var _PublicSourceEndpointNetworkingConfigurationAllowRuleList = &simdA
+var _PublicSourceEndpointNetworkingConfigurationAllowRuleList_member = &sGvoU
+
+var PublicTlsEncryptionConfiguration = &s4B0U
+
+var Range = &sFH08
+var Range_NARROW = &sle86
+var Range_FULL = &shH3f
+var Range_FULLPROTECT = &sJWrh
+
+var Reservation = &sgEK8
+var Reservation_CurrencyCode = &sFn26
+var Reservation_Duration = &sCmUh
+var Reservation_DurationUnits = &skEJE
+var Reservation_End = &sLKwh
+var Reservation_OfferingArn = &sXrzy
+var Reservation_OfferingDescription = &sRxQF
+var Reservation_PricePerUnit = &svvo7
+var Reservation_PriceUnits = &seAIv
+var Reservation_ReservationArn = &sXKMf
+var Reservation_ReservationName = &sMbxQ
+var Reservation_ReservationState = &sIn3f
+var Reservation_ResourceSpecification = &sdPSy
+var Reservation_Start = &sA8jX
+
+var _ReservationArn = &shAax
+
+var ReservationState = &sYlq4
+var ReservationState_ACTIVE = &seubZ
+var ReservationState_EXPIRED = &s5puF
+var ReservationState_PROCESSING = &s83xZ
+var ReservationState_CANCELED = &sm6rF
+
+var ResourceShareDetails = &syQJY
+var ResourceShareDetails_Owned = &smibJ
+var ResourceShareDetails_Consumed = &sDTU3
+
+var ResourceShareOwnership = &sOP3c
+var ResourceShareOwnership_OWNED = &spMNV
+var ResourceShareOwnership_CONSUMED = &sElZk
+
+var ResourceShareState = &scjqD
+var ResourceShareState_SHARED = &s9mYm
+var ResourceShareState_UNSHARED = &stMFf
+
+var ResourceSpecification = &sTbvi
+var ResourceSpecification_ReservedBitrate = &sv5jZ
+var ResourceSpecification_ResourceType = &sEOGn
+
+var ResourceType = &s7i0o
+var ResourceType_Mbps_Outbound_Bandwidth = &sDpeq
+
+var RistRouterInputConfiguration = &s2oOD
+var RistRouterInputConfiguration_Port = &s3kbG
+var RistRouterInputConfiguration_RecoveryLatencyMilliseconds = &s8QIF
+
+var RistRouterOutputConfiguration = &sutLi
+var RistRouterOutputConfiguration_DestinationAddress = &sBx7A
+var RistRouterOutputConfiguration_DestinationPort = &sha7a
+
+var RistStandardDestinationEndpointConfiguration = &sU8Ex
+var RistStandardDestinationEndpointConfiguration_DestinationAddress = &swHb1
+var RistStandardDestinationEndpointConfiguration_DestinationIngestPort = &sHsvt
+
+var RistStandardSourceEndpointConfiguration = &sxzR9
+var RistStandardSourceEndpointConfiguration_DestinationIngestPort = &sL2to
+var RistStandardSourceEndpointConfiguration_RecoveryLatencyMilliseconds = &szEPk
+
+var _RoleArn = &sRsV6
+
+var RouterContentQualityAnalysisConfiguration = &sBga2
+var RouterContentQualityAnalysisConfiguration_ContentLevel = &s3bKj
+
+var RouterContentQualityAnalysisType = &s6oWH
+var RouterContentQualityAnalysisType_CONTENT_LEVEL = &s5Z5K
+
+var _RouterCqaThresholdSeconds = &sMHbD
+
+var RouterInput = &s0Nuf
+var RouterInput_Name = &savTU
+var RouterInput_Arn = &sdsDH
+var RouterInput_Id = &s5HsD
+var RouterInput_State = &spnoN
+var RouterInput_InputType = &syAcD
+var RouterInput_Configuration = &sosvd
+var RouterInput_RoutedOutputs = &ssDk5
+var RouterInput_MaximumRoutedOutputs = &sSUcP
+var RouterInput_RegionName = &sqTtk
+var RouterInput_AvailabilityZone = &surdx
+var RouterInput_MaximumBitrate = &sW3aw
+var RouterInput_Tier = &sAfcV
+var RouterInput_RoutingScope = &sTtEN
+var RouterInput_CreatedAt = &slgWl
+var RouterInput_UpdatedAt = &sdD9T
+var RouterInput_Messages = &sl9W4
+var RouterInput_TransitEncryption = &sO1ve
+var RouterInput_Tags = &sCWpX
+var RouterInput_StreamDetails = &sraeQ
+var RouterInput_IpAddress = &sAIWY
+var RouterInput_MaintenanceType = &scuJj
+var RouterInput_MaintenanceConfiguration = &sCHWY
+var RouterInput_MaintenanceScheduleType = &sZLgp
+var RouterInput_MaintenanceSchedule = &sKh7h
+var RouterInput_ContentQualityAnalysisType = &sACzg
+var RouterInput_ContentQualityAnalysisConfiguration = &sM0Bv
+var RouterInput_AssociatedDestinationEndpointArns = &s8ySg
+
+var _RouterInputArn = &s4cgp
+
+var _RouterInputArnList = &sJhpB
+var _RouterInputArnList_member = &sELWy
+
+var RouterInputConfiguration = &siv9e
+var RouterInputConfiguration_DestinationEndpoint = &swPl4
+var RouterInputConfiguration_Standard = &s1Ykt
+var RouterInputConfiguration_MediaLiveChannel = &sEZO3
+var RouterInputConfiguration_Failover = &sQxPH
+var RouterInputConfiguration_MediaConnectFlow = &s41af
+var RouterInputConfiguration_Merge = &sgYDj
+
+var RouterInputDestinationEndpointAssociatedResourceDetails = &sZBiz
+var RouterInputDestinationEndpointAssociatedResourceDetails_Name = &sNBZQ
+var RouterInputDestinationEndpointAssociatedResourceDetails_MaximumBitrate = &s4RHR
+var RouterInputDestinationEndpointAssociatedResourceDetails_State = &sA3OS
+var RouterInputDestinationEndpointAssociatedResourceDetails_Messages = &sw1QT
+
+var RouterInputDestinationEndpointConfiguration = &sHJZ9
+var RouterInputDestinationEndpointConfiguration_RouterInputArn = &sP34f
+
+var RouterInputDestinationEndpointConnectionDetails = &silom
+var RouterInputDestinationEndpointConnectionDetails_SourceEncryptionType = &sel6b
+var RouterInputDestinationEndpointConnectionDetails_SourceEncryptionConfiguration = &sMXmw
+var RouterInputDestinationEndpointConnectionDetails_SourceEndpointType = &smjgK
+
+var RouterInputFilter = &sLl1C
+var RouterInputFilter_NameContains = &svH5P
+var RouterInputFilter_RegionNames = &svK9i
+var RouterInputFilter_NetworkInterfaceArns = &s0b5l
+var RouterInputFilter_RoutingScopes = &sNIRP
+var RouterInputFilter_InputTypes = &sJI9l
+
+var _RouterInputFilterList = &sE8qv
+var _RouterInputFilterList_member = &sCOdu
+
+var _RouterInputList = &svwv6
+var _RouterInputList_member = &seY6q
+
+var RouterInputMessage = &sZ5yb
+var RouterInputMessage_Code = &sijzq
+var RouterInputMessage_Message = &sDIXo
+
+var _RouterInputMessages = &sYK9W
+var _RouterInputMessages_member = &sXdWO
+
+var RouterInputMetadata = &sDSlP
+var RouterInputMetadata_TransportStreamMediaInfo = &ss6Ob
+var RouterInputMetadata_RtmpInfo = &s5ien
+
+var RouterInputProtocol = &s8see
+var RouterInputProtocol_RTP = &s6jGA
+var RouterInputProtocol_RIST = &sdxp6
+var RouterInputProtocol_SRT_CALLER = &sTX2z
+var RouterInputProtocol_SRT_LISTENER = &slbld
+var RouterInputProtocol_RTMP_PUSH = &snWEl
+
+var RouterInputProtocolConfiguration = &s3Tjg
+var RouterInputProtocolConfiguration_Rist = &skdXt
+var RouterInputProtocolConfiguration_SrtListener = &sKoFp
+var RouterInputProtocolConfiguration_RtmpPush = &sxeOI
+var RouterInputProtocolConfiguration_SrtCaller = &sKbMG
+var RouterInputProtocolConfiguration_Rtp = &sSV7p
+
+var RouterInputServiceQuotaExceededException = &sAlae
+var RouterInputServiceQuotaExceededException_Message = &sYzxw
+
+var RouterInputSourceMetadataDetails = &svk3s
+var RouterInputSourceMetadataDetails_SourceMetadataMessages = &sebaN
+var RouterInputSourceMetadataDetails_Timestamp = &sU93X
+var RouterInputSourceMetadataDetails_RouterInputMetadata = &szJhS
+
+var RouterInputState = &sA78r
+var RouterInputState_CREATING = &sl9cI
+var RouterInputState_STANDBY = &sreJm
+var RouterInputState_STARTING = &skCqS
+var RouterInputState_ACTIVE = &sZLXC
+var RouterInputState_STOPPING = &sbCcf
+var RouterInputState_DELETING = &sNbzs
+var RouterInputState_UPDATING = &sPZIw
+var RouterInputState_ERROR = &smzMi
+var RouterInputState_RECOVERING = &s0PkV
+var RouterInputState_MIGRATING = &sf9Fc
+
+var RouterInputStreamDetails = &sbZTs
+var RouterInputStreamDetails_DestinationEndpoint = &shaVi
+var RouterInputStreamDetails_Standard = &sQLLM
+var RouterInputStreamDetails_MediaLiveChannel = &scYSZ
+var RouterInputStreamDetails_Failover = &sFU25
+var RouterInputStreamDetails_MediaConnectFlow = &sVHFK
+var RouterInputStreamDetails_Merge = &sw9AE
+
+var RouterInputThumbnailDetails = &soPiG
+var RouterInputThumbnailDetails_ThumbnailMessages = &sXiGM
+var RouterInputThumbnailDetails_Thumbnail = &sIqAx
+var RouterInputThumbnailDetails_Timecode = &sTzjq
+var RouterInputThumbnailDetails_Timestamp = &sV7FV
+
+var RouterInputTier = &sLW01
+var RouterInputTier_INPUT_100 = &svIXj
+var RouterInputTier_INPUT_50 = &sFF30
+var RouterInputTier_INPUT_20 = &sA32D
+var RouterInputTier_INPUT_500 = &sNw8P
+var RouterInputTier_INPUT_250 = &sGTD3
+
+var RouterInputTransitEncryption = &sG5j5
+var RouterInputTransitEncryption_EncryptionKeyType = &sjR3h
+var RouterInputTransitEncryption_EncryptionKeyConfiguration = &sjc3X
+
+var RouterInputTransitEncryptionKeyConfiguration = &s9Vuw
+var RouterInputTransitEncryptionKeyConfiguration_SecretsManager = &sO9vY
+var RouterInputTransitEncryptionKeyConfiguration_Automatic = &s2cCA
+
+var RouterInputTransitEncryptionKeyType = &s7ldS
+var RouterInputTransitEncryptionKeyType_SECRETS_MANAGER = &slE5h
+var RouterInputTransitEncryptionKeyType_AUTOMATIC = &sruxI
+
+var RouterInputType = &sOeUk
+var RouterInputType_STANDARD = &s28lM
+var RouterInputType_FAILOVER = &sJ3Dd
+var RouterInputType_MERGE = &snZJr
+var RouterInputType_MEDIACONNECT_FLOW = &sAd67
+var RouterInputType_MEDIALIVE_CHANNEL = &s62TF
+var RouterInputType_DESTINATION_ENDPOINT = &syQ5V
+
+var _RouterInputTypeList = &s4818
+var _RouterInputTypeList_member = &sPGpu
+
+var RouterNetworkInterface = &sLRUI
+var RouterNetworkInterface_Name = &sGiMa
+var RouterNetworkInterface_Arn = &s9jwp
+var RouterNetworkInterface_Id = &sBb1L
+var RouterNetworkInterface_State = &s7MQw
+var RouterNetworkInterface_NetworkInterfaceType = &sWQCx
+var RouterNetworkInterface_Configuration = &sltvE
+var RouterNetworkInterface_AssociatedOutputCount = &sb1ta
+var RouterNetworkInterface_AssociatedInputCount = &sESVQ
+var RouterNetworkInterface_RegionName = &sAfcy
+var RouterNetworkInterface_CreatedAt = &s0NOA
+var RouterNetworkInterface_UpdatedAt = &sRloR
+var RouterNetworkInterface_Tags = &sUo4W
+
+var _RouterNetworkInterfaceArn = &sgAxu
+
+var _RouterNetworkInterfaceArnList = &syBDP
+var _RouterNetworkInterfaceArnList_member = &suii5
+
+var RouterNetworkInterfaceConfiguration = &shNxY
+var RouterNetworkInterfaceConfiguration_Public = &sh4hj
+var RouterNetworkInterfaceConfiguration_Vpc = &sESfa
+
+var RouterNetworkInterfaceFilter = &sCWaE
+var RouterNetworkInterfaceFilter_RegionNames = &sRwsf
+var RouterNetworkInterfaceFilter_NetworkInterfaceTypes = &s8rC9
+var RouterNetworkInterfaceFilter_NameContains = &sVi5m
+
+var _RouterNetworkInterfaceFilterList = &saEPJ
+var _RouterNetworkInterfaceFilterList_member = &sOIN1
+
+var _RouterNetworkInterfaceList = &sNYMK
+var _RouterNetworkInterfaceList_member = &slvJD
+
+var RouterNetworkInterfaceServiceQuotaExceededException = &srUth
+var RouterNetworkInterfaceServiceQuotaExceededException_Message = &sCjU9
+
+var RouterNetworkInterfaceState = &st5DE
+var RouterNetworkInterfaceState_CREATING = &sznxD
+var RouterNetworkInterfaceState_ACTIVE = &sqSin
+var RouterNetworkInterfaceState_UPDATING = &sVieQ
+var RouterNetworkInterfaceState_DELETING = &sseTf
+var RouterNetworkInterfaceState_ERROR = &salui
+var RouterNetworkInterfaceState_RECOVERING = &sBA2e
+
+var RouterNetworkInterfaceType = &sN4Fu
+var RouterNetworkInterfaceType_PUBLIC = &ssjgp
+var RouterNetworkInterfaceType_VPC = &sVEMR
+
+var _RouterNetworkInterfaceTypeList = &sUiaU
+var _RouterNetworkInterfaceTypeList_member = &swKcV
+
+var RouterOutput = &sOpwc
+var RouterOutput_Name = &s1NiY
+var RouterOutput_Arn = &sOIW6
+var RouterOutput_Id = &s9jbN
+var RouterOutput_State = &sc0km
+var RouterOutput_OutputType = &s3RY3
+var RouterOutput_Configuration = &sbRor
+var RouterOutput_RoutedState = &sbiyr
+var RouterOutput_RegionName = &sOdPJ
+var RouterOutput_AvailabilityZone = &s4LgI
+var RouterOutput_MaximumBitrate = &stFVI
+var RouterOutput_RoutingScope = &sd7AR
+var RouterOutput_Tier = &sNIfD
+var RouterOutput_CreatedAt = &syEII
+var RouterOutput_UpdatedAt = &sUDyl
+var RouterOutput_Messages = &sKAGK
+var RouterOutput_Tags = &sqZLO
+var RouterOutput_StreamDetails = &syCcS
+var RouterOutput_IpAddress = &sp5R0
+var RouterOutput_RoutedInputArn = &sWWIU
+var RouterOutput_MaintenanceType = &s204m
+var RouterOutput_MaintenanceConfiguration = &sQjaH
+var RouterOutput_MaintenanceScheduleType = &svgRS
+var RouterOutput_MaintenanceSchedule = &sHq4S
+var RouterOutput_FabricConfiguration = &sfOCI
+var RouterOutput_Processors = &sIrxQ
+var RouterOutput_AssociatedSourceEndpointArns = &sZK0U
+
+var _RouterOutputArn = &si25I
+
+var _RouterOutputArnList = &s8B4t
+var _RouterOutputArnList_member = &sPADa
+
+var RouterOutputConfiguration = &sNnyZ
+var RouterOutputConfiguration_Standard = &sM0Fz
+var RouterOutputConfiguration_MediaConnectFlow = &sTGFb
+var RouterOutputConfiguration_MediaLiveInput = &swKKf
+var RouterOutputConfiguration_SourceEndpoint = &sUYSn
+
+var RouterOutputFilter = &ssPWM
+var RouterOutputFilter_RegionNames = &sR3S3
+var RouterOutputFilter_NetworkInterfaceArns = &sUkLp
+var RouterOutputFilter_RoutingScopes = &sCfNf
+var RouterOutputFilter_OutputTypes = &sCqwm
+var RouterOutputFilter_RoutedInputArns = &scncg
+var RouterOutputFilter_NameContains = &sY0Dw
+
+var _RouterOutputFilterList = &sC0Hb
+var _RouterOutputFilterList_member = &sVn62
+
+var _RouterOutputList = &sHTNA
+var _RouterOutputList_member = &stRYq
+
+var RouterOutputMessage = &sGGDA
+var RouterOutputMessage_Code = &sZjk1
+var RouterOutputMessage_Message = &sSGrl
+
+var _RouterOutputMessages = &sDL8L
+var _RouterOutputMessages_member = &s3USd
+
+var RouterOutputProcessors = &sNlWi
+var RouterOutputProcessors_SingleProgramTransportStreamPidMap = &slOwp
+
+var RouterOutputProtocol = &sUw5p
+var RouterOutputProtocol_RTP = &sI4b1
+var RouterOutputProtocol_RIST = &sM1ov
+var RouterOutputProtocol_SRT_CALLER = &sbK9o
+var RouterOutputProtocol_SRT_LISTENER = &s2LNj
+var RouterOutputProtocol_RTMP_PUSH = &saV9i
+
+var RouterOutputProtocolConfiguration = &s9PY5
+var RouterOutputProtocolConfiguration_Rist = &sXjrF
+var RouterOutputProtocolConfiguration_SrtListener = &sbLgR
+var RouterOutputProtocolConfiguration_RtmpPush = &sdUMy
+var RouterOutputProtocolConfiguration_SrtCaller = &s8MJI
+var RouterOutputProtocolConfiguration_Rtp = &s6yFB
+
+var RouterOutputRoutedState = &smONq
+var RouterOutputRoutedState_ROUTED = &sBanx
+var RouterOutputRoutedState_ROUTING = &stUib
+var RouterOutputRoutedState_UNROUTED = &slIKb
+
+var RouterOutputServiceQuotaExceededException = &sNlZT
+var RouterOutputServiceQuotaExceededException_Message = &sKHET
+
+var RouterOutputSourceEndpointAssociatedResourceDetails = &sIYAA
+var RouterOutputSourceEndpointAssociatedResourceDetails_Name = &sBK84
+var RouterOutputSourceEndpointAssociatedResourceDetails_MaximumBitrate = &sQJwr
+var RouterOutputSourceEndpointAssociatedResourceDetails_State = &sqaUL
+var RouterOutputSourceEndpointAssociatedResourceDetails_Messages = &sJQrl
+
+var RouterOutputSourceEndpointConfiguration = &sPlt1
+var RouterOutputSourceEndpointConfiguration_RouterOutputArn = &sJhgJ
+
+var RouterOutputSourceEndpointConnectionDetails = &s08IX
+var RouterOutputSourceEndpointConnectionDetails_DestinationDecryptionType = &spc5Z
+var RouterOutputSourceEndpointConnectionDetails_DestinationDecryptionConfiguration = &scm72
+var RouterOutputSourceEndpointConnectionDetails_DestinationEndpointType = &sscSm
+
+var RouterOutputState = &shAHi
+var RouterOutputState_CREATING = &sMGrt
+var RouterOutputState_STANDBY = &sfrV8
+var RouterOutputState_STARTING = &sXZbt
+var RouterOutputState_ACTIVE = &s0wAE
+var RouterOutputState_STOPPING = &sluFe
+var RouterOutputState_DELETING = &svMhE
+var RouterOutputState_UPDATING = &s5JUL
+var RouterOutputState_ERROR = &st0G7
+var RouterOutputState_RECOVERING = &sOzqi
+var RouterOutputState_MIGRATING = &sJKCU
+
+var RouterOutputStreamDetails = &soUJZ
+var RouterOutputStreamDetails_Standard = &seooo
+var RouterOutputStreamDetails_MediaConnectFlow = &sYInD
+var RouterOutputStreamDetails_MediaLiveInput = &sLHYE
+var RouterOutputStreamDetails_SourceEndpoint = &s9LCM
+
+var RouterOutputTier = &sePv4
+var RouterOutputTier_OUTPUT_100 = &sBUvX
+var RouterOutputTier_OUTPUT_50 = &sAMw8
+var RouterOutputTier_OUTPUT_20 = &s86Sj
+var RouterOutputTier_OUTPUT_500 = &s0n1j
+var RouterOutputTier_OUTPUT_250 = &sOQvy
+
+var RouterOutputType = &sqFRj
+var RouterOutputType_STANDARD = &sVKmm
+var RouterOutputType_MEDIACONNECT_FLOW = &sEk02
+var RouterOutputType_MEDIALIVE_INPUT = &smRUN
+var RouterOutputType_SOURCE_ENDPOINT = &sfBkW
+
+var _RouterOutputTypeList = &svWuo
+var _RouterOutputTypeList_member = &s1GrF
+
+var RoutingScope = &sZmYa
+var RoutingScope_REGIONAL = &sQyat
+var RoutingScope_GLOBAL = &sLLKB
+
+var _RoutingScopeList = &sj60k
+var _RoutingScopeList_member = &so6pT
+
+var RtmpMediaInfo = &sGJWd
+var RtmpMediaInfo_Streams = &sbgMe
+
+var RtmpMediaStreamInfo = &shtlK
+var RtmpMediaStreamInfo_StreamId = &s8eqq
+var RtmpMediaStreamInfo_StreamType = &smroM
+var RtmpMediaStreamInfo_Codec = &s0ylx
+var RtmpMediaStreamInfo_FrameRate = &sVe34
+var RtmpMediaStreamInfo_FrameResolution = &smFi1
+var RtmpMediaStreamInfo_ScanMode = &sgYTO
+var RtmpMediaStreamInfo_Color = &ssz1m
+var RtmpMediaStreamInfo_Channels = &sO4e7
+var RtmpMediaStreamInfo_SampleRate = &srqbU
+var RtmpMediaStreamInfo_SampleSize = &suy2c
+var RtmpMediaStreamInfo_Language = &sIsfW
+
+var _RtmpMediaStreamInfoList = &sVPGr
+var _RtmpMediaStreamInfoList_member = &sNQYv
+
+var RtmpPushNamingConfiguration = &sP2AG
+var RtmpPushNamingConfiguration_Manual = &sOxCV
+var RtmpPushNamingConfiguration_Automatic = &s5e36
+
+var RtmpPushNamingType = &sGd5c
+var RtmpPushNamingType_MANUAL = &sk0mA
+var RtmpPushNamingType_AUTOMATIC = &skRjJ
+
+var RtmpPushOutputSettings = &sBTRu
+var RtmpPushOutputSettings_ApplicationName = &soJiv
+var RtmpPushOutputSettings_StreamName = &svdGT
+var RtmpPushOutputSettings_TlsEncryption = &seqkI
+
+var RtmpPushRouterInputConfiguration = &so3Si
+var RtmpPushRouterInputConfiguration_Port = &sw8Hn
+var RtmpPushRouterInputConfiguration_NamingType = &slQJl
+var RtmpPushRouterInputConfiguration_NamingConfiguration = &s9Rpa
+
+var RtmpPushRouterOutputConfiguration = &s7sOt
+var RtmpPushRouterOutputConfiguration_DestinationAddress = &spSzX
+var RtmpPushRouterOutputConfiguration_DestinationPort = &sZMbV
+var RtmpPushRouterOutputConfiguration_ApplicationName = &snaT0
+var RtmpPushRouterOutputConfiguration_StreamName = &saqkQ
+var RtmpPushRouterOutputConfiguration_TlsEncryption = &sSUaV
+
+var RtmpPushSourceSettings = &sLSBE
+var RtmpPushSourceSettings_ApplicationName = &sWpB9
+var RtmpPushSourceSettings_StreamName = &szpjC
+var RtmpPushSourceSettings_NamingType = &sZsva
+
+var RtmpPushStreamDetails = &svBjC
+var RtmpPushStreamDetails_ApplicationName = &sp25A
+var RtmpPushStreamDetails_StreamName = &srWW0
+
+var RtmpSourceMetadataInfo = &s7sGv
+var RtmpSourceMetadataInfo_ApplicationName = &sheGM
+var RtmpSourceMetadataInfo_StreamName = &sIZ49
+var RtmpSourceMetadataInfo_MediaInfo = &sEjNJ
+
+var RtpRouterInputConfiguration = &skmTV
+var RtpRouterInputConfiguration_Port = &sJ7M4
+var RtpRouterInputConfiguration_ForwardErrorCorrection = &sqwbD
+
+var RtpRouterOutputConfiguration = &sEGIW
+var RtpRouterOutputConfiguration_DestinationAddress = &s7RjY
+var RtpRouterOutputConfiguration_DestinationPort = &swXiy
+var RtpRouterOutputConfiguration_ForwardErrorCorrection = &seZY7
+
+var RtpStandardDestinationEndpointConfiguration = &sUP44
+var RtpStandardDestinationEndpointConfiguration_DestinationAddress = &sZMdH
+var RtpStandardDestinationEndpointConfiguration_DestinationIngestPort = &sq3tT
+var RtpStandardDestinationEndpointConfiguration_ForwardErrorCorrectionState = &sLzgg
+
+var RtpStandardSourceEndpointConfiguration = &s7YeW
+var RtpStandardSourceEndpointConfiguration_DestinationIngestPort = &s2FHT
+var RtpStandardSourceEndpointConfiguration_ForwardErrorCorrectionState = &sEQnS
+
+var ScanMode = &svQbf
+var ScanMode_progressive = &sSuvS
+var ScanMode_interlace = &sPbMa
+var ScanMode_progressive_segmented_frame = &sPvhB
+
+var _SecretArn = &syanT
+
+var SecretsManagerEncryptionKeyConfiguration = &sAmU0
+var SecretsManagerEncryptionKeyConfiguration_SecretArn = &siDRo
+var SecretsManagerEncryptionKeyConfiguration_RoleArn = &subtb
+
+var SecretsManagerEndpointEncryptionConfiguration = &s7cKt
+var SecretsManagerEndpointEncryptionConfiguration_EncryptionSecretType = &sTTbr
+var SecretsManagerEndpointEncryptionConfiguration_EncryptionSecret = &sU8wa
+
+var _SecurityGroupIdList = &sUtfC
+var _SecurityGroupIdList_member = &sLJFp
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Message = &sdz7I
+
+var SetGatewayBridgeSourceRequest = &s7B4h
+var SetGatewayBridgeSourceRequest_BridgeArn = &sP6Vq
+var SetGatewayBridgeSourceRequest_VpcInterfaceAttachment = &svrH1
+
+var SetRtmpPushSourceSettings = &ssD2u
+var SetRtmpPushSourceSettings_NamingConfiguration = &s3H1c
+
+var SetSourceRequest = &snenj
+var SetSourceRequest_Decryption = &stHMr
+var SetSourceRequest_Description = &soESu
+var SetSourceRequest_EntitlementArn = &ssr32
+var SetSourceRequest_IngestPort = &sBsMd
+var SetSourceRequest_MaxBitrate = &s9WbY
+var SetSourceRequest_MaxLatency = &sLggj
+var SetSourceRequest_MaxSyncBuffer = &sylnP
+var SetSourceRequest_MediaStreamSourceConfigurations = &sneN3
+var SetSourceRequest_MinLatency = &sZqiz
+var SetSourceRequest_Name = &slnEd
+var SetSourceRequest_Protocol = &sbRfT
+var SetSourceRequest_SenderControlPort = &sSzz1
+var SetSourceRequest_SenderIpAddress = &sFgOy
+var SetSourceRequest_SourceListenerAddress = &shXkD
+var SetSourceRequest_SourceListenerPort = &sY7eA
+var SetSourceRequest_StreamId = &su9XX
+var SetSourceRequest_VpcInterfaceName = &ssApU
+var SetSourceRequest_WhitelistCidr = &scIlU
+var SetSourceRequest_GatewayBridgeSource = &swAZt
+var SetSourceRequest_NdiSourceSettings = &sJuJF
+var SetSourceRequest_SourceTags = &sM80a
+var SetSourceRequest_RouterIntegrationState = &snXDz
+var SetSourceRequest_RouterIntegrationTransitDecryption = &s3TjL
+var SetSourceRequest_RtmpPushSettings = &sJlSi
+
+var SilentAudio = &sFzyJ
+var SilentAudio_State = &s32HE
+var SilentAudio_ThresholdSeconds = &saYBN
+
+var SilentAudioConfiguration = &s2TpY
+var SilentAudioConfiguration_State = &s9g8e
+var SilentAudioConfiguration_ThresholdSeconds = &sEbZv
+
+var SingleProgramTransportStreamPidMapConfiguration = &sUmBs
+var SingleProgramTransportStreamPidMapConfiguration_Rules = &sV63D
+var SingleProgramTransportStreamPidMapConfiguration_DefaultAction = &sIfCi
+var SingleProgramTransportStreamPidMapConfiguration_TransportStreamId = &sKb2x
+var SingleProgramTransportStreamPidMapConfiguration_ProgramNumber = &skRVD
+var SingleProgramTransportStreamPidMapConfiguration_ProgramMapTablePid = &sqNNC
+var SingleProgramTransportStreamPidMapConfiguration_ProgramClockReferencePid = &snIUS
+var SingleProgramTransportStreamPidMapConfiguration_Auto = &siECB
+
+var Source = &sGj5T
+var Source_DataTransferSubscriberFeePercent = &sUY7f
+var Source_Decryption = &stHNz
+var Source_Description = &sbcUq
+var Source_EntitlementArn = &sZhdg
+var Source_IngestIp = &s7L5f
+var Source_IngestPort = &sJYwM
+var Source_MediaStreamSourceConfigurations = &sUIKp
+var Source_Name = &s2jby
+var Source_SenderControlPort = &s6PvK
+var Source_SenderIpAddress = &sQEEp
+var Source_SourceArn = &sP2PU
+var Source_Transport = &srVxc
+var Source_VpcInterfaceName = &sz2lp
+var Source_WhitelistCidr = &soX7i
+var Source_GatewayBridgeSource = &suJso
+var Source_PeerIpAddress = &svz7k
+var Source_RouterIntegrationState = &sdHE5
+var Source_RouterIntegrationTransitDecryption = &sf8oV
+var Source_ConnectedRouterOutputArn = &sXL8a
+
+var SourceEndpoint = &shaLy
+var SourceEndpoint_Name = &s7C2i
+var SourceEndpoint_Arn = &sQATl
+var SourceEndpoint_Id = &sl6t8
+var SourceEndpoint_Description = &sBuUd
+var SourceEndpoint_RegionName = &sVd7a
+var SourceEndpoint_AvailabilityZone = &sTf2f
+var SourceEndpoint_AvailabilityZoneId = &sMgxJ
+var SourceEndpoint_CreatedAt = &sAPs6
+var SourceEndpoint_UpdatedAt = &sJ3Bq
+var SourceEndpoint_LifecycleManagement = &shxVG
+var SourceEndpoint_Messages = &sOmrM
+var SourceEndpoint_SourceType = &s9Jrn
+var SourceEndpoint_Configuration = &sqhmR
+var SourceEndpoint_ResourceShareOwnership = &sw9dP
+var SourceEndpoint_ResourceShareDetails = &s7CrM
+var SourceEndpoint_RegistrationState = &siWWa
+var SourceEndpoint_ConnectionState = &s6wYQ
+var SourceEndpoint_ConnectionDetails = &s8Juw
+var SourceEndpoint_ConnectedDestinations = &sBORG
+var SourceEndpoint_EncryptionType = &sZyAw
+var SourceEndpoint_EncryptionConfiguration = &sCq7D
+var SourceEndpoint_AssociatedResourceDetails = &svuK0
+var SourceEndpoint_Tags = &seRhC
+
+var _SourceEndpointArn = &sLhz0
+
+var _SourceEndpointArnList = &sMreH
+var _SourceEndpointArnList_member = &s9yNh
+
+var SourceEndpointAssociatedResourceDetails = &sJaKG
+var SourceEndpointAssociatedResourceDetails_Standard = &sdOld
+var SourceEndpointAssociatedResourceDetails_RouterOutput = &s2THQ
+
+var SourceEndpointConfiguration = &s78Ne
+var SourceEndpointConfiguration_Standard = &sJ7iS
+var SourceEndpointConfiguration_RouterOutput = &sF12n
+
+var SourceEndpointConnectionDetails = &skYmM
+var SourceEndpointConnectionDetails_Standard = &sajuD
+var SourceEndpointConnectionDetails_RouterOutput = &sYRii
+
+var SourceEndpointConnectionState = &syiSo
+var SourceEndpointConnectionState_CONNECTED = &syoep
+var SourceEndpointConnectionState_DISCONNECTED = &seEdv
+var SourceEndpointConnectionState_CONNECTING = &swwbT
+var SourceEndpointConnectionState_DISCONNECTING = &sqKP2
+
+var SourceEndpointFilter = &sYo7s
+var SourceEndpointFilter_RegionNames = &sDKVY
+var SourceEndpointFilter_SourceTypes = &sEtfN
+var SourceEndpointFilter_NameContains = &s6kAp
+
+var _SourceEndpointFilterList = &s3WVj
+var _SourceEndpointFilterList_member = &snnyl
+
+var _SourceEndpointList = &sY1Y6
+var _SourceEndpointList_member = &sLOXq
+
+var SourceEndpointMessage = &sHWUb
+var SourceEndpointMessage_Code = &sQAIv
+var SourceEndpointMessage_Message = &sMKay
+
+var _SourceEndpointMessageList = &sRq8j
+var _SourceEndpointMessageList_member = &smVS3
+
+var SourceEndpointNetworkingType = &swIWq
+var SourceEndpointNetworkingType_PUBLIC = &sMcLy
+var SourceEndpointNetworkingType_VPC = &sduuv
+
+var SourceEndpointProtocol = &s7q2V
+var SourceEndpointProtocol_RTP = &sOG9M
+var SourceEndpointProtocol_RIST = &sjOMc
+var SourceEndpointProtocol_SRT_CALLER = &sVDsu
+var SourceEndpointProtocol_SRT_LISTENER = &sch0a
+
+var SourceEndpointRegistrationState = &sZkn8
+var SourceEndpointRegistrationState_REGISTERED = &sTlpp
+var SourceEndpointRegistrationState_REGISTERING = &snhhP
+var SourceEndpointRegistrationState_DEREGISTERING = &sUWmJ
+var SourceEndpointRegistrationState_REGISTRATION_FAILED = &sYGuQ
+
+var SourceEndpointRouterOutputConfiguration = &sEDsA
+var SourceEndpointRouterOutputConfiguration_EndpointLifecycleManagement = &szETU
+var SourceEndpointRouterOutputConfiguration_DestinationTransitEncryptionType = &sCJCm
+var SourceEndpointRouterOutputConfiguration_DestinationTransitEncryption = &seUrd
+
+var SourceEndpointRouterOutputStreamDetails = &sMwgd
+
+var SourceEndpointServiceQuotaExceededException = &ssccw
+var SourceEndpointServiceQuotaExceededException_Message = &sKGsb
+
+var SourceEndpointType = &sjrLw
+var SourceEndpointType_STANDARD = &sHBzh
+var SourceEndpointType_ROUTER_OUTPUT = &sN8Tp
+
+var _SourceEndpointTypeList = &sGwNN
+var _SourceEndpointTypeList_member = &somG7
+
+var SourceMediaStreamType = &sNJXw
+var SourceMediaStreamType_VIDEO = &sPaVg
+var SourceMediaStreamType_AUDIO = &sPtKS
+var SourceMediaStreamType_DATA = &sW5W6
+var SourceMediaStreamType_UNKNOWN = &s2wfk
+
+var SourcePriority = &sJPA7
+var SourcePriority_PrimarySource = &sZ815
+
+var SourceType = &scspI
+var SourceType_OWNED = &s4S5Z
+var SourceType_ENTITLED = &sCG1k
+
+var SrtCallerRouterInputConfiguration = &sQ090
+var SrtCallerRouterInputConfiguration_SourceAddress = &sZbzv
+var SrtCallerRouterInputConfiguration_SourcePort = &sxC6x
+var SrtCallerRouterInputConfiguration_MinimumLatencyMilliseconds = &sTKSc
+var SrtCallerRouterInputConfiguration_StreamId = &saL1H
+var SrtCallerRouterInputConfiguration_DecryptionConfiguration = &sg5Z5
+
+var SrtCallerRouterOutputConfiguration = &sf5Oq
+var SrtCallerRouterOutputConfiguration_DestinationAddress = &swxwd
+var SrtCallerRouterOutputConfiguration_DestinationPort = &sWcfy
+var SrtCallerRouterOutputConfiguration_MinimumLatencyMilliseconds = &sVsQf
+var SrtCallerRouterOutputConfiguration_StreamId = &sSXbl
+var SrtCallerRouterOutputConfiguration_EncryptionConfiguration = &scvB7
+
+var SrtCallerStandardDestinationEndpointConfiguration = &sXhJ2
+var SrtCallerStandardDestinationEndpointConfiguration_SourceListenerPort = &sXqgL
+var SrtCallerStandardDestinationEndpointConfiguration_MinimumLatencyMilliseconds = &sNCoj
+var SrtCallerStandardDestinationEndpointConfiguration_EncryptionPassphrase = &saspE
+
+var SrtCallerStandardSourceEndpointConfiguration = &skhdG
+var SrtCallerStandardSourceEndpointConfiguration_DestinationIngestPort = &szfeB
+var SrtCallerStandardSourceEndpointConfiguration_MinimumLatencyMilliseconds = &sOTLB
+var SrtCallerStandardSourceEndpointConfiguration_EncryptionPassphrase = &srNVz
+
+var SrtDecryptionConfiguration = &smDuz
+var SrtDecryptionConfiguration_EncryptionKey = &sDnq7
+
+var SrtEncryptionConfiguration = &svit6
+var SrtEncryptionConfiguration_EncryptionKey = &sXYeW
+
+var SrtListenerRouterInputConfiguration = &sndku
+var SrtListenerRouterInputConfiguration_Port = &sfqqT
+var SrtListenerRouterInputConfiguration_MinimumLatencyMilliseconds = &sX5iL
+var SrtListenerRouterInputConfiguration_DecryptionConfiguration = &swOds
+
+var SrtListenerRouterOutputConfiguration = &skfe5
+var SrtListenerRouterOutputConfiguration_Port = &stgo1
+var SrtListenerRouterOutputConfiguration_MinimumLatencyMilliseconds = &sGAxQ
+var SrtListenerRouterOutputConfiguration_EncryptionConfiguration = &sUi0S
+
+var SrtListenerStandardDestinationEndpointConfiguration = &sMydi
+var SrtListenerStandardDestinationEndpointConfiguration_DestinationAddress = &slOBo
+var SrtListenerStandardDestinationEndpointConfiguration_DestinationIngestPort = &sXx7Y
+var SrtListenerStandardDestinationEndpointConfiguration_MinimumLatencyMilliseconds = &sifgY
+var SrtListenerStandardDestinationEndpointConfiguration_StreamId = &sEfei
+var SrtListenerStandardDestinationEndpointConfiguration_EncryptionPassphrase = &sAxhw
+
+var SrtListenerStandardSourceEndpointConfiguration = &sLm83
+var SrtListenerStandardSourceEndpointConfiguration_SourceListenerPort = &sk5Hw
+var SrtListenerStandardSourceEndpointConfiguration_SourceAddress = &sDcDx
+var SrtListenerStandardSourceEndpointConfiguration_MinimumLatencyMilliseconds = &sjpN2
+var SrtListenerStandardSourceEndpointConfiguration_StreamId = &sxti7
+var SrtListenerStandardSourceEndpointConfiguration_EncryptionPassphrase = &smTga
+
+var StandardDestinationEndpointAssociatedResourceDetails = &sBhoi
+
+var StandardDestinationEndpointConfiguration = &sC3aH
+var StandardDestinationEndpointConfiguration_Name = &sVMWu
+var StandardDestinationEndpointConfiguration_DestinationNetworkingConfiguration = &sL83y
+var StandardDestinationEndpointConfiguration_ProtocolConfiguration = &s1SEe
+var StandardDestinationEndpointConfiguration_DestinationNetworkingType = &s2nEN
+var StandardDestinationEndpointConfiguration_Protocol = &sz3gJ
+
+var StandardDestinationEndpointConnectionDetails = &sYTNX
+var StandardDestinationEndpointConnectionDetails_SourceIpAddress = &sstSO
+var StandardDestinationEndpointConnectionDetails_SourceListenerPort = &s9S37
+var StandardDestinationEndpointConnectionDetails_SourceEncryptionType = &sH5nF
+var StandardDestinationEndpointConnectionDetails_SourceEncryptionConfiguration = &sNKNu
+var StandardDestinationEndpointConnectionDetails_SourceEndpointType = &sA4V0
+
+var StandardDestinationEndpointNetworkingConfiguration = &sGPhG
+var StandardDestinationEndpointNetworkingConfiguration_Public = &sOF46
+var StandardDestinationEndpointNetworkingConfiguration_Vpc = &s6ndV
+
+var StandardDestinationEndpointProtocolConfiguration = &sPpUx
+var StandardDestinationEndpointProtocolConfiguration_Rist = &sPV1c
+var StandardDestinationEndpointProtocolConfiguration_SrtListener = &sSCCn
+var StandardDestinationEndpointProtocolConfiguration_SrtCaller = &soJKZ
+var StandardDestinationEndpointProtocolConfiguration_Rtp = &s4zVf
+
+var StandardRouterInputConfiguration = &sHOoG
+var StandardRouterInputConfiguration_NetworkInterfaceArn = &sZOl2
+var StandardRouterInputConfiguration_ProtocolConfiguration = &svF9d
+var StandardRouterInputConfiguration_Protocol = &s0KoR
+
+var StandardRouterInputStreamDetails = &saCJs
+var StandardRouterInputStreamDetails_SourceIpAddress = &seDqe
+var StandardRouterInputStreamDetails_RtmpPush = &sw6q4
+
+var StandardRouterOutputConfiguration = &s5XF0
+var StandardRouterOutputConfiguration_NetworkInterfaceArn = &sPPhF
+var StandardRouterOutputConfiguration_ProtocolConfiguration = &sJDeE
+var StandardRouterOutputConfiguration_Protocol = &soIXO
+
+var StandardRouterOutputStreamDetails = &sfx4R
+var StandardRouterOutputStreamDetails_DestinationIpAddress = &saoEF
+
+var StandardSourceEndpointAssociatedResourceDetails = &sccQN
+
+var StandardSourceEndpointConfiguration = &sXSlc
+var StandardSourceEndpointConfiguration_Name = &s7D25
+var StandardSourceEndpointConfiguration_SourceNetworkingConfiguration = &sXNt7
+var StandardSourceEndpointConfiguration_ProtocolConfiguration = &siMBs
+var StandardSourceEndpointConfiguration_SourceNetworkingType = &sRx4z
+var StandardSourceEndpointConfiguration_Protocol = &s1hHe
+
+var StandardSourceEndpointConnectionDetails = &ses46
+var StandardSourceEndpointConnectionDetails_DestinationIpAddress = &s9cq1
+var StandardSourceEndpointConnectionDetails_DestinationIngestPort = &sqePS
+var StandardSourceEndpointConnectionDetails_DestinationDecryptionType = &ssLHi
+var StandardSourceEndpointConnectionDetails_DestinationDecryptionConfiguration = &svAkz
+var StandardSourceEndpointConnectionDetails_DestinationEndpointType = &s9fhb
+
+var StandardSourceEndpointNetworkingConfiguration = &suOyp
+var StandardSourceEndpointNetworkingConfiguration_Public = &saNCh
+var StandardSourceEndpointNetworkingConfiguration_Vpc = &scIyO
+
+var StandardSourceEndpointProtocolConfiguration = &s2svt
+var StandardSourceEndpointProtocolConfiguration_Rist = &spcGW
+var StandardSourceEndpointProtocolConfiguration_SrtListener = &sJwLT
+var StandardSourceEndpointProtocolConfiguration_SrtCaller = &sj4uw
+var StandardSourceEndpointProtocolConfiguration_Rtp = &sCTxp
+
+var State = &sinni
+var State_ENABLED = &speq1
+var State_DISABLED = &saT3v
+
+var Status = &sc8Ol
+var Status_STANDBY = &s4FTj
+var Status_ACTIVE = &sPmoZ
+var Status_UPDATING = &s3GSM
+var Status_DELETING = &sMV68
+var Status_STARTING = &skxd5
+var Status_STOPPING = &smaqv
+var Status_ERROR = &sxIP4
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var Tcs = &sSrsM
+var Tcs_SDR = &sQ5un
+var Tcs_PQ = &s1oBP
+var Tcs_HLG = &siTBt
+var Tcs_LINEAR = &sbJuK
+var Tcs_BT2100LINPQ = &sMcwE
+var Tcs_BT2100LINHLG = &sRBVr
+var Tcs_ST2065_1 = &s65UY
+var Tcs_ST428_1 = &sT4Ka
+var Tcs_DENSITY = &szuJ8
+
+var ThumbnailDetails = &sCPd4
+var ThumbnailDetails_FlowArn = &s6vyj
+var ThumbnailDetails_Thumbnail = &sYlCd
+var ThumbnailDetails_ThumbnailMessages = &sRV4e
+var ThumbnailDetails_Timecode = &s7uPE
+var ThumbnailDetails_Timestamp = &svGjI
+
+var ThumbnailState = &sxDfl
+var ThumbnailState_ENABLED = &s92dD
+var ThumbnailState_DISABLED = &s7oUk
+
+var TlsEncryption = &srxT3
+var TlsEncryption_EncryptionType = &sXeb3
+var TlsEncryption_EncryptionConfiguration = &sAHh2
+
+var TlsEncryptionConfiguration = &sxVK7
+var TlsEncryptionConfiguration_Public = &swoSc
+
+var TlsEncryptionType = &s17cW
+var TlsEncryptionType_PUBLIC = &s54W3
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Message = &suCcj
+
+var Transport = &sIg8e
+var Transport_CidrAllowList = &sasWI
+var Transport_MaxBitrate = &sevvp
+var Transport_MaxLatency = &seB1J
+var Transport_MaxSyncBuffer = &sneFt
+var Transport_MinLatency = &sEO2W
+var Transport_Protocol = &sbcKC
+var Transport_RemoteId = &swLPM
+var Transport_SenderControlPort = &syUeH
+var Transport_SenderIpAddress = &sKqWy
+var Transport_SmoothingLatency = &s79Lh
+var Transport_SourceListenerAddress = &s4Zp8
+var Transport_SourceListenerPort = &s6roK
+var Transport_StreamId = &sdWxP
+var Transport_NdiSpeedHqQuality = &sm4q2
+var Transport_NdiProgramName = &soSIl
+var Transport_NdiSourceSettings = &sWcFg
+var Transport_NdiOutputTimecodeSource = &sTn6p
+var Transport_NdiAudioReferenceLevel = &sTnwQ
+var Transport_RtmpPushSourceSettings = &skPnE
+var Transport_RtmpPushOutputSettings = &sDEng
+
+var TransportMediaInfo = &sGGSW
+var TransportMediaInfo_Programs = &s9zpj
+var TransportMediaInfo_TsId = &sUjZc
+
+var TransportStream = &spnHO
+var TransportStream_Channels = &s49Ih
+var TransportStream_Codec = &sdZJM
+var TransportStream_Color = &svF97
+var TransportStream_FrameRate = &sPs7L
+var TransportStream_FrameResolution = &sS8C2
+var TransportStream_Pid = &sHm2f
+var TransportStream_SampleRate = &sY135
+var TransportStream_SampleSize = &sEcN4
+var TransportStream_ScanMode = &sxitN
+var TransportStream_StreamType = &sssEZ
+var TransportStream_Language = &skLaB
+
+var TransportStreamIdConfiguration = &sNewg
+var TransportStreamIdConfiguration_Passthrough = &sO2HQ
+var TransportStreamIdConfiguration_Set = &suRfb
+
+var TransportStreamProgram = &s6z3V
+var TransportStreamProgram_PcrPid = &sMtPS
+var TransportStreamProgram_ProgramName = &srYOK
+var TransportStreamProgram_ProgramNumber = &sADao
+var TransportStreamProgram_ProgramPid = &s7CBp
+var TransportStreamProgram_Streams = &sj1pQ
+
+var UpdateBridgeFlowSourceRequest = &skJdf
+var UpdateBridgeFlowSourceRequest_FlowArn = &sFb53
+var UpdateBridgeFlowSourceRequest_FlowVpcInterfaceAttachment = &s5OdY
+
+var UpdateBridgeNetworkOutputRequest = &suAZG
+var UpdateBridgeNetworkOutputRequest_IpAddress = &s7df3
+var UpdateBridgeNetworkOutputRequest_NetworkName = &ssxgY
+var UpdateBridgeNetworkOutputRequest_Port = &sXHe6
+var UpdateBridgeNetworkOutputRequest_Protocol = &swiWL
+var UpdateBridgeNetworkOutputRequest_Ttl = &sB3Es
+
+var UpdateBridgeNetworkSourceRequest = &sLhUm
+var UpdateBridgeNetworkSourceRequest_MulticastIp = &sM2Fe
+var UpdateBridgeNetworkSourceRequest_MulticastSourceSettings = &sntCz
+var UpdateBridgeNetworkSourceRequest_NetworkName = &suHPQ
+var UpdateBridgeNetworkSourceRequest_Port = &syMef
+var UpdateBridgeNetworkSourceRequest_Protocol = &shToy
+
+var UpdateEgressGatewayBridgeRequest = &sdAX3
+var UpdateEgressGatewayBridgeRequest_MaxBitrate = &s7I7m
+
+var UpdateEncryption = &s1CrB
+var UpdateEncryption_Algorithm = &sEZvT
+var UpdateEncryption_ConstantInitializationVector = &sHkRs
+var UpdateEncryption_DeviceId = &sejOR
+var UpdateEncryption_KeyType = &sb45R
+var UpdateEncryption_Region = &sZovT
+var UpdateEncryption_ResourceId = &sBz01
+var UpdateEncryption_RoleArn = &szUPf
+var UpdateEncryption_SecretArn = &sfYNS
+var UpdateEncryption_Url = &sIZFT
+
+var UpdateFailoverConfig = &semRe
+var UpdateFailoverConfig_FailoverMode = &sOTB8
+var UpdateFailoverConfig_RecoveryWindow = &szVa1
+var UpdateFailoverConfig_SourcePriority = &sHFkP
+var UpdateFailoverConfig_State = &sP9J8
+
+var UpdateGatewayBridgeSourceRequest = &szltN
+var UpdateGatewayBridgeSourceRequest_BridgeArn = &s0OJV
+var UpdateGatewayBridgeSourceRequest_VpcInterfaceAttachment = &seNNK
+
+var UpdateIngressGatewayBridgeRequest = &sg91x
+var UpdateIngressGatewayBridgeRequest_MaxBitrate = &sM08s
+var UpdateIngressGatewayBridgeRequest_MaxOutputs = &sN4Gb
+
+var UpdateMaintenance = &smYoK
+var UpdateMaintenance_MaintenanceDay = &svcah
+var UpdateMaintenance_MaintenanceScheduledDate = &svV4p
+var UpdateMaintenance_MaintenanceStartHour = &sGOFY
+
+var VideoColorimetry = &s4lkJ
+var VideoColorimetry_BT709 = &sOwe4
+var VideoColorimetry_BT470M = &smt2D
+var VideoColorimetry_BT470BG = &sYAnz
+var VideoColorimetry_BT601 = &sfCdO
+var VideoColorimetry_SMPTE240M = &s7b8m
+var VideoColorimetry_GENERIC_FILM = &sJhn6
+var VideoColorimetry_BT2020 = &svzan
+var VideoColorimetry_SMPTE428 = &s78id
+var VideoColorimetry_SMPTE431 = &szgEU
+var VideoColorimetry_SMPTE432 = &sOBpP
+
+var VideoMatrixCoefficients = &soURC
+var VideoMatrixCoefficients_IDENTITY = &sGZGt
+var VideoMatrixCoefficients_BT709 = &ssVLf
+var VideoMatrixCoefficients_FCC = &s6d50
+var VideoMatrixCoefficients_BT470BG = &sWLQ9
+var VideoMatrixCoefficients_BT601 = &sejdT
+var VideoMatrixCoefficients_SMPTE240M = &saFwC
+var VideoMatrixCoefficients_YCGCO = &shXsC
+var VideoMatrixCoefficients_BT2020_NCL = &s3F0L
+var VideoMatrixCoefficients_BT2020_CL = &sAn6b
+var VideoMatrixCoefficients_SMPTE2085 = &svWM0
+var VideoMatrixCoefficients_CHROMATICITY_DERIVED_NCL = &srFGQ
+var VideoMatrixCoefficients_CHROMATICITY_DERIVED_CL = &scinB
+var VideoMatrixCoefficients_BT2100_ICTCP = &sRytP
+var VideoMatrixCoefficients_IPT_C2 = &sfSet
+
+var VideoMonitoringSetting = &s8L10
+var VideoMonitoringSetting_BlackFrames = &sbqS0
+var VideoMonitoringSetting_FrozenFrames = &sOC9c
+
+var VideoTransferCharacteristics = &s2v80
+var VideoTransferCharacteristics_BT709 = &sFbqf
+var VideoTransferCharacteristics_BT470M = &sMGOJ
+var VideoTransferCharacteristics_BT470BG = &sNEJv
+var VideoTransferCharacteristics_BT601 = &sKww7
+var VideoTransferCharacteristics_SMPTE240M = &s0sEA
+var VideoTransferCharacteristics_LINEAR = &s5JKX
+var VideoTransferCharacteristics_LOG100 = &sw1gr
+var VideoTransferCharacteristics_LOG316 = &s4hDA
+var VideoTransferCharacteristics_IEC61966_2_4 = &srPT1
+var VideoTransferCharacteristics_BT1361_ECG = &sidVU
+var VideoTransferCharacteristics_IEC61966_2_1 = &sJuFK
+var VideoTransferCharacteristics_BT2020_10 = &s3Mek
+var VideoTransferCharacteristics_BT2020_12 = &sUCiz
+var VideoTransferCharacteristics_BT2100_PQ = &scl6y
+var VideoTransferCharacteristics_SMPTE428 = &s9Npk
+var VideoTransferCharacteristics_BT2100_HLG = &sRjR0
+
+var VpcDestinationEndpointNetworkingConfiguration = &szXLJ
+var VpcDestinationEndpointNetworkingConfiguration_SecurityGroupIds = &sqMcW
+var VpcDestinationEndpointNetworkingConfiguration_SubnetId = &sLlBJ
+
+var VpcInterface = &sP94H
+var VpcInterface_Name = &sslOq
+var VpcInterface_NetworkInterfaceIds = &sjC59
+var VpcInterface_NetworkInterfaceType = &sXlL9
+var VpcInterface_RoleArn = &s7Rsq
+var VpcInterface_SecurityGroupIds = &sqQ1F
+var VpcInterface_SubnetId = &s1PUQ
+
+var VpcInterfaceAttachment = &sfwzW
+var VpcInterfaceAttachment_VpcInterfaceName = &sqik1
+
+var VpcInterfaceRequest = &s8L7A
+var VpcInterfaceRequest_Name = &soLGI
+var VpcInterfaceRequest_NetworkInterfaceType = &s0i3k
+var VpcInterfaceRequest_RoleArn = &sqC1n
+var VpcInterfaceRequest_SecurityGroupIds = &sBjrJ
+var VpcInterfaceRequest_SubnetId = &sAHUv
+var VpcInterfaceRequest_VpcInterfaceTags = &sDjBX
+
+var VpcRouterNetworkInterfaceConfiguration = &somAO
+var VpcRouterNetworkInterfaceConfiguration_SecurityGroupIds = &sc9ff
+var VpcRouterNetworkInterfaceConfiguration_SubnetId = &syx8K
+
+var VpcSourceEndpointNetworkingConfiguration = &smZGw
+var VpcSourceEndpointNetworkingConfiguration_SecurityGroupIds = &s1orI
+var VpcSourceEndpointNetworkingConfiguration_SubnetId = &swKqM
+
+var WindowMaintenanceSchedule = &sV4DP
+var WindowMaintenanceSchedule_Start = &sOUCL
+var WindowMaintenanceSchedule_End = &sd6N4
+var WindowMaintenanceSchedule_ScheduledTime = &szUqJ
+
+var AddBridgeOutputsRequest = &sytod
+var AddBridgeOutputsRequest_BridgeArn = &sU4Uk
+var AddBridgeOutputsRequest_Outputs = &seZTt
+
+var AddBridgeOutputsResponse = &sB4gb
+var AddBridgeOutputsResponse_BridgeArn = &sPiu8
+var AddBridgeOutputsResponse_Outputs = &swtQy
+
+var AddBridgeSourcesRequest = &skIcM
+var AddBridgeSourcesRequest_BridgeArn = &sfXga
+var AddBridgeSourcesRequest_Sources = &s372f
+
+var AddBridgeSourcesResponse = &sCYzc
+var AddBridgeSourcesResponse_BridgeArn = &soK8x
+var AddBridgeSourcesResponse_Sources = &sGkEk
+
+var AddFlowMediaStreamsRequest = &szUpD
+var AddFlowMediaStreamsRequest_FlowArn = &szeTO
+var AddFlowMediaStreamsRequest_MediaStreams = &sncXf
+
+var AddFlowMediaStreamsResponse = &sqvXB
+var AddFlowMediaStreamsResponse_FlowArn = &s5xqE
+var AddFlowMediaStreamsResponse_MediaStreams = &sP3yL
+
+var AddFlowOutputsRequest = &s1Cvq
+var AddFlowOutputsRequest_FlowArn = &sVK3s
+var AddFlowOutputsRequest_Outputs = &sr6OA
+
+var AddFlowOutputsResponse = &sudUS
+var AddFlowOutputsResponse_FlowArn = &simln
+var AddFlowOutputsResponse_Outputs = &sRseI
+
+var AddFlowSourcesRequest = &sPUIv
+var AddFlowSourcesRequest_FlowArn = &sXact
+var AddFlowSourcesRequest_Sources = &stP4w
+
+var AddFlowSourcesResponse = &suuD3
+var AddFlowSourcesResponse_FlowArn = &sGZWR
+var AddFlowSourcesResponse_Sources = &sa6fC
+
+var AddFlowVpcInterfacesRequest = &sSgnP
+var AddFlowVpcInterfacesRequest_FlowArn = &stHJo
+var AddFlowVpcInterfacesRequest_VpcInterfaces = &svJ2F
+
+var AddFlowVpcInterfacesResponse = &s3lqF
+var AddFlowVpcInterfacesResponse_FlowArn = &s8zMl
+var AddFlowVpcInterfacesResponse_VpcInterfaces = &s2QNf
+
+var BatchGetDestinationEndpointRequest = &sxDtG
+var BatchGetDestinationEndpointRequest_Arns = &sHNSF
+
+var BatchGetDestinationEndpointResponse = &s0mCW
+var BatchGetDestinationEndpointResponse_DestinationEndpoints = &sANFA
+var BatchGetDestinationEndpointResponse_Errors = &snpMT
+
+var BatchGetRouterInputRequest = &sa0vt
+var BatchGetRouterInputRequest_Arns = &svn15
+
+var BatchGetRouterInputResponse = &seweN
+var BatchGetRouterInputResponse_RouterInputs = &sEzZA
+var BatchGetRouterInputResponse_Errors = &saCRJ
+
+var BatchGetRouterNetworkInterfaceRequest = &sKL1J
+var BatchGetRouterNetworkInterfaceRequest_Arns = &s5hK8
+
+var BatchGetRouterNetworkInterfaceResponse = &sEhSI
+var BatchGetRouterNetworkInterfaceResponse_RouterNetworkInterfaces = &sZV6x
+var BatchGetRouterNetworkInterfaceResponse_Errors = &sNJku
+
+var BatchGetRouterOutputRequest = &s31tY
+var BatchGetRouterOutputRequest_Arns = &s8aVz
+
+var BatchGetRouterOutputResponse = &swMx4
+var BatchGetRouterOutputResponse_RouterOutputs = &soxFl
+var BatchGetRouterOutputResponse_Errors = &sDNMF
+
+var BatchGetSourceEndpointRequest = &sNtCw
+var BatchGetSourceEndpointRequest_Arns = &s6WQW
+
+var BatchGetSourceEndpointResponse = &s5g4J
+var BatchGetSourceEndpointResponse_SourceEndpoints = &s0jm2
+var BatchGetSourceEndpointResponse_Errors = &szF23
+
+var ConnectEndpointsRequest = &sdGHy
+var ConnectEndpointsRequest_DestinationEndpointArn = &siC1C
+var ConnectEndpointsRequest_SourceEndpointArn = &s5rFG
+
+var ConnectEndpointsResponse = &sLOTr
+var ConnectEndpointsResponse_DestinationEndpointArn = &soTRy
+var ConnectEndpointsResponse_DestinationEndpointName = &sWz8t
+var ConnectEndpointsResponse_SourceEndpointArn = &sH97Y
+var ConnectEndpointsResponse_SourceEndpointName = &sRu9N
+
+var CreateBridgeRequest = &szAvc
+var CreateBridgeRequest_EgressGatewayBridge = &saTDi
+var CreateBridgeRequest_IngressGatewayBridge = &sIu5n
+var CreateBridgeRequest_Name = &sgOMe
+var CreateBridgeRequest_Outputs = &szIdn
+var CreateBridgeRequest_PlacementArn = &sRwPe
+var CreateBridgeRequest_SourceFailoverConfig = &sP0Ji
+var CreateBridgeRequest_Sources = &snynO
+
+var CreateBridgeResponse = &sPRNF
+var CreateBridgeResponse_Bridge = &sKeO3
+
+var CreateFlowRequest = &s1Ulm
+var CreateFlowRequest_AvailabilityZone = &sHZps
+var CreateFlowRequest_Entitlements = &snS9K
+var CreateFlowRequest_MediaStreams = &s1kZL
+var CreateFlowRequest_Name = &sESWC
+var CreateFlowRequest_Outputs = &sYzX0
+var CreateFlowRequest_Source = &sqEV0
+var CreateFlowRequest_SourceFailoverConfig = &sRgIY
+var CreateFlowRequest_Sources = &s5xgd
+var CreateFlowRequest_VpcInterfaces = &s0Ayc
+var CreateFlowRequest_Maintenance = &s6xCE
+var CreateFlowRequest_SourceMonitoringConfig = &sZXZ7
+var CreateFlowRequest_FlowSize = &sJTEl
+var CreateFlowRequest_NdiConfig = &srITP
+var CreateFlowRequest_EncodingConfig = &sDehs
+var CreateFlowRequest_FlowTags = &sVFax
+
+var CreateFlowResponse = &sqJO2
+var CreateFlowResponse_Flow = &sEOFb
+
+var CreateGatewayRequest = &sy53g
+var CreateGatewayRequest_EgressCidrBlocks = &svq22
+var CreateGatewayRequest_Name = &so52J
+var CreateGatewayRequest_Networks = &s4LNC
+
+var CreateGatewayResponse = &sdHXi
+var CreateGatewayResponse_Gateway = &shbhI
+
+var CreateRouterInputRequest = &sdWAY
+var CreateRouterInputRequest_Name = &sluRn
+var CreateRouterInputRequest_Configuration = &s9UOP
+var CreateRouterInputRequest_MaximumBitrate = &sTzYr
+var CreateRouterInputRequest_RoutingScope = &sJEeT
+var CreateRouterInputRequest_Tier = &sJXiZ
+var CreateRouterInputRequest_RegionName = &sA9Ox
+var CreateRouterInputRequest_AvailabilityZone = &sN3zR
+var CreateRouterInputRequest_TransitEncryption = &s7g5N
+var CreateRouterInputRequest_MaintenanceConfiguration = &sUZ5k
+var CreateRouterInputRequest_Tags = &snRfV
+var CreateRouterInputRequest_ClientToken = &s0GQt
+var CreateRouterInputRequest_ContentQualityAnalysisConfiguration = &szMOE
+
+var CreateRouterInputResponse = &sLqkH
+var CreateRouterInputResponse_RouterInput = &slZkd
+
+var CreateRouterNetworkInterfaceRequest = &sqPBz
+var CreateRouterNetworkInterfaceRequest_Name = &syYpj
+var CreateRouterNetworkInterfaceRequest_Configuration = &ssJHp
+var CreateRouterNetworkInterfaceRequest_RegionName = &s0TQ2
+var CreateRouterNetworkInterfaceRequest_Tags = &sxAvK
+var CreateRouterNetworkInterfaceRequest_ClientToken = &sLmpw
+
+var CreateRouterNetworkInterfaceResponse = &sI1cA
+var CreateRouterNetworkInterfaceResponse_RouterNetworkInterface = &seeos
+
+var CreateRouterOutputRequest = &st8ie
+var CreateRouterOutputRequest_Name = &sLxHL
+var CreateRouterOutputRequest_Configuration = &sdwPI
+var CreateRouterOutputRequest_MaximumBitrate = &sEJjg
+var CreateRouterOutputRequest_RoutingScope = &sBefS
+var CreateRouterOutputRequest_Tier = &sc7jT
+var CreateRouterOutputRequest_RegionName = &slDb6
+var CreateRouterOutputRequest_AvailabilityZone = &s4KVD
+var CreateRouterOutputRequest_MaintenanceConfiguration = &sgFlX
+var CreateRouterOutputRequest_Tags = &s25bG
+var CreateRouterOutputRequest_FabricConfiguration = &seiog
+var CreateRouterOutputRequest_ClientToken = &sFCZC
+var CreateRouterOutputRequest_Processors = &sGcfC
+
+var CreateRouterOutputResponse = &sMpn6
+var CreateRouterOutputResponse_RouterOutput = &sJrQv
+
+var DeleteBridgeRequest = &s4PDQ
+var DeleteBridgeRequest_BridgeArn = &svdXL
+
+var DeleteBridgeResponse = &sr0vB
+var DeleteBridgeResponse_BridgeArn = &ssqVJ
+
+var DeleteFlowRequest = &sfEQW
+var DeleteFlowRequest_FlowArn = &scnwm
+
+var DeleteFlowResponse = &sTTMl
+var DeleteFlowResponse_FlowArn = &sHx6Y
+var DeleteFlowResponse_Status = &sIHUQ
+
+var DeleteGatewayRequest = &sD1FP
+var DeleteGatewayRequest_GatewayArn = &sahnh
+
+var DeleteGatewayResponse = &sQMfQ
+var DeleteGatewayResponse_GatewayArn = &sSSUr
+
+var DeleteRouterInputRequest = &s6foz
+var DeleteRouterInputRequest_Arn = &shA4P
+
+var DeleteRouterInputResponse = &sUqPs
+var DeleteRouterInputResponse_Arn = &sNxb5
+var DeleteRouterInputResponse_Name = &sNpbe
+var DeleteRouterInputResponse_State = &s9rCB
+
+var DeleteRouterNetworkInterfaceRequest = &sKGBI
+var DeleteRouterNetworkInterfaceRequest_Arn = &syQqi
+
+var DeleteRouterNetworkInterfaceResponse = &sTfuw
+var DeleteRouterNetworkInterfaceResponse_Arn = &sqteK
+var DeleteRouterNetworkInterfaceResponse_Name = &sLZ6a
+var DeleteRouterNetworkInterfaceResponse_State = &swShc
+
+var DeleteRouterOutputRequest = &sF9eK
+var DeleteRouterOutputRequest_Arn = &saXIx
+
+var DeleteRouterOutputResponse = &sak4q
+var DeleteRouterOutputResponse_Arn = &sawnI
+var DeleteRouterOutputResponse_Name = &sxzHS
+var DeleteRouterOutputResponse_State = &sB5Wr
+
+var DeregisterDestinationEndpointRequest = &sKsiD
+var DeregisterDestinationEndpointRequest_Arn = &sTcPL
+
+var DeregisterDestinationEndpointResponse = &sd3Yl
+var DeregisterDestinationEndpointResponse_Arn = &s0IG1
+var DeregisterDestinationEndpointResponse_Name = &sRaJT
+
+var DeregisterGatewayInstanceRequest = &skQsJ
+var DeregisterGatewayInstanceRequest_Force = &sgzBs
+var DeregisterGatewayInstanceRequest_GatewayInstanceArn = &sLF9j
+
+var DeregisterGatewayInstanceResponse = &s2wtn
+var DeregisterGatewayInstanceResponse_GatewayInstanceArn = &sR1n8
+var DeregisterGatewayInstanceResponse_InstanceState = &s0QLh
+
+var DeregisterSourceEndpointRequest = &smOYG
+var DeregisterSourceEndpointRequest_Arn = &sLKVv
+
+var DeregisterSourceEndpointResponse = &sELxh
+var DeregisterSourceEndpointResponse_Arn = &sKMDr
+var DeregisterSourceEndpointResponse_Name = &s3fuf
+
+var DescribeBridgeRequest = &sCHFQ
+var DescribeBridgeRequest_BridgeArn = &sLKet
+
+var DescribeBridgeResponse = &siYvs
+var DescribeBridgeResponse_Bridge = &s0h4P
+
+var DescribeFlowRequest = &sdcdR
+var DescribeFlowRequest_FlowArn = &sO7FW
+
+var DescribeFlowResponse = &s7Za7
+var DescribeFlowResponse_Flow = &sQypM
+var DescribeFlowResponse_Messages = &sw7Ss
+
+var DescribeFlowSourceMetadataRequest = &sxadH
+var DescribeFlowSourceMetadataRequest_FlowArn = &sOjmP
+
+var DescribeFlowSourceMetadataResponse = &snHFW
+var DescribeFlowSourceMetadataResponse_FlowArn = &s41Pt
+var DescribeFlowSourceMetadataResponse_Messages = &sjtPl
+var DescribeFlowSourceMetadataResponse_Timestamp = &sYSWN
+var DescribeFlowSourceMetadataResponse_TransportMediaInfo = &sHhVd
+var DescribeFlowSourceMetadataResponse_NdiInfo = &skS94
+var DescribeFlowSourceMetadataResponse_RtmpInfo = &sDw8c
+
+var DescribeFlowSourceThumbnailRequest = &sTBW1
+var DescribeFlowSourceThumbnailRequest_FlowArn = &sZ7te
+
+var DescribeFlowSourceThumbnailResponse = &sWwZx
+var DescribeFlowSourceThumbnailResponse_ThumbnailDetails = &spjNw
+
+var DescribeGatewayRequest = &s9I8b
+var DescribeGatewayRequest_GatewayArn = &sszJr
+
+var DescribeGatewayInstanceRequest = &sVnxj
+var DescribeGatewayInstanceRequest_GatewayInstanceArn = &sQun8
+
+var DescribeGatewayInstanceResponse = &srv3c
+var DescribeGatewayInstanceResponse_GatewayInstance = &skVPI
+
+var DescribeGatewayResponse = &sXbMx
+var DescribeGatewayResponse_Gateway = &si5Pm
+
+var DescribeOfferingRequest = &slFZR
+var DescribeOfferingRequest_OfferingArn = &sHhG5
+
+var DescribeOfferingResponse = &soxIC
+var DescribeOfferingResponse_Offering = &s1zKz
+
+var DescribeReservationRequest = &s09h1
+var DescribeReservationRequest_ReservationArn = &sddaI
+
+var DescribeReservationResponse = &sbGV2
+var DescribeReservationResponse_Reservation = &sBjll
+
+var DisconnectEndpointsRequest = &soYgP
+var DisconnectEndpointsRequest_DestinationEndpointArn = &sRwqb
+var DisconnectEndpointsRequest_SourceEndpointArn = &s7jt8
+
+var DisconnectEndpointsResponse = &sgAwG
+var DisconnectEndpointsResponse_DestinationEndpointArn = &sneCS
+var DisconnectEndpointsResponse_DestinationEndpointName = &sbBV8
+var DisconnectEndpointsResponse_SourceEndpointArn = &sJqmI
+var DisconnectEndpointsResponse_SourceEndpointName = &sVFzb
+
+var GetDestinationEndpointRequest = &sl2tJ
+var GetDestinationEndpointRequest_Arn = &s53VU
+
+var GetDestinationEndpointResponse = &sCEp3
+var GetDestinationEndpointResponse_DestinationEndpoint = &sQl3f
+
+var GetRouterInputRequest = &snieO
+var GetRouterInputRequest_Arn = &sFFmW
+
+var GetRouterInputResponse = &siLCV
+var GetRouterInputResponse_RouterInput = &sUToB
+
+var GetRouterInputSourceMetadataRequest = &s3Z14
+var GetRouterInputSourceMetadataRequest_Arn = &s3Tgf
+
+var GetRouterInputSourceMetadataResponse = &sGI7n
+var GetRouterInputSourceMetadataResponse_Arn = &sqOQx
+var GetRouterInputSourceMetadataResponse_Name = &s7UBk
+var GetRouterInputSourceMetadataResponse_SourceMetadataDetails = &sT5jQ
+
+var GetRouterInputThumbnailRequest = &sO6kD
+var GetRouterInputThumbnailRequest_Arn = &sd52S
+
+var GetRouterInputThumbnailResponse = &syPFt
+var GetRouterInputThumbnailResponse_Arn = &sDL15
+var GetRouterInputThumbnailResponse_Name = &sbfto
+var GetRouterInputThumbnailResponse_ThumbnailDetails = &sgyD4
+
+var GetRouterNetworkInterfaceRequest = &sYtM1
+var GetRouterNetworkInterfaceRequest_Arn = &s0BTy
+
+var GetRouterNetworkInterfaceResponse = &sItyf
+var GetRouterNetworkInterfaceResponse_RouterNetworkInterface = &sdGLn
+
+var GetRouterOutputRequest = &sdT04
+var GetRouterOutputRequest_Arn = &sLxwQ
+
+var GetRouterOutputResponse = &sB4lW
+var GetRouterOutputResponse_RouterOutput = &sst96
+
+var GetSourceEndpointRequest = &sCygR
+var GetSourceEndpointRequest_Arn = &se8nB
+
+var GetSourceEndpointResponse = &sZ0oN
+var GetSourceEndpointResponse_SourceEndpoint = &sQgWE
+
+var GrantFlowEntitlementsRequest = &s9dvk
+var GrantFlowEntitlementsRequest_Entitlements = &s6jHP
+var GrantFlowEntitlementsRequest_FlowArn = &shDEH
+
+var GrantFlowEntitlementsResponse = &smvau
+var GrantFlowEntitlementsResponse_Entitlements = &sWoVu
+var GrantFlowEntitlementsResponse_FlowArn = &sZogG
+
+var ListBridgesRequest = &sH0HU
+var ListBridgesRequest_FilterArn = &sZDtI
+var ListBridgesRequest_MaxResults = &syl62
+var ListBridgesRequest_NextToken = &sOs5S
+
+var ListBridgesResponse = &sKECE
+var ListBridgesResponse_Bridges = &sk40a
+var ListBridgesResponse_NextToken = &sZYdf
+
+var ListDestinationEndpointsRequest = &sQaHy
+var ListDestinationEndpointsRequest_MaxResults = &s5Ay0
+var ListDestinationEndpointsRequest_NextToken = &sIokv
+var ListDestinationEndpointsRequest_Filters = &sAxhf
+
+var ListDestinationEndpointsResponse = &siBtz
+var ListDestinationEndpointsResponse_DestinationEndpoints = &scHIU
+var ListDestinationEndpointsResponse_NextToken = &sv73i
+
+var ListEntitlementsRequest = &sespi
+var ListEntitlementsRequest_MaxResults = &s7I2C
+var ListEntitlementsRequest_NextToken = &smI3q
+
+var ListEntitlementsResponse = &sCKB9
+var ListEntitlementsResponse_Entitlements = &swuji
+var ListEntitlementsResponse_NextToken = &sQyWl
+
+var ListFlowsRequest = &sq4hX
+var ListFlowsRequest_MaxResults = &s5a7U
+var ListFlowsRequest_NextToken = &suJGZ
+
+var ListFlowsResponse = &sFtyE
+var ListFlowsResponse_Flows = &sSh3c
+var ListFlowsResponse_NextToken = &s4stu
+
+var ListGatewayInstancesRequest = &s5dEJ
+var ListGatewayInstancesRequest_FilterArn = &sPTR2
+var ListGatewayInstancesRequest_MaxResults = &sYMQH
+var ListGatewayInstancesRequest_NextToken = &s68K3
+
+var ListGatewayInstancesResponse = &stUXD
+var ListGatewayInstancesResponse_Instances = &skFvz
+var ListGatewayInstancesResponse_NextToken = &sPaVl
+
+var ListGatewaysRequest = &shxL9
+var ListGatewaysRequest_MaxResults = &sVSyP
+var ListGatewaysRequest_NextToken = &sZWGX
+
+var ListGatewaysResponse = &spqlR
+var ListGatewaysResponse_Gateways = &sUk9V
+var ListGatewaysResponse_NextToken = &sV4T5
+
+var ListOfferingsRequest = &snqdx
+var ListOfferingsRequest_MaxResults = &sULsZ
+var ListOfferingsRequest_NextToken = &skpzP
+
+var ListOfferingsResponse = &sbFGg
+var ListOfferingsResponse_NextToken = &sYk7k
+var ListOfferingsResponse_Offerings = &s5agu
+
+var ListReservationsRequest = &s3gTv
+var ListReservationsRequest_MaxResults = &s0qm1
+var ListReservationsRequest_NextToken = &swvma
+
+var ListReservationsResponse = &suCHc
+var ListReservationsResponse_NextToken = &s9wje
+var ListReservationsResponse_Reservations = &smznu
+
+var ListRouterInputsRequest = &ss2BD
+var ListRouterInputsRequest_MaxResults = &sgCcZ
+var ListRouterInputsRequest_NextToken = &sCS5u
+var ListRouterInputsRequest_Filters = &sfEBb
+
+var ListRouterInputsResponse = &sNJvC
+var ListRouterInputsResponse_RouterInputs = &sysgZ
+var ListRouterInputsResponse_NextToken = &sVKDV
+
+var ListRouterNetworkInterfacesRequest = &s7mYz
+var ListRouterNetworkInterfacesRequest_MaxResults = &s8He4
+var ListRouterNetworkInterfacesRequest_NextToken = &sE261
+var ListRouterNetworkInterfacesRequest_Filters = &sayzA
+
+var ListRouterNetworkInterfacesResponse = &swfJb
+var ListRouterNetworkInterfacesResponse_RouterNetworkInterfaces = &sm9CQ
+var ListRouterNetworkInterfacesResponse_NextToken = &sqqtK
+
+var ListRouterOutputsRequest = &sdq2Z
+var ListRouterOutputsRequest_MaxResults = &spgEC
+var ListRouterOutputsRequest_NextToken = &slUPd
+var ListRouterOutputsRequest_Filters = &sruK8
+
+var ListRouterOutputsResponse = &sTJcu
+var ListRouterOutputsResponse_RouterOutputs = &s2EN2
+var ListRouterOutputsResponse_NextToken = &szqwC
+
+var ListSourceEndpointsRequest = &sNhGx
+var ListSourceEndpointsRequest_MaxResults = &su5Qn
+var ListSourceEndpointsRequest_NextToken = &sg3d9
+var ListSourceEndpointsRequest_Filters = &sxfPF
+
+var ListSourceEndpointsResponse = &sVX2x
+var ListSourceEndpointsResponse_SourceEndpoints = &sdTMl
+var ListSourceEndpointsResponse_NextToken = &sFDcf
+
+var ListTagsForGlobalResourceRequest = &sX81c
+var ListTagsForGlobalResourceRequest_ResourceArn = &sU9JS
+
+var ListTagsForGlobalResourceResponse = &s1nDC
+var ListTagsForGlobalResourceResponse_Tags = &sNMS1
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PurchaseOfferingRequest = &s9T9Z
+var PurchaseOfferingRequest_OfferingArn = &sdDgz
+var PurchaseOfferingRequest_ReservationName = &spdUu
+var PurchaseOfferingRequest_Start = &s6OB9
+
+var PurchaseOfferingResponse = &sDDF5
+var PurchaseOfferingResponse_Reservation = &shRj1
+
+var RegisterDestinationEndpointRequest = &sGAY1
+var RegisterDestinationEndpointRequest_Description = &sIUE8
+var RegisterDestinationEndpointRequest_Configuration = &sXE8L
+var RegisterDestinationEndpointRequest_RegionName = &sGVMG
+var RegisterDestinationEndpointRequest_Tags = &s5CVP
+var RegisterDestinationEndpointRequest_ClientToken = &shDHu
+
+var RegisterDestinationEndpointResponse = &sNxT7
+var RegisterDestinationEndpointResponse_DestinationEndpoint = &snYdh
+
+var RegisterSourceEndpointRequest = &sVIb8
+var RegisterSourceEndpointRequest_RegionName = &sYF6T
+var RegisterSourceEndpointRequest_Description = &sKHzi
+var RegisterSourceEndpointRequest_Configuration = &sH7Ym
+var RegisterSourceEndpointRequest_Tags = &sIDjo
+var RegisterSourceEndpointRequest_ClientToken = &sOkGi
+
+var RegisterSourceEndpointResponse = &sGVs4
+var RegisterSourceEndpointResponse_SourceEndpoint = &slEL8
+
+var RemoveBridgeOutputRequest = &slRSk
+var RemoveBridgeOutputRequest_BridgeArn = &sSdq9
+var RemoveBridgeOutputRequest_OutputName = &s0B5B
+
+var RemoveBridgeOutputResponse = &s8tD0
+var RemoveBridgeOutputResponse_BridgeArn = &spD1C
+var RemoveBridgeOutputResponse_OutputName = &s53HK
+
+var RemoveBridgeSourceRequest = &s1eYB
+var RemoveBridgeSourceRequest_BridgeArn = &sJQIa
+var RemoveBridgeSourceRequest_SourceName = &stRNR
+
+var RemoveBridgeSourceResponse = &sXKCL
+var RemoveBridgeSourceResponse_BridgeArn = &sMkZx
+var RemoveBridgeSourceResponse_SourceName = &sIuJZ
+
+var RemoveFlowMediaStreamRequest = &ssdpy
+var RemoveFlowMediaStreamRequest_FlowArn = &sqoBH
+var RemoveFlowMediaStreamRequest_MediaStreamName = &syGLP
+
+var RemoveFlowMediaStreamResponse = &sU18y
+var RemoveFlowMediaStreamResponse_FlowArn = &sNIeQ
+var RemoveFlowMediaStreamResponse_MediaStreamName = &svgL2
+
+var RemoveFlowOutputRequest = &svEtk
+var RemoveFlowOutputRequest_FlowArn = &s9WpH
+var RemoveFlowOutputRequest_OutputArn = &sjj3U
+
+var RemoveFlowOutputResponse = &s0TcW
+var RemoveFlowOutputResponse_FlowArn = &sKeIA
+var RemoveFlowOutputResponse_OutputArn = &slUyv
+
+var RemoveFlowSourceRequest = &sJKH6
+var RemoveFlowSourceRequest_FlowArn = &s4jh0
+var RemoveFlowSourceRequest_SourceArn = &sSDup
+
+var RemoveFlowSourceResponse = &sQ0Nx
+var RemoveFlowSourceResponse_FlowArn = &s40cv
+var RemoveFlowSourceResponse_SourceArn = &sTSPY
+
+var RemoveFlowVpcInterfaceRequest = &sh2jM
+var RemoveFlowVpcInterfaceRequest_FlowArn = &sjFec
+var RemoveFlowVpcInterfaceRequest_VpcInterfaceName = &sRd7D
+
+var RemoveFlowVpcInterfaceResponse = &sjwPb
+var RemoveFlowVpcInterfaceResponse_FlowArn = &sRStb
+var RemoveFlowVpcInterfaceResponse_NonDeletedNetworkInterfaceIds = &sCsqA
+var RemoveFlowVpcInterfaceResponse_VpcInterfaceName = &s1TU3
+
+var RestartRouterInputRequest = &sbsSp
+var RestartRouterInputRequest_Arn = &s6mA5
+
+var RestartRouterInputResponse = &sEjIu
+var RestartRouterInputResponse_Arn = &sxaUO
+var RestartRouterInputResponse_Name = &snMUV
+var RestartRouterInputResponse_State = &sKK1D
+
+var RestartRouterOutputRequest = &spEdl
+var RestartRouterOutputRequest_Arn = &sN00f
+
+var RestartRouterOutputResponse = &sijlH
+var RestartRouterOutputResponse_Arn = &ssING
+var RestartRouterOutputResponse_Name = &sRd78
+var RestartRouterOutputResponse_State = &sz8D4
+
+var RevokeFlowEntitlementRequest = &sAzNE
+var RevokeFlowEntitlementRequest_EntitlementArn = &sveks
+var RevokeFlowEntitlementRequest_FlowArn = &smSZt
+
+var RevokeFlowEntitlementResponse = &szxod
+var RevokeFlowEntitlementResponse_EntitlementArn = &sWNpA
+var RevokeFlowEntitlementResponse_FlowArn = &sEvlV
+
+var StartFlowRequest = &sQEKp
+var StartFlowRequest_FlowArn = &sDfso
+
+var StartFlowResponse = &sEt0Z
+var StartFlowResponse_FlowArn = &sX2Rx
+var StartFlowResponse_Status = &sXnfg
+
+var StartRouterInputRequest = &sJWA2
+var StartRouterInputRequest_Arn = &siPKm
+
+var StartRouterInputResponse = &swgIf
+var StartRouterInputResponse_Arn = &slv42
+var StartRouterInputResponse_Name = &sTqTg
+var StartRouterInputResponse_State = &sgh8k
+var StartRouterInputResponse_MaintenanceScheduleType = &s9dwp
+var StartRouterInputResponse_MaintenanceSchedule = &stRHc
+
+var StartRouterOutputRequest = &suxzj
+var StartRouterOutputRequest_Arn = &sscIv
+
+var StartRouterOutputResponse = &svDwb
+var StartRouterOutputResponse_Arn = &s8T7R
+var StartRouterOutputResponse_Name = &sj0UV
+var StartRouterOutputResponse_State = &sL2k2
+var StartRouterOutputResponse_MaintenanceScheduleType = &sK2Hg
+var StartRouterOutputResponse_MaintenanceSchedule = &sGOOM
+
+var StopFlowRequest = &sjMrK
+var StopFlowRequest_FlowArn = &szvzW
+
+var StopFlowResponse = &sr0nY
+var StopFlowResponse_FlowArn = &sw1IF
+var StopFlowResponse_Status = &srG2z
+
+var StopRouterInputRequest = &s9pDs
+var StopRouterInputRequest_Arn = &s5vp7
+
+var StopRouterInputResponse = &s2i1n
+var StopRouterInputResponse_Arn = &sEQen
+var StopRouterInputResponse_Name = &siEJV
+var StopRouterInputResponse_State = &s68W1
+
+var StopRouterOutputRequest = &sfNxy
+var StopRouterOutputRequest_Arn = &sdAdz
+
+var StopRouterOutputResponse = &sMJvj
+var StopRouterOutputResponse_Arn = &suq2O
+var StopRouterOutputResponse_Name = &sAqw1
+var StopRouterOutputResponse_State = &smvNM
+
+var TagGlobalResourceRequest = &sZM9z
+var TagGlobalResourceRequest_ResourceArn = &si9UX
+var TagGlobalResourceRequest_Tags = &sCsMo
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TakeRouterInputRequest = &s0rGQ
+var TakeRouterInputRequest_RouterOutputArn = &s1NIw
+var TakeRouterInputRequest_RouterInputArn = &sJN26
+
+var TakeRouterInputResponse = &sYWea
+var TakeRouterInputResponse_RoutedState = &sgsF8
+var TakeRouterInputResponse_RouterOutputArn = &sT0ZU
+var TakeRouterInputResponse_RouterOutputName = &sJ35n
+var TakeRouterInputResponse_RouterInputArn = &sAL7r
+var TakeRouterInputResponse_RouterInputName = &sKqiz
+
+var UntagGlobalResourceRequest = &sjdNV
+var UntagGlobalResourceRequest_ResourceArn = &s0TRU
+var UntagGlobalResourceRequest_TagKeys = &sVroN
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateBridgeRequest = &sDMXo
+var UpdateBridgeRequest_BridgeArn = &sQydR
+var UpdateBridgeRequest_EgressGatewayBridge = &s2zZx
+var UpdateBridgeRequest_IngressGatewayBridge = &sNrKg
+var UpdateBridgeRequest_SourceFailoverConfig = &s1CFB
+
+var UpdateBridgeResponse = &sn71j
+var UpdateBridgeResponse_Bridge = &s8RNS
+
+var UpdateBridgeOutputRequest = &s8TgN
+var UpdateBridgeOutputRequest_BridgeArn = &sKoXU
+var UpdateBridgeOutputRequest_NetworkOutput = &svmVh
+var UpdateBridgeOutputRequest_OutputName = &sH3fO
+
+var UpdateBridgeOutputResponse = &sBzBU
+var UpdateBridgeOutputResponse_BridgeArn = &sgmP7
+var UpdateBridgeOutputResponse_Output = &s2HB7
+
+var UpdateBridgeSourceRequest = &sZuMX
+var UpdateBridgeSourceRequest_BridgeArn = &s5yOd
+var UpdateBridgeSourceRequest_FlowSource = &sOAXl
+var UpdateBridgeSourceRequest_NetworkSource = &s5DFT
+var UpdateBridgeSourceRequest_SourceName = &srpDu
+
+var UpdateBridgeSourceResponse = &swv1t
+var UpdateBridgeSourceResponse_BridgeArn = &scIPB
+var UpdateBridgeSourceResponse_Source = &sI7Vu
+
+var UpdateBridgeStateRequest = &sbmHb
+var UpdateBridgeStateRequest_BridgeArn = &sLO86
+var UpdateBridgeStateRequest_DesiredState = &siITW
+
+var UpdateBridgeStateResponse = &sif5a
+var UpdateBridgeStateResponse_BridgeArn = &s9h0P
+var UpdateBridgeStateResponse_DesiredState = &sWKg3
+
+var UpdateDestinationEndpointRequest = &sKWql
+var UpdateDestinationEndpointRequest_Arn = &sB2jm
+var UpdateDestinationEndpointRequest_Description = &syCuI
+var UpdateDestinationEndpointRequest_Configuration = &s1qtI
+
+var UpdateDestinationEndpointResponse = &sVkRc
+var UpdateDestinationEndpointResponse_DestinationEndpoint = &sj62D
+
+var UpdateFlowEntitlementRequest = &sw4l8
+var UpdateFlowEntitlementRequest_Description = &shxym
+var UpdateFlowEntitlementRequest_Encryption = &sCkoS
+var UpdateFlowEntitlementRequest_EntitlementArn = &s0qmU
+var UpdateFlowEntitlementRequest_EntitlementStatus = &sCCsz
+var UpdateFlowEntitlementRequest_FlowArn = &s1Jn4
+var UpdateFlowEntitlementRequest_Subscribers = &so3hB
+
+var UpdateFlowEntitlementResponse = &sTok0
+var UpdateFlowEntitlementResponse_Entitlement = &stGU3
+var UpdateFlowEntitlementResponse_FlowArn = &sq0lR
+
+var UpdateFlowRequest = &sZ7HY
+var UpdateFlowRequest_FlowArn = &sAbyR
+var UpdateFlowRequest_SourceFailoverConfig = &sbE5M
+var UpdateFlowRequest_Maintenance = &s5qpu
+var UpdateFlowRequest_SourceMonitoringConfig = &syeDT
+var UpdateFlowRequest_NdiConfig = &s8E0m
+var UpdateFlowRequest_FlowSize = &shlHv
+var UpdateFlowRequest_EncodingConfig = &siAPu
+
+var UpdateFlowMediaStreamRequest = &sA7oT
+var UpdateFlowMediaStreamRequest_Attributes = &sYXJx
+var UpdateFlowMediaStreamRequest_ClockRate = &sdDeU
+var UpdateFlowMediaStreamRequest_Description = &sBaQt
+var UpdateFlowMediaStreamRequest_FlowArn = &sWAI7
+var UpdateFlowMediaStreamRequest_MediaStreamName = &sk0b9
+var UpdateFlowMediaStreamRequest_MediaStreamType = &s37fm
+var UpdateFlowMediaStreamRequest_VideoFormat = &sjQQ5
+
+var UpdateFlowMediaStreamResponse = &sJu7I
+var UpdateFlowMediaStreamResponse_FlowArn = &sbnHs
+var UpdateFlowMediaStreamResponse_MediaStream = &sNq26
+
+var UpdateFlowResponse = &si8Ai
+var UpdateFlowResponse_Flow = &sD1gQ
+
+var UpdateFlowOutputRequest = &svq8K
+var UpdateFlowOutputRequest_CidrAllowList = &sEGWE
+var UpdateFlowOutputRequest_Description = &slhKH
+var UpdateFlowOutputRequest_Destination = &sSOVu
+var UpdateFlowOutputRequest_Encryption = &sNNSn
+var UpdateFlowOutputRequest_FlowArn = &sFPdv
+var UpdateFlowOutputRequest_MaxLatency = &so5uq
+var UpdateFlowOutputRequest_MediaStreamOutputConfigurations = &sCPgp
+var UpdateFlowOutputRequest_MinLatency = &s7Upa
+var UpdateFlowOutputRequest_OutputArn = &sewGB
+var UpdateFlowOutputRequest_Port = &sY21I
+var UpdateFlowOutputRequest_Protocol = &sJxt2
+var UpdateFlowOutputRequest_RemoteId = &shz9m
+var UpdateFlowOutputRequest_SenderControlPort = &sxMKF
+var UpdateFlowOutputRequest_SenderIpAddress = &sQx2A
+var UpdateFlowOutputRequest_SmoothingLatency = &sqTe6
+var UpdateFlowOutputRequest_StreamId = &s9fg1
+var UpdateFlowOutputRequest_VpcInterfaceAttachment = &sh2qQ
+var UpdateFlowOutputRequest_OutputStatus = &s09jH
+var UpdateFlowOutputRequest_NdiProgramName = &sgpWr
+var UpdateFlowOutputRequest_NdiSpeedHqQuality = &sLwgu
+var UpdateFlowOutputRequest_RouterIntegrationState = &s4H5u
+var UpdateFlowOutputRequest_RouterIntegrationTransitEncryption = &sOm75
+var UpdateFlowOutputRequest_NdiOutputTimecodeSource = &sRng8
+var UpdateFlowOutputRequest_NdiAudioReferenceLevel = &s1XCa
+var UpdateFlowOutputRequest_RtmpPushSettings = &s8ofm
+
+var UpdateFlowOutputResponse = &sP0hY
+var UpdateFlowOutputResponse_FlowArn = &s5qOy
+var UpdateFlowOutputResponse_Output = &sWqS2
+
+var UpdateFlowSourceRequest = &sBwzF
+var UpdateFlowSourceRequest_Decryption = &s982n
+var UpdateFlowSourceRequest_Description = &szrAj
+var UpdateFlowSourceRequest_EntitlementArn = &sumGD
+var UpdateFlowSourceRequest_FlowArn = &sQoNB
+var UpdateFlowSourceRequest_IngestPort = &sNhFw
+var UpdateFlowSourceRequest_MaxBitrate = &suzF6
+var UpdateFlowSourceRequest_MaxLatency = &sH4R5
+var UpdateFlowSourceRequest_MaxSyncBuffer = &spQv0
+var UpdateFlowSourceRequest_MediaStreamSourceConfigurations = &sBDG5
+var UpdateFlowSourceRequest_MinLatency = &sIfrj
+var UpdateFlowSourceRequest_Protocol = &sWicr
+var UpdateFlowSourceRequest_SenderControlPort = &shOoo
+var UpdateFlowSourceRequest_SenderIpAddress = &sS4NN
+var UpdateFlowSourceRequest_SourceArn = &sFy3S
+var UpdateFlowSourceRequest_SourceListenerAddress = &sMHPC
+var UpdateFlowSourceRequest_SourceListenerPort = &sW0z4
+var UpdateFlowSourceRequest_StreamId = &slEbH
+var UpdateFlowSourceRequest_VpcInterfaceName = &sH3tZ
+var UpdateFlowSourceRequest_WhitelistCidr = &skuhv
+var UpdateFlowSourceRequest_GatewayBridgeSource = &s7RUr
+var UpdateFlowSourceRequest_NdiSourceSettings = &sYDSf
+var UpdateFlowSourceRequest_RouterIntegrationState = &sDqGb
+var UpdateFlowSourceRequest_RouterIntegrationTransitDecryption = &sPbQy
+var UpdateFlowSourceRequest_RtmpPushSettings = &seMRD
+
+var UpdateFlowSourceResponse = &sYBuV
+var UpdateFlowSourceResponse_FlowArn = &sex8m
+var UpdateFlowSourceResponse_Source = &sJ6gO
+
+var UpdateGatewayInstanceRequest = &s7CX3
+var UpdateGatewayInstanceRequest_BridgePlacement = &sudSK
+var UpdateGatewayInstanceRequest_GatewayInstanceArn = &sPuUe
+
+var UpdateGatewayInstanceResponse = &sP7Oq
+var UpdateGatewayInstanceResponse_BridgePlacement = &sQduM
+var UpdateGatewayInstanceResponse_GatewayInstanceArn = &s5J0h
+
+var UpdateRouterInputRequest = &so9KB
+var UpdateRouterInputRequest_Arn = &sZOJi
+var UpdateRouterInputRequest_Name = &s5iRL
+var UpdateRouterInputRequest_Configuration = &st4Mc
+var UpdateRouterInputRequest_MaximumBitrate = &sjii8
+var UpdateRouterInputRequest_RoutingScope = &skrgO
+var UpdateRouterInputRequest_Tier = &s3YZB
+var UpdateRouterInputRequest_TransitEncryption = &sFs9z
+var UpdateRouterInputRequest_MaintenanceConfiguration = &s9hs7
+var UpdateRouterInputRequest_ContentQualityAnalysisConfiguration = &sbn8A
+
+var UpdateRouterInputResponse = &sZHPz
+var UpdateRouterInputResponse_RouterInput = &sa5uz
+
+var UpdateRouterNetworkInterfaceRequest = &s4oBN
+var UpdateRouterNetworkInterfaceRequest_Arn = &s6Csz
+var UpdateRouterNetworkInterfaceRequest_Name = &sa9Gv
+var UpdateRouterNetworkInterfaceRequest_Configuration = &sfjqu
+
+var UpdateRouterNetworkInterfaceResponse = &sJoaG
+var UpdateRouterNetworkInterfaceResponse_RouterNetworkInterface = &s8h8X
+
+var UpdateRouterOutputRequest = &sRuZA
+var UpdateRouterOutputRequest_Arn = &sdCp1
+var UpdateRouterOutputRequest_Name = &soLQj
+var UpdateRouterOutputRequest_Configuration = &sg9b3
+var UpdateRouterOutputRequest_MaximumBitrate = &sCvxP
+var UpdateRouterOutputRequest_RoutingScope = &sCOt9
+var UpdateRouterOutputRequest_Tier = &sZmgd
+var UpdateRouterOutputRequest_MaintenanceConfiguration = &sGifG
+var UpdateRouterOutputRequest_FabricConfiguration = &s9mXD
+var UpdateRouterOutputRequest_Processors = &sIyLp
+
+var UpdateRouterOutputResponse = &s00zX
+var UpdateRouterOutputResponse_RouterOutput = &smc0m
+
+var UpdateSourceEndpointRequest = &se4Ho
+var UpdateSourceEndpointRequest_Arn = &sMla4
+var UpdateSourceEndpointRequest_Description = &skRfD
+var UpdateSourceEndpointRequest_Configuration = &s66vk
+
+var UpdateSourceEndpointResponse = &sF85o
+var UpdateSourceEndpointResponse_SourceEndpoint = &sNmtB
+
+var MediaConnect = &smithy.ServiceSchema{Schema: &sF9B8, Version: "2018-11-14"}

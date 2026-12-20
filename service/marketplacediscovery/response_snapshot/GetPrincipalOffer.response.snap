@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"agreementProposalId":"__AgreementProposalId__","availableFromTime":946684800,"badges":[{"badgeType":"PRIVATE_PRICING","displayName":"__DisplayName__"},{"badgeType":"PRIVATE_PRICING","displayName":"__DisplayName__"}],"catalog":"__Catalog__","expirationTime":946684800,"locale":"__Locale__","principalOfferId":"__PrincipalOfferId__","principalOfferName":"__PrincipalOfferName__","sellerOfRecord":{"displayName":"__DisplayName__","sellerProfileId":"__SellerProfileId__"}}

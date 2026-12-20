@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ProvisionPublicIpv4PoolCidrResponse><poolAddressRange><addressCount>1</addressCount><availableAddressCount>1</availableAddressCount><firstAddress>__FirstAddress__</firstAddress><lastAddress>__LastAddress__</lastAddress></poolAddressRange><poolId>__PoolId__</poolId></ProvisionPublicIpv4PoolCidrResponse>

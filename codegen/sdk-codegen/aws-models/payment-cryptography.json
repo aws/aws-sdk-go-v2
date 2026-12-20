@@ -295,22 +295,26 @@
             }
         },
         "com.amazonaws.paymentcryptography#AssociationState": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "ACTIVE",
-                        "name": "ACTIVE"
-                    },
-                    {
-                        "value": "UPDATE_PENDING",
-                        "name": "UPDATE_PENDING"
-                    },
-                    {
-                        "value": "DELETE_PENDING",
-                        "name": "DELETE_PENDING"
+            "type": "enum",
+            "members": {
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTIVE"
                     }
-                ]
+                },
+                "UPDATE_PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UPDATE_PENDING"
+                    }
+                },
+                "DELETE_PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETE_PENDING"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#CertificateSigningRequestType": {
@@ -335,7 +339,7 @@
                             "min": 1,
                             "max": 64
                         },
-                        "smithy.api#pattern": "^[^\\[;\\]<>]+$",
+                        "smithy.api#pattern": "^[^\\[;\\]<>\\u0080-\\uFFFF]+$",
                         "smithy.api#required": {}
                     }
                 },
@@ -347,7 +351,7 @@
                             "min": 1,
                             "max": 64
                         },
-                        "smithy.api#pattern": "^[^\\[;\\]<>]+$"
+                        "smithy.api#pattern": "^[^\\[;\\]<>\\u0080-\\uFFFF]+$"
                     }
                 },
                 "Organization": {
@@ -358,7 +362,7 @@
                             "min": 1,
                             "max": 64
                         },
-                        "smithy.api#pattern": "^[^\\[;\\]<>]+$"
+                        "smithy.api#pattern": "^[^\\[;\\]<>\\u0080-\\uFFFF]+$"
                     }
                 },
                 "City": {
@@ -369,7 +373,7 @@
                             "min": 1,
                             "max": 128
                         },
-                        "smithy.api#pattern": "^[^\\[;\\]<>]+$"
+                        "smithy.api#pattern": "^[^\\[;\\]<>\\u0080-\\uFFFF]+$"
                     }
                 },
                 "Country": {
@@ -391,7 +395,7 @@
                             "min": 1,
                             "max": 128
                         },
-                        "smithy.api#pattern": "^[^\\[;\\]<>]+$"
+                        "smithy.api#pattern": "^[^\\[;\\]<>\\u0080-\\uFFFF]+$"
                     }
                 },
                 "EmailAddress": {
@@ -402,7 +406,7 @@
                             "min": 1,
                             "max": 128
                         },
-                        "smithy.api#pattern": "^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*$"
+                        "smithy.api#pattern": "^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*$"
                     }
                 }
             },
@@ -557,7 +561,7 @@
             ],
             "traits": {
                 "aws.api#controlPlane": {},
-                "smithy.api#documentation": "<p>Creates an Amazon Web Services Payment Cryptography key, a logical representation of a cryptographic key, that is unique in your account and Amazon Web Services Region. You use keys for cryptographic functions such as encryption and decryption. </p> <p>In addition to the key material used in cryptographic operations, an Amazon Web Services Payment Cryptography key includes metadata such as the key ARN, key usage, key origin, creation date, description, and key state.</p> <p>When you create a key, you specify both immutable and mutable data about the key. The immutable data contains key attributes that define the scope and cryptographic operations that you can perform using the key, for example key class (example: <code>SYMMETRIC_KEY</code>), key algorithm (example: <code>TDES_2KEY</code>), key usage (example: <code>TR31_P0_PIN_ENCRYPTION_KEY</code>) and key modes of use (example: <code>Encrypt</code>). Amazon Web Services Payment Cryptography binds key attributes to keys using key blocks when you store or export them. Amazon Web Services Payment Cryptography stores the key contents wrapped and never stores or transmits them in the clear.</p> <p>For information about valid combinations of key attributes, see <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html\">Understanding key attributes</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. The mutable data contained within a key includes usage timestamp and key deletion timestamp and can be modified after creation.</p> <p>You can use the <code>CreateKey</code> operation to generate an ECC (Elliptic Curve Cryptography) key pair used for establishing an ECDH (Elliptic Curve Diffie-Hellman) key agreement between two parties. In the ECDH key agreement process, both parties generate their own ECC key pair with key usage K3 and exchange the public keys. Each party then use their private key, the received public key from the other party, and the key derivation parameters including key derivation function, hash algorithm, derivation data, and key algorithm to derive a shared key.</p> <p>To maintain the single-use principle of cryptographic keys in payments, ECDH derived keys should not be used for multiple purposes, such as a <code>TR31_P0_PIN_ENCRYPTION_KEY</code> and <code>TR31_K1_KEY_BLOCK_PROTECTION_KEY</code>. When creating ECC key pairs in Amazon Web Services Payment Cryptography you can optionally set the <code>DeriveKeyUsage</code> parameter, which defines the key usage bound to the symmetric key that will be derived using the ECC key pair.</p> <p> <b>Cross-account use</b>: This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html\">DeleteKey</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html\">GetKey</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html\">ListKeys</a> </p> </li> </ul>"
+                "smithy.api#documentation": "<p>Creates an Amazon Web Services Payment Cryptography key, a logical representation of a cryptographic key, that is unique in your account and Amazon Web Services Region. You use keys for cryptographic functions such as encryption and decryption. </p> <p>In addition to the key material used in cryptographic operations, an Amazon Web Services Payment Cryptography key includes metadata such as the key ARN, key usage, key origin, creation date, description, and key state.</p> <p>When you create a key, you specify both immutable and mutable data about the key. The immutable data contains key attributes that define the scope and cryptographic operations that you can perform using the key, for example key class (example: <code>SYMMETRIC_KEY</code>), key algorithm (example: <code>TDES_2KEY</code>), key usage (example: <code>TR31_P0_PIN_ENCRYPTION_KEY</code>) and key modes of use (example: <code>Encrypt</code>). Amazon Web Services Payment Cryptography binds key attributes to keys using key blocks when you store or export them. Amazon Web Services Payment Cryptography stores the key contents wrapped and never stores or transmits them in the clear.</p> <p>For information about valid combinations of key attributes, see <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html\">Understanding key attributes</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. The mutable data contained within a key includes usage timestamp and key deletion timestamp and can be modified after creation.</p> <p>You can use the <code>CreateKey</code> operation to generate an ECC (Elliptic Curve Cryptography) key pair used for establishing an ECDH (Elliptic Curve Diffie-Hellman) key agreement between two parties. In the ECDH key agreement process, both parties generate their own ECC key pair with key usage K3 and exchange the public keys. Each party then use their private key, the received public key from the other party, and the key derivation parameters including key derivation function, hash algorithm, derivation data, and key algorithm to derive a shared key.</p> <p>To maintain the single-use principle of cryptographic keys in payments, ECDH derived keys should not be used for multiple purposes, such as a <code>TR31_P0_PIN_ENCRYPTION_KEY</code> and <code>TR31_K1_KEY_BLOCK_PROTECTION_KEY</code>. When creating ECC key pairs in Amazon Web Services Payment Cryptography you can optionally set the <code>DeriveKeyUsage</code> parameter, which defines the key usage bound to the symmetric key that will be derived using the ECC key pair.</p> <p>You can use the <code>CreateKey</code> operation to generate a <code>TR31_11_ZKA_MASTER_KEY</code> key used for session key derivation.</p> <p>Set the following parameters:</p> <ul> <li> <p> <code>KeyClass</code>: <code>SYMMETRIC_KEY</code> </p> </li> <li> <p> <code>KeyAlgorithm</code>: <code>TDES_2KEY</code> </p> </li> <li> <p> <code>KeyModesOfUse</code>: <code>DeriveKey</code> </p> </li> <li> <p> <code>KeyUsage</code>: <code>TR31_11_ZKA_MASTER_KEY</code> </p> </li> </ul> <p> <code>TDES_2KEY</code> is the only key algorithm allowed, and <code>DeriveKey</code> is the only key mode of use allowed, for this key usage.</p> <p> <b>Cross-account use</b>: This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html\">DeleteKey</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html\">GetKey</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html\">ListKeys</a> </p> </li> </ul>"
             }
         },
         "com.amazonaws.paymentcryptography#CreateKeyInput": {
@@ -858,86 +862,122 @@
             }
         },
         "com.amazonaws.paymentcryptography#DeriveKeyUsage": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "TR31_B0_BASE_DERIVATION_KEY",
-                        "name": "TR31_B0_BASE_DERIVATION_KEY"
-                    },
-                    {
-                        "value": "TR31_C0_CARD_VERIFICATION_KEY",
-                        "name": "TR31_C0_CARD_VERIFICATION_KEY"
-                    },
-                    {
-                        "value": "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY",
-                        "name": "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY"
-                    },
-                    {
-                        "value": "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS",
-                        "name": "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS"
-                    },
-                    {
-                        "value": "TR31_E1_EMV_MKEY_CONFIDENTIALITY",
-                        "name": "TR31_E1_EMV_MKEY_CONFIDENTIALITY"
-                    },
-                    {
-                        "value": "TR31_E2_EMV_MKEY_INTEGRITY",
-                        "name": "TR31_E2_EMV_MKEY_INTEGRITY"
-                    },
-                    {
-                        "value": "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS",
-                        "name": "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS"
-                    },
-                    {
-                        "value": "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION",
-                        "name": "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION"
-                    },
-                    {
-                        "value": "TR31_E6_EMV_MKEY_OTHER",
-                        "name": "TR31_E6_EMV_MKEY_OTHER"
-                    },
-                    {
-                        "value": "TR31_K0_KEY_ENCRYPTION_KEY",
-                        "name": "TR31_K0_KEY_ENCRYPTION_KEY"
-                    },
-                    {
-                        "value": "TR31_K1_KEY_BLOCK_PROTECTION_KEY",
-                        "name": "TR31_K1_KEY_BLOCK_PROTECTION_KEY"
-                    },
-                    {
-                        "value": "TR31_M3_ISO_9797_3_MAC_KEY",
-                        "name": "TR31_M3_ISO_9797_3_MAC_KEY"
-                    },
-                    {
-                        "value": "TR31_M1_ISO_9797_1_MAC_KEY",
-                        "name": "TR31_M1_ISO_9797_1_MAC_KEY"
-                    },
-                    {
-                        "value": "TR31_M6_ISO_9797_5_CMAC_KEY",
-                        "name": "TR31_M6_ISO_9797_5_CMAC_KEY"
-                    },
-                    {
-                        "value": "TR31_M7_HMAC_KEY",
-                        "name": "TR31_M7_HMAC_KEY"
-                    },
-                    {
-                        "value": "TR31_P0_PIN_ENCRYPTION_KEY",
-                        "name": "TR31_P0_PIN_ENCRYPTION_KEY"
-                    },
-                    {
-                        "value": "TR31_P1_PIN_GENERATION_KEY",
-                        "name": "TR31_P1_PIN_GENERATION_KEY"
-                    },
-                    {
-                        "value": "TR31_V1_IBM3624_PIN_VERIFICATION_KEY",
-                        "name": "TR31_V1_IBM3624_PIN_VERIFICATION_KEY"
-                    },
-                    {
-                        "value": "TR31_V2_VISA_PIN_VERIFICATION_KEY",
-                        "name": "TR31_V2_VISA_PIN_VERIFICATION_KEY"
+            "type": "enum",
+            "members": {
+                "TR31_B0_BASE_DERIVATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_B0_BASE_DERIVATION_KEY"
                     }
-                ]
+                },
+                "TR31_C0_CARD_VERIFICATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_C0_CARD_VERIFICATION_KEY"
+                    }
+                },
+                "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY"
+                    }
+                },
+                "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS"
+                    }
+                },
+                "TR31_E1_EMV_MKEY_CONFIDENTIALITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E1_EMV_MKEY_CONFIDENTIALITY"
+                    }
+                },
+                "TR31_E2_EMV_MKEY_INTEGRITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E2_EMV_MKEY_INTEGRITY"
+                    }
+                },
+                "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS"
+                    }
+                },
+                "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION"
+                    }
+                },
+                "TR31_E6_EMV_MKEY_OTHER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E6_EMV_MKEY_OTHER"
+                    }
+                },
+                "TR31_K0_KEY_ENCRYPTION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_K0_KEY_ENCRYPTION_KEY"
+                    }
+                },
+                "TR31_K1_KEY_BLOCK_PROTECTION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_K1_KEY_BLOCK_PROTECTION_KEY"
+                    }
+                },
+                "TR31_M3_ISO_9797_3_MAC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_M3_ISO_9797_3_MAC_KEY"
+                    }
+                },
+                "TR31_M1_ISO_9797_1_MAC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_M1_ISO_9797_1_MAC_KEY"
+                    }
+                },
+                "TR31_M6_ISO_9797_5_CMAC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_M6_ISO_9797_5_CMAC_KEY"
+                    }
+                },
+                "TR31_M7_HMAC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_M7_HMAC_KEY"
+                    }
+                },
+                "TR31_P0_PIN_ENCRYPTION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_P0_PIN_ENCRYPTION_KEY"
+                    }
+                },
+                "TR31_P1_PIN_GENERATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_P1_PIN_GENERATION_KEY"
+                    }
+                },
+                "TR31_V1_IBM3624_PIN_VERIFICATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_V1_IBM3624_PIN_VERIFICATION_KEY"
+                    }
+                },
+                "TR31_V2_VISA_PIN_VERIFICATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_V2_VISA_PIN_VERIFICATION_KEY"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#DiffieHellmanDerivationData": {
@@ -2386,7 +2426,7 @@
             ],
             "traits": {
                 "aws.api#controlPlane": {},
-                "smithy.api#documentation": "<p>Imports symmetric keys and public key certificates in PEM format (base64 encoded) into Amazon Web Services Payment Cryptography.</p> <p>Amazon Web Services Payment Cryptography simplifies key exchange by replacing the existing paper-based approach with a modern electronic approach. With <code>ImportKey</code> you can import symmetric keys using either symmetric and asymmetric key exchange mechanisms.</p> <p>For symmetric key exchange, Amazon Web Services Payment Cryptography uses the ANSI X9 TR-31 norm in accordance with PCI PIN guidelines. And for asymmetric key exchange, Amazon Web Services Payment Cryptography supports ANSI X9 TR-34 norm, RSA unwrap, and ECDH (Elliptic Curve Diffie-Hellman) key exchange mechanisms. Asymmetric key exchange methods are typically used to establish bi-directional trust between the two parties exhanging keys and are used for initial key exchange such as Key Encryption Key (KEK) or Zone Master Key (ZMK). After which you can import working keys using symmetric method to perform various cryptographic operations within Amazon Web Services Payment Cryptography.</p> <p>PCI requires specific minimum key strength of wrapping keys used to protect the keys being exchanged electronically. These requirements can change when PCI standards are revised. The rules specify that wrapping keys used for transport must be at least as strong as the key being protected. For more information on recommended key strength of wrapping keys and key exchange mechanism, see <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-importexport.html\">Importing and exporting keys</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p> <p>You can also import a <i>root public key certificate</i>, used to sign other public key certificates, or a <i>trusted public key certificate</i> under an already established root public key certificate.</p> <p> <b>To import a public root key certificate</b> </p> <p>Using this operation, you can import the public component (in PEM cerificate format) of your private root key. You can use the imported public root key certificate for digital signatures, for example signing wrapping key or signing key in TR-34, within your Amazon Web Services Payment Cryptography account.</p> <p>Set the following parameters:</p> <ul> <li> <p> <code>KeyMaterial</code>: <code>RootCertificatePublicKey</code> </p> </li> <li> <p> <code>KeyClass</code>: <code>PUBLIC_KEY</code> </p> </li> <li> <p> <code>KeyModesOfUse</code>: <code>Verify</code> </p> </li> <li> <p> <code>KeyUsage</code>: <code>TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE</code> </p> </li> <li> <p> <code>PublicKeyCertificate</code>: The public key certificate in PEM format (base64 encoded) of the private root key under import.</p> </li> </ul> <p> <b>To import a trusted public key certificate</b> </p> <p>The root public key certificate must be in place and operational before you import a trusted public key certificate. Set the following parameters:</p> <ul> <li> <p> <code>KeyMaterial</code>: <code>TrustedCertificatePublicKey</code> </p> </li> <li> <p> <code>CertificateAuthorityPublicKeyIdentifier</code>: <code>KeyArn</code> of the <code>RootCertificatePublicKey</code>.</p> </li> <li> <p> <code>KeyModesOfUse</code> and <code>KeyUsage</code>: Corresponding to the cryptographic operations such as wrap, sign, or encrypt that you will allow the trusted public key certificate to perform.</p> </li> <li> <p> <code>PublicKeyCertificate</code>: The trusted public key certificate in PEM format (base64 encoded) under import.</p> </li> </ul> <p> <b>To import initial keys (KEK or ZMK or similar) using TR-34</b> </p> <p>Using this operation, you can import initial key using TR-34 asymmetric key exchange. In TR-34 terminology, the sending party of the key is called Key Distribution Host (KDH) and the receiving party of the key is called Key Receiving Device (KRD). During the key import process, KDH is the user who initiates the key import and KRD is Amazon Web Services Payment Cryptography who receives the key.</p> <p>To initiate TR-34 key import, the KDH must obtain an import token by calling <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html\">GetParametersForImport</a>. This operation generates an encryption keypair for the purpose of key import, signs the key and returns back the wrapping key certificate (also known as KRD wrapping certificate) and the root certificate chain. The KDH must trust and install the KRD wrapping certificate on its HSM and use it to encrypt (wrap) the KDH key during TR-34 WrappedKeyBlock generation. The import token and associated KRD wrapping certificate expires after 30 days.</p> <p>Next the KDH generates a key pair for the purpose of signing the encrypted KDH key and provides the public certificate of the signing key to Amazon Web Services Payment Cryptography. The KDH will also need to import the root certificate chain of the KDH signing certificate by calling <code>ImportKey</code> for <code>RootCertificatePublicKey</code>. For more information on TR-34 key import, see section <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-import.html\">Importing symmetric keys</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p> <p>Set the following parameters:</p> <ul> <li> <p> <code>KeyMaterial</code>: Use <code>Tr34KeyBlock</code> parameters.</p> </li> <li> <p> <code>CertificateAuthorityPublicKeyIdentifier</code>: The <code>KeyARN</code> of the certificate chain that signed the KDH signing key certificate.</p> </li> <li> <p> <code>ImportToken</code>: Obtained from KRD by calling <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html\">GetParametersForImport</a>.</p> </li> <li> <p> <code>WrappedKeyBlock</code>: The TR-34 wrapped key material from KDH. It contains the KDH key under import, wrapped with KRD wrapping certificate and signed by KDH signing private key. This TR-34 key block is typically generated by the KDH Hardware Security Module (HSM) outside of Amazon Web Services Payment Cryptography.</p> </li> <li> <p> <code>SigningKeyCertificate</code>: The public key certificate in PEM format (base64 encoded) of the KDH signing key generated under the root certificate (CertificateAuthorityPublicKeyIdentifier) imported in Amazon Web Services Payment Cryptography.</p> </li> </ul> <p> <b>To import initial keys (KEK or ZMK or similar) using RSA Wrap and Unwrap</b> </p> <p>Using this operation, you can import initial key using asymmetric RSA wrap and unwrap key exchange method. To initiate import, call <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html\">GetParametersForImport</a> with <code>KeyMaterial</code> set to <code>KEY_CRYPTOGRAM</code> to generate an import token. This operation also generates an encryption keypair for the purpose of key import, signs the key and returns back the wrapping key certificate in PEM format (base64 encoded) and its root certificate chain. The import token and associated KRD wrapping certificate expires after 30 days. </p> <p>You must trust and install the wrapping certificate and its certificate chain on the sending HSM and use it to wrap the key under export for WrappedKeyCryptogram generation. Next call <code>ImportKey</code> with <code>KeyMaterial</code> set to <code>KEY_CRYPTOGRAM</code> and provide the <code>ImportToken</code> and <code>KeyAttributes</code> for the key under import.</p> <p> <b>To import working keys using TR-31</b> </p> <p>Amazon Web Services Payment Cryptography uses TR-31 symmetric key exchange norm to import working keys. A KEK must be established within Amazon Web Services Payment Cryptography by using TR-34 key import or by using <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html\">CreateKey</a>. To initiate a TR-31 key import, set the following parameters:</p> <ul> <li> <p> <code>KeyMaterial</code>: Use <code>Tr31KeyBlock</code> parameters.</p> </li> <li> <p> <code>WrappedKeyBlock</code>: The TR-31 wrapped key material. It contains the key under import, encrypted using KEK. The TR-31 key block is typically generated by a HSM outside of Amazon Web Services Payment Cryptography. </p> </li> <li> <p> <code>WrappingKeyIdentifier</code>: The <code>KeyArn</code> of the KEK that Amazon Web Services Payment Cryptography uses to decrypt or unwrap the key under import.</p> </li> </ul> <p> <b>To import working keys using ECDH</b> </p> <p>You can also use ECDH key agreement to import working keys as a TR-31 keyblock, where the wrapping key is an ECDH derived key.</p> <p>To initiate a TR-31 key import using ECDH, both sides must create an ECC key pair with key usage K3 and exchange public key certificates. In Amazon Web Services Payment Cryptography, you can do this by calling <code>CreateKey</code> and then <code>GetPublicKeyCertificate</code> to retrieve its public key certificate. Next, you can then generate a TR-31 WrappedKeyBlock using your own ECC key pair, the public certificate of the service's ECC key pair, and the key derivation parameters including key derivation function, hash algorithm, derivation data, and key algorithm. If you have not already done so, you must import the CA chain that issued the receiving public key certificate by calling <code>ImportKey</code> with input <code>RootCertificatePublicKey</code> for root CA or <code>TrustedPublicKey</code> for intermediate CA. To complete the TR-31 key import, you can use the following parameters. It is important that the ECDH key derivation parameters you use should match those used during import to derive the same shared wrapping key within Amazon Web Services Payment Cryptography.</p> <ul> <li> <p> <code>KeyMaterial</code>: Use <code>DiffieHellmanTr31KeyBlock</code> parameters.</p> </li> <li> <p> <code>PrivateKeyIdentifier</code>: The <code>KeyArn</code> of the ECC key pair created within Amazon Web Services Payment Cryptography to derive a shared KEK.</p> </li> <li> <p> <code>PublicKeyCertificate</code>: The public key certificate of the receiving ECC key pair in PEM format (base64 encoded) to derive a shared KEK.</p> </li> <li> <p> <code>CertificateAuthorityPublicKeyIdentifier</code>: The <code>keyARN</code> of the CA that signed the public key certificate of the receiving ECC key pair.</p> </li> </ul> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html\">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ExportKey.html\">ExportKey</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html\">GetParametersForImport</a> </p> </li> </ul>"
+                "smithy.api#documentation": "<p>Imports symmetric keys and public key certificates in PEM format (base64 encoded) into Amazon Web Services Payment Cryptography.</p> <p>Amazon Web Services Payment Cryptography simplifies key exchange by replacing the existing paper-based approach with a modern electronic approach. With <code>ImportKey</code> you can import symmetric keys using either symmetric and asymmetric key exchange mechanisms.</p> <p>For symmetric key exchange, Amazon Web Services Payment Cryptography uses the ANSI X9 TR-31 norm in accordance with PCI PIN guidelines. And for asymmetric key exchange, Amazon Web Services Payment Cryptography supports ANSI X9 TR-34 norm, RSA unwrap, and ECDH (Elliptic Curve Diffie-Hellman) key exchange mechanisms. Asymmetric key exchange methods are typically used to establish bi-directional trust between the two parties exhanging keys and are used for initial key exchange such as Key Encryption Key (KEK) or Zone Master Key (ZMK). After which you can import working keys using symmetric method to perform various cryptographic operations within Amazon Web Services Payment Cryptography.</p> <p>PCI requires specific minimum key strength of wrapping keys used to protect the keys being exchanged electronically. These requirements can change when PCI standards are revised. The rules specify that wrapping keys used for transport must be at least as strong as the key being protected. For more information on recommended key strength of wrapping keys and key exchange mechanism, see <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-importexport.html\">Importing and exporting keys</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p> <p>You can also import a <i>root public key certificate</i>, used to sign other public key certificates, or a <i>trusted public key certificate</i> under an already established root public key certificate.</p> <p> <b>To import a public root key certificate</b> </p> <p>Using this operation, you can import the public component (in PEM cerificate format) of your private root key. You can use the imported public root key certificate for digital signatures, for example signing wrapping key or signing key in TR-34, within your Amazon Web Services Payment Cryptography account.</p> <p>Set the following parameters:</p> <ul> <li> <p> <code>KeyMaterial</code>: <code>RootCertificatePublicKey</code> </p> </li> <li> <p> <code>KeyClass</code>: <code>PUBLIC_KEY</code> </p> </li> <li> <p> <code>KeyModesOfUse</code>: <code>Verify</code> </p> </li> <li> <p> <code>KeyUsage</code>: <code>TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE</code> </p> </li> <li> <p> <code>PublicKeyCertificate</code>: The public key certificate in PEM format (base64 encoded) of the private root key under import.</p> </li> </ul> <p> <b>To import a trusted public key certificate</b> </p> <p>The root public key certificate must be in place and operational before you import a trusted public key certificate. Set the following parameters:</p> <ul> <li> <p> <code>KeyMaterial</code>: <code>TrustedCertificatePublicKey</code> </p> </li> <li> <p> <code>CertificateAuthorityPublicKeyIdentifier</code>: <code>KeyArn</code> of the <code>RootCertificatePublicKey</code>.</p> </li> <li> <p> <code>KeyModesOfUse</code> and <code>KeyUsage</code>: Corresponding to the cryptographic operations such as wrap, sign, or encrypt that you will allow the trusted public key certificate to perform.</p> </li> <li> <p> <code>PublicKeyCertificate</code>: The trusted public key certificate in PEM format (base64 encoded) under import.</p> </li> </ul> <p> <b>To import initial keys (KEK or ZMK or similar) using TR-34</b> </p> <p>Using this operation, you can import initial key using TR-34 asymmetric key exchange. In TR-34 terminology, the sending party of the key is called Key Distribution Host (KDH) and the receiving party of the key is called Key Receiving Device (KRD). During the key import process, KDH is the user who initiates the key import and KRD is Amazon Web Services Payment Cryptography who receives the key.</p> <p>To initiate TR-34 key import, the KDH must obtain an import token by calling <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html\">GetParametersForImport</a>. This operation generates an encryption keypair for the purpose of key import, signs the key and returns back the wrapping key certificate (also known as KRD wrapping certificate) and the root certificate chain. The KDH must trust and install the KRD wrapping certificate on its HSM and use it to encrypt (wrap) the KDH key during TR-34 WrappedKeyBlock generation. The import token and associated KRD wrapping certificate expires after 30 days.</p> <p>Next the KDH generates a key pair for the purpose of signing the encrypted KDH key and provides the public certificate of the signing key to Amazon Web Services Payment Cryptography. The KDH will also need to import the root certificate chain of the KDH signing certificate by calling <code>ImportKey</code> for <code>RootCertificatePublicKey</code>. For more information on TR-34 key import, see section <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-import.html\">Importing symmetric keys</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p> <p>Set the following parameters:</p> <ul> <li> <p> <code>KeyMaterial</code>: Use <code>Tr34KeyBlock</code> parameters.</p> </li> <li> <p> <code>CertificateAuthorityPublicKeyIdentifier</code>: The <code>KeyARN</code> of the certificate chain that signed the KDH signing key certificate.</p> </li> <li> <p> <code>ImportToken</code>: Obtained from KRD by calling <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html\">GetParametersForImport</a>.</p> </li> <li> <p> <code>WrappedKeyBlock</code>: The TR-34 wrapped key material from KDH. It contains the KDH key under import, wrapped with KRD wrapping certificate and signed by KDH signing private key. This TR-34 key block is typically generated by the KDH Hardware Security Module (HSM) outside of Amazon Web Services Payment Cryptography.</p> </li> <li> <p> <code>SigningKeyCertificate</code>: The public key certificate in PEM format (base64 encoded) of the KDH signing key generated under the root certificate (CertificateAuthorityPublicKeyIdentifier) imported in Amazon Web Services Payment Cryptography.</p> </li> </ul> <p> <b>To import initial keys (KEK or ZMK or similar) using RSA Wrap and Unwrap</b> </p> <p>Using this operation, you can import initial key using asymmetric RSA wrap and unwrap key exchange method. To initiate import, call <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html\">GetParametersForImport</a> with <code>KeyMaterial</code> set to <code>KEY_CRYPTOGRAM</code> to generate an import token. This operation also generates an encryption keypair for the purpose of key import, signs the key and returns back the wrapping key certificate in PEM format (base64 encoded) and its root certificate chain. The import token and associated KRD wrapping certificate expires after 30 days. </p> <p>You must trust and install the wrapping certificate and its certificate chain on the sending HSM and use it to wrap the key under export for WrappedKeyCryptogram generation. Next call <code>ImportKey</code> with <code>KeyMaterial</code> set to <code>KEY_CRYPTOGRAM</code> and provide the <code>ImportToken</code> and <code>KeyAttributes</code> for the key under import.</p> <p> <b>To import working keys using TR-31</b> </p> <p>Amazon Web Services Payment Cryptography uses TR-31 symmetric key exchange norm to import working keys. A KEK must be established within Amazon Web Services Payment Cryptography by using TR-34 key import or by using <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html\">CreateKey</a>. To initiate a TR-31 key import, set the following parameters:</p> <ul> <li> <p> <code>KeyMaterial</code>: Use <code>Tr31KeyBlock</code> parameters.</p> </li> <li> <p> <code>WrappedKeyBlock</code>: The TR-31 wrapped key material. It contains the key under import, encrypted using KEK. The TR-31 key block is typically generated by a HSM outside of Amazon Web Services Payment Cryptography. </p> </li> <li> <p> <code>WrappingKeyIdentifier</code>: The <code>KeyArn</code> of the KEK that Amazon Web Services Payment Cryptography uses to decrypt or unwrap the key under import.</p> </li> </ul> <p> <b>To import working keys using ECDH</b> </p> <p>You can also use ECDH key agreement to import working keys as a TR-31 keyblock, where the wrapping key is an ECDH derived key.</p> <p>To initiate a TR-31 key import using ECDH, both sides must create an ECC key pair with key usage K3 and exchange public key certificates. In Amazon Web Services Payment Cryptography, you can do this by calling <code>CreateKey</code> and then <code>GetPublicKeyCertificate</code> to retrieve its public key certificate. Next, you can then generate a TR-31 WrappedKeyBlock using your own ECC key pair, the public certificate of the service's ECC key pair, and the key derivation parameters including key derivation function, hash algorithm, derivation data, and key algorithm. If you have not already done so, you must import the CA chain that issued the receiving public key certificate by calling <code>ImportKey</code> with input <code>RootCertificatePublicKey</code> for root CA or <code>TrustedPublicKey</code> for intermediate CA. To complete the TR-31 key import, you can use the following parameters. It is important that the ECDH key derivation parameters you use should match those used during import to derive the same shared wrapping key within Amazon Web Services Payment Cryptography.</p> <ul> <li> <p> <code>KeyMaterial</code>: Use <code>DiffieHellmanTr31KeyBlock</code> parameters.</p> </li> <li> <p> <code>PrivateKeyIdentifier</code>: The <code>KeyArn</code> of the ECC key pair created within Amazon Web Services Payment Cryptography to derive a shared KEK.</p> </li> <li> <p> <code>PublicKeyCertificate</code>: The public key certificate of the receiving ECC key pair in PEM format (base64 encoded) to derive a shared KEK.</p> </li> <li> <p> <code>CertificateAuthorityPublicKeyIdentifier</code>: The <code>keyARN</code> of the CA that signed the public key certificate of the receiving ECC key pair.</p> </li> </ul> <p> <b>To import keys with key usage <code>TR31_11_ZKA_MASTER_KEY</code> </b> </p> <p>Using this operation, you can import a <code>TR31_11_ZKA_MASTER_KEY</code> key as a <code>Tr31KeyBlock</code>, <code>DiffieHellmanTr31KeyBlock</code>, <code>Tr34KeyBlock</code>, or <code>KeyCryptogram</code>. You can use the imported key for session key derivation.</p> <p>The key under import must have the following attributes:</p> <ul> <li> <p> <code>KeyClass</code>: <code>SYMMETRIC_KEY</code> </p> </li> <li> <p> <code>KeyAlgorithm</code>: <code>TDES_2KEY</code> </p> </li> <li> <p> <code>KeyModesOfUse</code>: <code>DeriveKey</code> </p> </li> <li> <p> <code>KeyUsage</code>: <code>TR31_11_ZKA_MASTER_KEY</code> </p> </li> </ul> <p>When you use <code>KeyCryptogram</code>, provide these values in <code>KeyAttributes</code> for the key under import.</p> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html\">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ExportKey.html\">ExportKey</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html\">GetParametersForImport</a> </p> </li> </ul>"
             }
         },
         "com.amazonaws.paymentcryptography#ImportKeyCryptogram": {
@@ -2840,70 +2880,98 @@
             }
         },
         "com.amazonaws.paymentcryptography#KeyAlgorithm": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "TDES_2KEY",
-                        "name": "TDES_2KEY"
-                    },
-                    {
-                        "value": "TDES_3KEY",
-                        "name": "TDES_3KEY"
-                    },
-                    {
-                        "value": "AES_128",
-                        "name": "AES_128"
-                    },
-                    {
-                        "value": "AES_192",
-                        "name": "AES_192"
-                    },
-                    {
-                        "value": "AES_256",
-                        "name": "AES_256"
-                    },
-                    {
-                        "value": "HMAC_SHA256",
-                        "name": "HMAC_SHA256"
-                    },
-                    {
-                        "value": "HMAC_SHA384",
-                        "name": "HMAC_SHA384"
-                    },
-                    {
-                        "value": "HMAC_SHA512",
-                        "name": "HMAC_SHA512"
-                    },
-                    {
-                        "value": "HMAC_SHA224",
-                        "name": "HMAC_SHA224"
-                    },
-                    {
-                        "value": "RSA_2048",
-                        "name": "RSA_2048"
-                    },
-                    {
-                        "value": "RSA_3072",
-                        "name": "RSA_3072"
-                    },
-                    {
-                        "value": "RSA_4096",
-                        "name": "RSA_4096"
-                    },
-                    {
-                        "value": "ECC_NIST_P256",
-                        "name": "ECC_NIST_P256"
-                    },
-                    {
-                        "value": "ECC_NIST_P384",
-                        "name": "ECC_NIST_P384"
-                    },
-                    {
-                        "value": "ECC_NIST_P521",
-                        "name": "ECC_NIST_P521"
+            "type": "enum",
+            "members": {
+                "TDES_2KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TDES_2KEY"
                     }
-                ]
+                },
+                "TDES_3KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TDES_3KEY"
+                    }
+                },
+                "AES_128": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AES_128"
+                    }
+                },
+                "AES_192": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AES_192"
+                    }
+                },
+                "AES_256": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AES_256"
+                    }
+                },
+                "HMAC_SHA256": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HMAC_SHA256"
+                    }
+                },
+                "HMAC_SHA384": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HMAC_SHA384"
+                    }
+                },
+                "HMAC_SHA512": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HMAC_SHA512"
+                    }
+                },
+                "HMAC_SHA224": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HMAC_SHA224"
+                    }
+                },
+                "RSA_2048": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RSA_2048"
+                    }
+                },
+                "RSA_3072": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RSA_3072"
+                    }
+                },
+                "RSA_4096": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RSA_4096"
+                    }
+                },
+                "ECC_NIST_P256": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ECC_NIST_P256"
+                    }
+                },
+                "ECC_NIST_P384": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ECC_NIST_P384"
+                    }
+                },
+                "ECC_NIST_P521": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ECC_NIST_P521"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#KeyArn": {
@@ -3003,49 +3071,61 @@
             }
         },
         "com.amazonaws.paymentcryptography#KeyCheckValueAlgorithm": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "CMAC",
-                        "name": "CMAC"
-                    },
-                    {
-                        "value": "ANSI_X9_24",
-                        "name": "ANSI_X9_24"
-                    },
-                    {
-                        "value": "HMAC",
-                        "name": "HMAC"
-                    },
-                    {
-                        "value": "SHA_1",
-                        "name": "SHA_1"
+            "type": "enum",
+            "members": {
+                "CMAC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CMAC"
                     }
-                ]
+                },
+                "ANSI_X9_24": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ANSI_X9_24"
+                    }
+                },
+                "HMAC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HMAC"
+                    }
+                },
+                "SHA_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SHA_1"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#KeyClass": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "SYMMETRIC_KEY",
-                        "name": "SYMMETRIC_KEY"
-                    },
-                    {
-                        "value": "ASYMMETRIC_KEY_PAIR",
-                        "name": "ASYMMETRIC_KEY_PAIR"
-                    },
-                    {
-                        "value": "PRIVATE_KEY",
-                        "name": "PRIVATE_KEY"
-                    },
-                    {
-                        "value": "PUBLIC_KEY",
-                        "name": "PUBLIC_KEY"
+            "type": "enum",
+            "members": {
+                "SYMMETRIC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SYMMETRIC_KEY"
                     }
-                ]
+                },
+                "ASYMMETRIC_KEY_PAIR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ASYMMETRIC_KEY_PAIR"
+                    }
+                },
+                "PRIVATE_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PRIVATE_KEY"
+                    }
+                },
+                "PUBLIC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PUBLIC_KEY"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#KeyDerivationFunction": {
@@ -3089,22 +3169,26 @@
             }
         },
         "com.amazonaws.paymentcryptography#KeyExportability": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "EXPORTABLE",
-                        "name": "EXPORTABLE"
-                    },
-                    {
-                        "value": "NON_EXPORTABLE",
-                        "name": "NON_EXPORTABLE"
-                    },
-                    {
-                        "value": "SENSITIVE",
-                        "name": "SENSITIVE"
+            "type": "enum",
+            "members": {
+                "EXPORTABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXPORTABLE"
                     }
-                ]
+                },
+                "NON_EXPORTABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NON_EXPORTABLE"
+                    }
+                },
+                "SENSITIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SENSITIVE"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#KeyMaterial": {
@@ -3118,30 +3202,38 @@
             }
         },
         "com.amazonaws.paymentcryptography#KeyMaterialType": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "TR34_KEY_BLOCK",
-                        "name": "TR34_KEY_BLOCK"
-                    },
-                    {
-                        "value": "TR31_KEY_BLOCK",
-                        "name": "TR31_KEY_BLOCK"
-                    },
-                    {
-                        "value": "ROOT_PUBLIC_KEY_CERTIFICATE",
-                        "name": "ROOT_PUBLIC_KEY_CERTIFICATE"
-                    },
-                    {
-                        "value": "TRUSTED_PUBLIC_KEY_CERTIFICATE",
-                        "name": "TRUSTED_PUBLIC_KEY_CERTIFICATE"
-                    },
-                    {
-                        "value": "KEY_CRYPTOGRAM",
-                        "name": "KEY_CRYPTOGRAM"
+            "type": "enum",
+            "members": {
+                "TR34_KEY_BLOCK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR34_KEY_BLOCK"
                     }
-                ]
+                },
+                "TR31_KEY_BLOCK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_KEY_BLOCK"
+                    }
+                },
+                "ROOT_PUBLIC_KEY_CERTIFICATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ROOT_PUBLIC_KEY_CERTIFICATE"
+                    }
+                },
+                "TRUSTED_PUBLIC_KEY_CERTIFICATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TRUSTED_PUBLIC_KEY_CERTIFICATE"
+                    }
+                },
+                "KEY_CRYPTOGRAM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "KEY_CRYPTOGRAM"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#KeyModesOfUse": {
@@ -3216,43 +3308,55 @@
             }
         },
         "com.amazonaws.paymentcryptography#KeyOrigin": {
-            "type": "string",
-            "traits": {
-                "smithy.api#documentation": "Defines the source of a key",
-                "smithy.api#enum": [
-                    {
-                        "value": "EXTERNAL",
-                        "name": "EXTERNAL"
-                    },
-                    {
-                        "value": "AWS_PAYMENT_CRYPTOGRAPHY",
-                        "name": "AWS_PAYMENT_CRYPTOGRAPHY"
+            "type": "enum",
+            "members": {
+                "EXTERNAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXTERNAL"
                     }
-                ]
+                },
+                "AWS_PAYMENT_CRYPTOGRAPHY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS_PAYMENT_CRYPTOGRAPHY"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Defines the source of a key"
             }
         },
         "com.amazonaws.paymentcryptography#KeyReplicationState": {
-            "type": "string",
-            "traits": {
-                "smithy.api#documentation": "Defines the replication state of a key",
-                "smithy.api#enum": [
-                    {
-                        "value": "IN_PROGRESS",
-                        "name": "IN_PROGRESS"
-                    },
-                    {
-                        "value": "DELETE_IN_PROGRESS",
-                        "name": "DELETE_IN_PROGRESS"
-                    },
-                    {
-                        "value": "FAILED",
-                        "name": "FAILED"
-                    },
-                    {
-                        "value": "SYNCHRONIZED",
-                        "name": "SYNCHRONIZED"
+            "type": "enum",
+            "members": {
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_PROGRESS"
                     }
-                ]
+                },
+                "DELETE_IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETE_IN_PROGRESS"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                },
+                "SYNCHRONIZED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SYNCHRONIZED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Defines the replication state of a key"
             }
         },
         "com.amazonaws.paymentcryptography#KeyResource": {
@@ -3305,27 +3409,35 @@
             }
         },
         "com.amazonaws.paymentcryptography#KeyState": {
-            "type": "string",
-            "traits": {
-                "smithy.api#documentation": "Defines the state of a key",
-                "smithy.api#enum": [
-                    {
-                        "value": "CREATE_IN_PROGRESS",
-                        "name": "CREATE_IN_PROGRESS"
-                    },
-                    {
-                        "value": "CREATE_COMPLETE",
-                        "name": "CREATE_COMPLETE"
-                    },
-                    {
-                        "value": "DELETE_PENDING",
-                        "name": "DELETE_PENDING"
-                    },
-                    {
-                        "value": "DELETE_COMPLETE",
-                        "name": "DELETE_COMPLETE"
+            "type": "enum",
+            "members": {
+                "CREATE_IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CREATE_IN_PROGRESS"
                     }
-                ]
+                },
+                "CREATE_COMPLETE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CREATE_COMPLETE"
+                    }
+                },
+                "DELETE_PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETE_PENDING"
+                    }
+                },
+                "DELETE_COMPLETE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETE_COMPLETE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Defines the state of a key"
             }
         },
         "com.amazonaws.paymentcryptography#KeySummary": {
@@ -3394,106 +3506,158 @@
             }
         },
         "com.amazonaws.paymentcryptography#KeyUsage": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "TR31_B0_BASE_DERIVATION_KEY",
-                        "name": "TR31_B0_BASE_DERIVATION_KEY"
-                    },
-                    {
-                        "value": "TR31_C0_CARD_VERIFICATION_KEY",
-                        "name": "TR31_C0_CARD_VERIFICATION_KEY"
-                    },
-                    {
-                        "value": "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY",
-                        "name": "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY"
-                    },
-                    {
-                        "value": "TR31_D1_ASYMMETRIC_KEY_FOR_DATA_ENCRYPTION",
-                        "name": "TR31_D1_ASYMMETRIC_KEY_FOR_DATA_ENCRYPTION"
-                    },
-                    {
-                        "value": "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS",
-                        "name": "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS"
-                    },
-                    {
-                        "value": "TR31_E1_EMV_MKEY_CONFIDENTIALITY",
-                        "name": "TR31_E1_EMV_MKEY_CONFIDENTIALITY"
-                    },
-                    {
-                        "value": "TR31_E2_EMV_MKEY_INTEGRITY",
-                        "name": "TR31_E2_EMV_MKEY_INTEGRITY"
-                    },
-                    {
-                        "value": "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS",
-                        "name": "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS"
-                    },
-                    {
-                        "value": "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION",
-                        "name": "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION"
-                    },
-                    {
-                        "value": "TR31_E6_EMV_MKEY_OTHER",
-                        "name": "TR31_E6_EMV_MKEY_OTHER"
-                    },
-                    {
-                        "value": "TR31_K0_KEY_ENCRYPTION_KEY",
-                        "name": "TR31_K0_KEY_ENCRYPTION_KEY"
-                    },
-                    {
-                        "value": "TR31_K1_KEY_BLOCK_PROTECTION_KEY",
-                        "name": "TR31_K1_KEY_BLOCK_PROTECTION_KEY"
-                    },
-                    {
-                        "value": "TR31_K3_ASYMMETRIC_KEY_FOR_KEY_AGREEMENT",
-                        "name": "TR31_K3_ASYMMETRIC_KEY_FOR_KEY_AGREEMENT"
-                    },
-                    {
-                        "value": "TR31_M0_ISO_16609_MAC_KEY",
-                        "name": "TR31_M0_ISO_16609_MAC_KEY"
-                    },
-                    {
-                        "value": "TR31_M3_ISO_9797_3_MAC_KEY",
-                        "name": "TR31_M3_ISO_9797_3_MAC_KEY"
-                    },
-                    {
-                        "value": "TR31_M1_ISO_9797_1_MAC_KEY",
-                        "name": "TR31_M1_ISO_9797_1_MAC_KEY"
-                    },
-                    {
-                        "value": "TR31_M6_ISO_9797_5_CMAC_KEY",
-                        "name": "TR31_M6_ISO_9797_5_CMAC_KEY"
-                    },
-                    {
-                        "value": "TR31_M7_HMAC_KEY",
-                        "name": "TR31_M7_HMAC_KEY"
-                    },
-                    {
-                        "value": "TR31_P0_PIN_ENCRYPTION_KEY",
-                        "name": "TR31_P0_PIN_ENCRYPTION_KEY"
-                    },
-                    {
-                        "value": "TR31_P1_PIN_GENERATION_KEY",
-                        "name": "TR31_P1_PIN_GENERATION_KEY"
-                    },
-                    {
-                        "value": "TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE",
-                        "name": "TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE"
-                    },
-                    {
-                        "value": "TR31_V1_IBM3624_PIN_VERIFICATION_KEY",
-                        "name": "TR31_V1_IBM3624_PIN_VERIFICATION_KEY"
-                    },
-                    {
-                        "value": "TR31_V2_VISA_PIN_VERIFICATION_KEY",
-                        "name": "TR31_V2_VISA_PIN_VERIFICATION_KEY"
-                    },
-                    {
-                        "value": "TR31_K2_TR34_ASYMMETRIC_KEY",
-                        "name": "TR31_K2_TR34_ASYMMETRIC_KEY"
+            "type": "enum",
+            "members": {
+                "TR31_B0_BASE_DERIVATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_B0_BASE_DERIVATION_KEY"
                     }
-                ]
+                },
+                "TR31_C0_CARD_VERIFICATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_C0_CARD_VERIFICATION_KEY"
+                    }
+                },
+                "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY"
+                    }
+                },
+                "TR31_D1_ASYMMETRIC_KEY_FOR_DATA_ENCRYPTION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_D1_ASYMMETRIC_KEY_FOR_DATA_ENCRYPTION"
+                    }
+                },
+                "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS"
+                    }
+                },
+                "TR31_E1_EMV_MKEY_CONFIDENTIALITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E1_EMV_MKEY_CONFIDENTIALITY"
+                    }
+                },
+                "TR31_E2_EMV_MKEY_INTEGRITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E2_EMV_MKEY_INTEGRITY"
+                    }
+                },
+                "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS"
+                    }
+                },
+                "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION"
+                    }
+                },
+                "TR31_E6_EMV_MKEY_OTHER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_E6_EMV_MKEY_OTHER"
+                    }
+                },
+                "TR31_K0_KEY_ENCRYPTION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_K0_KEY_ENCRYPTION_KEY"
+                    }
+                },
+                "TR31_K1_KEY_BLOCK_PROTECTION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_K1_KEY_BLOCK_PROTECTION_KEY"
+                    }
+                },
+                "TR31_K3_ASYMMETRIC_KEY_FOR_KEY_AGREEMENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_K3_ASYMMETRIC_KEY_FOR_KEY_AGREEMENT"
+                    }
+                },
+                "TR31_M0_ISO_16609_MAC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_M0_ISO_16609_MAC_KEY"
+                    }
+                },
+                "TR31_M3_ISO_9797_3_MAC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_M3_ISO_9797_3_MAC_KEY"
+                    }
+                },
+                "TR31_M1_ISO_9797_1_MAC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_M1_ISO_9797_1_MAC_KEY"
+                    }
+                },
+                "TR31_M6_ISO_9797_5_CMAC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_M6_ISO_9797_5_CMAC_KEY"
+                    }
+                },
+                "TR31_M7_HMAC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_M7_HMAC_KEY"
+                    }
+                },
+                "TR31_P0_PIN_ENCRYPTION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_P0_PIN_ENCRYPTION_KEY"
+                    }
+                },
+                "TR31_P1_PIN_GENERATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_P1_PIN_GENERATION_KEY"
+                    }
+                },
+                "TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE"
+                    }
+                },
+                "TR31_V1_IBM3624_PIN_VERIFICATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_V1_IBM3624_PIN_VERIFICATION_KEY"
+                    }
+                },
+                "TR31_V2_VISA_PIN_VERIFICATION_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_V2_VISA_PIN_VERIFICATION_KEY"
+                    }
+                },
+                "TR31_K2_TR34_ASYMMETRIC_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_K2_TR34_ASYMMETRIC_KEY"
+                    }
+                },
+                "TR31_11_ZKA_MASTER_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_11_ZKA_MASTER_KEY"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#KeyVersion": {
@@ -3786,14 +3950,14 @@
             }
         },
         "com.amazonaws.paymentcryptography#MpaOperation": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE",
-                        "name": "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE"
+            "type": "enum",
+            "members": {
+                "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE"
                     }
-                ]
+                }
             }
         },
         "com.amazonaws.paymentcryptography#MpaRequesterComment": {
@@ -3904,19 +4068,23 @@
             }
         },
         "com.amazonaws.paymentcryptography#MultiRegionKeyType": {
-            "type": "string",
-            "traits": {
-                "smithy.api#documentation": "Defines the replication type of a key",
-                "smithy.api#enum": [
-                    {
-                        "value": "PRIMARY",
-                        "name": "PRIMARY"
-                    },
-                    {
-                        "value": "REPLICA",
-                        "name": "REPLICA"
+            "type": "enum",
+            "members": {
+                "PRIMARY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PRIMARY"
                     }
-                ]
+                },
+                "REPLICA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REPLICA"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Defines the replication type of a key"
             }
         },
         "com.amazonaws.paymentcryptography#NextToken": {
@@ -5233,26 +5401,32 @@
             }
         },
         "com.amazonaws.paymentcryptography#SessionStatus": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "PENDING",
-                        "name": "PENDING"
-                    },
-                    {
-                        "value": "APPROVED",
-                        "name": "APPROVED"
-                    },
-                    {
-                        "value": "FAILED",
-                        "name": "FAILED"
-                    },
-                    {
-                        "value": "CANCELLED",
-                        "name": "CANCELLED"
+            "type": "enum",
+            "members": {
+                "PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING"
                     }
-                ]
+                },
+                "APPROVED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "APPROVED"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                },
+                "CANCELLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CANCELLED"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#SharedInformation": {
@@ -5266,27 +5440,35 @@
             }
         },
         "com.amazonaws.paymentcryptography#SigningAlgorithmType": {
-            "type": "string",
-            "traits": {
-                "smithy.api#documentation": "<p>Defines the Algorithm used to generate the certificate signing request</p>",
-                "smithy.api#enum": [
-                    {
-                        "value": "SHA224",
-                        "name": "SHA224"
-                    },
-                    {
-                        "value": "SHA256",
-                        "name": "SHA256"
-                    },
-                    {
-                        "value": "SHA384",
-                        "name": "SHA384"
-                    },
-                    {
-                        "value": "SHA512",
-                        "name": "SHA512"
+            "type": "enum",
+            "members": {
+                "SHA224": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SHA224"
                     }
-                ]
+                },
+                "SHA256": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SHA256"
+                    }
+                },
+                "SHA384": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SHA384"
+                    }
+                },
+                "SHA512": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SHA512"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines the Algorithm used to generate the certificate signing request</p>"
             }
         },
         "com.amazonaws.paymentcryptography#StartKeyUsage": {
@@ -5655,14 +5837,14 @@
             }
         },
         "com.amazonaws.paymentcryptography#Tr34KeyBlockFormat": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "X9_TR34_2012",
-                        "name": "X9_TR34_2012"
+            "type": "enum",
+            "members": {
+                "X9_TR34_2012": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "X9_TR34_2012"
                     }
-                ]
+                }
             }
         },
         "com.amazonaws.paymentcryptography#Tr34WrappedKeyBlock": {
@@ -5670,7 +5852,7 @@
             "traits": {
                 "smithy.api#length": {
                     "min": 2,
-                    "max": 4096
+                    "max": 9984
                 },
                 "smithy.api#pattern": "^[0-9A-F]+$",
                 "smithy.api#sensitive": {}
@@ -5912,37 +6094,43 @@
             }
         },
         "com.amazonaws.paymentcryptography#WrappedKeyMaterialFormat": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "KEY_CRYPTOGRAM",
-                        "name": "KEY_CRYPTOGRAM"
-                    },
-                    {
-                        "value": "TR31_KEY_BLOCK",
-                        "name": "TR31_KEY_BLOCK"
-                    },
-                    {
-                        "value": "TR34_KEY_BLOCK",
-                        "name": "TR34_KEY_BLOCK"
+            "type": "enum",
+            "members": {
+                "KEY_CRYPTOGRAM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "KEY_CRYPTOGRAM"
                     }
-                ]
+                },
+                "TR31_KEY_BLOCK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR31_KEY_BLOCK"
+                    }
+                },
+                "TR34_KEY_BLOCK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TR34_KEY_BLOCK"
+                    }
+                }
             }
         },
         "com.amazonaws.paymentcryptography#WrappingKeySpec": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "RSA_OAEP_SHA_256",
-                        "name": "RSA_OAEP_SHA_256"
-                    },
-                    {
-                        "value": "RSA_OAEP_SHA_512",
-                        "name": "RSA_OAEP_SHA_512"
+            "type": "enum",
+            "members": {
+                "RSA_OAEP_SHA_256": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RSA_OAEP_SHA_256"
                     }
-                ]
+                },
+                "RSA_OAEP_SHA_512": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RSA_OAEP_SHA_512"
+                    }
+                }
             }
         }
     }

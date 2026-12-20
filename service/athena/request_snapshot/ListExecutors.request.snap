@@ -1,6 +1,3 @@
-POST /
+GET /sessions/__SessionId__/executors?ExecutorStateFilter=CREATING&MaxResults=1&NextToken=__NextToken__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.ListExecutors
 
-{"ExecutorStateFilter":"CREATING","MaxResults":1,"NextToken":"__NextToken__","SessionId":"__SessionId__"}

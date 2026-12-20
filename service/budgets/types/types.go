@@ -109,7 +109,9 @@ func (v *Action) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.Action_Status, string(v.Status))
 	}
-	serializeSubscribers(s, schemas.Action_Subscribers, v.Subscribers)
+	if v.Subscribers != nil {
+		serializeSubscribers(s, schemas.Action_Subscribers, v.Subscribers)
+	}
 }
 func (v *Action) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Action, func(s *smithy.Schema) error {
@@ -391,6 +393,46 @@ func (v *AutoAdjustData) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The block service action definition details. A BLOCK_SERVICE action blocks new
+// requests to the specified service when the action runs. You can use this action
+// only with a COST budget whose metric is PublicOnDemandCost or
+// EstimatedContractedCost .
+type BlockServiceActionDefinition struct {
+
+	// The service to block.
+	//
+	// This member is required.
+	Service BlockedService
+
+	noSmithyDocumentSerde
+}
+
+func (v *BlockServiceActionDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BlockServiceActionDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BlockServiceActionDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Service != "" {
+		s.WriteString(schemas.BlockServiceActionDefinition_Service, string(v.Service))
+	}
+}
+func (v *BlockServiceActionDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BlockServiceActionDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BlockServiceActionDefinition_Service:
+			var ev string
+			if err := d.ReadString(schemas.BlockServiceActionDefinition_Service, &ev); err != nil {
+				return err
+			}
+			v.Service = BlockedService(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Represents the output of the CreateBudget operation. The content consists of
 // the detailed metadata and data file information, and the current status of the
 // budget object.
@@ -439,6 +481,16 @@ type Budget struct {
 	// Savings Plans utilization or coverage budgets. You can't use BudgetLimit with
 	// PlannedBudgetLimits for CreateBudget and UpdateBudget actions.
 	BudgetLimit *Spend
+
+	// The dimension that the budget limit applies to. When you set a dimension, the
+	// BudgetLimit applies to each value of that dimension separately instead of to the
+	// budget as a whole. For example, with the IDENTITY_CENTER_USER key, each IAM
+	// Identity Center user gets their own limit of BudgetLimit .
+	//
+	// If you don't set BudgetLimitDimensions , the limit applies to the total spend of
+	// the budget. You can specify at most one dimension. The dimension key must be the
+	// same value as the budget's SpendAttributions .
+	BudgetLimitDimensions []BudgetLimitDimension
 
 	// The actual and forecasted cost or usage that the budget tracks.
 	CalculatedSpend *CalculatedSpend
@@ -516,6 +568,16 @@ type Budget struct {
 	// contain BudgetLimit . They don't contain PlannedBudgetLimits .
 	PlannedBudgetLimits map[string]Spend
 
+	// The kind of principal whose spend counts toward the budget. You can specify
+	// exactly one value.
+	SpendAttributions []SpendAttribution
+
+	// A read-only summary of the budget's spend for the current period. DescribeBudget
+	// and DescribeBudgets return this field for budgets that use the
+	// PublicOnDemandCost or EstimatedContractedCost metric. You can't set it in
+	// CreateBudget or UpdateBudget .
+	SpendSummary *SpendSummary
+
 	// The period of time that's covered by a budget. You set the start date and end
 	// date. The start date must come before the end date. The end date must come
 	// before 06/15/87 00:00 UTC .
@@ -558,6 +620,9 @@ func (v *Budget) SerializeMembers(s smithy.ShapeSerializer) {
 		v.BudgetLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.BudgetLimitDimensions != nil {
+		serializeBudgetLimitDimensions(s, schemas.Budget_BudgetLimitDimensions, v.BudgetLimitDimensions)
+	}
 	if v.BudgetName != nil {
 		s.WriteString(schemas.Budget_BudgetName, *v.BudgetName)
 	}
@@ -569,7 +634,9 @@ func (v *Budget) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CalculatedSpend.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeCostFilters(s, schemas.Budget_CostFilters, v.CostFilters)
+	if v.CostFilters != nil {
+		serializeCostFilters(s, schemas.Budget_CostFilters, v.CostFilters)
+	}
 	if v.CostTypes != nil {
 		s.WriteStruct(schemas.Budget_CostTypes)
 		v.CostTypes.SerializeMembers(s)
@@ -588,8 +655,20 @@ func (v *Budget) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedTime != nil {
 		s.WriteTime(schemas.Budget_LastUpdatedTime, *v.LastUpdatedTime)
 	}
-	serializeMetrics(s, schemas.Budget_Metrics, v.Metrics)
-	serializePlannedBudgetLimits(s, schemas.Budget_PlannedBudgetLimits, v.PlannedBudgetLimits)
+	if v.Metrics != nil {
+		serializeMetrics(s, schemas.Budget_Metrics, v.Metrics)
+	}
+	if v.PlannedBudgetLimits != nil {
+		serializePlannedBudgetLimits(s, schemas.Budget_PlannedBudgetLimits, v.PlannedBudgetLimits)
+	}
+	if v.SpendAttributions != nil {
+		serializeSpendAttributions(s, schemas.Budget_SpendAttributions, v.SpendAttributions)
+	}
+	if v.SpendSummary != nil {
+		s.WriteStruct(schemas.Budget_SpendSummary)
+		v.SpendSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.TimePeriod != nil {
 		s.WriteStruct(schemas.Budget_TimePeriod)
 		v.TimePeriod.SerializeMembers(s)
@@ -611,6 +690,8 @@ func (v *Budget) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Budget_BudgetLimit:
 			v.BudgetLimit = &Spend{}
 			return v.BudgetLimit.Deserialize(d)
+		case schemas.Budget_BudgetLimitDimensions:
+			return deserializeBudgetLimitDimensions(d, schemas.Budget_BudgetLimitDimensions, &v.BudgetLimitDimensions)
 		case schemas.Budget_BudgetName:
 			v.BudgetName = new(string)
 			return d.ReadString(schemas.Budget_BudgetName, v.BudgetName)
@@ -642,6 +723,11 @@ func (v *Budget) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeMetrics(d, schemas.Budget_Metrics, &v.Metrics)
 		case schemas.Budget_PlannedBudgetLimits:
 			return deserializePlannedBudgetLimits(d, schemas.Budget_PlannedBudgetLimits, &v.PlannedBudgetLimits)
+		case schemas.Budget_SpendAttributions:
+			return deserializeSpendAttributions(d, schemas.Budget_SpendAttributions, &v.SpendAttributions)
+		case schemas.Budget_SpendSummary:
+			v.SpendSummary = &SpendSummary{}
+			return v.SpendSummary.Deserialize(d)
 		case schemas.Budget_TimePeriod:
 			v.TimePeriod = &TimePeriod{}
 			return v.TimePeriod.Deserialize(d)
@@ -713,6 +799,59 @@ func (v *BudgetedAndActualAmounts) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
+// A dimension that a budget limit applies to separately for each value.
+type BudgetLimitDimension struct {
+
+	// The key of the dimension. The key must be the same value as the budget's
+	// SpendAttributions . Valid values are the following:
+	//
+	//   - IDENTITY_CENTER_USER – Applies separately to each IAM Identity Center user.
+	//
+	//   - IAM_PRINCIPAL – Applies separately to each IAM user or role.
+	//
+	// This member is required.
+	Key *string
+
+	// The type of the dimension. The only valid value is DIMENSION .
+	//
+	// This member is required.
+	Type BudgetLimitDimensionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *BudgetLimitDimension) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BudgetLimitDimension)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BudgetLimitDimension) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.BudgetLimitDimension_Key, *v.Key)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.BudgetLimitDimension_Type, string(v.Type))
+	}
+}
+func (v *BudgetLimitDimension) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BudgetLimitDimension, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BudgetLimitDimension_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.BudgetLimitDimension_Key, v.Key)
+		case schemas.BudgetLimitDimension_Type:
+			var ev string
+			if err := d.ReadString(schemas.BudgetLimitDimension_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = BudgetLimitDimensionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The budget name and associated notifications for an account.
 type BudgetNotificationsForAccount struct {
 
@@ -739,7 +878,9 @@ func (v *BudgetNotificationsForAccount) SerializeMembers(s smithy.ShapeSerialize
 	if v.BudgetName != nil {
 		s.WriteString(schemas.BudgetNotificationsForAccount_BudgetName, *v.BudgetName)
 	}
-	serializeNotifications(s, schemas.BudgetNotificationsForAccount_Notifications, v.Notifications)
+	if v.Notifications != nil {
+		serializeNotifications(s, schemas.BudgetNotificationsForAccount_Notifications, v.Notifications)
+	}
 }
 func (v *BudgetNotificationsForAccount) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BudgetNotificationsForAccount, func(s *smithy.Schema) error {
@@ -816,8 +957,12 @@ func (v *BudgetPerformanceHistory) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BudgetType != "" {
 		s.WriteString(schemas.BudgetPerformanceHistory_BudgetType, string(v.BudgetType))
 	}
-	serializeBudgetedAndActualAmountsList(s, schemas.BudgetPerformanceHistory_BudgetedAndActualAmountsList, v.BudgetedAndActualAmountsList)
-	serializeCostFilters(s, schemas.BudgetPerformanceHistory_CostFilters, v.CostFilters)
+	if v.BudgetedAndActualAmountsList != nil {
+		serializeBudgetedAndActualAmountsList(s, schemas.BudgetPerformanceHistory_BudgetedAndActualAmountsList, v.BudgetedAndActualAmountsList)
+	}
+	if v.CostFilters != nil {
+		serializeCostFilters(s, schemas.BudgetPerformanceHistory_CostFilters, v.CostFilters)
+	}
 	if v.CostTypes != nil {
 		s.WriteStruct(schemas.BudgetPerformanceHistory_CostTypes)
 		v.CostTypes.SerializeMembers(s)
@@ -828,7 +973,9 @@ func (v *BudgetPerformanceHistory) SerializeMembers(s smithy.ShapeSerializer) {
 		v.FilterExpression.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMetrics(s, schemas.BudgetPerformanceHistory_Metrics, v.Metrics)
+	if v.Metrics != nil {
+		serializeMetrics(s, schemas.BudgetPerformanceHistory_Metrics, v.Metrics)
+	}
 	if v.TimeUnit != "" {
 		s.WriteString(schemas.BudgetPerformanceHistory_TimeUnit, string(v.TimeUnit))
 	}
@@ -951,8 +1098,12 @@ func (v *CostCategoryValues) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Key != nil {
 		s.WriteString(schemas.CostCategoryValues_Key, *v.Key)
 	}
-	serializeMatchOptions(s, schemas.CostCategoryValues_MatchOptions, v.MatchOptions)
-	serializeValues(s, schemas.CostCategoryValues_Values, v.Values)
+	if v.MatchOptions != nil {
+		serializeMatchOptions(s, schemas.CostCategoryValues_MatchOptions, v.MatchOptions)
+	}
+	if v.Values != nil {
+		serializeValues(s, schemas.CostCategoryValues_Values, v.Values)
+	}
 }
 func (v *CostCategoryValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CostCategoryValues, func(s *smithy.Schema) error {
@@ -1119,6 +1270,9 @@ func (v *CostTypes) Deserialize(d smithy.ShapeDeserializer) error {
 // Specifies all of the type-specific parameters.
 type Definition struct {
 
+	// The block service action definition details.
+	BlockServiceActionDefinition *BlockServiceActionDefinition
+
 	// The Identity and Access Management (IAM) action definition details.
 	IamActionDefinition *IamActionDefinition
 
@@ -1138,6 +1292,11 @@ func (v *Definition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Definition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BlockServiceActionDefinition != nil {
+		s.WriteStruct(schemas.Definition_BlockServiceActionDefinition)
+		v.BlockServiceActionDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.IamActionDefinition != nil {
 		s.WriteStruct(schemas.Definition_IamActionDefinition)
 		v.IamActionDefinition.SerializeMembers(s)
@@ -1157,6 +1316,9 @@ func (v *Definition) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *Definition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Definition, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.Definition_BlockServiceActionDefinition:
+			v.BlockServiceActionDefinition = &BlockServiceActionDefinition{}
+			return v.BlockServiceActionDefinition.Deserialize(d)
 		case schemas.Definition_IamActionDefinition:
 			v.IamActionDefinition = &IamActionDefinition{}
 			return v.IamActionDefinition.Deserialize(d)
@@ -1183,11 +1345,19 @@ type Expression struct {
 	// The specific Dimension to use for Expression.
 	Dimensions *ExpressionDimensionValues
 
+	// The filter that limits results based on the attributes of IAM Identity Center
+	// users.
+	IdentityCenterAttributes *IdentityCenterAttributeValues
+
 	// Return results that don't match a Dimension object.
 	Not *Expression
 
 	// Return results that match either Dimension object.
 	Or []Expression
+
+	// The filter that limits results based on the values of specific product
+	// attributes.
+	ProductAttributes *ProductAttributeValues
 
 	// The specific Tag to use for Expression.
 	Tags *TagValues
@@ -1202,7 +1372,9 @@ func (v *Expression) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Expression) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeExpressions(s, schemas.Expression_And, v.And)
+	if v.And != nil {
+		serializeExpressions(s, schemas.Expression_And, v.And)
+	}
 	if v.CostCategories != nil {
 		s.WriteStruct(schemas.Expression_CostCategories)
 		v.CostCategories.SerializeMembers(s)
@@ -1213,12 +1385,24 @@ func (v *Expression) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Dimensions.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.IdentityCenterAttributes != nil {
+		s.WriteStruct(schemas.Expression_IdentityCenterAttributes)
+		v.IdentityCenterAttributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Not != nil {
 		s.WriteStruct(schemas.Expression_Not)
 		v.Not.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeExpressions(s, schemas.Expression_Or, v.Or)
+	if v.Or != nil {
+		serializeExpressions(s, schemas.Expression_Or, v.Or)
+	}
+	if v.ProductAttributes != nil {
+		s.WriteStruct(schemas.Expression_ProductAttributes)
+		v.ProductAttributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Tags != nil {
 		s.WriteStruct(schemas.Expression_Tags)
 		v.Tags.SerializeMembers(s)
@@ -1236,11 +1420,17 @@ func (v *Expression) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Expression_Dimensions:
 			v.Dimensions = &ExpressionDimensionValues{}
 			return v.Dimensions.Deserialize(d)
+		case schemas.Expression_IdentityCenterAttributes:
+			v.IdentityCenterAttributes = &IdentityCenterAttributeValues{}
+			return v.IdentityCenterAttributes.Deserialize(d)
 		case schemas.Expression_Not:
 			v.Not = &Expression{}
 			return v.Not.Deserialize(d)
 		case schemas.Expression_Or:
 			return deserializeExpressions(d, schemas.Expression_Or, &v.Or)
+		case schemas.Expression_ProductAttributes:
+			v.ProductAttributes = &ProductAttributeValues{}
+			return v.ProductAttributes.Deserialize(d)
 		case schemas.Expression_Tags:
 			v.Tags = &TagValues{}
 			return v.Tags.Deserialize(d)
@@ -1280,8 +1470,12 @@ func (v *ExpressionDimensionValues) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Key != "" {
 		s.WriteString(schemas.ExpressionDimensionValues_Key, string(v.Key))
 	}
-	serializeMatchOptions(s, schemas.ExpressionDimensionValues_MatchOptions, v.MatchOptions)
-	serializeValues(s, schemas.ExpressionDimensionValues_Values, v.Values)
+	if v.MatchOptions != nil {
+		serializeMatchOptions(s, schemas.ExpressionDimensionValues_MatchOptions, v.MatchOptions)
+	}
+	if v.Values != nil {
+		serializeValues(s, schemas.ExpressionDimensionValues_Values, v.Values)
+	}
 }
 func (v *ExpressionDimensionValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ExpressionDimensionValues, func(s *smithy.Schema) error {
@@ -1297,6 +1491,56 @@ func (v *ExpressionDimensionValues) Deserialize(d smithy.ShapeDeserializer) erro
 			return deserializeMatchOptions(d, schemas.ExpressionDimensionValues_MatchOptions, &v.MatchOptions)
 		case schemas.ExpressionDimensionValues_Values:
 			return deserializeValues(d, schemas.ExpressionDimensionValues_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// How to group the spend of a budget. A group definition has the same shape as
+// the group definition of the Cost Explorer GetCostAndUsage operation.
+type GroupDefinition struct {
+
+	// The key to group by. The key must be the same value as the budget's
+	// SpendAttributions . Valid values are IDENTITY_CENTER_USER and IAM_PRINCIPAL .
+	//
+	// This member is required.
+	Key *string
+
+	// The type of the group. The only valid value is DIMENSION .
+	//
+	// This member is required.
+	Type BudgetLimitDimensionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *GroupDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GroupDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GroupDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.GroupDefinition_Key, *v.Key)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.GroupDefinition_Type, string(v.Type))
+	}
+}
+func (v *GroupDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GroupDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GroupDefinition_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.GroupDefinition_Key, v.Key)
+		case schemas.GroupDefinition_Type:
+			var ev string
+			if err := d.ReadString(schemas.GroupDefinition_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = BudgetLimitDimensionType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -1326,6 +1570,10 @@ type HealthStatus struct {
 	//
 	//   - MULTI_YEAR_HISTORICAL_DATA_DISABLED : The budget is not being updated.
 	//   Enable multi-year historical data in your Cost Management preferences.
+	//
+	//   - IDENTITY_CENTER_PREFERENCE_CHANGED : The IAM Identity Center instance that
+	//   the budget uses no longer matches the instance in your account's Cost Management
+	//   preferences.
 	StatusReason HealthStatusReason
 
 	noSmithyDocumentSerde
@@ -1465,12 +1713,18 @@ func (v *IamActionDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IamActionDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGroups(s, schemas.IamActionDefinition_Groups, v.Groups)
+	if v.Groups != nil {
+		serializeGroups(s, schemas.IamActionDefinition_Groups, v.Groups)
+	}
 	if v.PolicyArn != nil {
 		s.WriteString(schemas.IamActionDefinition_PolicyArn, *v.PolicyArn)
 	}
-	serializeRoles(s, schemas.IamActionDefinition_Roles, v.Roles)
-	serializeUsers(s, schemas.IamActionDefinition_Users, v.Users)
+	if v.Roles != nil {
+		serializeRoles(s, schemas.IamActionDefinition_Roles, v.Roles)
+	}
+	if v.Users != nil {
+		serializeUsers(s, schemas.IamActionDefinition_Users, v.Users)
+	}
 }
 func (v *IamActionDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IamActionDefinition, func(s *smithy.Schema) error {
@@ -1484,6 +1738,63 @@ func (v *IamActionDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeRoles(d, schemas.IamActionDefinition_Roles, &v.Roles)
 		case schemas.IamActionDefinition_Users:
 			return deserializeUsers(d, schemas.IamActionDefinition_Users, &v.Users)
+		}
+		return nil
+	})
+}
+
+// The IAM Identity Center user attribute values used for filtering the costs by
+// key and value pairs.
+type IdentityCenterAttributeValues struct {
+
+	// The name of the Identity Center user attribute to filter on. Valid values are
+	// organization , division , department , and costCenter .
+	//
+	// This member is required.
+	Key IdentityCenterAttributeName
+
+	// The match options that you can use to filter your results.
+	MatchOptions []MatchOption
+
+	// The specific values of the Identity Center user attribute. You can specify 1 to
+	// 200 values. Each value is 1 to 1,024 characters long and can't contain control
+	// characters.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityCenterAttributeValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityCenterAttributeValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityCenterAttributeValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != "" {
+		s.WriteString(schemas.IdentityCenterAttributeValues_Key, string(v.Key))
+	}
+	if v.MatchOptions != nil {
+		serializeMatchOptions(s, schemas.IdentityCenterAttributeValues_MatchOptions, v.MatchOptions)
+	}
+	if v.Values != nil {
+		serializeIdentityCenterAttributeValueList(s, schemas.IdentityCenterAttributeValues_Values, v.Values)
+	}
+}
+func (v *IdentityCenterAttributeValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityCenterAttributeValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityCenterAttributeValues_Key:
+			var ev string
+			if err := d.ReadString(schemas.IdentityCenterAttributeValues_Key, &ev); err != nil {
+				return err
+			}
+			v.Key = IdentityCenterAttributeName(ev)
+			return nil
+		case schemas.IdentityCenterAttributeValues_MatchOptions:
+			return deserializeMatchOptions(d, schemas.IdentityCenterAttributeValues_MatchOptions, &v.MatchOptions)
+		case schemas.IdentityCenterAttributeValues_Values:
+			return deserializeIdentityCenterAttributeValueList(d, schemas.IdentityCenterAttributeValues_Values, &v.Values)
 		}
 		return nil
 	})
@@ -1528,6 +1839,13 @@ type Notification struct {
 	// This member is required.
 	Threshold float64
 
+	// The number of budget limits that are at or above the notification threshold in
+	// the current period. Amazon Web Services Budgets returns this field only for a
+	// budget that has BudgetLimitDimensions set and uses the PublicOnDemandCost or
+	// EstimatedContractedCost metric. Amazon Web Services Budgets ignores this field
+	// in a request.
+	InAlarmCount *int32
+
 	// Specifies whether this notification is in alarm. If a budget notification is in
 	// the ALARM state, you passed the set threshold for the budget.
 	NotificationState NotificationState
@@ -1554,6 +1872,9 @@ func (v *Notification) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ComparisonOperator != "" {
 		s.WriteString(schemas.Notification_ComparisonOperator, string(v.ComparisonOperator))
 	}
+	if v.InAlarmCount != nil {
+		s.WriteInt32(schemas.Notification_InAlarmCount, *v.InAlarmCount)
+	}
 	if v.NotificationState != "" {
 		s.WriteString(schemas.Notification_NotificationState, string(v.NotificationState))
 	}
@@ -1575,6 +1896,9 @@ func (v *Notification) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ComparisonOperator = ComparisonOperator(ev)
 			return nil
+		case schemas.Notification_InAlarmCount:
+			v.InAlarmCount = new(int32)
+			return d.ReadInt32(schemas.Notification_InAlarmCount, v.InAlarmCount)
 		case schemas.Notification_NotificationState:
 			var ev string
 			if err := d.ReadString(schemas.Notification_NotificationState, &ev); err != nil {
@@ -1632,7 +1956,9 @@ func (v *NotificationWithSubscribers) SerializeMembers(s smithy.ShapeSerializer)
 		v.Notification.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSubscribers(s, schemas.NotificationWithSubscribers_Subscribers, v.Subscribers)
+	if v.Subscribers != nil {
+		serializeSubscribers(s, schemas.NotificationWithSubscribers_Subscribers, v.Subscribers)
+	}
 }
 func (v *NotificationWithSubscribers) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NotificationWithSubscribers, func(s *smithy.Schema) error {
@@ -1642,6 +1968,194 @@ func (v *NotificationWithSubscribers) Deserialize(d smithy.ShapeDeserializer) er
 			return v.Notification.Deserialize(d)
 		case schemas.NotificationWithSubscribers_Subscribers:
 			return deserializeSubscribers(d, schemas.NotificationWithSubscribers_Subscribers, &v.Subscribers)
+		}
+		return nil
+	})
+}
+
+// A principal's spend in one budget for that budget's current period.
+type PerBudgetSpendItem struct {
+
+	// The budget limit that applies to the principal.
+	BudgetLimit *Spend
+
+	// The dimension that the budget limit applies to.
+	BudgetLimitDimensions []BudgetLimitDimension
+
+	// The name of the budget.
+	BudgetName *string
+
+	// The values of the budget's BudgetLimitDimensions , in the same order. For a
+	// budget with a limit for each principal, this is the ID of the principal. For a
+	// budget with one limit for all principals, the list is empty.
+	Keys []string
+
+	// The time when Amazon Web Services Budgets last updated the spend for the
+	// current period.
+	LastUpdatedTime *time.Time
+
+	// The time of the principal's most recent usage that counts toward the budget.
+	LastUsageTime *time.Time
+
+	// Specifies whether the principal's spend has reached the budget limit.
+	LimitStatus LimitStatus
+
+	// The principal's spend in the budget for the current period.
+	Spend *Spend
+
+	// The current period of the budget.
+	TimePeriod *TimePeriod
+
+	noSmithyDocumentSerde
+}
+
+func (v *PerBudgetSpendItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PerBudgetSpendItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PerBudgetSpendItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BudgetLimit != nil {
+		s.WriteStruct(schemas.PerBudgetSpendItem_BudgetLimit)
+		v.BudgetLimit.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.BudgetLimitDimensions != nil {
+		serializeBudgetLimitDimensions(s, schemas.PerBudgetSpendItem_BudgetLimitDimensions, v.BudgetLimitDimensions)
+	}
+	if v.BudgetName != nil {
+		s.WriteString(schemas.PerBudgetSpendItem_BudgetName, *v.BudgetName)
+	}
+	if v.Keys != nil {
+		serializeSpendGroupKeys(s, schemas.PerBudgetSpendItem_Keys, v.Keys)
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.PerBudgetSpendItem_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.LastUsageTime != nil {
+		s.WriteTime(schemas.PerBudgetSpendItem_LastUsageTime, *v.LastUsageTime)
+	}
+	if v.LimitStatus != "" {
+		s.WriteString(schemas.PerBudgetSpendItem_LimitStatus, string(v.LimitStatus))
+	}
+	if v.Spend != nil {
+		s.WriteStruct(schemas.PerBudgetSpendItem_Spend)
+		v.Spend.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TimePeriod != nil {
+		s.WriteStruct(schemas.PerBudgetSpendItem_TimePeriod)
+		v.TimePeriod.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PerBudgetSpendItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PerBudgetSpendItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PerBudgetSpendItem_BudgetLimit:
+			v.BudgetLimit = &Spend{}
+			return v.BudgetLimit.Deserialize(d)
+		case schemas.PerBudgetSpendItem_BudgetLimitDimensions:
+			return deserializeBudgetLimitDimensions(d, schemas.PerBudgetSpendItem_BudgetLimitDimensions, &v.BudgetLimitDimensions)
+		case schemas.PerBudgetSpendItem_BudgetName:
+			v.BudgetName = new(string)
+			return d.ReadString(schemas.PerBudgetSpendItem_BudgetName, v.BudgetName)
+		case schemas.PerBudgetSpendItem_Keys:
+			return deserializeSpendGroupKeys(d, schemas.PerBudgetSpendItem_Keys, &v.Keys)
+		case schemas.PerBudgetSpendItem_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.PerBudgetSpendItem_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.PerBudgetSpendItem_LastUsageTime:
+			v.LastUsageTime = new(time.Time)
+			return d.ReadTime(schemas.PerBudgetSpendItem_LastUsageTime, v.LastUsageTime)
+		case schemas.PerBudgetSpendItem_LimitStatus:
+			var ev string
+			if err := d.ReadString(schemas.PerBudgetSpendItem_LimitStatus, &ev); err != nil {
+				return err
+			}
+			v.LimitStatus = LimitStatus(ev)
+			return nil
+		case schemas.PerBudgetSpendItem_Spend:
+			v.Spend = &Spend{}
+			return v.Spend.Deserialize(d)
+		case schemas.PerBudgetSpendItem_TimePeriod:
+			v.TimePeriod = &TimePeriod{}
+			return v.TimePeriod.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The product attribute values used for filtering the costs by key and value
+// pairs. Product attributes are supported for Amazon Bedrock only.
+type ProductAttributeValues struct {
+
+	// The name of the product attribute to filter on. Valid values are the following:
+	//
+	//   - feature – The feature that was used, such as On-demand Inference .
+	//
+	//   - inferenceType – The type of inference usage, such as Input tokens or Output
+	//   tokens .
+	//
+	//   - model – The model, such as Claude Sonnet 5 or Claude Haiku 4.5 .
+	//
+	//   - provider – The model provider, such as Anthropic , Cohere , or Amazon .
+	//
+	// Keys are case-sensitive.
+	//
+	// This member is required.
+	Key *string
+
+	// The match options for the ProductAttributes filter. Valid values:
+	//
+	//   - ABSENT – Matches costs that have no value for the attribute.
+	//
+	//   - CASE_SENSITIVE – Requires an exact case match.
+	//
+	//   - EQUALS – Matches costs where the attribute equals the specified value.
+	//
+	// Specify either EQUALS or ABSENT . You can add CASE_SENSITIVE to EQUALS , but you
+	// can't use it by itself or with ABSENT .
+	MatchOptions []MatchOption
+
+	// The specific values of the product attribute, such as Claude Sonnet 5 for the
+	// model key. Values are matched exactly.
+	//
+	// Values is required unless MatchOptions is ABSENT . To match costs that have no
+	// value for the key, set MatchOptions to ABSENT and omit Values .
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProductAttributeValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProductAttributeValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProductAttributeValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.ProductAttributeValues_Key, *v.Key)
+	}
+	if v.MatchOptions != nil {
+		serializeMatchOptions(s, schemas.ProductAttributeValues_MatchOptions, v.MatchOptions)
+	}
+	if v.Values != nil {
+		serializeValues(s, schemas.ProductAttributeValues_Values, v.Values)
+	}
+}
+func (v *ProductAttributeValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProductAttributeValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProductAttributeValues_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ProductAttributeValues_Key, v.Key)
+		case schemas.ProductAttributeValues_MatchOptions:
+			return deserializeMatchOptions(d, schemas.ProductAttributeValues_MatchOptions, &v.MatchOptions)
+		case schemas.ProductAttributeValues_Values:
+			return deserializeValues(d, schemas.ProductAttributeValues_Values, &v.Values)
 		}
 		return nil
 	})
@@ -1717,7 +2231,9 @@ func (v *ScpActionDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PolicyId != nil {
 		s.WriteString(schemas.ScpActionDefinition_PolicyId, *v.PolicyId)
 	}
-	serializeTargetIds(s, schemas.ScpActionDefinition_TargetIds, v.TargetIds)
+	if v.TargetIds != nil {
+		serializeTargetIds(s, schemas.ScpActionDefinition_TargetIds, v.TargetIds)
+	}
 }
 func (v *ScpActionDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ScpActionDefinition, func(s *smithy.Schema) error {
@@ -1790,6 +2306,196 @@ func (v *Spend) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// One row of a budget's spend for the current period. The row is the spend of one
+// limit, or of one principal's share when you group by the budget's
+// SpendAttributions key.
+type SpendGroup struct {
+
+	// The values that identify the row, one for each entry in GroupDefinitions , in
+	// the same order. When you group by the budget's SpendAttributions key, the value
+	// is the ID of the principal. The list is empty for the total spend of a budget
+	// without BudgetLimitDimensions .
+	Keys []string
+
+	// The time of the most recent usage that counts toward the row. Amazon Web
+	// Services Budgets doesn't return this field when the budget has no
+	// BudgetLimitDimensions or when the budget has no usage in the current period yet.
+	LastUsageTime *time.Time
+
+	// Specifies whether the spend has reached the budget limit that the row counts
+	// toward. That limit is the principal's own limit, or the limit of the whole
+	// budget.
+	LimitStatus LimitStatus
+
+	// The spend of the row in the current period.
+	Spend *Spend
+
+	noSmithyDocumentSerde
+}
+
+func (v *SpendGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SpendGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SpendGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Keys != nil {
+		serializeSpendGroupKeys(s, schemas.SpendGroup_Keys, v.Keys)
+	}
+	if v.LastUsageTime != nil {
+		s.WriteTime(schemas.SpendGroup_LastUsageTime, *v.LastUsageTime)
+	}
+	if v.LimitStatus != "" {
+		s.WriteString(schemas.SpendGroup_LimitStatus, string(v.LimitStatus))
+	}
+	if v.Spend != nil {
+		s.WriteStruct(schemas.SpendGroup_Spend)
+		v.Spend.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SpendGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SpendGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SpendGroup_Keys:
+			return deserializeSpendGroupKeys(d, schemas.SpendGroup_Keys, &v.Keys)
+		case schemas.SpendGroup_LastUsageTime:
+			v.LastUsageTime = new(time.Time)
+			return d.ReadTime(schemas.SpendGroup_LastUsageTime, v.LastUsageTime)
+		case schemas.SpendGroup_LimitStatus:
+			var ev string
+			if err := d.ReadString(schemas.SpendGroup_LimitStatus, &ev); err != nil {
+				return err
+			}
+			v.LimitStatus = LimitStatus(ev)
+			return nil
+		case schemas.SpendGroup_Spend:
+			v.Spend = &Spend{}
+			return v.Spend.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A principal whose spend you want to query.
+type SpendPrincipal struct {
+
+	// The ID of the principal. The value depends on the principal type:
+	//
+	//   - For an Identity Center user, specify the user ID.
+	//
+	//   - For an IAM principal, specify the ARN of the IAM root user, IAM user or
+	//   role, or the STS assumed-role or federated-user ARN.
+	//
+	// This member is required.
+	Id *string
+
+	// The kind of principal. Valid values are IDENTITY_CENTER_USER and IAM_PRINCIPAL .
+	//
+	// This member is required.
+	Type SpendPrincipalType
+
+	noSmithyDocumentSerde
+}
+
+func (v *SpendPrincipal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SpendPrincipal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SpendPrincipal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.SpendPrincipal_Id, *v.Id)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.SpendPrincipal_Type, string(v.Type))
+	}
+}
+func (v *SpendPrincipal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SpendPrincipal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SpendPrincipal_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.SpendPrincipal_Id, v.Id)
+		case schemas.SpendPrincipal_Type:
+			var ev string
+			if err := d.ReadString(schemas.SpendPrincipal_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = SpendPrincipalType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A read-only summary of a budget's spend for the current budget period.
+type SpendSummary struct {
+
+	// The time when Amazon Web Services Budgets last updated the spend for the
+	// current period.
+	LastUpdatedTime *time.Time
+
+	// The number of budget limits that have been reached in the current period.
+	// Amazon Web Services Budgets doesn't return this field for a budget that has no
+	// BudgetLimitDimensions .
+	LimitsReached *int32
+
+	// The number of principals that have spend in the current period. Amazon Web
+	// Services Budgets doesn't return this field for a budget without
+	// BudgetLimitDimensions .
+	PrincipalsWithSpend *int32
+
+	// The total spend of the budget in the current period.
+	TotalSpend *Spend
+
+	noSmithyDocumentSerde
+}
+
+func (v *SpendSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SpendSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SpendSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.SpendSummary_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.LimitsReached != nil {
+		s.WriteInt32(schemas.SpendSummary_LimitsReached, *v.LimitsReached)
+	}
+	if v.PrincipalsWithSpend != nil {
+		s.WriteInt32(schemas.SpendSummary_PrincipalsWithSpend, *v.PrincipalsWithSpend)
+	}
+	if v.TotalSpend != nil {
+		s.WriteStruct(schemas.SpendSummary_TotalSpend)
+		v.TotalSpend.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SpendSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SpendSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SpendSummary_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.SpendSummary_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.SpendSummary_LimitsReached:
+			v.LimitsReached = new(int32)
+			return d.ReadInt32(schemas.SpendSummary_LimitsReached, v.LimitsReached)
+		case schemas.SpendSummary_PrincipalsWithSpend:
+			v.PrincipalsWithSpend = new(int32)
+			return d.ReadInt32(schemas.SpendSummary_PrincipalsWithSpend, v.PrincipalsWithSpend)
+		case schemas.SpendSummary_TotalSpend:
+			v.TotalSpend = &Spend{}
+			return v.TotalSpend.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The Amazon Web Services Systems Manager (SSM) action definition details.
 type SsmActionDefinition struct {
 
@@ -1821,7 +2527,9 @@ func (v *SsmActionDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ActionSubType != "" {
 		s.WriteString(schemas.SsmActionDefinition_ActionSubType, string(v.ActionSubType))
 	}
-	serializeInstanceIds(s, schemas.SsmActionDefinition_InstanceIds, v.InstanceIds)
+	if v.InstanceIds != nil {
+		serializeInstanceIds(s, schemas.SsmActionDefinition_InstanceIds, v.InstanceIds)
+	}
 	if v.Region != nil {
 		s.WriteString(schemas.SsmActionDefinition_Region, *v.Region)
 	}
@@ -1929,8 +2637,12 @@ func (v *TagValues) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Key != nil {
 		s.WriteString(schemas.TagValues_Key, *v.Key)
 	}
-	serializeMatchOptions(s, schemas.TagValues_MatchOptions, v.MatchOptions)
-	serializeValues(s, schemas.TagValues_Values, v.Values)
+	if v.MatchOptions != nil {
+		serializeMatchOptions(s, schemas.TagValues_MatchOptions, v.MatchOptions)
+	}
+	if v.Values != nil {
+		serializeValues(s, schemas.TagValues_Values, v.Values)
+	}
 }
 func (v *TagValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TagValues, func(s *smithy.Schema) error {

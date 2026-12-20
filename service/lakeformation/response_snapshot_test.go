@@ -151,6 +151,10 @@ func TestCheckResponseSnapshot_AddLFTagsToResource(t *testing.T) {
 	got, err := svc.AddLFTagsToResource(context.Background(), &AddLFTagsToResourceInput{
 		CatalogId: ptr.String("__CatalogId__"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -222,6 +226,16 @@ func TestCheckResponseSnapshot_AddLFTagsToResource(t *testing.T) {
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
 			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
 		},
 		LFTags: []types.LFTagPair{
 			{
@@ -247,6 +261,560 @@ func TestCheckResponseSnapshot_AddLFTagsToResource(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "AddLFTagsToResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_AnalyzeAccess(t *testing.T) {
+	want := &AnalyzeAccessOutput{
+		AccessDecision: &types.AccessDecision{
+			Principal: &types.DataLakePrincipal{
+				DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+			},
+			AuthorizedActions: []types.Permission{
+				types.Permission("ALL"),
+				types.Permission("ALL"),
+			},
+			SelectActionDetails: &types.SelectActionDetails{
+				AuthorizedColumns: []string{
+					"__Member__",
+					"__Member__",
+				},
+				RowFilter: &types.RowFilter{
+					FilterExpression: ptr.String("__FilterExpression__"),
+					AllRowsWildcard:  &types.AllRowsWildcard{},
+				},
+				CellFilters: []types.CellFilter{
+					{
+						ColumnName:          ptr.String("__ColumnName__"),
+						RowFilterExpression: ptr.String("__RowFilterExpression__"),
+					},
+					{
+						ColumnName:          ptr.String("__ColumnName__"),
+						RowFilterExpression: ptr.String("__RowFilterExpression__"),
+					},
+				},
+			},
+			ContributingGrants: []types.AccessContribution{
+				{
+					Principal: &types.DataLakePrincipal{
+						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+					},
+					Resource: &types.Resource{
+						AnyResource: &types.AnyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+						},
+						Catalog: &types.CatalogResource{
+							Id: ptr.String("__Id__"),
+						},
+						Database: &types.DatabaseResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						Table: &types.TableResource{
+							CatalogId:     ptr.String("__CatalogId__"),
+							DatabaseName:  ptr.String("__DatabaseName__"),
+							Name:          ptr.String("__Name__"),
+							TableWildcard: &types.TableWildcard{},
+						},
+						TableWithColumns: &types.TableWithColumnsResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							DatabaseName: ptr.String("__DatabaseName__"),
+							Name:         ptr.String("__Name__"),
+							ColumnNames: []string{
+								"__Member__",
+								"__Member__",
+							},
+							ColumnWildcard: &types.ColumnWildcard{
+								ExcludedColumnNames: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						DataLocation: &types.DataLocationResource{
+							CatalogId:   ptr.String("__CatalogId__"),
+							ResourceArn: ptr.String("__ResourceArn__"),
+						},
+						DataCellsFilter: &types.DataCellsFilterResource{
+							TableCatalogId: ptr.String("__TableCatalogId__"),
+							DatabaseName:   ptr.String("__DatabaseName__"),
+							TableName:      ptr.String("__TableName__"),
+							Name:           ptr.String("__Name__"),
+						},
+						LFTag: &types.LFTagKeyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							TagKey:    ptr.String("__TagKey__"),
+							TagValues: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						LFTagPolicy: &types.LFTagPolicyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.ResourceType("DATABASE"),
+							Expression: []types.LFTag{
+								{
+									TagKey: ptr.String("__TagKey__"),
+									TagValues: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									TagKey: ptr.String("__TagKey__"),
+									TagValues: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ExpressionName: ptr.String("__ExpressionName__"),
+						},
+						LFTagExpression: &types.LFTagExpressionResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						RLSPolicy: &types.RLSPolicyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						UserDefinedFunction: &types.UserDefinedFunctionResource{
+							CatalogId:                   ptr.String("__CatalogId__"),
+							DatabaseName:                ptr.String("__DatabaseName__"),
+							Name:                        ptr.String("__Name__"),
+							UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+						},
+					},
+					Actions: []types.Permission{
+						types.Permission("ALL"),
+						types.Permission("ALL"),
+					},
+					IssuingSource: ptr.String("__IssuingSource__"),
+					Condition: &types.Condition{
+						Expression: ptr.String("__Expression__"),
+					},
+				},
+				{
+					Principal: &types.DataLakePrincipal{
+						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+					},
+					Resource: &types.Resource{
+						AnyResource: &types.AnyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+						},
+						Catalog: &types.CatalogResource{
+							Id: ptr.String("__Id__"),
+						},
+						Database: &types.DatabaseResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						Table: &types.TableResource{
+							CatalogId:     ptr.String("__CatalogId__"),
+							DatabaseName:  ptr.String("__DatabaseName__"),
+							Name:          ptr.String("__Name__"),
+							TableWildcard: &types.TableWildcard{},
+						},
+						TableWithColumns: &types.TableWithColumnsResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							DatabaseName: ptr.String("__DatabaseName__"),
+							Name:         ptr.String("__Name__"),
+							ColumnNames: []string{
+								"__Member__",
+								"__Member__",
+							},
+							ColumnWildcard: &types.ColumnWildcard{
+								ExcludedColumnNames: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						DataLocation: &types.DataLocationResource{
+							CatalogId:   ptr.String("__CatalogId__"),
+							ResourceArn: ptr.String("__ResourceArn__"),
+						},
+						DataCellsFilter: &types.DataCellsFilterResource{
+							TableCatalogId: ptr.String("__TableCatalogId__"),
+							DatabaseName:   ptr.String("__DatabaseName__"),
+							TableName:      ptr.String("__TableName__"),
+							Name:           ptr.String("__Name__"),
+						},
+						LFTag: &types.LFTagKeyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							TagKey:    ptr.String("__TagKey__"),
+							TagValues: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						LFTagPolicy: &types.LFTagPolicyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.ResourceType("DATABASE"),
+							Expression: []types.LFTag{
+								{
+									TagKey: ptr.String("__TagKey__"),
+									TagValues: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									TagKey: ptr.String("__TagKey__"),
+									TagValues: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ExpressionName: ptr.String("__ExpressionName__"),
+						},
+						LFTagExpression: &types.LFTagExpressionResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						RLSPolicy: &types.RLSPolicyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						UserDefinedFunction: &types.UserDefinedFunctionResource{
+							CatalogId:                   ptr.String("__CatalogId__"),
+							DatabaseName:                ptr.String("__DatabaseName__"),
+							Name:                        ptr.String("__Name__"),
+							UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+						},
+					},
+					Actions: []types.Permission{
+						types.Permission("ALL"),
+						types.Permission("ALL"),
+					},
+					IssuingSource: ptr.String("__IssuingSource__"),
+					Condition: &types.Condition{
+						Expression: ptr.String("__Expression__"),
+					},
+				},
+			},
+			ContributingRLSPolicies: []types.RLSContribution{
+				{
+					Principal: &types.DataLakePrincipal{
+						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+					},
+					Resource: &types.Resource{
+						AnyResource: &types.AnyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+						},
+						Catalog: &types.CatalogResource{
+							Id: ptr.String("__Id__"),
+						},
+						Database: &types.DatabaseResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						Table: &types.TableResource{
+							CatalogId:     ptr.String("__CatalogId__"),
+							DatabaseName:  ptr.String("__DatabaseName__"),
+							Name:          ptr.String("__Name__"),
+							TableWildcard: &types.TableWildcard{},
+						},
+						TableWithColumns: &types.TableWithColumnsResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							DatabaseName: ptr.String("__DatabaseName__"),
+							Name:         ptr.String("__Name__"),
+							ColumnNames: []string{
+								"__Member__",
+								"__Member__",
+							},
+							ColumnWildcard: &types.ColumnWildcard{
+								ExcludedColumnNames: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						DataLocation: &types.DataLocationResource{
+							CatalogId:   ptr.String("__CatalogId__"),
+							ResourceArn: ptr.String("__ResourceArn__"),
+						},
+						DataCellsFilter: &types.DataCellsFilterResource{
+							TableCatalogId: ptr.String("__TableCatalogId__"),
+							DatabaseName:   ptr.String("__DatabaseName__"),
+							TableName:      ptr.String("__TableName__"),
+							Name:           ptr.String("__Name__"),
+						},
+						LFTag: &types.LFTagKeyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							TagKey:    ptr.String("__TagKey__"),
+							TagValues: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						LFTagPolicy: &types.LFTagPolicyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.ResourceType("DATABASE"),
+							Expression: []types.LFTag{
+								{
+									TagKey: ptr.String("__TagKey__"),
+									TagValues: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									TagKey: ptr.String("__TagKey__"),
+									TagValues: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ExpressionName: ptr.String("__ExpressionName__"),
+						},
+						LFTagExpression: &types.LFTagExpressionResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						RLSPolicy: &types.RLSPolicyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						UserDefinedFunction: &types.UserDefinedFunctionResource{
+							CatalogId:                   ptr.String("__CatalogId__"),
+							DatabaseName:                ptr.String("__DatabaseName__"),
+							Name:                        ptr.String("__Name__"),
+							UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+						},
+					},
+					PolicyName:    ptr.String("__PolicyName__"),
+					IssuingSource: ptr.String("__IssuingSource__"),
+					Condition: &types.Condition{
+						Expression: ptr.String("__Expression__"),
+					},
+				},
+				{
+					Principal: &types.DataLakePrincipal{
+						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+					},
+					Resource: &types.Resource{
+						AnyResource: &types.AnyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+						},
+						Catalog: &types.CatalogResource{
+							Id: ptr.String("__Id__"),
+						},
+						Database: &types.DatabaseResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						Table: &types.TableResource{
+							CatalogId:     ptr.String("__CatalogId__"),
+							DatabaseName:  ptr.String("__DatabaseName__"),
+							Name:          ptr.String("__Name__"),
+							TableWildcard: &types.TableWildcard{},
+						},
+						TableWithColumns: &types.TableWithColumnsResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							DatabaseName: ptr.String("__DatabaseName__"),
+							Name:         ptr.String("__Name__"),
+							ColumnNames: []string{
+								"__Member__",
+								"__Member__",
+							},
+							ColumnWildcard: &types.ColumnWildcard{
+								ExcludedColumnNames: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						DataLocation: &types.DataLocationResource{
+							CatalogId:   ptr.String("__CatalogId__"),
+							ResourceArn: ptr.String("__ResourceArn__"),
+						},
+						DataCellsFilter: &types.DataCellsFilterResource{
+							TableCatalogId: ptr.String("__TableCatalogId__"),
+							DatabaseName:   ptr.String("__DatabaseName__"),
+							TableName:      ptr.String("__TableName__"),
+							Name:           ptr.String("__Name__"),
+						},
+						LFTag: &types.LFTagKeyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							TagKey:    ptr.String("__TagKey__"),
+							TagValues: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						LFTagPolicy: &types.LFTagPolicyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.ResourceType("DATABASE"),
+							Expression: []types.LFTag{
+								{
+									TagKey: ptr.String("__TagKey__"),
+									TagValues: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									TagKey: ptr.String("__TagKey__"),
+									TagValues: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ExpressionName: ptr.String("__ExpressionName__"),
+						},
+						LFTagExpression: &types.LFTagExpressionResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						RLSPolicy: &types.RLSPolicyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						UserDefinedFunction: &types.UserDefinedFunctionResource{
+							CatalogId:                   ptr.String("__CatalogId__"),
+							DatabaseName:                ptr.String("__DatabaseName__"),
+							Name:                        ptr.String("__Name__"),
+							UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+						},
+					},
+					PolicyName:    ptr.String("__PolicyName__"),
+					IssuingSource: ptr.String("__IssuingSource__"),
+					Condition: &types.Condition{
+						Expression: ptr.String("__Expression__"),
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("AnalyzeAccess.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AnalyzeAccess(context.Background(), &AnalyzeAccessInput{
+		Principal: &types.DataLakePrincipal{
+			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+		},
+		Groups: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ContextAttributes: []types.ContextAttribute{
+			{
+				Key:          ptr.String("__Key__"),
+				Value:        ptr.String("__Value__"),
+				ProviderType: types.ContextAttributeProviderType("IAM"),
+			},
+			{
+				Key:          ptr.String("__Key__"),
+				Value:        ptr.String("__Value__"),
+				ProviderType: types.ContextAttributeProviderType("IAM"),
+			},
+		},
+		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
+			Catalog: &types.CatalogResource{
+				Id: ptr.String("__Id__"),
+			},
+			Database: &types.DatabaseResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			Table: &types.TableResource{
+				CatalogId:     ptr.String("__CatalogId__"),
+				DatabaseName:  ptr.String("__DatabaseName__"),
+				Name:          ptr.String("__Name__"),
+				TableWildcard: &types.TableWildcard{},
+			},
+			TableWithColumns: &types.TableWithColumnsResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				DatabaseName: ptr.String("__DatabaseName__"),
+				Name:         ptr.String("__Name__"),
+				ColumnNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ColumnWildcard: &types.ColumnWildcard{
+					ExcludedColumnNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			DataLocation: &types.DataLocationResource{
+				CatalogId:   ptr.String("__CatalogId__"),
+				ResourceArn: ptr.String("__ResourceArn__"),
+			},
+			DataCellsFilter: &types.DataCellsFilterResource{
+				TableCatalogId: ptr.String("__TableCatalogId__"),
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				Name:           ptr.String("__Name__"),
+			},
+			LFTag: &types.LFTagKeyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				TagKey:    ptr.String("__TagKey__"),
+				TagValues: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			LFTagPolicy: &types.LFTagPolicyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.ResourceType("DATABASE"),
+				Expression: []types.LFTag{
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ExpressionName: ptr.String("__ExpressionName__"),
+			},
+			LFTagExpression: &types.LFTagExpressionResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AnalyzeAccess.response", err)
 	}
 }
 
@@ -279,6 +847,121 @@ func TestCheckResponseSnapshot_AssumeDecoratedRoleWithSAML(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AttachRLSPolicy(t *testing.T) {
+	want := &AttachRLSPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AttachRLSPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AttachRLSPolicy(context.Background(), &AttachRLSPolicyInput{
+		Name: ptr.String("__Name__"),
+		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
+			Catalog: &types.CatalogResource{
+				Id: ptr.String("__Id__"),
+			},
+			Database: &types.DatabaseResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			Table: &types.TableResource{
+				CatalogId:     ptr.String("__CatalogId__"),
+				DatabaseName:  ptr.String("__DatabaseName__"),
+				Name:          ptr.String("__Name__"),
+				TableWildcard: &types.TableWildcard{},
+			},
+			TableWithColumns: &types.TableWithColumnsResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				DatabaseName: ptr.String("__DatabaseName__"),
+				Name:         ptr.String("__Name__"),
+				ColumnNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ColumnWildcard: &types.ColumnWildcard{
+					ExcludedColumnNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			DataLocation: &types.DataLocationResource{
+				CatalogId:   ptr.String("__CatalogId__"),
+				ResourceArn: ptr.String("__ResourceArn__"),
+			},
+			DataCellsFilter: &types.DataCellsFilterResource{
+				TableCatalogId: ptr.String("__TableCatalogId__"),
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				Name:           ptr.String("__Name__"),
+			},
+			LFTag: &types.LFTagKeyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				TagKey:    ptr.String("__TagKey__"),
+				TagValues: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			LFTagPolicy: &types.LFTagPolicyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.ResourceType("DATABASE"),
+				Expression: []types.LFTag{
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ExpressionName: ptr.String("__ExpressionName__"),
+			},
+			LFTagExpression: &types.LFTagExpressionResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
+		},
+		Principal: &types.DataLakePrincipal{
+			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+		},
+		Condition: &types.Condition{
+			Expression: ptr.String("__Expression__"),
+		},
+		SetDefault: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AttachRLSPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_BatchGrantPermissions(t *testing.T) {
 	want := &BatchGrantPermissionsOutput{
 		Failures: []types.BatchPermissionsFailureEntry{
@@ -289,6 +972,10 @@ func TestCheckResponseSnapshot_BatchGrantPermissions(t *testing.T) {
 						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 					},
 					Resource: &types.Resource{
+						AnyResource: &types.AnyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+						},
 						Catalog: &types.CatalogResource{
 							Id: ptr.String("__Id__"),
 						},
@@ -359,6 +1046,16 @@ func TestCheckResponseSnapshot_BatchGrantPermissions(t *testing.T) {
 						LFTagExpression: &types.LFTagExpressionResource{
 							CatalogId: ptr.String("__CatalogId__"),
 							Name:      ptr.String("__Name__"),
+						},
+						RLSPolicy: &types.RLSPolicyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						UserDefinedFunction: &types.UserDefinedFunctionResource{
+							CatalogId:                   ptr.String("__CatalogId__"),
+							DatabaseName:                ptr.String("__DatabaseName__"),
+							Name:                        ptr.String("__Name__"),
+							UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 						},
 					},
 					Permissions: []types.Permission{
@@ -385,6 +1082,10 @@ func TestCheckResponseSnapshot_BatchGrantPermissions(t *testing.T) {
 						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 					},
 					Resource: &types.Resource{
+						AnyResource: &types.AnyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+						},
 						Catalog: &types.CatalogResource{
 							Id: ptr.String("__Id__"),
 						},
@@ -455,6 +1156,16 @@ func TestCheckResponseSnapshot_BatchGrantPermissions(t *testing.T) {
 						LFTagExpression: &types.LFTagExpressionResource{
 							CatalogId: ptr.String("__CatalogId__"),
 							Name:      ptr.String("__Name__"),
+						},
+						RLSPolicy: &types.RLSPolicyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						UserDefinedFunction: &types.UserDefinedFunctionResource{
+							CatalogId:                   ptr.String("__CatalogId__"),
+							DatabaseName:                ptr.String("__DatabaseName__"),
+							Name:                        ptr.String("__Name__"),
+							UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 						},
 					},
 					Permissions: []types.Permission{
@@ -493,6 +1204,10 @@ func TestCheckResponseSnapshot_BatchGrantPermissions(t *testing.T) {
 					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 				},
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -563,6 +1278,16 @@ func TestCheckResponseSnapshot_BatchGrantPermissions(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Permissions: []types.Permission{
@@ -583,6 +1308,10 @@ func TestCheckResponseSnapshot_BatchGrantPermissions(t *testing.T) {
 					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 				},
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -653,6 +1382,16 @@ func TestCheckResponseSnapshot_BatchGrantPermissions(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Permissions: []types.Permission{
@@ -687,6 +1426,10 @@ func TestCheckResponseSnapshot_BatchRevokePermissions(t *testing.T) {
 						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 					},
 					Resource: &types.Resource{
+						AnyResource: &types.AnyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+						},
 						Catalog: &types.CatalogResource{
 							Id: ptr.String("__Id__"),
 						},
@@ -757,6 +1500,16 @@ func TestCheckResponseSnapshot_BatchRevokePermissions(t *testing.T) {
 						LFTagExpression: &types.LFTagExpressionResource{
 							CatalogId: ptr.String("__CatalogId__"),
 							Name:      ptr.String("__Name__"),
+						},
+						RLSPolicy: &types.RLSPolicyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						UserDefinedFunction: &types.UserDefinedFunctionResource{
+							CatalogId:                   ptr.String("__CatalogId__"),
+							DatabaseName:                ptr.String("__DatabaseName__"),
+							Name:                        ptr.String("__Name__"),
+							UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 						},
 					},
 					Permissions: []types.Permission{
@@ -783,6 +1536,10 @@ func TestCheckResponseSnapshot_BatchRevokePermissions(t *testing.T) {
 						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 					},
 					Resource: &types.Resource{
+						AnyResource: &types.AnyResource{
+							CatalogId:    ptr.String("__CatalogId__"),
+							ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+						},
 						Catalog: &types.CatalogResource{
 							Id: ptr.String("__Id__"),
 						},
@@ -853,6 +1610,16 @@ func TestCheckResponseSnapshot_BatchRevokePermissions(t *testing.T) {
 						LFTagExpression: &types.LFTagExpressionResource{
 							CatalogId: ptr.String("__CatalogId__"),
 							Name:      ptr.String("__Name__"),
+						},
+						RLSPolicy: &types.RLSPolicyResource{
+							CatalogId: ptr.String("__CatalogId__"),
+							Name:      ptr.String("__Name__"),
+						},
+						UserDefinedFunction: &types.UserDefinedFunctionResource{
+							CatalogId:                   ptr.String("__CatalogId__"),
+							DatabaseName:                ptr.String("__DatabaseName__"),
+							Name:                        ptr.String("__Name__"),
+							UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 						},
 					},
 					Permissions: []types.Permission{
@@ -891,6 +1658,10 @@ func TestCheckResponseSnapshot_BatchRevokePermissions(t *testing.T) {
 					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 				},
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -961,6 +1732,16 @@ func TestCheckResponseSnapshot_BatchRevokePermissions(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Permissions: []types.Permission{
@@ -981,6 +1762,10 @@ func TestCheckResponseSnapshot_BatchRevokePermissions(t *testing.T) {
 					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 				},
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -1051,6 +1836,16 @@ func TestCheckResponseSnapshot_BatchRevokePermissions(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Permissions: []types.Permission{
@@ -1309,6 +2104,10 @@ func TestCheckResponseSnapshot_CreateLakeFormationOptIn(t *testing.T) {
 			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 		},
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -1380,6 +2179,16 @@ func TestCheckResponseSnapshot_CreateLakeFormationOptIn(t *testing.T) {
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
 			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
 		},
 		Condition: &types.Condition{
 			Expression: ptr.String("__Expression__"),
@@ -1390,6 +2199,38 @@ func TestCheckResponseSnapshot_CreateLakeFormationOptIn(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateLakeFormationOptIn.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateRLSPolicy(t *testing.T) {
+	want := &CreateRLSPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("CreateRLSPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateRLSPolicy(context.Background(), &CreateRLSPolicyInput{
+		Name: ptr.String("__Name__"),
+		AttachmentColumns: []types.Column{
+			{
+				Name: ptr.String("__Name__"),
+				Type: ptr.String("__Type__"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Type: ptr.String("__Type__"),
+			},
+		},
+		FilterExpression: ptr.String("__FilterExpression__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateRLSPolicy.response", err)
 	}
 }
 
@@ -1497,6 +2338,10 @@ func TestCheckResponseSnapshot_DeleteLakeFormationOptIn(t *testing.T) {
 			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 		},
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -1568,6 +2413,16 @@ func TestCheckResponseSnapshot_DeleteLakeFormationOptIn(t *testing.T) {
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
 			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
 		},
 		Condition: &types.Condition{
 			Expression: ptr.String("__Expression__"),
@@ -1612,6 +2467,27 @@ func TestCheckResponseSnapshot_DeleteObjectsOnCancel(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteObjectsOnCancel.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteRLSPolicy(t *testing.T) {
+	want := &DeleteRLSPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteRLSPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteRLSPolicy(context.Background(), &DeleteRLSPolicyInput{
+		Name: ptr.String("__Name__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteRLSPolicy.response", err)
 	}
 }
 
@@ -1764,6 +2640,121 @@ func TestCheckResponseSnapshot_DescribeTransaction(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DescribeTransaction.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DetachRLSPolicy(t *testing.T) {
+	want := &DetachRLSPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DetachRLSPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DetachRLSPolicy(context.Background(), &DetachRLSPolicyInput{
+		Name: ptr.String("__Name__"),
+		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
+			Catalog: &types.CatalogResource{
+				Id: ptr.String("__Id__"),
+			},
+			Database: &types.DatabaseResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			Table: &types.TableResource{
+				CatalogId:     ptr.String("__CatalogId__"),
+				DatabaseName:  ptr.String("__DatabaseName__"),
+				Name:          ptr.String("__Name__"),
+				TableWildcard: &types.TableWildcard{},
+			},
+			TableWithColumns: &types.TableWithColumnsResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				DatabaseName: ptr.String("__DatabaseName__"),
+				Name:         ptr.String("__Name__"),
+				ColumnNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ColumnWildcard: &types.ColumnWildcard{
+					ExcludedColumnNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			DataLocation: &types.DataLocationResource{
+				CatalogId:   ptr.String("__CatalogId__"),
+				ResourceArn: ptr.String("__ResourceArn__"),
+			},
+			DataCellsFilter: &types.DataCellsFilterResource{
+				TableCatalogId: ptr.String("__TableCatalogId__"),
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				Name:           ptr.String("__Name__"),
+			},
+			LFTag: &types.LFTagKeyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				TagKey:    ptr.String("__TagKey__"),
+				TagValues: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			LFTagPolicy: &types.LFTagPolicyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.ResourceType("DATABASE"),
+				Expression: []types.LFTag{
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ExpressionName: ptr.String("__ExpressionName__"),
+			},
+			LFTagExpression: &types.LFTagExpressionResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
+		},
+		Principal: &types.DataLakePrincipal{
+			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+		},
+		Condition: &types.Condition{
+			Expression: ptr.String("__Expression__"),
+		},
+		RemoveDefault: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DetachRLSPolicy.response", err)
 	}
 }
 
@@ -1935,6 +2926,17 @@ func TestCheckResponseSnapshot_GetDataLakeSettings(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			IdpSettings: &types.IdpSettings{
+				Scope: []types.DataLakePrincipal{
+					{
+						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+					},
+					{
+						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+					},
+				},
+				UseIAMRoleGrants: ptr.Bool(true),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetDataLakeSettings.response")
@@ -1964,6 +2966,10 @@ func TestCheckResponseSnapshot_GetEffectivePermissionsForPath(t *testing.T) {
 					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 				},
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -2034,6 +3040,16 @@ func TestCheckResponseSnapshot_GetEffectivePermissionsForPath(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Condition: &types.Condition{
@@ -2061,6 +3077,10 @@ func TestCheckResponseSnapshot_GetEffectivePermissionsForPath(t *testing.T) {
 					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 				},
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -2131,6 +3151,16 @@ func TestCheckResponseSnapshot_GetEffectivePermissionsForPath(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Condition: &types.Condition{
@@ -2175,6 +3205,34 @@ func TestCheckResponseSnapshot_GetEffectivePermissionsForPath(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetEffectivePermissionsForPath.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetGlueFunctionSessionContext(t *testing.T) {
+	want := &GetGlueFunctionSessionContextOutput{
+		SessionContextId: ptr.String("__SessionContextId__"),
+		Expiration:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetGlueFunctionSessionContext.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetGlueFunctionSessionContext(context.Background(), &GetGlueFunctionSessionContextInput{
+		UserDefinedFunctionArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DurationSeconds: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetGlueFunctionSessionContext.response", err)
 	}
 }
 
@@ -2307,6 +3365,45 @@ func TestCheckResponseSnapshot_GetQueryStatistics(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetRLSPolicy(t *testing.T) {
+	want := &GetRLSPolicyOutput{
+		RLSPolicy: &types.RLSPolicy{
+			CatalogId: ptr.String("__CatalogId__"),
+			Name:      ptr.String("__Name__"),
+			AttachmentColumns: []types.Column{
+				{
+					Name: ptr.String("__Name__"),
+					Type: ptr.String("__Type__"),
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: ptr.String("__Type__"),
+				},
+			},
+			FilterExpression: ptr.String("__FilterExpression__"),
+			Status:           types.RLSPolicyStatus("VALID"),
+			StatusReason:     types.RLSPolicyStatusReason("REFERENCED_UDF_DELETED"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetRLSPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetRLSPolicy(context.Background(), &GetRLSPolicyInput{
+		Name: ptr.String("__Name__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetRLSPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetResourceLFTags(t *testing.T) {
 	want := &GetResourceLFTagsOutput{
 		LFTagOnDatabase: []types.LFTagPair{
@@ -2401,6 +3498,10 @@ func TestCheckResponseSnapshot_GetResourceLFTags(t *testing.T) {
 	got, err := svc.GetResourceLFTags(context.Background(), &GetResourceLFTagsInput{
 		CatalogId: ptr.String("__CatalogId__"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -2471,6 +3572,16 @@ func TestCheckResponseSnapshot_GetResourceLFTags(t *testing.T) {
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		ShowAssignedLFTags: ptr.Bool(true),
@@ -2589,6 +3700,35 @@ func TestCheckResponseSnapshot_GetTemporaryDataLocationCredentials(t *testing.T)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetTemporaryDataLocationCredentials.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetTemporaryGlueFunctionCredentials(t *testing.T) {
+	want := &GetTemporaryGlueFunctionCredentialsOutput{
+		AccessKeyId:     ptr.String("__AccessKeyId__"),
+		SecretAccessKey: ptr.String("__SecretAccessKey__"),
+		SessionToken:    ptr.String("__SessionToken__"),
+		Expiration:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetTemporaryGlueFunctionCredentials.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetTemporaryGlueFunctionCredentials(context.Background(), &GetTemporaryGlueFunctionCredentialsInput{
+		UserDefinedFunctionArn: ptr.String("__UserDefinedFunctionArn__"),
+		AuditContext: &types.AuditContext{
+			AdditionalAuditContext: ptr.String("__AdditionalAuditContext__"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetTemporaryGlueFunctionCredentials.response", err)
 	}
 }
 
@@ -2767,6 +3907,10 @@ func TestCheckResponseSnapshot_GrantPermissions(t *testing.T) {
 			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 		},
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -2837,6 +3981,16 @@ func TestCheckResponseSnapshot_GrantPermissions(t *testing.T) {
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		Permissions: []types.Permission{
@@ -3051,6 +4205,10 @@ func TestCheckResponseSnapshot_ListLakeFormationOptIns(t *testing.T) {
 		LakeFormationOptInsInfoList: []types.LakeFormationOptInsInfo{
 			{
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -3121,6 +4279,16 @@ func TestCheckResponseSnapshot_ListLakeFormationOptIns(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Principal: &types.DataLakePrincipal{
@@ -3134,6 +4302,10 @@ func TestCheckResponseSnapshot_ListLakeFormationOptIns(t *testing.T) {
 			},
 			{
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -3204,6 +4376,16 @@ func TestCheckResponseSnapshot_ListLakeFormationOptIns(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Principal: &types.DataLakePrincipal{
@@ -3231,6 +4413,10 @@ func TestCheckResponseSnapshot_ListLakeFormationOptIns(t *testing.T) {
 			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 		},
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -3302,6 +4488,16 @@ func TestCheckResponseSnapshot_ListLakeFormationOptIns(t *testing.T) {
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
 			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
 		},
 		MaxResults: ptr.Int32(1),
 		NextToken:  ptr.String("__NextToken__"),
@@ -3322,6 +4518,10 @@ func TestCheckResponseSnapshot_ListPermissions(t *testing.T) {
 					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 				},
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -3392,6 +4592,16 @@ func TestCheckResponseSnapshot_ListPermissions(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Condition: &types.Condition{
@@ -3419,6 +4629,10 @@ func TestCheckResponseSnapshot_ListPermissions(t *testing.T) {
 					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 				},
 				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
 					Catalog: &types.CatalogResource{
 						Id: ptr.String("__Id__"),
 					},
@@ -3489,6 +4703,16 @@ func TestCheckResponseSnapshot_ListPermissions(t *testing.T) {
 					LFTagExpression: &types.LFTagExpressionResource{
 						CatalogId: ptr.String("__CatalogId__"),
 						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 					},
 				},
 				Condition: &types.Condition{
@@ -3527,8 +4751,12 @@ func TestCheckResponseSnapshot_ListPermissions(t *testing.T) {
 		Principal: &types.DataLakePrincipal{
 			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 		},
-		ResourceType: types.DataLakeResourceType("CATALOG"),
+		ResourceType: types.DataLakeResourceType("ANY_RESOURCE"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -3600,6 +4828,16 @@ func TestCheckResponseSnapshot_ListPermissions(t *testing.T) {
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
 			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
 		},
 		NextToken:      ptr.String("__NextToken__"),
 		MaxResults:     ptr.Int32(1),
@@ -3610,6 +4848,379 @@ func TestCheckResponseSnapshot_ListPermissions(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListPermissions.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListRLSPolicies(t *testing.T) {
+	want := &ListRLSPoliciesOutput{
+		RLSPolicies: []types.RLSPolicy{
+			{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+				AttachmentColumns: []types.Column{
+					{
+						Name: ptr.String("__Name__"),
+						Type: ptr.String("__Type__"),
+					},
+					{
+						Name: ptr.String("__Name__"),
+						Type: ptr.String("__Type__"),
+					},
+				},
+				FilterExpression: ptr.String("__FilterExpression__"),
+				Status:           types.RLSPolicyStatus("VALID"),
+				StatusReason:     types.RLSPolicyStatusReason("REFERENCED_UDF_DELETED"),
+			},
+			{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+				AttachmentColumns: []types.Column{
+					{
+						Name: ptr.String("__Name__"),
+						Type: ptr.String("__Type__"),
+					},
+					{
+						Name: ptr.String("__Name__"),
+						Type: ptr.String("__Type__"),
+					},
+				},
+				FilterExpression: ptr.String("__FilterExpression__"),
+				Status:           types.RLSPolicyStatus("VALID"),
+				StatusReason:     types.RLSPolicyStatusReason("REFERENCED_UDF_DELETED"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListRLSPolicies.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListRLSPolicies(context.Background(), &ListRLSPoliciesInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListRLSPolicies.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListRLSPolicyAttachments(t *testing.T) {
+	want := &ListRLSPolicyAttachmentsOutput{
+		RLSPolicyAttachments: []types.RLSPolicyAttachment{
+			{
+				CatalogId:  ptr.String("__CatalogId__"),
+				PolicyName: ptr.String("__PolicyName__"),
+				Principal: &types.DataLakePrincipal{
+					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+				},
+				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
+					Catalog: &types.CatalogResource{
+						Id: ptr.String("__Id__"),
+					},
+					Database: &types.DatabaseResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					Table: &types.TableResource{
+						CatalogId:     ptr.String("__CatalogId__"),
+						DatabaseName:  ptr.String("__DatabaseName__"),
+						Name:          ptr.String("__Name__"),
+						TableWildcard: &types.TableWildcard{},
+					},
+					TableWithColumns: &types.TableWithColumnsResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						DatabaseName: ptr.String("__DatabaseName__"),
+						Name:         ptr.String("__Name__"),
+						ColumnNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ColumnWildcard: &types.ColumnWildcard{
+							ExcludedColumnNames: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					DataLocation: &types.DataLocationResource{
+						CatalogId:   ptr.String("__CatalogId__"),
+						ResourceArn: ptr.String("__ResourceArn__"),
+					},
+					DataCellsFilter: &types.DataCellsFilterResource{
+						TableCatalogId: ptr.String("__TableCatalogId__"),
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						Name:           ptr.String("__Name__"),
+					},
+					LFTag: &types.LFTagKeyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						TagKey:    ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					LFTagPolicy: &types.LFTagPolicyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.ResourceType("DATABASE"),
+						Expression: []types.LFTag{
+							{
+								TagKey: ptr.String("__TagKey__"),
+								TagValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								TagKey: ptr.String("__TagKey__"),
+								TagValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						ExpressionName: ptr.String("__ExpressionName__"),
+					},
+					LFTagExpression: &types.LFTagExpressionResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+					},
+				},
+				Condition: &types.Condition{
+					Expression: ptr.String("__Expression__"),
+				},
+				DefaultRLSPolicy: ptr.Bool(true),
+			},
+			{
+				CatalogId:  ptr.String("__CatalogId__"),
+				PolicyName: ptr.String("__PolicyName__"),
+				Principal: &types.DataLakePrincipal{
+					DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+				},
+				Resource: &types.Resource{
+					AnyResource: &types.AnyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+					},
+					Catalog: &types.CatalogResource{
+						Id: ptr.String("__Id__"),
+					},
+					Database: &types.DatabaseResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					Table: &types.TableResource{
+						CatalogId:     ptr.String("__CatalogId__"),
+						DatabaseName:  ptr.String("__DatabaseName__"),
+						Name:          ptr.String("__Name__"),
+						TableWildcard: &types.TableWildcard{},
+					},
+					TableWithColumns: &types.TableWithColumnsResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						DatabaseName: ptr.String("__DatabaseName__"),
+						Name:         ptr.String("__Name__"),
+						ColumnNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ColumnWildcard: &types.ColumnWildcard{
+							ExcludedColumnNames: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					DataLocation: &types.DataLocationResource{
+						CatalogId:   ptr.String("__CatalogId__"),
+						ResourceArn: ptr.String("__ResourceArn__"),
+					},
+					DataCellsFilter: &types.DataCellsFilterResource{
+						TableCatalogId: ptr.String("__TableCatalogId__"),
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						Name:           ptr.String("__Name__"),
+					},
+					LFTag: &types.LFTagKeyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						TagKey:    ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					LFTagPolicy: &types.LFTagPolicyResource{
+						CatalogId:    ptr.String("__CatalogId__"),
+						ResourceType: types.ResourceType("DATABASE"),
+						Expression: []types.LFTag{
+							{
+								TagKey: ptr.String("__TagKey__"),
+								TagValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								TagKey: ptr.String("__TagKey__"),
+								TagValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						ExpressionName: ptr.String("__ExpressionName__"),
+					},
+					LFTagExpression: &types.LFTagExpressionResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					RLSPolicy: &types.RLSPolicyResource{
+						CatalogId: ptr.String("__CatalogId__"),
+						Name:      ptr.String("__Name__"),
+					},
+					UserDefinedFunction: &types.UserDefinedFunctionResource{
+						CatalogId:                   ptr.String("__CatalogId__"),
+						DatabaseName:                ptr.String("__DatabaseName__"),
+						Name:                        ptr.String("__Name__"),
+						UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+					},
+				},
+				Condition: &types.Condition{
+					Expression: ptr.String("__Expression__"),
+				},
+				DefaultRLSPolicy: ptr.Bool(true),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListRLSPolicyAttachments.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListRLSPolicyAttachments(context.Background(), &ListRLSPolicyAttachmentsInput{
+		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
+			Catalog: &types.CatalogResource{
+				Id: ptr.String("__Id__"),
+			},
+			Database: &types.DatabaseResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			Table: &types.TableResource{
+				CatalogId:     ptr.String("__CatalogId__"),
+				DatabaseName:  ptr.String("__DatabaseName__"),
+				Name:          ptr.String("__Name__"),
+				TableWildcard: &types.TableWildcard{},
+			},
+			TableWithColumns: &types.TableWithColumnsResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				DatabaseName: ptr.String("__DatabaseName__"),
+				Name:         ptr.String("__Name__"),
+				ColumnNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ColumnWildcard: &types.ColumnWildcard{
+					ExcludedColumnNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			DataLocation: &types.DataLocationResource{
+				CatalogId:   ptr.String("__CatalogId__"),
+				ResourceArn: ptr.String("__ResourceArn__"),
+			},
+			DataCellsFilter: &types.DataCellsFilterResource{
+				TableCatalogId: ptr.String("__TableCatalogId__"),
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				Name:           ptr.String("__Name__"),
+			},
+			LFTag: &types.LFTagKeyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				TagKey:    ptr.String("__TagKey__"),
+				TagValues: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			LFTagPolicy: &types.LFTagPolicyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.ResourceType("DATABASE"),
+				Expression: []types.LFTag{
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ExpressionName: ptr.String("__ExpressionName__"),
+			},
+			LFTagExpression: &types.LFTagExpressionResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
+		},
+		Principal: &types.DataLakePrincipal{
+			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+		},
+		PolicyName: ptr.String("__PolicyName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListRLSPolicyAttachments.response", err)
 	}
 }
 
@@ -3855,6 +5466,17 @@ func TestCheckResponseSnapshot_PutDataLakeSettings(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			IdpSettings: &types.IdpSettings{
+				Scope: []types.DataLakePrincipal{
+					{
+						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+					},
+					{
+						DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+					},
+				},
+				UseIAMRoleGrants: ptr.Bool(true),
+			},
 		},
 	})
 	if err != nil {
@@ -3936,6 +5558,10 @@ func TestCheckResponseSnapshot_RemoveLFTagsFromResource(t *testing.T) {
 	got, err := svc.RemoveLFTagsFromResource(context.Background(), &RemoveLFTagsFromResourceInput{
 		CatalogId: ptr.String("__CatalogId__"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -4006,6 +5632,16 @@ func TestCheckResponseSnapshot_RemoveLFTagsFromResource(t *testing.T) {
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		LFTags: []types.LFTagPair{
@@ -4051,6 +5687,10 @@ func TestCheckResponseSnapshot_RevokePermissions(t *testing.T) {
 			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
 		},
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -4121,6 +5761,16 @@ func TestCheckResponseSnapshot_RevokePermissions(t *testing.T) {
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		Permissions: []types.Permission{
@@ -4685,6 +6335,28 @@ func TestCheckResponseSnapshot_UpdateLakeFormationIdentityCenterConfiguration(t 
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateRLSPolicy(t *testing.T) {
+	want := &UpdateRLSPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateRLSPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateRLSPolicy(context.Background(), &UpdateRLSPolicyInput{
+		Name:             ptr.String("__Name__"),
+		FilterExpression: ptr.String("__FilterExpression__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateRLSPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateResource(t *testing.T) {
 	want := &UpdateResourceOutput{}
 	status, header, body, err := serdeRespReadSnapshot("UpdateResource.response")
@@ -4819,6 +6491,10 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	_, opErr := svc.AddLFTagsToResource(context.Background(), &AddLFTagsToResourceInput{
 		CatalogId: ptr.String("__CatalogId__"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -4889,6 +6565,16 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		LFTags: []types.LFTagPair{
@@ -4934,56 +6620,13 @@ func TestCheckResponseSnapshot_Error_AlreadyExistsException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateDataCellsFilter(context.Background(), &CreateDataCellsFilterInput{
-		TableData: &types.DataCellsFilter{
-			TableCatalogId: ptr.String("__TableCatalogId__"),
-			DatabaseName:   ptr.String("__DatabaseName__"),
-			TableName:      ptr.String("__TableName__"),
-			Name:           ptr.String("__Name__"),
-			RowFilter: &types.RowFilter{
-				FilterExpression: ptr.String("__FilterExpression__"),
-				AllRowsWildcard:  &types.AllRowsWildcard{},
-			},
-			ColumnNames: []string{
-				"__Member__",
-				"__Member__",
-			},
-			ColumnWildcard: &types.ColumnWildcard{
-				ExcludedColumnNames: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-			VersionId: ptr.String("__VersionId__"),
-		},
-	})
-	if opErr == nil {
-		t.Fatal("expected error, got nil")
-	}
-	var got *types.AlreadyExistsException
-	if !errors.As(opErr, &got) {
-		t.Fatalf("expected types.AlreadyExistsException, got %v", opErr)
-	}
-	if err := smithytesting.CompareValues(want, got); err != nil {
-		t.Errorf("error response snapshot mismatch for %s: %v", "AlreadyExistsException.error", err)
-	}
-}
-
-func TestCheckResponseSnapshot_Error_ConcurrentModificationException(t *testing.T) {
-	want := &types.ConcurrentModificationException{
-		Message: ptr.String("__Message__"),
-	}
-	status, header, body, err := serdeRespReadSnapshot("ConcurrentModificationException.error")
-	if errors.Is(err, fs.ErrNotExist) {
-		t.Skip("no response snapshot fixture")
-	}
-	if err != nil {
-		t.Fatal(err)
-	}
-	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.AddLFTagsToResource(context.Background(), &AddLFTagsToResourceInput{
-		CatalogId: ptr.String("__CatalogId__"),
+	_, opErr := svc.AttachRLSPolicy(context.Background(), &AttachRLSPolicyInput{
+		Name: ptr.String("__Name__"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -5054,6 +6697,137 @@ func TestCheckResponseSnapshot_Error_ConcurrentModificationException(t *testing.
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
+		},
+		Principal: &types.DataLakePrincipal{
+			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+		},
+		Condition: &types.Condition{
+			Expression: ptr.String("__Expression__"),
+		},
+		SetDefault: ptr.Bool(true),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.AlreadyExistsException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.AlreadyExistsException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "AlreadyExistsException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ConcurrentModificationException(t *testing.T) {
+	want := &types.ConcurrentModificationException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConcurrentModificationException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AddLFTagsToResource(context.Background(), &AddLFTagsToResourceInput{
+		CatalogId: ptr.String("__CatalogId__"),
+		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
+			Catalog: &types.CatalogResource{
+				Id: ptr.String("__Id__"),
+			},
+			Database: &types.DatabaseResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			Table: &types.TableResource{
+				CatalogId:     ptr.String("__CatalogId__"),
+				DatabaseName:  ptr.String("__DatabaseName__"),
+				Name:          ptr.String("__Name__"),
+				TableWildcard: &types.TableWildcard{},
+			},
+			TableWithColumns: &types.TableWithColumnsResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				DatabaseName: ptr.String("__DatabaseName__"),
+				Name:         ptr.String("__Name__"),
+				ColumnNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ColumnWildcard: &types.ColumnWildcard{
+					ExcludedColumnNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			DataLocation: &types.DataLocationResource{
+				CatalogId:   ptr.String("__CatalogId__"),
+				ResourceArn: ptr.String("__ResourceArn__"),
+			},
+			DataCellsFilter: &types.DataCellsFilterResource{
+				TableCatalogId: ptr.String("__TableCatalogId__"),
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				Name:           ptr.String("__Name__"),
+			},
+			LFTag: &types.LFTagKeyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				TagKey:    ptr.String("__TagKey__"),
+				TagValues: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			LFTagPolicy: &types.LFTagPolicyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.ResourceType("DATABASE"),
+				Expression: []types.LFTag{
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ExpressionName: ptr.String("__ExpressionName__"),
+			},
+			LFTagExpression: &types.LFTagExpressionResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		LFTags: []types.LFTagPair{
@@ -5137,6 +6911,10 @@ func TestCheckResponseSnapshot_Error_EntityNotFoundException(t *testing.T) {
 	_, opErr := svc.AddLFTagsToResource(context.Background(), &AddLFTagsToResourceInput{
 		CatalogId: ptr.String("__CatalogId__"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -5207,6 +6985,16 @@ func TestCheckResponseSnapshot_Error_EntityNotFoundException(t *testing.T) {
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		LFTags: []types.LFTagPair{
@@ -5267,11 +7055,12 @@ func TestCheckResponseSnapshot_Error_ExpiredException(t *testing.T) {
 	}
 }
 
-func TestCheckResponseSnapshot_Error_GlueEncryptionException(t *testing.T) {
-	want := &types.GlueEncryptionException{
-		Message: ptr.String("__Message__"),
+func TestCheckResponseSnapshot_Error_FederationSourceException(t *testing.T) {
+	want := &types.FederationSourceException{
+		FederationSourceErrorCode: types.FederationSourceErrorCode("AccessDeniedException"),
+		Message:                   ptr.String("__Message__"),
 	}
-	status, header, body, err := serdeRespReadSnapshot("GlueEncryptionException.error")
+	status, header, body, err := serdeRespReadSnapshot("FederationSourceException.error")
 	if errors.Is(err, fs.ErrNotExist) {
 		t.Skip("no response snapshot fixture")
 	}
@@ -5279,9 +7068,31 @@ func TestCheckResponseSnapshot_Error_GlueEncryptionException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.GetResourceLFTags(context.Background(), &GetResourceLFTagsInput{
-		CatalogId: ptr.String("__CatalogId__"),
+	_, opErr := svc.AnalyzeAccess(context.Background(), &AnalyzeAccessInput{
+		Principal: &types.DataLakePrincipal{
+			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+		},
+		Groups: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ContextAttributes: []types.ContextAttribute{
+			{
+				Key:          ptr.String("__Key__"),
+				Value:        ptr.String("__Value__"),
+				ProviderType: types.ContextAttributeProviderType("IAM"),
+			},
+			{
+				Key:          ptr.String("__Key__"),
+				Value:        ptr.String("__Value__"),
+				ProviderType: types.ContextAttributeProviderType("IAM"),
+			},
+		},
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -5353,8 +7164,281 @@ func TestCheckResponseSnapshot_Error_GlueEncryptionException(t *testing.T) {
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
 			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
 		},
-		ShowAssignedLFTags: ptr.Bool(true),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.FederationSourceException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.FederationSourceException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "FederationSourceException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_FederationSourceRetryableException(t *testing.T) {
+	want := &types.FederationSourceRetryableException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("FederationSourceRetryableException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AnalyzeAccess(context.Background(), &AnalyzeAccessInput{
+		Principal: &types.DataLakePrincipal{
+			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+		},
+		Groups: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ContextAttributes: []types.ContextAttribute{
+			{
+				Key:          ptr.String("__Key__"),
+				Value:        ptr.String("__Value__"),
+				ProviderType: types.ContextAttributeProviderType("IAM"),
+			},
+			{
+				Key:          ptr.String("__Key__"),
+				Value:        ptr.String("__Value__"),
+				ProviderType: types.ContextAttributeProviderType("IAM"),
+			},
+		},
+		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
+			Catalog: &types.CatalogResource{
+				Id: ptr.String("__Id__"),
+			},
+			Database: &types.DatabaseResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			Table: &types.TableResource{
+				CatalogId:     ptr.String("__CatalogId__"),
+				DatabaseName:  ptr.String("__DatabaseName__"),
+				Name:          ptr.String("__Name__"),
+				TableWildcard: &types.TableWildcard{},
+			},
+			TableWithColumns: &types.TableWithColumnsResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				DatabaseName: ptr.String("__DatabaseName__"),
+				Name:         ptr.String("__Name__"),
+				ColumnNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ColumnWildcard: &types.ColumnWildcard{
+					ExcludedColumnNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			DataLocation: &types.DataLocationResource{
+				CatalogId:   ptr.String("__CatalogId__"),
+				ResourceArn: ptr.String("__ResourceArn__"),
+			},
+			DataCellsFilter: &types.DataCellsFilterResource{
+				TableCatalogId: ptr.String("__TableCatalogId__"),
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				Name:           ptr.String("__Name__"),
+			},
+			LFTag: &types.LFTagKeyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				TagKey:    ptr.String("__TagKey__"),
+				TagValues: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			LFTagPolicy: &types.LFTagPolicyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.ResourceType("DATABASE"),
+				Expression: []types.LFTag{
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ExpressionName: ptr.String("__ExpressionName__"),
+			},
+			LFTagExpression: &types.LFTagExpressionResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.FederationSourceRetryableException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.FederationSourceRetryableException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "FederationSourceRetryableException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_GlueEncryptionException(t *testing.T) {
+	want := &types.GlueEncryptionException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GlueEncryptionException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AnalyzeAccess(context.Background(), &AnalyzeAccessInput{
+		Principal: &types.DataLakePrincipal{
+			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+		},
+		Groups: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ContextAttributes: []types.ContextAttribute{
+			{
+				Key:          ptr.String("__Key__"),
+				Value:        ptr.String("__Value__"),
+				ProviderType: types.ContextAttributeProviderType("IAM"),
+			},
+			{
+				Key:          ptr.String("__Key__"),
+				Value:        ptr.String("__Value__"),
+				ProviderType: types.ContextAttributeProviderType("IAM"),
+			},
+		},
+		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
+			Catalog: &types.CatalogResource{
+				Id: ptr.String("__Id__"),
+			},
+			Database: &types.DatabaseResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			Table: &types.TableResource{
+				CatalogId:     ptr.String("__CatalogId__"),
+				DatabaseName:  ptr.String("__DatabaseName__"),
+				Name:          ptr.String("__Name__"),
+				TableWildcard: &types.TableWildcard{},
+			},
+			TableWithColumns: &types.TableWithColumnsResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				DatabaseName: ptr.String("__DatabaseName__"),
+				Name:         ptr.String("__Name__"),
+				ColumnNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ColumnWildcard: &types.ColumnWildcard{
+					ExcludedColumnNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			DataLocation: &types.DataLocationResource{
+				CatalogId:   ptr.String("__CatalogId__"),
+				ResourceArn: ptr.String("__ResourceArn__"),
+			},
+			DataCellsFilter: &types.DataCellsFilterResource{
+				TableCatalogId: ptr.String("__TableCatalogId__"),
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				Name:           ptr.String("__Name__"),
+			},
+			LFTag: &types.LFTagKeyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				TagKey:    ptr.String("__TagKey__"),
+				TagValues: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			LFTagPolicy: &types.LFTagPolicyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.ResourceType("DATABASE"),
+				Expression: []types.LFTag{
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ExpressionName: ptr.String("__ExpressionName__"),
+			},
+			LFTagExpression: &types.LFTagExpressionResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5383,6 +7467,10 @@ func TestCheckResponseSnapshot_Error_InternalServiceException(t *testing.T) {
 	_, opErr := svc.AddLFTagsToResource(context.Background(), &AddLFTagsToResourceInput{
 		CatalogId: ptr.String("__CatalogId__"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -5453,6 +7541,16 @@ func TestCheckResponseSnapshot_Error_InternalServiceException(t *testing.T) {
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		LFTags: []types.LFTagPair{
@@ -5501,6 +7599,10 @@ func TestCheckResponseSnapshot_Error_InvalidInputException(t *testing.T) {
 	_, opErr := svc.AddLFTagsToResource(context.Background(), &AddLFTagsToResourceInput{
 		CatalogId: ptr.String("__CatalogId__"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -5571,6 +7673,16 @@ func TestCheckResponseSnapshot_Error_InvalidInputException(t *testing.T) {
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		LFTags: []types.LFTagPair{
@@ -5619,6 +7731,10 @@ func TestCheckResponseSnapshot_Error_OperationTimeoutException(t *testing.T) {
 	_, opErr := svc.AddLFTagsToResource(context.Background(), &AddLFTagsToResourceInput{
 		CatalogId: ptr.String("__CatalogId__"),
 		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
+			},
 			Catalog: &types.CatalogResource{
 				Id: ptr.String("__Id__"),
 			},
@@ -5689,6 +7805,16 @@ func TestCheckResponseSnapshot_Error_OperationTimeoutException(t *testing.T) {
 			LFTagExpression: &types.LFTagExpressionResource{
 				CatalogId: ptr.String("__CatalogId__"),
 				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
 			},
 		},
 		LFTags: []types.LFTagPair{
@@ -5819,28 +7945,102 @@ func TestCheckResponseSnapshot_Error_ResourceNumberLimitExceededException(t *tes
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateDataCellsFilter(context.Background(), &CreateDataCellsFilterInput{
-		TableData: &types.DataCellsFilter{
-			TableCatalogId: ptr.String("__TableCatalogId__"),
-			DatabaseName:   ptr.String("__DatabaseName__"),
-			TableName:      ptr.String("__TableName__"),
-			Name:           ptr.String("__Name__"),
-			RowFilter: &types.RowFilter{
-				FilterExpression: ptr.String("__FilterExpression__"),
-				AllRowsWildcard:  &types.AllRowsWildcard{},
+	_, opErr := svc.AttachRLSPolicy(context.Background(), &AttachRLSPolicyInput{
+		Name: ptr.String("__Name__"),
+		Resource: &types.Resource{
+			AnyResource: &types.AnyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.AnyResourceSupportedTypes("TABLE"),
 			},
-			ColumnNames: []string{
-				"__Member__",
-				"__Member__",
+			Catalog: &types.CatalogResource{
+				Id: ptr.String("__Id__"),
 			},
-			ColumnWildcard: &types.ColumnWildcard{
-				ExcludedColumnNames: []string{
+			Database: &types.DatabaseResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			Table: &types.TableResource{
+				CatalogId:     ptr.String("__CatalogId__"),
+				DatabaseName:  ptr.String("__DatabaseName__"),
+				Name:          ptr.String("__Name__"),
+				TableWildcard: &types.TableWildcard{},
+			},
+			TableWithColumns: &types.TableWithColumnsResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				DatabaseName: ptr.String("__DatabaseName__"),
+				Name:         ptr.String("__Name__"),
+				ColumnNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ColumnWildcard: &types.ColumnWildcard{
+					ExcludedColumnNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			DataLocation: &types.DataLocationResource{
+				CatalogId:   ptr.String("__CatalogId__"),
+				ResourceArn: ptr.String("__ResourceArn__"),
+			},
+			DataCellsFilter: &types.DataCellsFilterResource{
+				TableCatalogId: ptr.String("__TableCatalogId__"),
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				Name:           ptr.String("__Name__"),
+			},
+			LFTag: &types.LFTagKeyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				TagKey:    ptr.String("__TagKey__"),
+				TagValues: []string{
 					"__Member__",
 					"__Member__",
 				},
 			},
-			VersionId: ptr.String("__VersionId__"),
+			LFTagPolicy: &types.LFTagPolicyResource{
+				CatalogId:    ptr.String("__CatalogId__"),
+				ResourceType: types.ResourceType("DATABASE"),
+				Expression: []types.LFTag{
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						TagKey: ptr.String("__TagKey__"),
+						TagValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ExpressionName: ptr.String("__ExpressionName__"),
+			},
+			LFTagExpression: &types.LFTagExpressionResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			RLSPolicy: &types.RLSPolicyResource{
+				CatalogId: ptr.String("__CatalogId__"),
+				Name:      ptr.String("__Name__"),
+			},
+			UserDefinedFunction: &types.UserDefinedFunctionResource{
+				CatalogId:                   ptr.String("__CatalogId__"),
+				DatabaseName:                ptr.String("__DatabaseName__"),
+				Name:                        ptr.String("__Name__"),
+				UserDefinedFunctionWildcard: &types.UserDefinedFunctionWildcard{},
+			},
 		},
+		Principal: &types.DataLakePrincipal{
+			DataLakePrincipalIdentifier: ptr.String("__DataLakePrincipalIdentifier__"),
+		},
+		Condition: &types.Condition{
+			Expression: ptr.String("__Expression__"),
+		},
+		SetDefault: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

@@ -69,6 +69,11 @@ type PutPlaybackConfigurationInput struct {
 	// [Ad Suppression]: https://docs.aws.amazon.com/mediatailor/latest/ug/ad-behavior.html
 	AvailSuppression *types.AvailSuppression
 
+	// The beaconing configuration for this playback configuration, which controls
+	// whether MediaTailor includes beacons of its own in the ad tracking response. If
+	// you omit this setting, MediaTailor uses INSIGHTS .
+	BeaconingConfiguration *types.BeaconingConfiguration
+
 	// The configuration for bumpers. Bumpers are short audio or video clips that play
 	// at the start or before the end of an ad break. To learn more about bumpers, see [Bumpers]
 	// .
@@ -91,9 +96,10 @@ type PutPlaybackConfigurationInput struct {
 
 	// A map of lifecycle hook event names to function identifiers. The function
 	// mapping specifies which function MediaTailor executes at each lifecycle hook
-	// during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION , PRE_ADS_REQUEST
-	// , POST_ADS_RESPONSE , and PRE_MANIFEST_INSERTION . For more information, see [Functions lifecycle hooks]
-	// in the MediaTailor User Guide.
+	// during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION ,
+	// POST_ORIGIN_RESPONSE , PRE_ADS_REQUEST , POST_ADS_RESPONSE , and
+	// PRE_MANIFEST_INSERTION . For more information, see [Functions lifecycle hooks] in the MediaTailor User
+	// Guide.
 	//
 	// [Functions lifecycle hooks]: https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html
 	FunctionMapping map[string]string
@@ -190,6 +196,11 @@ func (v *PutPlaybackConfigurationInput) SerializeMembers(s smithy.ShapeSerialize
 		v.AvailSuppression.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.BeaconingConfiguration != nil {
+		s.WriteStruct(schemas.PutPlaybackConfigurationRequest_BeaconingConfiguration)
+		v.BeaconingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Bumper != nil {
 		s.WriteStruct(schemas.PutPlaybackConfigurationRequest_Bumper)
 		v.Bumper.SerializeMembers(s)
@@ -200,13 +211,17 @@ func (v *PutPlaybackConfigurationInput) SerializeMembers(s smithy.ShapeSerialize
 		v.CdnConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeConfigurationAliasesRequest(s, schemas.PutPlaybackConfigurationRequest_ConfigurationAliases, v.ConfigurationAliases)
+	if v.ConfigurationAliases != nil {
+		serializeConfigurationAliasesRequest(s, schemas.PutPlaybackConfigurationRequest_ConfigurationAliases, v.ConfigurationAliases)
+	}
 	if v.DashConfiguration != nil {
 		s.WriteStruct(schemas.PutPlaybackConfigurationRequest_DashConfiguration)
 		v.DashConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFunctionMapping(s, schemas.PutPlaybackConfigurationRequest_FunctionMapping, v.FunctionMapping)
+	if v.FunctionMapping != nil {
+		serializeFunctionMapping(s, schemas.PutPlaybackConfigurationRequest_FunctionMapping, v.FunctionMapping)
+	}
 	if v.InsertionMode != "" {
 		s.WriteString(schemas.PutPlaybackConfigurationRequest_InsertionMode, string(v.InsertionMode))
 	}
@@ -229,7 +244,9 @@ func (v *PutPlaybackConfigurationInput) SerializeMembers(s smithy.ShapeSerialize
 	if v.SlateAdUrl != nil {
 		s.WriteString(schemas.PutPlaybackConfigurationRequest_SlateAdUrl, *v.SlateAdUrl)
 	}
-	serialize__mapOf__string(s, schemas.PutPlaybackConfigurationRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.PutPlaybackConfigurationRequest_Tags, v.Tags)
+	}
 	if v.TranscodeProfileName != nil {
 		s.WriteString(schemas.PutPlaybackConfigurationRequest_TranscodeProfileName, *v.TranscodeProfileName)
 	}
@@ -263,6 +280,9 @@ func (v *PutPlaybackConfigurationInput) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.PutPlaybackConfigurationRequest_AvailSuppression:
 			v.AvailSuppression = &types.AvailSuppression{}
 			return v.AvailSuppression.Deserialize(d)
+		case schemas.PutPlaybackConfigurationRequest_BeaconingConfiguration:
+			v.BeaconingConfiguration = &types.BeaconingConfiguration{}
+			return v.BeaconingConfiguration.Deserialize(d)
 		case schemas.PutPlaybackConfigurationRequest_Bumper:
 			v.Bumper = &types.Bumper{}
 			return v.Bumper.Deserialize(d)
@@ -349,6 +369,10 @@ type PutPlaybackConfigurationOutput struct {
 	// [Ad Suppression]: https://docs.aws.amazon.com/mediatailor/latest/ug/ad-behavior.html
 	AvailSuppression *types.AvailSuppression
 
+	// The beaconing configuration for this playback configuration, which controls
+	// whether MediaTailor includes beacons of its own in the ad tracking response.
+	BeaconingConfiguration *types.BeaconingConfiguration
+
 	// The configuration for bumpers. Bumpers are short audio or video clips that play
 	// at the start or before the end of an ad break. To learn more about bumpers, see [Bumpers]
 	// .
@@ -379,9 +403,10 @@ type PutPlaybackConfigurationOutput struct {
 
 	// A map of lifecycle hook event names to function identifiers. The function
 	// mapping specifies which function MediaTailor executes at each lifecycle hook
-	// during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION , PRE_ADS_REQUEST
-	// , POST_ADS_RESPONSE , and PRE_MANIFEST_INSERTION . For more information, see [Functions lifecycle hooks]
-	// in the MediaTailor User Guide.
+	// during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION ,
+	// POST_ORIGIN_RESPONSE , PRE_ADS_REQUEST , POST_ADS_RESPONSE , and
+	// PRE_MANIFEST_INSERTION . For more information, see [Functions lifecycle hooks] in the MediaTailor User
+	// Guide.
 	//
 	// [Functions lifecycle hooks]: https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html
 	FunctionMapping map[string]string
@@ -501,6 +526,11 @@ func (v *PutPlaybackConfigurationOutput) SerializeMembers(s smithy.ShapeSerializ
 		v.AvailSuppression.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.BeaconingConfiguration != nil {
+		s.WriteStruct(schemas.PutPlaybackConfigurationResponse_BeaconingConfiguration)
+		v.BeaconingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Bumper != nil {
 		s.WriteStruct(schemas.PutPlaybackConfigurationResponse_Bumper)
 		v.Bumper.SerializeMembers(s)
@@ -511,7 +541,9 @@ func (v *PutPlaybackConfigurationOutput) SerializeMembers(s smithy.ShapeSerializ
 		v.CdnConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeConfigurationAliasesResponse(s, schemas.PutPlaybackConfigurationResponse_ConfigurationAliases, v.ConfigurationAliases)
+	if v.ConfigurationAliases != nil {
+		serializeConfigurationAliasesResponse(s, schemas.PutPlaybackConfigurationResponse_ConfigurationAliases, v.ConfigurationAliases)
+	}
 	if v.DashConfiguration != nil {
 		s.WriteStruct(schemas.PutPlaybackConfigurationResponse_DashConfiguration)
 		v.DashConfiguration.SerializeMembers(s)
@@ -523,7 +555,9 @@ func (v *PutPlaybackConfigurationOutput) SerializeMembers(s smithy.ShapeSerializ
 	if v.DualStackSessionInitializationEndpointPrefix != nil {
 		s.WriteString(schemas.PutPlaybackConfigurationResponse_DualStackSessionInitializationEndpointPrefix, *v.DualStackSessionInitializationEndpointPrefix)
 	}
-	serializeFunctionMapping(s, schemas.PutPlaybackConfigurationResponse_FunctionMapping, v.FunctionMapping)
+	if v.FunctionMapping != nil {
+		serializeFunctionMapping(s, schemas.PutPlaybackConfigurationResponse_FunctionMapping, v.FunctionMapping)
+	}
 	if v.HlsConfiguration != nil {
 		s.WriteStruct(schemas.PutPlaybackConfigurationResponse_HlsConfiguration)
 		v.HlsConfiguration.SerializeMembers(s)
@@ -565,7 +599,9 @@ func (v *PutPlaybackConfigurationOutput) SerializeMembers(s smithy.ShapeSerializ
 	if v.SlateAdUrl != nil {
 		s.WriteString(schemas.PutPlaybackConfigurationResponse_SlateAdUrl, *v.SlateAdUrl)
 	}
-	serialize__mapOf__string(s, schemas.PutPlaybackConfigurationResponse_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.PutPlaybackConfigurationResponse_Tags, v.Tags)
+	}
 	if v.TranscodeProfileName != nil {
 		s.WriteString(schemas.PutPlaybackConfigurationResponse_TranscodeProfileName, *v.TranscodeProfileName)
 	}
@@ -599,6 +635,9 @@ func (v *PutPlaybackConfigurationOutput) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.PutPlaybackConfigurationResponse_AvailSuppression:
 			v.AvailSuppression = &types.AvailSuppression{}
 			return v.AvailSuppression.Deserialize(d)
+		case schemas.PutPlaybackConfigurationResponse_BeaconingConfiguration:
+			v.BeaconingConfiguration = &types.BeaconingConfiguration{}
+			return v.BeaconingConfiguration.Deserialize(d)
 		case schemas.PutPlaybackConfigurationResponse_Bumper:
 			v.Bumper = &types.Bumper{}
 			return v.Bumper.Deserialize(d)

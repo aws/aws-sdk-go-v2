@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -15,11 +16,11 @@ import (
 )
 
 // Associate your S3 Access Grants instance with an Amazon Web Services IAM
-// Identity Center instance. Use this action if you want to create access grants
-// for users or groups from your corporate identity directory. First, you must add
-// your corporate identity directory to Amazon Web Services IAM Identity Center.
-// Then, you can associate this IAM Identity Center instance with your S3 Access
-// Grants instance.
+// Identity Center instance. IAM Identity Center instances, including new ones, use
+// the legacy experience until you turn on the [simplified experience for trusted identity propagation]. You need this association only if
+// your instance uses the legacy experience. If your instance uses the simplified
+// experience, or if your users sign in through IAM federation, you don't need an
+// association.
 //
 // Permissions You must have the s3:AssociateAccessGrantsIdentityCenter permission
 // to use this operation.
@@ -27,6 +28,8 @@ import (
 // Additional Permissions You must also have the following permissions:
 // sso:CreateApplication , sso:PutApplicationGrant , and
 // sso:PutApplicationAuthenticationMethod .
+//
+// [simplified experience for trusted identity propagation]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
 func (c *Client) AssociateAccessGrantsIdentityCenter(ctx context.Context, params *AssociateAccessGrantsIdentityCenterInput, optFns ...func(*Options)) (*AssociateAccessGrantsIdentityCenterOutput, error) {
 	if params == nil {
 		params = &AssociateAccessGrantsIdentityCenterInput{}
@@ -63,6 +66,20 @@ type AssociateAccessGrantsIdentityCenterInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateAccessGrantsIdentityCenterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateAccessGrantsIdentityCenterRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateAccessGrantsIdentityCenterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.AssociateAccessGrantsIdentityCenterRequest_AccountId, *v.AccountId)
+	}
+	if v.IdentityCenterArn != nil {
+		s.WriteString(schemas.AssociateAccessGrantsIdentityCenterRequest_IdentityCenterArn, *v.IdentityCenterArn)
+	}
+}
 func (in *AssociateAccessGrantsIdentityCenterInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -76,13 +93,26 @@ type AssociateAccessGrantsIdentityCenterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateAccessGrantsIdentityCenterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateAccessGrantsIdentityCenterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AssociateAccessGrantsIdentityCenterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateAccessGrantsIdentityCenterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpAssociateAccessGrantsIdentityCenter{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateAccessGrantsIdentityCenter, schemas.AssociateAccessGrantsIdentityCenterRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpAssociateAccessGrantsIdentityCenter{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateAccessGrantsIdentityCenter, schemas.AssociateAccessGrantsIdentityCenterRequest, nil), output: &AssociateAccessGrantsIdentityCenterOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

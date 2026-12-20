@@ -29,6 +29,7 @@ func (c *Client) ListSolutions(ctx context.Context, params *ListSolutionsInput, 
 	return out, nil
 }
 
+// Contains the request parameters for the ListSolutions operation.
 type ListSolutionsInput struct {
 
 	// Specifies the catalog associated with the request. This field takes a string
@@ -82,12 +83,18 @@ func (v *ListSolutionsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListSolutionsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsMarketplaceSolutionArnList(s, schemas.ListSolutionsRequest_AwsMarketplaceSolutionArn, v.AwsMarketplaceSolutionArn)
+	if v.AwsMarketplaceSolutionArn != nil {
+		serializeAwsMarketplaceSolutionArnList(s, schemas.ListSolutionsRequest_AwsMarketplaceSolutionArn, v.AwsMarketplaceSolutionArn)
+	}
 	if v.Catalog != nil {
 		s.WriteString(schemas.ListSolutionsRequest_Catalog, *v.Catalog)
 	}
-	serializeStringList(s, schemas.ListSolutionsRequest_Category, v.Category)
-	serializeSolutionIdentifiers(s, schemas.ListSolutionsRequest_Identifier, v.Identifier)
+	if v.Category != nil {
+		serializeStringList(s, schemas.ListSolutionsRequest_Category, v.Category)
+	}
+	if v.Identifier != nil {
+		serializeSolutionIdentifiers(s, schemas.ListSolutionsRequest_Identifier, v.Identifier)
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.ListSolutionsRequest_MaxResults, *v.MaxResults)
 	}
@@ -99,9 +106,12 @@ func (v *ListSolutionsInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Sort.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFilterStatus(s, schemas.ListSolutionsRequest_Status, v.Status)
+	if v.Status != nil {
+		serializeFilterStatus(s, schemas.ListSolutionsRequest_Status, v.Status)
+	}
 }
 
+// Contains the response that the ListSolutions action returns.
 type ListSolutionsOutput struct {
 
 	// An array with minimal details for solutions matching the request criteria.
@@ -130,7 +140,9 @@ func (v *ListSolutionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListSolutionsResponse_NextToken, *v.NextToken)
 	}
-	serializeSolutionList(s, schemas.ListSolutionsResponse_SolutionSummaries, v.SolutionSummaries)
+	if v.SolutionSummaries != nil {
+		serializeSolutionList(s, schemas.ListSolutionsResponse_SolutionSummaries, v.SolutionSummaries)
+	}
 }
 func (v *ListSolutionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListSolutionsResponse, func(s *smithy.Schema) error {

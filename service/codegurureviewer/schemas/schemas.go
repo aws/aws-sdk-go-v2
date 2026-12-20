@@ -4,1651 +4,1419 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateRepository = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "AssociateRepository",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/associations",
-	Code: 200})
-
-var CreateCodeReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CreateCodeReview",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/codereviews",
-	Code: 200})
-
-var DescribeCodeReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DescribeCodeReview",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/codereviews/{CodeReviewArn}",
-	Code: 200})
-
-var DescribeRecommendationFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DescribeRecommendationFeedback",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/feedback/{CodeReviewArn}",
-	Code: 200})
-
-var DescribeRepositoryAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DescribeRepositoryAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/associations/{AssociationArn}",
-	Code: 200})
-
-var DisassociateRepository = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DisassociateRepository",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/associations/{AssociationArn}",
-	Code: 200})
-
-var ListCodeReviews = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListCodeReviews",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/codereviews",
-	Code: 200})
-
-var ListRecommendationFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRecommendationFeedback",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/feedback/{CodeReviewArn}/RecommendationFeedback",
-	Code: 200})
-
-var ListRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/codereviews/{CodeReviewArn}/Recommendations",
-	Code: 200})
-
-var ListRepositoryAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRepositoryAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/associations",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var PutRecommendationFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "PutRecommendationFeedback",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/feedback",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var _AWSGuruFrontendService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "AWSGuruFrontendService",
-}, smithy.ShapeTypeService, 0)
-
-var AWSGuruFrontendService = smithy.NewServiceSchema(_AWSGuruFrontendService, "2019-09-19")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var AnalysisType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "AnalysisType",
-}, smithy.ShapeTypeEnum, 2)
-var AnalysisType_SECURITY *smithy.Schema
-
-var AnalysisType_CODE_QUALITY *smithy.Schema
-
-var _AnalysisTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "AnalysisTypes",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisTypes_member *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _AssociationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "AssociationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AssociationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "AssociationId",
-}, smithy.ShapeTypeString, 0)
-
-var BranchDiffSourceCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "BranchDiffSourceCodeType",
-}, smithy.ShapeTypeStructure, 2)
-var BranchDiffSourceCodeType_SourceBranchName *smithy.Schema
-
-var BranchDiffSourceCodeType_DestinationBranchName *smithy.Schema
-
-var _BranchName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "BranchName",
-}, smithy.ShapeTypeString, 0)
-
-var _BuildArtifactsObjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "BuildArtifactsObjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0)
-
-var CodeArtifacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CodeArtifacts",
-}, smithy.ShapeTypeStructure, 2)
-var CodeArtifacts_SourceCodeArtifactsObjectKey *smithy.Schema
-
-var CodeArtifacts_BuildArtifactsObjectKey *smithy.Schema
-
-var CodeCommitRepository = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CodeCommitRepository",
-}, smithy.ShapeTypeStructure, 1)
-var CodeCommitRepository_Name *smithy.Schema
-
-var CodeReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CodeReview",
-}, smithy.ShapeTypeStructure, 16)
-var CodeReview_Name *smithy.Schema
-
-var CodeReview_CodeReviewArn *smithy.Schema
-
-var CodeReview_RepositoryName *smithy.Schema
-
-var CodeReview_Owner *smithy.Schema
-
-var CodeReview_ProviderType *smithy.Schema
-
-var CodeReview_State *smithy.Schema
-
-var CodeReview_StateReason *smithy.Schema
-
-var CodeReview_CreatedTimeStamp *smithy.Schema
-
-var CodeReview_LastUpdatedTimeStamp *smithy.Schema
-
-var CodeReview_Type *smithy.Schema
-
-var CodeReview_PullRequestId *smithy.Schema
-
-var CodeReview_SourceCodeType *smithy.Schema
-
-var CodeReview_AssociationArn *smithy.Schema
-
-var CodeReview_Metrics *smithy.Schema
-
-var CodeReview_AnalysisTypes *smithy.Schema
-
-var CodeReview_ConfigFileState *smithy.Schema
-
-var _CodeReviewName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CodeReviewName",
-}, smithy.ShapeTypeString, 0)
-
-var _CodeReviewSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CodeReviewSummaries",
-}, smithy.ShapeTypeList, 1)
-var _CodeReviewSummaries_member *smithy.Schema
-
-var CodeReviewSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CodeReviewSummary",
-}, smithy.ShapeTypeStructure, 12)
-var CodeReviewSummary_Name *smithy.Schema
-
-var CodeReviewSummary_CodeReviewArn *smithy.Schema
-
-var CodeReviewSummary_RepositoryName *smithy.Schema
-
-var CodeReviewSummary_Owner *smithy.Schema
-
-var CodeReviewSummary_ProviderType *smithy.Schema
-
-var CodeReviewSummary_State *smithy.Schema
-
-var CodeReviewSummary_CreatedTimeStamp *smithy.Schema
-
-var CodeReviewSummary_LastUpdatedTimeStamp *smithy.Schema
-
-var CodeReviewSummary_Type *smithy.Schema
-
-var CodeReviewSummary_PullRequestId *smithy.Schema
-
-var CodeReviewSummary_MetricsSummary *smithy.Schema
-
-var CodeReviewSummary_SourceCodeType *smithy.Schema
-
-var CodeReviewType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CodeReviewType",
-}, smithy.ShapeTypeStructure, 2)
-var CodeReviewType_RepositoryAnalysis *smithy.Schema
-
-var CodeReviewType_AnalysisTypes *smithy.Schema
-
-var CommitDiffSourceCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CommitDiffSourceCodeType",
-}, smithy.ShapeTypeStructure, 3)
-var CommitDiffSourceCodeType_SourceCommit *smithy.Schema
-
-var CommitDiffSourceCodeType_DestinationCommit *smithy.Schema
-
-var CommitDiffSourceCodeType_MergeBaseCommit *smithy.Schema
-
-var _CommitId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CommitId",
-}, smithy.ShapeTypeString, 0)
-
-var ConfigFileState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ConfigFileState",
-}, smithy.ShapeTypeEnum, 3)
-var ConfigFileState_PRESENT *smithy.Schema
-
-var ConfigFileState_ABSENT *smithy.Schema
-
-var ConfigFileState_PRESENT_WITH_ERRORS *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var _ConnectionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ConnectionArn",
-}, smithy.ShapeTypeString, 0)
-
-var EncryptionOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "EncryptionOption",
-}, smithy.ShapeTypeEnum, 2)
-var EncryptionOption_AoCmk *smithy.Schema
-
-var EncryptionOption_CmCmk *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var EventInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "EventInfo",
-}, smithy.ShapeTypeStructure, 2)
-var EventInfo_Name *smithy.Schema
-
-var EventInfo_State *smithy.Schema
-
-var _EventName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "EventName",
-}, smithy.ShapeTypeString, 0)
-
-var _EventState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "EventState",
-}, smithy.ShapeTypeString, 0)
-
-var _FilePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "FilePath",
-}, smithy.ShapeTypeString, 0)
-
-var _FindingsCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "FindingsCount",
-}, smithy.ShapeTypeLong, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var JobState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "JobState",
-}, smithy.ShapeTypeEnum, 4)
-var JobState_COMPLETED *smithy.Schema
-
-var JobState_PENDING *smithy.Schema
-
-var JobState_FAILED *smithy.Schema
-
-var JobState_DELETING *smithy.Schema
-
-var _JobStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "JobStates",
-}, smithy.ShapeTypeList, 1)
-var _JobStates_member *smithy.Schema
-
-var KMSKeyDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "KMSKeyDetails",
-}, smithy.ShapeTypeStructure, 2)
-var KMSKeyDetails_KMSKeyId *smithy.Schema
-
-var KMSKeyDetails_EncryptionOption *smithy.Schema
-
-var _KMSKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "KMSKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var _LineNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "LineNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LinesOfCodeCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "LinesOfCodeCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _ListCodeReviewsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListCodeReviewsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListRecommendationsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRecommendationsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LongDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "LongDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var Metrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Metrics",
-}, smithy.ShapeTypeStructure, 3)
-var Metrics_MeteredLinesOfCodeCount *smithy.Schema
-
-var Metrics_SuppressedLinesOfCodeCount *smithy.Schema
-
-var Metrics_FindingsCount *smithy.Schema
-
-var MetricsSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "MetricsSummary",
-}, smithy.ShapeTypeStructure, 3)
-var MetricsSummary_MeteredLinesOfCodeCount *smithy.Schema
-
-var MetricsSummary_SuppressedLinesOfCodeCount *smithy.Schema
-
-var MetricsSummary_FindingsCount *smithy.Schema
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var _Names = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Names",
-}, smithy.ShapeTypeList, 1)
-var _Names_member *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Message *smithy.Schema
-
-var _Owner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Owner",
-}, smithy.ShapeTypeString, 0)
-
-var _Owners = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Owners",
-}, smithy.ShapeTypeList, 1)
-var _Owners_member *smithy.Schema
-
-var ProviderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ProviderType",
-}, smithy.ShapeTypeEnum, 5)
-var ProviderType_CODE_COMMIT *smithy.Schema
-
-var ProviderType_GIT_HUB *smithy.Schema
-
-var ProviderType_BITBUCKET *smithy.Schema
-
-var ProviderType_GIT_HUB_ENTERPRISE_SERVER *smithy.Schema
-
-var ProviderType_S3_BUCKET *smithy.Schema
-
-var _ProviderTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ProviderTypes",
-}, smithy.ShapeTypeList, 1)
-var _ProviderTypes_member *smithy.Schema
-
-var _PullRequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "PullRequestId",
-}, smithy.ShapeTypeString, 0)
-
-var Reaction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Reaction",
-}, smithy.ShapeTypeEnum, 2)
-var Reaction_THUMBS_UP *smithy.Schema
-
-var Reaction_THUMBS_DOWN *smithy.Schema
-
-var _Reactions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Reactions",
-}, smithy.ShapeTypeList, 1)
-var _Reactions_member *smithy.Schema
-
-var RecommendationCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RecommendationCategory",
-}, smithy.ShapeTypeEnum, 11)
-var RecommendationCategory_AWS_BEST_PRACTICES *smithy.Schema
-
-var RecommendationCategory_AWS_CLOUDFORMATION_ISSUES *smithy.Schema
-
-var RecommendationCategory_DUPLICATE_CODE *smithy.Schema
-
-var RecommendationCategory_CODE_MAINTENANCE_ISSUES *smithy.Schema
-
-var RecommendationCategory_CONCURRENCY_ISSUES *smithy.Schema
-
-var RecommendationCategory_INPUT_VALIDATIONS *smithy.Schema
-
-var RecommendationCategory_PYTHON_BEST_PRACTICES *smithy.Schema
-
-var RecommendationCategory_JAVA_BEST_PRACTICES *smithy.Schema
-
-var RecommendationCategory_RESOURCE_LEAKS *smithy.Schema
-
-var RecommendationCategory_SECURITY_ISSUES *smithy.Schema
-
-var RecommendationCategory_CODE_INCONSISTENCIES *smithy.Schema
-
-var RecommendationFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RecommendationFeedback",
-}, smithy.ShapeTypeStructure, 6)
-var RecommendationFeedback_CodeReviewArn *smithy.Schema
-
-var RecommendationFeedback_RecommendationId *smithy.Schema
-
-var RecommendationFeedback_Reactions *smithy.Schema
-
-var RecommendationFeedback_UserId *smithy.Schema
-
-var RecommendationFeedback_CreatedTimeStamp *smithy.Schema
-
-var RecommendationFeedback_LastUpdatedTimeStamp *smithy.Schema
-
-var _RecommendationFeedbackSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RecommendationFeedbackSummaries",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationFeedbackSummaries_member *smithy.Schema
-
-var RecommendationFeedbackSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RecommendationFeedbackSummary",
-}, smithy.ShapeTypeStructure, 3)
-var RecommendationFeedbackSummary_RecommendationId *smithy.Schema
-
-var RecommendationFeedbackSummary_Reactions *smithy.Schema
-
-var RecommendationFeedbackSummary_UserId *smithy.Schema
-
-var _RecommendationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RecommendationId",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendationIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RecommendationIds",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationIds_member *smithy.Schema
-
-var _RecommendationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RecommendationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationSummaries_member *smithy.Schema
-
-var RecommendationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RecommendationSummary",
-}, smithy.ShapeTypeStructure, 8)
-var RecommendationSummary_FilePath *smithy.Schema
-
-var RecommendationSummary_RecommendationId *smithy.Schema
-
-var RecommendationSummary_StartLine *smithy.Schema
-
-var RecommendationSummary_EndLine *smithy.Schema
-
-var RecommendationSummary_Description *smithy.Schema
-
-var RecommendationSummary_RecommendationCategory *smithy.Schema
-
-var RecommendationSummary_RuleMetadata *smithy.Schema
-
-var RecommendationSummary_Severity *smithy.Schema
-
-var Repository = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Repository",
-}, smithy.ShapeTypeStructure, 4)
-var Repository_CodeCommit *smithy.Schema
-
-var Repository_Bitbucket *smithy.Schema
-
-var Repository_GitHubEnterpriseServer *smithy.Schema
-
-var Repository_S3Bucket *smithy.Schema
-
-var RepositoryAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RepositoryAnalysis",
-}, smithy.ShapeTypeStructure, 2)
-var RepositoryAnalysis_RepositoryHead *smithy.Schema
-
-var RepositoryAnalysis_SourceCodeType *smithy.Schema
-
-var RepositoryAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RepositoryAssociation",
-}, smithy.ShapeTypeStructure, 12)
-var RepositoryAssociation_AssociationId *smithy.Schema
-
-var RepositoryAssociation_AssociationArn *smithy.Schema
-
-var RepositoryAssociation_ConnectionArn *smithy.Schema
-
-var RepositoryAssociation_Name *smithy.Schema
-
-var RepositoryAssociation_Owner *smithy.Schema
-
-var RepositoryAssociation_ProviderType *smithy.Schema
-
-var RepositoryAssociation_State *smithy.Schema
-
-var RepositoryAssociation_StateReason *smithy.Schema
-
-var RepositoryAssociation_LastUpdatedTimeStamp *smithy.Schema
-
-var RepositoryAssociation_CreatedTimeStamp *smithy.Schema
-
-var RepositoryAssociation_KMSKeyDetails *smithy.Schema
-
-var RepositoryAssociation_S3RepositoryDetails *smithy.Schema
-
-var RepositoryAssociationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RepositoryAssociationState",
-}, smithy.ShapeTypeEnum, 5)
-var RepositoryAssociationState_ASSOCIATED *smithy.Schema
-
-var RepositoryAssociationState_ASSOCIATING *smithy.Schema
-
-var RepositoryAssociationState_FAILED *smithy.Schema
-
-var RepositoryAssociationState_DISASSOCIATING *smithy.Schema
-
-var RepositoryAssociationState_DISASSOCIATED *smithy.Schema
-
-var _RepositoryAssociationStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RepositoryAssociationStates",
-}, smithy.ShapeTypeList, 1)
-var _RepositoryAssociationStates_member *smithy.Schema
-
-var _RepositoryAssociationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RepositoryAssociationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _RepositoryAssociationSummaries_member *smithy.Schema
-
-var RepositoryAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RepositoryAssociationSummary",
-}, smithy.ShapeTypeStructure, 8)
-var RepositoryAssociationSummary_AssociationArn *smithy.Schema
-
-var RepositoryAssociationSummary_ConnectionArn *smithy.Schema
-
-var RepositoryAssociationSummary_LastUpdatedTimeStamp *smithy.Schema
-
-var RepositoryAssociationSummary_AssociationId *smithy.Schema
-
-var RepositoryAssociationSummary_Name *smithy.Schema
-
-var RepositoryAssociationSummary_Owner *smithy.Schema
-
-var RepositoryAssociationSummary_ProviderType *smithy.Schema
-
-var RepositoryAssociationSummary_State *smithy.Schema
-
-var RepositoryHeadSourceCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RepositoryHeadSourceCodeType",
-}, smithy.ShapeTypeStructure, 1)
-var RepositoryHeadSourceCodeType_BranchName *smithy.Schema
-
-var _RepositoryNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RepositoryNames",
-}, smithy.ShapeTypeList, 1)
-var _RepositoryNames_member *smithy.Schema
-
-var _Requester = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Requester",
-}, smithy.ShapeTypeString, 0)
-
-var _RequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RequestId",
-}, smithy.ShapeTypeString, 0)
-
-var RequestMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RequestMetadata",
-}, smithy.ShapeTypeStructure, 4)
-var RequestMetadata_RequestId *smithy.Schema
-
-var RequestMetadata_Requester *smithy.Schema
-
-var RequestMetadata_EventInfo *smithy.Schema
-
-var RequestMetadata_VendorName *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var _RuleId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RuleId",
-}, smithy.ShapeTypeString, 0)
-
-var RuleMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RuleMetadata",
-}, smithy.ShapeTypeStructure, 5)
-var RuleMetadata_RuleId *smithy.Schema
-
-var RuleMetadata_RuleName *smithy.Schema
-
-var RuleMetadata_ShortDescription *smithy.Schema
-
-var RuleMetadata_LongDescription *smithy.Schema
-
-var RuleMetadata_RuleTags *smithy.Schema
-
-var _RuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RuleName",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RuleTag",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "RuleTags",
-}, smithy.ShapeTypeList, 1)
-var _RuleTags_member *smithy.Schema
-
-var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "S3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var S3BucketRepository = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "S3BucketRepository",
-}, smithy.ShapeTypeStructure, 2)
-var S3BucketRepository_Name *smithy.Schema
-
-var S3BucketRepository_Details *smithy.Schema
-
-var S3Repository = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "S3Repository",
-}, smithy.ShapeTypeStructure, 2)
-var S3Repository_Name *smithy.Schema
-
-var S3Repository_BucketName *smithy.Schema
-
-var S3RepositoryDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "S3RepositoryDetails",
-}, smithy.ShapeTypeStructure, 2)
-var S3RepositoryDetails_BucketName *smithy.Schema
-
-var S3RepositoryDetails_CodeArtifacts *smithy.Schema
-
-var Severity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Severity",
-}, smithy.ShapeTypeEnum, 5)
-var Severity_INFO *smithy.Schema
-
-var Severity_LOW *smithy.Schema
-
-var Severity_MEDIUM *smithy.Schema
-
-var Severity_HIGH *smithy.Schema
-
-var Severity_CRITICAL *smithy.Schema
-
-var _ShortDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ShortDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _SourceCodeArtifactsObjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "SourceCodeArtifactsObjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var SourceCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "SourceCodeType",
-}, smithy.ShapeTypeStructure, 5)
-var SourceCodeType_CommitDiff *smithy.Schema
-
-var SourceCodeType_RepositoryHead *smithy.Schema
-
-var SourceCodeType_BranchDiff *smithy.Schema
-
-var SourceCodeType_S3BucketRepository *smithy.Schema
-
-var SourceCodeType_RequestMetadata *smithy.Schema
-
-var _StateReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "StateReason",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Text = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Text",
-}, smithy.ShapeTypeString, 0)
-
-var ThirdPartySourceRepository = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ThirdPartySourceRepository",
-}, smithy.ShapeTypeStructure, 3)
-var ThirdPartySourceRepository_Name *smithy.Schema
-
-var ThirdPartySourceRepository_ConnectionArn *smithy.Schema
-
-var ThirdPartySourceRepository_Owner *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _TimeStamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "TimeStamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var Type = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "Type",
-}, smithy.ShapeTypeEnum, 2)
-var Type_PULL_REQUEST *smithy.Schema
-
-var Type_REPOSITORY_ANALYSIS *smithy.Schema
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0)
-
-var _UserIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "UserIds",
-}, smithy.ShapeTypeList, 1)
-var _UserIds_member *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var VendorName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "VendorName",
-}, smithy.ShapeTypeEnum, 3)
-var VendorName_GITHUB *smithy.Schema
-
-var VendorName_GITLAB *smithy.Schema
-
-var VendorName_NATIVE_S3 *smithy.Schema
-
-var AssociateRepositoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "AssociateRepositoryRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateRepositoryRequest_Repository *smithy.Schema
-
-var AssociateRepositoryRequest_ClientRequestToken *smithy.Schema
-
-var AssociateRepositoryRequest_Tags *smithy.Schema
-
-var AssociateRepositoryRequest_KMSKeyDetails *smithy.Schema
-
-var AssociateRepositoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "AssociateRepositoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateRepositoryResponse_RepositoryAssociation *smithy.Schema
-
-var AssociateRepositoryResponse_Tags *smithy.Schema
-
-var CreateCodeReviewRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CreateCodeReviewRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCodeReviewRequest_Name *smithy.Schema
-
-var CreateCodeReviewRequest_RepositoryAssociationArn *smithy.Schema
-
-var CreateCodeReviewRequest_Type *smithy.Schema
-
-var CreateCodeReviewRequest_ClientRequestToken *smithy.Schema
-
-var CreateCodeReviewResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "CreateCodeReviewResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCodeReviewResponse_CodeReview *smithy.Schema
-
-var DescribeCodeReviewRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DescribeCodeReviewRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCodeReviewRequest_CodeReviewArn *smithy.Schema
-
-var DescribeCodeReviewResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DescribeCodeReviewResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCodeReviewResponse_CodeReview *smithy.Schema
-
-var DescribeRecommendationFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DescribeRecommendationFeedbackRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeRecommendationFeedbackRequest_CodeReviewArn *smithy.Schema
-
-var DescribeRecommendationFeedbackRequest_RecommendationId *smithy.Schema
-
-var DescribeRecommendationFeedbackRequest_UserId *smithy.Schema
-
-var DescribeRecommendationFeedbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DescribeRecommendationFeedbackResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRecommendationFeedbackResponse_RecommendationFeedback *smithy.Schema
-
-var DescribeRepositoryAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DescribeRepositoryAssociationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRepositoryAssociationRequest_AssociationArn *smithy.Schema
-
-var DescribeRepositoryAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DescribeRepositoryAssociationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeRepositoryAssociationResponse_RepositoryAssociation *smithy.Schema
-
-var DescribeRepositoryAssociationResponse_Tags *smithy.Schema
-
-var DisassociateRepositoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DisassociateRepositoryRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateRepositoryRequest_AssociationArn *smithy.Schema
-
-var DisassociateRepositoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "DisassociateRepositoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateRepositoryResponse_RepositoryAssociation *smithy.Schema
-
-var DisassociateRepositoryResponse_Tags *smithy.Schema
-
-var ListCodeReviewsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListCodeReviewsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListCodeReviewsRequest_ProviderTypes *smithy.Schema
-
-var ListCodeReviewsRequest_States *smithy.Schema
-
-var ListCodeReviewsRequest_RepositoryNames *smithy.Schema
-
-var ListCodeReviewsRequest_Type *smithy.Schema
-
-var ListCodeReviewsRequest_MaxResults *smithy.Schema
-
-var ListCodeReviewsRequest_NextToken *smithy.Schema
-
-var ListCodeReviewsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListCodeReviewsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCodeReviewsResponse_CodeReviewSummaries *smithy.Schema
-
-var ListCodeReviewsResponse_NextToken *smithy.Schema
-
-var ListRecommendationFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRecommendationFeedbackRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListRecommendationFeedbackRequest_NextToken *smithy.Schema
-
-var ListRecommendationFeedbackRequest_MaxResults *smithy.Schema
-
-var ListRecommendationFeedbackRequest_CodeReviewArn *smithy.Schema
-
-var ListRecommendationFeedbackRequest_UserIds *smithy.Schema
-
-var ListRecommendationFeedbackRequest_RecommendationIds *smithy.Schema
-
-var ListRecommendationFeedbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRecommendationFeedbackResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRecommendationFeedbackResponse_RecommendationFeedbackSummaries *smithy.Schema
-
-var ListRecommendationFeedbackResponse_NextToken *smithy.Schema
-
-var ListRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListRecommendationsRequest_NextToken *smithy.Schema
-
-var ListRecommendationsRequest_MaxResults *smithy.Schema
-
-var ListRecommendationsRequest_CodeReviewArn *smithy.Schema
-
-var ListRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRecommendationsResponse_RecommendationSummaries *smithy.Schema
-
-var ListRecommendationsResponse_NextToken *smithy.Schema
-
-var ListRepositoryAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRepositoryAssociationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListRepositoryAssociationsRequest_ProviderTypes *smithy.Schema
-
-var ListRepositoryAssociationsRequest_States *smithy.Schema
-
-var ListRepositoryAssociationsRequest_Names *smithy.Schema
-
-var ListRepositoryAssociationsRequest_Owners *smithy.Schema
-
-var ListRepositoryAssociationsRequest_MaxResults *smithy.Schema
-
-var ListRepositoryAssociationsRequest_NextToken *smithy.Schema
-
-var ListRepositoryAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListRepositoryAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRepositoryAssociationsResponse_RepositoryAssociationSummaries *smithy.Schema
-
-var ListRepositoryAssociationsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var PutRecommendationFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "PutRecommendationFeedbackRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutRecommendationFeedbackRequest_CodeReviewArn *smithy.Schema
-
-var PutRecommendationFeedbackRequest_RecommendationId *smithy.Schema
-
-var PutRecommendationFeedbackRequest_Reactions *smithy.Schema
-
-var PutRecommendationFeedbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "PutRecommendationFeedbackResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codegurureviewer",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	AnalysisType_SECURITY = AnalysisType.AddMember("SECURITY", smithyprelude.Unit)
-
-	AnalysisType_CODE_QUALITY = AnalysisType.AddMember("CODE_QUALITY", smithyprelude.Unit)
-
-	_AnalysisTypes_member = _AnalysisTypes.AddMember("member", AnalysisType)
-
-	BranchDiffSourceCodeType_SourceBranchName = BranchDiffSourceCodeType.AddMember("SourceBranchName", _BranchName)
-
-	BranchDiffSourceCodeType_DestinationBranchName = BranchDiffSourceCodeType.AddMember("DestinationBranchName", _BranchName)
-
-	CodeArtifacts_SourceCodeArtifactsObjectKey = CodeArtifacts.AddMember("SourceCodeArtifactsObjectKey", _SourceCodeArtifactsObjectKey)
-
-	CodeArtifacts_BuildArtifactsObjectKey = CodeArtifacts.AddMember("BuildArtifactsObjectKey", _BuildArtifactsObjectKey)
-
-	CodeCommitRepository_Name = CodeCommitRepository.AddMember("Name", _Name)
-
-	ProviderType_CODE_COMMIT = ProviderType.AddMember("CODE_COMMIT", smithyprelude.Unit)
-
-	ProviderType_GIT_HUB = ProviderType.AddMember("GIT_HUB", smithyprelude.Unit)
-
-	ProviderType_BITBUCKET = ProviderType.AddMember("BITBUCKET", smithyprelude.Unit)
-
-	ProviderType_GIT_HUB_ENTERPRISE_SERVER = ProviderType.AddMember("GIT_HUB_ENTERPRISE_SERVER", smithyprelude.Unit)
-
-	ProviderType_S3_BUCKET = ProviderType.AddMember("S3_BUCKET", smithyprelude.Unit)
-
-	JobState_COMPLETED = JobState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	JobState_PENDING = JobState.AddMember("PENDING", smithyprelude.Unit)
-
-	JobState_FAILED = JobState.AddMember("FAILED", smithyprelude.Unit)
-
-	JobState_DELETING = JobState.AddMember("DELETING", smithyprelude.Unit)
-
-	Type_PULL_REQUEST = Type.AddMember("PULL_REQUEST", smithyprelude.Unit)
-
-	Type_REPOSITORY_ANALYSIS = Type.AddMember("REPOSITORY_ANALYSIS", smithyprelude.Unit)
-
-	CommitDiffSourceCodeType_SourceCommit = CommitDiffSourceCodeType.AddMember("SourceCommit", _CommitId)
-
-	CommitDiffSourceCodeType_DestinationCommit = CommitDiffSourceCodeType.AddMember("DestinationCommit", _CommitId)
-
-	CommitDiffSourceCodeType_MergeBaseCommit = CommitDiffSourceCodeType.AddMember("MergeBaseCommit", _CommitId)
-
-	RepositoryHeadSourceCodeType_BranchName = RepositoryHeadSourceCodeType.AddMember("BranchName", _BranchName)
-
-	S3RepositoryDetails_BucketName = S3RepositoryDetails.AddMember("BucketName", _S3BucketName)
-
-	S3RepositoryDetails_CodeArtifacts = S3RepositoryDetails.AddMember("CodeArtifacts", CodeArtifacts)
-
-	S3BucketRepository_Name = S3BucketRepository.AddMember("Name", _Name)
-
-	S3BucketRepository_Details = S3BucketRepository.AddMember("Details", S3RepositoryDetails)
-
-	EventInfo_Name = EventInfo.AddMember("Name", _EventName)
-
-	EventInfo_State = EventInfo.AddMember("State", _EventState)
-
-	VendorName_GITHUB = VendorName.AddMember("GITHUB", smithyprelude.Unit)
-
-	VendorName_GITLAB = VendorName.AddMember("GITLAB", smithyprelude.Unit)
-
-	VendorName_NATIVE_S3 = VendorName.AddMember("NATIVE_S3", smithyprelude.Unit)
-
-	RequestMetadata_RequestId = RequestMetadata.AddMember("RequestId", _RequestId)
-
-	RequestMetadata_Requester = RequestMetadata.AddMember("Requester", _Requester)
-
-	RequestMetadata_EventInfo = RequestMetadata.AddMember("EventInfo", EventInfo)
-
-	RequestMetadata_VendorName = RequestMetadata.AddMember("VendorName", VendorName)
-
-	SourceCodeType_CommitDiff = SourceCodeType.AddMember("CommitDiff", CommitDiffSourceCodeType)
-
-	SourceCodeType_RepositoryHead = SourceCodeType.AddMember("RepositoryHead", RepositoryHeadSourceCodeType)
-
-	SourceCodeType_BranchDiff = SourceCodeType.AddMember("BranchDiff", BranchDiffSourceCodeType)
-
-	SourceCodeType_S3BucketRepository = SourceCodeType.AddMember("S3BucketRepository", S3BucketRepository)
-
-	SourceCodeType_RequestMetadata = SourceCodeType.AddMember("RequestMetadata", RequestMetadata)
-
-	Metrics_MeteredLinesOfCodeCount = Metrics.AddMember("MeteredLinesOfCodeCount", _LinesOfCodeCount)
-
-	Metrics_SuppressedLinesOfCodeCount = Metrics.AddMember("SuppressedLinesOfCodeCount", _LinesOfCodeCount)
-
-	Metrics_FindingsCount = Metrics.AddMember("FindingsCount", _FindingsCount)
-
-	ConfigFileState_PRESENT = ConfigFileState.AddMember("PRESENT", smithyprelude.Unit)
-
-	ConfigFileState_ABSENT = ConfigFileState.AddMember("ABSENT", smithyprelude.Unit)
-
-	ConfigFileState_PRESENT_WITH_ERRORS = ConfigFileState.AddMember("PRESENT_WITH_ERRORS", smithyprelude.Unit)
-
-	CodeReview_Name = CodeReview.AddMember("Name", _Name)
-
-	CodeReview_CodeReviewArn = CodeReview.AddMember("CodeReviewArn", _Arn)
-
-	CodeReview_RepositoryName = CodeReview.AddMember("RepositoryName", _Name)
-
-	CodeReview_Owner = CodeReview.AddMember("Owner", _Owner)
-
-	CodeReview_ProviderType = CodeReview.AddMember("ProviderType", ProviderType)
-
-	CodeReview_State = CodeReview.AddMember("State", JobState)
-
-	CodeReview_StateReason = CodeReview.AddMember("StateReason", _StateReason)
-
-	CodeReview_CreatedTimeStamp = CodeReview.AddMember("CreatedTimeStamp", _TimeStamp)
-
-	CodeReview_LastUpdatedTimeStamp = CodeReview.AddMember("LastUpdatedTimeStamp", _TimeStamp)
-
-	CodeReview_Type = CodeReview.AddMember("Type", Type)
-
-	CodeReview_PullRequestId = CodeReview.AddMember("PullRequestId", _PullRequestId)
-
-	CodeReview_SourceCodeType = CodeReview.AddMember("SourceCodeType", SourceCodeType)
-
-	CodeReview_AssociationArn = CodeReview.AddMember("AssociationArn", _AssociationArn)
-
-	CodeReview_Metrics = CodeReview.AddMember("Metrics", Metrics)
-
-	CodeReview_AnalysisTypes = CodeReview.AddMember("AnalysisTypes", _AnalysisTypes)
-
-	CodeReview_ConfigFileState = CodeReview.AddMember("ConfigFileState", ConfigFileState)
-
-	MetricsSummary_MeteredLinesOfCodeCount = MetricsSummary.AddMember("MeteredLinesOfCodeCount", _LinesOfCodeCount)
-
-	MetricsSummary_SuppressedLinesOfCodeCount = MetricsSummary.AddMember("SuppressedLinesOfCodeCount", _LinesOfCodeCount)
-
-	MetricsSummary_FindingsCount = MetricsSummary.AddMember("FindingsCount", _FindingsCount)
-
-	CodeReviewSummary_Name = CodeReviewSummary.AddMember("Name", _Name)
-
-	CodeReviewSummary_CodeReviewArn = CodeReviewSummary.AddMember("CodeReviewArn", _Arn)
-
-	CodeReviewSummary_RepositoryName = CodeReviewSummary.AddMember("RepositoryName", _Name)
-
-	CodeReviewSummary_Owner = CodeReviewSummary.AddMember("Owner", _Owner)
-
-	CodeReviewSummary_ProviderType = CodeReviewSummary.AddMember("ProviderType", ProviderType)
-
-	CodeReviewSummary_State = CodeReviewSummary.AddMember("State", JobState)
-
-	CodeReviewSummary_CreatedTimeStamp = CodeReviewSummary.AddMember("CreatedTimeStamp", _TimeStamp)
-
-	CodeReviewSummary_LastUpdatedTimeStamp = CodeReviewSummary.AddMember("LastUpdatedTimeStamp", _TimeStamp)
-
-	CodeReviewSummary_Type = CodeReviewSummary.AddMember("Type", Type)
-
-	CodeReviewSummary_PullRequestId = CodeReviewSummary.AddMember("PullRequestId", _PullRequestId)
-
-	CodeReviewSummary_MetricsSummary = CodeReviewSummary.AddMember("MetricsSummary", MetricsSummary)
-
-	CodeReviewSummary_SourceCodeType = CodeReviewSummary.AddMember("SourceCodeType", SourceCodeType)
-
-	_CodeReviewSummaries_member = _CodeReviewSummaries.AddMember("member", CodeReviewSummary)
-
-	RepositoryAnalysis_RepositoryHead = RepositoryAnalysis.AddMember("RepositoryHead", RepositoryHeadSourceCodeType)
-
-	RepositoryAnalysis_SourceCodeType = RepositoryAnalysis.AddMember("SourceCodeType", SourceCodeType)
-
-	CodeReviewType_RepositoryAnalysis = CodeReviewType.AddMember("RepositoryAnalysis", RepositoryAnalysis)
-
-	CodeReviewType_AnalysisTypes = CodeReviewType.AddMember("AnalysisTypes", _AnalysisTypes)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
-
-	EncryptionOption_AoCmk = EncryptionOption.AddMember("AoCmk", smithyprelude.Unit)
-
-	EncryptionOption_CmCmk = EncryptionOption.AddMember("CmCmk", smithyprelude.Unit)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ErrorMessage)
-
-	_JobStates_member = _JobStates.AddMember("member", JobState)
-
-	KMSKeyDetails_KMSKeyId = KMSKeyDetails.AddMember("KMSKeyId", _KMSKeyId)
-
-	KMSKeyDetails_EncryptionOption = KMSKeyDetails.AddMember("EncryptionOption", EncryptionOption)
-
-	_Names_member = _Names.AddMember("member", _Name)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", _ErrorMessage)
-
-	_Owners_member = _Owners.AddMember("member", _Owner)
-
-	_ProviderTypes_member = _ProviderTypes.AddMember("member", ProviderType)
-
-	Reaction_THUMBS_UP = Reaction.AddMember("THUMBS_UP", smithyprelude.Unit)
-
-	Reaction_THUMBS_DOWN = Reaction.AddMember("THUMBS_DOWN", smithyprelude.Unit)
-
-	_Reactions_member = _Reactions.AddMember("member", Reaction)
-
-	RecommendationCategory_AWS_BEST_PRACTICES = RecommendationCategory.AddMember("AWS_BEST_PRACTICES", smithyprelude.Unit)
-
-	RecommendationCategory_AWS_CLOUDFORMATION_ISSUES = RecommendationCategory.AddMember("AWS_CLOUDFORMATION_ISSUES", smithyprelude.Unit)
-
-	RecommendationCategory_DUPLICATE_CODE = RecommendationCategory.AddMember("DUPLICATE_CODE", smithyprelude.Unit)
-
-	RecommendationCategory_CODE_MAINTENANCE_ISSUES = RecommendationCategory.AddMember("CODE_MAINTENANCE_ISSUES", smithyprelude.Unit)
-
-	RecommendationCategory_CONCURRENCY_ISSUES = RecommendationCategory.AddMember("CONCURRENCY_ISSUES", smithyprelude.Unit)
-
-	RecommendationCategory_INPUT_VALIDATIONS = RecommendationCategory.AddMember("INPUT_VALIDATIONS", smithyprelude.Unit)
-
-	RecommendationCategory_PYTHON_BEST_PRACTICES = RecommendationCategory.AddMember("PYTHON_BEST_PRACTICES", smithyprelude.Unit)
-
-	RecommendationCategory_JAVA_BEST_PRACTICES = RecommendationCategory.AddMember("JAVA_BEST_PRACTICES", smithyprelude.Unit)
-
-	RecommendationCategory_RESOURCE_LEAKS = RecommendationCategory.AddMember("RESOURCE_LEAKS", smithyprelude.Unit)
-
-	RecommendationCategory_SECURITY_ISSUES = RecommendationCategory.AddMember("SECURITY_ISSUES", smithyprelude.Unit)
-
-	RecommendationCategory_CODE_INCONSISTENCIES = RecommendationCategory.AddMember("CODE_INCONSISTENCIES", smithyprelude.Unit)
-
-	RecommendationFeedback_CodeReviewArn = RecommendationFeedback.AddMember("CodeReviewArn", _Arn)
-
-	RecommendationFeedback_RecommendationId = RecommendationFeedback.AddMember("RecommendationId", _RecommendationId)
-
-	RecommendationFeedback_Reactions = RecommendationFeedback.AddMember("Reactions", _Reactions)
-
-	RecommendationFeedback_UserId = RecommendationFeedback.AddMember("UserId", _UserId)
-
-	RecommendationFeedback_CreatedTimeStamp = RecommendationFeedback.AddMember("CreatedTimeStamp", _TimeStamp)
-
-	RecommendationFeedback_LastUpdatedTimeStamp = RecommendationFeedback.AddMember("LastUpdatedTimeStamp", _TimeStamp)
-
-	RecommendationFeedbackSummary_RecommendationId = RecommendationFeedbackSummary.AddMember("RecommendationId", _RecommendationId)
-
-	RecommendationFeedbackSummary_Reactions = RecommendationFeedbackSummary.AddMember("Reactions", _Reactions)
-
-	RecommendationFeedbackSummary_UserId = RecommendationFeedbackSummary.AddMember("UserId", _UserId)
-
-	_RecommendationFeedbackSummaries_member = _RecommendationFeedbackSummaries.AddMember("member", RecommendationFeedbackSummary)
-
-	_RecommendationIds_member = _RecommendationIds.AddMember("member", _RecommendationId)
-
-	_RuleTags_member = _RuleTags.AddMember("member", _RuleTag)
-
-	RuleMetadata_RuleId = RuleMetadata.AddMember("RuleId", _RuleId)
-
-	RuleMetadata_RuleName = RuleMetadata.AddMember("RuleName", _RuleName)
-
-	RuleMetadata_ShortDescription = RuleMetadata.AddMember("ShortDescription", _ShortDescription)
-
-	RuleMetadata_LongDescription = RuleMetadata.AddMember("LongDescription", _LongDescription)
-
-	RuleMetadata_RuleTags = RuleMetadata.AddMember("RuleTags", _RuleTags)
-
-	Severity_INFO = Severity.AddMember("INFO", smithyprelude.Unit)
-
-	Severity_LOW = Severity.AddMember("LOW", smithyprelude.Unit)
-
-	Severity_MEDIUM = Severity.AddMember("MEDIUM", smithyprelude.Unit)
-
-	Severity_HIGH = Severity.AddMember("HIGH", smithyprelude.Unit)
-
-	Severity_CRITICAL = Severity.AddMember("CRITICAL", smithyprelude.Unit)
-
-	RecommendationSummary_FilePath = RecommendationSummary.AddMember("FilePath", _FilePath)
-
-	RecommendationSummary_RecommendationId = RecommendationSummary.AddMember("RecommendationId", _RecommendationId)
-
-	RecommendationSummary_StartLine = RecommendationSummary.AddMember("StartLine", _LineNumber)
-
-	RecommendationSummary_EndLine = RecommendationSummary.AddMember("EndLine", _LineNumber)
-
-	RecommendationSummary_Description = RecommendationSummary.AddMember("Description", _Text)
-
-	RecommendationSummary_RecommendationCategory = RecommendationSummary.AddMember("RecommendationCategory", RecommendationCategory)
-
-	RecommendationSummary_RuleMetadata = RecommendationSummary.AddMember("RuleMetadata", RuleMetadata)
-
-	RecommendationSummary_Severity = RecommendationSummary.AddMember("Severity", Severity)
-
-	_RecommendationSummaries_member = _RecommendationSummaries.AddMember("member", RecommendationSummary)
-
-	ThirdPartySourceRepository_Name = ThirdPartySourceRepository.AddMember("Name", _Name)
-
-	ThirdPartySourceRepository_ConnectionArn = ThirdPartySourceRepository.AddMember("ConnectionArn", _ConnectionArn)
-
-	ThirdPartySourceRepository_Owner = ThirdPartySourceRepository.AddMember("Owner", _Owner)
-
-	S3Repository_Name = S3Repository.AddMember("Name", _Name)
-
-	S3Repository_BucketName = S3Repository.AddMember("BucketName", _S3BucketName)
-
-	Repository_CodeCommit = Repository.AddMember("CodeCommit", CodeCommitRepository)
-
-	Repository_Bitbucket = Repository.AddMember("Bitbucket", ThirdPartySourceRepository)
-
-	Repository_GitHubEnterpriseServer = Repository.AddMember("GitHubEnterpriseServer", ThirdPartySourceRepository)
-
-	Repository_S3Bucket = Repository.AddMember("S3Bucket", S3Repository)
-
-	RepositoryAssociationState_ASSOCIATED = RepositoryAssociationState.AddMember("ASSOCIATED", smithyprelude.Unit)
-
-	RepositoryAssociationState_ASSOCIATING = RepositoryAssociationState.AddMember("ASSOCIATING", smithyprelude.Unit)
-
-	RepositoryAssociationState_FAILED = RepositoryAssociationState.AddMember("FAILED", smithyprelude.Unit)
-
-	RepositoryAssociationState_DISASSOCIATING = RepositoryAssociationState.AddMember("DISASSOCIATING", smithyprelude.Unit)
-
-	RepositoryAssociationState_DISASSOCIATED = RepositoryAssociationState.AddMember("DISASSOCIATED", smithyprelude.Unit)
-
-	RepositoryAssociation_AssociationId = RepositoryAssociation.AddMember("AssociationId", _AssociationId)
-
-	RepositoryAssociation_AssociationArn = RepositoryAssociation.AddMember("AssociationArn", _Arn)
-
-	RepositoryAssociation_ConnectionArn = RepositoryAssociation.AddMember("ConnectionArn", _ConnectionArn)
-
-	RepositoryAssociation_Name = RepositoryAssociation.AddMember("Name", _Name)
-
-	RepositoryAssociation_Owner = RepositoryAssociation.AddMember("Owner", _Owner)
-
-	RepositoryAssociation_ProviderType = RepositoryAssociation.AddMember("ProviderType", ProviderType)
-
-	RepositoryAssociation_State = RepositoryAssociation.AddMember("State", RepositoryAssociationState)
-
-	RepositoryAssociation_StateReason = RepositoryAssociation.AddMember("StateReason", _StateReason)
-
-	RepositoryAssociation_LastUpdatedTimeStamp = RepositoryAssociation.AddMember("LastUpdatedTimeStamp", _TimeStamp)
-
-	RepositoryAssociation_CreatedTimeStamp = RepositoryAssociation.AddMember("CreatedTimeStamp", _TimeStamp)
-
-	RepositoryAssociation_KMSKeyDetails = RepositoryAssociation.AddMember("KMSKeyDetails", KMSKeyDetails)
-
-	RepositoryAssociation_S3RepositoryDetails = RepositoryAssociation.AddMember("S3RepositoryDetails", S3RepositoryDetails)
-
-	_RepositoryAssociationStates_member = _RepositoryAssociationStates.AddMember("member", RepositoryAssociationState)
-
-	RepositoryAssociationSummary_AssociationArn = RepositoryAssociationSummary.AddMember("AssociationArn", _Arn)
-
-	RepositoryAssociationSummary_ConnectionArn = RepositoryAssociationSummary.AddMember("ConnectionArn", _ConnectionArn)
-
-	RepositoryAssociationSummary_LastUpdatedTimeStamp = RepositoryAssociationSummary.AddMember("LastUpdatedTimeStamp", _TimeStamp)
-
-	RepositoryAssociationSummary_AssociationId = RepositoryAssociationSummary.AddMember("AssociationId", _AssociationId)
-
-	RepositoryAssociationSummary_Name = RepositoryAssociationSummary.AddMember("Name", _Name)
-
-	RepositoryAssociationSummary_Owner = RepositoryAssociationSummary.AddMember("Owner", _Owner)
-
-	RepositoryAssociationSummary_ProviderType = RepositoryAssociationSummary.AddMember("ProviderType", ProviderType)
-
-	RepositoryAssociationSummary_State = RepositoryAssociationSummary.AddMember("State", RepositoryAssociationState)
-
-	_RepositoryAssociationSummaries_member = _RepositoryAssociationSummaries.AddMember("member", RepositoryAssociationSummary)
-
-	_RepositoryNames_member = _RepositoryNames.AddMember("member", _Name)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ErrorMessage)
-
-	_UserIds_member = _UserIds.AddMember("member", _UserId)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
-
-	AssociateRepositoryRequest_Repository = AssociateRepositoryRequest.AddMember("Repository", Repository)
-
-	AssociateRepositoryRequest_ClientRequestToken = AssociateRepositoryRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	AssociateRepositoryRequest_Tags = AssociateRepositoryRequest.AddMember("Tags", _TagMap)
-
-	AssociateRepositoryRequest_KMSKeyDetails = AssociateRepositoryRequest.AddMember("KMSKeyDetails", KMSKeyDetails)
-
-	AssociateRepositoryResponse_RepositoryAssociation = AssociateRepositoryResponse.AddMember("RepositoryAssociation", RepositoryAssociation)
-
-	AssociateRepositoryResponse_Tags = AssociateRepositoryResponse.AddMember("Tags", _TagMap)
-
-	CreateCodeReviewRequest_Name = CreateCodeReviewRequest.AddMember("Name", _CodeReviewName)
-
-	CreateCodeReviewRequest_RepositoryAssociationArn = CreateCodeReviewRequest.AddMember("RepositoryAssociationArn", _AssociationArn)
-
-	CreateCodeReviewRequest_Type = CreateCodeReviewRequest.AddMember("Type", CodeReviewType)
-
-	CreateCodeReviewRequest_ClientRequestToken = CreateCodeReviewRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateCodeReviewResponse_CodeReview = CreateCodeReviewResponse.AddMember("CodeReview", CodeReview)
-
-	DescribeCodeReviewRequest_CodeReviewArn = DescribeCodeReviewRequest.AddMember("CodeReviewArn", _Arn, &smithytraits.HTTPLabel{})
-
-	DescribeCodeReviewResponse_CodeReview = DescribeCodeReviewResponse.AddMember("CodeReview", CodeReview)
-
-	DescribeRecommendationFeedbackRequest_CodeReviewArn = DescribeRecommendationFeedbackRequest.AddMember("CodeReviewArn", _Arn, &smithytraits.HTTPLabel{})
-
-	DescribeRecommendationFeedbackRequest_RecommendationId = DescribeRecommendationFeedbackRequest.AddMember("RecommendationId", _RecommendationId, &smithytraits.HTTPQuery{Name: "RecommendationId"})
-
-	DescribeRecommendationFeedbackRequest_UserId = DescribeRecommendationFeedbackRequest.AddMember("UserId", _UserId, &smithytraits.HTTPQuery{Name: "UserId"})
-
-	DescribeRecommendationFeedbackResponse_RecommendationFeedback = DescribeRecommendationFeedbackResponse.AddMember("RecommendationFeedback", RecommendationFeedback)
-
-	DescribeRepositoryAssociationRequest_AssociationArn = DescribeRepositoryAssociationRequest.AddMember("AssociationArn", _AssociationArn, &smithytraits.HTTPLabel{})
-
-	DescribeRepositoryAssociationResponse_RepositoryAssociation = DescribeRepositoryAssociationResponse.AddMember("RepositoryAssociation", RepositoryAssociation)
-
-	DescribeRepositoryAssociationResponse_Tags = DescribeRepositoryAssociationResponse.AddMember("Tags", _TagMap)
-
-	DisassociateRepositoryRequest_AssociationArn = DisassociateRepositoryRequest.AddMember("AssociationArn", _AssociationArn, &smithytraits.HTTPLabel{})
-
-	DisassociateRepositoryResponse_RepositoryAssociation = DisassociateRepositoryResponse.AddMember("RepositoryAssociation", RepositoryAssociation)
-
-	DisassociateRepositoryResponse_Tags = DisassociateRepositoryResponse.AddMember("Tags", _TagMap)
-
-	ListCodeReviewsRequest_ProviderTypes = ListCodeReviewsRequest.AddMember("ProviderTypes", _ProviderTypes, &smithytraits.HTTPQuery{Name: "ProviderTypes"})
-
-	ListCodeReviewsRequest_States = ListCodeReviewsRequest.AddMember("States", _JobStates, &smithytraits.HTTPQuery{Name: "States"})
-
-	ListCodeReviewsRequest_RepositoryNames = ListCodeReviewsRequest.AddMember("RepositoryNames", _RepositoryNames, &smithytraits.HTTPQuery{Name: "RepositoryNames"})
-
-	ListCodeReviewsRequest_Type = ListCodeReviewsRequest.AddMember("Type", Type, &smithytraits.HTTPQuery{Name: "Type"})
-
-	ListCodeReviewsRequest_MaxResults = ListCodeReviewsRequest.AddMember("MaxResults", _ListCodeReviewsMaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListCodeReviewsRequest_NextToken = ListCodeReviewsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListCodeReviewsResponse_CodeReviewSummaries = ListCodeReviewsResponse.AddMember("CodeReviewSummaries", _CodeReviewSummaries)
-
-	ListCodeReviewsResponse_NextToken = ListCodeReviewsResponse.AddMember("NextToken", _NextToken)
-
-	ListRecommendationFeedbackRequest_NextToken = ListRecommendationFeedbackRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListRecommendationFeedbackRequest_MaxResults = ListRecommendationFeedbackRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListRecommendationFeedbackRequest_CodeReviewArn = ListRecommendationFeedbackRequest.AddMember("CodeReviewArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListRecommendationFeedbackRequest_UserIds = ListRecommendationFeedbackRequest.AddMember("UserIds", _UserIds, &smithytraits.HTTPQuery{Name: "UserIds"})
-
-	ListRecommendationFeedbackRequest_RecommendationIds = ListRecommendationFeedbackRequest.AddMember("RecommendationIds", _RecommendationIds, &smithytraits.HTTPQuery{Name: "RecommendationIds"})
-
-	ListRecommendationFeedbackResponse_RecommendationFeedbackSummaries = ListRecommendationFeedbackResponse.AddMember("RecommendationFeedbackSummaries", _RecommendationFeedbackSummaries)
-
-	ListRecommendationFeedbackResponse_NextToken = ListRecommendationFeedbackResponse.AddMember("NextToken", _NextToken)
-
-	ListRecommendationsRequest_NextToken = ListRecommendationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListRecommendationsRequest_MaxResults = ListRecommendationsRequest.AddMember("MaxResults", _ListRecommendationsMaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListRecommendationsRequest_CodeReviewArn = ListRecommendationsRequest.AddMember("CodeReviewArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListRecommendationsResponse_RecommendationSummaries = ListRecommendationsResponse.AddMember("RecommendationSummaries", _RecommendationSummaries)
-
-	ListRecommendationsResponse_NextToken = ListRecommendationsResponse.AddMember("NextToken", _NextToken)
-
-	ListRepositoryAssociationsRequest_ProviderTypes = ListRepositoryAssociationsRequest.AddMember("ProviderTypes", _ProviderTypes, &smithytraits.HTTPQuery{Name: "ProviderType"})
-
-	ListRepositoryAssociationsRequest_States = ListRepositoryAssociationsRequest.AddMember("States", _RepositoryAssociationStates, &smithytraits.HTTPQuery{Name: "State"})
-
-	ListRepositoryAssociationsRequest_Names = ListRepositoryAssociationsRequest.AddMember("Names", _Names, &smithytraits.HTTPQuery{Name: "Name"})
-
-	ListRepositoryAssociationsRequest_Owners = ListRepositoryAssociationsRequest.AddMember("Owners", _Owners, &smithytraits.HTTPQuery{Name: "Owner"})
-
-	ListRepositoryAssociationsRequest_MaxResults = ListRepositoryAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListRepositoryAssociationsRequest_NextToken = ListRepositoryAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListRepositoryAssociationsResponse_RepositoryAssociationSummaries = ListRepositoryAssociationsResponse.AddMember("RepositoryAssociationSummaries", _RepositoryAssociationSummaries)
-
-	ListRepositoryAssociationsResponse_NextToken = ListRepositoryAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _AssociationArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagMap)
-
-	PutRecommendationFeedbackRequest_CodeReviewArn = PutRecommendationFeedbackRequest.AddMember("CodeReviewArn", _Arn)
-
-	PutRecommendationFeedbackRequest_RecommendationId = PutRecommendationFeedbackRequest.AddMember("RecommendationId", _RecommendationId)
-
-	PutRecommendationFeedbackRequest_Reactions = PutRecommendationFeedbackRequest.AddMember("Reactions", _Reactions)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _AssociationArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _AssociationArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
+const ns = "com.amazonaws.codegurureviewer"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eULMh,
+	ePkRY,
+	e9HlS,
+	e4XEw,
+	ebSXI,
+	eTcZg,
+	eqrDJ,
+	evbQx,
+	eMRc5,
+	e24GV,
+	eM9Sf,
+	erj6a,
+	eTF9d,
+	edZFM,
+	eFjSB,
+	erhKV, exSnA,
+	eFhLE, eWyxJ, eCM85,
+	es6Iy, eROJi,
+	ec9eP,
+	eIXPZ,
+	ehqkc,
+	eqEU7, eCRio, ecnCw,
+	eaOVx,
+	e3N1Y,
+	edzfO,
+	efzqH, eswTK, epY4y,
+	e91wM, e8rjv,
+	eoapa, eiMRy, eubWH, eZDvp, eGCve, ewn2p, eBXah, ec9Kz, eGkEF, e1ecD, e3tij, ennIC, eTI2b, eTrCC, e4dv3, e4Xkw, eejtZ,
+	e8D0V,
+	eSqmA, eIiT9,
+	ekFNs, etQI9, eoMii, eUeDV, eC17T, ejety, eWon6, ecQLS, e3qby, e0kjJ, eFzuz, eQMT7, eJxiV,
+	egP6F, eYGR9, erHY0,
+	eHBvG, eakjs, eDW7K, ehh17,
+	eVqY6,
+	enxig, eRs7s, e2QBn, eU2wk,
+	erXRE, eNc7w,
+	ef4SA,
+	eYdQp, eNT5k, e9DUN,
+	euPT3,
+	eoHr9, e13G7, eR2ei,
+	e4AmB,
+	e05I0,
+	evDVM,
+	efOu3,
+	ew1MU, evx6u,
+	eEwn2, eseSZ, eo1dO, eYHHK, eBDOL,
+	eUNoL, eZWVM,
+	eQFwp, eYLQb, eF8vt,
+	eB9xG,
+	emBU4,
+	eIjEw,
+	eMUMc,
+	eqHyC,
+	eOigd,
+	eXYwW,
+	e2iy7, eGwTp, eaBp7, eBPNr,
+	eo6Az, eUM9H, e1x5O, eMHmb,
+	eLDAO,
+	e1dmE, ezfFf,
+	eEW8R,
+	eoXX2, eXmQ2,
+	e4STZ,
+	eaOyl, eRool,
+	e0gw9, ep6ZW, eyS2F, eZO3w, e1Pjp, e8R2Z,
+	el5Sv, eYdHe,
+	ec7Kc,
+	etGZv, eenGJ, e9i1d,
+	e5dpz, eX9yp,
+	eGMZn, eUQsD, e0jwd, enbfs, eCGVT, eDNrf, eA1rR, eY9KB, eBNbe, eD8Ac, eU7qj, e1whk,
+	ewVjk, e0Zii, eVeSQ, eSCt8, eaeFH, eDR8k, edAM0,
+	eldsv, ecA6n,
+	e2R1j, eTaZR, eSTq7, en4y8,
+	eXqav,
+	eplYx, eWDiW,
+	eRQix, eX8wi,
+	es4Cq, eCaQ4, eiTHK, eAvNa, eNvGn, eWppY, eXrJq, eU4lL, eDG4w,
+	e8hnc, ebXMP, erdN4, e6X7J, eC7EN,
+	e6aFd, eOPAL, esINA,
+	etU7Q, ebYAW, e14US, eP7Q9, eHtsY, eglbg, emc1P, ex0QC, eocWC, eX6Ho, eX2cB, e8jvm, eYVMR,
+	e6vHG, e2FmL, ekUiP, eUrxQ, ekiBy, eTcSm,
+	erv6l, ealER,
+	eSxuF, efKdt,
+	emtRJ, ekbGa, eRrTJ, ecuCx, eflCF, egfN0, eBSCX, eLiFU, elkbE,
+	exDcS, e5Pyz,
+	eOeH5, el1r0,
+	e2AgQ,
+	eq0Uy,
+	e5k0f, ezy9k, edfDu, em0WD, elJJe,
+	evunP, eYgrR,
+	e64TD,
+	e29Gz, eCkoz, er90w, e6jGC, e7H78, ePwWx,
+	eTzsn,
+	emG23,
+	emAu2, e0upN,
+	eoY9E,
+	eFbPL, eEOxK, egIVl,
+	eLABR, e9GlM, e3u0C,
+	e55kp, eF2mS, eTsWp,
+	e9OxQ, eJROj, ew7BW, eFUsB, erLK3, e9wpI,
+	e2Bs5,
+	e5Np4,
+	eQ6EV, e3KGU, eHJcI, ewo4I, eCIaZ, eTbxt,
+	em5Eb,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eCkTb,
+	e9TO3, eIeA7, eKWjr, ee2UM,
+	eOkKV, emGb8,
+	ePtMB,
+	e3d0L, ewfHF, eQxS6,
+	eS4SE,
+	ewP3J, eYXsZ,
+	eOfYK, ed9Ix,
+	ePzsS, eWjRV, e6Ey5, ehlgx,
+	edEhD, ei79Q, etvdl, ey4WV, ehva6,
+	ecIj7, efO0g, el1Xz,
+	eXJU8, e2JCu, eNPt4, eKxU8, elAtk,
+	ev2y3, espbC,
+	eVUho, e2r4f,
+	e1oRm, en5Cv,
+	es6EF, ekRn2, eZ5Pn, endJ2,
+	eHzCQ, e9pAw,
+	e4Uug, esnFr,
+	eV815, eHuFl, epO7v,
+	edWHz, e66nm,
+	eYDh1, eURMz, exrm1,
+	eNzSB, ewHx4, eYpqT, eMBw4, ePvNq, eCbnN, e8Cpr,
+	epHfE, eWnjZ, e147W,
+	eZnWE, eKhA7, ew9iv, ePr9L, ePO74, eBYZW,
+	e8qfF, efVaZ, erJPR,
+	eH7b7, eCS0U, esEA1, eEBnV,
+	end0R, eVYpN, eBMuk,
+	ePkSE, eMqde, eBNKa, eQIVU, eGDMb, eAACl, e0mmN,
+	eWXPs, eD4Pb, e4H2W,
+	ehTxW, er9js,
+	eafXZ, eXaSM,
+	edl3o, eLSLS, eSMBT, eJ3rt,
+	eO51j,
+	eHpCO, eyYnI, eeLaW,
+	euaLD,
+	eHL0K, e0qZ7, eK3Vp,
+	eR4oi smithy.SchemaExtensions
+
+var iULMh = n("AssociateRepository")
+var iPkRY = n("CreateCodeReview")
+var i9HlS = n("DescribeCodeReview")
+var i4XEw = n("DescribeRecommendationFeedback")
+var ibSXI = n("DescribeRepositoryAssociation")
+var iTcZg = n("DisassociateRepository")
+var iqrDJ = n("ListCodeReviews")
+var ivbQx = n("ListRecommendationFeedback")
+var iMRc5 = n("ListRecommendations")
+var i24GV = n("ListRepositoryAssociations")
+var iM9Sf = n("ListTagsForResource")
+var irj6a = n("PutRecommendationFeedback")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iFjSB = n("AWSGuruFrontendService")
+var irhKV = n("AccessDeniedException")
+var iFhLE = n("AnalysisType")
+var is6Iy = n("AnalysisTypes")
+var ic9eP = n("Arn")
+var iIXPZ = n("AssociationArn")
+var ihqkc = n("AssociationId")
+var iqEU7 = n("BranchDiffSourceCodeType")
+var iaOVx = n("BranchName")
+var i3N1Y = n("BuildArtifactsObjectKey")
+var idzfO = n("ClientRequestToken")
+var ifzqH = n("CodeArtifacts")
+var i91wM = n("CodeCommitRepository")
+var ioapa = n("CodeReview")
+var i8D0V = n("CodeReviewName")
+var iSqmA = n("CodeReviewSummaries")
+var ikFNs = n("CodeReviewSummary")
+var igP6F = n("CodeReviewType")
+var iHBvG = n("CommitDiffSourceCodeType")
+var iVqY6 = n("CommitId")
+var inxig = n("ConfigFileState")
+var irXRE = n("ConflictException")
+var if4SA = n("ConnectionArn")
+var iYdQp = n("EncryptionOption")
+var iuPT3 = n("ErrorMessage")
+var ioHr9 = n("EventInfo")
+var i4AmB = n("EventName")
+var i05I0 = n("EventState")
+var ivDVM = n("FilePath")
+var ifOu3 = n("FindingsCount")
+var iw1MU = n("InternalServerException")
+var iEwn2 = n("JobState")
+var iUNoL = n("JobStates")
+var iQFwp = n("KMSKeyDetails")
+var iB9xG = n("KMSKeyId")
+var imBU4 = n("LineNumber")
+var iIjEw = n("LinesOfCodeCount")
+var iMUMc = n("ListCodeReviewsMaxResults")
+var iqHyC = n("ListRecommendationsMaxResults")
+var iOigd = n("LongDescription")
+var iXYwW = n("MaxResults")
+var i2iy7 = n("Metrics")
+var io6Az = n("MetricsSummary")
+var iLDAO = n("Name")
+var i1dmE = n("Names")
+var iEW8R = n("NextToken")
+var ioXX2 = n("NotFoundException")
+var i4STZ = n("Owner")
+var iaOyl = n("Owners")
+var i0gw9 = n("ProviderType")
+var il5Sv = n("ProviderTypes")
+var ic7Kc = n("PullRequestId")
+var itGZv = n("Reaction")
+var i5dpz = n("Reactions")
+var iGMZn = n("RecommendationCategory")
+var iwVjk = n("RecommendationFeedback")
+var ildsv = n("RecommendationFeedbackSummaries")
+var i2R1j = n("RecommendationFeedbackSummary")
+var iXqav = n("RecommendationId")
+var iplYx = n("RecommendationIds")
+var iRQix = n("RecommendationSummaries")
+var is4Cq = n("RecommendationSummary")
+var i8hnc = n("Repository")
+var i6aFd = n("RepositoryAnalysis")
+var itU7Q = n("RepositoryAssociation")
+var i6vHG = n("RepositoryAssociationState")
+var irv6l = n("RepositoryAssociationStates")
+var iSxuF = n("RepositoryAssociationSummaries")
+var imtRJ = n("RepositoryAssociationSummary")
+var ixDcS = n("RepositoryHeadSourceCodeType")
+var iOeH5 = n("RepositoryNames")
+var i2AgQ = n("Requester")
+var iq0Uy = n("RequestId")
+var i5k0f = n("RequestMetadata")
+var ivunP = n("ResourceNotFoundException")
+var i64TD = n("RuleId")
+var i29Gz = n("RuleMetadata")
+var iTzsn = n("RuleName")
+var imG23 = n("RuleTag")
+var imAu2 = n("RuleTags")
+var ioY9E = n("S3BucketName")
+var iFbPL = n("S3BucketRepository")
+var iLABR = n("S3Repository")
+var i55kp = n("S3RepositoryDetails")
+var i9OxQ = n("Severity")
+var i2Bs5 = n("ShortDescription")
+var i5Np4 = n("SourceCodeArtifactsObjectKey")
+var iQ6EV = n("SourceCodeType")
+var im5Eb = n("StateReason")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iCkTb = n("Text")
+var i9TO3 = n("ThirdPartySourceRepository")
+var iOkKV = n("ThrottlingException")
+var iPtMB = n("TimeStamp")
+var i3d0L = n("Type")
+var iS4SE = n("UserId")
+var iwP3J = n("UserIds")
+var iOfYK = n("ValidationException")
+var iPzsS = n("VendorName")
+var idEhD = n("AssociateRepositoryRequest")
+var icIj7 = n("AssociateRepositoryResponse")
+var iXJU8 = n("CreateCodeReviewRequest")
+var iv2y3 = n("CreateCodeReviewResponse")
+var iVUho = n("DescribeCodeReviewRequest")
+var i1oRm = n("DescribeCodeReviewResponse")
+var is6EF = n("DescribeRecommendationFeedbackRequest")
+var iHzCQ = n("DescribeRecommendationFeedbackResponse")
+var i4Uug = n("DescribeRepositoryAssociationRequest")
+var iV815 = n("DescribeRepositoryAssociationResponse")
+var idWHz = n("DisassociateRepositoryRequest")
+var iYDh1 = n("DisassociateRepositoryResponse")
+var iNzSB = n("ListCodeReviewsRequest")
+var ipHfE = n("ListCodeReviewsResponse")
+var iZnWE = n("ListRecommendationFeedbackRequest")
+var i8qfF = n("ListRecommendationFeedbackResponse")
+var iH7b7 = n("ListRecommendationsRequest")
+var ind0R = n("ListRecommendationsResponse")
+var iPkSE = n("ListRepositoryAssociationsRequest")
+var iWXPs = n("ListRepositoryAssociationsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var idl3o = n("PutRecommendationFeedbackRequest")
+var iO51j = n("PutRecommendationFeedbackResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/associations",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/codereviews",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/codereviews/{CodeReviewArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/feedback/{CodeReviewArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/associations/{AssociationArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/associations/{AssociationArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/codereviews",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/feedback/{CodeReviewArn}/RecommendationFeedback",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/codereviews/{CodeReviewArn}/Recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/associations",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/feedback",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecommendationId"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "UserId"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProviderTypes"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "States"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RepositoryNames"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Type"}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "UserIds"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecommendationIds"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProviderType"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "State"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Name"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Owner"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var mFhLE = l(&sWyxJ, &sCM85)
+var ms6Iy = l(&sROJi)
+var mqEU7 = l(&sCRio, &scnCw)
+var mfzqH = l(&sswTK, &spY4y)
+var m91wM = l(&s8rjv)
+var moapa = lh(&hoapa, &siMRy, &subWH, &sZDvp, &sGCve, &swn2p, &sBXah, &sc9Kz, &sGkEF, &s1ecD, &s3tij, &snnIC, &sTI2b, &sTrCC, &s4dv3, &s4Xkw, &sejtZ)
+var mSqmA = l(&sIiT9)
+var mkFNs = lh(&hkFNs, &stQI9, &soMii, &sUeDV, &sC17T, &sjety, &sWon6, &scQLS, &s3qby, &s0kjJ, &sFzuz, &sQMT7, &sJxiV)
+var mgP6F = l(&sYGR9, &srHY0)
+var mHBvG = l(&sakjs, &sDW7K, &shh17)
+var mnxig = l(&sRs7s, &s2QBn, &sU2wk)
+var mrXRE = l(&sNc7w)
+var mYdQp = l(&sNT5k, &s9DUN)
+var moHr9 = l(&s13G7, &sR2ei)
+var mw1MU = l(&svx6u)
+var mEwn2 = l(&sseSZ, &so1dO, &sYHHK, &sBDOL)
+var mUNoL = l(&sZWVM)
+var mQFwp = l(&sYLQb, &sF8vt)
+var m2iy7 = l(&sGwTp, &saBp7, &sBPNr)
+var mo6Az = l(&sUM9H, &s1x5O, &sMHmb)
+var m1dmE = l(&szfFf)
+var moXX2 = l(&sXmQ2)
+var maOyl = l(&sRool)
+var m0gw9 = l(&sp6ZW, &syS2F, &sZO3w, &s1Pjp, &s8R2Z)
+var ml5Sv = l(&sYdHe)
+var mtGZv = l(&senGJ, &s9i1d)
+var m5dpz = l(&sX9yp)
+var mGMZn = lh(&hGMZn, &sUQsD, &s0jwd, &snbfs, &sCGVT, &sDNrf, &sA1rR, &sY9KB, &sBNbe, &sD8Ac, &sU7qj, &s1whk)
+var mwVjk = l(&s0Zii, &sVeSQ, &sSCt8, &saeFH, &sDR8k, &sdAM0)
+var mldsv = l(&scA6n)
+var m2R1j = l(&sTaZR, &sSTq7, &sn4y8)
+var mplYx = l(&sWDiW)
+var mRQix = l(&sX8wi)
+var ms4Cq = l(&sCaQ4, &siTHK, &sAvNa, &sNvGn, &sWppY, &sXrJq, &sU4lL, &sDG4w)
+var m8hnc = l(&sbXMP, &srdN4, &s6X7J, &sC7EN)
+var m6aFd = l(&sOPAL, &ssINA)
+var mtU7Q = lh(&htU7Q, &sbYAW, &s14US, &sP7Q9, &sHtsY, &sglbg, &smc1P, &sx0QC, &socWC, &sX6Ho, &sX2cB, &s8jvm, &sYVMR)
+var m6vHG = l(&s2FmL, &skUiP, &sUrxQ, &skiBy, &sTcSm)
+var mrv6l = l(&salER)
+var mSxuF = l(&sfKdt)
+var mmtRJ = l(&skbGa, &sRrTJ, &scuCx, &sflCF, &sgfN0, &sBSCX, &sLiFU, &slkbE)
+var mxDcS = l(&s5Pyz)
+var mOeH5 = l(&sl1r0)
+var m5k0f = l(&szy9k, &sdfDu, &sm0WD, &slJJe)
+var mvunP = l(&sYgrR)
+var m29Gz = l(&sCkoz, &sr90w, &s6jGC, &s7H78, &sPwWx)
+var mmAu2 = l(&s0upN)
+var mFbPL = l(&sEOxK, &sgIVl)
+var mLABR = l(&s9GlM, &s3u0C)
+var m55kp = l(&sF2mS, &sTsWp)
+var m9OxQ = l(&sJROj, &sw7BW, &sFUsB, &srLK3, &s9wpI)
+var mQ6EV = l(&s3KGU, &sHJcI, &swo4I, &sCIaZ, &sTbxt)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var m9TO3 = l(&sIeA7, &sKWjr, &se2UM)
+var mOkKV = l(&smGb8)
+var m3d0L = l(&swfHF, &sQxS6)
+var mwP3J = l(&sYXsZ)
+var mOfYK = l(&sd9Ix)
+var mPzsS = l(&sWjRV, &s6Ey5, &shlgx)
+var mdEhD = l(&si79Q, &stvdl, &sy4WV, &shva6)
+var mcIj7 = l(&sfO0g, &sl1Xz)
+var mXJU8 = l(&s2JCu, &sNPt4, &sKxU8, &slAtk)
+var mv2y3 = l(&sspbC)
+var mVUho = l(&s2r4f)
+var m1oRm = l(&sn5Cv)
+var ms6EF = l(&skRn2, &sZ5Pn, &sndJ2)
+var mHzCQ = l(&s9pAw)
+var m4Uug = l(&ssnFr)
+var mV815 = l(&sHuFl, &spO7v)
+var mdWHz = l(&s66nm)
+var mYDh1 = l(&sURMz, &sxrm1)
+var mNzSB = l(&swHx4, &sYpqT, &sMBw4, &sPvNq, &sCbnN, &s8Cpr)
+var mpHfE = l(&sWnjZ, &s147W)
+var mZnWE = l(&sKhA7, &sw9iv, &sPr9L, &sPO74, &sBYZW)
+var m8qfF = l(&sfVaZ, &srJPR)
+var mH7b7 = l(&sCS0U, &ssEA1, &sEBnV)
+var mnd0R = l(&sVYpN, &sBMuk)
+var mPkSE = l(&sMqde, &sBNKa, &sQIVU, &sGDMb, &sAACl, &s0mmN)
+var mWXPs = l(&sD4Pb, &s4H2W)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sXaSM)
+var mdl3o = l(&sLSLS, &sSMBT, &sJ3rt)
+var mHpCO = l(&syYnI, &seLaW)
+var mHL0K = l(&s0qZ7, &sK3Vp)
+
+var hoapa = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	7, 5, 9, 0, 0, 4, 6, 11, 0, 0, 2, 13, 15, 0, 8, 0, 1, 16, 0, 0, 10, 0, 14, 0,
+	0, 3, 0, 0, 0, 12, 0, 0,
+}}
+var hkFNs = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	0, 1, 2, 0, 3, 0, 0, 12, 0, 8, 4, 0, 0, 0, 10, 11, 9, 0, 0, 0, 0, 0, 0, 6,
+	0, 5, 0, 0, 0, 0, 0, 7,
+}}
+var hGMZn = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 3, 7, 9, 0, 1, 4, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 8, 10, 0,
+	5, 0, 0, 6, 0, 0, 2, 0,
+}}
+var htU7Q = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 10, 0, 0, 2, 0, 0, 0, 1, 0, 8, 11, 4, 0, 9, 0, 5, 0, 0, 0, 6, 12,
+	0, 0, 0, 0, 0, 3, 7, 0,
+}}
+
+var sULMh = s(&iULMh, nil, &t1, kO, &eULMh)
+var sPkRY = s(&iPkRY, nil, &t2, kO, &ePkRY)
+var s9HlS = s(&i9HlS, nil, &t3, kO, &e9HlS)
+var s4XEw = s(&i4XEw, nil, &t4, kO, &e4XEw)
+var sbSXI = s(&ibSXI, nil, &t5, kO, &ebSXI)
+var sTcZg = s(&iTcZg, nil, &t6, kO, &eTcZg)
+var sqrDJ = s(&iqrDJ, nil, &t7, kO, &eqrDJ)
+var svbQx = s(&ivbQx, nil, &t8, kO, &evbQx)
+var sMRc5 = s(&iMRc5, nil, &t9, kO, &eMRc5)
+var s24GV = s(&i24GV, nil, &t10, kO, &e24GV)
+var sM9Sf = s(&iM9Sf, nil, &t11, kO, &eM9Sf)
+var srj6a = s(&irj6a, nil, &t12, kO, &erj6a)
+var sTF9d = s(&iTF9d, nil, &t13, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t14, kO, &edZFM)
+var sFjSB = s(&iFjSB, nil, nil, kV, &eFjSB)
+var srhKV = s(&irhKV, &mrhKV, &t15, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sFhLE = s(&iFhLE, &mFhLE, nil, ke, &eFhLE)
+var sWyxJ = f("SECURITY", &pUnit, nil, nil, kT, &eWyxJ)
+var sCM85 = f("CODE_QUALITY", &pUnit, nil, nil, kT, &eCM85)
+var ss6Iy = s(&is6Iy, &ms6Iy, nil, kL, &es6Iy)
+var sROJi = f("member", &iFhLE, &mFhLE, nil, ke, &eROJi)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sIXPZ = s(&iIXPZ, nil, nil, ks, &eIXPZ)
+var shqkc = s(&ihqkc, nil, nil, ks, &ehqkc)
+var sqEU7 = s(&iqEU7, &mqEU7, nil, kT, &eqEU7)
+var sCRio = f("SourceBranchName", &iaOVx, nil, nil, ks, &eCRio)
+var scnCw = f("DestinationBranchName", &iaOVx, nil, nil, ks, &ecnCw)
+var saOVx = s(&iaOVx, nil, nil, ks, &eaOVx)
+var s3N1Y = s(&i3N1Y, nil, nil, ks, &e3N1Y)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var sfzqH = s(&ifzqH, &mfzqH, nil, kT, &efzqH)
+var sswTK = f("SourceCodeArtifactsObjectKey", &i5Np4, nil, nil, ks, &eswTK)
+var spY4y = f("BuildArtifactsObjectKey", &i3N1Y, nil, nil, ks, &epY4y)
+var s91wM = s(&i91wM, &m91wM, nil, kT, &e91wM)
+var s8rjv = f("Name", &iLDAO, nil, nil, ks, &e8rjv)
+var soapa = s(&ioapa, &moapa, nil, kT, &eoapa)
+var siMRy = f("Name", &iLDAO, nil, nil, ks, &eiMRy)
+var subWH = f("CodeReviewArn", &ic9eP, nil, nil, ks, &eubWH)
+var sZDvp = f("RepositoryName", &iLDAO, nil, nil, ks, &eZDvp)
+var sGCve = f("Owner", &i4STZ, nil, nil, ks, &eGCve)
+var swn2p = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &ewn2p)
+var sBXah = f("State", &iEwn2, &mEwn2, nil, ke, &eBXah)
+var sc9Kz = f("StateReason", &im5Eb, nil, nil, ks, &ec9Kz)
+var sGkEF = f("CreatedTimeStamp", &iPtMB, nil, nil, kt, &eGkEF)
+var s1ecD = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &e1ecD)
+var s3tij = f("Type", &i3d0L, &m3d0L, nil, ke, &e3tij)
+var snnIC = f("PullRequestId", &ic7Kc, nil, nil, ks, &ennIC)
+var sTI2b = f("SourceCodeType", &iQ6EV, &mQ6EV, nil, kT, &eTI2b)
+var sTrCC = f("AssociationArn", &iIXPZ, nil, nil, ks, &eTrCC)
+var s4dv3 = f("Metrics", &i2iy7, &m2iy7, nil, kT, &e4dv3)
+var s4Xkw = f("AnalysisTypes", &is6Iy, &ms6Iy, nil, kL, &e4Xkw)
+var sejtZ = f("ConfigFileState", &inxig, &mnxig, nil, ke, &eejtZ)
+var s8D0V = s(&i8D0V, nil, nil, ks, &e8D0V)
+var sSqmA = s(&iSqmA, &mSqmA, nil, kL, &eSqmA)
+var sIiT9 = f("member", &ikFNs, &mkFNs, nil, kT, &eIiT9)
+var skFNs = s(&ikFNs, &mkFNs, nil, kT, &ekFNs)
+var stQI9 = f("Name", &iLDAO, nil, nil, ks, &etQI9)
+var soMii = f("CodeReviewArn", &ic9eP, nil, nil, ks, &eoMii)
+var sUeDV = f("RepositoryName", &iLDAO, nil, nil, ks, &eUeDV)
+var sC17T = f("Owner", &i4STZ, nil, nil, ks, &eC17T)
+var sjety = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &ejety)
+var sWon6 = f("State", &iEwn2, &mEwn2, nil, ke, &eWon6)
+var scQLS = f("CreatedTimeStamp", &iPtMB, nil, nil, kt, &ecQLS)
+var s3qby = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &e3qby)
+var s0kjJ = f("Type", &i3d0L, &m3d0L, nil, ke, &e0kjJ)
+var sFzuz = f("PullRequestId", &ic7Kc, nil, nil, ks, &eFzuz)
+var sQMT7 = f("MetricsSummary", &io6Az, &mo6Az, nil, kT, &eQMT7)
+var sJxiV = f("SourceCodeType", &iQ6EV, &mQ6EV, nil, kT, &eJxiV)
+var sgP6F = s(&igP6F, &mgP6F, nil, kT, &egP6F)
+var sYGR9 = f("RepositoryAnalysis", &i6aFd, &m6aFd, nil, kT, &eYGR9)
+var srHY0 = f("AnalysisTypes", &is6Iy, &ms6Iy, nil, kL, &erHY0)
+var sHBvG = s(&iHBvG, &mHBvG, nil, kT, &eHBvG)
+var sakjs = f("SourceCommit", &iVqY6, nil, nil, ks, &eakjs)
+var sDW7K = f("DestinationCommit", &iVqY6, nil, nil, ks, &eDW7K)
+var shh17 = f("MergeBaseCommit", &iVqY6, nil, nil, ks, &ehh17)
+var sVqY6 = s(&iVqY6, nil, nil, ks, &eVqY6)
+var snxig = s(&inxig, &mnxig, nil, ke, &enxig)
+var sRs7s = f("PRESENT", &pUnit, nil, nil, kT, &eRs7s)
+var s2QBn = f("ABSENT", &pUnit, nil, nil, kT, &e2QBn)
+var sU2wk = f("PRESENT_WITH_ERRORS", &pUnit, nil, nil, kT, &eU2wk)
+var srXRE = s(&irXRE, &mrXRE, &t16, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sf4SA = s(&if4SA, nil, nil, ks, &ef4SA)
+var sYdQp = s(&iYdQp, &mYdQp, nil, ke, &eYdQp)
+var sNT5k = f("AoCmk", &pUnit, nil, nil, kT, &eNT5k)
+var s9DUN = f("CmCmk", &pUnit, nil, nil, kT, &e9DUN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var soHr9 = s(&ioHr9, &moHr9, nil, kT, &eoHr9)
+var s13G7 = f("Name", &i4AmB, nil, nil, ks, &e13G7)
+var sR2ei = f("State", &i05I0, nil, nil, ks, &eR2ei)
+var s4AmB = s(&i4AmB, nil, nil, ks, &e4AmB)
+var s05I0 = s(&i05I0, nil, nil, ks, &e05I0)
+var svDVM = s(&ivDVM, nil, nil, ks, &evDVM)
+var sfOu3 = s(&ifOu3, nil, nil, kl, &efOu3)
+var sw1MU = s(&iw1MU, &mw1MU, &t17, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sEwn2 = s(&iEwn2, &mEwn2, nil, ke, &eEwn2)
+var sseSZ = f("COMPLETED", &pUnit, nil, nil, kT, &eseSZ)
+var so1dO = f("PENDING", &pUnit, nil, nil, kT, &eo1dO)
+var sYHHK = f("FAILED", &pUnit, nil, nil, kT, &eYHHK)
+var sBDOL = f("DELETING", &pUnit, nil, nil, kT, &eBDOL)
+var sUNoL = s(&iUNoL, &mUNoL, nil, kL, &eUNoL)
+var sZWVM = f("member", &iEwn2, &mEwn2, nil, ke, &eZWVM)
+var sQFwp = s(&iQFwp, &mQFwp, nil, kT, &eQFwp)
+var sYLQb = f("KMSKeyId", &iB9xG, nil, nil, ks, &eYLQb)
+var sF8vt = f("EncryptionOption", &iYdQp, &mYdQp, nil, ke, &eF8vt)
+var sB9xG = s(&iB9xG, nil, nil, ks, &eB9xG)
+var smBU4 = s(&imBU4, nil, nil, ki, &emBU4)
+var sIjEw = s(&iIjEw, nil, nil, kl, &eIjEw)
+var sMUMc = s(&iMUMc, nil, nil, ki, &eMUMc)
+var sqHyC = s(&iqHyC, nil, nil, ki, &eqHyC)
+var sOigd = s(&iOigd, nil, nil, ks, &eOigd)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s2iy7 = s(&i2iy7, &m2iy7, nil, kT, &e2iy7)
+var sGwTp = f("MeteredLinesOfCodeCount", &iIjEw, nil, nil, kl, &eGwTp)
+var saBp7 = f("SuppressedLinesOfCodeCount", &iIjEw, nil, nil, kl, &eaBp7)
+var sBPNr = f("FindingsCount", &ifOu3, nil, nil, kl, &eBPNr)
+var so6Az = s(&io6Az, &mo6Az, nil, kT, &eo6Az)
+var sUM9H = f("MeteredLinesOfCodeCount", &iIjEw, nil, nil, kl, &eUM9H)
+var s1x5O = f("SuppressedLinesOfCodeCount", &iIjEw, nil, nil, kl, &e1x5O)
+var sMHmb = f("FindingsCount", &ifOu3, nil, nil, kl, &eMHmb)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var s1dmE = s(&i1dmE, &m1dmE, nil, kL, &e1dmE)
+var szfFf = f("member", &iLDAO, nil, nil, ks, &ezfFf)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soXX2 = s(&ioXX2, &moXX2, &t18, kT, &eoXX2)
+var sXmQ2 = f("Message", &iuPT3, nil, nil, ks, &eXmQ2)
+var s4STZ = s(&i4STZ, nil, nil, ks, &e4STZ)
+var saOyl = s(&iaOyl, &maOyl, nil, kL, &eaOyl)
+var sRool = f("member", &i4STZ, nil, nil, ks, &eRool)
+var s0gw9 = s(&i0gw9, &m0gw9, nil, ke, &e0gw9)
+var sp6ZW = f("CODE_COMMIT", &pUnit, nil, nil, kT, &ep6ZW)
+var syS2F = f("GIT_HUB", &pUnit, nil, nil, kT, &eyS2F)
+var sZO3w = f("BITBUCKET", &pUnit, nil, nil, kT, &eZO3w)
+var s1Pjp = f("GIT_HUB_ENTERPRISE_SERVER", &pUnit, nil, nil, kT, &e1Pjp)
+var s8R2Z = f("S3_BUCKET", &pUnit, nil, nil, kT, &e8R2Z)
+var sl5Sv = s(&il5Sv, &ml5Sv, nil, kL, &el5Sv)
+var sYdHe = f("member", &i0gw9, &m0gw9, nil, ke, &eYdHe)
+var sc7Kc = s(&ic7Kc, nil, nil, ks, &ec7Kc)
+var stGZv = s(&itGZv, &mtGZv, nil, ke, &etGZv)
+var senGJ = f("THUMBS_UP", &pUnit, nil, nil, kT, &eenGJ)
+var s9i1d = f("THUMBS_DOWN", &pUnit, nil, nil, kT, &e9i1d)
+var s5dpz = s(&i5dpz, &m5dpz, nil, kL, &e5dpz)
+var sX9yp = f("member", &itGZv, &mtGZv, nil, ke, &eX9yp)
+var sGMZn = s(&iGMZn, &mGMZn, nil, ke, &eGMZn)
+var sUQsD = f("AWS_BEST_PRACTICES", &pUnit, nil, nil, kT, &eUQsD)
+var s0jwd = f("AWS_CLOUDFORMATION_ISSUES", &pUnit, nil, nil, kT, &e0jwd)
+var snbfs = f("DUPLICATE_CODE", &pUnit, nil, nil, kT, &enbfs)
+var sCGVT = f("CODE_MAINTENANCE_ISSUES", &pUnit, nil, nil, kT, &eCGVT)
+var sDNrf = f("CONCURRENCY_ISSUES", &pUnit, nil, nil, kT, &eDNrf)
+var sA1rR = f("INPUT_VALIDATIONS", &pUnit, nil, nil, kT, &eA1rR)
+var sY9KB = f("PYTHON_BEST_PRACTICES", &pUnit, nil, nil, kT, &eY9KB)
+var sBNbe = f("JAVA_BEST_PRACTICES", &pUnit, nil, nil, kT, &eBNbe)
+var sD8Ac = f("RESOURCE_LEAKS", &pUnit, nil, nil, kT, &eD8Ac)
+var sU7qj = f("SECURITY_ISSUES", &pUnit, nil, nil, kT, &eU7qj)
+var s1whk = f("CODE_INCONSISTENCIES", &pUnit, nil, nil, kT, &e1whk)
+var swVjk = s(&iwVjk, &mwVjk, nil, kT, &ewVjk)
+var s0Zii = f("CodeReviewArn", &ic9eP, nil, nil, ks, &e0Zii)
+var sVeSQ = f("RecommendationId", &iXqav, nil, nil, ks, &eVeSQ)
+var sSCt8 = f("Reactions", &i5dpz, &m5dpz, nil, kL, &eSCt8)
+var saeFH = f("UserId", &iS4SE, nil, nil, ks, &eaeFH)
+var sDR8k = f("CreatedTimeStamp", &iPtMB, nil, nil, kt, &eDR8k)
+var sdAM0 = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &edAM0)
+var sldsv = s(&ildsv, &mldsv, nil, kL, &eldsv)
+var scA6n = f("member", &i2R1j, &m2R1j, nil, kT, &ecA6n)
+var s2R1j = s(&i2R1j, &m2R1j, nil, kT, &e2R1j)
+var sTaZR = f("RecommendationId", &iXqav, nil, nil, ks, &eTaZR)
+var sSTq7 = f("Reactions", &i5dpz, &m5dpz, nil, kL, &eSTq7)
+var sn4y8 = f("UserId", &iS4SE, nil, nil, ks, &en4y8)
+var sXqav = s(&iXqav, nil, nil, ks, &eXqav)
+var splYx = s(&iplYx, &mplYx, nil, kL, &eplYx)
+var sWDiW = f("member", &iXqav, nil, nil, ks, &eWDiW)
+var sRQix = s(&iRQix, &mRQix, nil, kL, &eRQix)
+var sX8wi = f("member", &is4Cq, &ms4Cq, nil, kT, &eX8wi)
+var ss4Cq = s(&is4Cq, &ms4Cq, nil, kT, &es4Cq)
+var sCaQ4 = f("FilePath", &ivDVM, nil, nil, ks, &eCaQ4)
+var siTHK = f("RecommendationId", &iXqav, nil, nil, ks, &eiTHK)
+var sAvNa = f("StartLine", &imBU4, nil, nil, ki, &eAvNa)
+var sNvGn = f("EndLine", &imBU4, nil, nil, ki, &eNvGn)
+var sWppY = f("Description", &iCkTb, nil, nil, ks, &eWppY)
+var sXrJq = f("RecommendationCategory", &iGMZn, &mGMZn, nil, ke, &eXrJq)
+var sU4lL = f("RuleMetadata", &i29Gz, &m29Gz, nil, kT, &eU4lL)
+var sDG4w = f("Severity", &i9OxQ, &m9OxQ, nil, ke, &eDG4w)
+var s8hnc = s(&i8hnc, &m8hnc, nil, kT, &e8hnc)
+var sbXMP = f("CodeCommit", &i91wM, &m91wM, nil, kT, &ebXMP)
+var srdN4 = f("Bitbucket", &i9TO3, &m9TO3, nil, kT, &erdN4)
+var s6X7J = f("GitHubEnterpriseServer", &i9TO3, &m9TO3, nil, kT, &e6X7J)
+var sC7EN = f("S3Bucket", &iLABR, &mLABR, nil, kT, &eC7EN)
+var s6aFd = s(&i6aFd, &m6aFd, nil, kT, &e6aFd)
+var sOPAL = f("RepositoryHead", &ixDcS, &mxDcS, nil, kT, &eOPAL)
+var ssINA = f("SourceCodeType", &iQ6EV, &mQ6EV, nil, kT, &esINA)
+var stU7Q = s(&itU7Q, &mtU7Q, nil, kT, &etU7Q)
+var sbYAW = f("AssociationId", &ihqkc, nil, nil, ks, &ebYAW)
+var s14US = f("AssociationArn", &ic9eP, nil, nil, ks, &e14US)
+var sP7Q9 = f("ConnectionArn", &if4SA, nil, nil, ks, &eP7Q9)
+var sHtsY = f("Name", &iLDAO, nil, nil, ks, &eHtsY)
+var sglbg = f("Owner", &i4STZ, nil, nil, ks, &eglbg)
+var smc1P = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &emc1P)
+var sx0QC = f("State", &i6vHG, &m6vHG, nil, ke, &ex0QC)
+var socWC = f("StateReason", &im5Eb, nil, nil, ks, &eocWC)
+var sX6Ho = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &eX6Ho)
+var sX2cB = f("CreatedTimeStamp", &iPtMB, nil, nil, kt, &eX2cB)
+var s8jvm = f("KMSKeyDetails", &iQFwp, &mQFwp, nil, kT, &e8jvm)
+var sYVMR = f("S3RepositoryDetails", &i55kp, &m55kp, nil, kT, &eYVMR)
+var s6vHG = s(&i6vHG, &m6vHG, nil, ke, &e6vHG)
+var s2FmL = f("ASSOCIATED", &pUnit, nil, nil, kT, &e2FmL)
+var skUiP = f("ASSOCIATING", &pUnit, nil, nil, kT, &ekUiP)
+var sUrxQ = f("FAILED", &pUnit, nil, nil, kT, &eUrxQ)
+var skiBy = f("DISASSOCIATING", &pUnit, nil, nil, kT, &ekiBy)
+var sTcSm = f("DISASSOCIATED", &pUnit, nil, nil, kT, &eTcSm)
+var srv6l = s(&irv6l, &mrv6l, nil, kL, &erv6l)
+var salER = f("member", &i6vHG, &m6vHG, nil, ke, &ealER)
+var sSxuF = s(&iSxuF, &mSxuF, nil, kL, &eSxuF)
+var sfKdt = f("member", &imtRJ, &mmtRJ, nil, kT, &efKdt)
+var smtRJ = s(&imtRJ, &mmtRJ, nil, kT, &emtRJ)
+var skbGa = f("AssociationArn", &ic9eP, nil, nil, ks, &ekbGa)
+var sRrTJ = f("ConnectionArn", &if4SA, nil, nil, ks, &eRrTJ)
+var scuCx = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &ecuCx)
+var sflCF = f("AssociationId", &ihqkc, nil, nil, ks, &eflCF)
+var sgfN0 = f("Name", &iLDAO, nil, nil, ks, &egfN0)
+var sBSCX = f("Owner", &i4STZ, nil, nil, ks, &eBSCX)
+var sLiFU = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &eLiFU)
+var slkbE = f("State", &i6vHG, &m6vHG, nil, ke, &elkbE)
+var sxDcS = s(&ixDcS, &mxDcS, nil, kT, &exDcS)
+var s5Pyz = f("BranchName", &iaOVx, nil, nil, ks, &e5Pyz)
+var sOeH5 = s(&iOeH5, &mOeH5, nil, kL, &eOeH5)
+var sl1r0 = f("member", &iLDAO, nil, nil, ks, &el1r0)
+var s2AgQ = s(&i2AgQ, nil, nil, ks, &e2AgQ)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var s5k0f = s(&i5k0f, &m5k0f, nil, kT, &e5k0f)
+var szy9k = f("RequestId", &iq0Uy, nil, nil, ks, &ezy9k)
+var sdfDu = f("Requester", &i2AgQ, nil, nil, ks, &edfDu)
+var sm0WD = f("EventInfo", &ioHr9, &moHr9, nil, kT, &em0WD)
+var slJJe = f("VendorName", &iPzsS, &mPzsS, nil, ke, &elJJe)
+var svunP = s(&ivunP, &mvunP, &t18, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var s64TD = s(&i64TD, nil, nil, ks, &e64TD)
+var s29Gz = s(&i29Gz, &m29Gz, nil, kT, &e29Gz)
+var sCkoz = f("RuleId", &i64TD, nil, nil, ks, &eCkoz)
+var sr90w = f("RuleName", &iTzsn, nil, nil, ks, &er90w)
+var s6jGC = f("ShortDescription", &i2Bs5, nil, nil, ks, &e6jGC)
+var s7H78 = f("LongDescription", &iOigd, nil, nil, ks, &e7H78)
+var sPwWx = f("RuleTags", &imAu2, &mmAu2, nil, kL, &ePwWx)
+var sTzsn = s(&iTzsn, nil, nil, ks, &eTzsn)
+var smG23 = s(&imG23, nil, nil, ks, &emG23)
+var smAu2 = s(&imAu2, &mmAu2, nil, kL, &emAu2)
+var s0upN = f("member", &imG23, nil, nil, ks, &e0upN)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sFbPL = s(&iFbPL, &mFbPL, nil, kT, &eFbPL)
+var sEOxK = f("Name", &iLDAO, nil, nil, ks, &eEOxK)
+var sgIVl = f("Details", &i55kp, &m55kp, nil, kT, &egIVl)
+var sLABR = s(&iLABR, &mLABR, nil, kT, &eLABR)
+var s9GlM = f("Name", &iLDAO, nil, nil, ks, &e9GlM)
+var s3u0C = f("BucketName", &ioY9E, nil, nil, ks, &e3u0C)
+var s55kp = s(&i55kp, &m55kp, nil, kT, &e55kp)
+var sF2mS = f("BucketName", &ioY9E, nil, nil, ks, &eF2mS)
+var sTsWp = f("CodeArtifacts", &ifzqH, &mfzqH, nil, kT, &eTsWp)
+var s9OxQ = s(&i9OxQ, &m9OxQ, nil, ke, &e9OxQ)
+var sJROj = f("INFO", &pUnit, nil, nil, kT, &eJROj)
+var sw7BW = f("LOW", &pUnit, nil, nil, kT, &ew7BW)
+var sFUsB = f("MEDIUM", &pUnit, nil, nil, kT, &eFUsB)
+var srLK3 = f("HIGH", &pUnit, nil, nil, kT, &erLK3)
+var s9wpI = f("CRITICAL", &pUnit, nil, nil, kT, &e9wpI)
+var s2Bs5 = s(&i2Bs5, nil, nil, ks, &e2Bs5)
+var s5Np4 = s(&i5Np4, nil, nil, ks, &e5Np4)
+var sQ6EV = s(&iQ6EV, &mQ6EV, nil, kT, &eQ6EV)
+var s3KGU = f("CommitDiff", &iHBvG, &mHBvG, nil, kT, &e3KGU)
+var sHJcI = f("RepositoryHead", &ixDcS, &mxDcS, nil, kT, &eHJcI)
+var swo4I = f("BranchDiff", &iqEU7, &mqEU7, nil, kT, &ewo4I)
+var sCIaZ = f("S3BucketRepository", &iFbPL, &mFbPL, nil, kT, &eCIaZ)
+var sTbxt = f("RequestMetadata", &i5k0f, &m5k0f, nil, kT, &eTbxt)
+var sm5Eb = s(&im5Eb, nil, nil, ks, &em5Eb)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sCkTb = s(&iCkTb, nil, nil, ks, &eCkTb)
+var s9TO3 = s(&i9TO3, &m9TO3, nil, kT, &e9TO3)
+var sIeA7 = f("Name", &iLDAO, nil, nil, ks, &eIeA7)
+var sKWjr = f("ConnectionArn", &if4SA, nil, nil, ks, &eKWjr)
+var se2UM = f("Owner", &i4STZ, nil, nil, ks, &ee2UM)
+var sOkKV = s(&iOkKV, &mOkKV, &t19, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sPtMB = s(&iPtMB, nil, nil, kt, &ePtMB)
+var s3d0L = s(&i3d0L, &m3d0L, nil, ke, &e3d0L)
+var swfHF = f("PULL_REQUEST", &pUnit, nil, nil, kT, &ewfHF)
+var sQxS6 = f("REPOSITORY_ANALYSIS", &pUnit, nil, nil, kT, &eQxS6)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var swP3J = s(&iwP3J, &mwP3J, nil, kL, &ewP3J)
+var sYXsZ = f("member", &iS4SE, nil, nil, ks, &eYXsZ)
+var sOfYK = s(&iOfYK, &mOfYK, &t20, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sPzsS = s(&iPzsS, &mPzsS, nil, ke, &ePzsS)
+var sWjRV = f("GITHUB", &pUnit, nil, nil, kT, &eWjRV)
+var s6Ey5 = f("GITLAB", &pUnit, nil, nil, kT, &e6Ey5)
+var shlgx = f("NATIVE_S3", &pUnit, nil, nil, kT, &ehlgx)
+var sdEhD = s(&idEhD, &mdEhD, nil, kT, &edEhD)
+var si79Q = f("Repository", &i8hnc, &m8hnc, nil, kT, &ei79Q)
+var stvdl = f("ClientRequestToken", &idzfO, nil, nil, ks, &etvdl)
+var sy4WV = f("Tags", &i3suJ, &m3suJ, nil, kM, &ey4WV)
+var shva6 = f("KMSKeyDetails", &iQFwp, &mQFwp, nil, kT, &ehva6)
+var scIj7 = s(&icIj7, &mcIj7, nil, kT, &ecIj7)
+var sfO0g = f("RepositoryAssociation", &itU7Q, &mtU7Q, nil, kT, &efO0g)
+var sl1Xz = f("Tags", &i3suJ, &m3suJ, nil, kM, &el1Xz)
+var sXJU8 = s(&iXJU8, &mXJU8, nil, kT, &eXJU8)
+var s2JCu = f("Name", &i8D0V, nil, nil, ks, &e2JCu)
+var sNPt4 = f("RepositoryAssociationArn", &iIXPZ, nil, nil, ks, &eNPt4)
+var sKxU8 = f("Type", &igP6F, &mgP6F, nil, kT, &eKxU8)
+var slAtk = f("ClientRequestToken", &idzfO, nil, nil, ks, &elAtk)
+var sv2y3 = s(&iv2y3, &mv2y3, nil, kT, &ev2y3)
+var sspbC = f("CodeReview", &ioapa, &moapa, nil, kT, &espbC)
+var sVUho = s(&iVUho, &mVUho, nil, kT, &eVUho)
+var s2r4f = f("CodeReviewArn", &ic9eP, nil, &t21, ks, &e2r4f)
+var s1oRm = s(&i1oRm, &m1oRm, nil, kT, &e1oRm)
+var sn5Cv = f("CodeReview", &ioapa, &moapa, nil, kT, &en5Cv)
+var ss6EF = s(&is6EF, &ms6EF, nil, kT, &es6EF)
+var skRn2 = f("CodeReviewArn", &ic9eP, nil, &t21, ks, &ekRn2)
+var sZ5Pn = f("RecommendationId", &iXqav, nil, &t22, ks, &eZ5Pn)
+var sndJ2 = f("UserId", &iS4SE, nil, &t23, ks, &endJ2)
+var sHzCQ = s(&iHzCQ, &mHzCQ, nil, kT, &eHzCQ)
+var s9pAw = f("RecommendationFeedback", &iwVjk, &mwVjk, nil, kT, &e9pAw)
+var s4Uug = s(&i4Uug, &m4Uug, nil, kT, &e4Uug)
+var ssnFr = f("AssociationArn", &iIXPZ, nil, &t21, ks, &esnFr)
+var sV815 = s(&iV815, &mV815, nil, kT, &eV815)
+var sHuFl = f("RepositoryAssociation", &itU7Q, &mtU7Q, nil, kT, &eHuFl)
+var spO7v = f("Tags", &i3suJ, &m3suJ, nil, kM, &epO7v)
+var sdWHz = s(&idWHz, &mdWHz, nil, kT, &edWHz)
+var s66nm = f("AssociationArn", &iIXPZ, nil, &t21, ks, &e66nm)
+var sYDh1 = s(&iYDh1, &mYDh1, nil, kT, &eYDh1)
+var sURMz = f("RepositoryAssociation", &itU7Q, &mtU7Q, nil, kT, &eURMz)
+var sxrm1 = f("Tags", &i3suJ, &m3suJ, nil, kM, &exrm1)
+var sNzSB = s(&iNzSB, &mNzSB, nil, kT, &eNzSB)
+var swHx4 = f("ProviderTypes", &il5Sv, &ml5Sv, &t24, kL, &ewHx4)
+var sYpqT = f("States", &iUNoL, &mUNoL, &t25, kL, &eYpqT)
+var sMBw4 = f("RepositoryNames", &iOeH5, &mOeH5, &t26, kL, &eMBw4)
+var sPvNq = f("Type", &i3d0L, &m3d0L, &t27, ke, &ePvNq)
+var sCbnN = f("MaxResults", &iMUMc, nil, &t28, ki, &eCbnN)
+var s8Cpr = f("NextToken", &iEW8R, nil, &t29, ks, &e8Cpr)
+var spHfE = s(&ipHfE, &mpHfE, nil, kT, &epHfE)
+var sWnjZ = f("CodeReviewSummaries", &iSqmA, &mSqmA, nil, kL, &eWnjZ)
+var s147W = f("NextToken", &iEW8R, nil, nil, ks, &e147W)
+var sZnWE = s(&iZnWE, &mZnWE, nil, kT, &eZnWE)
+var sKhA7 = f("NextToken", &iEW8R, nil, &t29, ks, &eKhA7)
+var sw9iv = f("MaxResults", &iXYwW, nil, &t28, ki, &ew9iv)
+var sPr9L = f("CodeReviewArn", &ic9eP, nil, &t21, ks, &ePr9L)
+var sPO74 = f("UserIds", &iwP3J, &mwP3J, &t30, kL, &ePO74)
+var sBYZW = f("RecommendationIds", &iplYx, &mplYx, &t31, kL, &eBYZW)
+var s8qfF = s(&i8qfF, &m8qfF, nil, kT, &e8qfF)
+var sfVaZ = f("RecommendationFeedbackSummaries", &ildsv, &mldsv, nil, kL, &efVaZ)
+var srJPR = f("NextToken", &iEW8R, nil, nil, ks, &erJPR)
+var sH7b7 = s(&iH7b7, &mH7b7, nil, kT, &eH7b7)
+var sCS0U = f("NextToken", &iEW8R, nil, &t29, ks, &eCS0U)
+var ssEA1 = f("MaxResults", &iqHyC, nil, &t28, ki, &esEA1)
+var sEBnV = f("CodeReviewArn", &ic9eP, nil, &t21, ks, &eEBnV)
+var snd0R = s(&ind0R, &mnd0R, nil, kT, &end0R)
+var sVYpN = f("RecommendationSummaries", &iRQix, &mRQix, nil, kL, &eVYpN)
+var sBMuk = f("NextToken", &iEW8R, nil, nil, ks, &eBMuk)
+var sPkSE = s(&iPkSE, &mPkSE, nil, kT, &ePkSE)
+var sMqde = f("ProviderTypes", &il5Sv, &ml5Sv, &t32, kL, &eMqde)
+var sBNKa = f("States", &irv6l, &mrv6l, &t33, kL, &eBNKa)
+var sQIVU = f("Names", &i1dmE, &m1dmE, &t34, kL, &eQIVU)
+var sGDMb = f("Owners", &iaOyl, &maOyl, &t35, kL, &eGDMb)
+var sAACl = f("MaxResults", &iXYwW, nil, &t28, ki, &eAACl)
+var s0mmN = f("NextToken", &iEW8R, nil, &t29, ks, &e0mmN)
+var sWXPs = s(&iWXPs, &mWXPs, nil, kT, &eWXPs)
+var sD4Pb = f("RepositoryAssociationSummaries", &iSxuF, &mSxuF, nil, kL, &eD4Pb)
+var s4H2W = f("NextToken", &iEW8R, nil, nil, ks, &e4H2W)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iIXPZ, nil, &t21, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var sdl3o = s(&idl3o, &mdl3o, nil, kT, &edl3o)
+var sLSLS = f("CodeReviewArn", &ic9eP, nil, nil, ks, &eLSLS)
+var sSMBT = f("RecommendationId", &iXqav, nil, nil, ks, &eSMBT)
+var sJ3rt = f("Reactions", &i5dpz, &m5dpz, nil, kL, &eJ3rt)
+var sO51j = s(&iO51j, nil, nil, kT, &eO51j)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iIXPZ, nil, &t21, ks, &eyYnI)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iIXPZ, nil, &t21, ks, &e0qZ7)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t36, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var AssociateRepository = &sULMh
+
+var CreateCodeReview = &sPkRY
+
+var DescribeCodeReview = &s9HlS
+
+var DescribeRecommendationFeedback = &s4XEw
+
+var DescribeRepositoryAssociation = &sbSXI
+
+var DisassociateRepository = &sTcZg
+
+var ListCodeReviews = &sqrDJ
+
+var ListRecommendationFeedback = &svbQx
+
+var ListRecommendations = &sMRc5
+
+var ListRepositoryAssociations = &s24GV
+
+var ListTagsForResource = &sM9Sf
+
+var PutRecommendationFeedback = &srj6a
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _AWSGuruFrontendService = &sFjSB
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AnalysisType = &sFhLE
+var AnalysisType_SECURITY = &sWyxJ
+var AnalysisType_CODE_QUALITY = &sCM85
+
+var _AnalysisTypes = &ss6Iy
+var _AnalysisTypes_member = &sROJi
+
+var _Arn = &sc9eP
+
+var _AssociationArn = &sIXPZ
+
+var _AssociationId = &shqkc
+
+var BranchDiffSourceCodeType = &sqEU7
+var BranchDiffSourceCodeType_SourceBranchName = &sCRio
+var BranchDiffSourceCodeType_DestinationBranchName = &scnCw
+
+var _BranchName = &saOVx
+
+var _BuildArtifactsObjectKey = &s3N1Y
+
+var _ClientRequestToken = &sdzfO
+
+var CodeArtifacts = &sfzqH
+var CodeArtifacts_SourceCodeArtifactsObjectKey = &sswTK
+var CodeArtifacts_BuildArtifactsObjectKey = &spY4y
+
+var CodeCommitRepository = &s91wM
+var CodeCommitRepository_Name = &s8rjv
+
+var CodeReview = &soapa
+var CodeReview_Name = &siMRy
+var CodeReview_CodeReviewArn = &subWH
+var CodeReview_RepositoryName = &sZDvp
+var CodeReview_Owner = &sGCve
+var CodeReview_ProviderType = &swn2p
+var CodeReview_State = &sBXah
+var CodeReview_StateReason = &sc9Kz
+var CodeReview_CreatedTimeStamp = &sGkEF
+var CodeReview_LastUpdatedTimeStamp = &s1ecD
+var CodeReview_Type = &s3tij
+var CodeReview_PullRequestId = &snnIC
+var CodeReview_SourceCodeType = &sTI2b
+var CodeReview_AssociationArn = &sTrCC
+var CodeReview_Metrics = &s4dv3
+var CodeReview_AnalysisTypes = &s4Xkw
+var CodeReview_ConfigFileState = &sejtZ
+
+var _CodeReviewName = &s8D0V
+
+var _CodeReviewSummaries = &sSqmA
+var _CodeReviewSummaries_member = &sIiT9
+
+var CodeReviewSummary = &skFNs
+var CodeReviewSummary_Name = &stQI9
+var CodeReviewSummary_CodeReviewArn = &soMii
+var CodeReviewSummary_RepositoryName = &sUeDV
+var CodeReviewSummary_Owner = &sC17T
+var CodeReviewSummary_ProviderType = &sjety
+var CodeReviewSummary_State = &sWon6
+var CodeReviewSummary_CreatedTimeStamp = &scQLS
+var CodeReviewSummary_LastUpdatedTimeStamp = &s3qby
+var CodeReviewSummary_Type = &s0kjJ
+var CodeReviewSummary_PullRequestId = &sFzuz
+var CodeReviewSummary_MetricsSummary = &sQMT7
+var CodeReviewSummary_SourceCodeType = &sJxiV
+
+var CodeReviewType = &sgP6F
+var CodeReviewType_RepositoryAnalysis = &sYGR9
+var CodeReviewType_AnalysisTypes = &srHY0
+
+var CommitDiffSourceCodeType = &sHBvG
+var CommitDiffSourceCodeType_SourceCommit = &sakjs
+var CommitDiffSourceCodeType_DestinationCommit = &sDW7K
+var CommitDiffSourceCodeType_MergeBaseCommit = &shh17
+
+var _CommitId = &sVqY6
+
+var ConfigFileState = &snxig
+var ConfigFileState_PRESENT = &sRs7s
+var ConfigFileState_ABSENT = &s2QBn
+var ConfigFileState_PRESENT_WITH_ERRORS = &sU2wk
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _ConnectionArn = &sf4SA
+
+var EncryptionOption = &sYdQp
+var EncryptionOption_AoCmk = &sNT5k
+var EncryptionOption_CmCmk = &s9DUN
+
+var _ErrorMessage = &suPT3
+
+var EventInfo = &soHr9
+var EventInfo_Name = &s13G7
+var EventInfo_State = &sR2ei
+
+var _EventName = &s4AmB
+
+var _EventState = &s05I0
+
+var _FilePath = &svDVM
+
+var _FindingsCount = &sfOu3
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var JobState = &sEwn2
+var JobState_COMPLETED = &sseSZ
+var JobState_PENDING = &so1dO
+var JobState_FAILED = &sYHHK
+var JobState_DELETING = &sBDOL
+
+var _JobStates = &sUNoL
+var _JobStates_member = &sZWVM
+
+var KMSKeyDetails = &sQFwp
+var KMSKeyDetails_KMSKeyId = &sYLQb
+var KMSKeyDetails_EncryptionOption = &sF8vt
+
+var _KMSKeyId = &sB9xG
+
+var _LineNumber = &smBU4
+
+var _LinesOfCodeCount = &sIjEw
+
+var _ListCodeReviewsMaxResults = &sMUMc
+
+var _ListRecommendationsMaxResults = &sqHyC
+
+var _LongDescription = &sOigd
+
+var _MaxResults = &sXYwW
+
+var Metrics = &s2iy7
+var Metrics_MeteredLinesOfCodeCount = &sGwTp
+var Metrics_SuppressedLinesOfCodeCount = &saBp7
+var Metrics_FindingsCount = &sBPNr
+
+var MetricsSummary = &so6Az
+var MetricsSummary_MeteredLinesOfCodeCount = &sUM9H
+var MetricsSummary_SuppressedLinesOfCodeCount = &s1x5O
+var MetricsSummary_FindingsCount = &sMHmb
+
+var _Name = &sLDAO
+
+var _Names = &s1dmE
+var _Names_member = &szfFf
+
+var _NextToken = &sEW8R
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+
+var _Owner = &s4STZ
+
+var _Owners = &saOyl
+var _Owners_member = &sRool
+
+var ProviderType = &s0gw9
+var ProviderType_CODE_COMMIT = &sp6ZW
+var ProviderType_GIT_HUB = &syS2F
+var ProviderType_BITBUCKET = &sZO3w
+var ProviderType_GIT_HUB_ENTERPRISE_SERVER = &s1Pjp
+var ProviderType_S3_BUCKET = &s8R2Z
+
+var _ProviderTypes = &sl5Sv
+var _ProviderTypes_member = &sYdHe
+
+var _PullRequestId = &sc7Kc
+
+var Reaction = &stGZv
+var Reaction_THUMBS_UP = &senGJ
+var Reaction_THUMBS_DOWN = &s9i1d
+
+var _Reactions = &s5dpz
+var _Reactions_member = &sX9yp
+
+var RecommendationCategory = &sGMZn
+var RecommendationCategory_AWS_BEST_PRACTICES = &sUQsD
+var RecommendationCategory_AWS_CLOUDFORMATION_ISSUES = &s0jwd
+var RecommendationCategory_DUPLICATE_CODE = &snbfs
+var RecommendationCategory_CODE_MAINTENANCE_ISSUES = &sCGVT
+var RecommendationCategory_CONCURRENCY_ISSUES = &sDNrf
+var RecommendationCategory_INPUT_VALIDATIONS = &sA1rR
+var RecommendationCategory_PYTHON_BEST_PRACTICES = &sY9KB
+var RecommendationCategory_JAVA_BEST_PRACTICES = &sBNbe
+var RecommendationCategory_RESOURCE_LEAKS = &sD8Ac
+var RecommendationCategory_SECURITY_ISSUES = &sU7qj
+var RecommendationCategory_CODE_INCONSISTENCIES = &s1whk
+
+var RecommendationFeedback = &swVjk
+var RecommendationFeedback_CodeReviewArn = &s0Zii
+var RecommendationFeedback_RecommendationId = &sVeSQ
+var RecommendationFeedback_Reactions = &sSCt8
+var RecommendationFeedback_UserId = &saeFH
+var RecommendationFeedback_CreatedTimeStamp = &sDR8k
+var RecommendationFeedback_LastUpdatedTimeStamp = &sdAM0
+
+var _RecommendationFeedbackSummaries = &sldsv
+var _RecommendationFeedbackSummaries_member = &scA6n
+
+var RecommendationFeedbackSummary = &s2R1j
+var RecommendationFeedbackSummary_RecommendationId = &sTaZR
+var RecommendationFeedbackSummary_Reactions = &sSTq7
+var RecommendationFeedbackSummary_UserId = &sn4y8
+
+var _RecommendationId = &sXqav
+
+var _RecommendationIds = &splYx
+var _RecommendationIds_member = &sWDiW
+
+var _RecommendationSummaries = &sRQix
+var _RecommendationSummaries_member = &sX8wi
+
+var RecommendationSummary = &ss4Cq
+var RecommendationSummary_FilePath = &sCaQ4
+var RecommendationSummary_RecommendationId = &siTHK
+var RecommendationSummary_StartLine = &sAvNa
+var RecommendationSummary_EndLine = &sNvGn
+var RecommendationSummary_Description = &sWppY
+var RecommendationSummary_RecommendationCategory = &sXrJq
+var RecommendationSummary_RuleMetadata = &sU4lL
+var RecommendationSummary_Severity = &sDG4w
+
+var Repository = &s8hnc
+var Repository_CodeCommit = &sbXMP
+var Repository_Bitbucket = &srdN4
+var Repository_GitHubEnterpriseServer = &s6X7J
+var Repository_S3Bucket = &sC7EN
+
+var RepositoryAnalysis = &s6aFd
+var RepositoryAnalysis_RepositoryHead = &sOPAL
+var RepositoryAnalysis_SourceCodeType = &ssINA
+
+var RepositoryAssociation = &stU7Q
+var RepositoryAssociation_AssociationId = &sbYAW
+var RepositoryAssociation_AssociationArn = &s14US
+var RepositoryAssociation_ConnectionArn = &sP7Q9
+var RepositoryAssociation_Name = &sHtsY
+var RepositoryAssociation_Owner = &sglbg
+var RepositoryAssociation_ProviderType = &smc1P
+var RepositoryAssociation_State = &sx0QC
+var RepositoryAssociation_StateReason = &socWC
+var RepositoryAssociation_LastUpdatedTimeStamp = &sX6Ho
+var RepositoryAssociation_CreatedTimeStamp = &sX2cB
+var RepositoryAssociation_KMSKeyDetails = &s8jvm
+var RepositoryAssociation_S3RepositoryDetails = &sYVMR
+
+var RepositoryAssociationState = &s6vHG
+var RepositoryAssociationState_ASSOCIATED = &s2FmL
+var RepositoryAssociationState_ASSOCIATING = &skUiP
+var RepositoryAssociationState_FAILED = &sUrxQ
+var RepositoryAssociationState_DISASSOCIATING = &skiBy
+var RepositoryAssociationState_DISASSOCIATED = &sTcSm
+
+var _RepositoryAssociationStates = &srv6l
+var _RepositoryAssociationStates_member = &salER
+
+var _RepositoryAssociationSummaries = &sSxuF
+var _RepositoryAssociationSummaries_member = &sfKdt
+
+var RepositoryAssociationSummary = &smtRJ
+var RepositoryAssociationSummary_AssociationArn = &skbGa
+var RepositoryAssociationSummary_ConnectionArn = &sRrTJ
+var RepositoryAssociationSummary_LastUpdatedTimeStamp = &scuCx
+var RepositoryAssociationSummary_AssociationId = &sflCF
+var RepositoryAssociationSummary_Name = &sgfN0
+var RepositoryAssociationSummary_Owner = &sBSCX
+var RepositoryAssociationSummary_ProviderType = &sLiFU
+var RepositoryAssociationSummary_State = &slkbE
+
+var RepositoryHeadSourceCodeType = &sxDcS
+var RepositoryHeadSourceCodeType_BranchName = &s5Pyz
+
+var _RepositoryNames = &sOeH5
+var _RepositoryNames_member = &sl1r0
+
+var _Requester = &s2AgQ
+
+var _RequestId = &sq0Uy
+
+var RequestMetadata = &s5k0f
+var RequestMetadata_RequestId = &szy9k
+var RequestMetadata_Requester = &sdfDu
+var RequestMetadata_EventInfo = &sm0WD
+var RequestMetadata_VendorName = &slJJe
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _RuleId = &s64TD
+
+var RuleMetadata = &s29Gz
+var RuleMetadata_RuleId = &sCkoz
+var RuleMetadata_RuleName = &sr90w
+var RuleMetadata_ShortDescription = &s6jGC
+var RuleMetadata_LongDescription = &s7H78
+var RuleMetadata_RuleTags = &sPwWx
+
+var _RuleName = &sTzsn
+
+var _RuleTag = &smG23
+
+var _RuleTags = &smAu2
+var _RuleTags_member = &s0upN
+
+var _S3BucketName = &soY9E
+
+var S3BucketRepository = &sFbPL
+var S3BucketRepository_Name = &sEOxK
+var S3BucketRepository_Details = &sgIVl
+
+var S3Repository = &sLABR
+var S3Repository_Name = &s9GlM
+var S3Repository_BucketName = &s3u0C
+
+var S3RepositoryDetails = &s55kp
+var S3RepositoryDetails_BucketName = &sF2mS
+var S3RepositoryDetails_CodeArtifacts = &sTsWp
+
+var Severity = &s9OxQ
+var Severity_INFO = &sJROj
+var Severity_LOW = &sw7BW
+var Severity_MEDIUM = &sFUsB
+var Severity_HIGH = &srLK3
+var Severity_CRITICAL = &s9wpI
+
+var _ShortDescription = &s2Bs5
+
+var _SourceCodeArtifactsObjectKey = &s5Np4
+
+var SourceCodeType = &sQ6EV
+var SourceCodeType_CommitDiff = &s3KGU
+var SourceCodeType_RepositoryHead = &sHJcI
+var SourceCodeType_BranchDiff = &swo4I
+var SourceCodeType_S3BucketRepository = &sCIaZ
+var SourceCodeType_RequestMetadata = &sTbxt
+
+var _StateReason = &sm5Eb
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _Text = &sCkTb
+
+var ThirdPartySourceRepository = &s9TO3
+var ThirdPartySourceRepository_Name = &sIeA7
+var ThirdPartySourceRepository_ConnectionArn = &sKWjr
+var ThirdPartySourceRepository_Owner = &se2UM
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _TimeStamp = &sPtMB
+
+var Type = &s3d0L
+var Type_PULL_REQUEST = &swfHF
+var Type_REPOSITORY_ANALYSIS = &sQxS6
+
+var _UserId = &sS4SE
+
+var _UserIds = &swP3J
+var _UserIds_member = &sYXsZ
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var VendorName = &sPzsS
+var VendorName_GITHUB = &sWjRV
+var VendorName_GITLAB = &s6Ey5
+var VendorName_NATIVE_S3 = &shlgx
+
+var AssociateRepositoryRequest = &sdEhD
+var AssociateRepositoryRequest_Repository = &si79Q
+var AssociateRepositoryRequest_ClientRequestToken = &stvdl
+var AssociateRepositoryRequest_Tags = &sy4WV
+var AssociateRepositoryRequest_KMSKeyDetails = &shva6
+
+var AssociateRepositoryResponse = &scIj7
+var AssociateRepositoryResponse_RepositoryAssociation = &sfO0g
+var AssociateRepositoryResponse_Tags = &sl1Xz
+
+var CreateCodeReviewRequest = &sXJU8
+var CreateCodeReviewRequest_Name = &s2JCu
+var CreateCodeReviewRequest_RepositoryAssociationArn = &sNPt4
+var CreateCodeReviewRequest_Type = &sKxU8
+var CreateCodeReviewRequest_ClientRequestToken = &slAtk
+
+var CreateCodeReviewResponse = &sv2y3
+var CreateCodeReviewResponse_CodeReview = &sspbC
+
+var DescribeCodeReviewRequest = &sVUho
+var DescribeCodeReviewRequest_CodeReviewArn = &s2r4f
+
+var DescribeCodeReviewResponse = &s1oRm
+var DescribeCodeReviewResponse_CodeReview = &sn5Cv
+
+var DescribeRecommendationFeedbackRequest = &ss6EF
+var DescribeRecommendationFeedbackRequest_CodeReviewArn = &skRn2
+var DescribeRecommendationFeedbackRequest_RecommendationId = &sZ5Pn
+var DescribeRecommendationFeedbackRequest_UserId = &sndJ2
+
+var DescribeRecommendationFeedbackResponse = &sHzCQ
+var DescribeRecommendationFeedbackResponse_RecommendationFeedback = &s9pAw
+
+var DescribeRepositoryAssociationRequest = &s4Uug
+var DescribeRepositoryAssociationRequest_AssociationArn = &ssnFr
+
+var DescribeRepositoryAssociationResponse = &sV815
+var DescribeRepositoryAssociationResponse_RepositoryAssociation = &sHuFl
+var DescribeRepositoryAssociationResponse_Tags = &spO7v
+
+var DisassociateRepositoryRequest = &sdWHz
+var DisassociateRepositoryRequest_AssociationArn = &s66nm
+
+var DisassociateRepositoryResponse = &sYDh1
+var DisassociateRepositoryResponse_RepositoryAssociation = &sURMz
+var DisassociateRepositoryResponse_Tags = &sxrm1
+
+var ListCodeReviewsRequest = &sNzSB
+var ListCodeReviewsRequest_ProviderTypes = &swHx4
+var ListCodeReviewsRequest_States = &sYpqT
+var ListCodeReviewsRequest_RepositoryNames = &sMBw4
+var ListCodeReviewsRequest_Type = &sPvNq
+var ListCodeReviewsRequest_MaxResults = &sCbnN
+var ListCodeReviewsRequest_NextToken = &s8Cpr
+
+var ListCodeReviewsResponse = &spHfE
+var ListCodeReviewsResponse_CodeReviewSummaries = &sWnjZ
+var ListCodeReviewsResponse_NextToken = &s147W
+
+var ListRecommendationFeedbackRequest = &sZnWE
+var ListRecommendationFeedbackRequest_NextToken = &sKhA7
+var ListRecommendationFeedbackRequest_MaxResults = &sw9iv
+var ListRecommendationFeedbackRequest_CodeReviewArn = &sPr9L
+var ListRecommendationFeedbackRequest_UserIds = &sPO74
+var ListRecommendationFeedbackRequest_RecommendationIds = &sBYZW
+
+var ListRecommendationFeedbackResponse = &s8qfF
+var ListRecommendationFeedbackResponse_RecommendationFeedbackSummaries = &sfVaZ
+var ListRecommendationFeedbackResponse_NextToken = &srJPR
+
+var ListRecommendationsRequest = &sH7b7
+var ListRecommendationsRequest_NextToken = &sCS0U
+var ListRecommendationsRequest_MaxResults = &ssEA1
+var ListRecommendationsRequest_CodeReviewArn = &sEBnV
+
+var ListRecommendationsResponse = &snd0R
+var ListRecommendationsResponse_RecommendationSummaries = &sVYpN
+var ListRecommendationsResponse_NextToken = &sBMuk
+
+var ListRepositoryAssociationsRequest = &sPkSE
+var ListRepositoryAssociationsRequest_ProviderTypes = &sMqde
+var ListRepositoryAssociationsRequest_States = &sBNKa
+var ListRepositoryAssociationsRequest_Names = &sQIVU
+var ListRepositoryAssociationsRequest_Owners = &sGDMb
+var ListRepositoryAssociationsRequest_MaxResults = &sAACl
+var ListRepositoryAssociationsRequest_NextToken = &s0mmN
+
+var ListRepositoryAssociationsResponse = &sWXPs
+var ListRepositoryAssociationsResponse_RepositoryAssociationSummaries = &sD4Pb
+var ListRepositoryAssociationsResponse_NextToken = &s4H2W
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutRecommendationFeedbackRequest = &sdl3o
+var PutRecommendationFeedbackRequest_CodeReviewArn = &sLSLS
+var PutRecommendationFeedbackRequest_RecommendationId = &sSMBT
+var PutRecommendationFeedbackRequest_Reactions = &sJ3rt
+
+var PutRecommendationFeedbackResponse = &sO51j
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var AWSGuruFrontendService = &smithy.ServiceSchema{Schema: &sFjSB, Version: "2019-09-19"}

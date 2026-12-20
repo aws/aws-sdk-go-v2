@@ -12,7 +12,7 @@ import (
 
 //	Delete usage that you have created in a Workload estimate. You can only delete
 //
-// usage that you had added and cannot model deletion (or removal) of a existing
+// usage that you had added and can't model deletion (or removal) of a existing
 // usage. If you want model removal of an existing usage, see [BatchUpdateWorkloadEstimateUsage].
 //
 // The BatchDeleteWorkloadEstimateUsage operation doesn't have its own IAM
@@ -59,7 +59,9 @@ func (v *BatchDeleteWorkloadEstimateUsageInput) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *BatchDeleteWorkloadEstimateUsageInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBatchDeleteWorkloadEstimateUsageEntries(s, schemas.BatchDeleteWorkloadEstimateUsageRequest_ids, v.Ids)
+	if v.Ids != nil {
+		serializeBatchDeleteWorkloadEstimateUsageEntries(s, schemas.BatchDeleteWorkloadEstimateUsageRequest_ids, v.Ids)
+	}
 	if v.WorkloadEstimateId != nil {
 		s.WriteString(schemas.BatchDeleteWorkloadEstimateUsageRequest_workloadEstimateId, *v.WorkloadEstimateId)
 	}
@@ -67,7 +69,7 @@ func (v *BatchDeleteWorkloadEstimateUsageInput) SerializeMembers(s smithy.ShapeS
 
 type BatchDeleteWorkloadEstimateUsageOutput struct {
 
-	//  Returns the list of errors reason and the usage item keys that cannot be
+	//  Returns the list of errors reason and the usage item keys that can't be
 	// deleted from the Workload estimate.
 	Errors []types.BatchDeleteWorkloadEstimateUsageError
 
@@ -84,7 +86,9 @@ func (v *BatchDeleteWorkloadEstimateUsageOutput) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *BatchDeleteWorkloadEstimateUsageOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBatchDeleteWorkloadEstimateUsageErrors(s, schemas.BatchDeleteWorkloadEstimateUsageResponse_errors, v.Errors)
+	if v.Errors != nil {
+		serializeBatchDeleteWorkloadEstimateUsageErrors(s, schemas.BatchDeleteWorkloadEstimateUsageResponse_errors, v.Errors)
+	}
 }
 func (v *BatchDeleteWorkloadEstimateUsageOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BatchDeleteWorkloadEstimateUsageResponse, func(s *smithy.Schema) error {

@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -15,6 +17,9 @@ type AccountLimit struct {
 	//
 	//   - MAX_HEALTH_CHECKS_BY_OWNER: The maximum number of health checks that you
 	//   can create using the current account.
+	//
+	//   - MAX_HEALTH_CHECK_SOURCES_BY_OWNER: The maximum number of health check
+	//   sources that you can create using the current account.
 	//
 	//   - MAX_HOSTED_ZONES_BY_OWNER: The maximum number of hosted zones that you can
 	//   create using the current account.
@@ -41,6 +46,38 @@ type AccountLimit struct {
 	Value *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *AccountLimit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountLimit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountLimit) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Type != "" {
+		s.WriteString(schemas.AccountLimit_Type, string(v.Type))
+	}
+	if v.Value != nil {
+		s.WriteInt64(schemas.AccountLimit_Value, *v.Value)
+	}
+}
+func (v *AccountLimit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountLimit, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountLimit_Type:
+			var ev string
+			if err := d.ReadString(schemas.AccountLimit_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = AccountLimitType(ev)
+			return nil
+		case schemas.AccountLimit_Value:
+			v.Value = new(int64)
+			return d.ReadInt64(schemas.AccountLimit_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // A complex type that identifies the CloudWatch alarm that you want Amazon Route
@@ -77,6 +114,38 @@ type AlarmIdentifier struct {
 	Region CloudWatchRegion
 
 	noSmithyDocumentSerde
+}
+
+func (v *AlarmIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AlarmIdentifier)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AlarmIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.AlarmIdentifier_Name, *v.Name)
+	}
+	if v.Region != "" {
+		s.WriteString(schemas.AlarmIdentifier_Region, string(v.Region))
+	}
+}
+func (v *AlarmIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AlarmIdentifier, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AlarmIdentifier_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AlarmIdentifier_Name, v.Name)
+		case schemas.AlarmIdentifier_Region:
+			var ev string
+			if err := d.ReadString(schemas.AlarmIdentifier_Region, &ev); err != nil {
+				return err
+			}
+			v.Region = CloudWatchRegion(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 //	Alias resource record sets only: Information about the Amazon Web Services
@@ -226,11 +295,11 @@ type AliasTarget struct {
 	// This member is required.
 	DNSName *string
 
-	//  Applies only to alias, failover alias, geolocation alias, latency alias, and
-	// weighted alias resource record sets: When EvaluateTargetHealth is true , an
-	// alias resource record set inherits the health of the referenced Amazon Web
-	// Services resource, such as an ELB load balancer or another resource record set
-	// in the hosted zone.
+	//  Applies only to alias, az-affinity alias, failover alias, geolocation alias,
+	// latency alias, and weighted alias resource record sets: When
+	// EvaluateTargetHealth is true , an alias resource record set inherits the health
+	// of the referenced Amazon Web Services resource, such as an ELB load balancer or
+	// another resource record set in the hosted zone.
 	//
 	// Note the following:
 	//
@@ -391,6 +460,126 @@ type AliasTarget struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AliasTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AliasTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AliasTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DNSName != nil {
+		s.WriteString(schemas.AliasTarget_DNSName, *v.DNSName)
+	}
+	s.WriteBool(schemas.AliasTarget_EvaluateTargetHealth, v.EvaluateTargetHealth)
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.AliasTarget_HostedZoneId, *v.HostedZoneId)
+	}
+}
+func (v *AliasTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AliasTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AliasTarget_DNSName:
+			v.DNSName = new(string)
+			return d.ReadString(schemas.AliasTarget_DNSName, v.DNSName)
+		case schemas.AliasTarget_EvaluateTargetHealth:
+			return d.ReadBool(schemas.AliasTarget_EvaluateTargetHealth, &v.EvaluateTargetHealth)
+		case schemas.AliasTarget_HostedZoneId:
+			v.HostedZoneId = new(string)
+			return d.ReadString(schemas.AliasTarget_HostedZoneId, v.HostedZoneId)
+		}
+		return nil
+	})
+}
+
+// Specifies the location that an AZ-affinity resource record set answers DNS
+// queries from. For the location types, from most to least specific, see
+// LocationType . A query matches a location when Route 53 VPC Resolver reports
+// that the query came from an Availability Zone (AZ) in that location. If Route 53
+// doesn't know which AZ a query came from, the query matches only the record for
+// the Global location type. AZ-affinity routing chooses which record to return.
+// It doesn't restrict which clients can get a record. You must specify both
+// LocationType and LocationId .
+//
+// To have Route 53 fall back to a less specific location when a resource is
+// unhealthy, associate a health check with each record, or set
+// EvaluateTargetHealth to true for alias records. If every record that matches a
+// query is unhealthy, Route 53 responds with the most specific one.
+type AZAffinity struct {
+
+	// The ID of the location. You can specify only generally available Availability
+	// Zones and Zone Groups. Zone Group, Region, and partition IDs must belong to a
+	// partition that you can use. Specify the ID in lowercase, in the format that
+	// corresponds to LocationType :
+	//
+	//   - For AvailabilityZone , the Availability Zone ID (not the Availability Zone
+	//   name or a Local Zone ID), such as use1-az1 .
+	//
+	//   - For AvailabilityZoneGroup , the Zone Group that an Availability Zone belongs
+	//   to (not a Local Zone group), such as us-east-1-zg-1 .
+	//
+	//   - For Region , the Region code, such as us-east-1 .
+	//
+	//   - For Partition , the partition name, such as aws .
+	//
+	//   - For Global , the value global .
+	LocationId *string
+
+	// The level of the location that LocationId identifies. Valid values, from most
+	// to least specific:
+	//
+	//   - AvailabilityZone : A single Availability Zone.
+	//
+	//   - AvailabilityZoneGroup : A Zone Group, which is a group of Availability Zones
+	//   in an Amazon Web Services Region.
+	//
+	//   - Region : An entire Amazon Web Services Region.
+	//
+	//   - Partition : An entire Amazon Web Services partition.
+	//
+	//   - Global : All locations.
+	//
+	// We recommend that you create a record for the Global location type so that
+	// every query gets an answer. Route 53 responds with it when a query matches no
+	// more specific record, or when it's the only healthy record that matches. Without
+	// a Global record, Route 53 returns a "no answer" response to queries that don't
+	// match any other record.
+	LocationType AZAffinityLocationType
+
+	noSmithyDocumentSerde
+}
+
+func (v *AZAffinity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AZAffinity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AZAffinity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LocationId != nil {
+		s.WriteString(schemas.AZAffinity_LocationId, *v.LocationId)
+	}
+	if v.LocationType != "" {
+		s.WriteString(schemas.AZAffinity_LocationType, string(v.LocationType))
+	}
+}
+func (v *AZAffinity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AZAffinity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AZAffinity_LocationId:
+			v.LocationId = new(string)
+			return d.ReadString(schemas.AZAffinity_LocationId, v.LocationId)
+		case schemas.AZAffinity_LocationType:
+			var ev string
+			if err := d.ReadString(schemas.AZAffinity_LocationType, &ev); err != nil {
+				return err
+			}
+			v.LocationType = AZAffinityLocationType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The information for each resource record set that you want to change.
 type Change struct {
 
@@ -424,6 +613,40 @@ type Change struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Change) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Change)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Change) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.Change_Action, string(v.Action))
+	}
+	if v.ResourceRecordSet != nil {
+		s.WriteStruct(schemas.Change_ResourceRecordSet)
+		v.ResourceRecordSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Change) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Change, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Change_Action:
+			var ev string
+			if err := d.ReadString(schemas.Change_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = ChangeAction(ev)
+			return nil
+		case schemas.Change_ResourceRecordSet:
+			v.ResourceRecordSet = &ResourceRecordSet{}
+			return v.ResourceRecordSet.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The information for a change request.
 type ChangeBatch struct {
 
@@ -436,6 +659,281 @@ type ChangeBatch struct {
 	Comment *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ChangeBatch) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeBatch)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeBatch) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Changes != nil {
+		serializeChanges(s, schemas.ChangeBatch_Changes, v.Changes)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.ChangeBatch_Comment, *v.Comment)
+	}
+}
+func (v *ChangeBatch) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeBatch, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeBatch_Changes:
+			return deserializeChanges(d, schemas.ChangeBatch_Changes, &v.Changes)
+		case schemas.ChangeBatch_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.ChangeBatch_Comment, v.Comment)
+		}
+		return nil
+	})
+}
+
+// A summary of one change batch in the change history of a hosted zone.
+type ChangeBatchSummary struct {
+
+	// The number of changes in the change batch. For CreateHostedZone , the value is 0.
+	//
+	// This member is required.
+	ChangeCount *int64
+
+	// The ID of the change batch. This is the same ID that ChangeResourceRecordSets
+	// returns in ChangeInfo/Id and that you pass to GetChange .
+	//
+	// This member is required.
+	ChangeId *string
+
+	// The Route 53 API operation that submitted the change batch:
+	// ChangeResourceRecordSets or CreateHostedZone . New values might be added, so
+	// ignore values that your code doesn't recognize.
+	//
+	// This member is required.
+	Operation ChangeHistoryOperation
+
+	// The date and time, in UTC, when the change batch was submitted.
+	//
+	// This member is required.
+	SubmittedAt *time.Time
+
+	// The comment that was submitted with the change batch, if any.
+	Comment *string
+
+	// The request ID of the call that submitted the change batch. CloudTrail records
+	// the same value in requestID , so you can use it to find the CloudTrail event for
+	// the change. This element is absent when there was no request.
+	RequestId *string
+
+	// The Amazon Resource Name of the principal that submitted the request, for
+	// example, arn:aws:sts::111122223333:assumed-role/Admin/my-session . This element
+	// is absent when Route 53 has no principal to record for the change.
+	SubmittedBy *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChangeBatchSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeBatchSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeBatchSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeCount != nil {
+		s.WriteInt64(schemas.ChangeBatchSummary_ChangeCount, *v.ChangeCount)
+	}
+	if v.ChangeId != nil {
+		s.WriteString(schemas.ChangeBatchSummary_ChangeId, *v.ChangeId)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.ChangeBatchSummary_Comment, *v.Comment)
+	}
+	if v.Operation != "" {
+		s.WriteString(schemas.ChangeBatchSummary_Operation, string(v.Operation))
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.ChangeBatchSummary_RequestId, *v.RequestId)
+	}
+	if v.SubmittedAt != nil {
+		s.WriteTime(schemas.ChangeBatchSummary_SubmittedAt, *v.SubmittedAt)
+	}
+	if v.SubmittedBy != nil {
+		s.WriteString(schemas.ChangeBatchSummary_SubmittedBy, *v.SubmittedBy)
+	}
+}
+func (v *ChangeBatchSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeBatchSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeBatchSummary_ChangeCount:
+			v.ChangeCount = new(int64)
+			return d.ReadInt64(schemas.ChangeBatchSummary_ChangeCount, v.ChangeCount)
+		case schemas.ChangeBatchSummary_ChangeId:
+			v.ChangeId = new(string)
+			return d.ReadString(schemas.ChangeBatchSummary_ChangeId, v.ChangeId)
+		case schemas.ChangeBatchSummary_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.ChangeBatchSummary_Comment, v.Comment)
+		case schemas.ChangeBatchSummary_Operation:
+			var ev string
+			if err := d.ReadString(schemas.ChangeBatchSummary_Operation, &ev); err != nil {
+				return err
+			}
+			v.Operation = ChangeHistoryOperation(ev)
+			return nil
+		case schemas.ChangeBatchSummary_RequestId:
+			v.RequestId = new(string)
+			return d.ReadString(schemas.ChangeBatchSummary_RequestId, v.RequestId)
+		case schemas.ChangeBatchSummary_SubmittedAt:
+			v.SubmittedAt = new(time.Time)
+			return d.ReadTime(schemas.ChangeBatchSummary_SubmittedAt, v.SubmittedAt)
+		case schemas.ChangeBatchSummary_SubmittedBy:
+			v.SubmittedBy = new(string)
+			return d.ReadString(schemas.ChangeBatchSummary_SubmittedBy, v.SubmittedBy)
+		}
+		return nil
+	})
+}
+
+// A Change Guardrail and its status. A Change Guardrail checks each change to the
+// records in a hosted zone, and rejects the change if the check fails.
+//
+// When you submit a ChangeResourceRecordSets request, Route 53 checks each change
+// against every guardrail that is turned on. If a check fails, Route 53 rejects
+// the whole request and returns an error that identifies the guardrail. If every
+// check passes, Route 53 applies the changes.
+//
+// For example, suppose that ALIAS_TARGET_CHECK is turned on, and an alias record
+// points to www.example.com . If you try to delete www.example.com , Route 53
+// rejects the request. To delete the record, first delete or change the alias
+// record.
+type ChangeGuardrail struct {
+
+	// The name of the guardrail. Valid values are the following:
+	//
+	// NS_FORMAT_CHECK This guardrail rejects an NS record whose value looks like a
+	// Route 53 name server but isn't one.
+	//
+	// NS_DELEGATION_AUTHORITY_CHECK This guardrail rejects an NS record that
+	// delegates a subdomain to Route 53 name servers that don't host it.
+	//
+	// This guardrail applies only to public hosted zones.
+	//
+	// NS_OCCLUSION_CHECK This guardrail rejects a change that leaves records under a
+	// delegated subdomain, where resolvers never use them.
+	//
+	// ALIAS_TARGET_CHECK This guardrail rejects deleting a record that an alias
+	// record in the same hosted zone points to.
+	//
+	// ACTIVE_RECORD_CHECK This guardrail rejects deleting a record that still
+	// receives DNS queries, if no other record with the same name and type remains to
+	// answer them.
+	//
+	// ACTIVE_DELEGATION_CHECK This guardrail rejects deleting the NS record for a
+	// subdomain while resolvers are still referred to it.
+	//
+	// The tier of the hosted zone determines which guardrails it includes and which
+	// ones you can turn on.
+	//
+	// This member is required.
+	Name ChangeGuardrailName
+
+	// The status of the guardrail. Valid values are the following:
+	//
+	// ENABLED ENABLED means that the guardrail is turned on.
+	//
+	// DISABLED DISABLED means that the guardrail is turned off.
+	//
+	// This member is required.
+	Status ChangeGuardrailStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChangeGuardrail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeGuardrail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeGuardrail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != "" {
+		s.WriteString(schemas.ChangeGuardrail_Name, string(v.Name))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ChangeGuardrail_Status, string(v.Status))
+	}
+}
+func (v *ChangeGuardrail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeGuardrail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeGuardrail_Name:
+			var ev string
+			if err := d.ReadString(schemas.ChangeGuardrail_Name, &ev); err != nil {
+				return err
+			}
+			v.Name = ChangeGuardrailName(ev)
+			return nil
+		case schemas.ChangeGuardrail_Status:
+			var ev string
+			if err := d.ReadString(schemas.ChangeGuardrail_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ChangeGuardrailStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The status of Change History for the hosted zone.
+type ChangeHistoryFeature struct {
+
+	// The earliest date and time from which you can read the change history of the
+	// hosted zone. Route 53 returns this value only when Status is ENABLED .
+	RetentionStartsAt *time.Time
+
+	// Indicates whether Change History is turned on for the hosted zone. Valid values
+	// are the following:
+	//
+	//   - ENABLED : Change History is turned on for the hosted zone.
+	//
+	//   - DISABLED : Change History is turned off for the hosted zone.
+	//
+	// Route 53 turns Change History on or off when the hosted zone moves to or from a
+	// tier that includes it.
+	Status FeatureEnablement
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChangeHistoryFeature) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeHistoryFeature)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeHistoryFeature) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RetentionStartsAt != nil {
+		s.WriteTime(schemas.ChangeHistoryFeature_RetentionStartsAt, *v.RetentionStartsAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ChangeHistoryFeature_Status, string(v.Status))
+	}
+}
+func (v *ChangeHistoryFeature) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeHistoryFeature, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeHistoryFeature_RetentionStartsAt:
+			v.RetentionStartsAt = new(time.Time)
+			return d.ReadTime(schemas.ChangeHistoryFeature_RetentionStartsAt, v.RetentionStartsAt)
+		case schemas.ChangeHistoryFeature_Status:
+			var ev string
+			if err := d.ReadString(schemas.ChangeHistoryFeature_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = FeatureEnablement(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A complex type that describes change information about changes made to your
@@ -471,6 +969,50 @@ type ChangeInfo struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.ChangeInfo_Comment, *v.Comment)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ChangeInfo_Id, *v.Id)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ChangeInfo_Status, string(v.Status))
+	}
+	if v.SubmittedAt != nil {
+		s.WriteTime(schemas.ChangeInfo_SubmittedAt, *v.SubmittedAt)
+	}
+}
+func (v *ChangeInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeInfo_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.ChangeInfo_Comment, v.Comment)
+		case schemas.ChangeInfo_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ChangeInfo_Id, v.Id)
+		case schemas.ChangeInfo_Status:
+			var ev string
+			if err := d.ReadString(schemas.ChangeInfo_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ChangeStatus(ev)
+			return nil
+		case schemas.ChangeInfo_SubmittedAt:
+			v.SubmittedAt = new(time.Time)
+			return d.ReadTime(schemas.ChangeInfo_SubmittedAt, v.SubmittedAt)
+		}
+		return nil
+	})
+}
+
 // A complex type that lists the CIDR blocks.
 type CidrBlockSummary struct {
 
@@ -481,6 +1023,34 @@ type CidrBlockSummary struct {
 	LocationName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CidrBlockSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CidrBlockSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CidrBlockSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CidrBlock != nil {
+		s.WriteString(schemas.CidrBlockSummary_CidrBlock, *v.CidrBlock)
+	}
+	if v.LocationName != nil {
+		s.WriteString(schemas.CidrBlockSummary_LocationName, *v.LocationName)
+	}
+}
+func (v *CidrBlockSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CidrBlockSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CidrBlockSummary_CidrBlock:
+			v.CidrBlock = new(string)
+			return d.ReadString(schemas.CidrBlockSummary_CidrBlock, v.CidrBlock)
+		case schemas.CidrBlockSummary_LocationName:
+			v.LocationName = new(string)
+			return d.ReadString(schemas.CidrBlockSummary_LocationName, v.LocationName)
+		}
+		return nil
+	})
 }
 
 // A complex type that identifies a CIDR collection.
@@ -501,6 +1071,46 @@ type CidrCollection struct {
 	Version *int64
 
 	noSmithyDocumentSerde
+}
+
+func (v *CidrCollection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CidrCollection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CidrCollection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.CidrCollection_Arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CidrCollection_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CidrCollection_Name, *v.Name)
+	}
+	if v.Version != nil {
+		s.WriteInt64(schemas.CidrCollection_Version, *v.Version)
+	}
+}
+func (v *CidrCollection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CidrCollection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CidrCollection_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.CidrCollection_Arn, v.Arn)
+		case schemas.CidrCollection_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CidrCollection_Id, v.Id)
+		case schemas.CidrCollection_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CidrCollection_Name, v.Name)
+		case schemas.CidrCollection_Version:
+			v.Version = new(int64)
+			return d.ReadInt64(schemas.CidrCollection_Version, v.Version)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains information about the CIDR collection change.
@@ -524,6 +1134,43 @@ type CidrCollectionChange struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CidrCollectionChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CidrCollectionChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CidrCollectionChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.CidrCollectionChange_Action, string(v.Action))
+	}
+	if v.CidrList != nil {
+		serializeCidrList(s, schemas.CidrCollectionChange_CidrList, v.CidrList)
+	}
+	if v.LocationName != nil {
+		s.WriteString(schemas.CidrCollectionChange_LocationName, *v.LocationName)
+	}
+}
+func (v *CidrCollectionChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CidrCollectionChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CidrCollectionChange_Action:
+			var ev string
+			if err := d.ReadString(schemas.CidrCollectionChange_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = CidrCollectionChangeAction(ev)
+			return nil
+		case schemas.CidrCollectionChange_CidrList:
+			return deserializeCidrList(d, schemas.CidrCollectionChange_CidrList, &v.CidrList)
+		case schemas.CidrCollectionChange_LocationName:
+			v.LocationName = new(string)
+			return d.ReadString(schemas.CidrCollectionChange_LocationName, v.LocationName)
+		}
+		return nil
+	})
+}
+
 // The object that is specified in resource record set object when you are linking
 // a resource record set to a CIDR location.
 //
@@ -542,6 +1189,34 @@ type CidrRoutingConfig struct {
 	LocationName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CidrRoutingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CidrRoutingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CidrRoutingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CollectionId != nil {
+		s.WriteString(schemas.CidrRoutingConfig_CollectionId, *v.CollectionId)
+	}
+	if v.LocationName != nil {
+		s.WriteString(schemas.CidrRoutingConfig_LocationName, *v.LocationName)
+	}
+}
+func (v *CidrRoutingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CidrRoutingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CidrRoutingConfig_CollectionId:
+			v.CollectionId = new(string)
+			return d.ReadString(schemas.CidrRoutingConfig_CollectionId, v.CollectionId)
+		case schemas.CidrRoutingConfig_LocationName:
+			v.LocationName = new(string)
+			return d.ReadString(schemas.CidrRoutingConfig_LocationName, v.LocationName)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains information about the CloudWatch alarm that Amazon
@@ -601,6 +1276,77 @@ type CloudWatchAlarmConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CloudWatchAlarmConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudWatchAlarmConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudWatchAlarmConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComparisonOperator != "" {
+		s.WriteString(schemas.CloudWatchAlarmConfiguration_ComparisonOperator, string(v.ComparisonOperator))
+	}
+	if v.Dimensions != nil {
+		serializeDimensionList(s, schemas.CloudWatchAlarmConfiguration_Dimensions, v.Dimensions)
+	}
+	if v.EvaluationPeriods != nil {
+		s.WriteInt32(schemas.CloudWatchAlarmConfiguration_EvaluationPeriods, *v.EvaluationPeriods)
+	}
+	if v.MetricName != nil {
+		s.WriteString(schemas.CloudWatchAlarmConfiguration_MetricName, *v.MetricName)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.CloudWatchAlarmConfiguration_Namespace, *v.Namespace)
+	}
+	if v.Period != nil {
+		s.WriteInt32(schemas.CloudWatchAlarmConfiguration_Period, *v.Period)
+	}
+	if v.Statistic != "" {
+		s.WriteString(schemas.CloudWatchAlarmConfiguration_Statistic, string(v.Statistic))
+	}
+	if v.Threshold != nil {
+		s.WriteFloat64(schemas.CloudWatchAlarmConfiguration_Threshold, *v.Threshold)
+	}
+}
+func (v *CloudWatchAlarmConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudWatchAlarmConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudWatchAlarmConfiguration_ComparisonOperator:
+			var ev string
+			if err := d.ReadString(schemas.CloudWatchAlarmConfiguration_ComparisonOperator, &ev); err != nil {
+				return err
+			}
+			v.ComparisonOperator = ComparisonOperator(ev)
+			return nil
+		case schemas.CloudWatchAlarmConfiguration_Dimensions:
+			return deserializeDimensionList(d, schemas.CloudWatchAlarmConfiguration_Dimensions, &v.Dimensions)
+		case schemas.CloudWatchAlarmConfiguration_EvaluationPeriods:
+			v.EvaluationPeriods = new(int32)
+			return d.ReadInt32(schemas.CloudWatchAlarmConfiguration_EvaluationPeriods, v.EvaluationPeriods)
+		case schemas.CloudWatchAlarmConfiguration_MetricName:
+			v.MetricName = new(string)
+			return d.ReadString(schemas.CloudWatchAlarmConfiguration_MetricName, v.MetricName)
+		case schemas.CloudWatchAlarmConfiguration_Namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.CloudWatchAlarmConfiguration_Namespace, v.Namespace)
+		case schemas.CloudWatchAlarmConfiguration_Period:
+			v.Period = new(int32)
+			return d.ReadInt32(schemas.CloudWatchAlarmConfiguration_Period, v.Period)
+		case schemas.CloudWatchAlarmConfiguration_Statistic:
+			var ev string
+			if err := d.ReadString(schemas.CloudWatchAlarmConfiguration_Statistic, &ev); err != nil {
+				return err
+			}
+			v.Statistic = Statistic(ev)
+			return nil
+		case schemas.CloudWatchAlarmConfiguration_Threshold:
+			v.Threshold = new(float64)
+			return d.ReadFloat64(schemas.CloudWatchAlarmConfiguration_Threshold, v.Threshold)
+		}
+		return nil
+	})
+}
+
 // A complex type that is an entry in an [CidrCollection] array.
 //
 // [CidrCollection]: https://docs.aws.amazon.com/Route53/latest/APIReference/API_CidrCollection.html
@@ -623,6 +1369,46 @@ type CollectionSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CollectionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CollectionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CollectionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.CollectionSummary_Arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CollectionSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CollectionSummary_Name, *v.Name)
+	}
+	if v.Version != nil {
+		s.WriteInt64(schemas.CollectionSummary_Version, *v.Version)
+	}
+}
+func (v *CollectionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CollectionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CollectionSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.CollectionSummary_Arn, v.Arn)
+		case schemas.CollectionSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CollectionSummary_Id, v.Id)
+		case schemas.CollectionSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CollectionSummary_Name, v.Name)
+		case schemas.CollectionSummary_Version:
+			v.Version = new(int64)
+			return d.ReadInt64(schemas.CollectionSummary_Version, v.Version)
+		}
+		return nil
+	})
+}
+
 // A complex type that lists the coordinates for a geoproximity resource record.
 type Coordinates struct {
 
@@ -639,6 +1425,34 @@ type Coordinates struct {
 	Longitude *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Coordinates) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Coordinates)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Coordinates) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Latitude != nil {
+		s.WriteString(schemas.Coordinates_Latitude, *v.Latitude)
+	}
+	if v.Longitude != nil {
+		s.WriteString(schemas.Coordinates_Longitude, *v.Longitude)
+	}
+}
+func (v *Coordinates) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Coordinates, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Coordinates_Latitude:
+			v.Latitude = new(string)
+			return d.ReadString(schemas.Coordinates_Latitude, v.Latitude)
+		case schemas.Coordinates_Longitude:
+			v.Longitude = new(string)
+			return d.ReadString(schemas.Coordinates_Longitude, v.Longitude)
+		}
+		return nil
+	})
 }
 
 // A complex type that lists the name servers in a delegation set, as well as the
@@ -661,6 +1475,39 @@ type DelegationSet struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DelegationSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DelegationSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DelegationSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.DelegationSet_CallerReference, *v.CallerReference)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DelegationSet_Id, *v.Id)
+	}
+	if v.NameServers != nil {
+		serializeDelegationSetNameServers(s, schemas.DelegationSet_NameServers, v.NameServers)
+	}
+}
+func (v *DelegationSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DelegationSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DelegationSet_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.DelegationSet_CallerReference, v.CallerReference)
+		case schemas.DelegationSet_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DelegationSet_Id, v.Id)
+		case schemas.DelegationSet_NameServers:
+			return deserializeDelegationSetNameServers(d, schemas.DelegationSet_NameServers, &v.NameServers)
+		}
+		return nil
+	})
+}
+
 // For the metric that the CloudWatch alarm is associated with, a complex type
 // that contains information about one dimension.
 type Dimension struct {
@@ -678,6 +1525,34 @@ type Dimension struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Dimension) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Dimension)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Dimension) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Dimension_Name, *v.Name)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Dimension_Value, *v.Value)
+	}
+}
+func (v *Dimension) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Dimension, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Dimension_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Dimension_Name, v.Name)
+		case schemas.Dimension_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Dimension_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // A string representing the status of DNSSEC signing.
@@ -709,6 +1584,34 @@ type DNSSECStatus struct {
 	StatusMessage *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DNSSECStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DNSSECStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DNSSECStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ServeSignature != nil {
+		s.WriteString(schemas.DNSSECStatus_ServeSignature, *v.ServeSignature)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.DNSSECStatus_StatusMessage, *v.StatusMessage)
+	}
+}
+func (v *DNSSECStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DNSSECStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DNSSECStatus_ServeSignature:
+			v.ServeSignature = new(string)
+			return d.ReadString(schemas.DNSSECStatus_ServeSignature, v.ServeSignature)
+		case schemas.DNSSECStatus_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.DNSSECStatus_StatusMessage, v.StatusMessage)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains information about a geographic location.
@@ -758,6 +1661,40 @@ type GeoLocation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GeoLocation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GeoLocation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GeoLocation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContinentCode != nil {
+		s.WriteString(schemas.GeoLocation_ContinentCode, *v.ContinentCode)
+	}
+	if v.CountryCode != nil {
+		s.WriteString(schemas.GeoLocation_CountryCode, *v.CountryCode)
+	}
+	if v.SubdivisionCode != nil {
+		s.WriteString(schemas.GeoLocation_SubdivisionCode, *v.SubdivisionCode)
+	}
+}
+func (v *GeoLocation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GeoLocation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GeoLocation_ContinentCode:
+			v.ContinentCode = new(string)
+			return d.ReadString(schemas.GeoLocation_ContinentCode, v.ContinentCode)
+		case schemas.GeoLocation_CountryCode:
+			v.CountryCode = new(string)
+			return d.ReadString(schemas.GeoLocation_CountryCode, v.CountryCode)
+		case schemas.GeoLocation_SubdivisionCode:
+			v.SubdivisionCode = new(string)
+			return d.ReadString(schemas.GeoLocation_SubdivisionCode, v.SubdivisionCode)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains the codes and full continent, country, and
 // subdivision names for the specified geolocation code.
 type GeoLocationDetails struct {
@@ -787,6 +1724,58 @@ type GeoLocationDetails struct {
 	SubdivisionName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GeoLocationDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GeoLocationDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GeoLocationDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContinentCode != nil {
+		s.WriteString(schemas.GeoLocationDetails_ContinentCode, *v.ContinentCode)
+	}
+	if v.ContinentName != nil {
+		s.WriteString(schemas.GeoLocationDetails_ContinentName, *v.ContinentName)
+	}
+	if v.CountryCode != nil {
+		s.WriteString(schemas.GeoLocationDetails_CountryCode, *v.CountryCode)
+	}
+	if v.CountryName != nil {
+		s.WriteString(schemas.GeoLocationDetails_CountryName, *v.CountryName)
+	}
+	if v.SubdivisionCode != nil {
+		s.WriteString(schemas.GeoLocationDetails_SubdivisionCode, *v.SubdivisionCode)
+	}
+	if v.SubdivisionName != nil {
+		s.WriteString(schemas.GeoLocationDetails_SubdivisionName, *v.SubdivisionName)
+	}
+}
+func (v *GeoLocationDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GeoLocationDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GeoLocationDetails_ContinentCode:
+			v.ContinentCode = new(string)
+			return d.ReadString(schemas.GeoLocationDetails_ContinentCode, v.ContinentCode)
+		case schemas.GeoLocationDetails_ContinentName:
+			v.ContinentName = new(string)
+			return d.ReadString(schemas.GeoLocationDetails_ContinentName, v.ContinentName)
+		case schemas.GeoLocationDetails_CountryCode:
+			v.CountryCode = new(string)
+			return d.ReadString(schemas.GeoLocationDetails_CountryCode, v.CountryCode)
+		case schemas.GeoLocationDetails_CountryName:
+			v.CountryName = new(string)
+			return d.ReadString(schemas.GeoLocationDetails_CountryName, v.CountryName)
+		case schemas.GeoLocationDetails_SubdivisionCode:
+			v.SubdivisionCode = new(string)
+			return d.ReadString(schemas.GeoLocationDetails_SubdivisionCode, v.SubdivisionCode)
+		case schemas.GeoLocationDetails_SubdivisionName:
+			v.SubdivisionName = new(string)
+			return d.ReadString(schemas.GeoLocationDetails_SubdivisionName, v.SubdivisionName)
+		}
+		return nil
+	})
 }
 
 //	(Resource record sets only): A complex type that lets you specify where your
@@ -840,6 +1829,48 @@ type GeoProximityLocation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GeoProximityLocation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GeoProximityLocation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GeoProximityLocation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AWSRegion != nil {
+		s.WriteString(schemas.GeoProximityLocation_AWSRegion, *v.AWSRegion)
+	}
+	if v.Bias != nil {
+		s.WriteInt32(schemas.GeoProximityLocation_Bias, *v.Bias)
+	}
+	if v.Coordinates != nil {
+		s.WriteStruct(schemas.GeoProximityLocation_Coordinates)
+		v.Coordinates.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LocalZoneGroup != nil {
+		s.WriteString(schemas.GeoProximityLocation_LocalZoneGroup, *v.LocalZoneGroup)
+	}
+}
+func (v *GeoProximityLocation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GeoProximityLocation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GeoProximityLocation_AWSRegion:
+			v.AWSRegion = new(string)
+			return d.ReadString(schemas.GeoProximityLocation_AWSRegion, v.AWSRegion)
+		case schemas.GeoProximityLocation_Bias:
+			v.Bias = new(int32)
+			return d.ReadInt32(schemas.GeoProximityLocation_Bias, v.Bias)
+		case schemas.GeoProximityLocation_Coordinates:
+			v.Coordinates = &Coordinates{}
+			return v.Coordinates.Deserialize(d)
+		case schemas.GeoProximityLocation_LocalZoneGroup:
+			v.LocalZoneGroup = new(string)
+			return d.ReadString(schemas.GeoProximityLocation_LocalZoneGroup, v.LocalZoneGroup)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains information about one health check that is
 // associated with the current Amazon Web Services account.
 type HealthCheck struct {
@@ -877,6 +1908,64 @@ type HealthCheck struct {
 	LinkedService *LinkedService
 
 	noSmithyDocumentSerde
+}
+
+func (v *HealthCheck) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HealthCheck)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HealthCheck) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.HealthCheck_CallerReference, *v.CallerReference)
+	}
+	if v.CloudWatchAlarmConfiguration != nil {
+		s.WriteStruct(schemas.HealthCheck_CloudWatchAlarmConfiguration)
+		v.CloudWatchAlarmConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HealthCheckConfig != nil {
+		s.WriteStruct(schemas.HealthCheck_HealthCheckConfig)
+		v.HealthCheckConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HealthCheckVersion != nil {
+		s.WriteInt64(schemas.HealthCheck_HealthCheckVersion, *v.HealthCheckVersion)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.HealthCheck_Id, *v.Id)
+	}
+	if v.LinkedService != nil {
+		s.WriteStruct(schemas.HealthCheck_LinkedService)
+		v.LinkedService.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *HealthCheck) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HealthCheck, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HealthCheck_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.HealthCheck_CallerReference, v.CallerReference)
+		case schemas.HealthCheck_CloudWatchAlarmConfiguration:
+			v.CloudWatchAlarmConfiguration = &CloudWatchAlarmConfiguration{}
+			return v.CloudWatchAlarmConfiguration.Deserialize(d)
+		case schemas.HealthCheck_HealthCheckConfig:
+			v.HealthCheckConfig = &HealthCheckConfig{}
+			return v.HealthCheckConfig.Deserialize(d)
+		case schemas.HealthCheck_HealthCheckVersion:
+			v.HealthCheckVersion = new(int64)
+			return d.ReadInt64(schemas.HealthCheck_HealthCheckVersion, v.HealthCheckVersion)
+		case schemas.HealthCheck_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.HealthCheck_Id, v.Id)
+		case schemas.HealthCheck_LinkedService:
+			v.LinkedService = &LinkedService{}
+			return v.LinkedService.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains information about the health check.
@@ -990,6 +2079,20 @@ type HealthCheckConfig struct {
 	// FullyQualifiedDomainName from the client_hello message.
 	EnableSNI *bool
 
+	// Specifies whether the health check targets a public endpoint or a private
+	// endpoint in a virtual private cloud (VPC). Valid values:
+	//
+	//   - PUBLIC : The health check targets an endpoint that is reachable over the
+	//   internet. This is the default.
+	//
+	//   - PRIVATE : The health check targets a private endpoint in your virtual
+	//   private cloud. You must also specify HealthCheckSourceId . PRIVATE isn't
+	//   supported for health checks with a Type of CALCULATED , CLOUDWATCH_METRIC , or
+	//   RECOVERY_CONTROL .
+	//
+	// You can't change the value of EndpointType after you create a health check.
+	EndpointType EndpointType
+
 	// The number of consecutive health checks that an endpoint must pass or fail for
 	// Amazon Route 53 to change the current status of the endpoint from unhealthy to
 	// healthy or vice versa. For more information, see [How Amazon Route 53 Determines Whether an Endpoint Is Healthy]in the Amazon Route 53
@@ -1065,6 +2168,16 @@ type HealthCheckConfig struct {
 	// header.
 	FullyQualifiedDomainName *string
 
+	// The ID of the health check source that Route 53 uses to send health checks to a
+	// private endpoint. Required when EndpointType is PRIVATE .
+	//
+	// You can change HealthCheckSourceId on an existing private health check. You
+	// can't add it to a public health check.
+	//
+	// Each health check source supports a limited number of active health checks. If
+	// you reach that limit, specify a different health check source.
+	HealthCheckSourceId *string
+
 	// The number of child health checks that are associated with a CALCULATED health
 	// check that Amazon Route 53 must consider healthy for the CALCULATED health
 	// check to be considered healthy. To specify the child health checks that you want
@@ -1097,23 +2210,29 @@ type HealthCheckConfig struct {
 	//   shorten IPv6 addresses as described in RFC 5952, for example,
 	//   2001:db8:85a3::abcd:1:2345 .
 	//
-	// If the endpoint is an EC2 instance, we recommend that you create an Elastic IP
-	// address, associate it with your EC2 instance, and specify the Elastic IP address
-	// for IPAddress . This ensures that the IP address of your instance will never
-	// change.
+	// For a public health check, if the endpoint is an EC2 instance, we recommend
+	// that you create an Elastic IP address, associate it with your EC2 instance, and
+	// specify the Elastic IP address for IPAddress . This ensures that the IP address
+	// of your instance will never change.
 	//
 	// For more information, see [FullyQualifiedDomainName].
 	//
-	// Constraints: Route 53 can't check the health of endpoints for which the IP
-	// address is in local, private, non-routable, or multicast ranges. For more
-	// information about IP addresses for which you can't create health checks, see the
-	// following documents:
+	// Constraints: For a public health check ( EndpointType of PUBLIC , the default),
+	// Route 53 can't check the health of endpoints for which the IP address is in
+	// local, private, non-routable, or multicast ranges. For more information about IP
+	// addresses for which you can't create public health checks, see the following
+	// documents:
 	//
 	// [RFC 5735, Special Use IPv4 Addresses]
 	//
 	// [RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space]
 	//
 	// [RFC 5156, Special-Use IPv6 Addresses]
+	//
+	// For a private endpoint health check ( EndpointType of PRIVATE ), if you specify
+	// IPAddress , it must be a private IPv4 or IPv6 address. Route 53 sends health
+	// checks to it from the health check source that you specify in
+	// HealthCheckSourceId .
 	//
 	// When the value of Type is CALCULATED or CLOUDWATCH_METRIC , omit IPAddress .
 	//
@@ -1210,6 +2329,154 @@ type HealthCheckConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HealthCheckConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HealthCheckConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HealthCheckConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AlarmIdentifier != nil {
+		s.WriteStruct(schemas.HealthCheckConfig_AlarmIdentifier)
+		v.AlarmIdentifier.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChildHealthChecks != nil {
+		serializeChildHealthCheckList(s, schemas.HealthCheckConfig_ChildHealthChecks, v.ChildHealthChecks)
+	}
+	if v.Disabled != nil {
+		s.WriteBool(schemas.HealthCheckConfig_Disabled, *v.Disabled)
+	}
+	if v.EnableSNI != nil {
+		s.WriteBool(schemas.HealthCheckConfig_EnableSNI, *v.EnableSNI)
+	}
+	if v.EndpointType != "" {
+		s.WriteString(schemas.HealthCheckConfig_EndpointType, string(v.EndpointType))
+	}
+	if v.FailureThreshold != nil {
+		s.WriteInt32(schemas.HealthCheckConfig_FailureThreshold, *v.FailureThreshold)
+	}
+	if v.FullyQualifiedDomainName != nil {
+		s.WriteString(schemas.HealthCheckConfig_FullyQualifiedDomainName, *v.FullyQualifiedDomainName)
+	}
+	if v.HealthCheckSourceId != nil {
+		s.WriteString(schemas.HealthCheckConfig_HealthCheckSourceId, *v.HealthCheckSourceId)
+	}
+	if v.HealthThreshold != nil {
+		s.WriteInt32(schemas.HealthCheckConfig_HealthThreshold, *v.HealthThreshold)
+	}
+	if v.IPAddress != nil {
+		s.WriteString(schemas.HealthCheckConfig_IPAddress, *v.IPAddress)
+	}
+	if v.InsufficientDataHealthStatus != "" {
+		s.WriteString(schemas.HealthCheckConfig_InsufficientDataHealthStatus, string(v.InsufficientDataHealthStatus))
+	}
+	if v.Inverted != nil {
+		s.WriteBool(schemas.HealthCheckConfig_Inverted, *v.Inverted)
+	}
+	if v.MeasureLatency != nil {
+		s.WriteBool(schemas.HealthCheckConfig_MeasureLatency, *v.MeasureLatency)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.HealthCheckConfig_Port, *v.Port)
+	}
+	if v.Regions != nil {
+		serializeHealthCheckRegionList(s, schemas.HealthCheckConfig_Regions, v.Regions)
+	}
+	if v.RequestInterval != nil {
+		s.WriteInt32(schemas.HealthCheckConfig_RequestInterval, *v.RequestInterval)
+	}
+	if v.ResourcePath != nil {
+		s.WriteString(schemas.HealthCheckConfig_ResourcePath, *v.ResourcePath)
+	}
+	if v.RoutingControlArn != nil {
+		s.WriteString(schemas.HealthCheckConfig_RoutingControlArn, *v.RoutingControlArn)
+	}
+	if v.SearchString != nil {
+		s.WriteString(schemas.HealthCheckConfig_SearchString, *v.SearchString)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.HealthCheckConfig_Type, string(v.Type))
+	}
+}
+func (v *HealthCheckConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HealthCheckConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HealthCheckConfig_AlarmIdentifier:
+			v.AlarmIdentifier = &AlarmIdentifier{}
+			return v.AlarmIdentifier.Deserialize(d)
+		case schemas.HealthCheckConfig_ChildHealthChecks:
+			return deserializeChildHealthCheckList(d, schemas.HealthCheckConfig_ChildHealthChecks, &v.ChildHealthChecks)
+		case schemas.HealthCheckConfig_Disabled:
+			v.Disabled = new(bool)
+			return d.ReadBool(schemas.HealthCheckConfig_Disabled, v.Disabled)
+		case schemas.HealthCheckConfig_EnableSNI:
+			v.EnableSNI = new(bool)
+			return d.ReadBool(schemas.HealthCheckConfig_EnableSNI, v.EnableSNI)
+		case schemas.HealthCheckConfig_EndpointType:
+			var ev string
+			if err := d.ReadString(schemas.HealthCheckConfig_EndpointType, &ev); err != nil {
+				return err
+			}
+			v.EndpointType = EndpointType(ev)
+			return nil
+		case schemas.HealthCheckConfig_FailureThreshold:
+			v.FailureThreshold = new(int32)
+			return d.ReadInt32(schemas.HealthCheckConfig_FailureThreshold, v.FailureThreshold)
+		case schemas.HealthCheckConfig_FullyQualifiedDomainName:
+			v.FullyQualifiedDomainName = new(string)
+			return d.ReadString(schemas.HealthCheckConfig_FullyQualifiedDomainName, v.FullyQualifiedDomainName)
+		case schemas.HealthCheckConfig_HealthCheckSourceId:
+			v.HealthCheckSourceId = new(string)
+			return d.ReadString(schemas.HealthCheckConfig_HealthCheckSourceId, v.HealthCheckSourceId)
+		case schemas.HealthCheckConfig_HealthThreshold:
+			v.HealthThreshold = new(int32)
+			return d.ReadInt32(schemas.HealthCheckConfig_HealthThreshold, v.HealthThreshold)
+		case schemas.HealthCheckConfig_IPAddress:
+			v.IPAddress = new(string)
+			return d.ReadString(schemas.HealthCheckConfig_IPAddress, v.IPAddress)
+		case schemas.HealthCheckConfig_InsufficientDataHealthStatus:
+			var ev string
+			if err := d.ReadString(schemas.HealthCheckConfig_InsufficientDataHealthStatus, &ev); err != nil {
+				return err
+			}
+			v.InsufficientDataHealthStatus = InsufficientDataHealthStatus(ev)
+			return nil
+		case schemas.HealthCheckConfig_Inverted:
+			v.Inverted = new(bool)
+			return d.ReadBool(schemas.HealthCheckConfig_Inverted, v.Inverted)
+		case schemas.HealthCheckConfig_MeasureLatency:
+			v.MeasureLatency = new(bool)
+			return d.ReadBool(schemas.HealthCheckConfig_MeasureLatency, v.MeasureLatency)
+		case schemas.HealthCheckConfig_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.HealthCheckConfig_Port, v.Port)
+		case schemas.HealthCheckConfig_Regions:
+			return deserializeHealthCheckRegionList(d, schemas.HealthCheckConfig_Regions, &v.Regions)
+		case schemas.HealthCheckConfig_RequestInterval:
+			v.RequestInterval = new(int32)
+			return d.ReadInt32(schemas.HealthCheckConfig_RequestInterval, v.RequestInterval)
+		case schemas.HealthCheckConfig_ResourcePath:
+			v.ResourcePath = new(string)
+			return d.ReadString(schemas.HealthCheckConfig_ResourcePath, v.ResourcePath)
+		case schemas.HealthCheckConfig_RoutingControlArn:
+			v.RoutingControlArn = new(string)
+			return d.ReadString(schemas.HealthCheckConfig_RoutingControlArn, v.RoutingControlArn)
+		case schemas.HealthCheckConfig_SearchString:
+			v.SearchString = new(string)
+			return d.ReadString(schemas.HealthCheckConfig_SearchString, v.SearchString)
+		case schemas.HealthCheckConfig_Type:
+			var ev string
+			if err := d.ReadString(schemas.HealthCheckConfig_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = HealthCheckType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A complex type that contains the last failure reason as reported by one Amazon
 // Route 53 health checker.
 type HealthCheckObservation struct {
@@ -1227,6 +2494,249 @@ type HealthCheckObservation struct {
 	StatusReport *StatusReport
 
 	noSmithyDocumentSerde
+}
+
+func (v *HealthCheckObservation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HealthCheckObservation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HealthCheckObservation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IPAddress != nil {
+		s.WriteString(schemas.HealthCheckObservation_IPAddress, *v.IPAddress)
+	}
+	if v.Region != "" {
+		s.WriteString(schemas.HealthCheckObservation_Region, string(v.Region))
+	}
+	if v.StatusReport != nil {
+		s.WriteStruct(schemas.HealthCheckObservation_StatusReport)
+		v.StatusReport.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *HealthCheckObservation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HealthCheckObservation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HealthCheckObservation_IPAddress:
+			v.IPAddress = new(string)
+			return d.ReadString(schemas.HealthCheckObservation_IPAddress, v.IPAddress)
+		case schemas.HealthCheckObservation_Region:
+			var ev string
+			if err := d.ReadString(schemas.HealthCheckObservation_Region, &ev); err != nil {
+				return err
+			}
+			v.Region = HealthCheckRegion(ev)
+			return nil
+		case schemas.HealthCheckObservation_StatusReport:
+			v.StatusReport = &StatusReport{}
+			return v.StatusReport.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A complex type that contains information about a health check source: its ID,
+// its status, and the virtual private cloud (VPC), subnets, and security groups
+// from which Route 53 sends health check requests to private endpoints.
+type HealthCheckSource struct {
+
+	// The virtual private cloud (VPC), subnets, and security groups for the health
+	// check source.
+	//
+	// This member is required.
+	HealthCheckSourceConfig *HealthCheckSourceConfig
+
+	// The ID of the health check source. Route 53 assigns this ID when it creates the
+	// source.
+	//
+	// This member is required.
+	HealthCheckSourceId *string
+
+	// The current status of the health check source. The health check source status
+	// can have one of the following values:
+	//
+	//   - CREATE_PENDING - Route 53 accepted the request to create the source and
+	//   hasn't started creating it. You can't use the source in a health check until its
+	//   status is CREATE_COMPLETED .
+	//
+	//   - CREATE_IN_PROGRESS - Route 53 is creating the source. You can't use the
+	//   source in a health check until its status is CREATE_COMPLETED .
+	//
+	//   - CREATE_COMPLETED - The source is ready to use.
+	//
+	//   - CREATE_FAILED - Route 53 couldn't create the source. StatusReasonCode and
+	//   StatusReason explain why.
+	//
+	//   - DELETE_PENDING - Route 53 accepted the request to delete the source and
+	//   hasn't started deleting it.
+	//
+	//   - DELETE_IN_PROGRESS - Route 53 is deleting the source.
+	//
+	//   - DELETE_COMPLETED - Route 53 has deleted the source. You can't retrieve a
+	//   health check source in this status: GetHealthCheckSource returns
+	//   NoSuchHealthCheckSource .
+	//
+	//   - DELETE_FAILED - Route 53 couldn't delete the source. StatusReasonCode and
+	//   StatusReason explain why.
+	//
+	// If the status is CREATE_FAILED , fix the cause that StatusReasonCode indicates,
+	// and then either retry CreateHealthCheckSource with the same CallerReference and
+	// settings, or delete the source and create a new one. If the status is
+	// DELETE_FAILED , retry the DeleteHealthCheckSource request.
+	//
+	// This member is required.
+	HealthCheckSourceStatus HealthCheckSourceStatus
+
+	// A description of why the health check source has a status of CREATE_FAILED or
+	// DELETE_FAILED , and what you can do about it. The text corresponds to the value
+	// of StatusReasonCode . Route 53 returns this member only when StatusReasonCode
+	// is present.
+	StatusReason *string
+
+	// A code that indicates why the health check source has a status of CREATE_FAILED
+	// or DELETE_FAILED . Route 53 returns this member only when the status is one of
+	// those values. The code can have one of the following values:
+	//
+	//   - INSUFFICIENT_SUBNET_IPS - One of the specified subnets doesn't have enough
+	//   free private IP addresses. Check the available IP addresses in each subnet, and
+	//   delete network interfaces that you don't need.
+	//
+	//   - EC2_LIMIT_EXCEEDED - Your account reached an Amazon virtual private cloud
+	//   (VPC) quota for network interfaces or security groups. Delete network interfaces
+	//   that you don't need, specify fewer security groups, or request a quota increase.
+	//
+	//   - INVALID_SUBNET - One of the specified subnets doesn't exist or isn't valid,
+	//   or an AvailabilityZoneId doesn't match the Availability Zone of its subnet.
+	//   Check that each subnet ID is correct, that the subnet exists, and that each
+	//   AvailabilityZoneId matches its subnet.
+	//
+	//   - INVALID_SECURITY_GROUP - One of the specified security groups doesn't exist
+	//   or isn't valid. Check that each security group ID is correct and that the
+	//   security group exists.
+	//
+	//   - INVALID_CONFIGURATION - The combination of VPC, subnets, and security groups
+	//   isn't valid. Check that VpcId is correct and exists, that each subnet is in
+	//   that VPC, and that the security groups for each subnet are in the same VPC as
+	//   that subnet.
+	//
+	//   - SLR_MISSING_OR_NOT_ASSUMABLE - Route 53 couldn't assume its service-linked
+	//   role in your account. In IAM, check that the service-linked role for Route 53
+	//   private endpoint health checks exists and that no deletion task for it is in
+	//   progress.
+	//
+	//   - INTERNAL_ERROR - Route 53 encountered an internal error. Contact Amazon Web
+	//   Services Support and provide the health check source ID.
+	StatusReasonCode HealthCheckSourceStatusReasonCode
+
+	noSmithyDocumentSerde
+}
+
+func (v *HealthCheckSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HealthCheckSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HealthCheckSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheckSourceConfig != nil {
+		s.WriteStruct(schemas.HealthCheckSource_HealthCheckSourceConfig)
+		v.HealthCheckSourceConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HealthCheckSourceId != nil {
+		s.WriteString(schemas.HealthCheckSource_HealthCheckSourceId, *v.HealthCheckSourceId)
+	}
+	if v.HealthCheckSourceStatus != "" {
+		s.WriteString(schemas.HealthCheckSource_HealthCheckSourceStatus, string(v.HealthCheckSourceStatus))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.HealthCheckSource_StatusReason, *v.StatusReason)
+	}
+	if v.StatusReasonCode != "" {
+		s.WriteString(schemas.HealthCheckSource_StatusReasonCode, string(v.StatusReasonCode))
+	}
+}
+func (v *HealthCheckSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HealthCheckSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HealthCheckSource_HealthCheckSourceConfig:
+			v.HealthCheckSourceConfig = &HealthCheckSourceConfig{}
+			return v.HealthCheckSourceConfig.Deserialize(d)
+		case schemas.HealthCheckSource_HealthCheckSourceId:
+			v.HealthCheckSourceId = new(string)
+			return d.ReadString(schemas.HealthCheckSource_HealthCheckSourceId, v.HealthCheckSourceId)
+		case schemas.HealthCheckSource_HealthCheckSourceStatus:
+			var ev string
+			if err := d.ReadString(schemas.HealthCheckSource_HealthCheckSourceStatus, &ev); err != nil {
+				return err
+			}
+			v.HealthCheckSourceStatus = HealthCheckSourceStatus(ev)
+			return nil
+		case schemas.HealthCheckSource_StatusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.HealthCheckSource_StatusReason, v.StatusReason)
+		case schemas.HealthCheckSource_StatusReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.HealthCheckSource_StatusReasonCode, &ev); err != nil {
+				return err
+			}
+			v.StatusReasonCode = HealthCheckSourceStatusReasonCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A complex type that contains the virtual private cloud (VPC), subnets, and
+// security groups for a health check source. You can't change these values after
+// you create the source.
+type HealthCheckSourceConfig struct {
+
+	// A complex type that contains two or three SubnetConfiguration elements, one in
+	// each Availability Zone that Route 53 uses for private endpoint health checks in
+	// the Amazon Web Services Region. The Availability Zones must be distinct. Route
+	// 53 creates network interfaces in each subnet and sends health check requests
+	// from all of them.
+	//
+	// This member is required.
+	SubnetConfigurationList []SubnetConfiguration
+
+	// The ID of the virtual private cloud (VPC) that contains the subnets for the
+	// health check source. All subnets in SubnetConfigurationList must belong to this
+	// VPC.
+	//
+	// This member is required.
+	VpcId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HealthCheckSourceConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HealthCheckSourceConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HealthCheckSourceConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SubnetConfigurationList != nil {
+		serializeSubnetConfigurationList(s, schemas.HealthCheckSourceConfig_SubnetConfigurationList, v.SubnetConfigurationList)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.HealthCheckSourceConfig_VpcId, *v.VpcId)
+	}
+}
+func (v *HealthCheckSourceConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HealthCheckSourceConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HealthCheckSourceConfig_SubnetConfigurationList:
+			return deserializeSubnetConfigurationList(d, schemas.HealthCheckSourceConfig_SubnetConfigurationList, &v.SubnetConfigurationList)
+		case schemas.HealthCheckSourceConfig_VpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.HealthCheckSourceConfig_VpcId, v.VpcId)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains general information about the hosted zone.
@@ -1274,6 +2784,70 @@ type HostedZone struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HostedZone) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostedZone)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostedZone) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.HostedZone_CallerReference, *v.CallerReference)
+	}
+	if v.Config != nil {
+		s.WriteStruct(schemas.HostedZone_Config)
+		v.Config.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Features != nil {
+		s.WriteStruct(schemas.HostedZone_Features)
+		v.Features.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.HostedZone_Id, *v.Id)
+	}
+	if v.LinkedService != nil {
+		s.WriteStruct(schemas.HostedZone_LinkedService)
+		v.LinkedService.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.HostedZone_Name, *v.Name)
+	}
+	if v.ResourceRecordSetCount != nil {
+		s.WriteInt64(schemas.HostedZone_ResourceRecordSetCount, *v.ResourceRecordSetCount)
+	}
+}
+func (v *HostedZone) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostedZone, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostedZone_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.HostedZone_CallerReference, v.CallerReference)
+		case schemas.HostedZone_Config:
+			v.Config = &HostedZoneConfig{}
+			return v.Config.Deserialize(d)
+		case schemas.HostedZone_Features:
+			v.Features = &HostedZoneFeatures{}
+			return v.Features.Deserialize(d)
+		case schemas.HostedZone_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.HostedZone_Id, v.Id)
+		case schemas.HostedZone_LinkedService:
+			v.LinkedService = &LinkedService{}
+			return v.LinkedService.Deserialize(d)
+		case schemas.HostedZone_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.HostedZone_Name, v.Name)
+		case schemas.HostedZone_ResourceRecordSetCount:
+			v.ResourceRecordSetCount = new(int64)
+			return d.ReadInt64(schemas.HostedZone_ResourceRecordSetCount, v.ResourceRecordSetCount)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains an optional comment about your hosted zone. If you
 // don't want to specify a comment, omit both the HostedZoneConfig and Comment
 // elements.
@@ -1282,10 +2856,62 @@ type HostedZoneConfig struct {
 	// Any comments that you want to include about the hosted zone.
 	Comment *string
 
+	// The tier of the hosted zone. The tier controls which features you get and which
+	// optional features you can turn on. Valid values are the following:
+	//
+	// STANDARD STANDARD is the default tier for new hosted zones.
+	//
+	// ADVANCED ADVANCED is a tier that includes Change History and offers more
+	// optional features.
+	//
+	// If you don't specify a tier when you create a hosted zone, Route 53 uses
+	// STANDARD . Route 53 always returns this value. For pricing information, see
+	// Amazon Route 53 pricing on the [AWS website].
+	//
+	// [AWS website]: https://aws.amazon.com/route53/pricing/
+	HostedZoneTier HostedZoneTier
+
 	// A value that indicates whether this is a private hosted zone.
 	PrivateZone bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *HostedZoneConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostedZoneConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostedZoneConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.HostedZoneConfig_Comment, *v.Comment)
+	}
+	if v.HostedZoneTier != "" {
+		s.WriteString(schemas.HostedZoneConfig_HostedZoneTier, string(v.HostedZoneTier))
+	}
+	if v.PrivateZone != false {
+		s.WriteBool(schemas.HostedZoneConfig_PrivateZone, v.PrivateZone)
+	}
+}
+func (v *HostedZoneConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostedZoneConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostedZoneConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.HostedZoneConfig_Comment, v.Comment)
+		case schemas.HostedZoneConfig_HostedZoneTier:
+			var ev string
+			if err := d.ReadString(schemas.HostedZoneConfig_HostedZoneTier, &ev); err != nil {
+				return err
+			}
+			v.HostedZoneTier = HostedZoneTier(ev)
+			return nil
+		case schemas.HostedZoneConfig_PrivateZone:
+			return d.ReadBool(schemas.HostedZoneConfig_PrivateZone, &v.PrivateZone)
+		}
+		return nil
+	})
 }
 
 // Contains information about why certain features failed to be enabled or
@@ -1299,6 +2925,28 @@ type HostedZoneFailureReasons struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HostedZoneFailureReasons) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostedZoneFailureReasons)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostedZoneFailureReasons) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceleratedRecovery != nil {
+		s.WriteString(schemas.HostedZoneFailureReasons_AcceleratedRecovery, *v.AcceleratedRecovery)
+	}
+}
+func (v *HostedZoneFailureReasons) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostedZoneFailureReasons, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostedZoneFailureReasons_AcceleratedRecovery:
+			v.AcceleratedRecovery = new(string)
+			return d.ReadString(schemas.HostedZoneFailureReasons_AcceleratedRecovery, v.AcceleratedRecovery)
+		}
+		return nil
+	})
+}
+
 // Represents the features configuration for a hosted zone, including the status
 // of various features and any associated failure reasons.
 type HostedZoneFeatures struct {
@@ -1306,11 +2954,87 @@ type HostedZoneFeatures struct {
 	// The current status of accelerated recovery for the hosted zone.
 	AcceleratedRecoveryStatus AcceleratedRecoveryStatus
 
+	// The name and status of each Change Guardrail for the hosted zone. For the
+	// guardrail names and statuses, see ChangeGuardrail .
+	ChangeGuardrails []ChangeGuardrail
+
+	// The status of Change History for the hosted zone, and the earliest time from
+	// which you can read its change history.
+	ChangeHistory *ChangeHistoryFeature
+
 	// Information about any failures that occurred when attempting to enable or
 	// configure features for the hosted zone.
 	FailureReasons *HostedZoneFailureReasons
 
+	// The current status of public DNS fallback for the hosted zone. Valid values:
+	//
+	//   - ENABLED : Public DNS fallback is enabled.
+	//
+	//   - DISABLED : Public DNS fallback is disabled.
+	//
+	//   - ENABLING : A request to enable public DNS fallback is still propagating.
+	//
+	//   - DISABLING : A request to disable public DNS fallback is still propagating.
+	PublicDNSFallbackStatus FeatureStatus
+
 	noSmithyDocumentSerde
+}
+
+func (v *HostedZoneFeatures) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostedZoneFeatures)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostedZoneFeatures) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceleratedRecoveryStatus != "" {
+		s.WriteString(schemas.HostedZoneFeatures_AcceleratedRecoveryStatus, string(v.AcceleratedRecoveryStatus))
+	}
+	if v.ChangeGuardrails != nil {
+		serializeChangeGuardrails(s, schemas.HostedZoneFeatures_ChangeGuardrails, v.ChangeGuardrails)
+	}
+	if v.ChangeHistory != nil {
+		s.WriteStruct(schemas.HostedZoneFeatures_ChangeHistory)
+		v.ChangeHistory.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FailureReasons != nil {
+		s.WriteStruct(schemas.HostedZoneFeatures_FailureReasons)
+		v.FailureReasons.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PublicDNSFallbackStatus != "" {
+		s.WriteString(schemas.HostedZoneFeatures_PublicDNSFallbackStatus, string(v.PublicDNSFallbackStatus))
+	}
+}
+func (v *HostedZoneFeatures) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostedZoneFeatures, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostedZoneFeatures_AcceleratedRecoveryStatus:
+			var ev string
+			if err := d.ReadString(schemas.HostedZoneFeatures_AcceleratedRecoveryStatus, &ev); err != nil {
+				return err
+			}
+			v.AcceleratedRecoveryStatus = AcceleratedRecoveryStatus(ev)
+			return nil
+		case schemas.HostedZoneFeatures_ChangeGuardrails:
+			return deserializeChangeGuardrails(d, schemas.HostedZoneFeatures_ChangeGuardrails, &v.ChangeGuardrails)
+		case schemas.HostedZoneFeatures_ChangeHistory:
+			v.ChangeHistory = &ChangeHistoryFeature{}
+			return v.ChangeHistory.Deserialize(d)
+		case schemas.HostedZoneFeatures_FailureReasons:
+			v.FailureReasons = &HostedZoneFailureReasons{}
+			return v.FailureReasons.Deserialize(d)
+		case schemas.HostedZoneFeatures_PublicDNSFallbackStatus:
+			var ev string
+			if err := d.ReadString(schemas.HostedZoneFeatures_PublicDNSFallbackStatus, &ev); err != nil {
+				return err
+			}
+			v.PublicDNSFallbackStatus = FeatureStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A complex type that contains the type of limit that you specified in the
@@ -1336,6 +3060,38 @@ type HostedZoneLimit struct {
 	noSmithyDocumentSerde
 }
 
+func (v *HostedZoneLimit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostedZoneLimit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostedZoneLimit) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Type != "" {
+		s.WriteString(schemas.HostedZoneLimit_Type, string(v.Type))
+	}
+	if v.Value != nil {
+		s.WriteInt64(schemas.HostedZoneLimit_Value, *v.Value)
+	}
+}
+func (v *HostedZoneLimit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostedZoneLimit, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostedZoneLimit_Type:
+			var ev string
+			if err := d.ReadString(schemas.HostedZoneLimit_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = HostedZoneLimitType(ev)
+			return nil
+		case schemas.HostedZoneLimit_Value:
+			v.Value = new(int64)
+			return d.ReadInt64(schemas.HostedZoneLimit_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // A complex type that identifies a hosted zone that a specified Amazon VPC is
 // associated with and the owner of the hosted zone. If there is a value for
 // OwningAccount , there is no value for OwningService , and vice versa.
@@ -1356,6 +3112,34 @@ type HostedZoneOwner struct {
 	OwningService *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *HostedZoneOwner) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostedZoneOwner)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostedZoneOwner) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OwningAccount != nil {
+		s.WriteString(schemas.HostedZoneOwner_OwningAccount, *v.OwningAccount)
+	}
+	if v.OwningService != nil {
+		s.WriteString(schemas.HostedZoneOwner_OwningService, *v.OwningService)
+	}
+}
+func (v *HostedZoneOwner) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostedZoneOwner, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostedZoneOwner_OwningAccount:
+			v.OwningAccount = new(string)
+			return d.ReadString(schemas.HostedZoneOwner_OwningAccount, v.OwningAccount)
+		case schemas.HostedZoneOwner_OwningService:
+			v.OwningService = new(string)
+			return d.ReadString(schemas.HostedZoneOwner_OwningService, v.OwningService)
+		}
+		return nil
+	})
 }
 
 // In the response to a ListHostedZonesByVPC request, the HostedZoneSummaries
@@ -1384,6 +3168,42 @@ type HostedZoneSummary struct {
 	Owner *HostedZoneOwner
 
 	noSmithyDocumentSerde
+}
+
+func (v *HostedZoneSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostedZoneSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostedZoneSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.HostedZoneSummary_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.HostedZoneSummary_Name, *v.Name)
+	}
+	if v.Owner != nil {
+		s.WriteStruct(schemas.HostedZoneSummary_Owner)
+		v.Owner.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *HostedZoneSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostedZoneSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostedZoneSummary_HostedZoneId:
+			v.HostedZoneId = new(string)
+			return d.ReadString(schemas.HostedZoneSummary_HostedZoneId, v.HostedZoneId)
+		case schemas.HostedZoneSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.HostedZoneSummary_Name, v.Name)
+		case schemas.HostedZoneSummary_Owner:
+			v.Owner = &HostedZoneOwner{}
+			return v.Owner.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A key-signing key (KSK) is a complex type that represents a public/private key
@@ -1514,6 +3334,114 @@ type KeySigningKey struct {
 	noSmithyDocumentSerde
 }
 
+func (v *KeySigningKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeySigningKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeySigningKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedDate != nil {
+		s.WriteTime(schemas.KeySigningKey_CreatedDate, *v.CreatedDate)
+	}
+	if v.DNSKEYRecord != nil {
+		s.WriteString(schemas.KeySigningKey_DNSKEYRecord, *v.DNSKEYRecord)
+	}
+	if v.DSRecord != nil {
+		s.WriteString(schemas.KeySigningKey_DSRecord, *v.DSRecord)
+	}
+	if v.DigestAlgorithmMnemonic != nil {
+		s.WriteString(schemas.KeySigningKey_DigestAlgorithmMnemonic, *v.DigestAlgorithmMnemonic)
+	}
+	if v.DigestAlgorithmType != 0 {
+		s.WriteInt32(schemas.KeySigningKey_DigestAlgorithmType, v.DigestAlgorithmType)
+	}
+	if v.DigestValue != nil {
+		s.WriteString(schemas.KeySigningKey_DigestValue, *v.DigestValue)
+	}
+	if v.Flag != 0 {
+		s.WriteInt32(schemas.KeySigningKey_Flag, v.Flag)
+	}
+	if v.KeyTag != 0 {
+		s.WriteInt32(schemas.KeySigningKey_KeyTag, v.KeyTag)
+	}
+	if v.KmsArn != nil {
+		s.WriteString(schemas.KeySigningKey_KmsArn, *v.KmsArn)
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteTime(schemas.KeySigningKey_LastModifiedDate, *v.LastModifiedDate)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.KeySigningKey_Name, *v.Name)
+	}
+	if v.PublicKey != nil {
+		s.WriteString(schemas.KeySigningKey_PublicKey, *v.PublicKey)
+	}
+	if v.SigningAlgorithmMnemonic != nil {
+		s.WriteString(schemas.KeySigningKey_SigningAlgorithmMnemonic, *v.SigningAlgorithmMnemonic)
+	}
+	if v.SigningAlgorithmType != 0 {
+		s.WriteInt32(schemas.KeySigningKey_SigningAlgorithmType, v.SigningAlgorithmType)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.KeySigningKey_Status, *v.Status)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.KeySigningKey_StatusMessage, *v.StatusMessage)
+	}
+}
+func (v *KeySigningKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeySigningKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeySigningKey_CreatedDate:
+			v.CreatedDate = new(time.Time)
+			return d.ReadTime(schemas.KeySigningKey_CreatedDate, v.CreatedDate)
+		case schemas.KeySigningKey_DNSKEYRecord:
+			v.DNSKEYRecord = new(string)
+			return d.ReadString(schemas.KeySigningKey_DNSKEYRecord, v.DNSKEYRecord)
+		case schemas.KeySigningKey_DSRecord:
+			v.DSRecord = new(string)
+			return d.ReadString(schemas.KeySigningKey_DSRecord, v.DSRecord)
+		case schemas.KeySigningKey_DigestAlgorithmMnemonic:
+			v.DigestAlgorithmMnemonic = new(string)
+			return d.ReadString(schemas.KeySigningKey_DigestAlgorithmMnemonic, v.DigestAlgorithmMnemonic)
+		case schemas.KeySigningKey_DigestAlgorithmType:
+			return d.ReadInt32(schemas.KeySigningKey_DigestAlgorithmType, &v.DigestAlgorithmType)
+		case schemas.KeySigningKey_DigestValue:
+			v.DigestValue = new(string)
+			return d.ReadString(schemas.KeySigningKey_DigestValue, v.DigestValue)
+		case schemas.KeySigningKey_Flag:
+			return d.ReadInt32(schemas.KeySigningKey_Flag, &v.Flag)
+		case schemas.KeySigningKey_KeyTag:
+			return d.ReadInt32(schemas.KeySigningKey_KeyTag, &v.KeyTag)
+		case schemas.KeySigningKey_KmsArn:
+			v.KmsArn = new(string)
+			return d.ReadString(schemas.KeySigningKey_KmsArn, v.KmsArn)
+		case schemas.KeySigningKey_LastModifiedDate:
+			v.LastModifiedDate = new(time.Time)
+			return d.ReadTime(schemas.KeySigningKey_LastModifiedDate, v.LastModifiedDate)
+		case schemas.KeySigningKey_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.KeySigningKey_Name, v.Name)
+		case schemas.KeySigningKey_PublicKey:
+			v.PublicKey = new(string)
+			return d.ReadString(schemas.KeySigningKey_PublicKey, v.PublicKey)
+		case schemas.KeySigningKey_SigningAlgorithmMnemonic:
+			v.SigningAlgorithmMnemonic = new(string)
+			return d.ReadString(schemas.KeySigningKey_SigningAlgorithmMnemonic, v.SigningAlgorithmMnemonic)
+		case schemas.KeySigningKey_SigningAlgorithmType:
+			return d.ReadInt32(schemas.KeySigningKey_SigningAlgorithmType, &v.SigningAlgorithmType)
+		case schemas.KeySigningKey_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.KeySigningKey_Status, v.Status)
+		case schemas.KeySigningKey_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.KeySigningKey_StatusMessage, v.StatusMessage)
+		}
+		return nil
+	})
+}
+
 // If a health check or hosted zone was created by another service, LinkedService
 // is a complex type that describes the service that created the resource. When a
 // resource is created by another service, you can't edit or delete it using Amazon
@@ -1533,6 +3461,34 @@ type LinkedService struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LinkedService) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LinkedService)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LinkedService) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.LinkedService_Description, *v.Description)
+	}
+	if v.ServicePrincipal != nil {
+		s.WriteString(schemas.LinkedService_ServicePrincipal, *v.ServicePrincipal)
+	}
+}
+func (v *LinkedService) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LinkedService, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LinkedService_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.LinkedService_Description, v.Description)
+		case schemas.LinkedService_ServicePrincipal:
+			v.ServicePrincipal = new(string)
+			return d.ReadString(schemas.LinkedService_ServicePrincipal, v.ServicePrincipal)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains information about the CIDR location.
 type LocationSummary struct {
 
@@ -1540,6 +3496,108 @@ type LocationSummary struct {
 	LocationName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *LocationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LocationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LocationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LocationName != nil {
+		s.WriteString(schemas.LocationSummary_LocationName, *v.LocationName)
+	}
+}
+func (v *LocationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LocationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LocationSummary_LocationName:
+			v.LocationName = new(string)
+			return d.ReadString(schemas.LocationSummary_LocationName, v.LocationName)
+		}
+		return nil
+	})
+}
+
+// Describes one entry in a CreateResourceRecordSetProtections or
+// DeleteResourceRecordSetProtections request that Route 53 couldn't process.
+type ProtectionError struct {
+
+	// The reason that the entry failed. Valid values include the following:
+	//
+	//   - InvalidInput means that the entry isn't valid. For example, the name isn't a
+	//   valid DNS name, the name isn't in the hosted zone, the record type can't be
+	//   protected, or the same name and type appear more than once in the request.
+	//
+	//   - ProtectionAlreadyExists means that a protection already exists for the name
+	//   and type.
+	//
+	//   - ProtectionNotFound means that no protection exists for the name and type.
+	//
+	// This member is required.
+	Code *string
+
+	// A message that explains why Route 53 couldn't process the entry.
+	//
+	// This member is required.
+	Message *string
+
+	// The name in the failing entry.
+	//
+	// This member is required.
+	RecordName *string
+
+	// The record type in the failing entry.
+	//
+	// This member is required.
+	RecordType RRType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProtectionError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProtectionError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProtectionError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.ProtectionError_Code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ProtectionError_Message, *v.Message)
+	}
+	if v.RecordName != nil {
+		s.WriteString(schemas.ProtectionError_RecordName, *v.RecordName)
+	}
+	if v.RecordType != "" {
+		s.WriteString(schemas.ProtectionError_RecordType, string(v.RecordType))
+	}
+}
+func (v *ProtectionError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProtectionError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProtectionError_Code:
+			v.Code = new(string)
+			return d.ReadString(schemas.ProtectionError_Code, v.Code)
+		case schemas.ProtectionError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ProtectionError_Message, v.Message)
+		case schemas.ProtectionError_RecordName:
+			v.RecordName = new(string)
+			return d.ReadString(schemas.ProtectionError_RecordName, v.RecordName)
+		case schemas.ProtectionError_RecordType:
+			var ev string
+			if err := d.ReadString(schemas.ProtectionError_RecordType, &ev); err != nil {
+				return err
+			}
+			v.RecordType = RRType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A complex type that contains information about a configuration for DNS query
@@ -1565,6 +3623,40 @@ type QueryLoggingConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *QueryLoggingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryLoggingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryLoggingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudWatchLogsLogGroupArn != nil {
+		s.WriteString(schemas.QueryLoggingConfig_CloudWatchLogsLogGroupArn, *v.CloudWatchLogsLogGroupArn)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.QueryLoggingConfig_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.QueryLoggingConfig_Id, *v.Id)
+	}
+}
+func (v *QueryLoggingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryLoggingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryLoggingConfig_CloudWatchLogsLogGroupArn:
+			v.CloudWatchLogsLogGroupArn = new(string)
+			return d.ReadString(schemas.QueryLoggingConfig_CloudWatchLogsLogGroupArn, v.CloudWatchLogsLogGroupArn)
+		case schemas.QueryLoggingConfig_HostedZoneId:
+			v.HostedZoneId = new(string)
+			return d.ReadString(schemas.QueryLoggingConfig_HostedZoneId, v.HostedZoneId)
+		case schemas.QueryLoggingConfig_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.QueryLoggingConfig_Id, v.Id)
+		}
+		return nil
+	})
+}
+
 // Information specific to the resource record.
 //
 // If you're creating an alias resource record set, omit ResourceRecord .
@@ -1585,6 +3677,28 @@ type ResourceRecord struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResourceRecord) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceRecord)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceRecord) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Value != nil {
+		s.WriteString(schemas.ResourceRecord_Value, *v.Value)
+	}
+}
+func (v *ResourceRecord) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceRecord, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceRecord_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.ResourceRecord_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // Information about the resource record set to create or delete.
@@ -1681,6 +3795,20 @@ type ResourceRecordSet struct {
 	//
 	// This member is required.
 	Type RRType
+
+	//  AZ-affinity resource record sets only: The location that this resource record
+	// set answers DNS queries from, such as an Availability Zone (AZ) or an Amazon Web
+	// Services Region. For each query, Route 53 starts with the most specific location
+	// that the query matches and falls back to a less specific location when there's
+	// no record for that location or the record is unhealthy (its health check fails
+	// or, for an alias record that has EvaluateTargetHealth set to true , its target
+	// is unhealthy). You must also specify SetIdentifier , and you can't specify
+	// another routing policy element, such as Weight , in the same resource record set.
+	//
+	// For more information, see [AZ-affinity routing] in the Amazon Route 53 Developer Guide.
+	//
+	// [AZ-affinity routing]: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-azaffinity.html
+	AZAffinity *AZAffinity
 
 	//  Alias resource record sets only: Information about the Amazon Web Services
 	// resource, such as a CloudFront distribution or an Amazon S3 bucket, that you
@@ -2043,6 +4171,426 @@ type ResourceRecordSet struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResourceRecordSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceRecordSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceRecordSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AZAffinity != nil {
+		s.WriteStruct(schemas.ResourceRecordSet_AZAffinity)
+		v.AZAffinity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AliasTarget != nil {
+		s.WriteStruct(schemas.ResourceRecordSet_AliasTarget)
+		v.AliasTarget.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CidrRoutingConfig != nil {
+		s.WriteStruct(schemas.ResourceRecordSet_CidrRoutingConfig)
+		v.CidrRoutingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Failover != "" {
+		s.WriteString(schemas.ResourceRecordSet_Failover, string(v.Failover))
+	}
+	if v.GeoLocation != nil {
+		s.WriteStruct(schemas.ResourceRecordSet_GeoLocation)
+		v.GeoLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GeoProximityLocation != nil {
+		s.WriteStruct(schemas.ResourceRecordSet_GeoProximityLocation)
+		v.GeoProximityLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HealthCheckId != nil {
+		s.WriteString(schemas.ResourceRecordSet_HealthCheckId, *v.HealthCheckId)
+	}
+	if v.MultiValueAnswer != nil {
+		s.WriteBool(schemas.ResourceRecordSet_MultiValueAnswer, *v.MultiValueAnswer)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ResourceRecordSet_Name, *v.Name)
+	}
+	if v.Region != "" {
+		s.WriteString(schemas.ResourceRecordSet_Region, string(v.Region))
+	}
+	if v.ResourceRecords != nil {
+		serializeResourceRecords(s, schemas.ResourceRecordSet_ResourceRecords, v.ResourceRecords)
+	}
+	if v.SetIdentifier != nil {
+		s.WriteString(schemas.ResourceRecordSet_SetIdentifier, *v.SetIdentifier)
+	}
+	if v.TTL != nil {
+		s.WriteInt64(schemas.ResourceRecordSet_TTL, *v.TTL)
+	}
+	if v.TrafficPolicyInstanceId != nil {
+		s.WriteString(schemas.ResourceRecordSet_TrafficPolicyInstanceId, *v.TrafficPolicyInstanceId)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ResourceRecordSet_Type, string(v.Type))
+	}
+	if v.Weight != nil {
+		s.WriteInt64(schemas.ResourceRecordSet_Weight, *v.Weight)
+	}
+}
+func (v *ResourceRecordSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceRecordSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceRecordSet_AZAffinity:
+			v.AZAffinity = &AZAffinity{}
+			return v.AZAffinity.Deserialize(d)
+		case schemas.ResourceRecordSet_AliasTarget:
+			v.AliasTarget = &AliasTarget{}
+			return v.AliasTarget.Deserialize(d)
+		case schemas.ResourceRecordSet_CidrRoutingConfig:
+			v.CidrRoutingConfig = &CidrRoutingConfig{}
+			return v.CidrRoutingConfig.Deserialize(d)
+		case schemas.ResourceRecordSet_Failover:
+			var ev string
+			if err := d.ReadString(schemas.ResourceRecordSet_Failover, &ev); err != nil {
+				return err
+			}
+			v.Failover = ResourceRecordSetFailover(ev)
+			return nil
+		case schemas.ResourceRecordSet_GeoLocation:
+			v.GeoLocation = &GeoLocation{}
+			return v.GeoLocation.Deserialize(d)
+		case schemas.ResourceRecordSet_GeoProximityLocation:
+			v.GeoProximityLocation = &GeoProximityLocation{}
+			return v.GeoProximityLocation.Deserialize(d)
+		case schemas.ResourceRecordSet_HealthCheckId:
+			v.HealthCheckId = new(string)
+			return d.ReadString(schemas.ResourceRecordSet_HealthCheckId, v.HealthCheckId)
+		case schemas.ResourceRecordSet_MultiValueAnswer:
+			v.MultiValueAnswer = new(bool)
+			return d.ReadBool(schemas.ResourceRecordSet_MultiValueAnswer, v.MultiValueAnswer)
+		case schemas.ResourceRecordSet_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ResourceRecordSet_Name, v.Name)
+		case schemas.ResourceRecordSet_Region:
+			var ev string
+			if err := d.ReadString(schemas.ResourceRecordSet_Region, &ev); err != nil {
+				return err
+			}
+			v.Region = ResourceRecordSetRegion(ev)
+			return nil
+		case schemas.ResourceRecordSet_ResourceRecords:
+			return deserializeResourceRecords(d, schemas.ResourceRecordSet_ResourceRecords, &v.ResourceRecords)
+		case schemas.ResourceRecordSet_SetIdentifier:
+			v.SetIdentifier = new(string)
+			return d.ReadString(schemas.ResourceRecordSet_SetIdentifier, v.SetIdentifier)
+		case schemas.ResourceRecordSet_TTL:
+			v.TTL = new(int64)
+			return d.ReadInt64(schemas.ResourceRecordSet_TTL, v.TTL)
+		case schemas.ResourceRecordSet_TrafficPolicyInstanceId:
+			v.TrafficPolicyInstanceId = new(string)
+			return d.ReadString(schemas.ResourceRecordSet_TrafficPolicyInstanceId, v.TrafficPolicyInstanceId)
+		case schemas.ResourceRecordSet_Type:
+			var ev string
+			if err := d.ReadString(schemas.ResourceRecordSet_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = RRType(ev)
+			return nil
+		case schemas.ResourceRecordSet_Weight:
+			v.Weight = new(int64)
+			return d.ReadInt64(schemas.ResourceRecordSet_Weight, v.Weight)
+		}
+		return nil
+	})
+}
+
+// One change to a resource record set in the change history of a hosted zone,
+// with the resource record set that the change wrote or deleted.
+type ResourceRecordSetChange struct {
+
+	// The action in the change: CREATE , DELETE , or UPSERT .
+	//
+	// This member is required.
+	Action ChangeAction
+
+	// The ID of the change batch that contains the change. To get every change in the
+	// change batch, specify this ID in GetHostedZoneChangeBatch .
+	//
+	// This member is required.
+	ChangeId *string
+
+	// The Route 53 API operation that submitted the change. New values might be
+	// added, so ignore values that your code doesn't recognize.
+	//
+	// This member is required.
+	Operation ChangeHistoryOperation
+
+	// The resource record set that the change wrote or deleted, in the same form that
+	// ListResourceRecordSets returns. For example, the name is in lowercase and ends
+	// with a dot. For an UPSERT or a DELETE , the response doesn't contain the values
+	// that the resource record set had before the change.
+	//
+	// This member is required.
+	ResourceRecordSet *ResourceRecordSet
+
+	// The date and time, in UTC, when the change batch that contains the change was
+	// submitted.
+	//
+	// This member is required.
+	SubmittedAt *time.Time
+
+	// The request ID of the call that submitted the change. CloudTrail records the
+	// same value in requestID . This element is absent when there was no request.
+	RequestId *string
+
+	// The Amazon Resource Name of the principal that submitted the request. This
+	// element is absent when Route 53 has no principal to record for the change.
+	SubmittedBy *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceRecordSetChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceRecordSetChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceRecordSetChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.ResourceRecordSetChange_Action, string(v.Action))
+	}
+	if v.ChangeId != nil {
+		s.WriteString(schemas.ResourceRecordSetChange_ChangeId, *v.ChangeId)
+	}
+	if v.Operation != "" {
+		s.WriteString(schemas.ResourceRecordSetChange_Operation, string(v.Operation))
+	}
+	if v.RequestId != nil {
+		s.WriteString(schemas.ResourceRecordSetChange_RequestId, *v.RequestId)
+	}
+	if v.ResourceRecordSet != nil {
+		s.WriteStruct(schemas.ResourceRecordSetChange_ResourceRecordSet)
+		v.ResourceRecordSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SubmittedAt != nil {
+		s.WriteTime(schemas.ResourceRecordSetChange_SubmittedAt, *v.SubmittedAt)
+	}
+	if v.SubmittedBy != nil {
+		s.WriteString(schemas.ResourceRecordSetChange_SubmittedBy, *v.SubmittedBy)
+	}
+}
+func (v *ResourceRecordSetChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceRecordSetChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceRecordSetChange_Action:
+			var ev string
+			if err := d.ReadString(schemas.ResourceRecordSetChange_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = ChangeAction(ev)
+			return nil
+		case schemas.ResourceRecordSetChange_ChangeId:
+			v.ChangeId = new(string)
+			return d.ReadString(schemas.ResourceRecordSetChange_ChangeId, v.ChangeId)
+		case schemas.ResourceRecordSetChange_Operation:
+			var ev string
+			if err := d.ReadString(schemas.ResourceRecordSetChange_Operation, &ev); err != nil {
+				return err
+			}
+			v.Operation = ChangeHistoryOperation(ev)
+			return nil
+		case schemas.ResourceRecordSetChange_RequestId:
+			v.RequestId = new(string)
+			return d.ReadString(schemas.ResourceRecordSetChange_RequestId, v.RequestId)
+		case schemas.ResourceRecordSetChange_ResourceRecordSet:
+			v.ResourceRecordSet = &ResourceRecordSet{}
+			return v.ResourceRecordSet.Deserialize(d)
+		case schemas.ResourceRecordSetChange_SubmittedAt:
+			v.SubmittedAt = new(time.Time)
+			return d.ReadTime(schemas.ResourceRecordSetChange_SubmittedAt, v.SubmittedAt)
+		case schemas.ResourceRecordSetChange_SubmittedBy:
+			v.SubmittedBy = new(string)
+			return d.ReadString(schemas.ResourceRecordSetChange_SubmittedBy, v.SubmittedBy)
+		}
+		return nil
+	})
+}
+
+// A protection for the resource record sets in a hosted zone that have the
+// specified name and type. While the protection exists, Route 53 rejects
+// ChangeResourceRecordSets requests that create, update, or delete those resource
+// record sets.
+type ResourceRecordSetProtection struct {
+
+	// The name of the protected resource record sets.
+	//
+	// This member is required.
+	RecordName *string
+
+	// The DNS record type of the protected resource record sets.
+	//
+	// This member is required.
+	RecordType RRType
+
+	// The comment that was specified when the protection was created, if any.
+	Comment *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceRecordSetProtection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceRecordSetProtection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceRecordSetProtection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.ResourceRecordSetProtection_Comment, *v.Comment)
+	}
+	if v.RecordName != nil {
+		s.WriteString(schemas.ResourceRecordSetProtection_RecordName, *v.RecordName)
+	}
+	if v.RecordType != "" {
+		s.WriteString(schemas.ResourceRecordSetProtection_RecordType, string(v.RecordType))
+	}
+}
+func (v *ResourceRecordSetProtection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceRecordSetProtection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceRecordSetProtection_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.ResourceRecordSetProtection_Comment, v.Comment)
+		case schemas.ResourceRecordSetProtection_RecordName:
+			v.RecordName = new(string)
+			return d.ReadString(schemas.ResourceRecordSetProtection_RecordName, v.RecordName)
+		case schemas.ResourceRecordSetProtection_RecordType:
+			var ev string
+			if err := d.ReadString(schemas.ResourceRecordSetProtection_RecordType, &ev); err != nil {
+				return err
+			}
+			v.RecordType = RRType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A protection to create for the resource record sets in a hosted zone that have
+// the specified name and type.
+type ResourceRecordSetProtectionConfig struct {
+
+	// The name of the resource record sets to protect, for example, www.example.com .
+	// The name must be the name of the hosted zone or a subdomain of it.
+	//
+	// This member is required.
+	RecordName *string
+
+	// The DNS record type of the resource record sets to protect. You can't protect
+	// records of type DNAME or of the DNSSEC record types that Route 53 manages.
+	//
+	// This member is required.
+	RecordType RRType
+
+	// An optional comment about the protection, for example, the reason that the
+	// resource record sets are protected. The comment can be up to 256 characters
+	// long. If you don't specify a comment, the protection doesn't have a comment.
+	// When Route 53 rejects a ChangeResourceRecordSets request because of this
+	// protection, the error message includes the comment, so don't include sensitive
+	// information.
+	Comment *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceRecordSetProtectionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceRecordSetProtectionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceRecordSetProtectionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.ResourceRecordSetProtectionConfig_Comment, *v.Comment)
+	}
+	if v.RecordName != nil {
+		s.WriteString(schemas.ResourceRecordSetProtectionConfig_RecordName, *v.RecordName)
+	}
+	if v.RecordType != "" {
+		s.WriteString(schemas.ResourceRecordSetProtectionConfig_RecordType, string(v.RecordType))
+	}
+}
+func (v *ResourceRecordSetProtectionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceRecordSetProtectionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceRecordSetProtectionConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.ResourceRecordSetProtectionConfig_Comment, v.Comment)
+		case schemas.ResourceRecordSetProtectionConfig_RecordName:
+			v.RecordName = new(string)
+			return d.ReadString(schemas.ResourceRecordSetProtectionConfig_RecordName, v.RecordName)
+		case schemas.ResourceRecordSetProtectionConfig_RecordType:
+			var ev string
+			if err := d.ReadString(schemas.ResourceRecordSetProtectionConfig_RecordType, &ev); err != nil {
+				return err
+			}
+			v.RecordType = RRType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The name and type that identify a resource record set protection.
+type ResourceRecordSetProtectionKey struct {
+
+	// The name of the protected resource record sets.
+	//
+	// This member is required.
+	RecordName *string
+
+	// The DNS record type of the protected resource record sets.
+	//
+	// This member is required.
+	RecordType RRType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceRecordSetProtectionKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceRecordSetProtectionKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceRecordSetProtectionKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RecordName != nil {
+		s.WriteString(schemas.ResourceRecordSetProtectionKey_RecordName, *v.RecordName)
+	}
+	if v.RecordType != "" {
+		s.WriteString(schemas.ResourceRecordSetProtectionKey_RecordType, string(v.RecordType))
+	}
+}
+func (v *ResourceRecordSetProtectionKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceRecordSetProtectionKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceRecordSetProtectionKey_RecordName:
+			v.RecordName = new(string)
+			return d.ReadString(schemas.ResourceRecordSetProtectionKey_RecordName, v.RecordName)
+		case schemas.ResourceRecordSetProtectionKey_RecordType:
+			var ev string
+			if err := d.ReadString(schemas.ResourceRecordSetProtectionKey_RecordType, &ev); err != nil {
+				return err
+			}
+			v.RecordType = RRType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A complex type containing a resource and its associated tags.
 type ResourceTagSet struct {
 
@@ -2053,6 +4601,8 @@ type ResourceTagSet struct {
 	//
 	//   - The resource type for health checks is healthcheck .
 	//
+	//   - The resource type for health check sources is healthchecksource .
+	//
 	//   - The resource type for hosted zones is hostedzone .
 	ResourceType TagResourceType
 
@@ -2060,6 +4610,43 @@ type ResourceTagSet struct {
 	Tags []Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResourceTagSet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceTagSet)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceTagSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceId != nil {
+		s.WriteString(schemas.ResourceTagSet_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.ResourceTagSet_ResourceType, string(v.ResourceType))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ResourceTagSet_Tags, v.Tags)
+	}
+}
+func (v *ResourceTagSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceTagSet, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceTagSet_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.ResourceTagSet_ResourceId, v.ResourceId)
+		case schemas.ResourceTagSet_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.ResourceTagSet_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = TagResourceType(ev)
+			return nil
+		case schemas.ResourceTagSet_Tags:
+			return deserializeTagList(d, schemas.ResourceTagSet_Tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains the type of limit that you specified in the
@@ -2081,6 +4668,38 @@ type ReusableDelegationSetLimit struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ReusableDelegationSetLimit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReusableDelegationSetLimit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReusableDelegationSetLimit) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Type != "" {
+		s.WriteString(schemas.ReusableDelegationSetLimit_Type, string(v.Type))
+	}
+	if v.Value != nil {
+		s.WriteInt64(schemas.ReusableDelegationSetLimit_Value, *v.Value)
+	}
+}
+func (v *ReusableDelegationSetLimit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReusableDelegationSetLimit, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReusableDelegationSetLimit_Type:
+			var ev string
+			if err := d.ReadString(schemas.ReusableDelegationSetLimit_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ReusableDelegationSetLimitType(ev)
+			return nil
+		case schemas.ReusableDelegationSetLimit_Value:
+			v.Value = new(int64)
+			return d.ReadInt64(schemas.ReusableDelegationSetLimit_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains the status that one Amazon Route 53 health checker
 // reports and the time of the health check.
 type StatusReport struct {
@@ -2097,6 +4716,94 @@ type StatusReport struct {
 	Status *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StatusReport) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatusReport)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatusReport) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CheckedTime != nil {
+		s.WriteTime(schemas.StatusReport_CheckedTime, *v.CheckedTime)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.StatusReport_Status, *v.Status)
+	}
+}
+func (v *StatusReport) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatusReport, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatusReport_CheckedTime:
+			v.CheckedTime = new(time.Time)
+			return d.ReadTime(schemas.StatusReport_CheckedTime, v.CheckedTime)
+		case schemas.StatusReport_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.StatusReport_Status, v.Status)
+		}
+		return nil
+	})
+}
+
+// A complex type that identifies one subnet for a health check source and the
+// security groups that Route 53 associates with the network interfaces that it
+// creates in that subnet.
+type SubnetConfiguration struct {
+
+	// The ID of the Availability Zone that contains the subnet, for example use1-az1 .
+	// Specify the Availability Zone ID, not the Availability Zone name.
+	//
+	// This member is required.
+	AvailabilityZoneId *string
+
+	// The IDs of the security groups in the same virtual private cloud (VPC) to
+	// associate with the network interfaces that Route 53 creates in this subnet. The
+	// security groups must allow outbound traffic to the endpoints that the health
+	// checks monitor.
+	//
+	// This member is required.
+	SecurityGroupIdList []string
+
+	// The ID of the subnet that Route 53 uses to send health check requests.
+	//
+	// This member is required.
+	SubnetId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubnetConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubnetConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubnetConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.SubnetConfiguration_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.SecurityGroupIdList != nil {
+		serializeSecurityGroupIdList(s, schemas.SubnetConfiguration_SecurityGroupIdList, v.SecurityGroupIdList)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.SubnetConfiguration_SubnetId, *v.SubnetId)
+	}
+}
+func (v *SubnetConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubnetConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubnetConfiguration_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.SubnetConfiguration_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.SubnetConfiguration_SecurityGroupIdList:
+			return deserializeSecurityGroupIdList(d, schemas.SubnetConfiguration_SecurityGroupIdList, &v.SecurityGroupIdList)
+		case schemas.SubnetConfiguration_SubnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.SubnetConfiguration_SubnetId, v.SubnetId)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains information about a tag that you want to add or
@@ -2126,6 +4833,34 @@ type Tag struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains settings for a traffic policy.
@@ -2166,6 +4901,62 @@ type TrafficPolicy struct {
 	Comment *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *TrafficPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrafficPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrafficPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.TrafficPolicy_Comment, *v.Comment)
+	}
+	if v.Document != nil {
+		s.WriteString(schemas.TrafficPolicy_Document, *v.Document)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.TrafficPolicy_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TrafficPolicy_Name, *v.Name)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.TrafficPolicy_Type, string(v.Type))
+	}
+	if v.Version != nil {
+		s.WriteInt32(schemas.TrafficPolicy_Version, *v.Version)
+	}
+}
+func (v *TrafficPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrafficPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrafficPolicy_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.TrafficPolicy_Comment, v.Comment)
+		case schemas.TrafficPolicy_Document:
+			v.Document = new(string)
+			return d.ReadString(schemas.TrafficPolicy_Document, v.Document)
+		case schemas.TrafficPolicy_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.TrafficPolicy_Id, v.Id)
+		case schemas.TrafficPolicy_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TrafficPolicy_Name, v.Name)
+		case schemas.TrafficPolicy_Type:
+			var ev string
+			if err := d.ReadString(schemas.TrafficPolicy_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = RRType(ev)
+			return nil
+		case schemas.TrafficPolicy_Version:
+			v.Version = new(int32)
+			return d.ReadInt32(schemas.TrafficPolicy_Version, v.Version)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains settings for the new traffic policy instance.
@@ -2237,6 +5028,80 @@ type TrafficPolicyInstance struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TrafficPolicyInstance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrafficPolicyInstance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrafficPolicyInstance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.TrafficPolicyInstance_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.TrafficPolicyInstance_Id, *v.Id)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.TrafficPolicyInstance_Message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TrafficPolicyInstance_Name, *v.Name)
+	}
+	if v.State != nil {
+		s.WriteString(schemas.TrafficPolicyInstance_State, *v.State)
+	}
+	if v.TTL != nil {
+		s.WriteInt64(schemas.TrafficPolicyInstance_TTL, *v.TTL)
+	}
+	if v.TrafficPolicyId != nil {
+		s.WriteString(schemas.TrafficPolicyInstance_TrafficPolicyId, *v.TrafficPolicyId)
+	}
+	if v.TrafficPolicyType != "" {
+		s.WriteString(schemas.TrafficPolicyInstance_TrafficPolicyType, string(v.TrafficPolicyType))
+	}
+	if v.TrafficPolicyVersion != nil {
+		s.WriteInt32(schemas.TrafficPolicyInstance_TrafficPolicyVersion, *v.TrafficPolicyVersion)
+	}
+}
+func (v *TrafficPolicyInstance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrafficPolicyInstance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrafficPolicyInstance_HostedZoneId:
+			v.HostedZoneId = new(string)
+			return d.ReadString(schemas.TrafficPolicyInstance_HostedZoneId, v.HostedZoneId)
+		case schemas.TrafficPolicyInstance_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.TrafficPolicyInstance_Id, v.Id)
+		case schemas.TrafficPolicyInstance_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TrafficPolicyInstance_Message, v.Message)
+		case schemas.TrafficPolicyInstance_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TrafficPolicyInstance_Name, v.Name)
+		case schemas.TrafficPolicyInstance_State:
+			v.State = new(string)
+			return d.ReadString(schemas.TrafficPolicyInstance_State, v.State)
+		case schemas.TrafficPolicyInstance_TTL:
+			v.TTL = new(int64)
+			return d.ReadInt64(schemas.TrafficPolicyInstance_TTL, v.TTL)
+		case schemas.TrafficPolicyInstance_TrafficPolicyId:
+			v.TrafficPolicyId = new(string)
+			return d.ReadString(schemas.TrafficPolicyInstance_TrafficPolicyId, v.TrafficPolicyId)
+		case schemas.TrafficPolicyInstance_TrafficPolicyType:
+			var ev string
+			if err := d.ReadString(schemas.TrafficPolicyInstance_TrafficPolicyType, &ev); err != nil {
+				return err
+			}
+			v.TrafficPolicyType = RRType(ev)
+			return nil
+		case schemas.TrafficPolicyInstance_TrafficPolicyVersion:
+			v.TrafficPolicyVersion = new(int32)
+			return d.ReadInt32(schemas.TrafficPolicyInstance_TrafficPolicyVersion, v.TrafficPolicyVersion)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains information about the latest version of one
 // traffic policy that is associated with the current Amazon Web Services account.
 type TrafficPolicySummary struct {
@@ -2271,6 +5136,56 @@ type TrafficPolicySummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TrafficPolicySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrafficPolicySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrafficPolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.TrafficPolicySummary_Id, *v.Id)
+	}
+	if v.LatestVersion != nil {
+		s.WriteInt32(schemas.TrafficPolicySummary_LatestVersion, *v.LatestVersion)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TrafficPolicySummary_Name, *v.Name)
+	}
+	if v.TrafficPolicyCount != nil {
+		s.WriteInt32(schemas.TrafficPolicySummary_TrafficPolicyCount, *v.TrafficPolicyCount)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.TrafficPolicySummary_Type, string(v.Type))
+	}
+}
+func (v *TrafficPolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrafficPolicySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrafficPolicySummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.TrafficPolicySummary_Id, v.Id)
+		case schemas.TrafficPolicySummary_LatestVersion:
+			v.LatestVersion = new(int32)
+			return d.ReadInt32(schemas.TrafficPolicySummary_LatestVersion, v.LatestVersion)
+		case schemas.TrafficPolicySummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TrafficPolicySummary_Name, v.Name)
+		case schemas.TrafficPolicySummary_TrafficPolicyCount:
+			v.TrafficPolicyCount = new(int32)
+			return d.ReadInt32(schemas.TrafficPolicySummary_TrafficPolicyCount, v.TrafficPolicyCount)
+		case schemas.TrafficPolicySummary_Type:
+			var ev string
+			if err := d.ReadString(schemas.TrafficPolicySummary_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = RRType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // (Private hosted zones only) A complex type that contains information about an
 // Amazon VPC.
 //
@@ -2287,6 +5202,38 @@ type VPC struct {
 	VPCRegion VPCRegion
 
 	noSmithyDocumentSerde
+}
+
+func (v *VPC) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VPC)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VPC) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.VPCId != nil {
+		s.WriteString(schemas.VPC_VPCId, *v.VPCId)
+	}
+	if v.VPCRegion != "" {
+		s.WriteString(schemas.VPC_VPCRegion, string(v.VPCRegion))
+	}
+}
+func (v *VPC) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VPC, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VPC_VPCId:
+			v.VPCId = new(string)
+			return d.ReadString(schemas.VPC_VPCId, v.VPCId)
+		case schemas.VPC_VPCRegion:
+			var ev string
+			if err := d.ReadString(schemas.VPC_VPCRegion, &ev); err != nil {
+				return err
+			}
+			v.VPCRegion = VPCRegion(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

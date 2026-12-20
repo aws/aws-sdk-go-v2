@@ -62,6 +62,30 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_BatchGetOffer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetOffer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetOffer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetProduct(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetProduct(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetProduct")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetListing(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetListing(context.Background(), nil, func(o *Options) {
@@ -110,6 +134,30 @@ func TestCheckSnapshot_GetOfferTerms(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetPrincipalOffer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPrincipalOffer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetPrincipalOffer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetPrincipalOfferTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPrincipalOfferTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetPrincipalOfferTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetProduct(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetProduct(context.Background(), nil, func(o *Options) {
@@ -127,6 +175,18 @@ func TestCheckSnapshot_ListFulfillmentOptions(t *testing.T) {
 	_, err := svc.ListFulfillmentOptions(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListFulfillmentOptions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListListingAttributes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListListingAttributes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListListingAttributes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -169,6 +229,30 @@ func TestCheckSnapshot_SearchListings(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateSnapshot_BatchGetOffer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetOffer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetOffer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetProduct(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetProduct(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetProduct")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetListing(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetListing(context.Background(), nil, func(o *Options) {
@@ -217,6 +301,30 @@ func TestUpdateSnapshot_GetOfferTerms(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetPrincipalOffer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPrincipalOffer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetPrincipalOffer")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetPrincipalOfferTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPrincipalOfferTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetPrincipalOfferTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetProduct(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetProduct(context.Background(), nil, func(o *Options) {
@@ -234,6 +342,18 @@ func TestUpdateSnapshot_ListFulfillmentOptions(t *testing.T) {
 	_, err := svc.ListFulfillmentOptions(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListFulfillmentOptions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListListingAttributes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListListingAttributes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListListingAttributes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

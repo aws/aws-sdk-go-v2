@@ -366,6 +366,11 @@ func TestCheckRequestSnapshot_CreateBackupPlan(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -428,6 +433,11 @@ func TestCheckRequestSnapshot_CreateBackupPlan(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -750,6 +760,39 @@ func TestCheckRequestSnapshot_CreateLegalHold(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateLocalBackupVault(t *testing.T) {
+	input := &CreateLocalBackupVaultInput{
+		ApplianceArn:    ptr.String("__ApplianceArn__"),
+		BackupVaultName: ptr.String("__BackupVaultName__"),
+		BackupVaultTags: map[string]string{
+			"key0": "__Value__",
+		},
+		EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
+		CreatorRequestId: ptr.String("__CreatorRequestId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateLocalBackupVault(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateLocalBackupVault"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateLogicallyAirGappedBackupVault(t *testing.T) {
 	input := &CreateLogicallyAirGappedBackupVaultInput{
 		BackupVaultName: ptr.String("__BackupVaultName__"),
@@ -966,7 +1009,7 @@ func TestCheckRequestSnapshot_CreateRestoreTestingSelection(t *testing.T) {
 				"key0": "__Value__",
 			},
 			RestoreTestingSelectionName: ptr.String("__RestoreTestingSelectionName__"),
-			ValidationWindowHours:       1,
+			ValidationWindowHours:       ptr.Int32(1),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -3361,6 +3404,15 @@ func TestCheckRequestSnapshot_PutBackupVaultNotifications(t *testing.T) {
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
 		},
+		ReportsInS3: &types.ReportsInS3Configuration{
+			BucketName:          ptr.String("__BucketName__"),
+			KeyPrefix:           ptr.String("__KeyPrefix__"),
+			ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+			ResourceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3779,6 +3831,11 @@ func TestCheckRequestSnapshot_UpdateBackupPlan(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -3841,6 +3898,11 @@ func TestCheckRequestSnapshot_UpdateBackupPlan(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -4085,6 +4147,9 @@ func TestCheckRequestSnapshot_UpdateRegionSettings(t *testing.T) {
 		ResourceTypeManagementPreference: map[string]bool{
 			"key0": true,
 		},
+		ResourceTypeOptInIncremental: map[string]bool{
+			"key0": true,
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4248,7 +4313,7 @@ func TestCheckRequestSnapshot_UpdateRestoreTestingSelection(t *testing.T) {
 			RestoreMetadataOverrides: map[string]string{
 				"key0": "__Value__",
 			},
-			ValidationWindowHours: 1,
+			ValidationWindowHours: ptr.Int32(1),
 		},
 		RestoreTestingSelectionName: ptr.String("__RestoreTestingSelectionName__"),
 	}
@@ -4482,6 +4547,11 @@ func TestUpdateRequestSnapshot_CreateBackupPlan(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -4544,6 +4614,11 @@ func TestUpdateRequestSnapshot_CreateBackupPlan(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -4866,6 +4941,39 @@ func TestUpdateRequestSnapshot_CreateLegalHold(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateLocalBackupVault(t *testing.T) {
+	input := &CreateLocalBackupVaultInput{
+		ApplianceArn:    ptr.String("__ApplianceArn__"),
+		BackupVaultName: ptr.String("__BackupVaultName__"),
+		BackupVaultTags: map[string]string{
+			"key0": "__Value__",
+		},
+		EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
+		CreatorRequestId: ptr.String("__CreatorRequestId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateLocalBackupVault(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateLocalBackupVault"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateLogicallyAirGappedBackupVault(t *testing.T) {
 	input := &CreateLogicallyAirGappedBackupVaultInput{
 		BackupVaultName: ptr.String("__BackupVaultName__"),
@@ -5082,7 +5190,7 @@ func TestUpdateRequestSnapshot_CreateRestoreTestingSelection(t *testing.T) {
 				"key0": "__Value__",
 			},
 			RestoreTestingSelectionName: ptr.String("__RestoreTestingSelectionName__"),
-			ValidationWindowHours:       1,
+			ValidationWindowHours:       ptr.Int32(1),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -7477,6 +7585,15 @@ func TestUpdateRequestSnapshot_PutBackupVaultNotifications(t *testing.T) {
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
 		},
+		ReportsInS3: &types.ReportsInS3Configuration{
+			BucketName:          ptr.String("__BucketName__"),
+			KeyPrefix:           ptr.String("__KeyPrefix__"),
+			ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+			ResourceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7895,6 +8012,11 @@ func TestUpdateRequestSnapshot_UpdateBackupPlan(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -7957,6 +8079,11 @@ func TestUpdateRequestSnapshot_UpdateBackupPlan(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -8201,6 +8328,9 @@ func TestUpdateRequestSnapshot_UpdateRegionSettings(t *testing.T) {
 		ResourceTypeManagementPreference: map[string]bool{
 			"key0": true,
 		},
+		ResourceTypeOptInIncremental: map[string]bool{
+			"key0": true,
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8364,7 +8494,7 @@ func TestUpdateRequestSnapshot_UpdateRestoreTestingSelection(t *testing.T) {
 			RestoreMetadataOverrides: map[string]string{
 				"key0": "__Value__",
 			},
-			ValidationWindowHours: 1,
+			ValidationWindowHours: ptr.Int32(1),
 		},
 		RestoreTestingSelectionName: ptr.String("__RestoreTestingSelectionName__"),
 	}

@@ -115,7 +115,9 @@ func (v *DescribeEventTypesOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeEventTypesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEventTypeList(s, schemas.DescribeEventTypesResponse_eventTypes, v.EventTypes)
+	if v.EventTypes != nil {
+		serializeEventTypeList(s, schemas.DescribeEventTypesResponse_eventTypes, v.EventTypes)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeEventTypesResponse_nextToken, *v.NextToken)
 	}
@@ -147,6 +149,9 @@ func (c *Client) addOperationDescribeEventTypesMiddlewares(stack *middleware.Sta
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

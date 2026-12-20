@@ -506,6 +506,18 @@ func TestCheckSnapshot_CreateContactFlow(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateContactFlowAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateContactFlowAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateContactFlowAlias")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateContactFlowModule(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateContactFlowModule(context.Background(), nil, func(o *Options) {
@@ -950,6 +962,18 @@ func TestCheckSnapshot_DeactivateEvaluationForm(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteAllEntitySessions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAllEntitySessions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteAllEntitySessions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteAttachedFile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteAttachedFile(context.Background(), nil, func(o *Options) {
@@ -991,6 +1015,18 @@ func TestCheckSnapshot_DeleteContactFlow(t *testing.T) {
 	_, err := svc.DeleteContactFlow(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteContactFlow")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteContactFlowAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteContactFlowAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteContactFlowAlias")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1495,6 +1531,18 @@ func TestCheckSnapshot_DescribeContactFlow(t *testing.T) {
 	_, err := svc.DescribeContactFlow(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DescribeContactFlow")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeContactFlowAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeContactFlowAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeContactFlowAlias")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2438,6 +2486,18 @@ func TestCheckSnapshot_ListContactEvaluations(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListContactFlowAliases(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContactFlowAliases(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListContactFlowAliases")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListContactFlowModuleAliases(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListContactFlowModuleAliases(context.Background(), nil, func(o *Options) {
@@ -2863,6 +2923,18 @@ func TestCheckSnapshot_ListRealtimeContactAnalysisSegmentsV2(t *testing.T) {
 	_, err := svc.ListRealtimeContactAnalysisSegmentsV2(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListRealtimeContactAnalysisSegmentsV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListReplicationFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListReplicationFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListReplicationFindings")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -4070,6 +4142,18 @@ func TestCheckSnapshot_UpdateContactEvaluation(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateContactFlowAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateContactFlowAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateContactFlowAlias")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateContactFlowContent(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateContactFlowContent(context.Background(), nil, func(o *Options) {
@@ -4339,6 +4423,18 @@ func TestCheckSnapshot_UpdateNotificationContent(t *testing.T) {
 	_, err := svc.UpdateNotificationContent(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateNotificationContent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateOutboundEmailContactMessage(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateOutboundEmailContactMessage(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateOutboundEmailContactMessage")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5269,6 +5365,18 @@ func TestUpdateSnapshot_CreateContactFlow(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateContactFlowAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateContactFlowAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateContactFlowAlias")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateContactFlowModule(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateContactFlowModule(context.Background(), nil, func(o *Options) {
@@ -5713,6 +5821,18 @@ func TestUpdateSnapshot_DeactivateEvaluationForm(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteAllEntitySessions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAllEntitySessions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteAllEntitySessions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteAttachedFile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteAttachedFile(context.Background(), nil, func(o *Options) {
@@ -5754,6 +5874,18 @@ func TestUpdateSnapshot_DeleteContactFlow(t *testing.T) {
 	_, err := svc.DeleteContactFlow(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteContactFlow")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteContactFlowAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteContactFlowAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteContactFlowAlias")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -6258,6 +6390,18 @@ func TestUpdateSnapshot_DescribeContactFlow(t *testing.T) {
 	_, err := svc.DescribeContactFlow(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeContactFlow")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeContactFlowAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeContactFlowAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeContactFlowAlias")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -7201,6 +7345,18 @@ func TestUpdateSnapshot_ListContactEvaluations(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListContactFlowAliases(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListContactFlowAliases(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListContactFlowAliases")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListContactFlowModuleAliases(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListContactFlowModuleAliases(context.Background(), nil, func(o *Options) {
@@ -7626,6 +7782,18 @@ func TestUpdateSnapshot_ListRealtimeContactAnalysisSegmentsV2(t *testing.T) {
 	_, err := svc.ListRealtimeContactAnalysisSegmentsV2(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListRealtimeContactAnalysisSegmentsV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListReplicationFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListReplicationFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListReplicationFindings")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -8833,6 +9001,18 @@ func TestUpdateSnapshot_UpdateContactEvaluation(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_UpdateContactFlowAlias(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateContactFlowAlias(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateContactFlowAlias")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UpdateContactFlowContent(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateContactFlowContent(context.Background(), nil, func(o *Options) {
@@ -9102,6 +9282,18 @@ func TestUpdateSnapshot_UpdateNotificationContent(t *testing.T) {
 	_, err := svc.UpdateNotificationContent(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateNotificationContent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateOutboundEmailContactMessage(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateOutboundEmailContactMessage(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateOutboundEmailContactMessage")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

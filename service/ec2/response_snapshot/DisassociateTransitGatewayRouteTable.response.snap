@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisassociateTransitGatewayRouteTableResponse><association><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><state>associating</state><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayRouteTableId>__TransitGatewayRouteTableId__</transitGatewayRouteTableId></association></DisassociateTransitGatewayRouteTableResponse>

@@ -29,7 +29,11 @@ func (c *Client) GetApplication(ctx context.Context, params *GetApplicationInput
 
 type GetApplicationInput struct {
 
-	// The Amazon Resource Name (ARN) of the application registry.
+	// The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry
+	// application. This member is deprecated. Use ApplicationId or ApplicationArn
+	// instead.
+	//
+	// Deprecated: Use ApplicationId or ApplicationArn instead.
 	AppRegistryArn *string
 
 	// The Amazon Resource Name (ARN) of the application.
@@ -102,7 +106,9 @@ func (v *GetApplicationOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Application.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagMap(s, schemas.GetApplicationOutput_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetApplicationOutput_Tags, v.Tags)
+	}
 }
 func (v *GetApplicationOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetApplicationOutput, func(s *smithy.Schema) error {

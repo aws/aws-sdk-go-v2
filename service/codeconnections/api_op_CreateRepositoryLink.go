@@ -75,7 +75,9 @@ func (v *CreateRepositoryLinkInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RepositoryName != nil {
 		s.WriteString(schemas.CreateRepositoryLinkInput_RepositoryName, *v.RepositoryName)
 	}
-	serializeTagList(s, schemas.CreateRepositoryLinkInput_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateRepositoryLinkInput_Tags, v.Tags)
+	}
 }
 
 type CreateRepositoryLinkOutput struct {
@@ -129,6 +131,9 @@ func (c *Client) addOperationCreateRepositoryLinkMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

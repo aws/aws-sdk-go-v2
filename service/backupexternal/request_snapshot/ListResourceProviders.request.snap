@@ -1,0 +1,3 @@
+GET /resources/providers?applianceArn=__ApplianceArn__&maxResults=1&nextToken=__NextToken__&resourceProviderType=MSSQL_SERVER
+
+

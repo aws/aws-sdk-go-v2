@@ -1,0 +1,5 @@
+POST /2026-02-05/batchGetOffer
+
+Content-Type: application/json
+
+{"requests":[{"locale":"__Locale__","offerId":"__OfferId__"},{"locale":"__Locale__","offerId":"__OfferId__"}]}

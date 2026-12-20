@@ -4,6248 +4,5218 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateAppBlockBuilderAppBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateAppBlockBuilderAppBlock",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateApplicationFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateApplicationFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateApplicationToEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateApplicationToEntitlement",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateSoftwareToImageBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateSoftwareToImageBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchAssociateUserStack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "BatchAssociateUserStack",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchDisassociateUserStack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "BatchDisassociateUserStack",
-}, smithy.ShapeTypeOperation, 0)
-
-var CopyImage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CopyImage",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAppBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateAppBlock",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAppBlockBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateAppBlockBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAppBlockBuilderStreamingURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateAppBlockBuilderStreamingURL",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDirectoryConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateDirectoryConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateEntitlement",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateExportImageTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateExportImageTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateImageBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateImageBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateImageBuilderStreamingURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateImageBuilderStreamingURL",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateImportedImage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateImportedImage",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateStack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateStack",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateStreamingURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateStreamingURL",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateThemeForStack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateThemeForStack",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUpdatedImage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateUpdatedImage",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUsageReportSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateUsageReportSubscription",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAppBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteAppBlock",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAppBlockBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteAppBlockBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDirectoryConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteDirectoryConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteEntitlement",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteImage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteImage",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteImageBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteImageBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteImagePermissions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteImagePermissions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteStack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteStack",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteThemeForStack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteThemeForStack",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUsageReportSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteUsageReportSubscription",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAppBlockBuilderAppBlockAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppBlockBuilderAppBlockAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAppBlockBuilders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppBlockBuilders",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAppBlocks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppBlocks",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeApplicationFleetAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeApplicationFleetAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeApplications",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAppLicenseUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppLicenseUsage",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDirectoryConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeDirectoryConfigs",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEntitlements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeEntitlements",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeFleets",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeImageBuilders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImageBuilders",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeImagePermissions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImagePermissions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeImages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImages",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeSessions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSoftwareAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeSoftwareAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStacks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeStacks",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeThemeForStack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeThemeForStack",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUsageReportSubscriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeUsageReportSubscriptions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeUsers",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUserStackAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeUserStackAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisableUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisableUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateAppBlockBuilderAppBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateAppBlockBuilderAppBlock",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateApplicationFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateApplicationFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateApplicationFromEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateApplicationFromEntitlement",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateSoftwareFromImageBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateSoftwareFromImageBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var DrainSessionInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DrainSessionInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var EnableUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EnableUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExpireSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ExpireSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetExportImageTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "GetExportImageTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAssociatedFleets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListAssociatedFleets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAssociatedStacks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListAssociatedStacks",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEntitledApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListEntitledApplications",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListExportImageTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListExportImageTasks",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartAppBlockBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartAppBlockBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartImageBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartImageBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartSoftwareDeploymentToImageBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartSoftwareDeploymentToImageBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopAppBlockBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StopAppBlockBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StopFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopImageBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StopImageBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAppBlockBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateAppBlockBuilder",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDirectoryConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateDirectoryConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateEntitlement",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateImagePermissions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateImagePermissions",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateStack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateStack",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateThemeForStack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateThemeForStack",
-}, smithy.ShapeTypeOperation, 0)
-
-var _PhotonAdminProxyService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "PhotonAdminProxyService",
-}, smithy.ShapeTypeService, 0)
-
-var PhotonAdminProxyService = smithy.NewServiceSchema(_PhotonAdminProxyService, "2016-12-01")
-
-var AccessEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AccessEndpoint",
-}, smithy.ShapeTypeStructure, 2)
-var AccessEndpoint_EndpointType *smithy.Schema
-
-var AccessEndpoint_VpceId *smithy.Schema
-
-var _AccessEndpointList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AccessEndpointList",
-}, smithy.ShapeTypeList, 1)
-var _AccessEndpointList_member *smithy.Schema
-
-var AccessEndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AccessEndpointType",
-}, smithy.ShapeTypeEnum, 1)
-var AccessEndpointType_STREAMING *smithy.Schema
-
-var _AccountName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AccountName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AccountPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AccountPassword",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Action = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Action",
-}, smithy.ShapeTypeEnum, 8)
-var Action_CLIPBOARD_COPY_FROM_LOCAL_DEVICE *smithy.Schema
-
-var Action_CLIPBOARD_COPY_TO_LOCAL_DEVICE *smithy.Schema
-
-var Action_FILE_UPLOAD *smithy.Schema
-
-var Action_FILE_DOWNLOAD *smithy.Schema
-
-var Action_PRINTING_TO_LOCAL_DEVICE *smithy.Schema
-
-var Action_DOMAIN_PASSWORD_SIGNIN *smithy.Schema
-
-var Action_DOMAIN_SMART_CARD_SIGNIN *smithy.Schema
-
-var Action_AUTO_TIME_ZONE_REDIRECTION *smithy.Schema
-
-var _AdminAppLicenseUsageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AdminAppLicenseUsageList",
-}, smithy.ShapeTypeList, 1)
-var _AdminAppLicenseUsageList_member *smithy.Schema
-
-var AdminAppLicenseUsageRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AdminAppLicenseUsageRecord",
-}, smithy.ShapeTypeStructure, 7)
-var AdminAppLicenseUsageRecord_UserArn *smithy.Schema
-
-var AdminAppLicenseUsageRecord_BillingPeriod *smithy.Schema
-
-var AdminAppLicenseUsageRecord_OwnerAWSAccountId *smithy.Schema
-
-var AdminAppLicenseUsageRecord_SubscriptionFirstUsedDate *smithy.Schema
-
-var AdminAppLicenseUsageRecord_SubscriptionLastUsedDate *smithy.Schema
-
-var AdminAppLicenseUsageRecord_LicenseType *smithy.Schema
-
-var AdminAppLicenseUsageRecord_UserId *smithy.Schema
-
-var AgentAccessConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AgentAccessConfig",
-}, smithy.ShapeTypeStructure, 6)
-var AgentAccessConfig_Settings *smithy.Schema
-
-var AgentAccessConfig_S3BucketArn *smithy.Schema
-
-var AgentAccessConfig_ScreenshotsUploadEnabled *smithy.Schema
-
-var AgentAccessConfig_ScreenResolution *smithy.Schema
-
-var AgentAccessConfig_ScreenImageFormat *smithy.Schema
-
-var AgentAccessConfig_UserControlMode *smithy.Schema
-
-var AgentAccessConfigForUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AgentAccessConfigForUpdate",
-}, smithy.ShapeTypeStructure, 6)
-var AgentAccessConfigForUpdate_Settings *smithy.Schema
-
-var AgentAccessConfigForUpdate_S3BucketArn *smithy.Schema
-
-var AgentAccessConfigForUpdate_ScreenshotsUploadEnabled *smithy.Schema
-
-var AgentAccessConfigForUpdate_ScreenResolution *smithy.Schema
-
-var AgentAccessConfigForUpdate_ScreenImageFormat *smithy.Schema
-
-var AgentAccessConfigForUpdate_UserControlMode *smithy.Schema
-
-var AgentAccessSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AgentAccessSetting",
-}, smithy.ShapeTypeStructure, 2)
-var AgentAccessSetting_AgentAction *smithy.Schema
-
-var AgentAccessSetting_Permission *smithy.Schema
-
-var _AgentAccessSettingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AgentAccessSettingList",
-}, smithy.ShapeTypeList, 1)
-var _AgentAccessSettingList_member *smithy.Schema
-
-var AgentAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AgentAction",
-}, smithy.ShapeTypeEnum, 3)
-var AgentAction_COMPUTER_VISION *smithy.Schema
-
-var AgentAction_COMPUTER_INPUT *smithy.Schema
-
-var AgentAction_FORWARD_MCP_TOOLS *smithy.Schema
-
-var AgentSoftwareVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AgentSoftwareVersion",
-}, smithy.ShapeTypeEnum, 2)
-var AgentSoftwareVersion_CURRENT_LATEST *smithy.Schema
-
-var AgentSoftwareVersion_ALWAYS_LATEST *smithy.Schema
-
-var _AmiName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AmiName",
-}, smithy.ShapeTypeString, 0)
-
-var AppBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlock",
-}, smithy.ShapeTypeStructure, 11)
-var AppBlock_Name *smithy.Schema
-
-var AppBlock_Arn *smithy.Schema
-
-var AppBlock_Description *smithy.Schema
-
-var AppBlock_DisplayName *smithy.Schema
-
-var AppBlock_SourceS3Location *smithy.Schema
-
-var AppBlock_SetupScriptDetails *smithy.Schema
-
-var AppBlock_CreatedTime *smithy.Schema
-
-var AppBlock_PostSetupScriptDetails *smithy.Schema
-
-var AppBlock_PackagingType *smithy.Schema
-
-var AppBlock_State *smithy.Schema
-
-var AppBlock_AppBlockErrors *smithy.Schema
-
-var AppBlockBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilder",
-}, smithy.ShapeTypeStructure, 15)
-var AppBlockBuilder_Arn *smithy.Schema
-
-var AppBlockBuilder_Name *smithy.Schema
-
-var AppBlockBuilder_DisplayName *smithy.Schema
-
-var AppBlockBuilder_Description *smithy.Schema
-
-var AppBlockBuilder_Platform *smithy.Schema
-
-var AppBlockBuilder_InstanceType *smithy.Schema
-
-var AppBlockBuilder_EnableDefaultInternetAccess *smithy.Schema
-
-var AppBlockBuilder_IamRoleArn *smithy.Schema
-
-var AppBlockBuilder_VpcConfig *smithy.Schema
-
-var AppBlockBuilder_State *smithy.Schema
-
-var AppBlockBuilder_CreatedTime *smithy.Schema
-
-var AppBlockBuilder_AppBlockBuilderErrors *smithy.Schema
-
-var AppBlockBuilder_StateChangeReason *smithy.Schema
-
-var AppBlockBuilder_AccessEndpoints *smithy.Schema
-
-var AppBlockBuilder_DisableIMDSV1 *smithy.Schema
-
-var AppBlockBuilderAppBlockAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilderAppBlockAssociation",
-}, smithy.ShapeTypeStructure, 2)
-var AppBlockBuilderAppBlockAssociation_AppBlockArn *smithy.Schema
-
-var AppBlockBuilderAppBlockAssociation_AppBlockBuilderName *smithy.Schema
-
-var _AppBlockBuilderAppBlockAssociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilderAppBlockAssociationsList",
-}, smithy.ShapeTypeList, 1)
-var _AppBlockBuilderAppBlockAssociationsList_member *smithy.Schema
-
-var AppBlockBuilderAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilderAttribute",
-}, smithy.ShapeTypeEnum, 3)
-var AppBlockBuilderAttribute_IAM_ROLE_ARN *smithy.Schema
-
-var AppBlockBuilderAttribute_ACCESS_ENDPOINTS *smithy.Schema
-
-var AppBlockBuilderAttribute_VPC_CONFIGURATION_SECURITY_GROUP_IDS *smithy.Schema
-
-var _AppBlockBuilderAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilderAttributes",
-}, smithy.ShapeTypeList, 1)
-var _AppBlockBuilderAttributes_member *smithy.Schema
-
-var _AppBlockBuilderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilderList",
-}, smithy.ShapeTypeList, 1)
-var _AppBlockBuilderList_member *smithy.Schema
-
-var AppBlockBuilderPlatformType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilderPlatformType",
-}, smithy.ShapeTypeEnum, 1)
-var AppBlockBuilderPlatformType_WINDOWS_SERVER_2019 *smithy.Schema
-
-var AppBlockBuilderState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilderState",
-}, smithy.ShapeTypeEnum, 4)
-var AppBlockBuilderState_STARTING *smithy.Schema
-
-var AppBlockBuilderState_RUNNING *smithy.Schema
-
-var AppBlockBuilderState_STOPPING *smithy.Schema
-
-var AppBlockBuilderState_STOPPED *smithy.Schema
-
-var AppBlockBuilderStateChangeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilderStateChangeReason",
-}, smithy.ShapeTypeStructure, 2)
-var AppBlockBuilderStateChangeReason_Code *smithy.Schema
-
-var AppBlockBuilderStateChangeReason_Message *smithy.Schema
-
-var AppBlockBuilderStateChangeReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockBuilderStateChangeReasonCode",
-}, smithy.ShapeTypeEnum, 1)
-var AppBlockBuilderStateChangeReasonCode_INTERNAL_ERROR *smithy.Schema
-
-var _AppBlocks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlocks",
-}, smithy.ShapeTypeList, 1)
-var _AppBlocks_member *smithy.Schema
-
-var AppBlockState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppBlockState",
-}, smithy.ShapeTypeEnum, 2)
-var AppBlockState_INACTIVE *smithy.Schema
-
-var AppBlockState_ACTIVE *smithy.Schema
-
-var _AppCatalogConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppCatalogConfig",
-}, smithy.ShapeTypeList, 1)
-var _AppCatalogConfig_member *smithy.Schema
-
-var _AppDisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppDisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var Application = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Application",
-}, smithy.ShapeTypeStructure, 15)
-var Application_Name *smithy.Schema
-
-var Application_DisplayName *smithy.Schema
-
-var Application_IconURL *smithy.Schema
-
-var Application_LaunchPath *smithy.Schema
-
-var Application_LaunchParameters *smithy.Schema
-
-var Application_Enabled *smithy.Schema
-
-var Application_Metadata *smithy.Schema
-
-var Application_WorkingDirectory *smithy.Schema
-
-var Application_Description *smithy.Schema
-
-var Application_Arn *smithy.Schema
-
-var Application_AppBlockArn *smithy.Schema
-
-var Application_IconS3Location *smithy.Schema
-
-var Application_Platforms *smithy.Schema
-
-var Application_InstanceFamilies *smithy.Schema
-
-var Application_CreatedTime *smithy.Schema
-
-var ApplicationAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ApplicationAttribute",
-}, smithy.ShapeTypeEnum, 2)
-var ApplicationAttribute_LAUNCH_PARAMETERS *smithy.Schema
-
-var ApplicationAttribute_WORKING_DIRECTORY *smithy.Schema
-
-var _ApplicationAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ApplicationAttributes",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationAttributes_member *smithy.Schema
-
-var ApplicationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ApplicationConfig",
-}, smithy.ShapeTypeStructure, 7, &smithytraits.Sensitive{})
-var ApplicationConfig_Name *smithy.Schema
-
-var ApplicationConfig_DisplayName *smithy.Schema
-
-var ApplicationConfig_AbsoluteAppPath *smithy.Schema
-
-var ApplicationConfig_AbsoluteIconPath *smithy.Schema
-
-var ApplicationConfig_AbsoluteManifestPath *smithy.Schema
-
-var ApplicationConfig_WorkingDirectory *smithy.Schema
-
-var ApplicationConfig_LaunchParameters *smithy.Schema
-
-var ApplicationFleetAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ApplicationFleetAssociation",
-}, smithy.ShapeTypeStructure, 2)
-var ApplicationFleetAssociation_FleetName *smithy.Schema
-
-var ApplicationFleetAssociation_ApplicationArn *smithy.Schema
-
-var _ApplicationFleetAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ApplicationFleetAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationFleetAssociationList_member *smithy.Schema
-
-var _Applications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Applications",
-}, smithy.ShapeTypeList, 1)
-var _Applications_member *smithy.Schema
-
-var ApplicationSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ApplicationSettings",
-}, smithy.ShapeTypeStructure, 2)
-var ApplicationSettings_Enabled *smithy.Schema
-
-var ApplicationSettings_SettingsGroup *smithy.Schema
-
-var ApplicationSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ApplicationSettingsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ApplicationSettingsResponse_Enabled *smithy.Schema
-
-var ApplicationSettingsResponse_SettingsGroup *smithy.Schema
-
-var ApplicationSettingsResponse_S3BucketName *smithy.Schema
-
-var _AppName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppName",
-}, smithy.ShapeTypeString, 0)
-
-var _AppstreamAgentVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppstreamAgentVersion",
-}, smithy.ShapeTypeString, 0)
-
-var AppVisibility = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AppVisibility",
-}, smithy.ShapeTypeEnum, 2)
-var AppVisibility_ALL *smithy.Schema
-
-var AppVisibility_ASSOCIATED *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _ArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ArnList",
-}, smithy.ShapeTypeList, 1)
-var _ArnList_member *smithy.Schema
-
-var AuthenticationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AuthenticationType",
-}, smithy.ShapeTypeEnum, 4)
-var AuthenticationType_API *smithy.Schema
-
-var AuthenticationType_SAML *smithy.Schema
-
-var AuthenticationType_USERPOOL *smithy.Schema
-
-var AuthenticationType_AWS_AD *smithy.Schema
-
-var _AwsAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AwsAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AwsAccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AwsAccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _AwsAccountIdList_member *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _BooleanObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "BooleanObject",
-}, smithy.ShapeTypeBoolean, 0)
-
-var CertificateBasedAuthProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CertificateBasedAuthProperties",
-}, smithy.ShapeTypeStructure, 2)
-var CertificateBasedAuthProperties_Status *smithy.Schema
-
-var CertificateBasedAuthProperties_CertificateAuthorityArn *smithy.Schema
-
-var CertificateBasedAuthStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CertificateBasedAuthStatus",
-}, smithy.ShapeTypeEnum, 3)
-var CertificateBasedAuthStatus_DISABLED *smithy.Schema
-
-var CertificateBasedAuthStatus_ENABLED *smithy.Schema
-
-var CertificateBasedAuthStatus_ENABLED_NO_DIRECTORY_LOGIN_FALLBACK *smithy.Schema
-
-var ComputeCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ComputeCapacity",
-}, smithy.ShapeTypeStructure, 2)
-var ComputeCapacity_DesiredInstances *smithy.Schema
-
-var ComputeCapacity_DesiredSessions *smithy.Schema
-
-var ComputeCapacityStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ComputeCapacityStatus",
-}, smithy.ShapeTypeStructure, 11)
-var ComputeCapacityStatus_Desired *smithy.Schema
-
-var ComputeCapacityStatus_Running *smithy.Schema
-
-var ComputeCapacityStatus_InUse *smithy.Schema
-
-var ComputeCapacityStatus_Available *smithy.Schema
-
-var ComputeCapacityStatus_DesiredUserSessions *smithy.Schema
-
-var ComputeCapacityStatus_AvailableUserSessions *smithy.Schema
-
-var ComputeCapacityStatus_ActiveUserSessions *smithy.Schema
-
-var ComputeCapacityStatus_ActualUserSessions *smithy.Schema
-
-var ComputeCapacityStatus_Draining *smithy.Schema
-
-var ComputeCapacityStatus_DrainModeActiveUserSessions *smithy.Schema
-
-var ComputeCapacityStatus_DrainModeUnusedUserSessions *smithy.Schema
-
-var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ConcurrentModificationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ConcurrentModificationException_Message *smithy.Schema
-
-var ContentRedirection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ContentRedirection",
-}, smithy.ShapeTypeStructure, 1)
-var ContentRedirection_HostToClient *smithy.Schema
-
-var _DescribeImagesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImagesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var DirectoryConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DirectoryConfig",
-}, smithy.ShapeTypeStructure, 5)
-var DirectoryConfig_DirectoryName *smithy.Schema
-
-var DirectoryConfig_OrganizationalUnitDistinguishedNames *smithy.Schema
-
-var DirectoryConfig_ServiceAccountCredentials *smithy.Schema
-
-var DirectoryConfig_CreatedTime *smithy.Schema
-
-var DirectoryConfig_CertificateBasedAuthProperties *smithy.Schema
-
-var _DirectoryConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DirectoryConfigList",
-}, smithy.ShapeTypeList, 1)
-var _DirectoryConfigList_member *smithy.Schema
-
-var _DirectoryName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DirectoryName",
-}, smithy.ShapeTypeString, 0)
-
-var _DirectoryNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DirectoryNameList",
-}, smithy.ShapeTypeList, 1)
-var _DirectoryNameList_member *smithy.Schema
-
-var _DisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var _Domain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Domain",
-}, smithy.ShapeTypeString, 0)
-
-var DomainJoinInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DomainJoinInfo",
-}, smithy.ShapeTypeStructure, 2)
-var DomainJoinInfo_DirectoryName *smithy.Schema
-
-var DomainJoinInfo_OrganizationalUnitDistinguishedName *smithy.Schema
-
-var _DomainList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DomainList",
-}, smithy.ShapeTypeList, 1)
-var _DomainList_member *smithy.Schema
-
-var DryRunOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DryRunOperationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 412})
-var DryRunOperationException_Message *smithy.Schema
-
-var DynamicAppProvidersEnabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DynamicAppProvidersEnabled",
-}, smithy.ShapeTypeEnum, 2)
-var DynamicAppProvidersEnabled_ENABLED *smithy.Schema
-
-var DynamicAppProvidersEnabled_DISABLED *smithy.Schema
-
-var _EmbedHostDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EmbedHostDomain",
-}, smithy.ShapeTypeString, 0)
-
-var _EmbedHostDomains = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EmbedHostDomains",
-}, smithy.ShapeTypeList, 1)
-var _EmbedHostDomains_member *smithy.Schema
-
-var EntitledApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EntitledApplication",
-}, smithy.ShapeTypeStructure, 1)
-var EntitledApplication_ApplicationIdentifier *smithy.Schema
-
-var _EntitledApplicationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EntitledApplicationList",
-}, smithy.ShapeTypeList, 1)
-var _EntitledApplicationList_member *smithy.Schema
-
-var Entitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Entitlement",
-}, smithy.ShapeTypeStructure, 7)
-var Entitlement_Name *smithy.Schema
-
-var Entitlement_StackName *smithy.Schema
-
-var Entitlement_Description *smithy.Schema
-
-var Entitlement_AppVisibility *smithy.Schema
-
-var Entitlement_Attributes *smithy.Schema
-
-var Entitlement_CreatedTime *smithy.Schema
-
-var Entitlement_LastModifiedTime *smithy.Schema
-
-var EntitlementAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EntitlementAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var EntitlementAlreadyExistsException_Message *smithy.Schema
-
-var EntitlementAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EntitlementAttribute",
-}, smithy.ShapeTypeStructure, 2)
-var EntitlementAttribute_Name *smithy.Schema
-
-var EntitlementAttribute_Value *smithy.Schema
-
-var _EntitlementAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EntitlementAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _EntitlementAttributeList_member *smithy.Schema
-
-var _EntitlementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EntitlementList",
-}, smithy.ShapeTypeList, 1)
-var _EntitlementList_member *smithy.Schema
-
-var EntitlementNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EntitlementNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var EntitlementNotFoundException_Message *smithy.Schema
-
-var ErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ErrorDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorDetails_ErrorCode *smithy.Schema
-
-var ErrorDetails_ErrorMessage *smithy.Schema
-
-var _ErrorDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ErrorDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _ErrorDetailsList_member *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ExportImageTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ExportImageTask",
-}, smithy.ShapeTypeStructure, 9)
-var ExportImageTask_TaskId *smithy.Schema
-
-var ExportImageTask_ImageArn *smithy.Schema
-
-var ExportImageTask_AmiName *smithy.Schema
-
-var ExportImageTask_CreatedDate *smithy.Schema
-
-var ExportImageTask_AmiDescription *smithy.Schema
-
-var ExportImageTask_State *smithy.Schema
-
-var ExportImageTask_AmiId *smithy.Schema
-
-var ExportImageTask_TagSpecifications *smithy.Schema
-
-var ExportImageTask_ErrorDetails *smithy.Schema
-
-var _ExportImageTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ExportImageTasks",
-}, smithy.ShapeTypeList, 1)
-var _ExportImageTasks_member *smithy.Schema
-
-var ExportImageTaskState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ExportImageTaskState",
-}, smithy.ShapeTypeEnum, 4)
-var ExportImageTaskState_EXPORTING *smithy.Schema
-
-var ExportImageTaskState_COMPLETED *smithy.Schema
-
-var ExportImageTaskState_FAILED *smithy.Schema
-
-var ExportImageTaskState_TIMED_OUT *smithy.Schema
-
-var _FeedbackURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FeedbackURL",
-}, smithy.ShapeTypeString, 0)
-
-var _FilePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FilePath",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_Name *smithy.Schema
-
-var Filter_Values *smithy.Schema
-
-var _FilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _Filters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Filters",
-}, smithy.ShapeTypeList, 1)
-var _Filters_member *smithy.Schema
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var Fleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Fleet",
-}, smithy.ShapeTypeStructure, 27)
-var Fleet_Arn *smithy.Schema
-
-var Fleet_Name *smithy.Schema
-
-var Fleet_DisplayName *smithy.Schema
-
-var Fleet_Description *smithy.Schema
-
-var Fleet_ImageName *smithy.Schema
-
-var Fleet_ImageArn *smithy.Schema
-
-var Fleet_InstanceType *smithy.Schema
-
-var Fleet_FleetType *smithy.Schema
-
-var Fleet_ComputeCapacityStatus *smithy.Schema
-
-var Fleet_MaxUserDurationInSeconds *smithy.Schema
-
-var Fleet_DisconnectTimeoutInSeconds *smithy.Schema
-
-var Fleet_State *smithy.Schema
-
-var Fleet_VpcConfig *smithy.Schema
-
-var Fleet_CreatedTime *smithy.Schema
-
-var Fleet_FleetErrors *smithy.Schema
-
-var Fleet_EnableDefaultInternetAccess *smithy.Schema
-
-var Fleet_DomainJoinInfo *smithy.Schema
-
-var Fleet_IdleDisconnectTimeoutInSeconds *smithy.Schema
-
-var Fleet_IamRoleArn *smithy.Schema
-
-var Fleet_StreamView *smithy.Schema
-
-var Fleet_Platform *smithy.Schema
-
-var Fleet_MaxConcurrentSessions *smithy.Schema
-
-var Fleet_UsbDeviceFilterStrings *smithy.Schema
-
-var Fleet_SessionScriptS3Location *smithy.Schema
-
-var Fleet_MaxSessionsPerInstance *smithy.Schema
-
-var Fleet_RootVolumeConfig *smithy.Schema
-
-var Fleet_DisableIMDSV1 *smithy.Schema
-
-var FleetAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FleetAttribute",
-}, smithy.ShapeTypeEnum, 8)
-var FleetAttribute_VPC_CONFIGURATION *smithy.Schema
-
-var FleetAttribute_VPC_CONFIGURATION_SECURITY_GROUP_IDS *smithy.Schema
-
-var FleetAttribute_DOMAIN_JOIN_INFO *smithy.Schema
-
-var FleetAttribute_IAM_ROLE_ARN *smithy.Schema
-
-var FleetAttribute_USB_DEVICE_FILTER_STRINGS *smithy.Schema
-
-var FleetAttribute_SESSION_SCRIPT_S3_LOCATION *smithy.Schema
-
-var FleetAttribute_MAX_SESSIONS_PER_INSTANCE *smithy.Schema
-
-var FleetAttribute_VOLUME_CONFIGURATION *smithy.Schema
-
-var _FleetAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FleetAttributes",
-}, smithy.ShapeTypeList, 1)
-var _FleetAttributes_member *smithy.Schema
-
-var FleetError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FleetError",
-}, smithy.ShapeTypeStructure, 2)
-var FleetError_ErrorCode *smithy.Schema
-
-var FleetError_ErrorMessage *smithy.Schema
-
-var FleetErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FleetErrorCode",
-}, smithy.ShapeTypeEnum, 31)
-var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION *smithy.Schema
-
-var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION *smithy.Schema
-
-var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION *smithy.Schema
-
-var FleetErrorCode_NETWORK_INTERFACE_LIMIT_EXCEEDED *smithy.Schema
-
-var FleetErrorCode_INTERNAL_SERVICE_ERROR *smithy.Schema
-
-var FleetErrorCode_IAM_SERVICE_ROLE_IS_MISSING *smithy.Schema
-
-var FleetErrorCode_MACHINE_ROLE_IS_MISSING *smithy.Schema
-
-var FleetErrorCode_STS_DISABLED_IN_REGION *smithy.Schema
-
-var FleetErrorCode_SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES *smithy.Schema
-
-var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION *smithy.Schema
-
-var FleetErrorCode_SUBNET_NOT_FOUND *smithy.Schema
-
-var FleetErrorCode_IMAGE_NOT_FOUND *smithy.Schema
-
-var FleetErrorCode_INVALID_SUBNET_CONFIGURATION *smithy.Schema
-
-var FleetErrorCode_SECURITY_GROUPS_NOT_FOUND *smithy.Schema
-
-var FleetErrorCode_IGW_NOT_ATTACHED *smithy.Schema
-
-var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION *smithy.Schema
-
-var FleetErrorCode_FLEET_STOPPED *smithy.Schema
-
-var FleetErrorCode_FLEET_INSTANCE_PROVISIONING_FAILURE *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_ERROR_FILE_NOT_FOUND *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_ERROR_ACCESS_DENIED *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_ERROR_LOGON_FAILURE *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_ERROR_INVALID_PARAMETER *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_ERROR_MORE_DATA *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_ERROR_NOT_SUPPORTED *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_NERR_PASSWORD_EXPIRED *smithy.Schema
-
-var FleetErrorCode_DOMAIN_JOIN_INTERNAL_SERVICE_ERROR *smithy.Schema
-
-var FleetErrorCode_VALIDATION_ERROR *smithy.Schema
-
-var _FleetErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FleetErrors",
-}, smithy.ShapeTypeList, 1)
-var _FleetErrors_member *smithy.Schema
-
-var _FleetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FleetList",
-}, smithy.ShapeTypeList, 1)
-var _FleetList_member *smithy.Schema
-
-var FleetState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FleetState",
-}, smithy.ShapeTypeEnum, 4)
-var FleetState_STARTING *smithy.Schema
-
-var FleetState_RUNNING *smithy.Schema
-
-var FleetState_STOPPING *smithy.Schema
-
-var FleetState_STOPPED *smithy.Schema
-
-var FleetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "FleetType",
-}, smithy.ShapeTypeEnum, 3)
-var FleetType_ALWAYS_ON *smithy.Schema
-
-var FleetType_ON_DEMAND *smithy.Schema
-
-var FleetType_ELASTIC *smithy.Schema
-
-var Image = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Image",
-}, smithy.ShapeTypeStructure, 23)
-var Image_Name *smithy.Schema
-
-var Image_Arn *smithy.Schema
-
-var Image_BaseImageArn *smithy.Schema
-
-var Image_DisplayName *smithy.Schema
-
-var Image_State *smithy.Schema
-
-var Image_Visibility *smithy.Schema
-
-var Image_ImageBuilderSupported *smithy.Schema
-
-var Image_ImageBuilderName *smithy.Schema
-
-var Image_Platform *smithy.Schema
-
-var Image_Description *smithy.Schema
-
-var Image_StateChangeReason *smithy.Schema
-
-var Image_Applications *smithy.Schema
-
-var Image_CreatedTime *smithy.Schema
-
-var Image_PublicBaseImageReleasedDate *smithy.Schema
-
-var Image_AppstreamAgentVersion *smithy.Schema
-
-var Image_ImagePermissions *smithy.Schema
-
-var Image_ImageErrors *smithy.Schema
-
-var Image_LatestAppstreamAgentVersion *smithy.Schema
-
-var Image_SupportedInstanceFamilies *smithy.Schema
-
-var Image_DynamicAppProvidersEnabled *smithy.Schema
-
-var Image_ImageSharedWithOthers *smithy.Schema
-
-var Image_ManagedSoftwareIncluded *smithy.Schema
-
-var Image_ImageType *smithy.Schema
-
-var ImageBuilder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageBuilder",
-}, smithy.ShapeTypeStructure, 21)
-var ImageBuilder_Name *smithy.Schema
-
-var ImageBuilder_Arn *smithy.Schema
-
-var ImageBuilder_ImageArn *smithy.Schema
-
-var ImageBuilder_Description *smithy.Schema
-
-var ImageBuilder_DisplayName *smithy.Schema
-
-var ImageBuilder_VpcConfig *smithy.Schema
-
-var ImageBuilder_InstanceType *smithy.Schema
-
-var ImageBuilder_Platform *smithy.Schema
-
-var ImageBuilder_IamRoleArn *smithy.Schema
-
-var ImageBuilder_State *smithy.Schema
-
-var ImageBuilder_StateChangeReason *smithy.Schema
-
-var ImageBuilder_CreatedTime *smithy.Schema
-
-var ImageBuilder_EnableDefaultInternetAccess *smithy.Schema
-
-var ImageBuilder_DomainJoinInfo *smithy.Schema
-
-var ImageBuilder_NetworkAccessConfiguration *smithy.Schema
-
-var ImageBuilder_ImageBuilderErrors *smithy.Schema
-
-var ImageBuilder_AppstreamAgentVersion *smithy.Schema
-
-var ImageBuilder_AccessEndpoints *smithy.Schema
-
-var ImageBuilder_RootVolumeConfig *smithy.Schema
-
-var ImageBuilder_LatestAppstreamAgentVersion *smithy.Schema
-
-var ImageBuilder_DisableIMDSV1 *smithy.Schema
-
-var _ImageBuilderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageBuilderList",
-}, smithy.ShapeTypeList, 1)
-var _ImageBuilderList_member *smithy.Schema
-
-var ImageBuilderState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageBuilderState",
-}, smithy.ShapeTypeEnum, 14)
-var ImageBuilderState_PENDING *smithy.Schema
-
-var ImageBuilderState_UPDATING_AGENT *smithy.Schema
-
-var ImageBuilderState_RUNNING *smithy.Schema
-
-var ImageBuilderState_STOPPING *smithy.Schema
-
-var ImageBuilderState_STOPPED *smithy.Schema
-
-var ImageBuilderState_REBOOTING *smithy.Schema
-
-var ImageBuilderState_SNAPSHOTTING *smithy.Schema
-
-var ImageBuilderState_DELETING *smithy.Schema
-
-var ImageBuilderState_FAILED *smithy.Schema
-
-var ImageBuilderState_UPDATING *smithy.Schema
-
-var ImageBuilderState_PENDING_QUALIFICATION *smithy.Schema
-
-var ImageBuilderState_PENDING_SYNCING_APPS *smithy.Schema
-
-var ImageBuilderState_SYNCING_APPS *smithy.Schema
-
-var ImageBuilderState_PENDING_IMAGE_IMPORT *smithy.Schema
-
-var ImageBuilderStateChangeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageBuilderStateChangeReason",
-}, smithy.ShapeTypeStructure, 2)
-var ImageBuilderStateChangeReason_Code *smithy.Schema
-
-var ImageBuilderStateChangeReason_Message *smithy.Schema
-
-var ImageBuilderStateChangeReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageBuilderStateChangeReasonCode",
-}, smithy.ShapeTypeEnum, 2)
-var ImageBuilderStateChangeReasonCode_INTERNAL_ERROR *smithy.Schema
-
-var ImageBuilderStateChangeReasonCode_IMAGE_UNAVAILABLE *smithy.Schema
-
-var _ImageImportDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageImportDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ImageImportDisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageImportDisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var _ImageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageList",
-}, smithy.ShapeTypeList, 1)
-var _ImageList_member *smithy.Schema
-
-var ImagePermissions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImagePermissions",
-}, smithy.ShapeTypeStructure, 2)
-var ImagePermissions_allowFleet *smithy.Schema
-
-var ImagePermissions_allowImageBuilder *smithy.Schema
-
-var ImageSharedWithOthers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageSharedWithOthers",
-}, smithy.ShapeTypeEnum, 2)
-var ImageSharedWithOthers_TRUE *smithy.Schema
-
-var ImageSharedWithOthers_FALSE *smithy.Schema
-
-var ImageState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageState",
-}, smithy.ShapeTypeEnum, 8)
-var ImageState_PENDING *smithy.Schema
-
-var ImageState_AVAILABLE *smithy.Schema
-
-var ImageState_FAILED *smithy.Schema
-
-var ImageState_COPYING *smithy.Schema
-
-var ImageState_DELETING *smithy.Schema
-
-var ImageState_CREATING *smithy.Schema
-
-var ImageState_IMPORTING *smithy.Schema
-
-var ImageState_VALIDATING *smithy.Schema
-
-var ImageStateChangeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageStateChangeReason",
-}, smithy.ShapeTypeStructure, 2)
-var ImageStateChangeReason_Code *smithy.Schema
-
-var ImageStateChangeReason_Message *smithy.Schema
-
-var ImageStateChangeReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageStateChangeReasonCode",
-}, smithy.ShapeTypeEnum, 5)
-var ImageStateChangeReasonCode_INTERNAL_ERROR *smithy.Schema
-
-var ImageStateChangeReasonCode_IMAGE_BUILDER_NOT_AVAILABLE *smithy.Schema
-
-var ImageStateChangeReasonCode_IMAGE_COPY_FAILURE *smithy.Schema
-
-var ImageStateChangeReasonCode_IMAGE_UPDATE_FAILURE *smithy.Schema
-
-var ImageStateChangeReasonCode_IMAGE_IMPORT_FAILURE *smithy.Schema
-
-var ImageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ImageType",
-}, smithy.ShapeTypeEnum, 3)
-var ImageType_CUSTOM *smithy.Schema
-
-var ImageType_NATIVE *smithy.Schema
-
-var ImageType_BYOL *smithy.Schema
-
-var IncompatibleImageException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "IncompatibleImageException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var IncompatibleImageException_Message *smithy.Schema
-
-var InstanceDrainStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "InstanceDrainStatus",
-}, smithy.ShapeTypeEnum, 3)
-var InstanceDrainStatus_ACTIVE *smithy.Schema
-
-var InstanceDrainStatus_DRAINING *smithy.Schema
-
-var InstanceDrainStatus_NOT_APPLICABLE *smithy.Schema
-
-var _InstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "InstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InvalidAccountStatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "InvalidAccountStatusException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidAccountStatusException_Message *smithy.Schema
-
-var InvalidParameterCombinationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "InvalidParameterCombinationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidParameterCombinationException_Message *smithy.Schema
-
-var InvalidRoleException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "InvalidRoleException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidRoleException_Message *smithy.Schema
-
-var LastReportGenerationExecutionError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "LastReportGenerationExecutionError",
-}, smithy.ShapeTypeStructure, 2)
-var LastReportGenerationExecutionError_ErrorCode *smithy.Schema
-
-var LastReportGenerationExecutionError_ErrorMessage *smithy.Schema
-
-var _LastReportGenerationExecutionErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "LastReportGenerationExecutionErrors",
-}, smithy.ShapeTypeList, 1)
-var _LastReportGenerationExecutionErrors_member *smithy.Schema
-
-var LatestAppstreamAgentVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "LatestAppstreamAgentVersion",
-}, smithy.ShapeTypeEnum, 2)
-var LatestAppstreamAgentVersion_TRUE *smithy.Schema
-
-var LatestAppstreamAgentVersion_FALSE *smithy.Schema
-
-var _LaunchParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "LaunchParameters",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var LimitExceededException_Message *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MessageAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "MessageAction",
-}, smithy.ShapeTypeEnum, 2)
-var MessageAction_SUPPRESS *smithy.Schema
-
-var MessageAction_RESEND *smithy.Schema
-
-var _Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Metadata",
-}, smithy.ShapeTypeMap, 2)
-var _Metadata_key *smithy.Schema
-
-var _Metadata_value *smithy.Schema
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkAccessConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "NetworkAccessConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var NetworkAccessConfiguration_EniPrivateIpAddress *smithy.Schema
-
-var NetworkAccessConfiguration_EniIpv6Addresses *smithy.Schema
-
-var NetworkAccessConfiguration_EniId *smithy.Schema
-
-var OperationNotPermittedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "OperationNotPermittedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var OperationNotPermittedException_Message *smithy.Schema
-
-var _OrganizationalUnitDistinguishedName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "OrganizationalUnitDistinguishedName",
-}, smithy.ShapeTypeString, 0)
-
-var _OrganizationalUnitDistinguishedNamesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "OrganizationalUnitDistinguishedNamesList",
-}, smithy.ShapeTypeList, 1)
-var _OrganizationalUnitDistinguishedNamesList_member *smithy.Schema
-
-var PackagingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "PackagingType",
-}, smithy.ShapeTypeEnum, 2)
-var PackagingType_CUSTOM *smithy.Schema
-
-var PackagingType_APPSTREAM2 *smithy.Schema
-
-var Permission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Permission",
-}, smithy.ShapeTypeEnum, 2)
-var Permission_ENABLED *smithy.Schema
-
-var Permission_DISABLED *smithy.Schema
-
-var _PhotonAmiId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "PhotonAmiId",
-}, smithy.ShapeTypeString, 0)
-
-var _Platforms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Platforms",
-}, smithy.ShapeTypeList, 1)
-var _Platforms_member *smithy.Schema
-
-var PlatformType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "PlatformType",
-}, smithy.ShapeTypeEnum, 9)
-var PlatformType_WINDOWS *smithy.Schema
-
-var PlatformType_WINDOWS_SERVER_2016 *smithy.Schema
-
-var PlatformType_WINDOWS_SERVER_2019 *smithy.Schema
-
-var PlatformType_WINDOWS_SERVER_2022 *smithy.Schema
-
-var PlatformType_WINDOWS_SERVER_2025 *smithy.Schema
-
-var PlatformType_AMAZON_LINUX2 *smithy.Schema
-
-var PlatformType_RHEL8 *smithy.Schema
-
-var PlatformType_ROCKY_LINUX8 *smithy.Schema
-
-var PlatformType_UBUNTU_PRO_2404 *smithy.Schema
-
-var PreferredProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "PreferredProtocol",
-}, smithy.ShapeTypeEnum, 2)
-var PreferredProtocol_TCP *smithy.Schema
-
-var PreferredProtocol_UDP *smithy.Schema
-
-var _RedirectURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "RedirectURL",
-}, smithy.ShapeTypeString, 0)
-
-var _RegionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "RegionName",
-}, smithy.ShapeTypeString, 0)
-
-var RequestLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "RequestLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var RequestLimitExceededException_Message *smithy.Schema
-
-var ResourceAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ResourceAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceAlreadyExistsException_Message *smithy.Schema
-
-var ResourceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ResourceError",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceError_ErrorCode *smithy.Schema
-
-var ResourceError_ErrorMessage *smithy.Schema
-
-var ResourceError_ErrorTimestamp *smithy.Schema
-
-var _ResourceErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ResourceErrors",
-}, smithy.ShapeTypeList, 1)
-var _ResourceErrors_member *smithy.Schema
-
-var _ResourceIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ResourceIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceInUseException_Message *smithy.Schema
-
-var ResourceNotAvailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ResourceNotAvailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceNotAvailableException_Message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var RuntimeValidationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "RuntimeValidationConfig",
-}, smithy.ShapeTypeStructure, 1)
-var RuntimeValidationConfig_IntendedInstanceType *smithy.Schema
-
-var _S3Bucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "S3Bucket",
-}, smithy.ShapeTypeString, 0)
-
-var _S3BucketArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "S3BucketArn",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "S3Key",
-}, smithy.ShapeTypeString, 0)
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 2)
-var S3Location_S3Bucket *smithy.Schema
-
-var S3Location_S3Key *smithy.Schema
-
-var ScreenImageFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ScreenImageFormat",
-}, smithy.ShapeTypeEnum, 2)
-var ScreenImageFormat_PNG *smithy.Schema
-
-var ScreenImageFormat_JPEG *smithy.Schema
-
-var ScreenResolution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ScreenResolution",
-}, smithy.ShapeTypeEnum, 1)
-var ScreenResolution_W_1280xH_720 *smithy.Schema
-
-var ScriptDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ScriptDetails",
-}, smithy.ShapeTypeStructure, 4)
-var ScriptDetails_ScriptS3Location *smithy.Schema
-
-var ScriptDetails_ExecutablePath *smithy.Schema
-
-var ScriptDetails_ExecutableParameters *smithy.Schema
-
-var ScriptDetails_TimeoutInSeconds *smithy.Schema
-
-var _SecurityGroupIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SecurityGroupIdList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIdList_member *smithy.Schema
-
-var ServiceAccountCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ServiceAccountCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var ServiceAccountCredentials_AccountName *smithy.Schema
-
-var ServiceAccountCredentials_AccountPassword *smithy.Schema
-
-var Session = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Session",
-}, smithy.ShapeTypeStructure, 12)
-var Session_Id *smithy.Schema
-
-var Session_UserId *smithy.Schema
-
-var Session_StackName *smithy.Schema
-
-var Session_FleetName *smithy.Schema
-
-var Session_State *smithy.Schema
-
-var Session_ConnectionState *smithy.Schema
-
-var Session_StartTime *smithy.Schema
-
-var Session_MaxExpirationTime *smithy.Schema
-
-var Session_AuthenticationType *smithy.Schema
-
-var Session_NetworkAccessConfiguration *smithy.Schema
-
-var Session_InstanceId *smithy.Schema
-
-var Session_InstanceDrainStatus *smithy.Schema
-
-var SessionConnectionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SessionConnectionState",
-}, smithy.ShapeTypeEnum, 2)
-var SessionConnectionState_CONNECTED *smithy.Schema
-
-var SessionConnectionState_NOT_CONNECTED *smithy.Schema
-
-var _SessionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SessionList",
-}, smithy.ShapeTypeList, 1)
-var _SessionList_member *smithy.Schema
-
-var SessionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SessionState",
-}, smithy.ShapeTypeEnum, 3)
-var SessionState_ACTIVE *smithy.Schema
-
-var SessionState_PENDING *smithy.Schema
-
-var SessionState_EXPIRED *smithy.Schema
-
-var _SettingsGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SettingsGroup",
-}, smithy.ShapeTypeString, 0)
-
-var SharedImagePermissions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SharedImagePermissions",
-}, smithy.ShapeTypeStructure, 2)
-var SharedImagePermissions_sharedAccountId *smithy.Schema
-
-var SharedImagePermissions_imagePermissions *smithy.Schema
-
-var _SharedImagePermissionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SharedImagePermissionsList",
-}, smithy.ShapeTypeList, 1)
-var _SharedImagePermissionsList_member *smithy.Schema
-
-var SoftwareAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SoftwareAssociations",
-}, smithy.ShapeTypeStructure, 3)
-var SoftwareAssociations_SoftwareName *smithy.Schema
-
-var SoftwareAssociations_Status *smithy.Schema
-
-var SoftwareAssociations_DeploymentError *smithy.Schema
-
-var _SoftwareAssociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SoftwareAssociationsList",
-}, smithy.ShapeTypeList, 1)
-var _SoftwareAssociationsList_member *smithy.Schema
-
-var SoftwareDeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SoftwareDeploymentStatus",
-}, smithy.ShapeTypeEnum, 7)
-var SoftwareDeploymentStatus_STAGED_FOR_INSTALLATION *smithy.Schema
-
-var SoftwareDeploymentStatus_PENDING_INSTALLATION *smithy.Schema
-
-var SoftwareDeploymentStatus_INSTALLED *smithy.Schema
-
-var SoftwareDeploymentStatus_STAGED_FOR_UNINSTALLATION *smithy.Schema
-
-var SoftwareDeploymentStatus_PENDING_UNINSTALLATION *smithy.Schema
-
-var SoftwareDeploymentStatus_FAILED_TO_INSTALL *smithy.Schema
-
-var SoftwareDeploymentStatus_FAILED_TO_UNINSTALL *smithy.Schema
-
-var Stack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Stack",
-}, smithy.ShapeTypeStructure, 16)
-var Stack_Arn *smithy.Schema
-
-var Stack_Name *smithy.Schema
-
-var Stack_Description *smithy.Schema
-
-var Stack_DisplayName *smithy.Schema
-
-var Stack_CreatedTime *smithy.Schema
-
-var Stack_StorageConnectors *smithy.Schema
-
-var Stack_RedirectURL *smithy.Schema
-
-var Stack_FeedbackURL *smithy.Schema
-
-var Stack_StackErrors *smithy.Schema
-
-var Stack_UserSettings *smithy.Schema
-
-var Stack_ApplicationSettings *smithy.Schema
-
-var Stack_AccessEndpoints *smithy.Schema
-
-var Stack_EmbedHostDomains *smithy.Schema
-
-var Stack_StreamingExperienceSettings *smithy.Schema
-
-var Stack_ContentRedirection *smithy.Schema
-
-var Stack_AgentAccessConfig *smithy.Schema
-
-var StackAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StackAttribute",
-}, smithy.ShapeTypeEnum, 14)
-var StackAttribute_STORAGE_CONNECTORS *smithy.Schema
-
-var StackAttribute_STORAGE_CONNECTOR_HOMEFOLDERS *smithy.Schema
-
-var StackAttribute_STORAGE_CONNECTOR_GOOGLE_DRIVE *smithy.Schema
-
-var StackAttribute_STORAGE_CONNECTOR_ONE_DRIVE *smithy.Schema
-
-var StackAttribute_REDIRECT_URL *smithy.Schema
-
-var StackAttribute_FEEDBACK_URL *smithy.Schema
-
-var StackAttribute_THEME_NAME *smithy.Schema
-
-var StackAttribute_USER_SETTINGS *smithy.Schema
-
-var StackAttribute_EMBED_HOST_DOMAINS *smithy.Schema
-
-var StackAttribute_IAM_ROLE_ARN *smithy.Schema
-
-var StackAttribute_ACCESS_ENDPOINTS *smithy.Schema
-
-var StackAttribute_STREAMING_EXPERIENCE_SETTINGS *smithy.Schema
-
-var StackAttribute_CONTENT_REDIRECTION *smithy.Schema
-
-var StackAttribute_AGENT_ACCESS_CONFIG *smithy.Schema
-
-var _StackAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StackAttributes",
-}, smithy.ShapeTypeList, 1)
-var _StackAttributes_member *smithy.Schema
-
-var StackError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StackError",
-}, smithy.ShapeTypeStructure, 2)
-var StackError_ErrorCode *smithy.Schema
-
-var StackError_ErrorMessage *smithy.Schema
-
-var StackErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StackErrorCode",
-}, smithy.ShapeTypeEnum, 2)
-var StackErrorCode_STORAGE_CONNECTOR_ERROR *smithy.Schema
-
-var StackErrorCode_INTERNAL_SERVICE_ERROR *smithy.Schema
-
-var _StackErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StackErrors",
-}, smithy.ShapeTypeList, 1)
-var _StackErrors_member *smithy.Schema
-
-var _StackList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StackList",
-}, smithy.ShapeTypeList, 1)
-var _StackList_member *smithy.Schema
-
-var StorageConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StorageConnector",
-}, smithy.ShapeTypeStructure, 4)
-var StorageConnector_ConnectorType *smithy.Schema
-
-var StorageConnector_ResourceIdentifier *smithy.Schema
-
-var StorageConnector_Domains *smithy.Schema
-
-var StorageConnector_DomainsRequireAdminConsent *smithy.Schema
-
-var _StorageConnectorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StorageConnectorList",
-}, smithy.ShapeTypeList, 1)
-var _StorageConnectorList_member *smithy.Schema
-
-var StorageConnectorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StorageConnectorType",
-}, smithy.ShapeTypeEnum, 3)
-var StorageConnectorType_HOMEFOLDERS *smithy.Schema
-
-var StorageConnectorType_GOOGLE_DRIVE *smithy.Schema
-
-var StorageConnectorType_ONE_DRIVE *smithy.Schema
-
-var StreamingExperienceSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StreamingExperienceSettings",
-}, smithy.ShapeTypeStructure, 1)
-var StreamingExperienceSettings_PreferredProtocol *smithy.Schema
-
-var _StreamingUrlUserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StreamingUrlUserId",
-}, smithy.ShapeTypeString, 0)
-
-var StreamView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StreamView",
-}, smithy.ShapeTypeEnum, 2)
-var StreamView_APP *smithy.Schema
-
-var StreamView_DESKTOP *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _SubnetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "SubnetIdList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIdList_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2)
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var Theme = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Theme",
-}, smithy.ShapeTypeStructure, 8)
-var Theme_StackName *smithy.Schema
-
-var Theme_State *smithy.Schema
-
-var Theme_ThemeTitleText *smithy.Schema
-
-var Theme_ThemeStyling *smithy.Schema
-
-var Theme_ThemeFooterLinks *smithy.Schema
-
-var Theme_ThemeOrganizationLogoURL *smithy.Schema
-
-var Theme_ThemeFaviconURL *smithy.Schema
-
-var Theme_CreatedTime *smithy.Schema
-
-var ThemeAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ThemeAttribute",
-}, smithy.ShapeTypeEnum, 1)
-var ThemeAttribute_FOOTER_LINKS *smithy.Schema
-
-var _ThemeAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ThemeAttributes",
-}, smithy.ShapeTypeList, 1)
-var _ThemeAttributes_member *smithy.Schema
-
-var ThemeFooterLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ThemeFooterLink",
-}, smithy.ShapeTypeStructure, 2)
-var ThemeFooterLink_DisplayName *smithy.Schema
-
-var ThemeFooterLink_FooterLinkURL *smithy.Schema
-
-var _ThemeFooterLinkDisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ThemeFooterLinkDisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var _ThemeFooterLinks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ThemeFooterLinks",
-}, smithy.ShapeTypeList, 1)
-var _ThemeFooterLinks_member *smithy.Schema
-
-var _ThemeFooterLinkURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ThemeFooterLinkURL",
-}, smithy.ShapeTypeString, 0)
-
-var ThemeState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ThemeState",
-}, smithy.ShapeTypeEnum, 2)
-var ThemeState_ENABLED *smithy.Schema
-
-var ThemeState_DISABLED *smithy.Schema
-
-var ThemeStyling = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ThemeStyling",
-}, smithy.ShapeTypeEnum, 4)
-var ThemeStyling_LIGHT_BLUE *smithy.Schema
-
-var ThemeStyling_BLUE *smithy.Schema
-
-var ThemeStyling_PINK *smithy.Schema
-
-var ThemeStyling_RED *smithy.Schema
-
-var _ThemeTitleText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ThemeTitleText",
-}, smithy.ShapeTypeString, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _UrlPattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UrlPattern",
-}, smithy.ShapeTypeString, 0)
-
-var _UrlPatternList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UrlPatternList",
-}, smithy.ShapeTypeList, 1)
-var _UrlPatternList_member *smithy.Schema
-
-var UrlRedirectionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UrlRedirectionConfig",
-}, smithy.ShapeTypeStructure, 3)
-var UrlRedirectionConfig_Enabled *smithy.Schema
-
-var UrlRedirectionConfig_AllowedUrls *smithy.Schema
-
-var UrlRedirectionConfig_DeniedUrls *smithy.Schema
-
-var UsageReportExecutionErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UsageReportExecutionErrorCode",
-}, smithy.ShapeTypeEnum, 3)
-var UsageReportExecutionErrorCode_RESOURCE_NOT_FOUND *smithy.Schema
-
-var UsageReportExecutionErrorCode_ACCESS_DENIED *smithy.Schema
-
-var UsageReportExecutionErrorCode_INTERNAL_SERVICE_ERROR *smithy.Schema
-
-var UsageReportSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UsageReportSchedule",
-}, smithy.ShapeTypeEnum, 1)
-var UsageReportSchedule_DAILY *smithy.Schema
-
-var UsageReportSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UsageReportSubscription",
-}, smithy.ShapeTypeStructure, 4)
-var UsageReportSubscription_S3BucketName *smithy.Schema
-
-var UsageReportSubscription_Schedule *smithy.Schema
-
-var UsageReportSubscription_LastGeneratedReportDate *smithy.Schema
-
-var UsageReportSubscription_SubscriptionErrors *smithy.Schema
-
-var _UsageReportSubscriptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UsageReportSubscriptionList",
-}, smithy.ShapeTypeList, 1)
-var _UsageReportSubscriptionList_member *smithy.Schema
-
-var _UsbDeviceFilterString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UsbDeviceFilterString",
-}, smithy.ShapeTypeString, 0)
-
-var _UsbDeviceFilterStrings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UsbDeviceFilterStrings",
-}, smithy.ShapeTypeList, 1)
-var _UsbDeviceFilterStrings_member *smithy.Schema
-
-var User = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "User",
-}, smithy.ShapeTypeStructure, 8)
-var User_Arn *smithy.Schema
-
-var User_UserName *smithy.Schema
-
-var User_Enabled *smithy.Schema
-
-var User_Status *smithy.Schema
-
-var User_FirstName *smithy.Schema
-
-var User_LastName *smithy.Schema
-
-var User_CreatedTime *smithy.Schema
-
-var User_AuthenticationType *smithy.Schema
-
-var _UserAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserAttributeValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var UserControlMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserControlMode",
-}, smithy.ShapeTypeEnum, 3)
-var UserControlMode_VIEW_ONLY *smithy.Schema
-
-var UserControlMode_VIEW_STOP *smithy.Schema
-
-var UserControlMode_DISABLED *smithy.Schema
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0)
-
-var _UserList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserList",
-}, smithy.ShapeTypeList, 1)
-var _UserList_member *smithy.Schema
-
-var _Username = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "Username",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var UserSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserSetting",
-}, smithy.ShapeTypeStructure, 3)
-var UserSetting_Action *smithy.Schema
-
-var UserSetting_Permission *smithy.Schema
-
-var UserSetting_MaximumLength *smithy.Schema
-
-var _UserSettingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserSettingList",
-}, smithy.ShapeTypeList, 1)
-var _UserSettingList_member *smithy.Schema
-
-var UserStackAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserStackAssociation",
-}, smithy.ShapeTypeStructure, 4)
-var UserStackAssociation_StackName *smithy.Schema
-
-var UserStackAssociation_UserName *smithy.Schema
-
-var UserStackAssociation_AuthenticationType *smithy.Schema
-
-var UserStackAssociation_SendEmailNotification *smithy.Schema
-
-var UserStackAssociationError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserStackAssociationError",
-}, smithy.ShapeTypeStructure, 3)
-var UserStackAssociationError_UserStackAssociation *smithy.Schema
-
-var UserStackAssociationError_ErrorCode *smithy.Schema
-
-var UserStackAssociationError_ErrorMessage *smithy.Schema
-
-var UserStackAssociationErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserStackAssociationErrorCode",
-}, smithy.ShapeTypeEnum, 4)
-var UserStackAssociationErrorCode_STACK_NOT_FOUND *smithy.Schema
-
-var UserStackAssociationErrorCode_USER_NAME_NOT_FOUND *smithy.Schema
-
-var UserStackAssociationErrorCode_DIRECTORY_NOT_FOUND *smithy.Schema
-
-var UserStackAssociationErrorCode_INTERNAL_ERROR *smithy.Schema
-
-var _UserStackAssociationErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserStackAssociationErrorList",
-}, smithy.ShapeTypeList, 1)
-var _UserStackAssociationErrorList_member *smithy.Schema
-
-var _UserStackAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UserStackAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _UserStackAssociationList_member *smithy.Schema
-
-var _UUID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UUID",
-}, smithy.ShapeTypeString, 0)
-
-var VisibilityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "VisibilityType",
-}, smithy.ShapeTypeEnum, 3)
-var VisibilityType_PUBLIC *smithy.Schema
-
-var VisibilityType_PRIVATE *smithy.Schema
-
-var VisibilityType_SHARED *smithy.Schema
-
-var VolumeConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "VolumeConfig",
-}, smithy.ShapeTypeStructure, 1)
-var VolumeConfig_VolumeSizeInGb *smithy.Schema
-
-var VpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "VpcConfig",
-}, smithy.ShapeTypeStructure, 2)
-var VpcConfig_SubnetIds *smithy.Schema
-
-var VpcConfig_SecurityGroupIds *smithy.Schema
-
-var _WorkspaceImageId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "WorkspaceImageId",
-}, smithy.ShapeTypeString, 0)
-
-var AssociateAppBlockBuilderAppBlockRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateAppBlockBuilderAppBlockRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateAppBlockBuilderAppBlockRequest_AppBlockArn *smithy.Schema
-
-var AssociateAppBlockBuilderAppBlockRequest_AppBlockBuilderName *smithy.Schema
-
-var AssociateAppBlockBuilderAppBlockResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateAppBlockBuilderAppBlockResult",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateAppBlockBuilderAppBlockResult_AppBlockBuilderAppBlockAssociation *smithy.Schema
-
-var AssociateApplicationFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateApplicationFleetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateApplicationFleetRequest_FleetName *smithy.Schema
-
-var AssociateApplicationFleetRequest_ApplicationArn *smithy.Schema
-
-var AssociateApplicationFleetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateApplicationFleetResult",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateApplicationFleetResult_ApplicationFleetAssociation *smithy.Schema
-
-var AssociateApplicationToEntitlementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateApplicationToEntitlementRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AssociateApplicationToEntitlementRequest_StackName *smithy.Schema
-
-var AssociateApplicationToEntitlementRequest_EntitlementName *smithy.Schema
-
-var AssociateApplicationToEntitlementRequest_ApplicationIdentifier *smithy.Schema
-
-var AssociateApplicationToEntitlementResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateApplicationToEntitlementResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateFleetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateFleetRequest_FleetName *smithy.Schema
-
-var AssociateFleetRequest_StackName *smithy.Schema
-
-var AssociateFleetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateFleetResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateSoftwareToImageBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateSoftwareToImageBuilderRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateSoftwareToImageBuilderRequest_ImageBuilderName *smithy.Schema
-
-var AssociateSoftwareToImageBuilderRequest_SoftwareNames *smithy.Schema
-
-var AssociateSoftwareToImageBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "AssociateSoftwareToImageBuilderResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var BatchAssociateUserStackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "BatchAssociateUserStackRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchAssociateUserStackRequest_UserStackAssociations *smithy.Schema
-
-var BatchAssociateUserStackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "BatchAssociateUserStackResult",
-}, smithy.ShapeTypeStructure, 1)
-var BatchAssociateUserStackResult_errors *smithy.Schema
-
-var BatchDisassociateUserStackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "BatchDisassociateUserStackRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchDisassociateUserStackRequest_UserStackAssociations *smithy.Schema
-
-var BatchDisassociateUserStackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "BatchDisassociateUserStackResult",
-}, smithy.ShapeTypeStructure, 1)
-var BatchDisassociateUserStackResult_errors *smithy.Schema
-
-var CopyImageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CopyImageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CopyImageRequest_SourceImageName *smithy.Schema
-
-var CopyImageRequest_DestinationImageName *smithy.Schema
-
-var CopyImageRequest_DestinationRegion *smithy.Schema
-
-var CopyImageRequest_DestinationImageDescription *smithy.Schema
-
-var CopyImageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CopyImageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CopyImageResponse_DestinationImageName *smithy.Schema
-
-var CreateAppBlockBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateAppBlockBuilderRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateAppBlockBuilderRequest_Name *smithy.Schema
-
-var CreateAppBlockBuilderRequest_Description *smithy.Schema
-
-var CreateAppBlockBuilderRequest_DisplayName *smithy.Schema
-
-var CreateAppBlockBuilderRequest_Tags *smithy.Schema
-
-var CreateAppBlockBuilderRequest_Platform *smithy.Schema
-
-var CreateAppBlockBuilderRequest_InstanceType *smithy.Schema
-
-var CreateAppBlockBuilderRequest_VpcConfig *smithy.Schema
-
-var CreateAppBlockBuilderRequest_EnableDefaultInternetAccess *smithy.Schema
-
-var CreateAppBlockBuilderRequest_IamRoleArn *smithy.Schema
-
-var CreateAppBlockBuilderRequest_AccessEndpoints *smithy.Schema
-
-var CreateAppBlockBuilderRequest_DisableIMDSV1 *smithy.Schema
-
-var CreateAppBlockBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateAppBlockBuilderResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAppBlockBuilderResult_AppBlockBuilder *smithy.Schema
-
-var CreateAppBlockBuilderStreamingURLRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateAppBlockBuilderStreamingURLRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAppBlockBuilderStreamingURLRequest_AppBlockBuilderName *smithy.Schema
-
-var CreateAppBlockBuilderStreamingURLRequest_Validity *smithy.Schema
-
-var CreateAppBlockBuilderStreamingURLResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateAppBlockBuilderStreamingURLResult",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAppBlockBuilderStreamingURLResult_StreamingURL *smithy.Schema
-
-var CreateAppBlockBuilderStreamingURLResult_Expires *smithy.Schema
-
-var CreateAppBlockRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateAppBlockRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateAppBlockRequest_Name *smithy.Schema
-
-var CreateAppBlockRequest_Description *smithy.Schema
-
-var CreateAppBlockRequest_DisplayName *smithy.Schema
-
-var CreateAppBlockRequest_SourceS3Location *smithy.Schema
-
-var CreateAppBlockRequest_SetupScriptDetails *smithy.Schema
-
-var CreateAppBlockRequest_Tags *smithy.Schema
-
-var CreateAppBlockRequest_PostSetupScriptDetails *smithy.Schema
-
-var CreateAppBlockRequest_PackagingType *smithy.Schema
-
-var CreateAppBlockResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateAppBlockResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAppBlockResult_AppBlock *smithy.Schema
-
-var CreateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateApplicationRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateApplicationRequest_Name *smithy.Schema
-
-var CreateApplicationRequest_DisplayName *smithy.Schema
-
-var CreateApplicationRequest_Description *smithy.Schema
-
-var CreateApplicationRequest_IconS3Location *smithy.Schema
-
-var CreateApplicationRequest_LaunchPath *smithy.Schema
-
-var CreateApplicationRequest_WorkingDirectory *smithy.Schema
-
-var CreateApplicationRequest_LaunchParameters *smithy.Schema
-
-var CreateApplicationRequest_Platforms *smithy.Schema
-
-var CreateApplicationRequest_InstanceFamilies *smithy.Schema
-
-var CreateApplicationRequest_AppBlockArn *smithy.Schema
-
-var CreateApplicationRequest_Tags *smithy.Schema
-
-var CreateApplicationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateApplicationResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateApplicationResult_Application *smithy.Schema
-
-var CreateDirectoryConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateDirectoryConfigRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateDirectoryConfigRequest_DirectoryName *smithy.Schema
-
-var CreateDirectoryConfigRequest_OrganizationalUnitDistinguishedNames *smithy.Schema
-
-var CreateDirectoryConfigRequest_ServiceAccountCredentials *smithy.Schema
-
-var CreateDirectoryConfigRequest_CertificateBasedAuthProperties *smithy.Schema
-
-var CreateDirectoryConfigResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateDirectoryConfigResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDirectoryConfigResult_DirectoryConfig *smithy.Schema
-
-var CreateEntitlementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateEntitlementRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateEntitlementRequest_Name *smithy.Schema
-
-var CreateEntitlementRequest_StackName *smithy.Schema
-
-var CreateEntitlementRequest_Description *smithy.Schema
-
-var CreateEntitlementRequest_AppVisibility *smithy.Schema
-
-var CreateEntitlementRequest_Attributes *smithy.Schema
-
-var CreateEntitlementResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateEntitlementResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateEntitlementResult_Entitlement *smithy.Schema
-
-var CreateExportImageTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateExportImageTaskRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateExportImageTaskRequest_ImageName *smithy.Schema
-
-var CreateExportImageTaskRequest_AmiName *smithy.Schema
-
-var CreateExportImageTaskRequest_IamRoleArn *smithy.Schema
-
-var CreateExportImageTaskRequest_TagSpecifications *smithy.Schema
-
-var CreateExportImageTaskRequest_AmiDescription *smithy.Schema
-
-var CreateExportImageTaskResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateExportImageTaskResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateExportImageTaskResult_ExportImageTask *smithy.Schema
-
-var CreateFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateFleetRequest",
-}, smithy.ShapeTypeStructure, 24)
-var CreateFleetRequest_Name *smithy.Schema
-
-var CreateFleetRequest_ImageName *smithy.Schema
-
-var CreateFleetRequest_ImageArn *smithy.Schema
-
-var CreateFleetRequest_InstanceType *smithy.Schema
-
-var CreateFleetRequest_FleetType *smithy.Schema
-
-var CreateFleetRequest_ComputeCapacity *smithy.Schema
-
-var CreateFleetRequest_VpcConfig *smithy.Schema
-
-var CreateFleetRequest_MaxUserDurationInSeconds *smithy.Schema
-
-var CreateFleetRequest_DisconnectTimeoutInSeconds *smithy.Schema
-
-var CreateFleetRequest_Description *smithy.Schema
-
-var CreateFleetRequest_DisplayName *smithy.Schema
-
-var CreateFleetRequest_EnableDefaultInternetAccess *smithy.Schema
-
-var CreateFleetRequest_DomainJoinInfo *smithy.Schema
-
-var CreateFleetRequest_Tags *smithy.Schema
-
-var CreateFleetRequest_IdleDisconnectTimeoutInSeconds *smithy.Schema
-
-var CreateFleetRequest_IamRoleArn *smithy.Schema
-
-var CreateFleetRequest_StreamView *smithy.Schema
-
-var CreateFleetRequest_Platform *smithy.Schema
-
-var CreateFleetRequest_MaxConcurrentSessions *smithy.Schema
-
-var CreateFleetRequest_UsbDeviceFilterStrings *smithy.Schema
-
-var CreateFleetRequest_SessionScriptS3Location *smithy.Schema
-
-var CreateFleetRequest_MaxSessionsPerInstance *smithy.Schema
-
-var CreateFleetRequest_RootVolumeConfig *smithy.Schema
-
-var CreateFleetRequest_DisableIMDSV1 *smithy.Schema
-
-var CreateFleetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateFleetResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFleetResult_Fleet *smithy.Schema
-
-var CreateImageBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateImageBuilderRequest",
-}, smithy.ShapeTypeStructure, 17)
-var CreateImageBuilderRequest_Name *smithy.Schema
-
-var CreateImageBuilderRequest_ImageName *smithy.Schema
-
-var CreateImageBuilderRequest_ImageArn *smithy.Schema
-
-var CreateImageBuilderRequest_InstanceType *smithy.Schema
-
-var CreateImageBuilderRequest_Description *smithy.Schema
-
-var CreateImageBuilderRequest_DisplayName *smithy.Schema
-
-var CreateImageBuilderRequest_VpcConfig *smithy.Schema
-
-var CreateImageBuilderRequest_IamRoleArn *smithy.Schema
-
-var CreateImageBuilderRequest_EnableDefaultInternetAccess *smithy.Schema
-
-var CreateImageBuilderRequest_DomainJoinInfo *smithy.Schema
-
-var CreateImageBuilderRequest_AppstreamAgentVersion *smithy.Schema
-
-var CreateImageBuilderRequest_Tags *smithy.Schema
-
-var CreateImageBuilderRequest_AccessEndpoints *smithy.Schema
-
-var CreateImageBuilderRequest_RootVolumeConfig *smithy.Schema
-
-var CreateImageBuilderRequest_SoftwaresToInstall *smithy.Schema
-
-var CreateImageBuilderRequest_SoftwaresToUninstall *smithy.Schema
-
-var CreateImageBuilderRequest_DisableIMDSV1 *smithy.Schema
-
-var CreateImageBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateImageBuilderResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateImageBuilderResult_ImageBuilder *smithy.Schema
-
-var CreateImageBuilderStreamingURLRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateImageBuilderStreamingURLRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateImageBuilderStreamingURLRequest_Name *smithy.Schema
-
-var CreateImageBuilderStreamingURLRequest_Validity *smithy.Schema
-
-var CreateImageBuilderStreamingURLResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateImageBuilderStreamingURLResult",
-}, smithy.ShapeTypeStructure, 2)
-var CreateImageBuilderStreamingURLResult_StreamingURL *smithy.Schema
-
-var CreateImageBuilderStreamingURLResult_Expires *smithy.Schema
-
-var CreateImportedImageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateImportedImageRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateImportedImageRequest_Name *smithy.Schema
-
-var CreateImportedImageRequest_SourceAmiId *smithy.Schema
-
-var CreateImportedImageRequest_WorkspaceImageId *smithy.Schema
-
-var CreateImportedImageRequest_IamRoleArn *smithy.Schema
-
-var CreateImportedImageRequest_Description *smithy.Schema
-
-var CreateImportedImageRequest_DisplayName *smithy.Schema
-
-var CreateImportedImageRequest_Tags *smithy.Schema
-
-var CreateImportedImageRequest_RuntimeValidationConfig *smithy.Schema
-
-var CreateImportedImageRequest_AgentSoftwareVersion *smithy.Schema
-
-var CreateImportedImageRequest_AppCatalogConfig *smithy.Schema
-
-var CreateImportedImageRequest_DryRun *smithy.Schema
-
-var CreateImportedImageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateImportedImageResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateImportedImageResult_Image *smithy.Schema
-
-var CreateStackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateStackRequest",
-}, smithy.ShapeTypeStructure, 14)
-var CreateStackRequest_Name *smithy.Schema
-
-var CreateStackRequest_Description *smithy.Schema
-
-var CreateStackRequest_DisplayName *smithy.Schema
-
-var CreateStackRequest_StorageConnectors *smithy.Schema
-
-var CreateStackRequest_RedirectURL *smithy.Schema
-
-var CreateStackRequest_FeedbackURL *smithy.Schema
-
-var CreateStackRequest_UserSettings *smithy.Schema
-
-var CreateStackRequest_ApplicationSettings *smithy.Schema
-
-var CreateStackRequest_Tags *smithy.Schema
-
-var CreateStackRequest_AccessEndpoints *smithy.Schema
-
-var CreateStackRequest_EmbedHostDomains *smithy.Schema
-
-var CreateStackRequest_StreamingExperienceSettings *smithy.Schema
-
-var CreateStackRequest_ContentRedirection *smithy.Schema
-
-var CreateStackRequest_AgentAccessConfig *smithy.Schema
-
-var CreateStackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateStackResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateStackResult_Stack *smithy.Schema
-
-var CreateStreamingURLRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateStreamingURLRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateStreamingURLRequest_StackName *smithy.Schema
-
-var CreateStreamingURLRequest_FleetName *smithy.Schema
-
-var CreateStreamingURLRequest_UserId *smithy.Schema
-
-var CreateStreamingURLRequest_ApplicationId *smithy.Schema
-
-var CreateStreamingURLRequest_Validity *smithy.Schema
-
-var CreateStreamingURLRequest_SessionContext *smithy.Schema
-
-var CreateStreamingURLResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateStreamingURLResult",
-}, smithy.ShapeTypeStructure, 2)
-var CreateStreamingURLResult_StreamingURL *smithy.Schema
-
-var CreateStreamingURLResult_Expires *smithy.Schema
-
-var CreateThemeForStackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateThemeForStackRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateThemeForStackRequest_StackName *smithy.Schema
-
-var CreateThemeForStackRequest_FooterLinks *smithy.Schema
-
-var CreateThemeForStackRequest_TitleText *smithy.Schema
-
-var CreateThemeForStackRequest_ThemeStyling *smithy.Schema
-
-var CreateThemeForStackRequest_OrganizationLogoS3Location *smithy.Schema
-
-var CreateThemeForStackRequest_FaviconS3Location *smithy.Schema
-
-var CreateThemeForStackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateThemeForStackResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateThemeForStackResult_Theme *smithy.Schema
-
-var CreateUpdatedImageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateUpdatedImageRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateUpdatedImageRequest_existingImageName *smithy.Schema
-
-var CreateUpdatedImageRequest_newImageName *smithy.Schema
-
-var CreateUpdatedImageRequest_newImageDescription *smithy.Schema
-
-var CreateUpdatedImageRequest_newImageDisplayName *smithy.Schema
-
-var CreateUpdatedImageRequest_newImageTags *smithy.Schema
-
-var CreateUpdatedImageRequest_dryRun *smithy.Schema
-
-var CreateUpdatedImageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateUpdatedImageResult",
-}, smithy.ShapeTypeStructure, 2)
-var CreateUpdatedImageResult_image *smithy.Schema
-
-var CreateUpdatedImageResult_canUpdateImage *smithy.Schema
-
-var CreateUsageReportSubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateUsageReportSubscriptionRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateUsageReportSubscriptionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateUsageReportSubscriptionResult",
-}, smithy.ShapeTypeStructure, 2)
-var CreateUsageReportSubscriptionResult_S3BucketName *smithy.Schema
-
-var CreateUsageReportSubscriptionResult_Schedule *smithy.Schema
-
-var CreateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateUserRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateUserRequest_UserName *smithy.Schema
-
-var CreateUserRequest_MessageAction *smithy.Schema
-
-var CreateUserRequest_FirstName *smithy.Schema
-
-var CreateUserRequest_LastName *smithy.Schema
-
-var CreateUserRequest_AuthenticationType *smithy.Schema
-
-var CreateUserResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "CreateUserResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAppBlockBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteAppBlockBuilderRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAppBlockBuilderRequest_Name *smithy.Schema
-
-var DeleteAppBlockBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteAppBlockBuilderResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAppBlockRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteAppBlockRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAppBlockRequest_Name *smithy.Schema
-
-var DeleteAppBlockResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteAppBlockResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteApplicationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteApplicationRequest_Name *smithy.Schema
-
-var DeleteApplicationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteApplicationResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteDirectoryConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteDirectoryConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDirectoryConfigRequest_DirectoryName *smithy.Schema
-
-var DeleteDirectoryConfigResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteDirectoryConfigResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteEntitlementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteEntitlementRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteEntitlementRequest_Name *smithy.Schema
-
-var DeleteEntitlementRequest_StackName *smithy.Schema
-
-var DeleteEntitlementResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteEntitlementResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteFleetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFleetRequest_Name *smithy.Schema
-
-var DeleteFleetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteFleetResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteImageBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteImageBuilderRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteImageBuilderRequest_Name *smithy.Schema
-
-var DeleteImageBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteImageBuilderResult",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteImageBuilderResult_ImageBuilder *smithy.Schema
-
-var DeleteImageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteImageRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteImageRequest_Name *smithy.Schema
-
-var DeleteImageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteImageResult",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteImageResult_Image *smithy.Schema
-
-var DeleteImagePermissionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteImagePermissionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteImagePermissionsRequest_Name *smithy.Schema
-
-var DeleteImagePermissionsRequest_SharedAccountId *smithy.Schema
-
-var DeleteImagePermissionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteImagePermissionsResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteStackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteStackRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteStackRequest_Name *smithy.Schema
-
-var DeleteStackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteStackResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteThemeForStackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteThemeForStackRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteThemeForStackRequest_StackName *smithy.Schema
-
-var DeleteThemeForStackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteThemeForStackResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteUsageReportSubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteUsageReportSubscriptionRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteUsageReportSubscriptionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteUsageReportSubscriptionResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteUserRequest_UserName *smithy.Schema
-
-var DeleteUserRequest_AuthenticationType *smithy.Schema
-
-var DeleteUserResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DeleteUserResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeAppBlockBuilderAppBlockAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppBlockBuilderAppBlockAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeAppBlockBuilderAppBlockAssociationsRequest_AppBlockArn *smithy.Schema
-
-var DescribeAppBlockBuilderAppBlockAssociationsRequest_AppBlockBuilderName *smithy.Schema
-
-var DescribeAppBlockBuilderAppBlockAssociationsRequest_MaxResults *smithy.Schema
-
-var DescribeAppBlockBuilderAppBlockAssociationsRequest_NextToken *smithy.Schema
-
-var DescribeAppBlockBuilderAppBlockAssociationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppBlockBuilderAppBlockAssociationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAppBlockBuilderAppBlockAssociationsResult_AppBlockBuilderAppBlockAssociations *smithy.Schema
-
-var DescribeAppBlockBuilderAppBlockAssociationsResult_NextToken *smithy.Schema
-
-var DescribeAppBlockBuildersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppBlockBuildersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeAppBlockBuildersRequest_Names *smithy.Schema
-
-var DescribeAppBlockBuildersRequest_NextToken *smithy.Schema
-
-var DescribeAppBlockBuildersRequest_MaxResults *smithy.Schema
-
-var DescribeAppBlockBuildersResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppBlockBuildersResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAppBlockBuildersResult_AppBlockBuilders *smithy.Schema
-
-var DescribeAppBlockBuildersResult_NextToken *smithy.Schema
-
-var DescribeAppBlocksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppBlocksRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeAppBlocksRequest_Arns *smithy.Schema
-
-var DescribeAppBlocksRequest_NextToken *smithy.Schema
-
-var DescribeAppBlocksRequest_MaxResults *smithy.Schema
-
-var DescribeAppBlocksResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppBlocksResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAppBlocksResult_AppBlocks *smithy.Schema
-
-var DescribeAppBlocksResult_NextToken *smithy.Schema
-
-var DescribeApplicationFleetAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeApplicationFleetAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeApplicationFleetAssociationsRequest_FleetName *smithy.Schema
-
-var DescribeApplicationFleetAssociationsRequest_ApplicationArn *smithy.Schema
-
-var DescribeApplicationFleetAssociationsRequest_MaxResults *smithy.Schema
-
-var DescribeApplicationFleetAssociationsRequest_NextToken *smithy.Schema
-
-var DescribeApplicationFleetAssociationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeApplicationFleetAssociationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeApplicationFleetAssociationsResult_ApplicationFleetAssociations *smithy.Schema
-
-var DescribeApplicationFleetAssociationsResult_NextToken *smithy.Schema
-
-var DescribeApplicationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeApplicationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeApplicationsRequest_Arns *smithy.Schema
-
-var DescribeApplicationsRequest_NextToken *smithy.Schema
-
-var DescribeApplicationsRequest_MaxResults *smithy.Schema
-
-var DescribeApplicationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeApplicationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeApplicationsResult_Applications *smithy.Schema
-
-var DescribeApplicationsResult_NextToken *smithy.Schema
-
-var DescribeAppLicenseUsageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppLicenseUsageRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeAppLicenseUsageRequest_BillingPeriod *smithy.Schema
-
-var DescribeAppLicenseUsageRequest_MaxResults *smithy.Schema
-
-var DescribeAppLicenseUsageRequest_NextToken *smithy.Schema
-
-var DescribeAppLicenseUsageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeAppLicenseUsageResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAppLicenseUsageResult_AppLicenseUsages *smithy.Schema
-
-var DescribeAppLicenseUsageResult_NextToken *smithy.Schema
-
-var DescribeDirectoryConfigsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeDirectoryConfigsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeDirectoryConfigsRequest_DirectoryNames *smithy.Schema
-
-var DescribeDirectoryConfigsRequest_MaxResults *smithy.Schema
-
-var DescribeDirectoryConfigsRequest_NextToken *smithy.Schema
-
-var DescribeDirectoryConfigsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeDirectoryConfigsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeDirectoryConfigsResult_DirectoryConfigs *smithy.Schema
-
-var DescribeDirectoryConfigsResult_NextToken *smithy.Schema
-
-var DescribeEntitlementsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeEntitlementsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeEntitlementsRequest_Name *smithy.Schema
-
-var DescribeEntitlementsRequest_StackName *smithy.Schema
-
-var DescribeEntitlementsRequest_NextToken *smithy.Schema
-
-var DescribeEntitlementsRequest_MaxResults *smithy.Schema
-
-var DescribeEntitlementsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeEntitlementsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeEntitlementsResult_Entitlements *smithy.Schema
-
-var DescribeEntitlementsResult_NextToken *smithy.Schema
-
-var DescribeFleetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeFleetsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetsRequest_Names *smithy.Schema
-
-var DescribeFleetsRequest_NextToken *smithy.Schema
-
-var DescribeFleetsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeFleetsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetsResult_Fleets *smithy.Schema
-
-var DescribeFleetsResult_NextToken *smithy.Schema
-
-var DescribeImageBuildersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImageBuildersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeImageBuildersRequest_Names *smithy.Schema
-
-var DescribeImageBuildersRequest_MaxResults *smithy.Schema
-
-var DescribeImageBuildersRequest_NextToken *smithy.Schema
-
-var DescribeImageBuildersResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImageBuildersResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeImageBuildersResult_ImageBuilders *smithy.Schema
-
-var DescribeImageBuildersResult_NextToken *smithy.Schema
-
-var DescribeImagePermissionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImagePermissionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeImagePermissionsRequest_Name *smithy.Schema
-
-var DescribeImagePermissionsRequest_MaxResults *smithy.Schema
-
-var DescribeImagePermissionsRequest_SharedAwsAccountIds *smithy.Schema
-
-var DescribeImagePermissionsRequest_NextToken *smithy.Schema
-
-var DescribeImagePermissionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImagePermissionsResult",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeImagePermissionsResult_Name *smithy.Schema
-
-var DescribeImagePermissionsResult_SharedImagePermissionsList *smithy.Schema
-
-var DescribeImagePermissionsResult_NextToken *smithy.Schema
-
-var DescribeImagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImagesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeImagesRequest_Names *smithy.Schema
-
-var DescribeImagesRequest_Arns *smithy.Schema
-
-var DescribeImagesRequest_Type *smithy.Schema
-
-var DescribeImagesRequest_NextToken *smithy.Schema
-
-var DescribeImagesRequest_MaxResults *smithy.Schema
-
-var DescribeImagesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeImagesResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeImagesResult_Images *smithy.Schema
-
-var DescribeImagesResult_NextToken *smithy.Schema
-
-var DescribeSessionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeSessionsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var DescribeSessionsRequest_StackName *smithy.Schema
-
-var DescribeSessionsRequest_FleetName *smithy.Schema
-
-var DescribeSessionsRequest_UserId *smithy.Schema
-
-var DescribeSessionsRequest_NextToken *smithy.Schema
-
-var DescribeSessionsRequest_Limit *smithy.Schema
-
-var DescribeSessionsRequest_AuthenticationType *smithy.Schema
-
-var DescribeSessionsRequest_InstanceId *smithy.Schema
-
-var DescribeSessionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeSessionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSessionsResult_Sessions *smithy.Schema
-
-var DescribeSessionsResult_NextToken *smithy.Schema
-
-var DescribeSoftwareAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeSoftwareAssociationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeSoftwareAssociationsRequest_AssociatedResource *smithy.Schema
-
-var DescribeSoftwareAssociationsRequest_MaxResults *smithy.Schema
-
-var DescribeSoftwareAssociationsRequest_NextToken *smithy.Schema
-
-var DescribeSoftwareAssociationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeSoftwareAssociationsResult",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeSoftwareAssociationsResult_AssociatedResource *smithy.Schema
-
-var DescribeSoftwareAssociationsResult_SoftwareAssociations *smithy.Schema
-
-var DescribeSoftwareAssociationsResult_NextToken *smithy.Schema
-
-var DescribeStacksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeStacksRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeStacksRequest_Names *smithy.Schema
-
-var DescribeStacksRequest_NextToken *smithy.Schema
-
-var DescribeStacksResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeStacksResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeStacksResult_Stacks *smithy.Schema
-
-var DescribeStacksResult_NextToken *smithy.Schema
-
-var DescribeThemeForStackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeThemeForStackRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeThemeForStackRequest_StackName *smithy.Schema
-
-var DescribeThemeForStackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeThemeForStackResult",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeThemeForStackResult_Theme *smithy.Schema
-
-var DescribeUsageReportSubscriptionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeUsageReportSubscriptionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUsageReportSubscriptionsRequest_MaxResults *smithy.Schema
-
-var DescribeUsageReportSubscriptionsRequest_NextToken *smithy.Schema
-
-var DescribeUsageReportSubscriptionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeUsageReportSubscriptionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUsageReportSubscriptionsResult_UsageReportSubscriptions *smithy.Schema
-
-var DescribeUsageReportSubscriptionsResult_NextToken *smithy.Schema
-
-var DescribeUsersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeUsersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeUsersRequest_AuthenticationType *smithy.Schema
-
-var DescribeUsersRequest_MaxResults *smithy.Schema
-
-var DescribeUsersRequest_NextToken *smithy.Schema
-
-var DescribeUsersResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeUsersResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUsersResult_Users *smithy.Schema
-
-var DescribeUsersResult_NextToken *smithy.Schema
-
-var DescribeUserStackAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeUserStackAssociationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeUserStackAssociationsRequest_StackName *smithy.Schema
-
-var DescribeUserStackAssociationsRequest_UserName *smithy.Schema
-
-var DescribeUserStackAssociationsRequest_AuthenticationType *smithy.Schema
-
-var DescribeUserStackAssociationsRequest_MaxResults *smithy.Schema
-
-var DescribeUserStackAssociationsRequest_NextToken *smithy.Schema
-
-var DescribeUserStackAssociationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DescribeUserStackAssociationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUserStackAssociationsResult_UserStackAssociations *smithy.Schema
-
-var DescribeUserStackAssociationsResult_NextToken *smithy.Schema
-
-var DisableUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisableUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisableUserRequest_UserName *smithy.Schema
-
-var DisableUserRequest_AuthenticationType *smithy.Schema
-
-var DisableUserResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisableUserResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateAppBlockBuilderAppBlockRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateAppBlockBuilderAppBlockRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateAppBlockBuilderAppBlockRequest_AppBlockArn *smithy.Schema
-
-var DisassociateAppBlockBuilderAppBlockRequest_AppBlockBuilderName *smithy.Schema
-
-var DisassociateAppBlockBuilderAppBlockResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateAppBlockBuilderAppBlockResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateApplicationFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateApplicationFleetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateApplicationFleetRequest_FleetName *smithy.Schema
-
-var DisassociateApplicationFleetRequest_ApplicationArn *smithy.Schema
-
-var DisassociateApplicationFleetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateApplicationFleetResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateApplicationFromEntitlementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateApplicationFromEntitlementRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateApplicationFromEntitlementRequest_StackName *smithy.Schema
-
-var DisassociateApplicationFromEntitlementRequest_EntitlementName *smithy.Schema
-
-var DisassociateApplicationFromEntitlementRequest_ApplicationIdentifier *smithy.Schema
-
-var DisassociateApplicationFromEntitlementResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateApplicationFromEntitlementResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateFleetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateFleetRequest_FleetName *smithy.Schema
-
-var DisassociateFleetRequest_StackName *smithy.Schema
-
-var DisassociateFleetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateFleetResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateSoftwareFromImageBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateSoftwareFromImageBuilderRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateSoftwareFromImageBuilderRequest_ImageBuilderName *smithy.Schema
-
-var DisassociateSoftwareFromImageBuilderRequest_SoftwareNames *smithy.Schema
-
-var DisassociateSoftwareFromImageBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DisassociateSoftwareFromImageBuilderResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DrainSessionInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DrainSessionInstanceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DrainSessionInstanceRequest_SessionId *smithy.Schema
-
-var DrainSessionInstanceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "DrainSessionInstanceResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var EnableUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EnableUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var EnableUserRequest_UserName *smithy.Schema
-
-var EnableUserRequest_AuthenticationType *smithy.Schema
-
-var EnableUserResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "EnableUserResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var ExpireSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ExpireSessionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ExpireSessionRequest_SessionId *smithy.Schema
-
-var ExpireSessionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ExpireSessionResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetExportImageTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "GetExportImageTaskRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetExportImageTaskRequest_TaskId *smithy.Schema
-
-var GetExportImageTaskResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "GetExportImageTaskResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetExportImageTaskResult_ExportImageTask *smithy.Schema
-
-var ListAssociatedFleetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListAssociatedFleetsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAssociatedFleetsRequest_StackName *smithy.Schema
-
-var ListAssociatedFleetsRequest_NextToken *smithy.Schema
-
-var ListAssociatedFleetsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListAssociatedFleetsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListAssociatedFleetsResult_Names *smithy.Schema
-
-var ListAssociatedFleetsResult_NextToken *smithy.Schema
-
-var ListAssociatedStacksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListAssociatedStacksRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAssociatedStacksRequest_FleetName *smithy.Schema
-
-var ListAssociatedStacksRequest_NextToken *smithy.Schema
-
-var ListAssociatedStacksResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListAssociatedStacksResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListAssociatedStacksResult_Names *smithy.Schema
-
-var ListAssociatedStacksResult_NextToken *smithy.Schema
-
-var ListEntitledApplicationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListEntitledApplicationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListEntitledApplicationsRequest_StackName *smithy.Schema
-
-var ListEntitledApplicationsRequest_EntitlementName *smithy.Schema
-
-var ListEntitledApplicationsRequest_NextToken *smithy.Schema
-
-var ListEntitledApplicationsRequest_MaxResults *smithy.Schema
-
-var ListEntitledApplicationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListEntitledApplicationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntitledApplicationsResult_EntitledApplications *smithy.Schema
-
-var ListEntitledApplicationsResult_NextToken *smithy.Schema
-
-var ListExportImageTasksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListExportImageTasksRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListExportImageTasksRequest_Filters *smithy.Schema
-
-var ListExportImageTasksRequest_MaxResults *smithy.Schema
-
-var ListExportImageTasksRequest_NextToken *smithy.Schema
-
-var ListExportImageTasksResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListExportImageTasksResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListExportImageTasksResult_ExportImageTasks *smithy.Schema
-
-var ListExportImageTasksResult_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var StartAppBlockBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartAppBlockBuilderRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartAppBlockBuilderRequest_Name *smithy.Schema
-
-var StartAppBlockBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartAppBlockBuilderResult",
-}, smithy.ShapeTypeStructure, 1)
-var StartAppBlockBuilderResult_AppBlockBuilder *smithy.Schema
-
-var StartFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartFleetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartFleetRequest_Name *smithy.Schema
-
-var StartFleetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartFleetResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartImageBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartImageBuilderRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartImageBuilderRequest_Name *smithy.Schema
-
-var StartImageBuilderRequest_AppstreamAgentVersion *smithy.Schema
-
-var StartImageBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartImageBuilderResult",
-}, smithy.ShapeTypeStructure, 1)
-var StartImageBuilderResult_ImageBuilder *smithy.Schema
-
-var StartSoftwareDeploymentToImageBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartSoftwareDeploymentToImageBuilderRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartSoftwareDeploymentToImageBuilderRequest_ImageBuilderName *smithy.Schema
-
-var StartSoftwareDeploymentToImageBuilderRequest_RetryFailedDeployments *smithy.Schema
-
-var StartSoftwareDeploymentToImageBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StartSoftwareDeploymentToImageBuilderResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopAppBlockBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StopAppBlockBuilderRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopAppBlockBuilderRequest_Name *smithy.Schema
-
-var StopAppBlockBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StopAppBlockBuilderResult",
-}, smithy.ShapeTypeStructure, 1)
-var StopAppBlockBuilderResult_AppBlockBuilder *smithy.Schema
-
-var StopFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StopFleetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopFleetRequest_Name *smithy.Schema
-
-var StopFleetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StopFleetResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopImageBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StopImageBuilderRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopImageBuilderRequest_Name *smithy.Schema
-
-var StopImageBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "StopImageBuilderResult",
-}, smithy.ShapeTypeStructure, 1)
-var StopImageBuilderResult_ImageBuilder *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAppBlockBuilderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateAppBlockBuilderRequest",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateAppBlockBuilderRequest_Name *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_Description *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_DisplayName *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_Platform *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_InstanceType *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_VpcConfig *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_EnableDefaultInternetAccess *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_IamRoleArn *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_AccessEndpoints *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_AttributesToDelete *smithy.Schema
-
-var UpdateAppBlockBuilderRequest_DisableIMDSV1 *smithy.Schema
-
-var UpdateAppBlockBuilderResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateAppBlockBuilderResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAppBlockBuilderResult_AppBlockBuilder *smithy.Schema
-
-var UpdateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateApplicationRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateApplicationRequest_Name *smithy.Schema
-
-var UpdateApplicationRequest_DisplayName *smithy.Schema
-
-var UpdateApplicationRequest_Description *smithy.Schema
-
-var UpdateApplicationRequest_IconS3Location *smithy.Schema
-
-var UpdateApplicationRequest_LaunchPath *smithy.Schema
-
-var UpdateApplicationRequest_WorkingDirectory *smithy.Schema
-
-var UpdateApplicationRequest_LaunchParameters *smithy.Schema
-
-var UpdateApplicationRequest_AppBlockArn *smithy.Schema
-
-var UpdateApplicationRequest_AttributesToDelete *smithy.Schema
-
-var UpdateApplicationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateApplicationResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateApplicationResult_Application *smithy.Schema
-
-var UpdateDirectoryConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateDirectoryConfigRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateDirectoryConfigRequest_DirectoryName *smithy.Schema
-
-var UpdateDirectoryConfigRequest_OrganizationalUnitDistinguishedNames *smithy.Schema
-
-var UpdateDirectoryConfigRequest_ServiceAccountCredentials *smithy.Schema
-
-var UpdateDirectoryConfigRequest_CertificateBasedAuthProperties *smithy.Schema
-
-var UpdateDirectoryConfigResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateDirectoryConfigResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDirectoryConfigResult_DirectoryConfig *smithy.Schema
-
-var UpdateEntitlementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateEntitlementRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateEntitlementRequest_Name *smithy.Schema
-
-var UpdateEntitlementRequest_StackName *smithy.Schema
-
-var UpdateEntitlementRequest_Description *smithy.Schema
-
-var UpdateEntitlementRequest_AppVisibility *smithy.Schema
-
-var UpdateEntitlementRequest_Attributes *smithy.Schema
-
-var UpdateEntitlementResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateEntitlementResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateEntitlementResult_Entitlement *smithy.Schema
-
-var UpdateFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateFleetRequest",
-}, smithy.ShapeTypeStructure, 24)
-var UpdateFleetRequest_ImageName *smithy.Schema
-
-var UpdateFleetRequest_ImageArn *smithy.Schema
-
-var UpdateFleetRequest_Name *smithy.Schema
-
-var UpdateFleetRequest_InstanceType *smithy.Schema
-
-var UpdateFleetRequest_ComputeCapacity *smithy.Schema
-
-var UpdateFleetRequest_VpcConfig *smithy.Schema
-
-var UpdateFleetRequest_MaxUserDurationInSeconds *smithy.Schema
-
-var UpdateFleetRequest_DisconnectTimeoutInSeconds *smithy.Schema
-
-var UpdateFleetRequest_DeleteVpcConfig *smithy.Schema
-
-var UpdateFleetRequest_Description *smithy.Schema
-
-var UpdateFleetRequest_DisplayName *smithy.Schema
-
-var UpdateFleetRequest_EnableDefaultInternetAccess *smithy.Schema
-
-var UpdateFleetRequest_DomainJoinInfo *smithy.Schema
-
-var UpdateFleetRequest_IdleDisconnectTimeoutInSeconds *smithy.Schema
-
-var UpdateFleetRequest_AttributesToDelete *smithy.Schema
-
-var UpdateFleetRequest_IamRoleArn *smithy.Schema
-
-var UpdateFleetRequest_StreamView *smithy.Schema
-
-var UpdateFleetRequest_Platform *smithy.Schema
-
-var UpdateFleetRequest_MaxConcurrentSessions *smithy.Schema
-
-var UpdateFleetRequest_UsbDeviceFilterStrings *smithy.Schema
-
-var UpdateFleetRequest_SessionScriptS3Location *smithy.Schema
-
-var UpdateFleetRequest_MaxSessionsPerInstance *smithy.Schema
-
-var UpdateFleetRequest_RootVolumeConfig *smithy.Schema
-
-var UpdateFleetRequest_DisableIMDSV1 *smithy.Schema
-
-var UpdateFleetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateFleetResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFleetResult_Fleet *smithy.Schema
-
-var UpdateImagePermissionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateImagePermissionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateImagePermissionsRequest_Name *smithy.Schema
-
-var UpdateImagePermissionsRequest_SharedAccountId *smithy.Schema
-
-var UpdateImagePermissionsRequest_ImagePermissions *smithy.Schema
-
-var UpdateImagePermissionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateImagePermissionsResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateStackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateStackRequest",
-}, smithy.ShapeTypeStructure, 15)
-var UpdateStackRequest_DisplayName *smithy.Schema
-
-var UpdateStackRequest_Description *smithy.Schema
-
-var UpdateStackRequest_Name *smithy.Schema
-
-var UpdateStackRequest_StorageConnectors *smithy.Schema
-
-var UpdateStackRequest_DeleteStorageConnectors *smithy.Schema
-
-var UpdateStackRequest_RedirectURL *smithy.Schema
-
-var UpdateStackRequest_FeedbackURL *smithy.Schema
-
-var UpdateStackRequest_AttributesToDelete *smithy.Schema
-
-var UpdateStackRequest_UserSettings *smithy.Schema
-
-var UpdateStackRequest_ApplicationSettings *smithy.Schema
-
-var UpdateStackRequest_AccessEndpoints *smithy.Schema
-
-var UpdateStackRequest_EmbedHostDomains *smithy.Schema
-
-var UpdateStackRequest_StreamingExperienceSettings *smithy.Schema
-
-var UpdateStackRequest_ContentRedirection *smithy.Schema
-
-var UpdateStackRequest_AgentAccessConfig *smithy.Schema
-
-var UpdateStackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateStackResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateStackResult_Stack *smithy.Schema
-
-var UpdateThemeForStackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateThemeForStackRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateThemeForStackRequest_StackName *smithy.Schema
-
-var UpdateThemeForStackRequest_FooterLinks *smithy.Schema
-
-var UpdateThemeForStackRequest_TitleText *smithy.Schema
-
-var UpdateThemeForStackRequest_ThemeStyling *smithy.Schema
-
-var UpdateThemeForStackRequest_OrganizationLogoS3Location *smithy.Schema
-
-var UpdateThemeForStackRequest_FaviconS3Location *smithy.Schema
-
-var UpdateThemeForStackRequest_State *smithy.Schema
-
-var UpdateThemeForStackRequest_AttributesToDelete *smithy.Schema
-
-var UpdateThemeForStackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appstream",
-	Name:      "UpdateThemeForStackResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateThemeForStackResult_Theme *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessEndpointType_STREAMING = AccessEndpointType.AddMember("STREAMING", smithyprelude.Unit)
-
-	AccessEndpoint_EndpointType = AccessEndpoint.AddMember("EndpointType", AccessEndpointType)
-
-	AccessEndpoint_VpceId = AccessEndpoint.AddMember("VpceId", _String)
-
-	_AccessEndpointList_member = _AccessEndpointList.AddMember("member", AccessEndpoint)
-
-	Action_CLIPBOARD_COPY_FROM_LOCAL_DEVICE = Action.AddMember("CLIPBOARD_COPY_FROM_LOCAL_DEVICE", smithyprelude.Unit)
-
-	Action_CLIPBOARD_COPY_TO_LOCAL_DEVICE = Action.AddMember("CLIPBOARD_COPY_TO_LOCAL_DEVICE", smithyprelude.Unit)
-
-	Action_FILE_UPLOAD = Action.AddMember("FILE_UPLOAD", smithyprelude.Unit)
-
-	Action_FILE_DOWNLOAD = Action.AddMember("FILE_DOWNLOAD", smithyprelude.Unit)
-
-	Action_PRINTING_TO_LOCAL_DEVICE = Action.AddMember("PRINTING_TO_LOCAL_DEVICE", smithyprelude.Unit)
-
-	Action_DOMAIN_PASSWORD_SIGNIN = Action.AddMember("DOMAIN_PASSWORD_SIGNIN", smithyprelude.Unit)
-
-	Action_DOMAIN_SMART_CARD_SIGNIN = Action.AddMember("DOMAIN_SMART_CARD_SIGNIN", smithyprelude.Unit)
-
-	Action_AUTO_TIME_ZONE_REDIRECTION = Action.AddMember("AUTO_TIME_ZONE_REDIRECTION", smithyprelude.Unit)
-
-	AdminAppLicenseUsageRecord_UserArn = AdminAppLicenseUsageRecord.AddMember("UserArn", _String)
-
-	AdminAppLicenseUsageRecord_BillingPeriod = AdminAppLicenseUsageRecord.AddMember("BillingPeriod", _String)
-
-	AdminAppLicenseUsageRecord_OwnerAWSAccountId = AdminAppLicenseUsageRecord.AddMember("OwnerAWSAccountId", _AwsAccountId)
-
-	AdminAppLicenseUsageRecord_SubscriptionFirstUsedDate = AdminAppLicenseUsageRecord.AddMember("SubscriptionFirstUsedDate", _Timestamp)
-
-	AdminAppLicenseUsageRecord_SubscriptionLastUsedDate = AdminAppLicenseUsageRecord.AddMember("SubscriptionLastUsedDate", _Timestamp)
-
-	AdminAppLicenseUsageRecord_LicenseType = AdminAppLicenseUsageRecord.AddMember("LicenseType", _String)
-
-	AdminAppLicenseUsageRecord_UserId = AdminAppLicenseUsageRecord.AddMember("UserId", _String)
-
-	_AdminAppLicenseUsageList_member = _AdminAppLicenseUsageList.AddMember("member", AdminAppLicenseUsageRecord)
-
-	AgentAction_COMPUTER_VISION = AgentAction.AddMember("COMPUTER_VISION", smithyprelude.Unit)
-
-	AgentAction_COMPUTER_INPUT = AgentAction.AddMember("COMPUTER_INPUT", smithyprelude.Unit)
-
-	AgentAction_FORWARD_MCP_TOOLS = AgentAction.AddMember("FORWARD_MCP_TOOLS", smithyprelude.Unit)
-
-	Permission_ENABLED = Permission.AddMember("ENABLED", smithyprelude.Unit)
-
-	Permission_DISABLED = Permission.AddMember("DISABLED", smithyprelude.Unit)
-
-	AgentAccessSetting_AgentAction = AgentAccessSetting.AddMember("AgentAction", AgentAction)
-
-	AgentAccessSetting_Permission = AgentAccessSetting.AddMember("Permission", Permission)
-
-	_AgentAccessSettingList_member = _AgentAccessSettingList.AddMember("member", AgentAccessSetting)
-
-	ScreenResolution_W_1280xH_720 = ScreenResolution.AddMember("W_1280xH_720", smithyprelude.Unit)
-
-	ScreenImageFormat_PNG = ScreenImageFormat.AddMember("PNG", smithyprelude.Unit)
-
-	ScreenImageFormat_JPEG = ScreenImageFormat.AddMember("JPEG", smithyprelude.Unit)
-
-	UserControlMode_VIEW_ONLY = UserControlMode.AddMember("VIEW_ONLY", smithyprelude.Unit)
-
-	UserControlMode_VIEW_STOP = UserControlMode.AddMember("VIEW_STOP", smithyprelude.Unit)
-
-	UserControlMode_DISABLED = UserControlMode.AddMember("DISABLED", smithyprelude.Unit)
-
-	AgentAccessConfig_Settings = AgentAccessConfig.AddMember("Settings", _AgentAccessSettingList)
-
-	AgentAccessConfig_S3BucketArn = AgentAccessConfig.AddMember("S3BucketArn", _S3BucketArn)
-
-	AgentAccessConfig_ScreenshotsUploadEnabled = AgentAccessConfig.AddMember("ScreenshotsUploadEnabled", _BooleanObject)
-
-	AgentAccessConfig_ScreenResolution = AgentAccessConfig.AddMember("ScreenResolution", ScreenResolution)
-
-	AgentAccessConfig_ScreenImageFormat = AgentAccessConfig.AddMember("ScreenImageFormat", ScreenImageFormat)
-
-	AgentAccessConfig_UserControlMode = AgentAccessConfig.AddMember("UserControlMode", UserControlMode)
-
-	AgentAccessConfigForUpdate_Settings = AgentAccessConfigForUpdate.AddMember("Settings", _AgentAccessSettingList)
-
-	AgentAccessConfigForUpdate_S3BucketArn = AgentAccessConfigForUpdate.AddMember("S3BucketArn", _S3BucketArn)
-
-	AgentAccessConfigForUpdate_ScreenshotsUploadEnabled = AgentAccessConfigForUpdate.AddMember("ScreenshotsUploadEnabled", _BooleanObject)
-
-	AgentAccessConfigForUpdate_ScreenResolution = AgentAccessConfigForUpdate.AddMember("ScreenResolution", ScreenResolution)
-
-	AgentAccessConfigForUpdate_ScreenImageFormat = AgentAccessConfigForUpdate.AddMember("ScreenImageFormat", ScreenImageFormat)
-
-	AgentAccessConfigForUpdate_UserControlMode = AgentAccessConfigForUpdate.AddMember("UserControlMode", UserControlMode)
-
-	AgentSoftwareVersion_CURRENT_LATEST = AgentSoftwareVersion.AddMember("CURRENT_LATEST", smithyprelude.Unit)
-
-	AgentSoftwareVersion_ALWAYS_LATEST = AgentSoftwareVersion.AddMember("ALWAYS_LATEST", smithyprelude.Unit)
-
-	S3Location_S3Bucket = S3Location.AddMember("S3Bucket", _S3Bucket)
-
-	S3Location_S3Key = S3Location.AddMember("S3Key", _S3Key)
-
-	ScriptDetails_ScriptS3Location = ScriptDetails.AddMember("ScriptS3Location", S3Location)
-
-	ScriptDetails_ExecutablePath = ScriptDetails.AddMember("ExecutablePath", _String)
-
-	ScriptDetails_ExecutableParameters = ScriptDetails.AddMember("ExecutableParameters", _String)
-
-	ScriptDetails_TimeoutInSeconds = ScriptDetails.AddMember("TimeoutInSeconds", _Integer)
-
-	PackagingType_CUSTOM = PackagingType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	PackagingType_APPSTREAM2 = PackagingType.AddMember("APPSTREAM2", smithyprelude.Unit)
-
-	AppBlockState_INACTIVE = AppBlockState.AddMember("INACTIVE", smithyprelude.Unit)
-
-	AppBlockState_ACTIVE = AppBlockState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ErrorDetails_ErrorCode = ErrorDetails.AddMember("ErrorCode", _String)
-
-	ErrorDetails_ErrorMessage = ErrorDetails.AddMember("ErrorMessage", _String)
-
-	_ErrorDetailsList_member = _ErrorDetailsList.AddMember("member", ErrorDetails)
-
-	AppBlock_Name = AppBlock.AddMember("Name", _String)
-
-	AppBlock_Arn = AppBlock.AddMember("Arn", _Arn)
-
-	AppBlock_Description = AppBlock.AddMember("Description", _String)
-
-	AppBlock_DisplayName = AppBlock.AddMember("DisplayName", _String)
-
-	AppBlock_SourceS3Location = AppBlock.AddMember("SourceS3Location", S3Location)
-
-	AppBlock_SetupScriptDetails = AppBlock.AddMember("SetupScriptDetails", ScriptDetails)
-
-	AppBlock_CreatedTime = AppBlock.AddMember("CreatedTime", _Timestamp)
-
-	AppBlock_PostSetupScriptDetails = AppBlock.AddMember("PostSetupScriptDetails", ScriptDetails)
-
-	AppBlock_PackagingType = AppBlock.AddMember("PackagingType", PackagingType)
-
-	AppBlock_State = AppBlock.AddMember("State", AppBlockState)
-
-	AppBlock_AppBlockErrors = AppBlock.AddMember("AppBlockErrors", _ErrorDetailsList)
-
-	AppBlockBuilderPlatformType_WINDOWS_SERVER_2019 = AppBlockBuilderPlatformType.AddMember("WINDOWS_SERVER_2019", smithyprelude.Unit)
-
-	_SubnetIdList_member = _SubnetIdList.AddMember("member", _String)
-
-	_SecurityGroupIdList_member = _SecurityGroupIdList.AddMember("member", _String)
-
-	VpcConfig_SubnetIds = VpcConfig.AddMember("SubnetIds", _SubnetIdList)
-
-	VpcConfig_SecurityGroupIds = VpcConfig.AddMember("SecurityGroupIds", _SecurityGroupIdList)
-
-	AppBlockBuilderState_STARTING = AppBlockBuilderState.AddMember("STARTING", smithyprelude.Unit)
-
-	AppBlockBuilderState_RUNNING = AppBlockBuilderState.AddMember("RUNNING", smithyprelude.Unit)
-
-	AppBlockBuilderState_STOPPING = AppBlockBuilderState.AddMember("STOPPING", smithyprelude.Unit)
-
-	AppBlockBuilderState_STOPPED = AppBlockBuilderState.AddMember("STOPPED", smithyprelude.Unit)
-
-	FleetErrorCode_IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION = FleetErrorCode.AddMember("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION", smithyprelude.Unit)
-
-	FleetErrorCode_IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION = FleetErrorCode.AddMember("IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION", smithyprelude.Unit)
-
-	FleetErrorCode_IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION = FleetErrorCode.AddMember("IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION", smithyprelude.Unit)
-
-	FleetErrorCode_NETWORK_INTERFACE_LIMIT_EXCEEDED = FleetErrorCode.AddMember("NETWORK_INTERFACE_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	FleetErrorCode_INTERNAL_SERVICE_ERROR = FleetErrorCode.AddMember("INTERNAL_SERVICE_ERROR", smithyprelude.Unit)
-
-	FleetErrorCode_IAM_SERVICE_ROLE_IS_MISSING = FleetErrorCode.AddMember("IAM_SERVICE_ROLE_IS_MISSING", smithyprelude.Unit)
-
-	FleetErrorCode_MACHINE_ROLE_IS_MISSING = FleetErrorCode.AddMember("MACHINE_ROLE_IS_MISSING", smithyprelude.Unit)
-
-	FleetErrorCode_STS_DISABLED_IN_REGION = FleetErrorCode.AddMember("STS_DISABLED_IN_REGION", smithyprelude.Unit)
-
-	FleetErrorCode_SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES = FleetErrorCode.AddMember("SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES", smithyprelude.Unit)
-
-	FleetErrorCode_IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION = FleetErrorCode.AddMember("IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION", smithyprelude.Unit)
-
-	FleetErrorCode_SUBNET_NOT_FOUND = FleetErrorCode.AddMember("SUBNET_NOT_FOUND", smithyprelude.Unit)
-
-	FleetErrorCode_IMAGE_NOT_FOUND = FleetErrorCode.AddMember("IMAGE_NOT_FOUND", smithyprelude.Unit)
-
-	FleetErrorCode_INVALID_SUBNET_CONFIGURATION = FleetErrorCode.AddMember("INVALID_SUBNET_CONFIGURATION", smithyprelude.Unit)
-
-	FleetErrorCode_SECURITY_GROUPS_NOT_FOUND = FleetErrorCode.AddMember("SECURITY_GROUPS_NOT_FOUND", smithyprelude.Unit)
-
-	FleetErrorCode_IGW_NOT_ATTACHED = FleetErrorCode.AddMember("IGW_NOT_ATTACHED", smithyprelude.Unit)
-
-	FleetErrorCode_IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION = FleetErrorCode.AddMember("IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION", smithyprelude.Unit)
-
-	FleetErrorCode_FLEET_STOPPED = FleetErrorCode.AddMember("FLEET_STOPPED", smithyprelude.Unit)
-
-	FleetErrorCode_FLEET_INSTANCE_PROVISIONING_FAILURE = FleetErrorCode.AddMember("FLEET_INSTANCE_PROVISIONING_FAILURE", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_ERROR_FILE_NOT_FOUND = FleetErrorCode.AddMember("DOMAIN_JOIN_ERROR_FILE_NOT_FOUND", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_ERROR_ACCESS_DENIED = FleetErrorCode.AddMember("DOMAIN_JOIN_ERROR_ACCESS_DENIED", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_ERROR_LOGON_FAILURE = FleetErrorCode.AddMember("DOMAIN_JOIN_ERROR_LOGON_FAILURE", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_ERROR_INVALID_PARAMETER = FleetErrorCode.AddMember("DOMAIN_JOIN_ERROR_INVALID_PARAMETER", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_ERROR_MORE_DATA = FleetErrorCode.AddMember("DOMAIN_JOIN_ERROR_MORE_DATA", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN = FleetErrorCode.AddMember("DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_ERROR_NOT_SUPPORTED = FleetErrorCode.AddMember("DOMAIN_JOIN_ERROR_NOT_SUPPORTED", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME = FleetErrorCode.AddMember("DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED = FleetErrorCode.AddMember("DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED = FleetErrorCode.AddMember("DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_NERR_PASSWORD_EXPIRED = FleetErrorCode.AddMember("DOMAIN_JOIN_NERR_PASSWORD_EXPIRED", smithyprelude.Unit)
-
-	FleetErrorCode_DOMAIN_JOIN_INTERNAL_SERVICE_ERROR = FleetErrorCode.AddMember("DOMAIN_JOIN_INTERNAL_SERVICE_ERROR", smithyprelude.Unit)
-
-	FleetErrorCode_VALIDATION_ERROR = FleetErrorCode.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	ResourceError_ErrorCode = ResourceError.AddMember("ErrorCode", FleetErrorCode)
-
-	ResourceError_ErrorMessage = ResourceError.AddMember("ErrorMessage", _String)
-
-	ResourceError_ErrorTimestamp = ResourceError.AddMember("ErrorTimestamp", _Timestamp)
-
-	_ResourceErrors_member = _ResourceErrors.AddMember("member", ResourceError)
-
-	AppBlockBuilderStateChangeReasonCode_INTERNAL_ERROR = AppBlockBuilderStateChangeReasonCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	AppBlockBuilderStateChangeReason_Code = AppBlockBuilderStateChangeReason.AddMember("Code", AppBlockBuilderStateChangeReasonCode)
-
-	AppBlockBuilderStateChangeReason_Message = AppBlockBuilderStateChangeReason.AddMember("Message", _String)
-
-	AppBlockBuilder_Arn = AppBlockBuilder.AddMember("Arn", _Arn)
-
-	AppBlockBuilder_Name = AppBlockBuilder.AddMember("Name", _String)
-
-	AppBlockBuilder_DisplayName = AppBlockBuilder.AddMember("DisplayName", _String)
-
-	AppBlockBuilder_Description = AppBlockBuilder.AddMember("Description", _String)
-
-	AppBlockBuilder_Platform = AppBlockBuilder.AddMember("Platform", AppBlockBuilderPlatformType)
-
-	AppBlockBuilder_InstanceType = AppBlockBuilder.AddMember("InstanceType", _String)
-
-	AppBlockBuilder_EnableDefaultInternetAccess = AppBlockBuilder.AddMember("EnableDefaultInternetAccess", _BooleanObject)
-
-	AppBlockBuilder_IamRoleArn = AppBlockBuilder.AddMember("IamRoleArn", _Arn)
-
-	AppBlockBuilder_VpcConfig = AppBlockBuilder.AddMember("VpcConfig", VpcConfig)
-
-	AppBlockBuilder_State = AppBlockBuilder.AddMember("State", AppBlockBuilderState)
-
-	AppBlockBuilder_CreatedTime = AppBlockBuilder.AddMember("CreatedTime", _Timestamp)
-
-	AppBlockBuilder_AppBlockBuilderErrors = AppBlockBuilder.AddMember("AppBlockBuilderErrors", _ResourceErrors)
-
-	AppBlockBuilder_StateChangeReason = AppBlockBuilder.AddMember("StateChangeReason", AppBlockBuilderStateChangeReason)
-
-	AppBlockBuilder_AccessEndpoints = AppBlockBuilder.AddMember("AccessEndpoints", _AccessEndpointList)
-
-	AppBlockBuilder_DisableIMDSV1 = AppBlockBuilder.AddMember("DisableIMDSV1", _BooleanObject)
-
-	AppBlockBuilderAppBlockAssociation_AppBlockArn = AppBlockBuilderAppBlockAssociation.AddMember("AppBlockArn", _Arn)
-
-	AppBlockBuilderAppBlockAssociation_AppBlockBuilderName = AppBlockBuilderAppBlockAssociation.AddMember("AppBlockBuilderName", _Name)
-
-	_AppBlockBuilderAppBlockAssociationsList_member = _AppBlockBuilderAppBlockAssociationsList.AddMember("member", AppBlockBuilderAppBlockAssociation)
-
-	AppBlockBuilderAttribute_IAM_ROLE_ARN = AppBlockBuilderAttribute.AddMember("IAM_ROLE_ARN", smithyprelude.Unit)
-
-	AppBlockBuilderAttribute_ACCESS_ENDPOINTS = AppBlockBuilderAttribute.AddMember("ACCESS_ENDPOINTS", smithyprelude.Unit)
-
-	AppBlockBuilderAttribute_VPC_CONFIGURATION_SECURITY_GROUP_IDS = AppBlockBuilderAttribute.AddMember("VPC_CONFIGURATION_SECURITY_GROUP_IDS", smithyprelude.Unit)
-
-	_AppBlockBuilderAttributes_member = _AppBlockBuilderAttributes.AddMember("member", AppBlockBuilderAttribute)
-
-	_AppBlockBuilderList_member = _AppBlockBuilderList.AddMember("member", AppBlockBuilder)
-
-	_AppBlocks_member = _AppBlocks.AddMember("member", AppBlock)
-
-	ApplicationConfig_Name = ApplicationConfig.AddMember("Name", _AppName)
-
-	ApplicationConfig_DisplayName = ApplicationConfig.AddMember("DisplayName", _AppDisplayName)
-
-	ApplicationConfig_AbsoluteAppPath = ApplicationConfig.AddMember("AbsoluteAppPath", _FilePath)
-
-	ApplicationConfig_AbsoluteIconPath = ApplicationConfig.AddMember("AbsoluteIconPath", _FilePath)
-
-	ApplicationConfig_AbsoluteManifestPath = ApplicationConfig.AddMember("AbsoluteManifestPath", _FilePath)
-
-	ApplicationConfig_WorkingDirectory = ApplicationConfig.AddMember("WorkingDirectory", _FilePath)
-
-	ApplicationConfig_LaunchParameters = ApplicationConfig.AddMember("LaunchParameters", _LaunchParameters)
-
-	_AppCatalogConfig_member = _AppCatalogConfig.AddMember("member", ApplicationConfig)
-
-	_Metadata_key = _Metadata.AddMember("key", _String)
-
-	_Metadata_value = _Metadata.AddMember("value", _String)
-
-	PlatformType_WINDOWS = PlatformType.AddMember("WINDOWS", smithyprelude.Unit)
-
-	PlatformType_WINDOWS_SERVER_2016 = PlatformType.AddMember("WINDOWS_SERVER_2016", smithyprelude.Unit)
-
-	PlatformType_WINDOWS_SERVER_2019 = PlatformType.AddMember("WINDOWS_SERVER_2019", smithyprelude.Unit)
-
-	PlatformType_WINDOWS_SERVER_2022 = PlatformType.AddMember("WINDOWS_SERVER_2022", smithyprelude.Unit)
-
-	PlatformType_WINDOWS_SERVER_2025 = PlatformType.AddMember("WINDOWS_SERVER_2025", smithyprelude.Unit)
-
-	PlatformType_AMAZON_LINUX2 = PlatformType.AddMember("AMAZON_LINUX2", smithyprelude.Unit)
-
-	PlatformType_RHEL8 = PlatformType.AddMember("RHEL8", smithyprelude.Unit)
-
-	PlatformType_ROCKY_LINUX8 = PlatformType.AddMember("ROCKY_LINUX8", smithyprelude.Unit)
-
-	PlatformType_UBUNTU_PRO_2404 = PlatformType.AddMember("UBUNTU_PRO_2404", smithyprelude.Unit)
-
-	_Platforms_member = _Platforms.AddMember("member", PlatformType)
-
-	_StringList_member = _StringList.AddMember("member", _String)
-
-	Application_Name = Application.AddMember("Name", _String)
-
-	Application_DisplayName = Application.AddMember("DisplayName", _String)
-
-	Application_IconURL = Application.AddMember("IconURL", _String)
-
-	Application_LaunchPath = Application.AddMember("LaunchPath", _String)
-
-	Application_LaunchParameters = Application.AddMember("LaunchParameters", _String)
-
-	Application_Enabled = Application.AddMember("Enabled", _Boolean)
-
-	Application_Metadata = Application.AddMember("Metadata", _Metadata)
-
-	Application_WorkingDirectory = Application.AddMember("WorkingDirectory", _String)
-
-	Application_Description = Application.AddMember("Description", _String)
-
-	Application_Arn = Application.AddMember("Arn", _Arn)
-
-	Application_AppBlockArn = Application.AddMember("AppBlockArn", _Arn)
-
-	Application_IconS3Location = Application.AddMember("IconS3Location", S3Location)
-
-	Application_Platforms = Application.AddMember("Platforms", _Platforms)
-
-	Application_InstanceFamilies = Application.AddMember("InstanceFamilies", _StringList)
-
-	Application_CreatedTime = Application.AddMember("CreatedTime", _Timestamp)
-
-	ApplicationAttribute_LAUNCH_PARAMETERS = ApplicationAttribute.AddMember("LAUNCH_PARAMETERS", smithyprelude.Unit)
-
-	ApplicationAttribute_WORKING_DIRECTORY = ApplicationAttribute.AddMember("WORKING_DIRECTORY", smithyprelude.Unit)
-
-	_ApplicationAttributes_member = _ApplicationAttributes.AddMember("member", ApplicationAttribute)
-
-	ApplicationFleetAssociation_FleetName = ApplicationFleetAssociation.AddMember("FleetName", _String)
-
-	ApplicationFleetAssociation_ApplicationArn = ApplicationFleetAssociation.AddMember("ApplicationArn", _Arn)
-
-	_ApplicationFleetAssociationList_member = _ApplicationFleetAssociationList.AddMember("member", ApplicationFleetAssociation)
-
-	_Applications_member = _Applications.AddMember("member", Application)
-
-	ApplicationSettings_Enabled = ApplicationSettings.AddMember("Enabled", _Boolean)
-
-	ApplicationSettings_SettingsGroup = ApplicationSettings.AddMember("SettingsGroup", _SettingsGroup)
-
-	ApplicationSettingsResponse_Enabled = ApplicationSettingsResponse.AddMember("Enabled", _Boolean)
-
-	ApplicationSettingsResponse_SettingsGroup = ApplicationSettingsResponse.AddMember("SettingsGroup", _SettingsGroup)
-
-	ApplicationSettingsResponse_S3BucketName = ApplicationSettingsResponse.AddMember("S3BucketName", _String)
-
-	AppVisibility_ALL = AppVisibility.AddMember("ALL", smithyprelude.Unit)
-
-	AppVisibility_ASSOCIATED = AppVisibility.AddMember("ASSOCIATED", smithyprelude.Unit)
-
-	_ArnList_member = _ArnList.AddMember("member", _Arn)
-
-	AuthenticationType_API = AuthenticationType.AddMember("API", smithyprelude.Unit)
-
-	AuthenticationType_SAML = AuthenticationType.AddMember("SAML", smithyprelude.Unit)
-
-	AuthenticationType_USERPOOL = AuthenticationType.AddMember("USERPOOL", smithyprelude.Unit)
-
-	AuthenticationType_AWS_AD = AuthenticationType.AddMember("AWS_AD", smithyprelude.Unit)
-
-	_AwsAccountIdList_member = _AwsAccountIdList.AddMember("member", _AwsAccountId)
-
-	CertificateBasedAuthStatus_DISABLED = CertificateBasedAuthStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	CertificateBasedAuthStatus_ENABLED = CertificateBasedAuthStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	CertificateBasedAuthStatus_ENABLED_NO_DIRECTORY_LOGIN_FALLBACK = CertificateBasedAuthStatus.AddMember("ENABLED_NO_DIRECTORY_LOGIN_FALLBACK", smithyprelude.Unit)
-
-	CertificateBasedAuthProperties_Status = CertificateBasedAuthProperties.AddMember("Status", CertificateBasedAuthStatus)
-
-	CertificateBasedAuthProperties_CertificateAuthorityArn = CertificateBasedAuthProperties.AddMember("CertificateAuthorityArn", _Arn)
-
-	ComputeCapacity_DesiredInstances = ComputeCapacity.AddMember("DesiredInstances", _Integer)
-
-	ComputeCapacity_DesiredSessions = ComputeCapacity.AddMember("DesiredSessions", _Integer)
-
-	ComputeCapacityStatus_Desired = ComputeCapacityStatus.AddMember("Desired", _Integer)
-
-	ComputeCapacityStatus_Running = ComputeCapacityStatus.AddMember("Running", _Integer)
-
-	ComputeCapacityStatus_InUse = ComputeCapacityStatus.AddMember("InUse", _Integer)
-
-	ComputeCapacityStatus_Available = ComputeCapacityStatus.AddMember("Available", _Integer)
-
-	ComputeCapacityStatus_DesiredUserSessions = ComputeCapacityStatus.AddMember("DesiredUserSessions", _Integer)
-
-	ComputeCapacityStatus_AvailableUserSessions = ComputeCapacityStatus.AddMember("AvailableUserSessions", _Integer)
-
-	ComputeCapacityStatus_ActiveUserSessions = ComputeCapacityStatus.AddMember("ActiveUserSessions", _Integer)
-
-	ComputeCapacityStatus_ActualUserSessions = ComputeCapacityStatus.AddMember("ActualUserSessions", _Integer)
-
-	ComputeCapacityStatus_Draining = ComputeCapacityStatus.AddMember("Draining", _Integer)
-
-	ComputeCapacityStatus_DrainModeActiveUserSessions = ComputeCapacityStatus.AddMember("DrainModeActiveUserSessions", _Integer)
-
-	ComputeCapacityStatus_DrainModeUnusedUserSessions = ComputeCapacityStatus.AddMember("DrainModeUnusedUserSessions", _Integer)
-
-	ConcurrentModificationException_Message = ConcurrentModificationException.AddMember("Message", _ErrorMessage)
-
-	_UrlPatternList_member = _UrlPatternList.AddMember("member", _UrlPattern)
-
-	UrlRedirectionConfig_Enabled = UrlRedirectionConfig.AddMember("Enabled", _BooleanObject)
-
-	UrlRedirectionConfig_AllowedUrls = UrlRedirectionConfig.AddMember("AllowedUrls", _UrlPatternList)
-
-	UrlRedirectionConfig_DeniedUrls = UrlRedirectionConfig.AddMember("DeniedUrls", _UrlPatternList)
-
-	ContentRedirection_HostToClient = ContentRedirection.AddMember("HostToClient", UrlRedirectionConfig)
-
-	_OrganizationalUnitDistinguishedNamesList_member = _OrganizationalUnitDistinguishedNamesList.AddMember("member", _OrganizationalUnitDistinguishedName)
-
-	ServiceAccountCredentials_AccountName = ServiceAccountCredentials.AddMember("AccountName", _AccountName)
-
-	ServiceAccountCredentials_AccountPassword = ServiceAccountCredentials.AddMember("AccountPassword", _AccountPassword)
-
-	DirectoryConfig_DirectoryName = DirectoryConfig.AddMember("DirectoryName", _DirectoryName)
-
-	DirectoryConfig_OrganizationalUnitDistinguishedNames = DirectoryConfig.AddMember("OrganizationalUnitDistinguishedNames", _OrganizationalUnitDistinguishedNamesList)
-
-	DirectoryConfig_ServiceAccountCredentials = DirectoryConfig.AddMember("ServiceAccountCredentials", ServiceAccountCredentials)
-
-	DirectoryConfig_CreatedTime = DirectoryConfig.AddMember("CreatedTime", _Timestamp)
-
-	DirectoryConfig_CertificateBasedAuthProperties = DirectoryConfig.AddMember("CertificateBasedAuthProperties", CertificateBasedAuthProperties)
-
-	_DirectoryConfigList_member = _DirectoryConfigList.AddMember("member", DirectoryConfig)
-
-	_DirectoryNameList_member = _DirectoryNameList.AddMember("member", _DirectoryName)
-
-	DomainJoinInfo_DirectoryName = DomainJoinInfo.AddMember("DirectoryName", _DirectoryName)
-
-	DomainJoinInfo_OrganizationalUnitDistinguishedName = DomainJoinInfo.AddMember("OrganizationalUnitDistinguishedName", _OrganizationalUnitDistinguishedName)
-
-	_DomainList_member = _DomainList.AddMember("member", _Domain)
-
-	DryRunOperationException_Message = DryRunOperationException.AddMember("Message", _ErrorMessage)
-
-	DynamicAppProvidersEnabled_ENABLED = DynamicAppProvidersEnabled.AddMember("ENABLED", smithyprelude.Unit)
-
-	DynamicAppProvidersEnabled_DISABLED = DynamicAppProvidersEnabled.AddMember("DISABLED", smithyprelude.Unit)
-
-	_EmbedHostDomains_member = _EmbedHostDomains.AddMember("member", _EmbedHostDomain)
-
-	EntitledApplication_ApplicationIdentifier = EntitledApplication.AddMember("ApplicationIdentifier", _String)
-
-	_EntitledApplicationList_member = _EntitledApplicationList.AddMember("member", EntitledApplication)
-
-	EntitlementAttribute_Name = EntitlementAttribute.AddMember("Name", _String)
-
-	EntitlementAttribute_Value = EntitlementAttribute.AddMember("Value", _String)
-
-	_EntitlementAttributeList_member = _EntitlementAttributeList.AddMember("member", EntitlementAttribute)
-
-	Entitlement_Name = Entitlement.AddMember("Name", _Name)
-
-	Entitlement_StackName = Entitlement.AddMember("StackName", _Name)
-
-	Entitlement_Description = Entitlement.AddMember("Description", _Description)
-
-	Entitlement_AppVisibility = Entitlement.AddMember("AppVisibility", AppVisibility)
-
-	Entitlement_Attributes = Entitlement.AddMember("Attributes", _EntitlementAttributeList)
-
-	Entitlement_CreatedTime = Entitlement.AddMember("CreatedTime", _Timestamp)
-
-	Entitlement_LastModifiedTime = Entitlement.AddMember("LastModifiedTime", _Timestamp)
-
-	EntitlementAlreadyExistsException_Message = EntitlementAlreadyExistsException.AddMember("Message", _ErrorMessage)
-
-	_EntitlementList_member = _EntitlementList.AddMember("member", Entitlement)
-
-	EntitlementNotFoundException_Message = EntitlementNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ExportImageTaskState_EXPORTING = ExportImageTaskState.AddMember("EXPORTING", smithyprelude.Unit)
-
-	ExportImageTaskState_COMPLETED = ExportImageTaskState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ExportImageTaskState_FAILED = ExportImageTaskState.AddMember("FAILED", smithyprelude.Unit)
-
-	ExportImageTaskState_TIMED_OUT = ExportImageTaskState.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	_Tags_key = _Tags.AddMember("key", _TagKey)
-
-	_Tags_value = _Tags.AddMember("value", _TagValue)
-
-	ExportImageTask_TaskId = ExportImageTask.AddMember("TaskId", _UUID)
-
-	ExportImageTask_ImageArn = ExportImageTask.AddMember("ImageArn", _Arn)
-
-	ExportImageTask_AmiName = ExportImageTask.AddMember("AmiName", _AmiName)
-
-	ExportImageTask_CreatedDate = ExportImageTask.AddMember("CreatedDate", _Timestamp)
-
-	ExportImageTask_AmiDescription = ExportImageTask.AddMember("AmiDescription", _Description)
-
-	ExportImageTask_State = ExportImageTask.AddMember("State", ExportImageTaskState)
-
-	ExportImageTask_AmiId = ExportImageTask.AddMember("AmiId", _PhotonAmiId)
-
-	ExportImageTask_TagSpecifications = ExportImageTask.AddMember("TagSpecifications", _Tags)
-
-	ExportImageTask_ErrorDetails = ExportImageTask.AddMember("ErrorDetails", _ErrorDetailsList)
-
-	_ExportImageTasks_member = _ExportImageTasks.AddMember("member", ExportImageTask)
-
-	_FilterValues_member = _FilterValues.AddMember("member", _FilterValue)
-
-	Filter_Name = Filter.AddMember("Name", _FilterName)
-
-	Filter_Values = Filter.AddMember("Values", _FilterValues)
-
-	_Filters_member = _Filters.AddMember("member", Filter)
-
-	FleetType_ALWAYS_ON = FleetType.AddMember("ALWAYS_ON", smithyprelude.Unit)
-
-	FleetType_ON_DEMAND = FleetType.AddMember("ON_DEMAND", smithyprelude.Unit)
-
-	FleetType_ELASTIC = FleetType.AddMember("ELASTIC", smithyprelude.Unit)
-
-	FleetState_STARTING = FleetState.AddMember("STARTING", smithyprelude.Unit)
-
-	FleetState_RUNNING = FleetState.AddMember("RUNNING", smithyprelude.Unit)
-
-	FleetState_STOPPING = FleetState.AddMember("STOPPING", smithyprelude.Unit)
-
-	FleetState_STOPPED = FleetState.AddMember("STOPPED", smithyprelude.Unit)
-
-	FleetError_ErrorCode = FleetError.AddMember("ErrorCode", FleetErrorCode)
-
-	FleetError_ErrorMessage = FleetError.AddMember("ErrorMessage", _String)
-
-	_FleetErrors_member = _FleetErrors.AddMember("member", FleetError)
-
-	StreamView_APP = StreamView.AddMember("APP", smithyprelude.Unit)
-
-	StreamView_DESKTOP = StreamView.AddMember("DESKTOP", smithyprelude.Unit)
-
-	_UsbDeviceFilterStrings_member = _UsbDeviceFilterStrings.AddMember("member", _UsbDeviceFilterString)
-
-	VolumeConfig_VolumeSizeInGb = VolumeConfig.AddMember("VolumeSizeInGb", _Integer)
-
-	Fleet_Arn = Fleet.AddMember("Arn", _Arn)
-
-	Fleet_Name = Fleet.AddMember("Name", _String)
-
-	Fleet_DisplayName = Fleet.AddMember("DisplayName", _String)
-
-	Fleet_Description = Fleet.AddMember("Description", _String)
-
-	Fleet_ImageName = Fleet.AddMember("ImageName", _String)
-
-	Fleet_ImageArn = Fleet.AddMember("ImageArn", _Arn)
-
-	Fleet_InstanceType = Fleet.AddMember("InstanceType", _String)
-
-	Fleet_FleetType = Fleet.AddMember("FleetType", FleetType)
-
-	Fleet_ComputeCapacityStatus = Fleet.AddMember("ComputeCapacityStatus", ComputeCapacityStatus)
-
-	Fleet_MaxUserDurationInSeconds = Fleet.AddMember("MaxUserDurationInSeconds", _Integer)
-
-	Fleet_DisconnectTimeoutInSeconds = Fleet.AddMember("DisconnectTimeoutInSeconds", _Integer)
-
-	Fleet_State = Fleet.AddMember("State", FleetState)
-
-	Fleet_VpcConfig = Fleet.AddMember("VpcConfig", VpcConfig)
-
-	Fleet_CreatedTime = Fleet.AddMember("CreatedTime", _Timestamp)
-
-	Fleet_FleetErrors = Fleet.AddMember("FleetErrors", _FleetErrors)
-
-	Fleet_EnableDefaultInternetAccess = Fleet.AddMember("EnableDefaultInternetAccess", _BooleanObject)
-
-	Fleet_DomainJoinInfo = Fleet.AddMember("DomainJoinInfo", DomainJoinInfo)
-
-	Fleet_IdleDisconnectTimeoutInSeconds = Fleet.AddMember("IdleDisconnectTimeoutInSeconds", _Integer)
-
-	Fleet_IamRoleArn = Fleet.AddMember("IamRoleArn", _Arn)
-
-	Fleet_StreamView = Fleet.AddMember("StreamView", StreamView)
-
-	Fleet_Platform = Fleet.AddMember("Platform", PlatformType)
-
-	Fleet_MaxConcurrentSessions = Fleet.AddMember("MaxConcurrentSessions", _Integer)
-
-	Fleet_UsbDeviceFilterStrings = Fleet.AddMember("UsbDeviceFilterStrings", _UsbDeviceFilterStrings)
-
-	Fleet_SessionScriptS3Location = Fleet.AddMember("SessionScriptS3Location", S3Location)
-
-	Fleet_MaxSessionsPerInstance = Fleet.AddMember("MaxSessionsPerInstance", _Integer)
-
-	Fleet_RootVolumeConfig = Fleet.AddMember("RootVolumeConfig", VolumeConfig)
-
-	Fleet_DisableIMDSV1 = Fleet.AddMember("DisableIMDSV1", _BooleanObject)
-
-	FleetAttribute_VPC_CONFIGURATION = FleetAttribute.AddMember("VPC_CONFIGURATION", smithyprelude.Unit)
-
-	FleetAttribute_VPC_CONFIGURATION_SECURITY_GROUP_IDS = FleetAttribute.AddMember("VPC_CONFIGURATION_SECURITY_GROUP_IDS", smithyprelude.Unit)
-
-	FleetAttribute_DOMAIN_JOIN_INFO = FleetAttribute.AddMember("DOMAIN_JOIN_INFO", smithyprelude.Unit)
-
-	FleetAttribute_IAM_ROLE_ARN = FleetAttribute.AddMember("IAM_ROLE_ARN", smithyprelude.Unit)
-
-	FleetAttribute_USB_DEVICE_FILTER_STRINGS = FleetAttribute.AddMember("USB_DEVICE_FILTER_STRINGS", smithyprelude.Unit)
-
-	FleetAttribute_SESSION_SCRIPT_S3_LOCATION = FleetAttribute.AddMember("SESSION_SCRIPT_S3_LOCATION", smithyprelude.Unit)
-
-	FleetAttribute_MAX_SESSIONS_PER_INSTANCE = FleetAttribute.AddMember("MAX_SESSIONS_PER_INSTANCE", smithyprelude.Unit)
-
-	FleetAttribute_VOLUME_CONFIGURATION = FleetAttribute.AddMember("VOLUME_CONFIGURATION", smithyprelude.Unit)
-
-	_FleetAttributes_member = _FleetAttributes.AddMember("member", FleetAttribute)
-
-	_FleetList_member = _FleetList.AddMember("member", Fleet)
-
-	ImageState_PENDING = ImageState.AddMember("PENDING", smithyprelude.Unit)
-
-	ImageState_AVAILABLE = ImageState.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	ImageState_FAILED = ImageState.AddMember("FAILED", smithyprelude.Unit)
-
-	ImageState_COPYING = ImageState.AddMember("COPYING", smithyprelude.Unit)
-
-	ImageState_DELETING = ImageState.AddMember("DELETING", smithyprelude.Unit)
-
-	ImageState_CREATING = ImageState.AddMember("CREATING", smithyprelude.Unit)
-
-	ImageState_IMPORTING = ImageState.AddMember("IMPORTING", smithyprelude.Unit)
-
-	ImageState_VALIDATING = ImageState.AddMember("VALIDATING", smithyprelude.Unit)
-
-	VisibilityType_PUBLIC = VisibilityType.AddMember("PUBLIC", smithyprelude.Unit)
-
-	VisibilityType_PRIVATE = VisibilityType.AddMember("PRIVATE", smithyprelude.Unit)
-
-	VisibilityType_SHARED = VisibilityType.AddMember("SHARED", smithyprelude.Unit)
-
-	ImageStateChangeReasonCode_INTERNAL_ERROR = ImageStateChangeReasonCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	ImageStateChangeReasonCode_IMAGE_BUILDER_NOT_AVAILABLE = ImageStateChangeReasonCode.AddMember("IMAGE_BUILDER_NOT_AVAILABLE", smithyprelude.Unit)
-
-	ImageStateChangeReasonCode_IMAGE_COPY_FAILURE = ImageStateChangeReasonCode.AddMember("IMAGE_COPY_FAILURE", smithyprelude.Unit)
-
-	ImageStateChangeReasonCode_IMAGE_UPDATE_FAILURE = ImageStateChangeReasonCode.AddMember("IMAGE_UPDATE_FAILURE", smithyprelude.Unit)
-
-	ImageStateChangeReasonCode_IMAGE_IMPORT_FAILURE = ImageStateChangeReasonCode.AddMember("IMAGE_IMPORT_FAILURE", smithyprelude.Unit)
-
-	ImageStateChangeReason_Code = ImageStateChangeReason.AddMember("Code", ImageStateChangeReasonCode)
-
-	ImageStateChangeReason_Message = ImageStateChangeReason.AddMember("Message", _String)
-
-	ImagePermissions_allowFleet = ImagePermissions.AddMember("allowFleet", _BooleanObject)
-
-	ImagePermissions_allowImageBuilder = ImagePermissions.AddMember("allowImageBuilder", _BooleanObject)
-
-	LatestAppstreamAgentVersion_TRUE = LatestAppstreamAgentVersion.AddMember("TRUE", smithyprelude.Unit)
-
-	LatestAppstreamAgentVersion_FALSE = LatestAppstreamAgentVersion.AddMember("FALSE", smithyprelude.Unit)
-
-	ImageSharedWithOthers_TRUE = ImageSharedWithOthers.AddMember("TRUE", smithyprelude.Unit)
-
-	ImageSharedWithOthers_FALSE = ImageSharedWithOthers.AddMember("FALSE", smithyprelude.Unit)
-
-	ImageType_CUSTOM = ImageType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	ImageType_NATIVE = ImageType.AddMember("NATIVE", smithyprelude.Unit)
-
-	ImageType_BYOL = ImageType.AddMember("BYOL", smithyprelude.Unit)
-
-	Image_Name = Image.AddMember("Name", _String)
-
-	Image_Arn = Image.AddMember("Arn", _Arn)
-
-	Image_BaseImageArn = Image.AddMember("BaseImageArn", _Arn)
-
-	Image_DisplayName = Image.AddMember("DisplayName", _String)
-
-	Image_State = Image.AddMember("State", ImageState)
-
-	Image_Visibility = Image.AddMember("Visibility", VisibilityType)
-
-	Image_ImageBuilderSupported = Image.AddMember("ImageBuilderSupported", _Boolean)
-
-	Image_ImageBuilderName = Image.AddMember("ImageBuilderName", _String)
-
-	Image_Platform = Image.AddMember("Platform", PlatformType)
-
-	Image_Description = Image.AddMember("Description", _String)
-
-	Image_StateChangeReason = Image.AddMember("StateChangeReason", ImageStateChangeReason)
-
-	Image_Applications = Image.AddMember("Applications", _Applications)
-
-	Image_CreatedTime = Image.AddMember("CreatedTime", _Timestamp)
-
-	Image_PublicBaseImageReleasedDate = Image.AddMember("PublicBaseImageReleasedDate", _Timestamp)
-
-	Image_AppstreamAgentVersion = Image.AddMember("AppstreamAgentVersion", _AppstreamAgentVersion)
-
-	Image_ImagePermissions = Image.AddMember("ImagePermissions", ImagePermissions)
-
-	Image_ImageErrors = Image.AddMember("ImageErrors", _ResourceErrors)
-
-	Image_LatestAppstreamAgentVersion = Image.AddMember("LatestAppstreamAgentVersion", LatestAppstreamAgentVersion)
-
-	Image_SupportedInstanceFamilies = Image.AddMember("SupportedInstanceFamilies", _StringList)
-
-	Image_DynamicAppProvidersEnabled = Image.AddMember("DynamicAppProvidersEnabled", DynamicAppProvidersEnabled)
-
-	Image_ImageSharedWithOthers = Image.AddMember("ImageSharedWithOthers", ImageSharedWithOthers)
-
-	Image_ManagedSoftwareIncluded = Image.AddMember("ManagedSoftwareIncluded", _Boolean)
-
-	Image_ImageType = Image.AddMember("ImageType", ImageType)
-
-	ImageBuilderState_PENDING = ImageBuilderState.AddMember("PENDING", smithyprelude.Unit)
-
-	ImageBuilderState_UPDATING_AGENT = ImageBuilderState.AddMember("UPDATING_AGENT", smithyprelude.Unit)
-
-	ImageBuilderState_RUNNING = ImageBuilderState.AddMember("RUNNING", smithyprelude.Unit)
-
-	ImageBuilderState_STOPPING = ImageBuilderState.AddMember("STOPPING", smithyprelude.Unit)
-
-	ImageBuilderState_STOPPED = ImageBuilderState.AddMember("STOPPED", smithyprelude.Unit)
-
-	ImageBuilderState_REBOOTING = ImageBuilderState.AddMember("REBOOTING", smithyprelude.Unit)
-
-	ImageBuilderState_SNAPSHOTTING = ImageBuilderState.AddMember("SNAPSHOTTING", smithyprelude.Unit)
-
-	ImageBuilderState_DELETING = ImageBuilderState.AddMember("DELETING", smithyprelude.Unit)
-
-	ImageBuilderState_FAILED = ImageBuilderState.AddMember("FAILED", smithyprelude.Unit)
-
-	ImageBuilderState_UPDATING = ImageBuilderState.AddMember("UPDATING", smithyprelude.Unit)
-
-	ImageBuilderState_PENDING_QUALIFICATION = ImageBuilderState.AddMember("PENDING_QUALIFICATION", smithyprelude.Unit)
-
-	ImageBuilderState_PENDING_SYNCING_APPS = ImageBuilderState.AddMember("PENDING_SYNCING_APPS", smithyprelude.Unit)
-
-	ImageBuilderState_SYNCING_APPS = ImageBuilderState.AddMember("SYNCING_APPS", smithyprelude.Unit)
-
-	ImageBuilderState_PENDING_IMAGE_IMPORT = ImageBuilderState.AddMember("PENDING_IMAGE_IMPORT", smithyprelude.Unit)
-
-	ImageBuilderStateChangeReasonCode_INTERNAL_ERROR = ImageBuilderStateChangeReasonCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	ImageBuilderStateChangeReasonCode_IMAGE_UNAVAILABLE = ImageBuilderStateChangeReasonCode.AddMember("IMAGE_UNAVAILABLE", smithyprelude.Unit)
-
-	ImageBuilderStateChangeReason_Code = ImageBuilderStateChangeReason.AddMember("Code", ImageBuilderStateChangeReasonCode)
-
-	ImageBuilderStateChangeReason_Message = ImageBuilderStateChangeReason.AddMember("Message", _String)
-
-	NetworkAccessConfiguration_EniPrivateIpAddress = NetworkAccessConfiguration.AddMember("EniPrivateIpAddress", _String)
-
-	NetworkAccessConfiguration_EniIpv6Addresses = NetworkAccessConfiguration.AddMember("EniIpv6Addresses", _StringList)
-
-	NetworkAccessConfiguration_EniId = NetworkAccessConfiguration.AddMember("EniId", _String)
-
-	ImageBuilder_Name = ImageBuilder.AddMember("Name", _String)
-
-	ImageBuilder_Arn = ImageBuilder.AddMember("Arn", _Arn)
-
-	ImageBuilder_ImageArn = ImageBuilder.AddMember("ImageArn", _Arn)
-
-	ImageBuilder_Description = ImageBuilder.AddMember("Description", _String)
-
-	ImageBuilder_DisplayName = ImageBuilder.AddMember("DisplayName", _String)
-
-	ImageBuilder_VpcConfig = ImageBuilder.AddMember("VpcConfig", VpcConfig)
-
-	ImageBuilder_InstanceType = ImageBuilder.AddMember("InstanceType", _String)
-
-	ImageBuilder_Platform = ImageBuilder.AddMember("Platform", PlatformType)
-
-	ImageBuilder_IamRoleArn = ImageBuilder.AddMember("IamRoleArn", _Arn)
-
-	ImageBuilder_State = ImageBuilder.AddMember("State", ImageBuilderState)
-
-	ImageBuilder_StateChangeReason = ImageBuilder.AddMember("StateChangeReason", ImageBuilderStateChangeReason)
-
-	ImageBuilder_CreatedTime = ImageBuilder.AddMember("CreatedTime", _Timestamp)
-
-	ImageBuilder_EnableDefaultInternetAccess = ImageBuilder.AddMember("EnableDefaultInternetAccess", _BooleanObject)
-
-	ImageBuilder_DomainJoinInfo = ImageBuilder.AddMember("DomainJoinInfo", DomainJoinInfo)
-
-	ImageBuilder_NetworkAccessConfiguration = ImageBuilder.AddMember("NetworkAccessConfiguration", NetworkAccessConfiguration)
-
-	ImageBuilder_ImageBuilderErrors = ImageBuilder.AddMember("ImageBuilderErrors", _ResourceErrors)
-
-	ImageBuilder_AppstreamAgentVersion = ImageBuilder.AddMember("AppstreamAgentVersion", _AppstreamAgentVersion)
-
-	ImageBuilder_AccessEndpoints = ImageBuilder.AddMember("AccessEndpoints", _AccessEndpointList)
-
-	ImageBuilder_RootVolumeConfig = ImageBuilder.AddMember("RootVolumeConfig", VolumeConfig)
-
-	ImageBuilder_LatestAppstreamAgentVersion = ImageBuilder.AddMember("LatestAppstreamAgentVersion", LatestAppstreamAgentVersion)
-
-	ImageBuilder_DisableIMDSV1 = ImageBuilder.AddMember("DisableIMDSV1", _BooleanObject)
-
-	_ImageBuilderList_member = _ImageBuilderList.AddMember("member", ImageBuilder)
-
-	_ImageList_member = _ImageList.AddMember("member", Image)
-
-	IncompatibleImageException_Message = IncompatibleImageException.AddMember("Message", _ErrorMessage)
-
-	InstanceDrainStatus_ACTIVE = InstanceDrainStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	InstanceDrainStatus_DRAINING = InstanceDrainStatus.AddMember("DRAINING", smithyprelude.Unit)
-
-	InstanceDrainStatus_NOT_APPLICABLE = InstanceDrainStatus.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	InvalidAccountStatusException_Message = InvalidAccountStatusException.AddMember("Message", _ErrorMessage)
-
-	InvalidParameterCombinationException_Message = InvalidParameterCombinationException.AddMember("Message", _ErrorMessage)
-
-	InvalidRoleException_Message = InvalidRoleException.AddMember("Message", _ErrorMessage)
-
-	UsageReportExecutionErrorCode_RESOURCE_NOT_FOUND = UsageReportExecutionErrorCode.AddMember("RESOURCE_NOT_FOUND", smithyprelude.Unit)
-
-	UsageReportExecutionErrorCode_ACCESS_DENIED = UsageReportExecutionErrorCode.AddMember("ACCESS_DENIED", smithyprelude.Unit)
-
-	UsageReportExecutionErrorCode_INTERNAL_SERVICE_ERROR = UsageReportExecutionErrorCode.AddMember("INTERNAL_SERVICE_ERROR", smithyprelude.Unit)
-
-	LastReportGenerationExecutionError_ErrorCode = LastReportGenerationExecutionError.AddMember("ErrorCode", UsageReportExecutionErrorCode)
-
-	LastReportGenerationExecutionError_ErrorMessage = LastReportGenerationExecutionError.AddMember("ErrorMessage", _String)
-
-	_LastReportGenerationExecutionErrors_member = _LastReportGenerationExecutionErrors.AddMember("member", LastReportGenerationExecutionError)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _ErrorMessage)
-
-	MessageAction_SUPPRESS = MessageAction.AddMember("SUPPRESS", smithyprelude.Unit)
-
-	MessageAction_RESEND = MessageAction.AddMember("RESEND", smithyprelude.Unit)
-
-	OperationNotPermittedException_Message = OperationNotPermittedException.AddMember("Message", _ErrorMessage)
-
-	PreferredProtocol_TCP = PreferredProtocol.AddMember("TCP", smithyprelude.Unit)
-
-	PreferredProtocol_UDP = PreferredProtocol.AddMember("UDP", smithyprelude.Unit)
-
-	RequestLimitExceededException_Message = RequestLimitExceededException.AddMember("Message", _ErrorMessage)
-
-	ResourceAlreadyExistsException_Message = ResourceAlreadyExistsException.AddMember("Message", _ErrorMessage)
-
-	ResourceInUseException_Message = ResourceInUseException.AddMember("Message", _ErrorMessage)
-
-	ResourceNotAvailableException_Message = ResourceNotAvailableException.AddMember("Message", _ErrorMessage)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	RuntimeValidationConfig_IntendedInstanceType = RuntimeValidationConfig.AddMember("IntendedInstanceType", _InstanceType)
-
-	SessionState_ACTIVE = SessionState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	SessionState_PENDING = SessionState.AddMember("PENDING", smithyprelude.Unit)
-
-	SessionState_EXPIRED = SessionState.AddMember("EXPIRED", smithyprelude.Unit)
-
-	SessionConnectionState_CONNECTED = SessionConnectionState.AddMember("CONNECTED", smithyprelude.Unit)
-
-	SessionConnectionState_NOT_CONNECTED = SessionConnectionState.AddMember("NOT_CONNECTED", smithyprelude.Unit)
-
-	Session_Id = Session.AddMember("Id", _String)
-
-	Session_UserId = Session.AddMember("UserId", _UserId)
-
-	Session_StackName = Session.AddMember("StackName", _String)
-
-	Session_FleetName = Session.AddMember("FleetName", _String)
-
-	Session_State = Session.AddMember("State", SessionState)
-
-	Session_ConnectionState = Session.AddMember("ConnectionState", SessionConnectionState)
-
-	Session_StartTime = Session.AddMember("StartTime", _Timestamp)
-
-	Session_MaxExpirationTime = Session.AddMember("MaxExpirationTime", _Timestamp)
-
-	Session_AuthenticationType = Session.AddMember("AuthenticationType", AuthenticationType)
-
-	Session_NetworkAccessConfiguration = Session.AddMember("NetworkAccessConfiguration", NetworkAccessConfiguration)
-
-	Session_InstanceId = Session.AddMember("InstanceId", _String)
-
-	Session_InstanceDrainStatus = Session.AddMember("InstanceDrainStatus", InstanceDrainStatus)
-
-	_SessionList_member = _SessionList.AddMember("member", Session)
-
-	SharedImagePermissions_sharedAccountId = SharedImagePermissions.AddMember("sharedAccountId", _AwsAccountId)
-
-	SharedImagePermissions_imagePermissions = SharedImagePermissions.AddMember("imagePermissions", ImagePermissions)
-
-	_SharedImagePermissionsList_member = _SharedImagePermissionsList.AddMember("member", SharedImagePermissions)
-
-	SoftwareDeploymentStatus_STAGED_FOR_INSTALLATION = SoftwareDeploymentStatus.AddMember("STAGED_FOR_INSTALLATION", smithyprelude.Unit)
-
-	SoftwareDeploymentStatus_PENDING_INSTALLATION = SoftwareDeploymentStatus.AddMember("PENDING_INSTALLATION", smithyprelude.Unit)
-
-	SoftwareDeploymentStatus_INSTALLED = SoftwareDeploymentStatus.AddMember("INSTALLED", smithyprelude.Unit)
-
-	SoftwareDeploymentStatus_STAGED_FOR_UNINSTALLATION = SoftwareDeploymentStatus.AddMember("STAGED_FOR_UNINSTALLATION", smithyprelude.Unit)
-
-	SoftwareDeploymentStatus_PENDING_UNINSTALLATION = SoftwareDeploymentStatus.AddMember("PENDING_UNINSTALLATION", smithyprelude.Unit)
-
-	SoftwareDeploymentStatus_FAILED_TO_INSTALL = SoftwareDeploymentStatus.AddMember("FAILED_TO_INSTALL", smithyprelude.Unit)
-
-	SoftwareDeploymentStatus_FAILED_TO_UNINSTALL = SoftwareDeploymentStatus.AddMember("FAILED_TO_UNINSTALL", smithyprelude.Unit)
-
-	SoftwareAssociations_SoftwareName = SoftwareAssociations.AddMember("SoftwareName", _String)
-
-	SoftwareAssociations_Status = SoftwareAssociations.AddMember("Status", SoftwareDeploymentStatus)
-
-	SoftwareAssociations_DeploymentError = SoftwareAssociations.AddMember("DeploymentError", _ErrorDetailsList)
-
-	_SoftwareAssociationsList_member = _SoftwareAssociationsList.AddMember("member", SoftwareAssociations)
-
-	StorageConnectorType_HOMEFOLDERS = StorageConnectorType.AddMember("HOMEFOLDERS", smithyprelude.Unit)
-
-	StorageConnectorType_GOOGLE_DRIVE = StorageConnectorType.AddMember("GOOGLE_DRIVE", smithyprelude.Unit)
-
-	StorageConnectorType_ONE_DRIVE = StorageConnectorType.AddMember("ONE_DRIVE", smithyprelude.Unit)
-
-	StorageConnector_ConnectorType = StorageConnector.AddMember("ConnectorType", StorageConnectorType)
-
-	StorageConnector_ResourceIdentifier = StorageConnector.AddMember("ResourceIdentifier", _ResourceIdentifier)
-
-	StorageConnector_Domains = StorageConnector.AddMember("Domains", _DomainList)
-
-	StorageConnector_DomainsRequireAdminConsent = StorageConnector.AddMember("DomainsRequireAdminConsent", _DomainList)
-
-	_StorageConnectorList_member = _StorageConnectorList.AddMember("member", StorageConnector)
-
-	StackErrorCode_STORAGE_CONNECTOR_ERROR = StackErrorCode.AddMember("STORAGE_CONNECTOR_ERROR", smithyprelude.Unit)
-
-	StackErrorCode_INTERNAL_SERVICE_ERROR = StackErrorCode.AddMember("INTERNAL_SERVICE_ERROR", smithyprelude.Unit)
-
-	StackError_ErrorCode = StackError.AddMember("ErrorCode", StackErrorCode)
-
-	StackError_ErrorMessage = StackError.AddMember("ErrorMessage", _String)
-
-	_StackErrors_member = _StackErrors.AddMember("member", StackError)
-
-	UserSetting_Action = UserSetting.AddMember("Action", Action)
-
-	UserSetting_Permission = UserSetting.AddMember("Permission", Permission)
-
-	UserSetting_MaximumLength = UserSetting.AddMember("MaximumLength", _Integer)
-
-	_UserSettingList_member = _UserSettingList.AddMember("member", UserSetting)
-
-	StreamingExperienceSettings_PreferredProtocol = StreamingExperienceSettings.AddMember("PreferredProtocol", PreferredProtocol)
-
-	Stack_Arn = Stack.AddMember("Arn", _Arn)
-
-	Stack_Name = Stack.AddMember("Name", _String)
-
-	Stack_Description = Stack.AddMember("Description", _String)
-
-	Stack_DisplayName = Stack.AddMember("DisplayName", _String)
-
-	Stack_CreatedTime = Stack.AddMember("CreatedTime", _Timestamp)
-
-	Stack_StorageConnectors = Stack.AddMember("StorageConnectors", _StorageConnectorList)
-
-	Stack_RedirectURL = Stack.AddMember("RedirectURL", _RedirectURL)
-
-	Stack_FeedbackURL = Stack.AddMember("FeedbackURL", _FeedbackURL)
-
-	Stack_StackErrors = Stack.AddMember("StackErrors", _StackErrors)
-
-	Stack_UserSettings = Stack.AddMember("UserSettings", _UserSettingList)
-
-	Stack_ApplicationSettings = Stack.AddMember("ApplicationSettings", ApplicationSettingsResponse)
-
-	Stack_AccessEndpoints = Stack.AddMember("AccessEndpoints", _AccessEndpointList)
-
-	Stack_EmbedHostDomains = Stack.AddMember("EmbedHostDomains", _EmbedHostDomains)
-
-	Stack_StreamingExperienceSettings = Stack.AddMember("StreamingExperienceSettings", StreamingExperienceSettings)
-
-	Stack_ContentRedirection = Stack.AddMember("ContentRedirection", ContentRedirection)
-
-	Stack_AgentAccessConfig = Stack.AddMember("AgentAccessConfig", AgentAccessConfig)
-
-	StackAttribute_STORAGE_CONNECTORS = StackAttribute.AddMember("STORAGE_CONNECTORS", smithyprelude.Unit)
-
-	StackAttribute_STORAGE_CONNECTOR_HOMEFOLDERS = StackAttribute.AddMember("STORAGE_CONNECTOR_HOMEFOLDERS", smithyprelude.Unit)
-
-	StackAttribute_STORAGE_CONNECTOR_GOOGLE_DRIVE = StackAttribute.AddMember("STORAGE_CONNECTOR_GOOGLE_DRIVE", smithyprelude.Unit)
-
-	StackAttribute_STORAGE_CONNECTOR_ONE_DRIVE = StackAttribute.AddMember("STORAGE_CONNECTOR_ONE_DRIVE", smithyprelude.Unit)
-
-	StackAttribute_REDIRECT_URL = StackAttribute.AddMember("REDIRECT_URL", smithyprelude.Unit)
-
-	StackAttribute_FEEDBACK_URL = StackAttribute.AddMember("FEEDBACK_URL", smithyprelude.Unit)
-
-	StackAttribute_THEME_NAME = StackAttribute.AddMember("THEME_NAME", smithyprelude.Unit)
-
-	StackAttribute_USER_SETTINGS = StackAttribute.AddMember("USER_SETTINGS", smithyprelude.Unit)
-
-	StackAttribute_EMBED_HOST_DOMAINS = StackAttribute.AddMember("EMBED_HOST_DOMAINS", smithyprelude.Unit)
-
-	StackAttribute_IAM_ROLE_ARN = StackAttribute.AddMember("IAM_ROLE_ARN", smithyprelude.Unit)
-
-	StackAttribute_ACCESS_ENDPOINTS = StackAttribute.AddMember("ACCESS_ENDPOINTS", smithyprelude.Unit)
-
-	StackAttribute_STREAMING_EXPERIENCE_SETTINGS = StackAttribute.AddMember("STREAMING_EXPERIENCE_SETTINGS", smithyprelude.Unit)
-
-	StackAttribute_CONTENT_REDIRECTION = StackAttribute.AddMember("CONTENT_REDIRECTION", smithyprelude.Unit)
-
-	StackAttribute_AGENT_ACCESS_CONFIG = StackAttribute.AddMember("AGENT_ACCESS_CONFIG", smithyprelude.Unit)
-
-	_StackAttributes_member = _StackAttributes.AddMember("member", StackAttribute)
-
-	_StackList_member = _StackList.AddMember("member", Stack)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	ThemeState_ENABLED = ThemeState.AddMember("ENABLED", smithyprelude.Unit)
-
-	ThemeState_DISABLED = ThemeState.AddMember("DISABLED", smithyprelude.Unit)
-
-	ThemeStyling_LIGHT_BLUE = ThemeStyling.AddMember("LIGHT_BLUE", smithyprelude.Unit)
-
-	ThemeStyling_BLUE = ThemeStyling.AddMember("BLUE", smithyprelude.Unit)
-
-	ThemeStyling_PINK = ThemeStyling.AddMember("PINK", smithyprelude.Unit)
-
-	ThemeStyling_RED = ThemeStyling.AddMember("RED", smithyprelude.Unit)
-
-	ThemeFooterLink_DisplayName = ThemeFooterLink.AddMember("DisplayName", _ThemeFooterLinkDisplayName)
-
-	ThemeFooterLink_FooterLinkURL = ThemeFooterLink.AddMember("FooterLinkURL", _ThemeFooterLinkURL)
-
-	_ThemeFooterLinks_member = _ThemeFooterLinks.AddMember("member", ThemeFooterLink)
-
-	Theme_StackName = Theme.AddMember("StackName", _Name)
-
-	Theme_State = Theme.AddMember("State", ThemeState)
-
-	Theme_ThemeTitleText = Theme.AddMember("ThemeTitleText", _ThemeTitleText)
-
-	Theme_ThemeStyling = Theme.AddMember("ThemeStyling", ThemeStyling)
-
-	Theme_ThemeFooterLinks = Theme.AddMember("ThemeFooterLinks", _ThemeFooterLinks)
-
-	Theme_ThemeOrganizationLogoURL = Theme.AddMember("ThemeOrganizationLogoURL", _String)
-
-	Theme_ThemeFaviconURL = Theme.AddMember("ThemeFaviconURL", _String)
-
-	Theme_CreatedTime = Theme.AddMember("CreatedTime", _Timestamp)
-
-	ThemeAttribute_FOOTER_LINKS = ThemeAttribute.AddMember("FOOTER_LINKS", smithyprelude.Unit)
-
-	_ThemeAttributes_member = _ThemeAttributes.AddMember("member", ThemeAttribute)
-
-	UsageReportSchedule_DAILY = UsageReportSchedule.AddMember("DAILY", smithyprelude.Unit)
-
-	UsageReportSubscription_S3BucketName = UsageReportSubscription.AddMember("S3BucketName", _String)
-
-	UsageReportSubscription_Schedule = UsageReportSubscription.AddMember("Schedule", UsageReportSchedule)
-
-	UsageReportSubscription_LastGeneratedReportDate = UsageReportSubscription.AddMember("LastGeneratedReportDate", _Timestamp)
-
-	UsageReportSubscription_SubscriptionErrors = UsageReportSubscription.AddMember("SubscriptionErrors", _LastReportGenerationExecutionErrors)
-
-	_UsageReportSubscriptionList_member = _UsageReportSubscriptionList.AddMember("member", UsageReportSubscription)
-
-	User_Arn = User.AddMember("Arn", _Arn)
-
-	User_UserName = User.AddMember("UserName", _Username)
-
-	User_Enabled = User.AddMember("Enabled", _Boolean)
-
-	User_Status = User.AddMember("Status", _String)
-
-	User_FirstName = User.AddMember("FirstName", _UserAttributeValue)
-
-	User_LastName = User.AddMember("LastName", _UserAttributeValue)
-
-	User_CreatedTime = User.AddMember("CreatedTime", _Timestamp)
-
-	User_AuthenticationType = User.AddMember("AuthenticationType", AuthenticationType)
-
-	_UserList_member = _UserList.AddMember("member", User)
-
-	UserStackAssociation_StackName = UserStackAssociation.AddMember("StackName", _String)
-
-	UserStackAssociation_UserName = UserStackAssociation.AddMember("UserName", _Username)
-
-	UserStackAssociation_AuthenticationType = UserStackAssociation.AddMember("AuthenticationType", AuthenticationType)
-
-	UserStackAssociation_SendEmailNotification = UserStackAssociation.AddMember("SendEmailNotification", _Boolean)
-
-	UserStackAssociationErrorCode_STACK_NOT_FOUND = UserStackAssociationErrorCode.AddMember("STACK_NOT_FOUND", smithyprelude.Unit)
-
-	UserStackAssociationErrorCode_USER_NAME_NOT_FOUND = UserStackAssociationErrorCode.AddMember("USER_NAME_NOT_FOUND", smithyprelude.Unit)
-
-	UserStackAssociationErrorCode_DIRECTORY_NOT_FOUND = UserStackAssociationErrorCode.AddMember("DIRECTORY_NOT_FOUND", smithyprelude.Unit)
-
-	UserStackAssociationErrorCode_INTERNAL_ERROR = UserStackAssociationErrorCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	UserStackAssociationError_UserStackAssociation = UserStackAssociationError.AddMember("UserStackAssociation", UserStackAssociation)
-
-	UserStackAssociationError_ErrorCode = UserStackAssociationError.AddMember("ErrorCode", UserStackAssociationErrorCode)
-
-	UserStackAssociationError_ErrorMessage = UserStackAssociationError.AddMember("ErrorMessage", _String)
-
-	_UserStackAssociationErrorList_member = _UserStackAssociationErrorList.AddMember("member", UserStackAssociationError)
-
-	_UserStackAssociationList_member = _UserStackAssociationList.AddMember("member", UserStackAssociation)
-
-	AssociateAppBlockBuilderAppBlockRequest_AppBlockArn = AssociateAppBlockBuilderAppBlockRequest.AddMember("AppBlockArn", _Arn)
-
-	AssociateAppBlockBuilderAppBlockRequest_AppBlockBuilderName = AssociateAppBlockBuilderAppBlockRequest.AddMember("AppBlockBuilderName", _Name)
-
-	AssociateAppBlockBuilderAppBlockResult_AppBlockBuilderAppBlockAssociation = AssociateAppBlockBuilderAppBlockResult.AddMember("AppBlockBuilderAppBlockAssociation", AppBlockBuilderAppBlockAssociation)
-
-	AssociateApplicationFleetRequest_FleetName = AssociateApplicationFleetRequest.AddMember("FleetName", _Name)
-
-	AssociateApplicationFleetRequest_ApplicationArn = AssociateApplicationFleetRequest.AddMember("ApplicationArn", _Arn)
-
-	AssociateApplicationFleetResult_ApplicationFleetAssociation = AssociateApplicationFleetResult.AddMember("ApplicationFleetAssociation", ApplicationFleetAssociation)
-
-	AssociateApplicationToEntitlementRequest_StackName = AssociateApplicationToEntitlementRequest.AddMember("StackName", _Name)
-
-	AssociateApplicationToEntitlementRequest_EntitlementName = AssociateApplicationToEntitlementRequest.AddMember("EntitlementName", _Name)
-
-	AssociateApplicationToEntitlementRequest_ApplicationIdentifier = AssociateApplicationToEntitlementRequest.AddMember("ApplicationIdentifier", _String)
-
-	AssociateFleetRequest_FleetName = AssociateFleetRequest.AddMember("FleetName", _String)
-
-	AssociateFleetRequest_StackName = AssociateFleetRequest.AddMember("StackName", _String)
-
-	AssociateSoftwareToImageBuilderRequest_ImageBuilderName = AssociateSoftwareToImageBuilderRequest.AddMember("ImageBuilderName", _Name)
-
-	AssociateSoftwareToImageBuilderRequest_SoftwareNames = AssociateSoftwareToImageBuilderRequest.AddMember("SoftwareNames", _StringList)
-
-	BatchAssociateUserStackRequest_UserStackAssociations = BatchAssociateUserStackRequest.AddMember("UserStackAssociations", _UserStackAssociationList)
-
-	BatchAssociateUserStackResult_errors = BatchAssociateUserStackResult.AddMember("errors", _UserStackAssociationErrorList)
-
-	BatchDisassociateUserStackRequest_UserStackAssociations = BatchDisassociateUserStackRequest.AddMember("UserStackAssociations", _UserStackAssociationList)
-
-	BatchDisassociateUserStackResult_errors = BatchDisassociateUserStackResult.AddMember("errors", _UserStackAssociationErrorList)
-
-	CopyImageRequest_SourceImageName = CopyImageRequest.AddMember("SourceImageName", _Name)
-
-	CopyImageRequest_DestinationImageName = CopyImageRequest.AddMember("DestinationImageName", _Name)
-
-	CopyImageRequest_DestinationRegion = CopyImageRequest.AddMember("DestinationRegion", _RegionName)
-
-	CopyImageRequest_DestinationImageDescription = CopyImageRequest.AddMember("DestinationImageDescription", _Description)
-
-	CopyImageResponse_DestinationImageName = CopyImageResponse.AddMember("DestinationImageName", _Name)
-
-	CreateAppBlockBuilderRequest_Name = CreateAppBlockBuilderRequest.AddMember("Name", _Name)
-
-	CreateAppBlockBuilderRequest_Description = CreateAppBlockBuilderRequest.AddMember("Description", _Description)
-
-	CreateAppBlockBuilderRequest_DisplayName = CreateAppBlockBuilderRequest.AddMember("DisplayName", _DisplayName)
-
-	CreateAppBlockBuilderRequest_Tags = CreateAppBlockBuilderRequest.AddMember("Tags", _Tags)
-
-	CreateAppBlockBuilderRequest_Platform = CreateAppBlockBuilderRequest.AddMember("Platform", AppBlockBuilderPlatformType)
-
-	CreateAppBlockBuilderRequest_InstanceType = CreateAppBlockBuilderRequest.AddMember("InstanceType", _String)
-
-	CreateAppBlockBuilderRequest_VpcConfig = CreateAppBlockBuilderRequest.AddMember("VpcConfig", VpcConfig)
-
-	CreateAppBlockBuilderRequest_EnableDefaultInternetAccess = CreateAppBlockBuilderRequest.AddMember("EnableDefaultInternetAccess", _BooleanObject)
-
-	CreateAppBlockBuilderRequest_IamRoleArn = CreateAppBlockBuilderRequest.AddMember("IamRoleArn", _Arn)
-
-	CreateAppBlockBuilderRequest_AccessEndpoints = CreateAppBlockBuilderRequest.AddMember("AccessEndpoints", _AccessEndpointList)
-
-	CreateAppBlockBuilderRequest_DisableIMDSV1 = CreateAppBlockBuilderRequest.AddMember("DisableIMDSV1", _BooleanObject)
-
-	CreateAppBlockBuilderResult_AppBlockBuilder = CreateAppBlockBuilderResult.AddMember("AppBlockBuilder", AppBlockBuilder)
-
-	CreateAppBlockBuilderStreamingURLRequest_AppBlockBuilderName = CreateAppBlockBuilderStreamingURLRequest.AddMember("AppBlockBuilderName", _Name)
-
-	CreateAppBlockBuilderStreamingURLRequest_Validity = CreateAppBlockBuilderStreamingURLRequest.AddMember("Validity", _Long)
-
-	CreateAppBlockBuilderStreamingURLResult_StreamingURL = CreateAppBlockBuilderStreamingURLResult.AddMember("StreamingURL", _String)
-
-	CreateAppBlockBuilderStreamingURLResult_Expires = CreateAppBlockBuilderStreamingURLResult.AddMember("Expires", _Timestamp)
-
-	CreateAppBlockRequest_Name = CreateAppBlockRequest.AddMember("Name", _Name)
-
-	CreateAppBlockRequest_Description = CreateAppBlockRequest.AddMember("Description", _Description)
-
-	CreateAppBlockRequest_DisplayName = CreateAppBlockRequest.AddMember("DisplayName", _DisplayName)
-
-	CreateAppBlockRequest_SourceS3Location = CreateAppBlockRequest.AddMember("SourceS3Location", S3Location)
-
-	CreateAppBlockRequest_SetupScriptDetails = CreateAppBlockRequest.AddMember("SetupScriptDetails", ScriptDetails)
-
-	CreateAppBlockRequest_Tags = CreateAppBlockRequest.AddMember("Tags", _Tags)
-
-	CreateAppBlockRequest_PostSetupScriptDetails = CreateAppBlockRequest.AddMember("PostSetupScriptDetails", ScriptDetails)
-
-	CreateAppBlockRequest_PackagingType = CreateAppBlockRequest.AddMember("PackagingType", PackagingType)
-
-	CreateAppBlockResult_AppBlock = CreateAppBlockResult.AddMember("AppBlock", AppBlock)
-
-	CreateApplicationRequest_Name = CreateApplicationRequest.AddMember("Name", _Name)
-
-	CreateApplicationRequest_DisplayName = CreateApplicationRequest.AddMember("DisplayName", _DisplayName)
-
-	CreateApplicationRequest_Description = CreateApplicationRequest.AddMember("Description", _Description)
-
-	CreateApplicationRequest_IconS3Location = CreateApplicationRequest.AddMember("IconS3Location", S3Location)
-
-	CreateApplicationRequest_LaunchPath = CreateApplicationRequest.AddMember("LaunchPath", _String)
-
-	CreateApplicationRequest_WorkingDirectory = CreateApplicationRequest.AddMember("WorkingDirectory", _String)
-
-	CreateApplicationRequest_LaunchParameters = CreateApplicationRequest.AddMember("LaunchParameters", _String)
-
-	CreateApplicationRequest_Platforms = CreateApplicationRequest.AddMember("Platforms", _Platforms)
-
-	CreateApplicationRequest_InstanceFamilies = CreateApplicationRequest.AddMember("InstanceFamilies", _StringList)
-
-	CreateApplicationRequest_AppBlockArn = CreateApplicationRequest.AddMember("AppBlockArn", _Arn)
-
-	CreateApplicationRequest_Tags = CreateApplicationRequest.AddMember("Tags", _Tags)
-
-	CreateApplicationResult_Application = CreateApplicationResult.AddMember("Application", Application)
-
-	CreateDirectoryConfigRequest_DirectoryName = CreateDirectoryConfigRequest.AddMember("DirectoryName", _DirectoryName)
-
-	CreateDirectoryConfigRequest_OrganizationalUnitDistinguishedNames = CreateDirectoryConfigRequest.AddMember("OrganizationalUnitDistinguishedNames", _OrganizationalUnitDistinguishedNamesList)
-
-	CreateDirectoryConfigRequest_ServiceAccountCredentials = CreateDirectoryConfigRequest.AddMember("ServiceAccountCredentials", ServiceAccountCredentials)
-
-	CreateDirectoryConfigRequest_CertificateBasedAuthProperties = CreateDirectoryConfigRequest.AddMember("CertificateBasedAuthProperties", CertificateBasedAuthProperties)
-
-	CreateDirectoryConfigResult_DirectoryConfig = CreateDirectoryConfigResult.AddMember("DirectoryConfig", DirectoryConfig)
-
-	CreateEntitlementRequest_Name = CreateEntitlementRequest.AddMember("Name", _Name)
-
-	CreateEntitlementRequest_StackName = CreateEntitlementRequest.AddMember("StackName", _Name)
-
-	CreateEntitlementRequest_Description = CreateEntitlementRequest.AddMember("Description", _Description)
-
-	CreateEntitlementRequest_AppVisibility = CreateEntitlementRequest.AddMember("AppVisibility", AppVisibility)
-
-	CreateEntitlementRequest_Attributes = CreateEntitlementRequest.AddMember("Attributes", _EntitlementAttributeList)
-
-	CreateEntitlementResult_Entitlement = CreateEntitlementResult.AddMember("Entitlement", Entitlement)
-
-	CreateExportImageTaskRequest_ImageName = CreateExportImageTaskRequest.AddMember("ImageName", _Name)
-
-	CreateExportImageTaskRequest_AmiName = CreateExportImageTaskRequest.AddMember("AmiName", _AmiName)
-
-	CreateExportImageTaskRequest_IamRoleArn = CreateExportImageTaskRequest.AddMember("IamRoleArn", _Arn)
-
-	CreateExportImageTaskRequest_TagSpecifications = CreateExportImageTaskRequest.AddMember("TagSpecifications", _Tags)
-
-	CreateExportImageTaskRequest_AmiDescription = CreateExportImageTaskRequest.AddMember("AmiDescription", _Description)
-
-	CreateExportImageTaskResult_ExportImageTask = CreateExportImageTaskResult.AddMember("ExportImageTask", ExportImageTask)
-
-	CreateFleetRequest_Name = CreateFleetRequest.AddMember("Name", _Name)
-
-	CreateFleetRequest_ImageName = CreateFleetRequest.AddMember("ImageName", _Name)
-
-	CreateFleetRequest_ImageArn = CreateFleetRequest.AddMember("ImageArn", _Arn)
-
-	CreateFleetRequest_InstanceType = CreateFleetRequest.AddMember("InstanceType", _String)
-
-	CreateFleetRequest_FleetType = CreateFleetRequest.AddMember("FleetType", FleetType)
-
-	CreateFleetRequest_ComputeCapacity = CreateFleetRequest.AddMember("ComputeCapacity", ComputeCapacity)
-
-	CreateFleetRequest_VpcConfig = CreateFleetRequest.AddMember("VpcConfig", VpcConfig)
-
-	CreateFleetRequest_MaxUserDurationInSeconds = CreateFleetRequest.AddMember("MaxUserDurationInSeconds", _Integer)
-
-	CreateFleetRequest_DisconnectTimeoutInSeconds = CreateFleetRequest.AddMember("DisconnectTimeoutInSeconds", _Integer)
-
-	CreateFleetRequest_Description = CreateFleetRequest.AddMember("Description", _Description)
-
-	CreateFleetRequest_DisplayName = CreateFleetRequest.AddMember("DisplayName", _DisplayName)
-
-	CreateFleetRequest_EnableDefaultInternetAccess = CreateFleetRequest.AddMember("EnableDefaultInternetAccess", _BooleanObject)
-
-	CreateFleetRequest_DomainJoinInfo = CreateFleetRequest.AddMember("DomainJoinInfo", DomainJoinInfo)
-
-	CreateFleetRequest_Tags = CreateFleetRequest.AddMember("Tags", _Tags)
-
-	CreateFleetRequest_IdleDisconnectTimeoutInSeconds = CreateFleetRequest.AddMember("IdleDisconnectTimeoutInSeconds", _Integer)
-
-	CreateFleetRequest_IamRoleArn = CreateFleetRequest.AddMember("IamRoleArn", _Arn)
-
-	CreateFleetRequest_StreamView = CreateFleetRequest.AddMember("StreamView", StreamView)
-
-	CreateFleetRequest_Platform = CreateFleetRequest.AddMember("Platform", PlatformType)
-
-	CreateFleetRequest_MaxConcurrentSessions = CreateFleetRequest.AddMember("MaxConcurrentSessions", _Integer)
-
-	CreateFleetRequest_UsbDeviceFilterStrings = CreateFleetRequest.AddMember("UsbDeviceFilterStrings", _UsbDeviceFilterStrings)
-
-	CreateFleetRequest_SessionScriptS3Location = CreateFleetRequest.AddMember("SessionScriptS3Location", S3Location)
-
-	CreateFleetRequest_MaxSessionsPerInstance = CreateFleetRequest.AddMember("MaxSessionsPerInstance", _Integer)
-
-	CreateFleetRequest_RootVolumeConfig = CreateFleetRequest.AddMember("RootVolumeConfig", VolumeConfig)
-
-	CreateFleetRequest_DisableIMDSV1 = CreateFleetRequest.AddMember("DisableIMDSV1", _BooleanObject)
-
-	CreateFleetResult_Fleet = CreateFleetResult.AddMember("Fleet", Fleet)
-
-	CreateImageBuilderRequest_Name = CreateImageBuilderRequest.AddMember("Name", _Name)
-
-	CreateImageBuilderRequest_ImageName = CreateImageBuilderRequest.AddMember("ImageName", _String)
-
-	CreateImageBuilderRequest_ImageArn = CreateImageBuilderRequest.AddMember("ImageArn", _Arn)
-
-	CreateImageBuilderRequest_InstanceType = CreateImageBuilderRequest.AddMember("InstanceType", _String)
-
-	CreateImageBuilderRequest_Description = CreateImageBuilderRequest.AddMember("Description", _Description)
-
-	CreateImageBuilderRequest_DisplayName = CreateImageBuilderRequest.AddMember("DisplayName", _DisplayName)
-
-	CreateImageBuilderRequest_VpcConfig = CreateImageBuilderRequest.AddMember("VpcConfig", VpcConfig)
-
-	CreateImageBuilderRequest_IamRoleArn = CreateImageBuilderRequest.AddMember("IamRoleArn", _Arn)
-
-	CreateImageBuilderRequest_EnableDefaultInternetAccess = CreateImageBuilderRequest.AddMember("EnableDefaultInternetAccess", _BooleanObject)
-
-	CreateImageBuilderRequest_DomainJoinInfo = CreateImageBuilderRequest.AddMember("DomainJoinInfo", DomainJoinInfo)
-
-	CreateImageBuilderRequest_AppstreamAgentVersion = CreateImageBuilderRequest.AddMember("AppstreamAgentVersion", _AppstreamAgentVersion)
-
-	CreateImageBuilderRequest_Tags = CreateImageBuilderRequest.AddMember("Tags", _Tags)
-
-	CreateImageBuilderRequest_AccessEndpoints = CreateImageBuilderRequest.AddMember("AccessEndpoints", _AccessEndpointList)
-
-	CreateImageBuilderRequest_RootVolumeConfig = CreateImageBuilderRequest.AddMember("RootVolumeConfig", VolumeConfig)
-
-	CreateImageBuilderRequest_SoftwaresToInstall = CreateImageBuilderRequest.AddMember("SoftwaresToInstall", _StringList)
-
-	CreateImageBuilderRequest_SoftwaresToUninstall = CreateImageBuilderRequest.AddMember("SoftwaresToUninstall", _StringList)
-
-	CreateImageBuilderRequest_DisableIMDSV1 = CreateImageBuilderRequest.AddMember("DisableIMDSV1", _BooleanObject)
-
-	CreateImageBuilderResult_ImageBuilder = CreateImageBuilderResult.AddMember("ImageBuilder", ImageBuilder)
-
-	CreateImageBuilderStreamingURLRequest_Name = CreateImageBuilderStreamingURLRequest.AddMember("Name", _String)
-
-	CreateImageBuilderStreamingURLRequest_Validity = CreateImageBuilderStreamingURLRequest.AddMember("Validity", _Long)
-
-	CreateImageBuilderStreamingURLResult_StreamingURL = CreateImageBuilderStreamingURLResult.AddMember("StreamingURL", _String)
-
-	CreateImageBuilderStreamingURLResult_Expires = CreateImageBuilderStreamingURLResult.AddMember("Expires", _Timestamp)
-
-	CreateImportedImageRequest_Name = CreateImportedImageRequest.AddMember("Name", _Name)
-
-	CreateImportedImageRequest_SourceAmiId = CreateImportedImageRequest.AddMember("SourceAmiId", _PhotonAmiId)
-
-	CreateImportedImageRequest_WorkspaceImageId = CreateImportedImageRequest.AddMember("WorkspaceImageId", _WorkspaceImageId)
-
-	CreateImportedImageRequest_IamRoleArn = CreateImportedImageRequest.AddMember("IamRoleArn", _Arn)
-
-	CreateImportedImageRequest_Description = CreateImportedImageRequest.AddMember("Description", _ImageImportDescription)
-
-	CreateImportedImageRequest_DisplayName = CreateImportedImageRequest.AddMember("DisplayName", _ImageImportDisplayName)
-
-	CreateImportedImageRequest_Tags = CreateImportedImageRequest.AddMember("Tags", _Tags)
-
-	CreateImportedImageRequest_RuntimeValidationConfig = CreateImportedImageRequest.AddMember("RuntimeValidationConfig", RuntimeValidationConfig)
-
-	CreateImportedImageRequest_AgentSoftwareVersion = CreateImportedImageRequest.AddMember("AgentSoftwareVersion", AgentSoftwareVersion)
-
-	CreateImportedImageRequest_AppCatalogConfig = CreateImportedImageRequest.AddMember("AppCatalogConfig", _AppCatalogConfig)
-
-	CreateImportedImageRequest_DryRun = CreateImportedImageRequest.AddMember("DryRun", _Boolean)
-
-	CreateImportedImageResult_Image = CreateImportedImageResult.AddMember("Image", Image)
-
-	CreateStackRequest_Name = CreateStackRequest.AddMember("Name", _Name)
-
-	CreateStackRequest_Description = CreateStackRequest.AddMember("Description", _Description)
-
-	CreateStackRequest_DisplayName = CreateStackRequest.AddMember("DisplayName", _DisplayName)
-
-	CreateStackRequest_StorageConnectors = CreateStackRequest.AddMember("StorageConnectors", _StorageConnectorList)
-
-	CreateStackRequest_RedirectURL = CreateStackRequest.AddMember("RedirectURL", _RedirectURL)
-
-	CreateStackRequest_FeedbackURL = CreateStackRequest.AddMember("FeedbackURL", _FeedbackURL)
-
-	CreateStackRequest_UserSettings = CreateStackRequest.AddMember("UserSettings", _UserSettingList)
-
-	CreateStackRequest_ApplicationSettings = CreateStackRequest.AddMember("ApplicationSettings", ApplicationSettings)
-
-	CreateStackRequest_Tags = CreateStackRequest.AddMember("Tags", _Tags)
-
-	CreateStackRequest_AccessEndpoints = CreateStackRequest.AddMember("AccessEndpoints", _AccessEndpointList)
-
-	CreateStackRequest_EmbedHostDomains = CreateStackRequest.AddMember("EmbedHostDomains", _EmbedHostDomains)
-
-	CreateStackRequest_StreamingExperienceSettings = CreateStackRequest.AddMember("StreamingExperienceSettings", StreamingExperienceSettings)
-
-	CreateStackRequest_ContentRedirection = CreateStackRequest.AddMember("ContentRedirection", ContentRedirection)
-
-	CreateStackRequest_AgentAccessConfig = CreateStackRequest.AddMember("AgentAccessConfig", AgentAccessConfig)
-
-	CreateStackResult_Stack = CreateStackResult.AddMember("Stack", Stack)
-
-	CreateStreamingURLRequest_StackName = CreateStreamingURLRequest.AddMember("StackName", _String)
-
-	CreateStreamingURLRequest_FleetName = CreateStreamingURLRequest.AddMember("FleetName", _String)
-
-	CreateStreamingURLRequest_UserId = CreateStreamingURLRequest.AddMember("UserId", _StreamingUrlUserId)
-
-	CreateStreamingURLRequest_ApplicationId = CreateStreamingURLRequest.AddMember("ApplicationId", _String)
-
-	CreateStreamingURLRequest_Validity = CreateStreamingURLRequest.AddMember("Validity", _Long)
-
-	CreateStreamingURLRequest_SessionContext = CreateStreamingURLRequest.AddMember("SessionContext", _String)
-
-	CreateStreamingURLResult_StreamingURL = CreateStreamingURLResult.AddMember("StreamingURL", _String)
-
-	CreateStreamingURLResult_Expires = CreateStreamingURLResult.AddMember("Expires", _Timestamp)
-
-	CreateThemeForStackRequest_StackName = CreateThemeForStackRequest.AddMember("StackName", _Name)
-
-	CreateThemeForStackRequest_FooterLinks = CreateThemeForStackRequest.AddMember("FooterLinks", _ThemeFooterLinks)
-
-	CreateThemeForStackRequest_TitleText = CreateThemeForStackRequest.AddMember("TitleText", _ThemeTitleText)
-
-	CreateThemeForStackRequest_ThemeStyling = CreateThemeForStackRequest.AddMember("ThemeStyling", ThemeStyling)
-
-	CreateThemeForStackRequest_OrganizationLogoS3Location = CreateThemeForStackRequest.AddMember("OrganizationLogoS3Location", S3Location)
-
-	CreateThemeForStackRequest_FaviconS3Location = CreateThemeForStackRequest.AddMember("FaviconS3Location", S3Location)
-
-	CreateThemeForStackResult_Theme = CreateThemeForStackResult.AddMember("Theme", Theme)
-
-	CreateUpdatedImageRequest_existingImageName = CreateUpdatedImageRequest.AddMember("existingImageName", _Name)
-
-	CreateUpdatedImageRequest_newImageName = CreateUpdatedImageRequest.AddMember("newImageName", _Name)
-
-	CreateUpdatedImageRequest_newImageDescription = CreateUpdatedImageRequest.AddMember("newImageDescription", _Description)
-
-	CreateUpdatedImageRequest_newImageDisplayName = CreateUpdatedImageRequest.AddMember("newImageDisplayName", _DisplayName)
-
-	CreateUpdatedImageRequest_newImageTags = CreateUpdatedImageRequest.AddMember("newImageTags", _Tags)
-
-	CreateUpdatedImageRequest_dryRun = CreateUpdatedImageRequest.AddMember("dryRun", _Boolean)
-
-	CreateUpdatedImageResult_image = CreateUpdatedImageResult.AddMember("image", Image)
-
-	CreateUpdatedImageResult_canUpdateImage = CreateUpdatedImageResult.AddMember("canUpdateImage", _Boolean)
-
-	CreateUsageReportSubscriptionResult_S3BucketName = CreateUsageReportSubscriptionResult.AddMember("S3BucketName", _String)
-
-	CreateUsageReportSubscriptionResult_Schedule = CreateUsageReportSubscriptionResult.AddMember("Schedule", UsageReportSchedule)
-
-	CreateUserRequest_UserName = CreateUserRequest.AddMember("UserName", _Username)
-
-	CreateUserRequest_MessageAction = CreateUserRequest.AddMember("MessageAction", MessageAction)
-
-	CreateUserRequest_FirstName = CreateUserRequest.AddMember("FirstName", _UserAttributeValue)
-
-	CreateUserRequest_LastName = CreateUserRequest.AddMember("LastName", _UserAttributeValue)
-
-	CreateUserRequest_AuthenticationType = CreateUserRequest.AddMember("AuthenticationType", AuthenticationType)
-
-	DeleteAppBlockBuilderRequest_Name = DeleteAppBlockBuilderRequest.AddMember("Name", _Name)
-
-	DeleteAppBlockRequest_Name = DeleteAppBlockRequest.AddMember("Name", _Name)
-
-	DeleteApplicationRequest_Name = DeleteApplicationRequest.AddMember("Name", _Name)
-
-	DeleteDirectoryConfigRequest_DirectoryName = DeleteDirectoryConfigRequest.AddMember("DirectoryName", _DirectoryName)
-
-	DeleteEntitlementRequest_Name = DeleteEntitlementRequest.AddMember("Name", _Name)
-
-	DeleteEntitlementRequest_StackName = DeleteEntitlementRequest.AddMember("StackName", _Name)
-
-	DeleteFleetRequest_Name = DeleteFleetRequest.AddMember("Name", _String)
-
-	DeleteImageBuilderRequest_Name = DeleteImageBuilderRequest.AddMember("Name", _Name)
-
-	DeleteImageBuilderResult_ImageBuilder = DeleteImageBuilderResult.AddMember("ImageBuilder", ImageBuilder)
-
-	DeleteImageRequest_Name = DeleteImageRequest.AddMember("Name", _Name)
-
-	DeleteImageResult_Image = DeleteImageResult.AddMember("Image", Image)
-
-	DeleteImagePermissionsRequest_Name = DeleteImagePermissionsRequest.AddMember("Name", _Name)
-
-	DeleteImagePermissionsRequest_SharedAccountId = DeleteImagePermissionsRequest.AddMember("SharedAccountId", _AwsAccountId)
-
-	DeleteStackRequest_Name = DeleteStackRequest.AddMember("Name", _String)
-
-	DeleteThemeForStackRequest_StackName = DeleteThemeForStackRequest.AddMember("StackName", _Name)
-
-	DeleteUserRequest_UserName = DeleteUserRequest.AddMember("UserName", _Username)
-
-	DeleteUserRequest_AuthenticationType = DeleteUserRequest.AddMember("AuthenticationType", AuthenticationType)
-
-	DescribeAppBlockBuilderAppBlockAssociationsRequest_AppBlockArn = DescribeAppBlockBuilderAppBlockAssociationsRequest.AddMember("AppBlockArn", _Arn)
-
-	DescribeAppBlockBuilderAppBlockAssociationsRequest_AppBlockBuilderName = DescribeAppBlockBuilderAppBlockAssociationsRequest.AddMember("AppBlockBuilderName", _Name)
-
-	DescribeAppBlockBuilderAppBlockAssociationsRequest_MaxResults = DescribeAppBlockBuilderAppBlockAssociationsRequest.AddMember("MaxResults", _Integer)
-
-	DescribeAppBlockBuilderAppBlockAssociationsRequest_NextToken = DescribeAppBlockBuilderAppBlockAssociationsRequest.AddMember("NextToken", _String)
-
-	DescribeAppBlockBuilderAppBlockAssociationsResult_AppBlockBuilderAppBlockAssociations = DescribeAppBlockBuilderAppBlockAssociationsResult.AddMember("AppBlockBuilderAppBlockAssociations", _AppBlockBuilderAppBlockAssociationsList)
-
-	DescribeAppBlockBuilderAppBlockAssociationsResult_NextToken = DescribeAppBlockBuilderAppBlockAssociationsResult.AddMember("NextToken", _String)
-
-	DescribeAppBlockBuildersRequest_Names = DescribeAppBlockBuildersRequest.AddMember("Names", _StringList)
-
-	DescribeAppBlockBuildersRequest_NextToken = DescribeAppBlockBuildersRequest.AddMember("NextToken", _String)
-
-	DescribeAppBlockBuildersRequest_MaxResults = DescribeAppBlockBuildersRequest.AddMember("MaxResults", _Integer)
-
-	DescribeAppBlockBuildersResult_AppBlockBuilders = DescribeAppBlockBuildersResult.AddMember("AppBlockBuilders", _AppBlockBuilderList)
-
-	DescribeAppBlockBuildersResult_NextToken = DescribeAppBlockBuildersResult.AddMember("NextToken", _String)
-
-	DescribeAppBlocksRequest_Arns = DescribeAppBlocksRequest.AddMember("Arns", _ArnList)
-
-	DescribeAppBlocksRequest_NextToken = DescribeAppBlocksRequest.AddMember("NextToken", _String)
-
-	DescribeAppBlocksRequest_MaxResults = DescribeAppBlocksRequest.AddMember("MaxResults", _Integer)
-
-	DescribeAppBlocksResult_AppBlocks = DescribeAppBlocksResult.AddMember("AppBlocks", _AppBlocks)
-
-	DescribeAppBlocksResult_NextToken = DescribeAppBlocksResult.AddMember("NextToken", _String)
-
-	DescribeApplicationFleetAssociationsRequest_FleetName = DescribeApplicationFleetAssociationsRequest.AddMember("FleetName", _Name)
-
-	DescribeApplicationFleetAssociationsRequest_ApplicationArn = DescribeApplicationFleetAssociationsRequest.AddMember("ApplicationArn", _Arn)
-
-	DescribeApplicationFleetAssociationsRequest_MaxResults = DescribeApplicationFleetAssociationsRequest.AddMember("MaxResults", _Integer)
-
-	DescribeApplicationFleetAssociationsRequest_NextToken = DescribeApplicationFleetAssociationsRequest.AddMember("NextToken", _String)
-
-	DescribeApplicationFleetAssociationsResult_ApplicationFleetAssociations = DescribeApplicationFleetAssociationsResult.AddMember("ApplicationFleetAssociations", _ApplicationFleetAssociationList)
-
-	DescribeApplicationFleetAssociationsResult_NextToken = DescribeApplicationFleetAssociationsResult.AddMember("NextToken", _String)
-
-	DescribeApplicationsRequest_Arns = DescribeApplicationsRequest.AddMember("Arns", _ArnList)
-
-	DescribeApplicationsRequest_NextToken = DescribeApplicationsRequest.AddMember("NextToken", _String)
-
-	DescribeApplicationsRequest_MaxResults = DescribeApplicationsRequest.AddMember("MaxResults", _Integer)
-
-	DescribeApplicationsResult_Applications = DescribeApplicationsResult.AddMember("Applications", _Applications)
-
-	DescribeApplicationsResult_NextToken = DescribeApplicationsResult.AddMember("NextToken", _String)
-
-	DescribeAppLicenseUsageRequest_BillingPeriod = DescribeAppLicenseUsageRequest.AddMember("BillingPeriod", _String)
-
-	DescribeAppLicenseUsageRequest_MaxResults = DescribeAppLicenseUsageRequest.AddMember("MaxResults", _Integer)
-
-	DescribeAppLicenseUsageRequest_NextToken = DescribeAppLicenseUsageRequest.AddMember("NextToken", _String)
-
-	DescribeAppLicenseUsageResult_AppLicenseUsages = DescribeAppLicenseUsageResult.AddMember("AppLicenseUsages", _AdminAppLicenseUsageList)
-
-	DescribeAppLicenseUsageResult_NextToken = DescribeAppLicenseUsageResult.AddMember("NextToken", _String)
-
-	DescribeDirectoryConfigsRequest_DirectoryNames = DescribeDirectoryConfigsRequest.AddMember("DirectoryNames", _DirectoryNameList)
-
-	DescribeDirectoryConfigsRequest_MaxResults = DescribeDirectoryConfigsRequest.AddMember("MaxResults", _Integer)
-
-	DescribeDirectoryConfigsRequest_NextToken = DescribeDirectoryConfigsRequest.AddMember("NextToken", _String)
-
-	DescribeDirectoryConfigsResult_DirectoryConfigs = DescribeDirectoryConfigsResult.AddMember("DirectoryConfigs", _DirectoryConfigList)
-
-	DescribeDirectoryConfigsResult_NextToken = DescribeDirectoryConfigsResult.AddMember("NextToken", _String)
-
-	DescribeEntitlementsRequest_Name = DescribeEntitlementsRequest.AddMember("Name", _Name)
-
-	DescribeEntitlementsRequest_StackName = DescribeEntitlementsRequest.AddMember("StackName", _Name)
-
-	DescribeEntitlementsRequest_NextToken = DescribeEntitlementsRequest.AddMember("NextToken", _String)
-
-	DescribeEntitlementsRequest_MaxResults = DescribeEntitlementsRequest.AddMember("MaxResults", _Integer)
-
-	DescribeEntitlementsResult_Entitlements = DescribeEntitlementsResult.AddMember("Entitlements", _EntitlementList)
-
-	DescribeEntitlementsResult_NextToken = DescribeEntitlementsResult.AddMember("NextToken", _String)
-
-	DescribeFleetsRequest_Names = DescribeFleetsRequest.AddMember("Names", _StringList)
-
-	DescribeFleetsRequest_NextToken = DescribeFleetsRequest.AddMember("NextToken", _String)
-
-	DescribeFleetsResult_Fleets = DescribeFleetsResult.AddMember("Fleets", _FleetList)
-
-	DescribeFleetsResult_NextToken = DescribeFleetsResult.AddMember("NextToken", _String)
-
-	DescribeImageBuildersRequest_Names = DescribeImageBuildersRequest.AddMember("Names", _StringList)
-
-	DescribeImageBuildersRequest_MaxResults = DescribeImageBuildersRequest.AddMember("MaxResults", _Integer)
-
-	DescribeImageBuildersRequest_NextToken = DescribeImageBuildersRequest.AddMember("NextToken", _String)
-
-	DescribeImageBuildersResult_ImageBuilders = DescribeImageBuildersResult.AddMember("ImageBuilders", _ImageBuilderList)
-
-	DescribeImageBuildersResult_NextToken = DescribeImageBuildersResult.AddMember("NextToken", _String)
-
-	DescribeImagePermissionsRequest_Name = DescribeImagePermissionsRequest.AddMember("Name", _Name)
-
-	DescribeImagePermissionsRequest_MaxResults = DescribeImagePermissionsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeImagePermissionsRequest_SharedAwsAccountIds = DescribeImagePermissionsRequest.AddMember("SharedAwsAccountIds", _AwsAccountIdList)
-
-	DescribeImagePermissionsRequest_NextToken = DescribeImagePermissionsRequest.AddMember("NextToken", _String)
-
-	DescribeImagePermissionsResult_Name = DescribeImagePermissionsResult.AddMember("Name", _Name)
-
-	DescribeImagePermissionsResult_SharedImagePermissionsList = DescribeImagePermissionsResult.AddMember("SharedImagePermissionsList", _SharedImagePermissionsList)
-
-	DescribeImagePermissionsResult_NextToken = DescribeImagePermissionsResult.AddMember("NextToken", _String)
-
-	DescribeImagesRequest_Names = DescribeImagesRequest.AddMember("Names", _StringList)
-
-	DescribeImagesRequest_Arns = DescribeImagesRequest.AddMember("Arns", _ArnList)
-
-	DescribeImagesRequest_Type = DescribeImagesRequest.AddMember("Type", VisibilityType)
-
-	DescribeImagesRequest_NextToken = DescribeImagesRequest.AddMember("NextToken", _String)
-
-	DescribeImagesRequest_MaxResults = DescribeImagesRequest.AddMember("MaxResults", _DescribeImagesMaxResults)
-
-	DescribeImagesResult_Images = DescribeImagesResult.AddMember("Images", _ImageList)
-
-	DescribeImagesResult_NextToken = DescribeImagesResult.AddMember("NextToken", _String)
-
-	DescribeSessionsRequest_StackName = DescribeSessionsRequest.AddMember("StackName", _Name)
-
-	DescribeSessionsRequest_FleetName = DescribeSessionsRequest.AddMember("FleetName", _Name)
-
-	DescribeSessionsRequest_UserId = DescribeSessionsRequest.AddMember("UserId", _UserId)
-
-	DescribeSessionsRequest_NextToken = DescribeSessionsRequest.AddMember("NextToken", _String)
-
-	DescribeSessionsRequest_Limit = DescribeSessionsRequest.AddMember("Limit", _Integer)
-
-	DescribeSessionsRequest_AuthenticationType = DescribeSessionsRequest.AddMember("AuthenticationType", AuthenticationType)
-
-	DescribeSessionsRequest_InstanceId = DescribeSessionsRequest.AddMember("InstanceId", _String)
-
-	DescribeSessionsResult_Sessions = DescribeSessionsResult.AddMember("Sessions", _SessionList)
-
-	DescribeSessionsResult_NextToken = DescribeSessionsResult.AddMember("NextToken", _String)
-
-	DescribeSoftwareAssociationsRequest_AssociatedResource = DescribeSoftwareAssociationsRequest.AddMember("AssociatedResource", _Arn)
-
-	DescribeSoftwareAssociationsRequest_MaxResults = DescribeSoftwareAssociationsRequest.AddMember("MaxResults", _Integer)
-
-	DescribeSoftwareAssociationsRequest_NextToken = DescribeSoftwareAssociationsRequest.AddMember("NextToken", _String)
-
-	DescribeSoftwareAssociationsResult_AssociatedResource = DescribeSoftwareAssociationsResult.AddMember("AssociatedResource", _Arn)
-
-	DescribeSoftwareAssociationsResult_SoftwareAssociations = DescribeSoftwareAssociationsResult.AddMember("SoftwareAssociations", _SoftwareAssociationsList)
-
-	DescribeSoftwareAssociationsResult_NextToken = DescribeSoftwareAssociationsResult.AddMember("NextToken", _String)
-
-	DescribeStacksRequest_Names = DescribeStacksRequest.AddMember("Names", _StringList)
-
-	DescribeStacksRequest_NextToken = DescribeStacksRequest.AddMember("NextToken", _String)
-
-	DescribeStacksResult_Stacks = DescribeStacksResult.AddMember("Stacks", _StackList)
-
-	DescribeStacksResult_NextToken = DescribeStacksResult.AddMember("NextToken", _String)
-
-	DescribeThemeForStackRequest_StackName = DescribeThemeForStackRequest.AddMember("StackName", _Name)
-
-	DescribeThemeForStackResult_Theme = DescribeThemeForStackResult.AddMember("Theme", Theme)
-
-	DescribeUsageReportSubscriptionsRequest_MaxResults = DescribeUsageReportSubscriptionsRequest.AddMember("MaxResults", _Integer)
-
-	DescribeUsageReportSubscriptionsRequest_NextToken = DescribeUsageReportSubscriptionsRequest.AddMember("NextToken", _String)
-
-	DescribeUsageReportSubscriptionsResult_UsageReportSubscriptions = DescribeUsageReportSubscriptionsResult.AddMember("UsageReportSubscriptions", _UsageReportSubscriptionList)
-
-	DescribeUsageReportSubscriptionsResult_NextToken = DescribeUsageReportSubscriptionsResult.AddMember("NextToken", _String)
-
-	DescribeUsersRequest_AuthenticationType = DescribeUsersRequest.AddMember("AuthenticationType", AuthenticationType)
-
-	DescribeUsersRequest_MaxResults = DescribeUsersRequest.AddMember("MaxResults", _Integer)
-
-	DescribeUsersRequest_NextToken = DescribeUsersRequest.AddMember("NextToken", _String)
-
-	DescribeUsersResult_Users = DescribeUsersResult.AddMember("Users", _UserList)
-
-	DescribeUsersResult_NextToken = DescribeUsersResult.AddMember("NextToken", _String)
-
-	DescribeUserStackAssociationsRequest_StackName = DescribeUserStackAssociationsRequest.AddMember("StackName", _String)
-
-	DescribeUserStackAssociationsRequest_UserName = DescribeUserStackAssociationsRequest.AddMember("UserName", _Username)
-
-	DescribeUserStackAssociationsRequest_AuthenticationType = DescribeUserStackAssociationsRequest.AddMember("AuthenticationType", AuthenticationType)
-
-	DescribeUserStackAssociationsRequest_MaxResults = DescribeUserStackAssociationsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeUserStackAssociationsRequest_NextToken = DescribeUserStackAssociationsRequest.AddMember("NextToken", _String)
-
-	DescribeUserStackAssociationsResult_UserStackAssociations = DescribeUserStackAssociationsResult.AddMember("UserStackAssociations", _UserStackAssociationList)
-
-	DescribeUserStackAssociationsResult_NextToken = DescribeUserStackAssociationsResult.AddMember("NextToken", _String)
-
-	DisableUserRequest_UserName = DisableUserRequest.AddMember("UserName", _Username)
-
-	DisableUserRequest_AuthenticationType = DisableUserRequest.AddMember("AuthenticationType", AuthenticationType)
-
-	DisassociateAppBlockBuilderAppBlockRequest_AppBlockArn = DisassociateAppBlockBuilderAppBlockRequest.AddMember("AppBlockArn", _Arn)
-
-	DisassociateAppBlockBuilderAppBlockRequest_AppBlockBuilderName = DisassociateAppBlockBuilderAppBlockRequest.AddMember("AppBlockBuilderName", _Name)
-
-	DisassociateApplicationFleetRequest_FleetName = DisassociateApplicationFleetRequest.AddMember("FleetName", _Name)
-
-	DisassociateApplicationFleetRequest_ApplicationArn = DisassociateApplicationFleetRequest.AddMember("ApplicationArn", _Arn)
-
-	DisassociateApplicationFromEntitlementRequest_StackName = DisassociateApplicationFromEntitlementRequest.AddMember("StackName", _Name)
-
-	DisassociateApplicationFromEntitlementRequest_EntitlementName = DisassociateApplicationFromEntitlementRequest.AddMember("EntitlementName", _Name)
-
-	DisassociateApplicationFromEntitlementRequest_ApplicationIdentifier = DisassociateApplicationFromEntitlementRequest.AddMember("ApplicationIdentifier", _String)
-
-	DisassociateFleetRequest_FleetName = DisassociateFleetRequest.AddMember("FleetName", _String)
-
-	DisassociateFleetRequest_StackName = DisassociateFleetRequest.AddMember("StackName", _String)
-
-	DisassociateSoftwareFromImageBuilderRequest_ImageBuilderName = DisassociateSoftwareFromImageBuilderRequest.AddMember("ImageBuilderName", _Name)
-
-	DisassociateSoftwareFromImageBuilderRequest_SoftwareNames = DisassociateSoftwareFromImageBuilderRequest.AddMember("SoftwareNames", _StringList)
-
-	DrainSessionInstanceRequest_SessionId = DrainSessionInstanceRequest.AddMember("SessionId", _String)
-
-	EnableUserRequest_UserName = EnableUserRequest.AddMember("UserName", _Username)
-
-	EnableUserRequest_AuthenticationType = EnableUserRequest.AddMember("AuthenticationType", AuthenticationType)
-
-	ExpireSessionRequest_SessionId = ExpireSessionRequest.AddMember("SessionId", _String)
-
-	GetExportImageTaskRequest_TaskId = GetExportImageTaskRequest.AddMember("TaskId", _UUID)
-
-	GetExportImageTaskResult_ExportImageTask = GetExportImageTaskResult.AddMember("ExportImageTask", ExportImageTask)
-
-	ListAssociatedFleetsRequest_StackName = ListAssociatedFleetsRequest.AddMember("StackName", _String)
-
-	ListAssociatedFleetsRequest_NextToken = ListAssociatedFleetsRequest.AddMember("NextToken", _String)
-
-	ListAssociatedFleetsResult_Names = ListAssociatedFleetsResult.AddMember("Names", _StringList)
-
-	ListAssociatedFleetsResult_NextToken = ListAssociatedFleetsResult.AddMember("NextToken", _String)
-
-	ListAssociatedStacksRequest_FleetName = ListAssociatedStacksRequest.AddMember("FleetName", _String)
-
-	ListAssociatedStacksRequest_NextToken = ListAssociatedStacksRequest.AddMember("NextToken", _String)
-
-	ListAssociatedStacksResult_Names = ListAssociatedStacksResult.AddMember("Names", _StringList)
-
-	ListAssociatedStacksResult_NextToken = ListAssociatedStacksResult.AddMember("NextToken", _String)
-
-	ListEntitledApplicationsRequest_StackName = ListEntitledApplicationsRequest.AddMember("StackName", _Name)
-
-	ListEntitledApplicationsRequest_EntitlementName = ListEntitledApplicationsRequest.AddMember("EntitlementName", _Name)
-
-	ListEntitledApplicationsRequest_NextToken = ListEntitledApplicationsRequest.AddMember("NextToken", _String)
-
-	ListEntitledApplicationsRequest_MaxResults = ListEntitledApplicationsRequest.AddMember("MaxResults", _Integer)
-
-	ListEntitledApplicationsResult_EntitledApplications = ListEntitledApplicationsResult.AddMember("EntitledApplications", _EntitledApplicationList)
-
-	ListEntitledApplicationsResult_NextToken = ListEntitledApplicationsResult.AddMember("NextToken", _String)
-
-	ListExportImageTasksRequest_Filters = ListExportImageTasksRequest.AddMember("Filters", _Filters)
-
-	ListExportImageTasksRequest_MaxResults = ListExportImageTasksRequest.AddMember("MaxResults", _MaxResults)
-
-	ListExportImageTasksRequest_NextToken = ListExportImageTasksRequest.AddMember("NextToken", _String)
-
-	ListExportImageTasksResult_ExportImageTasks = ListExportImageTasksResult.AddMember("ExportImageTasks", _ExportImageTasks)
-
-	ListExportImageTasksResult_NextToken = ListExportImageTasksResult.AddMember("NextToken", _String)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _Arn)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _Tags)
-
-	StartAppBlockBuilderRequest_Name = StartAppBlockBuilderRequest.AddMember("Name", _Name)
-
-	StartAppBlockBuilderResult_AppBlockBuilder = StartAppBlockBuilderResult.AddMember("AppBlockBuilder", AppBlockBuilder)
-
-	StartFleetRequest_Name = StartFleetRequest.AddMember("Name", _String)
-
-	StartImageBuilderRequest_Name = StartImageBuilderRequest.AddMember("Name", _String)
-
-	StartImageBuilderRequest_AppstreamAgentVersion = StartImageBuilderRequest.AddMember("AppstreamAgentVersion", _AppstreamAgentVersion)
-
-	StartImageBuilderResult_ImageBuilder = StartImageBuilderResult.AddMember("ImageBuilder", ImageBuilder)
-
-	StartSoftwareDeploymentToImageBuilderRequest_ImageBuilderName = StartSoftwareDeploymentToImageBuilderRequest.AddMember("ImageBuilderName", _Name)
-
-	StartSoftwareDeploymentToImageBuilderRequest_RetryFailedDeployments = StartSoftwareDeploymentToImageBuilderRequest.AddMember("RetryFailedDeployments", _Boolean)
-
-	StopAppBlockBuilderRequest_Name = StopAppBlockBuilderRequest.AddMember("Name", _Name)
-
-	StopAppBlockBuilderResult_AppBlockBuilder = StopAppBlockBuilderResult.AddMember("AppBlockBuilder", AppBlockBuilder)
-
-	StopFleetRequest_Name = StopFleetRequest.AddMember("Name", _String)
-
-	StopImageBuilderRequest_Name = StopImageBuilderRequest.AddMember("Name", _String)
-
-	StopImageBuilderResult_ImageBuilder = StopImageBuilderResult.AddMember("ImageBuilder", ImageBuilder)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _Arn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _Tags)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _Arn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateAppBlockBuilderRequest_Name = UpdateAppBlockBuilderRequest.AddMember("Name", _Name)
-
-	UpdateAppBlockBuilderRequest_Description = UpdateAppBlockBuilderRequest.AddMember("Description", _Description)
-
-	UpdateAppBlockBuilderRequest_DisplayName = UpdateAppBlockBuilderRequest.AddMember("DisplayName", _DisplayName)
-
-	UpdateAppBlockBuilderRequest_Platform = UpdateAppBlockBuilderRequest.AddMember("Platform", PlatformType)
-
-	UpdateAppBlockBuilderRequest_InstanceType = UpdateAppBlockBuilderRequest.AddMember("InstanceType", _String)
-
-	UpdateAppBlockBuilderRequest_VpcConfig = UpdateAppBlockBuilderRequest.AddMember("VpcConfig", VpcConfig)
-
-	UpdateAppBlockBuilderRequest_EnableDefaultInternetAccess = UpdateAppBlockBuilderRequest.AddMember("EnableDefaultInternetAccess", _BooleanObject)
-
-	UpdateAppBlockBuilderRequest_IamRoleArn = UpdateAppBlockBuilderRequest.AddMember("IamRoleArn", _Arn)
-
-	UpdateAppBlockBuilderRequest_AccessEndpoints = UpdateAppBlockBuilderRequest.AddMember("AccessEndpoints", _AccessEndpointList)
-
-	UpdateAppBlockBuilderRequest_AttributesToDelete = UpdateAppBlockBuilderRequest.AddMember("AttributesToDelete", _AppBlockBuilderAttributes)
-
-	UpdateAppBlockBuilderRequest_DisableIMDSV1 = UpdateAppBlockBuilderRequest.AddMember("DisableIMDSV1", _BooleanObject)
-
-	UpdateAppBlockBuilderResult_AppBlockBuilder = UpdateAppBlockBuilderResult.AddMember("AppBlockBuilder", AppBlockBuilder)
-
-	UpdateApplicationRequest_Name = UpdateApplicationRequest.AddMember("Name", _Name)
-
-	UpdateApplicationRequest_DisplayName = UpdateApplicationRequest.AddMember("DisplayName", _DisplayName)
-
-	UpdateApplicationRequest_Description = UpdateApplicationRequest.AddMember("Description", _Description)
-
-	UpdateApplicationRequest_IconS3Location = UpdateApplicationRequest.AddMember("IconS3Location", S3Location)
-
-	UpdateApplicationRequest_LaunchPath = UpdateApplicationRequest.AddMember("LaunchPath", _String)
-
-	UpdateApplicationRequest_WorkingDirectory = UpdateApplicationRequest.AddMember("WorkingDirectory", _String)
-
-	UpdateApplicationRequest_LaunchParameters = UpdateApplicationRequest.AddMember("LaunchParameters", _String)
-
-	UpdateApplicationRequest_AppBlockArn = UpdateApplicationRequest.AddMember("AppBlockArn", _Arn)
-
-	UpdateApplicationRequest_AttributesToDelete = UpdateApplicationRequest.AddMember("AttributesToDelete", _ApplicationAttributes)
-
-	UpdateApplicationResult_Application = UpdateApplicationResult.AddMember("Application", Application)
-
-	UpdateDirectoryConfigRequest_DirectoryName = UpdateDirectoryConfigRequest.AddMember("DirectoryName", _DirectoryName)
-
-	UpdateDirectoryConfigRequest_OrganizationalUnitDistinguishedNames = UpdateDirectoryConfigRequest.AddMember("OrganizationalUnitDistinguishedNames", _OrganizationalUnitDistinguishedNamesList)
-
-	UpdateDirectoryConfigRequest_ServiceAccountCredentials = UpdateDirectoryConfigRequest.AddMember("ServiceAccountCredentials", ServiceAccountCredentials)
-
-	UpdateDirectoryConfigRequest_CertificateBasedAuthProperties = UpdateDirectoryConfigRequest.AddMember("CertificateBasedAuthProperties", CertificateBasedAuthProperties)
-
-	UpdateDirectoryConfigResult_DirectoryConfig = UpdateDirectoryConfigResult.AddMember("DirectoryConfig", DirectoryConfig)
-
-	UpdateEntitlementRequest_Name = UpdateEntitlementRequest.AddMember("Name", _Name)
-
-	UpdateEntitlementRequest_StackName = UpdateEntitlementRequest.AddMember("StackName", _Name)
-
-	UpdateEntitlementRequest_Description = UpdateEntitlementRequest.AddMember("Description", _Description)
-
-	UpdateEntitlementRequest_AppVisibility = UpdateEntitlementRequest.AddMember("AppVisibility", AppVisibility)
-
-	UpdateEntitlementRequest_Attributes = UpdateEntitlementRequest.AddMember("Attributes", _EntitlementAttributeList)
-
-	UpdateEntitlementResult_Entitlement = UpdateEntitlementResult.AddMember("Entitlement", Entitlement)
-
-	UpdateFleetRequest_ImageName = UpdateFleetRequest.AddMember("ImageName", _String)
-
-	UpdateFleetRequest_ImageArn = UpdateFleetRequest.AddMember("ImageArn", _Arn)
-
-	UpdateFleetRequest_Name = UpdateFleetRequest.AddMember("Name", _Name)
-
-	UpdateFleetRequest_InstanceType = UpdateFleetRequest.AddMember("InstanceType", _String)
-
-	UpdateFleetRequest_ComputeCapacity = UpdateFleetRequest.AddMember("ComputeCapacity", ComputeCapacity)
-
-	UpdateFleetRequest_VpcConfig = UpdateFleetRequest.AddMember("VpcConfig", VpcConfig)
-
-	UpdateFleetRequest_MaxUserDurationInSeconds = UpdateFleetRequest.AddMember("MaxUserDurationInSeconds", _Integer)
-
-	UpdateFleetRequest_DisconnectTimeoutInSeconds = UpdateFleetRequest.AddMember("DisconnectTimeoutInSeconds", _Integer)
-
-	UpdateFleetRequest_DeleteVpcConfig = UpdateFleetRequest.AddMember("DeleteVpcConfig", _Boolean)
-
-	UpdateFleetRequest_Description = UpdateFleetRequest.AddMember("Description", _Description)
-
-	UpdateFleetRequest_DisplayName = UpdateFleetRequest.AddMember("DisplayName", _DisplayName)
-
-	UpdateFleetRequest_EnableDefaultInternetAccess = UpdateFleetRequest.AddMember("EnableDefaultInternetAccess", _BooleanObject)
-
-	UpdateFleetRequest_DomainJoinInfo = UpdateFleetRequest.AddMember("DomainJoinInfo", DomainJoinInfo)
-
-	UpdateFleetRequest_IdleDisconnectTimeoutInSeconds = UpdateFleetRequest.AddMember("IdleDisconnectTimeoutInSeconds", _Integer)
-
-	UpdateFleetRequest_AttributesToDelete = UpdateFleetRequest.AddMember("AttributesToDelete", _FleetAttributes)
-
-	UpdateFleetRequest_IamRoleArn = UpdateFleetRequest.AddMember("IamRoleArn", _Arn)
-
-	UpdateFleetRequest_StreamView = UpdateFleetRequest.AddMember("StreamView", StreamView)
-
-	UpdateFleetRequest_Platform = UpdateFleetRequest.AddMember("Platform", PlatformType)
-
-	UpdateFleetRequest_MaxConcurrentSessions = UpdateFleetRequest.AddMember("MaxConcurrentSessions", _Integer)
-
-	UpdateFleetRequest_UsbDeviceFilterStrings = UpdateFleetRequest.AddMember("UsbDeviceFilterStrings", _UsbDeviceFilterStrings)
-
-	UpdateFleetRequest_SessionScriptS3Location = UpdateFleetRequest.AddMember("SessionScriptS3Location", S3Location)
-
-	UpdateFleetRequest_MaxSessionsPerInstance = UpdateFleetRequest.AddMember("MaxSessionsPerInstance", _Integer)
-
-	UpdateFleetRequest_RootVolumeConfig = UpdateFleetRequest.AddMember("RootVolumeConfig", VolumeConfig)
-
-	UpdateFleetRequest_DisableIMDSV1 = UpdateFleetRequest.AddMember("DisableIMDSV1", _BooleanObject)
-
-	UpdateFleetResult_Fleet = UpdateFleetResult.AddMember("Fleet", Fleet)
-
-	UpdateImagePermissionsRequest_Name = UpdateImagePermissionsRequest.AddMember("Name", _Name)
-
-	UpdateImagePermissionsRequest_SharedAccountId = UpdateImagePermissionsRequest.AddMember("SharedAccountId", _AwsAccountId)
-
-	UpdateImagePermissionsRequest_ImagePermissions = UpdateImagePermissionsRequest.AddMember("ImagePermissions", ImagePermissions)
-
-	UpdateStackRequest_DisplayName = UpdateStackRequest.AddMember("DisplayName", _DisplayName)
-
-	UpdateStackRequest_Description = UpdateStackRequest.AddMember("Description", _Description)
-
-	UpdateStackRequest_Name = UpdateStackRequest.AddMember("Name", _String)
-
-	UpdateStackRequest_StorageConnectors = UpdateStackRequest.AddMember("StorageConnectors", _StorageConnectorList)
-
-	UpdateStackRequest_DeleteStorageConnectors = UpdateStackRequest.AddMember("DeleteStorageConnectors", _Boolean)
-
-	UpdateStackRequest_RedirectURL = UpdateStackRequest.AddMember("RedirectURL", _RedirectURL)
-
-	UpdateStackRequest_FeedbackURL = UpdateStackRequest.AddMember("FeedbackURL", _FeedbackURL)
-
-	UpdateStackRequest_AttributesToDelete = UpdateStackRequest.AddMember("AttributesToDelete", _StackAttributes)
-
-	UpdateStackRequest_UserSettings = UpdateStackRequest.AddMember("UserSettings", _UserSettingList)
-
-	UpdateStackRequest_ApplicationSettings = UpdateStackRequest.AddMember("ApplicationSettings", ApplicationSettings)
-
-	UpdateStackRequest_AccessEndpoints = UpdateStackRequest.AddMember("AccessEndpoints", _AccessEndpointList)
-
-	UpdateStackRequest_EmbedHostDomains = UpdateStackRequest.AddMember("EmbedHostDomains", _EmbedHostDomains)
-
-	UpdateStackRequest_StreamingExperienceSettings = UpdateStackRequest.AddMember("StreamingExperienceSettings", StreamingExperienceSettings)
-
-	UpdateStackRequest_ContentRedirection = UpdateStackRequest.AddMember("ContentRedirection", ContentRedirection)
-
-	UpdateStackRequest_AgentAccessConfig = UpdateStackRequest.AddMember("AgentAccessConfig", AgentAccessConfigForUpdate)
-
-	UpdateStackResult_Stack = UpdateStackResult.AddMember("Stack", Stack)
-
-	UpdateThemeForStackRequest_StackName = UpdateThemeForStackRequest.AddMember("StackName", _Name)
-
-	UpdateThemeForStackRequest_FooterLinks = UpdateThemeForStackRequest.AddMember("FooterLinks", _ThemeFooterLinks)
-
-	UpdateThemeForStackRequest_TitleText = UpdateThemeForStackRequest.AddMember("TitleText", _ThemeTitleText)
-
-	UpdateThemeForStackRequest_ThemeStyling = UpdateThemeForStackRequest.AddMember("ThemeStyling", ThemeStyling)
-
-	UpdateThemeForStackRequest_OrganizationLogoS3Location = UpdateThemeForStackRequest.AddMember("OrganizationLogoS3Location", S3Location)
-
-	UpdateThemeForStackRequest_FaviconS3Location = UpdateThemeForStackRequest.AddMember("FaviconS3Location", S3Location)
-
-	UpdateThemeForStackRequest_State = UpdateThemeForStackRequest.AddMember("State", ThemeState)
-
-	UpdateThemeForStackRequest_AttributesToDelete = UpdateThemeForStackRequest.AddMember("AttributesToDelete", _ThemeAttributes)
-
-	UpdateThemeForStackResult_Theme = UpdateThemeForStackResult.AddMember("Theme", Theme)
-
+const ns = "com.amazonaws.appstream"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var en8mf,
+	e5l14,
+	eFaLz,
+	eqyzZ,
+	ecc20,
+	eZpO6,
+	ed3RN,
+	eI2v0,
+	eeJym,
+	eXYaX,
+	e86ut,
+	e3gdN,
+	e9dRN,
+	e0jbW,
+	ekE8h,
+	eFrOj,
+	efZKF,
+	ey1J0,
+	e8zCZ,
+	e7Lqv,
+	eqOYx,
+	eqNFE,
+	e6xVy,
+	eHCGa,
+	easjA,
+	eTLCi,
+	eICFn,
+	eE6nC,
+	eIIug,
+	enAJR,
+	eGvjJ,
+	eL5dt,
+	eUjWf,
+	e9tOn,
+	evIB7,
+	eV9T2,
+	e5K4b,
+	eP3Ut,
+	eDYsG,
+	eyj3r,
+	eGdux,
+	eCvxb,
+	ev9F0,
+	eNG3A,
+	e9Fqq,
+	eUHj3,
+	eDCwF,
+	emakM,
+	egCKO,
+	eTdwu,
+	eNkCO,
+	e6KXj,
+	edqid,
+	e5l9d,
+	e87jZ,
+	eB85N,
+	eoJXc,
+	etOPI,
+	eTD6U,
+	eIkMG,
+	eGkPW,
+	eRnW7,
+	edoHQ,
+	euyCE,
+	eAupR,
+	e2WbY,
+	e4Pm6,
+	e9jru,
+	e1TRm,
+	ePO5O,
+	e2Aau,
+	eM9Sf,
+	eNSPt,
+	ec7Jh,
+	eAcUA,
+	emXwH,
+	ekQXe,
+	eLKc9,
+	eGXTs,
+	eTF9d,
+	edZFM,
+	eKqVl,
+	emJVB,
+	eaeVI,
+	eKUmp,
+	exUwW,
+	eXB9f,
+	ekbCw,
+	eBVlA,
+	eLY1P,
+	eLVxD,
+	eNcpK, eRNZ7, ejzk8,
+	eGK7l, e3PTy,
+	eg3OP, e02wD,
+	ejeT1,
+	eQDc8,
+	ewjkT, em8Lw, eIIDw, etL7J, eJYdb, eKkxg, eoOKL, e8fjD, e69fG, e9RTc,
+	etrgD, egD3h,
+	eujC6, eneTs, eMRuS, e93FY, etCf6, eywfA, e9fxp, ec31O,
+	euCnD, e88mI, ebiRT, eQzlB, eHAK1, eXo2P, eFBeP, eATvU, eg4QI,
+	ej7gm, edhy1, eYFuT, exCIt, enc66, ezeqO, eNzXv, etmjq, e3N7V,
+	eURqA, eQRDj, eMCTZ,
+	e1Ory, eV23Z,
+	eTjQ5, eProJ, ezIfP, eQ9gX,
+	e4IJP, exdmF, etLTf,
+	egYMB,
+	eRwo9, eWGqn, ebtrg, eGO1Z, efxxa, edHe8, eAT4Z, ewn7d, eKEzb, e9zM6, elkGc, eDBeL,
+	euQw9,
+	e7037, e22dO, evIcH, eGhse, eSMD3, eNZL6, ePDVH, eKB7o, eoDbf, e6BHx, eTisl, eQbAO, e1xv2, evHou, eim3J, eMeZd,
+	e4WkJ, eRU6W, eQeeI,
+	ecJmS, eCLRH,
+	ehcvh, eCnBc, e0fzv, e9vS8,
+	eiolV, ezdUA,
+	eqzGf, exUMm,
+	erpqi, e7rQM,
+	ePzo9, eZUcH, eEBXE, e5k3w, eoqcT,
+	eyQfn, eRuVp, e6k6p,
+	erJmO, e3SeN,
+	e9fOk, eUCRF,
+	e6QyU, ekxC1, e9Scy,
+	ezzmU, eiMZU,
+	e95bO,
+	eDHGW, e5uEF, ekt78, e3LmL, ehpyX, edBCF, edu5f, eAYET, ePqiR, euTaF, eWuxr, eaWBz, eLX9G, ejmXR, eXUjZ, enOzv,
+	e5elt, e1KxB, eNH5d,
+	ehG8h, ebOva,
+	eJ7Ty, er3aO, eCEHX, e3Ua4, eKYFq, eYYgx, eNjYR, eliuT,
+	e6CeF, ewa1y, eMSW5,
+	eETwX, e8D7v,
+	ezmv7, eOzd4,
+	e8t89, egYQs, eMmX4,
+	eYD2u, eYdNf, eiQg0, eXsg3,
+	ewwAT,
+	eXxeq,
+	eLeSq, ebk01, eIPW1,
+	ec9eP,
+	ez0F0, eJcM8,
+	eqSaN, e5ENc, eqVav, efrmK, eKoKD,
+	e4vtH,
+	efb6Q, e79Ks,
+	eQ92R,
+	e3f4g,
+	eb9Ia, erT5x, ekwvm,
+	eBJ6q, ehzCe, eoX2B, e47vo,
+	eHUnx, eRN0V, eihIw,
+	evSXz, eJqRY, eSbJz, entw0, e0wDL, epLBI, ejgoN, eJxf8, etJsE, eAuNK, eArl5, e6CU3,
+	eXhbY, eBycr,
+	eNg2B, eSG5G,
+	e5yC0,
+	eaKgY,
+	eGXSV, eGtYA, eBiD9, egoZm, eIjdb, ewv1j,
+	eusPt, eZzLA,
+	eApD6,
+	eiuBH, e1rfl,
+	eKtJd,
+	eG35W,
+	eMcDp, ewWOE, exfkq,
+	eDVC0, eQId8,
+	eyjoR, eSQcK,
+	eo1tF, ePDZK, eTPhj,
+	e7NhC,
+	ekfOP, eDwTd,
+	ehF0J, eUCGa,
+	eTtDA, enhJj,
+	e1h5i, ecGlH, eIZ5j, eJ5gA, eYRo1, eZ3ij, eNGn1, eGEjn,
+	ecoX8, eeAdx,
+	e2gAq, eJKh8, eaCJL,
+	eFUmw, englZ,
+	epq7c, eQZlG,
+	eEo0j, euHRT,
+	e3WN5, eknvA, ez1Up,
+	eBayr, exgyA,
+	euPT3,
+	eieKs, e9TYq, eqgrG, eyoHV, eMwvZ, ex0Wc, eeAoZ, eclVQ, eijZV, eokXO,
+	ejhgz, e0ncb,
+	esRXv, epVIn, ebmRv, eW1G1, eY78N,
+	eQrVI,
+	evDVM,
+	eq2Rq, eioYp, eezw1,
+	eaAOg,
+	e0Bz0, eCgzy,
+	eRotc,
+	eCagl, egy5m,
+	e2eG2, e5D58, eQWIN, eNiw2, ei1MO, eyJP8, eqscV, eG6V6, e4YEH, eLgFp, eGLhh, e7xNo, eZlVY, eIpZM, eCOBG, eCxkG, e9Jep, eW13C, ew0ap, ePm2L, emK6l, ebHFS, enTdv, eoOUc, eP6Cu, ekkVU, eDRlk, eNd5e,
+	ehy55, eOelJ, elKpJ, eaTOd, eEuUb, eQv8f, edzW0, eAfEw, efrzL,
+	elcKs, ekNTW,
+	e3NpJ, eDL4l, ebp9l,
+	ekX9K, erZq8, e2Q9K, eCLD9, ecBmX, eA7v2, e69ck, eTYuT, e2dnN, eeslK, exIWu, ePMfr, eo0ed, eywGA, eeubY, edTyJ, eZH8n, eNHR9, eV2Wk, ejAUf, eQ1OP, eUFyy, e2k7D, e2huU, eA09N, elxwk, eaGv1, efwMg, eEHwq, eaDkj, e1e4a, e5g2R, erEru, edWxW,
+	ejBQX, eZTOj,
+	eQb3h, ex9we,
+	eVGIg, e89Bb, eVuqf, esbEr, eqIgS,
+	eUlBT, eArwP, eqK52, ewBbE,
+	eOwp4, eNpsw, evPmF, e9k2P, erwYz, eYglF, euE6S, eHW4K, eKaLI, euWVS, eLLPO, eybGH, e7UJD, ewxuK, eME4Q, eRGQI, e0vcF, edHkL, ew9Wz, e6VIo, eZF05, e9rvD, ewCJY, eHlWU, ePDWx, ePUhH,
+	el3uc, eYgLu, evPmL, eG0ZI, ehnb6, e9Fdu, eUZt9, ezBNN, eZoe3, eR07t, ey7Ce, eLCgA, eNslN, ekEey, eMKh4, e3xMP, eoRag, eUdVg, e8RgX, eWFNc, eqvuX, esyop, eHPKO,
+	eJQzE, el3nd, ez2TQ, eqtP2, eVMz9, eN5ik, eaoHO,
+	ekSnl, eoIfl, eAcpD, esmZL, eju45, erypu, ef4Bn,
+	engoN, eeAlj,
+	emYn1, emGil,
+	e42I1, eO1xW,
+	eS4f4, eCzeI, eT25x, eOY16, ePTRy, el3li, e1qRG, eOMcn, epuds, edpGk, eRElp, eM1fP, emLen, e2S0b, eGohj,
+	ed54X, etw9l, eTwJ3,
+	eAshZ, ejnCt, eD6jT,
+	ebJ2s,
+	emPrW,
+	euaSK, eDTVp,
+	e1otD, eCpfc, eM7NA,
+	eCK8D, eAn4m, e7LQ5,
+	ebj3X, efGHF,
+	eBNbx, eIWqk, eS1IW, ejVzV, eqnY8, elljj, e45bq, e79r4, eX7xk,
+	eL6VN, e1uQH, efpQH,
+	e9To8, eNXK2, esfbE, eAF9h, enoyD, edi4l,
+	eAYzV, e0b7t, e7qwH, ek0yy,
+	eRPDF, ejOX2,
+	eXOJX, eEmle, ePPq3, eFfQn,
+	enZp0,
+	eaffA,
+	eoZ7f, edWsy,
+	ekXOq, etxQy,
+	eWi6s, e8e6N,
+	eNyb9,
+	eRw38, eFkkl, elDz1,
+	eQUWb, e3h2x,
+	eZD9P, eoyHP, eeqCb,
+	eHH6M,
+	eeC8n, eSrIW,
+	ehAv0,
+	eXYwW,
+	eeuwg, ea88g, ed6Pu,
+	eAobr, erDg5, emqdo,
+	eLDAO,
+	ebqfF, eMLye, e9JOU, ebT2W,
+	eSId7, eetFn,
+	egA8h, eMnA5, eNwzm,
+	eaj6N,
+	eKGPL, ev2kJ,
+	e5Tp3,
+	eZwt7, eua5i,
+	eg3Qx, ecyQK, ez8lQ,
+	eKCmR, eStyq, eh8qy,
+	ed7L3,
+	eWnNI, exhnf,
+	eF9nU, eqJyj, ew3Sz, eZ3al, ejwPM, e22Nv, eoBfV, eMuq8, e6Qpf, ennIc, e6n7A,
+	e5uDW, e1gpq, e8f2w,
+	eiedT, e4qow,
+	ePzy7,
+	eJL2R,
+	eBeaJ,
+	eZsKh, e3igX,
+	emHkZ, er4tv,
+	ew4CX, ej9lG, eg4Uw, eTH15,
+	enDju, eyna7,
+	ePXC9,
+	eLBAp, eZKgt,
+	eBmHx, ejA96,
+	evunP, eYgrR,
+	eIY2Z, eqvMZ,
+	eQbiU,
+	eNCdc,
+	ey6pM,
+	eKK2D, ekQb4, eepA1,
+	eLcRu, ej4Q3, eh6lN,
+	eSbGj, eJEXS,
+	e68Zw, exA6r, eIPX3, e8Fy8, ebFFj,
+	eUtfC, eLJFp,
+	eWsCR, eMPX2, eWme7,
+	eWNYN, eCnpZ, eptYB, eh0xO, eHb10, eQ72E, e5Nis, ebIWJ, edTLf, efR0s, e0OwG, eZ2tm, eIGsa,
+	eUIeY, eaMPF, eqpnM,
+	eL4Vb, e5vNf,
+	eTjZQ, e1w9i, e1mnz, eBcQ5,
+	eSfPY,
+	eYuzq, eQ3l8, e4k8q,
+	eO9cV, e7u1E,
+	eeisg, eMT3V, eOZbt, eD3GR,
+	e1WJc, eA6tc,
+	eNi3b, ePr3V, ewYtO, eE34t, euSaC, evzB1, e1eGA, eae3U,
+	ektX8, enRBR, eLrBb, eXYzw, eosp5, ec6a4, ejm5Z, eQzAX, eYDkn, efawU, e8pQb, e3XuV, eFBbi, eoazJ, eEK3j, evEZV, eBRIk, enX9z, ePegB, eVzDl,
+	eYkwG, eAZ17, eVzF6, ehbHe, e1UnA, e2qIQ, eP54j, eYhhC, eveYx, ebR07, eyq9Z, e8YzG, e2DY4, eYcy3, eQfYT, eD1yf, eIEVC, eQ7RS, e6XWk,
+	eiwXe, eAw6G,
+	eF4kO, eAvcw, eImpq,
+	eLqfZ, eL6AR, e2rOU,
+	emNcM, ewzfx,
+	e101Z, eLBAy,
+	eaa2o, ekR5f, eGpsX, et7E4, eEtxz,
+	eHMU1, eNALd, eNIms,
+	eCA0I, e0Zfw,
+	ewJzh, erAdF, ezMOE, eOKly,
+	eKjr4, eT3Ks,
+	e5ej8,
+	eZ4OL,
+	eNVkU, effeA, e8NDG,
+	eLdlk,
+	e8AwC, eC1Gl,
+	ebXvG, exg2m,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eHyFz, eUfzY, ePnwx, eyLfu, e0hsD, e3lHB, e0UXh, eUj1Y, eCOFT,
+	etnbf, e1n2G,
+	e8ZTu, eF9lR,
+	ewOsB, eXHJA, ewoeZ,
+	eRGi6,
+	eAukx, espSC,
+	eTtuD,
+	e7HDc, et6zY, eJHq1,
+	eE0be, ekZ8g, eCMyV, eYKOr, eIDPg,
+	eQfzD,
+	enIVj,
+	ejrDg,
+	eC6ud, eJND2,
+	eEkMi, eJADZ, e0w4H, e3D4k,
+	e2JX4, eCELF, ekBJY, eSQE9,
+	eHXFA, eCmYe,
+	eqTbS, e0jGW, eVTvs, e3zLb, eg8e0,
+	eDs1w, eToN4,
+	eN4GP,
+	ekJc9, enEyT,
+	ev4Z4, eDcUN, ePGM9, ejT0X, eRrX7, erUOR, endsZ, eK8dc, ey1ym,
+	eoPot,
+	eq9Hs, eDeEv, eTCkA, eKa07,
+	eS4SE,
+	ePeUI, eqH6q,
+	eDHqJ,
+	eJ3bx, e3JIA, eHS1o, eXjSX,
+	ewfF5, eJZyf,
+	eD8WL, eNn99, e5yUv, eKZcs, eOKRC,
+	eDN2o, ehzQA, e80wf, epvS0,
+	eOIlt, eZPY8, ePCKT, eLupp, e2F4i,
+	esL2n, exvGM,
+	eZFGY, elu36,
+	eInXU,
+	egDB0, eY71p, e9SuB, el1fV,
+	eOQNN, eQCTP,
+	eCMDq, eSHYH, eotHN,
+	eWsGC, eamzC, ekVy8,
+	eAIWF,
+	eovCU, etS2C, ezW1a,
+	eUIGz, eQ2hi,
+	elp0M, e5UQr, edfNZ,
+	exfah, ezLI3,
+	erG73, eHS3p, e4vFi, erBk7,
+	eofea,
+	eMXIE, eyp1U, eX0HP,
+	et9iO,
+	eYFlw, e2nuo, eUYXH,
+	eE806,
+	eweCj, eQcfa,
+	ed4SM, eSvBE,
+	eAlgp, eCrjS,
+	e8w6R, eFuA8,
+	eYw3j, eDvD2, e8DXZ, ehyHa, eMauf,
+	euobc, e6nZ3,
+	eCqpT, esTt0, exqUp, exvfF, eFPIX, ede16, eE6n7, ePahg, eR1DZ, eMKbw, eX29l, eijgw,
+	esYke, ew0fJ,
+	ew6DH, e5BoZ, eBxls,
+	e3Eup, e57RU, ecOIZ,
+	eFqVq, ejsFs, ea226, easqM, eIePq, eEeNp, eieDt, eTu49, ePro1,
+	evu07, e7kIh,
+	extqj, ekDP8, ejyRo, eRyc0, eACwI, eb493, eis6V, eAX6M, enZIe, eGi6N, eAXEV, eE8FS,
+	efAHC, eVVqM,
+	eaNru, eHgEZ, eQl9g, e2nP7, eeiFF,
+	eLldA, e8YcC,
+	e51jx, eqUla, eM9jf, egCfu, eNiCg, eVoNT,
+	eCNXy, epAf9,
+	eIbKH, eECj6, e4P60, ehlhl, eNlST, erg15,
+	eklof, ee3AC,
+	enmcW, e16F0, eAhvq, ew7wV, ey0uq, e0c2k, ev8Kb, eTQwi, eQ8Jf, e5RIT, e9Yoj, e6F2V, ejEZZ, e8jgy, eeq0y, ehHVB, e5bkW, ecFsP, eYaI7, eV7Wc, e1ysy, ed9kU, eOBOS, eoIC6, eiYQU,
+	erZ3X, eimrK,
+	eU604, eiz9Q, e0Tlj, e84jK, e8NAh, eD2ei, ek1gQ, eR30N, eApcP, e6jTO, eeEBQ, eWKMW, eoHjA, emSIo, e2xG3, eyQRL, ehUXp, ekCl6, exRBJ,
+	eeVoV, eTF1Q,
+	ehPbr, ecmJK, ecYf2,
+	eapL3, eRLhC, eXIlZ,
+	eqjpW, edLQY, eZDkI, eXO8c, er7HX, e9Yyn, egnio, elgZO, e4z1T, eYQdZ, eGq9z, enSPC,
+	eRtYC, ef2Sw,
+	e2bJn, eP31B, eNG1X, eeoN9, eTPgY, evr2H, edkKO, esEsC, eoswC, eXLtA, eGfT6, eeO7Z, etsVI, ePg5Z, evxAR, euTbh, efYb3, e1MPm,
+	e5qnI, eXZtl,
+	ePptG, eeBSf, egExD, eWqqq, e7Ou3, eli2O, eOZ6D,
+	e4CFo, e3WVY, eaiM8,
+	eblLv, ecJ7u, e5adB, e1UDo, ef6OD, eVT8A, eEAXo,
+	etj5y, eomYH,
+	eBAMC, eGHns, eTzQI, e6pxa, enexY, e79Fq, estPF,
+	eWivM, eAB6G, edD3r,
+	efIwK,
+	ehxXu, ejXXj, e5EUh,
+	e76RU, eHkbW, e4OIl, eD5X6, ej4dV, e0oEm,
+	et82x,
+	emAeT, ePKEh,
+	e4j2v,
+	eL7tA, e5ljN,
+	eevxz,
+	eU60K, eZtr3,
+	eCPVi,
+	ev7eH, ekZCi,
+	eaF8O,
+	ebOMq, evbjZ, eBpND,
+	eJUn8,
+	e7UIn, efOmt,
+	eZaTO,
+	e4S8O, emCXy,
+	eeAIf, eog6l,
+	e52SL, eadLr,
+	ej5L3, efXe1,
+	ebVeH, eI13s, eUd8N,
+	eVQva,
+	eKfFl, e6PEq,
+	ehL69,
+	em7vC, eBeQf,
+	e5Jmk,
+	ebnfy,
+	eMUll,
+	eVr6d, eICw5, ehykM,
+	eS2kC,
+	efz81, eLYmU, ekijE, eOmJa, ejs1S,
+	ehTIJ, eSU68, es1t0,
+	ezY0f, erzYO, ejSOE, e34Iq,
+	eZuBJ, etgKl, ej0nq,
+	eDyEe, eKpNb, eppTU, eMOz3,
+	eaYGE, egcAI, eZoA3,
+	euZ5l, eDO1H, eLEH8, e4Zi9, e0EZj,
+	ei6LY, enpm8, eHzMz,
+	ee75S, eqj3c, e5Vy2, eadQc,
+	ee1iQ, erDdx, ewJl8,
+	epE2P, e1BDQ, e71NZ, e1L8x,
+	eI1mE, e4QNp, e2Bsm,
+	eKXR1, ex3is, eySCP, eceaD,
+	eMfJV, e4VyZ, eULkf,
+	ePAz3, egy4s, eiT24, esUZg, eR3cG,
+	eOUiX, eJf4n, e15KT,
+	e9AEG, e1Teu, eI5XE,
+	eRI3h, e3ZRK, e8SGj,
+	enZt8, etsq1, eP1Fr, e9Kvs,
+	eg0MU, eT7WY, ejAwX,
+	euHZo, eo0T9, eCN4C, eZz9U, es0pK,
+	eRP9b, eibCt, excg0, e0mcJ,
+	ezIHl, eVUw2, eBRAb, eJ6Sd, eM5MN, eh7x4,
+	eFTnL, eunfA, eMzBG,
+	efCWv, eEIkK, ejCnf, exBQH, edTGV, eSeI0, e4UIC, epA9V,
+	eGWxR, eWSAd, e14Rb,
+	e4ot8, eFoZq, eae9U, eDLIm,
+	emF7j, ekWOf, eqYFv, eQgzF,
+	eV8pG, eo3zK, eeRAE,
+	e5k37, eqT9r, eKqNK,
+	e9gyk, e9jHt,
+	eMhWg, exWH3,
+	e0UR2, eLHGG, emTl8,
+	e7RTM, e8KyU, eZSYr,
+	eBWVE, eP86O, eX7YE, e08LY,
+	efpbD, eY9ff, eEWfs,
+	eQHLn, eMYs9, e01ri, eVTKu, ecqOS, eMEmD,
+	eWbPt, eiSRS, e2Pp9,
+	ezvVF, ecmVs, e6QZ8,
+	eaYFy,
+	esbLy, ew2Y2, eIC84,
+	erIx2,
+	eBvNn, eqru3, e76A4,
+	eSAHc,
+	eCGnM, eKswC, e3pvk, ecDTq,
+	e4mZq,
+	eKu6E, e1Qj2, eBppx,
+	e8lnQ,
+	eAfCY, eJvSe, eWtMj,
+	elDVm,
+	ei9dW, etz9J,
+	eNJ65,
+	ehMMf, ecMOe, edNYC,
+	ebU34,
+	evLig, eqAec,
+	e7MRd,
+	eK1Rk, eZ58Y,
+	er2zK, ea4Fg,
+	ecEhg, ewDgO, eVMNR,
+	eMXY4, eVFrc, ed6CY,
+	eGjyu, eW2HO, eLrPn,
+	eL9dF, eJm3G, ee850,
+	e76rh, eXoW4, egNX1, eKlvh, ez7KT,
+	eYm4e, eXAmo, e9sPu,
+	eB5MQ, eTf4A, eCjMc, eQVEx,
+	eOswT, e09RX, e20O9,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	ecNOq, ezlQF,
+	ebraG, eTDGz,
+	eNlUt, eL2Hr,
+	eBcue,
+	e4oRA, eOVk0, eaQ1o,
+	eOHik, eUKX1,
+	eDlyG, eX2zo, eK9MQ,
+	eMyAn,
+	eHGHT, enM3i,
+	eJ5BC, ekrbp,
+	eAxa8, ekTWj,
+	euxGA,
+	eGWAb, eOUfp,
+	enkbZ, ePT8H,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eTAYz, eacwC, eMR6F, ea8LB, ego6F, e2gr7, eKLbt, erUc3, exoDK, edBSo, ep6jf, eg1ad,
+	eHjMA, eyEZF,
+	eS3Ed, ewCKc, ezQhg, eUtzg, e9TBN, etdu1, ezpKJ, ejqMC, eSWPT, eq6XU,
+	e4iSF, evaKM,
+	eVBH8, ee2qx, e7UQx, etiqO, eCrsa,
+	eRY4Q, eEPkp,
+	edfwS, eZ6Lg, eyqyA, eFFwB, eqyJb, eRxuY,
+	eq9yK, eb7jf,
+	eNpqK, eNPkJ, ehm2M, e04SQ, eVrfR, eo3E7, eVwCw, ewJcJ, e4OvQ, emYmQ, evgQR, ecUp7, ehiFC, eRsez, eZOTg, e9vjq, erkKI, eQlEO, eRTpK, ehG6U, eJYac, eY3IL, e7ES6, eSQ1K, e4neb,
+	eihVD, eoiOw,
+	e37qT, eapvd, eRx96, eM5R0, ePJvA, e2HFd,
+	ewssv, ehKql,
+	e9fla, epUIo, eaFaq, es4Qf,
+	e7jxO,
+	eYWXH, eGIeA, eSUHE, eFhVn, eG48d, enprm, egv4v, eHyzR, e4CHD, ebboF, e1E1X, e1SEH, eZKU1, eHjCx, eprbH, e2KYs, e2meG, ewAjx, eJTA5,
+	eZ5Yq, eGyaC,
+	eDgN1, efJ0R, eIOEs, ewEni, eF0CQ, e7PVn, eohCb, eXv29, emSmJ,
+	epqC9, eEd4r smithy.SchemaExtensions
+
+var in8mf = n("AssociateAppBlockBuilderAppBlock")
+var i5l14 = n("AssociateApplicationFleet")
+var iFaLz = n("AssociateApplicationToEntitlement")
+var iqyzZ = n("AssociateFleet")
+var icc20 = n("AssociateSoftwareToImageBuilder")
+var iZpO6 = n("BatchAssociateUserStack")
+var id3RN = n("BatchDisassociateUserStack")
+var iI2v0 = n("CopyImage")
+var ieJym = n("CreateAppBlock")
+var iXYaX = n("CreateAppBlockBuilder")
+var i86ut = n("CreateAppBlockBuilderStreamingURL")
+var i3gdN = n("CreateApplication")
+var i9dRN = n("CreateDirectoryConfig")
+var i0jbW = n("CreateEntitlement")
+var ikE8h = n("CreateExportImageTask")
+var iFrOj = n("CreateFleet")
+var ifZKF = n("CreateImageBuilder")
+var iy1J0 = n("CreateImageBuilderStreamingURL")
+var i8zCZ = n("CreateImportedImage")
+var i7Lqv = n("CreateStack")
+var iqOYx = n("CreateStreamingURL")
+var iqNFE = n("CreateThemeForStack")
+var i6xVy = n("CreateUpdatedImage")
+var iHCGa = n("CreateUsageReportSubscription")
+var iasjA = n("CreateUser")
+var iTLCi = n("DeleteAppBlock")
+var iICFn = n("DeleteAppBlockBuilder")
+var iE6nC = n("DeleteApplication")
+var iIIug = n("DeleteDirectoryConfig")
+var inAJR = n("DeleteEntitlement")
+var iGvjJ = n("DeleteFleet")
+var iL5dt = n("DeleteImage")
+var iUjWf = n("DeleteImageBuilder")
+var i9tOn = n("DeleteImagePermissions")
+var ivIB7 = n("DeleteStack")
+var iV9T2 = n("DeleteThemeForStack")
+var i5K4b = n("DeleteUsageReportSubscription")
+var iP3Ut = n("DeleteUser")
+var iDYsG = n("DescribeAppBlockBuilderAppBlockAssociations")
+var iyj3r = n("DescribeAppBlockBuilders")
+var iGdux = n("DescribeAppBlocks")
+var iCvxb = n("DescribeApplicationFleetAssociations")
+var iv9F0 = n("DescribeApplications")
+var iNG3A = n("DescribeAppLicenseUsage")
+var i9Fqq = n("DescribeDirectoryConfigs")
+var iUHj3 = n("DescribeEntitlements")
+var iDCwF = n("DescribeFleets")
+var imakM = n("DescribeImageBuilders")
+var igCKO = n("DescribeImagePermissions")
+var iTdwu = n("DescribeImages")
+var iNkCO = n("DescribeSessions")
+var i6KXj = n("DescribeSoftwareAssociations")
+var idqid = n("DescribeStacks")
+var i5l9d = n("DescribeThemeForStack")
+var i87jZ = n("DescribeUsageReportSubscriptions")
+var iB85N = n("DescribeUsers")
+var ioJXc = n("DescribeUserStackAssociations")
+var itOPI = n("DisableUser")
+var iTD6U = n("DisassociateAppBlockBuilderAppBlock")
+var iIkMG = n("DisassociateApplicationFleet")
+var iGkPW = n("DisassociateApplicationFromEntitlement")
+var iRnW7 = n("DisassociateFleet")
+var idoHQ = n("DisassociateSoftwareFromImageBuilder")
+var iuyCE = n("DrainSessionInstance")
+var iAupR = n("EnableUser")
+var i2WbY = n("ExpireSession")
+var i4Pm6 = n("GetExportImageTask")
+var i9jru = n("ListAssociatedFleets")
+var i1TRm = n("ListAssociatedStacks")
+var iPO5O = n("ListEntitledApplications")
+var i2Aau = n("ListExportImageTasks")
+var iM9Sf = n("ListTagsForResource")
+var iNSPt = n("StartAppBlockBuilder")
+var ic7Jh = n("StartFleet")
+var iAcUA = n("StartImageBuilder")
+var imXwH = n("StartSoftwareDeploymentToImageBuilder")
+var ikQXe = n("StopAppBlockBuilder")
+var iLKc9 = n("StopFleet")
+var iGXTs = n("StopImageBuilder")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iKqVl = n("UpdateAppBlockBuilder")
+var imJVB = n("UpdateApplication")
+var iaeVI = n("UpdateDirectoryConfig")
+var iKUmp = n("UpdateEntitlement")
+var ixUwW = n("UpdateFleet")
+var iXB9f = n("UpdateImageBuilder")
+var ikbCw = n("UpdateImagePermissions")
+var iBVlA = n("UpdateStack")
+var iLY1P = n("UpdateThemeForStack")
+var iLVxD = n("PhotonAdminProxyService")
+var iNcpK = n("AccessEndpoint")
+var iGK7l = n("AccessEndpointList")
+var ig3OP = n("AccessEndpointType")
+var ijeT1 = n("AccountName")
+var iQDc8 = n("AccountPassword")
+var iwjkT = n("Action")
+var itrgD = n("AdminAppLicenseUsageList")
+var iujC6 = n("AdminAppLicenseUsageRecord")
+var iuCnD = n("AgentAccessConfig")
+var ij7gm = n("AgentAccessConfigForUpdate")
+var iURqA = n("AgentAccessSetting")
+var i1Ory = n("AgentAccessSettingList")
+var iTjQ5 = n("AgentAction")
+var i4IJP = n("AgentSoftwareVersion")
+var igYMB = n("AmiName")
+var iRwo9 = n("AppBlock")
+var iuQw9 = n("AppBlockArn")
+var i7037 = n("AppBlockBuilder")
+var i4WkJ = n("AppBlockBuilderAppBlockAssociation")
+var icJmS = n("AppBlockBuilderAppBlockAssociationsList")
+var ihcvh = n("AppBlockBuilderAttribute")
+var iiolV = n("AppBlockBuilderAttributes")
+var iqzGf = n("AppBlockBuilderList")
+var irpqi = n("AppBlockBuilderPlatformType")
+var iPzo9 = n("AppBlockBuilderState")
+var iyQfn = n("AppBlockBuilderStateChangeReason")
+var irJmO = n("AppBlockBuilderStateChangeReasonCode")
+var i9fOk = n("AppBlocks")
+var i6QyU = n("AppBlockState")
+var izzmU = n("AppCatalogConfig")
+var i95bO = n("AppDisplayName")
+var iDHGW = n("Application")
+var i5elt = n("ApplicationAttribute")
+var ihG8h = n("ApplicationAttributes")
+var iJ7Ty = n("ApplicationConfig")
+var i6CeF = n("ApplicationFleetAssociation")
+var iETwX = n("ApplicationFleetAssociationList")
+var izmv7 = n("Applications")
+var i8t89 = n("ApplicationSettings")
+var iYD2u = n("ApplicationSettingsResponse")
+var iwwAT = n("AppName")
+var iXxeq = n("AppstreamAgentVersion")
+var iLeSq = n("AppVisibility")
+var ic9eP = n("Arn")
+var iz0F0 = n("ArnList")
+var iqSaN = n("AuthenticationType")
+var i4vtH = n("AwsAccountId")
+var ifb6Q = n("AwsAccountIdList")
+var iQ92R = n("Boolean")
+var i3f4g = n("BooleanObject")
+var ib9Ia = n("CertificateBasedAuthProperties")
+var iBJ6q = n("CertificateBasedAuthStatus")
+var iHUnx = n("ComputeCapacity")
+var ivSXz = n("ComputeCapacityStatus")
+var iXhbY = n("ConcurrentModificationException")
+var iNg2B = n("ContentRedirection")
+var i5yC0 = n("DescribeImagesMaxResults")
+var iaKgY = n("Description")
+var iGXSV = n("DirectoryConfig")
+var iusPt = n("DirectoryConfigList")
+var iApD6 = n("DirectoryName")
+var iiuBH = n("DirectoryNameList")
+var iKtJd = n("DisplayName")
+var iG35W = n("Domain")
+var iMcDp = n("DomainJoinInfo")
+var iDVC0 = n("DomainList")
+var iyjoR = n("DryRunOperationException")
+var io1tF = n("DynamicAppProvidersEnabled")
+var i7NhC = n("EmbedHostDomain")
+var ikfOP = n("EmbedHostDomains")
+var ihF0J = n("EntitledApplication")
+var iTtDA = n("EntitledApplicationList")
+var i1h5i = n("Entitlement")
+var icoX8 = n("EntitlementAlreadyExistsException")
+var i2gAq = n("EntitlementAttribute")
+var iFUmw = n("EntitlementAttributeList")
+var ipq7c = n("EntitlementList")
+var iEo0j = n("EntitlementNotFoundException")
+var i3WN5 = n("ErrorDetails")
+var iBayr = n("ErrorDetailsList")
+var iuPT3 = n("ErrorMessage")
+var iieKs = n("ExportImageTask")
+var ijhgz = n("ExportImageTasks")
+var isRXv = n("ExportImageTaskState")
+var iQrVI = n("FeedbackURL")
+var ivDVM = n("FilePath")
+var iq2Rq = n("Filter")
+var iaAOg = n("FilterName")
+var i0Bz0 = n("Filters")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var i2eG2 = n("Fleet")
+var ihy55 = n("FleetAttribute")
+var ilcKs = n("FleetAttributes")
+var i3NpJ = n("FleetError")
+var ikX9K = n("FleetErrorCode")
+var ijBQX = n("FleetErrors")
+var iQb3h = n("FleetList")
+var iVGIg = n("FleetState")
+var iUlBT = n("FleetType")
+var iOwp4 = n("Image")
+var il3uc = n("ImageBuilder")
+var iJQzE = n("ImageBuilderAgentAccessConfig")
+var ikSnl = n("ImageBuilderAgentAccessConfigForUpdate")
+var ingoN = n("ImageBuilderAttribute")
+var imYn1 = n("ImageBuilderAttributes")
+var i42I1 = n("ImageBuilderList")
+var iS4f4 = n("ImageBuilderState")
+var id54X = n("ImageBuilderStateChangeReason")
+var iAshZ = n("ImageBuilderStateChangeReasonCode")
+var ibJ2s = n("ImageImportDescription")
+var imPrW = n("ImageImportDisplayName")
+var iuaSK = n("ImageList")
+var i1otD = n("ImagePermissions")
+var iCK8D = n("ImageSharedWithOthers")
+var ibj3X = n("ImageSoftwareMetadata")
+var iBNbx = n("ImageState")
+var iL6VN = n("ImageStateChangeReason")
+var i9To8 = n("ImageStateChangeReasonCode")
+var iAYzV = n("ImageType")
+var iRPDF = n("IncompatibleImageException")
+var iXOJX = n("InstanceDrainStatus")
+var inZp0 = n("InstanceType")
+var iaffA = n("Integer")
+var ioZ7f = n("InvalidAccountStatusException")
+var ikXOq = n("InvalidParameterCombinationException")
+var iWi6s = n("InvalidRoleException")
+var iNyb9 = n("KmsKeyArn")
+var iRw38 = n("LastReportGenerationExecutionError")
+var iQUWb = n("LastReportGenerationExecutionErrors")
+var iZD9P = n("LatestAppstreamAgentVersion")
+var iHH6M = n("LaunchParameters")
+var ieC8n = n("LimitExceededException")
+var ihAv0 = n("Long")
+var iXYwW = n("MaxResults")
+var ieuwg = n("MessageAction")
+var iAobr = n("Metadata")
+var iLDAO = n("Name")
+var ibqfF = n("NetworkAccessConfiguration")
+var iSId7 = n("NetworkOptimizerConfiguration")
+var igA8h = n("NetworkOptimizerStatus")
+var iaj6N = n("NvidiaGridDriverVersion")
+var iKGPL = n("OperationNotPermittedException")
+var i5Tp3 = n("OrganizationalUnitDistinguishedName")
+var iZwt7 = n("OrganizationalUnitDistinguishedNamesList")
+var ig3Qx = n("PackagingType")
+var iKCmR = n("Permission")
+var id7L3 = n("PhotonAmiId")
+var iWnNI = n("Platforms")
+var iF9nU = n("PlatformType")
+var i5uDW = n("PreferredProtocol")
+var iiedT = n("ProcessCompatibilityList")
+var iPzy7 = n("ProcessImageName")
+var iJL2R = n("RedirectURL")
+var iBeaJ = n("RegionName")
+var iZsKh = n("RequestLimitExceededException")
+var imHkZ = n("ResourceAlreadyExistsException")
+var iw4CX = n("ResourceError")
+var inDju = n("ResourceErrors")
+var iPXC9 = n("ResourceIdentifier")
+var iLBAp = n("ResourceInUseException")
+var iBmHx = n("ResourceNotAvailableException")
+var ivunP = n("ResourceNotFoundException")
+var iIY2Z = n("RuntimeValidationConfig")
+var iQbiU = n("S3Bucket")
+var iNCdc = n("S3BucketArn")
+var iy6pM = n("S3Key")
+var iKK2D = n("S3Location")
+var iLcRu = n("ScreenImageFormat")
+var iSbGj = n("ScreenResolution")
+var i68Zw = n("ScriptDetails")
+var iUtfC = n("SecurityGroupIdList")
+var iWsCR = n("ServiceAccountCredentials")
+var iWNYN = n("Session")
+var iUIeY = n("SessionConnectionState")
+var iL4Vb = n("SessionList")
+var iTjZQ = n("SessionState")
+var iSfPY = n("SettingsGroup")
+var iYuzq = n("SharedImagePermissions")
+var iO9cV = n("SharedImagePermissionsList")
+var ieisg = n("SoftwareAssociations")
+var i1WJc = n("SoftwareAssociationsList")
+var iNi3b = n("SoftwareDeploymentStatus")
+var iktX8 = n("Stack")
+var iYkwG = n("StackAttribute")
+var iiwXe = n("StackAttributes")
+var iF4kO = n("StackError")
+var iLqfZ = n("StackErrorCode")
+var imNcM = n("StackErrors")
+var i101Z = n("StackList")
+var iaa2o = n("StorageConnector")
+var iHMU1 = n("StorageConnectorAuthentication")
+var iCA0I = n("StorageConnectorList")
+var iwJzh = n("StorageConnectorType")
+var iKjr4 = n("StreamingExperienceSettings")
+var i5ej8 = n("StreamingUrl")
+var iZ4OL = n("StreamingUrlUserId")
+var iNVkU = n("StreamView")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var ibXvG = n("SubnetIdList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iHyFz = n("Theme")
+var itnbf = n("ThemeAttribute")
+var i8ZTu = n("ThemeAttributes")
+var iwOsB = n("ThemeFooterLink")
+var iRGi6 = n("ThemeFooterLinkDisplayName")
+var iAukx = n("ThemeFooterLinks")
+var iTtuD = n("ThemeFooterLinkURL")
+var i7HDc = n("ThemeState")
+var iE0be = n("ThemeStyling")
+var iQfzD = n("ThemeTitleText")
+var inIVj = n("Timestamp")
+var ijrDg = n("UrlPattern")
+var iC6ud = n("UrlPatternList")
+var iEkMi = n("UrlRedirectionConfig")
+var i2JX4 = n("UsageReportExecutionErrorCode")
+var iHXFA = n("UsageReportSchedule")
+var iqTbS = n("UsageReportSubscription")
+var iDs1w = n("UsageReportSubscriptionList")
+var iN4GP = n("UsbDeviceFilterString")
+var ikJc9 = n("UsbDeviceFilterStrings")
+var iv4Z4 = n("User")
+var ioPot = n("UserAttributeValue")
+var iq9Hs = n("UserControlMode")
+var iS4SE = n("UserId")
+var iPeUI = n("UserList")
+var iDHqJ = n("Username")
+var iJ3bx = n("UserSetting")
+var iwfF5 = n("UserSettingList")
+var iD8WL = n("UserStackAssociation")
+var iDN2o = n("UserStackAssociationError")
+var iOIlt = n("UserStackAssociationErrorCode")
+var isL2n = n("UserStackAssociationErrorList")
+var iZFGY = n("UserStackAssociationList")
+var iInXU = n("UUID")
+var igDB0 = n("VisibilityType")
+var iOQNN = n("VolumeConfig")
+var iCMDq = n("VpcConfig")
+var iWsGC = n("WebAuthnRedirection")
+var iAIWF = n("WorkspaceImageId")
+var iovCU = n("AssociateAppBlockBuilderAppBlockRequest")
+var iUIGz = n("AssociateAppBlockBuilderAppBlockResult")
+var ilp0M = n("AssociateApplicationFleetRequest")
+var ixfah = n("AssociateApplicationFleetResult")
+var irG73 = n("AssociateApplicationToEntitlementRequest")
+var iofea = n("AssociateApplicationToEntitlementResult")
+var iMXIE = n("AssociateFleetRequest")
+var it9iO = n("AssociateFleetResult")
+var iYFlw = n("AssociateSoftwareToImageBuilderRequest")
+var iE806 = n("AssociateSoftwareToImageBuilderResult")
+var iweCj = n("BatchAssociateUserStackRequest")
+var id4SM = n("BatchAssociateUserStackResult")
+var iAlgp = n("BatchDisassociateUserStackRequest")
+var i8w6R = n("BatchDisassociateUserStackResult")
+var iYw3j = n("CopyImageRequest")
+var iuobc = n("CopyImageResponse")
+var iCqpT = n("CreateAppBlockBuilderRequest")
+var isYke = n("CreateAppBlockBuilderResult")
+var iw6DH = n("CreateAppBlockBuilderStreamingURLRequest")
+var i3Eup = n("CreateAppBlockBuilderStreamingURLResult")
+var iFqVq = n("CreateAppBlockRequest")
+var ivu07 = n("CreateAppBlockResult")
+var ixtqj = n("CreateApplicationRequest")
+var ifAHC = n("CreateApplicationResult")
+var iaNru = n("CreateDirectoryConfigRequest")
+var iLldA = n("CreateDirectoryConfigResult")
+var i51jx = n("CreateEntitlementRequest")
+var iCNXy = n("CreateEntitlementResult")
+var iIbKH = n("CreateExportImageTaskRequest")
+var iklof = n("CreateExportImageTaskResult")
+var inmcW = n("CreateFleetRequest")
+var irZ3X = n("CreateFleetResult")
+var iU604 = n("CreateImageBuilderRequest")
+var ieVoV = n("CreateImageBuilderResult")
+var ihPbr = n("CreateImageBuilderStreamingURLRequest")
+var iapL3 = n("CreateImageBuilderStreamingURLResult")
+var iqjpW = n("CreateImportedImageRequest")
+var iRtYC = n("CreateImportedImageResult")
+var i2bJn = n("CreateStackRequest")
+var i5qnI = n("CreateStackResult")
+var iPptG = n("CreateStreamingURLRequest")
+var i4CFo = n("CreateStreamingURLResult")
+var iblLv = n("CreateThemeForStackRequest")
+var itj5y = n("CreateThemeForStackResult")
+var iBAMC = n("CreateUpdatedImageRequest")
+var iWivM = n("CreateUpdatedImageResult")
+var ifIwK = n("CreateUsageReportSubscriptionRequest")
+var ihxXu = n("CreateUsageReportSubscriptionResult")
+var i76RU = n("CreateUserRequest")
+var it82x = n("CreateUserResult")
+var imAeT = n("DeleteAppBlockBuilderRequest")
+var i4j2v = n("DeleteAppBlockBuilderResult")
+var iL7tA = n("DeleteAppBlockRequest")
+var ievxz = n("DeleteAppBlockResult")
+var iU60K = n("DeleteApplicationRequest")
+var iCPVi = n("DeleteApplicationResult")
+var iv7eH = n("DeleteDirectoryConfigRequest")
+var iaF8O = n("DeleteDirectoryConfigResult")
+var ibOMq = n("DeleteEntitlementRequest")
+var iJUn8 = n("DeleteEntitlementResult")
+var i7UIn = n("DeleteFleetRequest")
+var iZaTO = n("DeleteFleetResult")
+var i4S8O = n("DeleteImageBuilderRequest")
+var ieAIf = n("DeleteImageBuilderResult")
+var i52SL = n("DeleteImageRequest")
+var ij5L3 = n("DeleteImageResult")
+var ibVeH = n("DeleteImagePermissionsRequest")
+var iVQva = n("DeleteImagePermissionsResult")
+var iKfFl = n("DeleteStackRequest")
+var ihL69 = n("DeleteStackResult")
+var im7vC = n("DeleteThemeForStackRequest")
+var i5Jmk = n("DeleteThemeForStackResult")
+var ibnfy = n("DeleteUsageReportSubscriptionRequest")
+var iMUll = n("DeleteUsageReportSubscriptionResult")
+var iVr6d = n("DeleteUserRequest")
+var iS2kC = n("DeleteUserResult")
+var ifz81 = n("DescribeAppBlockBuilderAppBlockAssociationsRequest")
+var ihTIJ = n("DescribeAppBlockBuilderAppBlockAssociationsResult")
+var izY0f = n("DescribeAppBlockBuildersRequest")
+var iZuBJ = n("DescribeAppBlockBuildersResult")
+var iDyEe = n("DescribeAppBlocksRequest")
+var iaYGE = n("DescribeAppBlocksResult")
+var iuZ5l = n("DescribeApplicationFleetAssociationsRequest")
+var ii6LY = n("DescribeApplicationFleetAssociationsResult")
+var ie75S = n("DescribeApplicationsRequest")
+var ie1iQ = n("DescribeApplicationsResult")
+var ipE2P = n("DescribeAppLicenseUsageRequest")
+var iI1mE = n("DescribeAppLicenseUsageResult")
+var iKXR1 = n("DescribeDirectoryConfigsRequest")
+var iMfJV = n("DescribeDirectoryConfigsResult")
+var iPAz3 = n("DescribeEntitlementsRequest")
+var iOUiX = n("DescribeEntitlementsResult")
+var i9AEG = n("DescribeFleetsRequest")
+var iRI3h = n("DescribeFleetsResult")
+var inZt8 = n("DescribeImageBuildersRequest")
+var ig0MU = n("DescribeImageBuildersResult")
+var iuHZo = n("DescribeImagePermissionsRequest")
+var iRP9b = n("DescribeImagePermissionsResult")
+var izIHl = n("DescribeImagesRequest")
+var iFTnL = n("DescribeImagesResult")
+var ifCWv = n("DescribeSessionsRequest")
+var iGWxR = n("DescribeSessionsResult")
+var i4ot8 = n("DescribeSoftwareAssociationsRequest")
+var imF7j = n("DescribeSoftwareAssociationsResult")
+var iV8pG = n("DescribeStacksRequest")
+var i5k37 = n("DescribeStacksResult")
+var i9gyk = n("DescribeThemeForStackRequest")
+var iMhWg = n("DescribeThemeForStackResult")
+var i0UR2 = n("DescribeUsageReportSubscriptionsRequest")
+var i7RTM = n("DescribeUsageReportSubscriptionsResult")
+var iBWVE = n("DescribeUsersRequest")
+var ifpbD = n("DescribeUsersResult")
+var iQHLn = n("DescribeUserStackAssociationsRequest")
+var iWbPt = n("DescribeUserStackAssociationsResult")
+var izvVF = n("DisableUserRequest")
+var iaYFy = n("DisableUserResult")
+var isbLy = n("DisassociateAppBlockBuilderAppBlockRequest")
+var irIx2 = n("DisassociateAppBlockBuilderAppBlockResult")
+var iBvNn = n("DisassociateApplicationFleetRequest")
+var iSAHc = n("DisassociateApplicationFleetResult")
+var iCGnM = n("DisassociateApplicationFromEntitlementRequest")
+var i4mZq = n("DisassociateApplicationFromEntitlementResult")
+var iKu6E = n("DisassociateFleetRequest")
+var i8lnQ = n("DisassociateFleetResult")
+var iAfCY = n("DisassociateSoftwareFromImageBuilderRequest")
+var ilDVm = n("DisassociateSoftwareFromImageBuilderResult")
+var ii9dW = n("DrainSessionInstanceRequest")
+var iNJ65 = n("DrainSessionInstanceResult")
+var ihMMf = n("EnableUserRequest")
+var ibU34 = n("EnableUserResult")
+var ivLig = n("ExpireSessionRequest")
+var i7MRd = n("ExpireSessionResult")
+var iK1Rk = n("GetExportImageTaskRequest")
+var ir2zK = n("GetExportImageTaskResult")
+var icEhg = n("ListAssociatedFleetsRequest")
+var iMXY4 = n("ListAssociatedFleetsResult")
+var iGjyu = n("ListAssociatedStacksRequest")
+var iL9dF = n("ListAssociatedStacksResult")
+var i76rh = n("ListEntitledApplicationsRequest")
+var iYm4e = n("ListEntitledApplicationsResult")
+var iB5MQ = n("ListExportImageTasksRequest")
+var iOswT = n("ListExportImageTasksResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var icNOq = n("StartAppBlockBuilderRequest")
+var ibraG = n("StartAppBlockBuilderResult")
+var iNlUt = n("StartFleetRequest")
+var iBcue = n("StartFleetResult")
+var i4oRA = n("StartImageBuilderRequest")
+var iOHik = n("StartImageBuilderResult")
+var iDlyG = n("StartSoftwareDeploymentToImageBuilderRequest")
+var iMyAn = n("StartSoftwareDeploymentToImageBuilderResult")
+var iHGHT = n("StopAppBlockBuilderRequest")
+var iJ5BC = n("StopAppBlockBuilderResult")
+var iAxa8 = n("StopFleetRequest")
+var iuxGA = n("StopFleetResult")
+var iGWAb = n("StopImageBuilderRequest")
+var inkbZ = n("StopImageBuilderResult")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iTAYz = n("UpdateAppBlockBuilderRequest")
+var iHjMA = n("UpdateAppBlockBuilderResult")
+var iS3Ed = n("UpdateApplicationRequest")
+var i4iSF = n("UpdateApplicationResult")
+var iVBH8 = n("UpdateDirectoryConfigRequest")
+var iRY4Q = n("UpdateDirectoryConfigResult")
+var idfwS = n("UpdateEntitlementRequest")
+var iq9yK = n("UpdateEntitlementResult")
+var iNpqK = n("UpdateFleetRequest")
+var iihVD = n("UpdateFleetResult")
+var i37qT = n("UpdateImageBuilderRequest")
+var iwssv = n("UpdateImageBuilderResult")
+var i9fla = n("UpdateImagePermissionsRequest")
+var i7jxO = n("UpdateImagePermissionsResult")
+var iYWXH = n("UpdateStackRequest")
+var iZ5Yq = n("UpdateStackResult")
+var iDgN1 = n("UpdateThemeForStackRequest")
+var ipqC9 = n("UpdateThemeForStackResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mNcpK = l(&sRNZ7, &sjzk8)
+var mGK7l = l(&s3PTy)
+var mg3OP = l(&s02wD)
+var mwjkT = lh(&hwjkT, &sm8Lw, &sIIDw, &stL7J, &sJYdb, &sKkxg, &soOKL, &s8fjD, &s69fG, &s9RTc)
+var mtrgD = l(&sgD3h)
+var mujC6 = l(&sneTs, &sMRuS, &s93FY, &stCf6, &sywfA, &s9fxp, &sc31O)
+var muCnD = l(&s88mI, &sbiRT, &sQzlB, &sHAK1, &sXo2P, &sFBeP, &sATvU, &sg4QI)
+var mj7gm = l(&sdhy1, &sYFuT, &sxCIt, &snc66, &szeqO, &sNzXv, &stmjq, &s3N7V)
+var mURqA = l(&sQRDj, &sMCTZ)
+var m1Ory = l(&sV23Z)
+var mTjQ5 = l(&sProJ, &szIfP, &sQ9gX)
+var m4IJP = l(&sxdmF, &stLTf)
+var mRwo9 = lh(&hRwo9, &sWGqn, &sbtrg, &sGO1Z, &sfxxa, &sdHe8, &sAT4Z, &swn7d, &sKEzb, &s9zM6, &slkGc, &sDBeL)
+var m7037 = lh(&h7037, &s22dO, &svIcH, &sGhse, &sSMD3, &sNZL6, &sPDVH, &sKB7o, &soDbf, &s6BHx, &sTisl, &sQbAO, &s1xv2, &svHou, &sim3J, &sMeZd)
+var m4WkJ = l(&sRU6W, &sQeeI)
+var mcJmS = l(&sCLRH)
+var mhcvh = l(&sCnBc, &s0fzv, &s9vS8)
+var miolV = l(&szdUA)
+var mqzGf = l(&sxUMm)
+var mrpqi = l(&s7rQM)
+var mPzo9 = l(&sZUcH, &sEBXE, &s5k3w, &soqcT)
+var myQfn = l(&sRuVp, &s6k6p)
+var mrJmO = l(&s3SeN)
+var m9fOk = l(&sUCRF)
+var m6QyU = l(&skxC1, &s9Scy)
+var mzzmU = l(&siMZU)
+var mDHGW = lh(&hDHGW, &s5uEF, &skt78, &s3LmL, &shpyX, &sdBCF, &sdu5f, &sAYET, &sPqiR, &suTaF, &sWuxr, &saWBz, &sLX9G, &sjmXR, &sXUjZ, &snOzv)
+var m5elt = l(&s1KxB, &sNH5d)
+var mhG8h = l(&sbOva)
+var mJ7Ty = l(&sr3aO, &sCEHX, &s3Ua4, &sKYFq, &sYYgx, &sNjYR, &sliuT)
+var m6CeF = l(&swa1y, &sMSW5)
+var mETwX = l(&s8D7v)
+var mzmv7 = l(&sOzd4)
+var m8t89 = l(&sgYQs, &sMmX4)
+var mYD2u = l(&sYdNf, &siQg0, &sXsg3)
+var mLeSq = l(&sbk01, &sIPW1)
+var mz0F0 = l(&sJcM8)
+var mqSaN = l(&s5ENc, &sqVav, &sfrmK, &sKoKD)
+var mfb6Q = l(&s79Ks)
+var mb9Ia = l(&srT5x, &skwvm)
+var mBJ6q = l(&shzCe, &soX2B, &s47vo)
+var mHUnx = l(&sRN0V, &sihIw)
+var mvSXz = lh(&hvSXz, &sJqRY, &sSbJz, &sntw0, &s0wDL, &spLBI, &sjgoN, &sJxf8, &stJsE, &sAuNK, &sArl5, &s6CU3)
+var mXhbY = l(&sBycr)
+var mNg2B = l(&sSG5G)
+var mGXSV = l(&sGtYA, &sBiD9, &sgoZm, &sIjdb, &swv1j)
+var musPt = l(&sZzLA)
+var miuBH = l(&s1rfl)
+var mMcDp = l(&swWOE, &sxfkq)
+var mDVC0 = l(&sQId8)
+var myjoR = l(&sSQcK)
+var mo1tF = l(&sPDZK, &sTPhj)
+var mkfOP = l(&sDwTd)
+var mhF0J = l(&sUCGa)
+var mTtDA = l(&snhJj)
+var m1h5i = l(&scGlH, &sIZ5j, &sJ5gA, &sYRo1, &sZ3ij, &sNGn1, &sGEjn)
+var mcoX8 = l(&seAdx)
+var m2gAq = l(&sJKh8, &saCJL)
+var mFUmw = l(&snglZ)
+var mpq7c = l(&sQZlG)
+var mEo0j = l(&suHRT)
+var m3WN5 = l(&sknvA, &sz1Up)
+var mBayr = l(&sxgyA)
+var mieKs = lh(&hieKs, &s9TYq, &sqgrG, &syoHV, &sMwvZ, &sx0Wc, &seAoZ, &sclVQ, &sijZV, &sokXO)
+var mjhgz = l(&s0ncb)
+var msRXv = l(&spVIn, &sbmRv, &sW1G1, &sY78N)
+var mq2Rq = l(&sioYp, &sezw1)
+var m0Bz0 = l(&sCgzy)
+var mCagl = l(&sgy5m)
+var m2eG2 = lh(&h2eG2, &s5D58, &sQWIN, &sNiw2, &si1MO, &syJP8, &sqscV, &sG6V6, &s4YEH, &sLgFp, &sGLhh, &s7xNo, &sZlVY, &sIpZM, &sCOBG, &sCxkG, &s9Jep, &sW13C, &sw0ap, &sPm2L, &smK6l, &sbHFS, &snTdv, &soOUc, &sP6Cu, &skkVU, &sDRlk, &sNd5e)
+var mhy55 = l(&sOelJ, &slKpJ, &saTOd, &sEuUb, &sQv8f, &sdzW0, &sAfEw, &sfrzL)
+var mlcKs = l(&skNTW)
+var m3NpJ = l(&sDL4l, &sbp9l)
+var mkX9K = lh(&hkX9K, &srZq8, &s2Q9K, &sCLD9, &scBmX, &sA7v2, &s69ck, &sTYuT, &s2dnN, &seslK, &sxIWu, &sPMfr, &so0ed, &sywGA, &seubY, &sdTyJ, &sZH8n, &sNHR9, &sV2Wk, &sjAUf, &sQ1OP, &sUFyy, &s2k7D, &s2huU, &sA09N, &slxwk, &saGv1, &sfwMg, &sEHwq, &saDkj, &s1e4a, &s5g2R, &srEru, &sdWxW)
+var mjBQX = l(&sZTOj)
+var mQb3h = l(&sx9we)
+var mVGIg = l(&s89Bb, &sVuqf, &ssbEr, &sqIgS)
+var mUlBT = l(&sArwP, &sqK52, &swBbE)
+var mOwp4 = lh(&hOwp4, &sNpsw, &svPmF, &s9k2P, &srwYz, &sYglF, &suE6S, &sHW4K, &sKaLI, &suWVS, &sLLPO, &sybGH, &s7UJD, &swxuK, &sME4Q, &sRGQI, &s0vcF, &sdHkL, &sw9Wz, &s6VIo, &sZF05, &s9rvD, &swCJY, &sHlWU, &sPDWx, &sPUhH)
+var ml3uc = lh(&hl3uc, &sYgLu, &svPmL, &sG0ZI, &shnb6, &s9Fdu, &sUZt9, &szBNN, &sZoe3, &sR07t, &sy7Ce, &sLCgA, &sNslN, &skEey, &sMKh4, &s3xMP, &soRag, &sUdVg, &s8RgX, &sWFNc, &sqvuX, &ssyop, &sHPKO)
+var mJQzE = l(&sl3nd, &sz2TQ, &sqtP2, &sVMz9, &sN5ik, &saoHO)
+var mkSnl = l(&soIfl, &sAcpD, &ssmZL, &sju45, &srypu, &sf4Bn)
+var mngoN = l(&seAlj)
+var mmYn1 = l(&smGil)
+var m42I1 = l(&sO1xW)
+var mS4f4 = lh(&hS4f4, &sCzeI, &sT25x, &sOY16, &sPTRy, &sl3li, &s1qRG, &sOMcn, &spuds, &sdpGk, &sRElp, &sM1fP, &smLen, &s2S0b, &sGohj)
+var md54X = l(&stw9l, &sTwJ3)
+var mAshZ = l(&sjnCt, &sD6jT)
+var muaSK = l(&sDTVp)
+var m1otD = l(&sCpfc, &sM7NA)
+var mCK8D = l(&sAn4m, &s7LQ5)
+var mbj3X = l(&sfGHF)
+var mBNbx = l(&sIWqk, &sS1IW, &sjVzV, &sqnY8, &slljj, &s45bq, &s79r4, &sX7xk)
+var mL6VN = l(&s1uQH, &sfpQH)
+var m9To8 = l(&sNXK2, &ssfbE, &sAF9h, &snoyD, &sdi4l)
+var mAYzV = l(&s0b7t, &s7qwH, &sk0yy)
+var mRPDF = l(&sjOX2)
+var mXOJX = l(&sEmle, &sPPq3, &sFfQn)
+var moZ7f = l(&sdWsy)
+var mkXOq = l(&stxQy)
+var mWi6s = l(&s8e6N)
+var mRw38 = l(&sFkkl, &slDz1)
+var mQUWb = l(&s3h2x)
+var mZD9P = l(&soyHP, &seqCb)
+var meC8n = l(&sSrIW)
+var meuwg = l(&sa88g, &sd6Pu)
+var mAobr = l(&srDg5, &smqdo)
+var mbqfF = l(&sMLye, &s9JOU, &sbT2W)
+var mSId7 = l(&setFn)
+var mgA8h = l(&sMnA5, &sNwzm)
+var mKGPL = l(&sv2kJ)
+var mZwt7 = l(&sua5i)
+var mg3Qx = l(&scyQK, &sz8lQ)
+var mKCmR = l(&sStyq, &sh8qy)
+var mWnNI = l(&sxhnf)
+var mF9nU = lh(&hF9nU, &sqJyj, &sw3Sz, &sZ3al, &sjwPM, &s22Nv, &soBfV, &sMuq8, &s6Qpf, &snnIc, &s6n7A)
+var m5uDW = l(&s1gpq, &s8f2w)
+var miedT = l(&s4qow)
+var mZsKh = l(&s3igX)
+var mmHkZ = l(&sr4tv)
+var mw4CX = l(&sj9lG, &sg4Uw, &sTH15)
+var mnDju = l(&syna7)
+var mLBAp = l(&sZKgt)
+var mBmHx = l(&sjA96)
+var mvunP = l(&sYgrR)
+var mIY2Z = l(&sqvMZ)
+var mKK2D = l(&skQb4, &sepA1)
+var mLcRu = l(&sj4Q3, &sh6lN)
+var mSbGj = l(&sJEXS)
+var m68Zw = l(&sxA6r, &sIPX3, &s8Fy8, &sbFFj)
+var mUtfC = l(&sLJFp)
+var mWsCR = l(&sMPX2, &sWme7)
+var mWNYN = lh(&hWNYN, &sCnpZ, &sptYB, &sh0xO, &sHb10, &sQ72E, &s5Nis, &sbIWJ, &sdTLf, &sfR0s, &s0OwG, &sZ2tm, &sIGsa)
+var mUIeY = l(&saMPF, &sqpnM)
+var mL4Vb = l(&s5vNf)
+var mTjZQ = l(&s1w9i, &s1mnz, &sBcQ5)
+var mYuzq = l(&sQ3l8, &s4k8q)
+var mO9cV = l(&s7u1E)
+var meisg = l(&sMT3V, &sOZbt, &sD3GR)
+var m1WJc = l(&sA6tc)
+var mNi3b = l(&sPr3V, &swYtO, &sE34t, &suSaC, &svzB1, &s1eGA, &sae3U)
+var mktX8 = lh(&hktX8, &snRBR, &sLrBb, &sXYzw, &sosp5, &sc6a4, &sjm5Z, &sQzAX, &sYDkn, &sfawU, &s8pQb, &s3XuV, &sFBbi, &soazJ, &sEK3j, &svEZV, &sBRIk, &snX9z, &sPegB, &sVzDl)
+var mYkwG = lh(&hYkwG, &sAZ17, &sVzF6, &shbHe, &s1UnA, &s2qIQ, &sP54j, &sYhhC, &sveYx, &sbR07, &syq9Z, &s8YzG, &s2DY4, &sYcy3, &sQfYT, &sD1yf, &sIEVC, &sQ7RS, &s6XWk)
+var miwXe = l(&sAw6G)
+var mF4kO = l(&sAvcw, &sImpq)
+var mLqfZ = l(&sL6AR, &s2rOU)
+var mmNcM = l(&swzfx)
+var m101Z = l(&sLBAy)
+var maa2o = l(&skR5f, &sGpsX, &st7E4, &sEtxz)
+var mHMU1 = l(&sNALd, &sNIms)
+var mCA0I = l(&s0Zfw)
+var mwJzh = l(&srAdF, &szMOE, &sOKly)
+var mKjr4 = l(&sT3Ks)
+var mNVkU = l(&sffeA, &s8NDG)
+var m8AwC = l(&sC1Gl)
+var mbXvG = l(&sxg2m)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mHyFz = l(&sUfzY, &sPnwx, &syLfu, &s0hsD, &s3lHB, &s0UXh, &sUj1Y, &sCOFT)
+var mtnbf = l(&s1n2G)
+var m8ZTu = l(&sF9lR)
+var mwOsB = l(&sXHJA, &swoeZ)
+var mAukx = l(&sspSC)
+var m7HDc = l(&st6zY, &sJHq1)
+var mE0be = l(&skZ8g, &sCMyV, &sYKOr, &sIDPg)
+var mC6ud = l(&sJND2)
+var mEkMi = l(&sJADZ, &s0w4H, &s3D4k)
+var m2JX4 = l(&sCELF, &skBJY, &sSQE9)
+var mHXFA = l(&sCmYe)
+var mqTbS = l(&s0jGW, &sVTvs, &s3zLb, &sg8e0)
+var mDs1w = l(&sToN4)
+var mkJc9 = l(&snEyT)
+var mv4Z4 = l(&sDcUN, &sPGM9, &sjT0X, &sRrX7, &srUOR, &sndsZ, &sK8dc, &sy1ym)
+var mq9Hs = l(&sDeEv, &sTCkA, &sKa07)
+var mPeUI = l(&sqH6q)
+var mJ3bx = l(&s3JIA, &sHS1o, &sXjSX)
+var mwfF5 = l(&sJZyf)
+var mD8WL = l(&sNn99, &s5yUv, &sKZcs, &sOKRC)
+var mDN2o = l(&shzQA, &s80wf, &spvS0)
+var mOIlt = l(&sZPY8, &sPCKT, &sLupp, &s2F4i)
+var msL2n = l(&sxvGM)
+var mZFGY = l(&slu36)
+var mgDB0 = l(&sY71p, &s9SuB, &sl1fV)
+var mOQNN = l(&sQCTP)
+var mCMDq = l(&sSHYH, &sotHN)
+var mWsGC = l(&samzC, &skVy8)
+var movCU = l(&stS2C, &szW1a)
+var mUIGz = l(&sQ2hi)
+var mlp0M = l(&s5UQr, &sdfNZ)
+var mxfah = l(&szLI3)
+var mrG73 = l(&sHS3p, &s4vFi, &srBk7)
+var mMXIE = l(&syp1U, &sX0HP)
+var mYFlw = l(&s2nuo, &sUYXH)
+var mweCj = l(&sQcfa)
+var md4SM = l(&sSvBE)
+var mAlgp = l(&sCrjS)
+var m8w6R = l(&sFuA8)
+var mYw3j = l(&sDvD2, &s8DXZ, &shyHa, &sMauf)
+var muobc = l(&s6nZ3)
+var mCqpT = lh(&hCqpT, &ssTt0, &sxqUp, &sxvfF, &sFPIX, &sde16, &sE6n7, &sPahg, &sR1DZ, &sMKbw, &sX29l, &sijgw)
+var msYke = l(&sw0fJ)
+var mw6DH = l(&s5BoZ, &sBxls)
+var m3Eup = l(&s57RU, &scOIZ)
+var mFqVq = l(&sjsFs, &sa226, &sasqM, &sIePq, &sEeNp, &sieDt, &sTu49, &sPro1)
+var mvu07 = l(&s7kIh)
+var mxtqj = lh(&hxtqj, &skDP8, &sjyRo, &sRyc0, &sACwI, &sb493, &sis6V, &sAX6M, &snZIe, &sGi6N, &sAXEV, &sE8FS)
+var mfAHC = l(&sVVqM)
+var maNru = l(&sHgEZ, &sQl9g, &s2nP7, &seiFF)
+var mLldA = l(&s8YcC)
+var m51jx = l(&sqUla, &sM9jf, &sgCfu, &sNiCg, &sVoNT)
+var mCNXy = l(&spAf9)
+var mIbKH = l(&sECj6, &s4P60, &shlhl, &sNlST, &srg15)
+var mklof = l(&se3AC)
+var mnmcW = lh(&hnmcW, &s16F0, &sAhvq, &sw7wV, &sy0uq, &s0c2k, &sv8Kb, &sTQwi, &sQ8Jf, &s5RIT, &s9Yoj, &s6F2V, &sjEZZ, &s8jgy, &seq0y, &shHVB, &s5bkW, &scFsP, &sYaI7, &sV7Wc, &s1ysy, &sd9kU, &sOBOS, &soIC6, &siYQU)
+var mrZ3X = l(&simrK)
+var mU604 = lh(&hU604, &siz9Q, &s0Tlj, &s84jK, &s8NAh, &sD2ei, &sk1gQ, &sR30N, &sApcP, &s6jTO, &seEBQ, &sWKMW, &soHjA, &smSIo, &s2xG3, &syQRL, &shUXp, &skCl6, &sxRBJ)
+var meVoV = l(&sTF1Q)
+var mhPbr = l(&scmJK, &scYf2)
+var mapL3 = l(&sRLhC, &sXIlZ)
+var mqjpW = lh(&hqjpW, &sdLQY, &sZDkI, &sXO8c, &sr7HX, &s9Yyn, &sgnio, &slgZO, &s4z1T, &sYQdZ, &sGq9z, &snSPC)
+var mRtYC = l(&sf2Sw)
+var m2bJn = lh(&h2bJn, &sP31B, &sNG1X, &seoN9, &sTPgY, &svr2H, &sdkKO, &ssEsC, &soswC, &sXLtA, &sGfT6, &seO7Z, &stsVI, &sPg5Z, &svxAR, &suTbh, &sfYb3, &s1MPm)
+var m5qnI = l(&sXZtl)
+var mPptG = l(&seBSf, &sgExD, &sWqqq, &s7Ou3, &sli2O, &sOZ6D)
+var m4CFo = l(&s3WVY, &saiM8)
+var mblLv = l(&scJ7u, &s5adB, &s1UDo, &sf6OD, &sVT8A, &sEAXo)
+var mtj5y = l(&somYH)
+var mBAMC = l(&sGHns, &sTzQI, &s6pxa, &snexY, &s79Fq, &sstPF)
+var mWivM = l(&sAB6G, &sdD3r)
+var mhxXu = l(&sjXXj, &s5EUh)
+var m76RU = l(&sHkbW, &s4OIl, &sD5X6, &sj4dV, &s0oEm)
+var mmAeT = l(&sPKEh)
+var mL7tA = l(&s5ljN)
+var mU60K = l(&sZtr3)
+var mv7eH = l(&skZCi)
+var mbOMq = l(&svbjZ, &sBpND)
+var m7UIn = l(&sfOmt)
+var m4S8O = l(&smCXy)
+var meAIf = l(&sog6l)
+var m52SL = l(&sadLr)
+var mj5L3 = l(&sfXe1)
+var mbVeH = l(&sI13s, &sUd8N)
+var mKfFl = l(&s6PEq)
+var mm7vC = l(&sBeQf)
+var mVr6d = l(&sICw5, &shykM)
+var mfz81 = l(&sLYmU, &skijE, &sOmJa, &sjs1S)
+var mhTIJ = l(&sSU68, &ss1t0)
+var mzY0f = l(&srzYO, &sjSOE, &s34Iq)
+var mZuBJ = l(&stgKl, &sj0nq)
+var mDyEe = l(&sKpNb, &sppTU, &sMOz3)
+var maYGE = l(&sgcAI, &sZoA3)
+var muZ5l = l(&sDO1H, &sLEH8, &s4Zi9, &s0EZj)
+var mi6LY = l(&snpm8, &sHzMz)
+var me75S = l(&sqj3c, &s5Vy2, &sadQc)
+var me1iQ = l(&srDdx, &swJl8)
+var mpE2P = l(&s1BDQ, &s71NZ, &s1L8x)
+var mI1mE = l(&s4QNp, &s2Bsm)
+var mKXR1 = l(&sx3is, &sySCP, &sceaD)
+var mMfJV = l(&s4VyZ, &sULkf)
+var mPAz3 = l(&sgy4s, &siT24, &ssUZg, &sR3cG)
+var mOUiX = l(&sJf4n, &s15KT)
+var m9AEG = l(&s1Teu, &sI5XE)
+var mRI3h = l(&s3ZRK, &s8SGj)
+var mnZt8 = l(&stsq1, &sP1Fr, &s9Kvs)
+var mg0MU = l(&sT7WY, &sjAwX)
+var muHZo = l(&so0T9, &sCN4C, &sZz9U, &ss0pK)
+var mRP9b = l(&sibCt, &sxcg0, &s0mcJ)
+var mzIHl = l(&sVUw2, &sBRAb, &sJ6Sd, &sM5MN, &sh7x4)
+var mFTnL = l(&sunfA, &sMzBG)
+var mfCWv = l(&sEIkK, &sjCnf, &sxBQH, &sdTGV, &sSeI0, &s4UIC, &spA9V)
+var mGWxR = l(&sWSAd, &s14Rb)
+var m4ot8 = l(&sFoZq, &sae9U, &sDLIm)
+var mmF7j = l(&skWOf, &sqYFv, &sQgzF)
+var mV8pG = l(&so3zK, &seRAE)
+var m5k37 = l(&sqT9r, &sKqNK)
+var m9gyk = l(&s9jHt)
+var mMhWg = l(&sxWH3)
+var m0UR2 = l(&sLHGG, &smTl8)
+var m7RTM = l(&s8KyU, &sZSYr)
+var mBWVE = l(&sP86O, &sX7YE, &s08LY)
+var mfpbD = l(&sY9ff, &sEWfs)
+var mQHLn = l(&sMYs9, &s01ri, &sVTKu, &scqOS, &sMEmD)
+var mWbPt = l(&siSRS, &s2Pp9)
+var mzvVF = l(&scmVs, &s6QZ8)
+var msbLy = l(&sw2Y2, &sIC84)
+var mBvNn = l(&sqru3, &s76A4)
+var mCGnM = l(&sKswC, &s3pvk, &scDTq)
+var mKu6E = l(&s1Qj2, &sBppx)
+var mAfCY = l(&sJvSe, &sWtMj)
+var mi9dW = l(&stz9J)
+var mhMMf = l(&scMOe, &sdNYC)
+var mvLig = l(&sqAec)
+var mK1Rk = l(&sZ58Y)
+var mr2zK = l(&sa4Fg)
+var mcEhg = l(&swDgO, &sVMNR)
+var mMXY4 = l(&sVFrc, &sd6CY)
+var mGjyu = l(&sW2HO, &sLrPn)
+var mL9dF = l(&sJm3G, &se850)
+var m76rh = l(&sXoW4, &sgNX1, &sKlvh, &sz7KT)
+var mYm4e = l(&sXAmo, &s9sPu)
+var mB5MQ = l(&sTf4A, &sCjMc, &sQVEx)
+var mOswT = l(&s09RX, &s20O9)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mcNOq = l(&szlQF)
+var mbraG = l(&sTDGz)
+var mNlUt = l(&sL2Hr)
+var m4oRA = l(&sOVk0, &saQ1o)
+var mOHik = l(&sUKX1)
+var mDlyG = l(&sX2zo, &sK9MQ)
+var mHGHT = l(&snM3i)
+var mJ5BC = l(&skrbp)
+var mAxa8 = l(&skTWj)
+var mGWAb = l(&sOUfp)
+var mnkbZ = l(&sPT8H)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mTAYz = lh(&hTAYz, &sacwC, &sMR6F, &sa8LB, &sgo6F, &s2gr7, &sKLbt, &srUc3, &sxoDK, &sdBSo, &sp6jf, &sg1ad)
+var mHjMA = l(&syEZF)
+var mS3Ed = lh(&hS3Ed, &swCKc, &szQhg, &sUtzg, &s9TBN, &stdu1, &szpKJ, &sjqMC, &sSWPT, &sq6XU)
+var m4iSF = l(&svaKM)
+var mVBH8 = l(&se2qx, &s7UQx, &stiqO, &sCrsa)
+var mRY4Q = l(&sEPkp)
+var mdfwS = l(&sZ6Lg, &syqyA, &sFFwB, &sqyJb, &sRxuY)
+var mq9yK = l(&sb7jf)
+var mNpqK = lh(&hNpqK, &sNPkJ, &shm2M, &s04SQ, &sVrfR, &so3E7, &sVwCw, &swJcJ, &s4OvQ, &smYmQ, &svgQR, &scUp7, &shiFC, &sRsez, &sZOTg, &s9vjq, &srkKI, &sQlEO, &sRTpK, &shG6U, &sJYac, &sY3IL, &s7ES6, &sSQ1K, &s4neb)
+var mihVD = l(&soiOw)
+var m37qT = l(&sapvd, &sRx96, &sM5R0, &sPJvA, &s2HFd)
+var mwssv = l(&shKql)
+var m9fla = l(&spUIo, &saFaq, &ss4Qf)
+var mYWXH = lh(&hYWXH, &sGIeA, &sSUHE, &sFhVn, &sG48d, &snprm, &sgv4v, &sHyzR, &s4CHD, &sbboF, &s1E1X, &s1SEH, &sZKU1, &sHjCx, &sprbH, &s2KYs, &s2meG, &swAjx, &sJTA5)
+var mZ5Yq = l(&sGyaC)
+var mDgN1 = l(&sfJ0R, &sIOEs, &swEni, &sF0CQ, &s7PVn, &sohCb, &sXv29, &smSmJ)
+var mpqC9 = l(&sEd4r)
+
+var hwjkT = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 8, 0, 4, 0, 0, 0, 7, 0, 0, 5, 0, 0, 2, 0, 0, 3, 0, 0, 0, 1,
+	0, 0, 0, 9, 0, 0, 6, 0,
+}}
+var hRwo9 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 11, 0, 0, 0, 0, 0, 10, 2, 4, 6, 0, 8,
+	9, 0, 7, 0, 0, 5, 0, 0,
+}}
+var h7037 = smithy.MemberHash{Seed: 29, Slots: []uint16{
+	4, 13, 0, 10, 0, 3, 0, 0, 0, 0, 0, 2, 0, 6, 12, 0, 0, 11, 9, 0, 7, 8, 0, 0,
+	1, 15, 0, 0, 5, 0, 0, 14,
+}}
+var hDHGW = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	12, 0, 13, 1, 2, 4, 0, 0, 0, 0, 0, 8, 0, 6, 5, 0, 14, 3, 0, 7, 9, 10, 15, 0,
+	0, 0, 0, 11, 0, 0, 0, 0,
+}}
+var hvSXz = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	4, 0, 0, 0, 5, 0, 0, 9, 0, 2, 0, 0, 11, 10, 0, 0, 1, 0, 0, 0, 0, 7, 8, 3,
+	0, 0, 6, 0, 0, 0, 0, 0,
+}}
+var hieKs = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	6, 1, 0, 0, 9, 0, 0, 0, 2, 5, 0, 0, 4, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 3,
+	0, 8, 0, 0, 0, 0, 0, 0,
+}}
+var h2eG2 = smithy.MemberHash{Seed: 830, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 17, 0, 12, 21, 6, 3, 0, 0, 11, 23, 0, 0,
+	26, 24, 0, 9, 0, 19, 20, 0, 0, 0, 22, 0, 0, 4, 5, 18, 0, 0, 0, 27, 0, 14, 16, 0,
+	8, 7, 0, 0, 0, 0, 0, 0, 0, 13, 2, 0, 0, 15, 25, 10,
+}}
+var hkX9K = smithy.MemberHash{Seed: 49, Slots: []uint16{
+	30, 2, 0, 0, 17, 0, 8, 0, 0, 0, 0, 0, 19, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 13, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0, 16, 32, 15, 27, 0, 0,
+	0, 0, 0, 5, 0, 0, 31, 4, 0, 0, 0, 33, 0, 10, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0,
+	25, 7, 11, 14, 0, 0, 3, 29, 0, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 23, 22, 21, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0,
+	0, 12, 0, 0, 0, 18, 0, 0,
+}}
+var hOwp4 = smithy.MemberHash{Seed: 552, Slots: []uint16{
+	9, 15, 0, 0, 0, 25, 0, 0, 20, 5, 0, 0, 0, 4, 0, 0, 0, 7, 0, 19, 0, 0, 0, 17,
+	0, 0, 0, 0, 3, 0, 0, 10, 6, 11, 0, 2, 0, 0, 24, 13, 0, 0, 0, 0, 0, 0, 21, 14,
+	0, 0, 0, 12, 18, 16, 8, 22, 0, 23, 1, 0, 0, 0, 0, 0,
+}}
+var hl3uc = smithy.MemberHash{Seed: 36, Slots: []uint16{
+	0, 20, 0, 12, 8, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 6, 0, 0, 0,
+	0, 3, 19, 0, 0, 0, 18, 0, 5, 22, 17, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 2, 13, 7,
+	1, 9, 0, 16, 0, 0, 0, 0, 0, 4, 0, 10, 0, 15, 0, 0,
+}}
+var hS4f4 = smithy.MemberHash{Seed: 52, Slots: []uint16{
+	13, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 12, 0, 4, 0, 8, 1, 3, 14, 5, 7,
+	0, 9, 0, 0, 0, 6, 11, 0,
+}}
+var hF9nU = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 7, 5, 0, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 9, 4, 0, 0, 0, 0, 0, 8, 0, 0,
+	0, 0, 0, 0, 0, 6, 2, 10,
+}}
+var hWNYN = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 6, 1, 3, 0, 0, 0, 0, 0, 0, 10, 0, 7, 0, 5, 0, 0, 0, 0, 0, 0, 8, 2,
+	4, 0, 0, 12, 11, 0, 0, 9,
+}}
+var hktX8 = smithy.MemberHash{Seed: 59, Slots: []uint16{
+	17, 0, 0, 0, 0, 0, 14, 0, 0, 5, 12, 0, 0, 0, 7, 4, 0, 0, 10, 0, 0, 0, 0, 11,
+	0, 0, 18, 0, 13, 0, 0, 0, 0, 0, 0, 1, 6, 16, 3, 0, 0, 0, 0, 9, 0, 0, 0, 8,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 15, 0, 2, 0, 0,
+}}
+var hYkwG = smithy.MemberHash{Seed: 64, Slots: []uint16{
+	0, 0, 0, 0, 9, 0, 5, 0, 0, 0, 0, 0, 17, 0, 0, 0, 2, 0, 11, 0, 0, 0, 0, 3,
+	8, 0, 0, 0, 0, 10, 0, 0, 0, 4, 0, 0, 12, 13, 0, 15, 0, 16, 18, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 1, 0, 14, 0, 6, 0, 7, 0, 0,
+}}
+var hCqpT = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	6, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 0, 0, 7, 0, 0, 0, 8, 10, 0, 0, 0, 2, 0,
+	11, 5, 0, 9, 0, 0, 0, 4,
+}}
+var hxtqj = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	4, 11, 8, 1, 2, 5, 0, 0, 0, 0, 0, 6, 0, 0, 7, 0, 9, 0, 0, 0, 3, 0, 0, 0,
+	0, 0, 0, 10, 0, 0, 0, 0,
+}}
+var hnmcW = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 20, 6, 0, 0, 13, 0, 0, 17, 21, 0, 0, 8, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0,
+	0, 0, 16, 0, 0, 10, 0, 0, 0, 0, 0, 1, 15, 14, 0, 12, 0, 3, 0, 0, 0, 22, 24, 7,
+	19, 0, 0, 23, 0, 0, 9, 0, 0, 0, 0, 0, 4, 5, 2, 18,
+}}
+var hU604 = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	4, 0, 0, 0, 14, 0, 0, 0, 3, 0, 6, 0, 0, 0, 0, 0, 0, 9, 13, 0, 0, 2, 5, 0,
+	0, 0, 0, 17, 0, 0, 0, 0, 18, 16, 0, 10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 8, 0, 0, 11, 12,
+}}
+var hqjpW = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 2, 0, 0, 5, 0, 0, 0, 0, 3, 0, 7, 1, 10, 11, 0, 6, 0, 0, 0, 0, 0,
+	0, 0, 9, 8, 0, 0, 0, 4,
+}}
+var h2bJn = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	15, 1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 4, 0, 12, 0, 17, 3, 2, 10, 0, 0, 0, 9, 0,
+	6, 0, 11, 0, 0, 0, 0, 16, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 14, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
+}}
+var hTAYz = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 0, 0, 6, 0, 0, 0, 7, 9, 0, 0, 0, 2, 0,
+	11, 4, 0, 8, 0, 0, 0, 10,
+}}
+var hS3Ed = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	8, 0, 0, 0, 1, 0, 0, 9, 0, 0, 0, 3, 0, 0, 6, 0, 0, 0, 5, 0, 2, 0, 0, 0,
+	0, 0, 0, 0, 4, 0, 0, 7,
+}}
+var hNpqK = smithy.MemberHash{Seed: 59, Slots: []uint16{
+	1, 0, 5, 13, 0, 0, 6, 16, 0, 0, 0, 21, 12, 0, 0, 11, 0, 0, 9, 14, 15, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 17, 0, 0, 8, 0, 23, 2, 0, 10, 0, 22, 0, 0, 0, 0, 0, 4, 19,
+	0, 24, 20, 0, 0, 0, 18, 7, 0, 0, 0, 0, 0, 3, 0, 0,
+}}
+var hYWXH = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	16, 3, 0, 0, 0, 0, 0, 0, 0, 10, 0, 4, 0, 13, 0, 18, 1, 2, 11, 0, 0, 0, 0, 0,
+	7, 0, 12, 8, 0, 0, 0, 17, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 14, 5, 0, 0, 0, 0,
+	0, 0, 0, 0, 15, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0,
+}}
+
+var sn8mf = s(&in8mf, nil, nil, kO, &en8mf)
+var s5l14 = s(&i5l14, nil, nil, kO, &e5l14)
+var sFaLz = s(&iFaLz, nil, nil, kO, &eFaLz)
+var sqyzZ = s(&iqyzZ, nil, nil, kO, &eqyzZ)
+var scc20 = s(&icc20, nil, nil, kO, &ecc20)
+var sZpO6 = s(&iZpO6, nil, nil, kO, &eZpO6)
+var sd3RN = s(&id3RN, nil, nil, kO, &ed3RN)
+var sI2v0 = s(&iI2v0, nil, nil, kO, &eI2v0)
+var seJym = s(&ieJym, nil, nil, kO, &eeJym)
+var sXYaX = s(&iXYaX, nil, nil, kO, &eXYaX)
+var s86ut = s(&i86ut, nil, nil, kO, &e86ut)
+var s3gdN = s(&i3gdN, nil, nil, kO, &e3gdN)
+var s9dRN = s(&i9dRN, nil, nil, kO, &e9dRN)
+var s0jbW = s(&i0jbW, nil, nil, kO, &e0jbW)
+var skE8h = s(&ikE8h, nil, nil, kO, &ekE8h)
+var sFrOj = s(&iFrOj, nil, nil, kO, &eFrOj)
+var sfZKF = s(&ifZKF, nil, nil, kO, &efZKF)
+var sy1J0 = s(&iy1J0, nil, nil, kO, &ey1J0)
+var s8zCZ = s(&i8zCZ, nil, nil, kO, &e8zCZ)
+var s7Lqv = s(&i7Lqv, nil, nil, kO, &e7Lqv)
+var sqOYx = s(&iqOYx, nil, nil, kO, &eqOYx)
+var sqNFE = s(&iqNFE, nil, nil, kO, &eqNFE)
+var s6xVy = s(&i6xVy, nil, nil, kO, &e6xVy)
+var sHCGa = s(&iHCGa, nil, nil, kO, &eHCGa)
+var sasjA = s(&iasjA, nil, nil, kO, &easjA)
+var sTLCi = s(&iTLCi, nil, nil, kO, &eTLCi)
+var sICFn = s(&iICFn, nil, nil, kO, &eICFn)
+var sE6nC = s(&iE6nC, nil, nil, kO, &eE6nC)
+var sIIug = s(&iIIug, nil, nil, kO, &eIIug)
+var snAJR = s(&inAJR, nil, nil, kO, &enAJR)
+var sGvjJ = s(&iGvjJ, nil, nil, kO, &eGvjJ)
+var sL5dt = s(&iL5dt, nil, nil, kO, &eL5dt)
+var sUjWf = s(&iUjWf, nil, nil, kO, &eUjWf)
+var s9tOn = s(&i9tOn, nil, nil, kO, &e9tOn)
+var svIB7 = s(&ivIB7, nil, nil, kO, &evIB7)
+var sV9T2 = s(&iV9T2, nil, nil, kO, &eV9T2)
+var s5K4b = s(&i5K4b, nil, nil, kO, &e5K4b)
+var sP3Ut = s(&iP3Ut, nil, nil, kO, &eP3Ut)
+var sDYsG = s(&iDYsG, nil, nil, kO, &eDYsG)
+var syj3r = s(&iyj3r, nil, nil, kO, &eyj3r)
+var sGdux = s(&iGdux, nil, nil, kO, &eGdux)
+var sCvxb = s(&iCvxb, nil, nil, kO, &eCvxb)
+var sv9F0 = s(&iv9F0, nil, nil, kO, &ev9F0)
+var sNG3A = s(&iNG3A, nil, nil, kO, &eNG3A)
+var s9Fqq = s(&i9Fqq, nil, nil, kO, &e9Fqq)
+var sUHj3 = s(&iUHj3, nil, nil, kO, &eUHj3)
+var sDCwF = s(&iDCwF, nil, nil, kO, &eDCwF)
+var smakM = s(&imakM, nil, nil, kO, &emakM)
+var sgCKO = s(&igCKO, nil, nil, kO, &egCKO)
+var sTdwu = s(&iTdwu, nil, nil, kO, &eTdwu)
+var sNkCO = s(&iNkCO, nil, nil, kO, &eNkCO)
+var s6KXj = s(&i6KXj, nil, nil, kO, &e6KXj)
+var sdqid = s(&idqid, nil, nil, kO, &edqid)
+var s5l9d = s(&i5l9d, nil, nil, kO, &e5l9d)
+var s87jZ = s(&i87jZ, nil, nil, kO, &e87jZ)
+var sB85N = s(&iB85N, nil, nil, kO, &eB85N)
+var soJXc = s(&ioJXc, nil, nil, kO, &eoJXc)
+var stOPI = s(&itOPI, nil, nil, kO, &etOPI)
+var sTD6U = s(&iTD6U, nil, nil, kO, &eTD6U)
+var sIkMG = s(&iIkMG, nil, nil, kO, &eIkMG)
+var sGkPW = s(&iGkPW, nil, nil, kO, &eGkPW)
+var sRnW7 = s(&iRnW7, nil, nil, kO, &eRnW7)
+var sdoHQ = s(&idoHQ, nil, nil, kO, &edoHQ)
+var suyCE = s(&iuyCE, nil, nil, kO, &euyCE)
+var sAupR = s(&iAupR, nil, nil, kO, &eAupR)
+var s2WbY = s(&i2WbY, nil, nil, kO, &e2WbY)
+var s4Pm6 = s(&i4Pm6, nil, nil, kO, &e4Pm6)
+var s9jru = s(&i9jru, nil, nil, kO, &e9jru)
+var s1TRm = s(&i1TRm, nil, nil, kO, &e1TRm)
+var sPO5O = s(&iPO5O, nil, nil, kO, &ePO5O)
+var s2Aau = s(&i2Aau, nil, nil, kO, &e2Aau)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sNSPt = s(&iNSPt, nil, nil, kO, &eNSPt)
+var sc7Jh = s(&ic7Jh, nil, nil, kO, &ec7Jh)
+var sAcUA = s(&iAcUA, nil, nil, kO, &eAcUA)
+var smXwH = s(&imXwH, nil, nil, kO, &emXwH)
+var skQXe = s(&ikQXe, nil, nil, kO, &ekQXe)
+var sLKc9 = s(&iLKc9, nil, nil, kO, &eLKc9)
+var sGXTs = s(&iGXTs, nil, nil, kO, &eGXTs)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sKqVl = s(&iKqVl, nil, nil, kO, &eKqVl)
+var smJVB = s(&imJVB, nil, nil, kO, &emJVB)
+var saeVI = s(&iaeVI, nil, nil, kO, &eaeVI)
+var sKUmp = s(&iKUmp, nil, nil, kO, &eKUmp)
+var sxUwW = s(&ixUwW, nil, nil, kO, &exUwW)
+var sXB9f = s(&iXB9f, nil, nil, kO, &eXB9f)
+var skbCw = s(&ikbCw, nil, nil, kO, &ekbCw)
+var sBVlA = s(&iBVlA, nil, nil, kO, &eBVlA)
+var sLY1P = s(&iLY1P, nil, nil, kO, &eLY1P)
+var sLVxD = s(&iLVxD, nil, nil, kV, &eLVxD)
+var sNcpK = s(&iNcpK, &mNcpK, nil, kT, &eNcpK)
+var sRNZ7 = f("EndpointType", &ig3OP, &mg3OP, nil, ke, &eRNZ7)
+var sjzk8 = f("VpceId", &iLdlk, nil, nil, ks, &ejzk8)
+var sGK7l = s(&iGK7l, &mGK7l, nil, kL, &eGK7l)
+var s3PTy = f("member", &iNcpK, &mNcpK, nil, kT, &e3PTy)
+var sg3OP = s(&ig3OP, &mg3OP, nil, ke, &eg3OP)
+var s02wD = f("STREAMING", &pUnit, nil, nil, kT, &e02wD)
+var sjeT1 = s(&ijeT1, nil, &t1, ks, &ejeT1)
+var sQDc8 = s(&iQDc8, nil, &t1, ks, &eQDc8)
+var swjkT = s(&iwjkT, &mwjkT, nil, ke, &ewjkT)
+var sm8Lw = f("CLIPBOARD_COPY_FROM_LOCAL_DEVICE", &pUnit, nil, nil, kT, &em8Lw)
+var sIIDw = f("CLIPBOARD_COPY_TO_LOCAL_DEVICE", &pUnit, nil, nil, kT, &eIIDw)
+var stL7J = f("FILE_UPLOAD", &pUnit, nil, nil, kT, &etL7J)
+var sJYdb = f("FILE_DOWNLOAD", &pUnit, nil, nil, kT, &eJYdb)
+var sKkxg = f("PRINTING_TO_LOCAL_DEVICE", &pUnit, nil, nil, kT, &eKkxg)
+var soOKL = f("DOMAIN_PASSWORD_SIGNIN", &pUnit, nil, nil, kT, &eoOKL)
+var s8fjD = f("DOMAIN_SMART_CARD_SIGNIN", &pUnit, nil, nil, kT, &e8fjD)
+var s69fG = f("AUTO_TIME_ZONE_REDIRECTION", &pUnit, nil, nil, kT, &e69fG)
+var s9RTc = f("SMART_CARD_REDIRECTION", &pUnit, nil, nil, kT, &e9RTc)
+var strgD = s(&itrgD, &mtrgD, nil, kL, &etrgD)
+var sgD3h = f("member", &iujC6, &mujC6, nil, kT, &egD3h)
+var sujC6 = s(&iujC6, &mujC6, nil, kT, &eujC6)
+var sneTs = f("UserArn", &iLdlk, nil, nil, ks, &eneTs)
+var sMRuS = f("BillingPeriod", &iLdlk, nil, nil, ks, &eMRuS)
+var s93FY = f("OwnerAWSAccountId", &i4vtH, nil, nil, ks, &e93FY)
+var stCf6 = f("SubscriptionFirstUsedDate", &inIVj, nil, nil, kt, &etCf6)
+var sywfA = f("SubscriptionLastUsedDate", &inIVj, nil, nil, kt, &eywfA)
+var s9fxp = f("LicenseType", &iLdlk, nil, nil, ks, &e9fxp)
+var sc31O = f("UserId", &iLdlk, nil, nil, ks, &ec31O)
+var suCnD = s(&iuCnD, &muCnD, nil, kT, &euCnD)
+var s88mI = f("Settings", &i1Ory, &m1Ory, nil, kL, &e88mI)
+var sbiRT = f("S3BucketArn", &iNCdc, nil, nil, ks, &ebiRT)
+var sQzlB = f("ScreenshotsUploadEnabled", &i3f4g, nil, nil, kz, &eQzlB)
+var sHAK1 = f("ReplaySessionEnabled", &i3f4g, nil, nil, kz, &eHAK1)
+var sXo2P = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eXo2P)
+var sFBeP = f("ScreenResolution", &iSbGj, &mSbGj, nil, ke, &eFBeP)
+var sATvU = f("ScreenImageFormat", &iLcRu, &mLcRu, nil, ke, &eATvU)
+var sg4QI = f("UserControlMode", &iq9Hs, &mq9Hs, nil, ke, &eg4QI)
+var sj7gm = s(&ij7gm, &mj7gm, nil, kT, &ej7gm)
+var sdhy1 = f("Settings", &i1Ory, &m1Ory, nil, kL, &edhy1)
+var sYFuT = f("S3BucketArn", &iNCdc, nil, nil, ks, &eYFuT)
+var sxCIt = f("ScreenshotsUploadEnabled", &i3f4g, nil, nil, kz, &exCIt)
+var snc66 = f("ReplaySessionEnabled", &i3f4g, nil, nil, kz, &enc66)
+var szeqO = f("KmsKeyArn", &iNyb9, nil, nil, ks, &ezeqO)
+var sNzXv = f("ScreenResolution", &iSbGj, &mSbGj, nil, ke, &eNzXv)
+var stmjq = f("ScreenImageFormat", &iLcRu, &mLcRu, nil, ke, &etmjq)
+var s3N7V = f("UserControlMode", &iq9Hs, &mq9Hs, nil, ke, &e3N7V)
+var sURqA = s(&iURqA, &mURqA, nil, kT, &eURqA)
+var sQRDj = f("AgentAction", &iTjQ5, &mTjQ5, nil, ke, &eQRDj)
+var sMCTZ = f("Permission", &iKCmR, &mKCmR, nil, ke, &eMCTZ)
+var s1Ory = s(&i1Ory, &m1Ory, nil, kL, &e1Ory)
+var sV23Z = f("member", &iURqA, &mURqA, nil, kT, &eV23Z)
+var sTjQ5 = s(&iTjQ5, &mTjQ5, nil, ke, &eTjQ5)
+var sProJ = f("COMPUTER_VISION", &pUnit, nil, nil, kT, &eProJ)
+var szIfP = f("COMPUTER_INPUT", &pUnit, nil, nil, kT, &ezIfP)
+var sQ9gX = f("FORWARD_MCP_TOOLS", &pUnit, nil, nil, kT, &eQ9gX)
+var s4IJP = s(&i4IJP, &m4IJP, nil, ke, &e4IJP)
+var sxdmF = f("CURRENT_LATEST", &pUnit, nil, nil, kT, &exdmF)
+var stLTf = f("ALWAYS_LATEST", &pUnit, nil, nil, kT, &etLTf)
+var sgYMB = s(&igYMB, nil, nil, ks, &egYMB)
+var sRwo9 = s(&iRwo9, &mRwo9, nil, kT, &eRwo9)
+var sWGqn = f("Name", &iLdlk, nil, nil, ks, &eWGqn)
+var sbtrg = f("Arn", &ic9eP, nil, nil, ks, &ebtrg)
+var sGO1Z = f("Description", &iLdlk, nil, nil, ks, &eGO1Z)
+var sfxxa = f("DisplayName", &iLdlk, nil, nil, ks, &efxxa)
+var sdHe8 = f("SourceS3Location", &iKK2D, &mKK2D, nil, kT, &edHe8)
+var sAT4Z = f("SetupScriptDetails", &i68Zw, &m68Zw, nil, kT, &eAT4Z)
+var swn7d = f("CreatedTime", &inIVj, nil, nil, kt, &ewn7d)
+var sKEzb = f("PostSetupScriptDetails", &i68Zw, &m68Zw, nil, kT, &eKEzb)
+var s9zM6 = f("PackagingType", &ig3Qx, &mg3Qx, nil, ke, &e9zM6)
+var slkGc = f("State", &i6QyU, &m6QyU, nil, ke, &elkGc)
+var sDBeL = f("AppBlockErrors", &iBayr, &mBayr, nil, kL, &eDBeL)
+var suQw9 = s(&iuQw9, nil, nil, ks, &euQw9)
+var s7037 = s(&i7037, &m7037, nil, kT, &e7037)
+var s22dO = f("Arn", &ic9eP, nil, nil, ks, &e22dO)
+var svIcH = f("Name", &iLdlk, nil, nil, ks, &evIcH)
+var sGhse = f("DisplayName", &iLdlk, nil, nil, ks, &eGhse)
+var sSMD3 = f("Description", &iLdlk, nil, nil, ks, &eSMD3)
+var sNZL6 = f("Platform", &irpqi, &mrpqi, nil, ke, &eNZL6)
+var sPDVH = f("InstanceType", &iLdlk, nil, nil, ks, &ePDVH)
+var sKB7o = f("EnableDefaultInternetAccess", &i3f4g, nil, nil, kz, &eKB7o)
+var soDbf = f("IamRoleArn", &ic9eP, nil, nil, ks, &eoDbf)
+var s6BHx = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &e6BHx)
+var sTisl = f("State", &iPzo9, &mPzo9, nil, ke, &eTisl)
+var sQbAO = f("CreatedTime", &inIVj, nil, nil, kt, &eQbAO)
+var s1xv2 = f("AppBlockBuilderErrors", &inDju, &mnDju, nil, kL, &e1xv2)
+var svHou = f("StateChangeReason", &iyQfn, &myQfn, nil, kT, &evHou)
+var sim3J = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &eim3J)
+var sMeZd = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eMeZd)
+var s4WkJ = s(&i4WkJ, &m4WkJ, nil, kT, &e4WkJ)
+var sRU6W = f("AppBlockArn", &iuQw9, nil, nil, ks, &eRU6W)
+var sQeeI = f("AppBlockBuilderName", &iLDAO, nil, nil, ks, &eQeeI)
+var scJmS = s(&icJmS, &mcJmS, nil, kL, &ecJmS)
+var sCLRH = f("member", &i4WkJ, &m4WkJ, nil, kT, &eCLRH)
+var shcvh = s(&ihcvh, &mhcvh, nil, ke, &ehcvh)
+var sCnBc = f("IAM_ROLE_ARN", &pUnit, nil, nil, kT, &eCnBc)
+var s0fzv = f("ACCESS_ENDPOINTS", &pUnit, nil, nil, kT, &e0fzv)
+var s9vS8 = f("VPC_CONFIGURATION_SECURITY_GROUP_IDS", &pUnit, nil, nil, kT, &e9vS8)
+var siolV = s(&iiolV, &miolV, nil, kL, &eiolV)
+var szdUA = f("member", &ihcvh, &mhcvh, nil, ke, &ezdUA)
+var sqzGf = s(&iqzGf, &mqzGf, nil, kL, &eqzGf)
+var sxUMm = f("member", &i7037, &m7037, nil, kT, &exUMm)
+var srpqi = s(&irpqi, &mrpqi, nil, ke, &erpqi)
+var s7rQM = f("WINDOWS_SERVER_2019", &pUnit, nil, nil, kT, &e7rQM)
+var sPzo9 = s(&iPzo9, &mPzo9, nil, ke, &ePzo9)
+var sZUcH = f("STARTING", &pUnit, nil, nil, kT, &eZUcH)
+var sEBXE = f("RUNNING", &pUnit, nil, nil, kT, &eEBXE)
+var s5k3w = f("STOPPING", &pUnit, nil, nil, kT, &e5k3w)
+var soqcT = f("STOPPED", &pUnit, nil, nil, kT, &eoqcT)
+var syQfn = s(&iyQfn, &myQfn, nil, kT, &eyQfn)
+var sRuVp = f("Code", &irJmO, &mrJmO, nil, ke, &eRuVp)
+var s6k6p = f("Message", &iLdlk, nil, nil, ks, &e6k6p)
+var srJmO = s(&irJmO, &mrJmO, nil, ke, &erJmO)
+var s3SeN = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e3SeN)
+var s9fOk = s(&i9fOk, &m9fOk, nil, kL, &e9fOk)
+var sUCRF = f("member", &iRwo9, &mRwo9, nil, kT, &eUCRF)
+var s6QyU = s(&i6QyU, &m6QyU, nil, ke, &e6QyU)
+var skxC1 = f("INACTIVE", &pUnit, nil, nil, kT, &ekxC1)
+var s9Scy = f("ACTIVE", &pUnit, nil, nil, kT, &e9Scy)
+var szzmU = s(&izzmU, &mzzmU, nil, kL, &ezzmU)
+var siMZU = f("member", &iJ7Ty, &mJ7Ty, &t2, kT, &eiMZU)
+var s95bO = s(&i95bO, nil, nil, ks, &e95bO)
+var sDHGW = s(&iDHGW, &mDHGW, nil, kT, &eDHGW)
+var s5uEF = f("Name", &iLdlk, nil, nil, ks, &e5uEF)
+var skt78 = f("DisplayName", &iLdlk, nil, nil, ks, &ekt78)
+var s3LmL = f("IconURL", &iLdlk, nil, nil, ks, &e3LmL)
+var shpyX = f("LaunchPath", &iLdlk, nil, nil, ks, &ehpyX)
+var sdBCF = f("LaunchParameters", &iLdlk, nil, nil, ks, &edBCF)
+var sdu5f = f("Enabled", &iQ92R, nil, nil, kz, &edu5f)
+var sAYET = f("Metadata", &iAobr, &mAobr, nil, kM, &eAYET)
+var sPqiR = f("WorkingDirectory", &iLdlk, nil, nil, ks, &ePqiR)
+var suTaF = f("Description", &iLdlk, nil, nil, ks, &euTaF)
+var sWuxr = f("Arn", &ic9eP, nil, nil, ks, &eWuxr)
+var saWBz = f("AppBlockArn", &iuQw9, nil, nil, ks, &eaWBz)
+var sLX9G = f("IconS3Location", &iKK2D, &mKK2D, nil, kT, &eLX9G)
+var sjmXR = f("Platforms", &iWnNI, &mWnNI, nil, kL, &ejmXR)
+var sXUjZ = f("InstanceFamilies", &i8AwC, &m8AwC, nil, kL, &eXUjZ)
+var snOzv = f("CreatedTime", &inIVj, nil, nil, kt, &enOzv)
+var s5elt = s(&i5elt, &m5elt, nil, ke, &e5elt)
+var s1KxB = f("LAUNCH_PARAMETERS", &pUnit, nil, nil, kT, &e1KxB)
+var sNH5d = f("WORKING_DIRECTORY", &pUnit, nil, nil, kT, &eNH5d)
+var shG8h = s(&ihG8h, &mhG8h, nil, kL, &ehG8h)
+var sbOva = f("member", &i5elt, &m5elt, nil, ke, &ebOva)
+var sJ7Ty = s(&iJ7Ty, &mJ7Ty, &t1, kT, &eJ7Ty)
+var sr3aO = f("Name", &iwwAT, nil, nil, ks, &er3aO)
+var sCEHX = f("DisplayName", &i95bO, nil, nil, ks, &eCEHX)
+var s3Ua4 = f("AbsoluteAppPath", &ivDVM, nil, &t2, ks, &e3Ua4)
+var sKYFq = f("AbsoluteIconPath", &ivDVM, nil, &t2, ks, &eKYFq)
+var sYYgx = f("AbsoluteManifestPath", &ivDVM, nil, &t2, ks, &eYYgx)
+var sNjYR = f("WorkingDirectory", &ivDVM, nil, &t2, ks, &eNjYR)
+var sliuT = f("LaunchParameters", &iHH6M, nil, &t2, ks, &eliuT)
+var s6CeF = s(&i6CeF, &m6CeF, nil, kT, &e6CeF)
+var swa1y = f("FleetName", &iLdlk, nil, nil, ks, &ewa1y)
+var sMSW5 = f("ApplicationArn", &ic9eP, nil, nil, ks, &eMSW5)
+var sETwX = s(&iETwX, &mETwX, nil, kL, &eETwX)
+var s8D7v = f("member", &i6CeF, &m6CeF, nil, kT, &e8D7v)
+var szmv7 = s(&izmv7, &mzmv7, nil, kL, &ezmv7)
+var sOzd4 = f("member", &iDHGW, &mDHGW, nil, kT, &eOzd4)
+var s8t89 = s(&i8t89, &m8t89, nil, kT, &e8t89)
+var sgYQs = f("Enabled", &iQ92R, nil, nil, kz, &egYQs)
+var sMmX4 = f("SettingsGroup", &iSfPY, nil, nil, ks, &eMmX4)
+var sYD2u = s(&iYD2u, &mYD2u, nil, kT, &eYD2u)
+var sYdNf = f("Enabled", &iQ92R, nil, nil, kz, &eYdNf)
+var siQg0 = f("SettingsGroup", &iSfPY, nil, nil, ks, &eiQg0)
+var sXsg3 = f("S3BucketName", &iLdlk, nil, nil, ks, &eXsg3)
+var swwAT = s(&iwwAT, nil, nil, ks, &ewwAT)
+var sXxeq = s(&iXxeq, nil, nil, ks, &eXxeq)
+var sLeSq = s(&iLeSq, &mLeSq, nil, ke, &eLeSq)
+var sbk01 = f("ALL", &pUnit, nil, nil, kT, &ebk01)
+var sIPW1 = f("ASSOCIATED", &pUnit, nil, nil, kT, &eIPW1)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sz0F0 = s(&iz0F0, &mz0F0, nil, kL, &ez0F0)
+var sJcM8 = f("member", &ic9eP, nil, nil, ks, &eJcM8)
+var sqSaN = s(&iqSaN, &mqSaN, nil, ke, &eqSaN)
+var s5ENc = f("API", &pUnit, nil, nil, kT, &e5ENc)
+var sqVav = f("SAML", &pUnit, nil, nil, kT, &eqVav)
+var sfrmK = f("USERPOOL", &pUnit, nil, nil, kT, &efrmK)
+var sKoKD = f("AWS_AD", &pUnit, nil, nil, kT, &eKoKD)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sfb6Q = s(&ifb6Q, &mfb6Q, nil, kL, &efb6Q)
+var s79Ks = f("member", &i4vtH, nil, nil, ks, &e79Ks)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s3f4g = s(&i3f4g, nil, nil, kz, &e3f4g)
+var sb9Ia = s(&ib9Ia, &mb9Ia, nil, kT, &eb9Ia)
+var srT5x = f("Status", &iBJ6q, &mBJ6q, nil, ke, &erT5x)
+var skwvm = f("CertificateAuthorityArn", &ic9eP, nil, nil, ks, &ekwvm)
+var sBJ6q = s(&iBJ6q, &mBJ6q, nil, ke, &eBJ6q)
+var shzCe = f("DISABLED", &pUnit, nil, nil, kT, &ehzCe)
+var soX2B = f("ENABLED", &pUnit, nil, nil, kT, &eoX2B)
+var s47vo = f("ENABLED_NO_DIRECTORY_LOGIN_FALLBACK", &pUnit, nil, nil, kT, &e47vo)
+var sHUnx = s(&iHUnx, &mHUnx, nil, kT, &eHUnx)
+var sRN0V = f("DesiredInstances", &iaffA, nil, nil, ki, &eRN0V)
+var sihIw = f("DesiredSessions", &iaffA, nil, nil, ki, &eihIw)
+var svSXz = s(&ivSXz, &mvSXz, nil, kT, &evSXz)
+var sJqRY = f("Desired", &iaffA, nil, nil, ki, &eJqRY)
+var sSbJz = f("Running", &iaffA, nil, nil, ki, &eSbJz)
+var sntw0 = f("InUse", &iaffA, nil, nil, ki, &entw0)
+var s0wDL = f("Available", &iaffA, nil, nil, ki, &e0wDL)
+var spLBI = f("DesiredUserSessions", &iaffA, nil, nil, ki, &epLBI)
+var sjgoN = f("AvailableUserSessions", &iaffA, nil, nil, ki, &ejgoN)
+var sJxf8 = f("ActiveUserSessions", &iaffA, nil, nil, ki, &eJxf8)
+var stJsE = f("ActualUserSessions", &iaffA, nil, nil, ki, &etJsE)
+var sAuNK = f("Draining", &iaffA, nil, nil, ki, &eAuNK)
+var sArl5 = f("DrainModeActiveUserSessions", &iaffA, nil, nil, ki, &eArl5)
+var s6CU3 = f("DrainModeUnusedUserSessions", &iaffA, nil, nil, ki, &e6CU3)
+var sXhbY = s(&iXhbY, &mXhbY, &t3, kT, &eXhbY)
+var sBycr = f("Message", &iuPT3, nil, nil, ks, &eBycr)
+var sNg2B = s(&iNg2B, &mNg2B, nil, kT, &eNg2B)
+var sSG5G = f("HostToClient", &iEkMi, &mEkMi, nil, kT, &eSG5G)
+var s5yC0 = s(&i5yC0, nil, nil, ki, &e5yC0)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sGXSV = s(&iGXSV, &mGXSV, nil, kT, &eGXSV)
+var sGtYA = f("DirectoryName", &iApD6, nil, nil, ks, &eGtYA)
+var sBiD9 = f("OrganizationalUnitDistinguishedNames", &iZwt7, &mZwt7, nil, kL, &eBiD9)
+var sgoZm = f("ServiceAccountCredentials", &iWsCR, &mWsCR, nil, kT, &egoZm)
+var sIjdb = f("CreatedTime", &inIVj, nil, nil, kt, &eIjdb)
+var swv1j = f("CertificateBasedAuthProperties", &ib9Ia, &mb9Ia, nil, kT, &ewv1j)
+var susPt = s(&iusPt, &musPt, nil, kL, &eusPt)
+var sZzLA = f("member", &iGXSV, &mGXSV, nil, kT, &eZzLA)
+var sApD6 = s(&iApD6, nil, nil, ks, &eApD6)
+var siuBH = s(&iiuBH, &miuBH, nil, kL, &eiuBH)
+var s1rfl = f("member", &iApD6, nil, nil, ks, &e1rfl)
+var sKtJd = s(&iKtJd, nil, nil, ks, &eKtJd)
+var sG35W = s(&iG35W, nil, nil, ks, &eG35W)
+var sMcDp = s(&iMcDp, &mMcDp, nil, kT, &eMcDp)
+var swWOE = f("DirectoryName", &iApD6, nil, nil, ks, &ewWOE)
+var sxfkq = f("OrganizationalUnitDistinguishedName", &i5Tp3, nil, nil, ks, &exfkq)
+var sDVC0 = s(&iDVC0, &mDVC0, nil, kL, &eDVC0)
+var sQId8 = f("member", &iG35W, nil, nil, ks, &eQId8)
+var syjoR = s(&iyjoR, &myjoR, &t4, kT, &eyjoR)
+var sSQcK = f("Message", &iuPT3, nil, nil, ks, &eSQcK)
+var so1tF = s(&io1tF, &mo1tF, nil, ke, &eo1tF)
+var sPDZK = f("ENABLED", &pUnit, nil, nil, kT, &ePDZK)
+var sTPhj = f("DISABLED", &pUnit, nil, nil, kT, &eTPhj)
+var s7NhC = s(&i7NhC, nil, nil, ks, &e7NhC)
+var skfOP = s(&ikfOP, &mkfOP, nil, kL, &ekfOP)
+var sDwTd = f("member", &i7NhC, nil, nil, ks, &eDwTd)
+var shF0J = s(&ihF0J, &mhF0J, nil, kT, &ehF0J)
+var sUCGa = f("ApplicationIdentifier", &iLdlk, nil, nil, ks, &eUCGa)
+var sTtDA = s(&iTtDA, &mTtDA, nil, kL, &eTtDA)
+var snhJj = f("member", &ihF0J, &mhF0J, nil, kT, &enhJj)
+var s1h5i = s(&i1h5i, &m1h5i, nil, kT, &e1h5i)
+var scGlH = f("Name", &iLDAO, nil, nil, ks, &ecGlH)
+var sIZ5j = f("StackName", &iLDAO, nil, nil, ks, &eIZ5j)
+var sJ5gA = f("Description", &iaKgY, nil, nil, ks, &eJ5gA)
+var sYRo1 = f("AppVisibility", &iLeSq, &mLeSq, nil, ke, &eYRo1)
+var sZ3ij = f("Attributes", &iFUmw, &mFUmw, nil, kL, &eZ3ij)
+var sNGn1 = f("CreatedTime", &inIVj, nil, nil, kt, &eNGn1)
+var sGEjn = f("LastModifiedTime", &inIVj, nil, nil, kt, &eGEjn)
+var scoX8 = s(&icoX8, &mcoX8, &t3, kT, &ecoX8)
+var seAdx = f("Message", &iuPT3, nil, nil, ks, &eeAdx)
+var s2gAq = s(&i2gAq, &m2gAq, nil, kT, &e2gAq)
+var sJKh8 = f("Name", &iLdlk, nil, nil, ks, &eJKh8)
+var saCJL = f("Value", &iLdlk, nil, nil, ks, &eaCJL)
+var sFUmw = s(&iFUmw, &mFUmw, nil, kL, &eFUmw)
+var snglZ = f("member", &i2gAq, &m2gAq, nil, kT, &englZ)
+var spq7c = s(&ipq7c, &mpq7c, nil, kL, &epq7c)
+var sQZlG = f("member", &i1h5i, &m1h5i, nil, kT, &eQZlG)
+var sEo0j = s(&iEo0j, &mEo0j, &t3, kT, &eEo0j)
+var suHRT = f("Message", &iuPT3, nil, nil, ks, &euHRT)
+var s3WN5 = s(&i3WN5, &m3WN5, nil, kT, &e3WN5)
+var sknvA = f("ErrorCode", &iLdlk, nil, nil, ks, &eknvA)
+var sz1Up = f("ErrorMessage", &iLdlk, nil, nil, ks, &ez1Up)
+var sBayr = s(&iBayr, &mBayr, nil, kL, &eBayr)
+var sxgyA = f("member", &i3WN5, &m3WN5, nil, kT, &exgyA)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sieKs = s(&iieKs, &mieKs, nil, kT, &eieKs)
+var s9TYq = f("TaskId", &iInXU, nil, nil, ks, &e9TYq)
+var sqgrG = f("ImageArn", &ic9eP, nil, nil, ks, &eqgrG)
+var syoHV = f("AmiName", &igYMB, nil, nil, ks, &eyoHV)
+var sMwvZ = f("CreatedDate", &inIVj, nil, nil, kt, &eMwvZ)
+var sx0Wc = f("AmiDescription", &iaKgY, nil, nil, ks, &ex0Wc)
+var seAoZ = f("State", &isRXv, &msRXv, nil, ke, &eeAoZ)
+var sclVQ = f("AmiId", &id7L3, nil, nil, ks, &eclVQ)
+var sijZV = f("TagSpecifications", &ioKcR, &moKcR, nil, kM, &eijZV)
+var sokXO = f("ErrorDetails", &iBayr, &mBayr, nil, kL, &eokXO)
+var sjhgz = s(&ijhgz, &mjhgz, nil, kL, &ejhgz)
+var s0ncb = f("member", &iieKs, &mieKs, nil, kT, &e0ncb)
+var ssRXv = s(&isRXv, &msRXv, nil, ke, &esRXv)
+var spVIn = f("EXPORTING", &pUnit, nil, nil, kT, &epVIn)
+var sbmRv = f("COMPLETED", &pUnit, nil, nil, kT, &ebmRv)
+var sW1G1 = f("FAILED", &pUnit, nil, nil, kT, &eW1G1)
+var sY78N = f("TIMED_OUT", &pUnit, nil, nil, kT, &eY78N)
+var sQrVI = s(&iQrVI, nil, nil, ks, &eQrVI)
+var svDVM = s(&ivDVM, nil, &t1, ks, &evDVM)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sioYp = f("Name", &iaAOg, nil, nil, ks, &eioYp)
+var sezw1 = f("Values", &iCagl, &mCagl, nil, kL, &eezw1)
+var saAOg = s(&iaAOg, nil, nil, ks, &eaAOg)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kL, &e0Bz0)
+var sCgzy = f("member", &iq2Rq, &mq2Rq, nil, kT, &eCgzy)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, nil, ks, &egy5m)
+var s2eG2 = s(&i2eG2, &m2eG2, nil, kT, &e2eG2)
+var s5D58 = f("Arn", &ic9eP, nil, nil, ks, &e5D58)
+var sQWIN = f("Name", &iLdlk, nil, nil, ks, &eQWIN)
+var sNiw2 = f("DisplayName", &iLdlk, nil, nil, ks, &eNiw2)
+var si1MO = f("Description", &iLdlk, nil, nil, ks, &ei1MO)
+var syJP8 = f("ImageName", &iLdlk, nil, nil, ks, &eyJP8)
+var sqscV = f("ImageArn", &ic9eP, nil, nil, ks, &eqscV)
+var sG6V6 = f("InstanceType", &iLdlk, nil, nil, ks, &eG6V6)
+var s4YEH = f("FleetType", &iUlBT, &mUlBT, nil, ke, &e4YEH)
+var sLgFp = f("ComputeCapacityStatus", &ivSXz, &mvSXz, nil, kT, &eLgFp)
+var sGLhh = f("MaxUserDurationInSeconds", &iaffA, nil, nil, ki, &eGLhh)
+var s7xNo = f("DisconnectTimeoutInSeconds", &iaffA, nil, nil, ki, &e7xNo)
+var sZlVY = f("State", &iVGIg, &mVGIg, nil, ke, &eZlVY)
+var sIpZM = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eIpZM)
+var sCOBG = f("CreatedTime", &inIVj, nil, nil, kt, &eCOBG)
+var sCxkG = f("FleetErrors", &ijBQX, &mjBQX, nil, kL, &eCxkG)
+var s9Jep = f("EnableDefaultInternetAccess", &i3f4g, nil, nil, kz, &e9Jep)
+var sW13C = f("DomainJoinInfo", &iMcDp, &mMcDp, nil, kT, &eW13C)
+var sw0ap = f("IdleDisconnectTimeoutInSeconds", &iaffA, nil, nil, ki, &ew0ap)
+var sPm2L = f("IamRoleArn", &ic9eP, nil, nil, ks, &ePm2L)
+var smK6l = f("StreamView", &iNVkU, &mNVkU, nil, ke, &emK6l)
+var sbHFS = f("Platform", &iF9nU, &mF9nU, nil, ke, &ebHFS)
+var snTdv = f("MaxConcurrentSessions", &iaffA, nil, nil, ki, &enTdv)
+var soOUc = f("UsbDeviceFilterStrings", &ikJc9, &mkJc9, nil, kL, &eoOUc)
+var sP6Cu = f("SessionScriptS3Location", &iKK2D, &mKK2D, nil, kT, &eP6Cu)
+var skkVU = f("MaxSessionsPerInstance", &iaffA, nil, nil, ki, &ekkVU)
+var sDRlk = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eDRlk)
+var sNd5e = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &eNd5e)
+var shy55 = s(&ihy55, &mhy55, nil, ke, &ehy55)
+var sOelJ = f("VPC_CONFIGURATION", &pUnit, nil, nil, kT, &eOelJ)
+var slKpJ = f("VPC_CONFIGURATION_SECURITY_GROUP_IDS", &pUnit, nil, nil, kT, &elKpJ)
+var saTOd = f("DOMAIN_JOIN_INFO", &pUnit, nil, nil, kT, &eaTOd)
+var sEuUb = f("IAM_ROLE_ARN", &pUnit, nil, nil, kT, &eEuUb)
+var sQv8f = f("USB_DEVICE_FILTER_STRINGS", &pUnit, nil, nil, kT, &eQv8f)
+var sdzW0 = f("SESSION_SCRIPT_S3_LOCATION", &pUnit, nil, nil, kT, &edzW0)
+var sAfEw = f("MAX_SESSIONS_PER_INSTANCE", &pUnit, nil, nil, kT, &eAfEw)
+var sfrzL = f("VOLUME_CONFIGURATION", &pUnit, nil, nil, kT, &efrzL)
+var slcKs = s(&ilcKs, &mlcKs, nil, kL, &elcKs)
+var skNTW = f("member", &ihy55, &mhy55, nil, ke, &ekNTW)
+var s3NpJ = s(&i3NpJ, &m3NpJ, nil, kT, &e3NpJ)
+var sDL4l = f("ErrorCode", &ikX9K, &mkX9K, nil, ke, &eDL4l)
+var sbp9l = f("ErrorMessage", &iLdlk, nil, nil, ks, &ebp9l)
+var skX9K = s(&ikX9K, &mkX9K, nil, ke, &ekX9K)
+var srZq8 = f("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION", &pUnit, nil, nil, kT, &erZq8)
+var s2Q9K = f("IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION", &pUnit, nil, nil, kT, &e2Q9K)
+var sCLD9 = f("IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION", &pUnit, nil, nil, kT, &eCLD9)
+var scBmX = f("NETWORK_INTERFACE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &ecBmX)
+var sA7v2 = f("INTERNAL_SERVICE_ERROR", &pUnit, nil, nil, kT, &eA7v2)
+var s69ck = f("IAM_SERVICE_ROLE_IS_MISSING", &pUnit, nil, nil, kT, &e69ck)
+var sTYuT = f("MACHINE_ROLE_IS_MISSING", &pUnit, nil, nil, kT, &eTYuT)
+var s2dnN = f("STS_DISABLED_IN_REGION", &pUnit, nil, nil, kT, &e2dnN)
+var seslK = f("SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES", &pUnit, nil, nil, kT, &eeslK)
+var sxIWu = f("IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION", &pUnit, nil, nil, kT, &exIWu)
+var sPMfr = f("SUBNET_NOT_FOUND", &pUnit, nil, nil, kT, &ePMfr)
+var so0ed = f("IMAGE_NOT_FOUND", &pUnit, nil, nil, kT, &eo0ed)
+var sywGA = f("INVALID_SUBNET_CONFIGURATION", &pUnit, nil, nil, kT, &eywGA)
+var seubY = f("SECURITY_GROUPS_NOT_FOUND", &pUnit, nil, nil, kT, &eeubY)
+var sdTyJ = f("IGW_NOT_ATTACHED", &pUnit, nil, nil, kT, &edTyJ)
+var sZH8n = f("IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION", &pUnit, nil, nil, kT, &eZH8n)
+var sNHR9 = f("INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ", &pUnit, nil, nil, kT, &eNHR9)
+var sV2Wk = f("ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR", &pUnit, nil, nil, kT, &eV2Wk)
+var sjAUf = f("FLEET_STOPPED", &pUnit, nil, nil, kT, &ejAUf)
+var sQ1OP = f("FLEET_INSTANCE_PROVISIONING_FAILURE", &pUnit, nil, nil, kT, &eQ1OP)
+var sUFyy = f("DOMAIN_JOIN_ERROR_FILE_NOT_FOUND", &pUnit, nil, nil, kT, &eUFyy)
+var s2k7D = f("DOMAIN_JOIN_ERROR_ACCESS_DENIED", &pUnit, nil, nil, kT, &e2k7D)
+var s2huU = f("DOMAIN_JOIN_ERROR_LOGON_FAILURE", &pUnit, nil, nil, kT, &e2huU)
+var sA09N = f("DOMAIN_JOIN_ERROR_INVALID_PARAMETER", &pUnit, nil, nil, kT, &eA09N)
+var slxwk = f("DOMAIN_JOIN_ERROR_MORE_DATA", &pUnit, nil, nil, kT, &elxwk)
+var saGv1 = f("DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN", &pUnit, nil, nil, kT, &eaGv1)
+var sfwMg = f("DOMAIN_JOIN_ERROR_NOT_SUPPORTED", &pUnit, nil, nil, kT, &efwMg)
+var sEHwq = f("DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME", &pUnit, nil, nil, kT, &eEHwq)
+var saDkj = f("DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED", &pUnit, nil, nil, kT, &eaDkj)
+var s1e4a = f("DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &e1e4a)
+var s5g2R = f("DOMAIN_JOIN_NERR_PASSWORD_EXPIRED", &pUnit, nil, nil, kT, &e5g2R)
+var srEru = f("DOMAIN_JOIN_INTERNAL_SERVICE_ERROR", &pUnit, nil, nil, kT, &erEru)
+var sdWxW = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &edWxW)
+var sjBQX = s(&ijBQX, &mjBQX, nil, kL, &ejBQX)
+var sZTOj = f("member", &i3NpJ, &m3NpJ, nil, kT, &eZTOj)
+var sQb3h = s(&iQb3h, &mQb3h, nil, kL, &eQb3h)
+var sx9we = f("member", &i2eG2, &m2eG2, nil, kT, &ex9we)
+var sVGIg = s(&iVGIg, &mVGIg, nil, ke, &eVGIg)
+var s89Bb = f("STARTING", &pUnit, nil, nil, kT, &e89Bb)
+var sVuqf = f("RUNNING", &pUnit, nil, nil, kT, &eVuqf)
+var ssbEr = f("STOPPING", &pUnit, nil, nil, kT, &esbEr)
+var sqIgS = f("STOPPED", &pUnit, nil, nil, kT, &eqIgS)
+var sUlBT = s(&iUlBT, &mUlBT, nil, ke, &eUlBT)
+var sArwP = f("ALWAYS_ON", &pUnit, nil, nil, kT, &eArwP)
+var sqK52 = f("ON_DEMAND", &pUnit, nil, nil, kT, &eqK52)
+var swBbE = f("ELASTIC", &pUnit, nil, nil, kT, &ewBbE)
+var sOwp4 = s(&iOwp4, &mOwp4, nil, kT, &eOwp4)
+var sNpsw = f("Name", &iLdlk, nil, nil, ks, &eNpsw)
+var svPmF = f("Arn", &ic9eP, nil, nil, ks, &evPmF)
+var s9k2P = f("BaseImageArn", &ic9eP, nil, nil, ks, &e9k2P)
+var srwYz = f("DisplayName", &iLdlk, nil, nil, ks, &erwYz)
+var sYglF = f("State", &iBNbx, &mBNbx, nil, ke, &eYglF)
+var suE6S = f("Visibility", &igDB0, &mgDB0, nil, ke, &euE6S)
+var sHW4K = f("ImageBuilderSupported", &iQ92R, nil, nil, kz, &eHW4K)
+var sKaLI = f("ImageBuilderName", &iLdlk, nil, nil, ks, &eKaLI)
+var suWVS = f("Platform", &iF9nU, &mF9nU, nil, ke, &euWVS)
+var sLLPO = f("Description", &iLdlk, nil, nil, ks, &eLLPO)
+var sybGH = f("StateChangeReason", &iL6VN, &mL6VN, nil, kT, &eybGH)
+var s7UJD = f("Applications", &izmv7, &mzmv7, nil, kL, &e7UJD)
+var swxuK = f("CreatedTime", &inIVj, nil, nil, kt, &ewxuK)
+var sME4Q = f("PublicBaseImageReleasedDate", &inIVj, nil, nil, kt, &eME4Q)
+var sRGQI = f("AppstreamAgentVersion", &iXxeq, nil, nil, ks, &eRGQI)
+var s0vcF = f("ImagePermissions", &i1otD, &m1otD, nil, kT, &e0vcF)
+var sdHkL = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &edHkL)
+var sw9Wz = f("ImageErrors", &inDju, &mnDju, nil, kL, &ew9Wz)
+var s6VIo = f("LatestAppstreamAgentVersion", &iZD9P, &mZD9P, nil, ke, &e6VIo)
+var sZF05 = f("SupportedInstanceFamilies", &i8AwC, &m8AwC, nil, kL, &eZF05)
+var s9rvD = f("DynamicAppProvidersEnabled", &io1tF, &mo1tF, nil, ke, &e9rvD)
+var swCJY = f("ImageSharedWithOthers", &iCK8D, &mCK8D, nil, ke, &ewCJY)
+var sHlWU = f("ImageType", &iAYzV, &mAYzV, nil, ke, &eHlWU)
+var sPDWx = f("ImageSoftwareMetadata", &ibj3X, &mbj3X, nil, kT, &ePDWx)
+var sPUhH = f("ManagedSoftwareIncluded", &iQ92R, nil, nil, kz, &ePUhH)
+var sl3uc = s(&il3uc, &ml3uc, nil, kT, &el3uc)
+var sYgLu = f("Name", &iLdlk, nil, nil, ks, &eYgLu)
+var svPmL = f("Arn", &ic9eP, nil, nil, ks, &evPmL)
+var sG0ZI = f("ImageArn", &ic9eP, nil, nil, ks, &eG0ZI)
+var shnb6 = f("Description", &iLdlk, nil, nil, ks, &ehnb6)
+var s9Fdu = f("DisplayName", &iLdlk, nil, nil, ks, &e9Fdu)
+var sUZt9 = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eUZt9)
+var szBNN = f("InstanceType", &iLdlk, nil, nil, ks, &ezBNN)
+var sZoe3 = f("Platform", &iF9nU, &mF9nU, nil, ke, &eZoe3)
+var sR07t = f("IamRoleArn", &ic9eP, nil, nil, ks, &eR07t)
+var sy7Ce = f("State", &iS4f4, &mS4f4, nil, ke, &ey7Ce)
+var sLCgA = f("StateChangeReason", &id54X, &md54X, nil, kT, &eLCgA)
+var sNslN = f("CreatedTime", &inIVj, nil, nil, kt, &eNslN)
+var skEey = f("EnableDefaultInternetAccess", &i3f4g, nil, nil, kz, &ekEey)
+var sMKh4 = f("DomainJoinInfo", &iMcDp, &mMcDp, nil, kT, &eMKh4)
+var s3xMP = f("NetworkAccessConfiguration", &ibqfF, &mbqfF, nil, kT, &e3xMP)
+var soRag = f("ImageBuilderErrors", &inDju, &mnDju, nil, kL, &eoRag)
+var sUdVg = f("AppstreamAgentVersion", &iXxeq, nil, nil, ks, &eUdVg)
+var s8RgX = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &e8RgX)
+var sWFNc = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &eWFNc)
+var sqvuX = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eqvuX)
+var ssyop = f("LatestAppstreamAgentVersion", &iZD9P, &mZD9P, nil, ke, &esyop)
+var sHPKO = f("AgentAccessConfig", &iJQzE, &mJQzE, nil, kT, &eHPKO)
+var sJQzE = s(&iJQzE, &mJQzE, nil, kT, &eJQzE)
+var sl3nd = f("Settings", &i1Ory, &m1Ory, nil, kL, &el3nd)
+var sz2TQ = f("S3BucketArn", &iNCdc, nil, nil, ks, &ez2TQ)
+var sqtP2 = f("ScreenshotsUploadEnabled", &i3f4g, nil, nil, kz, &eqtP2)
+var sVMz9 = f("ScreenResolution", &iSbGj, &mSbGj, nil, ke, &eVMz9)
+var sN5ik = f("ScreenImageFormat", &iLcRu, &mLcRu, nil, ke, &eN5ik)
+var saoHO = f("UserControlMode", &iq9Hs, &mq9Hs, nil, ke, &eaoHO)
+var skSnl = s(&ikSnl, &mkSnl, nil, kT, &ekSnl)
+var soIfl = f("Settings", &i1Ory, &m1Ory, nil, kL, &eoIfl)
+var sAcpD = f("S3BucketArn", &iNCdc, nil, nil, ks, &eAcpD)
+var ssmZL = f("ScreenshotsUploadEnabled", &i3f4g, nil, nil, kz, &esmZL)
+var sju45 = f("ScreenResolution", &iSbGj, &mSbGj, nil, ke, &eju45)
+var srypu = f("ScreenImageFormat", &iLcRu, &mLcRu, nil, ke, &erypu)
+var sf4Bn = f("UserControlMode", &iq9Hs, &mq9Hs, nil, ke, &ef4Bn)
+var sngoN = s(&ingoN, &mngoN, nil, ke, &engoN)
+var seAlj = f("AGENT_ACCESS_CONFIG", &pUnit, nil, nil, kT, &eeAlj)
+var smYn1 = s(&imYn1, &mmYn1, nil, kL, &emYn1)
+var smGil = f("member", &ingoN, &mngoN, nil, ke, &emGil)
+var s42I1 = s(&i42I1, &m42I1, nil, kL, &e42I1)
+var sO1xW = f("member", &il3uc, &ml3uc, nil, kT, &eO1xW)
+var sS4f4 = s(&iS4f4, &mS4f4, nil, ke, &eS4f4)
+var sCzeI = f("PENDING", &pUnit, nil, nil, kT, &eCzeI)
+var sT25x = f("UPDATING_AGENT", &pUnit, nil, nil, kT, &eT25x)
+var sOY16 = f("RUNNING", &pUnit, nil, nil, kT, &eOY16)
+var sPTRy = f("STOPPING", &pUnit, nil, nil, kT, &ePTRy)
+var sl3li = f("STOPPED", &pUnit, nil, nil, kT, &el3li)
+var s1qRG = f("REBOOTING", &pUnit, nil, nil, kT, &e1qRG)
+var sOMcn = f("SNAPSHOTTING", &pUnit, nil, nil, kT, &eOMcn)
+var spuds = f("DELETING", &pUnit, nil, nil, kT, &epuds)
+var sdpGk = f("FAILED", &pUnit, nil, nil, kT, &edpGk)
+var sRElp = f("UPDATING", &pUnit, nil, nil, kT, &eRElp)
+var sM1fP = f("PENDING_QUALIFICATION", &pUnit, nil, nil, kT, &eM1fP)
+var smLen = f("PENDING_SYNCING_APPS", &pUnit, nil, nil, kT, &emLen)
+var s2S0b = f("SYNCING_APPS", &pUnit, nil, nil, kT, &e2S0b)
+var sGohj = f("PENDING_IMAGE_IMPORT", &pUnit, nil, nil, kT, &eGohj)
+var sd54X = s(&id54X, &md54X, nil, kT, &ed54X)
+var stw9l = f("Code", &iAshZ, &mAshZ, nil, ke, &etw9l)
+var sTwJ3 = f("Message", &iLdlk, nil, nil, ks, &eTwJ3)
+var sAshZ = s(&iAshZ, &mAshZ, nil, ke, &eAshZ)
+var sjnCt = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &ejnCt)
+var sD6jT = f("IMAGE_UNAVAILABLE", &pUnit, nil, nil, kT, &eD6jT)
+var sbJ2s = s(&ibJ2s, nil, nil, ks, &ebJ2s)
+var smPrW = s(&imPrW, nil, nil, ks, &emPrW)
+var suaSK = s(&iuaSK, &muaSK, nil, kL, &euaSK)
+var sDTVp = f("member", &iOwp4, &mOwp4, nil, kT, &eDTVp)
+var s1otD = s(&i1otD, &m1otD, nil, kT, &e1otD)
+var sCpfc = f("allowFleet", &i3f4g, nil, nil, kz, &eCpfc)
+var sM7NA = f("allowImageBuilder", &i3f4g, nil, nil, kz, &eM7NA)
+var sCK8D = s(&iCK8D, &mCK8D, nil, ke, &eCK8D)
+var sAn4m = f("TRUE", &pUnit, nil, nil, kT, &eAn4m)
+var s7LQ5 = f("FALSE", &pUnit, nil, nil, kT, &e7LQ5)
+var sbj3X = s(&ibj3X, &mbj3X, nil, kT, &ebj3X)
+var sfGHF = f("nvidiaGridDriverVersion", &iaj6N, nil, nil, ks, &efGHF)
+var sBNbx = s(&iBNbx, &mBNbx, nil, ke, &eBNbx)
+var sIWqk = f("PENDING", &pUnit, nil, nil, kT, &eIWqk)
+var sS1IW = f("AVAILABLE", &pUnit, nil, nil, kT, &eS1IW)
+var sjVzV = f("FAILED", &pUnit, nil, nil, kT, &ejVzV)
+var sqnY8 = f("COPYING", &pUnit, nil, nil, kT, &eqnY8)
+var slljj = f("DELETING", &pUnit, nil, nil, kT, &elljj)
+var s45bq = f("CREATING", &pUnit, nil, nil, kT, &e45bq)
+var s79r4 = f("IMPORTING", &pUnit, nil, nil, kT, &e79r4)
+var sX7xk = f("VALIDATING", &pUnit, nil, nil, kT, &eX7xk)
+var sL6VN = s(&iL6VN, &mL6VN, nil, kT, &eL6VN)
+var s1uQH = f("Code", &i9To8, &m9To8, nil, ke, &e1uQH)
+var sfpQH = f("Message", &iLdlk, nil, nil, ks, &efpQH)
+var s9To8 = s(&i9To8, &m9To8, nil, ke, &e9To8)
+var sNXK2 = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eNXK2)
+var ssfbE = f("IMAGE_BUILDER_NOT_AVAILABLE", &pUnit, nil, nil, kT, &esfbE)
+var sAF9h = f("IMAGE_COPY_FAILURE", &pUnit, nil, nil, kT, &eAF9h)
+var snoyD = f("IMAGE_UPDATE_FAILURE", &pUnit, nil, nil, kT, &enoyD)
+var sdi4l = f("IMAGE_IMPORT_FAILURE", &pUnit, nil, nil, kT, &edi4l)
+var sAYzV = s(&iAYzV, &mAYzV, nil, ke, &eAYzV)
+var s0b7t = f("CUSTOM", &pUnit, nil, nil, kT, &e0b7t)
+var s7qwH = f("NATIVE", &pUnit, nil, nil, kT, &e7qwH)
+var sk0yy = f("BYOL", &pUnit, nil, nil, kT, &ek0yy)
+var sRPDF = s(&iRPDF, &mRPDF, &t3, kT, &eRPDF)
+var sjOX2 = f("Message", &iuPT3, nil, nil, ks, &ejOX2)
+var sXOJX = s(&iXOJX, &mXOJX, nil, ke, &eXOJX)
+var sEmle = f("ACTIVE", &pUnit, nil, nil, kT, &eEmle)
+var sPPq3 = f("DRAINING", &pUnit, nil, nil, kT, &ePPq3)
+var sFfQn = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eFfQn)
+var snZp0 = s(&inZp0, nil, nil, ks, &enZp0)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var soZ7f = s(&ioZ7f, &moZ7f, &t3, kT, &eoZ7f)
+var sdWsy = f("Message", &iuPT3, nil, nil, ks, &edWsy)
+var skXOq = s(&ikXOq, &mkXOq, &t3, kT, &ekXOq)
+var stxQy = f("Message", &iuPT3, nil, nil, ks, &etxQy)
+var sWi6s = s(&iWi6s, &mWi6s, &t3, kT, &eWi6s)
+var s8e6N = f("Message", &iuPT3, nil, nil, ks, &e8e6N)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sRw38 = s(&iRw38, &mRw38, nil, kT, &eRw38)
+var sFkkl = f("ErrorCode", &i2JX4, &m2JX4, nil, ke, &eFkkl)
+var slDz1 = f("ErrorMessage", &iLdlk, nil, nil, ks, &elDz1)
+var sQUWb = s(&iQUWb, &mQUWb, nil, kL, &eQUWb)
+var s3h2x = f("member", &iRw38, &mRw38, nil, kT, &e3h2x)
+var sZD9P = s(&iZD9P, &mZD9P, nil, ke, &eZD9P)
+var soyHP = f("TRUE", &pUnit, nil, nil, kT, &eoyHP)
+var seqCb = f("FALSE", &pUnit, nil, nil, kT, &eeqCb)
+var sHH6M = s(&iHH6M, nil, &t1, ks, &eHH6M)
+var seC8n = s(&ieC8n, &meC8n, &t3, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var seuwg = s(&ieuwg, &meuwg, nil, ke, &eeuwg)
+var sa88g = f("SUPPRESS", &pUnit, nil, nil, kT, &ea88g)
+var sd6Pu = f("RESEND", &pUnit, nil, nil, kT, &ed6Pu)
+var sAobr = s(&iAobr, &mAobr, nil, kM, &eAobr)
+var srDg5 = f("key", &iLdlk, nil, nil, ks, &erDg5)
+var smqdo = f("value", &iLdlk, nil, nil, ks, &emqdo)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sbqfF = s(&ibqfF, &mbqfF, nil, kT, &ebqfF)
+var sMLye = f("EniPrivateIpAddress", &iLdlk, nil, nil, ks, &eMLye)
+var s9JOU = f("EniIpv6Addresses", &i8AwC, &m8AwC, nil, kL, &e9JOU)
+var sbT2W = f("EniId", &iLdlk, nil, nil, ks, &ebT2W)
+var sSId7 = s(&iSId7, &mSId7, nil, kT, &eSId7)
+var setFn = f("Status", &igA8h, &mgA8h, nil, ke, &eetFn)
+var sgA8h = s(&igA8h, &mgA8h, nil, ke, &egA8h)
+var sMnA5 = f("ENABLED", &pUnit, nil, nil, kT, &eMnA5)
+var sNwzm = f("DISABLED", &pUnit, nil, nil, kT, &eNwzm)
+var saj6N = s(&iaj6N, nil, nil, ks, &eaj6N)
+var sKGPL = s(&iKGPL, &mKGPL, &t3, kT, &eKGPL)
+var sv2kJ = f("Message", &iuPT3, nil, nil, ks, &ev2kJ)
+var s5Tp3 = s(&i5Tp3, nil, nil, ks, &e5Tp3)
+var sZwt7 = s(&iZwt7, &mZwt7, nil, kL, &eZwt7)
+var sua5i = f("member", &i5Tp3, nil, nil, ks, &eua5i)
+var sg3Qx = s(&ig3Qx, &mg3Qx, nil, ke, &eg3Qx)
+var scyQK = f("CUSTOM", &pUnit, nil, nil, kT, &ecyQK)
+var sz8lQ = f("APPSTREAM2", &pUnit, nil, nil, kT, &ez8lQ)
+var sKCmR = s(&iKCmR, &mKCmR, nil, ke, &eKCmR)
+var sStyq = f("ENABLED", &pUnit, nil, nil, kT, &eStyq)
+var sh8qy = f("DISABLED", &pUnit, nil, nil, kT, &eh8qy)
+var sd7L3 = s(&id7L3, nil, nil, ks, &ed7L3)
+var sWnNI = s(&iWnNI, &mWnNI, nil, kL, &eWnNI)
+var sxhnf = f("member", &iF9nU, &mF9nU, nil, ke, &exhnf)
+var sF9nU = s(&iF9nU, &mF9nU, nil, ke, &eF9nU)
+var sqJyj = f("WINDOWS", &pUnit, nil, nil, kT, &eqJyj)
+var sw3Sz = f("WINDOWS_SERVER_2016", &pUnit, nil, nil, kT, &ew3Sz)
+var sZ3al = f("WINDOWS_SERVER_2019", &pUnit, nil, nil, kT, &eZ3al)
+var sjwPM = f("WINDOWS_SERVER_2022", &pUnit, nil, nil, kT, &ejwPM)
+var s22Nv = f("WINDOWS_SERVER_2025", &pUnit, nil, nil, kT, &e22Nv)
+var soBfV = f("WINDOWS_11", &pUnit, nil, nil, kT, &eoBfV)
+var sMuq8 = f("AMAZON_LINUX2", &pUnit, nil, nil, kT, &eMuq8)
+var s6Qpf = f("RHEL8", &pUnit, nil, nil, kT, &e6Qpf)
+var snnIc = f("ROCKY_LINUX8", &pUnit, nil, nil, kT, &ennIc)
+var s6n7A = f("UBUNTU_PRO_2404", &pUnit, nil, nil, kT, &e6n7A)
+var s5uDW = s(&i5uDW, &m5uDW, nil, ke, &e5uDW)
+var s1gpq = f("TCP", &pUnit, nil, nil, kT, &e1gpq)
+var s8f2w = f("UDP", &pUnit, nil, nil, kT, &e8f2w)
+var siedT = s(&iiedT, &miedT, nil, kL, &eiedT)
+var s4qow = f("member", &iPzy7, nil, nil, ks, &e4qow)
+var sPzy7 = s(&iPzy7, nil, nil, ks, &ePzy7)
+var sJL2R = s(&iJL2R, nil, nil, ks, &eJL2R)
+var sBeaJ = s(&iBeaJ, nil, nil, ks, &eBeaJ)
+var sZsKh = s(&iZsKh, &mZsKh, &t3, kT, &eZsKh)
+var s3igX = f("Message", &iuPT3, nil, nil, ks, &e3igX)
+var smHkZ = s(&imHkZ, &mmHkZ, &t3, kT, &emHkZ)
+var sr4tv = f("Message", &iuPT3, nil, nil, ks, &er4tv)
+var sw4CX = s(&iw4CX, &mw4CX, nil, kT, &ew4CX)
+var sj9lG = f("ErrorCode", &ikX9K, &mkX9K, nil, ke, &ej9lG)
+var sg4Uw = f("ErrorMessage", &iLdlk, nil, nil, ks, &eg4Uw)
+var sTH15 = f("ErrorTimestamp", &inIVj, nil, nil, kt, &eTH15)
+var snDju = s(&inDju, &mnDju, nil, kL, &enDju)
+var syna7 = f("member", &iw4CX, &mw4CX, nil, kT, &eyna7)
+var sPXC9 = s(&iPXC9, nil, nil, ks, &ePXC9)
+var sLBAp = s(&iLBAp, &mLBAp, &t3, kT, &eLBAp)
+var sZKgt = f("Message", &iuPT3, nil, nil, ks, &eZKgt)
+var sBmHx = s(&iBmHx, &mBmHx, &t3, kT, &eBmHx)
+var sjA96 = f("Message", &iuPT3, nil, nil, ks, &ejA96)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sIY2Z = s(&iIY2Z, &mIY2Z, nil, kT, &eIY2Z)
+var sqvMZ = f("IntendedInstanceType", &inZp0, nil, nil, ks, &eqvMZ)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sNCdc = s(&iNCdc, nil, nil, ks, &eNCdc)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var skQb4 = f("S3Bucket", &iQbiU, nil, nil, ks, &ekQb4)
+var sepA1 = f("S3Key", &iy6pM, nil, nil, ks, &eepA1)
+var sLcRu = s(&iLcRu, &mLcRu, nil, ke, &eLcRu)
+var sj4Q3 = f("PNG", &pUnit, nil, nil, kT, &ej4Q3)
+var sh6lN = f("JPEG", &pUnit, nil, nil, kT, &eh6lN)
+var sSbGj = s(&iSbGj, &mSbGj, nil, ke, &eSbGj)
+var sJEXS = f("W_1280xH_720", &pUnit, nil, nil, kT, &eJEXS)
+var s68Zw = s(&i68Zw, &m68Zw, nil, kT, &e68Zw)
+var sxA6r = f("ScriptS3Location", &iKK2D, &mKK2D, nil, kT, &exA6r)
+var sIPX3 = f("ExecutablePath", &iLdlk, nil, nil, ks, &eIPX3)
+var s8Fy8 = f("ExecutableParameters", &iLdlk, nil, nil, ks, &e8Fy8)
+var sbFFj = f("TimeoutInSeconds", &iaffA, nil, nil, ki, &ebFFj)
+var sUtfC = s(&iUtfC, &mUtfC, nil, kL, &eUtfC)
+var sLJFp = f("member", &iLdlk, nil, nil, ks, &eLJFp)
+var sWsCR = s(&iWsCR, &mWsCR, nil, kT, &eWsCR)
+var sMPX2 = f("AccountName", &ijeT1, nil, &t2, ks, &eMPX2)
+var sWme7 = f("AccountPassword", &iQDc8, nil, &t2, ks, &eWme7)
+var sWNYN = s(&iWNYN, &mWNYN, nil, kT, &eWNYN)
+var sCnpZ = f("Id", &iLdlk, nil, nil, ks, &eCnpZ)
+var sptYB = f("UserId", &iS4SE, nil, nil, ks, &eptYB)
+var sh0xO = f("StackName", &iLdlk, nil, nil, ks, &eh0xO)
+var sHb10 = f("FleetName", &iLdlk, nil, nil, ks, &eHb10)
+var sQ72E = f("State", &iTjZQ, &mTjZQ, nil, ke, &eQ72E)
+var s5Nis = f("ConnectionState", &iUIeY, &mUIeY, nil, ke, &e5Nis)
+var sbIWJ = f("StartTime", &inIVj, nil, nil, kt, &ebIWJ)
+var sdTLf = f("MaxExpirationTime", &inIVj, nil, nil, kt, &edTLf)
+var sfR0s = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &efR0s)
+var s0OwG = f("NetworkAccessConfiguration", &ibqfF, &mbqfF, nil, kT, &e0OwG)
+var sZ2tm = f("InstanceId", &iLdlk, nil, nil, ks, &eZ2tm)
+var sIGsa = f("InstanceDrainStatus", &iXOJX, &mXOJX, nil, ke, &eIGsa)
+var sUIeY = s(&iUIeY, &mUIeY, nil, ke, &eUIeY)
+var saMPF = f("CONNECTED", &pUnit, nil, nil, kT, &eaMPF)
+var sqpnM = f("NOT_CONNECTED", &pUnit, nil, nil, kT, &eqpnM)
+var sL4Vb = s(&iL4Vb, &mL4Vb, nil, kL, &eL4Vb)
+var s5vNf = f("member", &iWNYN, &mWNYN, nil, kT, &e5vNf)
+var sTjZQ = s(&iTjZQ, &mTjZQ, nil, ke, &eTjZQ)
+var s1w9i = f("ACTIVE", &pUnit, nil, nil, kT, &e1w9i)
+var s1mnz = f("PENDING", &pUnit, nil, nil, kT, &e1mnz)
+var sBcQ5 = f("EXPIRED", &pUnit, nil, nil, kT, &eBcQ5)
+var sSfPY = s(&iSfPY, nil, nil, ks, &eSfPY)
+var sYuzq = s(&iYuzq, &mYuzq, nil, kT, &eYuzq)
+var sQ3l8 = f("sharedAccountId", &i4vtH, nil, nil, ks, &eQ3l8)
+var s4k8q = f("imagePermissions", &i1otD, &m1otD, nil, kT, &e4k8q)
+var sO9cV = s(&iO9cV, &mO9cV, nil, kL, &eO9cV)
+var s7u1E = f("member", &iYuzq, &mYuzq, nil, kT, &e7u1E)
+var seisg = s(&ieisg, &meisg, nil, kT, &eeisg)
+var sMT3V = f("SoftwareName", &iLdlk, nil, nil, ks, &eMT3V)
+var sOZbt = f("Status", &iNi3b, &mNi3b, nil, ke, &eOZbt)
+var sD3GR = f("DeploymentError", &iBayr, &mBayr, nil, kL, &eD3GR)
+var s1WJc = s(&i1WJc, &m1WJc, nil, kL, &e1WJc)
+var sA6tc = f("member", &ieisg, &meisg, nil, kT, &eA6tc)
+var sNi3b = s(&iNi3b, &mNi3b, nil, ke, &eNi3b)
+var sPr3V = f("STAGED_FOR_INSTALLATION", &pUnit, nil, nil, kT, &ePr3V)
+var swYtO = f("PENDING_INSTALLATION", &pUnit, nil, nil, kT, &ewYtO)
+var sE34t = f("INSTALLED", &pUnit, nil, nil, kT, &eE34t)
+var suSaC = f("STAGED_FOR_UNINSTALLATION", &pUnit, nil, nil, kT, &euSaC)
+var svzB1 = f("PENDING_UNINSTALLATION", &pUnit, nil, nil, kT, &evzB1)
+var s1eGA = f("FAILED_TO_INSTALL", &pUnit, nil, nil, kT, &e1eGA)
+var sae3U = f("FAILED_TO_UNINSTALL", &pUnit, nil, nil, kT, &eae3U)
+var sktX8 = s(&iktX8, &mktX8, nil, kT, &ektX8)
+var snRBR = f("Arn", &ic9eP, nil, nil, ks, &enRBR)
+var sLrBb = f("Name", &iLdlk, nil, nil, ks, &eLrBb)
+var sXYzw = f("Description", &iLdlk, nil, nil, ks, &eXYzw)
+var sosp5 = f("DisplayName", &iLdlk, nil, nil, ks, &eosp5)
+var sc6a4 = f("CreatedTime", &inIVj, nil, nil, kt, &ec6a4)
+var sjm5Z = f("StorageConnectors", &iCA0I, &mCA0I, nil, kL, &ejm5Z)
+var sQzAX = f("RedirectURL", &iJL2R, nil, nil, ks, &eQzAX)
+var sYDkn = f("FeedbackURL", &iQrVI, nil, nil, ks, &eYDkn)
+var sfawU = f("StackErrors", &imNcM, &mmNcM, nil, kL, &efawU)
+var s8pQb = f("UserSettings", &iwfF5, &mwfF5, nil, kL, &e8pQb)
+var s3XuV = f("ApplicationSettings", &iYD2u, &mYD2u, nil, kT, &e3XuV)
+var sFBbi = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &eFBbi)
+var soazJ = f("EmbedHostDomains", &ikfOP, &mkfOP, nil, kL, &eoazJ)
+var sEK3j = f("StreamingExperienceSettings", &iKjr4, &mKjr4, nil, kT, &eEK3j)
+var svEZV = f("ContentRedirection", &iNg2B, &mNg2B, nil, kT, &evEZV)
+var sBRIk = f("WebAuthnRedirection", &iWsGC, &mWsGC, nil, kT, &eBRIk)
+var snX9z = f("AgentAccessConfig", &iuCnD, &muCnD, nil, kT, &enX9z)
+var sPegB = f("StorageConnectorAuthentication", &iHMU1, &mHMU1, nil, ke, &ePegB)
+var sVzDl = f("NetworkOptimizerConfiguration", &iSId7, &mSId7, nil, kT, &eVzDl)
+var sYkwG = s(&iYkwG, &mYkwG, nil, ke, &eYkwG)
+var sAZ17 = f("STORAGE_CONNECTORS", &pUnit, nil, nil, kT, &eAZ17)
+var sVzF6 = f("STORAGE_CONNECTOR_HOMEFOLDERS", &pUnit, nil, nil, kT, &eVzF6)
+var shbHe = f("STORAGE_CONNECTOR_GOOGLE_DRIVE", &pUnit, nil, nil, kT, &ehbHe)
+var s1UnA = f("STORAGE_CONNECTOR_ONE_DRIVE", &pUnit, nil, nil, kT, &e1UnA)
+var s2qIQ = f("REDIRECT_URL", &pUnit, nil, nil, kT, &e2qIQ)
+var sP54j = f("FEEDBACK_URL", &pUnit, nil, nil, kT, &eP54j)
+var sYhhC = f("THEME_NAME", &pUnit, nil, nil, kT, &eYhhC)
+var sveYx = f("USER_SETTINGS", &pUnit, nil, nil, kT, &eveYx)
+var sbR07 = f("EMBED_HOST_DOMAINS", &pUnit, nil, nil, kT, &ebR07)
+var syq9Z = f("IAM_ROLE_ARN", &pUnit, nil, nil, kT, &eyq9Z)
+var s8YzG = f("ACCESS_ENDPOINTS", &pUnit, nil, nil, kT, &e8YzG)
+var s2DY4 = f("STREAMING_EXPERIENCE_SETTINGS", &pUnit, nil, nil, kT, &e2DY4)
+var sYcy3 = f("CONTENT_REDIRECTION", &pUnit, nil, nil, kT, &eYcy3)
+var sQfYT = f("WEB_AUTHN_REDIRECTION", &pUnit, nil, nil, kT, &eQfYT)
+var sD1yf = f("AGENT_ACCESS_CONFIG", &pUnit, nil, nil, kT, &eD1yf)
+var sIEVC = f("AGENT_ACCESS_CONFIG_KMS_KEY_ARN", &pUnit, nil, nil, kT, &eIEVC)
+var sQ7RS = f("STORAGE_CONNECTOR_AUTHENTICATION", &pUnit, nil, nil, kT, &eQ7RS)
+var s6XWk = f("NETWORK_OPTIMIZER_CONFIGURATION", &pUnit, nil, nil, kT, &e6XWk)
+var siwXe = s(&iiwXe, &miwXe, nil, kL, &eiwXe)
+var sAw6G = f("member", &iYkwG, &mYkwG, nil, ke, &eAw6G)
+var sF4kO = s(&iF4kO, &mF4kO, nil, kT, &eF4kO)
+var sAvcw = f("ErrorCode", &iLqfZ, &mLqfZ, nil, ke, &eAvcw)
+var sImpq = f("ErrorMessage", &iLdlk, nil, nil, ks, &eImpq)
+var sLqfZ = s(&iLqfZ, &mLqfZ, nil, ke, &eLqfZ)
+var sL6AR = f("STORAGE_CONNECTOR_ERROR", &pUnit, nil, nil, kT, &eL6AR)
+var s2rOU = f("INTERNAL_SERVICE_ERROR", &pUnit, nil, nil, kT, &e2rOU)
+var smNcM = s(&imNcM, &mmNcM, nil, kL, &emNcM)
+var swzfx = f("member", &iF4kO, &mF4kO, nil, kT, &ewzfx)
+var s101Z = s(&i101Z, &m101Z, nil, kL, &e101Z)
+var sLBAy = f("member", &iktX8, &mktX8, nil, kT, &eLBAy)
+var saa2o = s(&iaa2o, &maa2o, nil, kT, &eaa2o)
+var skR5f = f("ConnectorType", &iwJzh, &mwJzh, nil, ke, &ekR5f)
+var sGpsX = f("ResourceIdentifier", &iPXC9, nil, nil, ks, &eGpsX)
+var st7E4 = f("Domains", &iDVC0, &mDVC0, nil, kL, &et7E4)
+var sEtxz = f("DomainsRequireAdminConsent", &iDVC0, &mDVC0, nil, kL, &eEtxz)
+var sHMU1 = s(&iHMU1, &mHMU1, nil, ke, &eHMU1)
+var sNALd = f("FORCE_REAUTHENTICATION", &pUnit, nil, nil, kT, &eNALd)
+var sNIms = f("REUSE_CREDENTIALS", &pUnit, nil, nil, kT, &eNIms)
+var sCA0I = s(&iCA0I, &mCA0I, nil, kL, &eCA0I)
+var s0Zfw = f("member", &iaa2o, &maa2o, nil, kT, &e0Zfw)
+var swJzh = s(&iwJzh, &mwJzh, nil, ke, &ewJzh)
+var srAdF = f("HOMEFOLDERS", &pUnit, nil, nil, kT, &erAdF)
+var szMOE = f("GOOGLE_DRIVE", &pUnit, nil, nil, kT, &ezMOE)
+var sOKly = f("ONE_DRIVE", &pUnit, nil, nil, kT, &eOKly)
+var sKjr4 = s(&iKjr4, &mKjr4, nil, kT, &eKjr4)
+var sT3Ks = f("PreferredProtocol", &i5uDW, &m5uDW, nil, ke, &eT3Ks)
+var s5ej8 = s(&i5ej8, nil, &t1, ks, &e5ej8)
+var sZ4OL = s(&iZ4OL, nil, nil, ks, &eZ4OL)
+var sNVkU = s(&iNVkU, &mNVkU, nil, ke, &eNVkU)
+var sffeA = f("APP", &pUnit, nil, nil, kT, &effeA)
+var s8NDG = f("DESKTOP", &pUnit, nil, nil, kT, &e8NDG)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var sbXvG = s(&ibXvG, &mbXvG, nil, kL, &ebXvG)
+var sxg2m = f("member", &iLdlk, nil, nil, ks, &exg2m)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sHyFz = s(&iHyFz, &mHyFz, nil, kT, &eHyFz)
+var sUfzY = f("StackName", &iLDAO, nil, nil, ks, &eUfzY)
+var sPnwx = f("State", &i7HDc, &m7HDc, nil, ke, &ePnwx)
+var syLfu = f("ThemeTitleText", &iQfzD, nil, nil, ks, &eyLfu)
+var s0hsD = f("ThemeStyling", &iE0be, &mE0be, nil, ke, &e0hsD)
+var s3lHB = f("ThemeFooterLinks", &iAukx, &mAukx, nil, kL, &e3lHB)
+var s0UXh = f("ThemeOrganizationLogoURL", &iLdlk, nil, nil, ks, &e0UXh)
+var sUj1Y = f("ThemeFaviconURL", &iLdlk, nil, nil, ks, &eUj1Y)
+var sCOFT = f("CreatedTime", &inIVj, nil, nil, kt, &eCOFT)
+var stnbf = s(&itnbf, &mtnbf, nil, ke, &etnbf)
+var s1n2G = f("FOOTER_LINKS", &pUnit, nil, nil, kT, &e1n2G)
+var s8ZTu = s(&i8ZTu, &m8ZTu, nil, kL, &e8ZTu)
+var sF9lR = f("member", &itnbf, &mtnbf, nil, ke, &eF9lR)
+var swOsB = s(&iwOsB, &mwOsB, nil, kT, &ewOsB)
+var sXHJA = f("DisplayName", &iRGi6, nil, nil, ks, &eXHJA)
+var swoeZ = f("FooterLinkURL", &iTtuD, nil, nil, ks, &ewoeZ)
+var sRGi6 = s(&iRGi6, nil, nil, ks, &eRGi6)
+var sAukx = s(&iAukx, &mAukx, nil, kL, &eAukx)
+var sspSC = f("member", &iwOsB, &mwOsB, nil, kT, &espSC)
+var sTtuD = s(&iTtuD, nil, nil, ks, &eTtuD)
+var s7HDc = s(&i7HDc, &m7HDc, nil, ke, &e7HDc)
+var st6zY = f("ENABLED", &pUnit, nil, nil, kT, &et6zY)
+var sJHq1 = f("DISABLED", &pUnit, nil, nil, kT, &eJHq1)
+var sE0be = s(&iE0be, &mE0be, nil, ke, &eE0be)
+var skZ8g = f("LIGHT_BLUE", &pUnit, nil, nil, kT, &ekZ8g)
+var sCMyV = f("BLUE", &pUnit, nil, nil, kT, &eCMyV)
+var sYKOr = f("PINK", &pUnit, nil, nil, kT, &eYKOr)
+var sIDPg = f("RED", &pUnit, nil, nil, kT, &eIDPg)
+var sQfzD = s(&iQfzD, nil, nil, ks, &eQfzD)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sjrDg = s(&ijrDg, nil, nil, ks, &ejrDg)
+var sC6ud = s(&iC6ud, &mC6ud, nil, kL, &eC6ud)
+var sJND2 = f("member", &ijrDg, nil, nil, ks, &eJND2)
+var sEkMi = s(&iEkMi, &mEkMi, nil, kT, &eEkMi)
+var sJADZ = f("Enabled", &i3f4g, nil, nil, kz, &eJADZ)
+var s0w4H = f("AllowedUrls", &iC6ud, &mC6ud, nil, kL, &e0w4H)
+var s3D4k = f("DeniedUrls", &iC6ud, &mC6ud, nil, kL, &e3D4k)
+var s2JX4 = s(&i2JX4, &m2JX4, nil, ke, &e2JX4)
+var sCELF = f("RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &eCELF)
+var skBJY = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &ekBJY)
+var sSQE9 = f("INTERNAL_SERVICE_ERROR", &pUnit, nil, nil, kT, &eSQE9)
+var sHXFA = s(&iHXFA, &mHXFA, nil, ke, &eHXFA)
+var sCmYe = f("DAILY", &pUnit, nil, nil, kT, &eCmYe)
+var sqTbS = s(&iqTbS, &mqTbS, nil, kT, &eqTbS)
+var s0jGW = f("S3BucketName", &iLdlk, nil, nil, ks, &e0jGW)
+var sVTvs = f("Schedule", &iHXFA, &mHXFA, nil, ke, &eVTvs)
+var s3zLb = f("LastGeneratedReportDate", &inIVj, nil, nil, kt, &e3zLb)
+var sg8e0 = f("SubscriptionErrors", &iQUWb, &mQUWb, nil, kL, &eg8e0)
+var sDs1w = s(&iDs1w, &mDs1w, nil, kL, &eDs1w)
+var sToN4 = f("member", &iqTbS, &mqTbS, nil, kT, &eToN4)
+var sN4GP = s(&iN4GP, nil, nil, ks, &eN4GP)
+var skJc9 = s(&ikJc9, &mkJc9, nil, kL, &ekJc9)
+var snEyT = f("member", &iN4GP, nil, nil, ks, &enEyT)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var sDcUN = f("Arn", &ic9eP, nil, nil, ks, &eDcUN)
+var sPGM9 = f("UserName", &iDHqJ, nil, &t2, ks, &ePGM9)
+var sjT0X = f("Enabled", &iQ92R, nil, nil, kz, &ejT0X)
+var sRrX7 = f("Status", &iLdlk, nil, nil, ks, &eRrX7)
+var srUOR = f("FirstName", &ioPot, nil, &t2, ks, &erUOR)
+var sndsZ = f("LastName", &ioPot, nil, &t2, ks, &endsZ)
+var sK8dc = f("CreatedTime", &inIVj, nil, nil, kt, &eK8dc)
+var sy1ym = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &ey1ym)
+var soPot = s(&ioPot, nil, &t1, ks, &eoPot)
+var sq9Hs = s(&iq9Hs, &mq9Hs, nil, ke, &eq9Hs)
+var sDeEv = f("VIEW_ONLY", &pUnit, nil, nil, kT, &eDeEv)
+var sTCkA = f("VIEW_STOP", &pUnit, nil, nil, kT, &eTCkA)
+var sKa07 = f("DISABLED", &pUnit, nil, nil, kT, &eKa07)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var sPeUI = s(&iPeUI, &mPeUI, nil, kL, &ePeUI)
+var sqH6q = f("member", &iv4Z4, &mv4Z4, nil, kT, &eqH6q)
+var sDHqJ = s(&iDHqJ, nil, &t1, ks, &eDHqJ)
+var sJ3bx = s(&iJ3bx, &mJ3bx, nil, kT, &eJ3bx)
+var s3JIA = f("Action", &iwjkT, &mwjkT, nil, ke, &e3JIA)
+var sHS1o = f("Permission", &iKCmR, &mKCmR, nil, ke, &eHS1o)
+var sXjSX = f("MaximumLength", &iaffA, nil, nil, ki, &eXjSX)
+var swfF5 = s(&iwfF5, &mwfF5, nil, kL, &ewfF5)
+var sJZyf = f("member", &iJ3bx, &mJ3bx, nil, kT, &eJZyf)
+var sD8WL = s(&iD8WL, &mD8WL, nil, kT, &eD8WL)
+var sNn99 = f("StackName", &iLdlk, nil, nil, ks, &eNn99)
+var s5yUv = f("UserName", &iDHqJ, nil, &t2, ks, &e5yUv)
+var sKZcs = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &eKZcs)
+var sOKRC = f("SendEmailNotification", &iQ92R, nil, nil, kz, &eOKRC)
+var sDN2o = s(&iDN2o, &mDN2o, nil, kT, &eDN2o)
+var shzQA = f("UserStackAssociation", &iD8WL, &mD8WL, nil, kT, &ehzQA)
+var s80wf = f("ErrorCode", &iOIlt, &mOIlt, nil, ke, &e80wf)
+var spvS0 = f("ErrorMessage", &iLdlk, nil, nil, ks, &epvS0)
+var sOIlt = s(&iOIlt, &mOIlt, nil, ke, &eOIlt)
+var sZPY8 = f("STACK_NOT_FOUND", &pUnit, nil, nil, kT, &eZPY8)
+var sPCKT = f("USER_NAME_NOT_FOUND", &pUnit, nil, nil, kT, &ePCKT)
+var sLupp = f("DIRECTORY_NOT_FOUND", &pUnit, nil, nil, kT, &eLupp)
+var s2F4i = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e2F4i)
+var ssL2n = s(&isL2n, &msL2n, nil, kL, &esL2n)
+var sxvGM = f("member", &iDN2o, &mDN2o, nil, kT, &exvGM)
+var sZFGY = s(&iZFGY, &mZFGY, nil, kL, &eZFGY)
+var slu36 = f("member", &iD8WL, &mD8WL, nil, kT, &elu36)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sgDB0 = s(&igDB0, &mgDB0, nil, ke, &egDB0)
+var sY71p = f("PUBLIC", &pUnit, nil, nil, kT, &eY71p)
+var s9SuB = f("PRIVATE", &pUnit, nil, nil, kT, &e9SuB)
+var sl1fV = f("SHARED", &pUnit, nil, nil, kT, &el1fV)
+var sOQNN = s(&iOQNN, &mOQNN, nil, kT, &eOQNN)
+var sQCTP = f("VolumeSizeInGb", &iaffA, nil, nil, ki, &eQCTP)
+var sCMDq = s(&iCMDq, &mCMDq, nil, kT, &eCMDq)
+var sSHYH = f("SubnetIds", &ibXvG, &mbXvG, nil, kL, &eSHYH)
+var sotHN = f("SecurityGroupIds", &iUtfC, &mUtfC, nil, kL, &eotHN)
+var sWsGC = s(&iWsGC, &mWsGC, nil, kT, &eWsGC)
+var samzC = f("Enabled", &i3f4g, nil, nil, kz, &eamzC)
+var skVy8 = f("ProcessCompatibilityList", &iiedT, &miedT, nil, kL, &ekVy8)
+var sAIWF = s(&iAIWF, nil, nil, ks, &eAIWF)
+var sovCU = s(&iovCU, &movCU, nil, kT, &eovCU)
+var stS2C = f("AppBlockArn", &iuQw9, nil, nil, ks, &etS2C)
+var szW1a = f("AppBlockBuilderName", &iLDAO, nil, nil, ks, &ezW1a)
+var sUIGz = s(&iUIGz, &mUIGz, nil, kT, &eUIGz)
+var sQ2hi = f("AppBlockBuilderAppBlockAssociation", &i4WkJ, &m4WkJ, nil, kT, &eQ2hi)
+var slp0M = s(&ilp0M, &mlp0M, nil, kT, &elp0M)
+var s5UQr = f("FleetName", &iLDAO, nil, nil, ks, &e5UQr)
+var sdfNZ = f("ApplicationArn", &ic9eP, nil, nil, ks, &edfNZ)
+var sxfah = s(&ixfah, &mxfah, nil, kT, &exfah)
+var szLI3 = f("ApplicationFleetAssociation", &i6CeF, &m6CeF, nil, kT, &ezLI3)
+var srG73 = s(&irG73, &mrG73, nil, kT, &erG73)
+var sHS3p = f("StackName", &iLDAO, nil, nil, ks, &eHS3p)
+var s4vFi = f("EntitlementName", &iLDAO, nil, nil, ks, &e4vFi)
+var srBk7 = f("ApplicationIdentifier", &iLdlk, nil, nil, ks, &erBk7)
+var sofea = s(&iofea, nil, nil, kT, &eofea)
+var sMXIE = s(&iMXIE, &mMXIE, nil, kT, &eMXIE)
+var syp1U = f("FleetName", &iLdlk, nil, nil, ks, &eyp1U)
+var sX0HP = f("StackName", &iLdlk, nil, nil, ks, &eX0HP)
+var st9iO = s(&it9iO, nil, nil, kT, &et9iO)
+var sYFlw = s(&iYFlw, &mYFlw, nil, kT, &eYFlw)
+var s2nuo = f("ImageBuilderName", &iLDAO, nil, nil, ks, &e2nuo)
+var sUYXH = f("SoftwareNames", &i8AwC, &m8AwC, nil, kL, &eUYXH)
+var sE806 = s(&iE806, nil, nil, kT, &eE806)
+var sweCj = s(&iweCj, &mweCj, nil, kT, &eweCj)
+var sQcfa = f("UserStackAssociations", &iZFGY, &mZFGY, nil, kL, &eQcfa)
+var sd4SM = s(&id4SM, &md4SM, nil, kT, &ed4SM)
+var sSvBE = f("errors", &isL2n, &msL2n, nil, kL, &eSvBE)
+var sAlgp = s(&iAlgp, &mAlgp, nil, kT, &eAlgp)
+var sCrjS = f("UserStackAssociations", &iZFGY, &mZFGY, nil, kL, &eCrjS)
+var s8w6R = s(&i8w6R, &m8w6R, nil, kT, &e8w6R)
+var sFuA8 = f("errors", &isL2n, &msL2n, nil, kL, &eFuA8)
+var sYw3j = s(&iYw3j, &mYw3j, nil, kT, &eYw3j)
+var sDvD2 = f("SourceImageName", &iLDAO, nil, nil, ks, &eDvD2)
+var s8DXZ = f("DestinationImageName", &iLDAO, nil, nil, ks, &e8DXZ)
+var shyHa = f("DestinationRegion", &iBeaJ, nil, nil, ks, &ehyHa)
+var sMauf = f("DestinationImageDescription", &iaKgY, nil, nil, ks, &eMauf)
+var suobc = s(&iuobc, &muobc, nil, kT, &euobc)
+var s6nZ3 = f("DestinationImageName", &iLDAO, nil, nil, ks, &e6nZ3)
+var sCqpT = s(&iCqpT, &mCqpT, nil, kT, &eCqpT)
+var ssTt0 = f("Name", &iLDAO, nil, nil, ks, &esTt0)
+var sxqUp = f("Description", &iaKgY, nil, nil, ks, &exqUp)
+var sxvfF = f("DisplayName", &iKtJd, nil, nil, ks, &exvfF)
+var sFPIX = f("Tags", &ioKcR, &moKcR, nil, kM, &eFPIX)
+var sde16 = f("Platform", &irpqi, &mrpqi, nil, ke, &ede16)
+var sE6n7 = f("InstanceType", &iLdlk, nil, nil, ks, &eE6n7)
+var sPahg = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &ePahg)
+var sR1DZ = f("EnableDefaultInternetAccess", &i3f4g, nil, nil, kz, &eR1DZ)
+var sMKbw = f("IamRoleArn", &ic9eP, nil, nil, ks, &eMKbw)
+var sX29l = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &eX29l)
+var sijgw = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eijgw)
+var ssYke = s(&isYke, &msYke, nil, kT, &esYke)
+var sw0fJ = f("AppBlockBuilder", &i7037, &m7037, nil, kT, &ew0fJ)
+var sw6DH = s(&iw6DH, &mw6DH, nil, kT, &ew6DH)
+var s5BoZ = f("AppBlockBuilderName", &iLDAO, nil, nil, ks, &e5BoZ)
+var sBxls = f("Validity", &ihAv0, nil, nil, kl, &eBxls)
+var s3Eup = s(&i3Eup, &m3Eup, nil, kT, &e3Eup)
+var s57RU = f("StreamingURL", &i5ej8, nil, &t2, ks, &e57RU)
+var scOIZ = f("Expires", &inIVj, nil, nil, kt, &ecOIZ)
+var sFqVq = s(&iFqVq, &mFqVq, nil, kT, &eFqVq)
+var sjsFs = f("Name", &iLDAO, nil, nil, ks, &ejsFs)
+var sa226 = f("Description", &iaKgY, nil, nil, ks, &ea226)
+var sasqM = f("DisplayName", &iKtJd, nil, nil, ks, &easqM)
+var sIePq = f("SourceS3Location", &iKK2D, &mKK2D, nil, kT, &eIePq)
+var sEeNp = f("SetupScriptDetails", &i68Zw, &m68Zw, nil, kT, &eEeNp)
+var sieDt = f("Tags", &ioKcR, &moKcR, nil, kM, &eieDt)
+var sTu49 = f("PostSetupScriptDetails", &i68Zw, &m68Zw, nil, kT, &eTu49)
+var sPro1 = f("PackagingType", &ig3Qx, &mg3Qx, nil, ke, &ePro1)
+var svu07 = s(&ivu07, &mvu07, nil, kT, &evu07)
+var s7kIh = f("AppBlock", &iRwo9, &mRwo9, nil, kT, &e7kIh)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var skDP8 = f("Name", &iLDAO, nil, nil, ks, &ekDP8)
+var sjyRo = f("DisplayName", &iKtJd, nil, nil, ks, &ejyRo)
+var sRyc0 = f("Description", &iaKgY, nil, nil, ks, &eRyc0)
+var sACwI = f("IconS3Location", &iKK2D, &mKK2D, nil, kT, &eACwI)
+var sb493 = f("LaunchPath", &iLdlk, nil, nil, ks, &eb493)
+var sis6V = f("WorkingDirectory", &iLdlk, nil, nil, ks, &eis6V)
+var sAX6M = f("LaunchParameters", &iLdlk, nil, nil, ks, &eAX6M)
+var snZIe = f("Platforms", &iWnNI, &mWnNI, nil, kL, &enZIe)
+var sGi6N = f("InstanceFamilies", &i8AwC, &m8AwC, nil, kL, &eGi6N)
+var sAXEV = f("AppBlockArn", &iuQw9, nil, nil, ks, &eAXEV)
+var sE8FS = f("Tags", &ioKcR, &moKcR, nil, kM, &eE8FS)
+var sfAHC = s(&ifAHC, &mfAHC, nil, kT, &efAHC)
+var sVVqM = f("Application", &iDHGW, &mDHGW, nil, kT, &eVVqM)
+var saNru = s(&iaNru, &maNru, nil, kT, &eaNru)
+var sHgEZ = f("DirectoryName", &iApD6, nil, nil, ks, &eHgEZ)
+var sQl9g = f("OrganizationalUnitDistinguishedNames", &iZwt7, &mZwt7, nil, kL, &eQl9g)
+var s2nP7 = f("ServiceAccountCredentials", &iWsCR, &mWsCR, nil, kT, &e2nP7)
+var seiFF = f("CertificateBasedAuthProperties", &ib9Ia, &mb9Ia, nil, kT, &eeiFF)
+var sLldA = s(&iLldA, &mLldA, nil, kT, &eLldA)
+var s8YcC = f("DirectoryConfig", &iGXSV, &mGXSV, nil, kT, &e8YcC)
+var s51jx = s(&i51jx, &m51jx, nil, kT, &e51jx)
+var sqUla = f("Name", &iLDAO, nil, nil, ks, &eqUla)
+var sM9jf = f("StackName", &iLDAO, nil, nil, ks, &eM9jf)
+var sgCfu = f("Description", &iaKgY, nil, nil, ks, &egCfu)
+var sNiCg = f("AppVisibility", &iLeSq, &mLeSq, nil, ke, &eNiCg)
+var sVoNT = f("Attributes", &iFUmw, &mFUmw, nil, kL, &eVoNT)
+var sCNXy = s(&iCNXy, &mCNXy, nil, kT, &eCNXy)
+var spAf9 = f("Entitlement", &i1h5i, &m1h5i, nil, kT, &epAf9)
+var sIbKH = s(&iIbKH, &mIbKH, nil, kT, &eIbKH)
+var sECj6 = f("ImageName", &iLDAO, nil, nil, ks, &eECj6)
+var s4P60 = f("AmiName", &igYMB, nil, nil, ks, &e4P60)
+var shlhl = f("IamRoleArn", &ic9eP, nil, nil, ks, &ehlhl)
+var sNlST = f("TagSpecifications", &ioKcR, &moKcR, nil, kM, &eNlST)
+var srg15 = f("AmiDescription", &iaKgY, nil, nil, ks, &erg15)
+var sklof = s(&iklof, &mklof, nil, kT, &eklof)
+var se3AC = f("ExportImageTask", &iieKs, &mieKs, nil, kT, &ee3AC)
+var snmcW = s(&inmcW, &mnmcW, nil, kT, &enmcW)
+var s16F0 = f("Name", &iLDAO, nil, nil, ks, &e16F0)
+var sAhvq = f("ImageName", &iLDAO, nil, nil, ks, &eAhvq)
+var sw7wV = f("ImageArn", &ic9eP, nil, nil, ks, &ew7wV)
+var sy0uq = f("InstanceType", &iLdlk, nil, nil, ks, &ey0uq)
+var s0c2k = f("FleetType", &iUlBT, &mUlBT, nil, ke, &e0c2k)
+var sv8Kb = f("ComputeCapacity", &iHUnx, &mHUnx, nil, kT, &ev8Kb)
+var sTQwi = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eTQwi)
+var sQ8Jf = f("MaxUserDurationInSeconds", &iaffA, nil, nil, ki, &eQ8Jf)
+var s5RIT = f("DisconnectTimeoutInSeconds", &iaffA, nil, nil, ki, &e5RIT)
+var s9Yoj = f("Description", &iaKgY, nil, nil, ks, &e9Yoj)
+var s6F2V = f("DisplayName", &iKtJd, nil, nil, ks, &e6F2V)
+var sjEZZ = f("EnableDefaultInternetAccess", &i3f4g, nil, nil, kz, &ejEZZ)
+var s8jgy = f("DomainJoinInfo", &iMcDp, &mMcDp, nil, kT, &e8jgy)
+var seq0y = f("Tags", &ioKcR, &moKcR, nil, kM, &eeq0y)
+var shHVB = f("IdleDisconnectTimeoutInSeconds", &iaffA, nil, nil, ki, &ehHVB)
+var s5bkW = f("IamRoleArn", &ic9eP, nil, nil, ks, &e5bkW)
+var scFsP = f("StreamView", &iNVkU, &mNVkU, nil, ke, &ecFsP)
+var sYaI7 = f("Platform", &iF9nU, &mF9nU, nil, ke, &eYaI7)
+var sV7Wc = f("MaxConcurrentSessions", &iaffA, nil, nil, ki, &eV7Wc)
+var s1ysy = f("UsbDeviceFilterStrings", &ikJc9, &mkJc9, nil, kL, &e1ysy)
+var sd9kU = f("SessionScriptS3Location", &iKK2D, &mKK2D, nil, kT, &ed9kU)
+var sOBOS = f("MaxSessionsPerInstance", &iaffA, nil, nil, ki, &eOBOS)
+var soIC6 = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eoIC6)
+var siYQU = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &eiYQU)
+var srZ3X = s(&irZ3X, &mrZ3X, nil, kT, &erZ3X)
+var simrK = f("Fleet", &i2eG2, &m2eG2, nil, kT, &eimrK)
+var sU604 = s(&iU604, &mU604, nil, kT, &eU604)
+var siz9Q = f("Name", &iLDAO, nil, nil, ks, &eiz9Q)
+var s0Tlj = f("ImageName", &iLdlk, nil, nil, ks, &e0Tlj)
+var s84jK = f("ImageArn", &ic9eP, nil, nil, ks, &e84jK)
+var s8NAh = f("InstanceType", &iLdlk, nil, nil, ks, &e8NAh)
+var sD2ei = f("Description", &iaKgY, nil, nil, ks, &eD2ei)
+var sk1gQ = f("DisplayName", &iKtJd, nil, nil, ks, &ek1gQ)
+var sR30N = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eR30N)
+var sApcP = f("IamRoleArn", &ic9eP, nil, nil, ks, &eApcP)
+var s6jTO = f("EnableDefaultInternetAccess", &i3f4g, nil, nil, kz, &e6jTO)
+var seEBQ = f("DomainJoinInfo", &iMcDp, &mMcDp, nil, kT, &eeEBQ)
+var sWKMW = f("AppstreamAgentVersion", &iXxeq, nil, nil, ks, &eWKMW)
+var soHjA = f("Tags", &ioKcR, &moKcR, nil, kM, &eoHjA)
+var smSIo = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &emSIo)
+var s2xG3 = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &e2xG3)
+var syQRL = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eyQRL)
+var shUXp = f("SoftwaresToInstall", &i8AwC, &m8AwC, nil, kL, &ehUXp)
+var skCl6 = f("SoftwaresToUninstall", &i8AwC, &m8AwC, nil, kL, &ekCl6)
+var sxRBJ = f("AgentAccessConfig", &iJQzE, &mJQzE, nil, kT, &exRBJ)
+var seVoV = s(&ieVoV, &meVoV, nil, kT, &eeVoV)
+var sTF1Q = f("ImageBuilder", &il3uc, &ml3uc, nil, kT, &eTF1Q)
+var shPbr = s(&ihPbr, &mhPbr, nil, kT, &ehPbr)
+var scmJK = f("Name", &iLdlk, nil, nil, ks, &ecmJK)
+var scYf2 = f("Validity", &ihAv0, nil, nil, kl, &ecYf2)
+var sapL3 = s(&iapL3, &mapL3, nil, kT, &eapL3)
+var sRLhC = f("StreamingURL", &i5ej8, nil, &t2, ks, &eRLhC)
+var sXIlZ = f("Expires", &inIVj, nil, nil, kt, &eXIlZ)
+var sqjpW = s(&iqjpW, &mqjpW, nil, kT, &eqjpW)
+var sdLQY = f("Name", &iLDAO, nil, nil, ks, &edLQY)
+var sZDkI = f("SourceAmiId", &id7L3, nil, nil, ks, &eZDkI)
+var sXO8c = f("WorkspaceImageId", &iAIWF, nil, nil, ks, &eXO8c)
+var sr7HX = f("IamRoleArn", &ic9eP, nil, nil, ks, &er7HX)
+var s9Yyn = f("Description", &ibJ2s, nil, nil, ks, &e9Yyn)
+var sgnio = f("DisplayName", &imPrW, nil, nil, ks, &egnio)
+var slgZO = f("Tags", &ioKcR, &moKcR, nil, kM, &elgZO)
+var s4z1T = f("RuntimeValidationConfig", &iIY2Z, &mIY2Z, nil, kT, &e4z1T)
+var sYQdZ = f("AgentSoftwareVersion", &i4IJP, &m4IJP, nil, ke, &eYQdZ)
+var sGq9z = f("AppCatalogConfig", &izzmU, &mzzmU, nil, kL, &eGq9z)
+var snSPC = f("DryRun", &iQ92R, nil, nil, kz, &enSPC)
+var sRtYC = s(&iRtYC, &mRtYC, nil, kT, &eRtYC)
+var sf2Sw = f("Image", &iOwp4, &mOwp4, nil, kT, &ef2Sw)
+var s2bJn = s(&i2bJn, &m2bJn, nil, kT, &e2bJn)
+var sP31B = f("Name", &iLDAO, nil, nil, ks, &eP31B)
+var sNG1X = f("Description", &iaKgY, nil, nil, ks, &eNG1X)
+var seoN9 = f("DisplayName", &iKtJd, nil, nil, ks, &eeoN9)
+var sTPgY = f("StorageConnectors", &iCA0I, &mCA0I, nil, kL, &eTPgY)
+var svr2H = f("RedirectURL", &iJL2R, nil, nil, ks, &evr2H)
+var sdkKO = f("FeedbackURL", &iQrVI, nil, nil, ks, &edkKO)
+var ssEsC = f("UserSettings", &iwfF5, &mwfF5, nil, kL, &esEsC)
+var soswC = f("ApplicationSettings", &i8t89, &m8t89, nil, kT, &eoswC)
+var sXLtA = f("Tags", &ioKcR, &moKcR, nil, kM, &eXLtA)
+var sGfT6 = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &eGfT6)
+var seO7Z = f("EmbedHostDomains", &ikfOP, &mkfOP, nil, kL, &eeO7Z)
+var stsVI = f("StreamingExperienceSettings", &iKjr4, &mKjr4, nil, kT, &etsVI)
+var sPg5Z = f("ContentRedirection", &iNg2B, &mNg2B, nil, kT, &ePg5Z)
+var svxAR = f("WebAuthnRedirection", &iWsGC, &mWsGC, nil, kT, &evxAR)
+var suTbh = f("AgentAccessConfig", &iuCnD, &muCnD, nil, kT, &euTbh)
+var sfYb3 = f("StorageConnectorAuthentication", &iHMU1, &mHMU1, nil, ke, &efYb3)
+var s1MPm = f("NetworkOptimizerConfiguration", &iSId7, &mSId7, nil, kT, &e1MPm)
+var s5qnI = s(&i5qnI, &m5qnI, nil, kT, &e5qnI)
+var sXZtl = f("Stack", &iktX8, &mktX8, nil, kT, &eXZtl)
+var sPptG = s(&iPptG, &mPptG, nil, kT, &ePptG)
+var seBSf = f("StackName", &iLdlk, nil, nil, ks, &eeBSf)
+var sgExD = f("FleetName", &iLdlk, nil, nil, ks, &egExD)
+var sWqqq = f("UserId", &iZ4OL, nil, nil, ks, &eWqqq)
+var s7Ou3 = f("ApplicationId", &iLdlk, nil, nil, ks, &e7Ou3)
+var sli2O = f("Validity", &ihAv0, nil, nil, kl, &eli2O)
+var sOZ6D = f("SessionContext", &iLdlk, nil, nil, ks, &eOZ6D)
+var s4CFo = s(&i4CFo, &m4CFo, nil, kT, &e4CFo)
+var s3WVY = f("StreamingURL", &i5ej8, nil, &t2, ks, &e3WVY)
+var saiM8 = f("Expires", &inIVj, nil, nil, kt, &eaiM8)
+var sblLv = s(&iblLv, &mblLv, nil, kT, &eblLv)
+var scJ7u = f("StackName", &iLDAO, nil, nil, ks, &ecJ7u)
+var s5adB = f("FooterLinks", &iAukx, &mAukx, nil, kL, &e5adB)
+var s1UDo = f("TitleText", &iQfzD, nil, nil, ks, &e1UDo)
+var sf6OD = f("ThemeStyling", &iE0be, &mE0be, nil, ke, &ef6OD)
+var sVT8A = f("OrganizationLogoS3Location", &iKK2D, &mKK2D, nil, kT, &eVT8A)
+var sEAXo = f("FaviconS3Location", &iKK2D, &mKK2D, nil, kT, &eEAXo)
+var stj5y = s(&itj5y, &mtj5y, nil, kT, &etj5y)
+var somYH = f("Theme", &iHyFz, &mHyFz, nil, kT, &eomYH)
+var sBAMC = s(&iBAMC, &mBAMC, nil, kT, &eBAMC)
+var sGHns = f("existingImageName", &iLDAO, nil, nil, ks, &eGHns)
+var sTzQI = f("newImageName", &iLDAO, nil, nil, ks, &eTzQI)
+var s6pxa = f("newImageDescription", &iaKgY, nil, nil, ks, &e6pxa)
+var snexY = f("newImageDisplayName", &iKtJd, nil, nil, ks, &enexY)
+var s79Fq = f("newImageTags", &ioKcR, &moKcR, nil, kM, &e79Fq)
+var sstPF = f("dryRun", &iQ92R, nil, nil, kz, &estPF)
+var sWivM = s(&iWivM, &mWivM, nil, kT, &eWivM)
+var sAB6G = f("image", &iOwp4, &mOwp4, nil, kT, &eAB6G)
+var sdD3r = f("canUpdateImage", &iQ92R, nil, nil, kz, &edD3r)
+var sfIwK = s(&ifIwK, nil, nil, kT, &efIwK)
+var shxXu = s(&ihxXu, &mhxXu, nil, kT, &ehxXu)
+var sjXXj = f("S3BucketName", &iLdlk, nil, nil, ks, &ejXXj)
+var s5EUh = f("Schedule", &iHXFA, &mHXFA, nil, ke, &e5EUh)
+var s76RU = s(&i76RU, &m76RU, nil, kT, &e76RU)
+var sHkbW = f("UserName", &iDHqJ, nil, &t2, ks, &eHkbW)
+var s4OIl = f("MessageAction", &ieuwg, &meuwg, nil, ke, &e4OIl)
+var sD5X6 = f("FirstName", &ioPot, nil, &t2, ks, &eD5X6)
+var sj4dV = f("LastName", &ioPot, nil, &t2, ks, &ej4dV)
+var s0oEm = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &e0oEm)
+var st82x = s(&it82x, nil, nil, kT, &et82x)
+var smAeT = s(&imAeT, &mmAeT, nil, kT, &emAeT)
+var sPKEh = f("Name", &iLDAO, nil, nil, ks, &ePKEh)
+var s4j2v = s(&i4j2v, nil, nil, kT, &e4j2v)
+var sL7tA = s(&iL7tA, &mL7tA, nil, kT, &eL7tA)
+var s5ljN = f("Name", &iLDAO, nil, nil, ks, &e5ljN)
+var sevxz = s(&ievxz, nil, nil, kT, &eevxz)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var sZtr3 = f("Name", &iLDAO, nil, nil, ks, &eZtr3)
+var sCPVi = s(&iCPVi, nil, nil, kT, &eCPVi)
+var sv7eH = s(&iv7eH, &mv7eH, nil, kT, &ev7eH)
+var skZCi = f("DirectoryName", &iApD6, nil, nil, ks, &ekZCi)
+var saF8O = s(&iaF8O, nil, nil, kT, &eaF8O)
+var sbOMq = s(&ibOMq, &mbOMq, nil, kT, &ebOMq)
+var svbjZ = f("Name", &iLDAO, nil, nil, ks, &evbjZ)
+var sBpND = f("StackName", &iLDAO, nil, nil, ks, &eBpND)
+var sJUn8 = s(&iJUn8, nil, nil, kT, &eJUn8)
+var s7UIn = s(&i7UIn, &m7UIn, nil, kT, &e7UIn)
+var sfOmt = f("Name", &iLdlk, nil, nil, ks, &efOmt)
+var sZaTO = s(&iZaTO, nil, nil, kT, &eZaTO)
+var s4S8O = s(&i4S8O, &m4S8O, nil, kT, &e4S8O)
+var smCXy = f("Name", &iLDAO, nil, nil, ks, &emCXy)
+var seAIf = s(&ieAIf, &meAIf, nil, kT, &eeAIf)
+var sog6l = f("ImageBuilder", &il3uc, &ml3uc, nil, kT, &eog6l)
+var s52SL = s(&i52SL, &m52SL, nil, kT, &e52SL)
+var sadLr = f("Name", &iLDAO, nil, nil, ks, &eadLr)
+var sj5L3 = s(&ij5L3, &mj5L3, nil, kT, &ej5L3)
+var sfXe1 = f("Image", &iOwp4, &mOwp4, nil, kT, &efXe1)
+var sbVeH = s(&ibVeH, &mbVeH, nil, kT, &ebVeH)
+var sI13s = f("Name", &iLDAO, nil, nil, ks, &eI13s)
+var sUd8N = f("SharedAccountId", &i4vtH, nil, nil, ks, &eUd8N)
+var sVQva = s(&iVQva, nil, nil, kT, &eVQva)
+var sKfFl = s(&iKfFl, &mKfFl, nil, kT, &eKfFl)
+var s6PEq = f("Name", &iLdlk, nil, nil, ks, &e6PEq)
+var shL69 = s(&ihL69, nil, nil, kT, &ehL69)
+var sm7vC = s(&im7vC, &mm7vC, nil, kT, &em7vC)
+var sBeQf = f("StackName", &iLDAO, nil, nil, ks, &eBeQf)
+var s5Jmk = s(&i5Jmk, nil, nil, kT, &e5Jmk)
+var sbnfy = s(&ibnfy, nil, nil, kT, &ebnfy)
+var sMUll = s(&iMUll, nil, nil, kT, &eMUll)
+var sVr6d = s(&iVr6d, &mVr6d, nil, kT, &eVr6d)
+var sICw5 = f("UserName", &iDHqJ, nil, &t2, ks, &eICw5)
+var shykM = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &ehykM)
+var sS2kC = s(&iS2kC, nil, nil, kT, &eS2kC)
+var sfz81 = s(&ifz81, &mfz81, nil, kT, &efz81)
+var sLYmU = f("AppBlockArn", &iuQw9, nil, nil, ks, &eLYmU)
+var skijE = f("AppBlockBuilderName", &iLDAO, nil, nil, ks, &ekijE)
+var sOmJa = f("MaxResults", &iaffA, nil, nil, ki, &eOmJa)
+var sjs1S = f("NextToken", &iLdlk, nil, nil, ks, &ejs1S)
+var shTIJ = s(&ihTIJ, &mhTIJ, nil, kT, &ehTIJ)
+var sSU68 = f("AppBlockBuilderAppBlockAssociations", &icJmS, &mcJmS, nil, kL, &eSU68)
+var ss1t0 = f("NextToken", &iLdlk, nil, nil, ks, &es1t0)
+var szY0f = s(&izY0f, &mzY0f, nil, kT, &ezY0f)
+var srzYO = f("Names", &i8AwC, &m8AwC, nil, kL, &erzYO)
+var sjSOE = f("NextToken", &iLdlk, nil, nil, ks, &ejSOE)
+var s34Iq = f("MaxResults", &iaffA, nil, nil, ki, &e34Iq)
+var sZuBJ = s(&iZuBJ, &mZuBJ, nil, kT, &eZuBJ)
+var stgKl = f("AppBlockBuilders", &iqzGf, &mqzGf, nil, kL, &etgKl)
+var sj0nq = f("NextToken", &iLdlk, nil, nil, ks, &ej0nq)
+var sDyEe = s(&iDyEe, &mDyEe, nil, kT, &eDyEe)
+var sKpNb = f("Arns", &iz0F0, &mz0F0, nil, kL, &eKpNb)
+var sppTU = f("NextToken", &iLdlk, nil, nil, ks, &eppTU)
+var sMOz3 = f("MaxResults", &iaffA, nil, nil, ki, &eMOz3)
+var saYGE = s(&iaYGE, &maYGE, nil, kT, &eaYGE)
+var sgcAI = f("AppBlocks", &i9fOk, &m9fOk, nil, kL, &egcAI)
+var sZoA3 = f("NextToken", &iLdlk, nil, nil, ks, &eZoA3)
+var suZ5l = s(&iuZ5l, &muZ5l, nil, kT, &euZ5l)
+var sDO1H = f("FleetName", &iLDAO, nil, nil, ks, &eDO1H)
+var sLEH8 = f("ApplicationArn", &ic9eP, nil, nil, ks, &eLEH8)
+var s4Zi9 = f("MaxResults", &iaffA, nil, nil, ki, &e4Zi9)
+var s0EZj = f("NextToken", &iLdlk, nil, nil, ks, &e0EZj)
+var si6LY = s(&ii6LY, &mi6LY, nil, kT, &ei6LY)
+var snpm8 = f("ApplicationFleetAssociations", &iETwX, &mETwX, nil, kL, &enpm8)
+var sHzMz = f("NextToken", &iLdlk, nil, nil, ks, &eHzMz)
+var se75S = s(&ie75S, &me75S, nil, kT, &ee75S)
+var sqj3c = f("Arns", &iz0F0, &mz0F0, nil, kL, &eqj3c)
+var s5Vy2 = f("NextToken", &iLdlk, nil, nil, ks, &e5Vy2)
+var sadQc = f("MaxResults", &iaffA, nil, nil, ki, &eadQc)
+var se1iQ = s(&ie1iQ, &me1iQ, nil, kT, &ee1iQ)
+var srDdx = f("Applications", &izmv7, &mzmv7, nil, kL, &erDdx)
+var swJl8 = f("NextToken", &iLdlk, nil, nil, ks, &ewJl8)
+var spE2P = s(&ipE2P, &mpE2P, nil, kT, &epE2P)
+var s1BDQ = f("BillingPeriod", &iLdlk, nil, nil, ks, &e1BDQ)
+var s71NZ = f("MaxResults", &iaffA, nil, nil, ki, &e71NZ)
+var s1L8x = f("NextToken", &iLdlk, nil, nil, ks, &e1L8x)
+var sI1mE = s(&iI1mE, &mI1mE, nil, kT, &eI1mE)
+var s4QNp = f("AppLicenseUsages", &itrgD, &mtrgD, nil, kL, &e4QNp)
+var s2Bsm = f("NextToken", &iLdlk, nil, nil, ks, &e2Bsm)
+var sKXR1 = s(&iKXR1, &mKXR1, nil, kT, &eKXR1)
+var sx3is = f("DirectoryNames", &iiuBH, &miuBH, nil, kL, &ex3is)
+var sySCP = f("MaxResults", &iaffA, nil, nil, ki, &eySCP)
+var sceaD = f("NextToken", &iLdlk, nil, nil, ks, &eceaD)
+var sMfJV = s(&iMfJV, &mMfJV, nil, kT, &eMfJV)
+var s4VyZ = f("DirectoryConfigs", &iusPt, &musPt, nil, kL, &e4VyZ)
+var sULkf = f("NextToken", &iLdlk, nil, nil, ks, &eULkf)
+var sPAz3 = s(&iPAz3, &mPAz3, nil, kT, &ePAz3)
+var sgy4s = f("Name", &iLDAO, nil, nil, ks, &egy4s)
+var siT24 = f("StackName", &iLDAO, nil, nil, ks, &eiT24)
+var ssUZg = f("NextToken", &iLdlk, nil, nil, ks, &esUZg)
+var sR3cG = f("MaxResults", &iaffA, nil, nil, ki, &eR3cG)
+var sOUiX = s(&iOUiX, &mOUiX, nil, kT, &eOUiX)
+var sJf4n = f("Entitlements", &ipq7c, &mpq7c, nil, kL, &eJf4n)
+var s15KT = f("NextToken", &iLdlk, nil, nil, ks, &e15KT)
+var s9AEG = s(&i9AEG, &m9AEG, nil, kT, &e9AEG)
+var s1Teu = f("Names", &i8AwC, &m8AwC, nil, kL, &e1Teu)
+var sI5XE = f("NextToken", &iLdlk, nil, nil, ks, &eI5XE)
+var sRI3h = s(&iRI3h, &mRI3h, nil, kT, &eRI3h)
+var s3ZRK = f("Fleets", &iQb3h, &mQb3h, nil, kL, &e3ZRK)
+var s8SGj = f("NextToken", &iLdlk, nil, nil, ks, &e8SGj)
+var snZt8 = s(&inZt8, &mnZt8, nil, kT, &enZt8)
+var stsq1 = f("Names", &i8AwC, &m8AwC, nil, kL, &etsq1)
+var sP1Fr = f("MaxResults", &iaffA, nil, nil, ki, &eP1Fr)
+var s9Kvs = f("NextToken", &iLdlk, nil, nil, ks, &e9Kvs)
+var sg0MU = s(&ig0MU, &mg0MU, nil, kT, &eg0MU)
+var sT7WY = f("ImageBuilders", &i42I1, &m42I1, nil, kL, &eT7WY)
+var sjAwX = f("NextToken", &iLdlk, nil, nil, ks, &ejAwX)
+var suHZo = s(&iuHZo, &muHZo, nil, kT, &euHZo)
+var so0T9 = f("Name", &iLDAO, nil, nil, ks, &eo0T9)
+var sCN4C = f("MaxResults", &iXYwW, nil, nil, ki, &eCN4C)
+var sZz9U = f("SharedAwsAccountIds", &ifb6Q, &mfb6Q, nil, kL, &eZz9U)
+var ss0pK = f("NextToken", &iLdlk, nil, nil, ks, &es0pK)
+var sRP9b = s(&iRP9b, &mRP9b, nil, kT, &eRP9b)
+var sibCt = f("Name", &iLDAO, nil, nil, ks, &eibCt)
+var sxcg0 = f("SharedImagePermissionsList", &iO9cV, &mO9cV, nil, kL, &excg0)
+var s0mcJ = f("NextToken", &iLdlk, nil, nil, ks, &e0mcJ)
+var szIHl = s(&izIHl, &mzIHl, nil, kT, &ezIHl)
+var sVUw2 = f("Names", &i8AwC, &m8AwC, nil, kL, &eVUw2)
+var sBRAb = f("Arns", &iz0F0, &mz0F0, nil, kL, &eBRAb)
+var sJ6Sd = f("Type", &igDB0, &mgDB0, nil, ke, &eJ6Sd)
+var sM5MN = f("NextToken", &iLdlk, nil, nil, ks, &eM5MN)
+var sh7x4 = f("MaxResults", &i5yC0, nil, nil, ki, &eh7x4)
+var sFTnL = s(&iFTnL, &mFTnL, nil, kT, &eFTnL)
+var sunfA = f("Images", &iuaSK, &muaSK, nil, kL, &eunfA)
+var sMzBG = f("NextToken", &iLdlk, nil, nil, ks, &eMzBG)
+var sfCWv = s(&ifCWv, &mfCWv, nil, kT, &efCWv)
+var sEIkK = f("StackName", &iLDAO, nil, nil, ks, &eEIkK)
+var sjCnf = f("FleetName", &iLDAO, nil, nil, ks, &ejCnf)
+var sxBQH = f("UserId", &iS4SE, nil, nil, ks, &exBQH)
+var sdTGV = f("NextToken", &iLdlk, nil, nil, ks, &edTGV)
+var sSeI0 = f("Limit", &iaffA, nil, nil, ki, &eSeI0)
+var s4UIC = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &e4UIC)
+var spA9V = f("InstanceId", &iLdlk, nil, nil, ks, &epA9V)
+var sGWxR = s(&iGWxR, &mGWxR, nil, kT, &eGWxR)
+var sWSAd = f("Sessions", &iL4Vb, &mL4Vb, nil, kL, &eWSAd)
+var s14Rb = f("NextToken", &iLdlk, nil, nil, ks, &e14Rb)
+var s4ot8 = s(&i4ot8, &m4ot8, nil, kT, &e4ot8)
+var sFoZq = f("AssociatedResource", &ic9eP, nil, nil, ks, &eFoZq)
+var sae9U = f("MaxResults", &iaffA, nil, nil, ki, &eae9U)
+var sDLIm = f("NextToken", &iLdlk, nil, nil, ks, &eDLIm)
+var smF7j = s(&imF7j, &mmF7j, nil, kT, &emF7j)
+var skWOf = f("AssociatedResource", &ic9eP, nil, nil, ks, &ekWOf)
+var sqYFv = f("SoftwareAssociations", &i1WJc, &m1WJc, nil, kL, &eqYFv)
+var sQgzF = f("NextToken", &iLdlk, nil, nil, ks, &eQgzF)
+var sV8pG = s(&iV8pG, &mV8pG, nil, kT, &eV8pG)
+var so3zK = f("Names", &i8AwC, &m8AwC, nil, kL, &eo3zK)
+var seRAE = f("NextToken", &iLdlk, nil, nil, ks, &eeRAE)
+var s5k37 = s(&i5k37, &m5k37, nil, kT, &e5k37)
+var sqT9r = f("Stacks", &i101Z, &m101Z, nil, kL, &eqT9r)
+var sKqNK = f("NextToken", &iLdlk, nil, nil, ks, &eKqNK)
+var s9gyk = s(&i9gyk, &m9gyk, nil, kT, &e9gyk)
+var s9jHt = f("StackName", &iLDAO, nil, nil, ks, &e9jHt)
+var sMhWg = s(&iMhWg, &mMhWg, nil, kT, &eMhWg)
+var sxWH3 = f("Theme", &iHyFz, &mHyFz, nil, kT, &exWH3)
+var s0UR2 = s(&i0UR2, &m0UR2, nil, kT, &e0UR2)
+var sLHGG = f("MaxResults", &iaffA, nil, nil, ki, &eLHGG)
+var smTl8 = f("NextToken", &iLdlk, nil, nil, ks, &emTl8)
+var s7RTM = s(&i7RTM, &m7RTM, nil, kT, &e7RTM)
+var s8KyU = f("UsageReportSubscriptions", &iDs1w, &mDs1w, nil, kL, &e8KyU)
+var sZSYr = f("NextToken", &iLdlk, nil, nil, ks, &eZSYr)
+var sBWVE = s(&iBWVE, &mBWVE, nil, kT, &eBWVE)
+var sP86O = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &eP86O)
+var sX7YE = f("MaxResults", &iaffA, nil, nil, ki, &eX7YE)
+var s08LY = f("NextToken", &iLdlk, nil, nil, ks, &e08LY)
+var sfpbD = s(&ifpbD, &mfpbD, nil, kT, &efpbD)
+var sY9ff = f("Users", &iPeUI, &mPeUI, nil, kL, &eY9ff)
+var sEWfs = f("NextToken", &iLdlk, nil, nil, ks, &eEWfs)
+var sQHLn = s(&iQHLn, &mQHLn, nil, kT, &eQHLn)
+var sMYs9 = f("StackName", &iLdlk, nil, nil, ks, &eMYs9)
+var s01ri = f("UserName", &iDHqJ, nil, &t2, ks, &e01ri)
+var sVTKu = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &eVTKu)
+var scqOS = f("MaxResults", &iXYwW, nil, nil, ki, &ecqOS)
+var sMEmD = f("NextToken", &iLdlk, nil, nil, ks, &eMEmD)
+var sWbPt = s(&iWbPt, &mWbPt, nil, kT, &eWbPt)
+var siSRS = f("UserStackAssociations", &iZFGY, &mZFGY, nil, kL, &eiSRS)
+var s2Pp9 = f("NextToken", &iLdlk, nil, nil, ks, &e2Pp9)
+var szvVF = s(&izvVF, &mzvVF, nil, kT, &ezvVF)
+var scmVs = f("UserName", &iDHqJ, nil, &t2, ks, &ecmVs)
+var s6QZ8 = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &e6QZ8)
+var saYFy = s(&iaYFy, nil, nil, kT, &eaYFy)
+var ssbLy = s(&isbLy, &msbLy, nil, kT, &esbLy)
+var sw2Y2 = f("AppBlockArn", &iuQw9, nil, nil, ks, &ew2Y2)
+var sIC84 = f("AppBlockBuilderName", &iLDAO, nil, nil, ks, &eIC84)
+var srIx2 = s(&irIx2, nil, nil, kT, &erIx2)
+var sBvNn = s(&iBvNn, &mBvNn, nil, kT, &eBvNn)
+var sqru3 = f("FleetName", &iLDAO, nil, nil, ks, &eqru3)
+var s76A4 = f("ApplicationArn", &ic9eP, nil, nil, ks, &e76A4)
+var sSAHc = s(&iSAHc, nil, nil, kT, &eSAHc)
+var sCGnM = s(&iCGnM, &mCGnM, nil, kT, &eCGnM)
+var sKswC = f("StackName", &iLDAO, nil, nil, ks, &eKswC)
+var s3pvk = f("EntitlementName", &iLDAO, nil, nil, ks, &e3pvk)
+var scDTq = f("ApplicationIdentifier", &iLdlk, nil, nil, ks, &ecDTq)
+var s4mZq = s(&i4mZq, nil, nil, kT, &e4mZq)
+var sKu6E = s(&iKu6E, &mKu6E, nil, kT, &eKu6E)
+var s1Qj2 = f("FleetName", &iLdlk, nil, nil, ks, &e1Qj2)
+var sBppx = f("StackName", &iLdlk, nil, nil, ks, &eBppx)
+var s8lnQ = s(&i8lnQ, nil, nil, kT, &e8lnQ)
+var sAfCY = s(&iAfCY, &mAfCY, nil, kT, &eAfCY)
+var sJvSe = f("ImageBuilderName", &iLDAO, nil, nil, ks, &eJvSe)
+var sWtMj = f("SoftwareNames", &i8AwC, &m8AwC, nil, kL, &eWtMj)
+var slDVm = s(&ilDVm, nil, nil, kT, &elDVm)
+var si9dW = s(&ii9dW, &mi9dW, nil, kT, &ei9dW)
+var stz9J = f("SessionId", &iLdlk, nil, nil, ks, &etz9J)
+var sNJ65 = s(&iNJ65, nil, nil, kT, &eNJ65)
+var shMMf = s(&ihMMf, &mhMMf, nil, kT, &ehMMf)
+var scMOe = f("UserName", &iDHqJ, nil, &t2, ks, &ecMOe)
+var sdNYC = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &edNYC)
+var sbU34 = s(&ibU34, nil, nil, kT, &ebU34)
+var svLig = s(&ivLig, &mvLig, nil, kT, &evLig)
+var sqAec = f("SessionId", &iLdlk, nil, nil, ks, &eqAec)
+var s7MRd = s(&i7MRd, nil, nil, kT, &e7MRd)
+var sK1Rk = s(&iK1Rk, &mK1Rk, nil, kT, &eK1Rk)
+var sZ58Y = f("TaskId", &iInXU, nil, nil, ks, &eZ58Y)
+var sr2zK = s(&ir2zK, &mr2zK, nil, kT, &er2zK)
+var sa4Fg = f("ExportImageTask", &iieKs, &mieKs, nil, kT, &ea4Fg)
+var scEhg = s(&icEhg, &mcEhg, nil, kT, &ecEhg)
+var swDgO = f("StackName", &iLdlk, nil, nil, ks, &ewDgO)
+var sVMNR = f("NextToken", &iLdlk, nil, nil, ks, &eVMNR)
+var sMXY4 = s(&iMXY4, &mMXY4, nil, kT, &eMXY4)
+var sVFrc = f("Names", &i8AwC, &m8AwC, nil, kL, &eVFrc)
+var sd6CY = f("NextToken", &iLdlk, nil, nil, ks, &ed6CY)
+var sGjyu = s(&iGjyu, &mGjyu, nil, kT, &eGjyu)
+var sW2HO = f("FleetName", &iLdlk, nil, nil, ks, &eW2HO)
+var sLrPn = f("NextToken", &iLdlk, nil, nil, ks, &eLrPn)
+var sL9dF = s(&iL9dF, &mL9dF, nil, kT, &eL9dF)
+var sJm3G = f("Names", &i8AwC, &m8AwC, nil, kL, &eJm3G)
+var se850 = f("NextToken", &iLdlk, nil, nil, ks, &ee850)
+var s76rh = s(&i76rh, &m76rh, nil, kT, &e76rh)
+var sXoW4 = f("StackName", &iLDAO, nil, nil, ks, &eXoW4)
+var sgNX1 = f("EntitlementName", &iLDAO, nil, nil, ks, &egNX1)
+var sKlvh = f("NextToken", &iLdlk, nil, nil, ks, &eKlvh)
+var sz7KT = f("MaxResults", &iaffA, nil, nil, ki, &ez7KT)
+var sYm4e = s(&iYm4e, &mYm4e, nil, kT, &eYm4e)
+var sXAmo = f("EntitledApplications", &iTtDA, &mTtDA, nil, kL, &eXAmo)
+var s9sPu = f("NextToken", &iLdlk, nil, nil, ks, &e9sPu)
+var sB5MQ = s(&iB5MQ, &mB5MQ, nil, kT, &eB5MQ)
+var sTf4A = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &eTf4A)
+var sCjMc = f("MaxResults", &iXYwW, nil, nil, ki, &eCjMc)
+var sQVEx = f("NextToken", &iLdlk, nil, nil, ks, &eQVEx)
+var sOswT = s(&iOswT, &mOswT, nil, kT, &eOswT)
+var s09RX = f("ExportImageTasks", &ijhgz, &mjhgz, nil, kL, &e09RX)
+var s20O9 = f("NextToken", &iLdlk, nil, nil, ks, &e20O9)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, nil, kM, &eXaSM)
+var scNOq = s(&icNOq, &mcNOq, nil, kT, &ecNOq)
+var szlQF = f("Name", &iLDAO, nil, nil, ks, &ezlQF)
+var sbraG = s(&ibraG, &mbraG, nil, kT, &ebraG)
+var sTDGz = f("AppBlockBuilder", &i7037, &m7037, nil, kT, &eTDGz)
+var sNlUt = s(&iNlUt, &mNlUt, nil, kT, &eNlUt)
+var sL2Hr = f("Name", &iLdlk, nil, nil, ks, &eL2Hr)
+var sBcue = s(&iBcue, nil, nil, kT, &eBcue)
+var s4oRA = s(&i4oRA, &m4oRA, nil, kT, &e4oRA)
+var sOVk0 = f("Name", &iLdlk, nil, nil, ks, &eOVk0)
+var saQ1o = f("AppstreamAgentVersion", &iXxeq, nil, nil, ks, &eaQ1o)
+var sOHik = s(&iOHik, &mOHik, nil, kT, &eOHik)
+var sUKX1 = f("ImageBuilder", &il3uc, &ml3uc, nil, kT, &eUKX1)
+var sDlyG = s(&iDlyG, &mDlyG, nil, kT, &eDlyG)
+var sX2zo = f("ImageBuilderName", &iLDAO, nil, nil, ks, &eX2zo)
+var sK9MQ = f("RetryFailedDeployments", &iQ92R, nil, nil, kz, &eK9MQ)
+var sMyAn = s(&iMyAn, nil, nil, kT, &eMyAn)
+var sHGHT = s(&iHGHT, &mHGHT, nil, kT, &eHGHT)
+var snM3i = f("Name", &iLDAO, nil, nil, ks, &enM3i)
+var sJ5BC = s(&iJ5BC, &mJ5BC, nil, kT, &eJ5BC)
+var skrbp = f("AppBlockBuilder", &i7037, &m7037, nil, kT, &ekrbp)
+var sAxa8 = s(&iAxa8, &mAxa8, nil, kT, &eAxa8)
+var skTWj = f("Name", &iLdlk, nil, nil, ks, &ekTWj)
+var suxGA = s(&iuxGA, nil, nil, kT, &euxGA)
+var sGWAb = s(&iGWAb, &mGWAb, nil, kT, &eGWAb)
+var sOUfp = f("Name", &iLdlk, nil, nil, ks, &eOUfp)
+var snkbZ = s(&inkbZ, &mnkbZ, nil, kT, &enkbZ)
+var sPT8H = f("ImageBuilder", &il3uc, &ml3uc, nil, kT, &ePT8H)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sTAYz = s(&iTAYz, &mTAYz, nil, kT, &eTAYz)
+var sacwC = f("Name", &iLDAO, nil, nil, ks, &eacwC)
+var sMR6F = f("Description", &iaKgY, nil, nil, ks, &eMR6F)
+var sa8LB = f("DisplayName", &iKtJd, nil, nil, ks, &ea8LB)
+var sgo6F = f("Platform", &iF9nU, &mF9nU, nil, ke, &ego6F)
+var s2gr7 = f("InstanceType", &iLdlk, nil, nil, ks, &e2gr7)
+var sKLbt = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eKLbt)
+var srUc3 = f("EnableDefaultInternetAccess", &i3f4g, nil, nil, kz, &erUc3)
+var sxoDK = f("IamRoleArn", &ic9eP, nil, nil, ks, &exoDK)
+var sdBSo = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &edBSo)
+var sp6jf = f("AttributesToDelete", &iiolV, &miolV, nil, kL, &ep6jf)
+var sg1ad = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eg1ad)
+var sHjMA = s(&iHjMA, &mHjMA, nil, kT, &eHjMA)
+var syEZF = f("AppBlockBuilder", &i7037, &m7037, nil, kT, &eyEZF)
+var sS3Ed = s(&iS3Ed, &mS3Ed, nil, kT, &eS3Ed)
+var swCKc = f("Name", &iLDAO, nil, nil, ks, &ewCKc)
+var szQhg = f("DisplayName", &iKtJd, nil, nil, ks, &ezQhg)
+var sUtzg = f("Description", &iaKgY, nil, nil, ks, &eUtzg)
+var s9TBN = f("IconS3Location", &iKK2D, &mKK2D, nil, kT, &e9TBN)
+var stdu1 = f("LaunchPath", &iLdlk, nil, nil, ks, &etdu1)
+var szpKJ = f("WorkingDirectory", &iLdlk, nil, nil, ks, &ezpKJ)
+var sjqMC = f("LaunchParameters", &iLdlk, nil, nil, ks, &ejqMC)
+var sSWPT = f("AppBlockArn", &iuQw9, nil, nil, ks, &eSWPT)
+var sq6XU = f("AttributesToDelete", &ihG8h, &mhG8h, nil, kL, &eq6XU)
+var s4iSF = s(&i4iSF, &m4iSF, nil, kT, &e4iSF)
+var svaKM = f("Application", &iDHGW, &mDHGW, nil, kT, &evaKM)
+var sVBH8 = s(&iVBH8, &mVBH8, nil, kT, &eVBH8)
+var se2qx = f("DirectoryName", &iApD6, nil, nil, ks, &ee2qx)
+var s7UQx = f("OrganizationalUnitDistinguishedNames", &iZwt7, &mZwt7, nil, kL, &e7UQx)
+var stiqO = f("ServiceAccountCredentials", &iWsCR, &mWsCR, nil, kT, &etiqO)
+var sCrsa = f("CertificateBasedAuthProperties", &ib9Ia, &mb9Ia, nil, kT, &eCrsa)
+var sRY4Q = s(&iRY4Q, &mRY4Q, nil, kT, &eRY4Q)
+var sEPkp = f("DirectoryConfig", &iGXSV, &mGXSV, nil, kT, &eEPkp)
+var sdfwS = s(&idfwS, &mdfwS, nil, kT, &edfwS)
+var sZ6Lg = f("Name", &iLDAO, nil, nil, ks, &eZ6Lg)
+var syqyA = f("StackName", &iLDAO, nil, nil, ks, &eyqyA)
+var sFFwB = f("Description", &iaKgY, nil, nil, ks, &eFFwB)
+var sqyJb = f("AppVisibility", &iLeSq, &mLeSq, nil, ke, &eqyJb)
+var sRxuY = f("Attributes", &iFUmw, &mFUmw, nil, kL, &eRxuY)
+var sq9yK = s(&iq9yK, &mq9yK, nil, kT, &eq9yK)
+var sb7jf = f("Entitlement", &i1h5i, &m1h5i, nil, kT, &eb7jf)
+var sNpqK = s(&iNpqK, &mNpqK, nil, kT, &eNpqK)
+var sNPkJ = f("ImageName", &iLdlk, nil, nil, ks, &eNPkJ)
+var shm2M = f("ImageArn", &ic9eP, nil, nil, ks, &ehm2M)
+var s04SQ = f("Name", &iLDAO, nil, nil, ks, &e04SQ)
+var sVrfR = f("InstanceType", &iLdlk, nil, nil, ks, &eVrfR)
+var so3E7 = f("ComputeCapacity", &iHUnx, &mHUnx, nil, kT, &eo3E7)
+var sVwCw = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eVwCw)
+var swJcJ = f("MaxUserDurationInSeconds", &iaffA, nil, nil, ki, &ewJcJ)
+var s4OvQ = f("DisconnectTimeoutInSeconds", &iaffA, nil, nil, ki, &e4OvQ)
+var smYmQ = f("DeleteVpcConfig", &iQ92R, nil, nil, kz, &emYmQ)
+var svgQR = f("Description", &iaKgY, nil, nil, ks, &evgQR)
+var scUp7 = f("DisplayName", &iKtJd, nil, nil, ks, &ecUp7)
+var shiFC = f("EnableDefaultInternetAccess", &i3f4g, nil, nil, kz, &ehiFC)
+var sRsez = f("DomainJoinInfo", &iMcDp, &mMcDp, nil, kT, &eRsez)
+var sZOTg = f("IdleDisconnectTimeoutInSeconds", &iaffA, nil, nil, ki, &eZOTg)
+var s9vjq = f("AttributesToDelete", &ilcKs, &mlcKs, nil, kL, &e9vjq)
+var srkKI = f("IamRoleArn", &ic9eP, nil, nil, ks, &erkKI)
+var sQlEO = f("StreamView", &iNVkU, &mNVkU, nil, ke, &eQlEO)
+var sRTpK = f("Platform", &iF9nU, &mF9nU, nil, ke, &eRTpK)
+var shG6U = f("MaxConcurrentSessions", &iaffA, nil, nil, ki, &ehG6U)
+var sJYac = f("UsbDeviceFilterStrings", &ikJc9, &mkJc9, nil, kL, &eJYac)
+var sY3IL = f("SessionScriptS3Location", &iKK2D, &mKK2D, nil, kT, &eY3IL)
+var s7ES6 = f("MaxSessionsPerInstance", &iaffA, nil, nil, ki, &e7ES6)
+var sSQ1K = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eSQ1K)
+var s4neb = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &e4neb)
+var sihVD = s(&iihVD, &mihVD, nil, kT, &eihVD)
+var soiOw = f("Fleet", &i2eG2, &m2eG2, nil, kT, &eoiOw)
+var s37qT = s(&i37qT, &m37qT, nil, kT, &e37qT)
+var sapvd = f("Name", &iLDAO, nil, nil, ks, &eapvd)
+var sRx96 = f("Description", &iaKgY, nil, nil, ks, &eRx96)
+var sM5R0 = f("DisplayName", &iKtJd, nil, nil, ks, &eM5R0)
+var sPJvA = f("AgentAccessConfig", &ikSnl, &mkSnl, nil, kT, &ePJvA)
+var s2HFd = f("AttributesToDelete", &imYn1, &mmYn1, nil, kL, &e2HFd)
+var swssv = s(&iwssv, &mwssv, nil, kT, &ewssv)
+var shKql = f("ImageBuilder", &il3uc, &ml3uc, nil, kT, &ehKql)
+var s9fla = s(&i9fla, &m9fla, nil, kT, &e9fla)
+var spUIo = f("Name", &iLDAO, nil, nil, ks, &epUIo)
+var saFaq = f("SharedAccountId", &i4vtH, nil, nil, ks, &eaFaq)
+var ss4Qf = f("ImagePermissions", &i1otD, &m1otD, nil, kT, &es4Qf)
+var s7jxO = s(&i7jxO, nil, nil, kT, &e7jxO)
+var sYWXH = s(&iYWXH, &mYWXH, nil, kT, &eYWXH)
+var sGIeA = f("DisplayName", &iKtJd, nil, nil, ks, &eGIeA)
+var sSUHE = f("Description", &iaKgY, nil, nil, ks, &eSUHE)
+var sFhVn = f("Name", &iLdlk, nil, nil, ks, &eFhVn)
+var sG48d = f("StorageConnectors", &iCA0I, &mCA0I, nil, kL, &eG48d)
+var snprm = f("DeleteStorageConnectors", &iQ92R, nil, nil, kz, &enprm)
+var sgv4v = f("RedirectURL", &iJL2R, nil, nil, ks, &egv4v)
+var sHyzR = f("FeedbackURL", &iQrVI, nil, nil, ks, &eHyzR)
+var s4CHD = f("AttributesToDelete", &iiwXe, &miwXe, nil, kL, &e4CHD)
+var sbboF = f("UserSettings", &iwfF5, &mwfF5, nil, kL, &ebboF)
+var s1E1X = f("ApplicationSettings", &i8t89, &m8t89, nil, kT, &e1E1X)
+var s1SEH = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &e1SEH)
+var sZKU1 = f("EmbedHostDomains", &ikfOP, &mkfOP, nil, kL, &eZKU1)
+var sHjCx = f("StreamingExperienceSettings", &iKjr4, &mKjr4, nil, kT, &eHjCx)
+var sprbH = f("ContentRedirection", &iNg2B, &mNg2B, nil, kT, &eprbH)
+var s2KYs = f("WebAuthnRedirection", &iWsGC, &mWsGC, nil, kT, &e2KYs)
+var s2meG = f("AgentAccessConfig", &ij7gm, &mj7gm, nil, kT, &e2meG)
+var swAjx = f("StorageConnectorAuthentication", &iHMU1, &mHMU1, nil, ke, &ewAjx)
+var sJTA5 = f("NetworkOptimizerConfiguration", &iSId7, &mSId7, nil, kT, &eJTA5)
+var sZ5Yq = s(&iZ5Yq, &mZ5Yq, nil, kT, &eZ5Yq)
+var sGyaC = f("Stack", &iktX8, &mktX8, nil, kT, &eGyaC)
+var sDgN1 = s(&iDgN1, &mDgN1, nil, kT, &eDgN1)
+var sfJ0R = f("StackName", &iLDAO, nil, nil, ks, &efJ0R)
+var sIOEs = f("FooterLinks", &iAukx, &mAukx, nil, kL, &eIOEs)
+var swEni = f("TitleText", &iQfzD, nil, nil, ks, &ewEni)
+var sF0CQ = f("ThemeStyling", &iE0be, &mE0be, nil, ke, &eF0CQ)
+var s7PVn = f("OrganizationLogoS3Location", &iKK2D, &mKK2D, nil, kT, &e7PVn)
+var sohCb = f("FaviconS3Location", &iKK2D, &mKK2D, nil, kT, &eohCb)
+var sXv29 = f("State", &i7HDc, &m7HDc, nil, ke, &eXv29)
+var smSmJ = f("AttributesToDelete", &i8ZTu, &m8ZTu, nil, kL, &emSmJ)
+var spqC9 = s(&ipqC9, &mpqC9, nil, kT, &epqC9)
+var sEd4r = f("Theme", &iHyFz, &mHyFz, nil, kT, &eEd4r)
+
+var AssociateAppBlockBuilderAppBlock = &sn8mf
+
+var AssociateApplicationFleet = &s5l14
+
+var AssociateApplicationToEntitlement = &sFaLz
+
+var AssociateFleet = &sqyzZ
+
+var AssociateSoftwareToImageBuilder = &scc20
+
+var BatchAssociateUserStack = &sZpO6
+
+var BatchDisassociateUserStack = &sd3RN
+
+var CopyImage = &sI2v0
+
+var CreateAppBlock = &seJym
+
+var CreateAppBlockBuilder = &sXYaX
+
+var CreateAppBlockBuilderStreamingURL = &s86ut
+
+var CreateApplication = &s3gdN
+
+var CreateDirectoryConfig = &s9dRN
+
+var CreateEntitlement = &s0jbW
+
+var CreateExportImageTask = &skE8h
+
+var CreateFleet = &sFrOj
+
+var CreateImageBuilder = &sfZKF
+
+var CreateImageBuilderStreamingURL = &sy1J0
+
+var CreateImportedImage = &s8zCZ
+
+var CreateStack = &s7Lqv
+
+var CreateStreamingURL = &sqOYx
+
+var CreateThemeForStack = &sqNFE
+
+var CreateUpdatedImage = &s6xVy
+
+var CreateUsageReportSubscription = &sHCGa
+
+var CreateUser = &sasjA
+
+var DeleteAppBlock = &sTLCi
+
+var DeleteAppBlockBuilder = &sICFn
+
+var DeleteApplication = &sE6nC
+
+var DeleteDirectoryConfig = &sIIug
+
+var DeleteEntitlement = &snAJR
+
+var DeleteFleet = &sGvjJ
+
+var DeleteImage = &sL5dt
+
+var DeleteImageBuilder = &sUjWf
+
+var DeleteImagePermissions = &s9tOn
+
+var DeleteStack = &svIB7
+
+var DeleteThemeForStack = &sV9T2
+
+var DeleteUsageReportSubscription = &s5K4b
+
+var DeleteUser = &sP3Ut
+
+var DescribeAppBlockBuilderAppBlockAssociations = &sDYsG
+
+var DescribeAppBlockBuilders = &syj3r
+
+var DescribeAppBlocks = &sGdux
+
+var DescribeApplicationFleetAssociations = &sCvxb
+
+var DescribeApplications = &sv9F0
+
+var DescribeAppLicenseUsage = &sNG3A
+
+var DescribeDirectoryConfigs = &s9Fqq
+
+var DescribeEntitlements = &sUHj3
+
+var DescribeFleets = &sDCwF
+
+var DescribeImageBuilders = &smakM
+
+var DescribeImagePermissions = &sgCKO
+
+var DescribeImages = &sTdwu
+
+var DescribeSessions = &sNkCO
+
+var DescribeSoftwareAssociations = &s6KXj
+
+var DescribeStacks = &sdqid
+
+var DescribeThemeForStack = &s5l9d
+
+var DescribeUsageReportSubscriptions = &s87jZ
+
+var DescribeUsers = &sB85N
+
+var DescribeUserStackAssociations = &soJXc
+
+var DisableUser = &stOPI
+
+var DisassociateAppBlockBuilderAppBlock = &sTD6U
+
+var DisassociateApplicationFleet = &sIkMG
+
+var DisassociateApplicationFromEntitlement = &sGkPW
+
+var DisassociateFleet = &sRnW7
+
+var DisassociateSoftwareFromImageBuilder = &sdoHQ
+
+var DrainSessionInstance = &suyCE
+
+var EnableUser = &sAupR
+
+var ExpireSession = &s2WbY
+
+var GetExportImageTask = &s4Pm6
+
+var ListAssociatedFleets = &s9jru
+
+var ListAssociatedStacks = &s1TRm
+
+var ListEntitledApplications = &sPO5O
+
+var ListExportImageTasks = &s2Aau
+
+var ListTagsForResource = &sM9Sf
+
+var StartAppBlockBuilder = &sNSPt
+
+var StartFleet = &sc7Jh
+
+var StartImageBuilder = &sAcUA
+
+var StartSoftwareDeploymentToImageBuilder = &smXwH
+
+var StopAppBlockBuilder = &skQXe
+
+var StopFleet = &sLKc9
+
+var StopImageBuilder = &sGXTs
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAppBlockBuilder = &sKqVl
+
+var UpdateApplication = &smJVB
+
+var UpdateDirectoryConfig = &saeVI
+
+var UpdateEntitlement = &sKUmp
+
+var UpdateFleet = &sxUwW
+
+var UpdateImageBuilder = &sXB9f
+
+var UpdateImagePermissions = &skbCw
+
+var UpdateStack = &sBVlA
+
+var UpdateThemeForStack = &sLY1P
+
+var _PhotonAdminProxyService = &sLVxD
+
+var AccessEndpoint = &sNcpK
+var AccessEndpoint_EndpointType = &sRNZ7
+var AccessEndpoint_VpceId = &sjzk8
+
+var _AccessEndpointList = &sGK7l
+var _AccessEndpointList_member = &s3PTy
+
+var AccessEndpointType = &sg3OP
+var AccessEndpointType_STREAMING = &s02wD
+
+var _AccountName = &sjeT1
+
+var _AccountPassword = &sQDc8
+
+var Action = &swjkT
+var Action_CLIPBOARD_COPY_FROM_LOCAL_DEVICE = &sm8Lw
+var Action_CLIPBOARD_COPY_TO_LOCAL_DEVICE = &sIIDw
+var Action_FILE_UPLOAD = &stL7J
+var Action_FILE_DOWNLOAD = &sJYdb
+var Action_PRINTING_TO_LOCAL_DEVICE = &sKkxg
+var Action_DOMAIN_PASSWORD_SIGNIN = &soOKL
+var Action_DOMAIN_SMART_CARD_SIGNIN = &s8fjD
+var Action_AUTO_TIME_ZONE_REDIRECTION = &s69fG
+var Action_SMART_CARD_REDIRECTION = &s9RTc
+
+var _AdminAppLicenseUsageList = &strgD
+var _AdminAppLicenseUsageList_member = &sgD3h
+
+var AdminAppLicenseUsageRecord = &sujC6
+var AdminAppLicenseUsageRecord_UserArn = &sneTs
+var AdminAppLicenseUsageRecord_BillingPeriod = &sMRuS
+var AdminAppLicenseUsageRecord_OwnerAWSAccountId = &s93FY
+var AdminAppLicenseUsageRecord_SubscriptionFirstUsedDate = &stCf6
+var AdminAppLicenseUsageRecord_SubscriptionLastUsedDate = &sywfA
+var AdminAppLicenseUsageRecord_LicenseType = &s9fxp
+var AdminAppLicenseUsageRecord_UserId = &sc31O
+
+var AgentAccessConfig = &suCnD
+var AgentAccessConfig_Settings = &s88mI
+var AgentAccessConfig_S3BucketArn = &sbiRT
+var AgentAccessConfig_ScreenshotsUploadEnabled = &sQzlB
+var AgentAccessConfig_ReplaySessionEnabled = &sHAK1
+var AgentAccessConfig_KmsKeyArn = &sXo2P
+var AgentAccessConfig_ScreenResolution = &sFBeP
+var AgentAccessConfig_ScreenImageFormat = &sATvU
+var AgentAccessConfig_UserControlMode = &sg4QI
+
+var AgentAccessConfigForUpdate = &sj7gm
+var AgentAccessConfigForUpdate_Settings = &sdhy1
+var AgentAccessConfigForUpdate_S3BucketArn = &sYFuT
+var AgentAccessConfigForUpdate_ScreenshotsUploadEnabled = &sxCIt
+var AgentAccessConfigForUpdate_ReplaySessionEnabled = &snc66
+var AgentAccessConfigForUpdate_KmsKeyArn = &szeqO
+var AgentAccessConfigForUpdate_ScreenResolution = &sNzXv
+var AgentAccessConfigForUpdate_ScreenImageFormat = &stmjq
+var AgentAccessConfigForUpdate_UserControlMode = &s3N7V
+
+var AgentAccessSetting = &sURqA
+var AgentAccessSetting_AgentAction = &sQRDj
+var AgentAccessSetting_Permission = &sMCTZ
+
+var _AgentAccessSettingList = &s1Ory
+var _AgentAccessSettingList_member = &sV23Z
+
+var AgentAction = &sTjQ5
+var AgentAction_COMPUTER_VISION = &sProJ
+var AgentAction_COMPUTER_INPUT = &szIfP
+var AgentAction_FORWARD_MCP_TOOLS = &sQ9gX
+
+var AgentSoftwareVersion = &s4IJP
+var AgentSoftwareVersion_CURRENT_LATEST = &sxdmF
+var AgentSoftwareVersion_ALWAYS_LATEST = &stLTf
+
+var _AmiName = &sgYMB
+
+var AppBlock = &sRwo9
+var AppBlock_Name = &sWGqn
+var AppBlock_Arn = &sbtrg
+var AppBlock_Description = &sGO1Z
+var AppBlock_DisplayName = &sfxxa
+var AppBlock_SourceS3Location = &sdHe8
+var AppBlock_SetupScriptDetails = &sAT4Z
+var AppBlock_CreatedTime = &swn7d
+var AppBlock_PostSetupScriptDetails = &sKEzb
+var AppBlock_PackagingType = &s9zM6
+var AppBlock_State = &slkGc
+var AppBlock_AppBlockErrors = &sDBeL
+
+var _AppBlockArn = &suQw9
+
+var AppBlockBuilder = &s7037
+var AppBlockBuilder_Arn = &s22dO
+var AppBlockBuilder_Name = &svIcH
+var AppBlockBuilder_DisplayName = &sGhse
+var AppBlockBuilder_Description = &sSMD3
+var AppBlockBuilder_Platform = &sNZL6
+var AppBlockBuilder_InstanceType = &sPDVH
+var AppBlockBuilder_EnableDefaultInternetAccess = &sKB7o
+var AppBlockBuilder_IamRoleArn = &soDbf
+var AppBlockBuilder_VpcConfig = &s6BHx
+var AppBlockBuilder_State = &sTisl
+var AppBlockBuilder_CreatedTime = &sQbAO
+var AppBlockBuilder_AppBlockBuilderErrors = &s1xv2
+var AppBlockBuilder_StateChangeReason = &svHou
+var AppBlockBuilder_AccessEndpoints = &sim3J
+var AppBlockBuilder_DisableIMDSV1 = &sMeZd
+
+var AppBlockBuilderAppBlockAssociation = &s4WkJ
+var AppBlockBuilderAppBlockAssociation_AppBlockArn = &sRU6W
+var AppBlockBuilderAppBlockAssociation_AppBlockBuilderName = &sQeeI
+
+var _AppBlockBuilderAppBlockAssociationsList = &scJmS
+var _AppBlockBuilderAppBlockAssociationsList_member = &sCLRH
+
+var AppBlockBuilderAttribute = &shcvh
+var AppBlockBuilderAttribute_IAM_ROLE_ARN = &sCnBc
+var AppBlockBuilderAttribute_ACCESS_ENDPOINTS = &s0fzv
+var AppBlockBuilderAttribute_VPC_CONFIGURATION_SECURITY_GROUP_IDS = &s9vS8
+
+var _AppBlockBuilderAttributes = &siolV
+var _AppBlockBuilderAttributes_member = &szdUA
+
+var _AppBlockBuilderList = &sqzGf
+var _AppBlockBuilderList_member = &sxUMm
+
+var AppBlockBuilderPlatformType = &srpqi
+var AppBlockBuilderPlatformType_WINDOWS_SERVER_2019 = &s7rQM
+
+var AppBlockBuilderState = &sPzo9
+var AppBlockBuilderState_STARTING = &sZUcH
+var AppBlockBuilderState_RUNNING = &sEBXE
+var AppBlockBuilderState_STOPPING = &s5k3w
+var AppBlockBuilderState_STOPPED = &soqcT
+
+var AppBlockBuilderStateChangeReason = &syQfn
+var AppBlockBuilderStateChangeReason_Code = &sRuVp
+var AppBlockBuilderStateChangeReason_Message = &s6k6p
+
+var AppBlockBuilderStateChangeReasonCode = &srJmO
+var AppBlockBuilderStateChangeReasonCode_INTERNAL_ERROR = &s3SeN
+
+var _AppBlocks = &s9fOk
+var _AppBlocks_member = &sUCRF
+
+var AppBlockState = &s6QyU
+var AppBlockState_INACTIVE = &skxC1
+var AppBlockState_ACTIVE = &s9Scy
+
+var _AppCatalogConfig = &szzmU
+var _AppCatalogConfig_member = &siMZU
+
+var _AppDisplayName = &s95bO
+
+var Application = &sDHGW
+var Application_Name = &s5uEF
+var Application_DisplayName = &skt78
+var Application_IconURL = &s3LmL
+var Application_LaunchPath = &shpyX
+var Application_LaunchParameters = &sdBCF
+var Application_Enabled = &sdu5f
+var Application_Metadata = &sAYET
+var Application_WorkingDirectory = &sPqiR
+var Application_Description = &suTaF
+var Application_Arn = &sWuxr
+var Application_AppBlockArn = &saWBz
+var Application_IconS3Location = &sLX9G
+var Application_Platforms = &sjmXR
+var Application_InstanceFamilies = &sXUjZ
+var Application_CreatedTime = &snOzv
+
+var ApplicationAttribute = &s5elt
+var ApplicationAttribute_LAUNCH_PARAMETERS = &s1KxB
+var ApplicationAttribute_WORKING_DIRECTORY = &sNH5d
+
+var _ApplicationAttributes = &shG8h
+var _ApplicationAttributes_member = &sbOva
+
+var ApplicationConfig = &sJ7Ty
+var ApplicationConfig_Name = &sr3aO
+var ApplicationConfig_DisplayName = &sCEHX
+var ApplicationConfig_AbsoluteAppPath = &s3Ua4
+var ApplicationConfig_AbsoluteIconPath = &sKYFq
+var ApplicationConfig_AbsoluteManifestPath = &sYYgx
+var ApplicationConfig_WorkingDirectory = &sNjYR
+var ApplicationConfig_LaunchParameters = &sliuT
+
+var ApplicationFleetAssociation = &s6CeF
+var ApplicationFleetAssociation_FleetName = &swa1y
+var ApplicationFleetAssociation_ApplicationArn = &sMSW5
+
+var _ApplicationFleetAssociationList = &sETwX
+var _ApplicationFleetAssociationList_member = &s8D7v
+
+var _Applications = &szmv7
+var _Applications_member = &sOzd4
+
+var ApplicationSettings = &s8t89
+var ApplicationSettings_Enabled = &sgYQs
+var ApplicationSettings_SettingsGroup = &sMmX4
+
+var ApplicationSettingsResponse = &sYD2u
+var ApplicationSettingsResponse_Enabled = &sYdNf
+var ApplicationSettingsResponse_SettingsGroup = &siQg0
+var ApplicationSettingsResponse_S3BucketName = &sXsg3
+
+var _AppName = &swwAT
+
+var _AppstreamAgentVersion = &sXxeq
+
+var AppVisibility = &sLeSq
+var AppVisibility_ALL = &sbk01
+var AppVisibility_ASSOCIATED = &sIPW1
+
+var _Arn = &sc9eP
+
+var _ArnList = &sz0F0
+var _ArnList_member = &sJcM8
+
+var AuthenticationType = &sqSaN
+var AuthenticationType_API = &s5ENc
+var AuthenticationType_SAML = &sqVav
+var AuthenticationType_USERPOOL = &sfrmK
+var AuthenticationType_AWS_AD = &sKoKD
+
+var _AwsAccountId = &s4vtH
+
+var _AwsAccountIdList = &sfb6Q
+var _AwsAccountIdList_member = &s79Ks
+
+var _Boolean = &sQ92R
+
+var _BooleanObject = &s3f4g
+
+var CertificateBasedAuthProperties = &sb9Ia
+var CertificateBasedAuthProperties_Status = &srT5x
+var CertificateBasedAuthProperties_CertificateAuthorityArn = &skwvm
+
+var CertificateBasedAuthStatus = &sBJ6q
+var CertificateBasedAuthStatus_DISABLED = &shzCe
+var CertificateBasedAuthStatus_ENABLED = &soX2B
+var CertificateBasedAuthStatus_ENABLED_NO_DIRECTORY_LOGIN_FALLBACK = &s47vo
+
+var ComputeCapacity = &sHUnx
+var ComputeCapacity_DesiredInstances = &sRN0V
+var ComputeCapacity_DesiredSessions = &sihIw
+
+var ComputeCapacityStatus = &svSXz
+var ComputeCapacityStatus_Desired = &sJqRY
+var ComputeCapacityStatus_Running = &sSbJz
+var ComputeCapacityStatus_InUse = &sntw0
+var ComputeCapacityStatus_Available = &s0wDL
+var ComputeCapacityStatus_DesiredUserSessions = &spLBI
+var ComputeCapacityStatus_AvailableUserSessions = &sjgoN
+var ComputeCapacityStatus_ActiveUserSessions = &sJxf8
+var ComputeCapacityStatus_ActualUserSessions = &stJsE
+var ComputeCapacityStatus_Draining = &sAuNK
+var ComputeCapacityStatus_DrainModeActiveUserSessions = &sArl5
+var ComputeCapacityStatus_DrainModeUnusedUserSessions = &s6CU3
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ContentRedirection = &sNg2B
+var ContentRedirection_HostToClient = &sSG5G
+
+var _DescribeImagesMaxResults = &s5yC0
+
+var _Description = &saKgY
+
+var DirectoryConfig = &sGXSV
+var DirectoryConfig_DirectoryName = &sGtYA
+var DirectoryConfig_OrganizationalUnitDistinguishedNames = &sBiD9
+var DirectoryConfig_ServiceAccountCredentials = &sgoZm
+var DirectoryConfig_CreatedTime = &sIjdb
+var DirectoryConfig_CertificateBasedAuthProperties = &swv1j
+
+var _DirectoryConfigList = &susPt
+var _DirectoryConfigList_member = &sZzLA
+
+var _DirectoryName = &sApD6
+
+var _DirectoryNameList = &siuBH
+var _DirectoryNameList_member = &s1rfl
+
+var _DisplayName = &sKtJd
+
+var _Domain = &sG35W
+
+var DomainJoinInfo = &sMcDp
+var DomainJoinInfo_DirectoryName = &swWOE
+var DomainJoinInfo_OrganizationalUnitDistinguishedName = &sxfkq
+
+var _DomainList = &sDVC0
+var _DomainList_member = &sQId8
+
+var DryRunOperationException = &syjoR
+var DryRunOperationException_Message = &sSQcK
+
+var DynamicAppProvidersEnabled = &so1tF
+var DynamicAppProvidersEnabled_ENABLED = &sPDZK
+var DynamicAppProvidersEnabled_DISABLED = &sTPhj
+
+var _EmbedHostDomain = &s7NhC
+
+var _EmbedHostDomains = &skfOP
+var _EmbedHostDomains_member = &sDwTd
+
+var EntitledApplication = &shF0J
+var EntitledApplication_ApplicationIdentifier = &sUCGa
+
+var _EntitledApplicationList = &sTtDA
+var _EntitledApplicationList_member = &snhJj
+
+var Entitlement = &s1h5i
+var Entitlement_Name = &scGlH
+var Entitlement_StackName = &sIZ5j
+var Entitlement_Description = &sJ5gA
+var Entitlement_AppVisibility = &sYRo1
+var Entitlement_Attributes = &sZ3ij
+var Entitlement_CreatedTime = &sNGn1
+var Entitlement_LastModifiedTime = &sGEjn
+
+var EntitlementAlreadyExistsException = &scoX8
+var EntitlementAlreadyExistsException_Message = &seAdx
+
+var EntitlementAttribute = &s2gAq
+var EntitlementAttribute_Name = &sJKh8
+var EntitlementAttribute_Value = &saCJL
+
+var _EntitlementAttributeList = &sFUmw
+var _EntitlementAttributeList_member = &snglZ
+
+var _EntitlementList = &spq7c
+var _EntitlementList_member = &sQZlG
+
+var EntitlementNotFoundException = &sEo0j
+var EntitlementNotFoundException_Message = &suHRT
+
+var ErrorDetails = &s3WN5
+var ErrorDetails_ErrorCode = &sknvA
+var ErrorDetails_ErrorMessage = &sz1Up
+
+var _ErrorDetailsList = &sBayr
+var _ErrorDetailsList_member = &sxgyA
+
+var _ErrorMessage = &suPT3
+
+var ExportImageTask = &sieKs
+var ExportImageTask_TaskId = &s9TYq
+var ExportImageTask_ImageArn = &sqgrG
+var ExportImageTask_AmiName = &syoHV
+var ExportImageTask_CreatedDate = &sMwvZ
+var ExportImageTask_AmiDescription = &sx0Wc
+var ExportImageTask_State = &seAoZ
+var ExportImageTask_AmiId = &sclVQ
+var ExportImageTask_TagSpecifications = &sijZV
+var ExportImageTask_ErrorDetails = &sokXO
+
+var _ExportImageTasks = &sjhgz
+var _ExportImageTasks_member = &s0ncb
+
+var ExportImageTaskState = &ssRXv
+var ExportImageTaskState_EXPORTING = &spVIn
+var ExportImageTaskState_COMPLETED = &sbmRv
+var ExportImageTaskState_FAILED = &sW1G1
+var ExportImageTaskState_TIMED_OUT = &sY78N
+
+var _FeedbackURL = &sQrVI
+
+var _FilePath = &svDVM
+
+var Filter = &sq2Rq
+var Filter_Name = &sioYp
+var Filter_Values = &sezw1
+
+var _FilterName = &saAOg
+
+var _Filters = &s0Bz0
+var _Filters_member = &sCgzy
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var Fleet = &s2eG2
+var Fleet_Arn = &s5D58
+var Fleet_Name = &sQWIN
+var Fleet_DisplayName = &sNiw2
+var Fleet_Description = &si1MO
+var Fleet_ImageName = &syJP8
+var Fleet_ImageArn = &sqscV
+var Fleet_InstanceType = &sG6V6
+var Fleet_FleetType = &s4YEH
+var Fleet_ComputeCapacityStatus = &sLgFp
+var Fleet_MaxUserDurationInSeconds = &sGLhh
+var Fleet_DisconnectTimeoutInSeconds = &s7xNo
+var Fleet_State = &sZlVY
+var Fleet_VpcConfig = &sIpZM
+var Fleet_CreatedTime = &sCOBG
+var Fleet_FleetErrors = &sCxkG
+var Fleet_EnableDefaultInternetAccess = &s9Jep
+var Fleet_DomainJoinInfo = &sW13C
+var Fleet_IdleDisconnectTimeoutInSeconds = &sw0ap
+var Fleet_IamRoleArn = &sPm2L
+var Fleet_StreamView = &smK6l
+var Fleet_Platform = &sbHFS
+var Fleet_MaxConcurrentSessions = &snTdv
+var Fleet_UsbDeviceFilterStrings = &soOUc
+var Fleet_SessionScriptS3Location = &sP6Cu
+var Fleet_MaxSessionsPerInstance = &skkVU
+var Fleet_DisableIMDSV1 = &sDRlk
+var Fleet_RootVolumeConfig = &sNd5e
+
+var FleetAttribute = &shy55
+var FleetAttribute_VPC_CONFIGURATION = &sOelJ
+var FleetAttribute_VPC_CONFIGURATION_SECURITY_GROUP_IDS = &slKpJ
+var FleetAttribute_DOMAIN_JOIN_INFO = &saTOd
+var FleetAttribute_IAM_ROLE_ARN = &sEuUb
+var FleetAttribute_USB_DEVICE_FILTER_STRINGS = &sQv8f
+var FleetAttribute_SESSION_SCRIPT_S3_LOCATION = &sdzW0
+var FleetAttribute_MAX_SESSIONS_PER_INSTANCE = &sAfEw
+var FleetAttribute_VOLUME_CONFIGURATION = &sfrzL
+
+var _FleetAttributes = &slcKs
+var _FleetAttributes_member = &skNTW
+
+var FleetError = &s3NpJ
+var FleetError_ErrorCode = &sDL4l
+var FleetError_ErrorMessage = &sbp9l
+
+var FleetErrorCode = &skX9K
+var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION = &srZq8
+var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION = &s2Q9K
+var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION = &sCLD9
+var FleetErrorCode_NETWORK_INTERFACE_LIMIT_EXCEEDED = &scBmX
+var FleetErrorCode_INTERNAL_SERVICE_ERROR = &sA7v2
+var FleetErrorCode_IAM_SERVICE_ROLE_IS_MISSING = &s69ck
+var FleetErrorCode_MACHINE_ROLE_IS_MISSING = &sTYuT
+var FleetErrorCode_STS_DISABLED_IN_REGION = &s2dnN
+var FleetErrorCode_SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES = &seslK
+var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION = &sxIWu
+var FleetErrorCode_SUBNET_NOT_FOUND = &sPMfr
+var FleetErrorCode_IMAGE_NOT_FOUND = &so0ed
+var FleetErrorCode_INVALID_SUBNET_CONFIGURATION = &sywGA
+var FleetErrorCode_SECURITY_GROUPS_NOT_FOUND = &seubY
+var FleetErrorCode_IGW_NOT_ATTACHED = &sdTyJ
+var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION = &sZH8n
+var FleetErrorCode_INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ = &sNHR9
+var FleetErrorCode_ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR = &sV2Wk
+var FleetErrorCode_FLEET_STOPPED = &sjAUf
+var FleetErrorCode_FLEET_INSTANCE_PROVISIONING_FAILURE = &sQ1OP
+var FleetErrorCode_DOMAIN_JOIN_ERROR_FILE_NOT_FOUND = &sUFyy
+var FleetErrorCode_DOMAIN_JOIN_ERROR_ACCESS_DENIED = &s2k7D
+var FleetErrorCode_DOMAIN_JOIN_ERROR_LOGON_FAILURE = &s2huU
+var FleetErrorCode_DOMAIN_JOIN_ERROR_INVALID_PARAMETER = &sA09N
+var FleetErrorCode_DOMAIN_JOIN_ERROR_MORE_DATA = &slxwk
+var FleetErrorCode_DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN = &saGv1
+var FleetErrorCode_DOMAIN_JOIN_ERROR_NOT_SUPPORTED = &sfwMg
+var FleetErrorCode_DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME = &sEHwq
+var FleetErrorCode_DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED = &saDkj
+var FleetErrorCode_DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED = &s1e4a
+var FleetErrorCode_DOMAIN_JOIN_NERR_PASSWORD_EXPIRED = &s5g2R
+var FleetErrorCode_DOMAIN_JOIN_INTERNAL_SERVICE_ERROR = &srEru
+var FleetErrorCode_VALIDATION_ERROR = &sdWxW
+
+var _FleetErrors = &sjBQX
+var _FleetErrors_member = &sZTOj
+
+var _FleetList = &sQb3h
+var _FleetList_member = &sx9we
+
+var FleetState = &sVGIg
+var FleetState_STARTING = &s89Bb
+var FleetState_RUNNING = &sVuqf
+var FleetState_STOPPING = &ssbEr
+var FleetState_STOPPED = &sqIgS
+
+var FleetType = &sUlBT
+var FleetType_ALWAYS_ON = &sArwP
+var FleetType_ON_DEMAND = &sqK52
+var FleetType_ELASTIC = &swBbE
+
+var Image = &sOwp4
+var Image_Name = &sNpsw
+var Image_Arn = &svPmF
+var Image_BaseImageArn = &s9k2P
+var Image_DisplayName = &srwYz
+var Image_State = &sYglF
+var Image_Visibility = &suE6S
+var Image_ImageBuilderSupported = &sHW4K
+var Image_ImageBuilderName = &sKaLI
+var Image_Platform = &suWVS
+var Image_Description = &sLLPO
+var Image_StateChangeReason = &sybGH
+var Image_Applications = &s7UJD
+var Image_CreatedTime = &swxuK
+var Image_PublicBaseImageReleasedDate = &sME4Q
+var Image_AppstreamAgentVersion = &sRGQI
+var Image_ImagePermissions = &s0vcF
+var Image_RootVolumeConfig = &sdHkL
+var Image_ImageErrors = &sw9Wz
+var Image_LatestAppstreamAgentVersion = &s6VIo
+var Image_SupportedInstanceFamilies = &sZF05
+var Image_DynamicAppProvidersEnabled = &s9rvD
+var Image_ImageSharedWithOthers = &swCJY
+var Image_ImageType = &sHlWU
+var Image_ImageSoftwareMetadata = &sPDWx
+var Image_ManagedSoftwareIncluded = &sPUhH
+
+var ImageBuilder = &sl3uc
+var ImageBuilder_Name = &sYgLu
+var ImageBuilder_Arn = &svPmL
+var ImageBuilder_ImageArn = &sG0ZI
+var ImageBuilder_Description = &shnb6
+var ImageBuilder_DisplayName = &s9Fdu
+var ImageBuilder_VpcConfig = &sUZt9
+var ImageBuilder_InstanceType = &szBNN
+var ImageBuilder_Platform = &sZoe3
+var ImageBuilder_IamRoleArn = &sR07t
+var ImageBuilder_State = &sy7Ce
+var ImageBuilder_StateChangeReason = &sLCgA
+var ImageBuilder_CreatedTime = &sNslN
+var ImageBuilder_EnableDefaultInternetAccess = &skEey
+var ImageBuilder_DomainJoinInfo = &sMKh4
+var ImageBuilder_NetworkAccessConfiguration = &s3xMP
+var ImageBuilder_ImageBuilderErrors = &soRag
+var ImageBuilder_AppstreamAgentVersion = &sUdVg
+var ImageBuilder_AccessEndpoints = &s8RgX
+var ImageBuilder_RootVolumeConfig = &sWFNc
+var ImageBuilder_DisableIMDSV1 = &sqvuX
+var ImageBuilder_LatestAppstreamAgentVersion = &ssyop
+var ImageBuilder_AgentAccessConfig = &sHPKO
+
+var ImageBuilderAgentAccessConfig = &sJQzE
+var ImageBuilderAgentAccessConfig_Settings = &sl3nd
+var ImageBuilderAgentAccessConfig_S3BucketArn = &sz2TQ
+var ImageBuilderAgentAccessConfig_ScreenshotsUploadEnabled = &sqtP2
+var ImageBuilderAgentAccessConfig_ScreenResolution = &sVMz9
+var ImageBuilderAgentAccessConfig_ScreenImageFormat = &sN5ik
+var ImageBuilderAgentAccessConfig_UserControlMode = &saoHO
+
+var ImageBuilderAgentAccessConfigForUpdate = &skSnl
+var ImageBuilderAgentAccessConfigForUpdate_Settings = &soIfl
+var ImageBuilderAgentAccessConfigForUpdate_S3BucketArn = &sAcpD
+var ImageBuilderAgentAccessConfigForUpdate_ScreenshotsUploadEnabled = &ssmZL
+var ImageBuilderAgentAccessConfigForUpdate_ScreenResolution = &sju45
+var ImageBuilderAgentAccessConfigForUpdate_ScreenImageFormat = &srypu
+var ImageBuilderAgentAccessConfigForUpdate_UserControlMode = &sf4Bn
+
+var ImageBuilderAttribute = &sngoN
+var ImageBuilderAttribute_AGENT_ACCESS_CONFIG = &seAlj
+
+var _ImageBuilderAttributes = &smYn1
+var _ImageBuilderAttributes_member = &smGil
+
+var _ImageBuilderList = &s42I1
+var _ImageBuilderList_member = &sO1xW
+
+var ImageBuilderState = &sS4f4
+var ImageBuilderState_PENDING = &sCzeI
+var ImageBuilderState_UPDATING_AGENT = &sT25x
+var ImageBuilderState_RUNNING = &sOY16
+var ImageBuilderState_STOPPING = &sPTRy
+var ImageBuilderState_STOPPED = &sl3li
+var ImageBuilderState_REBOOTING = &s1qRG
+var ImageBuilderState_SNAPSHOTTING = &sOMcn
+var ImageBuilderState_DELETING = &spuds
+var ImageBuilderState_FAILED = &sdpGk
+var ImageBuilderState_UPDATING = &sRElp
+var ImageBuilderState_PENDING_QUALIFICATION = &sM1fP
+var ImageBuilderState_PENDING_SYNCING_APPS = &smLen
+var ImageBuilderState_SYNCING_APPS = &s2S0b
+var ImageBuilderState_PENDING_IMAGE_IMPORT = &sGohj
+
+var ImageBuilderStateChangeReason = &sd54X
+var ImageBuilderStateChangeReason_Code = &stw9l
+var ImageBuilderStateChangeReason_Message = &sTwJ3
+
+var ImageBuilderStateChangeReasonCode = &sAshZ
+var ImageBuilderStateChangeReasonCode_INTERNAL_ERROR = &sjnCt
+var ImageBuilderStateChangeReasonCode_IMAGE_UNAVAILABLE = &sD6jT
+
+var _ImageImportDescription = &sbJ2s
+
+var _ImageImportDisplayName = &smPrW
+
+var _ImageList = &suaSK
+var _ImageList_member = &sDTVp
+
+var ImagePermissions = &s1otD
+var ImagePermissions_allowFleet = &sCpfc
+var ImagePermissions_allowImageBuilder = &sM7NA
+
+var ImageSharedWithOthers = &sCK8D
+var ImageSharedWithOthers_TRUE = &sAn4m
+var ImageSharedWithOthers_FALSE = &s7LQ5
+
+var ImageSoftwareMetadata = &sbj3X
+var ImageSoftwareMetadata_nvidiaGridDriverVersion = &sfGHF
+
+var ImageState = &sBNbx
+var ImageState_PENDING = &sIWqk
+var ImageState_AVAILABLE = &sS1IW
+var ImageState_FAILED = &sjVzV
+var ImageState_COPYING = &sqnY8
+var ImageState_DELETING = &slljj
+var ImageState_CREATING = &s45bq
+var ImageState_IMPORTING = &s79r4
+var ImageState_VALIDATING = &sX7xk
+
+var ImageStateChangeReason = &sL6VN
+var ImageStateChangeReason_Code = &s1uQH
+var ImageStateChangeReason_Message = &sfpQH
+
+var ImageStateChangeReasonCode = &s9To8
+var ImageStateChangeReasonCode_INTERNAL_ERROR = &sNXK2
+var ImageStateChangeReasonCode_IMAGE_BUILDER_NOT_AVAILABLE = &ssfbE
+var ImageStateChangeReasonCode_IMAGE_COPY_FAILURE = &sAF9h
+var ImageStateChangeReasonCode_IMAGE_UPDATE_FAILURE = &snoyD
+var ImageStateChangeReasonCode_IMAGE_IMPORT_FAILURE = &sdi4l
+
+var ImageType = &sAYzV
+var ImageType_CUSTOM = &s0b7t
+var ImageType_NATIVE = &s7qwH
+var ImageType_BYOL = &sk0yy
+
+var IncompatibleImageException = &sRPDF
+var IncompatibleImageException_Message = &sjOX2
+
+var InstanceDrainStatus = &sXOJX
+var InstanceDrainStatus_ACTIVE = &sEmle
+var InstanceDrainStatus_DRAINING = &sPPq3
+var InstanceDrainStatus_NOT_APPLICABLE = &sFfQn
+
+var _InstanceType = &snZp0
+
+var _Integer = &saffA
+
+var InvalidAccountStatusException = &soZ7f
+var InvalidAccountStatusException_Message = &sdWsy
+
+var InvalidParameterCombinationException = &skXOq
+var InvalidParameterCombinationException_Message = &stxQy
+
+var InvalidRoleException = &sWi6s
+var InvalidRoleException_Message = &s8e6N
+
+var _KmsKeyArn = &sNyb9
+
+var LastReportGenerationExecutionError = &sRw38
+var LastReportGenerationExecutionError_ErrorCode = &sFkkl
+var LastReportGenerationExecutionError_ErrorMessage = &slDz1
+
+var _LastReportGenerationExecutionErrors = &sQUWb
+var _LastReportGenerationExecutionErrors_member = &s3h2x
+
+var LatestAppstreamAgentVersion = &sZD9P
+var LatestAppstreamAgentVersion_TRUE = &soyHP
+var LatestAppstreamAgentVersion_FALSE = &seqCb
+
+var _LaunchParameters = &sHH6M
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var _Long = &shAv0
+
+var _MaxResults = &sXYwW
+
+var MessageAction = &seuwg
+var MessageAction_SUPPRESS = &sa88g
+var MessageAction_RESEND = &sd6Pu
+
+var _Metadata = &sAobr
+var _Metadata_key = &srDg5
+var _Metadata_value = &smqdo
+
+var _Name = &sLDAO
+
+var NetworkAccessConfiguration = &sbqfF
+var NetworkAccessConfiguration_EniPrivateIpAddress = &sMLye
+var NetworkAccessConfiguration_EniIpv6Addresses = &s9JOU
+var NetworkAccessConfiguration_EniId = &sbT2W
+
+var NetworkOptimizerConfiguration = &sSId7
+var NetworkOptimizerConfiguration_Status = &setFn
+
+var NetworkOptimizerStatus = &sgA8h
+var NetworkOptimizerStatus_ENABLED = &sMnA5
+var NetworkOptimizerStatus_DISABLED = &sNwzm
+
+var _NvidiaGridDriverVersion = &saj6N
+
+var OperationNotPermittedException = &sKGPL
+var OperationNotPermittedException_Message = &sv2kJ
+
+var _OrganizationalUnitDistinguishedName = &s5Tp3
+
+var _OrganizationalUnitDistinguishedNamesList = &sZwt7
+var _OrganizationalUnitDistinguishedNamesList_member = &sua5i
+
+var PackagingType = &sg3Qx
+var PackagingType_CUSTOM = &scyQK
+var PackagingType_APPSTREAM2 = &sz8lQ
+
+var Permission = &sKCmR
+var Permission_ENABLED = &sStyq
+var Permission_DISABLED = &sh8qy
+
+var _PhotonAmiId = &sd7L3
+
+var _Platforms = &sWnNI
+var _Platforms_member = &sxhnf
+
+var PlatformType = &sF9nU
+var PlatformType_WINDOWS = &sqJyj
+var PlatformType_WINDOWS_SERVER_2016 = &sw3Sz
+var PlatformType_WINDOWS_SERVER_2019 = &sZ3al
+var PlatformType_WINDOWS_SERVER_2022 = &sjwPM
+var PlatformType_WINDOWS_SERVER_2025 = &s22Nv
+var PlatformType_WINDOWS_11 = &soBfV
+var PlatformType_AMAZON_LINUX2 = &sMuq8
+var PlatformType_RHEL8 = &s6Qpf
+var PlatformType_ROCKY_LINUX8 = &snnIc
+var PlatformType_UBUNTU_PRO_2404 = &s6n7A
+
+var PreferredProtocol = &s5uDW
+var PreferredProtocol_TCP = &s1gpq
+var PreferredProtocol_UDP = &s8f2w
+
+var _ProcessCompatibilityList = &siedT
+var _ProcessCompatibilityList_member = &s4qow
+
+var _ProcessImageName = &sPzy7
+
+var _RedirectURL = &sJL2R
+
+var _RegionName = &sBeaJ
+
+var RequestLimitExceededException = &sZsKh
+var RequestLimitExceededException_Message = &s3igX
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_Message = &sr4tv
+
+var ResourceError = &sw4CX
+var ResourceError_ErrorCode = &sj9lG
+var ResourceError_ErrorMessage = &sg4Uw
+var ResourceError_ErrorTimestamp = &sTH15
+
+var _ResourceErrors = &snDju
+var _ResourceErrors_member = &syna7
+
+var _ResourceIdentifier = &sPXC9
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_Message = &sZKgt
+
+var ResourceNotAvailableException = &sBmHx
+var ResourceNotAvailableException_Message = &sjA96
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var RuntimeValidationConfig = &sIY2Z
+var RuntimeValidationConfig_IntendedInstanceType = &sqvMZ
+
+var _S3Bucket = &sQbiU
+
+var _S3BucketArn = &sNCdc
+
+var _S3Key = &sy6pM
+
+var S3Location = &sKK2D
+var S3Location_S3Bucket = &skQb4
+var S3Location_S3Key = &sepA1
+
+var ScreenImageFormat = &sLcRu
+var ScreenImageFormat_PNG = &sj4Q3
+var ScreenImageFormat_JPEG = &sh6lN
+
+var ScreenResolution = &sSbGj
+var ScreenResolution_W_1280xH_720 = &sJEXS
+
+var ScriptDetails = &s68Zw
+var ScriptDetails_ScriptS3Location = &sxA6r
+var ScriptDetails_ExecutablePath = &sIPX3
+var ScriptDetails_ExecutableParameters = &s8Fy8
+var ScriptDetails_TimeoutInSeconds = &sbFFj
+
+var _SecurityGroupIdList = &sUtfC
+var _SecurityGroupIdList_member = &sLJFp
+
+var ServiceAccountCredentials = &sWsCR
+var ServiceAccountCredentials_AccountName = &sMPX2
+var ServiceAccountCredentials_AccountPassword = &sWme7
+
+var Session = &sWNYN
+var Session_Id = &sCnpZ
+var Session_UserId = &sptYB
+var Session_StackName = &sh0xO
+var Session_FleetName = &sHb10
+var Session_State = &sQ72E
+var Session_ConnectionState = &s5Nis
+var Session_StartTime = &sbIWJ
+var Session_MaxExpirationTime = &sdTLf
+var Session_AuthenticationType = &sfR0s
+var Session_NetworkAccessConfiguration = &s0OwG
+var Session_InstanceId = &sZ2tm
+var Session_InstanceDrainStatus = &sIGsa
+
+var SessionConnectionState = &sUIeY
+var SessionConnectionState_CONNECTED = &saMPF
+var SessionConnectionState_NOT_CONNECTED = &sqpnM
+
+var _SessionList = &sL4Vb
+var _SessionList_member = &s5vNf
+
+var SessionState = &sTjZQ
+var SessionState_ACTIVE = &s1w9i
+var SessionState_PENDING = &s1mnz
+var SessionState_EXPIRED = &sBcQ5
+
+var _SettingsGroup = &sSfPY
+
+var SharedImagePermissions = &sYuzq
+var SharedImagePermissions_sharedAccountId = &sQ3l8
+var SharedImagePermissions_imagePermissions = &s4k8q
+
+var _SharedImagePermissionsList = &sO9cV
+var _SharedImagePermissionsList_member = &s7u1E
+
+var SoftwareAssociations = &seisg
+var SoftwareAssociations_SoftwareName = &sMT3V
+var SoftwareAssociations_Status = &sOZbt
+var SoftwareAssociations_DeploymentError = &sD3GR
+
+var _SoftwareAssociationsList = &s1WJc
+var _SoftwareAssociationsList_member = &sA6tc
+
+var SoftwareDeploymentStatus = &sNi3b
+var SoftwareDeploymentStatus_STAGED_FOR_INSTALLATION = &sPr3V
+var SoftwareDeploymentStatus_PENDING_INSTALLATION = &swYtO
+var SoftwareDeploymentStatus_INSTALLED = &sE34t
+var SoftwareDeploymentStatus_STAGED_FOR_UNINSTALLATION = &suSaC
+var SoftwareDeploymentStatus_PENDING_UNINSTALLATION = &svzB1
+var SoftwareDeploymentStatus_FAILED_TO_INSTALL = &s1eGA
+var SoftwareDeploymentStatus_FAILED_TO_UNINSTALL = &sae3U
+
+var Stack = &sktX8
+var Stack_Arn = &snRBR
+var Stack_Name = &sLrBb
+var Stack_Description = &sXYzw
+var Stack_DisplayName = &sosp5
+var Stack_CreatedTime = &sc6a4
+var Stack_StorageConnectors = &sjm5Z
+var Stack_RedirectURL = &sQzAX
+var Stack_FeedbackURL = &sYDkn
+var Stack_StackErrors = &sfawU
+var Stack_UserSettings = &s8pQb
+var Stack_ApplicationSettings = &s3XuV
+var Stack_AccessEndpoints = &sFBbi
+var Stack_EmbedHostDomains = &soazJ
+var Stack_StreamingExperienceSettings = &sEK3j
+var Stack_ContentRedirection = &svEZV
+var Stack_WebAuthnRedirection = &sBRIk
+var Stack_AgentAccessConfig = &snX9z
+var Stack_StorageConnectorAuthentication = &sPegB
+var Stack_NetworkOptimizerConfiguration = &sVzDl
+
+var StackAttribute = &sYkwG
+var StackAttribute_STORAGE_CONNECTORS = &sAZ17
+var StackAttribute_STORAGE_CONNECTOR_HOMEFOLDERS = &sVzF6
+var StackAttribute_STORAGE_CONNECTOR_GOOGLE_DRIVE = &shbHe
+var StackAttribute_STORAGE_CONNECTOR_ONE_DRIVE = &s1UnA
+var StackAttribute_REDIRECT_URL = &s2qIQ
+var StackAttribute_FEEDBACK_URL = &sP54j
+var StackAttribute_THEME_NAME = &sYhhC
+var StackAttribute_USER_SETTINGS = &sveYx
+var StackAttribute_EMBED_HOST_DOMAINS = &sbR07
+var StackAttribute_IAM_ROLE_ARN = &syq9Z
+var StackAttribute_ACCESS_ENDPOINTS = &s8YzG
+var StackAttribute_STREAMING_EXPERIENCE_SETTINGS = &s2DY4
+var StackAttribute_CONTENT_REDIRECTION = &sYcy3
+var StackAttribute_WEB_AUTHN_REDIRECTION = &sQfYT
+var StackAttribute_AGENT_ACCESS_CONFIG = &sD1yf
+var StackAttribute_AGENT_ACCESS_CONFIG_KMS_KEY_ARN = &sIEVC
+var StackAttribute_STORAGE_CONNECTOR_AUTHENTICATION = &sQ7RS
+var StackAttribute_NETWORK_OPTIMIZER_CONFIGURATION = &s6XWk
+
+var _StackAttributes = &siwXe
+var _StackAttributes_member = &sAw6G
+
+var StackError = &sF4kO
+var StackError_ErrorCode = &sAvcw
+var StackError_ErrorMessage = &sImpq
+
+var StackErrorCode = &sLqfZ
+var StackErrorCode_STORAGE_CONNECTOR_ERROR = &sL6AR
+var StackErrorCode_INTERNAL_SERVICE_ERROR = &s2rOU
+
+var _StackErrors = &smNcM
+var _StackErrors_member = &swzfx
+
+var _StackList = &s101Z
+var _StackList_member = &sLBAy
+
+var StorageConnector = &saa2o
+var StorageConnector_ConnectorType = &skR5f
+var StorageConnector_ResourceIdentifier = &sGpsX
+var StorageConnector_Domains = &st7E4
+var StorageConnector_DomainsRequireAdminConsent = &sEtxz
+
+var StorageConnectorAuthentication = &sHMU1
+var StorageConnectorAuthentication_FORCE_REAUTHENTICATION = &sNALd
+var StorageConnectorAuthentication_REUSE_CREDENTIALS = &sNIms
+
+var _StorageConnectorList = &sCA0I
+var _StorageConnectorList_member = &s0Zfw
+
+var StorageConnectorType = &swJzh
+var StorageConnectorType_HOMEFOLDERS = &srAdF
+var StorageConnectorType_GOOGLE_DRIVE = &szMOE
+var StorageConnectorType_ONE_DRIVE = &sOKly
+
+var StreamingExperienceSettings = &sKjr4
+var StreamingExperienceSettings_PreferredProtocol = &sT3Ks
+
+var _StreamingUrl = &s5ej8
+
+var _StreamingUrlUserId = &sZ4OL
+
+var StreamView = &sNVkU
+var StreamView_APP = &sffeA
+var StreamView_DESKTOP = &s8NDG
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _SubnetIdList = &sbXvG
+var _SubnetIdList_member = &sxg2m
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var Theme = &sHyFz
+var Theme_StackName = &sUfzY
+var Theme_State = &sPnwx
+var Theme_ThemeTitleText = &syLfu
+var Theme_ThemeStyling = &s0hsD
+var Theme_ThemeFooterLinks = &s3lHB
+var Theme_ThemeOrganizationLogoURL = &s0UXh
+var Theme_ThemeFaviconURL = &sUj1Y
+var Theme_CreatedTime = &sCOFT
+
+var ThemeAttribute = &stnbf
+var ThemeAttribute_FOOTER_LINKS = &s1n2G
+
+var _ThemeAttributes = &s8ZTu
+var _ThemeAttributes_member = &sF9lR
+
+var ThemeFooterLink = &swOsB
+var ThemeFooterLink_DisplayName = &sXHJA
+var ThemeFooterLink_FooterLinkURL = &swoeZ
+
+var _ThemeFooterLinkDisplayName = &sRGi6
+
+var _ThemeFooterLinks = &sAukx
+var _ThemeFooterLinks_member = &sspSC
+
+var _ThemeFooterLinkURL = &sTtuD
+
+var ThemeState = &s7HDc
+var ThemeState_ENABLED = &st6zY
+var ThemeState_DISABLED = &sJHq1
+
+var ThemeStyling = &sE0be
+var ThemeStyling_LIGHT_BLUE = &skZ8g
+var ThemeStyling_BLUE = &sCMyV
+var ThemeStyling_PINK = &sYKOr
+var ThemeStyling_RED = &sIDPg
+
+var _ThemeTitleText = &sQfzD
+
+var _Timestamp = &snIVj
+
+var _UrlPattern = &sjrDg
+
+var _UrlPatternList = &sC6ud
+var _UrlPatternList_member = &sJND2
+
+var UrlRedirectionConfig = &sEkMi
+var UrlRedirectionConfig_Enabled = &sJADZ
+var UrlRedirectionConfig_AllowedUrls = &s0w4H
+var UrlRedirectionConfig_DeniedUrls = &s3D4k
+
+var UsageReportExecutionErrorCode = &s2JX4
+var UsageReportExecutionErrorCode_RESOURCE_NOT_FOUND = &sCELF
+var UsageReportExecutionErrorCode_ACCESS_DENIED = &skBJY
+var UsageReportExecutionErrorCode_INTERNAL_SERVICE_ERROR = &sSQE9
+
+var UsageReportSchedule = &sHXFA
+var UsageReportSchedule_DAILY = &sCmYe
+
+var UsageReportSubscription = &sqTbS
+var UsageReportSubscription_S3BucketName = &s0jGW
+var UsageReportSubscription_Schedule = &sVTvs
+var UsageReportSubscription_LastGeneratedReportDate = &s3zLb
+var UsageReportSubscription_SubscriptionErrors = &sg8e0
+
+var _UsageReportSubscriptionList = &sDs1w
+var _UsageReportSubscriptionList_member = &sToN4
+
+var _UsbDeviceFilterString = &sN4GP
+
+var _UsbDeviceFilterStrings = &skJc9
+var _UsbDeviceFilterStrings_member = &snEyT
+
+var User = &sv4Z4
+var User_Arn = &sDcUN
+var User_UserName = &sPGM9
+var User_Enabled = &sjT0X
+var User_Status = &sRrX7
+var User_FirstName = &srUOR
+var User_LastName = &sndsZ
+var User_CreatedTime = &sK8dc
+var User_AuthenticationType = &sy1ym
+
+var _UserAttributeValue = &soPot
+
+var UserControlMode = &sq9Hs
+var UserControlMode_VIEW_ONLY = &sDeEv
+var UserControlMode_VIEW_STOP = &sTCkA
+var UserControlMode_DISABLED = &sKa07
+
+var _UserId = &sS4SE
+
+var _UserList = &sPeUI
+var _UserList_member = &sqH6q
+
+var _Username = &sDHqJ
+
+var UserSetting = &sJ3bx
+var UserSetting_Action = &s3JIA
+var UserSetting_Permission = &sHS1o
+var UserSetting_MaximumLength = &sXjSX
+
+var _UserSettingList = &swfF5
+var _UserSettingList_member = &sJZyf
+
+var UserStackAssociation = &sD8WL
+var UserStackAssociation_StackName = &sNn99
+var UserStackAssociation_UserName = &s5yUv
+var UserStackAssociation_AuthenticationType = &sKZcs
+var UserStackAssociation_SendEmailNotification = &sOKRC
+
+var UserStackAssociationError = &sDN2o
+var UserStackAssociationError_UserStackAssociation = &shzQA
+var UserStackAssociationError_ErrorCode = &s80wf
+var UserStackAssociationError_ErrorMessage = &spvS0
+
+var UserStackAssociationErrorCode = &sOIlt
+var UserStackAssociationErrorCode_STACK_NOT_FOUND = &sZPY8
+var UserStackAssociationErrorCode_USER_NAME_NOT_FOUND = &sPCKT
+var UserStackAssociationErrorCode_DIRECTORY_NOT_FOUND = &sLupp
+var UserStackAssociationErrorCode_INTERNAL_ERROR = &s2F4i
+
+var _UserStackAssociationErrorList = &ssL2n
+var _UserStackAssociationErrorList_member = &sxvGM
+
+var _UserStackAssociationList = &sZFGY
+var _UserStackAssociationList_member = &slu36
+
+var _UUID = &sInXU
+
+var VisibilityType = &sgDB0
+var VisibilityType_PUBLIC = &sY71p
+var VisibilityType_PRIVATE = &s9SuB
+var VisibilityType_SHARED = &sl1fV
+
+var VolumeConfig = &sOQNN
+var VolumeConfig_VolumeSizeInGb = &sQCTP
+
+var VpcConfig = &sCMDq
+var VpcConfig_SubnetIds = &sSHYH
+var VpcConfig_SecurityGroupIds = &sotHN
+
+var WebAuthnRedirection = &sWsGC
+var WebAuthnRedirection_Enabled = &samzC
+var WebAuthnRedirection_ProcessCompatibilityList = &skVy8
+
+var _WorkspaceImageId = &sAIWF
+
+var AssociateAppBlockBuilderAppBlockRequest = &sovCU
+var AssociateAppBlockBuilderAppBlockRequest_AppBlockArn = &stS2C
+var AssociateAppBlockBuilderAppBlockRequest_AppBlockBuilderName = &szW1a
+
+var AssociateAppBlockBuilderAppBlockResult = &sUIGz
+var AssociateAppBlockBuilderAppBlockResult_AppBlockBuilderAppBlockAssociation = &sQ2hi
+
+var AssociateApplicationFleetRequest = &slp0M
+var AssociateApplicationFleetRequest_FleetName = &s5UQr
+var AssociateApplicationFleetRequest_ApplicationArn = &sdfNZ
+
+var AssociateApplicationFleetResult = &sxfah
+var AssociateApplicationFleetResult_ApplicationFleetAssociation = &szLI3
+
+var AssociateApplicationToEntitlementRequest = &srG73
+var AssociateApplicationToEntitlementRequest_StackName = &sHS3p
+var AssociateApplicationToEntitlementRequest_EntitlementName = &s4vFi
+var AssociateApplicationToEntitlementRequest_ApplicationIdentifier = &srBk7
+
+var AssociateApplicationToEntitlementResult = &sofea
+
+var AssociateFleetRequest = &sMXIE
+var AssociateFleetRequest_FleetName = &syp1U
+var AssociateFleetRequest_StackName = &sX0HP
+
+var AssociateFleetResult = &st9iO
+
+var AssociateSoftwareToImageBuilderRequest = &sYFlw
+var AssociateSoftwareToImageBuilderRequest_ImageBuilderName = &s2nuo
+var AssociateSoftwareToImageBuilderRequest_SoftwareNames = &sUYXH
+
+var AssociateSoftwareToImageBuilderResult = &sE806
+
+var BatchAssociateUserStackRequest = &sweCj
+var BatchAssociateUserStackRequest_UserStackAssociations = &sQcfa
+
+var BatchAssociateUserStackResult = &sd4SM
+var BatchAssociateUserStackResult_errors = &sSvBE
+
+var BatchDisassociateUserStackRequest = &sAlgp
+var BatchDisassociateUserStackRequest_UserStackAssociations = &sCrjS
+
+var BatchDisassociateUserStackResult = &s8w6R
+var BatchDisassociateUserStackResult_errors = &sFuA8
+
+var CopyImageRequest = &sYw3j
+var CopyImageRequest_SourceImageName = &sDvD2
+var CopyImageRequest_DestinationImageName = &s8DXZ
+var CopyImageRequest_DestinationRegion = &shyHa
+var CopyImageRequest_DestinationImageDescription = &sMauf
+
+var CopyImageResponse = &suobc
+var CopyImageResponse_DestinationImageName = &s6nZ3
+
+var CreateAppBlockBuilderRequest = &sCqpT
+var CreateAppBlockBuilderRequest_Name = &ssTt0
+var CreateAppBlockBuilderRequest_Description = &sxqUp
+var CreateAppBlockBuilderRequest_DisplayName = &sxvfF
+var CreateAppBlockBuilderRequest_Tags = &sFPIX
+var CreateAppBlockBuilderRequest_Platform = &sde16
+var CreateAppBlockBuilderRequest_InstanceType = &sE6n7
+var CreateAppBlockBuilderRequest_VpcConfig = &sPahg
+var CreateAppBlockBuilderRequest_EnableDefaultInternetAccess = &sR1DZ
+var CreateAppBlockBuilderRequest_IamRoleArn = &sMKbw
+var CreateAppBlockBuilderRequest_AccessEndpoints = &sX29l
+var CreateAppBlockBuilderRequest_DisableIMDSV1 = &sijgw
+
+var CreateAppBlockBuilderResult = &ssYke
+var CreateAppBlockBuilderResult_AppBlockBuilder = &sw0fJ
+
+var CreateAppBlockBuilderStreamingURLRequest = &sw6DH
+var CreateAppBlockBuilderStreamingURLRequest_AppBlockBuilderName = &s5BoZ
+var CreateAppBlockBuilderStreamingURLRequest_Validity = &sBxls
+
+var CreateAppBlockBuilderStreamingURLResult = &s3Eup
+var CreateAppBlockBuilderStreamingURLResult_StreamingURL = &s57RU
+var CreateAppBlockBuilderStreamingURLResult_Expires = &scOIZ
+
+var CreateAppBlockRequest = &sFqVq
+var CreateAppBlockRequest_Name = &sjsFs
+var CreateAppBlockRequest_Description = &sa226
+var CreateAppBlockRequest_DisplayName = &sasqM
+var CreateAppBlockRequest_SourceS3Location = &sIePq
+var CreateAppBlockRequest_SetupScriptDetails = &sEeNp
+var CreateAppBlockRequest_Tags = &sieDt
+var CreateAppBlockRequest_PostSetupScriptDetails = &sTu49
+var CreateAppBlockRequest_PackagingType = &sPro1
+
+var CreateAppBlockResult = &svu07
+var CreateAppBlockResult_AppBlock = &s7kIh
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_Name = &skDP8
+var CreateApplicationRequest_DisplayName = &sjyRo
+var CreateApplicationRequest_Description = &sRyc0
+var CreateApplicationRequest_IconS3Location = &sACwI
+var CreateApplicationRequest_LaunchPath = &sb493
+var CreateApplicationRequest_WorkingDirectory = &sis6V
+var CreateApplicationRequest_LaunchParameters = &sAX6M
+var CreateApplicationRequest_Platforms = &snZIe
+var CreateApplicationRequest_InstanceFamilies = &sGi6N
+var CreateApplicationRequest_AppBlockArn = &sAXEV
+var CreateApplicationRequest_Tags = &sE8FS
+
+var CreateApplicationResult = &sfAHC
+var CreateApplicationResult_Application = &sVVqM
+
+var CreateDirectoryConfigRequest = &saNru
+var CreateDirectoryConfigRequest_DirectoryName = &sHgEZ
+var CreateDirectoryConfigRequest_OrganizationalUnitDistinguishedNames = &sQl9g
+var CreateDirectoryConfigRequest_ServiceAccountCredentials = &s2nP7
+var CreateDirectoryConfigRequest_CertificateBasedAuthProperties = &seiFF
+
+var CreateDirectoryConfigResult = &sLldA
+var CreateDirectoryConfigResult_DirectoryConfig = &s8YcC
+
+var CreateEntitlementRequest = &s51jx
+var CreateEntitlementRequest_Name = &sqUla
+var CreateEntitlementRequest_StackName = &sM9jf
+var CreateEntitlementRequest_Description = &sgCfu
+var CreateEntitlementRequest_AppVisibility = &sNiCg
+var CreateEntitlementRequest_Attributes = &sVoNT
+
+var CreateEntitlementResult = &sCNXy
+var CreateEntitlementResult_Entitlement = &spAf9
+
+var CreateExportImageTaskRequest = &sIbKH
+var CreateExportImageTaskRequest_ImageName = &sECj6
+var CreateExportImageTaskRequest_AmiName = &s4P60
+var CreateExportImageTaskRequest_IamRoleArn = &shlhl
+var CreateExportImageTaskRequest_TagSpecifications = &sNlST
+var CreateExportImageTaskRequest_AmiDescription = &srg15
+
+var CreateExportImageTaskResult = &sklof
+var CreateExportImageTaskResult_ExportImageTask = &se3AC
+
+var CreateFleetRequest = &snmcW
+var CreateFleetRequest_Name = &s16F0
+var CreateFleetRequest_ImageName = &sAhvq
+var CreateFleetRequest_ImageArn = &sw7wV
+var CreateFleetRequest_InstanceType = &sy0uq
+var CreateFleetRequest_FleetType = &s0c2k
+var CreateFleetRequest_ComputeCapacity = &sv8Kb
+var CreateFleetRequest_VpcConfig = &sTQwi
+var CreateFleetRequest_MaxUserDurationInSeconds = &sQ8Jf
+var CreateFleetRequest_DisconnectTimeoutInSeconds = &s5RIT
+var CreateFleetRequest_Description = &s9Yoj
+var CreateFleetRequest_DisplayName = &s6F2V
+var CreateFleetRequest_EnableDefaultInternetAccess = &sjEZZ
+var CreateFleetRequest_DomainJoinInfo = &s8jgy
+var CreateFleetRequest_Tags = &seq0y
+var CreateFleetRequest_IdleDisconnectTimeoutInSeconds = &shHVB
+var CreateFleetRequest_IamRoleArn = &s5bkW
+var CreateFleetRequest_StreamView = &scFsP
+var CreateFleetRequest_Platform = &sYaI7
+var CreateFleetRequest_MaxConcurrentSessions = &sV7Wc
+var CreateFleetRequest_UsbDeviceFilterStrings = &s1ysy
+var CreateFleetRequest_SessionScriptS3Location = &sd9kU
+var CreateFleetRequest_MaxSessionsPerInstance = &sOBOS
+var CreateFleetRequest_DisableIMDSV1 = &soIC6
+var CreateFleetRequest_RootVolumeConfig = &siYQU
+
+var CreateFleetResult = &srZ3X
+var CreateFleetResult_Fleet = &simrK
+
+var CreateImageBuilderRequest = &sU604
+var CreateImageBuilderRequest_Name = &siz9Q
+var CreateImageBuilderRequest_ImageName = &s0Tlj
+var CreateImageBuilderRequest_ImageArn = &s84jK
+var CreateImageBuilderRequest_InstanceType = &s8NAh
+var CreateImageBuilderRequest_Description = &sD2ei
+var CreateImageBuilderRequest_DisplayName = &sk1gQ
+var CreateImageBuilderRequest_VpcConfig = &sR30N
+var CreateImageBuilderRequest_IamRoleArn = &sApcP
+var CreateImageBuilderRequest_EnableDefaultInternetAccess = &s6jTO
+var CreateImageBuilderRequest_DomainJoinInfo = &seEBQ
+var CreateImageBuilderRequest_AppstreamAgentVersion = &sWKMW
+var CreateImageBuilderRequest_Tags = &soHjA
+var CreateImageBuilderRequest_AccessEndpoints = &smSIo
+var CreateImageBuilderRequest_RootVolumeConfig = &s2xG3
+var CreateImageBuilderRequest_DisableIMDSV1 = &syQRL
+var CreateImageBuilderRequest_SoftwaresToInstall = &shUXp
+var CreateImageBuilderRequest_SoftwaresToUninstall = &skCl6
+var CreateImageBuilderRequest_AgentAccessConfig = &sxRBJ
+
+var CreateImageBuilderResult = &seVoV
+var CreateImageBuilderResult_ImageBuilder = &sTF1Q
+
+var CreateImageBuilderStreamingURLRequest = &shPbr
+var CreateImageBuilderStreamingURLRequest_Name = &scmJK
+var CreateImageBuilderStreamingURLRequest_Validity = &scYf2
+
+var CreateImageBuilderStreamingURLResult = &sapL3
+var CreateImageBuilderStreamingURLResult_StreamingURL = &sRLhC
+var CreateImageBuilderStreamingURLResult_Expires = &sXIlZ
+
+var CreateImportedImageRequest = &sqjpW
+var CreateImportedImageRequest_Name = &sdLQY
+var CreateImportedImageRequest_SourceAmiId = &sZDkI
+var CreateImportedImageRequest_WorkspaceImageId = &sXO8c
+var CreateImportedImageRequest_IamRoleArn = &sr7HX
+var CreateImportedImageRequest_Description = &s9Yyn
+var CreateImportedImageRequest_DisplayName = &sgnio
+var CreateImportedImageRequest_Tags = &slgZO
+var CreateImportedImageRequest_RuntimeValidationConfig = &s4z1T
+var CreateImportedImageRequest_AgentSoftwareVersion = &sYQdZ
+var CreateImportedImageRequest_AppCatalogConfig = &sGq9z
+var CreateImportedImageRequest_DryRun = &snSPC
+
+var CreateImportedImageResult = &sRtYC
+var CreateImportedImageResult_Image = &sf2Sw
+
+var CreateStackRequest = &s2bJn
+var CreateStackRequest_Name = &sP31B
+var CreateStackRequest_Description = &sNG1X
+var CreateStackRequest_DisplayName = &seoN9
+var CreateStackRequest_StorageConnectors = &sTPgY
+var CreateStackRequest_RedirectURL = &svr2H
+var CreateStackRequest_FeedbackURL = &sdkKO
+var CreateStackRequest_UserSettings = &ssEsC
+var CreateStackRequest_ApplicationSettings = &soswC
+var CreateStackRequest_Tags = &sXLtA
+var CreateStackRequest_AccessEndpoints = &sGfT6
+var CreateStackRequest_EmbedHostDomains = &seO7Z
+var CreateStackRequest_StreamingExperienceSettings = &stsVI
+var CreateStackRequest_ContentRedirection = &sPg5Z
+var CreateStackRequest_WebAuthnRedirection = &svxAR
+var CreateStackRequest_AgentAccessConfig = &suTbh
+var CreateStackRequest_StorageConnectorAuthentication = &sfYb3
+var CreateStackRequest_NetworkOptimizerConfiguration = &s1MPm
+
+var CreateStackResult = &s5qnI
+var CreateStackResult_Stack = &sXZtl
+
+var CreateStreamingURLRequest = &sPptG
+var CreateStreamingURLRequest_StackName = &seBSf
+var CreateStreamingURLRequest_FleetName = &sgExD
+var CreateStreamingURLRequest_UserId = &sWqqq
+var CreateStreamingURLRequest_ApplicationId = &s7Ou3
+var CreateStreamingURLRequest_Validity = &sli2O
+var CreateStreamingURLRequest_SessionContext = &sOZ6D
+
+var CreateStreamingURLResult = &s4CFo
+var CreateStreamingURLResult_StreamingURL = &s3WVY
+var CreateStreamingURLResult_Expires = &saiM8
+
+var CreateThemeForStackRequest = &sblLv
+var CreateThemeForStackRequest_StackName = &scJ7u
+var CreateThemeForStackRequest_FooterLinks = &s5adB
+var CreateThemeForStackRequest_TitleText = &s1UDo
+var CreateThemeForStackRequest_ThemeStyling = &sf6OD
+var CreateThemeForStackRequest_OrganizationLogoS3Location = &sVT8A
+var CreateThemeForStackRequest_FaviconS3Location = &sEAXo
+
+var CreateThemeForStackResult = &stj5y
+var CreateThemeForStackResult_Theme = &somYH
+
+var CreateUpdatedImageRequest = &sBAMC
+var CreateUpdatedImageRequest_existingImageName = &sGHns
+var CreateUpdatedImageRequest_newImageName = &sTzQI
+var CreateUpdatedImageRequest_newImageDescription = &s6pxa
+var CreateUpdatedImageRequest_newImageDisplayName = &snexY
+var CreateUpdatedImageRequest_newImageTags = &s79Fq
+var CreateUpdatedImageRequest_dryRun = &sstPF
+
+var CreateUpdatedImageResult = &sWivM
+var CreateUpdatedImageResult_image = &sAB6G
+var CreateUpdatedImageResult_canUpdateImage = &sdD3r
+
+var CreateUsageReportSubscriptionRequest = &sfIwK
+
+var CreateUsageReportSubscriptionResult = &shxXu
+var CreateUsageReportSubscriptionResult_S3BucketName = &sjXXj
+var CreateUsageReportSubscriptionResult_Schedule = &s5EUh
+
+var CreateUserRequest = &s76RU
+var CreateUserRequest_UserName = &sHkbW
+var CreateUserRequest_MessageAction = &s4OIl
+var CreateUserRequest_FirstName = &sD5X6
+var CreateUserRequest_LastName = &sj4dV
+var CreateUserRequest_AuthenticationType = &s0oEm
+
+var CreateUserResult = &st82x
+
+var DeleteAppBlockBuilderRequest = &smAeT
+var DeleteAppBlockBuilderRequest_Name = &sPKEh
+
+var DeleteAppBlockBuilderResult = &s4j2v
+
+var DeleteAppBlockRequest = &sL7tA
+var DeleteAppBlockRequest_Name = &s5ljN
+
+var DeleteAppBlockResult = &sevxz
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_Name = &sZtr3
+
+var DeleteApplicationResult = &sCPVi
+
+var DeleteDirectoryConfigRequest = &sv7eH
+var DeleteDirectoryConfigRequest_DirectoryName = &skZCi
+
+var DeleteDirectoryConfigResult = &saF8O
+
+var DeleteEntitlementRequest = &sbOMq
+var DeleteEntitlementRequest_Name = &svbjZ
+var DeleteEntitlementRequest_StackName = &sBpND
+
+var DeleteEntitlementResult = &sJUn8
+
+var DeleteFleetRequest = &s7UIn
+var DeleteFleetRequest_Name = &sfOmt
+
+var DeleteFleetResult = &sZaTO
+
+var DeleteImageBuilderRequest = &s4S8O
+var DeleteImageBuilderRequest_Name = &smCXy
+
+var DeleteImageBuilderResult = &seAIf
+var DeleteImageBuilderResult_ImageBuilder = &sog6l
+
+var DeleteImageRequest = &s52SL
+var DeleteImageRequest_Name = &sadLr
+
+var DeleteImageResult = &sj5L3
+var DeleteImageResult_Image = &sfXe1
+
+var DeleteImagePermissionsRequest = &sbVeH
+var DeleteImagePermissionsRequest_Name = &sI13s
+var DeleteImagePermissionsRequest_SharedAccountId = &sUd8N
+
+var DeleteImagePermissionsResult = &sVQva
+
+var DeleteStackRequest = &sKfFl
+var DeleteStackRequest_Name = &s6PEq
+
+var DeleteStackResult = &shL69
+
+var DeleteThemeForStackRequest = &sm7vC
+var DeleteThemeForStackRequest_StackName = &sBeQf
+
+var DeleteThemeForStackResult = &s5Jmk
+
+var DeleteUsageReportSubscriptionRequest = &sbnfy
+
+var DeleteUsageReportSubscriptionResult = &sMUll
+
+var DeleteUserRequest = &sVr6d
+var DeleteUserRequest_UserName = &sICw5
+var DeleteUserRequest_AuthenticationType = &shykM
+
+var DeleteUserResult = &sS2kC
+
+var DescribeAppBlockBuilderAppBlockAssociationsRequest = &sfz81
+var DescribeAppBlockBuilderAppBlockAssociationsRequest_AppBlockArn = &sLYmU
+var DescribeAppBlockBuilderAppBlockAssociationsRequest_AppBlockBuilderName = &skijE
+var DescribeAppBlockBuilderAppBlockAssociationsRequest_MaxResults = &sOmJa
+var DescribeAppBlockBuilderAppBlockAssociationsRequest_NextToken = &sjs1S
+
+var DescribeAppBlockBuilderAppBlockAssociationsResult = &shTIJ
+var DescribeAppBlockBuilderAppBlockAssociationsResult_AppBlockBuilderAppBlockAssociations = &sSU68
+var DescribeAppBlockBuilderAppBlockAssociationsResult_NextToken = &ss1t0
+
+var DescribeAppBlockBuildersRequest = &szY0f
+var DescribeAppBlockBuildersRequest_Names = &srzYO
+var DescribeAppBlockBuildersRequest_NextToken = &sjSOE
+var DescribeAppBlockBuildersRequest_MaxResults = &s34Iq
+
+var DescribeAppBlockBuildersResult = &sZuBJ
+var DescribeAppBlockBuildersResult_AppBlockBuilders = &stgKl
+var DescribeAppBlockBuildersResult_NextToken = &sj0nq
+
+var DescribeAppBlocksRequest = &sDyEe
+var DescribeAppBlocksRequest_Arns = &sKpNb
+var DescribeAppBlocksRequest_NextToken = &sppTU
+var DescribeAppBlocksRequest_MaxResults = &sMOz3
+
+var DescribeAppBlocksResult = &saYGE
+var DescribeAppBlocksResult_AppBlocks = &sgcAI
+var DescribeAppBlocksResult_NextToken = &sZoA3
+
+var DescribeApplicationFleetAssociationsRequest = &suZ5l
+var DescribeApplicationFleetAssociationsRequest_FleetName = &sDO1H
+var DescribeApplicationFleetAssociationsRequest_ApplicationArn = &sLEH8
+var DescribeApplicationFleetAssociationsRequest_MaxResults = &s4Zi9
+var DescribeApplicationFleetAssociationsRequest_NextToken = &s0EZj
+
+var DescribeApplicationFleetAssociationsResult = &si6LY
+var DescribeApplicationFleetAssociationsResult_ApplicationFleetAssociations = &snpm8
+var DescribeApplicationFleetAssociationsResult_NextToken = &sHzMz
+
+var DescribeApplicationsRequest = &se75S
+var DescribeApplicationsRequest_Arns = &sqj3c
+var DescribeApplicationsRequest_NextToken = &s5Vy2
+var DescribeApplicationsRequest_MaxResults = &sadQc
+
+var DescribeApplicationsResult = &se1iQ
+var DescribeApplicationsResult_Applications = &srDdx
+var DescribeApplicationsResult_NextToken = &swJl8
+
+var DescribeAppLicenseUsageRequest = &spE2P
+var DescribeAppLicenseUsageRequest_BillingPeriod = &s1BDQ
+var DescribeAppLicenseUsageRequest_MaxResults = &s71NZ
+var DescribeAppLicenseUsageRequest_NextToken = &s1L8x
+
+var DescribeAppLicenseUsageResult = &sI1mE
+var DescribeAppLicenseUsageResult_AppLicenseUsages = &s4QNp
+var DescribeAppLicenseUsageResult_NextToken = &s2Bsm
+
+var DescribeDirectoryConfigsRequest = &sKXR1
+var DescribeDirectoryConfigsRequest_DirectoryNames = &sx3is
+var DescribeDirectoryConfigsRequest_MaxResults = &sySCP
+var DescribeDirectoryConfigsRequest_NextToken = &sceaD
+
+var DescribeDirectoryConfigsResult = &sMfJV
+var DescribeDirectoryConfigsResult_DirectoryConfigs = &s4VyZ
+var DescribeDirectoryConfigsResult_NextToken = &sULkf
+
+var DescribeEntitlementsRequest = &sPAz3
+var DescribeEntitlementsRequest_Name = &sgy4s
+var DescribeEntitlementsRequest_StackName = &siT24
+var DescribeEntitlementsRequest_NextToken = &ssUZg
+var DescribeEntitlementsRequest_MaxResults = &sR3cG
+
+var DescribeEntitlementsResult = &sOUiX
+var DescribeEntitlementsResult_Entitlements = &sJf4n
+var DescribeEntitlementsResult_NextToken = &s15KT
+
+var DescribeFleetsRequest = &s9AEG
+var DescribeFleetsRequest_Names = &s1Teu
+var DescribeFleetsRequest_NextToken = &sI5XE
+
+var DescribeFleetsResult = &sRI3h
+var DescribeFleetsResult_Fleets = &s3ZRK
+var DescribeFleetsResult_NextToken = &s8SGj
+
+var DescribeImageBuildersRequest = &snZt8
+var DescribeImageBuildersRequest_Names = &stsq1
+var DescribeImageBuildersRequest_MaxResults = &sP1Fr
+var DescribeImageBuildersRequest_NextToken = &s9Kvs
+
+var DescribeImageBuildersResult = &sg0MU
+var DescribeImageBuildersResult_ImageBuilders = &sT7WY
+var DescribeImageBuildersResult_NextToken = &sjAwX
+
+var DescribeImagePermissionsRequest = &suHZo
+var DescribeImagePermissionsRequest_Name = &so0T9
+var DescribeImagePermissionsRequest_MaxResults = &sCN4C
+var DescribeImagePermissionsRequest_SharedAwsAccountIds = &sZz9U
+var DescribeImagePermissionsRequest_NextToken = &ss0pK
+
+var DescribeImagePermissionsResult = &sRP9b
+var DescribeImagePermissionsResult_Name = &sibCt
+var DescribeImagePermissionsResult_SharedImagePermissionsList = &sxcg0
+var DescribeImagePermissionsResult_NextToken = &s0mcJ
+
+var DescribeImagesRequest = &szIHl
+var DescribeImagesRequest_Names = &sVUw2
+var DescribeImagesRequest_Arns = &sBRAb
+var DescribeImagesRequest_Type = &sJ6Sd
+var DescribeImagesRequest_NextToken = &sM5MN
+var DescribeImagesRequest_MaxResults = &sh7x4
+
+var DescribeImagesResult = &sFTnL
+var DescribeImagesResult_Images = &sunfA
+var DescribeImagesResult_NextToken = &sMzBG
+
+var DescribeSessionsRequest = &sfCWv
+var DescribeSessionsRequest_StackName = &sEIkK
+var DescribeSessionsRequest_FleetName = &sjCnf
+var DescribeSessionsRequest_UserId = &sxBQH
+var DescribeSessionsRequest_NextToken = &sdTGV
+var DescribeSessionsRequest_Limit = &sSeI0
+var DescribeSessionsRequest_AuthenticationType = &s4UIC
+var DescribeSessionsRequest_InstanceId = &spA9V
+
+var DescribeSessionsResult = &sGWxR
+var DescribeSessionsResult_Sessions = &sWSAd
+var DescribeSessionsResult_NextToken = &s14Rb
+
+var DescribeSoftwareAssociationsRequest = &s4ot8
+var DescribeSoftwareAssociationsRequest_AssociatedResource = &sFoZq
+var DescribeSoftwareAssociationsRequest_MaxResults = &sae9U
+var DescribeSoftwareAssociationsRequest_NextToken = &sDLIm
+
+var DescribeSoftwareAssociationsResult = &smF7j
+var DescribeSoftwareAssociationsResult_AssociatedResource = &skWOf
+var DescribeSoftwareAssociationsResult_SoftwareAssociations = &sqYFv
+var DescribeSoftwareAssociationsResult_NextToken = &sQgzF
+
+var DescribeStacksRequest = &sV8pG
+var DescribeStacksRequest_Names = &so3zK
+var DescribeStacksRequest_NextToken = &seRAE
+
+var DescribeStacksResult = &s5k37
+var DescribeStacksResult_Stacks = &sqT9r
+var DescribeStacksResult_NextToken = &sKqNK
+
+var DescribeThemeForStackRequest = &s9gyk
+var DescribeThemeForStackRequest_StackName = &s9jHt
+
+var DescribeThemeForStackResult = &sMhWg
+var DescribeThemeForStackResult_Theme = &sxWH3
+
+var DescribeUsageReportSubscriptionsRequest = &s0UR2
+var DescribeUsageReportSubscriptionsRequest_MaxResults = &sLHGG
+var DescribeUsageReportSubscriptionsRequest_NextToken = &smTl8
+
+var DescribeUsageReportSubscriptionsResult = &s7RTM
+var DescribeUsageReportSubscriptionsResult_UsageReportSubscriptions = &s8KyU
+var DescribeUsageReportSubscriptionsResult_NextToken = &sZSYr
+
+var DescribeUsersRequest = &sBWVE
+var DescribeUsersRequest_AuthenticationType = &sP86O
+var DescribeUsersRequest_MaxResults = &sX7YE
+var DescribeUsersRequest_NextToken = &s08LY
+
+var DescribeUsersResult = &sfpbD
+var DescribeUsersResult_Users = &sY9ff
+var DescribeUsersResult_NextToken = &sEWfs
+
+var DescribeUserStackAssociationsRequest = &sQHLn
+var DescribeUserStackAssociationsRequest_StackName = &sMYs9
+var DescribeUserStackAssociationsRequest_UserName = &s01ri
+var DescribeUserStackAssociationsRequest_AuthenticationType = &sVTKu
+var DescribeUserStackAssociationsRequest_MaxResults = &scqOS
+var DescribeUserStackAssociationsRequest_NextToken = &sMEmD
+
+var DescribeUserStackAssociationsResult = &sWbPt
+var DescribeUserStackAssociationsResult_UserStackAssociations = &siSRS
+var DescribeUserStackAssociationsResult_NextToken = &s2Pp9
+
+var DisableUserRequest = &szvVF
+var DisableUserRequest_UserName = &scmVs
+var DisableUserRequest_AuthenticationType = &s6QZ8
+
+var DisableUserResult = &saYFy
+
+var DisassociateAppBlockBuilderAppBlockRequest = &ssbLy
+var DisassociateAppBlockBuilderAppBlockRequest_AppBlockArn = &sw2Y2
+var DisassociateAppBlockBuilderAppBlockRequest_AppBlockBuilderName = &sIC84
+
+var DisassociateAppBlockBuilderAppBlockResult = &srIx2
+
+var DisassociateApplicationFleetRequest = &sBvNn
+var DisassociateApplicationFleetRequest_FleetName = &sqru3
+var DisassociateApplicationFleetRequest_ApplicationArn = &s76A4
+
+var DisassociateApplicationFleetResult = &sSAHc
+
+var DisassociateApplicationFromEntitlementRequest = &sCGnM
+var DisassociateApplicationFromEntitlementRequest_StackName = &sKswC
+var DisassociateApplicationFromEntitlementRequest_EntitlementName = &s3pvk
+var DisassociateApplicationFromEntitlementRequest_ApplicationIdentifier = &scDTq
+
+var DisassociateApplicationFromEntitlementResult = &s4mZq
+
+var DisassociateFleetRequest = &sKu6E
+var DisassociateFleetRequest_FleetName = &s1Qj2
+var DisassociateFleetRequest_StackName = &sBppx
+
+var DisassociateFleetResult = &s8lnQ
+
+var DisassociateSoftwareFromImageBuilderRequest = &sAfCY
+var DisassociateSoftwareFromImageBuilderRequest_ImageBuilderName = &sJvSe
+var DisassociateSoftwareFromImageBuilderRequest_SoftwareNames = &sWtMj
+
+var DisassociateSoftwareFromImageBuilderResult = &slDVm
+
+var DrainSessionInstanceRequest = &si9dW
+var DrainSessionInstanceRequest_SessionId = &stz9J
+
+var DrainSessionInstanceResult = &sNJ65
+
+var EnableUserRequest = &shMMf
+var EnableUserRequest_UserName = &scMOe
+var EnableUserRequest_AuthenticationType = &sdNYC
+
+var EnableUserResult = &sbU34
+
+var ExpireSessionRequest = &svLig
+var ExpireSessionRequest_SessionId = &sqAec
+
+var ExpireSessionResult = &s7MRd
+
+var GetExportImageTaskRequest = &sK1Rk
+var GetExportImageTaskRequest_TaskId = &sZ58Y
+
+var GetExportImageTaskResult = &sr2zK
+var GetExportImageTaskResult_ExportImageTask = &sa4Fg
+
+var ListAssociatedFleetsRequest = &scEhg
+var ListAssociatedFleetsRequest_StackName = &swDgO
+var ListAssociatedFleetsRequest_NextToken = &sVMNR
+
+var ListAssociatedFleetsResult = &sMXY4
+var ListAssociatedFleetsResult_Names = &sVFrc
+var ListAssociatedFleetsResult_NextToken = &sd6CY
+
+var ListAssociatedStacksRequest = &sGjyu
+var ListAssociatedStacksRequest_FleetName = &sW2HO
+var ListAssociatedStacksRequest_NextToken = &sLrPn
+
+var ListAssociatedStacksResult = &sL9dF
+var ListAssociatedStacksResult_Names = &sJm3G
+var ListAssociatedStacksResult_NextToken = &se850
+
+var ListEntitledApplicationsRequest = &s76rh
+var ListEntitledApplicationsRequest_StackName = &sXoW4
+var ListEntitledApplicationsRequest_EntitlementName = &sgNX1
+var ListEntitledApplicationsRequest_NextToken = &sKlvh
+var ListEntitledApplicationsRequest_MaxResults = &sz7KT
+
+var ListEntitledApplicationsResult = &sYm4e
+var ListEntitledApplicationsResult_EntitledApplications = &sXAmo
+var ListEntitledApplicationsResult_NextToken = &s9sPu
+
+var ListExportImageTasksRequest = &sB5MQ
+var ListExportImageTasksRequest_Filters = &sTf4A
+var ListExportImageTasksRequest_MaxResults = &sCjMc
+var ListExportImageTasksRequest_NextToken = &sQVEx
+
+var ListExportImageTasksResult = &sOswT
+var ListExportImageTasksResult_ExportImageTasks = &s09RX
+var ListExportImageTasksResult_NextToken = &s20O9
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var StartAppBlockBuilderRequest = &scNOq
+var StartAppBlockBuilderRequest_Name = &szlQF
+
+var StartAppBlockBuilderResult = &sbraG
+var StartAppBlockBuilderResult_AppBlockBuilder = &sTDGz
+
+var StartFleetRequest = &sNlUt
+var StartFleetRequest_Name = &sL2Hr
+
+var StartFleetResult = &sBcue
+
+var StartImageBuilderRequest = &s4oRA
+var StartImageBuilderRequest_Name = &sOVk0
+var StartImageBuilderRequest_AppstreamAgentVersion = &saQ1o
+
+var StartImageBuilderResult = &sOHik
+var StartImageBuilderResult_ImageBuilder = &sUKX1
+
+var StartSoftwareDeploymentToImageBuilderRequest = &sDlyG
+var StartSoftwareDeploymentToImageBuilderRequest_ImageBuilderName = &sX2zo
+var StartSoftwareDeploymentToImageBuilderRequest_RetryFailedDeployments = &sK9MQ
+
+var StartSoftwareDeploymentToImageBuilderResult = &sMyAn
+
+var StopAppBlockBuilderRequest = &sHGHT
+var StopAppBlockBuilderRequest_Name = &snM3i
+
+var StopAppBlockBuilderResult = &sJ5BC
+var StopAppBlockBuilderResult_AppBlockBuilder = &skrbp
+
+var StopFleetRequest = &sAxa8
+var StopFleetRequest_Name = &skTWj
+
+var StopFleetResult = &suxGA
+
+var StopImageBuilderRequest = &sGWAb
+var StopImageBuilderRequest_Name = &sOUfp
+
+var StopImageBuilderResult = &snkbZ
+var StopImageBuilderResult_ImageBuilder = &sPT8H
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAppBlockBuilderRequest = &sTAYz
+var UpdateAppBlockBuilderRequest_Name = &sacwC
+var UpdateAppBlockBuilderRequest_Description = &sMR6F
+var UpdateAppBlockBuilderRequest_DisplayName = &sa8LB
+var UpdateAppBlockBuilderRequest_Platform = &sgo6F
+var UpdateAppBlockBuilderRequest_InstanceType = &s2gr7
+var UpdateAppBlockBuilderRequest_VpcConfig = &sKLbt
+var UpdateAppBlockBuilderRequest_EnableDefaultInternetAccess = &srUc3
+var UpdateAppBlockBuilderRequest_IamRoleArn = &sxoDK
+var UpdateAppBlockBuilderRequest_AccessEndpoints = &sdBSo
+var UpdateAppBlockBuilderRequest_AttributesToDelete = &sp6jf
+var UpdateAppBlockBuilderRequest_DisableIMDSV1 = &sg1ad
+
+var UpdateAppBlockBuilderResult = &sHjMA
+var UpdateAppBlockBuilderResult_AppBlockBuilder = &syEZF
+
+var UpdateApplicationRequest = &sS3Ed
+var UpdateApplicationRequest_Name = &swCKc
+var UpdateApplicationRequest_DisplayName = &szQhg
+var UpdateApplicationRequest_Description = &sUtzg
+var UpdateApplicationRequest_IconS3Location = &s9TBN
+var UpdateApplicationRequest_LaunchPath = &stdu1
+var UpdateApplicationRequest_WorkingDirectory = &szpKJ
+var UpdateApplicationRequest_LaunchParameters = &sjqMC
+var UpdateApplicationRequest_AppBlockArn = &sSWPT
+var UpdateApplicationRequest_AttributesToDelete = &sq6XU
+
+var UpdateApplicationResult = &s4iSF
+var UpdateApplicationResult_Application = &svaKM
+
+var UpdateDirectoryConfigRequest = &sVBH8
+var UpdateDirectoryConfigRequest_DirectoryName = &se2qx
+var UpdateDirectoryConfigRequest_OrganizationalUnitDistinguishedNames = &s7UQx
+var UpdateDirectoryConfigRequest_ServiceAccountCredentials = &stiqO
+var UpdateDirectoryConfigRequest_CertificateBasedAuthProperties = &sCrsa
+
+var UpdateDirectoryConfigResult = &sRY4Q
+var UpdateDirectoryConfigResult_DirectoryConfig = &sEPkp
+
+var UpdateEntitlementRequest = &sdfwS
+var UpdateEntitlementRequest_Name = &sZ6Lg
+var UpdateEntitlementRequest_StackName = &syqyA
+var UpdateEntitlementRequest_Description = &sFFwB
+var UpdateEntitlementRequest_AppVisibility = &sqyJb
+var UpdateEntitlementRequest_Attributes = &sRxuY
+
+var UpdateEntitlementResult = &sq9yK
+var UpdateEntitlementResult_Entitlement = &sb7jf
+
+var UpdateFleetRequest = &sNpqK
+var UpdateFleetRequest_ImageName = &sNPkJ
+var UpdateFleetRequest_ImageArn = &shm2M
+var UpdateFleetRequest_Name = &s04SQ
+var UpdateFleetRequest_InstanceType = &sVrfR
+var UpdateFleetRequest_ComputeCapacity = &so3E7
+var UpdateFleetRequest_VpcConfig = &sVwCw
+var UpdateFleetRequest_MaxUserDurationInSeconds = &swJcJ
+var UpdateFleetRequest_DisconnectTimeoutInSeconds = &s4OvQ
+var UpdateFleetRequest_DeleteVpcConfig = &smYmQ
+var UpdateFleetRequest_Description = &svgQR
+var UpdateFleetRequest_DisplayName = &scUp7
+var UpdateFleetRequest_EnableDefaultInternetAccess = &shiFC
+var UpdateFleetRequest_DomainJoinInfo = &sRsez
+var UpdateFleetRequest_IdleDisconnectTimeoutInSeconds = &sZOTg
+var UpdateFleetRequest_AttributesToDelete = &s9vjq
+var UpdateFleetRequest_IamRoleArn = &srkKI
+var UpdateFleetRequest_StreamView = &sQlEO
+var UpdateFleetRequest_Platform = &sRTpK
+var UpdateFleetRequest_MaxConcurrentSessions = &shG6U
+var UpdateFleetRequest_UsbDeviceFilterStrings = &sJYac
+var UpdateFleetRequest_SessionScriptS3Location = &sY3IL
+var UpdateFleetRequest_MaxSessionsPerInstance = &s7ES6
+var UpdateFleetRequest_DisableIMDSV1 = &sSQ1K
+var UpdateFleetRequest_RootVolumeConfig = &s4neb
+
+var UpdateFleetResult = &sihVD
+var UpdateFleetResult_Fleet = &soiOw
+
+var UpdateImageBuilderRequest = &s37qT
+var UpdateImageBuilderRequest_Name = &sapvd
+var UpdateImageBuilderRequest_Description = &sRx96
+var UpdateImageBuilderRequest_DisplayName = &sM5R0
+var UpdateImageBuilderRequest_AgentAccessConfig = &sPJvA
+var UpdateImageBuilderRequest_AttributesToDelete = &s2HFd
+
+var UpdateImageBuilderResult = &swssv
+var UpdateImageBuilderResult_ImageBuilder = &shKql
+
+var UpdateImagePermissionsRequest = &s9fla
+var UpdateImagePermissionsRequest_Name = &spUIo
+var UpdateImagePermissionsRequest_SharedAccountId = &saFaq
+var UpdateImagePermissionsRequest_ImagePermissions = &ss4Qf
+
+var UpdateImagePermissionsResult = &s7jxO
+
+var UpdateStackRequest = &sYWXH
+var UpdateStackRequest_DisplayName = &sGIeA
+var UpdateStackRequest_Description = &sSUHE
+var UpdateStackRequest_Name = &sFhVn
+var UpdateStackRequest_StorageConnectors = &sG48d
+var UpdateStackRequest_DeleteStorageConnectors = &snprm
+var UpdateStackRequest_RedirectURL = &sgv4v
+var UpdateStackRequest_FeedbackURL = &sHyzR
+var UpdateStackRequest_AttributesToDelete = &s4CHD
+var UpdateStackRequest_UserSettings = &sbboF
+var UpdateStackRequest_ApplicationSettings = &s1E1X
+var UpdateStackRequest_AccessEndpoints = &s1SEH
+var UpdateStackRequest_EmbedHostDomains = &sZKU1
+var UpdateStackRequest_StreamingExperienceSettings = &sHjCx
+var UpdateStackRequest_ContentRedirection = &sprbH
+var UpdateStackRequest_WebAuthnRedirection = &s2KYs
+var UpdateStackRequest_AgentAccessConfig = &s2meG
+var UpdateStackRequest_StorageConnectorAuthentication = &swAjx
+var UpdateStackRequest_NetworkOptimizerConfiguration = &sJTA5
+
+var UpdateStackResult = &sZ5Yq
+var UpdateStackResult_Stack = &sGyaC
+
+var UpdateThemeForStackRequest = &sDgN1
+var UpdateThemeForStackRequest_StackName = &sfJ0R
+var UpdateThemeForStackRequest_FooterLinks = &sIOEs
+var UpdateThemeForStackRequest_TitleText = &swEni
+var UpdateThemeForStackRequest_ThemeStyling = &sF0CQ
+var UpdateThemeForStackRequest_OrganizationLogoS3Location = &s7PVn
+var UpdateThemeForStackRequest_FaviconS3Location = &sohCb
+var UpdateThemeForStackRequest_State = &sXv29
+var UpdateThemeForStackRequest_AttributesToDelete = &smSmJ
+
+var UpdateThemeForStackResult = &spqC9
+var UpdateThemeForStackResult_Theme = &sEd4r
+
+var PhotonAdminProxyService = &smithy.ServiceSchema{Schema: &sLVxD, Version: "2016-12-01"}

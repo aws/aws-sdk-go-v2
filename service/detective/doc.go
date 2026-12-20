@@ -3,12 +3,13 @@
 // Package detective provides the API client, operations, and parameter types for
 // Amazon Detective.
 //
-// Detective uses machine learning and purpose-built visualizations to help you to
-// analyze and investigate security issues across your Amazon Web Services (Amazon
-// Web Services) workloads. Detective automatically extracts time-based events such
-// as login attempts, API calls, and network traffic from CloudTrail and Amazon
-// Virtual Private Cloud (Amazon VPC) flow logs. It also extracts findings detected
-// by Amazon GuardDuty.
+//	Detective uses machine learning and purpose-built visualizations to help you
+//
+// to analyze and investigate security issues across your Amazon Web Services
+// (Amazon Web Services) workloads. Detective automatically extracts time-based
+// events such as login attempts, API calls, and network traffic from CloudTrail
+// and Amazon Virtual Private Cloud (Amazon VPC) flow logs. It also extracts
+// findings detected by Amazon GuardDuty.
 //
 // The Detective API primarily supports the creation and management of behavior
 // graphs. A behavior graph contains the extracted data from a set of member

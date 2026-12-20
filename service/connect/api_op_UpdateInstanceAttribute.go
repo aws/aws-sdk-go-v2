@@ -40,6 +40,18 @@ type UpdateInstanceAttributeInput struct {
 	// bot alias resource based policy to include the lex:RecognizeMessageAsync action
 	// for the connect instance ARN resource.
 	//
+	// If you set the attribute type AUTO_MUTE_AGENT_ON_HOLD to true , the system
+	// automatically mutes agents while they're on hold and unmutes them when they
+	// resume the contact. Agents can't change their mute state while on hold.
+	//
+	// If you set the attribute type LIVE_SCREEN_MONITORING to true , Amazon Connect
+	// records live screen monitoring sessions. The instance must also have a storage
+	// configuration for the SCREEN_RECORDINGS resource type.
+	//
+	// For more information about storage configurations, see [AssociateInstanceStorageConfig].
+	//
+	// [AssociateInstanceStorageConfig]: https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html
+	//
 	// This member is required.
 	AttributeType types.InstanceAttributeType
 

@@ -49,6 +49,22 @@ import (
 // the DeriveKeyUsage parameter, which defines the key usage bound to the
 // symmetric key that will be derived using the ECC key pair.
 //
+// You can use the CreateKey operation to generate a TR31_11_ZKA_MASTER_KEY key
+// used for session key derivation.
+//
+// Set the following parameters:
+//
+//   - KeyClass : SYMMETRIC_KEY
+//
+//   - KeyAlgorithm : TDES_2KEY
+//
+//   - KeyModesOfUse : DeriveKey
+//
+//   - KeyUsage : TR31_11_ZKA_MASTER_KEY
+//
+// TDES_2KEY is the only key algorithm allowed, and DeriveKey is the only key mode
+// of use allowed, for this key usage.
+//
 // Cross-account use: This operation can't be used across different Amazon Web
 // Services accounts.
 //
@@ -169,8 +185,12 @@ func (v *CreateKeyInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.KeyCheckValueAlgorithm != "" {
 		s.WriteString(schemas.CreateKeyInput_KeyCheckValueAlgorithm, string(v.KeyCheckValueAlgorithm))
 	}
-	serializeRegions(s, schemas.CreateKeyInput_ReplicationRegions, v.ReplicationRegions)
-	serializeTags(s, schemas.CreateKeyInput_Tags, v.Tags)
+	if v.ReplicationRegions != nil {
+		serializeRegions(s, schemas.CreateKeyInput_ReplicationRegions, v.ReplicationRegions)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateKeyInput_Tags, v.Tags)
+	}
 }
 
 type CreateKeyOutput struct {

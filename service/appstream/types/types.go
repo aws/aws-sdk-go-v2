@@ -174,13 +174,26 @@ type AgentAccessConfig struct {
 	ScreenResolution ScreenResolution
 
 	// The list of agent access settings that define permissions for each agent
-	// action. You must specify at least one setting.
+	// action. You must specify at least one setting, and at least one agent action
+	// must be enabled.
 	//
 	// This member is required.
 	Settings []AgentAccessSetting
 
+	// The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS
+	// key that encrypts Replay Session artifacts while WorkSpaces Applications
+	// processes them. The key must be in the same Region as the stack, and
+	// ReplaySessionEnabled must be true.
+	KmsKeyArn *string
+
+	// Indicates whether Replay Session is enabled for agent sessions. WorkSpaces
+	// Applications delivers a video combining session screenshots, a transcript, and a
+	// report for each session. Requires the COMPUTER_VISION agent action.
+	ReplaySessionEnabled *bool
+
 	// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots
-	// are stored. Required when ScreenshotsUploadEnabled is true.
+	// and Replay Session artifacts are stored. Required when ScreenshotsUploadEnabled
+	// or ReplaySessionEnabled is true.
 	S3BucketArn *string
 
 	// Indicates whether screenshot uploads to Amazon S3 are enabled for agent
@@ -201,6 +214,12 @@ func (v *AgentAccessConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AgentAccessConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.AgentAccessConfig_KmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.ReplaySessionEnabled != nil {
+		s.WriteBool(schemas.AgentAccessConfig_ReplaySessionEnabled, *v.ReplaySessionEnabled)
+	}
 	if v.S3BucketArn != nil {
 		s.WriteString(schemas.AgentAccessConfig_S3BucketArn, *v.S3BucketArn)
 	}
@@ -213,7 +232,9 @@ func (v *AgentAccessConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScreenshotsUploadEnabled != nil {
 		s.WriteBool(schemas.AgentAccessConfig_ScreenshotsUploadEnabled, *v.ScreenshotsUploadEnabled)
 	}
-	serializeAgentAccessSettingList(s, schemas.AgentAccessConfig_Settings, v.Settings)
+	if v.Settings != nil {
+		serializeAgentAccessSettingList(s, schemas.AgentAccessConfig_Settings, v.Settings)
+	}
 	if v.UserControlMode != "" {
 		s.WriteString(schemas.AgentAccessConfig_UserControlMode, string(v.UserControlMode))
 	}
@@ -221,6 +242,12 @@ func (v *AgentAccessConfig) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *AgentAccessConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AgentAccessConfig, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.AgentAccessConfig_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.AgentAccessConfig_KmsKeyArn, v.KmsKeyArn)
+		case schemas.AgentAccessConfig_ReplaySessionEnabled:
+			v.ReplaySessionEnabled = new(bool)
+			return d.ReadBool(schemas.AgentAccessConfig_ReplaySessionEnabled, v.ReplaySessionEnabled)
 		case schemas.AgentAccessConfig_S3BucketArn:
 			v.S3BucketArn = new(string)
 			return d.ReadString(schemas.AgentAccessConfig_S3BucketArn, v.S3BucketArn)
@@ -259,8 +286,18 @@ func (v *AgentAccessConfig) Deserialize(d smithy.ShapeDeserializer) error {
 // partial updates, so you only need to specify the fields you want to change.
 type AgentAccessConfigForUpdate struct {
 
+	// The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS
+	// key that encrypts Replay Session artifacts while WorkSpaces Applications
+	// processes them. To remove the key, use AttributesToDelete with the
+	// AGENT_ACCESS_CONFIG_KMS_KEY_ARN value.
+	KmsKeyArn *string
+
+	// Indicates whether Replay Session is enabled for agent sessions. Setting this
+	// attribute to false also removes the KmsKeyArn value from the stack.
+	ReplaySessionEnabled *bool
+
 	// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots
-	// are stored.
+	// and Replay Session artifacts are stored.
 	S3BucketArn *string
 
 	// The image format for agent screen captures.
@@ -273,7 +310,8 @@ type AgentAccessConfigForUpdate struct {
 	// sessions.
 	ScreenshotsUploadEnabled *bool
 
-	// The list of agent access settings that define permissions for each agent action.
+	// The list of agent access settings that define permissions for each agent
+	// action. The merged settings must have at least one agent action enabled.
 	Settings []AgentAccessSetting
 
 	// The user control mode for agent sessions. This setting determines how users can
@@ -290,6 +328,12 @@ func (v *AgentAccessConfigForUpdate) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AgentAccessConfigForUpdate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.AgentAccessConfigForUpdate_KmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.ReplaySessionEnabled != nil {
+		s.WriteBool(schemas.AgentAccessConfigForUpdate_ReplaySessionEnabled, *v.ReplaySessionEnabled)
+	}
 	if v.S3BucketArn != nil {
 		s.WriteString(schemas.AgentAccessConfigForUpdate_S3BucketArn, *v.S3BucketArn)
 	}
@@ -302,7 +346,9 @@ func (v *AgentAccessConfigForUpdate) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.ScreenshotsUploadEnabled != nil {
 		s.WriteBool(schemas.AgentAccessConfigForUpdate_ScreenshotsUploadEnabled, *v.ScreenshotsUploadEnabled)
 	}
-	serializeAgentAccessSettingList(s, schemas.AgentAccessConfigForUpdate_Settings, v.Settings)
+	if v.Settings != nil {
+		serializeAgentAccessSettingList(s, schemas.AgentAccessConfigForUpdate_Settings, v.Settings)
+	}
 	if v.UserControlMode != "" {
 		s.WriteString(schemas.AgentAccessConfigForUpdate_UserControlMode, string(v.UserControlMode))
 	}
@@ -310,6 +356,12 @@ func (v *AgentAccessConfigForUpdate) SerializeMembers(s smithy.ShapeSerializer) 
 func (v *AgentAccessConfigForUpdate) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AgentAccessConfigForUpdate, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.AgentAccessConfigForUpdate_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.AgentAccessConfigForUpdate_KmsKeyArn, v.KmsKeyArn)
+		case schemas.AgentAccessConfigForUpdate_ReplaySessionEnabled:
+			v.ReplaySessionEnabled = new(bool)
+			return d.ReadBool(schemas.AgentAccessConfigForUpdate_ReplaySessionEnabled, v.ReplaySessionEnabled)
 		case schemas.AgentAccessConfigForUpdate_S3BucketArn:
 			v.S3BucketArn = new(string)
 			return d.ReadString(schemas.AgentAccessConfigForUpdate_S3BucketArn, v.S3BucketArn)
@@ -469,7 +521,9 @@ func (v *AppBlock) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AppBlock) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeErrorDetailsList(s, schemas.AppBlock_AppBlockErrors, v.AppBlockErrors)
+	if v.AppBlockErrors != nil {
+		serializeErrorDetailsList(s, schemas.AppBlock_AppBlockErrors, v.AppBlockErrors)
+	}
 	if v.Arn != nil {
 		s.WriteString(schemas.AppBlock_Arn, *v.Arn)
 	}
@@ -629,8 +683,12 @@ func (v *AppBlockBuilder) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AppBlockBuilder) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAccessEndpointList(s, schemas.AppBlockBuilder_AccessEndpoints, v.AccessEndpoints)
-	serializeResourceErrors(s, schemas.AppBlockBuilder_AppBlockBuilderErrors, v.AppBlockBuilderErrors)
+	if v.AccessEndpoints != nil {
+		serializeAccessEndpointList(s, schemas.AppBlockBuilder_AccessEndpoints, v.AccessEndpoints)
+	}
+	if v.AppBlockBuilderErrors != nil {
+		serializeResourceErrors(s, schemas.AppBlockBuilder_AppBlockBuilderErrors, v.AppBlockBuilderErrors)
+	}
 	if v.Arn != nil {
 		s.WriteString(schemas.AppBlockBuilder_Arn, *v.Arn)
 	}
@@ -906,18 +964,24 @@ func (v *Application) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IconURL != nil {
 		s.WriteString(schemas.Application_IconURL, *v.IconURL)
 	}
-	serializeStringList(s, schemas.Application_InstanceFamilies, v.InstanceFamilies)
+	if v.InstanceFamilies != nil {
+		serializeStringList(s, schemas.Application_InstanceFamilies, v.InstanceFamilies)
+	}
 	if v.LaunchParameters != nil {
 		s.WriteString(schemas.Application_LaunchParameters, *v.LaunchParameters)
 	}
 	if v.LaunchPath != nil {
 		s.WriteString(schemas.Application_LaunchPath, *v.LaunchPath)
 	}
-	serializeMetadata(s, schemas.Application_Metadata, v.Metadata)
+	if v.Metadata != nil {
+		serializeMetadata(s, schemas.Application_Metadata, v.Metadata)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.Application_Name, *v.Name)
 	}
-	serializePlatforms(s, schemas.Application_Platforms, v.Platforms)
+	if v.Platforms != nil {
+		serializePlatforms(s, schemas.Application_Platforms, v.Platforms)
+	}
 	if v.WorkingDirectory != nil {
 		s.WriteString(schemas.Application_WorkingDirectory, *v.WorkingDirectory)
 	}
@@ -1549,7 +1613,9 @@ func (v *DirectoryConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DirectoryName != nil {
 		s.WriteString(schemas.DirectoryConfig_DirectoryName, *v.DirectoryName)
 	}
-	serializeOrganizationalUnitDistinguishedNamesList(s, schemas.DirectoryConfig_OrganizationalUnitDistinguishedNames, v.OrganizationalUnitDistinguishedNames)
+	if v.OrganizationalUnitDistinguishedNames != nil {
+		serializeOrganizationalUnitDistinguishedNamesList(s, schemas.DirectoryConfig_OrganizationalUnitDistinguishedNames, v.OrganizationalUnitDistinguishedNames)
+	}
 	if v.ServiceAccountCredentials != nil {
 		s.WriteStruct(schemas.DirectoryConfig_ServiceAccountCredentials)
 		v.ServiceAccountCredentials.SerializeMembers(s)
@@ -1703,7 +1769,9 @@ func (v *Entitlement) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AppVisibility != "" {
 		s.WriteString(schemas.Entitlement_AppVisibility, string(v.AppVisibility))
 	}
-	serializeEntitlementAttributeList(s, schemas.Entitlement_Attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeEntitlementAttributeList(s, schemas.Entitlement_Attributes, v.Attributes)
+	}
 	if v.CreatedTime != nil {
 		s.WriteTime(schemas.Entitlement_CreatedTime, *v.CreatedTime)
 	}
@@ -1922,14 +1990,18 @@ func (v *ExportImageTask) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedDate != nil {
 		s.WriteTime(schemas.ExportImageTask_CreatedDate, *v.CreatedDate)
 	}
-	serializeErrorDetailsList(s, schemas.ExportImageTask_ErrorDetails, v.ErrorDetails)
+	if v.ErrorDetails != nil {
+		serializeErrorDetailsList(s, schemas.ExportImageTask_ErrorDetails, v.ErrorDetails)
+	}
 	if v.ImageArn != nil {
 		s.WriteString(schemas.ExportImageTask_ImageArn, *v.ImageArn)
 	}
 	if v.State != "" {
 		s.WriteString(schemas.ExportImageTask_State, string(v.State))
 	}
-	serializeTags(s, schemas.ExportImageTask_TagSpecifications, v.TagSpecifications)
+	if v.TagSpecifications != nil {
+		serializeTags(s, schemas.ExportImageTask_TagSpecifications, v.TagSpecifications)
+	}
 	if v.TaskId != nil {
 		s.WriteString(schemas.ExportImageTask_TaskId, *v.TaskId)
 	}
@@ -2000,7 +2072,9 @@ func (v *Filter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.Filter_Name, *v.Name)
 	}
-	serializeFilterValues(s, schemas.Filter_Values, v.Values)
+	if v.Values != nil {
+		serializeFilterValues(s, schemas.Filter_Values, v.Values)
+	}
 }
 func (v *Filter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Filter, func(s *smithy.Schema) error {
@@ -2123,6 +2197,18 @@ type Fleet struct {
 	//
 	//   - stream.graphics.gr6f.4xlarge
 	//
+	//   - stream.graphics.g7.2xlarge
+	//
+	//   - stream.graphics.g7.4xlarge
+	//
+	//   - stream.graphics.g7.8xlarge
+	//
+	//   - stream.graphics.g7.12xlarge
+	//
+	//   - stream.graphics.g7.24xlarge
+	//
+	//   - stream.graphics.g7.48xlarge
+	//
 	// This member is required.
 	InstanceType *string
 
@@ -2152,7 +2238,7 @@ type Fleet struct {
 	// connected to their previous session. Otherwise, they are connected to a new
 	// session with a new streaming instance.
 	//
-	// Specify a value between 60 and 36000.
+	// Specify a value between 60 and 432000.
 	DisconnectTimeoutInSeconds *int32
 
 	// The fleet name to display.
@@ -2233,7 +2319,7 @@ type Fleet struct {
 	// before being disconnected. After this time elapses, the instance is terminated
 	// and replaced by a new instance.
 	//
-	// Specify a value between 600 and 360000.
+	// Specify a value between 600 and 432000.
 	MaxUserDurationInSeconds *int32
 
 	// The platform of the fleet.
@@ -2302,7 +2388,9 @@ func (v *Fleet) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EnableDefaultInternetAccess != nil {
 		s.WriteBool(schemas.Fleet_EnableDefaultInternetAccess, *v.EnableDefaultInternetAccess)
 	}
-	serializeFleetErrors(s, schemas.Fleet_FleetErrors, v.FleetErrors)
+	if v.FleetErrors != nil {
+		serializeFleetErrors(s, schemas.Fleet_FleetErrors, v.FleetErrors)
+	}
 	if v.FleetType != "" {
 		s.WriteString(schemas.Fleet_FleetType, string(v.FleetType))
 	}
@@ -2352,7 +2440,9 @@ func (v *Fleet) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StreamView != "" {
 		s.WriteString(schemas.Fleet_StreamView, string(v.StreamView))
 	}
-	serializeUsbDeviceFilterStrings(s, schemas.Fleet_UsbDeviceFilterStrings, v.UsbDeviceFilterStrings)
+	if v.UsbDeviceFilterStrings != nil {
+		serializeUsbDeviceFilterStrings(s, schemas.Fleet_UsbDeviceFilterStrings, v.UsbDeviceFilterStrings)
+	}
 	if v.VpcConfig != nil {
 		s.WriteStruct(schemas.Fleet_VpcConfig)
 		v.VpcConfig.SerializeMembers(s)
@@ -2558,6 +2648,9 @@ type Image struct {
 	// Indicates whether the image is shared with another account ID.
 	ImageSharedWithOthers ImageSharedWithOthers
 
+	// The software metadata associated with the image.
+	ImageSoftwareMetadata *ImageSoftwareMetadata
+
 	// The type of the image. Images created through AMI import have type "custom",
 	// while WorkSpaces Applications provided images have type "native". Custom images
 	// support additional instance types including GeneralPurpose, MemoryOptimized,
@@ -2577,6 +2670,10 @@ type Image struct {
 	// The release date of the public base image. For private images, this date is the
 	// release date of the base image from which the image was created.
 	PublicBaseImageReleasedDate *time.Time
+
+	// The configuration of the root volume for the image, including the storage size
+	// in GB.
+	RootVolumeConfig *VolumeConfig
 
 	// The image starts in the PENDING state. If image creation succeeds, the state is
 	// AVAILABLE . If image creation fails, the state is FAILED .
@@ -2615,7 +2712,9 @@ func (v *Image) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Image) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeApplications(s, schemas.Image_Applications, v.Applications)
+	if v.Applications != nil {
+		serializeApplications(s, schemas.Image_Applications, v.Applications)
+	}
 	if v.AppstreamAgentVersion != nil {
 		s.WriteString(schemas.Image_AppstreamAgentVersion, *v.AppstreamAgentVersion)
 	}
@@ -2643,7 +2742,9 @@ func (v *Image) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ImageBuilderSupported != nil {
 		s.WriteBool(schemas.Image_ImageBuilderSupported, *v.ImageBuilderSupported)
 	}
-	serializeResourceErrors(s, schemas.Image_ImageErrors, v.ImageErrors)
+	if v.ImageErrors != nil {
+		serializeResourceErrors(s, schemas.Image_ImageErrors, v.ImageErrors)
+	}
 	if v.ImagePermissions != nil {
 		s.WriteStruct(schemas.Image_ImagePermissions)
 		v.ImagePermissions.SerializeMembers(s)
@@ -2651,6 +2752,11 @@ func (v *Image) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ImageSharedWithOthers != "" {
 		s.WriteString(schemas.Image_ImageSharedWithOthers, string(v.ImageSharedWithOthers))
+	}
+	if v.ImageSoftwareMetadata != nil {
+		s.WriteStruct(schemas.Image_ImageSoftwareMetadata)
+		v.ImageSoftwareMetadata.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.ImageType != "" {
 		s.WriteString(schemas.Image_ImageType, string(v.ImageType))
@@ -2670,6 +2776,11 @@ func (v *Image) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PublicBaseImageReleasedDate != nil {
 		s.WriteTime(schemas.Image_PublicBaseImageReleasedDate, *v.PublicBaseImageReleasedDate)
 	}
+	if v.RootVolumeConfig != nil {
+		s.WriteStruct(schemas.Image_RootVolumeConfig)
+		v.RootVolumeConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.State != "" {
 		s.WriteString(schemas.Image_State, string(v.State))
 	}
@@ -2678,7 +2789,9 @@ func (v *Image) SerializeMembers(s smithy.ShapeSerializer) {
 		v.StateChangeReason.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringList(s, schemas.Image_SupportedInstanceFamilies, v.SupportedInstanceFamilies)
+	if v.SupportedInstanceFamilies != nil {
+		serializeStringList(s, schemas.Image_SupportedInstanceFamilies, v.SupportedInstanceFamilies)
+	}
 	if v.Visibility != "" {
 		s.WriteString(schemas.Image_Visibility, string(v.Visibility))
 	}
@@ -2731,6 +2844,9 @@ func (v *Image) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ImageSharedWithOthers = ImageSharedWithOthers(ev)
 			return nil
+		case schemas.Image_ImageSoftwareMetadata:
+			v.ImageSoftwareMetadata = &ImageSoftwareMetadata{}
+			return v.ImageSoftwareMetadata.Deserialize(d)
 		case schemas.Image_ImageType:
 			var ev string
 			if err := d.ReadString(schemas.Image_ImageType, &ev); err != nil {
@@ -2761,6 +2877,9 @@ func (v *Image) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Image_PublicBaseImageReleasedDate:
 			v.PublicBaseImageReleasedDate = new(time.Time)
 			return d.ReadTime(schemas.Image_PublicBaseImageReleasedDate, v.PublicBaseImageReleasedDate)
+		case schemas.Image_RootVolumeConfig:
+			v.RootVolumeConfig = &VolumeConfig{}
+			return v.RootVolumeConfig.Deserialize(d)
 		case schemas.Image_State:
 			var ev string
 			if err := d.ReadString(schemas.Image_State, &ev); err != nil {
@@ -2797,6 +2916,9 @@ type ImageBuilder struct {
 	// Administrators can connect to the image builder only through the specified
 	// endpoints.
 	AccessEndpoints []AccessEndpoint
+
+	// The agent access configuration of the image builder, if agent access is enabled.
+	AgentAccessConfig *ImageBuilderAgentAccessConfig
 
 	// The version of the WorkSpaces Applications agent that is currently being used
 	// by the image builder.
@@ -2938,13 +3060,25 @@ type ImageBuilder struct {
 	//   - stream.graphics.g6f.4xlarge
 	//
 	//   - stream.graphics.gr6f.4xlarge
+	//
+	//   - stream.graphics.g7.2xlarge
+	//
+	//   - stream.graphics.g7.4xlarge
+	//
+	//   - stream.graphics.g7.8xlarge
+	//
+	//   - stream.graphics.g7.12xlarge
+	//
+	//   - stream.graphics.g7.24xlarge
+	//
+	//   - stream.graphics.g7.48xlarge
 	InstanceType *string
 
 	// Indicates whether the image builder is using the latest WorkSpaces Applications
 	// agent version or not.
 	LatestAppstreamAgentVersion LatestAppstreamAgentVersion
 
-	// Describes the network details of the fleet or image builder instance.
+	// The network details for the image builder.
 	NetworkAccessConfiguration *NetworkAccessConfiguration
 
 	// The operating system platform of the image builder.
@@ -2973,7 +3107,14 @@ func (v *ImageBuilder) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ImageBuilder) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAccessEndpointList(s, schemas.ImageBuilder_AccessEndpoints, v.AccessEndpoints)
+	if v.AccessEndpoints != nil {
+		serializeAccessEndpointList(s, schemas.ImageBuilder_AccessEndpoints, v.AccessEndpoints)
+	}
+	if v.AgentAccessConfig != nil {
+		s.WriteStruct(schemas.ImageBuilder_AgentAccessConfig)
+		v.AgentAccessConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.AppstreamAgentVersion != nil {
 		s.WriteString(schemas.ImageBuilder_AppstreamAgentVersion, *v.AppstreamAgentVersion)
 	}
@@ -3006,7 +3147,9 @@ func (v *ImageBuilder) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ImageArn != nil {
 		s.WriteString(schemas.ImageBuilder_ImageArn, *v.ImageArn)
 	}
-	serializeResourceErrors(s, schemas.ImageBuilder_ImageBuilderErrors, v.ImageBuilderErrors)
+	if v.ImageBuilderErrors != nil {
+		serializeResourceErrors(s, schemas.ImageBuilder_ImageBuilderErrors, v.ImageBuilderErrors)
+	}
 	if v.InstanceType != nil {
 		s.WriteString(schemas.ImageBuilder_InstanceType, *v.InstanceType)
 	}
@@ -3048,6 +3191,9 @@ func (v *ImageBuilder) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.ImageBuilder_AccessEndpoints:
 			return deserializeAccessEndpointList(d, schemas.ImageBuilder_AccessEndpoints, &v.AccessEndpoints)
+		case schemas.ImageBuilder_AgentAccessConfig:
+			v.AgentAccessConfig = &ImageBuilderAgentAccessConfig{}
+			return v.AgentAccessConfig.Deserialize(d)
 		case schemas.ImageBuilder_AppstreamAgentVersion:
 			v.AppstreamAgentVersion = new(string)
 			return d.ReadString(schemas.ImageBuilder_AppstreamAgentVersion, v.AppstreamAgentVersion)
@@ -3119,6 +3265,226 @@ func (v *ImageBuilder) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ImageBuilder_VpcConfig:
 			v.VpcConfig = &VpcConfig{}
 			return v.VpcConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration for agent access on an image builder. Agent access enables AI
+// agents to interact with desktop applications during streaming sessions to the
+// image builder.
+type ImageBuilderAgentAccessConfig struct {
+
+	// The image format for agent screen captures.
+	//
+	//   - PNG - PNG format.
+	//
+	//   - JPEG - JPEG format.
+	//
+	// This member is required.
+	ScreenImageFormat ScreenImageFormat
+
+	// The screen resolution for the agent streaming environment.
+	//
+	//   - W_1280xH_720 - 1280 x 720 pixels.
+	//
+	// This member is required.
+	ScreenResolution ScreenResolution
+
+	// The list of agent access settings that define permissions for each agent
+	// action. You must specify at least one setting, and at least one agent action
+	// must be enabled.
+	//
+	// This member is required.
+	Settings []AgentAccessSetting
+
+	// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots
+	// are stored. Required when ScreenshotsUploadEnabled is true.
+	S3BucketArn *string
+
+	// Specifies whether screenshot uploads to Amazon S3 are enabled for agent
+	// sessions.
+	ScreenshotsUploadEnabled *bool
+
+	// The user control mode for agent sessions. This setting determines how users can
+	// interact with agent sessions.
+	//
+	//   - VIEW_ONLY - Users can view and observe agent actions as they happen.
+	//
+	//   - VIEW_STOP - Users can view agent actions and stop the agent if needed.
+	//
+	//   - DISABLED - Users cannot view or stop the agent session.
+	UserControlMode UserControlMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *ImageBuilderAgentAccessConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImageBuilderAgentAccessConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImageBuilderAgentAccessConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3BucketArn != nil {
+		s.WriteString(schemas.ImageBuilderAgentAccessConfig_S3BucketArn, *v.S3BucketArn)
+	}
+	if v.ScreenImageFormat != "" {
+		s.WriteString(schemas.ImageBuilderAgentAccessConfig_ScreenImageFormat, string(v.ScreenImageFormat))
+	}
+	if v.ScreenResolution != "" {
+		s.WriteString(schemas.ImageBuilderAgentAccessConfig_ScreenResolution, string(v.ScreenResolution))
+	}
+	if v.ScreenshotsUploadEnabled != nil {
+		s.WriteBool(schemas.ImageBuilderAgentAccessConfig_ScreenshotsUploadEnabled, *v.ScreenshotsUploadEnabled)
+	}
+	if v.Settings != nil {
+		serializeAgentAccessSettingList(s, schemas.ImageBuilderAgentAccessConfig_Settings, v.Settings)
+	}
+	if v.UserControlMode != "" {
+		s.WriteString(schemas.ImageBuilderAgentAccessConfig_UserControlMode, string(v.UserControlMode))
+	}
+}
+func (v *ImageBuilderAgentAccessConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ImageBuilderAgentAccessConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ImageBuilderAgentAccessConfig_S3BucketArn:
+			v.S3BucketArn = new(string)
+			return d.ReadString(schemas.ImageBuilderAgentAccessConfig_S3BucketArn, v.S3BucketArn)
+		case schemas.ImageBuilderAgentAccessConfig_ScreenImageFormat:
+			var ev string
+			if err := d.ReadString(schemas.ImageBuilderAgentAccessConfig_ScreenImageFormat, &ev); err != nil {
+				return err
+			}
+			v.ScreenImageFormat = ScreenImageFormat(ev)
+			return nil
+		case schemas.ImageBuilderAgentAccessConfig_ScreenResolution:
+			var ev string
+			if err := d.ReadString(schemas.ImageBuilderAgentAccessConfig_ScreenResolution, &ev); err != nil {
+				return err
+			}
+			v.ScreenResolution = ScreenResolution(ev)
+			return nil
+		case schemas.ImageBuilderAgentAccessConfig_ScreenshotsUploadEnabled:
+			v.ScreenshotsUploadEnabled = new(bool)
+			return d.ReadBool(schemas.ImageBuilderAgentAccessConfig_ScreenshotsUploadEnabled, v.ScreenshotsUploadEnabled)
+		case schemas.ImageBuilderAgentAccessConfig_Settings:
+			return deserializeAgentAccessSettingList(d, schemas.ImageBuilderAgentAccessConfig_Settings, &v.Settings)
+		case schemas.ImageBuilderAgentAccessConfig_UserControlMode:
+			var ev string
+			if err := d.ReadString(schemas.ImageBuilderAgentAccessConfig_UserControlMode, &ev); err != nil {
+				return err
+			}
+			v.UserControlMode = UserControlMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration for updating agent access on an image builder. This type
+// supports partial updates, so you only need to specify the fields you want to
+// change. Fields that you omit keep their stored values.
+type ImageBuilderAgentAccessConfigForUpdate struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots
+	// are stored. If ScreenshotsUploadEnabled is false after the merge, the stored
+	// bucket ARN is removed.
+	S3BucketArn *string
+
+	// The image format for agent screen captures.
+	//
+	//   - PNG - PNG format.
+	//
+	//   - JPEG - JPEG format.
+	ScreenImageFormat ScreenImageFormat
+
+	// The screen resolution for the agent streaming environment.
+	//
+	//   - W_1280xH_720 - 1280 x 720 pixels.
+	ScreenResolution ScreenResolution
+
+	// Specifies whether screenshot uploads to Amazon S3 are enabled for agent
+	// sessions.
+	ScreenshotsUploadEnabled *bool
+
+	// The list of agent access settings that define permissions for each agent
+	// action. These settings are merged with the stored settings by agent action. A
+	// setting that you specify replaces the stored setting for the same agent action.
+	// The merged settings must have at least one agent action enabled.
+	Settings []AgentAccessSetting
+
+	// The user control mode for agent sessions. This setting determines how users can
+	// interact with agent sessions.
+	//
+	//   - VIEW_ONLY - Users can view and observe agent actions as they happen.
+	//
+	//   - VIEW_STOP - Users can view agent actions and stop the agent if needed.
+	//
+	//   - DISABLED - Users cannot view or stop the agent session.
+	UserControlMode UserControlMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *ImageBuilderAgentAccessConfigForUpdate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImageBuilderAgentAccessConfigForUpdate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImageBuilderAgentAccessConfigForUpdate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3BucketArn != nil {
+		s.WriteString(schemas.ImageBuilderAgentAccessConfigForUpdate_S3BucketArn, *v.S3BucketArn)
+	}
+	if v.ScreenImageFormat != "" {
+		s.WriteString(schemas.ImageBuilderAgentAccessConfigForUpdate_ScreenImageFormat, string(v.ScreenImageFormat))
+	}
+	if v.ScreenResolution != "" {
+		s.WriteString(schemas.ImageBuilderAgentAccessConfigForUpdate_ScreenResolution, string(v.ScreenResolution))
+	}
+	if v.ScreenshotsUploadEnabled != nil {
+		s.WriteBool(schemas.ImageBuilderAgentAccessConfigForUpdate_ScreenshotsUploadEnabled, *v.ScreenshotsUploadEnabled)
+	}
+	if v.Settings != nil {
+		serializeAgentAccessSettingList(s, schemas.ImageBuilderAgentAccessConfigForUpdate_Settings, v.Settings)
+	}
+	if v.UserControlMode != "" {
+		s.WriteString(schemas.ImageBuilderAgentAccessConfigForUpdate_UserControlMode, string(v.UserControlMode))
+	}
+}
+func (v *ImageBuilderAgentAccessConfigForUpdate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ImageBuilderAgentAccessConfigForUpdate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ImageBuilderAgentAccessConfigForUpdate_S3BucketArn:
+			v.S3BucketArn = new(string)
+			return d.ReadString(schemas.ImageBuilderAgentAccessConfigForUpdate_S3BucketArn, v.S3BucketArn)
+		case schemas.ImageBuilderAgentAccessConfigForUpdate_ScreenImageFormat:
+			var ev string
+			if err := d.ReadString(schemas.ImageBuilderAgentAccessConfigForUpdate_ScreenImageFormat, &ev); err != nil {
+				return err
+			}
+			v.ScreenImageFormat = ScreenImageFormat(ev)
+			return nil
+		case schemas.ImageBuilderAgentAccessConfigForUpdate_ScreenResolution:
+			var ev string
+			if err := d.ReadString(schemas.ImageBuilderAgentAccessConfigForUpdate_ScreenResolution, &ev); err != nil {
+				return err
+			}
+			v.ScreenResolution = ScreenResolution(ev)
+			return nil
+		case schemas.ImageBuilderAgentAccessConfigForUpdate_ScreenshotsUploadEnabled:
+			v.ScreenshotsUploadEnabled = new(bool)
+			return d.ReadBool(schemas.ImageBuilderAgentAccessConfigForUpdate_ScreenshotsUploadEnabled, v.ScreenshotsUploadEnabled)
+		case schemas.ImageBuilderAgentAccessConfigForUpdate_Settings:
+			return deserializeAgentAccessSettingList(d, schemas.ImageBuilderAgentAccessConfigForUpdate_Settings, &v.Settings)
+		case schemas.ImageBuilderAgentAccessConfigForUpdate_UserControlMode:
+			var ev string
+			if err := d.ReadString(schemas.ImageBuilderAgentAccessConfigForUpdate_UserControlMode, &ev); err != nil {
+				return err
+			}
+			v.UserControlMode = UserControlMode(ev)
+			return nil
 		}
 		return nil
 	})
@@ -3203,6 +3569,39 @@ func (v *ImagePermissions) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ImagePermissions_allowImageBuilder:
 			v.AllowImageBuilder = new(bool)
 			return d.ReadBool(schemas.ImagePermissions_allowImageBuilder, v.AllowImageBuilder)
+		}
+		return nil
+	})
+}
+
+// Describes the software metadata for an image, such as the installed NVIDIA GRID
+// driver version.
+type ImageSoftwareMetadata struct {
+
+	// The version of the NVIDIA GRID driver installed on the image. This field is
+	// empty if no NVIDIA GRID driver is installed.
+	NvidiaGridDriverVersion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ImageSoftwareMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImageSoftwareMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImageSoftwareMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NvidiaGridDriverVersion != nil {
+		s.WriteString(schemas.ImageSoftwareMetadata_nvidiaGridDriverVersion, *v.NvidiaGridDriverVersion)
+	}
+}
+func (v *ImageSoftwareMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ImageSoftwareMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ImageSoftwareMetadata_nvidiaGridDriverVersion:
+			v.NvidiaGridDriverVersion = new(string)
+			return d.ReadString(schemas.ImageSoftwareMetadata_nvidiaGridDriverVersion, v.NvidiaGridDriverVersion)
 		}
 		return nil
 	})
@@ -3327,7 +3726,9 @@ func (v *NetworkAccessConfiguration) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.EniId != nil {
 		s.WriteString(schemas.NetworkAccessConfiguration_EniId, *v.EniId)
 	}
-	serializeStringList(s, schemas.NetworkAccessConfiguration_EniIpv6Addresses, v.EniIpv6Addresses)
+	if v.EniIpv6Addresses != nil {
+		serializeStringList(s, schemas.NetworkAccessConfiguration_EniIpv6Addresses, v.EniIpv6Addresses)
+	}
 	if v.EniPrivateIpAddress != nil {
 		s.WriteString(schemas.NetworkAccessConfiguration_EniPrivateIpAddress, *v.EniPrivateIpAddress)
 	}
@@ -3343,6 +3744,50 @@ func (v *NetworkAccessConfiguration) Deserialize(d smithy.ShapeDeserializer) err
 		case schemas.NetworkAccessConfiguration_EniPrivateIpAddress:
 			v.EniPrivateIpAddress = new(string)
 			return d.ReadString(schemas.NetworkAccessConfiguration_EniPrivateIpAddress, v.EniPrivateIpAddress)
+		}
+		return nil
+	})
+}
+
+// Describes the network optimization configuration for a stack. When network
+// optimization is enabled, WorkSpaces Applications automatically routes streaming
+// traffic over the AWS global network if the connection can benefit. Traffic may
+// be routed through other AWS Regions, including commercial and opt-in Regions.
+//
+// If you don't specify a network optimization configuration for a stack, the AWS
+// default applies. The AWS default is currently disabled.
+type NetworkOptimizerConfiguration struct {
+
+	// Specifies whether network optimization is enabled for the stack. ENABLED
+	// corresponds to Always on in the console, and DISABLED corresponds to Always off.
+	//
+	// This member is required.
+	Status NetworkOptimizerStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkOptimizerConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkOptimizerConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkOptimizerConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.NetworkOptimizerConfiguration_Status, string(v.Status))
+	}
+}
+func (v *NetworkOptimizerConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkOptimizerConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkOptimizerConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.NetworkOptimizerConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = NetworkOptimizerStatus(ev)
+			return nil
 		}
 		return nil
 	})
@@ -3892,7 +4337,9 @@ func (v *SoftwareAssociations) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SoftwareAssociations) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeErrorDetailsList(s, schemas.SoftwareAssociations_DeploymentError, v.DeploymentError)
+	if v.DeploymentError != nil {
+		serializeErrorDetailsList(s, schemas.SoftwareAssociations_DeploymentError, v.DeploymentError)
+	}
 	if v.SoftwareName != nil {
 		s.WriteString(schemas.SoftwareAssociations_SoftwareName, *v.SoftwareName)
 	}
@@ -3965,11 +4412,23 @@ type Stack struct {
 	// If no URL is specified, no Send Feedback link is displayed.
 	FeedbackURL *string
 
+	// The network optimization configuration of the stack. This value is returned
+	// only if network optimization is configured for the stack. If it isn't returned,
+	// the AWS default applies.
+	NetworkOptimizerConfiguration *NetworkOptimizerConfiguration
+
 	// The URL that users are redirected to after their streaming session ends.
 	RedirectURL *string
 
 	// The errors for the stack.
 	StackErrors []StackError
+
+	// Indicates whether users' cloud storage authentication persists across streaming
+	// sessions. When this attribute is FORCE_REAUTHENTICATION, WorkSpaces Applications
+	// removes the stored authentication for the stack's OneDrive and Google Drive
+	// connectors when a user's session ends. The user links their cloud storage again
+	// on their next session. The default is REUSE_CREDENTIALS.
+	StorageConnectorAuthentication StorageConnectorAuthentication
 
 	// The storage connectors to enable.
 	StorageConnectors []StorageConnector
@@ -3982,6 +4441,11 @@ type Stack struct {
 	// sessions. By default these actions are enabled.
 	UserSettings []UserSetting
 
+	// Configuration for WebAuthn redirection between the streaming session and the
+	// user's local device. Use ProcessCompatibilityList to specify which processes can
+	// use WebAuthn redirection on Windows fleets.
+	WebAuthnRedirection *WebAuthnRedirection
+
 	noSmithyDocumentSerde
 }
 
@@ -3992,7 +4456,9 @@ func (v *Stack) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Stack) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAccessEndpointList(s, schemas.Stack_AccessEndpoints, v.AccessEndpoints)
+	if v.AccessEndpoints != nil {
+		serializeAccessEndpointList(s, schemas.Stack_AccessEndpoints, v.AccessEndpoints)
+	}
 	if v.AgentAccessConfig != nil {
 		s.WriteStruct(schemas.Stack_AgentAccessConfig)
 		v.AgentAccessConfig.SerializeMembers(s)
@@ -4020,24 +4486,45 @@ func (v *Stack) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DisplayName != nil {
 		s.WriteString(schemas.Stack_DisplayName, *v.DisplayName)
 	}
-	serializeEmbedHostDomains(s, schemas.Stack_EmbedHostDomains, v.EmbedHostDomains)
+	if v.EmbedHostDomains != nil {
+		serializeEmbedHostDomains(s, schemas.Stack_EmbedHostDomains, v.EmbedHostDomains)
+	}
 	if v.FeedbackURL != nil {
 		s.WriteString(schemas.Stack_FeedbackURL, *v.FeedbackURL)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.Stack_Name, *v.Name)
 	}
+	if v.NetworkOptimizerConfiguration != nil {
+		s.WriteStruct(schemas.Stack_NetworkOptimizerConfiguration)
+		v.NetworkOptimizerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RedirectURL != nil {
 		s.WriteString(schemas.Stack_RedirectURL, *v.RedirectURL)
 	}
-	serializeStackErrors(s, schemas.Stack_StackErrors, v.StackErrors)
-	serializeStorageConnectorList(s, schemas.Stack_StorageConnectors, v.StorageConnectors)
+	if v.StackErrors != nil {
+		serializeStackErrors(s, schemas.Stack_StackErrors, v.StackErrors)
+	}
+	if v.StorageConnectorAuthentication != "" {
+		s.WriteString(schemas.Stack_StorageConnectorAuthentication, string(v.StorageConnectorAuthentication))
+	}
+	if v.StorageConnectors != nil {
+		serializeStorageConnectorList(s, schemas.Stack_StorageConnectors, v.StorageConnectors)
+	}
 	if v.StreamingExperienceSettings != nil {
 		s.WriteStruct(schemas.Stack_StreamingExperienceSettings)
 		v.StreamingExperienceSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeUserSettingList(s, schemas.Stack_UserSettings, v.UserSettings)
+	if v.UserSettings != nil {
+		serializeUserSettingList(s, schemas.Stack_UserSettings, v.UserSettings)
+	}
+	if v.WebAuthnRedirection != nil {
+		s.WriteStruct(schemas.Stack_WebAuthnRedirection)
+		v.WebAuthnRedirection.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *Stack) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Stack, func(s *smithy.Schema) error {
@@ -4073,11 +4560,21 @@ func (v *Stack) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Stack_Name:
 			v.Name = new(string)
 			return d.ReadString(schemas.Stack_Name, v.Name)
+		case schemas.Stack_NetworkOptimizerConfiguration:
+			v.NetworkOptimizerConfiguration = &NetworkOptimizerConfiguration{}
+			return v.NetworkOptimizerConfiguration.Deserialize(d)
 		case schemas.Stack_RedirectURL:
 			v.RedirectURL = new(string)
 			return d.ReadString(schemas.Stack_RedirectURL, v.RedirectURL)
 		case schemas.Stack_StackErrors:
 			return deserializeStackErrors(d, schemas.Stack_StackErrors, &v.StackErrors)
+		case schemas.Stack_StorageConnectorAuthentication:
+			var ev string
+			if err := d.ReadString(schemas.Stack_StorageConnectorAuthentication, &ev); err != nil {
+				return err
+			}
+			v.StorageConnectorAuthentication = StorageConnectorAuthentication(ev)
+			return nil
 		case schemas.Stack_StorageConnectors:
 			return deserializeStorageConnectorList(d, schemas.Stack_StorageConnectors, &v.StorageConnectors)
 		case schemas.Stack_StreamingExperienceSettings:
@@ -4085,6 +4582,9 @@ func (v *Stack) Deserialize(d smithy.ShapeDeserializer) error {
 			return v.StreamingExperienceSettings.Deserialize(d)
 		case schemas.Stack_UserSettings:
 			return deserializeUserSettingList(d, schemas.Stack_UserSettings, &v.UserSettings)
+		case schemas.Stack_WebAuthnRedirection:
+			v.WebAuthnRedirection = &WebAuthnRedirection{}
+			return v.WebAuthnRedirection.Deserialize(d)
 		}
 		return nil
 	})
@@ -4166,8 +4666,12 @@ func (v *StorageConnector) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConnectorType != "" {
 		s.WriteString(schemas.StorageConnector_ConnectorType, string(v.ConnectorType))
 	}
-	serializeDomainList(s, schemas.StorageConnector_Domains, v.Domains)
-	serializeDomainList(s, schemas.StorageConnector_DomainsRequireAdminConsent, v.DomainsRequireAdminConsent)
+	if v.Domains != nil {
+		serializeDomainList(s, schemas.StorageConnector_Domains, v.Domains)
+	}
+	if v.DomainsRequireAdminConsent != nil {
+		serializeDomainList(s, schemas.StorageConnector_DomainsRequireAdminConsent, v.DomainsRequireAdminConsent)
+	}
 	if v.ResourceIdentifier != nil {
 		s.WriteString(schemas.StorageConnector_ResourceIdentifier, *v.ResourceIdentifier)
 	}
@@ -4282,7 +4786,9 @@ func (v *Theme) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ThemeFaviconURL != nil {
 		s.WriteString(schemas.Theme_ThemeFaviconURL, *v.ThemeFaviconURL)
 	}
-	serializeThemeFooterLinks(s, schemas.Theme_ThemeFooterLinks, v.ThemeFooterLinks)
+	if v.ThemeFooterLinks != nil {
+		serializeThemeFooterLinks(s, schemas.Theme_ThemeFooterLinks, v.ThemeFooterLinks)
+	}
 	if v.ThemeOrganizationLogoURL != nil {
 		s.WriteString(schemas.Theme_ThemeOrganizationLogoURL, *v.ThemeOrganizationLogoURL)
 	}
@@ -4400,8 +4906,12 @@ func (v *UrlRedirectionConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UrlRedirectionConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeUrlPatternList(s, schemas.UrlRedirectionConfig_AllowedUrls, v.AllowedUrls)
-	serializeUrlPatternList(s, schemas.UrlRedirectionConfig_DeniedUrls, v.DeniedUrls)
+	if v.AllowedUrls != nil {
+		serializeUrlPatternList(s, schemas.UrlRedirectionConfig_AllowedUrls, v.AllowedUrls)
+	}
+	if v.DeniedUrls != nil {
+		serializeUrlPatternList(s, schemas.UrlRedirectionConfig_DeniedUrls, v.DeniedUrls)
+	}
 	if v.Enabled != nil {
 		s.WriteBool(schemas.UrlRedirectionConfig_Enabled, *v.Enabled)
 	}
@@ -4463,7 +4973,9 @@ func (v *UsageReportSubscription) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Schedule != "" {
 		s.WriteString(schemas.UsageReportSubscription_Schedule, string(v.Schedule))
 	}
-	serializeLastReportGenerationExecutionErrors(s, schemas.UsageReportSubscription_SubscriptionErrors, v.SubscriptionErrors)
+	if v.SubscriptionErrors != nil {
+		serializeLastReportGenerationExecutionErrors(s, schemas.UsageReportSubscription_SubscriptionErrors, v.SubscriptionErrors)
+	}
 }
 func (v *UsageReportSubscription) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UsageReportSubscription, func(s *smithy.Schema) error {
@@ -4604,12 +5116,48 @@ func (v *User) Deserialize(d smithy.ShapeDeserializer) error {
 // during their streaming sessions.
 type UserSetting struct {
 
-	// The action that is enabled or disabled.
+	// The action you want to enable or disable. Choose from the following:
+	//
+	// AUTO_TIME_ZONE_REDIRECTION Controls whether the streaming session's time zone
+	// matches the time zone of your local device.
+	//
+	// CLIPBOARD_COPY_FROM_LOCAL_DEVICE Controls whether you can copy data from your
+	// local device and paste it into the streaming session.
+	//
+	// CLIPBOARD_COPY_TO_LOCAL_DEVICE Controls whether you can copy data from the
+	// streaming session and paste it to your local device.
+	//
+	// DOMAIN_PASSWORD_SIGNIN Controls whether you can sign in to a domain-joined
+	// streaming session by using your password.
+	//
+	// DOMAIN_SMART_CARD_SIGNIN Controls whether you can sign in to a domain-joined
+	// streaming session by using a smart card.
+	//
+	// FILE_DOWNLOAD Controls whether you can download files from the streaming
+	// session to your local device.
+	//
+	// FILE_UPLOAD Controls whether you can upload files from your local device to the
+	// streaming session.
+	//
+	// PRINTING_TO_LOCAL_DEVICE Controls whether you can print from the streaming
+	// session to a printer on your local device.
+	//
+	// SMART_CARD_REDIRECTION Controls whether smart cards connected to your local
+	// device are redirected into the streaming session. Applications in the session
+	// can access the local smart card for use cases such as authentication, digital
+	// signing, and email encryption.
+	//
+	// Smart card redirection was on by default for existing streaming sessions that
+	// use a Windows single-session fleet. To preserve that behavior,
+	// SMART_CARD_REDIRECTION is ENABLED by default on existing stacks associated with
+	// Windows single-session fleets. To turn it off, call UpdateStack with
+	// SMART_CARD_REDIRECTION set to DISABLED , and use an image that includes the
+	// latest WorkSpaces Applications agent version.
 	//
 	// This member is required.
 	Action Action
 
-	// Indicates whether the action is enabled or disabled.
+	// Specifies whether to turn the action on or off.
 	//
 	// This member is required.
 	Permission Permission
@@ -4857,8 +5405,12 @@ func (v *VpcConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *VpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSecurityGroupIdList(s, schemas.VpcConfig_SecurityGroupIds, v.SecurityGroupIds)
-	serializeSubnetIdList(s, schemas.VpcConfig_SubnetIds, v.SubnetIds)
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.VpcConfig_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdList(s, schemas.VpcConfig_SubnetIds, v.SubnetIds)
+	}
 }
 func (v *VpcConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VpcConfig, func(s *smithy.Schema) error {
@@ -4867,6 +5419,51 @@ func (v *VpcConfig) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeSecurityGroupIdList(d, schemas.VpcConfig_SecurityGroupIds, &v.SecurityGroupIds)
 		case schemas.VpcConfig_SubnetIds:
 			return deserializeSubnetIdList(d, schemas.VpcConfig_SubnetIds, &v.SubnetIds)
+		}
+		return nil
+	})
+}
+
+// Describes the WebAuthn redirection configuration for a stack. With WebAuthn
+// redirection, your users can complete passkey and security-key authentication
+// from a streaming session by using an authenticator attached to their local
+// device.
+type WebAuthnRedirection struct {
+
+	// Specifies whether WebAuthn redirection is enabled for the stack.
+	//
+	// This member is required.
+	Enabled *bool
+
+	// The list of process executable names for which you enable WebAuthn redirection.
+	// For example, chrome.exe.
+	ProcessCompatibilityList []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WebAuthnRedirection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WebAuthnRedirection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WebAuthnRedirection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.WebAuthnRedirection_Enabled, *v.Enabled)
+	}
+	if v.ProcessCompatibilityList != nil {
+		serializeProcessCompatibilityList(s, schemas.WebAuthnRedirection_ProcessCompatibilityList, v.ProcessCompatibilityList)
+	}
+}
+func (v *WebAuthnRedirection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WebAuthnRedirection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WebAuthnRedirection_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.WebAuthnRedirection_Enabled, v.Enabled)
+		case schemas.WebAuthnRedirection_ProcessCompatibilityList:
+			return deserializeProcessCompatibilityList(d, schemas.WebAuthnRedirection_ProcessCompatibilityList, &v.ProcessCompatibilityList)
 		}
 		return nil
 	})

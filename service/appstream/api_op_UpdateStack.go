@@ -76,8 +76,22 @@ type UpdateStackInput struct {
 	// If no URL is specified, no Send Feedback link is displayed.
 	FeedbackURL *string
 
+	// The network optimization configuration for the stack. If you omit this
+	// parameter, the current configuration is unchanged. To return the stack to the
+	// AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION
+	// value.
+	NetworkOptimizerConfiguration *types.NetworkOptimizerConfiguration
+
 	// The URL that users are redirected to after their streaming session ends.
 	RedirectURL *string
+
+	// Specifies whether users' cloud storage authentication persists across streaming
+	// sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications
+	// removes the stored authentication for the stack's OneDrive and Google Drive
+	// connectors when a user's session ends. The user links their cloud storage again
+	// on their next session. To clear this attribute, add
+	// STORAGE_CONNECTOR_AUTHENTICATION to AttributesToDelete.
+	StorageConnectorAuthentication types.StorageConnectorAuthentication
 
 	// The storage connectors to enable.
 	StorageConnectors []types.StorageConnector
@@ -90,6 +104,12 @@ type UpdateStackInput struct {
 	// sessions. By default, these actions are enabled.
 	UserSettings []types.UserSetting
 
+	// Configuration for WebAuthn redirection between the streaming session and the
+	// user's local device. Use ProcessCompatibilityList to specify which processes can
+	// use WebAuthn redirection on Windows fleets. To remove WebAuthn redirection, use
+	// AttributesToDelete with the WEB_AUTHN_REDIRECTION value.
+	WebAuthnRedirection *types.WebAuthnRedirection
+
 	noSmithyDocumentSerde
 }
 
@@ -100,7 +120,9 @@ func (v *UpdateStackInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateStackInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAccessEndpointList(s, schemas.UpdateStackRequest_AccessEndpoints, v.AccessEndpoints)
+	if v.AccessEndpoints != nil {
+		serializeAccessEndpointList(s, schemas.UpdateStackRequest_AccessEndpoints, v.AccessEndpoints)
+	}
 	if v.AgentAccessConfig != nil {
 		s.WriteStruct(schemas.UpdateStackRequest_AgentAccessConfig)
 		v.AgentAccessConfig.SerializeMembers(s)
@@ -111,7 +133,9 @@ func (v *UpdateStackInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ApplicationSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStackAttributes(s, schemas.UpdateStackRequest_AttributesToDelete, v.AttributesToDelete)
+	if v.AttributesToDelete != nil {
+		serializeStackAttributes(s, schemas.UpdateStackRequest_AttributesToDelete, v.AttributesToDelete)
+	}
 	if v.ContentRedirection != nil {
 		s.WriteStruct(schemas.UpdateStackRequest_ContentRedirection)
 		v.ContentRedirection.SerializeMembers(s)
@@ -126,23 +150,42 @@ func (v *UpdateStackInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DisplayName != nil {
 		s.WriteString(schemas.UpdateStackRequest_DisplayName, *v.DisplayName)
 	}
-	serializeEmbedHostDomains(s, schemas.UpdateStackRequest_EmbedHostDomains, v.EmbedHostDomains)
+	if v.EmbedHostDomains != nil {
+		serializeEmbedHostDomains(s, schemas.UpdateStackRequest_EmbedHostDomains, v.EmbedHostDomains)
+	}
 	if v.FeedbackURL != nil {
 		s.WriteString(schemas.UpdateStackRequest_FeedbackURL, *v.FeedbackURL)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateStackRequest_Name, *v.Name)
 	}
+	if v.NetworkOptimizerConfiguration != nil {
+		s.WriteStruct(schemas.UpdateStackRequest_NetworkOptimizerConfiguration)
+		v.NetworkOptimizerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RedirectURL != nil {
 		s.WriteString(schemas.UpdateStackRequest_RedirectURL, *v.RedirectURL)
 	}
-	serializeStorageConnectorList(s, schemas.UpdateStackRequest_StorageConnectors, v.StorageConnectors)
+	if v.StorageConnectorAuthentication != "" {
+		s.WriteString(schemas.UpdateStackRequest_StorageConnectorAuthentication, string(v.StorageConnectorAuthentication))
+	}
+	if v.StorageConnectors != nil {
+		serializeStorageConnectorList(s, schemas.UpdateStackRequest_StorageConnectors, v.StorageConnectors)
+	}
 	if v.StreamingExperienceSettings != nil {
 		s.WriteStruct(schemas.UpdateStackRequest_StreamingExperienceSettings)
 		v.StreamingExperienceSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeUserSettingList(s, schemas.UpdateStackRequest_UserSettings, v.UserSettings)
+	if v.UserSettings != nil {
+		serializeUserSettingList(s, schemas.UpdateStackRequest_UserSettings, v.UserSettings)
+	}
+	if v.WebAuthnRedirection != nil {
+		s.WriteStruct(schemas.UpdateStackRequest_WebAuthnRedirection)
+		v.WebAuthnRedirection.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 
 type UpdateStackOutput struct {

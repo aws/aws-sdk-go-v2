@@ -23,6 +23,8 @@
         "api_op_DescribeBudgetActionsForBudget.go",
         "api_op_DescribeBudgetNotificationsForAccount.go",
         "api_op_DescribeBudgetPerformanceHistory.go",
+        "api_op_DescribeBudgetSpend.go",
+        "api_op_DescribeBudgetSpendForPrincipal.go",
         "api_op_DescribeBudgets.go",
         "api_op_DescribeNotificationsForBudget.go",
         "api_op_DescribeSubscribersForNotification.go",
@@ -57,7 +59,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/budgets",
     "unstable": false
 }

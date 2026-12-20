@@ -9,6 +9,57 @@ import (
 	"time"
 )
 
+// The compute configuration of a graph. A graph is either a provisioned graph or
+// a graph session.
+//
+// The following types satisfy this interface:
+//
+//	ComputeConfigurationMemberGraphSession
+//	ComputeConfigurationMemberProvisionedGraph
+type ComputeConfiguration interface {
+	isComputeConfiguration()
+}
+
+// Configuration for a graph session. A graph session uses ephemeral compute that
+// is bootstrapped when a query is sent to the graph. The compute is automatically
+// stopped after a few minutes with no traffic; the next query bootstraps the
+// compute again. Queries that bootstrap the compute are subject to cold start
+// latency.
+type ComputeConfigurationMemberGraphSession struct {
+	Value GraphSessionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ComputeConfigurationMemberGraphSession) isComputeConfiguration() {}
+func (v *ComputeConfigurationMemberGraphSession) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ComputeConfiguration_graphSession)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ComputeConfigurationMemberGraphSession) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Configuration for a provisioned graph. A provisioned graph uses dedicated
+// compute that is always available. Use provisioned graphs for workloads that
+// require higher memory or predictable latency.
+type ComputeConfigurationMemberProvisionedGraph struct {
+	Value ProvisionedGraphConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ComputeConfigurationMemberProvisionedGraph) isComputeConfiguration() {}
+func (v *ComputeConfigurationMemberProvisionedGraph) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ComputeConfiguration_provisionedGraph)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ComputeConfigurationMemberProvisionedGraph) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Contains information about an edge in a Neptune Analytics graph.
 type EdgeStructure struct {
 
@@ -31,7 +82,9 @@ func (v *EdgeStructure) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Count != nil {
 		s.WriteInt64(schemas.EdgeStructure_count, *v.Count)
 	}
-	serializeEdgeProperties(s, schemas.EdgeStructure_edgeProperties, v.EdgeProperties)
+	if v.EdgeProperties != nil {
+		serializeEdgeProperties(s, schemas.EdgeStructure_edgeProperties, v.EdgeProperties)
+	}
 }
 func (v *EdgeStructure) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EdgeStructure, func(s *smithy.Schema) error {
@@ -70,8 +123,12 @@ func (v *ExportFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ExportFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeExportFilterPerLabelMap(s, schemas.ExportFilter_edgeFilter, v.EdgeFilter)
-	serializeExportFilterPerLabelMap(s, schemas.ExportFilter_vertexFilter, v.VertexFilter)
+	if v.EdgeFilter != nil {
+		serializeExportFilterPerLabelMap(s, schemas.ExportFilter_edgeFilter, v.EdgeFilter)
+	}
+	if v.VertexFilter != nil {
+		serializeExportFilterPerLabelMap(s, schemas.ExportFilter_vertexFilter, v.VertexFilter)
+	}
 }
 func (v *ExportFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ExportFilter, func(s *smithy.Schema) error {
@@ -102,7 +159,9 @@ func (v *ExportFilterElement) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ExportFilterElement) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeExportFilterPropertyMap(s, schemas.ExportFilterElement_properties, v.Properties)
+	if v.Properties != nil {
+		serializeExportFilterPropertyMap(s, schemas.ExportFilterElement_properties, v.Properties)
+	}
 }
 func (v *ExportFilterElement) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ExportFilterElement, func(s *smithy.Schema) error {
@@ -438,12 +497,24 @@ func (v *GraphDataSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GraphDataSummary) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEdgeLabels(s, schemas.GraphDataSummary_edgeLabels, v.EdgeLabels)
-	serializeLongValuedMapList(s, schemas.GraphDataSummary_edgeProperties, v.EdgeProperties)
-	serializeEdgeStructures(s, schemas.GraphDataSummary_edgeStructures, v.EdgeStructures)
-	serializeNodeLabels(s, schemas.GraphDataSummary_nodeLabels, v.NodeLabels)
-	serializeLongValuedMapList(s, schemas.GraphDataSummary_nodeProperties, v.NodeProperties)
-	serializeNodeStructures(s, schemas.GraphDataSummary_nodeStructures, v.NodeStructures)
+	if v.EdgeLabels != nil {
+		serializeEdgeLabels(s, schemas.GraphDataSummary_edgeLabels, v.EdgeLabels)
+	}
+	if v.EdgeProperties != nil {
+		serializeLongValuedMapList(s, schemas.GraphDataSummary_edgeProperties, v.EdgeProperties)
+	}
+	if v.EdgeStructures != nil {
+		serializeEdgeStructures(s, schemas.GraphDataSummary_edgeStructures, v.EdgeStructures)
+	}
+	if v.NodeLabels != nil {
+		serializeNodeLabels(s, schemas.GraphDataSummary_nodeLabels, v.NodeLabels)
+	}
+	if v.NodeProperties != nil {
+		serializeLongValuedMapList(s, schemas.GraphDataSummary_nodeProperties, v.NodeProperties)
+	}
+	if v.NodeStructures != nil {
+		serializeNodeStructures(s, schemas.GraphDataSummary_nodeStructures, v.NodeStructures)
+	}
 	if v.NumEdgeLabels != nil {
 		s.WriteInt64(schemas.GraphDataSummary_numEdgeLabels, *v.NumEdgeLabels)
 	}
@@ -508,6 +579,42 @@ func (v *GraphDataSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GraphDataSummary_totalNodePropertyValues:
 			v.TotalNodePropertyValues = new(int64)
 			return d.ReadInt64(schemas.GraphDataSummary_totalNodePropertyValues, v.TotalNodePropertyValues)
+		}
+		return nil
+	})
+}
+
+// The compute configuration for a graph session.
+type GraphSessionConfiguration struct {
+
+	// The minimum Session Neptune Capacity Units (s-NCUs) available to the graph
+	// session.
+	//
+	// A graph session can burst up to 2x the configured min memory. For example, a
+	// minMemory of 4 can burst up to 8 s-NCUs, and a minMemory of 8 can burst up to
+	// 16 s-NCUs.
+	MinMemory *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *GraphSessionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GraphSessionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GraphSessionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MinMemory != nil {
+		s.WriteInt32(schemas.GraphSessionConfiguration_minMemory, *v.MinMemory)
+	}
+}
+func (v *GraphSessionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GraphSessionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GraphSessionConfiguration_minMemory:
+			v.MinMemory = new(int32)
+			return d.ReadInt32(schemas.GraphSessionConfiguration_minMemory, v.MinMemory)
 		}
 		return nil
 	})
@@ -630,6 +737,10 @@ type GraphSummary struct {
 	// This member is required.
 	Name *string
 
+	// The compute configuration of the graph: either a provisioned graph or a graph
+	// session.
+	ComputeConfiguration ComputeConfiguration
+
 	// If true , deletion protection is enabled for the graph.
 	DeletionProtection *bool
 
@@ -641,6 +752,13 @@ type GraphSummary struct {
 
 	// The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the
 	// graph.
+	//
+	// This field is deprecated. For backward compatibility, it returns memory for a
+	// provisionedGraph and minMemory for a graphSession . Use computeConfiguration
+	// instead.
+	//
+	// Deprecated: ProvisionedMemory is deprecated. Refer to ComputeConfiguration
+	// instead.
 	ProvisionedMemory *int32
 
 	// If true , the graph has a public endpoint, otherwise not.
@@ -664,6 +782,9 @@ func (v *GraphSummary) Serialize(s smithy.ShapeSerializer) {
 func (v *GraphSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.GraphSummary_arn, *v.Arn)
+	}
+	if v.ComputeConfiguration != nil {
+		serializeComputeConfiguration(s, schemas.GraphSummary_computeConfiguration, v.ComputeConfiguration)
 	}
 	if v.DeletionProtection != nil {
 		s.WriteBool(schemas.GraphSummary_deletionProtection, *v.DeletionProtection)
@@ -699,6 +820,8 @@ func (v *GraphSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GraphSummary_arn:
 			v.Arn = new(string)
 			return d.ReadString(schemas.GraphSummary_arn, v.Arn)
+		case schemas.GraphSummary_computeConfiguration:
+			return deserializeComputeConfiguration(d, schemas.GraphSummary_computeConfiguration, &v.ComputeConfiguration)
 		case schemas.GraphSummary_deletionProtection:
 			v.DeletionProtection = new(bool)
 			return d.ReadBool(schemas.GraphSummary_deletionProtection, v.DeletionProtection)
@@ -1077,8 +1200,12 @@ func (v *NodeStructure) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Count != nil {
 		s.WriteInt64(schemas.NodeStructure_count, *v.Count)
 	}
-	serializeOutgoingEdgeLabels(s, schemas.NodeStructure_distinctOutgoingEdgeLabels, v.DistinctOutgoingEdgeLabels)
-	serializeNodeProperties(s, schemas.NodeStructure_nodeProperties, v.NodeProperties)
+	if v.DistinctOutgoingEdgeLabels != nil {
+		serializeOutgoingEdgeLabels(s, schemas.NodeStructure_distinctOutgoingEdgeLabels, v.DistinctOutgoingEdgeLabels)
+	}
+	if v.NodeProperties != nil {
+		serializeNodeProperties(s, schemas.NodeStructure_nodeProperties, v.NodeProperties)
+	}
 }
 func (v *NodeStructure) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NodeStructure, func(s *smithy.Schema) error {
@@ -1129,7 +1256,9 @@ func (v *PrivateGraphEndpointSummary) SerializeMembers(s smithy.ShapeSerializer)
 	if v.Status != "" {
 		s.WriteString(schemas.PrivateGraphEndpointSummary_status, string(v.Status))
 	}
-	serializeSubnetIds(s, schemas.PrivateGraphEndpointSummary_subnetIds, v.SubnetIds)
+	if v.SubnetIds != nil {
+		serializeSubnetIds(s, schemas.PrivateGraphEndpointSummary_subnetIds, v.SubnetIds)
+	}
 	if v.VpcEndpointId != nil {
 		s.WriteString(schemas.PrivateGraphEndpointSummary_vpcEndpointId, *v.VpcEndpointId)
 	}
@@ -1155,6 +1284,40 @@ func (v *PrivateGraphEndpointSummary) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.PrivateGraphEndpointSummary_vpcId:
 			v.VpcId = new(string)
 			return d.ReadString(schemas.PrivateGraphEndpointSummary_vpcId, v.VpcId)
+		}
+		return nil
+	})
+}
+
+// The compute configuration for a provisioned graph.
+type ProvisionedGraphConfiguration struct {
+
+	// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the
+	// graph.
+	//
+	// This member is required.
+	Memory *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProvisionedGraphConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProvisionedGraphConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProvisionedGraphConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Memory != nil {
+		s.WriteInt32(schemas.ProvisionedGraphConfiguration_memory, *v.Memory)
+	}
+}
+func (v *ProvisionedGraphConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProvisionedGraphConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProvisionedGraphConfiguration_memory:
+			v.Memory = new(int32)
+			return d.ReadInt32(schemas.ProvisionedGraphConfiguration_memory, v.Memory)
 		}
 		return nil
 	})
@@ -1278,4 +1441,5 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isImportOptions() {}
+func (*UnknownUnionMember) isComputeConfiguration() {}
+func (*UnknownUnionMember) isImportOptions()        {}

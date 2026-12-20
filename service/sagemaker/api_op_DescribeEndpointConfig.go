@@ -79,6 +79,9 @@ type DescribeEndpointConfigOutput struct {
 	// [CreateEndpointConfig]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html
 	AsyncInferenceConfig *types.AsyncInferenceConfig
 
+	// The cross-Region traffic cap, if the endpoint configuration sets one.
+	CrossRegionTrafficConfig *types.CrossRegionTrafficConfig
+
 	// Configuration to control how SageMaker AI captures inference data.
 	DataCaptureConfig *types.DataCaptureConfig
 
@@ -105,6 +108,9 @@ type DescribeEndpointConfigOutput struct {
 	// at this endpoint in shadow mode with production traffic replicated from the
 	// model specified on ProductionVariants .
 	ShadowProductionVariants []types.ProductionVariant
+
+	// The tracing configuration, if the endpoint configuration sets one.
+	TracingConfig *types.TracingConfig
 
 	// Specifies an Amazon Virtual Private Cloud (VPC) that your SageMaker jobs,
 	// hosted models, and compute resources have access to. You can control access to
@@ -133,6 +139,11 @@ func (v *DescribeEndpointConfigOutput) SerializeMembers(s smithy.ShapeSerializer
 	}
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.DescribeEndpointConfigOutput_CreationTime, *v.CreationTime)
+	}
+	if v.CrossRegionTrafficConfig != nil {
+		s.WriteStruct(schemas.DescribeEndpointConfigOutput_CrossRegionTrafficConfig)
+		v.CrossRegionTrafficConfig.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DataCaptureConfig != nil {
 		s.WriteStruct(schemas.DescribeEndpointConfigOutput_DataCaptureConfig)
@@ -164,8 +175,17 @@ func (v *DescribeEndpointConfigOutput) SerializeMembers(s smithy.ShapeSerializer
 		v.MetricsConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeProductionVariantList(s, schemas.DescribeEndpointConfigOutput_ProductionVariants, v.ProductionVariants)
-	serializeProductionVariantList(s, schemas.DescribeEndpointConfigOutput_ShadowProductionVariants, v.ShadowProductionVariants)
+	if v.ProductionVariants != nil {
+		serializeProductionVariantList(s, schemas.DescribeEndpointConfigOutput_ProductionVariants, v.ProductionVariants)
+	}
+	if v.ShadowProductionVariants != nil {
+		serializeProductionVariantList(s, schemas.DescribeEndpointConfigOutput_ShadowProductionVariants, v.ShadowProductionVariants)
+	}
+	if v.TracingConfig != nil {
+		s.WriteStruct(schemas.DescribeEndpointConfigOutput_TracingConfig)
+		v.TracingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.VpcConfig != nil {
 		s.WriteStruct(schemas.DescribeEndpointConfigOutput_VpcConfig)
 		v.VpcConfig.SerializeMembers(s)
@@ -181,6 +201,9 @@ func (v *DescribeEndpointConfigOutput) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.DescribeEndpointConfigOutput_CreationTime:
 			v.CreationTime = new(time.Time)
 			return d.ReadTime(schemas.DescribeEndpointConfigOutput_CreationTime, v.CreationTime)
+		case schemas.DescribeEndpointConfigOutput_CrossRegionTrafficConfig:
+			v.CrossRegionTrafficConfig = &types.CrossRegionTrafficConfig{}
+			return v.CrossRegionTrafficConfig.Deserialize(d)
 		case schemas.DescribeEndpointConfigOutput_DataCaptureConfig:
 			v.DataCaptureConfig = &types.DataCaptureConfig{}
 			return v.DataCaptureConfig.Deserialize(d)
@@ -209,6 +232,9 @@ func (v *DescribeEndpointConfigOutput) Deserialize(d smithy.ShapeDeserializer) e
 			return deserializeProductionVariantList(d, schemas.DescribeEndpointConfigOutput_ProductionVariants, &v.ProductionVariants)
 		case schemas.DescribeEndpointConfigOutput_ShadowProductionVariants:
 			return deserializeProductionVariantList(d, schemas.DescribeEndpointConfigOutput_ShadowProductionVariants, &v.ShadowProductionVariants)
+		case schemas.DescribeEndpointConfigOutput_TracingConfig:
+			v.TracingConfig = &types.TracingConfig{}
+			return v.TracingConfig.Deserialize(d)
 		case schemas.DescribeEndpointConfigOutput_VpcConfig:
 			v.VpcConfig = &types.VpcConfig{}
 			return v.VpcConfig.Deserialize(d)

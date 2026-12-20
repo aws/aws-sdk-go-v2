@@ -215,7 +215,9 @@ func (v *Anomaly) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MonitorArn != nil {
 		s.WriteString(schemas.Anomaly_MonitorArn, *v.MonitorArn)
 	}
-	serializeRootCauses(s, schemas.Anomaly_RootCauses, v.RootCauses)
+	if v.RootCauses != nil {
+		serializeRootCauses(s, schemas.Anomaly_RootCauses, v.RootCauses)
+	}
 }
 func (v *Anomaly) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Anomaly, func(s *smithy.Schema) error {
@@ -615,8 +617,12 @@ func (v *AnomalySubscription) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Frequency != "" {
 		s.WriteString(schemas.AnomalySubscription_Frequency, string(v.Frequency))
 	}
-	serializeMonitorArnList(s, schemas.AnomalySubscription_MonitorArnList, v.MonitorArnList)
-	serializeSubscribers(s, schemas.AnomalySubscription_Subscribers, v.Subscribers)
+	if v.MonitorArnList != nil {
+		serializeMonitorArnList(s, schemas.AnomalySubscription_MonitorArnList, v.MonitorArnList)
+	}
+	if v.Subscribers != nil {
+		serializeSubscribers(s, schemas.AnomalySubscription_Subscribers, v.Subscribers)
+	}
 	if v.SubscriptionArn != nil {
 		s.WriteString(schemas.AnomalySubscription_SubscriptionArn, *v.SubscriptionArn)
 	}
@@ -774,15 +780,19 @@ type CostAllocationTag struct {
 	// This member is required.
 	TagKey *string
 
-	// The type of cost allocation tag. You can use AWSGenerated or UserDefined type
-	// tags. AWSGenerated type tags are tags that Amazon Web Services defines and
-	// applies to support Amazon Web Services resources for cost allocation purposes.
-	// UserDefined type tags are tags that you define, create, and apply to resources.
+	// The tag type depends on the key:
+	//
+	// AWSGenerated The key starts with aws: . Amazon Web Services defines and applies
+	// these tags to supported Amazon Web Services resources for cost allocation
+	// purposes.
+	//
+	// UserDefined The key doesn't start with aws: .
 	//
 	// This member is required.
 	Type CostAllocationTagType
 
-	// The last date that the tag was either activated or deactivated.
+	// The tag status last changed on this date. This field is empty if the tag status
+	// has never changed.
 	LastUpdatedDate *string
 
 	// The last month that the tag was used on an Amazon Web Services resource.
@@ -927,7 +937,9 @@ type CostAllocationTagStatusEntry struct {
 	// This member is required.
 	Status CostAllocationTagStatus
 
-	// The key for the cost allocation tag.
+	// The key identifies the cost allocation tag. Use the key exactly as
+	// ListCostAllocationTags returns it. Tag keys are case sensitive, and some tag
+	// types have a prefix in the key.
 	//
 	// This member is required.
 	TagKey *string
@@ -979,8 +991,8 @@ type CostAndUsageComparison struct {
 	//
 	//   - Simple dimension values.
 	//
-	//   - There are three types of simple dimension values: CostCategories , Tags ,
-	//   and Dimensions .
+	//   - There are four types of simple dimension values: CostCategories , Tags ,
+	//   Dimensions , and ProductAttributes .
 	//
 	//   - Specify the CostCategories field to define a filter that acts on Cost
 	//   Categories.
@@ -989,6 +1001,13 @@ type CostAndUsageComparison struct {
 	//
 	//   - Specify the Dimensions field to define a filter that acts on the [DimensionValues]
 	//   DimensionValues .
+	//
+	//   - Specify the ProductAttributes field to define a filter that acts on the
+	//   product attributes of supported services, such as Amazon Bedrock. Only
+	//   GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
+	//   COST_AND_USAGE context), GetTags , GetCostCategories , and CostCategoryRule
+	//   support ProductAttributes . For the supported services, keys and SERVICE
+	//   filter rules, see [ProductAttributeValues]ProductAttributeValues .
 	//
 	//   - For each filter type, you can set the dimension name and values for the
 	//   filters that you plan to use.
@@ -1045,6 +1064,7 @@ type CostAndUsageComparison struct {
 	// and OR aren't supported. Dimensions are limited to LINKED_ACCOUNT .
 	//
 	// [DimensionValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html
+	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	CostAndUsageSelector *Expression
 
 	// A mapping of metric names to their comparison values.
@@ -1065,7 +1085,9 @@ func (v *CostAndUsageComparison) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CostAndUsageSelector.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeComparisonMetrics(s, schemas.CostAndUsageComparison_Metrics, v.Metrics)
+	if v.Metrics != nil {
+		serializeComparisonMetrics(s, schemas.CostAndUsageComparison_Metrics, v.Metrics)
+	}
 }
 func (v *CostAndUsageComparison) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CostAndUsageComparison, func(s *smithy.Schema) error {
@@ -1150,12 +1172,18 @@ func (v *CostCategory) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.CostCategory_Name, *v.Name)
 	}
-	serializeCostCategoryProcessingStatusList(s, schemas.CostCategory_ProcessingStatus, v.ProcessingStatus)
+	if v.ProcessingStatus != nil {
+		serializeCostCategoryProcessingStatusList(s, schemas.CostCategory_ProcessingStatus, v.ProcessingStatus)
+	}
 	if v.RuleVersion != "" {
 		s.WriteString(schemas.CostCategory_RuleVersion, string(v.RuleVersion))
 	}
-	serializeCostCategoryRulesList(s, schemas.CostCategory_Rules, v.Rules)
-	serializeCostCategorySplitChargeRulesList(s, schemas.CostCategory_SplitChargeRules, v.SplitChargeRules)
+	if v.Rules != nil {
+		serializeCostCategoryRulesList(s, schemas.CostCategory_Rules, v.Rules)
+	}
+	if v.SplitChargeRules != nil {
+		serializeCostCategorySplitChargeRulesList(s, schemas.CostCategory_SplitChargeRules, v.SplitChargeRules)
+	}
 }
 func (v *CostCategory) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CostCategory, func(s *smithy.Schema) error {
@@ -1202,7 +1230,9 @@ func (v *CostCategory) Deserialize(d smithy.ShapeDeserializer) error {
 // the tag dimension and specify the tag key to use.
 type CostCategoryInheritedValueDimension struct {
 
-	// The key to extract cost category values.
+	// The key to extract cost category values. When DimensionName is TAG , you must
+	// specify DimensionKey as the tag key. The tag key can be up to 128 characters.
+	// Don't specify DimensionKey when DimensionName is LINKED_ACCOUNT_NAME .
 	DimensionKey *string
 
 	// The name of the dimension that's used to group costs.
@@ -1300,7 +1330,7 @@ func (v *CostCategoryProcessingStatus) Deserialize(d smithy.ShapeDeserializer) e
 // the Cost Category.
 //
 // You can use this information to retrieve the full cost category information
-// using DescribeCostCategory .
+// using DescribeCostCategoryDefinition .
 type CostCategoryReference struct {
 
 	// The unique identifier for your cost category.
@@ -1325,7 +1355,9 @@ type CostCategoryReference struct {
 	// cost category.
 	ProcessingStatus []CostCategoryProcessingStatus
 
-	//  The resource types supported by a specific cost category.
+	//  The resource types supported by a specific cost category. The valid values are
+	// billing:rispgroupsharing , billing:billingview , billing:creditsharing ,
+	// billing:benefitlevelsharing , and billing:benefitgroupsharing .
 	SupportedResourceTypes []string
 
 	// A list of unique cost category values in a specific cost category.
@@ -1359,9 +1391,15 @@ func (v *CostCategoryReference) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NumberOfRules != 0 {
 		s.WriteInt32(schemas.CostCategoryReference_NumberOfRules, v.NumberOfRules)
 	}
-	serializeCostCategoryProcessingStatusList(s, schemas.CostCategoryReference_ProcessingStatus, v.ProcessingStatus)
-	serializeResourceTypes(s, schemas.CostCategoryReference_SupportedResourceTypes, v.SupportedResourceTypes)
-	serializeCostCategoryValuesList(s, schemas.CostCategoryReference_Values, v.Values)
+	if v.ProcessingStatus != nil {
+		serializeCostCategoryProcessingStatusList(s, schemas.CostCategoryReference_ProcessingStatus, v.ProcessingStatus)
+	}
+	if v.SupportedResourceTypes != nil {
+		serializeResourceTypes(s, schemas.CostCategoryReference_SupportedResourceTypes, v.SupportedResourceTypes)
+	}
+	if v.Values != nil {
+		serializeCostCategoryValuesList(s, schemas.CostCategoryReference_Values, v.Values)
+	}
 }
 func (v *CostCategoryReference) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CostCategoryReference, func(s *smithy.Schema) error {
@@ -1404,7 +1442,12 @@ type CostCategoryResourceAssociation struct {
 	// The unique name of the cost category.
 	CostCategoryName *string
 
-	//  The unique identifier for an associated resource.
+	//  The unique identifier for an associated resource. For benefit level sharing,
+	// the ARN is arn:aws:billing:::benefitlevelsharing/// or
+	// arn:aws:billing:::benefitlevelsharing/credit/ . For a Reserved Instance,  is
+	// the management account. For a Savings Plan, it's the account that owns the
+	// Savings Plan. For benefit group sharing, the ARN is
+	// arn:aws:billing:::benefitgroupsharing// .
 	ResourceArn *string
 
 	noSmithyDocumentSerde
@@ -1453,17 +1496,36 @@ type CostCategoryRule struct {
 	// dimension.
 	InheritedValue *CostCategoryInheritedValueDimension
 
-	// An [Expression] object used to categorize costs. This supports dimensions, tags, and nested
-	// expressions. Currently the only dimensions supported are LINKED_ACCOUNT ,
+	// An [Expression] object used to categorize costs. This supports dimensions, tags, cost
+	// categories, product attributes, and nested expressions. You must specify Rule
+	// for REGULAR rules. Don't specify it for INHERITED_VALUE rules.
 	//
-	// SERVICE_CODE , RECORD_TYPE , LINKED_ACCOUNT_NAME , REGION , and USAGE_TYPE .
+	// The supported dimensions are LINKED_ACCOUNT , LINKED_ACCOUNT_NAME , SERVICE ,
+	// SERVICE_CODE , RECORD_TYPE , REGION , USAGE_TYPE , and BILLING_ENTITY .
+	//
+	// SERVICE is the service name that Amazon Web Services Cost Explorer shows, such
+	// as EC2 - Other . SERVICE_CODE is the product code as shown in the Amazon Web
+	// Services Cost and Usage Report, such as AmazonEC2 . They are separate dimensions.
+	//
+	// Tags, cost categories, product attributes, and the LINKED_ACCOUNT_NAME , SERVICE
+	// , and USAGE_TYPE dimensions support the CONTAINS , STARTS_WITH , and ENDS_WITH
+	// match options. Only tags support the ABSENT match option.
+	//
+	// For the product attribute keys and how product attribute conditions match, see [Product attributes]
+	// in the Billing and Cost Management User Guide.
+	//
+	// For more information about supported dimensions and operations, see [Supported dimensions] and [Supported operations] in
+	// the Billing and Cost Management User Guide.
 	//
 	// RECORD_TYPE is a dimension used for Cost Explorer APIs, and is also supported
 	// for cost category expressions. This dimension uses different terms, depending on
 	// whether you're using the console or API/JSON editor. For a detailed comparison,
 	// see [Term Comparisons]in the Billing and Cost Management User Guide.
 	//
+	// [Supported dimensions]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-dimensions
+	// [Product attributes]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-product-attributes
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
+	// [Supported operations]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-ops
 	// [Term Comparisons]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-terms
 	Rule *Expression
 
@@ -1476,7 +1538,10 @@ type CostCategoryRule struct {
 	// then choose the tag dimension and specify the tag key to use.
 	Type CostCategoryRuleType
 
-	// The default value for the cost category.
+	// The cost category value that Amazon Web Services assigns to a cost when the
+	// cost matches the Rule expression. You must specify Value for REGULAR rules.
+	// Don't specify it for INHERITED_VALUE rules. These rules take their value from
+	// InheritedValue .
 	Value *string
 
 	noSmithyDocumentSerde
@@ -1537,13 +1602,13 @@ type CostCategorySplitChargeRule struct {
 	// The method that's used to define how to split your source costs across your
 	// targets.
 	//
-	// Proportional - Allocates charges across your targets based on the proportional
+	// Proportional – Allocates charges across your targets based on the proportional
 	// weighted cost of each target.
 	//
-	// Fixed - Allocates charges across your targets based on your defined allocation
+	// Fixed – Allocates charges across your targets based on your defined allocation
 	// percentage.
 	//
-	// > Even - Allocates costs evenly across all targets.
+	// Even – Allocates costs evenly across all targets.
 	//
 	// This member is required.
 	Method CostCategorySplitChargeMethod
@@ -1563,6 +1628,11 @@ type CostCategorySplitChargeRule struct {
 
 	// The parameters for a split charge method. This is only required for the FIXED
 	// method.
+	//
+	// For the FIXED method, specify one ALLOCATION_PERCENTAGES parameter with one
+	// value for each target, in the same order as Targets . Each value must be a
+	// positive number, and the values must add up to 100. Use ALLOCATION_PERCENTAGES
+	// only with the FIXED method.
 	Parameters []CostCategorySplitChargeRuleParameter
 
 	noSmithyDocumentSerde
@@ -1578,11 +1648,15 @@ func (v *CostCategorySplitChargeRule) SerializeMembers(s smithy.ShapeSerializer)
 	if v.Method != "" {
 		s.WriteString(schemas.CostCategorySplitChargeRule_Method, string(v.Method))
 	}
-	serializeCostCategorySplitChargeRuleParametersList(s, schemas.CostCategorySplitChargeRule_Parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeCostCategorySplitChargeRuleParametersList(s, schemas.CostCategorySplitChargeRule_Parameters, v.Parameters)
+	}
 	if v.Source != nil {
 		s.WriteString(schemas.CostCategorySplitChargeRule_Source, *v.Source)
 	}
-	serializeCostCategorySplitChargeRuleTargetsList(s, schemas.CostCategorySplitChargeRule_Targets, v.Targets)
+	if v.Targets != nil {
+		serializeCostCategorySplitChargeRuleTargetsList(s, schemas.CostCategorySplitChargeRule_Targets, v.Targets)
+	}
 }
 func (v *CostCategorySplitChargeRule) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CostCategorySplitChargeRule, func(s *smithy.Schema) error {
@@ -1614,7 +1688,8 @@ type CostCategorySplitChargeRuleParameter struct {
 	// This member is required.
 	Type CostCategorySplitChargeRuleParameterType
 
-	// The parameter values.
+	// The parameter values. For ALLOCATION_PERCENTAGES , specify one percentage for
+	// each target, in the same order as Targets . The percentages must add up to 100.
 	//
 	// This member is required.
 	Values []string
@@ -1632,7 +1707,9 @@ func (v *CostCategorySplitChargeRuleParameter) SerializeMembers(s smithy.ShapeSe
 	if v.Type != "" {
 		s.WriteString(schemas.CostCategorySplitChargeRuleParameter_Type, string(v.Type))
 	}
-	serializeCostCategorySplitChargeRuleParameterValuesList(s, schemas.CostCategorySplitChargeRuleParameter_Values, v.Values)
+	if v.Values != nil {
+		serializeCostCategorySplitChargeRuleParameterValuesList(s, schemas.CostCategorySplitChargeRuleParameter_Values, v.Values)
+	}
 }
 func (v *CostCategorySplitChargeRuleParameter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CostCategorySplitChargeRuleParameter, func(s *smithy.Schema) error {
@@ -1653,21 +1730,36 @@ func (v *CostCategorySplitChargeRuleParameter) Deserialize(d smithy.ShapeDeseria
 
 // The Cost Categories values used for filtering the costs.
 //
-// If Values and Key are not specified, the ABSENT MatchOption is applied to all
-// Cost Categories. That is, it filters on resources that aren't mapped to any Cost
-// Categories.
+// In operations that support ABSENT , such as GetCostAndUsage , you can filter on
+// resources that aren't mapped to any Cost Categories. Set MatchOptions to ABSENT
+// and omit Key and Values . Not all operations support ABSENT . For example,
+// GetReservationCoverage , GetSavingsPlansCoverage , and cost category rules don't.
 //
-// If Values is provided and Key isn't specified, the ABSENT MatchOption is
-// applied to the Cost Categories Key only. That is, it filters on resources
-// without the given Cost Categories key.
+// To filter on resources without a given Cost Categories key, set MatchOptions to
+// ABSENT , specify the Key , and omit Values .
+//
+// A Key without Values doesn't apply ABSENT . In Cost Explorer operations such as
+// GetCostAndUsage , unless MatchOptions includes ABSENT , you must specify both
+// Key and Values , or the request fails with a ValidationException .
+//
+// If MatchOptions includes ABSENT and you also specify Values , the request fails
+// with a ValidationException .
 type CostCategoryValues struct {
 
 	// The unique name of the cost category.
 	Key *string
 
-	// The match options that you can use to filter your results. MatchOptions is only
-	// applicable for actions related to cost category. The default values for
-	// MatchOptions is EQUALS and CASE_SENSITIVE .
+	// The match options that you can use to filter your results. The supported values
+	// depend on the operation. Refer to the documentation for each specific API to see
+	// what is supported. For example, GetCostAndUsage supports the following values:
+	//
+	//   - EQUALS - Matches values exactly.
+	//
+	//   - ABSENT - Matches costs that don't have a value for the key.
+	//
+	//   - CASE_SENSITIVE - Matches values with case sensitivity.
+	//
+	// The default values for MatchOptions are EQUALS and CASE_SENSITIVE .
 	MatchOptions []MatchOption
 
 	// The specific value of the cost category.
@@ -1686,8 +1778,12 @@ func (v *CostCategoryValues) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Key != nil {
 		s.WriteString(schemas.CostCategoryValues_Key, *v.Key)
 	}
-	serializeMatchOptions(s, schemas.CostCategoryValues_MatchOptions, v.MatchOptions)
-	serializeValues(s, schemas.CostCategoryValues_Values, v.Values)
+	if v.MatchOptions != nil {
+		serializeMatchOptions(s, schemas.CostCategoryValues_MatchOptions, v.MatchOptions)
+	}
+	if v.Values != nil {
+		serializeValues(s, schemas.CostCategoryValues_Values, v.Values)
+	}
 }
 func (v *CostCategoryValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CostCategoryValues, func(s *smithy.Schema) error {
@@ -1723,8 +1819,8 @@ type CostComparisonDriver struct {
 	//
 	//   - Simple dimension values.
 	//
-	//   - There are three types of simple dimension values: CostCategories , Tags ,
-	//   and Dimensions .
+	//   - There are four types of simple dimension values: CostCategories , Tags ,
+	//   Dimensions , and ProductAttributes .
 	//
 	//   - Specify the CostCategories field to define a filter that acts on Cost
 	//   Categories.
@@ -1733,6 +1829,13 @@ type CostComparisonDriver struct {
 	//
 	//   - Specify the Dimensions field to define a filter that acts on the [DimensionValues]
 	//   DimensionValues .
+	//
+	//   - Specify the ProductAttributes field to define a filter that acts on the
+	//   product attributes of supported services, such as Amazon Bedrock. Only
+	//   GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
+	//   COST_AND_USAGE context), GetTags , GetCostCategories , and CostCategoryRule
+	//   support ProductAttributes . For the supported services, keys and SERVICE
+	//   filter rules, see [ProductAttributeValues]ProductAttributeValues .
 	//
 	//   - For each filter type, you can set the dimension name and values for the
 	//   filters that you plan to use.
@@ -1789,6 +1892,7 @@ type CostComparisonDriver struct {
 	// and OR aren't supported. Dimensions are limited to LINKED_ACCOUNT .
 	//
 	// [DimensionValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html
+	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	CostSelector *Expression
 
 	// A mapping of metric names to their comparison values.
@@ -1804,13 +1908,17 @@ func (v *CostComparisonDriver) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CostComparisonDriver) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCostDrivers(s, schemas.CostComparisonDriver_CostDrivers, v.CostDrivers)
+	if v.CostDrivers != nil {
+		serializeCostDrivers(s, schemas.CostComparisonDriver_CostDrivers, v.CostDrivers)
+	}
 	if v.CostSelector != nil {
 		s.WriteStruct(schemas.CostComparisonDriver_CostSelector)
 		v.CostSelector.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeComparisonMetrics(s, schemas.CostComparisonDriver_Metrics, v.Metrics)
+	if v.Metrics != nil {
+		serializeComparisonMetrics(s, schemas.CostComparisonDriver_Metrics, v.Metrics)
+	}
 }
 func (v *CostComparisonDriver) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CostComparisonDriver, func(s *smithy.Schema) error {
@@ -1857,7 +1965,9 @@ func (v *CostDriver) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CostDriver) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeComparisonMetrics(s, schemas.CostDriver_Metrics, v.Metrics)
+	if v.Metrics != nil {
+		serializeComparisonMetrics(s, schemas.CostDriver_Metrics, v.Metrics)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.CostDriver_Name, *v.Name)
 	}
@@ -1884,7 +1994,8 @@ func (v *CostDriver) Deserialize(d smithy.ShapeDeserializer) error {
 // The amount of instance usage that a reservation covered.
 type Coverage struct {
 
-	// The amount of cost that the reservation covered.
+	// The cost of the On-Demand Instance usage that reservations didn't cover, at
+	// public On-Demand rates.
 	CoverageCost *CoverageCost
 
 	// The amount of instance usage that the reservation covered, in hours.
@@ -1958,7 +2069,9 @@ func (v *CoverageByTime) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CoverageByTime) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeReservationCoverageGroups(s, schemas.CoverageByTime_Groups, v.Groups)
+	if v.Groups != nil {
+		serializeReservationCoverageGroups(s, schemas.CoverageByTime_Groups, v.Groups)
+	}
 	if v.TimePeriod != nil {
 		s.WriteStruct(schemas.CoverageByTime_TimePeriod)
 		v.TimePeriod.SerializeMembers(s)
@@ -1986,10 +2099,13 @@ func (v *CoverageByTime) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// How much it costs to run an instance.
+// The cost of the On-Demand Instance usage that reservations didn't cover.
 type CoverageCost struct {
 
-	// How much an On-Demand Instance costs.
+	// The cost of the On-Demand Instance usage that reservations didn't cover (the
+	// usage in OnDemandHours ), at public On-Demand rates. It doesn't include Spot
+	// usage or usage that Savings Plans covered. This isn't your billed cost. It's 0
+	// for usage that has no public On-Demand rate.
 	OnDemandCost *string
 
 	noSmithyDocumentSerde
@@ -2225,7 +2341,9 @@ func (v *CurrentInstance) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SavingsPlansCoveredHoursInLookbackPeriod != nil {
 		s.WriteString(schemas.CurrentInstance_SavingsPlansCoveredHoursInLookbackPeriod, *v.SavingsPlansCoveredHoursInLookbackPeriod)
 	}
-	serializeTagValuesList(s, schemas.CurrentInstance_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagValuesList(s, schemas.CurrentInstance_Tags, v.Tags)
+	}
 	if v.TotalRunningHoursInLookbackPeriod != nil {
 		s.WriteString(schemas.CurrentInstance_TotalRunningHoursInLookbackPeriod, *v.TotalRunningHoursInLookbackPeriod)
 	}
@@ -2334,15 +2452,21 @@ type DimensionValues struct {
 	// ANOMALY_TOTAL_IMPACT_ABSOLUTE and ANOMALY_TOTAL_IMPACT_PERCENTAGE can only be
 	// used in [AnomalySubscriptions].
 	//
+	// Use PRODUCT_ATTRIBUTE only as the Dimension in GetDimensionValues . To filter or
+	// group by product attributes, use the ProductAttributes field of Expression or
+	// the PRODUCT_ATTRIBUTE group type.
+	//
 	// [AnomalySubscriptions]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html
 	// [CostCategoryRule]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html
 	Key Dimension
 
 	// The match options that you can use to filter your results.
 	//
-	// MatchOptions is only applicable for actions related to cost category and
-	// Anomaly Subscriptions. Refer to the documentation for each specific API to see
-	// what is supported.
+	// The supported MatchOptions values depend on the operation. Refer to the
+	// documentation for each specific API to see what is supported. For example, for
+	// Dimensions filters, GetCostAndUsage supports only EQUALS and CASE_SENSITIVE .
+	// Other match options are supported only by specific operations, such as cost
+	// category rules and anomaly subscriptions.
 	//
 	// The default values for MatchOptions are EQUALS and CASE_SENSITIVE .
 	MatchOptions []MatchOption
@@ -2364,8 +2488,12 @@ func (v *DimensionValues) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Key != "" {
 		s.WriteString(schemas.DimensionValues_Key, string(v.Key))
 	}
-	serializeMatchOptions(s, schemas.DimensionValues_MatchOptions, v.MatchOptions)
-	serializeValues(s, schemas.DimensionValues_Values, v.Values)
+	if v.MatchOptions != nil {
+		serializeMatchOptions(s, schemas.DimensionValues_MatchOptions, v.MatchOptions)
+	}
+	if v.Values != nil {
+		serializeValues(s, schemas.DimensionValues_Values, v.Values)
+	}
 }
 func (v *DimensionValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DimensionValues, func(s *smithy.Schema) error {
@@ -2406,7 +2534,9 @@ func (v *DimensionValuesWithAttributes) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DimensionValuesWithAttributes) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributes(s, schemas.DimensionValuesWithAttributes_Attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeAttributes(s, schemas.DimensionValuesWithAttributes_Attributes, v.Attributes)
+	}
 	if v.Value != nil {
 		s.WriteString(schemas.DimensionValuesWithAttributes_Value, *v.Value)
 	}
@@ -3054,8 +3184,8 @@ func (v *ESInstanceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 //
 //   - Simple dimension values.
 //
-//   - There are three types of simple dimension values: CostCategories , Tags ,
-//     and Dimensions .
+//   - There are four types of simple dimension values: CostCategories , Tags ,
+//     Dimensions , and ProductAttributes .
 //
 //   - Specify the CostCategories field to define a filter that acts on Cost
 //     Categories.
@@ -3064,6 +3194,13 @@ func (v *ESInstanceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 //
 //   - Specify the Dimensions field to define a filter that acts on the [DimensionValues]
 //     DimensionValues .
+//
+//   - Specify the ProductAttributes field to define a filter that acts on the
+//     product attributes of supported services, such as Amazon Bedrock. Only
+//     GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
+//     COST_AND_USAGE context), GetTags , GetCostCategories , and CostCategoryRule
+//     support ProductAttributes . For the supported services, keys and SERVICE
+//     filter rules, see [ProductAttributeValues]ProductAttributeValues .
 //
 //   - For each filter type, you can set the dimension name and values for the
 //     filters that you plan to use.
@@ -3122,6 +3259,7 @@ func (v *ESInstanceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 // and OR aren't supported. Dimensions are limited to LINKED_ACCOUNT .
 //
 // [DimensionValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html
+// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 type Expression struct {
 
 	// Return results that match both Dimension objects.
@@ -3139,6 +3277,18 @@ type Expression struct {
 	// Return results that match either Dimension object.
 	Or []Expression
 
+	// The filter that's based on ProductAttributeValues . Use it to filter the costs
+	// of supported services, such as Amazon Bedrock, by product attributes. The
+	// following operations support this filter: GetCostAndUsage ,
+	// GetCostAndUsageWithResources , GetDimensionValues (in the COST_AND_USAGE
+	// context), GetTags , and GetCostCategories . Cost category rules also support
+	// product attributes. For more information, see [CostCategoryRule]. For the supported services and
+	// keys, see [ProductAttributeValues]ProductAttributeValues .
+	//
+	// [CostCategoryRule]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html
+	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
+	ProductAttributes *ProductAttributeValues
+
 	// The specific Tag to use for Expression .
 	Tags *TagValues
 
@@ -3152,7 +3302,9 @@ func (v *Expression) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Expression) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeExpressions(s, schemas.Expression_And, v.And)
+	if v.And != nil {
+		serializeExpressions(s, schemas.Expression_And, v.And)
+	}
 	if v.CostCategories != nil {
 		s.WriteStruct(schemas.Expression_CostCategories)
 		v.CostCategories.SerializeMembers(s)
@@ -3168,7 +3320,14 @@ func (v *Expression) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Not.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeExpressions(s, schemas.Expression_Or, v.Or)
+	if v.Or != nil {
+		serializeExpressions(s, schemas.Expression_Or, v.Or)
+	}
+	if v.ProductAttributes != nil {
+		s.WriteStruct(schemas.Expression_ProductAttributes)
+		v.ProductAttributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Tags != nil {
 		s.WriteStruct(schemas.Expression_Tags)
 		v.Tags.SerializeMembers(s)
@@ -3191,6 +3350,9 @@ func (v *Expression) Deserialize(d smithy.ShapeDeserializer) error {
 			return v.Not.Deserialize(d)
 		case schemas.Expression_Or:
 			return deserializeExpressions(d, schemas.Expression_Or, &v.Or)
+		case schemas.Expression_ProductAttributes:
+			v.ProductAttributes = &ProductAttributeValues{}
+			return v.ProductAttributes.Deserialize(d)
 		case schemas.Expression_Tags:
 			v.Tags = &TagValues{}
 			return v.Tags.Deserialize(d)
@@ -3351,8 +3513,12 @@ func (v *Group) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Group) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeKeys(s, schemas.Group_Keys, v.Keys)
-	serializeMetrics(s, schemas.Group_Metrics, v.Metrics)
+	if v.Keys != nil {
+		serializeKeys(s, schemas.Group_Keys, v.Keys)
+	}
+	if v.Metrics != nil {
+		serializeMetrics(s, schemas.Group_Metrics, v.Metrics)
+	}
 }
 func (v *Group) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Group, func(s *smithy.Schema) error {
@@ -3699,7 +3865,9 @@ func (v *ModifyRecommendationDetail) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ModifyRecommendationDetail) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTargetInstancesList(s, schemas.ModifyRecommendationDetail_TargetInstances, v.TargetInstances)
+	if v.TargetInstances != nil {
+		serializeTargetInstancesList(s, schemas.ModifyRecommendationDetail_TargetInstances, v.TargetInstances)
+	}
 }
 func (v *ModifyRecommendationDetail) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModifyRecommendationDetail, func(s *smithy.Schema) error {
@@ -3765,6 +3933,126 @@ func (v *NetworkResourceUtilization) Deserialize(d smithy.ShapeDeserializer) err
 		case schemas.NetworkResourceUtilization_NetworkPacketsOutPerSecond:
 			v.NetworkPacketsOutPerSecond = new(string)
 			return d.ReadString(schemas.NetworkResourceUtilization_NetworkPacketsOutPerSecond, v.NetworkPacketsOutPerSecond)
+		}
+		return nil
+	})
+}
+
+// The product attribute values that you can use to filter the costs of supported
+// services. Currently, Amazon Bedrock is the only supported service.
+//
+// The following product attribute keys are available for each supported service:
+//
+//   - Amazon Bedrock
+//
+//   - provider - The model provider, such as Anthropic , Cohere , or OpenAI .
+//
+//   - model - The model, such as Claude Sonnet 5 or Claude Haiku 4.5 .
+//
+//   - inferenceType - The type of inference usage, such as Input tokens or Output
+//     tokens .
+//
+//   - feature - The feature that was used, such as On-demand Inference or Reranker
+//     .
+//
+// The following operations support product attributes: GetCostAndUsage ,
+// GetCostAndUsageWithResources , GetDimensionValues (in the COST_AND_USAGE
+// context), GetTags , and GetCostCategories . Cost category rules also support
+// product attributes. For more information, see [CostCategoryRule].
+//
+// Product attribute data is available for time periods that start on or after
+// September 1, 2026. Requests for earlier time periods that use product attributes
+// fail with a DataUnavailableException .
+//
+// The SERVICE filter rules for product attributes depend on the operation:
+//
+//   - GetCostAndUsage and GetCostAndUsageWithResources - Optional.
+//
+//   - GetDimensionValues - Required when the filter includes ProductAttributes ,
+//     for any Dimension . Otherwise, optional.
+//
+//   - GetTags and GetCostCategories - Required when the filter includes
+//     ProductAttributes .
+//
+// A SERVICE filter must contain only supported services, or the request fails
+// with a ValidationException . Service names are matched exactly. To list them,
+// use GetDimensionValues with Dimension set to SERVICE and the same TimePeriod ,
+// for example with SearchString set to Bedrock .
+//
+// The costs of a supported service can appear under multiple service names. When
+// the SERVICE filter is optional, omit it so that your results include all of
+// those costs.
+//
+// For example, the following Expression filters for the costs of one model: {
+// "ProductAttributes": { "Key": "model", "Values": [ "Claude Sonnet 5" ],
+// "MatchOptions": [ "EQUALS" ] } }
+//
+// [CostCategoryRule]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html
+type ProductAttributeValues struct {
+
+	// The name of the product attribute, such as model . The keys that are available
+	// depend on the service. For the keys of each supported service, see [ProductAttributeValues]
+	// ProductAttributeValues .
+	//
+	// Keys are case-sensitive. A key that doesn't exist doesn't return an error:
+	// EQUALS matches no costs, and ABSENT matches all costs of supported services.
+	//
+	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
+	//
+	// This member is required.
+	Key *string
+
+	// The match options that you can use to filter your results. Valid values:
+	//
+	//   - EQUALS - Matches the values that you specify.
+	//
+	//   - ABSENT - Matches costs that have no value for the key. Omit Values .
+	//
+	//   - CASE_SENSITIVE - Use only with EQUALS . Values are always matched
+	//   case-sensitively.
+	//
+	// Default values are EQUALS and CASE_SENSITIVE .
+	MatchOptions []MatchOption
+
+	// The specific values of the product attribute, such as Claude Sonnet 5 for the
+	// model key. Values are matched exactly, including case. To list the values of a
+	// key, use GetDimensionValues with Dimension set to PRODUCT_ATTRIBUTE and
+	// DimensionKey set to the key.
+	//
+	// To match costs that have no value for the key, set MatchOptions to ABSENT and
+	// omit Values . Otherwise, Values is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProductAttributeValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProductAttributeValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProductAttributeValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.ProductAttributeValues_Key, *v.Key)
+	}
+	if v.MatchOptions != nil {
+		serializeMatchOptions(s, schemas.ProductAttributeValues_MatchOptions, v.MatchOptions)
+	}
+	if v.Values != nil {
+		serializeProductAttributeValueList(s, schemas.ProductAttributeValues_Values, v.Values)
+	}
+}
+func (v *ProductAttributeValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProductAttributeValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProductAttributeValues_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ProductAttributeValues_Key, v.Key)
+		case schemas.ProductAttributeValues_MatchOptions:
+			return deserializeMatchOptions(d, schemas.ProductAttributeValues_MatchOptions, &v.MatchOptions)
+		case schemas.ProductAttributeValues_Values:
+			return deserializeProductAttributeValueList(d, schemas.ProductAttributeValues_Values, &v.Values)
 		}
 		return nil
 	})
@@ -4065,7 +4353,9 @@ func (v *RecommendationDetailData) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LookbackPeriodInDays != "" {
 		s.WriteString(schemas.RecommendationDetailData_LookbackPeriodInDays, string(v.LookbackPeriodInDays))
 	}
-	serializeMetricsOverLookbackPeriod(s, schemas.RecommendationDetailData_MetricsOverLookbackPeriod, v.MetricsOverLookbackPeriod)
+	if v.MetricsOverLookbackPeriod != nil {
+		serializeMetricsOverLookbackPeriod(s, schemas.RecommendationDetailData_MetricsOverLookbackPeriod, v.MetricsOverLookbackPeriod)
+	}
 	if v.OfferingId != nil {
 		s.WriteString(schemas.RecommendationDetailData_OfferingId, *v.OfferingId)
 	}
@@ -4541,7 +4831,9 @@ func (v *ReservationCoverageGroup) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ReservationCoverageGroup) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributes(s, schemas.ReservationCoverageGroup_Attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeAttributes(s, schemas.ReservationCoverageGroup_Attributes, v.Attributes)
+	}
 	if v.Coverage != nil {
 		s.WriteStruct(schemas.ReservationCoverageGroup_Coverage)
 		v.Coverage.SerializeMembers(s)
@@ -4607,7 +4899,9 @@ func (v *ReservationPurchaseRecommendation) SerializeMembers(s smithy.ShapeSeria
 	if v.PaymentOption != "" {
 		s.WriteString(schemas.ReservationPurchaseRecommendation_PaymentOption, string(v.PaymentOption))
 	}
-	serializeReservationPurchaseRecommendationDetails(s, schemas.ReservationPurchaseRecommendation_RecommendationDetails, v.RecommendationDetails)
+	if v.RecommendationDetails != nil {
+		serializeReservationPurchaseRecommendationDetails(s, schemas.ReservationPurchaseRecommendation_RecommendationDetails, v.RecommendationDetails)
+	}
 	if v.RecommendationSummary != nil {
 		s.WriteStruct(schemas.ReservationPurchaseRecommendation_RecommendationSummary)
 		v.RecommendationSummary.SerializeMembers(s)
@@ -5077,7 +5371,9 @@ func (v *ReservationUtilizationGroup) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ReservationUtilizationGroup) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributes(s, schemas.ReservationUtilizationGroup_Attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeAttributes(s, schemas.ReservationUtilizationGroup_Attributes, v.Attributes)
+	}
 	if v.Key != nil {
 		s.WriteString(schemas.ReservationUtilizationGroup_Key, *v.Key)
 	}
@@ -5289,13 +5585,17 @@ func (v *ResultByTime) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Estimated != false {
 		s.WriteBool(schemas.ResultByTime_Estimated, v.Estimated)
 	}
-	serializeGroups(s, schemas.ResultByTime_Groups, v.Groups)
+	if v.Groups != nil {
+		serializeGroups(s, schemas.ResultByTime_Groups, v.Groups)
+	}
 	if v.TimePeriod != nil {
 		s.WriteStruct(schemas.ResultByTime_TimePeriod)
 		v.TimePeriod.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMetrics(s, schemas.ResultByTime_Total, v.Total)
+	if v.Total != nil {
+		serializeMetrics(s, schemas.ResultByTime_Total, v.Total)
+	}
 }
 func (v *ResultByTime) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ResultByTime, func(s *smithy.Schema) error {
@@ -5355,7 +5655,9 @@ func (v *RightsizingRecommendation) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CurrentInstance.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFindingReasonCodes(s, schemas.RightsizingRecommendation_FindingReasonCodes, v.FindingReasonCodes)
+	if v.FindingReasonCodes != nil {
+		serializeFindingReasonCodes(s, schemas.RightsizingRecommendation_FindingReasonCodes, v.FindingReasonCodes)
+	}
 	if v.ModifyRecommendationDetail != nil {
 		s.WriteStruct(schemas.RightsizingRecommendation_ModifyRecommendationDetail)
 		v.ModifyRecommendationDetail.SerializeMembers(s)
@@ -5859,7 +6161,9 @@ func (v *SavingsPlansCoverage) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SavingsPlansCoverage) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributes(s, schemas.SavingsPlansCoverage_Attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeAttributes(s, schemas.SavingsPlansCoverage_Attributes, v.Attributes)
+	}
 	if v.Coverage != nil {
 		s.WriteStruct(schemas.SavingsPlansCoverage_Coverage)
 		v.Coverage.SerializeMembers(s)
@@ -6058,8 +6362,12 @@ func (v *SavingsPlansPurchaseAnalysisConfiguration) SerializeMembers(s smithy.Sh
 	if v.SavingsPlansTargetCoverage != nil {
 		s.WriteInt32(schemas.SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansTargetCoverage, *v.SavingsPlansTargetCoverage)
 	}
-	serializeSavingsPlansToAdd(s, schemas.SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToAdd, v.SavingsPlansToAdd)
-	serializeSavingsPlansToExclude(s, schemas.SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToExclude, v.SavingsPlansToExclude)
+	if v.SavingsPlansToAdd != nil {
+		serializeSavingsPlansToAdd(s, schemas.SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToAdd, v.SavingsPlansToAdd)
+	}
+	if v.SavingsPlansToExclude != nil {
+		serializeSavingsPlansToExclude(s, schemas.SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToExclude, v.SavingsPlansToExclude)
+	}
 }
 func (v *SavingsPlansPurchaseAnalysisConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SavingsPlansPurchaseAnalysisConfiguration, func(s *smithy.Schema) error {
@@ -6242,7 +6550,9 @@ func (v *SavingsPlansPurchaseAnalysisDetails) SerializeMembers(s smithy.ShapeSer
 	if v.LookbackPeriodInHours != nil {
 		s.WriteString(schemas.SavingsPlansPurchaseAnalysisDetails_LookbackPeriodInHours, *v.LookbackPeriodInHours)
 	}
-	serializeMetricsOverLookbackPeriod(s, schemas.SavingsPlansPurchaseAnalysisDetails_MetricsOverLookbackPeriod, v.MetricsOverLookbackPeriod)
+	if v.MetricsOverLookbackPeriod != nil {
+		serializeMetricsOverLookbackPeriod(s, schemas.SavingsPlansPurchaseAnalysisDetails_MetricsOverLookbackPeriod, v.MetricsOverLookbackPeriod)
+	}
 	if v.UpfrontCost != nil {
 		s.WriteString(schemas.SavingsPlansPurchaseAnalysisDetails_UpfrontCost, *v.UpfrontCost)
 	}
@@ -6369,7 +6679,9 @@ func (v *SavingsPlansPurchaseRecommendation) SerializeMembers(s smithy.ShapeSeri
 	if v.PaymentOption != "" {
 		s.WriteString(schemas.SavingsPlansPurchaseRecommendation_PaymentOption, string(v.PaymentOption))
 	}
-	serializeSavingsPlansPurchaseRecommendationDetailList(s, schemas.SavingsPlansPurchaseRecommendation_SavingsPlansPurchaseRecommendationDetails, v.SavingsPlansPurchaseRecommendationDetails)
+	if v.SavingsPlansPurchaseRecommendationDetails != nil {
+		serializeSavingsPlansPurchaseRecommendationDetailList(s, schemas.SavingsPlansPurchaseRecommendation_SavingsPlansPurchaseRecommendationDetails, v.SavingsPlansPurchaseRecommendationDetails)
+	}
 	if v.SavingsPlansPurchaseRecommendationSummary != nil {
 		s.WriteStruct(schemas.SavingsPlansPurchaseRecommendation_SavingsPlansPurchaseRecommendationSummary)
 		v.SavingsPlansPurchaseRecommendationSummary.SerializeMembers(s)
@@ -7080,7 +7392,9 @@ func (v *SavingsPlansUtilizationDetail) SerializeMembers(s smithy.ShapeSerialize
 		v.AmortizedCommitment.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAttributes(s, schemas.SavingsPlansUtilizationDetail_Attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeAttributes(s, schemas.SavingsPlansUtilizationDetail_Attributes, v.Attributes)
+	}
 	if v.Savings != nil {
 		s.WriteStruct(schemas.SavingsPlansUtilizationDetail_Savings)
 		v.Savings.SerializeMembers(s)
@@ -7256,20 +7570,40 @@ func (v *Subscriber) Deserialize(d smithy.ShapeDeserializer) error {
 
 // The values that are available for a tag.
 //
-// If Values and Key aren't specified, the ABSENT MatchOption is applied to all
-// tags. That is, it's filtered on resources with no tags.
+// In operations that support ABSENT , such as GetCostAndUsage , you can filter on
+// resources with no tags. Set MatchOptions to ABSENT and omit Key and Values . Not
+// all operations support ABSENT . For example, GetReservationCoverage and
+// GetSavingsPlansCoverage don't.
 //
-// If Key is provided and Values isn't specified, the ABSENT MatchOption is
-// applied to the tag Key only. That is, it's filtered on resources without the
-// given tag key.
+// To filter on resources without a given tag key, set MatchOptions to ABSENT ,
+// specify the Key , and omit Values .
+//
+// A Key without Values doesn't apply ABSENT . In Cost Explorer operations such as
+// GetCostAndUsage , unless MatchOptions includes ABSENT , you must specify both
+// Key and Values , or the request fails with a ValidationException .
+//
+// If MatchOptions includes ABSENT and you also specify Values , the request fails
+// with a ValidationException .
 type TagValues struct {
 
 	// The key for the tag.
+	//
+	// Specify user-defined tag keys without the user: prefix. For example, use team ,
+	// not user:team . Tag keys that Amazon Web Services generates keep their aws:
+	// prefix.
 	Key *string
 
-	// The match options that you can use to filter your results. MatchOptions is only
-	// applicable for actions related to cost category. The default values for
-	// MatchOptions are EQUALS and CASE_SENSITIVE .
+	// The match options that you can use to filter your results. The supported values
+	// depend on the operation. Refer to the documentation for each specific API to see
+	// what is supported. For example, GetCostAndUsage supports the following values:
+	//
+	//   - EQUALS - Matches values exactly.
+	//
+	//   - ABSENT - Matches costs that don't have a value for the key.
+	//
+	//   - CASE_SENSITIVE - Matches values with case sensitivity.
+	//
+	// The default values for MatchOptions are EQUALS and CASE_SENSITIVE .
 	MatchOptions []MatchOption
 
 	// The specific value of the tag.
@@ -7288,8 +7622,12 @@ func (v *TagValues) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Key != nil {
 		s.WriteString(schemas.TagValues_Key, *v.Key)
 	}
-	serializeMatchOptions(s, schemas.TagValues_MatchOptions, v.MatchOptions)
-	serializeValues(s, schemas.TagValues_Values, v.Values)
+	if v.MatchOptions != nil {
+		serializeMatchOptions(s, schemas.TagValues_MatchOptions, v.MatchOptions)
+	}
+	if v.Values != nil {
+		serializeValues(s, schemas.TagValues_Values, v.Values)
+	}
 }
 func (v *TagValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TagValues, func(s *smithy.Schema) error {
@@ -7360,7 +7698,9 @@ func (v *TargetInstance) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ExpectedResourceUtilization.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializePlatformDifferences(s, schemas.TargetInstance_PlatformDifferences, v.PlatformDifferences)
+	if v.PlatformDifferences != nil {
+		serializePlatformDifferences(s, schemas.TargetInstance_PlatformDifferences, v.PlatformDifferences)
+	}
 	if v.ResourceDetails != nil {
 		s.WriteStruct(schemas.TargetInstance_ResourceDetails)
 		v.ResourceDetails.SerializeMembers(s)
@@ -7560,7 +7900,9 @@ func (v *UtilizationByTime) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UtilizationByTime) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeReservationUtilizationGroups(s, schemas.UtilizationByTime_Groups, v.Groups)
+	if v.Groups != nil {
+		serializeReservationUtilizationGroups(s, schemas.UtilizationByTime_Groups, v.Groups)
+	}
 	if v.TimePeriod != nil {
 		s.WriteStruct(schemas.UtilizationByTime_TimePeriod)
 		v.TimePeriod.SerializeMembers(s)

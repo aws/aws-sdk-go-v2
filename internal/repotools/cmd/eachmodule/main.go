@@ -23,6 +23,8 @@ var (
 	skipPaths          string
 	skipEmptyRootPaths bool
 	failFast           bool
+	shardIndex         int
+	shardCount         int
 )
 
 func init() {
@@ -44,6 +46,12 @@ func init() {
 	flag.IntVar(&atOnce, "c", 1,
 		"Number of `concurrent commands` to invoke at once.")
 
+	flag.IntVar(&shardIndex, "shard-index", 0,
+		"Run only the modules in this `shard`, from 0 to shard-count-1.")
+
+	flag.IntVar(&shardCount, "shard-count", 1,
+		"Number of `shards` to split the modules into, assigned round-robin.")
+
 	flag.StringVar(&skipPaths, "skip", "",
 		"Set of `paths to skip`, delimited with "+string(os.PathListSeparator))
 }
@@ -60,6 +68,9 @@ func run() (err error) {
 	cmds := flag.Args()
 	if len(cmds) == 0 {
 		log.Fatalf("no command specified")
+	}
+	if shardCount < 1 || shardIndex < 0 || shardIndex >= shardCount {
+		log.Fatalf("invalid shard %d of %d", shardIndex, shardCount)
 	}
 
 	var boots repotools.Boots
@@ -192,6 +203,7 @@ func run() (err error) {
 	} else if !hasPath(rootPath, modulePaths) {
 		modulePaths = append([]string{rootPath}, modulePaths...)
 	}
+	modulePaths = shardPaths(modulePaths, shardIndex, shardCount)
 
 	// Work producer
 Loop:
@@ -225,6 +237,16 @@ func main() {
 	if err := run(); err != nil {
 		log.Fatal(err)
 	}
+}
+
+func shardPaths(paths []string, index, count int) []string {
+	var shard []string
+	for i, path := range paths {
+		if i%count == index {
+			shard = append(shard, path)
+		}
+	}
+	return shard
 }
 
 func hasPath(path string, paths []string) bool {

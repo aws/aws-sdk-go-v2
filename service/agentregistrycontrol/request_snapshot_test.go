@@ -206,6 +206,73 @@ func serdeDecodeJSON(b []byte) (any, bool) {
 	}
 	return v, true
 }
+func TestCheckRequestSnapshot_AssociatePublisher(t *testing.T) {
+	input := &AssociatePublisherInput{
+		RecordArn:    ptr.String("__RecordArn__"),
+		PublisherArn: ptr.String("__PublisherArn__"),
+		Subdomain:    ptr.String("__Subdomain__"),
+		Categories: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociatePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociatePublisher"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreatePublisher(t *testing.T) {
+	input := &CreatePublisherInput{
+		Value: &types.IdentifierMemberDomain{
+			Value: "__IdentifierMemberDomain__",
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePublisher"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateRegistry(t *testing.T) {
 	input := &CreateRegistryInput{
 		Name:        ptr.String("__Name__"),
@@ -305,6 +372,7 @@ func TestCheckRequestSnapshot_CreateRegistry(t *testing.T) {
 			Scope:   types.AutoDetectionScope("ORGANIZATION"),
 			Enabled: ptr.Bool(true),
 		},
+		RecordVisibilityConfiguration: ptr.String("__RecordVisibilityConfiguration__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -363,6 +431,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -379,6 +448,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -406,6 +476,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -422,6 +493,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -453,6 +525,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 												CustomParameters: map[string]string{
 													"key0": "__Value__",
 												},
+												ReturnUrl: ptr.String("__ReturnUrl__"),
 											},
 										},
 									},
@@ -469,11 +542,61 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 												CustomParameters: map[string]string{
 													"key0": "__Value__",
 												},
+												ReturnUrl: ptr.String("__ReturnUrl__"),
 											},
 										},
 									},
 								},
 							},
+						},
+					},
+					SkillPackage: &types.AgentSkillsPackageDescriptor{
+						Source: &types.DescriptorSource{
+							FromUrl: &types.DescriptorSourceFromUrl{
+								Url: ptr.String("__Url__"),
+								CredentialProviderConfigurations: []types.RegistryRecordCredentialProviderConfiguration{
+									{
+										CredentialProviderType: types.RegistryRecordCredentialProviderType("OAUTH"),
+										CredentialProvider: &types.RegistryRecordCredentialProviderUnionMemberOauthCredentialProvider{
+											Value: types.RegistryRecordOAuthCredentialProvider{
+												ProviderArn: ptr.String("__ProviderArn__"),
+												GrantType:   types.RegistryRecordOAuthGrantType("CLIENT_CREDENTIALS"),
+												Scopes: []string{
+													"__Member__",
+													"__Member__",
+												},
+												CustomParameters: map[string]string{
+													"key0": "__Value__",
+												},
+												ReturnUrl: ptr.String("__ReturnUrl__"),
+											},
+										},
+									},
+									{
+										CredentialProviderType: types.RegistryRecordCredentialProviderType("OAUTH"),
+										CredentialProvider: &types.RegistryRecordCredentialProviderUnionMemberOauthCredentialProvider{
+											Value: types.RegistryRecordOAuthCredentialProvider{
+												ProviderArn: ptr.String("__ProviderArn__"),
+												GrantType:   types.RegistryRecordOAuthGrantType("CLIENT_CREDENTIALS"),
+												Scopes: []string{
+													"__Member__",
+													"__Member__",
+												},
+												CustomParameters: map[string]string{
+													"key0": "__Value__",
+												},
+												ReturnUrl: ptr.String("__ReturnUrl__"),
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+					RepositoryProvider: types.AgentSkillsRepositoryProvider("GITHUB"),
+					SourceConfiguration: &types.AgentSkillsSourceConfigurationMemberS3{
+						Value: types.S3SourceConfiguration{
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -499,6 +622,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -515,6 +639,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -540,6 +665,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -556,6 +682,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -563,6 +690,58 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 					},
 				},
 			},
+			SignatureAgentCard: &types.SignatureAgentCardDescriptor{
+				Data:              ptr.String("__Data__"),
+				DataSchemaVersion: ptr.String("__DataSchemaVersion__"),
+				Source: &types.DescriptorSource{
+					FromUrl: &types.DescriptorSourceFromUrl{
+						Url: ptr.String("__Url__"),
+						CredentialProviderConfigurations: []types.RegistryRecordCredentialProviderConfiguration{
+							{
+								CredentialProviderType: types.RegistryRecordCredentialProviderType("OAUTH"),
+								CredentialProvider: &types.RegistryRecordCredentialProviderUnionMemberOauthCredentialProvider{
+									Value: types.RegistryRecordOAuthCredentialProvider{
+										ProviderArn: ptr.String("__ProviderArn__"),
+										GrantType:   types.RegistryRecordOAuthGrantType("CLIENT_CREDENTIALS"),
+										Scopes: []string{
+											"__Member__",
+											"__Member__",
+										},
+										CustomParameters: map[string]string{
+											"key0": "__Value__",
+										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
+									},
+								},
+							},
+							{
+								CredentialProviderType: types.RegistryRecordCredentialProviderType("OAUTH"),
+								CredentialProvider: &types.RegistryRecordCredentialProviderUnionMemberOauthCredentialProvider{
+									Value: types.RegistryRecordOAuthCredentialProvider{
+										ProviderArn: ptr.String("__ProviderArn__"),
+										GrantType:   types.RegistryRecordOAuthGrantType("CLIENT_CREDENTIALS"),
+										Scopes: []string{
+											"__Member__",
+											"__Member__",
+										},
+										CustomParameters: map[string]string{
+											"key0": "__Value__",
+										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				AdditionalData: &types.SignatureAgentCardAdditionalData{
+					Category: types.BotCategory("advertising"),
+				},
+			},
+		},
+		Artifact: &types.RegistryRecordArtifactUpload{
+			Content: []byte("blob"),
+			Sha256:  ptr.String("__Sha256__"),
 		},
 		RecordVersion: ptr.String("__RecordVersion__"),
 		ClientToken:   ptr.String("__ClientToken__"),
@@ -641,6 +820,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -718,6 +898,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -746,6 +927,33 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateRegistryRecord"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeletePublisher(t *testing.T) {
+	input := &DeletePublisherInput{
+		PublisherArn: ptr.String("__PublisherArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePublisher"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -805,6 +1013,60 @@ func TestCheckRequestSnapshot_DeleteRegistryRecord(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DisassociatePublisher(t *testing.T) {
+	input := &DisassociatePublisherInput{
+		RecordArn: ptr.String("__RecordArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociatePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociatePublisher"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetPublisher(t *testing.T) {
+	input := &GetPublisherInput{
+		PublisherArn: ptr.String("__PublisherArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPublisher"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetRegistry(t *testing.T) {
 	input := &GetRegistryInput{
 		RegistryId: ptr.String("__RegistryId__"),
@@ -856,6 +1118,63 @@ func TestCheckRequestSnapshot_GetRegistryRecord(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetRegistryRecord"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPublisherAssociations(t *testing.T) {
+	input := &ListPublisherAssociationsInput{
+		PublisherArn: ptr.String("__PublisherArn__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPublisherAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPublisherAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPublishers(t *testing.T) {
+	input := &ListPublishersInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPublishers(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPublishers"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -976,6 +1295,35 @@ func TestCheckRequestSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_QuarantineRegisteredWorkload(t *testing.T) {
+	input := &QuarantineRegisteredWorkloadInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RecordId:   ptr.String("__RecordId__"),
+		Reason:     ptr.String("__Reason__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.QuarantineRegisteredWorkload(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "QuarantineRegisteredWorkload"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_SubmitRegistryRecordForApproval(t *testing.T) {
 	input := &SubmitRegistryRecordForApprovalInput{
 		RegistryId: ptr.String("__RegistryId__"),
@@ -1034,6 +1382,34 @@ func TestCheckRequestSnapshot_TagResource(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UnquarantineRegisteredWorkload(t *testing.T) {
+	input := &UnquarantineRegisteredWorkloadInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RecordId:   ptr.String("__RecordId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UnquarantineRegisteredWorkload(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UnquarantineRegisteredWorkload"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UntagResource(t *testing.T) {
 	input := &UntagResourceInput{
 		ResourceArn: ptr.String("__ResourceArn__"),
@@ -1061,6 +1437,35 @@ func TestCheckRequestSnapshot_UntagResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UntagResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdatePublisherAssociationApprovalStatus(t *testing.T) {
+	input := &UpdatePublisherAssociationApprovalStatusInput{
+		RecordArn:            ptr.String("__RecordArn__"),
+		ApprovalStatus:       types.AssociationApprovalStatus("APPROVED"),
+		ApprovalStatusReason: ptr.String("__ApprovalStatusReason__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdatePublisherAssociationApprovalStatus(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdatePublisherAssociationApprovalStatus"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1165,6 +1570,12 @@ func TestCheckRequestSnapshot_UpdateRegistry(t *testing.T) {
 			OptionalValue: &types.AutoDetectionConfiguration{
 				Scope:   types.AutoDetectionScope("ORGANIZATION"),
 				Enabled: ptr.Bool(true),
+			},
+		},
+		RecordVisibilityConfiguration: &types.RecordVisibilityConfigurationUpdateMemberPut{
+			Value: types.RecordVisibilityConfigurationPut{
+				Document: ptr.String("__Document__"),
+				Revision: ptr.String("__Revision__"),
 			},
 		},
 	}
@@ -1279,30 +1690,19 @@ func TestCheckRequestSnapshot_UpdateRegistryRecord(t *testing.T) {
 				Agui: &types.UpdatedAgUiDescriptor{
 					OptionalValue: nil,
 				},
+				SignatureAgentCard: nil,
 			},
 		},
-		RecordVersion: ptr.String("__RecordVersion__"),
-		CustomMetadata: &types.UpdatedCustomMetadataMap{
-			OptionalValue: document.NewLazyDocument("__Document__"),
+		Artifact: &types.UpdatedRegistryRecordArtifact{
+			OptionalValue: nil,
 		},
+		RecordVersion:          ptr.String("__RecordVersion__"),
+		CustomMetadata:         nil,
 		TriggerSynchronization: ptr.Bool(true),
+		ForceAuthentication:    ptr.Bool(true),
 		Provenance: []types.Provenance{
-			{
-				Relation:   types.ProvenanceRelation("DETECTED_FROM"),
-				SourceId:   ptr.String("__SourceId__"),
-				SourceType: types.SourceType("AWS::BedrockAgentCore::Runtime"),
-				SourceDetails: &types.SourceDetailsMemberAgentcoreRuntime{
-					Value: types.AgentCoreRuntimeSourceDetails{},
-				},
-			},
-			{
-				Relation:   types.ProvenanceRelation("DETECTED_FROM"),
-				SourceId:   ptr.String("__SourceId__"),
-				SourceType: types.SourceType("AWS::BedrockAgentCore::Runtime"),
-				SourceDetails: &types.SourceDetailsMemberAgentcoreRuntime{
-					Value: types.AgentCoreRuntimeSourceDetails{},
-				},
-			},
+			{},
+			{},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -1357,6 +1757,100 @@ func TestCheckRequestSnapshot_UpdateRegistryRecordStatus(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckRequestSnapshot_ValidatePublisher(t *testing.T) {
+	input := &ValidatePublisherInput{
+		PublisherArn: ptr.String("__PublisherArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ValidatePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ValidatePublisher"); err != nil {
+		t.Fatal(err)
+	}
+}
+func TestUpdateRequestSnapshot_AssociatePublisher(t *testing.T) {
+	input := &AssociatePublisherInput{
+		RecordArn:    ptr.String("__RecordArn__"),
+		PublisherArn: ptr.String("__PublisherArn__"),
+		Subdomain:    ptr.String("__Subdomain__"),
+		Categories: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociatePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociatePublisher"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreatePublisher(t *testing.T) {
+	input := &CreatePublisherInput{
+		Value: &types.IdentifierMemberDomain{
+			Value: "__IdentifierMemberDomain__",
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePublisher"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateRegistry(t *testing.T) {
 	input := &CreateRegistryInput{
 		Name:        ptr.String("__Name__"),
@@ -1456,6 +1950,7 @@ func TestUpdateRequestSnapshot_CreateRegistry(t *testing.T) {
 			Scope:   types.AutoDetectionScope("ORGANIZATION"),
 			Enabled: ptr.Bool(true),
 		},
+		RecordVisibilityConfiguration: ptr.String("__RecordVisibilityConfiguration__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1514,6 +2009,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -1530,6 +2026,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -1557,6 +2054,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -1573,6 +2071,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -1604,6 +2103,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 												CustomParameters: map[string]string{
 													"key0": "__Value__",
 												},
+												ReturnUrl: ptr.String("__ReturnUrl__"),
 											},
 										},
 									},
@@ -1620,11 +2120,61 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 												CustomParameters: map[string]string{
 													"key0": "__Value__",
 												},
+												ReturnUrl: ptr.String("__ReturnUrl__"),
 											},
 										},
 									},
 								},
 							},
+						},
+					},
+					SkillPackage: &types.AgentSkillsPackageDescriptor{
+						Source: &types.DescriptorSource{
+							FromUrl: &types.DescriptorSourceFromUrl{
+								Url: ptr.String("__Url__"),
+								CredentialProviderConfigurations: []types.RegistryRecordCredentialProviderConfiguration{
+									{
+										CredentialProviderType: types.RegistryRecordCredentialProviderType("OAUTH"),
+										CredentialProvider: &types.RegistryRecordCredentialProviderUnionMemberOauthCredentialProvider{
+											Value: types.RegistryRecordOAuthCredentialProvider{
+												ProviderArn: ptr.String("__ProviderArn__"),
+												GrantType:   types.RegistryRecordOAuthGrantType("CLIENT_CREDENTIALS"),
+												Scopes: []string{
+													"__Member__",
+													"__Member__",
+												},
+												CustomParameters: map[string]string{
+													"key0": "__Value__",
+												},
+												ReturnUrl: ptr.String("__ReturnUrl__"),
+											},
+										},
+									},
+									{
+										CredentialProviderType: types.RegistryRecordCredentialProviderType("OAUTH"),
+										CredentialProvider: &types.RegistryRecordCredentialProviderUnionMemberOauthCredentialProvider{
+											Value: types.RegistryRecordOAuthCredentialProvider{
+												ProviderArn: ptr.String("__ProviderArn__"),
+												GrantType:   types.RegistryRecordOAuthGrantType("CLIENT_CREDENTIALS"),
+												Scopes: []string{
+													"__Member__",
+													"__Member__",
+												},
+												CustomParameters: map[string]string{
+													"key0": "__Value__",
+												},
+												ReturnUrl: ptr.String("__ReturnUrl__"),
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+					RepositoryProvider: types.AgentSkillsRepositoryProvider("GITHUB"),
+					SourceConfiguration: &types.AgentSkillsSourceConfigurationMemberS3{
+						Value: types.S3SourceConfiguration{
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -1650,6 +2200,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -1666,6 +2217,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -1691,6 +2243,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -1707,6 +2260,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 										CustomParameters: map[string]string{
 											"key0": "__Value__",
 										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
 									},
 								},
 							},
@@ -1714,6 +2268,58 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 					},
 				},
 			},
+			SignatureAgentCard: &types.SignatureAgentCardDescriptor{
+				Data:              ptr.String("__Data__"),
+				DataSchemaVersion: ptr.String("__DataSchemaVersion__"),
+				Source: &types.DescriptorSource{
+					FromUrl: &types.DescriptorSourceFromUrl{
+						Url: ptr.String("__Url__"),
+						CredentialProviderConfigurations: []types.RegistryRecordCredentialProviderConfiguration{
+							{
+								CredentialProviderType: types.RegistryRecordCredentialProviderType("OAUTH"),
+								CredentialProvider: &types.RegistryRecordCredentialProviderUnionMemberOauthCredentialProvider{
+									Value: types.RegistryRecordOAuthCredentialProvider{
+										ProviderArn: ptr.String("__ProviderArn__"),
+										GrantType:   types.RegistryRecordOAuthGrantType("CLIENT_CREDENTIALS"),
+										Scopes: []string{
+											"__Member__",
+											"__Member__",
+										},
+										CustomParameters: map[string]string{
+											"key0": "__Value__",
+										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
+									},
+								},
+							},
+							{
+								CredentialProviderType: types.RegistryRecordCredentialProviderType("OAUTH"),
+								CredentialProvider: &types.RegistryRecordCredentialProviderUnionMemberOauthCredentialProvider{
+									Value: types.RegistryRecordOAuthCredentialProvider{
+										ProviderArn: ptr.String("__ProviderArn__"),
+										GrantType:   types.RegistryRecordOAuthGrantType("CLIENT_CREDENTIALS"),
+										Scopes: []string{
+											"__Member__",
+											"__Member__",
+										},
+										CustomParameters: map[string]string{
+											"key0": "__Value__",
+										},
+										ReturnUrl: ptr.String("__ReturnUrl__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				AdditionalData: &types.SignatureAgentCardAdditionalData{
+					Category: types.BotCategory("advertising"),
+				},
+			},
+		},
+		Artifact: &types.RegistryRecordArtifactUpload{
+			Content: []byte("blob"),
+			Sha256:  ptr.String("__Sha256__"),
 		},
 		RecordVersion: ptr.String("__RecordVersion__"),
 		ClientToken:   ptr.String("__ClientToken__"),
@@ -1792,6 +2398,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -1869,6 +2476,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -1897,6 +2505,33 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateRegistryRecord"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeletePublisher(t *testing.T) {
+	input := &DeletePublisherInput{
+		PublisherArn: ptr.String("__PublisherArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePublisher"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1956,6 +2591,60 @@ func TestUpdateRequestSnapshot_DeleteRegistryRecord(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DisassociatePublisher(t *testing.T) {
+	input := &DisassociatePublisherInput{
+		RecordArn: ptr.String("__RecordArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociatePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociatePublisher"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetPublisher(t *testing.T) {
+	input := &GetPublisherInput{
+		PublisherArn: ptr.String("__PublisherArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPublisher"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetRegistry(t *testing.T) {
 	input := &GetRegistryInput{
 		RegistryId: ptr.String("__RegistryId__"),
@@ -2007,6 +2696,63 @@ func TestUpdateRequestSnapshot_GetRegistryRecord(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetRegistryRecord"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPublisherAssociations(t *testing.T) {
+	input := &ListPublisherAssociationsInput{
+		PublisherArn: ptr.String("__PublisherArn__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPublisherAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPublisherAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPublishers(t *testing.T) {
+	input := &ListPublishersInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPublishers(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPublishers"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2127,6 +2873,35 @@ func TestUpdateRequestSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_QuarantineRegisteredWorkload(t *testing.T) {
+	input := &QuarantineRegisteredWorkloadInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RecordId:   ptr.String("__RecordId__"),
+		Reason:     ptr.String("__Reason__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.QuarantineRegisteredWorkload(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "QuarantineRegisteredWorkload"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_SubmitRegistryRecordForApproval(t *testing.T) {
 	input := &SubmitRegistryRecordForApprovalInput{
 		RegistryId: ptr.String("__RegistryId__"),
@@ -2185,6 +2960,34 @@ func TestUpdateRequestSnapshot_TagResource(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_UnquarantineRegisteredWorkload(t *testing.T) {
+	input := &UnquarantineRegisteredWorkloadInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RecordId:   ptr.String("__RecordId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UnquarantineRegisteredWorkload(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UnquarantineRegisteredWorkload"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_UntagResource(t *testing.T) {
 	input := &UntagResourceInput{
 		ResourceArn: ptr.String("__ResourceArn__"),
@@ -2212,6 +3015,35 @@ func TestUpdateRequestSnapshot_UntagResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UntagResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdatePublisherAssociationApprovalStatus(t *testing.T) {
+	input := &UpdatePublisherAssociationApprovalStatusInput{
+		RecordArn:            ptr.String("__RecordArn__"),
+		ApprovalStatus:       types.AssociationApprovalStatus("APPROVED"),
+		ApprovalStatusReason: ptr.String("__ApprovalStatusReason__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdatePublisherAssociationApprovalStatus(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdatePublisherAssociationApprovalStatus"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2316,6 +3148,12 @@ func TestUpdateRequestSnapshot_UpdateRegistry(t *testing.T) {
 			OptionalValue: &types.AutoDetectionConfiguration{
 				Scope:   types.AutoDetectionScope("ORGANIZATION"),
 				Enabled: ptr.Bool(true),
+			},
+		},
+		RecordVisibilityConfiguration: &types.RecordVisibilityConfigurationUpdateMemberPut{
+			Value: types.RecordVisibilityConfigurationPut{
+				Document: ptr.String("__Document__"),
+				Revision: ptr.String("__Revision__"),
 			},
 		},
 	}
@@ -2430,30 +3268,19 @@ func TestUpdateRequestSnapshot_UpdateRegistryRecord(t *testing.T) {
 				Agui: &types.UpdatedAgUiDescriptor{
 					OptionalValue: nil,
 				},
+				SignatureAgentCard: nil,
 			},
 		},
-		RecordVersion: ptr.String("__RecordVersion__"),
-		CustomMetadata: &types.UpdatedCustomMetadataMap{
-			OptionalValue: document.NewLazyDocument("__Document__"),
+		Artifact: &types.UpdatedRegistryRecordArtifact{
+			OptionalValue: nil,
 		},
+		RecordVersion:          ptr.String("__RecordVersion__"),
+		CustomMetadata:         nil,
 		TriggerSynchronization: ptr.Bool(true),
+		ForceAuthentication:    ptr.Bool(true),
 		Provenance: []types.Provenance{
-			{
-				Relation:   types.ProvenanceRelation("DETECTED_FROM"),
-				SourceId:   ptr.String("__SourceId__"),
-				SourceType: types.SourceType("AWS::BedrockAgentCore::Runtime"),
-				SourceDetails: &types.SourceDetailsMemberAgentcoreRuntime{
-					Value: types.AgentCoreRuntimeSourceDetails{},
-				},
-			},
-			{
-				Relation:   types.ProvenanceRelation("DETECTED_FROM"),
-				SourceId:   ptr.String("__SourceId__"),
-				SourceType: types.SourceType("AWS::BedrockAgentCore::Runtime"),
-				SourceDetails: &types.SourceDetailsMemberAgentcoreRuntime{
-					Value: types.AgentCoreRuntimeSourceDetails{},
-				},
-			},
+			{},
+			{},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -2505,6 +3332,33 @@ func TestUpdateRequestSnapshot_UpdateRegistryRecordStatus(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateRegistryRecordStatus"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ValidatePublisher(t *testing.T) {
+	input := &ValidatePublisherInput{
+		PublisherArn: ptr.String("__PublisherArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ValidatePublisher(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ValidatePublisher"); err != nil {
 		t.Fatal(err)
 	}
 }

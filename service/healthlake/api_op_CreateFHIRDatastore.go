@@ -38,7 +38,8 @@ type CreateFHIRDatastoreInput struct {
 	// The analytics configuration for the data store.
 	AnalyticsConfiguration *types.AnalyticsConfiguration
 
-	// The backup configuration for the data store.
+	// The backup configuration for the data store. Backup is in preview and is
+	// available only to allowlisted accounts.
 	BackupConfiguration *types.BackupConfiguration
 
 	// An optional user-provided token to ensure API idempotency.
@@ -121,7 +122,9 @@ func (v *CreateFHIRDatastoreInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SseConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.CreateFHIRDatastoreRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateFHIRDatastoreRequest_Tags, v.Tags)
+	}
 }
 
 type CreateFHIRDatastoreOutput struct {

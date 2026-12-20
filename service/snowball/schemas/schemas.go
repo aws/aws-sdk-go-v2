@@ -4,2285 +4,1870 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CancelCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CancelCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CancelJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateAddress",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLongTermPricing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateLongTermPricing",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateReturnShippingLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateReturnShippingLabel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeAddress",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeAddresses",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeReturnShippingLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeReturnShippingLabel",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetJobManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetJobManifest",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetJobUnlockCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetJobUnlockCode",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSnowballUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetSnowballUsage",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSoftwareUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetSoftwareUpdates",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListClusterJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListClusterJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListClusters",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCompatibleImages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListCompatibleImages",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLongTermPricing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListLongTermPricing",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPickupLocations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListPickupLocations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListServiceVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListServiceVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateJobShipmentState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateJobShipmentState",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateLongTermPricing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateLongTermPricing",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSIESnowballJobManagementService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "AWSIESnowballJobManagementService",
-}, smithy.ShapeTypeService, 0)
-
-var AWSIESnowballJobManagementService = smithy.NewServiceSchema(_AWSIESnowballJobManagementService, "2016-06-30")
-
-var Address = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Address",
-}, smithy.ShapeTypeStructure, 15)
-var Address_AddressId *smithy.Schema
-
-var Address_Name *smithy.Schema
-
-var Address_Company *smithy.Schema
-
-var Address_Street1 *smithy.Schema
-
-var Address_Street2 *smithy.Schema
-
-var Address_Street3 *smithy.Schema
-
-var Address_City *smithy.Schema
-
-var Address_StateOrProvince *smithy.Schema
-
-var Address_PrefectureOrDistrict *smithy.Schema
-
-var Address_Landmark *smithy.Schema
-
-var Address_Country *smithy.Schema
-
-var Address_PostalCode *smithy.Schema
-
-var Address_PhoneNumber *smithy.Schema
-
-var Address_IsRestricted *smithy.Schema
-
-var Address_Type *smithy.Schema
-
-var _AddressId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "AddressId",
-}, smithy.ShapeTypeString, 0)
-
-var _AddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "AddressList",
-}, smithy.ShapeTypeList, 1)
-var _AddressList_member *smithy.Schema
-
-var AddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "AddressType",
-}, smithy.ShapeTypeEnum, 2)
-var AddressType_CUST_PICKUP *smithy.Schema
-
-var AddressType_AWS_SHIP *smithy.Schema
-
-var _AmiId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "AmiId",
-}, smithy.ShapeTypeString, 0)
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ClusterId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ClusterId",
-}, smithy.ShapeTypeString, 0)
-
-var ClusterLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ClusterLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var ClusterLimitExceededException_Message *smithy.Schema
-
-var ClusterListEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ClusterListEntry",
-}, smithy.ShapeTypeStructure, 4)
-var ClusterListEntry_ClusterId *smithy.Schema
-
-var ClusterListEntry_ClusterState *smithy.Schema
-
-var ClusterListEntry_CreationDate *smithy.Schema
-
-var ClusterListEntry_Description *smithy.Schema
-
-var _ClusterListEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ClusterListEntryList",
-}, smithy.ShapeTypeList, 1)
-var _ClusterListEntryList_member *smithy.Schema
-
-var ClusterMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ClusterMetadata",
-}, smithy.ShapeTypeStructure, 15)
-var ClusterMetadata_ClusterId *smithy.Schema
-
-var ClusterMetadata_Description *smithy.Schema
-
-var ClusterMetadata_KmsKeyARN *smithy.Schema
-
-var ClusterMetadata_RoleARN *smithy.Schema
-
-var ClusterMetadata_ClusterState *smithy.Schema
-
-var ClusterMetadata_JobType *smithy.Schema
-
-var ClusterMetadata_SnowballType *smithy.Schema
-
-var ClusterMetadata_CreationDate *smithy.Schema
-
-var ClusterMetadata_Resources *smithy.Schema
-
-var ClusterMetadata_AddressId *smithy.Schema
-
-var ClusterMetadata_ShippingOption *smithy.Schema
-
-var ClusterMetadata_Notification *smithy.Schema
-
-var ClusterMetadata_ForwardingAddressId *smithy.Schema
-
-var ClusterMetadata_TaxDocuments *smithy.Schema
-
-var ClusterMetadata_OnDeviceServiceConfiguration *smithy.Schema
-
-var ClusterState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ClusterState",
-}, smithy.ShapeTypeEnum, 5)
-var ClusterState_AWAITING_QUORUM *smithy.Schema
-
-var ClusterState_PENDING *smithy.Schema
-
-var ClusterState_IN_USE *smithy.Schema
-
-var ClusterState_COMPLETE *smithy.Schema
-
-var ClusterState_CANCELLED *smithy.Schema
-
-var CompatibleImage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CompatibleImage",
-}, smithy.ShapeTypeStructure, 2)
-var CompatibleImage_AmiId *smithy.Schema
-
-var CompatibleImage_Name *smithy.Schema
-
-var _CompatibleImageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CompatibleImageList",
-}, smithy.ShapeTypeList, 1)
-var _CompatibleImageList_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2)
-var ConflictException_ConflictResource *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var DataTransfer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DataTransfer",
-}, smithy.ShapeTypeStructure, 4)
-var DataTransfer_BytesTransferred *smithy.Schema
-
-var DataTransfer_ObjectsTransferred *smithy.Schema
-
-var DataTransfer_TotalBytes *smithy.Schema
-
-var DataTransfer_TotalObjects *smithy.Schema
-
-var DependentService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DependentService",
-}, smithy.ShapeTypeStructure, 2)
-var DependentService_ServiceName *smithy.Schema
-
-var DependentService_ServiceVersion *smithy.Schema
-
-var _DependentServiceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DependentServiceList",
-}, smithy.ShapeTypeList, 1)
-var _DependentServiceList_member *smithy.Schema
-
-var DeviceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DeviceConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var DeviceConfiguration_SnowconeDeviceConfiguration *smithy.Schema
-
-var _DevicePickupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DevicePickupId",
-}, smithy.ShapeTypeString, 0)
-
-var DeviceServiceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DeviceServiceName",
-}, smithy.ShapeTypeEnum, 2)
-var DeviceServiceName_NFS_ON_DEVICE_SERVICE *smithy.Schema
-
-var DeviceServiceName_S3_ON_DEVICE_SERVICE *smithy.Schema
-
-var Ec2AmiResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Ec2AmiResource",
-}, smithy.ShapeTypeStructure, 2)
-var Ec2AmiResource_AmiId *smithy.Schema
-
-var Ec2AmiResource_SnowballAmiId *smithy.Schema
-
-var _Ec2AmiResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Ec2AmiResourceList",
-}, smithy.ShapeTypeList, 1)
-var _Ec2AmiResourceList_member *smithy.Schema
-
-var Ec2RequestFailedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Ec2RequestFailedException",
-}, smithy.ShapeTypeStructure, 1)
-var Ec2RequestFailedException_Message *smithy.Schema
-
-var EKSOnDeviceServiceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "EKSOnDeviceServiceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var EKSOnDeviceServiceConfiguration_KubernetesVersion *smithy.Schema
-
-var EKSOnDeviceServiceConfiguration_EKSAnywhereVersion *smithy.Schema
-
-var _Email = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Email",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var EventTriggerDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "EventTriggerDefinition",
-}, smithy.ShapeTypeStructure, 1)
-var EventTriggerDefinition_EventResourceARN *smithy.Schema
-
-var _EventTriggerDefinitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "EventTriggerDefinitionList",
-}, smithy.ShapeTypeList, 1)
-var _EventTriggerDefinitionList_member *smithy.Schema
-
-var _GSTIN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GSTIN",
-}, smithy.ShapeTypeString, 0)
-
-var ImpactLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ImpactLevel",
-}, smithy.ShapeTypeEnum, 5)
-var ImpactLevel_IL2 *smithy.Schema
-
-var ImpactLevel_IL4 *smithy.Schema
-
-var ImpactLevel_IL5 *smithy.Schema
-
-var ImpactLevel_IL6 *smithy.Schema
-
-var ImpactLevel_IL99 *smithy.Schema
-
-var INDTaxDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "INDTaxDocuments",
-}, smithy.ShapeTypeStructure, 1)
-var INDTaxDocuments_GSTIN *smithy.Schema
-
-var _InitialClusterSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "InitialClusterSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InvalidAddressException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "InvalidAddressException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidAddressException_Message *smithy.Schema
-
-var InvalidInputCombinationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "InvalidInputCombinationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidInputCombinationException_Message *smithy.Schema
-
-var InvalidJobStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "InvalidJobStateException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidJobStateException_Message *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidNextTokenException_Message *smithy.Schema
-
-var InvalidResourceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "InvalidResourceException",
-}, smithy.ShapeTypeStructure, 2)
-var InvalidResourceException_Message *smithy.Schema
-
-var InvalidResourceException_ResourceType *smithy.Schema
-
-var _JavaBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JavaBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _JobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobId",
-}, smithy.ShapeTypeString, 0)
-
-var JobListEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobListEntry",
-}, smithy.ShapeTypeStructure, 7)
-var JobListEntry_JobId *smithy.Schema
-
-var JobListEntry_JobState *smithy.Schema
-
-var JobListEntry_IsMaster *smithy.Schema
-
-var JobListEntry_JobType *smithy.Schema
-
-var JobListEntry_SnowballType *smithy.Schema
-
-var JobListEntry_CreationDate *smithy.Schema
-
-var JobListEntry_Description *smithy.Schema
-
-var _JobListEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobListEntryList",
-}, smithy.ShapeTypeList, 1)
-var _JobListEntryList_member *smithy.Schema
-
-var JobLogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobLogs",
-}, smithy.ShapeTypeStructure, 3)
-var JobLogs_JobCompletionReportURI *smithy.Schema
-
-var JobLogs_JobSuccessLogURI *smithy.Schema
-
-var JobLogs_JobFailureLogURI *smithy.Schema
-
-var JobMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobMetadata",
-}, smithy.ShapeTypeStructure, 25)
-var JobMetadata_JobId *smithy.Schema
-
-var JobMetadata_JobState *smithy.Schema
-
-var JobMetadata_JobType *smithy.Schema
-
-var JobMetadata_SnowballType *smithy.Schema
-
-var JobMetadata_CreationDate *smithy.Schema
-
-var JobMetadata_Resources *smithy.Schema
-
-var JobMetadata_Description *smithy.Schema
-
-var JobMetadata_KmsKeyARN *smithy.Schema
-
-var JobMetadata_RoleARN *smithy.Schema
-
-var JobMetadata_AddressId *smithy.Schema
-
-var JobMetadata_ShippingDetails *smithy.Schema
-
-var JobMetadata_SnowballCapacityPreference *smithy.Schema
-
-var JobMetadata_Notification *smithy.Schema
-
-var JobMetadata_DataTransferProgress *smithy.Schema
-
-var JobMetadata_JobLogInfo *smithy.Schema
-
-var JobMetadata_ClusterId *smithy.Schema
-
-var JobMetadata_ForwardingAddressId *smithy.Schema
-
-var JobMetadata_TaxDocuments *smithy.Schema
-
-var JobMetadata_DeviceConfiguration *smithy.Schema
-
-var JobMetadata_RemoteManagement *smithy.Schema
-
-var JobMetadata_LongTermPricingId *smithy.Schema
-
-var JobMetadata_OnDeviceServiceConfiguration *smithy.Schema
-
-var JobMetadata_ImpactLevel *smithy.Schema
-
-var JobMetadata_PickupDetails *smithy.Schema
-
-var JobMetadata_SnowballId *smithy.Schema
-
-var _JobMetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobMetadataList",
-}, smithy.ShapeTypeList, 1)
-var _JobMetadataList_member *smithy.Schema
-
-var JobResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobResource",
-}, smithy.ShapeTypeStructure, 3)
-var JobResource_S3Resources *smithy.Schema
-
-var JobResource_LambdaResources *smithy.Schema
-
-var JobResource_Ec2AmiResources *smithy.Schema
-
-var JobState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobState",
-}, smithy.ShapeTypeEnum, 13)
-var JobState_NEW *smithy.Schema
-
-var JobState_PREPARING_APPLIANCE *smithy.Schema
-
-var JobState_PREPARING_SHIPMENT *smithy.Schema
-
-var JobState_IN_TRANSIT_TO_CUSTOMER *smithy.Schema
-
-var JobState_WITH_CUSTOMER *smithy.Schema
-
-var JobState_IN_TRANSIT_TO_AWS *smithy.Schema
-
-var JobState_WITH_AWS_SORTING_FACILITY *smithy.Schema
-
-var JobState_WITH_AWS *smithy.Schema
-
-var JobState_IN_PROGRESS *smithy.Schema
-
-var JobState_COMPLETE *smithy.Schema
-
-var JobState_CANCELLED *smithy.Schema
-
-var JobState_LISTING *smithy.Schema
-
-var JobState_PENDING *smithy.Schema
-
-var _JobStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobStateList",
-}, smithy.ShapeTypeList, 1)
-var _JobStateList_member *smithy.Schema
-
-var JobType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "JobType",
-}, smithy.ShapeTypeEnum, 3)
-var JobType_IMPORT *smithy.Schema
-
-var JobType_EXPORT *smithy.Schema
-
-var JobType_LOCAL_USE *smithy.Schema
-
-var KeyRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "KeyRange",
-}, smithy.ShapeTypeStructure, 2)
-var KeyRange_BeginMarker *smithy.Schema
-
-var KeyRange_EndMarker *smithy.Schema
-
-var _KmsKeyARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "KmsKeyARN",
-}, smithy.ShapeTypeString, 0)
-
-var KMSRequestFailedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "KMSRequestFailedException",
-}, smithy.ShapeTypeStructure, 1)
-var KMSRequestFailedException_Message *smithy.Schema
-
-var LambdaResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "LambdaResource",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaResource_LambdaArn *smithy.Schema
-
-var LambdaResource_EventTriggers *smithy.Schema
-
-var _LambdaResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "LambdaResourceList",
-}, smithy.ShapeTypeList, 1)
-var _LambdaResourceList_member *smithy.Schema
-
-var _ListLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _LongTermPricingAssociatedJobIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "LongTermPricingAssociatedJobIdList",
-}, smithy.ShapeTypeList, 1)
-var _LongTermPricingAssociatedJobIdList_member *smithy.Schema
-
-var _LongTermPricingEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "LongTermPricingEntryList",
-}, smithy.ShapeTypeList, 1)
-var _LongTermPricingEntryList_member *smithy.Schema
-
-var _LongTermPricingId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "LongTermPricingId",
-}, smithy.ShapeTypeString, 0)
-
-var _LongTermPricingIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "LongTermPricingIdList",
-}, smithy.ShapeTypeList, 1)
-var _LongTermPricingIdList_member *smithy.Schema
-
-var LongTermPricingListEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "LongTermPricingListEntry",
-}, smithy.ShapeTypeStructure, 10)
-var LongTermPricingListEntry_LongTermPricingId *smithy.Schema
-
-var LongTermPricingListEntry_LongTermPricingEndDate *smithy.Schema
-
-var LongTermPricingListEntry_LongTermPricingStartDate *smithy.Schema
-
-var LongTermPricingListEntry_LongTermPricingType *smithy.Schema
-
-var LongTermPricingListEntry_CurrentActiveJob *smithy.Schema
-
-var LongTermPricingListEntry_ReplacementJob *smithy.Schema
-
-var LongTermPricingListEntry_IsLongTermPricingAutoRenew *smithy.Schema
-
-var LongTermPricingListEntry_LongTermPricingStatus *smithy.Schema
-
-var LongTermPricingListEntry_SnowballType *smithy.Schema
-
-var LongTermPricingListEntry_JobIds *smithy.Schema
-
-var LongTermPricingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "LongTermPricingType",
-}, smithy.ShapeTypeEnum, 3)
-var LongTermPricingType_ONE_YEAR *smithy.Schema
-
-var LongTermPricingType_THREE_YEAR *smithy.Schema
-
-var LongTermPricingType_ONE_MONTH *smithy.Schema
-
-var NFSOnDeviceServiceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "NFSOnDeviceServiceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var NFSOnDeviceServiceConfiguration_StorageLimit *smithy.Schema
-
-var NFSOnDeviceServiceConfiguration_StorageUnit *smithy.Schema
-
-var _NodeFaultTolerance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "NodeFaultTolerance",
-}, smithy.ShapeTypeInteger, 0)
-
-var Notification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Notification",
-}, smithy.ShapeTypeStructure, 4)
-var Notification_SnsTopicARN *smithy.Schema
-
-var Notification_JobStatesToNotify *smithy.Schema
-
-var Notification_NotifyAll *smithy.Schema
-
-var Notification_DevicePickupSnsTopicARN *smithy.Schema
-
-var OnDeviceServiceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "OnDeviceServiceConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var OnDeviceServiceConfiguration_NFSOnDeviceService *smithy.Schema
-
-var OnDeviceServiceConfiguration_TGWOnDeviceService *smithy.Schema
-
-var OnDeviceServiceConfiguration_EKSOnDeviceService *smithy.Schema
-
-var OnDeviceServiceConfiguration_S3OnDeviceService *smithy.Schema
-
-var _PhoneNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "PhoneNumber",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PickupDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "PickupDetails",
-}, smithy.ShapeTypeStructure, 7)
-var PickupDetails_Name *smithy.Schema
-
-var PickupDetails_PhoneNumber *smithy.Schema
-
-var PickupDetails_Email *smithy.Schema
-
-var PickupDetails_IdentificationNumber *smithy.Schema
-
-var PickupDetails_IdentificationExpirationDate *smithy.Schema
-
-var PickupDetails_IdentificationIssuingOrg *smithy.Schema
-
-var PickupDetails_DevicePickupId *smithy.Schema
-
-var RemoteManagement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "RemoteManagement",
-}, smithy.ShapeTypeEnum, 3)
-var RemoteManagement_INSTALLED_ONLY *smithy.Schema
-
-var RemoteManagement_INSTALLED_AUTOSTART *smithy.Schema
-
-var RemoteManagement_NOT_INSTALLED *smithy.Schema
-
-var _ResourceARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ResourceARN",
-}, smithy.ShapeTypeString, 0)
-
-var ReturnShippingLabelAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ReturnShippingLabelAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1)
-var ReturnShippingLabelAlreadyExistsException_Message *smithy.Schema
-
-var _RoleARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "RoleARN",
-}, smithy.ShapeTypeString, 0)
-
-var S3OnDeviceServiceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "S3OnDeviceServiceConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var S3OnDeviceServiceConfiguration_StorageLimit *smithy.Schema
-
-var S3OnDeviceServiceConfiguration_StorageUnit *smithy.Schema
-
-var S3OnDeviceServiceConfiguration_ServiceSize *smithy.Schema
-
-var S3OnDeviceServiceConfiguration_FaultTolerance *smithy.Schema
-
-var S3Resource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "S3Resource",
-}, smithy.ShapeTypeStructure, 3)
-var S3Resource_BucketArn *smithy.Schema
-
-var S3Resource_KeyRange *smithy.Schema
-
-var S3Resource_TargetOnDeviceServices *smithy.Schema
-
-var _S3ResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "S3ResourceList",
-}, smithy.ShapeTypeList, 1)
-var _S3ResourceList_member *smithy.Schema
-
-var _S3StorageLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "S3StorageLimit",
-}, smithy.ShapeTypeDouble, 0)
-
-var ServiceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ServiceName",
-}, smithy.ShapeTypeEnum, 2)
-var ServiceName_KUBERNETES *smithy.Schema
-
-var ServiceName_EKS_ANYWHERE *smithy.Schema
-
-var _ServiceSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ServiceSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var ServiceVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ServiceVersion",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceVersion_Version *smithy.Schema
-
-var _ServiceVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ServiceVersionList",
-}, smithy.ShapeTypeList, 1)
-var _ServiceVersionList_member *smithy.Schema
-
-var Shipment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Shipment",
-}, smithy.ShapeTypeStructure, 2)
-var Shipment_Status *smithy.Schema
-
-var Shipment_TrackingNumber *smithy.Schema
-
-var ShipmentState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ShipmentState",
-}, smithy.ShapeTypeEnum, 2)
-var ShipmentState_RECEIVED *smithy.Schema
-
-var ShipmentState_RETURNED *smithy.Schema
-
-var ShippingDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ShippingDetails",
-}, smithy.ShapeTypeStructure, 3)
-var ShippingDetails_ShippingOption *smithy.Schema
-
-var ShippingDetails_InboundShipment *smithy.Schema
-
-var ShippingDetails_OutboundShipment *smithy.Schema
-
-var ShippingLabelStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ShippingLabelStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ShippingLabelStatus_IN_PROGRESS *smithy.Schema
-
-var ShippingLabelStatus_TIMED_OUT *smithy.Schema
-
-var ShippingLabelStatus_SUCCEEDED *smithy.Schema
-
-var ShippingLabelStatus_FAILED *smithy.Schema
-
-var ShippingOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ShippingOption",
-}, smithy.ShapeTypeEnum, 4)
-var ShippingOption_SECOND_DAY *smithy.Schema
-
-var ShippingOption_NEXT_DAY *smithy.Schema
-
-var ShippingOption_EXPRESS *smithy.Schema
-
-var ShippingOption_STANDARD *smithy.Schema
-
-var SnowballCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "SnowballCapacity",
-}, smithy.ShapeTypeEnum, 11)
-var SnowballCapacity_T50 *smithy.Schema
-
-var SnowballCapacity_T80 *smithy.Schema
-
-var SnowballCapacity_T100 *smithy.Schema
-
-var SnowballCapacity_T42 *smithy.Schema
-
-var SnowballCapacity_T98 *smithy.Schema
-
-var SnowballCapacity_T8 *smithy.Schema
-
-var SnowballCapacity_T14 *smithy.Schema
-
-var SnowballCapacity_T32 *smithy.Schema
-
-var SnowballCapacity_NO_PREFERENCE *smithy.Schema
-
-var SnowballCapacity_T240 *smithy.Schema
-
-var SnowballCapacity_T13 *smithy.Schema
-
-var SnowballType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "SnowballType",
-}, smithy.ShapeTypeEnum, 10)
-var SnowballType_STANDARD *smithy.Schema
-
-var SnowballType_EDGE *smithy.Schema
-
-var SnowballType_EDGE_C *smithy.Schema
-
-var SnowballType_EDGE_CG *smithy.Schema
-
-var SnowballType_EDGE_S *smithy.Schema
-
-var SnowballType_SNC1_HDD *smithy.Schema
-
-var SnowballType_SNC1_SSD *smithy.Schema
-
-var SnowballType_V3_5C *smithy.Schema
-
-var SnowballType_V3_5S *smithy.Schema
-
-var SnowballType_RACK_5U_C *smithy.Schema
-
-var SnowconeDeviceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "SnowconeDeviceConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SnowconeDeviceConfiguration_WirelessConnection *smithy.Schema
-
-var _SnsTopicARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "SnsTopicARN",
-}, smithy.ShapeTypeString, 0)
-
-var _StorageLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "StorageLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var StorageUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "StorageUnit",
-}, smithy.ShapeTypeEnum, 1)
-var StorageUnit_TB *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var TargetOnDeviceService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "TargetOnDeviceService",
-}, smithy.ShapeTypeStructure, 2)
-var TargetOnDeviceService_ServiceName *smithy.Schema
-
-var TargetOnDeviceService_TransferOption *smithy.Schema
-
-var _TargetOnDeviceServiceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "TargetOnDeviceServiceList",
-}, smithy.ShapeTypeList, 1)
-var _TargetOnDeviceServiceList_member *smithy.Schema
-
-var TaxDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "TaxDocuments",
-}, smithy.ShapeTypeStructure, 1)
-var TaxDocuments_IND *smithy.Schema
-
-var TGWOnDeviceServiceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "TGWOnDeviceServiceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var TGWOnDeviceServiceConfiguration_StorageLimit *smithy.Schema
-
-var TGWOnDeviceServiceConfiguration_StorageUnit *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TransferOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "TransferOption",
-}, smithy.ShapeTypeEnum, 3)
-var TransferOption_IMPORT *smithy.Schema
-
-var TransferOption_EXPORT *smithy.Schema
-
-var TransferOption_LOCAL_USE *smithy.Schema
-
-var UnsupportedAddressException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UnsupportedAddressException",
-}, smithy.ShapeTypeStructure, 1)
-var UnsupportedAddressException_Message *smithy.Schema
-
-var WirelessConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "WirelessConnection",
-}, smithy.ShapeTypeStructure, 1)
-var WirelessConnection_IsWifiEnabled *smithy.Schema
-
-var CancelClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CancelClusterRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelClusterRequest_ClusterId *smithy.Schema
-
-var CancelClusterResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CancelClusterResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var CancelJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CancelJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelJobRequest_JobId *smithy.Schema
-
-var CancelJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CancelJobResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateAddressRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateAddressRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAddressRequest_Address *smithy.Schema
-
-var CreateAddressResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateAddressResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAddressResult_AddressId *smithy.Schema
-
-var CreateClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateClusterRequest",
-}, smithy.ShapeTypeStructure, 17)
-var CreateClusterRequest_JobType *smithy.Schema
-
-var CreateClusterRequest_Resources *smithy.Schema
-
-var CreateClusterRequest_OnDeviceServiceConfiguration *smithy.Schema
-
-var CreateClusterRequest_Description *smithy.Schema
-
-var CreateClusterRequest_AddressId *smithy.Schema
-
-var CreateClusterRequest_KmsKeyARN *smithy.Schema
-
-var CreateClusterRequest_RoleARN *smithy.Schema
-
-var CreateClusterRequest_SnowballType *smithy.Schema
-
-var CreateClusterRequest_ShippingOption *smithy.Schema
-
-var CreateClusterRequest_Notification *smithy.Schema
-
-var CreateClusterRequest_ForwardingAddressId *smithy.Schema
-
-var CreateClusterRequest_TaxDocuments *smithy.Schema
-
-var CreateClusterRequest_RemoteManagement *smithy.Schema
-
-var CreateClusterRequest_InitialClusterSize *smithy.Schema
-
-var CreateClusterRequest_ForceCreateJobs *smithy.Schema
-
-var CreateClusterRequest_LongTermPricingIds *smithy.Schema
-
-var CreateClusterRequest_SnowballCapacityPreference *smithy.Schema
-
-var CreateClusterResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateClusterResult",
-}, smithy.ShapeTypeStructure, 2)
-var CreateClusterResult_ClusterId *smithy.Schema
-
-var CreateClusterResult_JobListEntries *smithy.Schema
-
-var CreateJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateJobRequest",
-}, smithy.ShapeTypeStructure, 19)
-var CreateJobRequest_JobType *smithy.Schema
-
-var CreateJobRequest_Resources *smithy.Schema
-
-var CreateJobRequest_OnDeviceServiceConfiguration *smithy.Schema
-
-var CreateJobRequest_Description *smithy.Schema
-
-var CreateJobRequest_AddressId *smithy.Schema
-
-var CreateJobRequest_KmsKeyARN *smithy.Schema
-
-var CreateJobRequest_RoleARN *smithy.Schema
-
-var CreateJobRequest_SnowballCapacityPreference *smithy.Schema
-
-var CreateJobRequest_ShippingOption *smithy.Schema
-
-var CreateJobRequest_Notification *smithy.Schema
-
-var CreateJobRequest_ClusterId *smithy.Schema
-
-var CreateJobRequest_SnowballType *smithy.Schema
-
-var CreateJobRequest_ForwardingAddressId *smithy.Schema
-
-var CreateJobRequest_TaxDocuments *smithy.Schema
-
-var CreateJobRequest_DeviceConfiguration *smithy.Schema
-
-var CreateJobRequest_RemoteManagement *smithy.Schema
-
-var CreateJobRequest_LongTermPricingId *smithy.Schema
-
-var CreateJobRequest_ImpactLevel *smithy.Schema
-
-var CreateJobRequest_PickupDetails *smithy.Schema
-
-var CreateJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateJobResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateJobResult_JobId *smithy.Schema
-
-var CreateLongTermPricingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateLongTermPricingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateLongTermPricingRequest_LongTermPricingType *smithy.Schema
-
-var CreateLongTermPricingRequest_IsLongTermPricingAutoRenew *smithy.Schema
-
-var CreateLongTermPricingRequest_SnowballType *smithy.Schema
-
-var CreateLongTermPricingResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateLongTermPricingResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLongTermPricingResult_LongTermPricingId *smithy.Schema
-
-var CreateReturnShippingLabelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateReturnShippingLabelRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateReturnShippingLabelRequest_JobId *smithy.Schema
-
-var CreateReturnShippingLabelRequest_ShippingOption *smithy.Schema
-
-var CreateReturnShippingLabelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "CreateReturnShippingLabelResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateReturnShippingLabelResult_Status *smithy.Schema
-
-var DescribeAddressesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeAddressesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAddressesRequest_MaxResults *smithy.Schema
-
-var DescribeAddressesRequest_NextToken *smithy.Schema
-
-var DescribeAddressesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeAddressesResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAddressesResult_Addresses *smithy.Schema
-
-var DescribeAddressesResult_NextToken *smithy.Schema
-
-var DescribeAddressRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeAddressRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAddressRequest_AddressId *smithy.Schema
-
-var DescribeAddressResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeAddressResult",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAddressResult_Address *smithy.Schema
-
-var DescribeClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeClusterRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterRequest_ClusterId *smithy.Schema
-
-var DescribeClusterResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeClusterResult",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterResult_ClusterMetadata *smithy.Schema
-
-var DescribeJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeJobRequest_JobId *smithy.Schema
-
-var DescribeJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeJobResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeJobResult_JobMetadata *smithy.Schema
-
-var DescribeJobResult_SubJobMetadata *smithy.Schema
-
-var DescribeReturnShippingLabelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeReturnShippingLabelRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeReturnShippingLabelRequest_JobId *smithy.Schema
-
-var DescribeReturnShippingLabelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "DescribeReturnShippingLabelResult",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeReturnShippingLabelResult_Status *smithy.Schema
-
-var DescribeReturnShippingLabelResult_ExpirationDate *smithy.Schema
-
-var DescribeReturnShippingLabelResult_ReturnShippingLabelURI *smithy.Schema
-
-var GetJobManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetJobManifestRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetJobManifestRequest_JobId *smithy.Schema
-
-var GetJobManifestResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetJobManifestResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetJobManifestResult_ManifestURI *smithy.Schema
-
-var GetJobUnlockCodeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetJobUnlockCodeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetJobUnlockCodeRequest_JobId *smithy.Schema
-
-var GetJobUnlockCodeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetJobUnlockCodeResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetJobUnlockCodeResult_UnlockCode *smithy.Schema
-
-var GetSnowballUsageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetSnowballUsageRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetSnowballUsageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetSnowballUsageResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetSnowballUsageResult_SnowballLimit *smithy.Schema
-
-var GetSnowballUsageResult_SnowballsInUse *smithy.Schema
-
-var GetSoftwareUpdatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetSoftwareUpdatesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSoftwareUpdatesRequest_JobId *smithy.Schema
-
-var GetSoftwareUpdatesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "GetSoftwareUpdatesResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetSoftwareUpdatesResult_UpdatesURI *smithy.Schema
-
-var ListClusterJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListClusterJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListClusterJobsRequest_ClusterId *smithy.Schema
-
-var ListClusterJobsRequest_MaxResults *smithy.Schema
-
-var ListClusterJobsRequest_NextToken *smithy.Schema
-
-var ListClusterJobsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListClusterJobsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListClusterJobsResult_JobListEntries *smithy.Schema
-
-var ListClusterJobsResult_NextToken *smithy.Schema
-
-var ListClustersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListClustersRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListClustersRequest_MaxResults *smithy.Schema
-
-var ListClustersRequest_NextToken *smithy.Schema
-
-var ListClustersResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListClustersResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListClustersResult_ClusterListEntries *smithy.Schema
-
-var ListClustersResult_NextToken *smithy.Schema
-
-var ListCompatibleImagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListCompatibleImagesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCompatibleImagesRequest_MaxResults *smithy.Schema
-
-var ListCompatibleImagesRequest_NextToken *smithy.Schema
-
-var ListCompatibleImagesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListCompatibleImagesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListCompatibleImagesResult_CompatibleImages *smithy.Schema
-
-var ListCompatibleImagesResult_NextToken *smithy.Schema
-
-var ListJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListJobsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListJobsRequest_MaxResults *smithy.Schema
-
-var ListJobsRequest_NextToken *smithy.Schema
-
-var ListJobsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListJobsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListJobsResult_JobListEntries *smithy.Schema
-
-var ListJobsResult_NextToken *smithy.Schema
-
-var ListLongTermPricingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListLongTermPricingRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListLongTermPricingRequest_MaxResults *smithy.Schema
-
-var ListLongTermPricingRequest_NextToken *smithy.Schema
-
-var ListLongTermPricingResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListLongTermPricingResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListLongTermPricingResult_LongTermPricingEntries *smithy.Schema
-
-var ListLongTermPricingResult_NextToken *smithy.Schema
-
-var ListPickupLocationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListPickupLocationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListPickupLocationsRequest_MaxResults *smithy.Schema
-
-var ListPickupLocationsRequest_NextToken *smithy.Schema
-
-var ListPickupLocationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListPickupLocationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListPickupLocationsResult_Addresses *smithy.Schema
-
-var ListPickupLocationsResult_NextToken *smithy.Schema
-
-var ListServiceVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListServiceVersionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListServiceVersionsRequest_ServiceName *smithy.Schema
-
-var ListServiceVersionsRequest_DependentServices *smithy.Schema
-
-var ListServiceVersionsRequest_MaxResults *smithy.Schema
-
-var ListServiceVersionsRequest_NextToken *smithy.Schema
-
-var ListServiceVersionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "ListServiceVersionsResult",
-}, smithy.ShapeTypeStructure, 4)
-var ListServiceVersionsResult_ServiceVersions *smithy.Schema
-
-var ListServiceVersionsResult_ServiceName *smithy.Schema
-
-var ListServiceVersionsResult_DependentServices *smithy.Schema
-
-var ListServiceVersionsResult_NextToken *smithy.Schema
-
-var UpdateClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateClusterRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateClusterRequest_ClusterId *smithy.Schema
-
-var UpdateClusterRequest_RoleARN *smithy.Schema
-
-var UpdateClusterRequest_Description *smithy.Schema
-
-var UpdateClusterRequest_Resources *smithy.Schema
-
-var UpdateClusterRequest_OnDeviceServiceConfiguration *smithy.Schema
-
-var UpdateClusterRequest_AddressId *smithy.Schema
-
-var UpdateClusterRequest_ShippingOption *smithy.Schema
-
-var UpdateClusterRequest_Notification *smithy.Schema
-
-var UpdateClusterRequest_ForwardingAddressId *smithy.Schema
-
-var UpdateClusterResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateClusterResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateJobRequest",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateJobRequest_JobId *smithy.Schema
-
-var UpdateJobRequest_RoleARN *smithy.Schema
-
-var UpdateJobRequest_Notification *smithy.Schema
-
-var UpdateJobRequest_Resources *smithy.Schema
-
-var UpdateJobRequest_OnDeviceServiceConfiguration *smithy.Schema
-
-var UpdateJobRequest_AddressId *smithy.Schema
-
-var UpdateJobRequest_ShippingOption *smithy.Schema
-
-var UpdateJobRequest_Description *smithy.Schema
-
-var UpdateJobRequest_SnowballCapacityPreference *smithy.Schema
-
-var UpdateJobRequest_ForwardingAddressId *smithy.Schema
-
-var UpdateJobRequest_PickupDetails *smithy.Schema
-
-var UpdateJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateJobResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateJobShipmentStateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateJobShipmentStateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateJobShipmentStateRequest_JobId *smithy.Schema
-
-var UpdateJobShipmentStateRequest_ShipmentState *smithy.Schema
-
-var UpdateJobShipmentStateResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateJobShipmentStateResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateLongTermPricingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateLongTermPricingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateLongTermPricingRequest_LongTermPricingId *smithy.Schema
-
-var UpdateLongTermPricingRequest_ReplacementJob *smithy.Schema
-
-var UpdateLongTermPricingRequest_IsLongTermPricingAutoRenew *smithy.Schema
-
-var UpdateLongTermPricingResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.snowball",
-	Name:      "UpdateLongTermPricingResult",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AddressType_CUST_PICKUP = AddressType.AddMember("CUST_PICKUP", smithyprelude.Unit)
-
-	AddressType_AWS_SHIP = AddressType.AddMember("AWS_SHIP", smithyprelude.Unit)
-
-	Address_AddressId = Address.AddMember("AddressId", _AddressId)
-
-	Address_Name = Address.AddMember("Name", _String)
-
-	Address_Company = Address.AddMember("Company", _String)
-
-	Address_Street1 = Address.AddMember("Street1", _String)
-
-	Address_Street2 = Address.AddMember("Street2", _String)
-
-	Address_Street3 = Address.AddMember("Street3", _String)
-
-	Address_City = Address.AddMember("City", _String)
-
-	Address_StateOrProvince = Address.AddMember("StateOrProvince", _String)
-
-	Address_PrefectureOrDistrict = Address.AddMember("PrefectureOrDistrict", _String)
-
-	Address_Landmark = Address.AddMember("Landmark", _String)
-
-	Address_Country = Address.AddMember("Country", _String)
-
-	Address_PostalCode = Address.AddMember("PostalCode", _String)
-
-	Address_PhoneNumber = Address.AddMember("PhoneNumber", _String)
-
-	Address_IsRestricted = Address.AddMember("IsRestricted", _Boolean)
-
-	Address_Type = Address.AddMember("Type", AddressType)
-
-	_AddressList_member = _AddressList.AddMember("member", Address)
-
-	ClusterLimitExceededException_Message = ClusterLimitExceededException.AddMember("Message", _String)
-
-	ClusterState_AWAITING_QUORUM = ClusterState.AddMember("AWAITING_QUORUM", smithyprelude.Unit)
-
-	ClusterState_PENDING = ClusterState.AddMember("PENDING", smithyprelude.Unit)
-
-	ClusterState_IN_USE = ClusterState.AddMember("IN_USE", smithyprelude.Unit)
-
-	ClusterState_COMPLETE = ClusterState.AddMember("COMPLETE", smithyprelude.Unit)
-
-	ClusterState_CANCELLED = ClusterState.AddMember("CANCELLED", smithyprelude.Unit)
-
-	ClusterListEntry_ClusterId = ClusterListEntry.AddMember("ClusterId", _String)
-
-	ClusterListEntry_ClusterState = ClusterListEntry.AddMember("ClusterState", ClusterState)
-
-	ClusterListEntry_CreationDate = ClusterListEntry.AddMember("CreationDate", _Timestamp)
-
-	ClusterListEntry_Description = ClusterListEntry.AddMember("Description", _String)
-
-	_ClusterListEntryList_member = _ClusterListEntryList.AddMember("member", ClusterListEntry)
-
-	JobType_IMPORT = JobType.AddMember("IMPORT", smithyprelude.Unit)
-
-	JobType_EXPORT = JobType.AddMember("EXPORT", smithyprelude.Unit)
-
-	JobType_LOCAL_USE = JobType.AddMember("LOCAL_USE", smithyprelude.Unit)
-
-	SnowballType_STANDARD = SnowballType.AddMember("STANDARD", smithyprelude.Unit)
-
-	SnowballType_EDGE = SnowballType.AddMember("EDGE", smithyprelude.Unit)
-
-	SnowballType_EDGE_C = SnowballType.AddMember("EDGE_C", smithyprelude.Unit)
-
-	SnowballType_EDGE_CG = SnowballType.AddMember("EDGE_CG", smithyprelude.Unit)
-
-	SnowballType_EDGE_S = SnowballType.AddMember("EDGE_S", smithyprelude.Unit)
-
-	SnowballType_SNC1_HDD = SnowballType.AddMember("SNC1_HDD", smithyprelude.Unit)
-
-	SnowballType_SNC1_SSD = SnowballType.AddMember("SNC1_SSD", smithyprelude.Unit)
-
-	SnowballType_V3_5C = SnowballType.AddMember("V3_5C", smithyprelude.Unit)
-
-	SnowballType_V3_5S = SnowballType.AddMember("V3_5S", smithyprelude.Unit)
-
-	SnowballType_RACK_5U_C = SnowballType.AddMember("RACK_5U_C", smithyprelude.Unit)
-
-	KeyRange_BeginMarker = KeyRange.AddMember("BeginMarker", _String)
-
-	KeyRange_EndMarker = KeyRange.AddMember("EndMarker", _String)
-
-	DeviceServiceName_NFS_ON_DEVICE_SERVICE = DeviceServiceName.AddMember("NFS_ON_DEVICE_SERVICE", smithyprelude.Unit)
-
-	DeviceServiceName_S3_ON_DEVICE_SERVICE = DeviceServiceName.AddMember("S3_ON_DEVICE_SERVICE", smithyprelude.Unit)
-
-	TransferOption_IMPORT = TransferOption.AddMember("IMPORT", smithyprelude.Unit)
-
-	TransferOption_EXPORT = TransferOption.AddMember("EXPORT", smithyprelude.Unit)
-
-	TransferOption_LOCAL_USE = TransferOption.AddMember("LOCAL_USE", smithyprelude.Unit)
-
-	TargetOnDeviceService_ServiceName = TargetOnDeviceService.AddMember("ServiceName", DeviceServiceName)
-
-	TargetOnDeviceService_TransferOption = TargetOnDeviceService.AddMember("TransferOption", TransferOption)
-
-	_TargetOnDeviceServiceList_member = _TargetOnDeviceServiceList.AddMember("member", TargetOnDeviceService)
-
-	S3Resource_BucketArn = S3Resource.AddMember("BucketArn", _ResourceARN)
-
-	S3Resource_KeyRange = S3Resource.AddMember("KeyRange", KeyRange)
-
-	S3Resource_TargetOnDeviceServices = S3Resource.AddMember("TargetOnDeviceServices", _TargetOnDeviceServiceList)
-
-	_S3ResourceList_member = _S3ResourceList.AddMember("member", S3Resource)
-
-	EventTriggerDefinition_EventResourceARN = EventTriggerDefinition.AddMember("EventResourceARN", _ResourceARN)
-
-	_EventTriggerDefinitionList_member = _EventTriggerDefinitionList.AddMember("member", EventTriggerDefinition)
-
-	LambdaResource_LambdaArn = LambdaResource.AddMember("LambdaArn", _ResourceARN)
-
-	LambdaResource_EventTriggers = LambdaResource.AddMember("EventTriggers", _EventTriggerDefinitionList)
-
-	_LambdaResourceList_member = _LambdaResourceList.AddMember("member", LambdaResource)
-
-	Ec2AmiResource_AmiId = Ec2AmiResource.AddMember("AmiId", _AmiId)
-
-	Ec2AmiResource_SnowballAmiId = Ec2AmiResource.AddMember("SnowballAmiId", _String)
-
-	_Ec2AmiResourceList_member = _Ec2AmiResourceList.AddMember("member", Ec2AmiResource)
-
-	JobResource_S3Resources = JobResource.AddMember("S3Resources", _S3ResourceList)
-
-	JobResource_LambdaResources = JobResource.AddMember("LambdaResources", _LambdaResourceList)
-
-	JobResource_Ec2AmiResources = JobResource.AddMember("Ec2AmiResources", _Ec2AmiResourceList)
-
-	ShippingOption_SECOND_DAY = ShippingOption.AddMember("SECOND_DAY", smithyprelude.Unit)
-
-	ShippingOption_NEXT_DAY = ShippingOption.AddMember("NEXT_DAY", smithyprelude.Unit)
-
-	ShippingOption_EXPRESS = ShippingOption.AddMember("EXPRESS", smithyprelude.Unit)
-
-	ShippingOption_STANDARD = ShippingOption.AddMember("STANDARD", smithyprelude.Unit)
-
-	JobState_NEW = JobState.AddMember("NEW", smithyprelude.Unit)
-
-	JobState_PREPARING_APPLIANCE = JobState.AddMember("PREPARING_APPLIANCE", smithyprelude.Unit)
-
-	JobState_PREPARING_SHIPMENT = JobState.AddMember("PREPARING_SHIPMENT", smithyprelude.Unit)
-
-	JobState_IN_TRANSIT_TO_CUSTOMER = JobState.AddMember("IN_TRANSIT_TO_CUSTOMER", smithyprelude.Unit)
-
-	JobState_WITH_CUSTOMER = JobState.AddMember("WITH_CUSTOMER", smithyprelude.Unit)
-
-	JobState_IN_TRANSIT_TO_AWS = JobState.AddMember("IN_TRANSIT_TO_AWS", smithyprelude.Unit)
-
-	JobState_WITH_AWS_SORTING_FACILITY = JobState.AddMember("WITH_AWS_SORTING_FACILITY", smithyprelude.Unit)
-
-	JobState_WITH_AWS = JobState.AddMember("WITH_AWS", smithyprelude.Unit)
-
-	JobState_IN_PROGRESS = JobState.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	JobState_COMPLETE = JobState.AddMember("COMPLETE", smithyprelude.Unit)
-
-	JobState_CANCELLED = JobState.AddMember("CANCELLED", smithyprelude.Unit)
-
-	JobState_LISTING = JobState.AddMember("LISTING", smithyprelude.Unit)
-
-	JobState_PENDING = JobState.AddMember("PENDING", smithyprelude.Unit)
-
-	_JobStateList_member = _JobStateList.AddMember("member", JobState)
-
-	Notification_SnsTopicARN = Notification.AddMember("SnsTopicARN", _SnsTopicARN)
-
-	Notification_JobStatesToNotify = Notification.AddMember("JobStatesToNotify", _JobStateList)
-
-	Notification_NotifyAll = Notification.AddMember("NotifyAll", _Boolean)
-
-	Notification_DevicePickupSnsTopicARN = Notification.AddMember("DevicePickupSnsTopicARN", _SnsTopicARN)
-
-	INDTaxDocuments_GSTIN = INDTaxDocuments.AddMember("GSTIN", _GSTIN)
-
-	TaxDocuments_IND = TaxDocuments.AddMember("IND", INDTaxDocuments)
-
-	StorageUnit_TB = StorageUnit.AddMember("TB", smithyprelude.Unit)
-
-	NFSOnDeviceServiceConfiguration_StorageLimit = NFSOnDeviceServiceConfiguration.AddMember("StorageLimit", _StorageLimit)
-
-	NFSOnDeviceServiceConfiguration_StorageUnit = NFSOnDeviceServiceConfiguration.AddMember("StorageUnit", StorageUnit)
-
-	TGWOnDeviceServiceConfiguration_StorageLimit = TGWOnDeviceServiceConfiguration.AddMember("StorageLimit", _StorageLimit)
-
-	TGWOnDeviceServiceConfiguration_StorageUnit = TGWOnDeviceServiceConfiguration.AddMember("StorageUnit", StorageUnit)
-
-	EKSOnDeviceServiceConfiguration_KubernetesVersion = EKSOnDeviceServiceConfiguration.AddMember("KubernetesVersion", _String)
-
-	EKSOnDeviceServiceConfiguration_EKSAnywhereVersion = EKSOnDeviceServiceConfiguration.AddMember("EKSAnywhereVersion", _String)
-
-	S3OnDeviceServiceConfiguration_StorageLimit = S3OnDeviceServiceConfiguration.AddMember("StorageLimit", _S3StorageLimit)
-
-	S3OnDeviceServiceConfiguration_StorageUnit = S3OnDeviceServiceConfiguration.AddMember("StorageUnit", StorageUnit)
-
-	S3OnDeviceServiceConfiguration_ServiceSize = S3OnDeviceServiceConfiguration.AddMember("ServiceSize", _ServiceSize)
-
-	S3OnDeviceServiceConfiguration_FaultTolerance = S3OnDeviceServiceConfiguration.AddMember("FaultTolerance", _NodeFaultTolerance)
-
-	OnDeviceServiceConfiguration_NFSOnDeviceService = OnDeviceServiceConfiguration.AddMember("NFSOnDeviceService", NFSOnDeviceServiceConfiguration)
-
-	OnDeviceServiceConfiguration_TGWOnDeviceService = OnDeviceServiceConfiguration.AddMember("TGWOnDeviceService", TGWOnDeviceServiceConfiguration)
-
-	OnDeviceServiceConfiguration_EKSOnDeviceService = OnDeviceServiceConfiguration.AddMember("EKSOnDeviceService", EKSOnDeviceServiceConfiguration)
-
-	OnDeviceServiceConfiguration_S3OnDeviceService = OnDeviceServiceConfiguration.AddMember("S3OnDeviceService", S3OnDeviceServiceConfiguration)
-
-	ClusterMetadata_ClusterId = ClusterMetadata.AddMember("ClusterId", _String)
-
-	ClusterMetadata_Description = ClusterMetadata.AddMember("Description", _String)
-
-	ClusterMetadata_KmsKeyARN = ClusterMetadata.AddMember("KmsKeyARN", _KmsKeyARN)
-
-	ClusterMetadata_RoleARN = ClusterMetadata.AddMember("RoleARN", _RoleARN)
-
-	ClusterMetadata_ClusterState = ClusterMetadata.AddMember("ClusterState", ClusterState)
-
-	ClusterMetadata_JobType = ClusterMetadata.AddMember("JobType", JobType)
-
-	ClusterMetadata_SnowballType = ClusterMetadata.AddMember("SnowballType", SnowballType)
-
-	ClusterMetadata_CreationDate = ClusterMetadata.AddMember("CreationDate", _Timestamp)
-
-	ClusterMetadata_Resources = ClusterMetadata.AddMember("Resources", JobResource)
-
-	ClusterMetadata_AddressId = ClusterMetadata.AddMember("AddressId", _AddressId)
-
-	ClusterMetadata_ShippingOption = ClusterMetadata.AddMember("ShippingOption", ShippingOption)
-
-	ClusterMetadata_Notification = ClusterMetadata.AddMember("Notification", Notification)
-
-	ClusterMetadata_ForwardingAddressId = ClusterMetadata.AddMember("ForwardingAddressId", _AddressId)
-
-	ClusterMetadata_TaxDocuments = ClusterMetadata.AddMember("TaxDocuments", TaxDocuments)
-
-	ClusterMetadata_OnDeviceServiceConfiguration = ClusterMetadata.AddMember("OnDeviceServiceConfiguration", OnDeviceServiceConfiguration)
-
-	CompatibleImage_AmiId = CompatibleImage.AddMember("AmiId", _String)
-
-	CompatibleImage_Name = CompatibleImage.AddMember("Name", _String)
-
-	_CompatibleImageList_member = _CompatibleImageList.AddMember("member", CompatibleImage)
-
-	ConflictException_ConflictResource = ConflictException.AddMember("ConflictResource", _String)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _String)
-
-	DataTransfer_BytesTransferred = DataTransfer.AddMember("BytesTransferred", _Long)
-
-	DataTransfer_ObjectsTransferred = DataTransfer.AddMember("ObjectsTransferred", _Long)
-
-	DataTransfer_TotalBytes = DataTransfer.AddMember("TotalBytes", _Long)
-
-	DataTransfer_TotalObjects = DataTransfer.AddMember("TotalObjects", _Long)
-
-	ServiceName_KUBERNETES = ServiceName.AddMember("KUBERNETES", smithyprelude.Unit)
-
-	ServiceName_EKS_ANYWHERE = ServiceName.AddMember("EKS_ANYWHERE", smithyprelude.Unit)
-
-	ServiceVersion_Version = ServiceVersion.AddMember("Version", _String)
-
-	DependentService_ServiceName = DependentService.AddMember("ServiceName", ServiceName)
-
-	DependentService_ServiceVersion = DependentService.AddMember("ServiceVersion", ServiceVersion)
-
-	_DependentServiceList_member = _DependentServiceList.AddMember("member", DependentService)
-
-	WirelessConnection_IsWifiEnabled = WirelessConnection.AddMember("IsWifiEnabled", _Boolean)
-
-	SnowconeDeviceConfiguration_WirelessConnection = SnowconeDeviceConfiguration.AddMember("WirelessConnection", WirelessConnection)
-
-	DeviceConfiguration_SnowconeDeviceConfiguration = DeviceConfiguration.AddMember("SnowconeDeviceConfiguration", SnowconeDeviceConfiguration)
-
-	Ec2RequestFailedException_Message = Ec2RequestFailedException.AddMember("Message", _String)
-
-	ImpactLevel_IL2 = ImpactLevel.AddMember("IL2", smithyprelude.Unit)
-
-	ImpactLevel_IL4 = ImpactLevel.AddMember("IL4", smithyprelude.Unit)
-
-	ImpactLevel_IL5 = ImpactLevel.AddMember("IL5", smithyprelude.Unit)
-
-	ImpactLevel_IL6 = ImpactLevel.AddMember("IL6", smithyprelude.Unit)
-
-	ImpactLevel_IL99 = ImpactLevel.AddMember("IL99", smithyprelude.Unit)
-
-	InvalidAddressException_Message = InvalidAddressException.AddMember("Message", _String)
-
-	InvalidInputCombinationException_Message = InvalidInputCombinationException.AddMember("Message", _String)
-
-	InvalidJobStateException_Message = InvalidJobStateException.AddMember("Message", _String)
-
-	InvalidNextTokenException_Message = InvalidNextTokenException.AddMember("Message", _String)
-
-	InvalidResourceException_Message = InvalidResourceException.AddMember("Message", _String)
-
-	InvalidResourceException_ResourceType = InvalidResourceException.AddMember("ResourceType", _String)
-
-	JobListEntry_JobId = JobListEntry.AddMember("JobId", _String)
-
-	JobListEntry_JobState = JobListEntry.AddMember("JobState", JobState)
-
-	JobListEntry_IsMaster = JobListEntry.AddMember("IsMaster", _Boolean)
-
-	JobListEntry_JobType = JobListEntry.AddMember("JobType", JobType)
-
-	JobListEntry_SnowballType = JobListEntry.AddMember("SnowballType", SnowballType)
-
-	JobListEntry_CreationDate = JobListEntry.AddMember("CreationDate", _Timestamp)
-
-	JobListEntry_Description = JobListEntry.AddMember("Description", _String)
-
-	_JobListEntryList_member = _JobListEntryList.AddMember("member", JobListEntry)
-
-	JobLogs_JobCompletionReportURI = JobLogs.AddMember("JobCompletionReportURI", _String)
-
-	JobLogs_JobSuccessLogURI = JobLogs.AddMember("JobSuccessLogURI", _String)
-
-	JobLogs_JobFailureLogURI = JobLogs.AddMember("JobFailureLogURI", _String)
-
-	Shipment_Status = Shipment.AddMember("Status", _String)
-
-	Shipment_TrackingNumber = Shipment.AddMember("TrackingNumber", _String)
-
-	ShippingDetails_ShippingOption = ShippingDetails.AddMember("ShippingOption", ShippingOption)
-
-	ShippingDetails_InboundShipment = ShippingDetails.AddMember("InboundShipment", Shipment)
-
-	ShippingDetails_OutboundShipment = ShippingDetails.AddMember("OutboundShipment", Shipment)
-
-	SnowballCapacity_T50 = SnowballCapacity.AddMember("T50", smithyprelude.Unit)
-
-	SnowballCapacity_T80 = SnowballCapacity.AddMember("T80", smithyprelude.Unit)
-
-	SnowballCapacity_T100 = SnowballCapacity.AddMember("T100", smithyprelude.Unit)
-
-	SnowballCapacity_T42 = SnowballCapacity.AddMember("T42", smithyprelude.Unit)
-
-	SnowballCapacity_T98 = SnowballCapacity.AddMember("T98", smithyprelude.Unit)
-
-	SnowballCapacity_T8 = SnowballCapacity.AddMember("T8", smithyprelude.Unit)
-
-	SnowballCapacity_T14 = SnowballCapacity.AddMember("T14", smithyprelude.Unit)
-
-	SnowballCapacity_T32 = SnowballCapacity.AddMember("T32", smithyprelude.Unit)
-
-	SnowballCapacity_NO_PREFERENCE = SnowballCapacity.AddMember("NO_PREFERENCE", smithyprelude.Unit)
-
-	SnowballCapacity_T240 = SnowballCapacity.AddMember("T240", smithyprelude.Unit)
-
-	SnowballCapacity_T13 = SnowballCapacity.AddMember("T13", smithyprelude.Unit)
-
-	RemoteManagement_INSTALLED_ONLY = RemoteManagement.AddMember("INSTALLED_ONLY", smithyprelude.Unit)
-
-	RemoteManagement_INSTALLED_AUTOSTART = RemoteManagement.AddMember("INSTALLED_AUTOSTART", smithyprelude.Unit)
-
-	RemoteManagement_NOT_INSTALLED = RemoteManagement.AddMember("NOT_INSTALLED", smithyprelude.Unit)
-
-	PickupDetails_Name = PickupDetails.AddMember("Name", _String)
-
-	PickupDetails_PhoneNumber = PickupDetails.AddMember("PhoneNumber", _PhoneNumber)
-
-	PickupDetails_Email = PickupDetails.AddMember("Email", _Email)
-
-	PickupDetails_IdentificationNumber = PickupDetails.AddMember("IdentificationNumber", _String)
-
-	PickupDetails_IdentificationExpirationDate = PickupDetails.AddMember("IdentificationExpirationDate", _Timestamp)
-
-	PickupDetails_IdentificationIssuingOrg = PickupDetails.AddMember("IdentificationIssuingOrg", _String)
-
-	PickupDetails_DevicePickupId = PickupDetails.AddMember("DevicePickupId", _DevicePickupId)
-
-	JobMetadata_JobId = JobMetadata.AddMember("JobId", _String)
-
-	JobMetadata_JobState = JobMetadata.AddMember("JobState", JobState)
-
-	JobMetadata_JobType = JobMetadata.AddMember("JobType", JobType)
-
-	JobMetadata_SnowballType = JobMetadata.AddMember("SnowballType", SnowballType)
-
-	JobMetadata_CreationDate = JobMetadata.AddMember("CreationDate", _Timestamp)
-
-	JobMetadata_Resources = JobMetadata.AddMember("Resources", JobResource)
-
-	JobMetadata_Description = JobMetadata.AddMember("Description", _String)
-
-	JobMetadata_KmsKeyARN = JobMetadata.AddMember("KmsKeyARN", _KmsKeyARN)
-
-	JobMetadata_RoleARN = JobMetadata.AddMember("RoleARN", _RoleARN)
-
-	JobMetadata_AddressId = JobMetadata.AddMember("AddressId", _AddressId)
-
-	JobMetadata_ShippingDetails = JobMetadata.AddMember("ShippingDetails", ShippingDetails)
-
-	JobMetadata_SnowballCapacityPreference = JobMetadata.AddMember("SnowballCapacityPreference", SnowballCapacity)
-
-	JobMetadata_Notification = JobMetadata.AddMember("Notification", Notification)
-
-	JobMetadata_DataTransferProgress = JobMetadata.AddMember("DataTransferProgress", DataTransfer)
-
-	JobMetadata_JobLogInfo = JobMetadata.AddMember("JobLogInfo", JobLogs)
-
-	JobMetadata_ClusterId = JobMetadata.AddMember("ClusterId", _String)
-
-	JobMetadata_ForwardingAddressId = JobMetadata.AddMember("ForwardingAddressId", _AddressId)
-
-	JobMetadata_TaxDocuments = JobMetadata.AddMember("TaxDocuments", TaxDocuments)
-
-	JobMetadata_DeviceConfiguration = JobMetadata.AddMember("DeviceConfiguration", DeviceConfiguration)
-
-	JobMetadata_RemoteManagement = JobMetadata.AddMember("RemoteManagement", RemoteManagement)
-
-	JobMetadata_LongTermPricingId = JobMetadata.AddMember("LongTermPricingId", _LongTermPricingId)
-
-	JobMetadata_OnDeviceServiceConfiguration = JobMetadata.AddMember("OnDeviceServiceConfiguration", OnDeviceServiceConfiguration)
-
-	JobMetadata_ImpactLevel = JobMetadata.AddMember("ImpactLevel", ImpactLevel)
-
-	JobMetadata_PickupDetails = JobMetadata.AddMember("PickupDetails", PickupDetails)
-
-	JobMetadata_SnowballId = JobMetadata.AddMember("SnowballId", _String)
-
-	_JobMetadataList_member = _JobMetadataList.AddMember("member", JobMetadata)
-
-	KMSRequestFailedException_Message = KMSRequestFailedException.AddMember("Message", _String)
-
-	_LongTermPricingAssociatedJobIdList_member = _LongTermPricingAssociatedJobIdList.AddMember("member", _JobId)
-
-	LongTermPricingType_ONE_YEAR = LongTermPricingType.AddMember("ONE_YEAR", smithyprelude.Unit)
-
-	LongTermPricingType_THREE_YEAR = LongTermPricingType.AddMember("THREE_YEAR", smithyprelude.Unit)
-
-	LongTermPricingType_ONE_MONTH = LongTermPricingType.AddMember("ONE_MONTH", smithyprelude.Unit)
-
-	LongTermPricingListEntry_LongTermPricingId = LongTermPricingListEntry.AddMember("LongTermPricingId", _LongTermPricingId)
-
-	LongTermPricingListEntry_LongTermPricingEndDate = LongTermPricingListEntry.AddMember("LongTermPricingEndDate", _Timestamp)
-
-	LongTermPricingListEntry_LongTermPricingStartDate = LongTermPricingListEntry.AddMember("LongTermPricingStartDate", _Timestamp)
-
-	LongTermPricingListEntry_LongTermPricingType = LongTermPricingListEntry.AddMember("LongTermPricingType", LongTermPricingType)
-
-	LongTermPricingListEntry_CurrentActiveJob = LongTermPricingListEntry.AddMember("CurrentActiveJob", _JobId)
-
-	LongTermPricingListEntry_ReplacementJob = LongTermPricingListEntry.AddMember("ReplacementJob", _JobId)
-
-	LongTermPricingListEntry_IsLongTermPricingAutoRenew = LongTermPricingListEntry.AddMember("IsLongTermPricingAutoRenew", _JavaBoolean)
-
-	LongTermPricingListEntry_LongTermPricingStatus = LongTermPricingListEntry.AddMember("LongTermPricingStatus", _String)
-
-	LongTermPricingListEntry_SnowballType = LongTermPricingListEntry.AddMember("SnowballType", SnowballType)
-
-	LongTermPricingListEntry_JobIds = LongTermPricingListEntry.AddMember("JobIds", _LongTermPricingAssociatedJobIdList)
-
-	_LongTermPricingEntryList_member = _LongTermPricingEntryList.AddMember("member", LongTermPricingListEntry)
-
-	_LongTermPricingIdList_member = _LongTermPricingIdList.AddMember("member", _LongTermPricingId)
-
-	ReturnShippingLabelAlreadyExistsException_Message = ReturnShippingLabelAlreadyExistsException.AddMember("Message", _String)
-
-	_ServiceVersionList_member = _ServiceVersionList.AddMember("member", ServiceVersion)
-
-	ShipmentState_RECEIVED = ShipmentState.AddMember("RECEIVED", smithyprelude.Unit)
-
-	ShipmentState_RETURNED = ShipmentState.AddMember("RETURNED", smithyprelude.Unit)
-
-	ShippingLabelStatus_IN_PROGRESS = ShippingLabelStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ShippingLabelStatus_TIMED_OUT = ShippingLabelStatus.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	ShippingLabelStatus_SUCCEEDED = ShippingLabelStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	ShippingLabelStatus_FAILED = ShippingLabelStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	UnsupportedAddressException_Message = UnsupportedAddressException.AddMember("Message", _String)
-
-	CancelClusterRequest_ClusterId = CancelClusterRequest.AddMember("ClusterId", _ClusterId)
-
-	CancelJobRequest_JobId = CancelJobRequest.AddMember("JobId", _JobId)
-
-	CreateAddressRequest_Address = CreateAddressRequest.AddMember("Address", Address)
-
-	CreateAddressResult_AddressId = CreateAddressResult.AddMember("AddressId", _String)
-
-	CreateClusterRequest_JobType = CreateClusterRequest.AddMember("JobType", JobType)
-
-	CreateClusterRequest_Resources = CreateClusterRequest.AddMember("Resources", JobResource)
-
-	CreateClusterRequest_OnDeviceServiceConfiguration = CreateClusterRequest.AddMember("OnDeviceServiceConfiguration", OnDeviceServiceConfiguration)
-
-	CreateClusterRequest_Description = CreateClusterRequest.AddMember("Description", _String)
-
-	CreateClusterRequest_AddressId = CreateClusterRequest.AddMember("AddressId", _AddressId)
-
-	CreateClusterRequest_KmsKeyARN = CreateClusterRequest.AddMember("KmsKeyARN", _KmsKeyARN)
-
-	CreateClusterRequest_RoleARN = CreateClusterRequest.AddMember("RoleARN", _RoleARN)
-
-	CreateClusterRequest_SnowballType = CreateClusterRequest.AddMember("SnowballType", SnowballType)
-
-	CreateClusterRequest_ShippingOption = CreateClusterRequest.AddMember("ShippingOption", ShippingOption)
-
-	CreateClusterRequest_Notification = CreateClusterRequest.AddMember("Notification", Notification)
-
-	CreateClusterRequest_ForwardingAddressId = CreateClusterRequest.AddMember("ForwardingAddressId", _AddressId)
-
-	CreateClusterRequest_TaxDocuments = CreateClusterRequest.AddMember("TaxDocuments", TaxDocuments)
-
-	CreateClusterRequest_RemoteManagement = CreateClusterRequest.AddMember("RemoteManagement", RemoteManagement)
-
-	CreateClusterRequest_InitialClusterSize = CreateClusterRequest.AddMember("InitialClusterSize", _InitialClusterSize)
-
-	CreateClusterRequest_ForceCreateJobs = CreateClusterRequest.AddMember("ForceCreateJobs", _Boolean)
-
-	CreateClusterRequest_LongTermPricingIds = CreateClusterRequest.AddMember("LongTermPricingIds", _LongTermPricingIdList)
-
-	CreateClusterRequest_SnowballCapacityPreference = CreateClusterRequest.AddMember("SnowballCapacityPreference", SnowballCapacity)
-
-	CreateClusterResult_ClusterId = CreateClusterResult.AddMember("ClusterId", _ClusterId)
-
-	CreateClusterResult_JobListEntries = CreateClusterResult.AddMember("JobListEntries", _JobListEntryList)
-
-	CreateJobRequest_JobType = CreateJobRequest.AddMember("JobType", JobType)
-
-	CreateJobRequest_Resources = CreateJobRequest.AddMember("Resources", JobResource)
-
-	CreateJobRequest_OnDeviceServiceConfiguration = CreateJobRequest.AddMember("OnDeviceServiceConfiguration", OnDeviceServiceConfiguration)
-
-	CreateJobRequest_Description = CreateJobRequest.AddMember("Description", _String)
-
-	CreateJobRequest_AddressId = CreateJobRequest.AddMember("AddressId", _AddressId)
-
-	CreateJobRequest_KmsKeyARN = CreateJobRequest.AddMember("KmsKeyARN", _KmsKeyARN)
-
-	CreateJobRequest_RoleARN = CreateJobRequest.AddMember("RoleARN", _RoleARN)
-
-	CreateJobRequest_SnowballCapacityPreference = CreateJobRequest.AddMember("SnowballCapacityPreference", SnowballCapacity)
-
-	CreateJobRequest_ShippingOption = CreateJobRequest.AddMember("ShippingOption", ShippingOption)
-
-	CreateJobRequest_Notification = CreateJobRequest.AddMember("Notification", Notification)
-
-	CreateJobRequest_ClusterId = CreateJobRequest.AddMember("ClusterId", _ClusterId)
-
-	CreateJobRequest_SnowballType = CreateJobRequest.AddMember("SnowballType", SnowballType)
-
-	CreateJobRequest_ForwardingAddressId = CreateJobRequest.AddMember("ForwardingAddressId", _AddressId)
-
-	CreateJobRequest_TaxDocuments = CreateJobRequest.AddMember("TaxDocuments", TaxDocuments)
-
-	CreateJobRequest_DeviceConfiguration = CreateJobRequest.AddMember("DeviceConfiguration", DeviceConfiguration)
-
-	CreateJobRequest_RemoteManagement = CreateJobRequest.AddMember("RemoteManagement", RemoteManagement)
-
-	CreateJobRequest_LongTermPricingId = CreateJobRequest.AddMember("LongTermPricingId", _LongTermPricingId)
-
-	CreateJobRequest_ImpactLevel = CreateJobRequest.AddMember("ImpactLevel", ImpactLevel)
-
-	CreateJobRequest_PickupDetails = CreateJobRequest.AddMember("PickupDetails", PickupDetails)
-
-	CreateJobResult_JobId = CreateJobResult.AddMember("JobId", _JobId)
-
-	CreateLongTermPricingRequest_LongTermPricingType = CreateLongTermPricingRequest.AddMember("LongTermPricingType", LongTermPricingType)
-
-	CreateLongTermPricingRequest_IsLongTermPricingAutoRenew = CreateLongTermPricingRequest.AddMember("IsLongTermPricingAutoRenew", _JavaBoolean)
-
-	CreateLongTermPricingRequest_SnowballType = CreateLongTermPricingRequest.AddMember("SnowballType", SnowballType)
-
-	CreateLongTermPricingResult_LongTermPricingId = CreateLongTermPricingResult.AddMember("LongTermPricingId", _LongTermPricingId)
-
-	CreateReturnShippingLabelRequest_JobId = CreateReturnShippingLabelRequest.AddMember("JobId", _JobId)
-
-	CreateReturnShippingLabelRequest_ShippingOption = CreateReturnShippingLabelRequest.AddMember("ShippingOption", ShippingOption)
-
-	CreateReturnShippingLabelResult_Status = CreateReturnShippingLabelResult.AddMember("Status", ShippingLabelStatus)
-
-	DescribeAddressesRequest_MaxResults = DescribeAddressesRequest.AddMember("MaxResults", _ListLimit)
-
-	DescribeAddressesRequest_NextToken = DescribeAddressesRequest.AddMember("NextToken", _String)
-
-	DescribeAddressesResult_Addresses = DescribeAddressesResult.AddMember("Addresses", _AddressList)
-
-	DescribeAddressesResult_NextToken = DescribeAddressesResult.AddMember("NextToken", _String)
-
-	DescribeAddressRequest_AddressId = DescribeAddressRequest.AddMember("AddressId", _AddressId)
-
-	DescribeAddressResult_Address = DescribeAddressResult.AddMember("Address", Address)
-
-	DescribeClusterRequest_ClusterId = DescribeClusterRequest.AddMember("ClusterId", _ClusterId)
-
-	DescribeClusterResult_ClusterMetadata = DescribeClusterResult.AddMember("ClusterMetadata", ClusterMetadata)
-
-	DescribeJobRequest_JobId = DescribeJobRequest.AddMember("JobId", _JobId)
-
-	DescribeJobResult_JobMetadata = DescribeJobResult.AddMember("JobMetadata", JobMetadata)
-
-	DescribeJobResult_SubJobMetadata = DescribeJobResult.AddMember("SubJobMetadata", _JobMetadataList)
-
-	DescribeReturnShippingLabelRequest_JobId = DescribeReturnShippingLabelRequest.AddMember("JobId", _JobId)
-
-	DescribeReturnShippingLabelResult_Status = DescribeReturnShippingLabelResult.AddMember("Status", ShippingLabelStatus)
-
-	DescribeReturnShippingLabelResult_ExpirationDate = DescribeReturnShippingLabelResult.AddMember("ExpirationDate", _Timestamp)
-
-	DescribeReturnShippingLabelResult_ReturnShippingLabelURI = DescribeReturnShippingLabelResult.AddMember("ReturnShippingLabelURI", _String)
-
-	GetJobManifestRequest_JobId = GetJobManifestRequest.AddMember("JobId", _JobId)
-
-	GetJobManifestResult_ManifestURI = GetJobManifestResult.AddMember("ManifestURI", _String)
-
-	GetJobUnlockCodeRequest_JobId = GetJobUnlockCodeRequest.AddMember("JobId", _JobId)
-
-	GetJobUnlockCodeResult_UnlockCode = GetJobUnlockCodeResult.AddMember("UnlockCode", _String)
-
-	GetSnowballUsageResult_SnowballLimit = GetSnowballUsageResult.AddMember("SnowballLimit", _Integer)
-
-	GetSnowballUsageResult_SnowballsInUse = GetSnowballUsageResult.AddMember("SnowballsInUse", _Integer)
-
-	GetSoftwareUpdatesRequest_JobId = GetSoftwareUpdatesRequest.AddMember("JobId", _JobId)
-
-	GetSoftwareUpdatesResult_UpdatesURI = GetSoftwareUpdatesResult.AddMember("UpdatesURI", _String)
-
-	ListClusterJobsRequest_ClusterId = ListClusterJobsRequest.AddMember("ClusterId", _ClusterId)
-
-	ListClusterJobsRequest_MaxResults = ListClusterJobsRequest.AddMember("MaxResults", _ListLimit)
-
-	ListClusterJobsRequest_NextToken = ListClusterJobsRequest.AddMember("NextToken", _String)
-
-	ListClusterJobsResult_JobListEntries = ListClusterJobsResult.AddMember("JobListEntries", _JobListEntryList)
-
-	ListClusterJobsResult_NextToken = ListClusterJobsResult.AddMember("NextToken", _String)
-
-	ListClustersRequest_MaxResults = ListClustersRequest.AddMember("MaxResults", _ListLimit)
-
-	ListClustersRequest_NextToken = ListClustersRequest.AddMember("NextToken", _String)
-
-	ListClustersResult_ClusterListEntries = ListClustersResult.AddMember("ClusterListEntries", _ClusterListEntryList)
-
-	ListClustersResult_NextToken = ListClustersResult.AddMember("NextToken", _String)
-
-	ListCompatibleImagesRequest_MaxResults = ListCompatibleImagesRequest.AddMember("MaxResults", _ListLimit)
-
-	ListCompatibleImagesRequest_NextToken = ListCompatibleImagesRequest.AddMember("NextToken", _String)
-
-	ListCompatibleImagesResult_CompatibleImages = ListCompatibleImagesResult.AddMember("CompatibleImages", _CompatibleImageList)
-
-	ListCompatibleImagesResult_NextToken = ListCompatibleImagesResult.AddMember("NextToken", _String)
-
-	ListJobsRequest_MaxResults = ListJobsRequest.AddMember("MaxResults", _ListLimit)
-
-	ListJobsRequest_NextToken = ListJobsRequest.AddMember("NextToken", _String)
-
-	ListJobsResult_JobListEntries = ListJobsResult.AddMember("JobListEntries", _JobListEntryList)
-
-	ListJobsResult_NextToken = ListJobsResult.AddMember("NextToken", _String)
-
-	ListLongTermPricingRequest_MaxResults = ListLongTermPricingRequest.AddMember("MaxResults", _ListLimit)
-
-	ListLongTermPricingRequest_NextToken = ListLongTermPricingRequest.AddMember("NextToken", _String)
-
-	ListLongTermPricingResult_LongTermPricingEntries = ListLongTermPricingResult.AddMember("LongTermPricingEntries", _LongTermPricingEntryList)
-
-	ListLongTermPricingResult_NextToken = ListLongTermPricingResult.AddMember("NextToken", _String)
-
-	ListPickupLocationsRequest_MaxResults = ListPickupLocationsRequest.AddMember("MaxResults", _ListLimit)
-
-	ListPickupLocationsRequest_NextToken = ListPickupLocationsRequest.AddMember("NextToken", _String)
-
-	ListPickupLocationsResult_Addresses = ListPickupLocationsResult.AddMember("Addresses", _AddressList)
-
-	ListPickupLocationsResult_NextToken = ListPickupLocationsResult.AddMember("NextToken", _String)
-
-	ListServiceVersionsRequest_ServiceName = ListServiceVersionsRequest.AddMember("ServiceName", ServiceName)
-
-	ListServiceVersionsRequest_DependentServices = ListServiceVersionsRequest.AddMember("DependentServices", _DependentServiceList)
-
-	ListServiceVersionsRequest_MaxResults = ListServiceVersionsRequest.AddMember("MaxResults", _ListLimit)
-
-	ListServiceVersionsRequest_NextToken = ListServiceVersionsRequest.AddMember("NextToken", _String)
-
-	ListServiceVersionsResult_ServiceVersions = ListServiceVersionsResult.AddMember("ServiceVersions", _ServiceVersionList)
-
-	ListServiceVersionsResult_ServiceName = ListServiceVersionsResult.AddMember("ServiceName", ServiceName)
-
-	ListServiceVersionsResult_DependentServices = ListServiceVersionsResult.AddMember("DependentServices", _DependentServiceList)
-
-	ListServiceVersionsResult_NextToken = ListServiceVersionsResult.AddMember("NextToken", _String)
-
-	UpdateClusterRequest_ClusterId = UpdateClusterRequest.AddMember("ClusterId", _ClusterId)
-
-	UpdateClusterRequest_RoleARN = UpdateClusterRequest.AddMember("RoleARN", _RoleARN)
-
-	UpdateClusterRequest_Description = UpdateClusterRequest.AddMember("Description", _String)
-
-	UpdateClusterRequest_Resources = UpdateClusterRequest.AddMember("Resources", JobResource)
-
-	UpdateClusterRequest_OnDeviceServiceConfiguration = UpdateClusterRequest.AddMember("OnDeviceServiceConfiguration", OnDeviceServiceConfiguration)
-
-	UpdateClusterRequest_AddressId = UpdateClusterRequest.AddMember("AddressId", _AddressId)
-
-	UpdateClusterRequest_ShippingOption = UpdateClusterRequest.AddMember("ShippingOption", ShippingOption)
-
-	UpdateClusterRequest_Notification = UpdateClusterRequest.AddMember("Notification", Notification)
-
-	UpdateClusterRequest_ForwardingAddressId = UpdateClusterRequest.AddMember("ForwardingAddressId", _AddressId)
-
-	UpdateJobRequest_JobId = UpdateJobRequest.AddMember("JobId", _JobId)
-
-	UpdateJobRequest_RoleARN = UpdateJobRequest.AddMember("RoleARN", _RoleARN)
-
-	UpdateJobRequest_Notification = UpdateJobRequest.AddMember("Notification", Notification)
-
-	UpdateJobRequest_Resources = UpdateJobRequest.AddMember("Resources", JobResource)
-
-	UpdateJobRequest_OnDeviceServiceConfiguration = UpdateJobRequest.AddMember("OnDeviceServiceConfiguration", OnDeviceServiceConfiguration)
-
-	UpdateJobRequest_AddressId = UpdateJobRequest.AddMember("AddressId", _AddressId)
-
-	UpdateJobRequest_ShippingOption = UpdateJobRequest.AddMember("ShippingOption", ShippingOption)
-
-	UpdateJobRequest_Description = UpdateJobRequest.AddMember("Description", _String)
-
-	UpdateJobRequest_SnowballCapacityPreference = UpdateJobRequest.AddMember("SnowballCapacityPreference", SnowballCapacity)
-
-	UpdateJobRequest_ForwardingAddressId = UpdateJobRequest.AddMember("ForwardingAddressId", _AddressId)
-
-	UpdateJobRequest_PickupDetails = UpdateJobRequest.AddMember("PickupDetails", PickupDetails)
-
-	UpdateJobShipmentStateRequest_JobId = UpdateJobShipmentStateRequest.AddMember("JobId", _JobId)
-
-	UpdateJobShipmentStateRequest_ShipmentState = UpdateJobShipmentStateRequest.AddMember("ShipmentState", ShipmentState)
-
-	UpdateLongTermPricingRequest_LongTermPricingId = UpdateLongTermPricingRequest.AddMember("LongTermPricingId", _LongTermPricingId)
-
-	UpdateLongTermPricingRequest_ReplacementJob = UpdateLongTermPricingRequest.AddMember("ReplacementJob", _JobId)
-
-	UpdateLongTermPricingRequest_IsLongTermPricingAutoRenew = UpdateLongTermPricingRequest.AddMember("IsLongTermPricingAutoRenew", _JavaBoolean)
-
+const ns = "com.amazonaws.snowball"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var evK9v,
+	efrtt,
+	eR4zY,
+	ey86I,
+	eXBot,
+	eoLa9,
+	eQpC6,
+	eIm7F,
+	eE3AZ,
+	etCXn,
+	eXl6W,
+	eYSSL,
+	e01cP,
+	ehH7K,
+	eKEmO,
+	ebY8x,
+	eE3BM,
+	eJ7zQ,
+	ehTBH,
+	eveWg,
+	eaROS,
+	e4PuC,
+	e49ZQ,
+	eBCUA,
+	eWpEF,
+	e67Jr,
+	exyn3,
+	eqg3v,
+	eghYo, eg8GI, eQAj7, eB65n, e5BOX, e0mCz, ei08b, epKBS, enhVb, edJ0H, e46J0, eBqtt, ehim8, e22is, e0X3v, eEldI,
+	eEpyJ,
+	edZ3S, ebcln,
+	e1xfw, ewAxf, eLkIt,
+	exe8y,
+	eQ92R,
+	eccpY,
+	ebPgu, ekrCS,
+	eESJ3, egoGi, er54q, eOW1q, eWKGE,
+	eVBJq, e5k1L,
+	ez6Yh, elX4r, ey6EG, exSHd, eUAfi, eOylH, e5OOO, ezbhm, eSaX9, eyLwt, evhyO, eKpmd, e5cXD, eZqIk, e0Eo4, eEOjT,
+	eWbHt, ew6MJ, ef6gh, eruY0, eQTMf, eD1uu,
+	e57pE, epRlF, e51hQ,
+	e833E, ePm4Z,
+	erXRE, eOu4o, eNc7w,
+	e2XZj, eceai, eMGJ5, eM7ua, enoBE,
+	eyz0W, eRVwg, ePjbi,
+	eajkX, eDeFq,
+	eFqza, ethZf,
+	eq3AT,
+	eJrxE, eVf5U, eUVEP,
+	elnZX, egL8w, exLDh,
+	eGy4B, eC53E,
+	eptFw, ec8eJ,
+	eaE4A, evhIV, eNeyb,
+	eBLO0,
+	ebfjl, eK0l2,
+	e6RB0, ecklo,
+	ebv7k,
+	ew39p, ehDSq, eZicB, eLxBT, eYAkJ, eiFMk,
+	ePyMq, e2HdW,
+	eWyoM,
+	eaffA,
+	ebyXx, e9aGD,
+	elGlR, eM0Ci,
+	eQoWD, eP2Gd,
+	e5b4x, eWWNk,
+	elper, eaewF, evGZX,
+	epGHC,
+	e00Ac,
+	eCYV3, eUFBv, epeWl, e9FWi, e6LDw, eKlcC, elL2e, eDYb1,
+	e6EW8, eF3bX,
+	eruYi, ewY8l, ez8tE, erUGs,
+	e4OPi, eEnhz, e0N8k, e2Ot9, eGOlJ, eusry, e7Lje, ee1FW, eGoir, egZeY, em42V, e6DrR, ejz8I, ev9jN, eeTSB, eew2U, ebNDU, ePcm2, eLsFA, eXdRQ, eFVEP, efVkm, eWgnT, erx3R, eP71u, etBRM,
+	eC7hD, eaqOm,
+	emfvF, ehW3f, eKGXd, e7kCt,
+	eEwn2, erKrI, edbtX, e7ujG, ezlVx, eI4Ky, e4goO, eJ0Cf, e1lkE, eTx4b, eoyOL, eJvSz, eUajp, eo1dO,
+	eF3QP, eJoUR,
+	e1YPv, eKHuC, eCY0b, exww4,
+	eTj0x, egTtY, eheQY,
+	erwPE,
+	e3vVs, ewUxM,
+	er6Nk, enaBn, eis9X,
+	eeu5V, er67d,
+	eqKYG,
+	ehAv0,
+	edPaN, eU8C4,
+	eRiR1, esXTF,
+	ei0gM,
+	e6oyV, eM5Fe,
+	ew0dq, eY3uh, eCWpq, eEIqr, e0BZL, eYRQC, eLbI2, eYjdI, ehddA, ePPgQ, eeNEA,
+	e7tCv, eEJZS, eT8zi, eUQZa,
+	epCT4, enPnW, eWvDa,
+	eKwbQ,
+	eauXq, eZq2S, ezKwQ, eoeTz, e1LUt,
+	eSGTt, eqFn0, eMcrb, eXLLT, erMZB,
+	eKrWq,
+	ekmFz, eV6t1, emLIz, e6atu, eJVGo, ev1yf, eZBU4, elLTJ,
+	emPfb, ee4oF, e6jbI, e5kuH,
+	eOvvl,
+	eRaYz, erRZT,
+	ebpdh,
+	eN0ad, e6fVG, eYKmq, eClL9, eoo99,
+	evEY5, eB9Ug, eyp0M, esJgW,
+	eJ2qN, ermYv,
+	eTtAq,
+	ejTkv, eavlI, ehxnc,
+	eiOcB,
+	eYYnx, eDQO5,
+	e4xwo, eJKNE,
+	e9pIz, eyydV, ezei6,
+	eMQNp, eXiWF, eb6q1,
+	eh8ie, eJcvP, eJTAP, euyjP,
+	eY4lE, e9AQT, eXjtv, e3GUI, ebxiM,
+	ebcRR, eVdjY, eqq6c, eCY9g, eC6Ko,
+	eao0q, eHCC1, ej4Gy, ewqDQ, ePjKT, eqKwU, eXI6a, eOziR, eLDWy, e9rhK, eQQKP, eSMF8,
+	eZtA7, eeKrM, ekg7w, ebD5t, ezddC, eRrMZ, eLNNG, e8ajc, e4i76, eiMLR, ekEmS,
+	errhP, e9vMg,
+	e6ING,
+	ekrRA,
+	ewwi3, esnog,
+	eLdlk,
+	elStN, eKR1e, ektKW,
+	eCUlj, ePTE6,
+	ef1HQ, ekJEU,
+	eTJ4Q, eM9AF, eMbd0,
+	enIVj,
+	e5mW2, eET1L, eRrSZ, e61vZ,
+	e9CKB, ecd5k,
+	e5BZs, eGcCe,
+	eZge3, eBoKz,
+	eQ8L1,
+	eC8kH, eOaf7,
+	eF7Ls,
+	eSofL, eVPQt,
+	eGjxh, eYBwU,
+	eHT4F, ej4je, e45LE, etXJI, eegBW, eP3S5, e25lE, ercpq, eR8Bp, eygMv, eiyOp, eaP8j, eFsKh, eaXO9, e3jsZ, eVv1U, e9OMj, eXrwS,
+	eVHoO, eAUsM, em243,
+	epVoL, eQnhk, eWd8J, e6bVN, e9sHM, erLim, eE8Z0, eOgLE, ew9Xm, eHCU7, eu2N5, e186R, eJTwp, ewzKZ, evkuQ, eL1pF, ey3DI, eKFg8, e2owY, eVUSj,
+	eMC5d, e0b2s,
+	e2Oae, eQJVm, eXmGu, eGDjR,
+	ehPNp, err2L,
+	eqwpM, eCK9v, egZ62,
+	etoCn, esa5d,
+	e55Vm, ecWH8, eBfiw,
+	e90GI, ejNtH, eUzYK,
+	evOAY, eywSb,
+	eXTAE, ej1kF,
+	eFTYm, eRfoH,
+	eHdQN, eUQiu,
+	eUCc2, e0qwQ,
+	edOzR, eNN6t, eilrb,
+	eQD9j, ecMUh,
+	euXfo, ehoUO, eX1ap, errgL,
+	eEjhQ, enfxt,
+	ezXT6, eyBvb,
+	exshE, evcX6,
+	e3NVn, ePeiR,
+	e6vKb,
+	els4J, eZDVT, ei3o3,
+	ezHFD, ethc6,
+	e0Dk5, ezYQG,
+	er3BA, eKvZc, em6uh, eF0Dp,
+	eKILn, ect9w, e5bd3,
+	eErBI, ez59q, eBrfw,
+	eDWt4, emgC9, eucQb,
+	eakz0, eRrVn, e05FL,
+	epoaX, e1C9H, eApGu,
+	e0pNG, eiJNd, esVxd,
+	eNsVP, eAJbN, eo6tV,
+	ePUT9, ea4pP, erVG1,
+	edEQJ, ecLFt, e1z4X,
+	eeXbJ, eigjO, eFkDi,
+	eMVhS, eemDh, ep4ba,
+	edgLf, eFHXM, e9b3b, eSAV7, evXaM,
+	e8vBq, ew3qG, enHny, emrBh, e3mXL,
+	epK94, efSzU, e41lk, eFOtI, eegOo, eAmBW, e7UAk, e00gv, epjrw, ez7LP,
+	eCjyA,
+	eE6HE, e1nkT, einj9, ehv3O, ezSsq, e3sEI, enpou, eClYm, eJ5e6, e4Hqq, ekbyR, ewhvx,
+	etOkd,
+	esIua, e5tgs, eCivy,
+	eY5vd,
+	ewiV5, e7qba, eZLBX, ePJCG,
+	expuQ smithy.SchemaExtensions
+
+var ivK9v = n("CancelCluster")
+var ifrtt = n("CancelJob")
+var iR4zY = n("CreateAddress")
+var iy86I = n("CreateCluster")
+var iXBot = n("CreateJob")
+var ioLa9 = n("CreateLongTermPricing")
+var iQpC6 = n("CreateReturnShippingLabel")
+var iIm7F = n("DescribeAddress")
+var iE3AZ = n("DescribeAddresses")
+var itCXn = n("DescribeCluster")
+var iXl6W = n("DescribeJob")
+var iYSSL = n("DescribeReturnShippingLabel")
+var i01cP = n("GetJobManifest")
+var ihH7K = n("GetJobUnlockCode")
+var iKEmO = n("GetSnowballUsage")
+var ibY8x = n("GetSoftwareUpdates")
+var iE3BM = n("ListClusterJobs")
+var iJ7zQ = n("ListClusters")
+var ihTBH = n("ListCompatibleImages")
+var iveWg = n("ListJobs")
+var iaROS = n("ListLongTermPricing")
+var i4PuC = n("ListPickupLocations")
+var i49ZQ = n("ListServiceVersions")
+var iBCUA = n("UpdateCluster")
+var iWpEF = n("UpdateJob")
+var i67Jr = n("UpdateJobShipmentState")
+var ixyn3 = n("UpdateLongTermPricing")
+var iqg3v = n("AWSIESnowballJobManagementService")
+var ighYo = n("Address")
+var iEpyJ = n("AddressId")
+var idZ3S = n("AddressList")
+var i1xfw = n("AddressType")
+var ixe8y = n("AmiId")
+var iQ92R = n("Boolean")
+var iccpY = n("ClusterId")
+var ibPgu = n("ClusterLimitExceededException")
+var iESJ3 = n("ClusterListEntry")
+var iVBJq = n("ClusterListEntryList")
+var iz6Yh = n("ClusterMetadata")
+var iWbHt = n("ClusterState")
+var i57pE = n("CompatibleImage")
+var i833E = n("CompatibleImageList")
+var irXRE = n("ConflictException")
+var i2XZj = n("DataTransfer")
+var iyz0W = n("DependentService")
+var iajkX = n("DependentServiceList")
+var iFqza = n("DeviceConfiguration")
+var iq3AT = n("DevicePickupId")
+var iJrxE = n("DeviceServiceName")
+var ilnZX = n("Ec2AmiResource")
+var iGy4B = n("Ec2AmiResourceList")
+var iptFw = n("Ec2RequestFailedException")
+var iaE4A = n("EKSOnDeviceServiceConfiguration")
+var iBLO0 = n("Email")
+var ibfjl = n("EventTriggerDefinition")
+var i6RB0 = n("EventTriggerDefinitionList")
+var ibv7k = n("GSTIN")
+var iw39p = n("ImpactLevel")
+var iPyMq = n("INDTaxDocuments")
+var iWyoM = n("InitialClusterSize")
+var iaffA = n("Integer")
+var ibyXx = n("InvalidAddressException")
+var ilGlR = n("InvalidInputCombinationException")
+var iQoWD = n("InvalidJobStateException")
+var i5b4x = n("InvalidNextTokenException")
+var ilper = n("InvalidResourceException")
+var ipGHC = n("JavaBoolean")
+var i00Ac = n("JobId")
+var iCYV3 = n("JobListEntry")
+var i6EW8 = n("JobListEntryList")
+var iruYi = n("JobLogs")
+var i4OPi = n("JobMetadata")
+var iC7hD = n("JobMetadataList")
+var imfvF = n("JobResource")
+var iEwn2 = n("JobState")
+var iF3QP = n("JobStateList")
+var i1YPv = n("JobType")
+var iTj0x = n("KeyRange")
+var irwPE = n("KmsKeyARN")
+var i3vVs = n("KMSRequestFailedException")
+var ir6Nk = n("LambdaResource")
+var ieu5V = n("LambdaResourceList")
+var iqKYG = n("ListLimit")
+var ihAv0 = n("Long")
+var idPaN = n("LongTermPricingAssociatedJobIdList")
+var iRiR1 = n("LongTermPricingEntryList")
+var ii0gM = n("LongTermPricingId")
+var i6oyV = n("LongTermPricingIdList")
+var iw0dq = n("LongTermPricingListEntry")
+var i7tCv = n("LongTermPricingType")
+var ipCT4 = n("NFSOnDeviceServiceConfiguration")
+var iKwbQ = n("NodeFaultTolerance")
+var iauXq = n("Notification")
+var iSGTt = n("OnDeviceServiceConfiguration")
+var iKrWq = n("PhoneNumber")
+var ikmFz = n("PickupDetails")
+var imPfb = n("RemoteManagement")
+var iOvvl = n("ResourceARN")
+var iRaYz = n("ReturnShippingLabelAlreadyExistsException")
+var ibpdh = n("RoleARN")
+var iN0ad = n("S3OnDeviceServiceConfiguration")
+var ivEY5 = n("S3Resource")
+var iJ2qN = n("S3ResourceList")
+var iTtAq = n("S3StorageLimit")
+var ijTkv = n("ServiceName")
+var iiOcB = n("ServiceSize")
+var iYYnx = n("ServiceVersion")
+var i4xwo = n("ServiceVersionList")
+var i9pIz = n("Shipment")
+var iMQNp = n("ShipmentState")
+var ih8ie = n("ShippingDetails")
+var iY4lE = n("ShippingLabelStatus")
+var ibcRR = n("ShippingOption")
+var iao0q = n("SnowballCapacity")
+var iZtA7 = n("SnowballType")
+var irrhP = n("SnowconeDeviceConfiguration")
+var i6ING = n("SnsTopicARN")
+var ikrRA = n("StorageLimit")
+var iwwi3 = n("StorageUnit")
+var iLdlk = n("String")
+var ilStN = n("TargetOnDeviceService")
+var iCUlj = n("TargetOnDeviceServiceList")
+var if1HQ = n("TaxDocuments")
+var iTJ4Q = n("TGWOnDeviceServiceConfiguration")
+var inIVj = n("Timestamp")
+var i5mW2 = n("TransferOption")
+var i9CKB = n("UnsupportedAddressException")
+var i5BZs = n("WirelessConnection")
+var iZge3 = n("CancelClusterRequest")
+var iQ8L1 = n("CancelClusterResult")
+var iC8kH = n("CancelJobRequest")
+var iF7Ls = n("CancelJobResult")
+var iSofL = n("CreateAddressRequest")
+var iGjxh = n("CreateAddressResult")
+var iHT4F = n("CreateClusterRequest")
+var iVHoO = n("CreateClusterResult")
+var ipVoL = n("CreateJobRequest")
+var iMC5d = n("CreateJobResult")
+var i2Oae = n("CreateLongTermPricingRequest")
+var ihPNp = n("CreateLongTermPricingResult")
+var iqwpM = n("CreateReturnShippingLabelRequest")
+var itoCn = n("CreateReturnShippingLabelResult")
+var i55Vm = n("DescribeAddressesRequest")
+var i90GI = n("DescribeAddressesResult")
+var ivOAY = n("DescribeAddressRequest")
+var iXTAE = n("DescribeAddressResult")
+var iFTYm = n("DescribeClusterRequest")
+var iHdQN = n("DescribeClusterResult")
+var iUCc2 = n("DescribeJobRequest")
+var idOzR = n("DescribeJobResult")
+var iQD9j = n("DescribeReturnShippingLabelRequest")
+var iuXfo = n("DescribeReturnShippingLabelResult")
+var iEjhQ = n("GetJobManifestRequest")
+var izXT6 = n("GetJobManifestResult")
+var ixshE = n("GetJobUnlockCodeRequest")
+var i3NVn = n("GetJobUnlockCodeResult")
+var i6vKb = n("GetSnowballUsageRequest")
+var ils4J = n("GetSnowballUsageResult")
+var izHFD = n("GetSoftwareUpdatesRequest")
+var i0Dk5 = n("GetSoftwareUpdatesResult")
+var ir3BA = n("ListClusterJobsRequest")
+var iKILn = n("ListClusterJobsResult")
+var iErBI = n("ListClustersRequest")
+var iDWt4 = n("ListClustersResult")
+var iakz0 = n("ListCompatibleImagesRequest")
+var ipoaX = n("ListCompatibleImagesResult")
+var i0pNG = n("ListJobsRequest")
+var iNsVP = n("ListJobsResult")
+var iPUT9 = n("ListLongTermPricingRequest")
+var idEQJ = n("ListLongTermPricingResult")
+var ieXbJ = n("ListPickupLocationsRequest")
+var iMVhS = n("ListPickupLocationsResult")
+var idgLf = n("ListServiceVersionsRequest")
+var i8vBq = n("ListServiceVersionsResult")
+var ipK94 = n("UpdateClusterRequest")
+var iCjyA = n("UpdateClusterResult")
+var iE6HE = n("UpdateJobRequest")
+var itOkd = n("UpdateJobResult")
+var isIua = n("UpdateJobShipmentStateRequest")
+var iY5vd = n("UpdateJobShipmentStateResult")
+var iwiV5 = n("UpdateLongTermPricingRequest")
+var ixpuQ = n("UpdateLongTermPricingResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+
+var mghYo = lh(&hghYo, &sg8GI, &sQAj7, &sB65n, &s5BOX, &s0mCz, &si08b, &spKBS, &snhVb, &sdJ0H, &s46J0, &sBqtt, &shim8, &s22is, &s0X3v, &sEldI)
+var mdZ3S = l(&sbcln)
+var m1xfw = l(&swAxf, &sLkIt)
+var mbPgu = l(&skrCS)
+var mESJ3 = l(&sgoGi, &sr54q, &sOW1q, &sWKGE)
+var mVBJq = l(&s5k1L)
+var mz6Yh = lh(&hz6Yh, &slX4r, &sy6EG, &sxSHd, &sUAfi, &sOylH, &s5OOO, &szbhm, &sSaX9, &syLwt, &svhyO, &sKpmd, &s5cXD, &sZqIk, &s0Eo4, &sEOjT)
+var mWbHt = l(&sw6MJ, &sf6gh, &sruY0, &sQTMf, &sD1uu)
+var m57pE = l(&spRlF, &s51hQ)
+var m833E = l(&sPm4Z)
+var mrXRE = l(&sOu4o, &sNc7w)
+var m2XZj = l(&sceai, &sMGJ5, &sM7ua, &snoBE)
+var myz0W = l(&sRVwg, &sPjbi)
+var majkX = l(&sDeFq)
+var mFqza = l(&sthZf)
+var mJrxE = l(&sVf5U, &sUVEP)
+var mlnZX = l(&sgL8w, &sxLDh)
+var mGy4B = l(&sC53E)
+var mptFw = l(&sc8eJ)
+var maE4A = l(&svhIV, &sNeyb)
+var mbfjl = l(&sK0l2)
+var m6RB0 = l(&scklo)
+var mw39p = l(&shDSq, &sZicB, &sLxBT, &sYAkJ, &siFMk)
+var mPyMq = l(&s2HdW)
+var mbyXx = l(&s9aGD)
+var mlGlR = l(&sM0Ci)
+var mQoWD = l(&sP2Gd)
+var m5b4x = l(&sWWNk)
+var mlper = l(&saewF, &svGZX)
+var mCYV3 = l(&sUFBv, &speWl, &s9FWi, &s6LDw, &sKlcC, &slL2e, &sDYb1)
+var m6EW8 = l(&sF3bX)
+var mruYi = l(&swY8l, &sz8tE, &srUGs)
+var m4OPi = lh(&h4OPi, &sEnhz, &s0N8k, &s2Ot9, &sGOlJ, &susry, &s7Lje, &se1FW, &sGoir, &sgZeY, &sm42V, &s6DrR, &sjz8I, &sv9jN, &seTSB, &sew2U, &sbNDU, &sPcm2, &sLsFA, &sXdRQ, &sFVEP, &sfVkm, &sWgnT, &srx3R, &sP71u, &stBRM)
+var mC7hD = l(&saqOm)
+var mmfvF = l(&shW3f, &sKGXd, &s7kCt)
+var mEwn2 = lh(&hEwn2, &srKrI, &sdbtX, &s7ujG, &szlVx, &sI4Ky, &s4goO, &sJ0Cf, &s1lkE, &sTx4b, &soyOL, &sJvSz, &sUajp, &so1dO)
+var mF3QP = l(&sJoUR)
+var m1YPv = l(&sKHuC, &sCY0b, &sxww4)
+var mTj0x = l(&sgTtY, &sheQY)
+var m3vVs = l(&swUxM)
+var mr6Nk = l(&snaBn, &sis9X)
+var meu5V = l(&sr67d)
+var mdPaN = l(&sU8C4)
+var mRiR1 = l(&ssXTF)
+var m6oyV = l(&sM5Fe)
+var mw0dq = lh(&hw0dq, &sY3uh, &sCWpq, &sEIqr, &s0BZL, &sYRQC, &sLbI2, &sYjdI, &shddA, &sPPgQ, &seNEA)
+var m7tCv = l(&sEJZS, &sT8zi, &sUQZa)
+var mpCT4 = l(&snPnW, &sWvDa)
+var mauXq = l(&sZq2S, &szKwQ, &soeTz, &s1LUt)
+var mSGTt = l(&sqFn0, &sMcrb, &sXLLT, &srMZB)
+var mkmFz = l(&sV6t1, &smLIz, &s6atu, &sJVGo, &sv1yf, &sZBU4, &slLTJ)
+var mmPfb = l(&se4oF, &s6jbI, &s5kuH)
+var mRaYz = l(&srRZT)
+var mN0ad = l(&s6fVG, &sYKmq, &sClL9, &soo99)
+var mvEY5 = l(&sB9Ug, &syp0M, &ssJgW)
+var mJ2qN = l(&srmYv)
+var mjTkv = l(&savlI, &shxnc)
+var mYYnx = l(&sDQO5)
+var m4xwo = l(&sJKNE)
+var m9pIz = l(&syydV, &szei6)
+var mMQNp = l(&sXiWF, &sb6q1)
+var mh8ie = l(&sJcvP, &sJTAP, &suyjP)
+var mY4lE = l(&s9AQT, &sXjtv, &s3GUI, &sbxiM)
+var mbcRR = l(&sVdjY, &sqq6c, &sCY9g, &sC6Ko)
+var mao0q = lh(&hao0q, &sHCC1, &sj4Gy, &swqDQ, &sPjKT, &sqKwU, &sXI6a, &sOziR, &sLDWy, &s9rhK, &sQQKP, &sSMF8)
+var mZtA7 = lh(&hZtA7, &seKrM, &skg7w, &sbD5t, &szddC, &sRrMZ, &sLNNG, &s8ajc, &s4i76, &siMLR, &skEmS)
+var mrrhP = l(&s9vMg)
+var mwwi3 = l(&ssnog)
+var mlStN = l(&sKR1e, &sktKW)
+var mCUlj = l(&sPTE6)
+var mf1HQ = l(&skJEU)
+var mTJ4Q = l(&sM9AF, &sMbd0)
+var m5mW2 = l(&sET1L, &sRrSZ, &s61vZ)
+var m9CKB = l(&scd5k)
+var m5BZs = l(&sGcCe)
+var mZge3 = l(&sBoKz)
+var mC8kH = l(&sOaf7)
+var mSofL = l(&sVPQt)
+var mGjxh = l(&sYBwU)
+var mHT4F = lh(&hHT4F, &sj4je, &s45LE, &stXJI, &segBW, &sP3S5, &s25lE, &srcpq, &sR8Bp, &sygMv, &siyOp, &saP8j, &sFsKh, &saXO9, &s3jsZ, &sVv1U, &s9OMj, &sXrwS)
+var mVHoO = l(&sAUsM, &sm243)
+var mpVoL = lh(&hpVoL, &sQnhk, &sWd8J, &s6bVN, &s9sHM, &srLim, &sE8Z0, &sOgLE, &sw9Xm, &sHCU7, &su2N5, &s186R, &sJTwp, &swzKZ, &svkuQ, &sL1pF, &sy3DI, &sKFg8, &s2owY, &sVUSj)
+var mMC5d = l(&s0b2s)
+var m2Oae = l(&sQJVm, &sXmGu, &sGDjR)
+var mhPNp = l(&srr2L)
+var mqwpM = l(&sCK9v, &sgZ62)
+var mtoCn = l(&ssa5d)
+var m55Vm = l(&scWH8, &sBfiw)
+var m90GI = l(&sjNtH, &sUzYK)
+var mvOAY = l(&sywSb)
+var mXTAE = l(&sj1kF)
+var mFTYm = l(&sRfoH)
+var mHdQN = l(&sUQiu)
+var mUCc2 = l(&s0qwQ)
+var mdOzR = l(&sNN6t, &silrb)
+var mQD9j = l(&scMUh)
+var muXfo = l(&shoUO, &sX1ap, &srrgL)
+var mEjhQ = l(&snfxt)
+var mzXT6 = l(&syBvb)
+var mxshE = l(&svcX6)
+var m3NVn = l(&sPeiR)
+var mls4J = l(&sZDVT, &si3o3)
+var mzHFD = l(&sthc6)
+var m0Dk5 = l(&szYQG)
+var mr3BA = l(&sKvZc, &sm6uh, &sF0Dp)
+var mKILn = l(&sct9w, &s5bd3)
+var mErBI = l(&sz59q, &sBrfw)
+var mDWt4 = l(&smgC9, &sucQb)
+var makz0 = l(&sRrVn, &s05FL)
+var mpoaX = l(&s1C9H, &sApGu)
+var m0pNG = l(&siJNd, &ssVxd)
+var mNsVP = l(&sAJbN, &so6tV)
+var mPUT9 = l(&sa4pP, &srVG1)
+var mdEQJ = l(&scLFt, &s1z4X)
+var meXbJ = l(&sigjO, &sFkDi)
+var mMVhS = l(&semDh, &sp4ba)
+var mdgLf = l(&sFHXM, &s9b3b, &sSAV7, &svXaM)
+var m8vBq = l(&sw3qG, &snHny, &smrBh, &s3mXL)
+var mpK94 = lh(&hpK94, &sfSzU, &s41lk, &sFOtI, &segOo, &sAmBW, &s7UAk, &s00gv, &spjrw, &sz7LP)
+var mE6HE = lh(&hE6HE, &s1nkT, &sinj9, &shv3O, &szSsq, &s3sEI, &snpou, &sClYm, &sJ5e6, &s4Hqq, &skbyR, &swhvx)
+var msIua = l(&s5tgs, &sCivy)
+var mwiV5 = l(&s7qba, &sZLBX, &sPJCG)
+
+var hghYo = smithy.MemberHash{Seed: 48, Slots: []uint16{
+	13, 12, 0, 11, 1, 0, 8, 0, 2, 3, 15, 0, 9, 0, 7, 0, 0, 5, 0, 6, 0, 0, 0, 0,
+	0, 0, 0, 10, 0, 14, 4, 0,
+}}
+var hz6Yh = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 11, 0, 0, 7, 13, 2, 0, 0, 9, 0, 15, 0, 0, 0, 5, 12, 0, 14, 0, 0, 8, 4, 10,
+	0, 0, 0, 3, 0, 1, 0, 6,
+}}
+var h4OPi = smithy.MemberHash{Seed: 209, Slots: []uint16{
+	0, 0, 15, 23, 22, 0, 0, 0, 11, 0, 0, 0, 18, 0, 0, 0, 2, 0, 0, 4, 0, 0, 3, 0,
+	0, 16, 0, 0, 7, 0, 17, 0, 0, 0, 0, 0, 19, 13, 0, 1, 0, 8, 5, 0, 0, 24, 20, 21,
+	0, 14, 0, 0, 0, 0, 25, 0, 0, 12, 9, 0, 0, 10, 6, 0,
+}}
+var hEwn2 = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	0, 0, 4, 7, 0, 13, 0, 0, 0, 0, 0, 10, 6, 3, 0, 0, 0, 5, 0, 1, 8, 0, 0, 0,
+	0, 12, 9, 0, 0, 11, 2, 0,
+}}
+var hw0dq = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	1, 0, 0, 0, 0, 0, 0, 4, 8, 0, 0, 0, 10, 2, 0, 0, 0, 0, 7, 9, 0, 0, 6, 3,
+	0, 0, 5, 0, 0, 0, 0, 0,
+}}
+var hao0q = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 0, 0, 6, 0, 10, 0, 0, 0, 11, 7, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 0, 0, 0,
+	0, 0, 4, 1, 2, 0, 0, 3,
+}}
+var hZtA7 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	6, 0, 0, 0, 0, 0, 0, 8, 3, 0, 0, 0, 2, 0, 0, 0, 0, 9, 5, 0, 4, 0, 0, 0,
+	0, 0, 10, 0, 1, 0, 7, 0,
+}}
+var hHT4F = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 0, 0, 14, 0, 0, 0, 0, 13, 0, 0, 16, 11, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 3, 0, 0, 0, 6, 0, 0, 15, 0, 0, 5, 0, 4, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 8, 0, 0, 10, 2, 0, 7, 0, 17, 0, 12, 0,
+}}
+var hpVoL = smithy.MemberHash{Seed: 19, Slots: []uint16{
+	0, 0, 13, 19, 12, 0, 0, 18, 0, 0, 3, 1, 0, 0, 0, 4, 0, 0, 11, 9, 10, 0, 15, 0,
+	8, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 14, 0, 0, 0, 2,
+	0, 0, 5, 16, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0,
+}}
+var hpK94 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 7, 0, 0, 0, 5, 9, 0, 0, 0, 4, 2, 0, 8, 0, 0, 3, 0, 1, 0,
+	0, 0, 0, 6, 0, 0, 0, 0,
+}}
+var hE6HE = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 7, 0, 0, 0, 10, 8, 0, 0, 4, 0, 5, 0, 0, 0, 0, 3, 0, 0, 0, 9, 0, 2, 6,
+	0, 0, 0, 1, 0, 0, 0, 11,
+}}
+
+var svK9v = s(&ivK9v, nil, nil, kO, &evK9v)
+var sfrtt = s(&ifrtt, nil, nil, kO, &efrtt)
+var sR4zY = s(&iR4zY, nil, nil, kO, &eR4zY)
+var sy86I = s(&iy86I, nil, nil, kO, &ey86I)
+var sXBot = s(&iXBot, nil, nil, kO, &eXBot)
+var soLa9 = s(&ioLa9, nil, nil, kO, &eoLa9)
+var sQpC6 = s(&iQpC6, nil, nil, kO, &eQpC6)
+var sIm7F = s(&iIm7F, nil, nil, kO, &eIm7F)
+var sE3AZ = s(&iE3AZ, nil, nil, kO, &eE3AZ)
+var stCXn = s(&itCXn, nil, nil, kO, &etCXn)
+var sXl6W = s(&iXl6W, nil, nil, kO, &eXl6W)
+var sYSSL = s(&iYSSL, nil, nil, kO, &eYSSL)
+var s01cP = s(&i01cP, nil, nil, kO, &e01cP)
+var shH7K = s(&ihH7K, nil, nil, kO, &ehH7K)
+var sKEmO = s(&iKEmO, nil, nil, kO, &eKEmO)
+var sbY8x = s(&ibY8x, nil, nil, kO, &ebY8x)
+var sE3BM = s(&iE3BM, nil, nil, kO, &eE3BM)
+var sJ7zQ = s(&iJ7zQ, nil, nil, kO, &eJ7zQ)
+var shTBH = s(&ihTBH, nil, nil, kO, &ehTBH)
+var sveWg = s(&iveWg, nil, nil, kO, &eveWg)
+var saROS = s(&iaROS, nil, nil, kO, &eaROS)
+var s4PuC = s(&i4PuC, nil, nil, kO, &e4PuC)
+var s49ZQ = s(&i49ZQ, nil, nil, kO, &e49ZQ)
+var sBCUA = s(&iBCUA, nil, nil, kO, &eBCUA)
+var sWpEF = s(&iWpEF, nil, nil, kO, &eWpEF)
+var s67Jr = s(&i67Jr, nil, nil, kO, &e67Jr)
+var sxyn3 = s(&ixyn3, nil, nil, kO, &exyn3)
+var sqg3v = s(&iqg3v, nil, nil, kV, &eqg3v)
+var sghYo = s(&ighYo, &mghYo, nil, kT, &eghYo)
+var sg8GI = f("AddressId", &iEpyJ, nil, nil, ks, &eg8GI)
+var sQAj7 = f("Name", &iLdlk, nil, nil, ks, &eQAj7)
+var sB65n = f("Company", &iLdlk, nil, nil, ks, &eB65n)
+var s5BOX = f("Street1", &iLdlk, nil, nil, ks, &e5BOX)
+var s0mCz = f("Street2", &iLdlk, nil, nil, ks, &e0mCz)
+var si08b = f("Street3", &iLdlk, nil, nil, ks, &ei08b)
+var spKBS = f("City", &iLdlk, nil, nil, ks, &epKBS)
+var snhVb = f("StateOrProvince", &iLdlk, nil, nil, ks, &enhVb)
+var sdJ0H = f("PrefectureOrDistrict", &iLdlk, nil, nil, ks, &edJ0H)
+var s46J0 = f("Landmark", &iLdlk, nil, nil, ks, &e46J0)
+var sBqtt = f("Country", &iLdlk, nil, nil, ks, &eBqtt)
+var shim8 = f("PostalCode", &iLdlk, nil, nil, ks, &ehim8)
+var s22is = f("PhoneNumber", &iLdlk, nil, nil, ks, &e22is)
+var s0X3v = f("IsRestricted", &iQ92R, nil, nil, kz, &e0X3v)
+var sEldI = f("Type", &i1xfw, &m1xfw, nil, ke, &eEldI)
+var sEpyJ = s(&iEpyJ, nil, nil, ks, &eEpyJ)
+var sdZ3S = s(&idZ3S, &mdZ3S, nil, kL, &edZ3S)
+var sbcln = f("member", &ighYo, &mghYo, nil, kT, &ebcln)
+var s1xfw = s(&i1xfw, &m1xfw, nil, ke, &e1xfw)
+var swAxf = f("CUST_PICKUP", &pUnit, nil, nil, kT, &ewAxf)
+var sLkIt = f("AWS_SHIP", &pUnit, nil, nil, kT, &eLkIt)
+var sxe8y = s(&ixe8y, nil, nil, ks, &exe8y)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sccpY = s(&iccpY, nil, nil, ks, &eccpY)
+var sbPgu = s(&ibPgu, &mbPgu, &t1, kT, &ebPgu)
+var skrCS = f("Message", &iLdlk, nil, nil, ks, &ekrCS)
+var sESJ3 = s(&iESJ3, &mESJ3, nil, kT, &eESJ3)
+var sgoGi = f("ClusterId", &iLdlk, nil, nil, ks, &egoGi)
+var sr54q = f("ClusterState", &iWbHt, &mWbHt, nil, ke, &er54q)
+var sOW1q = f("CreationDate", &inIVj, nil, nil, kt, &eOW1q)
+var sWKGE = f("Description", &iLdlk, nil, nil, ks, &eWKGE)
+var sVBJq = s(&iVBJq, &mVBJq, nil, kL, &eVBJq)
+var s5k1L = f("member", &iESJ3, &mESJ3, nil, kT, &e5k1L)
+var sz6Yh = s(&iz6Yh, &mz6Yh, nil, kT, &ez6Yh)
+var slX4r = f("ClusterId", &iLdlk, nil, nil, ks, &elX4r)
+var sy6EG = f("Description", &iLdlk, nil, nil, ks, &ey6EG)
+var sxSHd = f("KmsKeyARN", &irwPE, nil, nil, ks, &exSHd)
+var sUAfi = f("RoleARN", &ibpdh, nil, nil, ks, &eUAfi)
+var sOylH = f("ClusterState", &iWbHt, &mWbHt, nil, ke, &eOylH)
+var s5OOO = f("JobType", &i1YPv, &m1YPv, nil, ke, &e5OOO)
+var szbhm = f("SnowballType", &iZtA7, &mZtA7, nil, ke, &ezbhm)
+var sSaX9 = f("CreationDate", &inIVj, nil, nil, kt, &eSaX9)
+var syLwt = f("Resources", &imfvF, &mmfvF, nil, kT, &eyLwt)
+var svhyO = f("AddressId", &iEpyJ, nil, nil, ks, &evhyO)
+var sKpmd = f("ShippingOption", &ibcRR, &mbcRR, nil, ke, &eKpmd)
+var s5cXD = f("Notification", &iauXq, &mauXq, nil, kT, &e5cXD)
+var sZqIk = f("ForwardingAddressId", &iEpyJ, nil, nil, ks, &eZqIk)
+var s0Eo4 = f("TaxDocuments", &if1HQ, &mf1HQ, nil, kT, &e0Eo4)
+var sEOjT = f("OnDeviceServiceConfiguration", &iSGTt, &mSGTt, nil, kT, &eEOjT)
+var sWbHt = s(&iWbHt, &mWbHt, nil, ke, &eWbHt)
+var sw6MJ = f("AWAITING_QUORUM", &pUnit, nil, nil, kT, &ew6MJ)
+var sf6gh = f("PENDING", &pUnit, nil, nil, kT, &ef6gh)
+var sruY0 = f("IN_USE", &pUnit, nil, nil, kT, &eruY0)
+var sQTMf = f("COMPLETE", &pUnit, nil, nil, kT, &eQTMf)
+var sD1uu = f("CANCELLED", &pUnit, nil, nil, kT, &eD1uu)
+var s57pE = s(&i57pE, &m57pE, nil, kT, &e57pE)
+var spRlF = f("AmiId", &iLdlk, nil, nil, ks, &epRlF)
+var s51hQ = f("Name", &iLdlk, nil, nil, ks, &e51hQ)
+var s833E = s(&i833E, &m833E, nil, kL, &e833E)
+var sPm4Z = f("member", &i57pE, &m57pE, nil, kT, &ePm4Z)
+var srXRE = s(&irXRE, &mrXRE, &t1, kT, &erXRE)
+var sOu4o = f("ConflictResource", &iLdlk, nil, nil, ks, &eOu4o)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var s2XZj = s(&i2XZj, &m2XZj, nil, kT, &e2XZj)
+var sceai = f("BytesTransferred", &ihAv0, nil, nil, kl, &eceai)
+var sMGJ5 = f("ObjectsTransferred", &ihAv0, nil, nil, kl, &eMGJ5)
+var sM7ua = f("TotalBytes", &ihAv0, nil, nil, kl, &eM7ua)
+var snoBE = f("TotalObjects", &ihAv0, nil, nil, kl, &enoBE)
+var syz0W = s(&iyz0W, &myz0W, nil, kT, &eyz0W)
+var sRVwg = f("ServiceName", &ijTkv, &mjTkv, nil, ke, &eRVwg)
+var sPjbi = f("ServiceVersion", &iYYnx, &mYYnx, nil, kT, &ePjbi)
+var sajkX = s(&iajkX, &majkX, nil, kL, &eajkX)
+var sDeFq = f("member", &iyz0W, &myz0W, nil, kT, &eDeFq)
+var sFqza = s(&iFqza, &mFqza, nil, kT, &eFqza)
+var sthZf = f("SnowconeDeviceConfiguration", &irrhP, &mrrhP, nil, kT, &ethZf)
+var sq3AT = s(&iq3AT, nil, nil, ks, &eq3AT)
+var sJrxE = s(&iJrxE, &mJrxE, nil, ke, &eJrxE)
+var sVf5U = f("NFS_ON_DEVICE_SERVICE", &pUnit, nil, nil, kT, &eVf5U)
+var sUVEP = f("S3_ON_DEVICE_SERVICE", &pUnit, nil, nil, kT, &eUVEP)
+var slnZX = s(&ilnZX, &mlnZX, nil, kT, &elnZX)
+var sgL8w = f("AmiId", &ixe8y, nil, nil, ks, &egL8w)
+var sxLDh = f("SnowballAmiId", &iLdlk, nil, nil, ks, &exLDh)
+var sGy4B = s(&iGy4B, &mGy4B, nil, kL, &eGy4B)
+var sC53E = f("member", &ilnZX, &mlnZX, nil, kT, &eC53E)
+var sptFw = s(&iptFw, &mptFw, &t1, kT, &eptFw)
+var sc8eJ = f("Message", &iLdlk, nil, nil, ks, &ec8eJ)
+var saE4A = s(&iaE4A, &maE4A, nil, kT, &eaE4A)
+var svhIV = f("KubernetesVersion", &iLdlk, nil, nil, ks, &evhIV)
+var sNeyb = f("EKSAnywhereVersion", &iLdlk, nil, nil, ks, &eNeyb)
+var sBLO0 = s(&iBLO0, nil, &t2, ks, &eBLO0)
+var sbfjl = s(&ibfjl, &mbfjl, nil, kT, &ebfjl)
+var sK0l2 = f("EventResourceARN", &iOvvl, nil, nil, ks, &eK0l2)
+var s6RB0 = s(&i6RB0, &m6RB0, nil, kL, &e6RB0)
+var scklo = f("member", &ibfjl, &mbfjl, nil, kT, &ecklo)
+var sbv7k = s(&ibv7k, nil, nil, ks, &ebv7k)
+var sw39p = s(&iw39p, &mw39p, nil, ke, &ew39p)
+var shDSq = f("IL2", &pUnit, nil, nil, kT, &ehDSq)
+var sZicB = f("IL4", &pUnit, nil, nil, kT, &eZicB)
+var sLxBT = f("IL5", &pUnit, nil, nil, kT, &eLxBT)
+var sYAkJ = f("IL6", &pUnit, nil, nil, kT, &eYAkJ)
+var siFMk = f("IL99", &pUnit, nil, nil, kT, &eiFMk)
+var sPyMq = s(&iPyMq, &mPyMq, nil, kT, &ePyMq)
+var s2HdW = f("GSTIN", &ibv7k, nil, nil, ks, &e2HdW)
+var sWyoM = s(&iWyoM, nil, nil, ki, &eWyoM)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sbyXx = s(&ibyXx, &mbyXx, &t1, kT, &ebyXx)
+var s9aGD = f("Message", &iLdlk, nil, nil, ks, &e9aGD)
+var slGlR = s(&ilGlR, &mlGlR, &t1, kT, &elGlR)
+var sM0Ci = f("Message", &iLdlk, nil, nil, ks, &eM0Ci)
+var sQoWD = s(&iQoWD, &mQoWD, &t1, kT, &eQoWD)
+var sP2Gd = f("Message", &iLdlk, nil, nil, ks, &eP2Gd)
+var s5b4x = s(&i5b4x, &m5b4x, &t1, kT, &e5b4x)
+var sWWNk = f("Message", &iLdlk, nil, nil, ks, &eWWNk)
+var slper = s(&ilper, &mlper, &t1, kT, &elper)
+var saewF = f("Message", &iLdlk, nil, nil, ks, &eaewF)
+var svGZX = f("ResourceType", &iLdlk, nil, nil, ks, &evGZX)
+var spGHC = s(&ipGHC, nil, nil, kz, &epGHC)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sCYV3 = s(&iCYV3, &mCYV3, nil, kT, &eCYV3)
+var sUFBv = f("JobId", &iLdlk, nil, nil, ks, &eUFBv)
+var speWl = f("JobState", &iEwn2, &mEwn2, nil, ke, &epeWl)
+var s9FWi = f("IsMaster", &iQ92R, nil, nil, kz, &e9FWi)
+var s6LDw = f("JobType", &i1YPv, &m1YPv, nil, ke, &e6LDw)
+var sKlcC = f("SnowballType", &iZtA7, &mZtA7, nil, ke, &eKlcC)
+var slL2e = f("CreationDate", &inIVj, nil, nil, kt, &elL2e)
+var sDYb1 = f("Description", &iLdlk, nil, nil, ks, &eDYb1)
+var s6EW8 = s(&i6EW8, &m6EW8, nil, kL, &e6EW8)
+var sF3bX = f("member", &iCYV3, &mCYV3, nil, kT, &eF3bX)
+var sruYi = s(&iruYi, &mruYi, nil, kT, &eruYi)
+var swY8l = f("JobCompletionReportURI", &iLdlk, nil, nil, ks, &ewY8l)
+var sz8tE = f("JobSuccessLogURI", &iLdlk, nil, nil, ks, &ez8tE)
+var srUGs = f("JobFailureLogURI", &iLdlk, nil, nil, ks, &erUGs)
+var s4OPi = s(&i4OPi, &m4OPi, nil, kT, &e4OPi)
+var sEnhz = f("JobId", &iLdlk, nil, nil, ks, &eEnhz)
+var s0N8k = f("JobState", &iEwn2, &mEwn2, nil, ke, &e0N8k)
+var s2Ot9 = f("JobType", &i1YPv, &m1YPv, nil, ke, &e2Ot9)
+var sGOlJ = f("SnowballType", &iZtA7, &mZtA7, nil, ke, &eGOlJ)
+var susry = f("CreationDate", &inIVj, nil, nil, kt, &eusry)
+var s7Lje = f("Resources", &imfvF, &mmfvF, nil, kT, &e7Lje)
+var se1FW = f("Description", &iLdlk, nil, nil, ks, &ee1FW)
+var sGoir = f("KmsKeyARN", &irwPE, nil, nil, ks, &eGoir)
+var sgZeY = f("RoleARN", &ibpdh, nil, nil, ks, &egZeY)
+var sm42V = f("AddressId", &iEpyJ, nil, nil, ks, &em42V)
+var s6DrR = f("ShippingDetails", &ih8ie, &mh8ie, nil, kT, &e6DrR)
+var sjz8I = f("SnowballCapacityPreference", &iao0q, &mao0q, nil, ke, &ejz8I)
+var sv9jN = f("Notification", &iauXq, &mauXq, nil, kT, &ev9jN)
+var seTSB = f("DataTransferProgress", &i2XZj, &m2XZj, nil, kT, &eeTSB)
+var sew2U = f("JobLogInfo", &iruYi, &mruYi, nil, kT, &eew2U)
+var sbNDU = f("ClusterId", &iLdlk, nil, nil, ks, &ebNDU)
+var sPcm2 = f("ForwardingAddressId", &iEpyJ, nil, nil, ks, &ePcm2)
+var sLsFA = f("TaxDocuments", &if1HQ, &mf1HQ, nil, kT, &eLsFA)
+var sXdRQ = f("DeviceConfiguration", &iFqza, &mFqza, nil, kT, &eXdRQ)
+var sFVEP = f("RemoteManagement", &imPfb, &mmPfb, nil, ke, &eFVEP)
+var sfVkm = f("LongTermPricingId", &ii0gM, nil, nil, ks, &efVkm)
+var sWgnT = f("OnDeviceServiceConfiguration", &iSGTt, &mSGTt, nil, kT, &eWgnT)
+var srx3R = f("ImpactLevel", &iw39p, &mw39p, nil, ke, &erx3R)
+var sP71u = f("PickupDetails", &ikmFz, &mkmFz, nil, kT, &eP71u)
+var stBRM = f("SnowballId", &iLdlk, nil, nil, ks, &etBRM)
+var sC7hD = s(&iC7hD, &mC7hD, nil, kL, &eC7hD)
+var saqOm = f("member", &i4OPi, &m4OPi, nil, kT, &eaqOm)
+var smfvF = s(&imfvF, &mmfvF, nil, kT, &emfvF)
+var shW3f = f("S3Resources", &iJ2qN, &mJ2qN, nil, kL, &ehW3f)
+var sKGXd = f("LambdaResources", &ieu5V, &meu5V, nil, kL, &eKGXd)
+var s7kCt = f("Ec2AmiResources", &iGy4B, &mGy4B, nil, kL, &e7kCt)
+var sEwn2 = s(&iEwn2, &mEwn2, nil, ke, &eEwn2)
+var srKrI = f("NEW", &pUnit, nil, nil, kT, &erKrI)
+var sdbtX = f("PREPARING_APPLIANCE", &pUnit, nil, nil, kT, &edbtX)
+var s7ujG = f("PREPARING_SHIPMENT", &pUnit, nil, nil, kT, &e7ujG)
+var szlVx = f("IN_TRANSIT_TO_CUSTOMER", &pUnit, nil, nil, kT, &ezlVx)
+var sI4Ky = f("WITH_CUSTOMER", &pUnit, nil, nil, kT, &eI4Ky)
+var s4goO = f("IN_TRANSIT_TO_AWS", &pUnit, nil, nil, kT, &e4goO)
+var sJ0Cf = f("WITH_AWS_SORTING_FACILITY", &pUnit, nil, nil, kT, &eJ0Cf)
+var s1lkE = f("WITH_AWS", &pUnit, nil, nil, kT, &e1lkE)
+var sTx4b = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eTx4b)
+var soyOL = f("COMPLETE", &pUnit, nil, nil, kT, &eoyOL)
+var sJvSz = f("CANCELLED", &pUnit, nil, nil, kT, &eJvSz)
+var sUajp = f("LISTING", &pUnit, nil, nil, kT, &eUajp)
+var so1dO = f("PENDING", &pUnit, nil, nil, kT, &eo1dO)
+var sF3QP = s(&iF3QP, &mF3QP, nil, kL, &eF3QP)
+var sJoUR = f("member", &iEwn2, &mEwn2, nil, ke, &eJoUR)
+var s1YPv = s(&i1YPv, &m1YPv, nil, ke, &e1YPv)
+var sKHuC = f("IMPORT", &pUnit, nil, nil, kT, &eKHuC)
+var sCY0b = f("EXPORT", &pUnit, nil, nil, kT, &eCY0b)
+var sxww4 = f("LOCAL_USE", &pUnit, nil, nil, kT, &exww4)
+var sTj0x = s(&iTj0x, &mTj0x, nil, kT, &eTj0x)
+var sgTtY = f("BeginMarker", &iLdlk, nil, nil, ks, &egTtY)
+var sheQY = f("EndMarker", &iLdlk, nil, nil, ks, &eheQY)
+var srwPE = s(&irwPE, nil, nil, ks, &erwPE)
+var s3vVs = s(&i3vVs, &m3vVs, &t1, kT, &e3vVs)
+var swUxM = f("Message", &iLdlk, nil, nil, ks, &ewUxM)
+var sr6Nk = s(&ir6Nk, &mr6Nk, nil, kT, &er6Nk)
+var snaBn = f("LambdaArn", &iOvvl, nil, nil, ks, &enaBn)
+var sis9X = f("EventTriggers", &i6RB0, &m6RB0, nil, kL, &eis9X)
+var seu5V = s(&ieu5V, &meu5V, nil, kL, &eeu5V)
+var sr67d = f("member", &ir6Nk, &mr6Nk, nil, kT, &er67d)
+var sqKYG = s(&iqKYG, nil, nil, ki, &eqKYG)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sdPaN = s(&idPaN, &mdPaN, nil, kL, &edPaN)
+var sU8C4 = f("member", &i00Ac, nil, nil, ks, &eU8C4)
+var sRiR1 = s(&iRiR1, &mRiR1, nil, kL, &eRiR1)
+var ssXTF = f("member", &iw0dq, &mw0dq, nil, kT, &esXTF)
+var si0gM = s(&ii0gM, nil, nil, ks, &ei0gM)
+var s6oyV = s(&i6oyV, &m6oyV, nil, kL, &e6oyV)
+var sM5Fe = f("member", &ii0gM, nil, nil, ks, &eM5Fe)
+var sw0dq = s(&iw0dq, &mw0dq, nil, kT, &ew0dq)
+var sY3uh = f("LongTermPricingId", &ii0gM, nil, nil, ks, &eY3uh)
+var sCWpq = f("LongTermPricingEndDate", &inIVj, nil, nil, kt, &eCWpq)
+var sEIqr = f("LongTermPricingStartDate", &inIVj, nil, nil, kt, &eEIqr)
+var s0BZL = f("LongTermPricingType", &i7tCv, &m7tCv, nil, ke, &e0BZL)
+var sYRQC = f("CurrentActiveJob", &i00Ac, nil, nil, ks, &eYRQC)
+var sLbI2 = f("ReplacementJob", &i00Ac, nil, nil, ks, &eLbI2)
+var sYjdI = f("IsLongTermPricingAutoRenew", &ipGHC, nil, nil, kz, &eYjdI)
+var shddA = f("LongTermPricingStatus", &iLdlk, nil, nil, ks, &ehddA)
+var sPPgQ = f("SnowballType", &iZtA7, &mZtA7, nil, ke, &ePPgQ)
+var seNEA = f("JobIds", &idPaN, &mdPaN, nil, kL, &eeNEA)
+var s7tCv = s(&i7tCv, &m7tCv, nil, ke, &e7tCv)
+var sEJZS = f("ONE_YEAR", &pUnit, nil, nil, kT, &eEJZS)
+var sT8zi = f("THREE_YEAR", &pUnit, nil, nil, kT, &eT8zi)
+var sUQZa = f("ONE_MONTH", &pUnit, nil, nil, kT, &eUQZa)
+var spCT4 = s(&ipCT4, &mpCT4, nil, kT, &epCT4)
+var snPnW = f("StorageLimit", &ikrRA, nil, nil, ki, &enPnW)
+var sWvDa = f("StorageUnit", &iwwi3, &mwwi3, nil, ke, &eWvDa)
+var sKwbQ = s(&iKwbQ, nil, nil, ki, &eKwbQ)
+var sauXq = s(&iauXq, &mauXq, nil, kT, &eauXq)
+var sZq2S = f("SnsTopicARN", &i6ING, nil, nil, ks, &eZq2S)
+var szKwQ = f("JobStatesToNotify", &iF3QP, &mF3QP, nil, kL, &ezKwQ)
+var soeTz = f("NotifyAll", &iQ92R, nil, nil, kz, &eoeTz)
+var s1LUt = f("DevicePickupSnsTopicARN", &i6ING, nil, nil, ks, &e1LUt)
+var sSGTt = s(&iSGTt, &mSGTt, nil, kT, &eSGTt)
+var sqFn0 = f("NFSOnDeviceService", &ipCT4, &mpCT4, nil, kT, &eqFn0)
+var sMcrb = f("TGWOnDeviceService", &iTJ4Q, &mTJ4Q, nil, kT, &eMcrb)
+var sXLLT = f("EKSOnDeviceService", &iaE4A, &maE4A, nil, kT, &eXLLT)
+var srMZB = f("S3OnDeviceService", &iN0ad, &mN0ad, nil, kT, &erMZB)
+var sKrWq = s(&iKrWq, nil, &t2, ks, &eKrWq)
+var skmFz = s(&ikmFz, &mkmFz, nil, kT, &ekmFz)
+var sV6t1 = f("Name", &iLdlk, nil, nil, ks, &eV6t1)
+var smLIz = f("PhoneNumber", &iKrWq, nil, &t3, ks, &emLIz)
+var s6atu = f("Email", &iBLO0, nil, &t3, ks, &e6atu)
+var sJVGo = f("IdentificationNumber", &iLdlk, nil, nil, ks, &eJVGo)
+var sv1yf = f("IdentificationExpirationDate", &inIVj, nil, nil, kt, &ev1yf)
+var sZBU4 = f("IdentificationIssuingOrg", &iLdlk, nil, nil, ks, &eZBU4)
+var slLTJ = f("DevicePickupId", &iq3AT, nil, nil, ks, &elLTJ)
+var smPfb = s(&imPfb, &mmPfb, nil, ke, &emPfb)
+var se4oF = f("INSTALLED_ONLY", &pUnit, nil, nil, kT, &ee4oF)
+var s6jbI = f("INSTALLED_AUTOSTART", &pUnit, nil, nil, kT, &e6jbI)
+var s5kuH = f("NOT_INSTALLED", &pUnit, nil, nil, kT, &e5kuH)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var sRaYz = s(&iRaYz, &mRaYz, &t1, kT, &eRaYz)
+var srRZT = f("Message", &iLdlk, nil, nil, ks, &erRZT)
+var sbpdh = s(&ibpdh, nil, nil, ks, &ebpdh)
+var sN0ad = s(&iN0ad, &mN0ad, nil, kT, &eN0ad)
+var s6fVG = f("StorageLimit", &iTtAq, nil, nil, kx, &e6fVG)
+var sYKmq = f("StorageUnit", &iwwi3, &mwwi3, nil, ke, &eYKmq)
+var sClL9 = f("ServiceSize", &iiOcB, nil, nil, ki, &eClL9)
+var soo99 = f("FaultTolerance", &iKwbQ, nil, nil, ki, &eoo99)
+var svEY5 = s(&ivEY5, &mvEY5, nil, kT, &evEY5)
+var sB9Ug = f("BucketArn", &iOvvl, nil, nil, ks, &eB9Ug)
+var syp0M = f("KeyRange", &iTj0x, &mTj0x, nil, kT, &eyp0M)
+var ssJgW = f("TargetOnDeviceServices", &iCUlj, &mCUlj, nil, kL, &esJgW)
+var sJ2qN = s(&iJ2qN, &mJ2qN, nil, kL, &eJ2qN)
+var srmYv = f("member", &ivEY5, &mvEY5, nil, kT, &ermYv)
+var sTtAq = s(&iTtAq, nil, nil, kx, &eTtAq)
+var sjTkv = s(&ijTkv, &mjTkv, nil, ke, &ejTkv)
+var savlI = f("KUBERNETES", &pUnit, nil, nil, kT, &eavlI)
+var shxnc = f("EKS_ANYWHERE", &pUnit, nil, nil, kT, &ehxnc)
+var siOcB = s(&iiOcB, nil, nil, ki, &eiOcB)
+var sYYnx = s(&iYYnx, &mYYnx, nil, kT, &eYYnx)
+var sDQO5 = f("Version", &iLdlk, nil, nil, ks, &eDQO5)
+var s4xwo = s(&i4xwo, &m4xwo, nil, kL, &e4xwo)
+var sJKNE = f("member", &iYYnx, &mYYnx, nil, kT, &eJKNE)
+var s9pIz = s(&i9pIz, &m9pIz, nil, kT, &e9pIz)
+var syydV = f("Status", &iLdlk, nil, nil, ks, &eyydV)
+var szei6 = f("TrackingNumber", &iLdlk, nil, nil, ks, &ezei6)
+var sMQNp = s(&iMQNp, &mMQNp, nil, ke, &eMQNp)
+var sXiWF = f("RECEIVED", &pUnit, nil, nil, kT, &eXiWF)
+var sb6q1 = f("RETURNED", &pUnit, nil, nil, kT, &eb6q1)
+var sh8ie = s(&ih8ie, &mh8ie, nil, kT, &eh8ie)
+var sJcvP = f("ShippingOption", &ibcRR, &mbcRR, nil, ke, &eJcvP)
+var sJTAP = f("InboundShipment", &i9pIz, &m9pIz, nil, kT, &eJTAP)
+var suyjP = f("OutboundShipment", &i9pIz, &m9pIz, nil, kT, &euyjP)
+var sY4lE = s(&iY4lE, &mY4lE, nil, ke, &eY4lE)
+var s9AQT = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e9AQT)
+var sXjtv = f("TIMED_OUT", &pUnit, nil, nil, kT, &eXjtv)
+var s3GUI = f("SUCCEEDED", &pUnit, nil, nil, kT, &e3GUI)
+var sbxiM = f("FAILED", &pUnit, nil, nil, kT, &ebxiM)
+var sbcRR = s(&ibcRR, &mbcRR, nil, ke, &ebcRR)
+var sVdjY = f("SECOND_DAY", &pUnit, nil, nil, kT, &eVdjY)
+var sqq6c = f("NEXT_DAY", &pUnit, nil, nil, kT, &eqq6c)
+var sCY9g = f("EXPRESS", &pUnit, nil, nil, kT, &eCY9g)
+var sC6Ko = f("STANDARD", &pUnit, nil, nil, kT, &eC6Ko)
+var sao0q = s(&iao0q, &mao0q, nil, ke, &eao0q)
+var sHCC1 = f("T50", &pUnit, nil, nil, kT, &eHCC1)
+var sj4Gy = f("T80", &pUnit, nil, nil, kT, &ej4Gy)
+var swqDQ = f("T100", &pUnit, nil, nil, kT, &ewqDQ)
+var sPjKT = f("T42", &pUnit, nil, nil, kT, &ePjKT)
+var sqKwU = f("T98", &pUnit, nil, nil, kT, &eqKwU)
+var sXI6a = f("T8", &pUnit, nil, nil, kT, &eXI6a)
+var sOziR = f("T14", &pUnit, nil, nil, kT, &eOziR)
+var sLDWy = f("T32", &pUnit, nil, nil, kT, &eLDWy)
+var s9rhK = f("NO_PREFERENCE", &pUnit, nil, nil, kT, &e9rhK)
+var sQQKP = f("T240", &pUnit, nil, nil, kT, &eQQKP)
+var sSMF8 = f("T13", &pUnit, nil, nil, kT, &eSMF8)
+var sZtA7 = s(&iZtA7, &mZtA7, nil, ke, &eZtA7)
+var seKrM = f("STANDARD", &pUnit, nil, nil, kT, &eeKrM)
+var skg7w = f("EDGE", &pUnit, nil, nil, kT, &ekg7w)
+var sbD5t = f("EDGE_C", &pUnit, nil, nil, kT, &ebD5t)
+var szddC = f("EDGE_CG", &pUnit, nil, nil, kT, &ezddC)
+var sRrMZ = f("EDGE_S", &pUnit, nil, nil, kT, &eRrMZ)
+var sLNNG = f("SNC1_HDD", &pUnit, nil, nil, kT, &eLNNG)
+var s8ajc = f("SNC1_SSD", &pUnit, nil, nil, kT, &e8ajc)
+var s4i76 = f("V3_5C", &pUnit, nil, nil, kT, &e4i76)
+var siMLR = f("V3_5S", &pUnit, nil, nil, kT, &eiMLR)
+var skEmS = f("RACK_5U_C", &pUnit, nil, nil, kT, &ekEmS)
+var srrhP = s(&irrhP, &mrrhP, nil, kT, &errhP)
+var s9vMg = f("WirelessConnection", &i5BZs, &m5BZs, nil, kT, &e9vMg)
+var s6ING = s(&i6ING, nil, nil, ks, &e6ING)
+var skrRA = s(&ikrRA, nil, nil, ki, &ekrRA)
+var swwi3 = s(&iwwi3, &mwwi3, nil, ke, &ewwi3)
+var ssnog = f("TB", &pUnit, nil, nil, kT, &esnog)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var slStN = s(&ilStN, &mlStN, nil, kT, &elStN)
+var sKR1e = f("ServiceName", &iJrxE, &mJrxE, nil, ke, &eKR1e)
+var sktKW = f("TransferOption", &i5mW2, &m5mW2, nil, ke, &ektKW)
+var sCUlj = s(&iCUlj, &mCUlj, nil, kL, &eCUlj)
+var sPTE6 = f("member", &ilStN, &mlStN, nil, kT, &ePTE6)
+var sf1HQ = s(&if1HQ, &mf1HQ, nil, kT, &ef1HQ)
+var skJEU = f("IND", &iPyMq, &mPyMq, nil, kT, &ekJEU)
+var sTJ4Q = s(&iTJ4Q, &mTJ4Q, nil, kT, &eTJ4Q)
+var sM9AF = f("StorageLimit", &ikrRA, nil, nil, ki, &eM9AF)
+var sMbd0 = f("StorageUnit", &iwwi3, &mwwi3, nil, ke, &eMbd0)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var s5mW2 = s(&i5mW2, &m5mW2, nil, ke, &e5mW2)
+var sET1L = f("IMPORT", &pUnit, nil, nil, kT, &eET1L)
+var sRrSZ = f("EXPORT", &pUnit, nil, nil, kT, &eRrSZ)
+var s61vZ = f("LOCAL_USE", &pUnit, nil, nil, kT, &e61vZ)
+var s9CKB = s(&i9CKB, &m9CKB, &t1, kT, &e9CKB)
+var scd5k = f("Message", &iLdlk, nil, nil, ks, &ecd5k)
+var s5BZs = s(&i5BZs, &m5BZs, nil, kT, &e5BZs)
+var sGcCe = f("IsWifiEnabled", &iQ92R, nil, nil, kz, &eGcCe)
+var sZge3 = s(&iZge3, &mZge3, nil, kT, &eZge3)
+var sBoKz = f("ClusterId", &iccpY, nil, nil, ks, &eBoKz)
+var sQ8L1 = s(&iQ8L1, nil, nil, kT, &eQ8L1)
+var sC8kH = s(&iC8kH, &mC8kH, nil, kT, &eC8kH)
+var sOaf7 = f("JobId", &i00Ac, nil, nil, ks, &eOaf7)
+var sF7Ls = s(&iF7Ls, nil, nil, kT, &eF7Ls)
+var sSofL = s(&iSofL, &mSofL, nil, kT, &eSofL)
+var sVPQt = f("Address", &ighYo, &mghYo, nil, kT, &eVPQt)
+var sGjxh = s(&iGjxh, &mGjxh, nil, kT, &eGjxh)
+var sYBwU = f("AddressId", &iLdlk, nil, nil, ks, &eYBwU)
+var sHT4F = s(&iHT4F, &mHT4F, nil, kT, &eHT4F)
+var sj4je = f("JobType", &i1YPv, &m1YPv, nil, ke, &ej4je)
+var s45LE = f("Resources", &imfvF, &mmfvF, nil, kT, &e45LE)
+var stXJI = f("OnDeviceServiceConfiguration", &iSGTt, &mSGTt, nil, kT, &etXJI)
+var segBW = f("Description", &iLdlk, nil, nil, ks, &eegBW)
+var sP3S5 = f("AddressId", &iEpyJ, nil, nil, ks, &eP3S5)
+var s25lE = f("KmsKeyARN", &irwPE, nil, nil, ks, &e25lE)
+var srcpq = f("RoleARN", &ibpdh, nil, nil, ks, &ercpq)
+var sR8Bp = f("SnowballType", &iZtA7, &mZtA7, nil, ke, &eR8Bp)
+var sygMv = f("ShippingOption", &ibcRR, &mbcRR, nil, ke, &eygMv)
+var siyOp = f("Notification", &iauXq, &mauXq, nil, kT, &eiyOp)
+var saP8j = f("ForwardingAddressId", &iEpyJ, nil, nil, ks, &eaP8j)
+var sFsKh = f("TaxDocuments", &if1HQ, &mf1HQ, nil, kT, &eFsKh)
+var saXO9 = f("RemoteManagement", &imPfb, &mmPfb, nil, ke, &eaXO9)
+var s3jsZ = f("InitialClusterSize", &iWyoM, nil, nil, ki, &e3jsZ)
+var sVv1U = f("ForceCreateJobs", &iQ92R, nil, nil, kz, &eVv1U)
+var s9OMj = f("LongTermPricingIds", &i6oyV, &m6oyV, nil, kL, &e9OMj)
+var sXrwS = f("SnowballCapacityPreference", &iao0q, &mao0q, nil, ke, &eXrwS)
+var sVHoO = s(&iVHoO, &mVHoO, nil, kT, &eVHoO)
+var sAUsM = f("ClusterId", &iccpY, nil, nil, ks, &eAUsM)
+var sm243 = f("JobListEntries", &i6EW8, &m6EW8, nil, kL, &em243)
+var spVoL = s(&ipVoL, &mpVoL, nil, kT, &epVoL)
+var sQnhk = f("JobType", &i1YPv, &m1YPv, nil, ke, &eQnhk)
+var sWd8J = f("Resources", &imfvF, &mmfvF, nil, kT, &eWd8J)
+var s6bVN = f("OnDeviceServiceConfiguration", &iSGTt, &mSGTt, nil, kT, &e6bVN)
+var s9sHM = f("Description", &iLdlk, nil, nil, ks, &e9sHM)
+var srLim = f("AddressId", &iEpyJ, nil, nil, ks, &erLim)
+var sE8Z0 = f("KmsKeyARN", &irwPE, nil, nil, ks, &eE8Z0)
+var sOgLE = f("RoleARN", &ibpdh, nil, nil, ks, &eOgLE)
+var sw9Xm = f("SnowballCapacityPreference", &iao0q, &mao0q, nil, ke, &ew9Xm)
+var sHCU7 = f("ShippingOption", &ibcRR, &mbcRR, nil, ke, &eHCU7)
+var su2N5 = f("Notification", &iauXq, &mauXq, nil, kT, &eu2N5)
+var s186R = f("ClusterId", &iccpY, nil, nil, ks, &e186R)
+var sJTwp = f("SnowballType", &iZtA7, &mZtA7, nil, ke, &eJTwp)
+var swzKZ = f("ForwardingAddressId", &iEpyJ, nil, nil, ks, &ewzKZ)
+var svkuQ = f("TaxDocuments", &if1HQ, &mf1HQ, nil, kT, &evkuQ)
+var sL1pF = f("DeviceConfiguration", &iFqza, &mFqza, nil, kT, &eL1pF)
+var sy3DI = f("RemoteManagement", &imPfb, &mmPfb, nil, ke, &ey3DI)
+var sKFg8 = f("LongTermPricingId", &ii0gM, nil, nil, ks, &eKFg8)
+var s2owY = f("ImpactLevel", &iw39p, &mw39p, nil, ke, &e2owY)
+var sVUSj = f("PickupDetails", &ikmFz, &mkmFz, nil, kT, &eVUSj)
+var sMC5d = s(&iMC5d, &mMC5d, nil, kT, &eMC5d)
+var s0b2s = f("JobId", &i00Ac, nil, nil, ks, &e0b2s)
+var s2Oae = s(&i2Oae, &m2Oae, nil, kT, &e2Oae)
+var sQJVm = f("LongTermPricingType", &i7tCv, &m7tCv, nil, ke, &eQJVm)
+var sXmGu = f("IsLongTermPricingAutoRenew", &ipGHC, nil, nil, kz, &eXmGu)
+var sGDjR = f("SnowballType", &iZtA7, &mZtA7, nil, ke, &eGDjR)
+var shPNp = s(&ihPNp, &mhPNp, nil, kT, &ehPNp)
+var srr2L = f("LongTermPricingId", &ii0gM, nil, nil, ks, &err2L)
+var sqwpM = s(&iqwpM, &mqwpM, nil, kT, &eqwpM)
+var sCK9v = f("JobId", &i00Ac, nil, nil, ks, &eCK9v)
+var sgZ62 = f("ShippingOption", &ibcRR, &mbcRR, nil, ke, &egZ62)
+var stoCn = s(&itoCn, &mtoCn, nil, kT, &etoCn)
+var ssa5d = f("Status", &iY4lE, &mY4lE, nil, ke, &esa5d)
+var s55Vm = s(&i55Vm, &m55Vm, nil, kT, &e55Vm)
+var scWH8 = f("MaxResults", &iqKYG, nil, nil, ki, &ecWH8)
+var sBfiw = f("NextToken", &iLdlk, nil, nil, ks, &eBfiw)
+var s90GI = s(&i90GI, &m90GI, nil, kT, &e90GI)
+var sjNtH = f("Addresses", &idZ3S, &mdZ3S, nil, kL, &ejNtH)
+var sUzYK = f("NextToken", &iLdlk, nil, nil, ks, &eUzYK)
+var svOAY = s(&ivOAY, &mvOAY, nil, kT, &evOAY)
+var sywSb = f("AddressId", &iEpyJ, nil, nil, ks, &eywSb)
+var sXTAE = s(&iXTAE, &mXTAE, nil, kT, &eXTAE)
+var sj1kF = f("Address", &ighYo, &mghYo, nil, kT, &ej1kF)
+var sFTYm = s(&iFTYm, &mFTYm, nil, kT, &eFTYm)
+var sRfoH = f("ClusterId", &iccpY, nil, nil, ks, &eRfoH)
+var sHdQN = s(&iHdQN, &mHdQN, nil, kT, &eHdQN)
+var sUQiu = f("ClusterMetadata", &iz6Yh, &mz6Yh, nil, kT, &eUQiu)
+var sUCc2 = s(&iUCc2, &mUCc2, nil, kT, &eUCc2)
+var s0qwQ = f("JobId", &i00Ac, nil, nil, ks, &e0qwQ)
+var sdOzR = s(&idOzR, &mdOzR, nil, kT, &edOzR)
+var sNN6t = f("JobMetadata", &i4OPi, &m4OPi, nil, kT, &eNN6t)
+var silrb = f("SubJobMetadata", &iC7hD, &mC7hD, nil, kL, &eilrb)
+var sQD9j = s(&iQD9j, &mQD9j, nil, kT, &eQD9j)
+var scMUh = f("JobId", &i00Ac, nil, nil, ks, &ecMUh)
+var suXfo = s(&iuXfo, &muXfo, nil, kT, &euXfo)
+var shoUO = f("Status", &iY4lE, &mY4lE, nil, ke, &ehoUO)
+var sX1ap = f("ExpirationDate", &inIVj, nil, nil, kt, &eX1ap)
+var srrgL = f("ReturnShippingLabelURI", &iLdlk, nil, nil, ks, &errgL)
+var sEjhQ = s(&iEjhQ, &mEjhQ, nil, kT, &eEjhQ)
+var snfxt = f("JobId", &i00Ac, nil, nil, ks, &enfxt)
+var szXT6 = s(&izXT6, &mzXT6, nil, kT, &ezXT6)
+var syBvb = f("ManifestURI", &iLdlk, nil, nil, ks, &eyBvb)
+var sxshE = s(&ixshE, &mxshE, nil, kT, &exshE)
+var svcX6 = f("JobId", &i00Ac, nil, nil, ks, &evcX6)
+var s3NVn = s(&i3NVn, &m3NVn, nil, kT, &e3NVn)
+var sPeiR = f("UnlockCode", &iLdlk, nil, nil, ks, &ePeiR)
+var s6vKb = s(&i6vKb, nil, nil, kT, &e6vKb)
+var sls4J = s(&ils4J, &mls4J, nil, kT, &els4J)
+var sZDVT = f("SnowballLimit", &iaffA, nil, nil, ki, &eZDVT)
+var si3o3 = f("SnowballsInUse", &iaffA, nil, nil, ki, &ei3o3)
+var szHFD = s(&izHFD, &mzHFD, nil, kT, &ezHFD)
+var sthc6 = f("JobId", &i00Ac, nil, nil, ks, &ethc6)
+var s0Dk5 = s(&i0Dk5, &m0Dk5, nil, kT, &e0Dk5)
+var szYQG = f("UpdatesURI", &iLdlk, nil, nil, ks, &ezYQG)
+var sr3BA = s(&ir3BA, &mr3BA, nil, kT, &er3BA)
+var sKvZc = f("ClusterId", &iccpY, nil, nil, ks, &eKvZc)
+var sm6uh = f("MaxResults", &iqKYG, nil, nil, ki, &em6uh)
+var sF0Dp = f("NextToken", &iLdlk, nil, nil, ks, &eF0Dp)
+var sKILn = s(&iKILn, &mKILn, nil, kT, &eKILn)
+var sct9w = f("JobListEntries", &i6EW8, &m6EW8, nil, kL, &ect9w)
+var s5bd3 = f("NextToken", &iLdlk, nil, nil, ks, &e5bd3)
+var sErBI = s(&iErBI, &mErBI, nil, kT, &eErBI)
+var sz59q = f("MaxResults", &iqKYG, nil, nil, ki, &ez59q)
+var sBrfw = f("NextToken", &iLdlk, nil, nil, ks, &eBrfw)
+var sDWt4 = s(&iDWt4, &mDWt4, nil, kT, &eDWt4)
+var smgC9 = f("ClusterListEntries", &iVBJq, &mVBJq, nil, kL, &emgC9)
+var sucQb = f("NextToken", &iLdlk, nil, nil, ks, &eucQb)
+var sakz0 = s(&iakz0, &makz0, nil, kT, &eakz0)
+var sRrVn = f("MaxResults", &iqKYG, nil, nil, ki, &eRrVn)
+var s05FL = f("NextToken", &iLdlk, nil, nil, ks, &e05FL)
+var spoaX = s(&ipoaX, &mpoaX, nil, kT, &epoaX)
+var s1C9H = f("CompatibleImages", &i833E, &m833E, nil, kL, &e1C9H)
+var sApGu = f("NextToken", &iLdlk, nil, nil, ks, &eApGu)
+var s0pNG = s(&i0pNG, &m0pNG, nil, kT, &e0pNG)
+var siJNd = f("MaxResults", &iqKYG, nil, nil, ki, &eiJNd)
+var ssVxd = f("NextToken", &iLdlk, nil, nil, ks, &esVxd)
+var sNsVP = s(&iNsVP, &mNsVP, nil, kT, &eNsVP)
+var sAJbN = f("JobListEntries", &i6EW8, &m6EW8, nil, kL, &eAJbN)
+var so6tV = f("NextToken", &iLdlk, nil, nil, ks, &eo6tV)
+var sPUT9 = s(&iPUT9, &mPUT9, nil, kT, &ePUT9)
+var sa4pP = f("MaxResults", &iqKYG, nil, nil, ki, &ea4pP)
+var srVG1 = f("NextToken", &iLdlk, nil, nil, ks, &erVG1)
+var sdEQJ = s(&idEQJ, &mdEQJ, nil, kT, &edEQJ)
+var scLFt = f("LongTermPricingEntries", &iRiR1, &mRiR1, nil, kL, &ecLFt)
+var s1z4X = f("NextToken", &iLdlk, nil, nil, ks, &e1z4X)
+var seXbJ = s(&ieXbJ, &meXbJ, nil, kT, &eeXbJ)
+var sigjO = f("MaxResults", &iqKYG, nil, nil, ki, &eigjO)
+var sFkDi = f("NextToken", &iLdlk, nil, nil, ks, &eFkDi)
+var sMVhS = s(&iMVhS, &mMVhS, nil, kT, &eMVhS)
+var semDh = f("Addresses", &idZ3S, &mdZ3S, nil, kL, &eemDh)
+var sp4ba = f("NextToken", &iLdlk, nil, nil, ks, &ep4ba)
+var sdgLf = s(&idgLf, &mdgLf, nil, kT, &edgLf)
+var sFHXM = f("ServiceName", &ijTkv, &mjTkv, nil, ke, &eFHXM)
+var s9b3b = f("DependentServices", &iajkX, &majkX, nil, kL, &e9b3b)
+var sSAV7 = f("MaxResults", &iqKYG, nil, nil, ki, &eSAV7)
+var svXaM = f("NextToken", &iLdlk, nil, nil, ks, &evXaM)
+var s8vBq = s(&i8vBq, &m8vBq, nil, kT, &e8vBq)
+var sw3qG = f("ServiceVersions", &i4xwo, &m4xwo, nil, kL, &ew3qG)
+var snHny = f("ServiceName", &ijTkv, &mjTkv, nil, ke, &enHny)
+var smrBh = f("DependentServices", &iajkX, &majkX, nil, kL, &emrBh)
+var s3mXL = f("NextToken", &iLdlk, nil, nil, ks, &e3mXL)
+var spK94 = s(&ipK94, &mpK94, nil, kT, &epK94)
+var sfSzU = f("ClusterId", &iccpY, nil, nil, ks, &efSzU)
+var s41lk = f("RoleARN", &ibpdh, nil, nil, ks, &e41lk)
+var sFOtI = f("Description", &iLdlk, nil, nil, ks, &eFOtI)
+var segOo = f("Resources", &imfvF, &mmfvF, nil, kT, &eegOo)
+var sAmBW = f("OnDeviceServiceConfiguration", &iSGTt, &mSGTt, nil, kT, &eAmBW)
+var s7UAk = f("AddressId", &iEpyJ, nil, nil, ks, &e7UAk)
+var s00gv = f("ShippingOption", &ibcRR, &mbcRR, nil, ke, &e00gv)
+var spjrw = f("Notification", &iauXq, &mauXq, nil, kT, &epjrw)
+var sz7LP = f("ForwardingAddressId", &iEpyJ, nil, nil, ks, &ez7LP)
+var sCjyA = s(&iCjyA, nil, nil, kT, &eCjyA)
+var sE6HE = s(&iE6HE, &mE6HE, nil, kT, &eE6HE)
+var s1nkT = f("JobId", &i00Ac, nil, nil, ks, &e1nkT)
+var sinj9 = f("RoleARN", &ibpdh, nil, nil, ks, &einj9)
+var shv3O = f("Notification", &iauXq, &mauXq, nil, kT, &ehv3O)
+var szSsq = f("Resources", &imfvF, &mmfvF, nil, kT, &ezSsq)
+var s3sEI = f("OnDeviceServiceConfiguration", &iSGTt, &mSGTt, nil, kT, &e3sEI)
+var snpou = f("AddressId", &iEpyJ, nil, nil, ks, &enpou)
+var sClYm = f("ShippingOption", &ibcRR, &mbcRR, nil, ke, &eClYm)
+var sJ5e6 = f("Description", &iLdlk, nil, nil, ks, &eJ5e6)
+var s4Hqq = f("SnowballCapacityPreference", &iao0q, &mao0q, nil, ke, &e4Hqq)
+var skbyR = f("ForwardingAddressId", &iEpyJ, nil, nil, ks, &ekbyR)
+var swhvx = f("PickupDetails", &ikmFz, &mkmFz, nil, kT, &ewhvx)
+var stOkd = s(&itOkd, nil, nil, kT, &etOkd)
+var ssIua = s(&isIua, &msIua, nil, kT, &esIua)
+var s5tgs = f("JobId", &i00Ac, nil, nil, ks, &e5tgs)
+var sCivy = f("ShipmentState", &iMQNp, &mMQNp, nil, ke, &eCivy)
+var sY5vd = s(&iY5vd, nil, nil, kT, &eY5vd)
+var swiV5 = s(&iwiV5, &mwiV5, nil, kT, &ewiV5)
+var s7qba = f("LongTermPricingId", &ii0gM, nil, nil, ks, &e7qba)
+var sZLBX = f("ReplacementJob", &i00Ac, nil, nil, ks, &eZLBX)
+var sPJCG = f("IsLongTermPricingAutoRenew", &ipGHC, nil, nil, kz, &ePJCG)
+var sxpuQ = s(&ixpuQ, nil, nil, kT, &expuQ)
+
+var CancelCluster = &svK9v
+
+var CancelJob = &sfrtt
+
+var CreateAddress = &sR4zY
+
+var CreateCluster = &sy86I
+
+var CreateJob = &sXBot
+
+var CreateLongTermPricing = &soLa9
+
+var CreateReturnShippingLabel = &sQpC6
+
+var DescribeAddress = &sIm7F
+
+var DescribeAddresses = &sE3AZ
+
+var DescribeCluster = &stCXn
+
+var DescribeJob = &sXl6W
+
+var DescribeReturnShippingLabel = &sYSSL
+
+var GetJobManifest = &s01cP
+
+var GetJobUnlockCode = &shH7K
+
+var GetSnowballUsage = &sKEmO
+
+var GetSoftwareUpdates = &sbY8x
+
+var ListClusterJobs = &sE3BM
+
+var ListClusters = &sJ7zQ
+
+var ListCompatibleImages = &shTBH
+
+var ListJobs = &sveWg
+
+var ListLongTermPricing = &saROS
+
+var ListPickupLocations = &s4PuC
+
+var ListServiceVersions = &s49ZQ
+
+var UpdateCluster = &sBCUA
+
+var UpdateJob = &sWpEF
+
+var UpdateJobShipmentState = &s67Jr
+
+var UpdateLongTermPricing = &sxyn3
+
+var _AWSIESnowballJobManagementService = &sqg3v
+
+var Address = &sghYo
+var Address_AddressId = &sg8GI
+var Address_Name = &sQAj7
+var Address_Company = &sB65n
+var Address_Street1 = &s5BOX
+var Address_Street2 = &s0mCz
+var Address_Street3 = &si08b
+var Address_City = &spKBS
+var Address_StateOrProvince = &snhVb
+var Address_PrefectureOrDistrict = &sdJ0H
+var Address_Landmark = &s46J0
+var Address_Country = &sBqtt
+var Address_PostalCode = &shim8
+var Address_PhoneNumber = &s22is
+var Address_IsRestricted = &s0X3v
+var Address_Type = &sEldI
+
+var _AddressId = &sEpyJ
+
+var _AddressList = &sdZ3S
+var _AddressList_member = &sbcln
+
+var AddressType = &s1xfw
+var AddressType_CUST_PICKUP = &swAxf
+var AddressType_AWS_SHIP = &sLkIt
+
+var _AmiId = &sxe8y
+
+var _Boolean = &sQ92R
+
+var _ClusterId = &sccpY
+
+var ClusterLimitExceededException = &sbPgu
+var ClusterLimitExceededException_Message = &skrCS
+
+var ClusterListEntry = &sESJ3
+var ClusterListEntry_ClusterId = &sgoGi
+var ClusterListEntry_ClusterState = &sr54q
+var ClusterListEntry_CreationDate = &sOW1q
+var ClusterListEntry_Description = &sWKGE
+
+var _ClusterListEntryList = &sVBJq
+var _ClusterListEntryList_member = &s5k1L
+
+var ClusterMetadata = &sz6Yh
+var ClusterMetadata_ClusterId = &slX4r
+var ClusterMetadata_Description = &sy6EG
+var ClusterMetadata_KmsKeyARN = &sxSHd
+var ClusterMetadata_RoleARN = &sUAfi
+var ClusterMetadata_ClusterState = &sOylH
+var ClusterMetadata_JobType = &s5OOO
+var ClusterMetadata_SnowballType = &szbhm
+var ClusterMetadata_CreationDate = &sSaX9
+var ClusterMetadata_Resources = &syLwt
+var ClusterMetadata_AddressId = &svhyO
+var ClusterMetadata_ShippingOption = &sKpmd
+var ClusterMetadata_Notification = &s5cXD
+var ClusterMetadata_ForwardingAddressId = &sZqIk
+var ClusterMetadata_TaxDocuments = &s0Eo4
+var ClusterMetadata_OnDeviceServiceConfiguration = &sEOjT
+
+var ClusterState = &sWbHt
+var ClusterState_AWAITING_QUORUM = &sw6MJ
+var ClusterState_PENDING = &sf6gh
+var ClusterState_IN_USE = &sruY0
+var ClusterState_COMPLETE = &sQTMf
+var ClusterState_CANCELLED = &sD1uu
+
+var CompatibleImage = &s57pE
+var CompatibleImage_AmiId = &spRlF
+var CompatibleImage_Name = &s51hQ
+
+var _CompatibleImageList = &s833E
+var _CompatibleImageList_member = &sPm4Z
+
+var ConflictException = &srXRE
+var ConflictException_ConflictResource = &sOu4o
+var ConflictException_Message = &sNc7w
+
+var DataTransfer = &s2XZj
+var DataTransfer_BytesTransferred = &sceai
+var DataTransfer_ObjectsTransferred = &sMGJ5
+var DataTransfer_TotalBytes = &sM7ua
+var DataTransfer_TotalObjects = &snoBE
+
+var DependentService = &syz0W
+var DependentService_ServiceName = &sRVwg
+var DependentService_ServiceVersion = &sPjbi
+
+var _DependentServiceList = &sajkX
+var _DependentServiceList_member = &sDeFq
+
+var DeviceConfiguration = &sFqza
+var DeviceConfiguration_SnowconeDeviceConfiguration = &sthZf
+
+var _DevicePickupId = &sq3AT
+
+var DeviceServiceName = &sJrxE
+var DeviceServiceName_NFS_ON_DEVICE_SERVICE = &sVf5U
+var DeviceServiceName_S3_ON_DEVICE_SERVICE = &sUVEP
+
+var Ec2AmiResource = &slnZX
+var Ec2AmiResource_AmiId = &sgL8w
+var Ec2AmiResource_SnowballAmiId = &sxLDh
+
+var _Ec2AmiResourceList = &sGy4B
+var _Ec2AmiResourceList_member = &sC53E
+
+var Ec2RequestFailedException = &sptFw
+var Ec2RequestFailedException_Message = &sc8eJ
+
+var EKSOnDeviceServiceConfiguration = &saE4A
+var EKSOnDeviceServiceConfiguration_KubernetesVersion = &svhIV
+var EKSOnDeviceServiceConfiguration_EKSAnywhereVersion = &sNeyb
+
+var _Email = &sBLO0
+
+var EventTriggerDefinition = &sbfjl
+var EventTriggerDefinition_EventResourceARN = &sK0l2
+
+var _EventTriggerDefinitionList = &s6RB0
+var _EventTriggerDefinitionList_member = &scklo
+
+var _GSTIN = &sbv7k
+
+var ImpactLevel = &sw39p
+var ImpactLevel_IL2 = &shDSq
+var ImpactLevel_IL4 = &sZicB
+var ImpactLevel_IL5 = &sLxBT
+var ImpactLevel_IL6 = &sYAkJ
+var ImpactLevel_IL99 = &siFMk
+
+var INDTaxDocuments = &sPyMq
+var INDTaxDocuments_GSTIN = &s2HdW
+
+var _InitialClusterSize = &sWyoM
+
+var _Integer = &saffA
+
+var InvalidAddressException = &sbyXx
+var InvalidAddressException_Message = &s9aGD
+
+var InvalidInputCombinationException = &slGlR
+var InvalidInputCombinationException_Message = &sM0Ci
+
+var InvalidJobStateException = &sQoWD
+var InvalidJobStateException_Message = &sP2Gd
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var InvalidResourceException = &slper
+var InvalidResourceException_Message = &saewF
+var InvalidResourceException_ResourceType = &svGZX
+
+var _JavaBoolean = &spGHC
+
+var _JobId = &s00Ac
+
+var JobListEntry = &sCYV3
+var JobListEntry_JobId = &sUFBv
+var JobListEntry_JobState = &speWl
+var JobListEntry_IsMaster = &s9FWi
+var JobListEntry_JobType = &s6LDw
+var JobListEntry_SnowballType = &sKlcC
+var JobListEntry_CreationDate = &slL2e
+var JobListEntry_Description = &sDYb1
+
+var _JobListEntryList = &s6EW8
+var _JobListEntryList_member = &sF3bX
+
+var JobLogs = &sruYi
+var JobLogs_JobCompletionReportURI = &swY8l
+var JobLogs_JobSuccessLogURI = &sz8tE
+var JobLogs_JobFailureLogURI = &srUGs
+
+var JobMetadata = &s4OPi
+var JobMetadata_JobId = &sEnhz
+var JobMetadata_JobState = &s0N8k
+var JobMetadata_JobType = &s2Ot9
+var JobMetadata_SnowballType = &sGOlJ
+var JobMetadata_CreationDate = &susry
+var JobMetadata_Resources = &s7Lje
+var JobMetadata_Description = &se1FW
+var JobMetadata_KmsKeyARN = &sGoir
+var JobMetadata_RoleARN = &sgZeY
+var JobMetadata_AddressId = &sm42V
+var JobMetadata_ShippingDetails = &s6DrR
+var JobMetadata_SnowballCapacityPreference = &sjz8I
+var JobMetadata_Notification = &sv9jN
+var JobMetadata_DataTransferProgress = &seTSB
+var JobMetadata_JobLogInfo = &sew2U
+var JobMetadata_ClusterId = &sbNDU
+var JobMetadata_ForwardingAddressId = &sPcm2
+var JobMetadata_TaxDocuments = &sLsFA
+var JobMetadata_DeviceConfiguration = &sXdRQ
+var JobMetadata_RemoteManagement = &sFVEP
+var JobMetadata_LongTermPricingId = &sfVkm
+var JobMetadata_OnDeviceServiceConfiguration = &sWgnT
+var JobMetadata_ImpactLevel = &srx3R
+var JobMetadata_PickupDetails = &sP71u
+var JobMetadata_SnowballId = &stBRM
+
+var _JobMetadataList = &sC7hD
+var _JobMetadataList_member = &saqOm
+
+var JobResource = &smfvF
+var JobResource_S3Resources = &shW3f
+var JobResource_LambdaResources = &sKGXd
+var JobResource_Ec2AmiResources = &s7kCt
+
+var JobState = &sEwn2
+var JobState_NEW = &srKrI
+var JobState_PREPARING_APPLIANCE = &sdbtX
+var JobState_PREPARING_SHIPMENT = &s7ujG
+var JobState_IN_TRANSIT_TO_CUSTOMER = &szlVx
+var JobState_WITH_CUSTOMER = &sI4Ky
+var JobState_IN_TRANSIT_TO_AWS = &s4goO
+var JobState_WITH_AWS_SORTING_FACILITY = &sJ0Cf
+var JobState_WITH_AWS = &s1lkE
+var JobState_IN_PROGRESS = &sTx4b
+var JobState_COMPLETE = &soyOL
+var JobState_CANCELLED = &sJvSz
+var JobState_LISTING = &sUajp
+var JobState_PENDING = &so1dO
+
+var _JobStateList = &sF3QP
+var _JobStateList_member = &sJoUR
+
+var JobType = &s1YPv
+var JobType_IMPORT = &sKHuC
+var JobType_EXPORT = &sCY0b
+var JobType_LOCAL_USE = &sxww4
+
+var KeyRange = &sTj0x
+var KeyRange_BeginMarker = &sgTtY
+var KeyRange_EndMarker = &sheQY
+
+var _KmsKeyARN = &srwPE
+
+var KMSRequestFailedException = &s3vVs
+var KMSRequestFailedException_Message = &swUxM
+
+var LambdaResource = &sr6Nk
+var LambdaResource_LambdaArn = &snaBn
+var LambdaResource_EventTriggers = &sis9X
+
+var _LambdaResourceList = &seu5V
+var _LambdaResourceList_member = &sr67d
+
+var _ListLimit = &sqKYG
+
+var _Long = &shAv0
+
+var _LongTermPricingAssociatedJobIdList = &sdPaN
+var _LongTermPricingAssociatedJobIdList_member = &sU8C4
+
+var _LongTermPricingEntryList = &sRiR1
+var _LongTermPricingEntryList_member = &ssXTF
+
+var _LongTermPricingId = &si0gM
+
+var _LongTermPricingIdList = &s6oyV
+var _LongTermPricingIdList_member = &sM5Fe
+
+var LongTermPricingListEntry = &sw0dq
+var LongTermPricingListEntry_LongTermPricingId = &sY3uh
+var LongTermPricingListEntry_LongTermPricingEndDate = &sCWpq
+var LongTermPricingListEntry_LongTermPricingStartDate = &sEIqr
+var LongTermPricingListEntry_LongTermPricingType = &s0BZL
+var LongTermPricingListEntry_CurrentActiveJob = &sYRQC
+var LongTermPricingListEntry_ReplacementJob = &sLbI2
+var LongTermPricingListEntry_IsLongTermPricingAutoRenew = &sYjdI
+var LongTermPricingListEntry_LongTermPricingStatus = &shddA
+var LongTermPricingListEntry_SnowballType = &sPPgQ
+var LongTermPricingListEntry_JobIds = &seNEA
+
+var LongTermPricingType = &s7tCv
+var LongTermPricingType_ONE_YEAR = &sEJZS
+var LongTermPricingType_THREE_YEAR = &sT8zi
+var LongTermPricingType_ONE_MONTH = &sUQZa
+
+var NFSOnDeviceServiceConfiguration = &spCT4
+var NFSOnDeviceServiceConfiguration_StorageLimit = &snPnW
+var NFSOnDeviceServiceConfiguration_StorageUnit = &sWvDa
+
+var _NodeFaultTolerance = &sKwbQ
+
+var Notification = &sauXq
+var Notification_SnsTopicARN = &sZq2S
+var Notification_JobStatesToNotify = &szKwQ
+var Notification_NotifyAll = &soeTz
+var Notification_DevicePickupSnsTopicARN = &s1LUt
+
+var OnDeviceServiceConfiguration = &sSGTt
+var OnDeviceServiceConfiguration_NFSOnDeviceService = &sqFn0
+var OnDeviceServiceConfiguration_TGWOnDeviceService = &sMcrb
+var OnDeviceServiceConfiguration_EKSOnDeviceService = &sXLLT
+var OnDeviceServiceConfiguration_S3OnDeviceService = &srMZB
+
+var _PhoneNumber = &sKrWq
+
+var PickupDetails = &skmFz
+var PickupDetails_Name = &sV6t1
+var PickupDetails_PhoneNumber = &smLIz
+var PickupDetails_Email = &s6atu
+var PickupDetails_IdentificationNumber = &sJVGo
+var PickupDetails_IdentificationExpirationDate = &sv1yf
+var PickupDetails_IdentificationIssuingOrg = &sZBU4
+var PickupDetails_DevicePickupId = &slLTJ
+
+var RemoteManagement = &smPfb
+var RemoteManagement_INSTALLED_ONLY = &se4oF
+var RemoteManagement_INSTALLED_AUTOSTART = &s6jbI
+var RemoteManagement_NOT_INSTALLED = &s5kuH
+
+var _ResourceARN = &sOvvl
+
+var ReturnShippingLabelAlreadyExistsException = &sRaYz
+var ReturnShippingLabelAlreadyExistsException_Message = &srRZT
+
+var _RoleARN = &sbpdh
+
+var S3OnDeviceServiceConfiguration = &sN0ad
+var S3OnDeviceServiceConfiguration_StorageLimit = &s6fVG
+var S3OnDeviceServiceConfiguration_StorageUnit = &sYKmq
+var S3OnDeviceServiceConfiguration_ServiceSize = &sClL9
+var S3OnDeviceServiceConfiguration_FaultTolerance = &soo99
+
+var S3Resource = &svEY5
+var S3Resource_BucketArn = &sB9Ug
+var S3Resource_KeyRange = &syp0M
+var S3Resource_TargetOnDeviceServices = &ssJgW
+
+var _S3ResourceList = &sJ2qN
+var _S3ResourceList_member = &srmYv
+
+var _S3StorageLimit = &sTtAq
+
+var ServiceName = &sjTkv
+var ServiceName_KUBERNETES = &savlI
+var ServiceName_EKS_ANYWHERE = &shxnc
+
+var _ServiceSize = &siOcB
+
+var ServiceVersion = &sYYnx
+var ServiceVersion_Version = &sDQO5
+
+var _ServiceVersionList = &s4xwo
+var _ServiceVersionList_member = &sJKNE
+
+var Shipment = &s9pIz
+var Shipment_Status = &syydV
+var Shipment_TrackingNumber = &szei6
+
+var ShipmentState = &sMQNp
+var ShipmentState_RECEIVED = &sXiWF
+var ShipmentState_RETURNED = &sb6q1
+
+var ShippingDetails = &sh8ie
+var ShippingDetails_ShippingOption = &sJcvP
+var ShippingDetails_InboundShipment = &sJTAP
+var ShippingDetails_OutboundShipment = &suyjP
+
+var ShippingLabelStatus = &sY4lE
+var ShippingLabelStatus_IN_PROGRESS = &s9AQT
+var ShippingLabelStatus_TIMED_OUT = &sXjtv
+var ShippingLabelStatus_SUCCEEDED = &s3GUI
+var ShippingLabelStatus_FAILED = &sbxiM
+
+var ShippingOption = &sbcRR
+var ShippingOption_SECOND_DAY = &sVdjY
+var ShippingOption_NEXT_DAY = &sqq6c
+var ShippingOption_EXPRESS = &sCY9g
+var ShippingOption_STANDARD = &sC6Ko
+
+var SnowballCapacity = &sao0q
+var SnowballCapacity_T50 = &sHCC1
+var SnowballCapacity_T80 = &sj4Gy
+var SnowballCapacity_T100 = &swqDQ
+var SnowballCapacity_T42 = &sPjKT
+var SnowballCapacity_T98 = &sqKwU
+var SnowballCapacity_T8 = &sXI6a
+var SnowballCapacity_T14 = &sOziR
+var SnowballCapacity_T32 = &sLDWy
+var SnowballCapacity_NO_PREFERENCE = &s9rhK
+var SnowballCapacity_T240 = &sQQKP
+var SnowballCapacity_T13 = &sSMF8
+
+var SnowballType = &sZtA7
+var SnowballType_STANDARD = &seKrM
+var SnowballType_EDGE = &skg7w
+var SnowballType_EDGE_C = &sbD5t
+var SnowballType_EDGE_CG = &szddC
+var SnowballType_EDGE_S = &sRrMZ
+var SnowballType_SNC1_HDD = &sLNNG
+var SnowballType_SNC1_SSD = &s8ajc
+var SnowballType_V3_5C = &s4i76
+var SnowballType_V3_5S = &siMLR
+var SnowballType_RACK_5U_C = &skEmS
+
+var SnowconeDeviceConfiguration = &srrhP
+var SnowconeDeviceConfiguration_WirelessConnection = &s9vMg
+
+var _SnsTopicARN = &s6ING
+
+var _StorageLimit = &skrRA
+
+var StorageUnit = &swwi3
+var StorageUnit_TB = &ssnog
+
+var _String = &sLdlk
+
+var TargetOnDeviceService = &slStN
+var TargetOnDeviceService_ServiceName = &sKR1e
+var TargetOnDeviceService_TransferOption = &sktKW
+
+var _TargetOnDeviceServiceList = &sCUlj
+var _TargetOnDeviceServiceList_member = &sPTE6
+
+var TaxDocuments = &sf1HQ
+var TaxDocuments_IND = &skJEU
+
+var TGWOnDeviceServiceConfiguration = &sTJ4Q
+var TGWOnDeviceServiceConfiguration_StorageLimit = &sM9AF
+var TGWOnDeviceServiceConfiguration_StorageUnit = &sMbd0
+
+var _Timestamp = &snIVj
+
+var TransferOption = &s5mW2
+var TransferOption_IMPORT = &sET1L
+var TransferOption_EXPORT = &sRrSZ
+var TransferOption_LOCAL_USE = &s61vZ
+
+var UnsupportedAddressException = &s9CKB
+var UnsupportedAddressException_Message = &scd5k
+
+var WirelessConnection = &s5BZs
+var WirelessConnection_IsWifiEnabled = &sGcCe
+
+var CancelClusterRequest = &sZge3
+var CancelClusterRequest_ClusterId = &sBoKz
+
+var CancelClusterResult = &sQ8L1
+
+var CancelJobRequest = &sC8kH
+var CancelJobRequest_JobId = &sOaf7
+
+var CancelJobResult = &sF7Ls
+
+var CreateAddressRequest = &sSofL
+var CreateAddressRequest_Address = &sVPQt
+
+var CreateAddressResult = &sGjxh
+var CreateAddressResult_AddressId = &sYBwU
+
+var CreateClusterRequest = &sHT4F
+var CreateClusterRequest_JobType = &sj4je
+var CreateClusterRequest_Resources = &s45LE
+var CreateClusterRequest_OnDeviceServiceConfiguration = &stXJI
+var CreateClusterRequest_Description = &segBW
+var CreateClusterRequest_AddressId = &sP3S5
+var CreateClusterRequest_KmsKeyARN = &s25lE
+var CreateClusterRequest_RoleARN = &srcpq
+var CreateClusterRequest_SnowballType = &sR8Bp
+var CreateClusterRequest_ShippingOption = &sygMv
+var CreateClusterRequest_Notification = &siyOp
+var CreateClusterRequest_ForwardingAddressId = &saP8j
+var CreateClusterRequest_TaxDocuments = &sFsKh
+var CreateClusterRequest_RemoteManagement = &saXO9
+var CreateClusterRequest_InitialClusterSize = &s3jsZ
+var CreateClusterRequest_ForceCreateJobs = &sVv1U
+var CreateClusterRequest_LongTermPricingIds = &s9OMj
+var CreateClusterRequest_SnowballCapacityPreference = &sXrwS
+
+var CreateClusterResult = &sVHoO
+var CreateClusterResult_ClusterId = &sAUsM
+var CreateClusterResult_JobListEntries = &sm243
+
+var CreateJobRequest = &spVoL
+var CreateJobRequest_JobType = &sQnhk
+var CreateJobRequest_Resources = &sWd8J
+var CreateJobRequest_OnDeviceServiceConfiguration = &s6bVN
+var CreateJobRequest_Description = &s9sHM
+var CreateJobRequest_AddressId = &srLim
+var CreateJobRequest_KmsKeyARN = &sE8Z0
+var CreateJobRequest_RoleARN = &sOgLE
+var CreateJobRequest_SnowballCapacityPreference = &sw9Xm
+var CreateJobRequest_ShippingOption = &sHCU7
+var CreateJobRequest_Notification = &su2N5
+var CreateJobRequest_ClusterId = &s186R
+var CreateJobRequest_SnowballType = &sJTwp
+var CreateJobRequest_ForwardingAddressId = &swzKZ
+var CreateJobRequest_TaxDocuments = &svkuQ
+var CreateJobRequest_DeviceConfiguration = &sL1pF
+var CreateJobRequest_RemoteManagement = &sy3DI
+var CreateJobRequest_LongTermPricingId = &sKFg8
+var CreateJobRequest_ImpactLevel = &s2owY
+var CreateJobRequest_PickupDetails = &sVUSj
+
+var CreateJobResult = &sMC5d
+var CreateJobResult_JobId = &s0b2s
+
+var CreateLongTermPricingRequest = &s2Oae
+var CreateLongTermPricingRequest_LongTermPricingType = &sQJVm
+var CreateLongTermPricingRequest_IsLongTermPricingAutoRenew = &sXmGu
+var CreateLongTermPricingRequest_SnowballType = &sGDjR
+
+var CreateLongTermPricingResult = &shPNp
+var CreateLongTermPricingResult_LongTermPricingId = &srr2L
+
+var CreateReturnShippingLabelRequest = &sqwpM
+var CreateReturnShippingLabelRequest_JobId = &sCK9v
+var CreateReturnShippingLabelRequest_ShippingOption = &sgZ62
+
+var CreateReturnShippingLabelResult = &stoCn
+var CreateReturnShippingLabelResult_Status = &ssa5d
+
+var DescribeAddressesRequest = &s55Vm
+var DescribeAddressesRequest_MaxResults = &scWH8
+var DescribeAddressesRequest_NextToken = &sBfiw
+
+var DescribeAddressesResult = &s90GI
+var DescribeAddressesResult_Addresses = &sjNtH
+var DescribeAddressesResult_NextToken = &sUzYK
+
+var DescribeAddressRequest = &svOAY
+var DescribeAddressRequest_AddressId = &sywSb
+
+var DescribeAddressResult = &sXTAE
+var DescribeAddressResult_Address = &sj1kF
+
+var DescribeClusterRequest = &sFTYm
+var DescribeClusterRequest_ClusterId = &sRfoH
+
+var DescribeClusterResult = &sHdQN
+var DescribeClusterResult_ClusterMetadata = &sUQiu
+
+var DescribeJobRequest = &sUCc2
+var DescribeJobRequest_JobId = &s0qwQ
+
+var DescribeJobResult = &sdOzR
+var DescribeJobResult_JobMetadata = &sNN6t
+var DescribeJobResult_SubJobMetadata = &silrb
+
+var DescribeReturnShippingLabelRequest = &sQD9j
+var DescribeReturnShippingLabelRequest_JobId = &scMUh
+
+var DescribeReturnShippingLabelResult = &suXfo
+var DescribeReturnShippingLabelResult_Status = &shoUO
+var DescribeReturnShippingLabelResult_ExpirationDate = &sX1ap
+var DescribeReturnShippingLabelResult_ReturnShippingLabelURI = &srrgL
+
+var GetJobManifestRequest = &sEjhQ
+var GetJobManifestRequest_JobId = &snfxt
+
+var GetJobManifestResult = &szXT6
+var GetJobManifestResult_ManifestURI = &syBvb
+
+var GetJobUnlockCodeRequest = &sxshE
+var GetJobUnlockCodeRequest_JobId = &svcX6
+
+var GetJobUnlockCodeResult = &s3NVn
+var GetJobUnlockCodeResult_UnlockCode = &sPeiR
+
+var GetSnowballUsageRequest = &s6vKb
+
+var GetSnowballUsageResult = &sls4J
+var GetSnowballUsageResult_SnowballLimit = &sZDVT
+var GetSnowballUsageResult_SnowballsInUse = &si3o3
+
+var GetSoftwareUpdatesRequest = &szHFD
+var GetSoftwareUpdatesRequest_JobId = &sthc6
+
+var GetSoftwareUpdatesResult = &s0Dk5
+var GetSoftwareUpdatesResult_UpdatesURI = &szYQG
+
+var ListClusterJobsRequest = &sr3BA
+var ListClusterJobsRequest_ClusterId = &sKvZc
+var ListClusterJobsRequest_MaxResults = &sm6uh
+var ListClusterJobsRequest_NextToken = &sF0Dp
+
+var ListClusterJobsResult = &sKILn
+var ListClusterJobsResult_JobListEntries = &sct9w
+var ListClusterJobsResult_NextToken = &s5bd3
+
+var ListClustersRequest = &sErBI
+var ListClustersRequest_MaxResults = &sz59q
+var ListClustersRequest_NextToken = &sBrfw
+
+var ListClustersResult = &sDWt4
+var ListClustersResult_ClusterListEntries = &smgC9
+var ListClustersResult_NextToken = &sucQb
+
+var ListCompatibleImagesRequest = &sakz0
+var ListCompatibleImagesRequest_MaxResults = &sRrVn
+var ListCompatibleImagesRequest_NextToken = &s05FL
+
+var ListCompatibleImagesResult = &spoaX
+var ListCompatibleImagesResult_CompatibleImages = &s1C9H
+var ListCompatibleImagesResult_NextToken = &sApGu
+
+var ListJobsRequest = &s0pNG
+var ListJobsRequest_MaxResults = &siJNd
+var ListJobsRequest_NextToken = &ssVxd
+
+var ListJobsResult = &sNsVP
+var ListJobsResult_JobListEntries = &sAJbN
+var ListJobsResult_NextToken = &so6tV
+
+var ListLongTermPricingRequest = &sPUT9
+var ListLongTermPricingRequest_MaxResults = &sa4pP
+var ListLongTermPricingRequest_NextToken = &srVG1
+
+var ListLongTermPricingResult = &sdEQJ
+var ListLongTermPricingResult_LongTermPricingEntries = &scLFt
+var ListLongTermPricingResult_NextToken = &s1z4X
+
+var ListPickupLocationsRequest = &seXbJ
+var ListPickupLocationsRequest_MaxResults = &sigjO
+var ListPickupLocationsRequest_NextToken = &sFkDi
+
+var ListPickupLocationsResult = &sMVhS
+var ListPickupLocationsResult_Addresses = &semDh
+var ListPickupLocationsResult_NextToken = &sp4ba
+
+var ListServiceVersionsRequest = &sdgLf
+var ListServiceVersionsRequest_ServiceName = &sFHXM
+var ListServiceVersionsRequest_DependentServices = &s9b3b
+var ListServiceVersionsRequest_MaxResults = &sSAV7
+var ListServiceVersionsRequest_NextToken = &svXaM
+
+var ListServiceVersionsResult = &s8vBq
+var ListServiceVersionsResult_ServiceVersions = &sw3qG
+var ListServiceVersionsResult_ServiceName = &snHny
+var ListServiceVersionsResult_DependentServices = &smrBh
+var ListServiceVersionsResult_NextToken = &s3mXL
+
+var UpdateClusterRequest = &spK94
+var UpdateClusterRequest_ClusterId = &sfSzU
+var UpdateClusterRequest_RoleARN = &s41lk
+var UpdateClusterRequest_Description = &sFOtI
+var UpdateClusterRequest_Resources = &segOo
+var UpdateClusterRequest_OnDeviceServiceConfiguration = &sAmBW
+var UpdateClusterRequest_AddressId = &s7UAk
+var UpdateClusterRequest_ShippingOption = &s00gv
+var UpdateClusterRequest_Notification = &spjrw
+var UpdateClusterRequest_ForwardingAddressId = &sz7LP
+
+var UpdateClusterResult = &sCjyA
+
+var UpdateJobRequest = &sE6HE
+var UpdateJobRequest_JobId = &s1nkT
+var UpdateJobRequest_RoleARN = &sinj9
+var UpdateJobRequest_Notification = &shv3O
+var UpdateJobRequest_Resources = &szSsq
+var UpdateJobRequest_OnDeviceServiceConfiguration = &s3sEI
+var UpdateJobRequest_AddressId = &snpou
+var UpdateJobRequest_ShippingOption = &sClYm
+var UpdateJobRequest_Description = &sJ5e6
+var UpdateJobRequest_SnowballCapacityPreference = &s4Hqq
+var UpdateJobRequest_ForwardingAddressId = &skbyR
+var UpdateJobRequest_PickupDetails = &swhvx
+
+var UpdateJobResult = &stOkd
+
+var UpdateJobShipmentStateRequest = &ssIua
+var UpdateJobShipmentStateRequest_JobId = &s5tgs
+var UpdateJobShipmentStateRequest_ShipmentState = &sCivy
+
+var UpdateJobShipmentStateResult = &sY5vd
+
+var UpdateLongTermPricingRequest = &swiV5
+var UpdateLongTermPricingRequest_LongTermPricingId = &s7qba
+var UpdateLongTermPricingRequest_ReplacementJob = &sZLBX
+var UpdateLongTermPricingRequest_IsLongTermPricingAutoRenew = &sPJCG
+
+var UpdateLongTermPricingResult = &sxpuQ
+
+var AWSIESnowballJobManagementService = &smithy.ServiceSchema{Schema: &sqg3v, Version: "2016-06-30"}

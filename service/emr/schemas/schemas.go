@@ -4,6524 +4,5266 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AddInstanceFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddInstanceFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var AddInstanceGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddInstanceGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var AddJobFlowSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddJobFlowSteps",
-}, smithy.ShapeTypeOperation, 0)
-
-var AddTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddTags",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CancelSteps",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreatePersistentAppUI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreatePersistentAppUI",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSecurityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreateSecurityConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateStudio = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreateStudio",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateStudioSessionMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreateStudioSessionMapping",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSecurityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DeleteSecurityConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteStudio = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DeleteStudio",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteStudioSessionMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DeleteStudioSessionMapping",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeJobFlows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeJobFlows",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeNotebookExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeNotebookExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribePersistentAppUI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribePersistentAppUI",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeReleaseLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeReleaseLabel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSecurityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeSecurityConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeStep",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStudio = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeStudio",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAutoTerminationPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetAutoTerminationPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetBlockPublicAccessConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetBlockPublicAccessConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetClusterSessionCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetClusterSessionCredentials",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetManagedScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetManagedScalingPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOnClusterAppUIPresignedURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetOnClusterAppUIPresignedURL",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPersistentAppUIPresignedURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetPersistentAppUIPresignedURL",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSessionEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetSessionEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetStudioSessionMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetStudioSessionMapping",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListBootstrapActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListBootstrapActions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListClusters",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListInstanceFleets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListInstanceFleets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListInstanceGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListInstanceGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListNotebookExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListNotebookExecutions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListReleaseLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListReleaseLabels",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSecurityConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSecurityConfigurations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSessions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSteps",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListStudios = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListStudios",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListStudioSessionMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListStudioSessionMappings",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSupportedInstanceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSupportedInstanceTypes",
-}, smithy.ShapeTypeOperation, 0)
-
-var ModifyCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ModifyCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var ModifyInstanceFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ModifyInstanceFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var ModifyInstanceGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ModifyInstanceGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutAutoScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutAutoScalingPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutAutoTerminationPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutAutoTerminationPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutBlockPublicAccessConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutBlockPublicAccessConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutManagedScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutManagedScalingPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveAutoScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveAutoScalingPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveAutoTerminationPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveAutoTerminationPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveManagedScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveManagedScalingPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveTags",
-}, smithy.ShapeTypeOperation, 0)
-
-var RunJobFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RunJobFlow",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetKeepJobFlowAliveWhenNoSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SetKeepJobFlowAliveWhenNoSteps",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetTerminationProtection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SetTerminationProtection",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetUnhealthyNodeReplacement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SetUnhealthyNodeReplacement",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetVisibleToAllUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SetVisibleToAllUsers",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartNotebookExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StartNotebookExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StartSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopNotebookExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StopNotebookExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var TerminateJobFlows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "TerminateJobFlows",
-}, smithy.ShapeTypeOperation, 0)
-
-var TerminateSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "TerminateSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateStudio = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "UpdateStudio",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateStudioSessionMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "UpdateStudioSessionMapping",
-}, smithy.ShapeTypeOperation, 0)
-
-var _ElasticMapReduce = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ElasticMapReduce",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://elasticmapreduce.amazonaws.com/doc/2009-03-31"})
-
-var ElasticMapReduce = smithy.NewServiceSchema(_ElasticMapReduce, "2009-03-31")
-
-var ActionOnFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ActionOnFailure",
-}, smithy.ShapeTypeEnum, 4)
-var ActionOnFailure_TERMINATE_JOB_FLOW *smithy.Schema
-
-var ActionOnFailure_TERMINATE_CLUSTER *smithy.Schema
-
-var ActionOnFailure_CANCEL_AND_WAIT *smithy.Schema
-
-var ActionOnFailure_CONTINUE *smithy.Schema
-
-var AdjustmentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AdjustmentType",
-}, smithy.ShapeTypeEnum, 3)
-var AdjustmentType_CHANGE_IN_CAPACITY *smithy.Schema
-
-var AdjustmentType_PERCENT_CHANGE_IN_CAPACITY *smithy.Schema
-
-var AdjustmentType_EXACT_CAPACITY *smithy.Schema
-
-var Application = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Application",
-}, smithy.ShapeTypeStructure, 4)
-var Application_Name *smithy.Schema
-
-var Application_Version *smithy.Schema
-
-var Application_Args *smithy.Schema
-
-var Application_AdditionalInfo *smithy.Schema
-
-var _ApplicationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ApplicationList",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationList_member *smithy.Schema
-
-var _ArnType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ArnType",
-}, smithy.ShapeTypeString, 0)
-
-var AuthMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AuthMode",
-}, smithy.ShapeTypeEnum, 2)
-var AuthMode_SSO *smithy.Schema
-
-var AuthMode_IAM *smithy.Schema
-
-var AutoScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AutoScalingPolicy",
-}, smithy.ShapeTypeStructure, 2)
-var AutoScalingPolicy_Constraints *smithy.Schema
-
-var AutoScalingPolicy_Rules *smithy.Schema
-
-var AutoScalingPolicyDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AutoScalingPolicyDescription",
-}, smithy.ShapeTypeStructure, 3)
-var AutoScalingPolicyDescription_Status *smithy.Schema
-
-var AutoScalingPolicyDescription_Constraints *smithy.Schema
-
-var AutoScalingPolicyDescription_Rules *smithy.Schema
-
-var AutoScalingPolicyState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AutoScalingPolicyState",
-}, smithy.ShapeTypeEnum, 6)
-var AutoScalingPolicyState_PENDING *smithy.Schema
-
-var AutoScalingPolicyState_ATTACHING *smithy.Schema
-
-var AutoScalingPolicyState_ATTACHED *smithy.Schema
-
-var AutoScalingPolicyState_DETACHING *smithy.Schema
-
-var AutoScalingPolicyState_DETACHED *smithy.Schema
-
-var AutoScalingPolicyState_FAILED *smithy.Schema
-
-var AutoScalingPolicyStateChangeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AutoScalingPolicyStateChangeReason",
-}, smithy.ShapeTypeStructure, 2)
-var AutoScalingPolicyStateChangeReason_Code *smithy.Schema
-
-var AutoScalingPolicyStateChangeReason_Message *smithy.Schema
-
-var AutoScalingPolicyStateChangeReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AutoScalingPolicyStateChangeReasonCode",
-}, smithy.ShapeTypeEnum, 3)
-var AutoScalingPolicyStateChangeReasonCode_USER_REQUEST *smithy.Schema
-
-var AutoScalingPolicyStateChangeReasonCode_PROVISION_FAILURE *smithy.Schema
-
-var AutoScalingPolicyStateChangeReasonCode_CLEANUP_FAILURE *smithy.Schema
-
-var AutoScalingPolicyStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AutoScalingPolicyStatus",
-}, smithy.ShapeTypeStructure, 2)
-var AutoScalingPolicyStatus_State *smithy.Schema
-
-var AutoScalingPolicyStatus_StateChangeReason *smithy.Schema
-
-var AutoTerminationPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AutoTerminationPolicy",
-}, smithy.ShapeTypeStructure, 1)
-var AutoTerminationPolicy_IdleTimeout *smithy.Schema
-
-var BlockPublicAccessConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "BlockPublicAccessConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var BlockPublicAccessConfiguration_BlockPublicSecurityGroupRules *smithy.Schema
-
-var BlockPublicAccessConfiguration_PermittedPublicSecurityGroupRuleRanges *smithy.Schema
-
-var BlockPublicAccessConfiguration_Classification *smithy.Schema
-
-var BlockPublicAccessConfiguration_Configurations *smithy.Schema
-
-var BlockPublicAccessConfiguration_Properties *smithy.Schema
-
-var BlockPublicAccessConfigurationMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "BlockPublicAccessConfigurationMetadata",
-}, smithy.ShapeTypeStructure, 2)
-var BlockPublicAccessConfigurationMetadata_CreationDateTime *smithy.Schema
-
-var BlockPublicAccessConfigurationMetadata_CreatedByArn *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _BooleanObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "BooleanObject",
-}, smithy.ShapeTypeBoolean, 0)
-
-var BootstrapActionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "BootstrapActionConfig",
-}, smithy.ShapeTypeStructure, 2)
-var BootstrapActionConfig_Name *smithy.Schema
-
-var BootstrapActionConfig_ScriptBootstrapAction *smithy.Schema
-
-var _BootstrapActionConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "BootstrapActionConfigList",
-}, smithy.ShapeTypeList, 1)
-var _BootstrapActionConfigList_member *smithy.Schema
-
-var BootstrapActionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "BootstrapActionDetail",
-}, smithy.ShapeTypeStructure, 1)
-var BootstrapActionDetail_BootstrapActionConfig *smithy.Schema
-
-var _BootstrapActionDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "BootstrapActionDetailList",
-}, smithy.ShapeTypeList, 1)
-var _BootstrapActionDetailList_member *smithy.Schema
-
-var CancelStepsInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CancelStepsInfo",
-}, smithy.ShapeTypeStructure, 3)
-var CancelStepsInfo_StepId *smithy.Schema
-
-var CancelStepsInfo_Status *smithy.Schema
-
-var CancelStepsInfo_Reason *smithy.Schema
-
-var _CancelStepsInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CancelStepsInfoList",
-}, smithy.ShapeTypeList, 1)
-var _CancelStepsInfoList_member *smithy.Schema
-
-var CancelStepsRequestStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CancelStepsRequestStatus",
-}, smithy.ShapeTypeEnum, 2)
-var CancelStepsRequestStatus_SUBMITTED *smithy.Schema
-
-var CancelStepsRequestStatus_FAILED *smithy.Schema
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0)
-
-var CloudWatchAlarmDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CloudWatchAlarmDefinition",
-}, smithy.ShapeTypeStructure, 9)
-var CloudWatchAlarmDefinition_ComparisonOperator *smithy.Schema
-
-var CloudWatchAlarmDefinition_EvaluationPeriods *smithy.Schema
-
-var CloudWatchAlarmDefinition_MetricName *smithy.Schema
-
-var CloudWatchAlarmDefinition_Namespace *smithy.Schema
-
-var CloudWatchAlarmDefinition_Period *smithy.Schema
-
-var CloudWatchAlarmDefinition_Statistic *smithy.Schema
-
-var CloudWatchAlarmDefinition_Threshold *smithy.Schema
-
-var CloudWatchAlarmDefinition_Unit *smithy.Schema
-
-var CloudWatchAlarmDefinition_Dimensions *smithy.Schema
-
-var CloudWatchLogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CloudWatchLogConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var CloudWatchLogConfiguration_Enabled *smithy.Schema
-
-var CloudWatchLogConfiguration_LogGroupName *smithy.Schema
-
-var CloudWatchLogConfiguration_LogStreamNamePrefix *smithy.Schema
-
-var CloudWatchLogConfiguration_EncryptionKeyArn *smithy.Schema
-
-var CloudWatchLogConfiguration_LogTypes *smithy.Schema
-
-var Cluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Cluster",
-}, smithy.ShapeTypeStructure, 37)
-var Cluster_Id *smithy.Schema
-
-var Cluster_Name *smithy.Schema
-
-var Cluster_Status *smithy.Schema
-
-var Cluster_Ec2InstanceAttributes *smithy.Schema
-
-var Cluster_InstanceCollectionType *smithy.Schema
-
-var Cluster_LogUri *smithy.Schema
-
-var Cluster_LogEncryptionKmsKeyId *smithy.Schema
-
-var Cluster_RequestedAmiVersion *smithy.Schema
-
-var Cluster_RunningAmiVersion *smithy.Schema
-
-var Cluster_ReleaseLabel *smithy.Schema
-
-var Cluster_AutoTerminate *smithy.Schema
-
-var Cluster_TerminationProtected *smithy.Schema
-
-var Cluster_UnhealthyNodeReplacement *smithy.Schema
-
-var Cluster_VisibleToAllUsers *smithy.Schema
-
-var Cluster_Applications *smithy.Schema
-
-var Cluster_Tags *smithy.Schema
-
-var Cluster_ServiceRole *smithy.Schema
-
-var Cluster_NormalizedInstanceHours *smithy.Schema
-
-var Cluster_MasterPublicDnsName *smithy.Schema
-
-var Cluster_Configurations *smithy.Schema
-
-var Cluster_SecurityConfiguration *smithy.Schema
-
-var Cluster_AutoScalingRole *smithy.Schema
-
-var Cluster_ScaleDownBehavior *smithy.Schema
-
-var Cluster_CustomAmiId *smithy.Schema
-
-var Cluster_EbsRootVolumeSize *smithy.Schema
-
-var Cluster_RepoUpgradeOnBoot *smithy.Schema
-
-var Cluster_KerberosAttributes *smithy.Schema
-
-var Cluster_ClusterArn *smithy.Schema
-
-var Cluster_OutpostArn *smithy.Schema
-
-var Cluster_StepConcurrencyLevel *smithy.Schema
-
-var Cluster_PlacementGroups *smithy.Schema
-
-var Cluster_OSReleaseLabel *smithy.Schema
-
-var Cluster_EbsRootVolumeIops *smithy.Schema
-
-var Cluster_EbsRootVolumeThroughput *smithy.Schema
-
-var Cluster_ExtendedSupport *smithy.Schema
-
-var Cluster_MonitoringConfiguration *smithy.Schema
-
-var Cluster_SessionEnabled *smithy.Schema
-
-var _ClusterId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClusterId",
-}, smithy.ShapeTypeString, 0)
-
-var ClusterState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClusterState",
-}, smithy.ShapeTypeEnum, 7)
-var ClusterState_STARTING *smithy.Schema
-
-var ClusterState_BOOTSTRAPPING *smithy.Schema
-
-var ClusterState_RUNNING *smithy.Schema
-
-var ClusterState_WAITING *smithy.Schema
-
-var ClusterState_TERMINATING *smithy.Schema
-
-var ClusterState_TERMINATED *smithy.Schema
-
-var ClusterState_TERMINATED_WITH_ERRORS *smithy.Schema
-
-var ClusterStateChangeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClusterStateChangeReason",
-}, smithy.ShapeTypeStructure, 2)
-var ClusterStateChangeReason_Code *smithy.Schema
-
-var ClusterStateChangeReason_Message *smithy.Schema
-
-var ClusterStateChangeReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClusterStateChangeReasonCode",
-}, smithy.ShapeTypeEnum, 8)
-var ClusterStateChangeReasonCode_INTERNAL_ERROR *smithy.Schema
-
-var ClusterStateChangeReasonCode_VALIDATION_ERROR *smithy.Schema
-
-var ClusterStateChangeReasonCode_INSTANCE_FAILURE *smithy.Schema
-
-var ClusterStateChangeReasonCode_INSTANCE_FLEET_TIMEOUT *smithy.Schema
-
-var ClusterStateChangeReasonCode_BOOTSTRAP_FAILURE *smithy.Schema
-
-var ClusterStateChangeReasonCode_USER_REQUEST *smithy.Schema
-
-var ClusterStateChangeReasonCode_STEP_FAILURE *smithy.Schema
-
-var ClusterStateChangeReasonCode_ALL_STEPS_COMPLETED *smithy.Schema
-
-var _ClusterStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClusterStateList",
-}, smithy.ShapeTypeList, 1)
-var _ClusterStateList_member *smithy.Schema
-
-var ClusterStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClusterStatus",
-}, smithy.ShapeTypeStructure, 4)
-var ClusterStatus_State *smithy.Schema
-
-var ClusterStatus_StateChangeReason *smithy.Schema
-
-var ClusterStatus_Timeline *smithy.Schema
-
-var ClusterStatus_ErrorDetails *smithy.Schema
-
-var ClusterSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClusterSummary",
-}, smithy.ShapeTypeStructure, 6)
-var ClusterSummary_Id *smithy.Schema
-
-var ClusterSummary_Name *smithy.Schema
-
-var ClusterSummary_Status *smithy.Schema
-
-var ClusterSummary_NormalizedInstanceHours *smithy.Schema
-
-var ClusterSummary_ClusterArn *smithy.Schema
-
-var ClusterSummary_OutpostArn *smithy.Schema
-
-var _ClusterSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClusterSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ClusterSummaryList_member *smithy.Schema
-
-var ClusterTimeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ClusterTimeline",
-}, smithy.ShapeTypeStructure, 3)
-var ClusterTimeline_CreationDateTime *smithy.Schema
-
-var ClusterTimeline_ReadyDateTime *smithy.Schema
-
-var ClusterTimeline_EndDateTime *smithy.Schema
-
-var Command = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Command",
-}, smithy.ShapeTypeStructure, 3)
-var Command_Name *smithy.Schema
-
-var Command_ScriptPath *smithy.Schema
-
-var Command_Args *smithy.Schema
-
-var _CommandList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CommandList",
-}, smithy.ShapeTypeList, 1)
-var _CommandList_member *smithy.Schema
-
-var ComparisonOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ComparisonOperator",
-}, smithy.ShapeTypeEnum, 4)
-var ComparisonOperator_GREATER_THAN_OR_EQUAL *smithy.Schema
-
-var ComparisonOperator_GREATER_THAN *smithy.Schema
-
-var ComparisonOperator_LESS_THAN *smithy.Schema
-
-var ComparisonOperator_LESS_THAN_OR_EQUAL *smithy.Schema
-
-var ComputeLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ComputeLimits",
-}, smithy.ShapeTypeStructure, 5)
-var ComputeLimits_UnitType *smithy.Schema
-
-var ComputeLimits_MinimumCapacityUnits *smithy.Schema
-
-var ComputeLimits_MaximumCapacityUnits *smithy.Schema
-
-var ComputeLimits_MaximumOnDemandCapacityUnits *smithy.Schema
-
-var ComputeLimits_MaximumCoreCapacityUnits *smithy.Schema
-
-var ComputeLimitsUnitType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ComputeLimitsUnitType",
-}, smithy.ShapeTypeEnum, 3)
-var ComputeLimitsUnitType_InstanceFleetUnits *smithy.Schema
-
-var ComputeLimitsUnitType_Instances *smithy.Schema
-
-var ComputeLimitsUnitType_VCPU *smithy.Schema
-
-var Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Configuration",
-}, smithy.ShapeTypeStructure, 3)
-var Configuration_Classification *smithy.Schema
-
-var Configuration_Configurations *smithy.Schema
-
-var Configuration_Properties *smithy.Schema
-
-var _ConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationList_member *smithy.Schema
-
-var Credentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Credentials",
-}, smithy.ShapeTypeUnion, 1)
-var Credentials_UsernamePassword *smithy.Schema
-
-var _Date = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Date",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var EbsBlockDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EbsBlockDevice",
-}, smithy.ShapeTypeStructure, 2)
-var EbsBlockDevice_VolumeSpecification *smithy.Schema
-
-var EbsBlockDevice_Device *smithy.Schema
-
-var EbsBlockDeviceConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EbsBlockDeviceConfig",
-}, smithy.ShapeTypeStructure, 2)
-var EbsBlockDeviceConfig_VolumeSpecification *smithy.Schema
-
-var EbsBlockDeviceConfig_VolumesPerInstance *smithy.Schema
-
-var _EbsBlockDeviceConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EbsBlockDeviceConfigList",
-}, smithy.ShapeTypeList, 1)
-var _EbsBlockDeviceConfigList_member *smithy.Schema
-
-var _EbsBlockDeviceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EbsBlockDeviceList",
-}, smithy.ShapeTypeList, 1)
-var _EbsBlockDeviceList_member *smithy.Schema
-
-var EbsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EbsConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var EbsConfiguration_EbsBlockDeviceConfigs *smithy.Schema
-
-var EbsConfiguration_EbsOptimized *smithy.Schema
-
-var EbsVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EbsVolume",
-}, smithy.ShapeTypeStructure, 2)
-var EbsVolume_Device *smithy.Schema
-
-var EbsVolume_VolumeId *smithy.Schema
-
-var _EbsVolumeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EbsVolumeList",
-}, smithy.ShapeTypeList, 1)
-var _EbsVolumeList_member *smithy.Schema
-
-var Ec2InstanceAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Ec2InstanceAttributes",
-}, smithy.ShapeTypeStructure, 11)
-var Ec2InstanceAttributes_Ec2KeyName *smithy.Schema
-
-var Ec2InstanceAttributes_Ec2SubnetId *smithy.Schema
-
-var Ec2InstanceAttributes_RequestedEc2SubnetIds *smithy.Schema
-
-var Ec2InstanceAttributes_Ec2AvailabilityZone *smithy.Schema
-
-var Ec2InstanceAttributes_RequestedEc2AvailabilityZones *smithy.Schema
-
-var Ec2InstanceAttributes_IamInstanceProfile *smithy.Schema
-
-var Ec2InstanceAttributes_EmrManagedMasterSecurityGroup *smithy.Schema
-
-var Ec2InstanceAttributes_EmrManagedSlaveSecurityGroup *smithy.Schema
-
-var Ec2InstanceAttributes_ServiceAccessSecurityGroup *smithy.Schema
-
-var Ec2InstanceAttributes_AdditionalMasterSecurityGroups *smithy.Schema
-
-var Ec2InstanceAttributes_AdditionalSlaveSecurityGroups *smithy.Schema
-
-var _EC2InstanceIdsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EC2InstanceIdsList",
-}, smithy.ShapeTypeList, 1)
-var _EC2InstanceIdsList_member *smithy.Schema
-
-var _EC2InstanceIdsToTerminateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EC2InstanceIdsToTerminateList",
-}, smithy.ShapeTypeList, 1)
-var _EC2InstanceIdsToTerminateList_member *smithy.Schema
-
-var EMRContainersConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EMRContainersConfig",
-}, smithy.ShapeTypeStructure, 1)
-var EMRContainersConfig_JobRunId *smithy.Schema
-
-var _EnvironmentVariablesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "EnvironmentVariablesMap",
-}, smithy.ShapeTypeMap, 2)
-var _EnvironmentVariablesMap_key *smithy.Schema
-
-var _EnvironmentVariablesMap_value *smithy.Schema
-
-var _ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ErrorData",
-}, smithy.ShapeTypeList, 1)
-var _ErrorData_member *smithy.Schema
-
-var ErrorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ErrorDetail",
-}, smithy.ShapeTypeStructure, 3)
-var ErrorDetail_ErrorCode *smithy.Schema
-
-var ErrorDetail_ErrorData *smithy.Schema
-
-var ErrorDetail_ErrorMessage *smithy.Schema
-
-var _ErrorDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ErrorDetailList",
-}, smithy.ShapeTypeList, 1)
-var _ErrorDetailList_member *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionEngineConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ExecutionEngineConfig",
-}, smithy.ShapeTypeStructure, 4)
-var ExecutionEngineConfig_Id *smithy.Schema
-
-var ExecutionEngineConfig_Type *smithy.Schema
-
-var ExecutionEngineConfig_MasterInstanceSecurityGroupId *smithy.Schema
-
-var ExecutionEngineConfig_ExecutionRoleArn *smithy.Schema
-
-var ExecutionEngineType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ExecutionEngineType",
-}, smithy.ShapeTypeEnum, 1)
-var ExecutionEngineType_EMR *smithy.Schema
-
-var FailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "FailureDetails",
-}, smithy.ShapeTypeStructure, 3)
-var FailureDetails_Reason *smithy.Schema
-
-var FailureDetails_Message *smithy.Schema
-
-var FailureDetails_LogFile *smithy.Schema
-
-var _Float = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Float",
-}, smithy.ShapeTypeFloat, 0)
-
-var HadoopJarStepConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "HadoopJarStepConfig",
-}, smithy.ShapeTypeStructure, 4)
-var HadoopJarStepConfig_Properties *smithy.Schema
-
-var HadoopJarStepConfig_Jar *smithy.Schema
-
-var HadoopJarStepConfig_MainClass *smithy.Schema
-
-var HadoopJarStepConfig_Args *smithy.Schema
-
-var HadoopStepConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "HadoopStepConfig",
-}, smithy.ShapeTypeStructure, 4)
-var HadoopStepConfig_Jar *smithy.Schema
-
-var HadoopStepConfig_Properties *smithy.Schema
-
-var HadoopStepConfig_MainClass *smithy.Schema
-
-var HadoopStepConfig_Args *smithy.Schema
-
-var _IAMRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "IAMRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var IdcUserAssignment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "IdcUserAssignment",
-}, smithy.ShapeTypeEnum, 2)
-var IdcUserAssignment_REQUIRED *smithy.Schema
-
-var IdcUserAssignment_OPTIONAL *smithy.Schema
-
-var IdentityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "IdentityType",
-}, smithy.ShapeTypeEnum, 2)
-var IdentityType_USER *smithy.Schema
-
-var IdentityType_GROUP *smithy.Schema
-
-var Instance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Instance",
-}, smithy.ShapeTypeStructure, 12)
-var Instance_Id *smithy.Schema
-
-var Instance_Ec2InstanceId *smithy.Schema
-
-var Instance_PublicDnsName *smithy.Schema
-
-var Instance_PublicIpAddress *smithy.Schema
-
-var Instance_PrivateDnsName *smithy.Schema
-
-var Instance_PrivateIpAddress *smithy.Schema
-
-var Instance_Status *smithy.Schema
-
-var Instance_InstanceGroupId *smithy.Schema
-
-var Instance_InstanceFleetId *smithy.Schema
-
-var Instance_Market *smithy.Schema
-
-var Instance_InstanceType *smithy.Schema
-
-var Instance_EbsVolumes *smithy.Schema
-
-var InstanceCollectionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceCollectionType",
-}, smithy.ShapeTypeEnum, 2)
-var InstanceCollectionType_INSTANCE_FLEET *smithy.Schema
-
-var InstanceCollectionType_INSTANCE_GROUP *smithy.Schema
-
-var InstanceFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleet",
-}, smithy.ShapeTypeStructure, 12)
-var InstanceFleet_Id *smithy.Schema
-
-var InstanceFleet_Name *smithy.Schema
-
-var InstanceFleet_Status *smithy.Schema
-
-var InstanceFleet_InstanceFleetType *smithy.Schema
-
-var InstanceFleet_TargetOnDemandCapacity *smithy.Schema
-
-var InstanceFleet_TargetSpotCapacity *smithy.Schema
-
-var InstanceFleet_ProvisionedOnDemandCapacity *smithy.Schema
-
-var InstanceFleet_ProvisionedSpotCapacity *smithy.Schema
-
-var InstanceFleet_InstanceTypeSpecifications *smithy.Schema
-
-var InstanceFleet_LaunchSpecifications *smithy.Schema
-
-var InstanceFleet_ResizeSpecifications *smithy.Schema
-
-var InstanceFleet_Context *smithy.Schema
-
-var InstanceFleetConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetConfig",
-}, smithy.ShapeTypeStructure, 8)
-var InstanceFleetConfig_Name *smithy.Schema
-
-var InstanceFleetConfig_InstanceFleetType *smithy.Schema
-
-var InstanceFleetConfig_TargetOnDemandCapacity *smithy.Schema
-
-var InstanceFleetConfig_TargetSpotCapacity *smithy.Schema
-
-var InstanceFleetConfig_InstanceTypeConfigs *smithy.Schema
-
-var InstanceFleetConfig_LaunchSpecifications *smithy.Schema
-
-var InstanceFleetConfig_ResizeSpecifications *smithy.Schema
-
-var InstanceFleetConfig_Context *smithy.Schema
-
-var _InstanceFleetConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetConfigList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceFleetConfigList_member *smithy.Schema
-
-var _InstanceFleetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetId",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceFleetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceFleetList_member *smithy.Schema
-
-var InstanceFleetModifyConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetModifyConfig",
-}, smithy.ShapeTypeStructure, 6)
-var InstanceFleetModifyConfig_InstanceFleetId *smithy.Schema
-
-var InstanceFleetModifyConfig_TargetOnDemandCapacity *smithy.Schema
-
-var InstanceFleetModifyConfig_TargetSpotCapacity *smithy.Schema
-
-var InstanceFleetModifyConfig_ResizeSpecifications *smithy.Schema
-
-var InstanceFleetModifyConfig_InstanceTypeConfigs *smithy.Schema
-
-var InstanceFleetModifyConfig_Context *smithy.Schema
-
-var InstanceFleetProvisioningSpecifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetProvisioningSpecifications",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceFleetProvisioningSpecifications_SpotSpecification *smithy.Schema
-
-var InstanceFleetProvisioningSpecifications_OnDemandSpecification *smithy.Schema
-
-var InstanceFleetResizingSpecifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetResizingSpecifications",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceFleetResizingSpecifications_SpotResizeSpecification *smithy.Schema
-
-var InstanceFleetResizingSpecifications_OnDemandResizeSpecification *smithy.Schema
-
-var InstanceFleetState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetState",
-}, smithy.ShapeTypeEnum, 8)
-var InstanceFleetState_PROVISIONING *smithy.Schema
-
-var InstanceFleetState_BOOTSTRAPPING *smithy.Schema
-
-var InstanceFleetState_RUNNING *smithy.Schema
-
-var InstanceFleetState_RESIZING *smithy.Schema
-
-var InstanceFleetState_RECONFIGURING *smithy.Schema
-
-var InstanceFleetState_SUSPENDED *smithy.Schema
-
-var InstanceFleetState_TERMINATING *smithy.Schema
-
-var InstanceFleetState_TERMINATED *smithy.Schema
-
-var InstanceFleetStateChangeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetStateChangeReason",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceFleetStateChangeReason_Code *smithy.Schema
-
-var InstanceFleetStateChangeReason_Message *smithy.Schema
-
-var InstanceFleetStateChangeReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetStateChangeReasonCode",
-}, smithy.ShapeTypeEnum, 4)
-var InstanceFleetStateChangeReasonCode_INTERNAL_ERROR *smithy.Schema
-
-var InstanceFleetStateChangeReasonCode_VALIDATION_ERROR *smithy.Schema
-
-var InstanceFleetStateChangeReasonCode_INSTANCE_FAILURE *smithy.Schema
-
-var InstanceFleetStateChangeReasonCode_CLUSTER_TERMINATED *smithy.Schema
-
-var InstanceFleetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetStatus",
-}, smithy.ShapeTypeStructure, 3)
-var InstanceFleetStatus_State *smithy.Schema
-
-var InstanceFleetStatus_StateChangeReason *smithy.Schema
-
-var InstanceFleetStatus_Timeline *smithy.Schema
-
-var InstanceFleetTimeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetTimeline",
-}, smithy.ShapeTypeStructure, 3)
-var InstanceFleetTimeline_CreationDateTime *smithy.Schema
-
-var InstanceFleetTimeline_ReadyDateTime *smithy.Schema
-
-var InstanceFleetTimeline_EndDateTime *smithy.Schema
-
-var InstanceFleetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceFleetType",
-}, smithy.ShapeTypeEnum, 3)
-var InstanceFleetType_MASTER *smithy.Schema
-
-var InstanceFleetType_CORE *smithy.Schema
-
-var InstanceFleetType_TASK *smithy.Schema
-
-var InstanceGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroup",
-}, smithy.ShapeTypeStructure, 18)
-var InstanceGroup_Id *smithy.Schema
-
-var InstanceGroup_Name *smithy.Schema
-
-var InstanceGroup_Market *smithy.Schema
-
-var InstanceGroup_InstanceGroupType *smithy.Schema
-
-var InstanceGroup_BidPrice *smithy.Schema
-
-var InstanceGroup_InstanceType *smithy.Schema
-
-var InstanceGroup_RequestedInstanceCount *smithy.Schema
-
-var InstanceGroup_RunningInstanceCount *smithy.Schema
-
-var InstanceGroup_Status *smithy.Schema
-
-var InstanceGroup_Configurations *smithy.Schema
-
-var InstanceGroup_ConfigurationsVersion *smithy.Schema
-
-var InstanceGroup_LastSuccessfullyAppliedConfigurations *smithy.Schema
-
-var InstanceGroup_LastSuccessfullyAppliedConfigurationsVersion *smithy.Schema
-
-var InstanceGroup_EbsBlockDevices *smithy.Schema
-
-var InstanceGroup_EbsOptimized *smithy.Schema
-
-var InstanceGroup_ShrinkPolicy *smithy.Schema
-
-var InstanceGroup_AutoScalingPolicy *smithy.Schema
-
-var InstanceGroup_CustomAmiId *smithy.Schema
-
-var InstanceGroupConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupConfig",
-}, smithy.ShapeTypeStructure, 10)
-var InstanceGroupConfig_Name *smithy.Schema
-
-var InstanceGroupConfig_Market *smithy.Schema
-
-var InstanceGroupConfig_InstanceRole *smithy.Schema
-
-var InstanceGroupConfig_BidPrice *smithy.Schema
-
-var InstanceGroupConfig_InstanceType *smithy.Schema
-
-var InstanceGroupConfig_InstanceCount *smithy.Schema
-
-var InstanceGroupConfig_Configurations *smithy.Schema
-
-var InstanceGroupConfig_EbsConfiguration *smithy.Schema
-
-var InstanceGroupConfig_AutoScalingPolicy *smithy.Schema
-
-var InstanceGroupConfig_CustomAmiId *smithy.Schema
-
-var _InstanceGroupConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupConfigList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceGroupConfigList_member *smithy.Schema
-
-var InstanceGroupDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupDetail",
-}, smithy.ShapeTypeStructure, 15)
-var InstanceGroupDetail_InstanceGroupId *smithy.Schema
-
-var InstanceGroupDetail_Name *smithy.Schema
-
-var InstanceGroupDetail_Market *smithy.Schema
-
-var InstanceGroupDetail_InstanceRole *smithy.Schema
-
-var InstanceGroupDetail_BidPrice *smithy.Schema
-
-var InstanceGroupDetail_InstanceType *smithy.Schema
-
-var InstanceGroupDetail_InstanceRequestCount *smithy.Schema
-
-var InstanceGroupDetail_InstanceRunningCount *smithy.Schema
-
-var InstanceGroupDetail_State *smithy.Schema
-
-var InstanceGroupDetail_LastStateChangeReason *smithy.Schema
-
-var InstanceGroupDetail_CreationDateTime *smithy.Schema
-
-var InstanceGroupDetail_StartDateTime *smithy.Schema
-
-var InstanceGroupDetail_ReadyDateTime *smithy.Schema
-
-var InstanceGroupDetail_EndDateTime *smithy.Schema
-
-var InstanceGroupDetail_CustomAmiId *smithy.Schema
-
-var _InstanceGroupDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupDetailList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceGroupDetailList_member *smithy.Schema
-
-var _InstanceGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceGroupIdsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupIdsList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceGroupIdsList_member *smithy.Schema
-
-var _InstanceGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceGroupList_member *smithy.Schema
-
-var InstanceGroupModifyConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupModifyConfig",
-}, smithy.ShapeTypeStructure, 6)
-var InstanceGroupModifyConfig_InstanceGroupId *smithy.Schema
-
-var InstanceGroupModifyConfig_InstanceCount *smithy.Schema
-
-var InstanceGroupModifyConfig_EC2InstanceIdsToTerminate *smithy.Schema
-
-var InstanceGroupModifyConfig_ShrinkPolicy *smithy.Schema
-
-var InstanceGroupModifyConfig_ReconfigurationType *smithy.Schema
-
-var InstanceGroupModifyConfig_Configurations *smithy.Schema
-
-var _InstanceGroupModifyConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupModifyConfigList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceGroupModifyConfigList_member *smithy.Schema
-
-var InstanceGroupState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupState",
-}, smithy.ShapeTypeEnum, 11)
-var InstanceGroupState_PROVISIONING *smithy.Schema
-
-var InstanceGroupState_BOOTSTRAPPING *smithy.Schema
-
-var InstanceGroupState_RUNNING *smithy.Schema
-
-var InstanceGroupState_RECONFIGURING *smithy.Schema
-
-var InstanceGroupState_RESIZING *smithy.Schema
-
-var InstanceGroupState_SUSPENDED *smithy.Schema
-
-var InstanceGroupState_TERMINATING *smithy.Schema
-
-var InstanceGroupState_TERMINATED *smithy.Schema
-
-var InstanceGroupState_ARRESTED *smithy.Schema
-
-var InstanceGroupState_SHUTTING_DOWN *smithy.Schema
-
-var InstanceGroupState_ENDED *smithy.Schema
-
-var InstanceGroupStateChangeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupStateChangeReason",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceGroupStateChangeReason_Code *smithy.Schema
-
-var InstanceGroupStateChangeReason_Message *smithy.Schema
-
-var InstanceGroupStateChangeReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupStateChangeReasonCode",
-}, smithy.ShapeTypeEnum, 4)
-var InstanceGroupStateChangeReasonCode_INTERNAL_ERROR *smithy.Schema
-
-var InstanceGroupStateChangeReasonCode_VALIDATION_ERROR *smithy.Schema
-
-var InstanceGroupStateChangeReasonCode_INSTANCE_FAILURE *smithy.Schema
-
-var InstanceGroupStateChangeReasonCode_CLUSTER_TERMINATED *smithy.Schema
-
-var InstanceGroupStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupStatus",
-}, smithy.ShapeTypeStructure, 3)
-var InstanceGroupStatus_State *smithy.Schema
-
-var InstanceGroupStatus_StateChangeReason *smithy.Schema
-
-var InstanceGroupStatus_Timeline *smithy.Schema
-
-var InstanceGroupTimeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupTimeline",
-}, smithy.ShapeTypeStructure, 3)
-var InstanceGroupTimeline_CreationDateTime *smithy.Schema
-
-var InstanceGroupTimeline_ReadyDateTime *smithy.Schema
-
-var InstanceGroupTimeline_EndDateTime *smithy.Schema
-
-var InstanceGroupType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupType",
-}, smithy.ShapeTypeEnum, 3)
-var InstanceGroupType_MASTER *smithy.Schema
-
-var InstanceGroupType_CORE *smithy.Schema
-
-var InstanceGroupType_TASK *smithy.Schema
-
-var _InstanceGroupTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceGroupTypeList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceGroupTypeList_member *smithy.Schema
-
-var _InstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceList_member *smithy.Schema
-
-var InstanceResizePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceResizePolicy",
-}, smithy.ShapeTypeStructure, 3)
-var InstanceResizePolicy_InstancesToTerminate *smithy.Schema
-
-var InstanceResizePolicy_InstancesToProtect *smithy.Schema
-
-var InstanceResizePolicy_InstanceTerminationTimeout *smithy.Schema
-
-var InstanceRoleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceRoleType",
-}, smithy.ShapeTypeEnum, 3)
-var InstanceRoleType_MASTER *smithy.Schema
-
-var InstanceRoleType_CORE *smithy.Schema
-
-var InstanceRoleType_TASK *smithy.Schema
-
-var InstanceState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceState",
-}, smithy.ShapeTypeEnum, 5)
-var InstanceState_AWAITING_FULFILLMENT *smithy.Schema
-
-var InstanceState_PROVISIONING *smithy.Schema
-
-var InstanceState_BOOTSTRAPPING *smithy.Schema
-
-var InstanceState_RUNNING *smithy.Schema
-
-var InstanceState_TERMINATED *smithy.Schema
-
-var InstanceStateChangeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceStateChangeReason",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceStateChangeReason_Code *smithy.Schema
-
-var InstanceStateChangeReason_Message *smithy.Schema
-
-var InstanceStateChangeReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceStateChangeReasonCode",
-}, smithy.ShapeTypeEnum, 5)
-var InstanceStateChangeReasonCode_INTERNAL_ERROR *smithy.Schema
-
-var InstanceStateChangeReasonCode_VALIDATION_ERROR *smithy.Schema
-
-var InstanceStateChangeReasonCode_INSTANCE_FAILURE *smithy.Schema
-
-var InstanceStateChangeReasonCode_BOOTSTRAP_FAILURE *smithy.Schema
-
-var InstanceStateChangeReasonCode_CLUSTER_TERMINATED *smithy.Schema
-
-var _InstanceStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceStateList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceStateList_member *smithy.Schema
-
-var InstanceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceStatus",
-}, smithy.ShapeTypeStructure, 3)
-var InstanceStatus_State *smithy.Schema
-
-var InstanceStatus_StateChangeReason *smithy.Schema
-
-var InstanceStatus_Timeline *smithy.Schema
-
-var InstanceTimeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceTimeline",
-}, smithy.ShapeTypeStructure, 3)
-var InstanceTimeline_CreationDateTime *smithy.Schema
-
-var InstanceTimeline_ReadyDateTime *smithy.Schema
-
-var InstanceTimeline_EndDateTime *smithy.Schema
-
-var _InstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var InstanceTypeConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceTypeConfig",
-}, smithy.ShapeTypeStructure, 8)
-var InstanceTypeConfig_InstanceType *smithy.Schema
-
-var InstanceTypeConfig_WeightedCapacity *smithy.Schema
-
-var InstanceTypeConfig_BidPrice *smithy.Schema
-
-var InstanceTypeConfig_BidPriceAsPercentageOfOnDemandPrice *smithy.Schema
-
-var InstanceTypeConfig_EbsConfiguration *smithy.Schema
-
-var InstanceTypeConfig_Configurations *smithy.Schema
-
-var InstanceTypeConfig_CustomAmiId *smithy.Schema
-
-var InstanceTypeConfig_Priority *smithy.Schema
-
-var _InstanceTypeConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceTypeConfigList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceTypeConfigList_member *smithy.Schema
-
-var InstanceTypeSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceTypeSpecification",
-}, smithy.ShapeTypeStructure, 9)
-var InstanceTypeSpecification_InstanceType *smithy.Schema
-
-var InstanceTypeSpecification_WeightedCapacity *smithy.Schema
-
-var InstanceTypeSpecification_BidPrice *smithy.Schema
-
-var InstanceTypeSpecification_BidPriceAsPercentageOfOnDemandPrice *smithy.Schema
-
-var InstanceTypeSpecification_Configurations *smithy.Schema
-
-var InstanceTypeSpecification_EbsBlockDevices *smithy.Schema
-
-var InstanceTypeSpecification_EbsOptimized *smithy.Schema
-
-var InstanceTypeSpecification_CustomAmiId *smithy.Schema
-
-var InstanceTypeSpecification_Priority *smithy.Schema
-
-var _InstanceTypeSpecificationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InstanceTypeSpecificationList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceTypeSpecificationList_member *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InternalServerError",
-}, smithy.ShapeTypeStructure, 0, &smithytraits.HTTPError{Code: 500},
-	&smithytraits.AWSQueryError{ErrorCode: "InternalFailure",
-		StatusCode: 500})
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServerException_Message *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 2)
-var InvalidRequestException_ErrorCode *smithy.Schema
-
-var InvalidRequestException_Message *smithy.Schema
-
-var JobFlowDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "JobFlowDetail",
-}, smithy.ShapeTypeStructure, 15)
-var JobFlowDetail_JobFlowId *smithy.Schema
-
-var JobFlowDetail_Name *smithy.Schema
-
-var JobFlowDetail_LogUri *smithy.Schema
-
-var JobFlowDetail_LogEncryptionKmsKeyId *smithy.Schema
-
-var JobFlowDetail_AmiVersion *smithy.Schema
-
-var JobFlowDetail_ExecutionStatusDetail *smithy.Schema
-
-var JobFlowDetail_Instances *smithy.Schema
-
-var JobFlowDetail_Steps *smithy.Schema
-
-var JobFlowDetail_BootstrapActions *smithy.Schema
-
-var JobFlowDetail_SupportedProducts *smithy.Schema
-
-var JobFlowDetail_VisibleToAllUsers *smithy.Schema
-
-var JobFlowDetail_JobFlowRole *smithy.Schema
-
-var JobFlowDetail_ServiceRole *smithy.Schema
-
-var JobFlowDetail_AutoScalingRole *smithy.Schema
-
-var JobFlowDetail_ScaleDownBehavior *smithy.Schema
-
-var _JobFlowDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "JobFlowDetailList",
-}, smithy.ShapeTypeList, 1)
-var _JobFlowDetailList_member *smithy.Schema
-
-var JobFlowExecutionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "JobFlowExecutionState",
-}, smithy.ShapeTypeEnum, 8)
-var JobFlowExecutionState_STARTING *smithy.Schema
-
-var JobFlowExecutionState_BOOTSTRAPPING *smithy.Schema
-
-var JobFlowExecutionState_RUNNING *smithy.Schema
-
-var JobFlowExecutionState_WAITING *smithy.Schema
-
-var JobFlowExecutionState_SHUTTING_DOWN *smithy.Schema
-
-var JobFlowExecutionState_TERMINATED *smithy.Schema
-
-var JobFlowExecutionState_COMPLETED *smithy.Schema
-
-var JobFlowExecutionState_FAILED *smithy.Schema
-
-var _JobFlowExecutionStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "JobFlowExecutionStateList",
-}, smithy.ShapeTypeList, 1)
-var _JobFlowExecutionStateList_member *smithy.Schema
-
-var JobFlowExecutionStatusDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "JobFlowExecutionStatusDetail",
-}, smithy.ShapeTypeStructure, 6)
-var JobFlowExecutionStatusDetail_State *smithy.Schema
-
-var JobFlowExecutionStatusDetail_CreationDateTime *smithy.Schema
-
-var JobFlowExecutionStatusDetail_StartDateTime *smithy.Schema
-
-var JobFlowExecutionStatusDetail_ReadyDateTime *smithy.Schema
-
-var JobFlowExecutionStatusDetail_EndDateTime *smithy.Schema
-
-var JobFlowExecutionStatusDetail_LastStateChangeReason *smithy.Schema
-
-var JobFlowInstancesConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "JobFlowInstancesConfig",
-}, smithy.ShapeTypeStructure, 18)
-var JobFlowInstancesConfig_MasterInstanceType *smithy.Schema
-
-var JobFlowInstancesConfig_SlaveInstanceType *smithy.Schema
-
-var JobFlowInstancesConfig_InstanceCount *smithy.Schema
-
-var JobFlowInstancesConfig_InstanceGroups *smithy.Schema
-
-var JobFlowInstancesConfig_InstanceFleets *smithy.Schema
-
-var JobFlowInstancesConfig_Ec2KeyName *smithy.Schema
-
-var JobFlowInstancesConfig_Placement *smithy.Schema
-
-var JobFlowInstancesConfig_KeepJobFlowAliveWhenNoSteps *smithy.Schema
-
-var JobFlowInstancesConfig_TerminationProtected *smithy.Schema
-
-var JobFlowInstancesConfig_UnhealthyNodeReplacement *smithy.Schema
-
-var JobFlowInstancesConfig_HadoopVersion *smithy.Schema
-
-var JobFlowInstancesConfig_Ec2SubnetId *smithy.Schema
-
-var JobFlowInstancesConfig_Ec2SubnetIds *smithy.Schema
-
-var JobFlowInstancesConfig_EmrManagedMasterSecurityGroup *smithy.Schema
-
-var JobFlowInstancesConfig_EmrManagedSlaveSecurityGroup *smithy.Schema
-
-var JobFlowInstancesConfig_ServiceAccessSecurityGroup *smithy.Schema
-
-var JobFlowInstancesConfig_AdditionalMasterSecurityGroups *smithy.Schema
-
-var JobFlowInstancesConfig_AdditionalSlaveSecurityGroups *smithy.Schema
-
-var JobFlowInstancesDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "JobFlowInstancesDetail",
-}, smithy.ShapeTypeStructure, 14)
-var JobFlowInstancesDetail_MasterInstanceType *smithy.Schema
-
-var JobFlowInstancesDetail_MasterPublicDnsName *smithy.Schema
-
-var JobFlowInstancesDetail_MasterInstanceId *smithy.Schema
-
-var JobFlowInstancesDetail_SlaveInstanceType *smithy.Schema
-
-var JobFlowInstancesDetail_InstanceCount *smithy.Schema
-
-var JobFlowInstancesDetail_InstanceGroups *smithy.Schema
-
-var JobFlowInstancesDetail_NormalizedInstanceHours *smithy.Schema
-
-var JobFlowInstancesDetail_Ec2KeyName *smithy.Schema
-
-var JobFlowInstancesDetail_Ec2SubnetId *smithy.Schema
-
-var JobFlowInstancesDetail_Placement *smithy.Schema
-
-var JobFlowInstancesDetail_KeepJobFlowAliveWhenNoSteps *smithy.Schema
-
-var JobFlowInstancesDetail_TerminationProtected *smithy.Schema
-
-var JobFlowInstancesDetail_UnhealthyNodeReplacement *smithy.Schema
-
-var JobFlowInstancesDetail_HadoopVersion *smithy.Schema
-
-var KerberosAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "KerberosAttributes",
-}, smithy.ShapeTypeStructure, 5)
-var KerberosAttributes_Realm *smithy.Schema
-
-var KerberosAttributes_KdcAdminPassword *smithy.Schema
-
-var KerberosAttributes_CrossRealmTrustPrincipalPassword *smithy.Schema
-
-var KerberosAttributes_ADDomainJoinUser *smithy.Schema
-
-var KerberosAttributes_ADDomainJoinPassword *smithy.Schema
-
-var KeyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "KeyValue",
-}, smithy.ShapeTypeStructure, 2)
-var KeyValue_Key *smithy.Schema
-
-var KeyValue_Value *smithy.Schema
-
-var _KeyValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "KeyValueList",
-}, smithy.ShapeTypeList, 1)
-var _KeyValueList_member *smithy.Schema
-
-var LogType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "LogType",
-}, smithy.ShapeTypeEnum, 3)
-var LogType_SYSTEM_LOGS *smithy.Schema
-
-var LogType_APPLICATION_LOGS *smithy.Schema
-
-var LogType_PERSISTENT_UI_LOGS *smithy.Schema
-
-var _LogTypeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "LogTypeMap",
-}, smithy.ShapeTypeMap, 2)
-var _LogTypeMap_key *smithy.Schema
-
-var _LogTypeMap_value *smithy.Schema
-
-var _LogTypesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "LogTypesMap",
-}, smithy.ShapeTypeMap, 2)
-var _LogTypesMap_key *smithy.Schema
-
-var _LogTypesMap_value *smithy.Schema
-
-var LogUploadPolicyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "LogUploadPolicyValue",
-}, smithy.ShapeTypeEnum, 3)
-var LogUploadPolicyValue_EMR_MANAGED *smithy.Schema
-
-var LogUploadPolicyValue_ON_CUSTOMER_S3ONLY *smithy.Schema
-
-var LogUploadPolicyValue_DISABLED *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var ManagedScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ManagedScalingPolicy",
-}, smithy.ShapeTypeStructure, 3)
-var ManagedScalingPolicy_ComputeLimits *smithy.Schema
-
-var ManagedScalingPolicy_UtilizationPerformanceIndex *smithy.Schema
-
-var ManagedScalingPolicy_ScalingStrategy *smithy.Schema
-
-var _Marker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Marker",
-}, smithy.ShapeTypeString, 0)
-
-var MarketType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "MarketType",
-}, smithy.ShapeTypeEnum, 2)
-var MarketType_ON_DEMAND *smithy.Schema
-
-var MarketType_SPOT *smithy.Schema
-
-var _MaxResultsNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "MaxResultsNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetricDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "MetricDimension",
-}, smithy.ShapeTypeStructure, 2)
-var MetricDimension_Key *smithy.Schema
-
-var MetricDimension_Value *smithy.Schema
-
-var _MetricDimensionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "MetricDimensionList",
-}, smithy.ShapeTypeList, 1)
-var _MetricDimensionList_member *smithy.Schema
-
-var MonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "MonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var MonitoringConfiguration_CloudWatchLogConfiguration *smithy.Schema
-
-var MonitoringConfiguration_S3LoggingConfiguration *smithy.Schema
-
-var _NewSupportedProductsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "NewSupportedProductsList",
-}, smithy.ShapeTypeList, 1)
-var _NewSupportedProductsList_member *smithy.Schema
-
-var _NonNegativeDouble = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "NonNegativeDouble",
-}, smithy.ShapeTypeDouble, 0)
-
-var NotebookExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "NotebookExecution",
-}, smithy.ShapeTypeStructure, 17)
-var NotebookExecution_NotebookExecutionId *smithy.Schema
-
-var NotebookExecution_EditorId *smithy.Schema
-
-var NotebookExecution_ExecutionEngine *smithy.Schema
-
-var NotebookExecution_NotebookExecutionName *smithy.Schema
-
-var NotebookExecution_NotebookParams *smithy.Schema
-
-var NotebookExecution_Status *smithy.Schema
-
-var NotebookExecution_StartTime *smithy.Schema
-
-var NotebookExecution_EndTime *smithy.Schema
-
-var NotebookExecution_Arn *smithy.Schema
-
-var NotebookExecution_OutputNotebookURI *smithy.Schema
-
-var NotebookExecution_LastStateChangeReason *smithy.Schema
-
-var NotebookExecution_NotebookInstanceSecurityGroupId *smithy.Schema
-
-var NotebookExecution_Tags *smithy.Schema
-
-var NotebookExecution_NotebookS3Location *smithy.Schema
-
-var NotebookExecution_OutputNotebookS3Location *smithy.Schema
-
-var NotebookExecution_OutputNotebookFormat *smithy.Schema
-
-var NotebookExecution_EnvironmentVariables *smithy.Schema
-
-var NotebookExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "NotebookExecutionStatus",
-}, smithy.ShapeTypeEnum, 10)
-var NotebookExecutionStatus_START_PENDING *smithy.Schema
-
-var NotebookExecutionStatus_STARTING *smithy.Schema
-
-var NotebookExecutionStatus_RUNNING *smithy.Schema
-
-var NotebookExecutionStatus_FINISHING *smithy.Schema
-
-var NotebookExecutionStatus_FINISHED *smithy.Schema
-
-var NotebookExecutionStatus_FAILING *smithy.Schema
-
-var NotebookExecutionStatus_FAILED *smithy.Schema
-
-var NotebookExecutionStatus_STOP_PENDING *smithy.Schema
-
-var NotebookExecutionStatus_STOPPING *smithy.Schema
-
-var NotebookExecutionStatus_STOPPED *smithy.Schema
-
-var NotebookExecutionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "NotebookExecutionSummary",
-}, smithy.ShapeTypeStructure, 8)
-var NotebookExecutionSummary_NotebookExecutionId *smithy.Schema
-
-var NotebookExecutionSummary_EditorId *smithy.Schema
-
-var NotebookExecutionSummary_NotebookExecutionName *smithy.Schema
-
-var NotebookExecutionSummary_Status *smithy.Schema
-
-var NotebookExecutionSummary_StartTime *smithy.Schema
-
-var NotebookExecutionSummary_EndTime *smithy.Schema
-
-var NotebookExecutionSummary_NotebookS3Location *smithy.Schema
-
-var NotebookExecutionSummary_ExecutionEngineId *smithy.Schema
-
-var _NotebookExecutionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "NotebookExecutionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _NotebookExecutionSummaryList_member *smithy.Schema
-
-var NotebookS3LocationForOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "NotebookS3LocationForOutput",
-}, smithy.ShapeTypeStructure, 2)
-var NotebookS3LocationForOutput_Bucket *smithy.Schema
-
-var NotebookS3LocationForOutput_Key *smithy.Schema
-
-var NotebookS3LocationFromInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "NotebookS3LocationFromInput",
-}, smithy.ShapeTypeStructure, 2)
-var NotebookS3LocationFromInput_Bucket *smithy.Schema
-
-var NotebookS3LocationFromInput_Key *smithy.Schema
-
-var OnClusterAppUIType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OnClusterAppUIType",
-}, smithy.ShapeTypeEnum, 6)
-var OnClusterAppUIType_SparkHistoryServer *smithy.Schema
-
-var OnClusterAppUIType_YarnTimelineService *smithy.Schema
-
-var OnClusterAppUIType_TezUI *smithy.Schema
-
-var OnClusterAppUIType_ApplicationMaster *smithy.Schema
-
-var OnClusterAppUIType_JobHistoryServer *smithy.Schema
-
-var OnClusterAppUIType_ResourceManager *smithy.Schema
-
-var OnDemandCapacityReservationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OnDemandCapacityReservationOptions",
-}, smithy.ShapeTypeStructure, 3)
-var OnDemandCapacityReservationOptions_UsageStrategy *smithy.Schema
-
-var OnDemandCapacityReservationOptions_CapacityReservationPreference *smithy.Schema
-
-var OnDemandCapacityReservationOptions_CapacityReservationResourceGroupArn *smithy.Schema
-
-var OnDemandCapacityReservationPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OnDemandCapacityReservationPreference",
-}, smithy.ShapeTypeEnum, 2)
-var OnDemandCapacityReservationPreference_OPEN *smithy.Schema
-
-var OnDemandCapacityReservationPreference_NONE *smithy.Schema
-
-var OnDemandCapacityReservationUsageStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OnDemandCapacityReservationUsageStrategy",
-}, smithy.ShapeTypeEnum, 1)
-var OnDemandCapacityReservationUsageStrategy_USE_CAPACITY_RESERVATIONS_FIRST *smithy.Schema
-
-var OnDemandProvisioningAllocationStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OnDemandProvisioningAllocationStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var OnDemandProvisioningAllocationStrategy_LOWEST_PRICE *smithy.Schema
-
-var OnDemandProvisioningAllocationStrategy_PRIORITIZED *smithy.Schema
-
-var OnDemandProvisioningSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OnDemandProvisioningSpecification",
-}, smithy.ShapeTypeStructure, 2)
-var OnDemandProvisioningSpecification_AllocationStrategy *smithy.Schema
-
-var OnDemandProvisioningSpecification_CapacityReservationOptions *smithy.Schema
-
-var OnDemandResizingSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OnDemandResizingSpecification",
-}, smithy.ShapeTypeStructure, 3)
-var OnDemandResizingSpecification_TimeoutDurationMinutes *smithy.Schema
-
-var OnDemandResizingSpecification_AllocationStrategy *smithy.Schema
-
-var OnDemandResizingSpecification_CapacityReservationOptions *smithy.Schema
-
-var _OptionalArnType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OptionalArnType",
-}, smithy.ShapeTypeString, 0)
-
-var OSRelease = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OSRelease",
-}, smithy.ShapeTypeStructure, 1)
-var OSRelease_Label *smithy.Schema
-
-var _OSReleaseList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OSReleaseList",
-}, smithy.ShapeTypeList, 1)
-var _OSReleaseList_member *smithy.Schema
-
-var OutputNotebookFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OutputNotebookFormat",
-}, smithy.ShapeTypeEnum, 1)
-var OutputNotebookFormat_HTML *smithy.Schema
-
-var OutputNotebookS3LocationForOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OutputNotebookS3LocationForOutput",
-}, smithy.ShapeTypeStructure, 2)
-var OutputNotebookS3LocationForOutput_Bucket *smithy.Schema
-
-var OutputNotebookS3LocationForOutput_Key *smithy.Schema
-
-var OutputNotebookS3LocationFromInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "OutputNotebookS3LocationFromInput",
-}, smithy.ShapeTypeStructure, 2)
-var OutputNotebookS3LocationFromInput_Bucket *smithy.Schema
-
-var OutputNotebookS3LocationFromInput_Key *smithy.Schema
-
-var PersistentAppUI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PersistentAppUI",
-}, smithy.ShapeTypeStructure, 8)
-var PersistentAppUI_PersistentAppUIId *smithy.Schema
-
-var PersistentAppUI_PersistentAppUITypeList *smithy.Schema
-
-var PersistentAppUI_PersistentAppUIStatus *smithy.Schema
-
-var PersistentAppUI_AuthorId *smithy.Schema
-
-var PersistentAppUI_CreationTime *smithy.Schema
-
-var PersistentAppUI_LastModifiedTime *smithy.Schema
-
-var PersistentAppUI_LastStateChangeReason *smithy.Schema
-
-var PersistentAppUI_Tags *smithy.Schema
-
-var PersistentAppUIType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PersistentAppUIType",
-}, smithy.ShapeTypeEnum, 3)
-var PersistentAppUIType_SHS *smithy.Schema
-
-var PersistentAppUIType_TEZ *smithy.Schema
-
-var PersistentAppUIType_YTS *smithy.Schema
-
-var _PersistentAppUITypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PersistentAppUITypeList",
-}, smithy.ShapeTypeList, 1)
-var _PersistentAppUITypeList_member *smithy.Schema
-
-var PlacementGroupConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PlacementGroupConfig",
-}, smithy.ShapeTypeStructure, 2)
-var PlacementGroupConfig_InstanceRole *smithy.Schema
-
-var PlacementGroupConfig_PlacementStrategy *smithy.Schema
-
-var _PlacementGroupConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PlacementGroupConfigList",
-}, smithy.ShapeTypeList, 1)
-var _PlacementGroupConfigList_member *smithy.Schema
-
-var PlacementGroupStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PlacementGroupStrategy",
-}, smithy.ShapeTypeEnum, 4)
-var PlacementGroupStrategy_SPREAD *smithy.Schema
-
-var PlacementGroupStrategy_PARTITION *smithy.Schema
-
-var PlacementGroupStrategy_CLUSTER *smithy.Schema
-
-var PlacementGroupStrategy_NONE *smithy.Schema
-
-var PlacementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PlacementType",
-}, smithy.ShapeTypeStructure, 2)
-var PlacementType_AvailabilityZone *smithy.Schema
-
-var PlacementType_AvailabilityZones *smithy.Schema
-
-var _Port = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Port",
-}, smithy.ShapeTypeInteger, 0)
-
-var PortRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PortRange",
-}, smithy.ShapeTypeStructure, 2)
-var PortRange_MinRange *smithy.Schema
-
-var PortRange_MaxRange *smithy.Schema
-
-var _PortRanges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PortRanges",
-}, smithy.ShapeTypeList, 1)
-var _PortRanges_member *smithy.Schema
-
-var ProfilerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ProfilerType",
-}, smithy.ShapeTypeEnum, 3)
-var ProfilerType_SHS *smithy.Schema
-
-var ProfilerType_TEZUI *smithy.Schema
-
-var ProfilerType_YTS *smithy.Schema
-
-var ReconfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ReconfigurationType",
-}, smithy.ShapeTypeEnum, 2)
-var ReconfigurationType_OVERWRITE *smithy.Schema
-
-var ReconfigurationType_MERGE *smithy.Schema
-
-var ReleaseLabelFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ReleaseLabelFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ReleaseLabelFilter_Prefix *smithy.Schema
-
-var ReleaseLabelFilter_Application *smithy.Schema
-
-var RepoUpgradeOnBoot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RepoUpgradeOnBoot",
-}, smithy.ShapeTypeEnum, 2)
-var RepoUpgradeOnBoot_SECURITY *smithy.Schema
-
-var RepoUpgradeOnBoot_NONE *smithy.Schema
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var S3LoggingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "S3LoggingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var S3LoggingConfiguration_LogTypeUploadPolicy *smithy.Schema
-
-var S3MonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "S3MonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var S3MonitoringConfiguration_LogUri *smithy.Schema
-
-var S3MonitoringConfiguration_EncryptionKeyArn *smithy.Schema
-
-var ScaleDownBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ScaleDownBehavior",
-}, smithy.ShapeTypeEnum, 2)
-var ScaleDownBehavior_TERMINATE_AT_INSTANCE_HOUR *smithy.Schema
-
-var ScaleDownBehavior_TERMINATE_AT_TASK_COMPLETION *smithy.Schema
-
-var ScalingAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ScalingAction",
-}, smithy.ShapeTypeStructure, 2)
-var ScalingAction_Market *smithy.Schema
-
-var ScalingAction_SimpleScalingPolicyConfiguration *smithy.Schema
-
-var ScalingConstraints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ScalingConstraints",
-}, smithy.ShapeTypeStructure, 2)
-var ScalingConstraints_MinCapacity *smithy.Schema
-
-var ScalingConstraints_MaxCapacity *smithy.Schema
-
-var ScalingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ScalingRule",
-}, smithy.ShapeTypeStructure, 4)
-var ScalingRule_Name *smithy.Schema
-
-var ScalingRule_Description *smithy.Schema
-
-var ScalingRule_Action *smithy.Schema
-
-var ScalingRule_Trigger *smithy.Schema
-
-var _ScalingRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ScalingRuleList",
-}, smithy.ShapeTypeList, 1)
-var _ScalingRuleList_member *smithy.Schema
-
-var ScalingStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ScalingStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var ScalingStrategy_DEFAULT *smithy.Schema
-
-var ScalingStrategy_ADVANCED *smithy.Schema
-
-var ScalingTrigger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ScalingTrigger",
-}, smithy.ShapeTypeStructure, 1)
-var ScalingTrigger_CloudWatchAlarmDefinition *smithy.Schema
-
-var ScriptBootstrapActionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ScriptBootstrapActionConfig",
-}, smithy.ShapeTypeStructure, 2)
-var ScriptBootstrapActionConfig_Path *smithy.Schema
-
-var ScriptBootstrapActionConfig_Args *smithy.Schema
-
-var _SecurityConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SecurityConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityConfigurationList_member *smithy.Schema
-
-var SecurityConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SecurityConfigurationSummary",
-}, smithy.ShapeTypeStructure, 2)
-var SecurityConfigurationSummary_Name *smithy.Schema
-
-var SecurityConfigurationSummary_CreationDateTime *smithy.Schema
-
-var _SecurityGroupsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SecurityGroupsList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupsList_member *smithy.Schema
-
-var _SensitiveString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SensitiveString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Session = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Session",
-}, smithy.ShapeTypeStructure, 19)
-var Session_Id *smithy.Schema
-
-var Session_ClusterId *smithy.Schema
-
-var Session_Name *smithy.Schema
-
-var Session_Arn *smithy.Schema
-
-var Session_State *smithy.Schema
-
-var Session_StateChangeReason *smithy.Schema
-
-var Session_ReleaseLabel *smithy.Schema
-
-var Session_ExecutionRoleArn *smithy.Schema
-
-var Session_AccountId *smithy.Schema
-
-var Session_CreatedAt *smithy.Schema
-
-var Session_UpdatedAt *smithy.Schema
-
-var Session_StartedAt *smithy.Schema
-
-var Session_EndedAt *smithy.Schema
-
-var Session_IdleSince *smithy.Schema
-
-var Session_EngineConfigurations *smithy.Schema
-
-var Session_MonitoringConfiguration *smithy.Schema
-
-var Session_SessionIdleTimeoutInMinutes *smithy.Schema
-
-var Session_ServerUrl *smithy.Schema
-
-var Session_Tags *smithy.Schema
-
-var SessionCloudWatchLoggingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionCloudWatchLoggingConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var SessionCloudWatchLoggingConfiguration_Enabled *smithy.Schema
-
-var SessionCloudWatchLoggingConfiguration_LogGroup *smithy.Schema
-
-var SessionCloudWatchLoggingConfiguration_LogStreamNamePrefix *smithy.Schema
-
-var SessionCloudWatchLoggingConfiguration_EncryptionKeyArn *smithy.Schema
-
-var SessionCloudWatchLoggingConfiguration_LogTypes *smithy.Schema
-
-var _SessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionId",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionList",
-}, smithy.ShapeTypeList, 1)
-var _SessionList_member *smithy.Schema
-
-var SessionManagedLoggingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionManagedLoggingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SessionManagedLoggingConfiguration_Enabled *smithy.Schema
-
-var SessionManagedLoggingConfiguration_EncryptionKeyArn *smithy.Schema
-
-var SessionMappingDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionMappingDetail",
-}, smithy.ShapeTypeStructure, 7)
-var SessionMappingDetail_StudioId *smithy.Schema
-
-var SessionMappingDetail_IdentityId *smithy.Schema
-
-var SessionMappingDetail_IdentityName *smithy.Schema
-
-var SessionMappingDetail_IdentityType *smithy.Schema
-
-var SessionMappingDetail_SessionPolicyArn *smithy.Schema
-
-var SessionMappingDetail_CreationTime *smithy.Schema
-
-var SessionMappingDetail_LastModifiedTime *smithy.Schema
-
-var SessionMappingSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionMappingSummary",
-}, smithy.ShapeTypeStructure, 6)
-var SessionMappingSummary_StudioId *smithy.Schema
-
-var SessionMappingSummary_IdentityId *smithy.Schema
-
-var SessionMappingSummary_IdentityName *smithy.Schema
-
-var SessionMappingSummary_IdentityType *smithy.Schema
-
-var SessionMappingSummary_SessionPolicyArn *smithy.Schema
-
-var SessionMappingSummary_CreationTime *smithy.Schema
-
-var _SessionMappingSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionMappingSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _SessionMappingSummaryList_member *smithy.Schema
-
-var SessionMonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionMonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var SessionMonitoringConfiguration_CloudWatchLoggingConfiguration *smithy.Schema
-
-var SessionMonitoringConfiguration_ManagedLoggingConfiguration *smithy.Schema
-
-var SessionMonitoringConfiguration_S3LoggingConfiguration *smithy.Schema
-
-var SessionS3LoggingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionS3LoggingConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var SessionS3LoggingConfiguration_Enabled *smithy.Schema
-
-var SessionS3LoggingConfiguration_LogUri *smithy.Schema
-
-var SessionS3LoggingConfiguration_EncryptionKeyArn *smithy.Schema
-
-var SessionS3LoggingConfiguration_LogTypes *smithy.Schema
-
-var SessionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionState",
-}, smithy.ShapeTypeEnum, 8)
-var SessionState_SUBMITTED *smithy.Schema
-
-var SessionState_STARTING *smithy.Schema
-
-var SessionState_STARTED *smithy.Schema
-
-var SessionState_IDLE *smithy.Schema
-
-var SessionState_BUSY *smithy.Schema
-
-var SessionState_TERMINATING *smithy.Schema
-
-var SessionState_TERMINATED *smithy.Schema
-
-var SessionState_FAILED *smithy.Schema
-
-var _SessionStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SessionStateList",
-}, smithy.ShapeTypeList, 1)
-var _SessionStateList_member *smithy.Schema
-
-var ShrinkPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ShrinkPolicy",
-}, smithy.ShapeTypeStructure, 2)
-var ShrinkPolicy_DecommissionTimeout *smithy.Schema
-
-var ShrinkPolicy_InstanceResizePolicy *smithy.Schema
-
-var SimpleScalingPolicyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SimpleScalingPolicyConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var SimpleScalingPolicyConfiguration_AdjustmentType *smithy.Schema
-
-var SimpleScalingPolicyConfiguration_ScalingAdjustment *smithy.Schema
-
-var SimpleScalingPolicyConfiguration_CoolDown *smithy.Schema
-
-var SimplifiedApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SimplifiedApplication",
-}, smithy.ShapeTypeStructure, 2)
-var SimplifiedApplication_Name *smithy.Schema
-
-var SimplifiedApplication_Version *smithy.Schema
-
-var _SimplifiedApplicationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SimplifiedApplicationList",
-}, smithy.ShapeTypeList, 1)
-var _SimplifiedApplicationList_member *smithy.Schema
-
-var SpotProvisioningAllocationStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SpotProvisioningAllocationStrategy",
-}, smithy.ShapeTypeEnum, 5)
-var SpotProvisioningAllocationStrategy_CAPACITY_OPTIMIZED *smithy.Schema
-
-var SpotProvisioningAllocationStrategy_PRICE_CAPACITY_OPTIMIZED *smithy.Schema
-
-var SpotProvisioningAllocationStrategy_LOWEST_PRICE *smithy.Schema
-
-var SpotProvisioningAllocationStrategy_DIVERSIFIED *smithy.Schema
-
-var SpotProvisioningAllocationStrategy_CAPACITY_OPTIMIZED_PRIORITIZED *smithy.Schema
-
-var SpotProvisioningSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SpotProvisioningSpecification",
-}, smithy.ShapeTypeStructure, 4)
-var SpotProvisioningSpecification_TimeoutDurationMinutes *smithy.Schema
-
-var SpotProvisioningSpecification_TimeoutAction *smithy.Schema
-
-var SpotProvisioningSpecification_BlockDurationMinutes *smithy.Schema
-
-var SpotProvisioningSpecification_AllocationStrategy *smithy.Schema
-
-var SpotProvisioningTimeoutAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SpotProvisioningTimeoutAction",
-}, smithy.ShapeTypeEnum, 2)
-var SpotProvisioningTimeoutAction_SWITCH_TO_ON_DEMAND *smithy.Schema
-
-var SpotProvisioningTimeoutAction_TERMINATE_CLUSTER *smithy.Schema
-
-var SpotResizingSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SpotResizingSpecification",
-}, smithy.ShapeTypeStructure, 2)
-var SpotResizingSpecification_TimeoutDurationMinutes *smithy.Schema
-
-var SpotResizingSpecification_AllocationStrategy *smithy.Schema
-
-var Statistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Statistic",
-}, smithy.ShapeTypeEnum, 5)
-var Statistic_SAMPLE_COUNT *smithy.Schema
-
-var Statistic_AVERAGE *smithy.Schema
-
-var Statistic_SUM *smithy.Schema
-
-var Statistic_MINIMUM *smithy.Schema
-
-var Statistic_MAXIMUM *smithy.Schema
-
-var Step = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Step",
-}, smithy.ShapeTypeStructure, 8)
-var Step_Id *smithy.Schema
-
-var Step_Name *smithy.Schema
-
-var Step_Config *smithy.Schema
-
-var Step_ActionOnFailure *smithy.Schema
-
-var Step_Status *smithy.Schema
-
-var Step_ExecutionRoleArn *smithy.Schema
-
-var Step_LogUri *smithy.Schema
-
-var Step_EncryptionKeyArn *smithy.Schema
-
-var StepCancellationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepCancellationOption",
-}, smithy.ShapeTypeEnum, 2)
-var StepCancellationOption_SEND_INTERRUPT *smithy.Schema
-
-var StepCancellationOption_TERMINATE_PROCESS *smithy.Schema
-
-var StepConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepConfig",
-}, smithy.ShapeTypeStructure, 4)
-var StepConfig_Name *smithy.Schema
-
-var StepConfig_ActionOnFailure *smithy.Schema
-
-var StepConfig_HadoopJarStep *smithy.Schema
-
-var StepConfig_StepMonitoringConfiguration *smithy.Schema
-
-var _StepConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepConfigList",
-}, smithy.ShapeTypeList, 1)
-var _StepConfigList_member *smithy.Schema
-
-var StepDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepDetail",
-}, smithy.ShapeTypeStructure, 2)
-var StepDetail_StepConfig *smithy.Schema
-
-var StepDetail_ExecutionStatusDetail *smithy.Schema
-
-var _StepDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepDetailList",
-}, smithy.ShapeTypeList, 1)
-var _StepDetailList_member *smithy.Schema
-
-var StepExecutionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepExecutionState",
-}, smithy.ShapeTypeEnum, 7)
-var StepExecutionState_PENDING *smithy.Schema
-
-var StepExecutionState_RUNNING *smithy.Schema
-
-var StepExecutionState_CONTINUE *smithy.Schema
-
-var StepExecutionState_COMPLETED *smithy.Schema
-
-var StepExecutionState_CANCELLED *smithy.Schema
-
-var StepExecutionState_FAILED *smithy.Schema
-
-var StepExecutionState_INTERRUPTED *smithy.Schema
-
-var StepExecutionStatusDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepExecutionStatusDetail",
-}, smithy.ShapeTypeStructure, 5)
-var StepExecutionStatusDetail_State *smithy.Schema
-
-var StepExecutionStatusDetail_CreationDateTime *smithy.Schema
-
-var StepExecutionStatusDetail_StartDateTime *smithy.Schema
-
-var StepExecutionStatusDetail_EndDateTime *smithy.Schema
-
-var StepExecutionStatusDetail_LastStateChangeReason *smithy.Schema
-
-var _StepId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepId",
-}, smithy.ShapeTypeString, 0)
-
-var _StepIdsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepIdsList",
-}, smithy.ShapeTypeList, 1)
-var _StepIdsList_member *smithy.Schema
-
-var StepMonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepMonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var StepMonitoringConfiguration_S3MonitoringConfiguration *smithy.Schema
-
-var StepState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepState",
-}, smithy.ShapeTypeEnum, 7)
-var StepState_PENDING *smithy.Schema
-
-var StepState_CANCEL_PENDING *smithy.Schema
-
-var StepState_RUNNING *smithy.Schema
-
-var StepState_COMPLETED *smithy.Schema
-
-var StepState_CANCELLED *smithy.Schema
-
-var StepState_FAILED *smithy.Schema
-
-var StepState_INTERRUPTED *smithy.Schema
-
-var StepStateChangeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepStateChangeReason",
-}, smithy.ShapeTypeStructure, 2)
-var StepStateChangeReason_Code *smithy.Schema
-
-var StepStateChangeReason_Message *smithy.Schema
-
-var StepStateChangeReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepStateChangeReasonCode",
-}, smithy.ShapeTypeEnum, 1)
-var StepStateChangeReasonCode_NONE *smithy.Schema
-
-var _StepStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepStateList",
-}, smithy.ShapeTypeList, 1)
-var _StepStateList_member *smithy.Schema
-
-var StepStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepStatus",
-}, smithy.ShapeTypeStructure, 4)
-var StepStatus_State *smithy.Schema
-
-var StepStatus_StateChangeReason *smithy.Schema
-
-var StepStatus_FailureDetails *smithy.Schema
-
-var StepStatus_Timeline *smithy.Schema
-
-var StepSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepSummary",
-}, smithy.ShapeTypeStructure, 7)
-var StepSummary_Id *smithy.Schema
-
-var StepSummary_Name *smithy.Schema
-
-var StepSummary_Config *smithy.Schema
-
-var StepSummary_ActionOnFailure *smithy.Schema
-
-var StepSummary_Status *smithy.Schema
-
-var StepSummary_LogUri *smithy.Schema
-
-var StepSummary_EncryptionKeyArn *smithy.Schema
-
-var _StepSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _StepSummaryList_member *smithy.Schema
-
-var StepTimeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StepTimeline",
-}, smithy.ShapeTypeStructure, 3)
-var StepTimeline_CreationDateTime *smithy.Schema
-
-var StepTimeline_StartDateTime *smithy.Schema
-
-var StepTimeline_EndDateTime *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _StringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StringMap",
-}, smithy.ShapeTypeMap, 2)
-var _StringMap_key *smithy.Schema
-
-var _StringMap_value *smithy.Schema
-
-var Studio = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Studio",
-}, smithy.ShapeTypeStructure, 21)
-var Studio_StudioId *smithy.Schema
-
-var Studio_StudioArn *smithy.Schema
-
-var Studio_Name *smithy.Schema
-
-var Studio_Description *smithy.Schema
-
-var Studio_AuthMode *smithy.Schema
-
-var Studio_VpcId *smithy.Schema
-
-var Studio_SubnetIds *smithy.Schema
-
-var Studio_ServiceRole *smithy.Schema
-
-var Studio_UserRole *smithy.Schema
-
-var Studio_WorkspaceSecurityGroupId *smithy.Schema
-
-var Studio_EngineSecurityGroupId *smithy.Schema
-
-var Studio_Url *smithy.Schema
-
-var Studio_CreationTime *smithy.Schema
-
-var Studio_DefaultS3Location *smithy.Schema
-
-var Studio_IdpAuthUrl *smithy.Schema
-
-var Studio_IdpRelayStateParameterName *smithy.Schema
-
-var Studio_Tags *smithy.Schema
-
-var Studio_IdcInstanceArn *smithy.Schema
-
-var Studio_TrustedIdentityPropagationEnabled *smithy.Schema
-
-var Studio_IdcUserAssignment *smithy.Schema
-
-var Studio_EncryptionKeyArn *smithy.Schema
-
-var StudioSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StudioSummary",
-}, smithy.ShapeTypeStructure, 7)
-var StudioSummary_StudioId *smithy.Schema
-
-var StudioSummary_Name *smithy.Schema
-
-var StudioSummary_VpcId *smithy.Schema
-
-var StudioSummary_Description *smithy.Schema
-
-var StudioSummary_Url *smithy.Schema
-
-var StudioSummary_AuthMode *smithy.Schema
-
-var StudioSummary_CreationTime *smithy.Schema
-
-var _StudioSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StudioSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _StudioSummaryList_member *smithy.Schema
-
-var _SubnetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SubnetIdList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIdList_member *smithy.Schema
-
-var SupportedInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SupportedInstanceType",
-}, smithy.ShapeTypeStructure, 11)
-var SupportedInstanceType_Type *smithy.Schema
-
-var SupportedInstanceType_MemoryGB *smithy.Schema
-
-var SupportedInstanceType_StorageGB *smithy.Schema
-
-var SupportedInstanceType_VCPU *smithy.Schema
-
-var SupportedInstanceType_Is64BitsOnly *smithy.Schema
-
-var SupportedInstanceType_InstanceFamilyId *smithy.Schema
-
-var SupportedInstanceType_EbsOptimizedAvailable *smithy.Schema
-
-var SupportedInstanceType_EbsOptimizedByDefault *smithy.Schema
-
-var SupportedInstanceType_NumberOfDisks *smithy.Schema
-
-var SupportedInstanceType_EbsStorageOnly *smithy.Schema
-
-var SupportedInstanceType_Architecture *smithy.Schema
-
-var _SupportedInstanceTypesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SupportedInstanceTypesList",
-}, smithy.ShapeTypeList, 1)
-var _SupportedInstanceTypesList_member *smithy.Schema
-
-var SupportedProductConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SupportedProductConfig",
-}, smithy.ShapeTypeStructure, 2)
-var SupportedProductConfig_Name *smithy.Schema
-
-var SupportedProductConfig_Args *smithy.Schema
-
-var _SupportedProductsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SupportedProductsList",
-}, smithy.ShapeTypeList, 1)
-var _SupportedProductsList_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _ThroughputVal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ThroughputVal",
-}, smithy.ShapeTypeInteger, 0)
-
-var Unit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "Unit",
-}, smithy.ShapeTypeEnum, 27)
-var Unit_NONE *smithy.Schema
-
-var Unit_SECONDS *smithy.Schema
-
-var Unit_MICRO_SECONDS *smithy.Schema
-
-var Unit_MILLI_SECONDS *smithy.Schema
-
-var Unit_BYTES *smithy.Schema
-
-var Unit_KILO_BYTES *smithy.Schema
-
-var Unit_MEGA_BYTES *smithy.Schema
-
-var Unit_GIGA_BYTES *smithy.Schema
-
-var Unit_TERA_BYTES *smithy.Schema
-
-var Unit_BITS *smithy.Schema
-
-var Unit_KILO_BITS *smithy.Schema
-
-var Unit_MEGA_BITS *smithy.Schema
-
-var Unit_GIGA_BITS *smithy.Schema
-
-var Unit_TERA_BITS *smithy.Schema
-
-var Unit_PERCENT *smithy.Schema
-
-var Unit_COUNT *smithy.Schema
-
-var Unit_BYTES_PER_SECOND *smithy.Schema
-
-var Unit_KILO_BYTES_PER_SECOND *smithy.Schema
-
-var Unit_MEGA_BYTES_PER_SECOND *smithy.Schema
-
-var Unit_GIGA_BYTES_PER_SECOND *smithy.Schema
-
-var Unit_TERA_BYTES_PER_SECOND *smithy.Schema
-
-var Unit_BITS_PER_SECOND *smithy.Schema
-
-var Unit_KILO_BITS_PER_SECOND *smithy.Schema
-
-var Unit_MEGA_BITS_PER_SECOND *smithy.Schema
-
-var Unit_GIGA_BITS_PER_SECOND *smithy.Schema
-
-var Unit_TERA_BITS_PER_SECOND *smithy.Schema
-
-var Unit_COUNT_PER_SECOND *smithy.Schema
-
-var _UriString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "UriString",
-}, smithy.ShapeTypeString, 0)
-
-var UsernamePassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "UsernamePassword",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var UsernamePassword_Username *smithy.Schema
-
-var UsernamePassword_Password *smithy.Schema
-
-var _UtilizationPerformanceIndexInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "UtilizationPerformanceIndexInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var VolumeSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "VolumeSpecification",
-}, smithy.ShapeTypeStructure, 4)
-var VolumeSpecification_VolumeType *smithy.Schema
-
-var VolumeSpecification_Iops *smithy.Schema
-
-var VolumeSpecification_SizeInGB *smithy.Schema
-
-var VolumeSpecification_Throughput *smithy.Schema
-
-var _WholeNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "WholeNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var _XmlString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "XmlString",
-}, smithy.ShapeTypeString, 0)
-
-var _XmlStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "XmlStringList",
-}, smithy.ShapeTypeList, 1)
-var _XmlStringList_member *smithy.Schema
-
-var _XmlStringMaxLen256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "XmlStringMaxLen256",
-}, smithy.ShapeTypeString, 0)
-
-var _XmlStringMaxLen256List = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "XmlStringMaxLen256List",
-}, smithy.ShapeTypeList, 1)
-var _XmlStringMaxLen256List_member *smithy.Schema
-
-var AddInstanceFleetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddInstanceFleetInput",
-}, smithy.ShapeTypeStructure, 2)
-var AddInstanceFleetInput_ClusterId *smithy.Schema
-
-var AddInstanceFleetInput_InstanceFleet *smithy.Schema
-
-var AddInstanceFleetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddInstanceFleetOutput",
-}, smithy.ShapeTypeStructure, 3)
-var AddInstanceFleetOutput_ClusterId *smithy.Schema
-
-var AddInstanceFleetOutput_InstanceFleetId *smithy.Schema
-
-var AddInstanceFleetOutput_ClusterArn *smithy.Schema
-
-var AddInstanceGroupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddInstanceGroupsInput",
-}, smithy.ShapeTypeStructure, 2)
-var AddInstanceGroupsInput_InstanceGroups *smithy.Schema
-
-var AddInstanceGroupsInput_JobFlowId *smithy.Schema
-
-var AddInstanceGroupsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddInstanceGroupsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var AddInstanceGroupsOutput_JobFlowId *smithy.Schema
-
-var AddInstanceGroupsOutput_InstanceGroupIds *smithy.Schema
-
-var AddInstanceGroupsOutput_ClusterArn *smithy.Schema
-
-var AddJobFlowStepsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddJobFlowStepsInput",
-}, smithy.ShapeTypeStructure, 3)
-var AddJobFlowStepsInput_JobFlowId *smithy.Schema
-
-var AddJobFlowStepsInput_Steps *smithy.Schema
-
-var AddJobFlowStepsInput_ExecutionRoleArn *smithy.Schema
-
-var AddJobFlowStepsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddJobFlowStepsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var AddJobFlowStepsOutput_StepIds *smithy.Schema
-
-var AddTagsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddTagsInput",
-}, smithy.ShapeTypeStructure, 3)
-var AddTagsInput_ResourceId *smithy.Schema
-
-var AddTagsInput_Tags *smithy.Schema
-
-var AddTagsInput_ClusterId *smithy.Schema
-
-var AddTagsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "AddTagsOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var CancelStepsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CancelStepsInput",
-}, smithy.ShapeTypeStructure, 3)
-var CancelStepsInput_ClusterId *smithy.Schema
-
-var CancelStepsInput_StepIds *smithy.Schema
-
-var CancelStepsInput_StepCancellationOption *smithy.Schema
-
-var CancelStepsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CancelStepsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CancelStepsOutput_CancelStepsInfoList *smithy.Schema
-
-var CreatePersistentAppUIInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreatePersistentAppUIInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreatePersistentAppUIInput_TargetResourceArn *smithy.Schema
-
-var CreatePersistentAppUIInput_EMRContainersConfig *smithy.Schema
-
-var CreatePersistentAppUIInput_Tags *smithy.Schema
-
-var CreatePersistentAppUIInput_XReferer *smithy.Schema
-
-var CreatePersistentAppUIInput_ProfilerType *smithy.Schema
-
-var CreatePersistentAppUIOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreatePersistentAppUIOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreatePersistentAppUIOutput_PersistentAppUIId *smithy.Schema
-
-var CreatePersistentAppUIOutput_RuntimeRoleEnabledCluster *smithy.Schema
-
-var CreateSecurityConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreateSecurityConfigurationInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateSecurityConfigurationInput_Name *smithy.Schema
-
-var CreateSecurityConfigurationInput_SecurityConfiguration *smithy.Schema
-
-var CreateSecurityConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreateSecurityConfigurationOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateSecurityConfigurationOutput_Name *smithy.Schema
-
-var CreateSecurityConfigurationOutput_CreationDateTime *smithy.Schema
-
-var CreateStudioInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreateStudioInput",
-}, smithy.ShapeTypeStructure, 17)
-var CreateStudioInput_Name *smithy.Schema
-
-var CreateStudioInput_Description *smithy.Schema
-
-var CreateStudioInput_AuthMode *smithy.Schema
-
-var CreateStudioInput_VpcId *smithy.Schema
-
-var CreateStudioInput_SubnetIds *smithy.Schema
-
-var CreateStudioInput_ServiceRole *smithy.Schema
-
-var CreateStudioInput_UserRole *smithy.Schema
-
-var CreateStudioInput_WorkspaceSecurityGroupId *smithy.Schema
-
-var CreateStudioInput_EngineSecurityGroupId *smithy.Schema
-
-var CreateStudioInput_DefaultS3Location *smithy.Schema
-
-var CreateStudioInput_IdpAuthUrl *smithy.Schema
-
-var CreateStudioInput_IdpRelayStateParameterName *smithy.Schema
-
-var CreateStudioInput_Tags *smithy.Schema
-
-var CreateStudioInput_TrustedIdentityPropagationEnabled *smithy.Schema
-
-var CreateStudioInput_IdcUserAssignment *smithy.Schema
-
-var CreateStudioInput_IdcInstanceArn *smithy.Schema
-
-var CreateStudioInput_EncryptionKeyArn *smithy.Schema
-
-var CreateStudioOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreateStudioOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateStudioOutput_StudioId *smithy.Schema
-
-var CreateStudioOutput_Url *smithy.Schema
-
-var CreateStudioSessionMappingInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "CreateStudioSessionMappingInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateStudioSessionMappingInput_StudioId *smithy.Schema
-
-var CreateStudioSessionMappingInput_IdentityId *smithy.Schema
-
-var CreateStudioSessionMappingInput_IdentityName *smithy.Schema
-
-var CreateStudioSessionMappingInput_IdentityType *smithy.Schema
-
-var CreateStudioSessionMappingInput_SessionPolicyArn *smithy.Schema
-
-var DeleteSecurityConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DeleteSecurityConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSecurityConfigurationInput_Name *smithy.Schema
-
-var DeleteSecurityConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DeleteSecurityConfigurationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteStudioInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DeleteStudioInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteStudioInput_StudioId *smithy.Schema
-
-var DeleteStudioSessionMappingInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DeleteStudioSessionMappingInput",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteStudioSessionMappingInput_StudioId *smithy.Schema
-
-var DeleteStudioSessionMappingInput_IdentityId *smithy.Schema
-
-var DeleteStudioSessionMappingInput_IdentityName *smithy.Schema
-
-var DeleteStudioSessionMappingInput_IdentityType *smithy.Schema
-
-var DescribeClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeClusterInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterInput_ClusterId *smithy.Schema
-
-var DescribeClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeClusterOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterOutput_Cluster *smithy.Schema
-
-var DescribeJobFlowsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeJobFlowsInput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeJobFlowsInput_CreatedAfter *smithy.Schema
-
-var DescribeJobFlowsInput_CreatedBefore *smithy.Schema
-
-var DescribeJobFlowsInput_JobFlowIds *smithy.Schema
-
-var DescribeJobFlowsInput_JobFlowStates *smithy.Schema
-
-var DescribeJobFlowsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeJobFlowsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeJobFlowsOutput_JobFlows *smithy.Schema
-
-var DescribeNotebookExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeNotebookExecutionInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeNotebookExecutionInput_NotebookExecutionId *smithy.Schema
-
-var DescribeNotebookExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeNotebookExecutionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeNotebookExecutionOutput_NotebookExecution *smithy.Schema
-
-var DescribePersistentAppUIInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribePersistentAppUIInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribePersistentAppUIInput_PersistentAppUIId *smithy.Schema
-
-var DescribePersistentAppUIOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribePersistentAppUIOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribePersistentAppUIOutput_PersistentAppUI *smithy.Schema
-
-var DescribeReleaseLabelInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeReleaseLabelInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeReleaseLabelInput_ReleaseLabel *smithy.Schema
-
-var DescribeReleaseLabelInput_NextToken *smithy.Schema
-
-var DescribeReleaseLabelInput_MaxResults *smithy.Schema
-
-var DescribeReleaseLabelOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeReleaseLabelOutput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeReleaseLabelOutput_ReleaseLabel *smithy.Schema
-
-var DescribeReleaseLabelOutput_Applications *smithy.Schema
-
-var DescribeReleaseLabelOutput_NextToken *smithy.Schema
-
-var DescribeReleaseLabelOutput_AvailableOSReleases *smithy.Schema
-
-var DescribeSecurityConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeSecurityConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSecurityConfigurationInput_Name *smithy.Schema
-
-var DescribeSecurityConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeSecurityConfigurationOutput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeSecurityConfigurationOutput_Name *smithy.Schema
-
-var DescribeSecurityConfigurationOutput_SecurityConfiguration *smithy.Schema
-
-var DescribeSecurityConfigurationOutput_CreationDateTime *smithy.Schema
-
-var DescribeStepInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeStepInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeStepInput_ClusterId *smithy.Schema
-
-var DescribeStepInput_StepId *smithy.Schema
-
-var DescribeStepOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeStepOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeStepOutput_Step *smithy.Schema
-
-var DescribeStudioInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeStudioInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeStudioInput_StudioId *smithy.Schema
-
-var DescribeStudioOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "DescribeStudioOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeStudioOutput_Studio *smithy.Schema
-
-var GetAutoTerminationPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetAutoTerminationPolicyInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutoTerminationPolicyInput_ClusterId *smithy.Schema
-
-var GetAutoTerminationPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetAutoTerminationPolicyOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutoTerminationPolicyOutput_AutoTerminationPolicy *smithy.Schema
-
-var GetBlockPublicAccessConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetBlockPublicAccessConfigurationInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetBlockPublicAccessConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetBlockPublicAccessConfigurationOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetBlockPublicAccessConfigurationOutput_BlockPublicAccessConfiguration *smithy.Schema
-
-var GetBlockPublicAccessConfigurationOutput_BlockPublicAccessConfigurationMetadata *smithy.Schema
-
-var GetClusterSessionCredentialsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetClusterSessionCredentialsInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetClusterSessionCredentialsInput_ClusterId *smithy.Schema
-
-var GetClusterSessionCredentialsInput_ExecutionRoleArn *smithy.Schema
-
-var GetClusterSessionCredentialsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetClusterSessionCredentialsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetClusterSessionCredentialsOutput_Credentials *smithy.Schema
-
-var GetClusterSessionCredentialsOutput_ExpiresAt *smithy.Schema
-
-var GetManagedScalingPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetManagedScalingPolicyInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetManagedScalingPolicyInput_ClusterId *smithy.Schema
-
-var GetManagedScalingPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetManagedScalingPolicyOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetManagedScalingPolicyOutput_ManagedScalingPolicy *smithy.Schema
-
-var GetOnClusterAppUIPresignedURLInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetOnClusterAppUIPresignedURLInput",
-}, smithy.ShapeTypeStructure, 5)
-var GetOnClusterAppUIPresignedURLInput_ClusterId *smithy.Schema
-
-var GetOnClusterAppUIPresignedURLInput_OnClusterAppUIType *smithy.Schema
-
-var GetOnClusterAppUIPresignedURLInput_ApplicationId *smithy.Schema
-
-var GetOnClusterAppUIPresignedURLInput_DryRun *smithy.Schema
-
-var GetOnClusterAppUIPresignedURLInput_ExecutionRoleArn *smithy.Schema
-
-var GetOnClusterAppUIPresignedURLOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetOnClusterAppUIPresignedURLOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetOnClusterAppUIPresignedURLOutput_PresignedURLReady *smithy.Schema
-
-var GetOnClusterAppUIPresignedURLOutput_PresignedURL *smithy.Schema
-
-var GetPersistentAppUIPresignedURLInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetPersistentAppUIPresignedURLInput",
-}, smithy.ShapeTypeStructure, 5)
-var GetPersistentAppUIPresignedURLInput_PersistentAppUIId *smithy.Schema
-
-var GetPersistentAppUIPresignedURLInput_PersistentAppUIType *smithy.Schema
-
-var GetPersistentAppUIPresignedURLInput_ApplicationId *smithy.Schema
-
-var GetPersistentAppUIPresignedURLInput_AuthProxyCall *smithy.Schema
-
-var GetPersistentAppUIPresignedURLInput_ExecutionRoleArn *smithy.Schema
-
-var GetPersistentAppUIPresignedURLOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetPersistentAppUIPresignedURLOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetPersistentAppUIPresignedURLOutput_PresignedURLReady *smithy.Schema
-
-var GetPersistentAppUIPresignedURLOutput_PresignedURL *smithy.Schema
-
-var GetSessionEndpointInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetSessionEndpointInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetSessionEndpointInput_ClusterId *smithy.Schema
-
-var GetSessionEndpointInput_SessionId *smithy.Schema
-
-var GetSessionEndpointOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetSessionEndpointOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetSessionEndpointOutput_Endpoint *smithy.Schema
-
-var GetSessionEndpointOutput_AuthToken *smithy.Schema
-
-var GetSessionEndpointOutput_AuthTokenExpirationTime *smithy.Schema
-
-var GetSessionEndpointOutput_Credentials *smithy.Schema
-
-var GetSessionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetSessionInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetSessionInput_ClusterId *smithy.Schema
-
-var GetSessionInput_SessionId *smithy.Schema
-
-var GetSessionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetSessionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetSessionOutput_Session *smithy.Schema
-
-var GetStudioSessionMappingInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetStudioSessionMappingInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetStudioSessionMappingInput_StudioId *smithy.Schema
-
-var GetStudioSessionMappingInput_IdentityId *smithy.Schema
-
-var GetStudioSessionMappingInput_IdentityName *smithy.Schema
-
-var GetStudioSessionMappingInput_IdentityType *smithy.Schema
-
-var GetStudioSessionMappingOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "GetStudioSessionMappingOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetStudioSessionMappingOutput_SessionMapping *smithy.Schema
-
-var ListBootstrapActionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListBootstrapActionsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBootstrapActionsInput_ClusterId *smithy.Schema
-
-var ListBootstrapActionsInput_Marker *smithy.Schema
-
-var ListBootstrapActionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListBootstrapActionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBootstrapActionsOutput_BootstrapActions *smithy.Schema
-
-var ListBootstrapActionsOutput_Marker *smithy.Schema
-
-var ListClustersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListClustersInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListClustersInput_CreatedAfter *smithy.Schema
-
-var ListClustersInput_CreatedBefore *smithy.Schema
-
-var ListClustersInput_ClusterStates *smithy.Schema
-
-var ListClustersInput_Marker *smithy.Schema
-
-var ListClustersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListClustersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListClustersOutput_Clusters *smithy.Schema
-
-var ListClustersOutput_Marker *smithy.Schema
-
-var ListInstanceFleetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListInstanceFleetsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListInstanceFleetsInput_ClusterId *smithy.Schema
-
-var ListInstanceFleetsInput_Marker *smithy.Schema
-
-var ListInstanceFleetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListInstanceFleetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListInstanceFleetsOutput_InstanceFleets *smithy.Schema
-
-var ListInstanceFleetsOutput_Marker *smithy.Schema
-
-var ListInstanceGroupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListInstanceGroupsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListInstanceGroupsInput_ClusterId *smithy.Schema
-
-var ListInstanceGroupsInput_Marker *smithy.Schema
-
-var ListInstanceGroupsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListInstanceGroupsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListInstanceGroupsOutput_InstanceGroups *smithy.Schema
-
-var ListInstanceGroupsOutput_Marker *smithy.Schema
-
-var ListInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListInstancesInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListInstancesInput_ClusterId *smithy.Schema
-
-var ListInstancesInput_InstanceGroupId *smithy.Schema
-
-var ListInstancesInput_InstanceGroupTypes *smithy.Schema
-
-var ListInstancesInput_InstanceFleetId *smithy.Schema
-
-var ListInstancesInput_InstanceFleetType *smithy.Schema
-
-var ListInstancesInput_InstanceStates *smithy.Schema
-
-var ListInstancesInput_Marker *smithy.Schema
-
-var ListInstancesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListInstancesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListInstancesOutput_Instances *smithy.Schema
-
-var ListInstancesOutput_Marker *smithy.Schema
-
-var ListNotebookExecutionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListNotebookExecutionsInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListNotebookExecutionsInput_EditorId *smithy.Schema
-
-var ListNotebookExecutionsInput_Status *smithy.Schema
-
-var ListNotebookExecutionsInput_From *smithy.Schema
-
-var ListNotebookExecutionsInput_To *smithy.Schema
-
-var ListNotebookExecutionsInput_Marker *smithy.Schema
-
-var ListNotebookExecutionsInput_ExecutionEngineId *smithy.Schema
-
-var ListNotebookExecutionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListNotebookExecutionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListNotebookExecutionsOutput_NotebookExecutions *smithy.Schema
-
-var ListNotebookExecutionsOutput_Marker *smithy.Schema
-
-var ListReleaseLabelsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListReleaseLabelsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListReleaseLabelsInput_Filters *smithy.Schema
-
-var ListReleaseLabelsInput_NextToken *smithy.Schema
-
-var ListReleaseLabelsInput_MaxResults *smithy.Schema
-
-var ListReleaseLabelsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListReleaseLabelsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListReleaseLabelsOutput_ReleaseLabels *smithy.Schema
-
-var ListReleaseLabelsOutput_NextToken *smithy.Schema
-
-var ListSecurityConfigurationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSecurityConfigurationsInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListSecurityConfigurationsInput_Marker *smithy.Schema
-
-var ListSecurityConfigurationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSecurityConfigurationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSecurityConfigurationsOutput_SecurityConfigurations *smithy.Schema
-
-var ListSecurityConfigurationsOutput_Marker *smithy.Schema
-
-var ListSessionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSessionsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListSessionsInput_ClusterId *smithy.Schema
-
-var ListSessionsInput_SessionStates *smithy.Schema
-
-var ListSessionsInput_NextToken *smithy.Schema
-
-var ListSessionsInput_MaxResults *smithy.Schema
-
-var ListSessionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSessionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSessionsOutput_Sessions *smithy.Schema
-
-var ListSessionsOutput_NextToken *smithy.Schema
-
-var ListStepsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListStepsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListStepsInput_ClusterId *smithy.Schema
-
-var ListStepsInput_StepStates *smithy.Schema
-
-var ListStepsInput_StepIds *smithy.Schema
-
-var ListStepsInput_Marker *smithy.Schema
-
-var ListStepsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListStepsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStepsOutput_Steps *smithy.Schema
-
-var ListStepsOutput_Marker *smithy.Schema
-
-var ListStudioSessionMappingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListStudioSessionMappingsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListStudioSessionMappingsInput_StudioId *smithy.Schema
-
-var ListStudioSessionMappingsInput_IdentityType *smithy.Schema
-
-var ListStudioSessionMappingsInput_Marker *smithy.Schema
-
-var ListStudioSessionMappingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListStudioSessionMappingsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStudioSessionMappingsOutput_SessionMappings *smithy.Schema
-
-var ListStudioSessionMappingsOutput_Marker *smithy.Schema
-
-var ListStudiosInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListStudiosInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListStudiosInput_Marker *smithy.Schema
-
-var ListStudiosOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListStudiosOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStudiosOutput_Studios *smithy.Schema
-
-var ListStudiosOutput_Marker *smithy.Schema
-
-var ListSupportedInstanceTypesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSupportedInstanceTypesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSupportedInstanceTypesInput_ReleaseLabel *smithy.Schema
-
-var ListSupportedInstanceTypesInput_Marker *smithy.Schema
-
-var ListSupportedInstanceTypesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ListSupportedInstanceTypesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSupportedInstanceTypesOutput_SupportedInstanceTypes *smithy.Schema
-
-var ListSupportedInstanceTypesOutput_Marker *smithy.Schema
-
-var ModifyClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ModifyClusterInput",
-}, smithy.ShapeTypeStructure, 3)
-var ModifyClusterInput_ClusterId *smithy.Schema
-
-var ModifyClusterInput_StepConcurrencyLevel *smithy.Schema
-
-var ModifyClusterInput_ExtendedSupport *smithy.Schema
-
-var ModifyClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ModifyClusterOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ModifyClusterOutput_StepConcurrencyLevel *smithy.Schema
-
-var ModifyClusterOutput_ExtendedSupport *smithy.Schema
-
-var ModifyInstanceFleetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ModifyInstanceFleetInput",
-}, smithy.ShapeTypeStructure, 2)
-var ModifyInstanceFleetInput_ClusterId *smithy.Schema
-
-var ModifyInstanceFleetInput_InstanceFleet *smithy.Schema
-
-var ModifyInstanceGroupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "ModifyInstanceGroupsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ModifyInstanceGroupsInput_ClusterId *smithy.Schema
-
-var ModifyInstanceGroupsInput_InstanceGroups *smithy.Schema
-
-var PutAutoScalingPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutAutoScalingPolicyInput",
-}, smithy.ShapeTypeStructure, 3)
-var PutAutoScalingPolicyInput_ClusterId *smithy.Schema
-
-var PutAutoScalingPolicyInput_InstanceGroupId *smithy.Schema
-
-var PutAutoScalingPolicyInput_AutoScalingPolicy *smithy.Schema
-
-var PutAutoScalingPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutAutoScalingPolicyOutput",
-}, smithy.ShapeTypeStructure, 4)
-var PutAutoScalingPolicyOutput_ClusterId *smithy.Schema
-
-var PutAutoScalingPolicyOutput_InstanceGroupId *smithy.Schema
-
-var PutAutoScalingPolicyOutput_AutoScalingPolicy *smithy.Schema
-
-var PutAutoScalingPolicyOutput_ClusterArn *smithy.Schema
-
-var PutAutoTerminationPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutAutoTerminationPolicyInput",
-}, smithy.ShapeTypeStructure, 2)
-var PutAutoTerminationPolicyInput_ClusterId *smithy.Schema
-
-var PutAutoTerminationPolicyInput_AutoTerminationPolicy *smithy.Schema
-
-var PutAutoTerminationPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutAutoTerminationPolicyOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutBlockPublicAccessConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutBlockPublicAccessConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var PutBlockPublicAccessConfigurationInput_BlockPublicAccessConfiguration *smithy.Schema
-
-var PutBlockPublicAccessConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutBlockPublicAccessConfigurationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutManagedScalingPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutManagedScalingPolicyInput",
-}, smithy.ShapeTypeStructure, 2)
-var PutManagedScalingPolicyInput_ClusterId *smithy.Schema
-
-var PutManagedScalingPolicyInput_ManagedScalingPolicy *smithy.Schema
-
-var PutManagedScalingPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "PutManagedScalingPolicyOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var RemoveAutoScalingPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveAutoScalingPolicyInput",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveAutoScalingPolicyInput_ClusterId *smithy.Schema
-
-var RemoveAutoScalingPolicyInput_InstanceGroupId *smithy.Schema
-
-var RemoveAutoScalingPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveAutoScalingPolicyOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var RemoveAutoTerminationPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveAutoTerminationPolicyInput",
-}, smithy.ShapeTypeStructure, 1)
-var RemoveAutoTerminationPolicyInput_ClusterId *smithy.Schema
-
-var RemoveAutoTerminationPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveAutoTerminationPolicyOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var RemoveManagedScalingPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveManagedScalingPolicyInput",
-}, smithy.ShapeTypeStructure, 1)
-var RemoveManagedScalingPolicyInput_ClusterId *smithy.Schema
-
-var RemoveManagedScalingPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveManagedScalingPolicyOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var RemoveTagsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveTagsInput",
-}, smithy.ShapeTypeStructure, 3)
-var RemoveTagsInput_ResourceId *smithy.Schema
-
-var RemoveTagsInput_TagKeys *smithy.Schema
-
-var RemoveTagsInput_ClusterId *smithy.Schema
-
-var RemoveTagsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RemoveTagsOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var RunJobFlowInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RunJobFlowInput",
-}, smithy.ShapeTypeStructure, 35)
-var RunJobFlowInput_Name *smithy.Schema
-
-var RunJobFlowInput_LogUri *smithy.Schema
-
-var RunJobFlowInput_LogEncryptionKmsKeyId *smithy.Schema
-
-var RunJobFlowInput_AdditionalInfo *smithy.Schema
-
-var RunJobFlowInput_AmiVersion *smithy.Schema
-
-var RunJobFlowInput_ReleaseLabel *smithy.Schema
-
-var RunJobFlowInput_Instances *smithy.Schema
-
-var RunJobFlowInput_Steps *smithy.Schema
-
-var RunJobFlowInput_StepExecutionRoleArn *smithy.Schema
-
-var RunJobFlowInput_BootstrapActions *smithy.Schema
-
-var RunJobFlowInput_SupportedProducts *smithy.Schema
-
-var RunJobFlowInput_NewSupportedProducts *smithy.Schema
-
-var RunJobFlowInput_Applications *smithy.Schema
-
-var RunJobFlowInput_Configurations *smithy.Schema
-
-var RunJobFlowInput_VisibleToAllUsers *smithy.Schema
-
-var RunJobFlowInput_JobFlowRole *smithy.Schema
-
-var RunJobFlowInput_ServiceRole *smithy.Schema
-
-var RunJobFlowInput_Tags *smithy.Schema
-
-var RunJobFlowInput_SecurityConfiguration *smithy.Schema
-
-var RunJobFlowInput_AutoScalingRole *smithy.Schema
-
-var RunJobFlowInput_ScaleDownBehavior *smithy.Schema
-
-var RunJobFlowInput_CustomAmiId *smithy.Schema
-
-var RunJobFlowInput_EbsRootVolumeSize *smithy.Schema
-
-var RunJobFlowInput_RepoUpgradeOnBoot *smithy.Schema
-
-var RunJobFlowInput_KerberosAttributes *smithy.Schema
-
-var RunJobFlowInput_StepConcurrencyLevel *smithy.Schema
-
-var RunJobFlowInput_ManagedScalingPolicy *smithy.Schema
-
-var RunJobFlowInput_PlacementGroupConfigs *smithy.Schema
-
-var RunJobFlowInput_AutoTerminationPolicy *smithy.Schema
-
-var RunJobFlowInput_OSReleaseLabel *smithy.Schema
-
-var RunJobFlowInput_EbsRootVolumeIops *smithy.Schema
-
-var RunJobFlowInput_EbsRootVolumeThroughput *smithy.Schema
-
-var RunJobFlowInput_ExtendedSupport *smithy.Schema
-
-var RunJobFlowInput_MonitoringConfiguration *smithy.Schema
-
-var RunJobFlowInput_SessionEnabled *smithy.Schema
-
-var RunJobFlowOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "RunJobFlowOutput",
-}, smithy.ShapeTypeStructure, 2)
-var RunJobFlowOutput_JobFlowId *smithy.Schema
-
-var RunJobFlowOutput_ClusterArn *smithy.Schema
-
-var SetKeepJobFlowAliveWhenNoStepsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SetKeepJobFlowAliveWhenNoStepsInput",
-}, smithy.ShapeTypeStructure, 2)
-var SetKeepJobFlowAliveWhenNoStepsInput_JobFlowIds *smithy.Schema
-
-var SetKeepJobFlowAliveWhenNoStepsInput_KeepJobFlowAliveWhenNoSteps *smithy.Schema
-
-var SetTerminationProtectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SetTerminationProtectionInput",
-}, smithy.ShapeTypeStructure, 2)
-var SetTerminationProtectionInput_JobFlowIds *smithy.Schema
-
-var SetTerminationProtectionInput_TerminationProtected *smithy.Schema
-
-var SetUnhealthyNodeReplacementInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SetUnhealthyNodeReplacementInput",
-}, smithy.ShapeTypeStructure, 2)
-var SetUnhealthyNodeReplacementInput_JobFlowIds *smithy.Schema
-
-var SetUnhealthyNodeReplacementInput_UnhealthyNodeReplacement *smithy.Schema
-
-var SetVisibleToAllUsersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "SetVisibleToAllUsersInput",
-}, smithy.ShapeTypeStructure, 2)
-var SetVisibleToAllUsersInput_JobFlowIds *smithy.Schema
-
-var SetVisibleToAllUsersInput_VisibleToAllUsers *smithy.Schema
-
-var StartNotebookExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StartNotebookExecutionInput",
-}, smithy.ShapeTypeStructure, 12)
-var StartNotebookExecutionInput_EditorId *smithy.Schema
-
-var StartNotebookExecutionInput_RelativePath *smithy.Schema
-
-var StartNotebookExecutionInput_NotebookExecutionName *smithy.Schema
-
-var StartNotebookExecutionInput_NotebookParams *smithy.Schema
-
-var StartNotebookExecutionInput_ExecutionEngine *smithy.Schema
-
-var StartNotebookExecutionInput_ServiceRole *smithy.Schema
-
-var StartNotebookExecutionInput_NotebookInstanceSecurityGroupId *smithy.Schema
-
-var StartNotebookExecutionInput_Tags *smithy.Schema
-
-var StartNotebookExecutionInput_NotebookS3Location *smithy.Schema
-
-var StartNotebookExecutionInput_OutputNotebookS3Location *smithy.Schema
-
-var StartNotebookExecutionInput_OutputNotebookFormat *smithy.Schema
-
-var StartNotebookExecutionInput_EnvironmentVariables *smithy.Schema
-
-var StartNotebookExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StartNotebookExecutionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartNotebookExecutionOutput_NotebookExecutionId *smithy.Schema
-
-var StartSessionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StartSessionInput",
-}, smithy.ShapeTypeStructure, 8)
-var StartSessionInput_Name *smithy.Schema
-
-var StartSessionInput_ClusterId *smithy.Schema
-
-var StartSessionInput_ExecutionRoleArn *smithy.Schema
-
-var StartSessionInput_EngineConfigurations *smithy.Schema
-
-var StartSessionInput_MonitoringConfiguration *smithy.Schema
-
-var StartSessionInput_SessionIdleTimeoutInMinutes *smithy.Schema
-
-var StartSessionInput_ClientRequestToken *smithy.Schema
-
-var StartSessionInput_Tags *smithy.Schema
-
-var StartSessionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StartSessionOutput",
-}, smithy.ShapeTypeStructure, 5)
-var StartSessionOutput_Id *smithy.Schema
-
-var StartSessionOutput_ClusterId *smithy.Schema
-
-var StartSessionOutput_Arn *smithy.Schema
-
-var StartSessionOutput_AccountId *smithy.Schema
-
-var StartSessionOutput_State *smithy.Schema
-
-var StopNotebookExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "StopNotebookExecutionInput",
-}, smithy.ShapeTypeStructure, 1)
-var StopNotebookExecutionInput_NotebookExecutionId *smithy.Schema
-
-var TerminateJobFlowsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "TerminateJobFlowsInput",
-}, smithy.ShapeTypeStructure, 1)
-var TerminateJobFlowsInput_JobFlowIds *smithy.Schema
-
-var TerminateSessionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "TerminateSessionInput",
-}, smithy.ShapeTypeStructure, 2)
-var TerminateSessionInput_ClusterId *smithy.Schema
-
-var TerminateSessionInput_SessionId *smithy.Schema
-
-var TerminateSessionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "TerminateSessionOutput",
-}, smithy.ShapeTypeStructure, 3)
-var TerminateSessionOutput_ClusterId *smithy.Schema
-
-var TerminateSessionOutput_SessionId *smithy.Schema
-
-var TerminateSessionOutput_State *smithy.Schema
-
-var UpdateStudioInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "UpdateStudioInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateStudioInput_StudioId *smithy.Schema
-
-var UpdateStudioInput_Name *smithy.Schema
-
-var UpdateStudioInput_Description *smithy.Schema
-
-var UpdateStudioInput_SubnetIds *smithy.Schema
-
-var UpdateStudioInput_DefaultS3Location *smithy.Schema
-
-var UpdateStudioInput_EncryptionKeyArn *smithy.Schema
-
-var UpdateStudioSessionMappingInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emr",
-	Name:      "UpdateStudioSessionMappingInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateStudioSessionMappingInput_StudioId *smithy.Schema
-
-var UpdateStudioSessionMappingInput_IdentityId *smithy.Schema
-
-var UpdateStudioSessionMappingInput_IdentityName *smithy.Schema
-
-var UpdateStudioSessionMappingInput_IdentityType *smithy.Schema
-
-var UpdateStudioSessionMappingInput_SessionPolicyArn *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ActionOnFailure_TERMINATE_JOB_FLOW = ActionOnFailure.AddMember("TERMINATE_JOB_FLOW", smithyprelude.Unit)
-
-	ActionOnFailure_TERMINATE_CLUSTER = ActionOnFailure.AddMember("TERMINATE_CLUSTER", smithyprelude.Unit)
-
-	ActionOnFailure_CANCEL_AND_WAIT = ActionOnFailure.AddMember("CANCEL_AND_WAIT", smithyprelude.Unit)
-
-	ActionOnFailure_CONTINUE = ActionOnFailure.AddMember("CONTINUE", smithyprelude.Unit)
-
-	AdjustmentType_CHANGE_IN_CAPACITY = AdjustmentType.AddMember("CHANGE_IN_CAPACITY", smithyprelude.Unit)
-
-	AdjustmentType_PERCENT_CHANGE_IN_CAPACITY = AdjustmentType.AddMember("PERCENT_CHANGE_IN_CAPACITY", smithyprelude.Unit)
-
-	AdjustmentType_EXACT_CAPACITY = AdjustmentType.AddMember("EXACT_CAPACITY", smithyprelude.Unit)
-
-	_StringList_member = _StringList.AddMember("member", _String)
-
-	_StringMap_key = _StringMap.AddMember("key", _String)
-
-	_StringMap_value = _StringMap.AddMember("value", _String)
-
-	Application_Name = Application.AddMember("Name", _String)
-
-	Application_Version = Application.AddMember("Version", _String)
-
-	Application_Args = Application.AddMember("Args", _StringList)
-
-	Application_AdditionalInfo = Application.AddMember("AdditionalInfo", _StringMap)
-
-	_ApplicationList_member = _ApplicationList.AddMember("member", Application)
-
-	AuthMode_SSO = AuthMode.AddMember("SSO", smithyprelude.Unit)
-
-	AuthMode_IAM = AuthMode.AddMember("IAM", smithyprelude.Unit)
-
-	ScalingConstraints_MinCapacity = ScalingConstraints.AddMember("MinCapacity", _Integer)
-
-	ScalingConstraints_MaxCapacity = ScalingConstraints.AddMember("MaxCapacity", _Integer)
-
-	MarketType_ON_DEMAND = MarketType.AddMember("ON_DEMAND", smithyprelude.Unit)
-
-	MarketType_SPOT = MarketType.AddMember("SPOT", smithyprelude.Unit)
-
-	SimpleScalingPolicyConfiguration_AdjustmentType = SimpleScalingPolicyConfiguration.AddMember("AdjustmentType", AdjustmentType)
-
-	SimpleScalingPolicyConfiguration_ScalingAdjustment = SimpleScalingPolicyConfiguration.AddMember("ScalingAdjustment", _Integer)
-
-	SimpleScalingPolicyConfiguration_CoolDown = SimpleScalingPolicyConfiguration.AddMember("CoolDown", _Integer)
-
-	ScalingAction_Market = ScalingAction.AddMember("Market", MarketType)
-
-	ScalingAction_SimpleScalingPolicyConfiguration = ScalingAction.AddMember("SimpleScalingPolicyConfiguration", SimpleScalingPolicyConfiguration)
-
-	ComparisonOperator_GREATER_THAN_OR_EQUAL = ComparisonOperator.AddMember("GREATER_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	ComparisonOperator_GREATER_THAN = ComparisonOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	ComparisonOperator_LESS_THAN = ComparisonOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	ComparisonOperator_LESS_THAN_OR_EQUAL = ComparisonOperator.AddMember("LESS_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	Statistic_SAMPLE_COUNT = Statistic.AddMember("SAMPLE_COUNT", smithyprelude.Unit)
-
-	Statistic_AVERAGE = Statistic.AddMember("AVERAGE", smithyprelude.Unit)
-
-	Statistic_SUM = Statistic.AddMember("SUM", smithyprelude.Unit)
-
-	Statistic_MINIMUM = Statistic.AddMember("MINIMUM", smithyprelude.Unit)
-
-	Statistic_MAXIMUM = Statistic.AddMember("MAXIMUM", smithyprelude.Unit)
-
-	Unit_NONE = Unit.AddMember("NONE", smithyprelude.Unit)
-
-	Unit_SECONDS = Unit.AddMember("SECONDS", smithyprelude.Unit)
-
-	Unit_MICRO_SECONDS = Unit.AddMember("MICRO_SECONDS", smithyprelude.Unit)
-
-	Unit_MILLI_SECONDS = Unit.AddMember("MILLI_SECONDS", smithyprelude.Unit)
-
-	Unit_BYTES = Unit.AddMember("BYTES", smithyprelude.Unit)
-
-	Unit_KILO_BYTES = Unit.AddMember("KILO_BYTES", smithyprelude.Unit)
-
-	Unit_MEGA_BYTES = Unit.AddMember("MEGA_BYTES", smithyprelude.Unit)
-
-	Unit_GIGA_BYTES = Unit.AddMember("GIGA_BYTES", smithyprelude.Unit)
-
-	Unit_TERA_BYTES = Unit.AddMember("TERA_BYTES", smithyprelude.Unit)
-
-	Unit_BITS = Unit.AddMember("BITS", smithyprelude.Unit)
-
-	Unit_KILO_BITS = Unit.AddMember("KILO_BITS", smithyprelude.Unit)
-
-	Unit_MEGA_BITS = Unit.AddMember("MEGA_BITS", smithyprelude.Unit)
-
-	Unit_GIGA_BITS = Unit.AddMember("GIGA_BITS", smithyprelude.Unit)
-
-	Unit_TERA_BITS = Unit.AddMember("TERA_BITS", smithyprelude.Unit)
-
-	Unit_PERCENT = Unit.AddMember("PERCENT", smithyprelude.Unit)
-
-	Unit_COUNT = Unit.AddMember("COUNT", smithyprelude.Unit)
-
-	Unit_BYTES_PER_SECOND = Unit.AddMember("BYTES_PER_SECOND", smithyprelude.Unit)
-
-	Unit_KILO_BYTES_PER_SECOND = Unit.AddMember("KILO_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	Unit_MEGA_BYTES_PER_SECOND = Unit.AddMember("MEGA_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	Unit_GIGA_BYTES_PER_SECOND = Unit.AddMember("GIGA_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	Unit_TERA_BYTES_PER_SECOND = Unit.AddMember("TERA_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	Unit_BITS_PER_SECOND = Unit.AddMember("BITS_PER_SECOND", smithyprelude.Unit)
-
-	Unit_KILO_BITS_PER_SECOND = Unit.AddMember("KILO_BITS_PER_SECOND", smithyprelude.Unit)
-
-	Unit_MEGA_BITS_PER_SECOND = Unit.AddMember("MEGA_BITS_PER_SECOND", smithyprelude.Unit)
-
-	Unit_GIGA_BITS_PER_SECOND = Unit.AddMember("GIGA_BITS_PER_SECOND", smithyprelude.Unit)
-
-	Unit_TERA_BITS_PER_SECOND = Unit.AddMember("TERA_BITS_PER_SECOND", smithyprelude.Unit)
-
-	Unit_COUNT_PER_SECOND = Unit.AddMember("COUNT_PER_SECOND", smithyprelude.Unit)
-
-	MetricDimension_Key = MetricDimension.AddMember("Key", _String)
-
-	MetricDimension_Value = MetricDimension.AddMember("Value", _String)
-
-	_MetricDimensionList_member = _MetricDimensionList.AddMember("member", MetricDimension)
-
-	CloudWatchAlarmDefinition_ComparisonOperator = CloudWatchAlarmDefinition.AddMember("ComparisonOperator", ComparisonOperator)
-
-	CloudWatchAlarmDefinition_EvaluationPeriods = CloudWatchAlarmDefinition.AddMember("EvaluationPeriods", _Integer)
-
-	CloudWatchAlarmDefinition_MetricName = CloudWatchAlarmDefinition.AddMember("MetricName", _String)
-
-	CloudWatchAlarmDefinition_Namespace = CloudWatchAlarmDefinition.AddMember("Namespace", _String)
-
-	CloudWatchAlarmDefinition_Period = CloudWatchAlarmDefinition.AddMember("Period", _Integer)
-
-	CloudWatchAlarmDefinition_Statistic = CloudWatchAlarmDefinition.AddMember("Statistic", Statistic)
-
-	CloudWatchAlarmDefinition_Threshold = CloudWatchAlarmDefinition.AddMember("Threshold", _NonNegativeDouble)
-
-	CloudWatchAlarmDefinition_Unit = CloudWatchAlarmDefinition.AddMember("Unit", Unit)
-
-	CloudWatchAlarmDefinition_Dimensions = CloudWatchAlarmDefinition.AddMember("Dimensions", _MetricDimensionList)
-
-	ScalingTrigger_CloudWatchAlarmDefinition = ScalingTrigger.AddMember("CloudWatchAlarmDefinition", CloudWatchAlarmDefinition)
-
-	ScalingRule_Name = ScalingRule.AddMember("Name", _String)
-
-	ScalingRule_Description = ScalingRule.AddMember("Description", _String)
-
-	ScalingRule_Action = ScalingRule.AddMember("Action", ScalingAction)
-
-	ScalingRule_Trigger = ScalingRule.AddMember("Trigger", ScalingTrigger)
-
-	_ScalingRuleList_member = _ScalingRuleList.AddMember("member", ScalingRule)
-
-	AutoScalingPolicy_Constraints = AutoScalingPolicy.AddMember("Constraints", ScalingConstraints)
-
-	AutoScalingPolicy_Rules = AutoScalingPolicy.AddMember("Rules", _ScalingRuleList)
-
-	AutoScalingPolicyState_PENDING = AutoScalingPolicyState.AddMember("PENDING", smithyprelude.Unit)
-
-	AutoScalingPolicyState_ATTACHING = AutoScalingPolicyState.AddMember("ATTACHING", smithyprelude.Unit)
-
-	AutoScalingPolicyState_ATTACHED = AutoScalingPolicyState.AddMember("ATTACHED", smithyprelude.Unit)
-
-	AutoScalingPolicyState_DETACHING = AutoScalingPolicyState.AddMember("DETACHING", smithyprelude.Unit)
-
-	AutoScalingPolicyState_DETACHED = AutoScalingPolicyState.AddMember("DETACHED", smithyprelude.Unit)
-
-	AutoScalingPolicyState_FAILED = AutoScalingPolicyState.AddMember("FAILED", smithyprelude.Unit)
-
-	AutoScalingPolicyStateChangeReasonCode_USER_REQUEST = AutoScalingPolicyStateChangeReasonCode.AddMember("USER_REQUEST", smithyprelude.Unit)
-
-	AutoScalingPolicyStateChangeReasonCode_PROVISION_FAILURE = AutoScalingPolicyStateChangeReasonCode.AddMember("PROVISION_FAILURE", smithyprelude.Unit)
-
-	AutoScalingPolicyStateChangeReasonCode_CLEANUP_FAILURE = AutoScalingPolicyStateChangeReasonCode.AddMember("CLEANUP_FAILURE", smithyprelude.Unit)
-
-	AutoScalingPolicyStateChangeReason_Code = AutoScalingPolicyStateChangeReason.AddMember("Code", AutoScalingPolicyStateChangeReasonCode)
-
-	AutoScalingPolicyStateChangeReason_Message = AutoScalingPolicyStateChangeReason.AddMember("Message", _String)
-
-	AutoScalingPolicyStatus_State = AutoScalingPolicyStatus.AddMember("State", AutoScalingPolicyState)
-
-	AutoScalingPolicyStatus_StateChangeReason = AutoScalingPolicyStatus.AddMember("StateChangeReason", AutoScalingPolicyStateChangeReason)
-
-	AutoScalingPolicyDescription_Status = AutoScalingPolicyDescription.AddMember("Status", AutoScalingPolicyStatus)
-
-	AutoScalingPolicyDescription_Constraints = AutoScalingPolicyDescription.AddMember("Constraints", ScalingConstraints)
-
-	AutoScalingPolicyDescription_Rules = AutoScalingPolicyDescription.AddMember("Rules", _ScalingRuleList)
-
-	AutoTerminationPolicy_IdleTimeout = AutoTerminationPolicy.AddMember("IdleTimeout", _Long)
-
-	PortRange_MinRange = PortRange.AddMember("MinRange", _Port)
-
-	PortRange_MaxRange = PortRange.AddMember("MaxRange", _Port)
-
-	_PortRanges_member = _PortRanges.AddMember("member", PortRange)
-
-	Configuration_Classification = Configuration.AddMember("Classification", _String)
-
-	Configuration_Configurations = Configuration.AddMember("Configurations", _ConfigurationList)
-
-	Configuration_Properties = Configuration.AddMember("Properties", _StringMap)
-
-	_ConfigurationList_member = _ConfigurationList.AddMember("member", Configuration)
-
-	BlockPublicAccessConfiguration_BlockPublicSecurityGroupRules = BlockPublicAccessConfiguration.AddMember("BlockPublicSecurityGroupRules", _Boolean)
-
-	BlockPublicAccessConfiguration_PermittedPublicSecurityGroupRuleRanges = BlockPublicAccessConfiguration.AddMember("PermittedPublicSecurityGroupRuleRanges", _PortRanges)
-
-	BlockPublicAccessConfiguration_Classification = BlockPublicAccessConfiguration.AddMember("Classification", _String)
-
-	BlockPublicAccessConfiguration_Configurations = BlockPublicAccessConfiguration.AddMember("Configurations", _ConfigurationList)
-
-	BlockPublicAccessConfiguration_Properties = BlockPublicAccessConfiguration.AddMember("Properties", _StringMap)
-
-	BlockPublicAccessConfigurationMetadata_CreationDateTime = BlockPublicAccessConfigurationMetadata.AddMember("CreationDateTime", _Date)
-
-	BlockPublicAccessConfigurationMetadata_CreatedByArn = BlockPublicAccessConfigurationMetadata.AddMember("CreatedByArn", _ArnType)
-
-	_XmlStringList_member = _XmlStringList.AddMember("member", _XmlString)
-
-	ScriptBootstrapActionConfig_Path = ScriptBootstrapActionConfig.AddMember("Path", _XmlString)
-
-	ScriptBootstrapActionConfig_Args = ScriptBootstrapActionConfig.AddMember("Args", _XmlStringList)
-
-	BootstrapActionConfig_Name = BootstrapActionConfig.AddMember("Name", _XmlStringMaxLen256)
-
-	BootstrapActionConfig_ScriptBootstrapAction = BootstrapActionConfig.AddMember("ScriptBootstrapAction", ScriptBootstrapActionConfig)
-
-	_BootstrapActionConfigList_member = _BootstrapActionConfigList.AddMember("member", BootstrapActionConfig)
-
-	BootstrapActionDetail_BootstrapActionConfig = BootstrapActionDetail.AddMember("BootstrapActionConfig", BootstrapActionConfig)
-
-	_BootstrapActionDetailList_member = _BootstrapActionDetailList.AddMember("member", BootstrapActionDetail)
-
-	CancelStepsRequestStatus_SUBMITTED = CancelStepsRequestStatus.AddMember("SUBMITTED", smithyprelude.Unit)
-
-	CancelStepsRequestStatus_FAILED = CancelStepsRequestStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	CancelStepsInfo_StepId = CancelStepsInfo.AddMember("StepId", _StepId)
-
-	CancelStepsInfo_Status = CancelStepsInfo.AddMember("Status", CancelStepsRequestStatus)
-
-	CancelStepsInfo_Reason = CancelStepsInfo.AddMember("Reason", _String)
-
-	_CancelStepsInfoList_member = _CancelStepsInfoList.AddMember("member", CancelStepsInfo)
-
-	_LogTypesMap_key = _LogTypesMap.AddMember("key", _XmlString)
-
-	_LogTypesMap_value = _LogTypesMap.AddMember("value", _XmlStringList)
-
-	CloudWatchLogConfiguration_Enabled = CloudWatchLogConfiguration.AddMember("Enabled", _Boolean)
-
-	CloudWatchLogConfiguration_LogGroupName = CloudWatchLogConfiguration.AddMember("LogGroupName", _XmlString)
-
-	CloudWatchLogConfiguration_LogStreamNamePrefix = CloudWatchLogConfiguration.AddMember("LogStreamNamePrefix", _XmlString)
-
-	CloudWatchLogConfiguration_EncryptionKeyArn = CloudWatchLogConfiguration.AddMember("EncryptionKeyArn", _XmlString)
-
-	CloudWatchLogConfiguration_LogTypes = CloudWatchLogConfiguration.AddMember("LogTypes", _LogTypesMap)
-
-	ClusterState_STARTING = ClusterState.AddMember("STARTING", smithyprelude.Unit)
-
-	ClusterState_BOOTSTRAPPING = ClusterState.AddMember("BOOTSTRAPPING", smithyprelude.Unit)
-
-	ClusterState_RUNNING = ClusterState.AddMember("RUNNING", smithyprelude.Unit)
-
-	ClusterState_WAITING = ClusterState.AddMember("WAITING", smithyprelude.Unit)
-
-	ClusterState_TERMINATING = ClusterState.AddMember("TERMINATING", smithyprelude.Unit)
-
-	ClusterState_TERMINATED = ClusterState.AddMember("TERMINATED", smithyprelude.Unit)
-
-	ClusterState_TERMINATED_WITH_ERRORS = ClusterState.AddMember("TERMINATED_WITH_ERRORS", smithyprelude.Unit)
-
-	ClusterStateChangeReasonCode_INTERNAL_ERROR = ClusterStateChangeReasonCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	ClusterStateChangeReasonCode_VALIDATION_ERROR = ClusterStateChangeReasonCode.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	ClusterStateChangeReasonCode_INSTANCE_FAILURE = ClusterStateChangeReasonCode.AddMember("INSTANCE_FAILURE", smithyprelude.Unit)
-
-	ClusterStateChangeReasonCode_INSTANCE_FLEET_TIMEOUT = ClusterStateChangeReasonCode.AddMember("INSTANCE_FLEET_TIMEOUT", smithyprelude.Unit)
-
-	ClusterStateChangeReasonCode_BOOTSTRAP_FAILURE = ClusterStateChangeReasonCode.AddMember("BOOTSTRAP_FAILURE", smithyprelude.Unit)
-
-	ClusterStateChangeReasonCode_USER_REQUEST = ClusterStateChangeReasonCode.AddMember("USER_REQUEST", smithyprelude.Unit)
-
-	ClusterStateChangeReasonCode_STEP_FAILURE = ClusterStateChangeReasonCode.AddMember("STEP_FAILURE", smithyprelude.Unit)
-
-	ClusterStateChangeReasonCode_ALL_STEPS_COMPLETED = ClusterStateChangeReasonCode.AddMember("ALL_STEPS_COMPLETED", smithyprelude.Unit)
-
-	ClusterStateChangeReason_Code = ClusterStateChangeReason.AddMember("Code", ClusterStateChangeReasonCode)
-
-	ClusterStateChangeReason_Message = ClusterStateChangeReason.AddMember("Message", _String)
-
-	ClusterTimeline_CreationDateTime = ClusterTimeline.AddMember("CreationDateTime", _Date)
-
-	ClusterTimeline_ReadyDateTime = ClusterTimeline.AddMember("ReadyDateTime", _Date)
-
-	ClusterTimeline_EndDateTime = ClusterTimeline.AddMember("EndDateTime", _Date)
-
-	_ErrorData_member = _ErrorData.AddMember("member", _StringMap)
-
-	ErrorDetail_ErrorCode = ErrorDetail.AddMember("ErrorCode", _String)
-
-	ErrorDetail_ErrorData = ErrorDetail.AddMember("ErrorData", _ErrorData)
-
-	ErrorDetail_ErrorMessage = ErrorDetail.AddMember("ErrorMessage", _String)
-
-	_ErrorDetailList_member = _ErrorDetailList.AddMember("member", ErrorDetail)
-
-	ClusterStatus_State = ClusterStatus.AddMember("State", ClusterState)
-
-	ClusterStatus_StateChangeReason = ClusterStatus.AddMember("StateChangeReason", ClusterStateChangeReason)
-
-	ClusterStatus_Timeline = ClusterStatus.AddMember("Timeline", ClusterTimeline)
-
-	ClusterStatus_ErrorDetails = ClusterStatus.AddMember("ErrorDetails", _ErrorDetailList)
-
-	_XmlStringMaxLen256List_member = _XmlStringMaxLen256List.AddMember("member", _XmlStringMaxLen256)
-
-	Ec2InstanceAttributes_Ec2KeyName = Ec2InstanceAttributes.AddMember("Ec2KeyName", _String)
-
-	Ec2InstanceAttributes_Ec2SubnetId = Ec2InstanceAttributes.AddMember("Ec2SubnetId", _String)
-
-	Ec2InstanceAttributes_RequestedEc2SubnetIds = Ec2InstanceAttributes.AddMember("RequestedEc2SubnetIds", _XmlStringMaxLen256List)
-
-	Ec2InstanceAttributes_Ec2AvailabilityZone = Ec2InstanceAttributes.AddMember("Ec2AvailabilityZone", _String)
-
-	Ec2InstanceAttributes_RequestedEc2AvailabilityZones = Ec2InstanceAttributes.AddMember("RequestedEc2AvailabilityZones", _XmlStringMaxLen256List)
-
-	Ec2InstanceAttributes_IamInstanceProfile = Ec2InstanceAttributes.AddMember("IamInstanceProfile", _String)
-
-	Ec2InstanceAttributes_EmrManagedMasterSecurityGroup = Ec2InstanceAttributes.AddMember("EmrManagedMasterSecurityGroup", _String)
-
-	Ec2InstanceAttributes_EmrManagedSlaveSecurityGroup = Ec2InstanceAttributes.AddMember("EmrManagedSlaveSecurityGroup", _String)
-
-	Ec2InstanceAttributes_ServiceAccessSecurityGroup = Ec2InstanceAttributes.AddMember("ServiceAccessSecurityGroup", _String)
-
-	Ec2InstanceAttributes_AdditionalMasterSecurityGroups = Ec2InstanceAttributes.AddMember("AdditionalMasterSecurityGroups", _StringList)
-
-	Ec2InstanceAttributes_AdditionalSlaveSecurityGroups = Ec2InstanceAttributes.AddMember("AdditionalSlaveSecurityGroups", _StringList)
-
-	InstanceCollectionType_INSTANCE_FLEET = InstanceCollectionType.AddMember("INSTANCE_FLEET", smithyprelude.Unit)
-
-	InstanceCollectionType_INSTANCE_GROUP = InstanceCollectionType.AddMember("INSTANCE_GROUP", smithyprelude.Unit)
-
-	Tag_Key = Tag.AddMember("Key", _String)
-
-	Tag_Value = Tag.AddMember("Value", _String)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ScaleDownBehavior_TERMINATE_AT_INSTANCE_HOUR = ScaleDownBehavior.AddMember("TERMINATE_AT_INSTANCE_HOUR", smithyprelude.Unit)
-
-	ScaleDownBehavior_TERMINATE_AT_TASK_COMPLETION = ScaleDownBehavior.AddMember("TERMINATE_AT_TASK_COMPLETION", smithyprelude.Unit)
-
-	RepoUpgradeOnBoot_SECURITY = RepoUpgradeOnBoot.AddMember("SECURITY", smithyprelude.Unit)
-
-	RepoUpgradeOnBoot_NONE = RepoUpgradeOnBoot.AddMember("NONE", smithyprelude.Unit)
-
-	KerberosAttributes_Realm = KerberosAttributes.AddMember("Realm", _XmlStringMaxLen256)
-
-	KerberosAttributes_KdcAdminPassword = KerberosAttributes.AddMember("KdcAdminPassword", _XmlStringMaxLen256)
-
-	KerberosAttributes_CrossRealmTrustPrincipalPassword = KerberosAttributes.AddMember("CrossRealmTrustPrincipalPassword", _XmlStringMaxLen256)
-
-	KerberosAttributes_ADDomainJoinUser = KerberosAttributes.AddMember("ADDomainJoinUser", _XmlStringMaxLen256)
-
-	KerberosAttributes_ADDomainJoinPassword = KerberosAttributes.AddMember("ADDomainJoinPassword", _XmlStringMaxLen256)
-
-	InstanceRoleType_MASTER = InstanceRoleType.AddMember("MASTER", smithyprelude.Unit)
-
-	InstanceRoleType_CORE = InstanceRoleType.AddMember("CORE", smithyprelude.Unit)
-
-	InstanceRoleType_TASK = InstanceRoleType.AddMember("TASK", smithyprelude.Unit)
-
-	PlacementGroupStrategy_SPREAD = PlacementGroupStrategy.AddMember("SPREAD", smithyprelude.Unit)
-
-	PlacementGroupStrategy_PARTITION = PlacementGroupStrategy.AddMember("PARTITION", smithyprelude.Unit)
-
-	PlacementGroupStrategy_CLUSTER = PlacementGroupStrategy.AddMember("CLUSTER", smithyprelude.Unit)
-
-	PlacementGroupStrategy_NONE = PlacementGroupStrategy.AddMember("NONE", smithyprelude.Unit)
-
-	PlacementGroupConfig_InstanceRole = PlacementGroupConfig.AddMember("InstanceRole", InstanceRoleType)
-
-	PlacementGroupConfig_PlacementStrategy = PlacementGroupConfig.AddMember("PlacementStrategy", PlacementGroupStrategy)
-
-	_PlacementGroupConfigList_member = _PlacementGroupConfigList.AddMember("member", PlacementGroupConfig)
-
-	LogType_SYSTEM_LOGS = LogType.AddMember("SYSTEM_LOGS", smithyprelude.Unit)
-
-	LogType_APPLICATION_LOGS = LogType.AddMember("APPLICATION_LOGS", smithyprelude.Unit)
-
-	LogType_PERSISTENT_UI_LOGS = LogType.AddMember("PERSISTENT_UI_LOGS", smithyprelude.Unit)
-
-	LogUploadPolicyValue_EMR_MANAGED = LogUploadPolicyValue.AddMember("EMR_MANAGED", smithyprelude.Unit)
-
-	LogUploadPolicyValue_ON_CUSTOMER_S3ONLY = LogUploadPolicyValue.AddMember("ON_CUSTOMER_S3ONLY", smithyprelude.Unit)
-
-	LogUploadPolicyValue_DISABLED = LogUploadPolicyValue.AddMember("DISABLED", smithyprelude.Unit)
-
-	_LogTypeMap_key = _LogTypeMap.AddMember("key", LogType)
-
-	_LogTypeMap_value = _LogTypeMap.AddMember("value", LogUploadPolicyValue)
-
-	S3LoggingConfiguration_LogTypeUploadPolicy = S3LoggingConfiguration.AddMember("LogTypeUploadPolicy", _LogTypeMap)
-
-	MonitoringConfiguration_CloudWatchLogConfiguration = MonitoringConfiguration.AddMember("CloudWatchLogConfiguration", CloudWatchLogConfiguration)
-
-	MonitoringConfiguration_S3LoggingConfiguration = MonitoringConfiguration.AddMember("S3LoggingConfiguration", S3LoggingConfiguration)
-
-	Cluster_Id = Cluster.AddMember("Id", _ClusterId)
-
-	Cluster_Name = Cluster.AddMember("Name", _String)
-
-	Cluster_Status = Cluster.AddMember("Status", ClusterStatus)
-
-	Cluster_Ec2InstanceAttributes = Cluster.AddMember("Ec2InstanceAttributes", Ec2InstanceAttributes)
-
-	Cluster_InstanceCollectionType = Cluster.AddMember("InstanceCollectionType", InstanceCollectionType)
-
-	Cluster_LogUri = Cluster.AddMember("LogUri", _String)
-
-	Cluster_LogEncryptionKmsKeyId = Cluster.AddMember("LogEncryptionKmsKeyId", _String)
-
-	Cluster_RequestedAmiVersion = Cluster.AddMember("RequestedAmiVersion", _String)
-
-	Cluster_RunningAmiVersion = Cluster.AddMember("RunningAmiVersion", _String)
-
-	Cluster_ReleaseLabel = Cluster.AddMember("ReleaseLabel", _String)
-
-	Cluster_AutoTerminate = Cluster.AddMember("AutoTerminate", _Boolean)
-
-	Cluster_TerminationProtected = Cluster.AddMember("TerminationProtected", _Boolean)
-
-	Cluster_UnhealthyNodeReplacement = Cluster.AddMember("UnhealthyNodeReplacement", _BooleanObject)
-
-	Cluster_VisibleToAllUsers = Cluster.AddMember("VisibleToAllUsers", _Boolean)
-
-	Cluster_Applications = Cluster.AddMember("Applications", _ApplicationList)
-
-	Cluster_Tags = Cluster.AddMember("Tags", _TagList)
-
-	Cluster_ServiceRole = Cluster.AddMember("ServiceRole", _String)
-
-	Cluster_NormalizedInstanceHours = Cluster.AddMember("NormalizedInstanceHours", _Integer)
-
-	Cluster_MasterPublicDnsName = Cluster.AddMember("MasterPublicDnsName", _String)
-
-	Cluster_Configurations = Cluster.AddMember("Configurations", _ConfigurationList)
-
-	Cluster_SecurityConfiguration = Cluster.AddMember("SecurityConfiguration", _XmlString)
-
-	Cluster_AutoScalingRole = Cluster.AddMember("AutoScalingRole", _XmlString)
-
-	Cluster_ScaleDownBehavior = Cluster.AddMember("ScaleDownBehavior", ScaleDownBehavior)
-
-	Cluster_CustomAmiId = Cluster.AddMember("CustomAmiId", _XmlStringMaxLen256)
-
-	Cluster_EbsRootVolumeSize = Cluster.AddMember("EbsRootVolumeSize", _Integer)
-
-	Cluster_RepoUpgradeOnBoot = Cluster.AddMember("RepoUpgradeOnBoot", RepoUpgradeOnBoot)
-
-	Cluster_KerberosAttributes = Cluster.AddMember("KerberosAttributes", KerberosAttributes)
-
-	Cluster_ClusterArn = Cluster.AddMember("ClusterArn", _ArnType)
-
-	Cluster_OutpostArn = Cluster.AddMember("OutpostArn", _OptionalArnType)
-
-	Cluster_StepConcurrencyLevel = Cluster.AddMember("StepConcurrencyLevel", _Integer)
-
-	Cluster_PlacementGroups = Cluster.AddMember("PlacementGroups", _PlacementGroupConfigList)
-
-	Cluster_OSReleaseLabel = Cluster.AddMember("OSReleaseLabel", _String)
-
-	Cluster_EbsRootVolumeIops = Cluster.AddMember("EbsRootVolumeIops", _Integer)
-
-	Cluster_EbsRootVolumeThroughput = Cluster.AddMember("EbsRootVolumeThroughput", _Integer)
-
-	Cluster_ExtendedSupport = Cluster.AddMember("ExtendedSupport", _BooleanObject)
-
-	Cluster_MonitoringConfiguration = Cluster.AddMember("MonitoringConfiguration", MonitoringConfiguration)
-
-	Cluster_SessionEnabled = Cluster.AddMember("SessionEnabled", _BooleanObject)
-
-	_ClusterStateList_member = _ClusterStateList.AddMember("member", ClusterState)
-
-	ClusterSummary_Id = ClusterSummary.AddMember("Id", _ClusterId)
-
-	ClusterSummary_Name = ClusterSummary.AddMember("Name", _String)
-
-	ClusterSummary_Status = ClusterSummary.AddMember("Status", ClusterStatus)
-
-	ClusterSummary_NormalizedInstanceHours = ClusterSummary.AddMember("NormalizedInstanceHours", _Integer)
-
-	ClusterSummary_ClusterArn = ClusterSummary.AddMember("ClusterArn", _ArnType)
-
-	ClusterSummary_OutpostArn = ClusterSummary.AddMember("OutpostArn", _OptionalArnType)
-
-	_ClusterSummaryList_member = _ClusterSummaryList.AddMember("member", ClusterSummary)
-
-	Command_Name = Command.AddMember("Name", _String)
-
-	Command_ScriptPath = Command.AddMember("ScriptPath", _String)
-
-	Command_Args = Command.AddMember("Args", _StringList)
-
-	_CommandList_member = _CommandList.AddMember("member", Command)
-
-	ComputeLimitsUnitType_InstanceFleetUnits = ComputeLimitsUnitType.AddMember("InstanceFleetUnits", smithyprelude.Unit)
-
-	ComputeLimitsUnitType_Instances = ComputeLimitsUnitType.AddMember("Instances", smithyprelude.Unit)
-
-	ComputeLimitsUnitType_VCPU = ComputeLimitsUnitType.AddMember("VCPU", smithyprelude.Unit)
-
-	ComputeLimits_UnitType = ComputeLimits.AddMember("UnitType", ComputeLimitsUnitType)
-
-	ComputeLimits_MinimumCapacityUnits = ComputeLimits.AddMember("MinimumCapacityUnits", _Integer)
-
-	ComputeLimits_MaximumCapacityUnits = ComputeLimits.AddMember("MaximumCapacityUnits", _Integer)
-
-	ComputeLimits_MaximumOnDemandCapacityUnits = ComputeLimits.AddMember("MaximumOnDemandCapacityUnits", _Integer)
-
-	ComputeLimits_MaximumCoreCapacityUnits = ComputeLimits.AddMember("MaximumCoreCapacityUnits", _Integer)
-
-	UsernamePassword_Username = UsernamePassword.AddMember("Username", _XmlStringMaxLen256)
-
-	UsernamePassword_Password = UsernamePassword.AddMember("Password", _XmlStringMaxLen256)
-
-	Credentials_UsernamePassword = Credentials.AddMember("UsernamePassword", UsernamePassword)
-
-	VolumeSpecification_VolumeType = VolumeSpecification.AddMember("VolumeType", _String)
-
-	VolumeSpecification_Iops = VolumeSpecification.AddMember("Iops", _Integer)
-
-	VolumeSpecification_SizeInGB = VolumeSpecification.AddMember("SizeInGB", _Integer)
-
-	VolumeSpecification_Throughput = VolumeSpecification.AddMember("Throughput", _ThroughputVal)
-
-	EbsBlockDevice_VolumeSpecification = EbsBlockDevice.AddMember("VolumeSpecification", VolumeSpecification)
-
-	EbsBlockDevice_Device = EbsBlockDevice.AddMember("Device", _String)
-
-	EbsBlockDeviceConfig_VolumeSpecification = EbsBlockDeviceConfig.AddMember("VolumeSpecification", VolumeSpecification)
-
-	EbsBlockDeviceConfig_VolumesPerInstance = EbsBlockDeviceConfig.AddMember("VolumesPerInstance", _Integer)
-
-	_EbsBlockDeviceConfigList_member = _EbsBlockDeviceConfigList.AddMember("member", EbsBlockDeviceConfig)
-
-	_EbsBlockDeviceList_member = _EbsBlockDeviceList.AddMember("member", EbsBlockDevice)
-
-	EbsConfiguration_EbsBlockDeviceConfigs = EbsConfiguration.AddMember("EbsBlockDeviceConfigs", _EbsBlockDeviceConfigList)
-
-	EbsConfiguration_EbsOptimized = EbsConfiguration.AddMember("EbsOptimized", _BooleanObject)
-
-	EbsVolume_Device = EbsVolume.AddMember("Device", _String)
-
-	EbsVolume_VolumeId = EbsVolume.AddMember("VolumeId", _String)
-
-	_EbsVolumeList_member = _EbsVolumeList.AddMember("member", EbsVolume)
-
-	_EC2InstanceIdsList_member = _EC2InstanceIdsList.AddMember("member", _InstanceId)
-
-	_EC2InstanceIdsToTerminateList_member = _EC2InstanceIdsToTerminateList.AddMember("member", _InstanceId)
-
-	EMRContainersConfig_JobRunId = EMRContainersConfig.AddMember("JobRunId", _XmlStringMaxLen256)
-
-	_EnvironmentVariablesMap_key = _EnvironmentVariablesMap.AddMember("key", _XmlStringMaxLen256)
-
-	_EnvironmentVariablesMap_value = _EnvironmentVariablesMap.AddMember("value", _XmlString)
-
-	ExecutionEngineType_EMR = ExecutionEngineType.AddMember("EMR", smithyprelude.Unit)
-
-	ExecutionEngineConfig_Id = ExecutionEngineConfig.AddMember("Id", _XmlStringMaxLen256)
-
-	ExecutionEngineConfig_Type = ExecutionEngineConfig.AddMember("Type", ExecutionEngineType)
-
-	ExecutionEngineConfig_MasterInstanceSecurityGroupId = ExecutionEngineConfig.AddMember("MasterInstanceSecurityGroupId", _XmlStringMaxLen256)
-
-	ExecutionEngineConfig_ExecutionRoleArn = ExecutionEngineConfig.AddMember("ExecutionRoleArn", _IAMRoleArn)
-
-	FailureDetails_Reason = FailureDetails.AddMember("Reason", _String)
-
-	FailureDetails_Message = FailureDetails.AddMember("Message", _String)
-
-	FailureDetails_LogFile = FailureDetails.AddMember("LogFile", _String)
-
-	KeyValue_Key = KeyValue.AddMember("Key", _XmlString)
-
-	KeyValue_Value = KeyValue.AddMember("Value", _XmlString)
-
-	_KeyValueList_member = _KeyValueList.AddMember("member", KeyValue)
-
-	HadoopJarStepConfig_Properties = HadoopJarStepConfig.AddMember("Properties", _KeyValueList)
-
-	HadoopJarStepConfig_Jar = HadoopJarStepConfig.AddMember("Jar", _XmlString)
-
-	HadoopJarStepConfig_MainClass = HadoopJarStepConfig.AddMember("MainClass", _XmlString)
-
-	HadoopJarStepConfig_Args = HadoopJarStepConfig.AddMember("Args", _XmlStringList)
-
-	HadoopStepConfig_Jar = HadoopStepConfig.AddMember("Jar", _String)
-
-	HadoopStepConfig_Properties = HadoopStepConfig.AddMember("Properties", _StringMap)
-
-	HadoopStepConfig_MainClass = HadoopStepConfig.AddMember("MainClass", _String)
-
-	HadoopStepConfig_Args = HadoopStepConfig.AddMember("Args", _StringList)
-
-	IdcUserAssignment_REQUIRED = IdcUserAssignment.AddMember("REQUIRED", smithyprelude.Unit)
-
-	IdcUserAssignment_OPTIONAL = IdcUserAssignment.AddMember("OPTIONAL", smithyprelude.Unit)
-
-	IdentityType_USER = IdentityType.AddMember("USER", smithyprelude.Unit)
-
-	IdentityType_GROUP = IdentityType.AddMember("GROUP", smithyprelude.Unit)
-
-	InstanceState_AWAITING_FULFILLMENT = InstanceState.AddMember("AWAITING_FULFILLMENT", smithyprelude.Unit)
-
-	InstanceState_PROVISIONING = InstanceState.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	InstanceState_BOOTSTRAPPING = InstanceState.AddMember("BOOTSTRAPPING", smithyprelude.Unit)
-
-	InstanceState_RUNNING = InstanceState.AddMember("RUNNING", smithyprelude.Unit)
-
-	InstanceState_TERMINATED = InstanceState.AddMember("TERMINATED", smithyprelude.Unit)
-
-	InstanceStateChangeReasonCode_INTERNAL_ERROR = InstanceStateChangeReasonCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	InstanceStateChangeReasonCode_VALIDATION_ERROR = InstanceStateChangeReasonCode.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	InstanceStateChangeReasonCode_INSTANCE_FAILURE = InstanceStateChangeReasonCode.AddMember("INSTANCE_FAILURE", smithyprelude.Unit)
-
-	InstanceStateChangeReasonCode_BOOTSTRAP_FAILURE = InstanceStateChangeReasonCode.AddMember("BOOTSTRAP_FAILURE", smithyprelude.Unit)
-
-	InstanceStateChangeReasonCode_CLUSTER_TERMINATED = InstanceStateChangeReasonCode.AddMember("CLUSTER_TERMINATED", smithyprelude.Unit)
-
-	InstanceStateChangeReason_Code = InstanceStateChangeReason.AddMember("Code", InstanceStateChangeReasonCode)
-
-	InstanceStateChangeReason_Message = InstanceStateChangeReason.AddMember("Message", _String)
-
-	InstanceTimeline_CreationDateTime = InstanceTimeline.AddMember("CreationDateTime", _Date)
-
-	InstanceTimeline_ReadyDateTime = InstanceTimeline.AddMember("ReadyDateTime", _Date)
-
-	InstanceTimeline_EndDateTime = InstanceTimeline.AddMember("EndDateTime", _Date)
-
-	InstanceStatus_State = InstanceStatus.AddMember("State", InstanceState)
-
-	InstanceStatus_StateChangeReason = InstanceStatus.AddMember("StateChangeReason", InstanceStateChangeReason)
-
-	InstanceStatus_Timeline = InstanceStatus.AddMember("Timeline", InstanceTimeline)
-
-	Instance_Id = Instance.AddMember("Id", _InstanceId)
-
-	Instance_Ec2InstanceId = Instance.AddMember("Ec2InstanceId", _InstanceId)
-
-	Instance_PublicDnsName = Instance.AddMember("PublicDnsName", _String)
-
-	Instance_PublicIpAddress = Instance.AddMember("PublicIpAddress", _String)
-
-	Instance_PrivateDnsName = Instance.AddMember("PrivateDnsName", _String)
-
-	Instance_PrivateIpAddress = Instance.AddMember("PrivateIpAddress", _String)
-
-	Instance_Status = Instance.AddMember("Status", InstanceStatus)
-
-	Instance_InstanceGroupId = Instance.AddMember("InstanceGroupId", _String)
-
-	Instance_InstanceFleetId = Instance.AddMember("InstanceFleetId", _InstanceFleetId)
-
-	Instance_Market = Instance.AddMember("Market", MarketType)
-
-	Instance_InstanceType = Instance.AddMember("InstanceType", _InstanceType)
-
-	Instance_EbsVolumes = Instance.AddMember("EbsVolumes", _EbsVolumeList)
-
-	InstanceFleetState_PROVISIONING = InstanceFleetState.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	InstanceFleetState_BOOTSTRAPPING = InstanceFleetState.AddMember("BOOTSTRAPPING", smithyprelude.Unit)
-
-	InstanceFleetState_RUNNING = InstanceFleetState.AddMember("RUNNING", smithyprelude.Unit)
-
-	InstanceFleetState_RESIZING = InstanceFleetState.AddMember("RESIZING", smithyprelude.Unit)
-
-	InstanceFleetState_RECONFIGURING = InstanceFleetState.AddMember("RECONFIGURING", smithyprelude.Unit)
-
-	InstanceFleetState_SUSPENDED = InstanceFleetState.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	InstanceFleetState_TERMINATING = InstanceFleetState.AddMember("TERMINATING", smithyprelude.Unit)
-
-	InstanceFleetState_TERMINATED = InstanceFleetState.AddMember("TERMINATED", smithyprelude.Unit)
-
-	InstanceFleetStateChangeReasonCode_INTERNAL_ERROR = InstanceFleetStateChangeReasonCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	InstanceFleetStateChangeReasonCode_VALIDATION_ERROR = InstanceFleetStateChangeReasonCode.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	InstanceFleetStateChangeReasonCode_INSTANCE_FAILURE = InstanceFleetStateChangeReasonCode.AddMember("INSTANCE_FAILURE", smithyprelude.Unit)
-
-	InstanceFleetStateChangeReasonCode_CLUSTER_TERMINATED = InstanceFleetStateChangeReasonCode.AddMember("CLUSTER_TERMINATED", smithyprelude.Unit)
-
-	InstanceFleetStateChangeReason_Code = InstanceFleetStateChangeReason.AddMember("Code", InstanceFleetStateChangeReasonCode)
-
-	InstanceFleetStateChangeReason_Message = InstanceFleetStateChangeReason.AddMember("Message", _String)
-
-	InstanceFleetTimeline_CreationDateTime = InstanceFleetTimeline.AddMember("CreationDateTime", _Date)
-
-	InstanceFleetTimeline_ReadyDateTime = InstanceFleetTimeline.AddMember("ReadyDateTime", _Date)
-
-	InstanceFleetTimeline_EndDateTime = InstanceFleetTimeline.AddMember("EndDateTime", _Date)
-
-	InstanceFleetStatus_State = InstanceFleetStatus.AddMember("State", InstanceFleetState)
-
-	InstanceFleetStatus_StateChangeReason = InstanceFleetStatus.AddMember("StateChangeReason", InstanceFleetStateChangeReason)
-
-	InstanceFleetStatus_Timeline = InstanceFleetStatus.AddMember("Timeline", InstanceFleetTimeline)
-
-	InstanceFleetType_MASTER = InstanceFleetType.AddMember("MASTER", smithyprelude.Unit)
-
-	InstanceFleetType_CORE = InstanceFleetType.AddMember("CORE", smithyprelude.Unit)
-
-	InstanceFleetType_TASK = InstanceFleetType.AddMember("TASK", smithyprelude.Unit)
-
-	InstanceTypeSpecification_InstanceType = InstanceTypeSpecification.AddMember("InstanceType", _InstanceType)
-
-	InstanceTypeSpecification_WeightedCapacity = InstanceTypeSpecification.AddMember("WeightedCapacity", _WholeNumber)
-
-	InstanceTypeSpecification_BidPrice = InstanceTypeSpecification.AddMember("BidPrice", _XmlStringMaxLen256)
-
-	InstanceTypeSpecification_BidPriceAsPercentageOfOnDemandPrice = InstanceTypeSpecification.AddMember("BidPriceAsPercentageOfOnDemandPrice", _NonNegativeDouble)
-
-	InstanceTypeSpecification_Configurations = InstanceTypeSpecification.AddMember("Configurations", _ConfigurationList)
-
-	InstanceTypeSpecification_EbsBlockDevices = InstanceTypeSpecification.AddMember("EbsBlockDevices", _EbsBlockDeviceList)
-
-	InstanceTypeSpecification_EbsOptimized = InstanceTypeSpecification.AddMember("EbsOptimized", _BooleanObject)
-
-	InstanceTypeSpecification_CustomAmiId = InstanceTypeSpecification.AddMember("CustomAmiId", _XmlStringMaxLen256)
-
-	InstanceTypeSpecification_Priority = InstanceTypeSpecification.AddMember("Priority", _NonNegativeDouble)
-
-	_InstanceTypeSpecificationList_member = _InstanceTypeSpecificationList.AddMember("member", InstanceTypeSpecification)
-
-	SpotProvisioningTimeoutAction_SWITCH_TO_ON_DEMAND = SpotProvisioningTimeoutAction.AddMember("SWITCH_TO_ON_DEMAND", smithyprelude.Unit)
-
-	SpotProvisioningTimeoutAction_TERMINATE_CLUSTER = SpotProvisioningTimeoutAction.AddMember("TERMINATE_CLUSTER", smithyprelude.Unit)
-
-	SpotProvisioningAllocationStrategy_CAPACITY_OPTIMIZED = SpotProvisioningAllocationStrategy.AddMember("CAPACITY_OPTIMIZED", smithyprelude.Unit)
-
-	SpotProvisioningAllocationStrategy_PRICE_CAPACITY_OPTIMIZED = SpotProvisioningAllocationStrategy.AddMember("PRICE_CAPACITY_OPTIMIZED", smithyprelude.Unit)
-
-	SpotProvisioningAllocationStrategy_LOWEST_PRICE = SpotProvisioningAllocationStrategy.AddMember("LOWEST_PRICE", smithyprelude.Unit)
-
-	SpotProvisioningAllocationStrategy_DIVERSIFIED = SpotProvisioningAllocationStrategy.AddMember("DIVERSIFIED", smithyprelude.Unit)
-
-	SpotProvisioningAllocationStrategy_CAPACITY_OPTIMIZED_PRIORITIZED = SpotProvisioningAllocationStrategy.AddMember("CAPACITY_OPTIMIZED_PRIORITIZED", smithyprelude.Unit)
-
-	SpotProvisioningSpecification_TimeoutDurationMinutes = SpotProvisioningSpecification.AddMember("TimeoutDurationMinutes", _WholeNumber)
-
-	SpotProvisioningSpecification_TimeoutAction = SpotProvisioningSpecification.AddMember("TimeoutAction", SpotProvisioningTimeoutAction)
-
-	SpotProvisioningSpecification_BlockDurationMinutes = SpotProvisioningSpecification.AddMember("BlockDurationMinutes", _WholeNumber)
-
-	SpotProvisioningSpecification_AllocationStrategy = SpotProvisioningSpecification.AddMember("AllocationStrategy", SpotProvisioningAllocationStrategy)
-
-	OnDemandProvisioningAllocationStrategy_LOWEST_PRICE = OnDemandProvisioningAllocationStrategy.AddMember("LOWEST_PRICE", smithyprelude.Unit)
-
-	OnDemandProvisioningAllocationStrategy_PRIORITIZED = OnDemandProvisioningAllocationStrategy.AddMember("PRIORITIZED", smithyprelude.Unit)
-
-	OnDemandCapacityReservationUsageStrategy_USE_CAPACITY_RESERVATIONS_FIRST = OnDemandCapacityReservationUsageStrategy.AddMember("USE_CAPACITY_RESERVATIONS_FIRST", smithyprelude.Unit)
-
-	OnDemandCapacityReservationPreference_OPEN = OnDemandCapacityReservationPreference.AddMember("OPEN", smithyprelude.Unit)
-
-	OnDemandCapacityReservationPreference_NONE = OnDemandCapacityReservationPreference.AddMember("NONE", smithyprelude.Unit)
-
-	OnDemandCapacityReservationOptions_UsageStrategy = OnDemandCapacityReservationOptions.AddMember("UsageStrategy", OnDemandCapacityReservationUsageStrategy)
-
-	OnDemandCapacityReservationOptions_CapacityReservationPreference = OnDemandCapacityReservationOptions.AddMember("CapacityReservationPreference", OnDemandCapacityReservationPreference)
-
-	OnDemandCapacityReservationOptions_CapacityReservationResourceGroupArn = OnDemandCapacityReservationOptions.AddMember("CapacityReservationResourceGroupArn", _XmlStringMaxLen256)
-
-	OnDemandProvisioningSpecification_AllocationStrategy = OnDemandProvisioningSpecification.AddMember("AllocationStrategy", OnDemandProvisioningAllocationStrategy)
-
-	OnDemandProvisioningSpecification_CapacityReservationOptions = OnDemandProvisioningSpecification.AddMember("CapacityReservationOptions", OnDemandCapacityReservationOptions)
-
-	InstanceFleetProvisioningSpecifications_SpotSpecification = InstanceFleetProvisioningSpecifications.AddMember("SpotSpecification", SpotProvisioningSpecification)
-
-	InstanceFleetProvisioningSpecifications_OnDemandSpecification = InstanceFleetProvisioningSpecifications.AddMember("OnDemandSpecification", OnDemandProvisioningSpecification)
-
-	SpotResizingSpecification_TimeoutDurationMinutes = SpotResizingSpecification.AddMember("TimeoutDurationMinutes", _WholeNumber)
-
-	SpotResizingSpecification_AllocationStrategy = SpotResizingSpecification.AddMember("AllocationStrategy", SpotProvisioningAllocationStrategy)
-
-	OnDemandResizingSpecification_TimeoutDurationMinutes = OnDemandResizingSpecification.AddMember("TimeoutDurationMinutes", _WholeNumber)
-
-	OnDemandResizingSpecification_AllocationStrategy = OnDemandResizingSpecification.AddMember("AllocationStrategy", OnDemandProvisioningAllocationStrategy)
-
-	OnDemandResizingSpecification_CapacityReservationOptions = OnDemandResizingSpecification.AddMember("CapacityReservationOptions", OnDemandCapacityReservationOptions)
-
-	InstanceFleetResizingSpecifications_SpotResizeSpecification = InstanceFleetResizingSpecifications.AddMember("SpotResizeSpecification", SpotResizingSpecification)
-
-	InstanceFleetResizingSpecifications_OnDemandResizeSpecification = InstanceFleetResizingSpecifications.AddMember("OnDemandResizeSpecification", OnDemandResizingSpecification)
-
-	InstanceFleet_Id = InstanceFleet.AddMember("Id", _InstanceFleetId)
-
-	InstanceFleet_Name = InstanceFleet.AddMember("Name", _XmlStringMaxLen256)
-
-	InstanceFleet_Status = InstanceFleet.AddMember("Status", InstanceFleetStatus)
-
-	InstanceFleet_InstanceFleetType = InstanceFleet.AddMember("InstanceFleetType", InstanceFleetType)
-
-	InstanceFleet_TargetOnDemandCapacity = InstanceFleet.AddMember("TargetOnDemandCapacity", _WholeNumber)
-
-	InstanceFleet_TargetSpotCapacity = InstanceFleet.AddMember("TargetSpotCapacity", _WholeNumber)
-
-	InstanceFleet_ProvisionedOnDemandCapacity = InstanceFleet.AddMember("ProvisionedOnDemandCapacity", _WholeNumber)
-
-	InstanceFleet_ProvisionedSpotCapacity = InstanceFleet.AddMember("ProvisionedSpotCapacity", _WholeNumber)
-
-	InstanceFleet_InstanceTypeSpecifications = InstanceFleet.AddMember("InstanceTypeSpecifications", _InstanceTypeSpecificationList)
-
-	InstanceFleet_LaunchSpecifications = InstanceFleet.AddMember("LaunchSpecifications", InstanceFleetProvisioningSpecifications)
-
-	InstanceFleet_ResizeSpecifications = InstanceFleet.AddMember("ResizeSpecifications", InstanceFleetResizingSpecifications)
-
-	InstanceFleet_Context = InstanceFleet.AddMember("Context", _XmlStringMaxLen256)
-
-	InstanceTypeConfig_InstanceType = InstanceTypeConfig.AddMember("InstanceType", _InstanceType)
-
-	InstanceTypeConfig_WeightedCapacity = InstanceTypeConfig.AddMember("WeightedCapacity", _WholeNumber)
-
-	InstanceTypeConfig_BidPrice = InstanceTypeConfig.AddMember("BidPrice", _XmlStringMaxLen256)
-
-	InstanceTypeConfig_BidPriceAsPercentageOfOnDemandPrice = InstanceTypeConfig.AddMember("BidPriceAsPercentageOfOnDemandPrice", _NonNegativeDouble)
-
-	InstanceTypeConfig_EbsConfiguration = InstanceTypeConfig.AddMember("EbsConfiguration", EbsConfiguration)
-
-	InstanceTypeConfig_Configurations = InstanceTypeConfig.AddMember("Configurations", _ConfigurationList)
-
-	InstanceTypeConfig_CustomAmiId = InstanceTypeConfig.AddMember("CustomAmiId", _XmlStringMaxLen256)
-
-	InstanceTypeConfig_Priority = InstanceTypeConfig.AddMember("Priority", _NonNegativeDouble)
-
-	_InstanceTypeConfigList_member = _InstanceTypeConfigList.AddMember("member", InstanceTypeConfig)
-
-	InstanceFleetConfig_Name = InstanceFleetConfig.AddMember("Name", _XmlStringMaxLen256)
-
-	InstanceFleetConfig_InstanceFleetType = InstanceFleetConfig.AddMember("InstanceFleetType", InstanceFleetType)
-
-	InstanceFleetConfig_TargetOnDemandCapacity = InstanceFleetConfig.AddMember("TargetOnDemandCapacity", _WholeNumber)
-
-	InstanceFleetConfig_TargetSpotCapacity = InstanceFleetConfig.AddMember("TargetSpotCapacity", _WholeNumber)
-
-	InstanceFleetConfig_InstanceTypeConfigs = InstanceFleetConfig.AddMember("InstanceTypeConfigs", _InstanceTypeConfigList)
-
-	InstanceFleetConfig_LaunchSpecifications = InstanceFleetConfig.AddMember("LaunchSpecifications", InstanceFleetProvisioningSpecifications)
-
-	InstanceFleetConfig_ResizeSpecifications = InstanceFleetConfig.AddMember("ResizeSpecifications", InstanceFleetResizingSpecifications)
-
-	InstanceFleetConfig_Context = InstanceFleetConfig.AddMember("Context", _XmlStringMaxLen256)
-
-	_InstanceFleetConfigList_member = _InstanceFleetConfigList.AddMember("member", InstanceFleetConfig)
-
-	_InstanceFleetList_member = _InstanceFleetList.AddMember("member", InstanceFleet)
-
-	InstanceFleetModifyConfig_InstanceFleetId = InstanceFleetModifyConfig.AddMember("InstanceFleetId", _InstanceFleetId)
-
-	InstanceFleetModifyConfig_TargetOnDemandCapacity = InstanceFleetModifyConfig.AddMember("TargetOnDemandCapacity", _WholeNumber)
-
-	InstanceFleetModifyConfig_TargetSpotCapacity = InstanceFleetModifyConfig.AddMember("TargetSpotCapacity", _WholeNumber)
-
-	InstanceFleetModifyConfig_ResizeSpecifications = InstanceFleetModifyConfig.AddMember("ResizeSpecifications", InstanceFleetResizingSpecifications)
-
-	InstanceFleetModifyConfig_InstanceTypeConfigs = InstanceFleetModifyConfig.AddMember("InstanceTypeConfigs", _InstanceTypeConfigList)
-
-	InstanceFleetModifyConfig_Context = InstanceFleetModifyConfig.AddMember("Context", _XmlStringMaxLen256)
-
-	InstanceGroupType_MASTER = InstanceGroupType.AddMember("MASTER", smithyprelude.Unit)
-
-	InstanceGroupType_CORE = InstanceGroupType.AddMember("CORE", smithyprelude.Unit)
-
-	InstanceGroupType_TASK = InstanceGroupType.AddMember("TASK", smithyprelude.Unit)
-
-	InstanceGroupState_PROVISIONING = InstanceGroupState.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	InstanceGroupState_BOOTSTRAPPING = InstanceGroupState.AddMember("BOOTSTRAPPING", smithyprelude.Unit)
-
-	InstanceGroupState_RUNNING = InstanceGroupState.AddMember("RUNNING", smithyprelude.Unit)
-
-	InstanceGroupState_RECONFIGURING = InstanceGroupState.AddMember("RECONFIGURING", smithyprelude.Unit)
-
-	InstanceGroupState_RESIZING = InstanceGroupState.AddMember("RESIZING", smithyprelude.Unit)
-
-	InstanceGroupState_SUSPENDED = InstanceGroupState.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	InstanceGroupState_TERMINATING = InstanceGroupState.AddMember("TERMINATING", smithyprelude.Unit)
-
-	InstanceGroupState_TERMINATED = InstanceGroupState.AddMember("TERMINATED", smithyprelude.Unit)
-
-	InstanceGroupState_ARRESTED = InstanceGroupState.AddMember("ARRESTED", smithyprelude.Unit)
-
-	InstanceGroupState_SHUTTING_DOWN = InstanceGroupState.AddMember("SHUTTING_DOWN", smithyprelude.Unit)
-
-	InstanceGroupState_ENDED = InstanceGroupState.AddMember("ENDED", smithyprelude.Unit)
-
-	InstanceGroupStateChangeReasonCode_INTERNAL_ERROR = InstanceGroupStateChangeReasonCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	InstanceGroupStateChangeReasonCode_VALIDATION_ERROR = InstanceGroupStateChangeReasonCode.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	InstanceGroupStateChangeReasonCode_INSTANCE_FAILURE = InstanceGroupStateChangeReasonCode.AddMember("INSTANCE_FAILURE", smithyprelude.Unit)
-
-	InstanceGroupStateChangeReasonCode_CLUSTER_TERMINATED = InstanceGroupStateChangeReasonCode.AddMember("CLUSTER_TERMINATED", smithyprelude.Unit)
-
-	InstanceGroupStateChangeReason_Code = InstanceGroupStateChangeReason.AddMember("Code", InstanceGroupStateChangeReasonCode)
-
-	InstanceGroupStateChangeReason_Message = InstanceGroupStateChangeReason.AddMember("Message", _String)
-
-	InstanceGroupTimeline_CreationDateTime = InstanceGroupTimeline.AddMember("CreationDateTime", _Date)
-
-	InstanceGroupTimeline_ReadyDateTime = InstanceGroupTimeline.AddMember("ReadyDateTime", _Date)
-
-	InstanceGroupTimeline_EndDateTime = InstanceGroupTimeline.AddMember("EndDateTime", _Date)
-
-	InstanceGroupStatus_State = InstanceGroupStatus.AddMember("State", InstanceGroupState)
-
-	InstanceGroupStatus_StateChangeReason = InstanceGroupStatus.AddMember("StateChangeReason", InstanceGroupStateChangeReason)
-
-	InstanceGroupStatus_Timeline = InstanceGroupStatus.AddMember("Timeline", InstanceGroupTimeline)
-
-	InstanceResizePolicy_InstancesToTerminate = InstanceResizePolicy.AddMember("InstancesToTerminate", _EC2InstanceIdsList)
-
-	InstanceResizePolicy_InstancesToProtect = InstanceResizePolicy.AddMember("InstancesToProtect", _EC2InstanceIdsList)
-
-	InstanceResizePolicy_InstanceTerminationTimeout = InstanceResizePolicy.AddMember("InstanceTerminationTimeout", _Integer)
-
-	ShrinkPolicy_DecommissionTimeout = ShrinkPolicy.AddMember("DecommissionTimeout", _Integer)
-
-	ShrinkPolicy_InstanceResizePolicy = ShrinkPolicy.AddMember("InstanceResizePolicy", InstanceResizePolicy)
-
-	InstanceGroup_Id = InstanceGroup.AddMember("Id", _InstanceGroupId)
-
-	InstanceGroup_Name = InstanceGroup.AddMember("Name", _String)
-
-	InstanceGroup_Market = InstanceGroup.AddMember("Market", MarketType)
-
-	InstanceGroup_InstanceGroupType = InstanceGroup.AddMember("InstanceGroupType", InstanceGroupType)
-
-	InstanceGroup_BidPrice = InstanceGroup.AddMember("BidPrice", _String)
-
-	InstanceGroup_InstanceType = InstanceGroup.AddMember("InstanceType", _InstanceType)
-
-	InstanceGroup_RequestedInstanceCount = InstanceGroup.AddMember("RequestedInstanceCount", _Integer)
-
-	InstanceGroup_RunningInstanceCount = InstanceGroup.AddMember("RunningInstanceCount", _Integer)
-
-	InstanceGroup_Status = InstanceGroup.AddMember("Status", InstanceGroupStatus)
-
-	InstanceGroup_Configurations = InstanceGroup.AddMember("Configurations", _ConfigurationList)
-
-	InstanceGroup_ConfigurationsVersion = InstanceGroup.AddMember("ConfigurationsVersion", _Long)
-
-	InstanceGroup_LastSuccessfullyAppliedConfigurations = InstanceGroup.AddMember("LastSuccessfullyAppliedConfigurations", _ConfigurationList)
-
-	InstanceGroup_LastSuccessfullyAppliedConfigurationsVersion = InstanceGroup.AddMember("LastSuccessfullyAppliedConfigurationsVersion", _Long)
-
-	InstanceGroup_EbsBlockDevices = InstanceGroup.AddMember("EbsBlockDevices", _EbsBlockDeviceList)
-
-	InstanceGroup_EbsOptimized = InstanceGroup.AddMember("EbsOptimized", _BooleanObject)
-
-	InstanceGroup_ShrinkPolicy = InstanceGroup.AddMember("ShrinkPolicy", ShrinkPolicy)
-
-	InstanceGroup_AutoScalingPolicy = InstanceGroup.AddMember("AutoScalingPolicy", AutoScalingPolicyDescription)
-
-	InstanceGroup_CustomAmiId = InstanceGroup.AddMember("CustomAmiId", _XmlStringMaxLen256)
-
-	InstanceGroupConfig_Name = InstanceGroupConfig.AddMember("Name", _XmlStringMaxLen256)
-
-	InstanceGroupConfig_Market = InstanceGroupConfig.AddMember("Market", MarketType)
-
-	InstanceGroupConfig_InstanceRole = InstanceGroupConfig.AddMember("InstanceRole", InstanceRoleType)
-
-	InstanceGroupConfig_BidPrice = InstanceGroupConfig.AddMember("BidPrice", _XmlStringMaxLen256)
-
-	InstanceGroupConfig_InstanceType = InstanceGroupConfig.AddMember("InstanceType", _InstanceType)
-
-	InstanceGroupConfig_InstanceCount = InstanceGroupConfig.AddMember("InstanceCount", _Integer)
-
-	InstanceGroupConfig_Configurations = InstanceGroupConfig.AddMember("Configurations", _ConfigurationList)
-
-	InstanceGroupConfig_EbsConfiguration = InstanceGroupConfig.AddMember("EbsConfiguration", EbsConfiguration)
-
-	InstanceGroupConfig_AutoScalingPolicy = InstanceGroupConfig.AddMember("AutoScalingPolicy", AutoScalingPolicy)
-
-	InstanceGroupConfig_CustomAmiId = InstanceGroupConfig.AddMember("CustomAmiId", _XmlStringMaxLen256)
-
-	_InstanceGroupConfigList_member = _InstanceGroupConfigList.AddMember("member", InstanceGroupConfig)
-
-	InstanceGroupDetail_InstanceGroupId = InstanceGroupDetail.AddMember("InstanceGroupId", _XmlStringMaxLen256)
-
-	InstanceGroupDetail_Name = InstanceGroupDetail.AddMember("Name", _XmlStringMaxLen256)
-
-	InstanceGroupDetail_Market = InstanceGroupDetail.AddMember("Market", MarketType)
-
-	InstanceGroupDetail_InstanceRole = InstanceGroupDetail.AddMember("InstanceRole", InstanceRoleType)
-
-	InstanceGroupDetail_BidPrice = InstanceGroupDetail.AddMember("BidPrice", _XmlStringMaxLen256)
-
-	InstanceGroupDetail_InstanceType = InstanceGroupDetail.AddMember("InstanceType", _InstanceType)
-
-	InstanceGroupDetail_InstanceRequestCount = InstanceGroupDetail.AddMember("InstanceRequestCount", _Integer)
-
-	InstanceGroupDetail_InstanceRunningCount = InstanceGroupDetail.AddMember("InstanceRunningCount", _Integer)
-
-	InstanceGroupDetail_State = InstanceGroupDetail.AddMember("State", InstanceGroupState)
-
-	InstanceGroupDetail_LastStateChangeReason = InstanceGroupDetail.AddMember("LastStateChangeReason", _XmlString)
-
-	InstanceGroupDetail_CreationDateTime = InstanceGroupDetail.AddMember("CreationDateTime", _Date)
-
-	InstanceGroupDetail_StartDateTime = InstanceGroupDetail.AddMember("StartDateTime", _Date)
-
-	InstanceGroupDetail_ReadyDateTime = InstanceGroupDetail.AddMember("ReadyDateTime", _Date)
-
-	InstanceGroupDetail_EndDateTime = InstanceGroupDetail.AddMember("EndDateTime", _Date)
-
-	InstanceGroupDetail_CustomAmiId = InstanceGroupDetail.AddMember("CustomAmiId", _XmlStringMaxLen256)
-
-	_InstanceGroupDetailList_member = _InstanceGroupDetailList.AddMember("member", InstanceGroupDetail)
-
-	_InstanceGroupIdsList_member = _InstanceGroupIdsList.AddMember("member", _XmlStringMaxLen256)
-
-	_InstanceGroupList_member = _InstanceGroupList.AddMember("member", InstanceGroup)
-
-	ReconfigurationType_OVERWRITE = ReconfigurationType.AddMember("OVERWRITE", smithyprelude.Unit)
-
-	ReconfigurationType_MERGE = ReconfigurationType.AddMember("MERGE", smithyprelude.Unit)
-
-	InstanceGroupModifyConfig_InstanceGroupId = InstanceGroupModifyConfig.AddMember("InstanceGroupId", _XmlStringMaxLen256)
-
-	InstanceGroupModifyConfig_InstanceCount = InstanceGroupModifyConfig.AddMember("InstanceCount", _Integer)
-
-	InstanceGroupModifyConfig_EC2InstanceIdsToTerminate = InstanceGroupModifyConfig.AddMember("EC2InstanceIdsToTerminate", _EC2InstanceIdsToTerminateList)
-
-	InstanceGroupModifyConfig_ShrinkPolicy = InstanceGroupModifyConfig.AddMember("ShrinkPolicy", ShrinkPolicy)
-
-	InstanceGroupModifyConfig_ReconfigurationType = InstanceGroupModifyConfig.AddMember("ReconfigurationType", ReconfigurationType)
-
-	InstanceGroupModifyConfig_Configurations = InstanceGroupModifyConfig.AddMember("Configurations", _ConfigurationList)
-
-	_InstanceGroupModifyConfigList_member = _InstanceGroupModifyConfigList.AddMember("member", InstanceGroupModifyConfig)
-
-	_InstanceGroupTypeList_member = _InstanceGroupTypeList.AddMember("member", InstanceGroupType)
-
-	_InstanceList_member = _InstanceList.AddMember("member", Instance)
-
-	_InstanceStateList_member = _InstanceStateList.AddMember("member", InstanceState)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ErrorMessage)
-
-	InvalidRequestException_ErrorCode = InvalidRequestException.AddMember("ErrorCode", _ErrorCode)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _ErrorMessage)
-
-	JobFlowExecutionState_STARTING = JobFlowExecutionState.AddMember("STARTING", smithyprelude.Unit)
-
-	JobFlowExecutionState_BOOTSTRAPPING = JobFlowExecutionState.AddMember("BOOTSTRAPPING", smithyprelude.Unit)
-
-	JobFlowExecutionState_RUNNING = JobFlowExecutionState.AddMember("RUNNING", smithyprelude.Unit)
-
-	JobFlowExecutionState_WAITING = JobFlowExecutionState.AddMember("WAITING", smithyprelude.Unit)
-
-	JobFlowExecutionState_SHUTTING_DOWN = JobFlowExecutionState.AddMember("SHUTTING_DOWN", smithyprelude.Unit)
-
-	JobFlowExecutionState_TERMINATED = JobFlowExecutionState.AddMember("TERMINATED", smithyprelude.Unit)
-
-	JobFlowExecutionState_COMPLETED = JobFlowExecutionState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	JobFlowExecutionState_FAILED = JobFlowExecutionState.AddMember("FAILED", smithyprelude.Unit)
-
-	JobFlowExecutionStatusDetail_State = JobFlowExecutionStatusDetail.AddMember("State", JobFlowExecutionState)
-
-	JobFlowExecutionStatusDetail_CreationDateTime = JobFlowExecutionStatusDetail.AddMember("CreationDateTime", _Date)
-
-	JobFlowExecutionStatusDetail_StartDateTime = JobFlowExecutionStatusDetail.AddMember("StartDateTime", _Date)
-
-	JobFlowExecutionStatusDetail_ReadyDateTime = JobFlowExecutionStatusDetail.AddMember("ReadyDateTime", _Date)
-
-	JobFlowExecutionStatusDetail_EndDateTime = JobFlowExecutionStatusDetail.AddMember("EndDateTime", _Date)
-
-	JobFlowExecutionStatusDetail_LastStateChangeReason = JobFlowExecutionStatusDetail.AddMember("LastStateChangeReason", _XmlString)
-
-	PlacementType_AvailabilityZone = PlacementType.AddMember("AvailabilityZone", _XmlString)
-
-	PlacementType_AvailabilityZones = PlacementType.AddMember("AvailabilityZones", _XmlStringMaxLen256List)
-
-	JobFlowInstancesDetail_MasterInstanceType = JobFlowInstancesDetail.AddMember("MasterInstanceType", _InstanceType)
-
-	JobFlowInstancesDetail_MasterPublicDnsName = JobFlowInstancesDetail.AddMember("MasterPublicDnsName", _XmlString)
-
-	JobFlowInstancesDetail_MasterInstanceId = JobFlowInstancesDetail.AddMember("MasterInstanceId", _XmlString)
-
-	JobFlowInstancesDetail_SlaveInstanceType = JobFlowInstancesDetail.AddMember("SlaveInstanceType", _InstanceType)
-
-	JobFlowInstancesDetail_InstanceCount = JobFlowInstancesDetail.AddMember("InstanceCount", _Integer)
-
-	JobFlowInstancesDetail_InstanceGroups = JobFlowInstancesDetail.AddMember("InstanceGroups", _InstanceGroupDetailList)
-
-	JobFlowInstancesDetail_NormalizedInstanceHours = JobFlowInstancesDetail.AddMember("NormalizedInstanceHours", _Integer)
-
-	JobFlowInstancesDetail_Ec2KeyName = JobFlowInstancesDetail.AddMember("Ec2KeyName", _XmlStringMaxLen256)
-
-	JobFlowInstancesDetail_Ec2SubnetId = JobFlowInstancesDetail.AddMember("Ec2SubnetId", _XmlStringMaxLen256)
-
-	JobFlowInstancesDetail_Placement = JobFlowInstancesDetail.AddMember("Placement", PlacementType)
-
-	JobFlowInstancesDetail_KeepJobFlowAliveWhenNoSteps = JobFlowInstancesDetail.AddMember("KeepJobFlowAliveWhenNoSteps", _Boolean)
-
-	JobFlowInstancesDetail_TerminationProtected = JobFlowInstancesDetail.AddMember("TerminationProtected", _Boolean)
-
-	JobFlowInstancesDetail_UnhealthyNodeReplacement = JobFlowInstancesDetail.AddMember("UnhealthyNodeReplacement", _BooleanObject)
-
-	JobFlowInstancesDetail_HadoopVersion = JobFlowInstancesDetail.AddMember("HadoopVersion", _XmlStringMaxLen256)
-
-	S3MonitoringConfiguration_LogUri = S3MonitoringConfiguration.AddMember("LogUri", _XmlString)
-
-	S3MonitoringConfiguration_EncryptionKeyArn = S3MonitoringConfiguration.AddMember("EncryptionKeyArn", _XmlString)
-
-	StepMonitoringConfiguration_S3MonitoringConfiguration = StepMonitoringConfiguration.AddMember("S3MonitoringConfiguration", S3MonitoringConfiguration)
-
-	StepConfig_Name = StepConfig.AddMember("Name", _XmlStringMaxLen256)
-
-	StepConfig_ActionOnFailure = StepConfig.AddMember("ActionOnFailure", ActionOnFailure)
-
-	StepConfig_HadoopJarStep = StepConfig.AddMember("HadoopJarStep", HadoopJarStepConfig)
-
-	StepConfig_StepMonitoringConfiguration = StepConfig.AddMember("StepMonitoringConfiguration", StepMonitoringConfiguration)
-
-	StepExecutionState_PENDING = StepExecutionState.AddMember("PENDING", smithyprelude.Unit)
-
-	StepExecutionState_RUNNING = StepExecutionState.AddMember("RUNNING", smithyprelude.Unit)
-
-	StepExecutionState_CONTINUE = StepExecutionState.AddMember("CONTINUE", smithyprelude.Unit)
-
-	StepExecutionState_COMPLETED = StepExecutionState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	StepExecutionState_CANCELLED = StepExecutionState.AddMember("CANCELLED", smithyprelude.Unit)
-
-	StepExecutionState_FAILED = StepExecutionState.AddMember("FAILED", smithyprelude.Unit)
-
-	StepExecutionState_INTERRUPTED = StepExecutionState.AddMember("INTERRUPTED", smithyprelude.Unit)
-
-	StepExecutionStatusDetail_State = StepExecutionStatusDetail.AddMember("State", StepExecutionState)
-
-	StepExecutionStatusDetail_CreationDateTime = StepExecutionStatusDetail.AddMember("CreationDateTime", _Date)
-
-	StepExecutionStatusDetail_StartDateTime = StepExecutionStatusDetail.AddMember("StartDateTime", _Date)
-
-	StepExecutionStatusDetail_EndDateTime = StepExecutionStatusDetail.AddMember("EndDateTime", _Date)
-
-	StepExecutionStatusDetail_LastStateChangeReason = StepExecutionStatusDetail.AddMember("LastStateChangeReason", _XmlString)
-
-	StepDetail_StepConfig = StepDetail.AddMember("StepConfig", StepConfig)
-
-	StepDetail_ExecutionStatusDetail = StepDetail.AddMember("ExecutionStatusDetail", StepExecutionStatusDetail)
-
-	_StepDetailList_member = _StepDetailList.AddMember("member", StepDetail)
-
-	_SupportedProductsList_member = _SupportedProductsList.AddMember("member", _XmlStringMaxLen256)
-
-	JobFlowDetail_JobFlowId = JobFlowDetail.AddMember("JobFlowId", _XmlStringMaxLen256)
-
-	JobFlowDetail_Name = JobFlowDetail.AddMember("Name", _XmlStringMaxLen256)
-
-	JobFlowDetail_LogUri = JobFlowDetail.AddMember("LogUri", _XmlString)
-
-	JobFlowDetail_LogEncryptionKmsKeyId = JobFlowDetail.AddMember("LogEncryptionKmsKeyId", _XmlString)
-
-	JobFlowDetail_AmiVersion = JobFlowDetail.AddMember("AmiVersion", _XmlStringMaxLen256)
-
-	JobFlowDetail_ExecutionStatusDetail = JobFlowDetail.AddMember("ExecutionStatusDetail", JobFlowExecutionStatusDetail)
-
-	JobFlowDetail_Instances = JobFlowDetail.AddMember("Instances", JobFlowInstancesDetail)
-
-	JobFlowDetail_Steps = JobFlowDetail.AddMember("Steps", _StepDetailList)
-
-	JobFlowDetail_BootstrapActions = JobFlowDetail.AddMember("BootstrapActions", _BootstrapActionDetailList)
-
-	JobFlowDetail_SupportedProducts = JobFlowDetail.AddMember("SupportedProducts", _SupportedProductsList)
-
-	JobFlowDetail_VisibleToAllUsers = JobFlowDetail.AddMember("VisibleToAllUsers", _Boolean)
-
-	JobFlowDetail_JobFlowRole = JobFlowDetail.AddMember("JobFlowRole", _XmlString)
-
-	JobFlowDetail_ServiceRole = JobFlowDetail.AddMember("ServiceRole", _XmlString)
-
-	JobFlowDetail_AutoScalingRole = JobFlowDetail.AddMember("AutoScalingRole", _XmlString)
-
-	JobFlowDetail_ScaleDownBehavior = JobFlowDetail.AddMember("ScaleDownBehavior", ScaleDownBehavior)
-
-	_JobFlowDetailList_member = _JobFlowDetailList.AddMember("member", JobFlowDetail)
-
-	_JobFlowExecutionStateList_member = _JobFlowExecutionStateList.AddMember("member", JobFlowExecutionState)
-
-	_SecurityGroupsList_member = _SecurityGroupsList.AddMember("member", _XmlStringMaxLen256)
-
-	JobFlowInstancesConfig_MasterInstanceType = JobFlowInstancesConfig.AddMember("MasterInstanceType", _InstanceType)
-
-	JobFlowInstancesConfig_SlaveInstanceType = JobFlowInstancesConfig.AddMember("SlaveInstanceType", _InstanceType)
-
-	JobFlowInstancesConfig_InstanceCount = JobFlowInstancesConfig.AddMember("InstanceCount", _Integer)
-
-	JobFlowInstancesConfig_InstanceGroups = JobFlowInstancesConfig.AddMember("InstanceGroups", _InstanceGroupConfigList)
-
-	JobFlowInstancesConfig_InstanceFleets = JobFlowInstancesConfig.AddMember("InstanceFleets", _InstanceFleetConfigList)
-
-	JobFlowInstancesConfig_Ec2KeyName = JobFlowInstancesConfig.AddMember("Ec2KeyName", _XmlStringMaxLen256)
-
-	JobFlowInstancesConfig_Placement = JobFlowInstancesConfig.AddMember("Placement", PlacementType)
-
-	JobFlowInstancesConfig_KeepJobFlowAliveWhenNoSteps = JobFlowInstancesConfig.AddMember("KeepJobFlowAliveWhenNoSteps", _Boolean)
-
-	JobFlowInstancesConfig_TerminationProtected = JobFlowInstancesConfig.AddMember("TerminationProtected", _Boolean)
-
-	JobFlowInstancesConfig_UnhealthyNodeReplacement = JobFlowInstancesConfig.AddMember("UnhealthyNodeReplacement", _BooleanObject)
-
-	JobFlowInstancesConfig_HadoopVersion = JobFlowInstancesConfig.AddMember("HadoopVersion", _XmlStringMaxLen256)
-
-	JobFlowInstancesConfig_Ec2SubnetId = JobFlowInstancesConfig.AddMember("Ec2SubnetId", _XmlStringMaxLen256)
-
-	JobFlowInstancesConfig_Ec2SubnetIds = JobFlowInstancesConfig.AddMember("Ec2SubnetIds", _XmlStringMaxLen256List)
-
-	JobFlowInstancesConfig_EmrManagedMasterSecurityGroup = JobFlowInstancesConfig.AddMember("EmrManagedMasterSecurityGroup", _XmlStringMaxLen256)
-
-	JobFlowInstancesConfig_EmrManagedSlaveSecurityGroup = JobFlowInstancesConfig.AddMember("EmrManagedSlaveSecurityGroup", _XmlStringMaxLen256)
-
-	JobFlowInstancesConfig_ServiceAccessSecurityGroup = JobFlowInstancesConfig.AddMember("ServiceAccessSecurityGroup", _XmlStringMaxLen256)
-
-	JobFlowInstancesConfig_AdditionalMasterSecurityGroups = JobFlowInstancesConfig.AddMember("AdditionalMasterSecurityGroups", _SecurityGroupsList)
-
-	JobFlowInstancesConfig_AdditionalSlaveSecurityGroups = JobFlowInstancesConfig.AddMember("AdditionalSlaveSecurityGroups", _SecurityGroupsList)
-
-	ScalingStrategy_DEFAULT = ScalingStrategy.AddMember("DEFAULT", smithyprelude.Unit)
-
-	ScalingStrategy_ADVANCED = ScalingStrategy.AddMember("ADVANCED", smithyprelude.Unit)
-
-	ManagedScalingPolicy_ComputeLimits = ManagedScalingPolicy.AddMember("ComputeLimits", ComputeLimits)
-
-	ManagedScalingPolicy_UtilizationPerformanceIndex = ManagedScalingPolicy.AddMember("UtilizationPerformanceIndex", _UtilizationPerformanceIndexInteger)
-
-	ManagedScalingPolicy_ScalingStrategy = ManagedScalingPolicy.AddMember("ScalingStrategy", ScalingStrategy)
-
-	SupportedProductConfig_Name = SupportedProductConfig.AddMember("Name", _XmlStringMaxLen256)
-
-	SupportedProductConfig_Args = SupportedProductConfig.AddMember("Args", _XmlStringList)
-
-	_NewSupportedProductsList_member = _NewSupportedProductsList.AddMember("member", SupportedProductConfig)
-
-	NotebookExecutionStatus_START_PENDING = NotebookExecutionStatus.AddMember("START_PENDING", smithyprelude.Unit)
-
-	NotebookExecutionStatus_STARTING = NotebookExecutionStatus.AddMember("STARTING", smithyprelude.Unit)
-
-	NotebookExecutionStatus_RUNNING = NotebookExecutionStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	NotebookExecutionStatus_FINISHING = NotebookExecutionStatus.AddMember("FINISHING", smithyprelude.Unit)
-
-	NotebookExecutionStatus_FINISHED = NotebookExecutionStatus.AddMember("FINISHED", smithyprelude.Unit)
-
-	NotebookExecutionStatus_FAILING = NotebookExecutionStatus.AddMember("FAILING", smithyprelude.Unit)
-
-	NotebookExecutionStatus_FAILED = NotebookExecutionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	NotebookExecutionStatus_STOP_PENDING = NotebookExecutionStatus.AddMember("STOP_PENDING", smithyprelude.Unit)
-
-	NotebookExecutionStatus_STOPPING = NotebookExecutionStatus.AddMember("STOPPING", smithyprelude.Unit)
-
-	NotebookExecutionStatus_STOPPED = NotebookExecutionStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	NotebookS3LocationForOutput_Bucket = NotebookS3LocationForOutput.AddMember("Bucket", _XmlStringMaxLen256)
-
-	NotebookS3LocationForOutput_Key = NotebookS3LocationForOutput.AddMember("Key", _UriString)
-
-	OutputNotebookS3LocationForOutput_Bucket = OutputNotebookS3LocationForOutput.AddMember("Bucket", _XmlStringMaxLen256)
-
-	OutputNotebookS3LocationForOutput_Key = OutputNotebookS3LocationForOutput.AddMember("Key", _UriString)
-
-	OutputNotebookFormat_HTML = OutputNotebookFormat.AddMember("HTML", smithyprelude.Unit)
-
-	NotebookExecution_NotebookExecutionId = NotebookExecution.AddMember("NotebookExecutionId", _XmlStringMaxLen256)
-
-	NotebookExecution_EditorId = NotebookExecution.AddMember("EditorId", _XmlStringMaxLen256)
-
-	NotebookExecution_ExecutionEngine = NotebookExecution.AddMember("ExecutionEngine", ExecutionEngineConfig)
-
-	NotebookExecution_NotebookExecutionName = NotebookExecution.AddMember("NotebookExecutionName", _XmlStringMaxLen256)
-
-	NotebookExecution_NotebookParams = NotebookExecution.AddMember("NotebookParams", _XmlString)
-
-	NotebookExecution_Status = NotebookExecution.AddMember("Status", NotebookExecutionStatus)
-
-	NotebookExecution_StartTime = NotebookExecution.AddMember("StartTime", _Date)
-
-	NotebookExecution_EndTime = NotebookExecution.AddMember("EndTime", _Date)
-
-	NotebookExecution_Arn = NotebookExecution.AddMember("Arn", _XmlStringMaxLen256)
-
-	NotebookExecution_OutputNotebookURI = NotebookExecution.AddMember("OutputNotebookURI", _XmlString)
-
-	NotebookExecution_LastStateChangeReason = NotebookExecution.AddMember("LastStateChangeReason", _XmlString)
-
-	NotebookExecution_NotebookInstanceSecurityGroupId = NotebookExecution.AddMember("NotebookInstanceSecurityGroupId", _XmlStringMaxLen256)
-
-	NotebookExecution_Tags = NotebookExecution.AddMember("Tags", _TagList)
-
-	NotebookExecution_NotebookS3Location = NotebookExecution.AddMember("NotebookS3Location", NotebookS3LocationForOutput)
-
-	NotebookExecution_OutputNotebookS3Location = NotebookExecution.AddMember("OutputNotebookS3Location", OutputNotebookS3LocationForOutput)
-
-	NotebookExecution_OutputNotebookFormat = NotebookExecution.AddMember("OutputNotebookFormat", OutputNotebookFormat)
-
-	NotebookExecution_EnvironmentVariables = NotebookExecution.AddMember("EnvironmentVariables", _EnvironmentVariablesMap)
-
-	NotebookExecutionSummary_NotebookExecutionId = NotebookExecutionSummary.AddMember("NotebookExecutionId", _XmlStringMaxLen256)
-
-	NotebookExecutionSummary_EditorId = NotebookExecutionSummary.AddMember("EditorId", _XmlStringMaxLen256)
-
-	NotebookExecutionSummary_NotebookExecutionName = NotebookExecutionSummary.AddMember("NotebookExecutionName", _XmlStringMaxLen256)
-
-	NotebookExecutionSummary_Status = NotebookExecutionSummary.AddMember("Status", NotebookExecutionStatus)
-
-	NotebookExecutionSummary_StartTime = NotebookExecutionSummary.AddMember("StartTime", _Date)
-
-	NotebookExecutionSummary_EndTime = NotebookExecutionSummary.AddMember("EndTime", _Date)
-
-	NotebookExecutionSummary_NotebookS3Location = NotebookExecutionSummary.AddMember("NotebookS3Location", NotebookS3LocationForOutput)
-
-	NotebookExecutionSummary_ExecutionEngineId = NotebookExecutionSummary.AddMember("ExecutionEngineId", _XmlString)
-
-	_NotebookExecutionSummaryList_member = _NotebookExecutionSummaryList.AddMember("member", NotebookExecutionSummary)
-
-	NotebookS3LocationFromInput_Bucket = NotebookS3LocationFromInput.AddMember("Bucket", _XmlStringMaxLen256)
-
-	NotebookS3LocationFromInput_Key = NotebookS3LocationFromInput.AddMember("Key", _UriString)
-
-	OnClusterAppUIType_SparkHistoryServer = OnClusterAppUIType.AddMember("SparkHistoryServer", smithyprelude.Unit)
-
-	OnClusterAppUIType_YarnTimelineService = OnClusterAppUIType.AddMember("YarnTimelineService", smithyprelude.Unit)
-
-	OnClusterAppUIType_TezUI = OnClusterAppUIType.AddMember("TezUI", smithyprelude.Unit)
-
-	OnClusterAppUIType_ApplicationMaster = OnClusterAppUIType.AddMember("ApplicationMaster", smithyprelude.Unit)
-
-	OnClusterAppUIType_JobHistoryServer = OnClusterAppUIType.AddMember("JobHistoryServer", smithyprelude.Unit)
-
-	OnClusterAppUIType_ResourceManager = OnClusterAppUIType.AddMember("ResourceManager", smithyprelude.Unit)
-
-	OSRelease_Label = OSRelease.AddMember("Label", _String)
-
-	_OSReleaseList_member = _OSReleaseList.AddMember("member", OSRelease)
-
-	OutputNotebookS3LocationFromInput_Bucket = OutputNotebookS3LocationFromInput.AddMember("Bucket", _XmlStringMaxLen256)
-
-	OutputNotebookS3LocationFromInput_Key = OutputNotebookS3LocationFromInput.AddMember("Key", _UriString)
-
-	PersistentAppUIType_SHS = PersistentAppUIType.AddMember("SHS", smithyprelude.Unit)
-
-	PersistentAppUIType_TEZ = PersistentAppUIType.AddMember("TEZ", smithyprelude.Unit)
-
-	PersistentAppUIType_YTS = PersistentAppUIType.AddMember("YTS", smithyprelude.Unit)
-
-	_PersistentAppUITypeList_member = _PersistentAppUITypeList.AddMember("member", PersistentAppUIType)
-
-	PersistentAppUI_PersistentAppUIId = PersistentAppUI.AddMember("PersistentAppUIId", _XmlStringMaxLen256)
-
-	PersistentAppUI_PersistentAppUITypeList = PersistentAppUI.AddMember("PersistentAppUITypeList", _PersistentAppUITypeList)
-
-	PersistentAppUI_PersistentAppUIStatus = PersistentAppUI.AddMember("PersistentAppUIStatus", _XmlStringMaxLen256)
-
-	PersistentAppUI_AuthorId = PersistentAppUI.AddMember("AuthorId", _XmlStringMaxLen256)
-
-	PersistentAppUI_CreationTime = PersistentAppUI.AddMember("CreationTime", _Date)
-
-	PersistentAppUI_LastModifiedTime = PersistentAppUI.AddMember("LastModifiedTime", _Date)
-
-	PersistentAppUI_LastStateChangeReason = PersistentAppUI.AddMember("LastStateChangeReason", _XmlString)
-
-	PersistentAppUI_Tags = PersistentAppUI.AddMember("Tags", _TagList)
-
-	ProfilerType_SHS = ProfilerType.AddMember("SHS", smithyprelude.Unit)
-
-	ProfilerType_TEZUI = ProfilerType.AddMember("TEZUI", smithyprelude.Unit)
-
-	ProfilerType_YTS = ProfilerType.AddMember("YTS", smithyprelude.Unit)
-
-	ReleaseLabelFilter_Prefix = ReleaseLabelFilter.AddMember("Prefix", _String)
-
-	ReleaseLabelFilter_Application = ReleaseLabelFilter.AddMember("Application", _String)
-
-	SecurityConfigurationSummary_Name = SecurityConfigurationSummary.AddMember("Name", _XmlString)
-
-	SecurityConfigurationSummary_CreationDateTime = SecurityConfigurationSummary.AddMember("CreationDateTime", _Date)
-
-	_SecurityConfigurationList_member = _SecurityConfigurationList.AddMember("member", SecurityConfigurationSummary)
-
-	SessionState_SUBMITTED = SessionState.AddMember("SUBMITTED", smithyprelude.Unit)
-
-	SessionState_STARTING = SessionState.AddMember("STARTING", smithyprelude.Unit)
-
-	SessionState_STARTED = SessionState.AddMember("STARTED", smithyprelude.Unit)
-
-	SessionState_IDLE = SessionState.AddMember("IDLE", smithyprelude.Unit)
-
-	SessionState_BUSY = SessionState.AddMember("BUSY", smithyprelude.Unit)
-
-	SessionState_TERMINATING = SessionState.AddMember("TERMINATING", smithyprelude.Unit)
-
-	SessionState_TERMINATED = SessionState.AddMember("TERMINATED", smithyprelude.Unit)
-
-	SessionState_FAILED = SessionState.AddMember("FAILED", smithyprelude.Unit)
-
-	SessionCloudWatchLoggingConfiguration_Enabled = SessionCloudWatchLoggingConfiguration.AddMember("Enabled", _Boolean)
-
-	SessionCloudWatchLoggingConfiguration_LogGroup = SessionCloudWatchLoggingConfiguration.AddMember("LogGroup", _XmlString)
-
-	SessionCloudWatchLoggingConfiguration_LogStreamNamePrefix = SessionCloudWatchLoggingConfiguration.AddMember("LogStreamNamePrefix", _XmlString)
-
-	SessionCloudWatchLoggingConfiguration_EncryptionKeyArn = SessionCloudWatchLoggingConfiguration.AddMember("EncryptionKeyArn", _XmlString)
-
-	SessionCloudWatchLoggingConfiguration_LogTypes = SessionCloudWatchLoggingConfiguration.AddMember("LogTypes", _LogTypesMap)
-
-	SessionManagedLoggingConfiguration_Enabled = SessionManagedLoggingConfiguration.AddMember("Enabled", _Boolean)
-
-	SessionManagedLoggingConfiguration_EncryptionKeyArn = SessionManagedLoggingConfiguration.AddMember("EncryptionKeyArn", _XmlString)
-
-	SessionS3LoggingConfiguration_Enabled = SessionS3LoggingConfiguration.AddMember("Enabled", _Boolean)
-
-	SessionS3LoggingConfiguration_LogUri = SessionS3LoggingConfiguration.AddMember("LogUri", _XmlString)
-
-	SessionS3LoggingConfiguration_EncryptionKeyArn = SessionS3LoggingConfiguration.AddMember("EncryptionKeyArn", _XmlString)
-
-	SessionS3LoggingConfiguration_LogTypes = SessionS3LoggingConfiguration.AddMember("LogTypes", _LogTypesMap)
-
-	SessionMonitoringConfiguration_CloudWatchLoggingConfiguration = SessionMonitoringConfiguration.AddMember("CloudWatchLoggingConfiguration", SessionCloudWatchLoggingConfiguration)
-
-	SessionMonitoringConfiguration_ManagedLoggingConfiguration = SessionMonitoringConfiguration.AddMember("ManagedLoggingConfiguration", SessionManagedLoggingConfiguration)
-
-	SessionMonitoringConfiguration_S3LoggingConfiguration = SessionMonitoringConfiguration.AddMember("S3LoggingConfiguration", SessionS3LoggingConfiguration)
-
-	Session_Id = Session.AddMember("Id", _SessionId)
-
-	Session_ClusterId = Session.AddMember("ClusterId", _ClusterId)
-
-	Session_Name = Session.AddMember("Name", _XmlStringMaxLen256)
-
-	Session_Arn = Session.AddMember("Arn", _ArnType)
-
-	Session_State = Session.AddMember("State", SessionState)
-
-	Session_StateChangeReason = Session.AddMember("StateChangeReason", _XmlString)
-
-	Session_ReleaseLabel = Session.AddMember("ReleaseLabel", _XmlStringMaxLen256)
-
-	Session_ExecutionRoleArn = Session.AddMember("ExecutionRoleArn", _IAMRoleArn)
-
-	Session_AccountId = Session.AddMember("AccountId", _XmlStringMaxLen256)
-
-	Session_CreatedAt = Session.AddMember("CreatedAt", _Date)
-
-	Session_UpdatedAt = Session.AddMember("UpdatedAt", _Date)
-
-	Session_StartedAt = Session.AddMember("StartedAt", _Date)
-
-	Session_EndedAt = Session.AddMember("EndedAt", _Date)
-
-	Session_IdleSince = Session.AddMember("IdleSince", _Date)
-
-	Session_EngineConfigurations = Session.AddMember("EngineConfigurations", _ConfigurationList)
-
-	Session_MonitoringConfiguration = Session.AddMember("MonitoringConfiguration", SessionMonitoringConfiguration)
-
-	Session_SessionIdleTimeoutInMinutes = Session.AddMember("SessionIdleTimeoutInMinutes", _Long)
-
-	Session_ServerUrl = Session.AddMember("ServerUrl", _XmlString)
-
-	Session_Tags = Session.AddMember("Tags", _TagList)
-
-	_SessionList_member = _SessionList.AddMember("member", Session)
-
-	SessionMappingDetail_StudioId = SessionMappingDetail.AddMember("StudioId", _XmlStringMaxLen256)
-
-	SessionMappingDetail_IdentityId = SessionMappingDetail.AddMember("IdentityId", _XmlStringMaxLen256)
-
-	SessionMappingDetail_IdentityName = SessionMappingDetail.AddMember("IdentityName", _XmlStringMaxLen256)
-
-	SessionMappingDetail_IdentityType = SessionMappingDetail.AddMember("IdentityType", IdentityType)
-
-	SessionMappingDetail_SessionPolicyArn = SessionMappingDetail.AddMember("SessionPolicyArn", _XmlStringMaxLen256)
-
-	SessionMappingDetail_CreationTime = SessionMappingDetail.AddMember("CreationTime", _Date)
-
-	SessionMappingDetail_LastModifiedTime = SessionMappingDetail.AddMember("LastModifiedTime", _Date)
-
-	SessionMappingSummary_StudioId = SessionMappingSummary.AddMember("StudioId", _XmlStringMaxLen256)
-
-	SessionMappingSummary_IdentityId = SessionMappingSummary.AddMember("IdentityId", _XmlStringMaxLen256)
-
-	SessionMappingSummary_IdentityName = SessionMappingSummary.AddMember("IdentityName", _XmlStringMaxLen256)
-
-	SessionMappingSummary_IdentityType = SessionMappingSummary.AddMember("IdentityType", IdentityType)
-
-	SessionMappingSummary_SessionPolicyArn = SessionMappingSummary.AddMember("SessionPolicyArn", _XmlStringMaxLen256)
-
-	SessionMappingSummary_CreationTime = SessionMappingSummary.AddMember("CreationTime", _Date)
-
-	_SessionMappingSummaryList_member = _SessionMappingSummaryList.AddMember("member", SessionMappingSummary)
-
-	_SessionStateList_member = _SessionStateList.AddMember("member", SessionState)
-
-	SimplifiedApplication_Name = SimplifiedApplication.AddMember("Name", _String)
-
-	SimplifiedApplication_Version = SimplifiedApplication.AddMember("Version", _String)
-
-	_SimplifiedApplicationList_member = _SimplifiedApplicationList.AddMember("member", SimplifiedApplication)
-
-	StepState_PENDING = StepState.AddMember("PENDING", smithyprelude.Unit)
-
-	StepState_CANCEL_PENDING = StepState.AddMember("CANCEL_PENDING", smithyprelude.Unit)
-
-	StepState_RUNNING = StepState.AddMember("RUNNING", smithyprelude.Unit)
-
-	StepState_COMPLETED = StepState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	StepState_CANCELLED = StepState.AddMember("CANCELLED", smithyprelude.Unit)
-
-	StepState_FAILED = StepState.AddMember("FAILED", smithyprelude.Unit)
-
-	StepState_INTERRUPTED = StepState.AddMember("INTERRUPTED", smithyprelude.Unit)
-
-	StepStateChangeReasonCode_NONE = StepStateChangeReasonCode.AddMember("NONE", smithyprelude.Unit)
-
-	StepStateChangeReason_Code = StepStateChangeReason.AddMember("Code", StepStateChangeReasonCode)
-
-	StepStateChangeReason_Message = StepStateChangeReason.AddMember("Message", _String)
-
-	StepTimeline_CreationDateTime = StepTimeline.AddMember("CreationDateTime", _Date)
-
-	StepTimeline_StartDateTime = StepTimeline.AddMember("StartDateTime", _Date)
-
-	StepTimeline_EndDateTime = StepTimeline.AddMember("EndDateTime", _Date)
-
-	StepStatus_State = StepStatus.AddMember("State", StepState)
-
-	StepStatus_StateChangeReason = StepStatus.AddMember("StateChangeReason", StepStateChangeReason)
-
-	StepStatus_FailureDetails = StepStatus.AddMember("FailureDetails", FailureDetails)
-
-	StepStatus_Timeline = StepStatus.AddMember("Timeline", StepTimeline)
-
-	Step_Id = Step.AddMember("Id", _StepId)
-
-	Step_Name = Step.AddMember("Name", _String)
-
-	Step_Config = Step.AddMember("Config", HadoopStepConfig)
-
-	Step_ActionOnFailure = Step.AddMember("ActionOnFailure", ActionOnFailure)
-
-	Step_Status = Step.AddMember("Status", StepStatus)
-
-	Step_ExecutionRoleArn = Step.AddMember("ExecutionRoleArn", _OptionalArnType)
-
-	Step_LogUri = Step.AddMember("LogUri", _String)
-
-	Step_EncryptionKeyArn = Step.AddMember("EncryptionKeyArn", _String)
-
-	StepCancellationOption_SEND_INTERRUPT = StepCancellationOption.AddMember("SEND_INTERRUPT", smithyprelude.Unit)
-
-	StepCancellationOption_TERMINATE_PROCESS = StepCancellationOption.AddMember("TERMINATE_PROCESS", smithyprelude.Unit)
-
-	_StepConfigList_member = _StepConfigList.AddMember("member", StepConfig)
-
-	_StepIdsList_member = _StepIdsList.AddMember("member", _XmlStringMaxLen256)
-
-	_StepStateList_member = _StepStateList.AddMember("member", StepState)
-
-	StepSummary_Id = StepSummary.AddMember("Id", _StepId)
-
-	StepSummary_Name = StepSummary.AddMember("Name", _String)
-
-	StepSummary_Config = StepSummary.AddMember("Config", HadoopStepConfig)
-
-	StepSummary_ActionOnFailure = StepSummary.AddMember("ActionOnFailure", ActionOnFailure)
-
-	StepSummary_Status = StepSummary.AddMember("Status", StepStatus)
-
-	StepSummary_LogUri = StepSummary.AddMember("LogUri", _String)
-
-	StepSummary_EncryptionKeyArn = StepSummary.AddMember("EncryptionKeyArn", _String)
-
-	_StepSummaryList_member = _StepSummaryList.AddMember("member", StepSummary)
-
-	_SubnetIdList_member = _SubnetIdList.AddMember("member", _String)
-
-	Studio_StudioId = Studio.AddMember("StudioId", _XmlStringMaxLen256)
-
-	Studio_StudioArn = Studio.AddMember("StudioArn", _XmlStringMaxLen256)
-
-	Studio_Name = Studio.AddMember("Name", _XmlStringMaxLen256)
-
-	Studio_Description = Studio.AddMember("Description", _XmlStringMaxLen256)
-
-	Studio_AuthMode = Studio.AddMember("AuthMode", AuthMode)
-
-	Studio_VpcId = Studio.AddMember("VpcId", _XmlStringMaxLen256)
-
-	Studio_SubnetIds = Studio.AddMember("SubnetIds", _SubnetIdList)
-
-	Studio_ServiceRole = Studio.AddMember("ServiceRole", _XmlString)
-
-	Studio_UserRole = Studio.AddMember("UserRole", _XmlString)
-
-	Studio_WorkspaceSecurityGroupId = Studio.AddMember("WorkspaceSecurityGroupId", _XmlStringMaxLen256)
-
-	Studio_EngineSecurityGroupId = Studio.AddMember("EngineSecurityGroupId", _XmlStringMaxLen256)
-
-	Studio_Url = Studio.AddMember("Url", _XmlString)
-
-	Studio_CreationTime = Studio.AddMember("CreationTime", _Date)
-
-	Studio_DefaultS3Location = Studio.AddMember("DefaultS3Location", _XmlString)
-
-	Studio_IdpAuthUrl = Studio.AddMember("IdpAuthUrl", _XmlString)
-
-	Studio_IdpRelayStateParameterName = Studio.AddMember("IdpRelayStateParameterName", _XmlStringMaxLen256)
-
-	Studio_Tags = Studio.AddMember("Tags", _TagList)
-
-	Studio_IdcInstanceArn = Studio.AddMember("IdcInstanceArn", _ArnType)
-
-	Studio_TrustedIdentityPropagationEnabled = Studio.AddMember("TrustedIdentityPropagationEnabled", _BooleanObject)
-
-	Studio_IdcUserAssignment = Studio.AddMember("IdcUserAssignment", IdcUserAssignment)
-
-	Studio_EncryptionKeyArn = Studio.AddMember("EncryptionKeyArn", _XmlString)
-
-	StudioSummary_StudioId = StudioSummary.AddMember("StudioId", _XmlStringMaxLen256)
-
-	StudioSummary_Name = StudioSummary.AddMember("Name", _XmlStringMaxLen256)
-
-	StudioSummary_VpcId = StudioSummary.AddMember("VpcId", _XmlStringMaxLen256)
-
-	StudioSummary_Description = StudioSummary.AddMember("Description", _XmlStringMaxLen256)
-
-	StudioSummary_Url = StudioSummary.AddMember("Url", _XmlStringMaxLen256)
-
-	StudioSummary_AuthMode = StudioSummary.AddMember("AuthMode", AuthMode)
-
-	StudioSummary_CreationTime = StudioSummary.AddMember("CreationTime", _Date)
-
-	_StudioSummaryList_member = _StudioSummaryList.AddMember("member", StudioSummary)
-
-	SupportedInstanceType_Type = SupportedInstanceType.AddMember("Type", _String)
-
-	SupportedInstanceType_MemoryGB = SupportedInstanceType.AddMember("MemoryGB", _Float)
-
-	SupportedInstanceType_StorageGB = SupportedInstanceType.AddMember("StorageGB", _Integer)
-
-	SupportedInstanceType_VCPU = SupportedInstanceType.AddMember("VCPU", _Integer)
-
-	SupportedInstanceType_Is64BitsOnly = SupportedInstanceType.AddMember("Is64BitsOnly", _Boolean)
-
-	SupportedInstanceType_InstanceFamilyId = SupportedInstanceType.AddMember("InstanceFamilyId", _String)
-
-	SupportedInstanceType_EbsOptimizedAvailable = SupportedInstanceType.AddMember("EbsOptimizedAvailable", _Boolean)
-
-	SupportedInstanceType_EbsOptimizedByDefault = SupportedInstanceType.AddMember("EbsOptimizedByDefault", _Boolean)
-
-	SupportedInstanceType_NumberOfDisks = SupportedInstanceType.AddMember("NumberOfDisks", _Integer)
-
-	SupportedInstanceType_EbsStorageOnly = SupportedInstanceType.AddMember("EbsStorageOnly", _Boolean)
-
-	SupportedInstanceType_Architecture = SupportedInstanceType.AddMember("Architecture", _String)
-
-	_SupportedInstanceTypesList_member = _SupportedInstanceTypesList.AddMember("member", SupportedInstanceType)
-
-	AddInstanceFleetInput_ClusterId = AddInstanceFleetInput.AddMember("ClusterId", _XmlStringMaxLen256)
-
-	AddInstanceFleetInput_InstanceFleet = AddInstanceFleetInput.AddMember("InstanceFleet", InstanceFleetConfig)
-
-	AddInstanceFleetOutput_ClusterId = AddInstanceFleetOutput.AddMember("ClusterId", _XmlStringMaxLen256)
-
-	AddInstanceFleetOutput_InstanceFleetId = AddInstanceFleetOutput.AddMember("InstanceFleetId", _InstanceFleetId)
-
-	AddInstanceFleetOutput_ClusterArn = AddInstanceFleetOutput.AddMember("ClusterArn", _ArnType)
-
-	AddInstanceGroupsInput_InstanceGroups = AddInstanceGroupsInput.AddMember("InstanceGroups", _InstanceGroupConfigList)
-
-	AddInstanceGroupsInput_JobFlowId = AddInstanceGroupsInput.AddMember("JobFlowId", _XmlStringMaxLen256)
-
-	AddInstanceGroupsOutput_JobFlowId = AddInstanceGroupsOutput.AddMember("JobFlowId", _XmlStringMaxLen256)
-
-	AddInstanceGroupsOutput_InstanceGroupIds = AddInstanceGroupsOutput.AddMember("InstanceGroupIds", _InstanceGroupIdsList)
-
-	AddInstanceGroupsOutput_ClusterArn = AddInstanceGroupsOutput.AddMember("ClusterArn", _ArnType)
-
-	AddJobFlowStepsInput_JobFlowId = AddJobFlowStepsInput.AddMember("JobFlowId", _XmlStringMaxLen256)
-
-	AddJobFlowStepsInput_Steps = AddJobFlowStepsInput.AddMember("Steps", _StepConfigList)
-
-	AddJobFlowStepsInput_ExecutionRoleArn = AddJobFlowStepsInput.AddMember("ExecutionRoleArn", _ArnType)
-
-	AddJobFlowStepsOutput_StepIds = AddJobFlowStepsOutput.AddMember("StepIds", _StepIdsList)
-
-	AddTagsInput_ResourceId = AddTagsInput.AddMember("ResourceId", _ResourceId)
-
-	AddTagsInput_Tags = AddTagsInput.AddMember("Tags", _TagList)
-
-	AddTagsInput_ClusterId = AddTagsInput.AddMember("ClusterId", _ClusterId)
-
-	CancelStepsInput_ClusterId = CancelStepsInput.AddMember("ClusterId", _XmlStringMaxLen256)
-
-	CancelStepsInput_StepIds = CancelStepsInput.AddMember("StepIds", _StepIdsList)
-
-	CancelStepsInput_StepCancellationOption = CancelStepsInput.AddMember("StepCancellationOption", StepCancellationOption)
-
-	CancelStepsOutput_CancelStepsInfoList = CancelStepsOutput.AddMember("CancelStepsInfoList", _CancelStepsInfoList)
-
-	CreatePersistentAppUIInput_TargetResourceArn = CreatePersistentAppUIInput.AddMember("TargetResourceArn", _ArnType)
-
-	CreatePersistentAppUIInput_EMRContainersConfig = CreatePersistentAppUIInput.AddMember("EMRContainersConfig", EMRContainersConfig)
-
-	CreatePersistentAppUIInput_Tags = CreatePersistentAppUIInput.AddMember("Tags", _TagList)
-
-	CreatePersistentAppUIInput_XReferer = CreatePersistentAppUIInput.AddMember("XReferer", _String)
-
-	CreatePersistentAppUIInput_ProfilerType = CreatePersistentAppUIInput.AddMember("ProfilerType", ProfilerType)
-
-	CreatePersistentAppUIOutput_PersistentAppUIId = CreatePersistentAppUIOutput.AddMember("PersistentAppUIId", _XmlStringMaxLen256)
-
-	CreatePersistentAppUIOutput_RuntimeRoleEnabledCluster = CreatePersistentAppUIOutput.AddMember("RuntimeRoleEnabledCluster", _Boolean)
-
-	CreateSecurityConfigurationInput_Name = CreateSecurityConfigurationInput.AddMember("Name", _XmlString)
-
-	CreateSecurityConfigurationInput_SecurityConfiguration = CreateSecurityConfigurationInput.AddMember("SecurityConfiguration", _String)
-
-	CreateSecurityConfigurationOutput_Name = CreateSecurityConfigurationOutput.AddMember("Name", _XmlString)
-
-	CreateSecurityConfigurationOutput_CreationDateTime = CreateSecurityConfigurationOutput.AddMember("CreationDateTime", _Date)
-
-	CreateStudioInput_Name = CreateStudioInput.AddMember("Name", _XmlStringMaxLen256)
-
-	CreateStudioInput_Description = CreateStudioInput.AddMember("Description", _XmlStringMaxLen256)
-
-	CreateStudioInput_AuthMode = CreateStudioInput.AddMember("AuthMode", AuthMode)
-
-	CreateStudioInput_VpcId = CreateStudioInput.AddMember("VpcId", _XmlStringMaxLen256)
-
-	CreateStudioInput_SubnetIds = CreateStudioInput.AddMember("SubnetIds", _SubnetIdList)
-
-	CreateStudioInput_ServiceRole = CreateStudioInput.AddMember("ServiceRole", _XmlString)
-
-	CreateStudioInput_UserRole = CreateStudioInput.AddMember("UserRole", _XmlString)
-
-	CreateStudioInput_WorkspaceSecurityGroupId = CreateStudioInput.AddMember("WorkspaceSecurityGroupId", _XmlStringMaxLen256)
-
-	CreateStudioInput_EngineSecurityGroupId = CreateStudioInput.AddMember("EngineSecurityGroupId", _XmlStringMaxLen256)
-
-	CreateStudioInput_DefaultS3Location = CreateStudioInput.AddMember("DefaultS3Location", _XmlString)
-
-	CreateStudioInput_IdpAuthUrl = CreateStudioInput.AddMember("IdpAuthUrl", _XmlString)
-
-	CreateStudioInput_IdpRelayStateParameterName = CreateStudioInput.AddMember("IdpRelayStateParameterName", _XmlStringMaxLen256)
-
-	CreateStudioInput_Tags = CreateStudioInput.AddMember("Tags", _TagList)
-
-	CreateStudioInput_TrustedIdentityPropagationEnabled = CreateStudioInput.AddMember("TrustedIdentityPropagationEnabled", _BooleanObject)
-
-	CreateStudioInput_IdcUserAssignment = CreateStudioInput.AddMember("IdcUserAssignment", IdcUserAssignment)
-
-	CreateStudioInput_IdcInstanceArn = CreateStudioInput.AddMember("IdcInstanceArn", _ArnType)
-
-	CreateStudioInput_EncryptionKeyArn = CreateStudioInput.AddMember("EncryptionKeyArn", _XmlString)
-
-	CreateStudioOutput_StudioId = CreateStudioOutput.AddMember("StudioId", _XmlStringMaxLen256)
-
-	CreateStudioOutput_Url = CreateStudioOutput.AddMember("Url", _XmlString)
-
-	CreateStudioSessionMappingInput_StudioId = CreateStudioSessionMappingInput.AddMember("StudioId", _XmlStringMaxLen256)
-
-	CreateStudioSessionMappingInput_IdentityId = CreateStudioSessionMappingInput.AddMember("IdentityId", _XmlStringMaxLen256)
-
-	CreateStudioSessionMappingInput_IdentityName = CreateStudioSessionMappingInput.AddMember("IdentityName", _XmlStringMaxLen256)
-
-	CreateStudioSessionMappingInput_IdentityType = CreateStudioSessionMappingInput.AddMember("IdentityType", IdentityType)
-
-	CreateStudioSessionMappingInput_SessionPolicyArn = CreateStudioSessionMappingInput.AddMember("SessionPolicyArn", _XmlStringMaxLen256)
-
-	DeleteSecurityConfigurationInput_Name = DeleteSecurityConfigurationInput.AddMember("Name", _XmlString)
-
-	DeleteStudioInput_StudioId = DeleteStudioInput.AddMember("StudioId", _XmlStringMaxLen256)
-
-	DeleteStudioSessionMappingInput_StudioId = DeleteStudioSessionMappingInput.AddMember("StudioId", _XmlStringMaxLen256)
-
-	DeleteStudioSessionMappingInput_IdentityId = DeleteStudioSessionMappingInput.AddMember("IdentityId", _XmlStringMaxLen256)
-
-	DeleteStudioSessionMappingInput_IdentityName = DeleteStudioSessionMappingInput.AddMember("IdentityName", _XmlStringMaxLen256)
-
-	DeleteStudioSessionMappingInput_IdentityType = DeleteStudioSessionMappingInput.AddMember("IdentityType", IdentityType)
-
-	DescribeClusterInput_ClusterId = DescribeClusterInput.AddMember("ClusterId", _ClusterId)
-
-	DescribeClusterOutput_Cluster = DescribeClusterOutput.AddMember("Cluster", Cluster)
-
-	DescribeJobFlowsInput_CreatedAfter = DescribeJobFlowsInput.AddMember("CreatedAfter", _Date)
-
-	DescribeJobFlowsInput_CreatedBefore = DescribeJobFlowsInput.AddMember("CreatedBefore", _Date)
-
-	DescribeJobFlowsInput_JobFlowIds = DescribeJobFlowsInput.AddMember("JobFlowIds", _XmlStringList)
-
-	DescribeJobFlowsInput_JobFlowStates = DescribeJobFlowsInput.AddMember("JobFlowStates", _JobFlowExecutionStateList)
-
-	DescribeJobFlowsOutput_JobFlows = DescribeJobFlowsOutput.AddMember("JobFlows", _JobFlowDetailList)
-
-	DescribeNotebookExecutionInput_NotebookExecutionId = DescribeNotebookExecutionInput.AddMember("NotebookExecutionId", _XmlStringMaxLen256)
-
-	DescribeNotebookExecutionOutput_NotebookExecution = DescribeNotebookExecutionOutput.AddMember("NotebookExecution", NotebookExecution)
-
-	DescribePersistentAppUIInput_PersistentAppUIId = DescribePersistentAppUIInput.AddMember("PersistentAppUIId", _XmlStringMaxLen256)
-
-	DescribePersistentAppUIOutput_PersistentAppUI = DescribePersistentAppUIOutput.AddMember("PersistentAppUI", PersistentAppUI)
-
-	DescribeReleaseLabelInput_ReleaseLabel = DescribeReleaseLabelInput.AddMember("ReleaseLabel", _String)
-
-	DescribeReleaseLabelInput_NextToken = DescribeReleaseLabelInput.AddMember("NextToken", _String)
-
-	DescribeReleaseLabelInput_MaxResults = DescribeReleaseLabelInput.AddMember("MaxResults", _MaxResultsNumber)
-
-	DescribeReleaseLabelOutput_ReleaseLabel = DescribeReleaseLabelOutput.AddMember("ReleaseLabel", _String)
-
-	DescribeReleaseLabelOutput_Applications = DescribeReleaseLabelOutput.AddMember("Applications", _SimplifiedApplicationList)
-
-	DescribeReleaseLabelOutput_NextToken = DescribeReleaseLabelOutput.AddMember("NextToken", _String)
-
-	DescribeReleaseLabelOutput_AvailableOSReleases = DescribeReleaseLabelOutput.AddMember("AvailableOSReleases", _OSReleaseList)
-
-	DescribeSecurityConfigurationInput_Name = DescribeSecurityConfigurationInput.AddMember("Name", _XmlString)
-
-	DescribeSecurityConfigurationOutput_Name = DescribeSecurityConfigurationOutput.AddMember("Name", _XmlString)
-
-	DescribeSecurityConfigurationOutput_SecurityConfiguration = DescribeSecurityConfigurationOutput.AddMember("SecurityConfiguration", _String)
-
-	DescribeSecurityConfigurationOutput_CreationDateTime = DescribeSecurityConfigurationOutput.AddMember("CreationDateTime", _Date)
-
-	DescribeStepInput_ClusterId = DescribeStepInput.AddMember("ClusterId", _ClusterId)
-
-	DescribeStepInput_StepId = DescribeStepInput.AddMember("StepId", _StepId)
-
-	DescribeStepOutput_Step = DescribeStepOutput.AddMember("Step", Step)
-
-	DescribeStudioInput_StudioId = DescribeStudioInput.AddMember("StudioId", _XmlStringMaxLen256)
-
-	DescribeStudioOutput_Studio = DescribeStudioOutput.AddMember("Studio", Studio)
-
-	GetAutoTerminationPolicyInput_ClusterId = GetAutoTerminationPolicyInput.AddMember("ClusterId", _ClusterId)
-
-	GetAutoTerminationPolicyOutput_AutoTerminationPolicy = GetAutoTerminationPolicyOutput.AddMember("AutoTerminationPolicy", AutoTerminationPolicy)
-
-	GetBlockPublicAccessConfigurationOutput_BlockPublicAccessConfiguration = GetBlockPublicAccessConfigurationOutput.AddMember("BlockPublicAccessConfiguration", BlockPublicAccessConfiguration)
-
-	GetBlockPublicAccessConfigurationOutput_BlockPublicAccessConfigurationMetadata = GetBlockPublicAccessConfigurationOutput.AddMember("BlockPublicAccessConfigurationMetadata", BlockPublicAccessConfigurationMetadata)
-
-	GetClusterSessionCredentialsInput_ClusterId = GetClusterSessionCredentialsInput.AddMember("ClusterId", _XmlStringMaxLen256)
-
-	GetClusterSessionCredentialsInput_ExecutionRoleArn = GetClusterSessionCredentialsInput.AddMember("ExecutionRoleArn", _ArnType)
-
-	GetClusterSessionCredentialsOutput_Credentials = GetClusterSessionCredentialsOutput.AddMember("Credentials", Credentials)
-
-	GetClusterSessionCredentialsOutput_ExpiresAt = GetClusterSessionCredentialsOutput.AddMember("ExpiresAt", _Date)
-
-	GetManagedScalingPolicyInput_ClusterId = GetManagedScalingPolicyInput.AddMember("ClusterId", _ClusterId)
-
-	GetManagedScalingPolicyOutput_ManagedScalingPolicy = GetManagedScalingPolicyOutput.AddMember("ManagedScalingPolicy", ManagedScalingPolicy)
-
-	GetOnClusterAppUIPresignedURLInput_ClusterId = GetOnClusterAppUIPresignedURLInput.AddMember("ClusterId", _XmlStringMaxLen256)
-
-	GetOnClusterAppUIPresignedURLInput_OnClusterAppUIType = GetOnClusterAppUIPresignedURLInput.AddMember("OnClusterAppUIType", OnClusterAppUIType)
-
-	GetOnClusterAppUIPresignedURLInput_ApplicationId = GetOnClusterAppUIPresignedURLInput.AddMember("ApplicationId", _XmlStringMaxLen256)
-
-	GetOnClusterAppUIPresignedURLInput_DryRun = GetOnClusterAppUIPresignedURLInput.AddMember("DryRun", _BooleanObject)
-
-	GetOnClusterAppUIPresignedURLInput_ExecutionRoleArn = GetOnClusterAppUIPresignedURLInput.AddMember("ExecutionRoleArn", _ArnType)
-
-	GetOnClusterAppUIPresignedURLOutput_PresignedURLReady = GetOnClusterAppUIPresignedURLOutput.AddMember("PresignedURLReady", _Boolean)
-
-	GetOnClusterAppUIPresignedURLOutput_PresignedURL = GetOnClusterAppUIPresignedURLOutput.AddMember("PresignedURL", _XmlString)
-
-	GetPersistentAppUIPresignedURLInput_PersistentAppUIId = GetPersistentAppUIPresignedURLInput.AddMember("PersistentAppUIId", _XmlStringMaxLen256)
-
-	GetPersistentAppUIPresignedURLInput_PersistentAppUIType = GetPersistentAppUIPresignedURLInput.AddMember("PersistentAppUIType", PersistentAppUIType)
-
-	GetPersistentAppUIPresignedURLInput_ApplicationId = GetPersistentAppUIPresignedURLInput.AddMember("ApplicationId", _XmlStringMaxLen256)
-
-	GetPersistentAppUIPresignedURLInput_AuthProxyCall = GetPersistentAppUIPresignedURLInput.AddMember("AuthProxyCall", _BooleanObject)
-
-	GetPersistentAppUIPresignedURLInput_ExecutionRoleArn = GetPersistentAppUIPresignedURLInput.AddMember("ExecutionRoleArn", _ArnType)
-
-	GetPersistentAppUIPresignedURLOutput_PresignedURLReady = GetPersistentAppUIPresignedURLOutput.AddMember("PresignedURLReady", _Boolean)
-
-	GetPersistentAppUIPresignedURLOutput_PresignedURL = GetPersistentAppUIPresignedURLOutput.AddMember("PresignedURL", _XmlString)
-
-	GetSessionEndpointInput_ClusterId = GetSessionEndpointInput.AddMember("ClusterId", _ClusterId)
-
-	GetSessionEndpointInput_SessionId = GetSessionEndpointInput.AddMember("SessionId", _SessionId)
-
-	GetSessionEndpointOutput_Endpoint = GetSessionEndpointOutput.AddMember("Endpoint", _XmlString)
-
-	GetSessionEndpointOutput_AuthToken = GetSessionEndpointOutput.AddMember("AuthToken", _SensitiveString)
-
-	GetSessionEndpointOutput_AuthTokenExpirationTime = GetSessionEndpointOutput.AddMember("AuthTokenExpirationTime", _Date)
-
-	GetSessionEndpointOutput_Credentials = GetSessionEndpointOutput.AddMember("Credentials", Credentials)
-
-	GetSessionInput_ClusterId = GetSessionInput.AddMember("ClusterId", _ClusterId)
-
-	GetSessionInput_SessionId = GetSessionInput.AddMember("SessionId", _SessionId)
-
-	GetSessionOutput_Session = GetSessionOutput.AddMember("Session", Session)
-
-	GetStudioSessionMappingInput_StudioId = GetStudioSessionMappingInput.AddMember("StudioId", _XmlStringMaxLen256)
-
-	GetStudioSessionMappingInput_IdentityId = GetStudioSessionMappingInput.AddMember("IdentityId", _XmlStringMaxLen256)
-
-	GetStudioSessionMappingInput_IdentityName = GetStudioSessionMappingInput.AddMember("IdentityName", _XmlStringMaxLen256)
-
-	GetStudioSessionMappingInput_IdentityType = GetStudioSessionMappingInput.AddMember("IdentityType", IdentityType)
-
-	GetStudioSessionMappingOutput_SessionMapping = GetStudioSessionMappingOutput.AddMember("SessionMapping", SessionMappingDetail)
-
-	ListBootstrapActionsInput_ClusterId = ListBootstrapActionsInput.AddMember("ClusterId", _ClusterId)
-
-	ListBootstrapActionsInput_Marker = ListBootstrapActionsInput.AddMember("Marker", _Marker)
-
-	ListBootstrapActionsOutput_BootstrapActions = ListBootstrapActionsOutput.AddMember("BootstrapActions", _CommandList)
-
-	ListBootstrapActionsOutput_Marker = ListBootstrapActionsOutput.AddMember("Marker", _Marker)
-
-	ListClustersInput_CreatedAfter = ListClustersInput.AddMember("CreatedAfter", _Date)
-
-	ListClustersInput_CreatedBefore = ListClustersInput.AddMember("CreatedBefore", _Date)
-
-	ListClustersInput_ClusterStates = ListClustersInput.AddMember("ClusterStates", _ClusterStateList)
-
-	ListClustersInput_Marker = ListClustersInput.AddMember("Marker", _Marker)
-
-	ListClustersOutput_Clusters = ListClustersOutput.AddMember("Clusters", _ClusterSummaryList)
-
-	ListClustersOutput_Marker = ListClustersOutput.AddMember("Marker", _Marker)
-
-	ListInstanceFleetsInput_ClusterId = ListInstanceFleetsInput.AddMember("ClusterId", _ClusterId)
-
-	ListInstanceFleetsInput_Marker = ListInstanceFleetsInput.AddMember("Marker", _Marker)
-
-	ListInstanceFleetsOutput_InstanceFleets = ListInstanceFleetsOutput.AddMember("InstanceFleets", _InstanceFleetList)
-
-	ListInstanceFleetsOutput_Marker = ListInstanceFleetsOutput.AddMember("Marker", _Marker)
-
-	ListInstanceGroupsInput_ClusterId = ListInstanceGroupsInput.AddMember("ClusterId", _ClusterId)
-
-	ListInstanceGroupsInput_Marker = ListInstanceGroupsInput.AddMember("Marker", _Marker)
-
-	ListInstanceGroupsOutput_InstanceGroups = ListInstanceGroupsOutput.AddMember("InstanceGroups", _InstanceGroupList)
-
-	ListInstanceGroupsOutput_Marker = ListInstanceGroupsOutput.AddMember("Marker", _Marker)
-
-	ListInstancesInput_ClusterId = ListInstancesInput.AddMember("ClusterId", _ClusterId)
-
-	ListInstancesInput_InstanceGroupId = ListInstancesInput.AddMember("InstanceGroupId", _InstanceGroupId)
-
-	ListInstancesInput_InstanceGroupTypes = ListInstancesInput.AddMember("InstanceGroupTypes", _InstanceGroupTypeList)
-
-	ListInstancesInput_InstanceFleetId = ListInstancesInput.AddMember("InstanceFleetId", _InstanceFleetId)
-
-	ListInstancesInput_InstanceFleetType = ListInstancesInput.AddMember("InstanceFleetType", InstanceFleetType)
-
-	ListInstancesInput_InstanceStates = ListInstancesInput.AddMember("InstanceStates", _InstanceStateList)
-
-	ListInstancesInput_Marker = ListInstancesInput.AddMember("Marker", _Marker)
-
-	ListInstancesOutput_Instances = ListInstancesOutput.AddMember("Instances", _InstanceList)
-
-	ListInstancesOutput_Marker = ListInstancesOutput.AddMember("Marker", _Marker)
-
-	ListNotebookExecutionsInput_EditorId = ListNotebookExecutionsInput.AddMember("EditorId", _XmlStringMaxLen256)
-
-	ListNotebookExecutionsInput_Status = ListNotebookExecutionsInput.AddMember("Status", NotebookExecutionStatus)
-
-	ListNotebookExecutionsInput_From = ListNotebookExecutionsInput.AddMember("From", _Date)
-
-	ListNotebookExecutionsInput_To = ListNotebookExecutionsInput.AddMember("To", _Date)
-
-	ListNotebookExecutionsInput_Marker = ListNotebookExecutionsInput.AddMember("Marker", _Marker)
-
-	ListNotebookExecutionsInput_ExecutionEngineId = ListNotebookExecutionsInput.AddMember("ExecutionEngineId", _XmlString)
-
-	ListNotebookExecutionsOutput_NotebookExecutions = ListNotebookExecutionsOutput.AddMember("NotebookExecutions", _NotebookExecutionSummaryList)
-
-	ListNotebookExecutionsOutput_Marker = ListNotebookExecutionsOutput.AddMember("Marker", _Marker)
-
-	ListReleaseLabelsInput_Filters = ListReleaseLabelsInput.AddMember("Filters", ReleaseLabelFilter)
-
-	ListReleaseLabelsInput_NextToken = ListReleaseLabelsInput.AddMember("NextToken", _String)
-
-	ListReleaseLabelsInput_MaxResults = ListReleaseLabelsInput.AddMember("MaxResults", _MaxResultsNumber)
-
-	ListReleaseLabelsOutput_ReleaseLabels = ListReleaseLabelsOutput.AddMember("ReleaseLabels", _StringList)
-
-	ListReleaseLabelsOutput_NextToken = ListReleaseLabelsOutput.AddMember("NextToken", _String)
-
-	ListSecurityConfigurationsInput_Marker = ListSecurityConfigurationsInput.AddMember("Marker", _Marker)
-
-	ListSecurityConfigurationsOutput_SecurityConfigurations = ListSecurityConfigurationsOutput.AddMember("SecurityConfigurations", _SecurityConfigurationList)
-
-	ListSecurityConfigurationsOutput_Marker = ListSecurityConfigurationsOutput.AddMember("Marker", _Marker)
-
-	ListSessionsInput_ClusterId = ListSessionsInput.AddMember("ClusterId", _ClusterId)
-
-	ListSessionsInput_SessionStates = ListSessionsInput.AddMember("SessionStates", _SessionStateList)
-
-	ListSessionsInput_NextToken = ListSessionsInput.AddMember("NextToken", _String)
-
-	ListSessionsInput_MaxResults = ListSessionsInput.AddMember("MaxResults", _MaxResultsNumber)
-
-	ListSessionsOutput_Sessions = ListSessionsOutput.AddMember("Sessions", _SessionList)
-
-	ListSessionsOutput_NextToken = ListSessionsOutput.AddMember("NextToken", _String)
-
-	ListStepsInput_ClusterId = ListStepsInput.AddMember("ClusterId", _ClusterId)
-
-	ListStepsInput_StepStates = ListStepsInput.AddMember("StepStates", _StepStateList)
-
-	ListStepsInput_StepIds = ListStepsInput.AddMember("StepIds", _XmlStringList)
-
-	ListStepsInput_Marker = ListStepsInput.AddMember("Marker", _Marker)
-
-	ListStepsOutput_Steps = ListStepsOutput.AddMember("Steps", _StepSummaryList)
-
-	ListStepsOutput_Marker = ListStepsOutput.AddMember("Marker", _Marker)
-
-	ListStudioSessionMappingsInput_StudioId = ListStudioSessionMappingsInput.AddMember("StudioId", _XmlStringMaxLen256)
-
-	ListStudioSessionMappingsInput_IdentityType = ListStudioSessionMappingsInput.AddMember("IdentityType", IdentityType)
-
-	ListStudioSessionMappingsInput_Marker = ListStudioSessionMappingsInput.AddMember("Marker", _Marker)
-
-	ListStudioSessionMappingsOutput_SessionMappings = ListStudioSessionMappingsOutput.AddMember("SessionMappings", _SessionMappingSummaryList)
-
-	ListStudioSessionMappingsOutput_Marker = ListStudioSessionMappingsOutput.AddMember("Marker", _Marker)
-
-	ListStudiosInput_Marker = ListStudiosInput.AddMember("Marker", _Marker)
-
-	ListStudiosOutput_Studios = ListStudiosOutput.AddMember("Studios", _StudioSummaryList)
-
-	ListStudiosOutput_Marker = ListStudiosOutput.AddMember("Marker", _Marker)
-
-	ListSupportedInstanceTypesInput_ReleaseLabel = ListSupportedInstanceTypesInput.AddMember("ReleaseLabel", _String)
-
-	ListSupportedInstanceTypesInput_Marker = ListSupportedInstanceTypesInput.AddMember("Marker", _String)
-
-	ListSupportedInstanceTypesOutput_SupportedInstanceTypes = ListSupportedInstanceTypesOutput.AddMember("SupportedInstanceTypes", _SupportedInstanceTypesList)
-
-	ListSupportedInstanceTypesOutput_Marker = ListSupportedInstanceTypesOutput.AddMember("Marker", _String)
-
-	ModifyClusterInput_ClusterId = ModifyClusterInput.AddMember("ClusterId", _String)
-
-	ModifyClusterInput_StepConcurrencyLevel = ModifyClusterInput.AddMember("StepConcurrencyLevel", _Integer)
-
-	ModifyClusterInput_ExtendedSupport = ModifyClusterInput.AddMember("ExtendedSupport", _BooleanObject)
-
-	ModifyClusterOutput_StepConcurrencyLevel = ModifyClusterOutput.AddMember("StepConcurrencyLevel", _Integer)
-
-	ModifyClusterOutput_ExtendedSupport = ModifyClusterOutput.AddMember("ExtendedSupport", _BooleanObject)
-
-	ModifyInstanceFleetInput_ClusterId = ModifyInstanceFleetInput.AddMember("ClusterId", _ClusterId)
-
-	ModifyInstanceFleetInput_InstanceFleet = ModifyInstanceFleetInput.AddMember("InstanceFleet", InstanceFleetModifyConfig)
-
-	ModifyInstanceGroupsInput_ClusterId = ModifyInstanceGroupsInput.AddMember("ClusterId", _ClusterId)
-
-	ModifyInstanceGroupsInput_InstanceGroups = ModifyInstanceGroupsInput.AddMember("InstanceGroups", _InstanceGroupModifyConfigList)
-
-	PutAutoScalingPolicyInput_ClusterId = PutAutoScalingPolicyInput.AddMember("ClusterId", _ClusterId)
-
-	PutAutoScalingPolicyInput_InstanceGroupId = PutAutoScalingPolicyInput.AddMember("InstanceGroupId", _InstanceGroupId)
-
-	PutAutoScalingPolicyInput_AutoScalingPolicy = PutAutoScalingPolicyInput.AddMember("AutoScalingPolicy", AutoScalingPolicy)
-
-	PutAutoScalingPolicyOutput_ClusterId = PutAutoScalingPolicyOutput.AddMember("ClusterId", _ClusterId)
-
-	PutAutoScalingPolicyOutput_InstanceGroupId = PutAutoScalingPolicyOutput.AddMember("InstanceGroupId", _InstanceGroupId)
-
-	PutAutoScalingPolicyOutput_AutoScalingPolicy = PutAutoScalingPolicyOutput.AddMember("AutoScalingPolicy", AutoScalingPolicyDescription)
-
-	PutAutoScalingPolicyOutput_ClusterArn = PutAutoScalingPolicyOutput.AddMember("ClusterArn", _ArnType)
-
-	PutAutoTerminationPolicyInput_ClusterId = PutAutoTerminationPolicyInput.AddMember("ClusterId", _ClusterId)
-
-	PutAutoTerminationPolicyInput_AutoTerminationPolicy = PutAutoTerminationPolicyInput.AddMember("AutoTerminationPolicy", AutoTerminationPolicy)
-
-	PutBlockPublicAccessConfigurationInput_BlockPublicAccessConfiguration = PutBlockPublicAccessConfigurationInput.AddMember("BlockPublicAccessConfiguration", BlockPublicAccessConfiguration)
-
-	PutManagedScalingPolicyInput_ClusterId = PutManagedScalingPolicyInput.AddMember("ClusterId", _ClusterId)
-
-	PutManagedScalingPolicyInput_ManagedScalingPolicy = PutManagedScalingPolicyInput.AddMember("ManagedScalingPolicy", ManagedScalingPolicy)
-
-	RemoveAutoScalingPolicyInput_ClusterId = RemoveAutoScalingPolicyInput.AddMember("ClusterId", _ClusterId)
-
-	RemoveAutoScalingPolicyInput_InstanceGroupId = RemoveAutoScalingPolicyInput.AddMember("InstanceGroupId", _InstanceGroupId)
-
-	RemoveAutoTerminationPolicyInput_ClusterId = RemoveAutoTerminationPolicyInput.AddMember("ClusterId", _ClusterId)
-
-	RemoveManagedScalingPolicyInput_ClusterId = RemoveManagedScalingPolicyInput.AddMember("ClusterId", _ClusterId)
-
-	RemoveTagsInput_ResourceId = RemoveTagsInput.AddMember("ResourceId", _ResourceId)
-
-	RemoveTagsInput_TagKeys = RemoveTagsInput.AddMember("TagKeys", _StringList)
-
-	RemoveTagsInput_ClusterId = RemoveTagsInput.AddMember("ClusterId", _ClusterId)
-
-	RunJobFlowInput_Name = RunJobFlowInput.AddMember("Name", _XmlStringMaxLen256)
-
-	RunJobFlowInput_LogUri = RunJobFlowInput.AddMember("LogUri", _XmlString)
-
-	RunJobFlowInput_LogEncryptionKmsKeyId = RunJobFlowInput.AddMember("LogEncryptionKmsKeyId", _XmlString)
-
-	RunJobFlowInput_AdditionalInfo = RunJobFlowInput.AddMember("AdditionalInfo", _XmlString)
-
-	RunJobFlowInput_AmiVersion = RunJobFlowInput.AddMember("AmiVersion", _XmlStringMaxLen256)
-
-	RunJobFlowInput_ReleaseLabel = RunJobFlowInput.AddMember("ReleaseLabel", _XmlStringMaxLen256)
-
-	RunJobFlowInput_Instances = RunJobFlowInput.AddMember("Instances", JobFlowInstancesConfig)
-
-	RunJobFlowInput_Steps = RunJobFlowInput.AddMember("Steps", _StepConfigList)
-
-	RunJobFlowInput_StepExecutionRoleArn = RunJobFlowInput.AddMember("StepExecutionRoleArn", _ArnType)
-
-	RunJobFlowInput_BootstrapActions = RunJobFlowInput.AddMember("BootstrapActions", _BootstrapActionConfigList)
-
-	RunJobFlowInput_SupportedProducts = RunJobFlowInput.AddMember("SupportedProducts", _SupportedProductsList)
-
-	RunJobFlowInput_NewSupportedProducts = RunJobFlowInput.AddMember("NewSupportedProducts", _NewSupportedProductsList)
-
-	RunJobFlowInput_Applications = RunJobFlowInput.AddMember("Applications", _ApplicationList)
-
-	RunJobFlowInput_Configurations = RunJobFlowInput.AddMember("Configurations", _ConfigurationList)
-
-	RunJobFlowInput_VisibleToAllUsers = RunJobFlowInput.AddMember("VisibleToAllUsers", _Boolean)
-
-	RunJobFlowInput_JobFlowRole = RunJobFlowInput.AddMember("JobFlowRole", _XmlString)
-
-	RunJobFlowInput_ServiceRole = RunJobFlowInput.AddMember("ServiceRole", _XmlString)
-
-	RunJobFlowInput_Tags = RunJobFlowInput.AddMember("Tags", _TagList)
-
-	RunJobFlowInput_SecurityConfiguration = RunJobFlowInput.AddMember("SecurityConfiguration", _XmlString)
-
-	RunJobFlowInput_AutoScalingRole = RunJobFlowInput.AddMember("AutoScalingRole", _XmlString)
-
-	RunJobFlowInput_ScaleDownBehavior = RunJobFlowInput.AddMember("ScaleDownBehavior", ScaleDownBehavior)
-
-	RunJobFlowInput_CustomAmiId = RunJobFlowInput.AddMember("CustomAmiId", _XmlStringMaxLen256)
-
-	RunJobFlowInput_EbsRootVolumeSize = RunJobFlowInput.AddMember("EbsRootVolumeSize", _Integer)
-
-	RunJobFlowInput_RepoUpgradeOnBoot = RunJobFlowInput.AddMember("RepoUpgradeOnBoot", RepoUpgradeOnBoot)
-
-	RunJobFlowInput_KerberosAttributes = RunJobFlowInput.AddMember("KerberosAttributes", KerberosAttributes)
-
-	RunJobFlowInput_StepConcurrencyLevel = RunJobFlowInput.AddMember("StepConcurrencyLevel", _Integer)
-
-	RunJobFlowInput_ManagedScalingPolicy = RunJobFlowInput.AddMember("ManagedScalingPolicy", ManagedScalingPolicy)
-
-	RunJobFlowInput_PlacementGroupConfigs = RunJobFlowInput.AddMember("PlacementGroupConfigs", _PlacementGroupConfigList)
-
-	RunJobFlowInput_AutoTerminationPolicy = RunJobFlowInput.AddMember("AutoTerminationPolicy", AutoTerminationPolicy)
-
-	RunJobFlowInput_OSReleaseLabel = RunJobFlowInput.AddMember("OSReleaseLabel", _XmlStringMaxLen256)
-
-	RunJobFlowInput_EbsRootVolumeIops = RunJobFlowInput.AddMember("EbsRootVolumeIops", _Integer)
-
-	RunJobFlowInput_EbsRootVolumeThroughput = RunJobFlowInput.AddMember("EbsRootVolumeThroughput", _Integer)
-
-	RunJobFlowInput_ExtendedSupport = RunJobFlowInput.AddMember("ExtendedSupport", _BooleanObject)
-
-	RunJobFlowInput_MonitoringConfiguration = RunJobFlowInput.AddMember("MonitoringConfiguration", MonitoringConfiguration)
-
-	RunJobFlowInput_SessionEnabled = RunJobFlowInput.AddMember("SessionEnabled", _BooleanObject)
-
-	RunJobFlowOutput_JobFlowId = RunJobFlowOutput.AddMember("JobFlowId", _XmlStringMaxLen256)
-
-	RunJobFlowOutput_ClusterArn = RunJobFlowOutput.AddMember("ClusterArn", _ArnType)
-
-	SetKeepJobFlowAliveWhenNoStepsInput_JobFlowIds = SetKeepJobFlowAliveWhenNoStepsInput.AddMember("JobFlowIds", _XmlStringList)
-
-	SetKeepJobFlowAliveWhenNoStepsInput_KeepJobFlowAliveWhenNoSteps = SetKeepJobFlowAliveWhenNoStepsInput.AddMember("KeepJobFlowAliveWhenNoSteps", _Boolean)
-
-	SetTerminationProtectionInput_JobFlowIds = SetTerminationProtectionInput.AddMember("JobFlowIds", _XmlStringList)
-
-	SetTerminationProtectionInput_TerminationProtected = SetTerminationProtectionInput.AddMember("TerminationProtected", _Boolean)
-
-	SetUnhealthyNodeReplacementInput_JobFlowIds = SetUnhealthyNodeReplacementInput.AddMember("JobFlowIds", _XmlStringList)
-
-	SetUnhealthyNodeReplacementInput_UnhealthyNodeReplacement = SetUnhealthyNodeReplacementInput.AddMember("UnhealthyNodeReplacement", _BooleanObject)
-
-	SetVisibleToAllUsersInput_JobFlowIds = SetVisibleToAllUsersInput.AddMember("JobFlowIds", _XmlStringList)
-
-	SetVisibleToAllUsersInput_VisibleToAllUsers = SetVisibleToAllUsersInput.AddMember("VisibleToAllUsers", _Boolean)
-
-	StartNotebookExecutionInput_EditorId = StartNotebookExecutionInput.AddMember("EditorId", _XmlStringMaxLen256)
-
-	StartNotebookExecutionInput_RelativePath = StartNotebookExecutionInput.AddMember("RelativePath", _XmlString)
-
-	StartNotebookExecutionInput_NotebookExecutionName = StartNotebookExecutionInput.AddMember("NotebookExecutionName", _XmlStringMaxLen256)
-
-	StartNotebookExecutionInput_NotebookParams = StartNotebookExecutionInput.AddMember("NotebookParams", _XmlString)
-
-	StartNotebookExecutionInput_ExecutionEngine = StartNotebookExecutionInput.AddMember("ExecutionEngine", ExecutionEngineConfig)
-
-	StartNotebookExecutionInput_ServiceRole = StartNotebookExecutionInput.AddMember("ServiceRole", _XmlString)
-
-	StartNotebookExecutionInput_NotebookInstanceSecurityGroupId = StartNotebookExecutionInput.AddMember("NotebookInstanceSecurityGroupId", _XmlStringMaxLen256)
-
-	StartNotebookExecutionInput_Tags = StartNotebookExecutionInput.AddMember("Tags", _TagList)
-
-	StartNotebookExecutionInput_NotebookS3Location = StartNotebookExecutionInput.AddMember("NotebookS3Location", NotebookS3LocationFromInput)
-
-	StartNotebookExecutionInput_OutputNotebookS3Location = StartNotebookExecutionInput.AddMember("OutputNotebookS3Location", OutputNotebookS3LocationFromInput)
-
-	StartNotebookExecutionInput_OutputNotebookFormat = StartNotebookExecutionInput.AddMember("OutputNotebookFormat", OutputNotebookFormat)
-
-	StartNotebookExecutionInput_EnvironmentVariables = StartNotebookExecutionInput.AddMember("EnvironmentVariables", _EnvironmentVariablesMap)
-
-	StartNotebookExecutionOutput_NotebookExecutionId = StartNotebookExecutionOutput.AddMember("NotebookExecutionId", _XmlStringMaxLen256)
-
-	StartSessionInput_Name = StartSessionInput.AddMember("Name", _XmlStringMaxLen256)
-
-	StartSessionInput_ClusterId = StartSessionInput.AddMember("ClusterId", _ClusterId)
-
-	StartSessionInput_ExecutionRoleArn = StartSessionInput.AddMember("ExecutionRoleArn", _IAMRoleArn)
-
-	StartSessionInput_EngineConfigurations = StartSessionInput.AddMember("EngineConfigurations", _ConfigurationList)
-
-	StartSessionInput_MonitoringConfiguration = StartSessionInput.AddMember("MonitoringConfiguration", SessionMonitoringConfiguration)
-
-	StartSessionInput_SessionIdleTimeoutInMinutes = StartSessionInput.AddMember("SessionIdleTimeoutInMinutes", _Long)
-
-	StartSessionInput_ClientRequestToken = StartSessionInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	StartSessionInput_Tags = StartSessionInput.AddMember("Tags", _TagList)
-
-	StartSessionOutput_Id = StartSessionOutput.AddMember("Id", _SessionId)
-
-	StartSessionOutput_ClusterId = StartSessionOutput.AddMember("ClusterId", _ClusterId)
-
-	StartSessionOutput_Arn = StartSessionOutput.AddMember("Arn", _ArnType)
-
-	StartSessionOutput_AccountId = StartSessionOutput.AddMember("AccountId", _XmlStringMaxLen256)
-
-	StartSessionOutput_State = StartSessionOutput.AddMember("State", SessionState)
-
-	StopNotebookExecutionInput_NotebookExecutionId = StopNotebookExecutionInput.AddMember("NotebookExecutionId", _XmlStringMaxLen256)
-
-	TerminateJobFlowsInput_JobFlowIds = TerminateJobFlowsInput.AddMember("JobFlowIds", _XmlStringList)
-
-	TerminateSessionInput_ClusterId = TerminateSessionInput.AddMember("ClusterId", _ClusterId)
-
-	TerminateSessionInput_SessionId = TerminateSessionInput.AddMember("SessionId", _SessionId)
-
-	TerminateSessionOutput_ClusterId = TerminateSessionOutput.AddMember("ClusterId", _ClusterId)
-
-	TerminateSessionOutput_SessionId = TerminateSessionOutput.AddMember("SessionId", _SessionId)
-
-	TerminateSessionOutput_State = TerminateSessionOutput.AddMember("State", SessionState)
-
-	UpdateStudioInput_StudioId = UpdateStudioInput.AddMember("StudioId", _XmlStringMaxLen256)
-
-	UpdateStudioInput_Name = UpdateStudioInput.AddMember("Name", _XmlStringMaxLen256)
-
-	UpdateStudioInput_Description = UpdateStudioInput.AddMember("Description", _XmlStringMaxLen256)
-
-	UpdateStudioInput_SubnetIds = UpdateStudioInput.AddMember("SubnetIds", _SubnetIdList)
-
-	UpdateStudioInput_DefaultS3Location = UpdateStudioInput.AddMember("DefaultS3Location", _XmlString)
-
-	UpdateStudioInput_EncryptionKeyArn = UpdateStudioInput.AddMember("EncryptionKeyArn", _XmlString)
-
-	UpdateStudioSessionMappingInput_StudioId = UpdateStudioSessionMappingInput.AddMember("StudioId", _XmlStringMaxLen256)
-
-	UpdateStudioSessionMappingInput_IdentityId = UpdateStudioSessionMappingInput.AddMember("IdentityId", _XmlStringMaxLen256)
-
-	UpdateStudioSessionMappingInput_IdentityName = UpdateStudioSessionMappingInput.AddMember("IdentityName", _XmlStringMaxLen256)
-
-	UpdateStudioSessionMappingInput_IdentityType = UpdateStudioSessionMappingInput.AddMember("IdentityType", IdentityType)
-
-	UpdateStudioSessionMappingInput_SessionPolicyArn = UpdateStudioSessionMappingInput.AddMember("SessionPolicyArn", _XmlStringMaxLen256)
-
+const ns = "com.amazonaws.emr"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e3Uvi,
+	e6iaY,
+	e0kft,
+	eJ5jq,
+	e89H7,
+	eaUQE,
+	edjYs,
+	edvHQ,
+	ehZIS,
+	eSDuS,
+	eqRyP,
+	eTPUB,
+	etCXn,
+	eRDUO,
+	eOmBm,
+	eQkZZ,
+	es4wE,
+	eObdW,
+	eMZKm,
+	ekfSI,
+	eDHwl,
+	erVVF,
+	eNnZE,
+	eLY7h,
+	eisec,
+	etFkt,
+	edSlP,
+	elwZ4,
+	e05wP,
+	e3fQM,
+	efDqI,
+	eJ7zQ,
+	ejhBq,
+	ec2Sd,
+	eqE7M,
+	esIYx,
+	eIIRz,
+	erR1O,
+	eR5oh,
+	etiBp,
+	eH1dv,
+	ehfzD,
+	e51bk,
+	ecagD,
+	eYwiZ,
+	eATvO,
+	eBu1r,
+	e5IbQ,
+	e7D43,
+	eOfyY,
+	exEv2,
+	eERVr,
+	esQWu,
+	e37Zp,
+	eFwM0,
+	e71F6,
+	e8xLv,
+	eOCgn,
+	eVLY3,
+	ejvCU,
+	eya8d,
+	eOvqJ,
+	eqFPZ,
+	es3TM,
+	e5LxE,
+	eLG7i,
+	ecMOW,
+	eItJN,
+	erhKV, exSnA,
+	eUaiy, eeB5z, eQ2L4, elX3n, eZ6xn,
+	eYgS2, eMRDk, ea9MN, egoW2,
+	eDHGW, e5uEF, eUG4k, eQ1Wb, evcb8,
+	ezHcs, e6yKz,
+	eUcDb,
+	eYx7F, eWkSv, e9vjf,
+	eHInX, eAO9t, euBE9,
+	emJqL, eoaa6, eiNp2, e5qJH,
+	esgNq, eLQK9, eKJyy, eS8Fp, eZlWA, eG4o2, egDxX,
+	e9A6O, eZPHm, e9ljs,
+	eUaY7, ep2h1, eDwN3, eeaFo,
+	eV9yB, eZ2lu, e2qsf,
+	etWNf, eueaW,
+	eH49T, eTTdJ, eYmJd, e84l2, eNaqg, ewTFb,
+	eInal, e9ZfB, ecQGB,
+	eQ92R,
+	e3f4g,
+	e197W, e0aQs, et4xq,
+	ec9Ml, e2VJX,
+	edkf7, ecXBM,
+	eufdo, eEwuL,
+	eAwvD, eMdO8, eiz6w, e5LxL,
+	eZSx7, eFaHr,
+	eoHNo, e7pfd, eSRtH,
+	edzfO,
+	eU0WH, e8eW2, eN0CY, eyIMY, eBghu, e3Ywb, eu7Ov, e6p4D, evWxG, eJlvX,
+	ewsiI, eay6A, e5ADk, e6EMe, e3YAX, ecrHL,
+	eHpqn, eaxtm, e4jVq, eXMEE, ekQIp, e2cFD, e0mre, ei17y, eEqNi, egJMU, efvjg, ezRaY, eqRb3, e9i3h, et7B8, eSDIV, eUqao, ebLH3, eQbuU, e8haK, eVbGF, e4DTS, ePS4L, eu3Jx, eSU8K, ezKf0, e94w1, eF5bT, erOyO, e1aCo, elnV5, eaB6Y, e641a, eR3AZ, eDFF2, eJ13g, e8827, eNdbZ,
+	eccpY,
+	eWbHt, ej9yY, ep5Pn, enKWo, eJQlT, emFrQ, ec1nA, ezoVx,
+	e4HtN, eID5l, e6djo,
+	eVEzu, e4hkq, eMlTV, ecPQ5, e88Ya, eApIn, enE2N, eS69L, eS3FF,
+	eQCjF, eFxuA,
+	eJYuu, eAQCa, ecqgv, eyqVY, ekquR,
+	eMPTG, e9mB8, e0hNL, eiQP4, eBi2x, ec2Xl, ewrI7,
+	eDdLU, e33ek,
+	e5V2c, e1t70, e7iCr, ezZYH,
+	e1xTz, eh7SI, eIJHT, efoS5,
+	evJIL, eOQhf,
+	ebUk0, ebLIg, eWMIJ, ewygN, et4q8,
+	ecd6s, ereyM, e8IxX, eElm3, exwWW, eO610,
+	eJLoJ, e7qDj, eA3Ru, eQ2R5,
+	e50Se, eu61g, eksc7, eoSQw,
+	emPSQ, e8PaL,
+	erXRE, eNc7w,
+	eC5T6, e38B5,
+	eLagr,
+	eF2IA, eHH7f, esTLK,
+	ey7ru, esG0v, etFbR,
+	eKAVQ, et9vE,
+	eGNrO, emuDb,
+	eIVNM, erUdG, eXg15,
+	eEIM6, eQRjl, e4YiT,
+	epwi1, eTKtm,
+	eDVLo, ehtf2, eq1UC, eZncH, eyGRK, ejDIX, eXD86, eDzxb, e5vPA, ethhR, erG5t, e4W69,
+	e9N4D, eDBAC,
+	etXmH, efuVJ,
+	eFHLq, e8u6x,
+	eWxvw, eH08L, ed5lv,
+	ew8IN,
+	eyyWz, eGnRf,
+	eIqub, eqsWr, e0PE8, eA3w4,
+	eiseZ, e33cS,
+	euPT3,
+	eKFng, e62sw, emvJD, e5VLt, esiwL,
+	eGbP1, eU6f5,
+	eCauj, egtjk, ewHZL, eQwZE,
+	eCA4B,
+	eFiV5, ewNwg, ep608, e6GNR, eH2MV,
+	egO0X, eBkkn, ermC4, et0WB, eX7o0,
+	eMBZB,
+	ewLQg, eWYwE, eSTtL,
+	eslOQ, eBTTz, efpVb,
+	ekKj0, eTqdy, eUmvd, enOoQ, eHdLy, ewWQK, eGrRK, eiPJN, eEhmu, e9EJu, etB1t, eZowU, eiIqQ,
+	eAFLq, eBbEn, ekFPE,
+	eGxQ2, eShVT, eOoJ9, ew96b, eNiFP, eBHFd, eXkXZ, eyCJh, eDky7, e5QNO, eXuv9, eeXXU, eLAn9,
+	ejSOv, e1Db0, eyrji, e1LP2, evk7D, e3Ap3, e1vj4, eY9ym, ex9Vs,
+	e0nmp, e1IWY,
+	eLlzY,
+	eKYdE, eQUoG,
+	ec2Im, eywmf, eN5tb, ewvBB, eJSPN, e56cE, eUXia,
+	eCY7f, e6cOI, e2r72,
+	ec86n, ezdZS, eXYx0,
+	euBQR, eFfjT, edmef, efLrQ, edrFK, e7wBc, ekfXq, exetE, e7IWo,
+	e02Eu, erRE2, eDqtA,
+	exJjl, eVkNw, eHi4W, emYxq, eAq56,
+	eveNW, eTvXv, eQj3o, eYhfK,
+	ehZyi, elNBG, evo0t, etLe3,
+	eP8Yg, enAwm, e4sOC, ei9Oh,
+	e5RR0, eMNsa, eaOYi, evCUM, ezBNF, e3vi1, eSCzI, eaeZs, eTj2m, enxWM, eOZaV, edMlB, eIiwK, eNOJK, e5xb2, epNRW, edHS9, eVrMB, eQZiN,
+	e9YLz, eD6xH, eIWPd, eF8NW, eFBYS, eAnip, eywHz, eY6a7, e3GkC, ef16B, e4YRj,
+	eslje, eAGr6,
+	eSQGR, eYqd1, e57mI, eq6x7, eSp0c, eyT1A, eVutm, eVX92, euMm5, eoIF7, eNsG9, eDdrp, eOLKk, eLb3A, eZs1R, ejNQU,
+	eJx8s, eKbAw,
+	eCdlF,
+	e2FUz, eSUAD,
+	eOPBe, eEyDP,
+	eeP52, eIFU7, efbSi, etToh, e3ivQ, eI1Er, e4jW5,
+	eLJ8k, edrD2,
+	ea9NO, eNzvr, eW7PP, eMdfd, eVRMQ, ei5rE, e5S8u, e6kBT, eMt2p, eutRM, eLBiN, eKi0s,
+	e6gmK, eDugf, eV5rr,
+	ejcsd, eul38, eAlsh, e6IX0, ewOpA,
+	eFxS5, eMnqB, e256c, eGGOd,
+	ejVTO, e0H78, eW2Zt, eyscM,
+	eJ7xa, eTk1l, eqTDZ, eBWfS,
+	eVwid, eRU93,
+	eIBhK,
+	eoo4W, e8beU,
+	eSamI, ehCdq, eIU7s, eumhI,
+	ePIx7, ecp1K, e4NIZ, eLY5H,
+	eU9t0, embuD, err62, em8PY, ez8gA, eDf5o,
+	eBj1I, egwgJ, eWhMV,
+	eSNRH, eeCAB, e2p22, eNjod, eXnCj, eoyLa,
+	eYKbD, eI1i4,
+	egriZ, e4Xju, eGQRn, ePwz8,
+	eaH56, ek83J, ej3PT, ey2ky,
+	enZp0,
+	eL0FC, e0EAv, eYla3, ewOeU, e1tu2, epSJl, ey5KY, eSLeS, eRevk,
+	e9LiO, egkIE,
+	eOXVn, e4OMo, ebhMA, evZU0, e7BkR, eL6pb, eRzkK, egTVr, eGqJy, egkMq,
+	eAoMJ, em8Wr,
+	eaffA,
+	ez2Rg,
+	ew1MU, evx6u,
+	eZR0K, eWn7q, eiqIo,
+	eo2NA, eRM8Z, eF5uB, eyHcu, e8SXi, e1NTb, esZtN, eHOH2, e1K22, e5DYl, eEThu, eMDlB, etoM2, eIjKi, eVwPf, eY5QI,
+	ejymM, e8VyE,
+	exQJK, evDB9, eF6ml, eGWO1, eX2kB, elUXv, ea81p, ejLlx, e99jo,
+	eFumY, emoqU,
+	efXxE, ewRWJ, eQEsj, eHpkh, eQkeX, eYCIp, eiZ3K,
+	ei3OU, euuGW, ePe6W, eAEvP, eMMx5, eY6lQ, eDSyx, eSAtl, e6dDI, eyciT, eFdP2, etYdQ, e1SO9, elLlu, ebliS, e1SER, ejTGj, ekdcb, eQdaa,
+	eJeHp, eiOKT, eOfVM, ekVjh, e8S7P, e6ckE, epTnq, edgB6, eQ3Eb, e6R0D, eYxvK, e7Rwt, e3TnV, ezItL, ehFAN,
+	eiMhp, eVRrw, e2ZPp, eNYuF, efukH, elxeG,
+	eFxAN, eKIKz, eqZCp,
+	e6LPT, exmT7,
+	eNyb9,
+	eRHSF, eVYZF, eaVUq, eOttM,
+	eU6kT, eBQLN, eyCvy,
+	eCv8J, ems4q, ejrd2,
+	ezHjc, eCN3i, eyDiw, eozhp,
+	ehAv0,
+	e6GNX, e7UW2, en8Uu, ebefQ,
+	ePJ8K,
+	evUYN, eDwdP, eMX38,
+	eH7Ay,
+	eLm9E, eOudY, ekQCi,
+	eal0A, eohsS,
+	et5pA, eufmG, e2sPP,
+	evEmQ, eVsRQ,
+	e7QJu,
+	eLtx2, eHkWL, eNztH, eMhB5, ex17v, efsmc, erIbM, eBJYl, eZ1tY, e2EzX, eSOIG, ejPS7, eh2cs, eqdDq, edmKu, efV1K, eR3Ty, eHejq,
+	eAZ4R, eLju1, esChq, e3DaT, eqm65, e5pJ4, eiiDW, efMnL, ebJhE, eqd1a, eRyuE,
+	edica, esFj8, eAQie, eP3Qo, e51FP, ek8UC, eqwia, eTwzk, e3Vmu,
+	ehOHj, eSjot,
+	elhmb, eYlTb, eCtwn,
+	e8h1g, e1Oy9, eNLPK,
+	e5ITm, ecUK9, eZvDA, efuZY, e7Alq, eizPR, eqGTt,
+	ez1bp, eHhBf, eDOH9, eSFtb,
+	e1cYl, ePQT6, e4GNT,
+	eaLEV, edzRK,
+	eAUtJ, eR1vY, eeNxL,
+	epBLc, edJZT, eHWjC,
+	e3jiJ, eqN9h, e05LL, epVZv,
+	eC5Ls,
+	edbTs, eoN2E,
+	enR7l, e4F9J,
+	ePc3u, eQWlI,
+	esMaK, eGjHd, erhoP,
+	eTn9W, eOW25, eyiBC,
+	eDmqh, eENrH, ei3X6, e18ZY, eU6R8, eiEnL, e4SFl, e6E9p, eZhz5,
+	edPDX, ekKFX, eNs4l, eerGA,
+	eNJ0B, eVTcj,
+	eVhVh, ecy15, emHLp,
+	edo2I, esCvq,
+	eq6fB, eDoar, eEB6v, e31mj, etBLz,
+	etShf, eFV76, eUice,
+	eG7Zg,
+	e6b0Q, e6Ipq, eiisP,
+	eehCT, eLUWN,
+	eUavg, eVC0E, eAYCv, ejxai,
+	eq7tK, eXOop, eYDZW,
+	eGsAA, eyYaW, eNkkS,
+	eE2WC, elYW9, e5y3V,
+	eeUog,
+	eTa6U, eAlaV,
+	evj7c, efSgv, eiF8y,
+	eiPZK, e42Di, emrr8,
+	eMoP1, e7Gt6, efWti,
+	eb5uM, epwoE, eWh1n,
+	egxe5, eJEfk, eyZa7, ea41i, e1YJk,
+	eFToX, erudI,
+	eRpKO, eKCF1, eGHx8,
+	ehzSA, eAidI,
+	e8qnX, erzcU, evvDg,
+	eUCEj, ek62a,
+	e3463, e4sxt, ewDh2,
+	eSoDS, emMXt,
+	eoSOf,
+	eWNYN, eCnpZ, elRD3, ecWQI, ejGor, eQ72E, eiKsH, excjv, ensA7, ej3zw, eZbuH, eZjMX, eidAE, eGJhN, eitpV, eEggK, e13a6, evJwJ, eZ1Ue, eArsu,
+	esuyp, elhKF, e9yhG, eHdru, ecI78, ef7pt,
+	em8VT,
+	eL4Vb, e5vNf,
+	e4Yud, eciwy, eo8Ne,
+	eU5xG, eQYy7, ekAnw, e1mMI, eGByw, eVPcQ, eY7F7, eX6n6,
+	eQUeQ, exefC, e2hTj, eg0fh, eoywJ, eNjm8, eyu0t,
+	e0zVj, eqL15,
+	eop6f, eAiTq, e87FF, evKHZ,
+	eyFgh, eJzEI, exV0h, eiqME, ey6lS,
+	eTjZQ, e4InT, etW79, eVfv5, ecetx, e7lnr, eRruW, eQza3, ehscd,
+	errTs, evxnH,
+	ew71B, eifsG, eTvSI,
+	eAJwP, eEgrH, eh8tT, e2GMD,
+	efnjU, eGEzn, eOo17,
+	eHz3C, eazby,
+	eZfKH, ehfzR, ei22X, eEmpu, egHuH, epI6O,
+	exFby, eVT9b, eqbTN, elRn3, eBjxd,
+	e037g, e0ndQ, eb8px,
+	eXufT, eB4WG, eXop8,
+	eRw2I, eXpEJ, ezfUA, eRTyj, eiZnM, eumU3,
+	eqqgm, eQsDv, eAUc7, eTF3e, eZgc3, eJ8Ou, e2saJ, ehpf8, e700J, eLoVu,
+	eF02e, egdz2, eYBp4,
+	euE0B, eGh7C, e3Fj4,
+	efV4O, e09gu, etGHW, ew9zp, emJpD,
+	ehIzm, e5QM1,
+	eYidY, enzIS, e6AIN,
+	eYwzW, eHrPi,
+	egQq7, eiplS, e6ZTr, eKiCu, erZb5, eq02c, er8ve, e2HOy,
+	e8q5u, eZtRT, eXiyN, eEOzR, ei0TB, e86aO,
+	epujO,
+	eLd8N, ekY5r,
+	eJzPd, eLs9P,
+	eYJdq, erF7n, eu9EK, e3Wwg, e1I3I, eerQo, eMUbj, eqDzX,
+	eT6Ea, eKa74, eTYsf,
+	ewqym, eGmUD,
+	e5OyJ, eJFY4,
+	el4Td, ey2Jo, ewgnd, eMUDO, eIObB,
+	eif6A, eL5yO, eptMZ, etd92, eB0Uy, ec2eK, e8ySe, estSS, eekjf,
+	e2N27, eOLMi,
+	e8yXy, eRYGN, e9WeX, e3eGc,
+	eLdlk,
+	e8AwC, eC1Gl,
+	e5fqj, eitSt, eSF18,
+	e1B9Z, eqoI0, el8vI, eeI44, eAFci, eaQYH, eAvKa, eF4Dv, egjUQ, e9nGb, eoPfq, eEDfn, euqYY, evHPS, edcLq, enCUQ, eFVFu, eDnLg, enIae, ebQ4l, egfy2, eOlZz,
+	esUkv, e00pP, eHOv1, e2xvm, eYadq, eJaPH, er1SH, eP4To,
+	ejF0y, eJAr8,
+	ebXvG, exg2m,
+	e9zEw, eyymd, eKL7H, eGQTA, eh8wJ, e3cyx, eGbEP, e5aSP, eSVgv, eaP5F, eanbo, eOQa7,
+	eXADw, ezuTy,
+	ed1Qm, eXcXZ, eOYLt,
+	eJ7uZ, eQFZP,
+	eaBoN, eJt8l, ePiv2, e0wVw,
+	ejCeu, eoiYQ,
+	eYMNU, eIaNW, ePQSw, eNMzq,
+	eRuVH, eE29z,
+	eHn05, e9frw, eAFwW, ees5P, eg3gA,
+	e62nx, eZlp6,
+	evG9X, e1HcB,
+	eH1iL, eTW0p, emn0C,
+	eS108, elREn, engqS, e89zW,
+	eRhGX, em18F,
+	eSd3C, eH40B, eNBVT, eKakq, eiArM,
+	elZNC,
+	ePK1b, e6x54, e3brr, ersQz, eOFem,
+	e40B7, etmIz, eevSQ,
+	evT8A, euvtv,
+	eOkKV, emGb8,
+	eXLBA,
+	e63xF, eopVs, efyEy, epxky, ezAaN, eXcV9, e7dKm, eRYJa, eD04u, eHQ01, eshAj, eyEnk, eqUTP, er7Lo, ejPiF, ecTwe, emawF, epJ1t, ef5IT, eK6kx, e87sq, evXKb, ep0qh, e0VRi, etSJ8, eID9s, eR9RR, eLfzZ,
+	eYbkE,
+	exeTE, erFGN, eAtLP,
+	e3kiM,
+	eOfYK, ed9Ix,
+	eIfGl, eYAwX, eKphY, eOHpW, eLAIb,
+	eqF5r,
+	eQWlj,
+	eCnu4, enMYv,
+	ePOEP,
+	eIrGA, eBYJn,
+	esUDy, ezm6j, e081C,
+	eRP6j, eSQ8p, e1m45, es1MU,
+	eA0aW, epzaB, eWJ5o,
+	ekCcj, eHVyl, eFwY1, enKDA,
+	eepWu, ePhWW, eH1Bp, e76J5,
+	eqK99, eZ8jv,
+	eoJaL, eUZ1R, ey8kr, eedSa,
+	eH4Ro,
+	exAdY, elY2l, evF7s, eAUe3,
+	e2ufH, ehjr3,
+	eg4jM, egzTX, eCfRe, eslSQ, ehgeE, eDkwF,
+	eYPE1, eDmzn, eqvuy,
+	ecax0, e26lr, e3bS2,
+	epEbm, eExqo, e0FqG,
+	ecin5, eL60A, esxC9, eB7NR, epdi6, euOkV, e6aE4, e5fiG, esNYb, eB2WK, ezlYi, eFYKA, eMl9m, esbIf, eAkhA, eXNKz, eXz83, efAxU,
+	eks1D, ejAQK, ex743,
+	e4HjJ, eT7ur, eYQ2R, eCqxP, edLR4, e1Jp9,
+	eNlWg, eOLC1,
+	eie2S,
+	ea25r, elbvN,
+	ezG4r, ej7vP, e4pIK, evya0, eyhrY,
+	efBxt, evu89,
+	evBoa, eYxbw,
+	em34I, era1S, ekiJn, eKJTt, elDGi,
+	ehljp, eKeZF,
+	eOTrf, ef18e,
+	e0IRL, ekVAx,
+	ewhpK, erCWp,
+	egFMF, exOh3,
+	emqQb, exQbz, e9qFZ, elPBb,
+	eGdsi, ekRHh, eG5KP, etSla, emzgk,
+	e10wK, eJlMN,
+	eyRhp, eIncf, euUbg, e4eFU,
+	eZNfi, edD4q, eQclk,
+	e1Lbn, eQu4s,
+	e7wm4, eUFYn,
+	eXXFf, e2T8H,
+	e8EYt, edHQO,
+	eInW9, eJCxv,
+	ee9uM,
+	eb9p3, eIonT, eoHun,
+	e9Ide, eutXJ, eygCU,
+	e7ZoR, egESZ, egoai,
+	eo8vj, ez2NK,
+	eY0Q3, eM0Jy,
+	eAi4e, ezKjH, ejcI3, e7qEr, eZf4A, eTWhn,
+	elGOj, ejP85, eEQUg,
+	eJrP5, ecdGB, eG52R, e6knu, eYvoS, eNRZL,
+	enTSv, eetWN, eSnRH,
+	exv6W, eX2a5, e6UwR,
+	eSA7d, e05tP, enoEu, ebYlx, eodT3,
+	eIybz, e5xxU, eX7iV,
+	eUlC4, etyab,
+	e1JkW, efC2Z, ec2af, e6gCr, eGHD9,
+	ejYIZ, eAAt4,
+	e1POy, er2sq,
+	eq2Rj, eJwqd,
+	e8MJ6, eFTvF, eOwXo,
+	eQh3a, eo83L, e9ERP,
+	eABpe, eQ5oR, e8wDq, e7QA5, e632I,
+	ecbWH, e7dSH, eJaCF,
+	eHtkX, eJVvw, e6Rwz,
+	eFPkb, e7Cmo, e15be,
+	ecgxX, ePpht, eLl1H,
+	epsw9, eXF7P, eN7Nq,
+	eePGg, erFIh, efwYK, e1vI7, eLqYp, ecwqt, ejGjF, enhKV,
+	eAuet, eN3dE, eig9g,
+	eu9De, e3KwU, eBdR3, eqks4, elylr, ew6kZ, e3q68,
+	eIo3h, ekUNO, emN1u,
+	eFwep, e1c5F, e7NwJ, eQ7DQ,
+	e9cFj, eyFId, etWKr,
+	eMgIg, ez1jZ,
+	e5xiX, eCabv, eSXGa,
+	ecbS0, eiyY3, enuw7, e2x3P, e5KOi,
+	efEWh, eFjif, eHdqR,
+	en3pr, e1aRm, eQHXk, ePYS3, ejI4x,
+	ef4lM, eAraW, eWqVA,
+	eGeon, eF6fr, enYxE, ebsnN,
+	eCXrA, e6KGS, e7pL8,
+	eNcf0, e717b,
+	eIARU, egM60, eHDqy,
+	eVaZr, enpkz, eUawj,
+	eCx4k, eZ7Hm, etrla,
+	ehpKQ, eksow, ewqwW, eLpmJ,
+	epGa7, eRnGb, elyAU,
+	e5GRx, e3y9p, eCKfy,
+	evNfy, eYnis, e9oeD,
+	ep57z, ef6Bj, eOcho, e5dXD,
+	etkoF, eBCpE, eYH7R, eCF1T, endji,
+	engOE, e8tj0, eG29j,
+	eJRX3,
+	e6uno, eveSc,
+	eSpaz,
+	eNtxX, ebQA3, eLbpv,
+	ewM23,
+	eTZSX, eRK4f,
+	ebEQr, eenZU,
+	efjfM, eFzFk, ebooo,
+	e17q9,
+	exQmL, ePyuU,
+	eaxqE,
+	e3Vgu, em6IW,
+	ejtbM,
+	eN8Ok, eBQvZ, eNZXZ, euSld,
+	eYDWz,
+	eD2VG, esnpc, eMQBy, eUS8s, et98I, eaRkV, eU3s4, eV3aM, eqi2d, ey9LU, eU4Cf, e61dK, eUgZb, eqUDZ, eKuwm, eBDpf, efoTz, eVeuX, ePMUb, eUlp5, e6Ze3, eVUdu, el4gk, eQJcT, eMdzw, eg5iX, ePsGj, eoOcT, e7RTV, eomPT, ew9xQ, eLRv0, eOdbh, e3Zg6, eiVzl, eS7sS,
+	eMZbU, eatGA, eSJj9,
+	eXN8W, ev3U7, eGPCT,
+	ecwF7, ebP9L, eLCop,
+	ePZ96, eenJp, eRluE,
+	eMmPf, ete0N, erE5X,
+	eyEhY, eeKad, ehmaw, eulGO, ebbQY, epqGK, eWwpl, efgbM, eo1eg, eHQMT, eCeAy, e7L1l, ewMbn,
+	ed5GR, eREjl,
+	e3cgF, eQnPU, efXWA, ek5Hb, exdsl, eHHal, ehn2E, ezRUM, ealaO,
+	er9ki, erSId, ePi30, eRHJR, eEnVA, euoyb,
+	eYNLG, ey0SD,
+	eTGPW, eCOpe,
+	ef11Z, evGWo, euCCV,
+	eghKh, eJ2XG, er6dW, e9oSX,
+	eVBwE, e9dy6, esrYA, evWGM, e2Q0H, eV7Sx, eblap,
+	eS0Dn, e2NGI, ekBp7, eMA5x, ep2ta, eNPdZ smithy.SchemaExtensions
+
+var i3Uvi = n("AddInstanceFleet")
+var i6iaY = n("AddInstanceGroups")
+var i0kft = n("AddJobFlowSteps")
+var iJ5jq = n("AddTags")
+var i89H7 = n("CancelSteps")
+var iaUQE = n("CreatePersistentAppUI")
+var idjYs = n("CreateSecurityConfiguration")
+var idvHQ = n("CreateStudio")
+var ihZIS = n("CreateStudioSessionMapping")
+var iSDuS = n("DeleteSecurityConfiguration")
+var iqRyP = n("DeleteStudio")
+var iTPUB = n("DeleteStudioSessionMapping")
+var itCXn = n("DescribeCluster")
+var iRDUO = n("DescribeJobFlows")
+var iOmBm = n("DescribeNotebookExecution")
+var iQkZZ = n("DescribePersistentAppUI")
+var is4wE = n("DescribeReleaseLabel")
+var iObdW = n("DescribeSecurityConfiguration")
+var iMZKm = n("DescribeStep")
+var ikfSI = n("DescribeStudio")
+var iDHwl = n("GetAutoTerminationPolicy")
+var irVVF = n("GetBlockPublicAccessConfiguration")
+var iNnZE = n("GetClusterSessionCredentials")
+var iLY7h = n("GetManagedScalingPolicy")
+var iisec = n("GetOnClusterAppUIPresignedURL")
+var itFkt = n("GetPersistentAppUIPresignedURL")
+var idSlP = n("GetSession")
+var ilwZ4 = n("GetSessionEndpoint")
+var i05wP = n("GetStudioSessionMapping")
+var i3fQM = n("GetSystemTablesConfiguration")
+var ifDqI = n("ListBootstrapActions")
+var iJ7zQ = n("ListClusters")
+var ijhBq = n("ListInstanceFleets")
+var ic2Sd = n("ListInstanceGroups")
+var iqE7M = n("ListInstances")
+var isIYx = n("ListNotebookExecutions")
+var iIIRz = n("ListReleaseLabels")
+var irR1O = n("ListSecurityConfigurations")
+var iR5oh = n("ListSessions")
+var itiBp = n("ListSteps")
+var iH1dv = n("ListStudios")
+var ihfzD = n("ListStudioSessionMappings")
+var i51bk = n("ListSupportedInstanceTypes")
+var icagD = n("ModifyCluster")
+var iYwiZ = n("ModifyInstanceFleet")
+var iATvO = n("ModifyInstanceGroups")
+var iBu1r = n("PutAutoScalingPolicy")
+var i5IbQ = n("PutAutoTerminationPolicy")
+var i7D43 = n("PutBlockPublicAccessConfiguration")
+var iOfyY = n("PutManagedScalingPolicy")
+var ixEv2 = n("PutSystemTablesConfiguration")
+var iERVr = n("RemoveAutoScalingPolicy")
+var isQWu = n("RemoveAutoTerminationPolicy")
+var i37Zp = n("RemoveManagedScalingPolicy")
+var iFwM0 = n("RemoveTags")
+var i71F6 = n("RunJobFlow")
+var i8xLv = n("SetKeepJobFlowAliveWhenNoSteps")
+var iOCgn = n("SetTerminationProtection")
+var iVLY3 = n("SetUnhealthyNodeReplacement")
+var ijvCU = n("SetVisibleToAllUsers")
+var iya8d = n("StartNotebookExecution")
+var iOvqJ = n("StartSession")
+var iqFPZ = n("StopNotebookExecution")
+var is3TM = n("TerminateJobFlows")
+var i5LxE = n("TerminateSession")
+var iLG7i = n("UpdateStudio")
+var icMOW = n("UpdateStudioSessionMapping")
+var iItJN = n("ElasticMapReduce")
+var irhKV = n("AccessDeniedException")
+var iUaiy = n("ActionOnFailure")
+var iYgS2 = n("AdjustmentType")
+var iDHGW = n("Application")
+var izHcs = n("ApplicationList")
+var iUcDb = n("ArnType")
+var iYx7F = n("AuthMode")
+var iHInX = n("AutoScalingPolicy")
+var imJqL = n("AutoScalingPolicyDescription")
+var isgNq = n("AutoScalingPolicyState")
+var i9A6O = n("AutoScalingPolicyStateChangeReason")
+var iUaY7 = n("AutoScalingPolicyStateChangeReasonCode")
+var iV9yB = n("AutoScalingPolicyStatus")
+var itWNf = n("AutoTerminationPolicy")
+var iH49T = n("BlockPublicAccessConfiguration")
+var iInal = n("BlockPublicAccessConfigurationMetadata")
+var iQ92R = n("Boolean")
+var i3f4g = n("BooleanObject")
+var i197W = n("BootstrapActionConfig")
+var ic9Ml = n("BootstrapActionConfigList")
+var idkf7 = n("BootstrapActionDetail")
+var iufdo = n("BootstrapActionDetailList")
+var iAwvD = n("CancelStepsInfo")
+var iZSx7 = n("CancelStepsInfoList")
+var ioHNo = n("CancelStepsRequestStatus")
+var idzfO = n("ClientRequestToken")
+var iU0WH = n("CloudWatchAlarmDefinition")
+var iwsiI = n("CloudWatchLogConfiguration")
+var iHpqn = n("Cluster")
+var iccpY = n("ClusterId")
+var iWbHt = n("ClusterState")
+var i4HtN = n("ClusterStateChangeReason")
+var iVEzu = n("ClusterStateChangeReasonCode")
+var iQCjF = n("ClusterStateList")
+var iJYuu = n("ClusterStatus")
+var iMPTG = n("ClusterSummary")
+var iDdLU = n("ClusterSummaryList")
+var i5V2c = n("ClusterTimeline")
+var i1xTz = n("Command")
+var ivJIL = n("CommandList")
+var ibUk0 = n("ComparisonOperator")
+var icd6s = n("ComputeLimits")
+var iJLoJ = n("ComputeLimitsUnitType")
+var i50Se = n("Configuration")
+var imPSQ = n("ConfigurationList")
+var irXRE = n("ConflictException")
+var iC5T6 = n("Credentials")
+var iLagr = n("Date")
+var iF2IA = n("EbsBlockDevice")
+var iy7ru = n("EbsBlockDeviceConfig")
+var iKAVQ = n("EbsBlockDeviceConfigList")
+var iGNrO = n("EbsBlockDeviceList")
+var iIVNM = n("EbsConfiguration")
+var iEIM6 = n("EbsVolume")
+var ipwi1 = n("EbsVolumeList")
+var iDVLo = n("Ec2InstanceAttributes")
+var i9N4D = n("EC2InstanceIdsList")
+var itXmH = n("EC2InstanceIdsToTerminateList")
+var iFHLq = n("EMRContainersConfig")
+var iWxvw = n("EnvironmentVariablesMap")
+var iw8IN = n("ErrorCode")
+var iyyWz = n("ErrorData")
+var iIqub = n("ErrorDetail")
+var iiseZ = n("ErrorDetailList")
+var iuPT3 = n("ErrorMessage")
+var iKFng = n("ExecutionEngineConfig")
+var iGbP1 = n("ExecutionEngineType")
+var iCauj = n("FailureDetails")
+var iCA4B = n("Float")
+var iFiV5 = n("HadoopJarStepConfig")
+var igO0X = n("HadoopStepConfig")
+var iMBZB = n("IAMRoleArn")
+var iwLQg = n("IdcUserAssignment")
+var islOQ = n("IdentityType")
+var ikKj0 = n("Instance")
+var iAFLq = n("InstanceCollectionType")
+var iGxQ2 = n("InstanceFleet")
+var ijSOv = n("InstanceFleetConfig")
+var i0nmp = n("InstanceFleetConfigList")
+var iLlzY = n("InstanceFleetId")
+var iKYdE = n("InstanceFleetList")
+var ic2Im = n("InstanceFleetModifyConfig")
+var iCY7f = n("InstanceFleetProvisioningSpecifications")
+var ic86n = n("InstanceFleetResizingSpecifications")
+var iuBQR = n("InstanceFleetState")
+var i02Eu = n("InstanceFleetStateChangeReason")
+var ixJjl = n("InstanceFleetStateChangeReasonCode")
+var iveNW = n("InstanceFleetStatus")
+var ihZyi = n("InstanceFleetTimeline")
+var iP8Yg = n("InstanceFleetType")
+var i5RR0 = n("InstanceGroup")
+var i9YLz = n("InstanceGroupConfig")
+var islje = n("InstanceGroupConfigList")
+var iSQGR = n("InstanceGroupDetail")
+var iJx8s = n("InstanceGroupDetailList")
+var iCdlF = n("InstanceGroupId")
+var i2FUz = n("InstanceGroupIdsList")
+var iOPBe = n("InstanceGroupList")
+var ieP52 = n("InstanceGroupModifyConfig")
+var iLJ8k = n("InstanceGroupModifyConfigList")
+var ia9NO = n("InstanceGroupState")
+var i6gmK = n("InstanceGroupStateChangeReason")
+var ijcsd = n("InstanceGroupStateChangeReasonCode")
+var iFxS5 = n("InstanceGroupStatus")
+var ijVTO = n("InstanceGroupTimeline")
+var iJ7xa = n("InstanceGroupType")
+var iVwid = n("InstanceGroupTypeList")
+var iIBhK = n("InstanceId")
+var ioo4W = n("InstanceList")
+var iSamI = n("InstanceResizePolicy")
+var iPIx7 = n("InstanceRoleType")
+var iU9t0 = n("InstanceState")
+var iBj1I = n("InstanceStateChangeReason")
+var iSNRH = n("InstanceStateChangeReasonCode")
+var iYKbD = n("InstanceStateList")
+var igriZ = n("InstanceStatus")
+var iaH56 = n("InstanceTimeline")
+var inZp0 = n("InstanceType")
+var iL0FC = n("InstanceTypeConfig")
+var i9LiO = n("InstanceTypeConfigList")
+var iOXVn = n("InstanceTypeSpecification")
+var iAoMJ = n("InstanceTypeSpecificationList")
+var iaffA = n("Integer")
+var iz2Rg = n("InternalServerError")
+var iw1MU = n("InternalServerException")
+var iZR0K = n("InvalidRequestException")
+var io2NA = n("JobFlowDetail")
+var ijymM = n("JobFlowDetailList")
+var ixQJK = n("JobFlowExecutionState")
+var iFumY = n("JobFlowExecutionStateList")
+var ifXxE = n("JobFlowExecutionStatusDetail")
+var ii3OU = n("JobFlowInstancesConfig")
+var iJeHp = n("JobFlowInstancesDetail")
+var iiMhp = n("KerberosAttributes")
+var iFxAN = n("KeyValue")
+var i6LPT = n("KeyValueList")
+var iNyb9 = n("KmsKeyArn")
+var iRHSF = n("LogType")
+var iU6kT = n("LogTypeMap")
+var iCv8J = n("LogTypesMap")
+var izHjc = n("LogUploadPolicyValue")
+var ihAv0 = n("Long")
+var i6GNX = n("ManagedScalingPolicy")
+var iPJ8K = n("Marker")
+var ivUYN = n("MarketType")
+var iH7Ay = n("MaxResultsNumber")
+var iLm9E = n("MetricDimension")
+var ial0A = n("MetricDimensionList")
+var it5pA = n("MonitoringConfiguration")
+var ivEmQ = n("NewSupportedProductsList")
+var i7QJu = n("NonNegativeDouble")
+var iLtx2 = n("NotebookExecution")
+var iAZ4R = n("NotebookExecutionStatus")
+var idica = n("NotebookExecutionSummary")
+var ihOHj = n("NotebookExecutionSummaryList")
+var ilhmb = n("NotebookS3LocationForOutput")
+var i8h1g = n("NotebookS3LocationFromInput")
+var i5ITm = n("OnClusterAppUIType")
+var iz1bp = n("OnDemandCapacityReservationOptions")
+var i1cYl = n("OnDemandCapacityReservationPreference")
+var iaLEV = n("OnDemandCapacityReservationUsageStrategy")
+var iAUtJ = n("OnDemandProvisioningAllocationStrategy")
+var ipBLc = n("OnDemandProvisioningSpecification")
+var i3jiJ = n("OnDemandResizingSpecification")
+var iC5Ls = n("OptionalArnType")
+var idbTs = n("OSRelease")
+var inR7l = n("OSReleaseList")
+var iPc3u = n("OutputNotebookFormat")
+var isMaK = n("OutputNotebookS3LocationForOutput")
+var iTn9W = n("OutputNotebookS3LocationFromInput")
+var iDmqh = n("PersistentAppUI")
+var idPDX = n("PersistentAppUIType")
+var iNJ0B = n("PersistentAppUITypeList")
+var iVhVh = n("PlacementGroupConfig")
+var ido2I = n("PlacementGroupConfigList")
+var iq6fB = n("PlacementGroupStrategy")
+var itShf = n("PlacementType")
+var iG7Zg = n("Port")
+var i6b0Q = n("PortRange")
+var iehCT = n("PortRanges")
+var iUavg = n("ProfilerType")
+var iq7tK = n("ReconfigurationType")
+var iGsAA = n("ReleaseLabelFilter")
+var iE2WC = n("RepoUpgradeOnBoot")
+var ieUog = n("ResourceId")
+var iTa6U = n("S3LoggingConfiguration")
+var ivj7c = n("S3MonitoringConfiguration")
+var iiPZK = n("ScaleDownBehavior")
+var iMoP1 = n("ScalingAction")
+var ib5uM = n("ScalingConstraints")
+var igxe5 = n("ScalingRule")
+var iFToX = n("ScalingRuleList")
+var iRpKO = n("ScalingStrategy")
+var ihzSA = n("ScalingTrigger")
+var i8qnX = n("ScriptBootstrapActionConfig")
+var iUCEj = n("SecurityConfigurationList")
+var i3463 = n("SecurityConfigurationSummary")
+var iSoDS = n("SecurityGroupsList")
+var ioSOf = n("SensitiveString")
+var iWNYN = n("Session")
+var isuyp = n("SessionCloudWatchLoggingConfiguration")
+var im8VT = n("SessionId")
+var iL4Vb = n("SessionList")
+var i4Yud = n("SessionManagedLoggingConfiguration")
+var iU5xG = n("SessionMappingDetail")
+var iQUeQ = n("SessionMappingSummary")
+var i0zVj = n("SessionMappingSummaryList")
+var iop6f = n("SessionMonitoringConfiguration")
+var iyFgh = n("SessionS3LoggingConfiguration")
+var iTjZQ = n("SessionState")
+var irrTs = n("SessionStateList")
+var iw71B = n("ShrinkPolicy")
+var iAJwP = n("SimpleScalingPolicyConfiguration")
+var ifnjU = n("SimplifiedApplication")
+var iHz3C = n("SimplifiedApplicationList")
+var iZfKH = n("SpotProvisioningAllocationStrategy")
+var ixFby = n("SpotProvisioningSpecification")
+var i037g = n("SpotProvisioningTimeoutAction")
+var iXufT = n("SpotResizingSpecification")
+var iRw2I = n("Statistic")
+var iqqgm = n("Step")
+var iF02e = n("StepAdditionalInfo")
+var iuE0B = n("StepCancellationOption")
+var ifV4O = n("StepConfig")
+var ihIzm = n("StepConfigList")
+var iYidY = n("StepDetail")
+var iYwzW = n("StepDetailList")
+var igQq7 = n("StepExecutionState")
+var i8q5u = n("StepExecutionStatusDetail")
+var ipujO = n("StepId")
+var iLd8N = n("StepIdsList")
+var iJzPd = n("StepMonitoringConfiguration")
+var iYJdq = n("StepState")
+var iT6Ea = n("StepStateChangeReason")
+var iwqym = n("StepStateChangeReasonCode")
+var i5OyJ = n("StepStateList")
+var il4Td = n("StepStatus")
+var iif6A = n("StepSummary")
+var i2N27 = n("StepSummaryList")
+var i8yXy = n("StepTimeline")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var i5fqj = n("StringMap")
+var i1B9Z = n("Studio")
+var isUkv = n("StudioSummary")
+var ijF0y = n("StudioSummaryList")
+var ibXvG = n("SubnetIdList")
+var i9zEw = n("SupportedInstanceType")
+var iXADw = n("SupportedInstanceTypesList")
+var id1Qm = n("SupportedProductConfig")
+var iJ7uZ = n("SupportedProductsList")
+var iaBoN = n("SystemTable")
+var ijCeu = n("SystemTableList")
+var iYMNU = n("SystemTablesConfiguration")
+var iRuVH = n("SystemTablesConfigurationList")
+var iHn05 = n("SystemTablesConfigurationSummary")
+var i62nx = n("SystemTablesConfigurationSummaryList")
+var ivG9X = n("SystemTablesEncryptionConfiguration")
+var iH1iL = n("SystemTablesMode")
+var iS108 = n("SystemTablesPlatform")
+var iRhGX = n("SystemTablesSelection")
+var iSd3C = n("SystemTableStatus")
+var ilZNC = n("SystemTableStatusReason")
+var iPK1b = n("SystemTableType")
+var i40B7 = n("Tag")
+var ivT8A = n("TagList")
+var iOkKV = n("ThrottlingException")
+var iXLBA = n("ThroughputVal")
+var i63xF = n("Unit")
+var iYbkE = n("UriString")
+var ixeTE = n("UsernamePassword")
+var i3kiM = n("UtilizationPerformanceIndexInteger")
+var iOfYK = n("ValidationException")
+var iIfGl = n("VolumeSpecification")
+var iqF5r = n("WholeNumber")
+var iQWlj = n("XmlString")
+var iCnu4 = n("XmlStringList")
+var iPOEP = n("XmlStringMaxLen256")
+var iIrGA = n("XmlStringMaxLen256List")
+var isUDy = n("AddInstanceFleetInput")
+var iRP6j = n("AddInstanceFleetOutput")
+var iA0aW = n("AddInstanceGroupsInput")
+var ikCcj = n("AddInstanceGroupsOutput")
+var iepWu = n("AddJobFlowStepsInput")
+var iqK99 = n("AddJobFlowStepsOutput")
+var ioJaL = n("AddTagsInput")
+var iH4Ro = n("AddTagsOutput")
+var ixAdY = n("CancelStepsInput")
+var i2ufH = n("CancelStepsOutput")
+var ig4jM = n("CreatePersistentAppUIInput")
+var iYPE1 = n("CreatePersistentAppUIOutput")
+var icax0 = n("CreateSecurityConfigurationInput")
+var ipEbm = n("CreateSecurityConfigurationOutput")
+var icin5 = n("CreateStudioInput")
+var iks1D = n("CreateStudioOutput")
+var i4HjJ = n("CreateStudioSessionMappingInput")
+var iNlWg = n("DeleteSecurityConfigurationInput")
+var iie2S = n("DeleteSecurityConfigurationOutput")
+var ia25r = n("DeleteStudioInput")
+var izG4r = n("DeleteStudioSessionMappingInput")
+var ifBxt = n("DescribeClusterInput")
+var ivBoa = n("DescribeClusterOutput")
+var im34I = n("DescribeJobFlowsInput")
+var ihljp = n("DescribeJobFlowsOutput")
+var iOTrf = n("DescribeNotebookExecutionInput")
+var i0IRL = n("DescribeNotebookExecutionOutput")
+var iwhpK = n("DescribePersistentAppUIInput")
+var igFMF = n("DescribePersistentAppUIOutput")
+var imqQb = n("DescribeReleaseLabelInput")
+var iGdsi = n("DescribeReleaseLabelOutput")
+var i10wK = n("DescribeSecurityConfigurationInput")
+var iyRhp = n("DescribeSecurityConfigurationOutput")
+var iZNfi = n("DescribeStepInput")
+var i1Lbn = n("DescribeStepOutput")
+var i7wm4 = n("DescribeStudioInput")
+var iXXFf = n("DescribeStudioOutput")
+var i8EYt = n("GetAutoTerminationPolicyInput")
+var iInW9 = n("GetAutoTerminationPolicyOutput")
+var ie9uM = n("GetBlockPublicAccessConfigurationInput")
+var ib9p3 = n("GetBlockPublicAccessConfigurationOutput")
+var i9Ide = n("GetClusterSessionCredentialsInput")
+var i7ZoR = n("GetClusterSessionCredentialsOutput")
+var io8vj = n("GetManagedScalingPolicyInput")
+var iY0Q3 = n("GetManagedScalingPolicyOutput")
+var iAi4e = n("GetOnClusterAppUIPresignedURLInput")
+var ilGOj = n("GetOnClusterAppUIPresignedURLOutput")
+var iJrP5 = n("GetPersistentAppUIPresignedURLInput")
+var inTSv = n("GetPersistentAppUIPresignedURLOutput")
+var ixv6W = n("GetSessionEndpointInput")
+var iSA7d = n("GetSessionEndpointOutput")
+var iIybz = n("GetSessionInput")
+var iUlC4 = n("GetSessionOutput")
+var i1JkW = n("GetStudioSessionMappingInput")
+var ijYIZ = n("GetStudioSessionMappingOutput")
+var i1POy = n("GetSystemTablesConfigurationInput")
+var iq2Rj = n("GetSystemTablesConfigurationOutput")
+var i8MJ6 = n("ListBootstrapActionsInput")
+var iQh3a = n("ListBootstrapActionsOutput")
+var iABpe = n("ListClustersInput")
+var icbWH = n("ListClustersOutput")
+var iHtkX = n("ListInstanceFleetsInput")
+var iFPkb = n("ListInstanceFleetsOutput")
+var icgxX = n("ListInstanceGroupsInput")
+var ipsw9 = n("ListInstanceGroupsOutput")
+var iePGg = n("ListInstancesInput")
+var iAuet = n("ListInstancesOutput")
+var iu9De = n("ListNotebookExecutionsInput")
+var iIo3h = n("ListNotebookExecutionsOutput")
+var iFwep = n("ListReleaseLabelsInput")
+var i9cFj = n("ListReleaseLabelsOutput")
+var iMgIg = n("ListSecurityConfigurationsInput")
+var i5xiX = n("ListSecurityConfigurationsOutput")
+var icbS0 = n("ListSessionsInput")
+var ifEWh = n("ListSessionsOutput")
+var in3pr = n("ListStepsInput")
+var if4lM = n("ListStepsOutput")
+var iGeon = n("ListStudioSessionMappingsInput")
+var iCXrA = n("ListStudioSessionMappingsOutput")
+var iNcf0 = n("ListStudiosInput")
+var iIARU = n("ListStudiosOutput")
+var iVaZr = n("ListSupportedInstanceTypesInput")
+var iCx4k = n("ListSupportedInstanceTypesOutput")
+var ihpKQ = n("ModifyClusterInput")
+var ipGa7 = n("ModifyClusterOutput")
+var i5GRx = n("ModifyInstanceFleetInput")
+var ivNfy = n("ModifyInstanceGroupsInput")
+var ip57z = n("PutAutoScalingPolicyInput")
+var itkoF = n("PutAutoScalingPolicyOutput")
+var ingOE = n("PutAutoTerminationPolicyInput")
+var iJRX3 = n("PutAutoTerminationPolicyOutput")
+var i6uno = n("PutBlockPublicAccessConfigurationInput")
+var iSpaz = n("PutBlockPublicAccessConfigurationOutput")
+var iNtxX = n("PutManagedScalingPolicyInput")
+var iwM23 = n("PutManagedScalingPolicyOutput")
+var iTZSX = n("PutSystemTablesConfigurationInput")
+var ibEQr = n("PutSystemTablesConfigurationOutput")
+var ifjfM = n("RemoveAutoScalingPolicyInput")
+var i17q9 = n("RemoveAutoScalingPolicyOutput")
+var ixQmL = n("RemoveAutoTerminationPolicyInput")
+var iaxqE = n("RemoveAutoTerminationPolicyOutput")
+var i3Vgu = n("RemoveManagedScalingPolicyInput")
+var ijtbM = n("RemoveManagedScalingPolicyOutput")
+var iN8Ok = n("RemoveTagsInput")
+var iYDWz = n("RemoveTagsOutput")
+var iD2VG = n("RunJobFlowInput")
+var iMZbU = n("RunJobFlowOutput")
+var iXN8W = n("SetKeepJobFlowAliveWhenNoStepsInput")
+var icwF7 = n("SetTerminationProtectionInput")
+var iPZ96 = n("SetUnhealthyNodeReplacementInput")
+var iMmPf = n("SetVisibleToAllUsersInput")
+var iyEhY = n("StartNotebookExecutionInput")
+var id5GR = n("StartNotebookExecutionOutput")
+var i3cgF = n("StartSessionInput")
+var ir9ki = n("StartSessionOutput")
+var iYNLG = n("StopNotebookExecutionInput")
+var iTGPW = n("TerminateJobFlowsInput")
+var if11Z = n("TerminateSessionInput")
+var ighKh = n("TerminateSessionOutput")
+var iVBwE = n("UpdateStudioInput")
+var iS0Dn = n("UpdateStudioSessionMappingInput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://elasticmapreduce.amazonaws.com/doc/2009-03-31"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDeniedException",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
+	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalFailure",
+	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t6 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t7 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
+	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+
+var mrhKV = l(&sxSnA)
+var mUaiy = l(&seB5z, &sQ2L4, &slX3n, &sZ6xn)
+var mYgS2 = l(&sMRDk, &sa9MN, &sgoW2)
+var mDHGW = l(&s5uEF, &sUG4k, &sQ1Wb, &svcb8)
+var mzHcs = l(&s6yKz)
+var mYx7F = l(&sWkSv, &s9vjf)
+var mHInX = l(&sAO9t, &suBE9)
+var mmJqL = l(&soaa6, &siNp2, &s5qJH)
+var msgNq = l(&sLQK9, &sKJyy, &sS8Fp, &sZlWA, &sG4o2, &sgDxX)
+var m9A6O = l(&sZPHm, &s9ljs)
+var mUaY7 = l(&sp2h1, &sDwN3, &seaFo)
+var mV9yB = l(&sZ2lu, &s2qsf)
+var mtWNf = l(&sueaW)
+var mH49T = l(&sTTdJ, &sYmJd, &s84l2, &sNaqg, &swTFb)
+var mInal = l(&s9ZfB, &scQGB)
+var m197W = l(&s0aQs, &st4xq)
+var mc9Ml = l(&s2VJX)
+var mdkf7 = l(&scXBM)
+var mufdo = l(&sEwuL)
+var mAwvD = l(&sMdO8, &siz6w, &s5LxL)
+var mZSx7 = l(&sFaHr)
+var moHNo = l(&s7pfd, &sSRtH)
+var mU0WH = lh(&hU0WH, &s8eW2, &sN0CY, &syIMY, &sBghu, &s3Ywb, &su7Ov, &s6p4D, &svWxG, &sJlvX)
+var mwsiI = l(&say6A, &s5ADk, &s6EMe, &s3YAX, &scrHL)
+var mHpqn = lh(&hHpqn, &saxtm, &s4jVq, &sXMEE, &skQIp, &s2cFD, &s0mre, &si17y, &sEqNi, &sgJMU, &sfvjg, &szRaY, &sqRb3, &s9i3h, &st7B8, &sSDIV, &sUqao, &sbLH3, &sQbuU, &s8haK, &sVbGF, &s4DTS, &sPS4L, &su3Jx, &sSU8K, &szKf0, &s94w1, &sF5bT, &srOyO, &s1aCo, &slnV5, &saB6Y, &s641a, &sR3AZ, &sDFF2, &sJ13g, &s8827, &sNdbZ)
+var mWbHt = l(&sj9yY, &sp5Pn, &snKWo, &sJQlT, &smFrQ, &sc1nA, &szoVx)
+var m4HtN = l(&sID5l, &s6djo)
+var mVEzu = l(&s4hkq, &sMlTV, &scPQ5, &s88Ya, &sApIn, &snE2N, &sS69L, &sS3FF)
+var mQCjF = l(&sFxuA)
+var mJYuu = l(&sAQCa, &scqgv, &syqVY, &skquR)
+var mMPTG = l(&s9mB8, &s0hNL, &siQP4, &sBi2x, &sc2Xl, &swrI7)
+var mDdLU = l(&s33ek)
+var m5V2c = l(&s1t70, &s7iCr, &szZYH)
+var m1xTz = l(&sh7SI, &sIJHT, &sfoS5)
+var mvJIL = l(&sOQhf)
+var mbUk0 = l(&sbLIg, &sWMIJ, &swygN, &st4q8)
+var mcd6s = l(&sreyM, &s8IxX, &sElm3, &sxwWW, &sO610)
+var mJLoJ = l(&s7qDj, &sA3Ru, &sQ2R5)
+var m50Se = l(&su61g, &sksc7, &soSQw)
+var mmPSQ = l(&s8PaL)
+var mrXRE = l(&sNc7w)
+var mC5T6 = l(&s38B5)
+var mF2IA = l(&sHH7f, &ssTLK)
+var my7ru = l(&ssG0v, &stFbR)
+var mKAVQ = l(&st9vE)
+var mGNrO = l(&smuDb)
+var mIVNM = l(&srUdG, &sXg15)
+var mEIM6 = l(&sQRjl, &s4YiT)
+var mpwi1 = l(&sTKtm)
+var mDVLo = lh(&hDVLo, &shtf2, &sq1UC, &sZncH, &syGRK, &sjDIX, &sXD86, &sDzxb, &s5vPA, &sthhR, &srG5t, &s4W69)
+var m9N4D = l(&sDBAC)
+var mtXmH = l(&sfuVJ)
+var mFHLq = l(&s8u6x)
+var mWxvw = l(&sH08L, &sd5lv)
+var myyWz = l(&sGnRf)
+var mIqub = l(&sqsWr, &s0PE8, &sA3w4)
+var miseZ = l(&s33cS)
+var mKFng = l(&s62sw, &smvJD, &s5VLt, &ssiwL)
+var mGbP1 = l(&sU6f5)
+var mCauj = l(&sgtjk, &swHZL, &sQwZE)
+var mFiV5 = l(&swNwg, &sp608, &s6GNR, &sH2MV)
+var mgO0X = l(&sBkkn, &srmC4, &st0WB, &sX7o0)
+var mwLQg = l(&sWYwE, &sSTtL)
+var mslOQ = l(&sBTTz, &sfpVb)
+var mkKj0 = lh(&hkKj0, &sTqdy, &sUmvd, &snOoQ, &sHdLy, &swWQK, &sGrRK, &siPJN, &sEhmu, &s9EJu, &stB1t, &sZowU, &siIqQ)
+var mAFLq = l(&sBbEn, &skFPE)
+var mGxQ2 = lh(&hGxQ2, &sShVT, &sOoJ9, &sw96b, &sNiFP, &sBHFd, &sXkXZ, &syCJh, &sDky7, &s5QNO, &sXuv9, &seXXU, &sLAn9)
+var mjSOv = l(&s1Db0, &syrji, &s1LP2, &svk7D, &s3Ap3, &s1vj4, &sY9ym, &sx9Vs)
+var m0nmp = l(&s1IWY)
+var mKYdE = l(&sQUoG)
+var mc2Im = l(&sywmf, &sN5tb, &swvBB, &sJSPN, &s56cE, &sUXia)
+var mCY7f = l(&s6cOI, &s2r72)
+var mc86n = l(&szdZS, &sXYx0)
+var muBQR = l(&sFfjT, &sdmef, &sfLrQ, &sdrFK, &s7wBc, &skfXq, &sxetE, &s7IWo)
+var m02Eu = l(&srRE2, &sDqtA)
+var mxJjl = l(&sVkNw, &sHi4W, &smYxq, &sAq56)
+var mveNW = l(&sTvXv, &sQj3o, &sYhfK)
+var mhZyi = l(&slNBG, &svo0t, &stLe3)
+var mP8Yg = l(&snAwm, &s4sOC, &si9Oh)
+var m5RR0 = lh(&h5RR0, &sMNsa, &saOYi, &svCUM, &szBNF, &s3vi1, &sSCzI, &saeZs, &sTj2m, &snxWM, &sOZaV, &sdMlB, &sIiwK, &sNOJK, &s5xb2, &spNRW, &sdHS9, &sVrMB, &sQZiN)
+var m9YLz = lh(&h9YLz, &sD6xH, &sIWPd, &sF8NW, &sFBYS, &sAnip, &sywHz, &sY6a7, &s3GkC, &sf16B, &s4YRj)
+var mslje = l(&sAGr6)
+var mSQGR = lh(&hSQGR, &sYqd1, &s57mI, &sq6x7, &sSp0c, &syT1A, &sVutm, &sVX92, &suMm5, &soIF7, &sNsG9, &sDdrp, &sOLKk, &sLb3A, &sZs1R, &sjNQU)
+var mJx8s = l(&sKbAw)
+var m2FUz = l(&sSUAD)
+var mOPBe = l(&sEyDP)
+var meP52 = l(&sIFU7, &sfbSi, &stToh, &s3ivQ, &sI1Er, &s4jW5)
+var mLJ8k = l(&sdrD2)
+var ma9NO = lh(&ha9NO, &sNzvr, &sW7PP, &sMdfd, &sVRMQ, &si5rE, &s5S8u, &s6kBT, &sMt2p, &sutRM, &sLBiN, &sKi0s)
+var m6gmK = l(&sDugf, &sV5rr)
+var mjcsd = l(&sul38, &sAlsh, &s6IX0, &swOpA)
+var mFxS5 = l(&sMnqB, &s256c, &sGGOd)
+var mjVTO = l(&s0H78, &sW2Zt, &syscM)
+var mJ7xa = l(&sTk1l, &sqTDZ, &sBWfS)
+var mVwid = l(&sRU93)
+var moo4W = l(&s8beU)
+var mSamI = l(&shCdq, &sIU7s, &sumhI)
+var mPIx7 = l(&scp1K, &s4NIZ, &sLY5H)
+var mU9t0 = l(&smbuD, &srr62, &sm8PY, &sz8gA, &sDf5o)
+var mBj1I = l(&sgwgJ, &sWhMV)
+var mSNRH = l(&seCAB, &s2p22, &sNjod, &sXnCj, &soyLa)
+var mYKbD = l(&sI1i4)
+var mgriZ = l(&s4Xju, &sGQRn, &sPwz8)
+var maH56 = l(&sk83J, &sj3PT, &sy2ky)
+var mL0FC = l(&s0EAv, &sYla3, &swOeU, &s1tu2, &spSJl, &sy5KY, &sSLeS, &sRevk)
+var m9LiO = l(&sgkIE)
+var mOXVn = lh(&hOXVn, &s4OMo, &sbhMA, &svZU0, &s7BkR, &sL6pb, &sRzkK, &sgTVr, &sGqJy, &sgkMq)
+var mAoMJ = l(&sm8Wr)
+var mw1MU = l(&svx6u)
+var mZR0K = l(&sWn7q, &siqIo)
+var mo2NA = lh(&ho2NA, &sRM8Z, &sF5uB, &syHcu, &s8SXi, &s1NTb, &ssZtN, &sHOH2, &s1K22, &s5DYl, &sEThu, &sMDlB, &stoM2, &sIjKi, &sVwPf, &sY5QI)
+var mjymM = l(&s8VyE)
+var mxQJK = l(&svDB9, &sF6ml, &sGWO1, &sX2kB, &slUXv, &sa81p, &sjLlx, &s99jo)
+var mFumY = l(&smoqU)
+var mfXxE = l(&swRWJ, &sQEsj, &sHpkh, &sQkeX, &sYCIp, &siZ3K)
+var mi3OU = lh(&hi3OU, &suuGW, &sPe6W, &sAEvP, &sMMx5, &sY6lQ, &sDSyx, &sSAtl, &s6dDI, &syciT, &sFdP2, &stYdQ, &s1SO9, &slLlu, &sbliS, &s1SER, &sjTGj, &skdcb, &sQdaa)
+var mJeHp = lh(&hJeHp, &siOKT, &sOfVM, &skVjh, &s8S7P, &s6ckE, &spTnq, &sdgB6, &sQ3Eb, &s6R0D, &sYxvK, &s7Rwt, &s3TnV, &szItL, &shFAN)
+var miMhp = l(&sVRrw, &s2ZPp, &sNYuF, &sfukH, &slxeG)
+var mFxAN = l(&sKIKz, &sqZCp)
+var m6LPT = l(&sxmT7)
+var mRHSF = l(&sVYZF, &saVUq, &sOttM)
+var mU6kT = l(&sBQLN, &syCvy)
+var mCv8J = l(&sms4q, &sjrd2)
+var mzHjc = l(&sCN3i, &syDiw, &sozhp)
+var m6GNX = l(&s7UW2, &sn8Uu, &sbefQ)
+var mvUYN = l(&sDwdP, &sMX38)
+var mLm9E = l(&sOudY, &skQCi)
+var mal0A = l(&sohsS)
+var mt5pA = l(&sufmG, &s2sPP)
+var mvEmQ = l(&sVsRQ)
+var mLtx2 = lh(&hLtx2, &sHkWL, &sNztH, &sMhB5, &sx17v, &sfsmc, &srIbM, &sBJYl, &sZ1tY, &s2EzX, &sSOIG, &sjPS7, &sh2cs, &sqdDq, &sdmKu, &sfV1K, &sR3Ty, &sHejq)
+var mAZ4R = lh(&hAZ4R, &sLju1, &ssChq, &s3DaT, &sqm65, &s5pJ4, &siiDW, &sfMnL, &sbJhE, &sqd1a, &sRyuE)
+var mdica = l(&ssFj8, &sAQie, &sP3Qo, &s51FP, &sk8UC, &sqwia, &sTwzk, &s3Vmu)
+var mhOHj = l(&sSjot)
+var mlhmb = l(&sYlTb, &sCtwn)
+var m8h1g = l(&s1Oy9, &sNLPK)
+var m5ITm = l(&scUK9, &sZvDA, &sfuZY, &s7Alq, &sizPR, &sqGTt)
+var mz1bp = l(&sHhBf, &sDOH9, &sSFtb)
+var m1cYl = l(&sPQT6, &s4GNT)
+var maLEV = l(&sdzRK)
+var mAUtJ = l(&sR1vY, &seNxL)
+var mpBLc = l(&sdJZT, &sHWjC)
+var m3jiJ = l(&sqN9h, &s05LL, &spVZv)
+var mdbTs = l(&soN2E)
+var mnR7l = l(&s4F9J)
+var mPc3u = l(&sQWlI)
+var msMaK = l(&sGjHd, &srhoP)
+var mTn9W = l(&sOW25, &syiBC)
+var mDmqh = l(&sENrH, &si3X6, &s18ZY, &sU6R8, &siEnL, &s4SFl, &s6E9p, &sZhz5)
+var mdPDX = l(&skKFX, &sNs4l, &serGA)
+var mNJ0B = l(&sVTcj)
+var mVhVh = l(&scy15, &smHLp)
+var mdo2I = l(&ssCvq)
+var mq6fB = l(&sDoar, &sEB6v, &s31mj, &stBLz)
+var mtShf = l(&sFV76, &sUice)
+var m6b0Q = l(&s6Ipq, &siisP)
+var mehCT = l(&sLUWN)
+var mUavg = l(&sVC0E, &sAYCv, &sjxai)
+var mq7tK = l(&sXOop, &sYDZW)
+var mGsAA = l(&syYaW, &sNkkS)
+var mE2WC = l(&slYW9, &s5y3V)
+var mTa6U = l(&sAlaV)
+var mvj7c = l(&sfSgv, &siF8y)
+var miPZK = l(&s42Di, &smrr8)
+var mMoP1 = l(&s7Gt6, &sfWti)
+var mb5uM = l(&spwoE, &sWh1n)
+var mgxe5 = l(&sJEfk, &syZa7, &sa41i, &s1YJk)
+var mFToX = l(&srudI)
+var mRpKO = l(&sKCF1, &sGHx8)
+var mhzSA = l(&sAidI)
+var m8qnX = l(&srzcU, &svvDg)
+var mUCEj = l(&sk62a)
+var m3463 = l(&s4sxt, &swDh2)
+var mSoDS = l(&smMXt)
+var mWNYN = lh(&hWNYN, &sCnpZ, &slRD3, &scWQI, &sjGor, &sQ72E, &siKsH, &sxcjv, &snsA7, &sj3zw, &sZbuH, &sZjMX, &sidAE, &sGJhN, &sitpV, &sEggK, &s13a6, &svJwJ, &sZ1Ue, &sArsu)
+var msuyp = l(&slhKF, &s9yhG, &sHdru, &scI78, &sf7pt)
+var mL4Vb = l(&s5vNf)
+var m4Yud = l(&sciwy, &so8Ne)
+var mU5xG = l(&sQYy7, &skAnw, &s1mMI, &sGByw, &sVPcQ, &sY7F7, &sX6n6)
+var mQUeQ = l(&sxefC, &s2hTj, &sg0fh, &soywJ, &sNjm8, &syu0t)
+var m0zVj = l(&sqL15)
+var mop6f = l(&sAiTq, &s87FF, &svKHZ)
+var myFgh = l(&sJzEI, &sxV0h, &siqME, &sy6lS)
+var mTjZQ = l(&s4InT, &stW79, &sVfv5, &scetx, &s7lnr, &sRruW, &sQza3, &shscd)
+var mrrTs = l(&svxnH)
+var mw71B = l(&sifsG, &sTvSI)
+var mAJwP = l(&sEgrH, &sh8tT, &s2GMD)
+var mfnjU = l(&sGEzn, &sOo17)
+var mHz3C = l(&sazby)
+var mZfKH = l(&shfzR, &si22X, &sEmpu, &sgHuH, &spI6O)
+var mxFby = l(&sVT9b, &sqbTN, &slRn3, &sBjxd)
+var m037g = l(&s0ndQ, &sb8px)
+var mXufT = l(&sB4WG, &sXop8)
+var mRw2I = l(&sXpEJ, &szfUA, &sRTyj, &siZnM, &sumU3)
+var mqqgm = lh(&hqqgm, &sQsDv, &sAUc7, &sTF3e, &sZgc3, &sJ8Ou, &s2saJ, &shpf8, &s700J, &sLoVu)
+var mF02e = l(&sgdz2, &sYBp4)
+var muE0B = l(&sGh7C, &s3Fj4)
+var mfV4O = l(&s09gu, &stGHW, &sw9zp, &smJpD)
+var mhIzm = l(&s5QM1)
+var mYidY = l(&snzIS, &s6AIN)
+var mYwzW = l(&sHrPi)
+var mgQq7 = l(&siplS, &s6ZTr, &sKiCu, &srZb5, &sq02c, &sr8ve, &s2HOy)
+var m8q5u = l(&sZtRT, &sXiyN, &sEOzR, &si0TB, &s86aO)
+var mLd8N = l(&skY5r)
+var mJzPd = l(&sLs9P)
+var mYJdq = l(&srF7n, &su9EK, &s3Wwg, &s1I3I, &serQo, &sMUbj, &sqDzX)
+var mT6Ea = l(&sKa74, &sTYsf)
+var mwqym = l(&sGmUD)
+var m5OyJ = l(&sJFY4)
+var ml4Td = l(&sy2Jo, &swgnd, &sMUDO, &sIObB)
+var mif6A = l(&sL5yO, &sptMZ, &std92, &sB0Uy, &sc2eK, &s8ySe, &sstSS, &sekjf)
+var m2N27 = l(&sOLMi)
+var m8yXy = l(&sRYGN, &s9WeX, &s3eGc)
+var m8AwC = l(&sC1Gl)
+var m5fqj = l(&sitSt, &sSF18)
+var m1B9Z = lh(&h1B9Z, &sqoI0, &sl8vI, &seI44, &sAFci, &saQYH, &sAvKa, &sF4Dv, &sgjUQ, &s9nGb, &soPfq, &sEDfn, &suqYY, &svHPS, &sdcLq, &snCUQ, &sFVFu, &sDnLg, &snIae, &sbQ4l, &sgfy2, &sOlZz)
+var msUkv = l(&s00pP, &sHOv1, &s2xvm, &sYadq, &sJaPH, &sr1SH, &sP4To)
+var mjF0y = l(&sJAr8)
+var mbXvG = l(&sxg2m)
+var m9zEw = lh(&h9zEw, &syymd, &sKL7H, &sGQTA, &sh8wJ, &s3cyx, &sGbEP, &s5aSP, &sSVgv, &saP5F, &sanbo, &sOQa7)
+var mXADw = l(&szuTy)
+var md1Qm = l(&sXcXZ, &sOYLt)
+var mJ7uZ = l(&sQFZP)
+var maBoN = l(&sJt8l, &sPiv2, &s0wVw)
+var mjCeu = l(&soiYQ)
+var mYMNU = l(&sIaNW, &sPQSw, &sNMzq)
+var mRuVH = l(&sE29z)
+var mHn05 = l(&s9frw, &sAFwW, &ses5P, &sg3gA)
+var m62nx = l(&sZlp6)
+var mvG9X = l(&s1HcB)
+var mH1iL = l(&sTW0p, &smn0C)
+var mS108 = l(&slREn, &sngqS, &s89zW)
+var mRhGX = l(&sm18F)
+var mSd3C = l(&sH40B, &sNBVT, &sKakq, &siArM)
+var mPK1b = l(&s6x54, &s3brr, &srsQz, &sOFem)
+var m40B7 = l(&stmIz, &sevSQ)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&smGb8)
+var m63xF = lh(&h63xF, &sopVs, &sfyEy, &spxky, &szAaN, &sXcV9, &s7dKm, &sRYJa, &sD04u, &sHQ01, &sshAj, &syEnk, &sqUTP, &sr7Lo, &sjPiF, &scTwe, &smawF, &spJ1t, &sf5IT, &sK6kx, &s87sq, &svXKb, &sp0qh, &s0VRi, &stSJ8, &sID9s, &sR9RR, &sLfzZ)
+var mxeTE = l(&srFGN, &sAtLP)
+var mOfYK = l(&sd9Ix)
+var mIfGl = l(&sYAwX, &sKphY, &sOHpW, &sLAIb)
+var mCnu4 = l(&snMYv)
+var mIrGA = l(&sBYJn)
+var msUDy = l(&szm6j, &s081C)
+var mRP6j = l(&sSQ8p, &s1m45, &ss1MU)
+var mA0aW = l(&spzaB, &sWJ5o)
+var mkCcj = l(&sHVyl, &sFwY1, &snKDA)
+var mepWu = l(&sPhWW, &sH1Bp, &s76J5)
+var mqK99 = l(&sZ8jv)
+var moJaL = l(&sUZ1R, &sy8kr, &sedSa)
+var mxAdY = l(&slY2l, &svF7s, &sAUe3)
+var m2ufH = l(&shjr3)
+var mg4jM = l(&sgzTX, &sCfRe, &sslSQ, &shgeE, &sDkwF)
+var mYPE1 = l(&sDmzn, &sqvuy)
+var mcax0 = l(&s26lr, &s3bS2)
+var mpEbm = l(&sExqo, &s0FqG)
+var mcin5 = lh(&hcin5, &sL60A, &ssxC9, &sB7NR, &spdi6, &suOkV, &s6aE4, &s5fiG, &ssNYb, &sB2WK, &szlYi, &sFYKA, &sMl9m, &ssbIf, &sAkhA, &sXNKz, &sXz83, &sfAxU)
+var mks1D = l(&sjAQK, &sx743)
+var m4HjJ = l(&sT7ur, &sYQ2R, &sCqxP, &sdLR4, &s1Jp9)
+var mNlWg = l(&sOLC1)
+var ma25r = l(&slbvN)
+var mzG4r = l(&sj7vP, &s4pIK, &svya0, &syhrY)
+var mfBxt = l(&svu89)
+var mvBoa = l(&sYxbw)
+var mm34I = l(&sra1S, &skiJn, &sKJTt, &slDGi)
+var mhljp = l(&sKeZF)
+var mOTrf = l(&sf18e)
+var m0IRL = l(&skVAx)
+var mwhpK = l(&srCWp)
+var mgFMF = l(&sxOh3)
+var mmqQb = l(&sxQbz, &s9qFZ, &slPBb)
+var mGdsi = l(&skRHh, &sG5KP, &stSla, &smzgk)
+var m10wK = l(&sJlMN)
+var myRhp = l(&sIncf, &suUbg, &s4eFU)
+var mZNfi = l(&sdD4q, &sQclk)
+var m1Lbn = l(&sQu4s)
+var m7wm4 = l(&sUFYn)
+var mXXFf = l(&s2T8H)
+var m8EYt = l(&sdHQO)
+var mInW9 = l(&sJCxv)
+var mb9p3 = l(&sIonT, &soHun)
+var m9Ide = l(&sutXJ, &sygCU)
+var m7ZoR = l(&sgESZ, &sgoai)
+var mo8vj = l(&sz2NK)
+var mY0Q3 = l(&sM0Jy)
+var mAi4e = l(&szKjH, &sjcI3, &s7qEr, &sZf4A, &sTWhn)
+var mlGOj = l(&sjP85, &sEQUg)
+var mJrP5 = l(&scdGB, &sG52R, &s6knu, &sYvoS, &sNRZL)
+var mnTSv = l(&setWN, &sSnRH)
+var mxv6W = l(&sX2a5, &s6UwR)
+var mSA7d = l(&s05tP, &snoEu, &sbYlx, &sodT3)
+var mIybz = l(&s5xxU, &sX7iV)
+var mUlC4 = l(&styab)
+var m1JkW = l(&sfC2Z, &sc2af, &s6gCr, &sGHD9)
+var mjYIZ = l(&sAAt4)
+var m1POy = l(&sr2sq)
+var mq2Rj = l(&sJwqd)
+var m8MJ6 = l(&sFTvF, &sOwXo)
+var mQh3a = l(&so83L, &s9ERP)
+var mABpe = l(&sQ5oR, &s8wDq, &s7QA5, &s632I)
+var mcbWH = l(&s7dSH, &sJaCF)
+var mHtkX = l(&sJVvw, &s6Rwz)
+var mFPkb = l(&s7Cmo, &s15be)
+var mcgxX = l(&sPpht, &sLl1H)
+var mpsw9 = l(&sXF7P, &sN7Nq)
+var mePGg = l(&srFIh, &sfwYK, &s1vI7, &sLqYp, &scwqt, &sjGjF, &snhKV)
+var mAuet = l(&sN3dE, &sig9g)
+var mu9De = l(&s3KwU, &sBdR3, &sqks4, &slylr, &sw6kZ, &s3q68)
+var mIo3h = l(&skUNO, &smN1u)
+var mFwep = l(&s1c5F, &s7NwJ, &sQ7DQ)
+var m9cFj = l(&syFId, &stWKr)
+var mMgIg = l(&sz1jZ)
+var m5xiX = l(&sCabv, &sSXGa)
+var mcbS0 = l(&siyY3, &snuw7, &s2x3P, &s5KOi)
+var mfEWh = l(&sFjif, &sHdqR)
+var mn3pr = l(&s1aRm, &sQHXk, &sPYS3, &sjI4x)
+var mf4lM = l(&sAraW, &sWqVA)
+var mGeon = l(&sF6fr, &snYxE, &sbsnN)
+var mCXrA = l(&s6KGS, &s7pL8)
+var mNcf0 = l(&s717b)
+var mIARU = l(&sgM60, &sHDqy)
+var mVaZr = l(&snpkz, &sUawj)
+var mCx4k = l(&sZ7Hm, &strla)
+var mhpKQ = l(&sksow, &swqwW, &sLpmJ)
+var mpGa7 = l(&sRnGb, &slyAU)
+var m5GRx = l(&s3y9p, &sCKfy)
+var mvNfy = l(&sYnis, &s9oeD)
+var mp57z = l(&sf6Bj, &sOcho, &s5dXD)
+var mtkoF = l(&sBCpE, &sYH7R, &sCF1T, &sndji)
+var mngOE = l(&s8tj0, &sG29j)
+var m6uno = l(&sveSc)
+var mNtxX = l(&sbQA3, &sLbpv)
+var mTZSX = l(&sRK4f)
+var mbEQr = l(&senZU)
+var mfjfM = l(&sFzFk, &sbooo)
+var mxQmL = l(&sPyuU)
+var m3Vgu = l(&sm6IW)
+var mN8Ok = l(&sBQvZ, &sNZXZ, &suSld)
+var mD2VG = lh(&hD2VG, &ssnpc, &sMQBy, &sUS8s, &st98I, &saRkV, &sU3s4, &sV3aM, &sqi2d, &sy9LU, &sU4Cf, &s61dK, &sUgZb, &sqUDZ, &sKuwm, &sBDpf, &sfoTz, &sVeuX, &sPMUb, &sUlp5, &s6Ze3, &sVUdu, &sl4gk, &sQJcT, &sMdzw, &sg5iX, &sPsGj, &soOcT, &s7RTV, &somPT, &sw9xQ, &sLRv0, &sOdbh, &s3Zg6, &siVzl, &sS7sS)
+var mMZbU = l(&satGA, &sSJj9)
+var mXN8W = l(&sv3U7, &sGPCT)
+var mcwF7 = l(&sbP9L, &sLCop)
+var mPZ96 = l(&senJp, &sRluE)
+var mMmPf = l(&ste0N, &srE5X)
+var myEhY = lh(&hyEhY, &seKad, &shmaw, &sulGO, &sbbQY, &spqGK, &sWwpl, &sfgbM, &so1eg, &sHQMT, &sCeAy, &s7L1l, &swMbn)
+var md5GR = l(&sREjl)
+var m3cgF = l(&sQnPU, &sfXWA, &sk5Hb, &sxdsl, &sHHal, &shn2E, &szRUM, &salaO)
+var mr9ki = l(&srSId, &sPi30, &sRHJR, &sEnVA, &suoyb)
+var mYNLG = l(&sy0SD)
+var mTGPW = l(&sCOpe)
+var mf11Z = l(&svGWo, &suCCV)
+var mghKh = l(&sJ2XG, &sr6dW, &s9oSX)
+var mVBwE = l(&s9dy6, &ssrYA, &svWGM, &s2Q0H, &sV7Sx, &sblap)
+var mS0Dn = l(&s2NGI, &skBp7, &sMA5x, &sp2ta, &sNPdZ)
+
+var hU0WH = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 2, 0, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 7, 0, 1, 0, 0, 0, 6, 0, 5, 0,
+	9, 0, 0, 0, 8, 0, 0, 0,
+}}
+var hHpqn = smithy.MemberHash{Seed: 690, Slots: []uint16{
+	0, 0, 17, 0, 36, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 13, 29, 0, 0, 0, 0, 0, 0, 20,
+	0, 0, 33, 37, 0, 0, 0, 0, 0, 9, 28, 0, 25, 0, 0, 11, 0, 0, 0, 0, 4, 0, 0, 0,
+	0, 0, 8, 0, 0, 19, 0, 0, 35, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0,
+	0, 21, 0, 15, 16, 0, 23, 0, 0, 27, 0, 0, 32, 0, 24, 0, 0, 5, 34, 0, 3, 10, 0, 31,
+	0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 12, 22, 26, 0, 0, 0, 18, 0, 0, 0, 1, 0, 0, 0,
+	0, 0, 2, 0, 0, 0, 0, 0,
+}}
+var hDVLo = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 11, 1, 0, 10, 0, 0, 0, 6, 0, 8, 0, 2, 0, 4,
+	7, 0, 3, 9, 0, 0, 0, 0,
+}}
+var hkKj0 = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 3, 0, 4, 6, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 9, 10, 12, 0, 1,
+	0, 8, 0, 5, 0, 11, 0, 0,
+}}
+var hGxQ2 = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 2, 0, 7, 0, 10, 0, 0, 0, 9, 0, 12, 0, 11, 8, 4, 0, 0, 0, 0, 0, 0, 3, 0,
+	5, 1, 0, 0, 0, 6, 0, 0,
+}}
+var h5RR0 = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 14, 4, 0, 0, 13, 0, 0, 18, 0, 0, 0, 0, 9, 12,
+	0, 1, 6, 11, 10, 0, 16, 0, 0, 0, 0, 0, 0, 7, 17, 0, 0, 0, 5, 0, 0, 0, 0, 0,
+	0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 3, 0,
+}}
+var h9YLz = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	9, 10, 8, 0, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 0, 0,
+	0, 0, 0, 0, 7, 5, 0, 4,
+}}
+var hSQGR = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	4, 12, 11, 0, 0, 0, 9, 0, 0, 10, 0, 8, 0, 15, 0, 3, 0, 0, 6, 0, 13, 0, 2, 0,
+	1, 5, 0, 0, 0, 14, 7, 0,
+}}
+var ha9NO = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 10, 2, 0, 1, 0, 3, 0, 0, 9, 0, 5, 8, 0, 0, 6, 0, 0, 0, 0, 0, 0, 4,
+	0, 0, 11, 0, 0, 7, 0, 0,
+}}
+var hOXVn = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	7, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 5, 0, 6, 4, 0, 8,
+	0, 0, 0, 3, 0, 0, 2, 0,
+}}
+var ho2NA = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 4, 2, 0, 0, 6, 0, 15, 13, 9, 0, 0, 0, 0, 11, 0, 0, 0, 0, 1, 3, 0, 10,
+	12, 0, 0, 8, 0, 14, 7, 5,
+}}
+var hi3OU = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 12, 0, 9, 0, 15, 17, 0, 0,
+	8, 0, 0, 2, 0, 0, 0, 7, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0,
+	14, 0, 3, 5, 13, 16, 0, 11, 10, 0, 0, 0, 0, 6, 0, 0,
+}}
+var hJeHp = smithy.MemberHash{Seed: 43, Slots: []uint16{
+	1, 7, 0, 11, 0, 5, 0, 14, 0, 9, 0, 0, 0, 4, 0, 12, 3, 0, 6, 0, 2, 10, 0, 0,
+	0, 8, 0, 0, 13, 0, 0, 0,
+}}
+var hLtx2 = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 1, 12, 3, 10, 0, 0, 0, 0, 7, 0, 0, 9,
+	0, 14, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0,
+	0, 0, 0, 0, 6, 15, 0, 0, 0, 11, 13, 4, 0, 16, 0, 0,
+}}
+var hAZ4R = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 9,
+	0, 6, 0, 5, 10, 2, 3, 0,
+}}
+var hWNYN = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 3, 0, 13, 0, 0, 11, 0, 0, 0, 9, 0, 0, 5, 18, 0, 0, 0, 6, 0, 0, 0, 0, 0,
+	0, 1, 0, 8, 0, 19, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 12,
+	7, 2, 0, 0, 0, 16, 4, 0, 10, 0, 0, 0, 14, 0, 0, 0,
+}}
+var hqqgm = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 2, 7, 0, 0, 0, 0, 0, 0, 0, 4, 0, 1, 0, 0, 0, 0, 0, 0, 0, 9, 0,
+	0, 6, 0, 8, 0, 5, 0, 0,
+}}
+var h1B9Z = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	18, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 19, 0, 2, 4, 0,
+	0, 0, 0, 8, 5, 0, 0, 0, 0, 0, 12, 0, 0, 3, 15, 0, 0, 21, 0, 7, 0, 0, 13, 0,
+	20, 0, 0, 0, 10, 0, 0, 14, 0, 9, 6, 16, 0, 0, 0, 17,
+}}
+var h9zEw = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	6, 0, 0, 0, 2, 3, 0, 1, 0, 0, 4, 0, 0, 7, 0, 9, 11, 8, 10, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 5, 0, 0,
+}}
+var h63xF = smithy.MemberHash{Seed: 340, Slots: []uint16{
+	0, 0, 18, 12, 0, 0, 0, 0, 20, 0, 1, 0, 0, 27, 5, 0, 10, 0, 8, 0, 21, 15, 0, 2,
+	0, 0, 0, 16, 0, 22, 11, 23, 14, 0, 0, 0, 0, 0, 3, 0, 24, 6, 0, 0, 13, 0, 0, 0,
+	0, 0, 4, 0, 7, 9, 0, 26, 0, 0, 17, 0, 0, 25, 19, 0,
+}}
+var hcin5 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 4, 0, 1, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 2, 9, 0, 15,
+	3, 0, 0, 17, 0, 0, 0, 0, 0, 13, 0, 8, 0, 16, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0,
+	7, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 5, 14, 0, 0,
+}}
+var hD2VG = smithy.MemberHash{Seed: 102, Slots: []uint16{
+	26, 0, 33, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32,
+	0, 0, 7, 0, 3, 0, 0, 0, 4, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15,
+	13, 29, 0, 27, 0, 0, 28, 0, 0, 0, 0, 34, 19, 8, 0, 0, 25, 0, 0, 0, 31, 0, 0, 0,
+	0, 0, 35, 30, 6, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 23, 0, 0, 11, 0,
+	0, 0, 0, 0, 10, 0, 21, 0, 20, 0, 0, 0, 0, 5, 0, 0, 2, 16, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 9, 0, 12, 17, 24,
+}}
+var hyEhY = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 2, 3, 9, 12, 0, 0, 6, 0, 4, 0, 0, 8, 0, 0, 0, 10, 0, 0, 0, 11, 5, 0,
+	0, 0, 0, 0, 7, 1, 0, 0,
+}}
+
+var s3Uvi = s(&i3Uvi, nil, nil, kO, &e3Uvi)
+var s6iaY = s(&i6iaY, nil, nil, kO, &e6iaY)
+var s0kft = s(&i0kft, nil, nil, kO, &e0kft)
+var sJ5jq = s(&iJ5jq, nil, nil, kO, &eJ5jq)
+var s89H7 = s(&i89H7, nil, nil, kO, &e89H7)
+var saUQE = s(&iaUQE, nil, nil, kO, &eaUQE)
+var sdjYs = s(&idjYs, nil, nil, kO, &edjYs)
+var sdvHQ = s(&idvHQ, nil, nil, kO, &edvHQ)
+var shZIS = s(&ihZIS, nil, nil, kO, &ehZIS)
+var sSDuS = s(&iSDuS, nil, nil, kO, &eSDuS)
+var sqRyP = s(&iqRyP, nil, nil, kO, &eqRyP)
+var sTPUB = s(&iTPUB, nil, nil, kO, &eTPUB)
+var stCXn = s(&itCXn, nil, nil, kO, &etCXn)
+var sRDUO = s(&iRDUO, nil, nil, kO, &eRDUO)
+var sOmBm = s(&iOmBm, nil, nil, kO, &eOmBm)
+var sQkZZ = s(&iQkZZ, nil, nil, kO, &eQkZZ)
+var ss4wE = s(&is4wE, nil, nil, kO, &es4wE)
+var sObdW = s(&iObdW, nil, nil, kO, &eObdW)
+var sMZKm = s(&iMZKm, nil, nil, kO, &eMZKm)
+var skfSI = s(&ikfSI, nil, nil, kO, &ekfSI)
+var sDHwl = s(&iDHwl, nil, nil, kO, &eDHwl)
+var srVVF = s(&irVVF, nil, nil, kO, &erVVF)
+var sNnZE = s(&iNnZE, nil, nil, kO, &eNnZE)
+var sLY7h = s(&iLY7h, nil, nil, kO, &eLY7h)
+var sisec = s(&iisec, nil, nil, kO, &eisec)
+var stFkt = s(&itFkt, nil, nil, kO, &etFkt)
+var sdSlP = s(&idSlP, nil, nil, kO, &edSlP)
+var slwZ4 = s(&ilwZ4, nil, nil, kO, &elwZ4)
+var s05wP = s(&i05wP, nil, nil, kO, &e05wP)
+var s3fQM = s(&i3fQM, nil, nil, kO, &e3fQM)
+var sfDqI = s(&ifDqI, nil, nil, kO, &efDqI)
+var sJ7zQ = s(&iJ7zQ, nil, nil, kO, &eJ7zQ)
+var sjhBq = s(&ijhBq, nil, nil, kO, &ejhBq)
+var sc2Sd = s(&ic2Sd, nil, nil, kO, &ec2Sd)
+var sqE7M = s(&iqE7M, nil, nil, kO, &eqE7M)
+var ssIYx = s(&isIYx, nil, nil, kO, &esIYx)
+var sIIRz = s(&iIIRz, nil, nil, kO, &eIIRz)
+var srR1O = s(&irR1O, nil, nil, kO, &erR1O)
+var sR5oh = s(&iR5oh, nil, nil, kO, &eR5oh)
+var stiBp = s(&itiBp, nil, nil, kO, &etiBp)
+var sH1dv = s(&iH1dv, nil, nil, kO, &eH1dv)
+var shfzD = s(&ihfzD, nil, nil, kO, &ehfzD)
+var s51bk = s(&i51bk, nil, nil, kO, &e51bk)
+var scagD = s(&icagD, nil, nil, kO, &ecagD)
+var sYwiZ = s(&iYwiZ, nil, nil, kO, &eYwiZ)
+var sATvO = s(&iATvO, nil, nil, kO, &eATvO)
+var sBu1r = s(&iBu1r, nil, nil, kO, &eBu1r)
+var s5IbQ = s(&i5IbQ, nil, nil, kO, &e5IbQ)
+var s7D43 = s(&i7D43, nil, nil, kO, &e7D43)
+var sOfyY = s(&iOfyY, nil, nil, kO, &eOfyY)
+var sxEv2 = s(&ixEv2, nil, nil, kO, &exEv2)
+var sERVr = s(&iERVr, nil, nil, kO, &eERVr)
+var ssQWu = s(&isQWu, nil, nil, kO, &esQWu)
+var s37Zp = s(&i37Zp, nil, nil, kO, &e37Zp)
+var sFwM0 = s(&iFwM0, nil, nil, kO, &eFwM0)
+var s71F6 = s(&i71F6, nil, nil, kO, &e71F6)
+var s8xLv = s(&i8xLv, nil, nil, kO, &e8xLv)
+var sOCgn = s(&iOCgn, nil, nil, kO, &eOCgn)
+var sVLY3 = s(&iVLY3, nil, nil, kO, &eVLY3)
+var sjvCU = s(&ijvCU, nil, nil, kO, &ejvCU)
+var sya8d = s(&iya8d, nil, nil, kO, &eya8d)
+var sOvqJ = s(&iOvqJ, nil, nil, kO, &eOvqJ)
+var sqFPZ = s(&iqFPZ, nil, nil, kO, &eqFPZ)
+var ss3TM = s(&is3TM, nil, nil, kO, &es3TM)
+var s5LxE = s(&i5LxE, nil, nil, kO, &e5LxE)
+var sLG7i = s(&iLG7i, nil, nil, kO, &eLG7i)
+var scMOW = s(&icMOW, nil, nil, kO, &ecMOW)
+var sItJN = s(&iItJN, nil, &t1, kV, &eItJN)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sUaiy = s(&iUaiy, &mUaiy, nil, ke, &eUaiy)
+var seB5z = f("TERMINATE_JOB_FLOW", &pUnit, nil, nil, kT, &eeB5z)
+var sQ2L4 = f("TERMINATE_CLUSTER", &pUnit, nil, nil, kT, &eQ2L4)
+var slX3n = f("CANCEL_AND_WAIT", &pUnit, nil, nil, kT, &elX3n)
+var sZ6xn = f("CONTINUE", &pUnit, nil, nil, kT, &eZ6xn)
+var sYgS2 = s(&iYgS2, &mYgS2, nil, ke, &eYgS2)
+var sMRDk = f("CHANGE_IN_CAPACITY", &pUnit, nil, nil, kT, &eMRDk)
+var sa9MN = f("PERCENT_CHANGE_IN_CAPACITY", &pUnit, nil, nil, kT, &ea9MN)
+var sgoW2 = f("EXACT_CAPACITY", &pUnit, nil, nil, kT, &egoW2)
+var sDHGW = s(&iDHGW, &mDHGW, nil, kT, &eDHGW)
+var s5uEF = f("Name", &iLdlk, nil, nil, ks, &e5uEF)
+var sUG4k = f("Version", &iLdlk, nil, nil, ks, &eUG4k)
+var sQ1Wb = f("Args", &i8AwC, &m8AwC, nil, kL, &eQ1Wb)
+var svcb8 = f("AdditionalInfo", &i5fqj, &m5fqj, nil, kM, &evcb8)
+var szHcs = s(&izHcs, &mzHcs, nil, kL, &ezHcs)
+var s6yKz = f("member", &iDHGW, &mDHGW, nil, kT, &e6yKz)
+var sUcDb = s(&iUcDb, nil, nil, ks, &eUcDb)
+var sYx7F = s(&iYx7F, &mYx7F, nil, ke, &eYx7F)
+var sWkSv = f("SSO", &pUnit, nil, nil, kT, &eWkSv)
+var s9vjf = f("IAM", &pUnit, nil, nil, kT, &e9vjf)
+var sHInX = s(&iHInX, &mHInX, nil, kT, &eHInX)
+var sAO9t = f("Constraints", &ib5uM, &mb5uM, nil, kT, &eAO9t)
+var suBE9 = f("Rules", &iFToX, &mFToX, nil, kL, &euBE9)
+var smJqL = s(&imJqL, &mmJqL, nil, kT, &emJqL)
+var soaa6 = f("Status", &iV9yB, &mV9yB, nil, kT, &eoaa6)
+var siNp2 = f("Constraints", &ib5uM, &mb5uM, nil, kT, &eiNp2)
+var s5qJH = f("Rules", &iFToX, &mFToX, nil, kL, &e5qJH)
+var ssgNq = s(&isgNq, &msgNq, nil, ke, &esgNq)
+var sLQK9 = f("PENDING", &pUnit, nil, nil, kT, &eLQK9)
+var sKJyy = f("ATTACHING", &pUnit, nil, nil, kT, &eKJyy)
+var sS8Fp = f("ATTACHED", &pUnit, nil, nil, kT, &eS8Fp)
+var sZlWA = f("DETACHING", &pUnit, nil, nil, kT, &eZlWA)
+var sG4o2 = f("DETACHED", &pUnit, nil, nil, kT, &eG4o2)
+var sgDxX = f("FAILED", &pUnit, nil, nil, kT, &egDxX)
+var s9A6O = s(&i9A6O, &m9A6O, nil, kT, &e9A6O)
+var sZPHm = f("Code", &iUaY7, &mUaY7, nil, ke, &eZPHm)
+var s9ljs = f("Message", &iLdlk, nil, nil, ks, &e9ljs)
+var sUaY7 = s(&iUaY7, &mUaY7, nil, ke, &eUaY7)
+var sp2h1 = f("USER_REQUEST", &pUnit, nil, nil, kT, &ep2h1)
+var sDwN3 = f("PROVISION_FAILURE", &pUnit, nil, nil, kT, &eDwN3)
+var seaFo = f("CLEANUP_FAILURE", &pUnit, nil, nil, kT, &eeaFo)
+var sV9yB = s(&iV9yB, &mV9yB, nil, kT, &eV9yB)
+var sZ2lu = f("State", &isgNq, &msgNq, nil, ke, &eZ2lu)
+var s2qsf = f("StateChangeReason", &i9A6O, &m9A6O, nil, kT, &e2qsf)
+var stWNf = s(&itWNf, &mtWNf, nil, kT, &etWNf)
+var sueaW = f("IdleTimeout", &ihAv0, nil, nil, kl, &eueaW)
+var sH49T = s(&iH49T, &mH49T, nil, kT, &eH49T)
+var sTTdJ = f("BlockPublicSecurityGroupRules", &iQ92R, nil, nil, kz, &eTTdJ)
+var sYmJd = f("PermittedPublicSecurityGroupRuleRanges", &iehCT, &mehCT, nil, kL, &eYmJd)
+var s84l2 = f("Classification", &iLdlk, nil, nil, ks, &e84l2)
+var sNaqg = f("Configurations", &imPSQ, &mmPSQ, nil, kL, &eNaqg)
+var swTFb = f("Properties", &i5fqj, &m5fqj, nil, kM, &ewTFb)
+var sInal = s(&iInal, &mInal, nil, kT, &eInal)
+var s9ZfB = f("CreationDateTime", &iLagr, nil, nil, kt, &e9ZfB)
+var scQGB = f("CreatedByArn", &iUcDb, nil, nil, ks, &ecQGB)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s3f4g = s(&i3f4g, nil, nil, kz, &e3f4g)
+var s197W = s(&i197W, &m197W, nil, kT, &e197W)
+var s0aQs = f("Name", &iPOEP, nil, nil, ks, &e0aQs)
+var st4xq = f("ScriptBootstrapAction", &i8qnX, &m8qnX, nil, kT, &et4xq)
+var sc9Ml = s(&ic9Ml, &mc9Ml, nil, kL, &ec9Ml)
+var s2VJX = f("member", &i197W, &m197W, nil, kT, &e2VJX)
+var sdkf7 = s(&idkf7, &mdkf7, nil, kT, &edkf7)
+var scXBM = f("BootstrapActionConfig", &i197W, &m197W, nil, kT, &ecXBM)
+var sufdo = s(&iufdo, &mufdo, nil, kL, &eufdo)
+var sEwuL = f("member", &idkf7, &mdkf7, nil, kT, &eEwuL)
+var sAwvD = s(&iAwvD, &mAwvD, nil, kT, &eAwvD)
+var sMdO8 = f("StepId", &ipujO, nil, nil, ks, &eMdO8)
+var siz6w = f("Status", &ioHNo, &moHNo, nil, ke, &eiz6w)
+var s5LxL = f("Reason", &iLdlk, nil, nil, ks, &e5LxL)
+var sZSx7 = s(&iZSx7, &mZSx7, nil, kL, &eZSx7)
+var sFaHr = f("member", &iAwvD, &mAwvD, nil, kT, &eFaHr)
+var soHNo = s(&ioHNo, &moHNo, nil, ke, &eoHNo)
+var s7pfd = f("SUBMITTED", &pUnit, nil, nil, kT, &e7pfd)
+var sSRtH = f("FAILED", &pUnit, nil, nil, kT, &eSRtH)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var sU0WH = s(&iU0WH, &mU0WH, nil, kT, &eU0WH)
+var s8eW2 = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &e8eW2)
+var sN0CY = f("EvaluationPeriods", &iaffA, nil, nil, ki, &eN0CY)
+var syIMY = f("MetricName", &iLdlk, nil, nil, ks, &eyIMY)
+var sBghu = f("Namespace", &iLdlk, nil, nil, ks, &eBghu)
+var s3Ywb = f("Period", &iaffA, nil, nil, ki, &e3Ywb)
+var su7Ov = f("Statistic", &iRw2I, &mRw2I, nil, ke, &eu7Ov)
+var s6p4D = f("Threshold", &i7QJu, nil, nil, kx, &e6p4D)
+var svWxG = f("Unit", &i63xF, &m63xF, nil, ke, &evWxG)
+var sJlvX = f("Dimensions", &ial0A, &mal0A, nil, kL, &eJlvX)
+var swsiI = s(&iwsiI, &mwsiI, nil, kT, &ewsiI)
+var say6A = f("Enabled", &iQ92R, nil, nil, kz, &eay6A)
+var s5ADk = f("LogGroupName", &iQWlj, nil, nil, ks, &e5ADk)
+var s6EMe = f("LogStreamNamePrefix", &iQWlj, nil, nil, ks, &e6EMe)
+var s3YAX = f("EncryptionKeyArn", &iQWlj, nil, nil, ks, &e3YAX)
+var scrHL = f("LogTypes", &iCv8J, &mCv8J, nil, kM, &ecrHL)
+var sHpqn = s(&iHpqn, &mHpqn, nil, kT, &eHpqn)
+var saxtm = f("Id", &iccpY, nil, nil, ks, &eaxtm)
+var s4jVq = f("Name", &iLdlk, nil, nil, ks, &e4jVq)
+var sXMEE = f("Status", &iJYuu, &mJYuu, nil, kT, &eXMEE)
+var skQIp = f("Ec2InstanceAttributes", &iDVLo, &mDVLo, nil, kT, &ekQIp)
+var s2cFD = f("InstanceCollectionType", &iAFLq, &mAFLq, nil, ke, &e2cFD)
+var s0mre = f("LogUri", &iLdlk, nil, nil, ks, &e0mre)
+var si17y = f("LogEncryptionKmsKeyId", &iLdlk, nil, nil, ks, &ei17y)
+var sEqNi = f("RequestedAmiVersion", &iLdlk, nil, nil, ks, &eEqNi)
+var sgJMU = f("RunningAmiVersion", &iLdlk, nil, nil, ks, &egJMU)
+var sfvjg = f("ReleaseLabel", &iLdlk, nil, nil, ks, &efvjg)
+var szRaY = f("AutoTerminate", &iQ92R, nil, nil, kz, &ezRaY)
+var sqRb3 = f("TerminationProtected", &iQ92R, nil, nil, kz, &eqRb3)
+var s9i3h = f("UnhealthyNodeReplacement", &i3f4g, nil, nil, kz, &e9i3h)
+var st7B8 = f("VisibleToAllUsers", &iQ92R, nil, nil, kz, &et7B8)
+var sSDIV = f("Applications", &izHcs, &mzHcs, nil, kL, &eSDIV)
+var sUqao = f("Tags", &ivT8A, &mvT8A, nil, kL, &eUqao)
+var sbLH3 = f("ServiceRole", &iLdlk, nil, nil, ks, &ebLH3)
+var sQbuU = f("NormalizedInstanceHours", &iaffA, nil, nil, ki, &eQbuU)
+var s8haK = f("MasterPublicDnsName", &iLdlk, nil, nil, ks, &e8haK)
+var sVbGF = f("Configurations", &imPSQ, &mmPSQ, nil, kL, &eVbGF)
+var s4DTS = f("SecurityConfiguration", &iQWlj, nil, nil, ks, &e4DTS)
+var sPS4L = f("AutoScalingRole", &iQWlj, nil, nil, ks, &ePS4L)
+var su3Jx = f("ScaleDownBehavior", &iiPZK, &miPZK, nil, ke, &eu3Jx)
+var sSU8K = f("CustomAmiId", &iPOEP, nil, nil, ks, &eSU8K)
+var szKf0 = f("EbsRootVolumeSize", &iaffA, nil, nil, ki, &ezKf0)
+var s94w1 = f("RepoUpgradeOnBoot", &iE2WC, &mE2WC, nil, ke, &e94w1)
+var sF5bT = f("KerberosAttributes", &iiMhp, &miMhp, nil, kT, &eF5bT)
+var srOyO = f("ClusterArn", &iUcDb, nil, nil, ks, &erOyO)
+var s1aCo = f("OutpostArn", &iC5Ls, nil, nil, ks, &e1aCo)
+var slnV5 = f("StepConcurrencyLevel", &iaffA, nil, nil, ki, &elnV5)
+var saB6Y = f("PlacementGroups", &ido2I, &mdo2I, nil, kL, &eaB6Y)
+var s641a = f("OSReleaseLabel", &iLdlk, nil, nil, ks, &e641a)
+var sR3AZ = f("EbsRootVolumeIops", &iaffA, nil, nil, ki, &eR3AZ)
+var sDFF2 = f("EbsRootVolumeThroughput", &iaffA, nil, nil, ki, &eDFF2)
+var sJ13g = f("ExtendedSupport", &i3f4g, nil, nil, kz, &eJ13g)
+var s8827 = f("MonitoringConfiguration", &it5pA, &mt5pA, nil, kT, &e8827)
+var sNdbZ = f("SessionEnabled", &i3f4g, nil, nil, kz, &eNdbZ)
+var sccpY = s(&iccpY, nil, nil, ks, &eccpY)
+var sWbHt = s(&iWbHt, &mWbHt, nil, ke, &eWbHt)
+var sj9yY = f("STARTING", &pUnit, nil, nil, kT, &ej9yY)
+var sp5Pn = f("BOOTSTRAPPING", &pUnit, nil, nil, kT, &ep5Pn)
+var snKWo = f("RUNNING", &pUnit, nil, nil, kT, &enKWo)
+var sJQlT = f("WAITING", &pUnit, nil, nil, kT, &eJQlT)
+var smFrQ = f("TERMINATING", &pUnit, nil, nil, kT, &emFrQ)
+var sc1nA = f("TERMINATED", &pUnit, nil, nil, kT, &ec1nA)
+var szoVx = f("TERMINATED_WITH_ERRORS", &pUnit, nil, nil, kT, &ezoVx)
+var s4HtN = s(&i4HtN, &m4HtN, nil, kT, &e4HtN)
+var sID5l = f("Code", &iVEzu, &mVEzu, nil, ke, &eID5l)
+var s6djo = f("Message", &iLdlk, nil, nil, ks, &e6djo)
+var sVEzu = s(&iVEzu, &mVEzu, nil, ke, &eVEzu)
+var s4hkq = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e4hkq)
+var sMlTV = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &eMlTV)
+var scPQ5 = f("INSTANCE_FAILURE", &pUnit, nil, nil, kT, &ecPQ5)
+var s88Ya = f("INSTANCE_FLEET_TIMEOUT", &pUnit, nil, nil, kT, &e88Ya)
+var sApIn = f("BOOTSTRAP_FAILURE", &pUnit, nil, nil, kT, &eApIn)
+var snE2N = f("USER_REQUEST", &pUnit, nil, nil, kT, &enE2N)
+var sS69L = f("STEP_FAILURE", &pUnit, nil, nil, kT, &eS69L)
+var sS3FF = f("ALL_STEPS_COMPLETED", &pUnit, nil, nil, kT, &eS3FF)
+var sQCjF = s(&iQCjF, &mQCjF, nil, kL, &eQCjF)
+var sFxuA = f("member", &iWbHt, &mWbHt, nil, ke, &eFxuA)
+var sJYuu = s(&iJYuu, &mJYuu, nil, kT, &eJYuu)
+var sAQCa = f("State", &iWbHt, &mWbHt, nil, ke, &eAQCa)
+var scqgv = f("StateChangeReason", &i4HtN, &m4HtN, nil, kT, &ecqgv)
+var syqVY = f("Timeline", &i5V2c, &m5V2c, nil, kT, &eyqVY)
+var skquR = f("ErrorDetails", &iiseZ, &miseZ, nil, kL, &ekquR)
+var sMPTG = s(&iMPTG, &mMPTG, nil, kT, &eMPTG)
+var s9mB8 = f("Id", &iccpY, nil, nil, ks, &e9mB8)
+var s0hNL = f("Name", &iLdlk, nil, nil, ks, &e0hNL)
+var siQP4 = f("Status", &iJYuu, &mJYuu, nil, kT, &eiQP4)
+var sBi2x = f("NormalizedInstanceHours", &iaffA, nil, nil, ki, &eBi2x)
+var sc2Xl = f("ClusterArn", &iUcDb, nil, nil, ks, &ec2Xl)
+var swrI7 = f("OutpostArn", &iC5Ls, nil, nil, ks, &ewrI7)
+var sDdLU = s(&iDdLU, &mDdLU, nil, kL, &eDdLU)
+var s33ek = f("member", &iMPTG, &mMPTG, nil, kT, &e33ek)
+var s5V2c = s(&i5V2c, &m5V2c, nil, kT, &e5V2c)
+var s1t70 = f("CreationDateTime", &iLagr, nil, nil, kt, &e1t70)
+var s7iCr = f("ReadyDateTime", &iLagr, nil, nil, kt, &e7iCr)
+var szZYH = f("EndDateTime", &iLagr, nil, nil, kt, &ezZYH)
+var s1xTz = s(&i1xTz, &m1xTz, nil, kT, &e1xTz)
+var sh7SI = f("Name", &iLdlk, nil, nil, ks, &eh7SI)
+var sIJHT = f("ScriptPath", &iLdlk, nil, nil, ks, &eIJHT)
+var sfoS5 = f("Args", &i8AwC, &m8AwC, nil, kL, &efoS5)
+var svJIL = s(&ivJIL, &mvJIL, nil, kL, &evJIL)
+var sOQhf = f("member", &i1xTz, &m1xTz, nil, kT, &eOQhf)
+var sbUk0 = s(&ibUk0, &mbUk0, nil, ke, &ebUk0)
+var sbLIg = f("GREATER_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &ebLIg)
+var sWMIJ = f("GREATER_THAN", &pUnit, nil, nil, kT, &eWMIJ)
+var swygN = f("LESS_THAN", &pUnit, nil, nil, kT, &ewygN)
+var st4q8 = f("LESS_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &et4q8)
+var scd6s = s(&icd6s, &mcd6s, nil, kT, &ecd6s)
+var sreyM = f("UnitType", &iJLoJ, &mJLoJ, nil, ke, &ereyM)
+var s8IxX = f("MinimumCapacityUnits", &iaffA, nil, nil, ki, &e8IxX)
+var sElm3 = f("MaximumCapacityUnits", &iaffA, nil, nil, ki, &eElm3)
+var sxwWW = f("MaximumOnDemandCapacityUnits", &iaffA, nil, nil, ki, &exwWW)
+var sO610 = f("MaximumCoreCapacityUnits", &iaffA, nil, nil, ki, &eO610)
+var sJLoJ = s(&iJLoJ, &mJLoJ, nil, ke, &eJLoJ)
+var s7qDj = f("InstanceFleetUnits", &pUnit, nil, nil, kT, &e7qDj)
+var sA3Ru = f("Instances", &pUnit, nil, nil, kT, &eA3Ru)
+var sQ2R5 = f("VCPU", &pUnit, nil, nil, kT, &eQ2R5)
+var s50Se = s(&i50Se, &m50Se, nil, kT, &e50Se)
+var su61g = f("Classification", &iLdlk, nil, nil, ks, &eu61g)
+var sksc7 = f("Configurations", &imPSQ, nil, nil, kL, &eksc7)
+var soSQw = f("Properties", &i5fqj, &m5fqj, nil, kM, &eoSQw)
+var smPSQ = s(&imPSQ, &mmPSQ, nil, kL, &emPSQ)
+var s8PaL = f("member", &i50Se, &m50Se, nil, kT, &e8PaL)
+var srXRE = s(&irXRE, &mrXRE, &t3, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sC5T6 = s(&iC5T6, &mC5T6, nil, kU, &eC5T6)
+var s38B5 = f("UsernamePassword", &ixeTE, &mxeTE, &t4, kT, &e38B5)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var sF2IA = s(&iF2IA, &mF2IA, nil, kT, &eF2IA)
+var sHH7f = f("VolumeSpecification", &iIfGl, &mIfGl, nil, kT, &eHH7f)
+var ssTLK = f("Device", &iLdlk, nil, nil, ks, &esTLK)
+var sy7ru = s(&iy7ru, &my7ru, nil, kT, &ey7ru)
+var ssG0v = f("VolumeSpecification", &iIfGl, &mIfGl, nil, kT, &esG0v)
+var stFbR = f("VolumesPerInstance", &iaffA, nil, nil, ki, &etFbR)
+var sKAVQ = s(&iKAVQ, &mKAVQ, nil, kL, &eKAVQ)
+var st9vE = f("member", &iy7ru, &my7ru, nil, kT, &et9vE)
+var sGNrO = s(&iGNrO, &mGNrO, nil, kL, &eGNrO)
+var smuDb = f("member", &iF2IA, &mF2IA, nil, kT, &emuDb)
+var sIVNM = s(&iIVNM, &mIVNM, nil, kT, &eIVNM)
+var srUdG = f("EbsBlockDeviceConfigs", &iKAVQ, &mKAVQ, nil, kL, &erUdG)
+var sXg15 = f("EbsOptimized", &i3f4g, nil, nil, kz, &eXg15)
+var sEIM6 = s(&iEIM6, &mEIM6, nil, kT, &eEIM6)
+var sQRjl = f("Device", &iLdlk, nil, nil, ks, &eQRjl)
+var s4YiT = f("VolumeId", &iLdlk, nil, nil, ks, &e4YiT)
+var spwi1 = s(&ipwi1, &mpwi1, nil, kL, &epwi1)
+var sTKtm = f("member", &iEIM6, &mEIM6, nil, kT, &eTKtm)
+var sDVLo = s(&iDVLo, &mDVLo, nil, kT, &eDVLo)
+var shtf2 = f("Ec2KeyName", &iLdlk, nil, nil, ks, &ehtf2)
+var sq1UC = f("Ec2SubnetId", &iLdlk, nil, nil, ks, &eq1UC)
+var sZncH = f("RequestedEc2SubnetIds", &iIrGA, &mIrGA, nil, kL, &eZncH)
+var syGRK = f("Ec2AvailabilityZone", &iLdlk, nil, nil, ks, &eyGRK)
+var sjDIX = f("RequestedEc2AvailabilityZones", &iIrGA, &mIrGA, nil, kL, &ejDIX)
+var sXD86 = f("IamInstanceProfile", &iLdlk, nil, nil, ks, &eXD86)
+var sDzxb = f("EmrManagedMasterSecurityGroup", &iLdlk, nil, nil, ks, &eDzxb)
+var s5vPA = f("EmrManagedSlaveSecurityGroup", &iLdlk, nil, nil, ks, &e5vPA)
+var sthhR = f("ServiceAccessSecurityGroup", &iLdlk, nil, nil, ks, &ethhR)
+var srG5t = f("AdditionalMasterSecurityGroups", &i8AwC, &m8AwC, nil, kL, &erG5t)
+var s4W69 = f("AdditionalSlaveSecurityGroups", &i8AwC, &m8AwC, nil, kL, &e4W69)
+var s9N4D = s(&i9N4D, &m9N4D, nil, kL, &e9N4D)
+var sDBAC = f("member", &iIBhK, nil, nil, ks, &eDBAC)
+var stXmH = s(&itXmH, &mtXmH, nil, kL, &etXmH)
+var sfuVJ = f("member", &iIBhK, nil, nil, ks, &efuVJ)
+var sFHLq = s(&iFHLq, &mFHLq, nil, kT, &eFHLq)
+var s8u6x = f("JobRunId", &iPOEP, nil, nil, ks, &e8u6x)
+var sWxvw = s(&iWxvw, &mWxvw, nil, kM, &eWxvw)
+var sH08L = f("key", &iPOEP, nil, nil, ks, &eH08L)
+var sd5lv = f("value", &iQWlj, nil, nil, ks, &ed5lv)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var syyWz = s(&iyyWz, &myyWz, nil, kL, &eyyWz)
+var sGnRf = f("member", &i5fqj, &m5fqj, nil, kM, &eGnRf)
+var sIqub = s(&iIqub, &mIqub, nil, kT, &eIqub)
+var sqsWr = f("ErrorCode", &iLdlk, nil, nil, ks, &eqsWr)
+var s0PE8 = f("ErrorData", &iyyWz, &myyWz, nil, kL, &e0PE8)
+var sA3w4 = f("ErrorMessage", &iLdlk, nil, nil, ks, &eA3w4)
+var siseZ = s(&iiseZ, &miseZ, nil, kL, &eiseZ)
+var s33cS = f("member", &iIqub, &mIqub, nil, kT, &e33cS)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sKFng = s(&iKFng, &mKFng, nil, kT, &eKFng)
+var s62sw = f("Id", &iPOEP, nil, nil, ks, &e62sw)
+var smvJD = f("Type", &iGbP1, &mGbP1, nil, ke, &emvJD)
+var s5VLt = f("MasterInstanceSecurityGroupId", &iPOEP, nil, nil, ks, &e5VLt)
+var ssiwL = f("ExecutionRoleArn", &iMBZB, nil, nil, ks, &esiwL)
+var sGbP1 = s(&iGbP1, &mGbP1, nil, ke, &eGbP1)
+var sU6f5 = f("EMR", &pUnit, nil, nil, kT, &eU6f5)
+var sCauj = s(&iCauj, &mCauj, nil, kT, &eCauj)
+var sgtjk = f("Reason", &iLdlk, nil, nil, ks, &egtjk)
+var swHZL = f("Message", &iLdlk, nil, nil, ks, &ewHZL)
+var sQwZE = f("LogFile", &iLdlk, nil, nil, ks, &eQwZE)
+var sCA4B = s(&iCA4B, nil, nil, kf, &eCA4B)
+var sFiV5 = s(&iFiV5, &mFiV5, nil, kT, &eFiV5)
+var swNwg = f("Properties", &i6LPT, &m6LPT, nil, kL, &ewNwg)
+var sp608 = f("Jar", &iQWlj, nil, nil, ks, &ep608)
+var s6GNR = f("MainClass", &iQWlj, nil, nil, ks, &e6GNR)
+var sH2MV = f("Args", &iCnu4, &mCnu4, nil, kL, &eH2MV)
+var sgO0X = s(&igO0X, &mgO0X, nil, kT, &egO0X)
+var sBkkn = f("Jar", &iLdlk, nil, nil, ks, &eBkkn)
+var srmC4 = f("Properties", &i5fqj, &m5fqj, nil, kM, &ermC4)
+var st0WB = f("MainClass", &iLdlk, nil, nil, ks, &et0WB)
+var sX7o0 = f("Args", &i8AwC, &m8AwC, nil, kL, &eX7o0)
+var sMBZB = s(&iMBZB, nil, nil, ks, &eMBZB)
+var swLQg = s(&iwLQg, &mwLQg, nil, ke, &ewLQg)
+var sWYwE = f("REQUIRED", &pUnit, nil, nil, kT, &eWYwE)
+var sSTtL = f("OPTIONAL", &pUnit, nil, nil, kT, &eSTtL)
+var sslOQ = s(&islOQ, &mslOQ, nil, ke, &eslOQ)
+var sBTTz = f("USER", &pUnit, nil, nil, kT, &eBTTz)
+var sfpVb = f("GROUP", &pUnit, nil, nil, kT, &efpVb)
+var skKj0 = s(&ikKj0, &mkKj0, nil, kT, &ekKj0)
+var sTqdy = f("Id", &iIBhK, nil, nil, ks, &eTqdy)
+var sUmvd = f("Ec2InstanceId", &iIBhK, nil, nil, ks, &eUmvd)
+var snOoQ = f("PublicDnsName", &iLdlk, nil, nil, ks, &enOoQ)
+var sHdLy = f("PublicIpAddress", &iLdlk, nil, nil, ks, &eHdLy)
+var swWQK = f("PrivateDnsName", &iLdlk, nil, nil, ks, &ewWQK)
+var sGrRK = f("PrivateIpAddress", &iLdlk, nil, nil, ks, &eGrRK)
+var siPJN = f("Status", &igriZ, &mgriZ, nil, kT, &eiPJN)
+var sEhmu = f("InstanceGroupId", &iLdlk, nil, nil, ks, &eEhmu)
+var s9EJu = f("InstanceFleetId", &iLlzY, nil, nil, ks, &e9EJu)
+var stB1t = f("Market", &ivUYN, &mvUYN, nil, ke, &etB1t)
+var sZowU = f("InstanceType", &inZp0, nil, nil, ks, &eZowU)
+var siIqQ = f("EbsVolumes", &ipwi1, &mpwi1, nil, kL, &eiIqQ)
+var sAFLq = s(&iAFLq, &mAFLq, nil, ke, &eAFLq)
+var sBbEn = f("INSTANCE_FLEET", &pUnit, nil, nil, kT, &eBbEn)
+var skFPE = f("INSTANCE_GROUP", &pUnit, nil, nil, kT, &ekFPE)
+var sGxQ2 = s(&iGxQ2, &mGxQ2, nil, kT, &eGxQ2)
+var sShVT = f("Id", &iLlzY, nil, nil, ks, &eShVT)
+var sOoJ9 = f("Name", &iPOEP, nil, nil, ks, &eOoJ9)
+var sw96b = f("Status", &iveNW, &mveNW, nil, kT, &ew96b)
+var sNiFP = f("InstanceFleetType", &iP8Yg, &mP8Yg, nil, ke, &eNiFP)
+var sBHFd = f("TargetOnDemandCapacity", &iqF5r, nil, nil, ki, &eBHFd)
+var sXkXZ = f("TargetSpotCapacity", &iqF5r, nil, nil, ki, &eXkXZ)
+var syCJh = f("ProvisionedOnDemandCapacity", &iqF5r, nil, nil, ki, &eyCJh)
+var sDky7 = f("ProvisionedSpotCapacity", &iqF5r, nil, nil, ki, &eDky7)
+var s5QNO = f("InstanceTypeSpecifications", &iAoMJ, &mAoMJ, nil, kL, &e5QNO)
+var sXuv9 = f("LaunchSpecifications", &iCY7f, &mCY7f, nil, kT, &eXuv9)
+var seXXU = f("ResizeSpecifications", &ic86n, &mc86n, nil, kT, &eeXXU)
+var sLAn9 = f("Context", &iPOEP, nil, nil, ks, &eLAn9)
+var sjSOv = s(&ijSOv, &mjSOv, nil, kT, &ejSOv)
+var s1Db0 = f("Name", &iPOEP, nil, nil, ks, &e1Db0)
+var syrji = f("InstanceFleetType", &iP8Yg, &mP8Yg, nil, ke, &eyrji)
+var s1LP2 = f("TargetOnDemandCapacity", &iqF5r, nil, nil, ki, &e1LP2)
+var svk7D = f("TargetSpotCapacity", &iqF5r, nil, nil, ki, &evk7D)
+var s3Ap3 = f("InstanceTypeConfigs", &i9LiO, &m9LiO, nil, kL, &e3Ap3)
+var s1vj4 = f("LaunchSpecifications", &iCY7f, &mCY7f, nil, kT, &e1vj4)
+var sY9ym = f("ResizeSpecifications", &ic86n, &mc86n, nil, kT, &eY9ym)
+var sx9Vs = f("Context", &iPOEP, nil, nil, ks, &ex9Vs)
+var s0nmp = s(&i0nmp, &m0nmp, nil, kL, &e0nmp)
+var s1IWY = f("member", &ijSOv, &mjSOv, nil, kT, &e1IWY)
+var sLlzY = s(&iLlzY, nil, nil, ks, &eLlzY)
+var sKYdE = s(&iKYdE, &mKYdE, nil, kL, &eKYdE)
+var sQUoG = f("member", &iGxQ2, &mGxQ2, nil, kT, &eQUoG)
+var sc2Im = s(&ic2Im, &mc2Im, nil, kT, &ec2Im)
+var sywmf = f("InstanceFleetId", &iLlzY, nil, nil, ks, &eywmf)
+var sN5tb = f("TargetOnDemandCapacity", &iqF5r, nil, nil, ki, &eN5tb)
+var swvBB = f("TargetSpotCapacity", &iqF5r, nil, nil, ki, &ewvBB)
+var sJSPN = f("ResizeSpecifications", &ic86n, &mc86n, nil, kT, &eJSPN)
+var s56cE = f("InstanceTypeConfigs", &i9LiO, &m9LiO, nil, kL, &e56cE)
+var sUXia = f("Context", &iPOEP, nil, nil, ks, &eUXia)
+var sCY7f = s(&iCY7f, &mCY7f, nil, kT, &eCY7f)
+var s6cOI = f("SpotSpecification", &ixFby, &mxFby, nil, kT, &e6cOI)
+var s2r72 = f("OnDemandSpecification", &ipBLc, &mpBLc, nil, kT, &e2r72)
+var sc86n = s(&ic86n, &mc86n, nil, kT, &ec86n)
+var szdZS = f("SpotResizeSpecification", &iXufT, &mXufT, nil, kT, &ezdZS)
+var sXYx0 = f("OnDemandResizeSpecification", &i3jiJ, &m3jiJ, nil, kT, &eXYx0)
+var suBQR = s(&iuBQR, &muBQR, nil, ke, &euBQR)
+var sFfjT = f("PROVISIONING", &pUnit, nil, nil, kT, &eFfjT)
+var sdmef = f("BOOTSTRAPPING", &pUnit, nil, nil, kT, &edmef)
+var sfLrQ = f("RUNNING", &pUnit, nil, nil, kT, &efLrQ)
+var sdrFK = f("RESIZING", &pUnit, nil, nil, kT, &edrFK)
+var s7wBc = f("RECONFIGURING", &pUnit, nil, nil, kT, &e7wBc)
+var skfXq = f("SUSPENDED", &pUnit, nil, nil, kT, &ekfXq)
+var sxetE = f("TERMINATING", &pUnit, nil, nil, kT, &exetE)
+var s7IWo = f("TERMINATED", &pUnit, nil, nil, kT, &e7IWo)
+var s02Eu = s(&i02Eu, &m02Eu, nil, kT, &e02Eu)
+var srRE2 = f("Code", &ixJjl, &mxJjl, nil, ke, &erRE2)
+var sDqtA = f("Message", &iLdlk, nil, nil, ks, &eDqtA)
+var sxJjl = s(&ixJjl, &mxJjl, nil, ke, &exJjl)
+var sVkNw = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eVkNw)
+var sHi4W = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &eHi4W)
+var smYxq = f("INSTANCE_FAILURE", &pUnit, nil, nil, kT, &emYxq)
+var sAq56 = f("CLUSTER_TERMINATED", &pUnit, nil, nil, kT, &eAq56)
+var sveNW = s(&iveNW, &mveNW, nil, kT, &eveNW)
+var sTvXv = f("State", &iuBQR, &muBQR, nil, ke, &eTvXv)
+var sQj3o = f("StateChangeReason", &i02Eu, &m02Eu, nil, kT, &eQj3o)
+var sYhfK = f("Timeline", &ihZyi, &mhZyi, nil, kT, &eYhfK)
+var shZyi = s(&ihZyi, &mhZyi, nil, kT, &ehZyi)
+var slNBG = f("CreationDateTime", &iLagr, nil, nil, kt, &elNBG)
+var svo0t = f("ReadyDateTime", &iLagr, nil, nil, kt, &evo0t)
+var stLe3 = f("EndDateTime", &iLagr, nil, nil, kt, &etLe3)
+var sP8Yg = s(&iP8Yg, &mP8Yg, nil, ke, &eP8Yg)
+var snAwm = f("MASTER", &pUnit, nil, nil, kT, &enAwm)
+var s4sOC = f("CORE", &pUnit, nil, nil, kT, &e4sOC)
+var si9Oh = f("TASK", &pUnit, nil, nil, kT, &ei9Oh)
+var s5RR0 = s(&i5RR0, &m5RR0, nil, kT, &e5RR0)
+var sMNsa = f("Id", &iCdlF, nil, nil, ks, &eMNsa)
+var saOYi = f("Name", &iLdlk, nil, nil, ks, &eaOYi)
+var svCUM = f("Market", &ivUYN, &mvUYN, nil, ke, &evCUM)
+var szBNF = f("InstanceGroupType", &iJ7xa, &mJ7xa, nil, ke, &ezBNF)
+var s3vi1 = f("BidPrice", &iLdlk, nil, nil, ks, &e3vi1)
+var sSCzI = f("InstanceType", &inZp0, nil, nil, ks, &eSCzI)
+var saeZs = f("RequestedInstanceCount", &iaffA, nil, nil, ki, &eaeZs)
+var sTj2m = f("RunningInstanceCount", &iaffA, nil, nil, ki, &eTj2m)
+var snxWM = f("Status", &iFxS5, &mFxS5, nil, kT, &enxWM)
+var sOZaV = f("Configurations", &imPSQ, &mmPSQ, nil, kL, &eOZaV)
+var sdMlB = f("ConfigurationsVersion", &ihAv0, nil, nil, kl, &edMlB)
+var sIiwK = f("LastSuccessfullyAppliedConfigurations", &imPSQ, &mmPSQ, nil, kL, &eIiwK)
+var sNOJK = f("LastSuccessfullyAppliedConfigurationsVersion", &ihAv0, nil, nil, kl, &eNOJK)
+var s5xb2 = f("EbsBlockDevices", &iGNrO, &mGNrO, nil, kL, &e5xb2)
+var spNRW = f("EbsOptimized", &i3f4g, nil, nil, kz, &epNRW)
+var sdHS9 = f("ShrinkPolicy", &iw71B, &mw71B, nil, kT, &edHS9)
+var sVrMB = f("AutoScalingPolicy", &imJqL, &mmJqL, nil, kT, &eVrMB)
+var sQZiN = f("CustomAmiId", &iPOEP, nil, nil, ks, &eQZiN)
+var s9YLz = s(&i9YLz, &m9YLz, nil, kT, &e9YLz)
+var sD6xH = f("Name", &iPOEP, nil, nil, ks, &eD6xH)
+var sIWPd = f("Market", &ivUYN, &mvUYN, nil, ke, &eIWPd)
+var sF8NW = f("InstanceRole", &iPIx7, &mPIx7, nil, ke, &eF8NW)
+var sFBYS = f("BidPrice", &iPOEP, nil, nil, ks, &eFBYS)
+var sAnip = f("InstanceType", &inZp0, nil, nil, ks, &eAnip)
+var sywHz = f("InstanceCount", &iaffA, nil, nil, ki, &eywHz)
+var sY6a7 = f("Configurations", &imPSQ, &mmPSQ, nil, kL, &eY6a7)
+var s3GkC = f("EbsConfiguration", &iIVNM, &mIVNM, nil, kT, &e3GkC)
+var sf16B = f("AutoScalingPolicy", &iHInX, &mHInX, nil, kT, &ef16B)
+var s4YRj = f("CustomAmiId", &iPOEP, nil, nil, ks, &e4YRj)
+var sslje = s(&islje, &mslje, nil, kL, &eslje)
+var sAGr6 = f("member", &i9YLz, &m9YLz, nil, kT, &eAGr6)
+var sSQGR = s(&iSQGR, &mSQGR, nil, kT, &eSQGR)
+var sYqd1 = f("InstanceGroupId", &iPOEP, nil, nil, ks, &eYqd1)
+var s57mI = f("Name", &iPOEP, nil, nil, ks, &e57mI)
+var sq6x7 = f("Market", &ivUYN, &mvUYN, nil, ke, &eq6x7)
+var sSp0c = f("InstanceRole", &iPIx7, &mPIx7, nil, ke, &eSp0c)
+var syT1A = f("BidPrice", &iPOEP, nil, nil, ks, &eyT1A)
+var sVutm = f("InstanceType", &inZp0, nil, nil, ks, &eVutm)
+var sVX92 = f("InstanceRequestCount", &iaffA, nil, nil, ki, &eVX92)
+var suMm5 = f("InstanceRunningCount", &iaffA, nil, nil, ki, &euMm5)
+var soIF7 = f("State", &ia9NO, &ma9NO, nil, ke, &eoIF7)
+var sNsG9 = f("LastStateChangeReason", &iQWlj, nil, nil, ks, &eNsG9)
+var sDdrp = f("CreationDateTime", &iLagr, nil, nil, kt, &eDdrp)
+var sOLKk = f("StartDateTime", &iLagr, nil, nil, kt, &eOLKk)
+var sLb3A = f("ReadyDateTime", &iLagr, nil, nil, kt, &eLb3A)
+var sZs1R = f("EndDateTime", &iLagr, nil, nil, kt, &eZs1R)
+var sjNQU = f("CustomAmiId", &iPOEP, nil, nil, ks, &ejNQU)
+var sJx8s = s(&iJx8s, &mJx8s, nil, kL, &eJx8s)
+var sKbAw = f("member", &iSQGR, &mSQGR, nil, kT, &eKbAw)
+var sCdlF = s(&iCdlF, nil, nil, ks, &eCdlF)
+var s2FUz = s(&i2FUz, &m2FUz, nil, kL, &e2FUz)
+var sSUAD = f("member", &iPOEP, nil, nil, ks, &eSUAD)
+var sOPBe = s(&iOPBe, &mOPBe, nil, kL, &eOPBe)
+var sEyDP = f("member", &i5RR0, &m5RR0, nil, kT, &eEyDP)
+var seP52 = s(&ieP52, &meP52, nil, kT, &eeP52)
+var sIFU7 = f("InstanceGroupId", &iPOEP, nil, nil, ks, &eIFU7)
+var sfbSi = f("InstanceCount", &iaffA, nil, nil, ki, &efbSi)
+var stToh = f("EC2InstanceIdsToTerminate", &itXmH, &mtXmH, nil, kL, &etToh)
+var s3ivQ = f("ShrinkPolicy", &iw71B, &mw71B, nil, kT, &e3ivQ)
+var sI1Er = f("ReconfigurationType", &iq7tK, &mq7tK, nil, ke, &eI1Er)
+var s4jW5 = f("Configurations", &imPSQ, &mmPSQ, nil, kL, &e4jW5)
+var sLJ8k = s(&iLJ8k, &mLJ8k, nil, kL, &eLJ8k)
+var sdrD2 = f("member", &ieP52, &meP52, nil, kT, &edrD2)
+var sa9NO = s(&ia9NO, &ma9NO, nil, ke, &ea9NO)
+var sNzvr = f("PROVISIONING", &pUnit, nil, nil, kT, &eNzvr)
+var sW7PP = f("BOOTSTRAPPING", &pUnit, nil, nil, kT, &eW7PP)
+var sMdfd = f("RUNNING", &pUnit, nil, nil, kT, &eMdfd)
+var sVRMQ = f("RECONFIGURING", &pUnit, nil, nil, kT, &eVRMQ)
+var si5rE = f("RESIZING", &pUnit, nil, nil, kT, &ei5rE)
+var s5S8u = f("SUSPENDED", &pUnit, nil, nil, kT, &e5S8u)
+var s6kBT = f("TERMINATING", &pUnit, nil, nil, kT, &e6kBT)
+var sMt2p = f("TERMINATED", &pUnit, nil, nil, kT, &eMt2p)
+var sutRM = f("ARRESTED", &pUnit, nil, nil, kT, &eutRM)
+var sLBiN = f("SHUTTING_DOWN", &pUnit, nil, nil, kT, &eLBiN)
+var sKi0s = f("ENDED", &pUnit, nil, nil, kT, &eKi0s)
+var s6gmK = s(&i6gmK, &m6gmK, nil, kT, &e6gmK)
+var sDugf = f("Code", &ijcsd, &mjcsd, nil, ke, &eDugf)
+var sV5rr = f("Message", &iLdlk, nil, nil, ks, &eV5rr)
+var sjcsd = s(&ijcsd, &mjcsd, nil, ke, &ejcsd)
+var sul38 = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eul38)
+var sAlsh = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &eAlsh)
+var s6IX0 = f("INSTANCE_FAILURE", &pUnit, nil, nil, kT, &e6IX0)
+var swOpA = f("CLUSTER_TERMINATED", &pUnit, nil, nil, kT, &ewOpA)
+var sFxS5 = s(&iFxS5, &mFxS5, nil, kT, &eFxS5)
+var sMnqB = f("State", &ia9NO, &ma9NO, nil, ke, &eMnqB)
+var s256c = f("StateChangeReason", &i6gmK, &m6gmK, nil, kT, &e256c)
+var sGGOd = f("Timeline", &ijVTO, &mjVTO, nil, kT, &eGGOd)
+var sjVTO = s(&ijVTO, &mjVTO, nil, kT, &ejVTO)
+var s0H78 = f("CreationDateTime", &iLagr, nil, nil, kt, &e0H78)
+var sW2Zt = f("ReadyDateTime", &iLagr, nil, nil, kt, &eW2Zt)
+var syscM = f("EndDateTime", &iLagr, nil, nil, kt, &eyscM)
+var sJ7xa = s(&iJ7xa, &mJ7xa, nil, ke, &eJ7xa)
+var sTk1l = f("MASTER", &pUnit, nil, nil, kT, &eTk1l)
+var sqTDZ = f("CORE", &pUnit, nil, nil, kT, &eqTDZ)
+var sBWfS = f("TASK", &pUnit, nil, nil, kT, &eBWfS)
+var sVwid = s(&iVwid, &mVwid, nil, kL, &eVwid)
+var sRU93 = f("member", &iJ7xa, &mJ7xa, nil, ke, &eRU93)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var soo4W = s(&ioo4W, &moo4W, nil, kL, &eoo4W)
+var s8beU = f("member", &ikKj0, &mkKj0, nil, kT, &e8beU)
+var sSamI = s(&iSamI, &mSamI, nil, kT, &eSamI)
+var shCdq = f("InstancesToTerminate", &i9N4D, &m9N4D, nil, kL, &ehCdq)
+var sIU7s = f("InstancesToProtect", &i9N4D, &m9N4D, nil, kL, &eIU7s)
+var sumhI = f("InstanceTerminationTimeout", &iaffA, nil, nil, ki, &eumhI)
+var sPIx7 = s(&iPIx7, &mPIx7, nil, ke, &ePIx7)
+var scp1K = f("MASTER", &pUnit, nil, nil, kT, &ecp1K)
+var s4NIZ = f("CORE", &pUnit, nil, nil, kT, &e4NIZ)
+var sLY5H = f("TASK", &pUnit, nil, nil, kT, &eLY5H)
+var sU9t0 = s(&iU9t0, &mU9t0, nil, ke, &eU9t0)
+var smbuD = f("AWAITING_FULFILLMENT", &pUnit, nil, nil, kT, &embuD)
+var srr62 = f("PROVISIONING", &pUnit, nil, nil, kT, &err62)
+var sm8PY = f("BOOTSTRAPPING", &pUnit, nil, nil, kT, &em8PY)
+var sz8gA = f("RUNNING", &pUnit, nil, nil, kT, &ez8gA)
+var sDf5o = f("TERMINATED", &pUnit, nil, nil, kT, &eDf5o)
+var sBj1I = s(&iBj1I, &mBj1I, nil, kT, &eBj1I)
+var sgwgJ = f("Code", &iSNRH, &mSNRH, nil, ke, &egwgJ)
+var sWhMV = f("Message", &iLdlk, nil, nil, ks, &eWhMV)
+var sSNRH = s(&iSNRH, &mSNRH, nil, ke, &eSNRH)
+var seCAB = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eeCAB)
+var s2p22 = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &e2p22)
+var sNjod = f("INSTANCE_FAILURE", &pUnit, nil, nil, kT, &eNjod)
+var sXnCj = f("BOOTSTRAP_FAILURE", &pUnit, nil, nil, kT, &eXnCj)
+var soyLa = f("CLUSTER_TERMINATED", &pUnit, nil, nil, kT, &eoyLa)
+var sYKbD = s(&iYKbD, &mYKbD, nil, kL, &eYKbD)
+var sI1i4 = f("member", &iU9t0, &mU9t0, nil, ke, &eI1i4)
+var sgriZ = s(&igriZ, &mgriZ, nil, kT, &egriZ)
+var s4Xju = f("State", &iU9t0, &mU9t0, nil, ke, &e4Xju)
+var sGQRn = f("StateChangeReason", &iBj1I, &mBj1I, nil, kT, &eGQRn)
+var sPwz8 = f("Timeline", &iaH56, &maH56, nil, kT, &ePwz8)
+var saH56 = s(&iaH56, &maH56, nil, kT, &eaH56)
+var sk83J = f("CreationDateTime", &iLagr, nil, nil, kt, &ek83J)
+var sj3PT = f("ReadyDateTime", &iLagr, nil, nil, kt, &ej3PT)
+var sy2ky = f("EndDateTime", &iLagr, nil, nil, kt, &ey2ky)
+var snZp0 = s(&inZp0, nil, nil, ks, &enZp0)
+var sL0FC = s(&iL0FC, &mL0FC, nil, kT, &eL0FC)
+var s0EAv = f("InstanceType", &inZp0, nil, nil, ks, &e0EAv)
+var sYla3 = f("WeightedCapacity", &iqF5r, nil, nil, ki, &eYla3)
+var swOeU = f("BidPrice", &iPOEP, nil, nil, ks, &ewOeU)
+var s1tu2 = f("BidPriceAsPercentageOfOnDemandPrice", &i7QJu, nil, nil, kx, &e1tu2)
+var spSJl = f("EbsConfiguration", &iIVNM, &mIVNM, nil, kT, &epSJl)
+var sy5KY = f("Configurations", &imPSQ, &mmPSQ, nil, kL, &ey5KY)
+var sSLeS = f("CustomAmiId", &iPOEP, nil, nil, ks, &eSLeS)
+var sRevk = f("Priority", &i7QJu, nil, nil, kx, &eRevk)
+var s9LiO = s(&i9LiO, &m9LiO, nil, kL, &e9LiO)
+var sgkIE = f("member", &iL0FC, &mL0FC, nil, kT, &egkIE)
+var sOXVn = s(&iOXVn, &mOXVn, nil, kT, &eOXVn)
+var s4OMo = f("InstanceType", &inZp0, nil, nil, ks, &e4OMo)
+var sbhMA = f("WeightedCapacity", &iqF5r, nil, nil, ki, &ebhMA)
+var svZU0 = f("BidPrice", &iPOEP, nil, nil, ks, &evZU0)
+var s7BkR = f("BidPriceAsPercentageOfOnDemandPrice", &i7QJu, nil, nil, kx, &e7BkR)
+var sL6pb = f("Configurations", &imPSQ, &mmPSQ, nil, kL, &eL6pb)
+var sRzkK = f("EbsBlockDevices", &iGNrO, &mGNrO, nil, kL, &eRzkK)
+var sgTVr = f("EbsOptimized", &i3f4g, nil, nil, kz, &egTVr)
+var sGqJy = f("CustomAmiId", &iPOEP, nil, nil, ks, &eGqJy)
+var sgkMq = f("Priority", &i7QJu, nil, nil, kx, &egkMq)
+var sAoMJ = s(&iAoMJ, &mAoMJ, nil, kL, &eAoMJ)
+var sm8Wr = f("member", &iOXVn, &mOXVn, nil, kT, &em8Wr)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sz2Rg = s(&iz2Rg, nil, &t5, kT, &ez2Rg)
+var sw1MU = s(&iw1MU, &mw1MU, &t6, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sZR0K = s(&iZR0K, &mZR0K, &t7, kT, &eZR0K)
+var sWn7q = f("ErrorCode", &iw8IN, nil, nil, ks, &eWn7q)
+var siqIo = f("Message", &iuPT3, nil, nil, ks, &eiqIo)
+var so2NA = s(&io2NA, &mo2NA, nil, kT, &eo2NA)
+var sRM8Z = f("JobFlowId", &iPOEP, nil, nil, ks, &eRM8Z)
+var sF5uB = f("Name", &iPOEP, nil, nil, ks, &eF5uB)
+var syHcu = f("LogUri", &iQWlj, nil, nil, ks, &eyHcu)
+var s8SXi = f("LogEncryptionKmsKeyId", &iQWlj, nil, nil, ks, &e8SXi)
+var s1NTb = f("AmiVersion", &iPOEP, nil, nil, ks, &e1NTb)
+var ssZtN = f("ExecutionStatusDetail", &ifXxE, &mfXxE, nil, kT, &esZtN)
+var sHOH2 = f("Instances", &iJeHp, &mJeHp, nil, kT, &eHOH2)
+var s1K22 = f("Steps", &iYwzW, &mYwzW, nil, kL, &e1K22)
+var s5DYl = f("BootstrapActions", &iufdo, &mufdo, nil, kL, &e5DYl)
+var sEThu = f("SupportedProducts", &iJ7uZ, &mJ7uZ, nil, kL, &eEThu)
+var sMDlB = f("VisibleToAllUsers", &iQ92R, nil, nil, kz, &eMDlB)
+var stoM2 = f("JobFlowRole", &iQWlj, nil, nil, ks, &etoM2)
+var sIjKi = f("ServiceRole", &iQWlj, nil, nil, ks, &eIjKi)
+var sVwPf = f("AutoScalingRole", &iQWlj, nil, nil, ks, &eVwPf)
+var sY5QI = f("ScaleDownBehavior", &iiPZK, &miPZK, nil, ke, &eY5QI)
+var sjymM = s(&ijymM, &mjymM, nil, kL, &ejymM)
+var s8VyE = f("member", &io2NA, &mo2NA, nil, kT, &e8VyE)
+var sxQJK = s(&ixQJK, &mxQJK, nil, ke, &exQJK)
+var svDB9 = f("STARTING", &pUnit, nil, nil, kT, &evDB9)
+var sF6ml = f("BOOTSTRAPPING", &pUnit, nil, nil, kT, &eF6ml)
+var sGWO1 = f("RUNNING", &pUnit, nil, nil, kT, &eGWO1)
+var sX2kB = f("WAITING", &pUnit, nil, nil, kT, &eX2kB)
+var slUXv = f("SHUTTING_DOWN", &pUnit, nil, nil, kT, &elUXv)
+var sa81p = f("TERMINATED", &pUnit, nil, nil, kT, &ea81p)
+var sjLlx = f("COMPLETED", &pUnit, nil, nil, kT, &ejLlx)
+var s99jo = f("FAILED", &pUnit, nil, nil, kT, &e99jo)
+var sFumY = s(&iFumY, &mFumY, nil, kL, &eFumY)
+var smoqU = f("member", &ixQJK, &mxQJK, nil, ke, &emoqU)
+var sfXxE = s(&ifXxE, &mfXxE, nil, kT, &efXxE)
+var swRWJ = f("State", &ixQJK, &mxQJK, nil, ke, &ewRWJ)
+var sQEsj = f("CreationDateTime", &iLagr, nil, nil, kt, &eQEsj)
+var sHpkh = f("StartDateTime", &iLagr, nil, nil, kt, &eHpkh)
+var sQkeX = f("ReadyDateTime", &iLagr, nil, nil, kt, &eQkeX)
+var sYCIp = f("EndDateTime", &iLagr, nil, nil, kt, &eYCIp)
+var siZ3K = f("LastStateChangeReason", &iQWlj, nil, nil, ks, &eiZ3K)
+var si3OU = s(&ii3OU, &mi3OU, nil, kT, &ei3OU)
+var suuGW = f("MasterInstanceType", &inZp0, nil, nil, ks, &euuGW)
+var sPe6W = f("SlaveInstanceType", &inZp0, nil, nil, ks, &ePe6W)
+var sAEvP = f("InstanceCount", &iaffA, nil, nil, ki, &eAEvP)
+var sMMx5 = f("InstanceGroups", &islje, &mslje, nil, kL, &eMMx5)
+var sY6lQ = f("InstanceFleets", &i0nmp, &m0nmp, nil, kL, &eY6lQ)
+var sDSyx = f("Ec2KeyName", &iPOEP, nil, nil, ks, &eDSyx)
+var sSAtl = f("Placement", &itShf, &mtShf, nil, kT, &eSAtl)
+var s6dDI = f("KeepJobFlowAliveWhenNoSteps", &iQ92R, nil, nil, kz, &e6dDI)
+var syciT = f("TerminationProtected", &iQ92R, nil, nil, kz, &eyciT)
+var sFdP2 = f("UnhealthyNodeReplacement", &i3f4g, nil, nil, kz, &eFdP2)
+var stYdQ = f("HadoopVersion", &iPOEP, nil, nil, ks, &etYdQ)
+var s1SO9 = f("Ec2SubnetId", &iPOEP, nil, nil, ks, &e1SO9)
+var slLlu = f("Ec2SubnetIds", &iIrGA, &mIrGA, nil, kL, &elLlu)
+var sbliS = f("EmrManagedMasterSecurityGroup", &iPOEP, nil, nil, ks, &ebliS)
+var s1SER = f("EmrManagedSlaveSecurityGroup", &iPOEP, nil, nil, ks, &e1SER)
+var sjTGj = f("ServiceAccessSecurityGroup", &iPOEP, nil, nil, ks, &ejTGj)
+var skdcb = f("AdditionalMasterSecurityGroups", &iSoDS, &mSoDS, nil, kL, &ekdcb)
+var sQdaa = f("AdditionalSlaveSecurityGroups", &iSoDS, &mSoDS, nil, kL, &eQdaa)
+var sJeHp = s(&iJeHp, &mJeHp, nil, kT, &eJeHp)
+var siOKT = f("MasterInstanceType", &inZp0, nil, nil, ks, &eiOKT)
+var sOfVM = f("MasterPublicDnsName", &iQWlj, nil, nil, ks, &eOfVM)
+var skVjh = f("MasterInstanceId", &iQWlj, nil, nil, ks, &ekVjh)
+var s8S7P = f("SlaveInstanceType", &inZp0, nil, nil, ks, &e8S7P)
+var s6ckE = f("InstanceCount", &iaffA, nil, nil, ki, &e6ckE)
+var spTnq = f("InstanceGroups", &iJx8s, &mJx8s, nil, kL, &epTnq)
+var sdgB6 = f("NormalizedInstanceHours", &iaffA, nil, nil, ki, &edgB6)
+var sQ3Eb = f("Ec2KeyName", &iPOEP, nil, nil, ks, &eQ3Eb)
+var s6R0D = f("Ec2SubnetId", &iPOEP, nil, nil, ks, &e6R0D)
+var sYxvK = f("Placement", &itShf, &mtShf, nil, kT, &eYxvK)
+var s7Rwt = f("KeepJobFlowAliveWhenNoSteps", &iQ92R, nil, nil, kz, &e7Rwt)
+var s3TnV = f("TerminationProtected", &iQ92R, nil, nil, kz, &e3TnV)
+var szItL = f("UnhealthyNodeReplacement", &i3f4g, nil, nil, kz, &ezItL)
+var shFAN = f("HadoopVersion", &iPOEP, nil, nil, ks, &ehFAN)
+var siMhp = s(&iiMhp, &miMhp, nil, kT, &eiMhp)
+var sVRrw = f("Realm", &iPOEP, nil, nil, ks, &eVRrw)
+var s2ZPp = f("KdcAdminPassword", &iPOEP, nil, nil, ks, &e2ZPp)
+var sNYuF = f("CrossRealmTrustPrincipalPassword", &iPOEP, nil, nil, ks, &eNYuF)
+var sfukH = f("ADDomainJoinUser", &iPOEP, nil, nil, ks, &efukH)
+var slxeG = f("ADDomainJoinPassword", &iPOEP, nil, nil, ks, &elxeG)
+var sFxAN = s(&iFxAN, &mFxAN, nil, kT, &eFxAN)
+var sKIKz = f("Key", &iQWlj, nil, nil, ks, &eKIKz)
+var sqZCp = f("Value", &iQWlj, nil, nil, ks, &eqZCp)
+var s6LPT = s(&i6LPT, &m6LPT, nil, kL, &e6LPT)
+var sxmT7 = f("member", &iFxAN, &mFxAN, nil, kT, &exmT7)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sRHSF = s(&iRHSF, &mRHSF, nil, ke, &eRHSF)
+var sVYZF = f("SYSTEM_LOGS", &pUnit, nil, nil, kT, &eVYZF)
+var saVUq = f("APPLICATION_LOGS", &pUnit, nil, nil, kT, &eaVUq)
+var sOttM = f("PERSISTENT_UI_LOGS", &pUnit, nil, nil, kT, &eOttM)
+var sU6kT = s(&iU6kT, &mU6kT, nil, kM, &eU6kT)
+var sBQLN = f("key", &iRHSF, &mRHSF, nil, ke, &eBQLN)
+var syCvy = f("value", &izHjc, &mzHjc, nil, ke, &eyCvy)
+var sCv8J = s(&iCv8J, &mCv8J, nil, kM, &eCv8J)
+var sms4q = f("key", &iQWlj, nil, nil, ks, &ems4q)
+var sjrd2 = f("value", &iCnu4, &mCnu4, nil, kL, &ejrd2)
+var szHjc = s(&izHjc, &mzHjc, nil, ke, &ezHjc)
+var sCN3i = f("EMR_MANAGED", &pUnit, nil, nil, kT, &eCN3i)
+var syDiw = f("ON_CUSTOMER_S3ONLY", &pUnit, nil, nil, kT, &eyDiw)
+var sozhp = f("DISABLED", &pUnit, nil, nil, kT, &eozhp)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var s6GNX = s(&i6GNX, &m6GNX, nil, kT, &e6GNX)
+var s7UW2 = f("ComputeLimits", &icd6s, &mcd6s, nil, kT, &e7UW2)
+var sn8Uu = f("UtilizationPerformanceIndex", &i3kiM, nil, nil, ki, &en8Uu)
+var sbefQ = f("ScalingStrategy", &iRpKO, &mRpKO, nil, ke, &ebefQ)
+var sPJ8K = s(&iPJ8K, nil, nil, ks, &ePJ8K)
+var svUYN = s(&ivUYN, &mvUYN, nil, ke, &evUYN)
+var sDwdP = f("ON_DEMAND", &pUnit, nil, nil, kT, &eDwdP)
+var sMX38 = f("SPOT", &pUnit, nil, nil, kT, &eMX38)
+var sH7Ay = s(&iH7Ay, nil, nil, ki, &eH7Ay)
+var sLm9E = s(&iLm9E, &mLm9E, nil, kT, &eLm9E)
+var sOudY = f("Key", &iLdlk, nil, nil, ks, &eOudY)
+var skQCi = f("Value", &iLdlk, nil, nil, ks, &ekQCi)
+var sal0A = s(&ial0A, &mal0A, nil, kL, &eal0A)
+var sohsS = f("member", &iLm9E, &mLm9E, nil, kT, &eohsS)
+var st5pA = s(&it5pA, &mt5pA, nil, kT, &et5pA)
+var sufmG = f("CloudWatchLogConfiguration", &iwsiI, &mwsiI, nil, kT, &eufmG)
+var s2sPP = f("S3LoggingConfiguration", &iTa6U, &mTa6U, nil, kT, &e2sPP)
+var svEmQ = s(&ivEmQ, &mvEmQ, nil, kL, &evEmQ)
+var sVsRQ = f("member", &id1Qm, &md1Qm, nil, kT, &eVsRQ)
+var s7QJu = s(&i7QJu, nil, nil, kx, &e7QJu)
+var sLtx2 = s(&iLtx2, &mLtx2, nil, kT, &eLtx2)
+var sHkWL = f("NotebookExecutionId", &iPOEP, nil, nil, ks, &eHkWL)
+var sNztH = f("EditorId", &iPOEP, nil, nil, ks, &eNztH)
+var sMhB5 = f("ExecutionEngine", &iKFng, &mKFng, nil, kT, &eMhB5)
+var sx17v = f("NotebookExecutionName", &iPOEP, nil, nil, ks, &ex17v)
+var sfsmc = f("NotebookParams", &iQWlj, nil, nil, ks, &efsmc)
+var srIbM = f("Status", &iAZ4R, &mAZ4R, nil, ke, &erIbM)
+var sBJYl = f("StartTime", &iLagr, nil, nil, kt, &eBJYl)
+var sZ1tY = f("EndTime", &iLagr, nil, nil, kt, &eZ1tY)
+var s2EzX = f("Arn", &iPOEP, nil, nil, ks, &e2EzX)
+var sSOIG = f("OutputNotebookURI", &iQWlj, nil, nil, ks, &eSOIG)
+var sjPS7 = f("LastStateChangeReason", &iQWlj, nil, nil, ks, &ejPS7)
+var sh2cs = f("NotebookInstanceSecurityGroupId", &iPOEP, nil, nil, ks, &eh2cs)
+var sqdDq = f("Tags", &ivT8A, &mvT8A, nil, kL, &eqdDq)
+var sdmKu = f("NotebookS3Location", &ilhmb, &mlhmb, nil, kT, &edmKu)
+var sfV1K = f("OutputNotebookS3Location", &isMaK, &msMaK, nil, kT, &efV1K)
+var sR3Ty = f("OutputNotebookFormat", &iPc3u, &mPc3u, nil, ke, &eR3Ty)
+var sHejq = f("EnvironmentVariables", &iWxvw, &mWxvw, nil, kM, &eHejq)
+var sAZ4R = s(&iAZ4R, &mAZ4R, nil, ke, &eAZ4R)
+var sLju1 = f("START_PENDING", &pUnit, nil, nil, kT, &eLju1)
+var ssChq = f("STARTING", &pUnit, nil, nil, kT, &esChq)
+var s3DaT = f("RUNNING", &pUnit, nil, nil, kT, &e3DaT)
+var sqm65 = f("FINISHING", &pUnit, nil, nil, kT, &eqm65)
+var s5pJ4 = f("FINISHED", &pUnit, nil, nil, kT, &e5pJ4)
+var siiDW = f("FAILING", &pUnit, nil, nil, kT, &eiiDW)
+var sfMnL = f("FAILED", &pUnit, nil, nil, kT, &efMnL)
+var sbJhE = f("STOP_PENDING", &pUnit, nil, nil, kT, &ebJhE)
+var sqd1a = f("STOPPING", &pUnit, nil, nil, kT, &eqd1a)
+var sRyuE = f("STOPPED", &pUnit, nil, nil, kT, &eRyuE)
+var sdica = s(&idica, &mdica, nil, kT, &edica)
+var ssFj8 = f("NotebookExecutionId", &iPOEP, nil, nil, ks, &esFj8)
+var sAQie = f("EditorId", &iPOEP, nil, nil, ks, &eAQie)
+var sP3Qo = f("NotebookExecutionName", &iPOEP, nil, nil, ks, &eP3Qo)
+var s51FP = f("Status", &iAZ4R, &mAZ4R, nil, ke, &e51FP)
+var sk8UC = f("StartTime", &iLagr, nil, nil, kt, &ek8UC)
+var sqwia = f("EndTime", &iLagr, nil, nil, kt, &eqwia)
+var sTwzk = f("NotebookS3Location", &ilhmb, &mlhmb, nil, kT, &eTwzk)
+var s3Vmu = f("ExecutionEngineId", &iQWlj, nil, nil, ks, &e3Vmu)
+var shOHj = s(&ihOHj, &mhOHj, nil, kL, &ehOHj)
+var sSjot = f("member", &idica, &mdica, nil, kT, &eSjot)
+var slhmb = s(&ilhmb, &mlhmb, nil, kT, &elhmb)
+var sYlTb = f("Bucket", &iPOEP, nil, nil, ks, &eYlTb)
+var sCtwn = f("Key", &iYbkE, nil, nil, ks, &eCtwn)
+var s8h1g = s(&i8h1g, &m8h1g, nil, kT, &e8h1g)
+var s1Oy9 = f("Bucket", &iPOEP, nil, nil, ks, &e1Oy9)
+var sNLPK = f("Key", &iYbkE, nil, nil, ks, &eNLPK)
+var s5ITm = s(&i5ITm, &m5ITm, nil, ke, &e5ITm)
+var scUK9 = f("SparkHistoryServer", &pUnit, nil, nil, kT, &ecUK9)
+var sZvDA = f("YarnTimelineService", &pUnit, nil, nil, kT, &eZvDA)
+var sfuZY = f("TezUI", &pUnit, nil, nil, kT, &efuZY)
+var s7Alq = f("ApplicationMaster", &pUnit, nil, nil, kT, &e7Alq)
+var sizPR = f("JobHistoryServer", &pUnit, nil, nil, kT, &eizPR)
+var sqGTt = f("ResourceManager", &pUnit, nil, nil, kT, &eqGTt)
+var sz1bp = s(&iz1bp, &mz1bp, nil, kT, &ez1bp)
+var sHhBf = f("UsageStrategy", &iaLEV, &maLEV, nil, ke, &eHhBf)
+var sDOH9 = f("CapacityReservationPreference", &i1cYl, &m1cYl, nil, ke, &eDOH9)
+var sSFtb = f("CapacityReservationResourceGroupArn", &iPOEP, nil, nil, ks, &eSFtb)
+var s1cYl = s(&i1cYl, &m1cYl, nil, ke, &e1cYl)
+var sPQT6 = f("OPEN", &pUnit, nil, nil, kT, &ePQT6)
+var s4GNT = f("NONE", &pUnit, nil, nil, kT, &e4GNT)
+var saLEV = s(&iaLEV, &maLEV, nil, ke, &eaLEV)
+var sdzRK = f("USE_CAPACITY_RESERVATIONS_FIRST", &pUnit, nil, nil, kT, &edzRK)
+var sAUtJ = s(&iAUtJ, &mAUtJ, nil, ke, &eAUtJ)
+var sR1vY = f("LOWEST_PRICE", &pUnit, nil, nil, kT, &eR1vY)
+var seNxL = f("PRIORITIZED", &pUnit, nil, nil, kT, &eeNxL)
+var spBLc = s(&ipBLc, &mpBLc, nil, kT, &epBLc)
+var sdJZT = f("AllocationStrategy", &iAUtJ, &mAUtJ, nil, ke, &edJZT)
+var sHWjC = f("CapacityReservationOptions", &iz1bp, &mz1bp, nil, kT, &eHWjC)
+var s3jiJ = s(&i3jiJ, &m3jiJ, nil, kT, &e3jiJ)
+var sqN9h = f("TimeoutDurationMinutes", &iqF5r, nil, nil, ki, &eqN9h)
+var s05LL = f("AllocationStrategy", &iAUtJ, &mAUtJ, nil, ke, &e05LL)
+var spVZv = f("CapacityReservationOptions", &iz1bp, &mz1bp, nil, kT, &epVZv)
+var sC5Ls = s(&iC5Ls, nil, nil, ks, &eC5Ls)
+var sdbTs = s(&idbTs, &mdbTs, nil, kT, &edbTs)
+var soN2E = f("Label", &iLdlk, nil, nil, ks, &eoN2E)
+var snR7l = s(&inR7l, &mnR7l, nil, kL, &enR7l)
+var s4F9J = f("member", &idbTs, &mdbTs, nil, kT, &e4F9J)
+var sPc3u = s(&iPc3u, &mPc3u, nil, ke, &ePc3u)
+var sQWlI = f("HTML", &pUnit, nil, nil, kT, &eQWlI)
+var ssMaK = s(&isMaK, &msMaK, nil, kT, &esMaK)
+var sGjHd = f("Bucket", &iPOEP, nil, nil, ks, &eGjHd)
+var srhoP = f("Key", &iYbkE, nil, nil, ks, &erhoP)
+var sTn9W = s(&iTn9W, &mTn9W, nil, kT, &eTn9W)
+var sOW25 = f("Bucket", &iPOEP, nil, nil, ks, &eOW25)
+var syiBC = f("Key", &iYbkE, nil, nil, ks, &eyiBC)
+var sDmqh = s(&iDmqh, &mDmqh, nil, kT, &eDmqh)
+var sENrH = f("PersistentAppUIId", &iPOEP, nil, nil, ks, &eENrH)
+var si3X6 = f("PersistentAppUITypeList", &iNJ0B, &mNJ0B, nil, kL, &ei3X6)
+var s18ZY = f("PersistentAppUIStatus", &iPOEP, nil, nil, ks, &e18ZY)
+var sU6R8 = f("AuthorId", &iPOEP, nil, nil, ks, &eU6R8)
+var siEnL = f("CreationTime", &iLagr, nil, nil, kt, &eiEnL)
+var s4SFl = f("LastModifiedTime", &iLagr, nil, nil, kt, &e4SFl)
+var s6E9p = f("LastStateChangeReason", &iQWlj, nil, nil, ks, &e6E9p)
+var sZhz5 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eZhz5)
+var sdPDX = s(&idPDX, &mdPDX, nil, ke, &edPDX)
+var skKFX = f("SHS", &pUnit, nil, nil, kT, &ekKFX)
+var sNs4l = f("TEZ", &pUnit, nil, nil, kT, &eNs4l)
+var serGA = f("YTS", &pUnit, nil, nil, kT, &eerGA)
+var sNJ0B = s(&iNJ0B, &mNJ0B, nil, kL, &eNJ0B)
+var sVTcj = f("member", &idPDX, &mdPDX, nil, ke, &eVTcj)
+var sVhVh = s(&iVhVh, &mVhVh, nil, kT, &eVhVh)
+var scy15 = f("InstanceRole", &iPIx7, &mPIx7, nil, ke, &ecy15)
+var smHLp = f("PlacementStrategy", &iq6fB, &mq6fB, nil, ke, &emHLp)
+var sdo2I = s(&ido2I, &mdo2I, nil, kL, &edo2I)
+var ssCvq = f("member", &iVhVh, &mVhVh, nil, kT, &esCvq)
+var sq6fB = s(&iq6fB, &mq6fB, nil, ke, &eq6fB)
+var sDoar = f("SPREAD", &pUnit, nil, nil, kT, &eDoar)
+var sEB6v = f("PARTITION", &pUnit, nil, nil, kT, &eEB6v)
+var s31mj = f("CLUSTER", &pUnit, nil, nil, kT, &e31mj)
+var stBLz = f("NONE", &pUnit, nil, nil, kT, &etBLz)
+var stShf = s(&itShf, &mtShf, nil, kT, &etShf)
+var sFV76 = f("AvailabilityZone", &iQWlj, nil, nil, ks, &eFV76)
+var sUice = f("AvailabilityZones", &iIrGA, &mIrGA, nil, kL, &eUice)
+var sG7Zg = s(&iG7Zg, nil, nil, ki, &eG7Zg)
+var s6b0Q = s(&i6b0Q, &m6b0Q, nil, kT, &e6b0Q)
+var s6Ipq = f("MinRange", &iG7Zg, nil, nil, ki, &e6Ipq)
+var siisP = f("MaxRange", &iG7Zg, nil, nil, ki, &eiisP)
+var sehCT = s(&iehCT, &mehCT, nil, kL, &eehCT)
+var sLUWN = f("member", &i6b0Q, &m6b0Q, nil, kT, &eLUWN)
+var sUavg = s(&iUavg, &mUavg, nil, ke, &eUavg)
+var sVC0E = f("SHS", &pUnit, nil, nil, kT, &eVC0E)
+var sAYCv = f("TEZUI", &pUnit, nil, nil, kT, &eAYCv)
+var sjxai = f("YTS", &pUnit, nil, nil, kT, &ejxai)
+var sq7tK = s(&iq7tK, &mq7tK, nil, ke, &eq7tK)
+var sXOop = f("OVERWRITE", &pUnit, nil, nil, kT, &eXOop)
+var sYDZW = f("MERGE", &pUnit, nil, nil, kT, &eYDZW)
+var sGsAA = s(&iGsAA, &mGsAA, nil, kT, &eGsAA)
+var syYaW = f("Prefix", &iLdlk, nil, nil, ks, &eyYaW)
+var sNkkS = f("Application", &iLdlk, nil, nil, ks, &eNkkS)
+var sE2WC = s(&iE2WC, &mE2WC, nil, ke, &eE2WC)
+var slYW9 = f("SECURITY", &pUnit, nil, nil, kT, &elYW9)
+var s5y3V = f("NONE", &pUnit, nil, nil, kT, &e5y3V)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sTa6U = s(&iTa6U, &mTa6U, nil, kT, &eTa6U)
+var sAlaV = f("LogTypeUploadPolicy", &iU6kT, &mU6kT, nil, kM, &eAlaV)
+var svj7c = s(&ivj7c, &mvj7c, nil, kT, &evj7c)
+var sfSgv = f("LogUri", &iQWlj, nil, nil, ks, &efSgv)
+var siF8y = f("EncryptionKeyArn", &iQWlj, nil, nil, ks, &eiF8y)
+var siPZK = s(&iiPZK, &miPZK, nil, ke, &eiPZK)
+var s42Di = f("TERMINATE_AT_INSTANCE_HOUR", &pUnit, nil, nil, kT, &e42Di)
+var smrr8 = f("TERMINATE_AT_TASK_COMPLETION", &pUnit, nil, nil, kT, &emrr8)
+var sMoP1 = s(&iMoP1, &mMoP1, nil, kT, &eMoP1)
+var s7Gt6 = f("Market", &ivUYN, &mvUYN, nil, ke, &e7Gt6)
+var sfWti = f("SimpleScalingPolicyConfiguration", &iAJwP, &mAJwP, nil, kT, &efWti)
+var sb5uM = s(&ib5uM, &mb5uM, nil, kT, &eb5uM)
+var spwoE = f("MinCapacity", &iaffA, nil, nil, ki, &epwoE)
+var sWh1n = f("MaxCapacity", &iaffA, nil, nil, ki, &eWh1n)
+var sgxe5 = s(&igxe5, &mgxe5, nil, kT, &egxe5)
+var sJEfk = f("Name", &iLdlk, nil, nil, ks, &eJEfk)
+var syZa7 = f("Description", &iLdlk, nil, nil, ks, &eyZa7)
+var sa41i = f("Action", &iMoP1, &mMoP1, nil, kT, &ea41i)
+var s1YJk = f("Trigger", &ihzSA, &mhzSA, nil, kT, &e1YJk)
+var sFToX = s(&iFToX, &mFToX, nil, kL, &eFToX)
+var srudI = f("member", &igxe5, &mgxe5, nil, kT, &erudI)
+var sRpKO = s(&iRpKO, &mRpKO, nil, ke, &eRpKO)
+var sKCF1 = f("DEFAULT", &pUnit, nil, nil, kT, &eKCF1)
+var sGHx8 = f("ADVANCED", &pUnit, nil, nil, kT, &eGHx8)
+var shzSA = s(&ihzSA, &mhzSA, nil, kT, &ehzSA)
+var sAidI = f("CloudWatchAlarmDefinition", &iU0WH, &mU0WH, nil, kT, &eAidI)
+var s8qnX = s(&i8qnX, &m8qnX, nil, kT, &e8qnX)
+var srzcU = f("Path", &iQWlj, nil, nil, ks, &erzcU)
+var svvDg = f("Args", &iCnu4, &mCnu4, nil, kL, &evvDg)
+var sUCEj = s(&iUCEj, &mUCEj, nil, kL, &eUCEj)
+var sk62a = f("member", &i3463, &m3463, nil, kT, &ek62a)
+var s3463 = s(&i3463, &m3463, nil, kT, &e3463)
+var s4sxt = f("Name", &iQWlj, nil, nil, ks, &e4sxt)
+var swDh2 = f("CreationDateTime", &iLagr, nil, nil, kt, &ewDh2)
+var sSoDS = s(&iSoDS, &mSoDS, nil, kL, &eSoDS)
+var smMXt = f("member", &iPOEP, nil, nil, ks, &emMXt)
+var soSOf = s(&ioSOf, nil, &t8, ks, &eoSOf)
+var sWNYN = s(&iWNYN, &mWNYN, nil, kT, &eWNYN)
+var sCnpZ = f("Id", &im8VT, nil, nil, ks, &eCnpZ)
+var slRD3 = f("ClusterId", &iccpY, nil, nil, ks, &elRD3)
+var scWQI = f("Name", &iPOEP, nil, nil, ks, &ecWQI)
+var sjGor = f("Arn", &iUcDb, nil, nil, ks, &ejGor)
+var sQ72E = f("State", &iTjZQ, &mTjZQ, nil, ke, &eQ72E)
+var siKsH = f("StateChangeReason", &iQWlj, nil, nil, ks, &eiKsH)
+var sxcjv = f("ReleaseLabel", &iPOEP, nil, nil, ks, &excjv)
+var snsA7 = f("ExecutionRoleArn", &iMBZB, nil, nil, ks, &ensA7)
+var sj3zw = f("AccountId", &iPOEP, nil, nil, ks, &ej3zw)
+var sZbuH = f("CreatedAt", &iLagr, nil, nil, kt, &eZbuH)
+var sZjMX = f("UpdatedAt", &iLagr, nil, nil, kt, &eZjMX)
+var sidAE = f("StartedAt", &iLagr, nil, nil, kt, &eidAE)
+var sGJhN = f("EndedAt", &iLagr, nil, nil, kt, &eGJhN)
+var sitpV = f("IdleSince", &iLagr, nil, nil, kt, &eitpV)
+var sEggK = f("EngineConfigurations", &imPSQ, &mmPSQ, nil, kL, &eEggK)
+var s13a6 = f("MonitoringConfiguration", &iop6f, &mop6f, nil, kT, &e13a6)
+var svJwJ = f("SessionIdleTimeoutInMinutes", &ihAv0, nil, nil, kl, &evJwJ)
+var sZ1Ue = f("ServerUrl", &iQWlj, nil, nil, ks, &eZ1Ue)
+var sArsu = f("Tags", &ivT8A, &mvT8A, nil, kL, &eArsu)
+var ssuyp = s(&isuyp, &msuyp, nil, kT, &esuyp)
+var slhKF = f("Enabled", &iQ92R, nil, nil, kz, &elhKF)
+var s9yhG = f("LogGroup", &iQWlj, nil, nil, ks, &e9yhG)
+var sHdru = f("LogStreamNamePrefix", &iQWlj, nil, nil, ks, &eHdru)
+var scI78 = f("EncryptionKeyArn", &iQWlj, nil, nil, ks, &ecI78)
+var sf7pt = f("LogTypes", &iCv8J, &mCv8J, nil, kM, &ef7pt)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var sL4Vb = s(&iL4Vb, &mL4Vb, nil, kL, &eL4Vb)
+var s5vNf = f("member", &iWNYN, &mWNYN, nil, kT, &e5vNf)
+var s4Yud = s(&i4Yud, &m4Yud, nil, kT, &e4Yud)
+var sciwy = f("Enabled", &iQ92R, nil, nil, kz, &eciwy)
+var so8Ne = f("EncryptionKeyArn", &iQWlj, nil, nil, ks, &eo8Ne)
+var sU5xG = s(&iU5xG, &mU5xG, nil, kT, &eU5xG)
+var sQYy7 = f("StudioId", &iPOEP, nil, nil, ks, &eQYy7)
+var skAnw = f("IdentityId", &iPOEP, nil, nil, ks, &ekAnw)
+var s1mMI = f("IdentityName", &iPOEP, nil, nil, ks, &e1mMI)
+var sGByw = f("IdentityType", &islOQ, &mslOQ, nil, ke, &eGByw)
+var sVPcQ = f("SessionPolicyArn", &iPOEP, nil, nil, ks, &eVPcQ)
+var sY7F7 = f("CreationTime", &iLagr, nil, nil, kt, &eY7F7)
+var sX6n6 = f("LastModifiedTime", &iLagr, nil, nil, kt, &eX6n6)
+var sQUeQ = s(&iQUeQ, &mQUeQ, nil, kT, &eQUeQ)
+var sxefC = f("StudioId", &iPOEP, nil, nil, ks, &exefC)
+var s2hTj = f("IdentityId", &iPOEP, nil, nil, ks, &e2hTj)
+var sg0fh = f("IdentityName", &iPOEP, nil, nil, ks, &eg0fh)
+var soywJ = f("IdentityType", &islOQ, &mslOQ, nil, ke, &eoywJ)
+var sNjm8 = f("SessionPolicyArn", &iPOEP, nil, nil, ks, &eNjm8)
+var syu0t = f("CreationTime", &iLagr, nil, nil, kt, &eyu0t)
+var s0zVj = s(&i0zVj, &m0zVj, nil, kL, &e0zVj)
+var sqL15 = f("member", &iQUeQ, &mQUeQ, nil, kT, &eqL15)
+var sop6f = s(&iop6f, &mop6f, nil, kT, &eop6f)
+var sAiTq = f("CloudWatchLoggingConfiguration", &isuyp, &msuyp, nil, kT, &eAiTq)
+var s87FF = f("ManagedLoggingConfiguration", &i4Yud, &m4Yud, nil, kT, &e87FF)
+var svKHZ = f("S3LoggingConfiguration", &iyFgh, &myFgh, nil, kT, &evKHZ)
+var syFgh = s(&iyFgh, &myFgh, nil, kT, &eyFgh)
+var sJzEI = f("Enabled", &iQ92R, nil, nil, kz, &eJzEI)
+var sxV0h = f("LogUri", &iQWlj, nil, nil, ks, &exV0h)
+var siqME = f("EncryptionKeyArn", &iQWlj, nil, nil, ks, &eiqME)
+var sy6lS = f("LogTypes", &iCv8J, &mCv8J, nil, kM, &ey6lS)
+var sTjZQ = s(&iTjZQ, &mTjZQ, nil, ke, &eTjZQ)
+var s4InT = f("SUBMITTED", &pUnit, nil, nil, kT, &e4InT)
+var stW79 = f("STARTING", &pUnit, nil, nil, kT, &etW79)
+var sVfv5 = f("STARTED", &pUnit, nil, nil, kT, &eVfv5)
+var scetx = f("IDLE", &pUnit, nil, nil, kT, &ecetx)
+var s7lnr = f("BUSY", &pUnit, nil, nil, kT, &e7lnr)
+var sRruW = f("TERMINATING", &pUnit, nil, nil, kT, &eRruW)
+var sQza3 = f("TERMINATED", &pUnit, nil, nil, kT, &eQza3)
+var shscd = f("FAILED", &pUnit, nil, nil, kT, &ehscd)
+var srrTs = s(&irrTs, &mrrTs, nil, kL, &errTs)
+var svxnH = f("member", &iTjZQ, &mTjZQ, nil, ke, &evxnH)
+var sw71B = s(&iw71B, &mw71B, nil, kT, &ew71B)
+var sifsG = f("DecommissionTimeout", &iaffA, nil, nil, ki, &eifsG)
+var sTvSI = f("InstanceResizePolicy", &iSamI, &mSamI, nil, kT, &eTvSI)
+var sAJwP = s(&iAJwP, &mAJwP, nil, kT, &eAJwP)
+var sEgrH = f("AdjustmentType", &iYgS2, &mYgS2, nil, ke, &eEgrH)
+var sh8tT = f("ScalingAdjustment", &iaffA, nil, nil, ki, &eh8tT)
+var s2GMD = f("CoolDown", &iaffA, nil, nil, ki, &e2GMD)
+var sfnjU = s(&ifnjU, &mfnjU, nil, kT, &efnjU)
+var sGEzn = f("Name", &iLdlk, nil, nil, ks, &eGEzn)
+var sOo17 = f("Version", &iLdlk, nil, nil, ks, &eOo17)
+var sHz3C = s(&iHz3C, &mHz3C, nil, kL, &eHz3C)
+var sazby = f("member", &ifnjU, &mfnjU, nil, kT, &eazby)
+var sZfKH = s(&iZfKH, &mZfKH, nil, ke, &eZfKH)
+var shfzR = f("CAPACITY_OPTIMIZED", &pUnit, nil, nil, kT, &ehfzR)
+var si22X = f("PRICE_CAPACITY_OPTIMIZED", &pUnit, nil, nil, kT, &ei22X)
+var sEmpu = f("LOWEST_PRICE", &pUnit, nil, nil, kT, &eEmpu)
+var sgHuH = f("DIVERSIFIED", &pUnit, nil, nil, kT, &egHuH)
+var spI6O = f("CAPACITY_OPTIMIZED_PRIORITIZED", &pUnit, nil, nil, kT, &epI6O)
+var sxFby = s(&ixFby, &mxFby, nil, kT, &exFby)
+var sVT9b = f("TimeoutDurationMinutes", &iqF5r, nil, nil, ki, &eVT9b)
+var sqbTN = f("TimeoutAction", &i037g, &m037g, nil, ke, &eqbTN)
+var slRn3 = f("BlockDurationMinutes", &iqF5r, nil, nil, ki, &elRn3)
+var sBjxd = f("AllocationStrategy", &iZfKH, &mZfKH, nil, ke, &eBjxd)
+var s037g = s(&i037g, &m037g, nil, ke, &e037g)
+var s0ndQ = f("SWITCH_TO_ON_DEMAND", &pUnit, nil, nil, kT, &e0ndQ)
+var sb8px = f("TERMINATE_CLUSTER", &pUnit, nil, nil, kT, &eb8px)
+var sXufT = s(&iXufT, &mXufT, nil, kT, &eXufT)
+var sB4WG = f("TimeoutDurationMinutes", &iqF5r, nil, nil, ki, &eB4WG)
+var sXop8 = f("AllocationStrategy", &iZfKH, &mZfKH, nil, ke, &eXop8)
+var sRw2I = s(&iRw2I, &mRw2I, nil, ke, &eRw2I)
+var sXpEJ = f("SAMPLE_COUNT", &pUnit, nil, nil, kT, &eXpEJ)
+var szfUA = f("AVERAGE", &pUnit, nil, nil, kT, &ezfUA)
+var sRTyj = f("SUM", &pUnit, nil, nil, kT, &eRTyj)
+var siZnM = f("MINIMUM", &pUnit, nil, nil, kT, &eiZnM)
+var sumU3 = f("MAXIMUM", &pUnit, nil, nil, kT, &eumU3)
+var sqqgm = s(&iqqgm, &mqqgm, nil, kT, &eqqgm)
+var sQsDv = f("Id", &ipujO, nil, nil, ks, &eQsDv)
+var sAUc7 = f("Name", &iLdlk, nil, nil, ks, &eAUc7)
+var sTF3e = f("Config", &igO0X, &mgO0X, nil, kT, &eTF3e)
+var sZgc3 = f("ActionOnFailure", &iUaiy, &mUaiy, nil, ke, &eZgc3)
+var sJ8Ou = f("Status", &il4Td, &ml4Td, nil, kT, &eJ8Ou)
+var s2saJ = f("ExecutionRoleArn", &iC5Ls, nil, nil, ks, &e2saJ)
+var shpf8 = f("LogUri", &iLdlk, nil, nil, ks, &ehpf8)
+var s700J = f("EncryptionKeyArn", &iLdlk, nil, nil, ks, &e700J)
+var sLoVu = f("AdditionalInfo", &iF02e, &mF02e, nil, kT, &eLoVu)
+var sF02e = s(&iF02e, &mF02e, nil, kT, &eF02e)
+var sgdz2 = f("ResourceManagerApplicationIds", &i8AwC, &m8AwC, nil, kL, &egdz2)
+var sYBp4 = f("ResourceManager", &iLdlk, nil, nil, ks, &eYBp4)
+var suE0B = s(&iuE0B, &muE0B, nil, ke, &euE0B)
+var sGh7C = f("SEND_INTERRUPT", &pUnit, nil, nil, kT, &eGh7C)
+var s3Fj4 = f("TERMINATE_PROCESS", &pUnit, nil, nil, kT, &e3Fj4)
+var sfV4O = s(&ifV4O, &mfV4O, nil, kT, &efV4O)
+var s09gu = f("Name", &iPOEP, nil, nil, ks, &e09gu)
+var stGHW = f("ActionOnFailure", &iUaiy, &mUaiy, nil, ke, &etGHW)
+var sw9zp = f("HadoopJarStep", &iFiV5, &mFiV5, nil, kT, &ew9zp)
+var smJpD = f("StepMonitoringConfiguration", &iJzPd, &mJzPd, nil, kT, &emJpD)
+var shIzm = s(&ihIzm, &mhIzm, nil, kL, &ehIzm)
+var s5QM1 = f("member", &ifV4O, &mfV4O, nil, kT, &e5QM1)
+var sYidY = s(&iYidY, &mYidY, nil, kT, &eYidY)
+var snzIS = f("StepConfig", &ifV4O, &mfV4O, nil, kT, &enzIS)
+var s6AIN = f("ExecutionStatusDetail", &i8q5u, &m8q5u, nil, kT, &e6AIN)
+var sYwzW = s(&iYwzW, &mYwzW, nil, kL, &eYwzW)
+var sHrPi = f("member", &iYidY, &mYidY, nil, kT, &eHrPi)
+var sgQq7 = s(&igQq7, &mgQq7, nil, ke, &egQq7)
+var siplS = f("PENDING", &pUnit, nil, nil, kT, &eiplS)
+var s6ZTr = f("RUNNING", &pUnit, nil, nil, kT, &e6ZTr)
+var sKiCu = f("CONTINUE", &pUnit, nil, nil, kT, &eKiCu)
+var srZb5 = f("COMPLETED", &pUnit, nil, nil, kT, &erZb5)
+var sq02c = f("CANCELLED", &pUnit, nil, nil, kT, &eq02c)
+var sr8ve = f("FAILED", &pUnit, nil, nil, kT, &er8ve)
+var s2HOy = f("INTERRUPTED", &pUnit, nil, nil, kT, &e2HOy)
+var s8q5u = s(&i8q5u, &m8q5u, nil, kT, &e8q5u)
+var sZtRT = f("State", &igQq7, &mgQq7, nil, ke, &eZtRT)
+var sXiyN = f("CreationDateTime", &iLagr, nil, nil, kt, &eXiyN)
+var sEOzR = f("StartDateTime", &iLagr, nil, nil, kt, &eEOzR)
+var si0TB = f("EndDateTime", &iLagr, nil, nil, kt, &ei0TB)
+var s86aO = f("LastStateChangeReason", &iQWlj, nil, nil, ks, &e86aO)
+var spujO = s(&ipujO, nil, nil, ks, &epujO)
+var sLd8N = s(&iLd8N, &mLd8N, nil, kL, &eLd8N)
+var skY5r = f("member", &iPOEP, nil, nil, ks, &ekY5r)
+var sJzPd = s(&iJzPd, &mJzPd, nil, kT, &eJzPd)
+var sLs9P = f("S3MonitoringConfiguration", &ivj7c, &mvj7c, nil, kT, &eLs9P)
+var sYJdq = s(&iYJdq, &mYJdq, nil, ke, &eYJdq)
+var srF7n = f("PENDING", &pUnit, nil, nil, kT, &erF7n)
+var su9EK = f("CANCEL_PENDING", &pUnit, nil, nil, kT, &eu9EK)
+var s3Wwg = f("RUNNING", &pUnit, nil, nil, kT, &e3Wwg)
+var s1I3I = f("COMPLETED", &pUnit, nil, nil, kT, &e1I3I)
+var serQo = f("CANCELLED", &pUnit, nil, nil, kT, &eerQo)
+var sMUbj = f("FAILED", &pUnit, nil, nil, kT, &eMUbj)
+var sqDzX = f("INTERRUPTED", &pUnit, nil, nil, kT, &eqDzX)
+var sT6Ea = s(&iT6Ea, &mT6Ea, nil, kT, &eT6Ea)
+var sKa74 = f("Code", &iwqym, &mwqym, nil, ke, &eKa74)
+var sTYsf = f("Message", &iLdlk, nil, nil, ks, &eTYsf)
+var swqym = s(&iwqym, &mwqym, nil, ke, &ewqym)
+var sGmUD = f("NONE", &pUnit, nil, nil, kT, &eGmUD)
+var s5OyJ = s(&i5OyJ, &m5OyJ, nil, kL, &e5OyJ)
+var sJFY4 = f("member", &iYJdq, &mYJdq, nil, ke, &eJFY4)
+var sl4Td = s(&il4Td, &ml4Td, nil, kT, &el4Td)
+var sy2Jo = f("State", &iYJdq, &mYJdq, nil, ke, &ey2Jo)
+var swgnd = f("StateChangeReason", &iT6Ea, &mT6Ea, nil, kT, &ewgnd)
+var sMUDO = f("FailureDetails", &iCauj, &mCauj, nil, kT, &eMUDO)
+var sIObB = f("Timeline", &i8yXy, &m8yXy, nil, kT, &eIObB)
+var sif6A = s(&iif6A, &mif6A, nil, kT, &eif6A)
+var sL5yO = f("Id", &ipujO, nil, nil, ks, &eL5yO)
+var sptMZ = f("Name", &iLdlk, nil, nil, ks, &eptMZ)
+var std92 = f("Config", &igO0X, &mgO0X, nil, kT, &etd92)
+var sB0Uy = f("ActionOnFailure", &iUaiy, &mUaiy, nil, ke, &eB0Uy)
+var sc2eK = f("Status", &il4Td, &ml4Td, nil, kT, &ec2eK)
+var s8ySe = f("LogUri", &iLdlk, nil, nil, ks, &e8ySe)
+var sstSS = f("EncryptionKeyArn", &iLdlk, nil, nil, ks, &estSS)
+var sekjf = f("AdditionalInfo", &iF02e, &mF02e, nil, kT, &eekjf)
+var s2N27 = s(&i2N27, &m2N27, nil, kL, &e2N27)
+var sOLMi = f("member", &iif6A, &mif6A, nil, kT, &eOLMi)
+var s8yXy = s(&i8yXy, &m8yXy, nil, kT, &e8yXy)
+var sRYGN = f("CreationDateTime", &iLagr, nil, nil, kt, &eRYGN)
+var s9WeX = f("StartDateTime", &iLagr, nil, nil, kt, &e9WeX)
+var s3eGc = f("EndDateTime", &iLagr, nil, nil, kt, &e3eGc)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &iLdlk, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &iLdlk, nil, nil, ks, &eSF18)
+var s1B9Z = s(&i1B9Z, &m1B9Z, nil, kT, &e1B9Z)
+var sqoI0 = f("StudioId", &iPOEP, nil, nil, ks, &eqoI0)
+var sl8vI = f("StudioArn", &iPOEP, nil, nil, ks, &el8vI)
+var seI44 = f("Name", &iPOEP, nil, nil, ks, &eeI44)
+var sAFci = f("Description", &iPOEP, nil, nil, ks, &eAFci)
+var saQYH = f("AuthMode", &iYx7F, &mYx7F, nil, ke, &eaQYH)
+var sAvKa = f("VpcId", &iPOEP, nil, nil, ks, &eAvKa)
+var sF4Dv = f("SubnetIds", &ibXvG, &mbXvG, nil, kL, &eF4Dv)
+var sgjUQ = f("ServiceRole", &iQWlj, nil, nil, ks, &egjUQ)
+var s9nGb = f("UserRole", &iQWlj, nil, nil, ks, &e9nGb)
+var soPfq = f("WorkspaceSecurityGroupId", &iPOEP, nil, nil, ks, &eoPfq)
+var sEDfn = f("EngineSecurityGroupId", &iPOEP, nil, nil, ks, &eEDfn)
+var suqYY = f("Url", &iQWlj, nil, nil, ks, &euqYY)
+var svHPS = f("CreationTime", &iLagr, nil, nil, kt, &evHPS)
+var sdcLq = f("DefaultS3Location", &iQWlj, nil, nil, ks, &edcLq)
+var snCUQ = f("IdpAuthUrl", &iQWlj, nil, nil, ks, &enCUQ)
+var sFVFu = f("IdpRelayStateParameterName", &iPOEP, nil, nil, ks, &eFVFu)
+var sDnLg = f("Tags", &ivT8A, &mvT8A, nil, kL, &eDnLg)
+var snIae = f("IdcInstanceArn", &iUcDb, nil, nil, ks, &enIae)
+var sbQ4l = f("TrustedIdentityPropagationEnabled", &i3f4g, nil, nil, kz, &ebQ4l)
+var sgfy2 = f("IdcUserAssignment", &iwLQg, &mwLQg, nil, ke, &egfy2)
+var sOlZz = f("EncryptionKeyArn", &iQWlj, nil, nil, ks, &eOlZz)
+var ssUkv = s(&isUkv, &msUkv, nil, kT, &esUkv)
+var s00pP = f("StudioId", &iPOEP, nil, nil, ks, &e00pP)
+var sHOv1 = f("Name", &iPOEP, nil, nil, ks, &eHOv1)
+var s2xvm = f("VpcId", &iPOEP, nil, nil, ks, &e2xvm)
+var sYadq = f("Description", &iPOEP, nil, nil, ks, &eYadq)
+var sJaPH = f("Url", &iPOEP, nil, nil, ks, &eJaPH)
+var sr1SH = f("AuthMode", &iYx7F, &mYx7F, nil, ke, &er1SH)
+var sP4To = f("CreationTime", &iLagr, nil, nil, kt, &eP4To)
+var sjF0y = s(&ijF0y, &mjF0y, nil, kL, &ejF0y)
+var sJAr8 = f("member", &isUkv, &msUkv, nil, kT, &eJAr8)
+var sbXvG = s(&ibXvG, &mbXvG, nil, kL, &ebXvG)
+var sxg2m = f("member", &iLdlk, nil, nil, ks, &exg2m)
+var s9zEw = s(&i9zEw, &m9zEw, nil, kT, &e9zEw)
+var syymd = f("Type", &iLdlk, nil, nil, ks, &eyymd)
+var sKL7H = f("MemoryGB", &iCA4B, nil, nil, kf, &eKL7H)
+var sGQTA = f("StorageGB", &iaffA, nil, nil, ki, &eGQTA)
+var sh8wJ = f("VCPU", &iaffA, nil, nil, ki, &eh8wJ)
+var s3cyx = f("Is64BitsOnly", &iQ92R, nil, nil, kz, &e3cyx)
+var sGbEP = f("InstanceFamilyId", &iLdlk, nil, nil, ks, &eGbEP)
+var s5aSP = f("EbsOptimizedAvailable", &iQ92R, nil, nil, kz, &e5aSP)
+var sSVgv = f("EbsOptimizedByDefault", &iQ92R, nil, nil, kz, &eSVgv)
+var saP5F = f("NumberOfDisks", &iaffA, nil, nil, ki, &eaP5F)
+var sanbo = f("EbsStorageOnly", &iQ92R, nil, nil, kz, &eanbo)
+var sOQa7 = f("Architecture", &iLdlk, nil, nil, ks, &eOQa7)
+var sXADw = s(&iXADw, &mXADw, nil, kL, &eXADw)
+var szuTy = f("member", &i9zEw, &m9zEw, nil, kT, &ezuTy)
+var sd1Qm = s(&id1Qm, &md1Qm, nil, kT, &ed1Qm)
+var sXcXZ = f("Name", &iPOEP, nil, nil, ks, &eXcXZ)
+var sOYLt = f("Args", &iCnu4, &mCnu4, nil, kL, &eOYLt)
+var sJ7uZ = s(&iJ7uZ, &mJ7uZ, nil, kL, &eJ7uZ)
+var sQFZP = f("member", &iPOEP, nil, nil, ks, &eQFZP)
+var saBoN = s(&iaBoN, &maBoN, nil, kT, &eaBoN)
+var sJt8l = f("TableType", &iPK1b, &mPK1b, nil, ke, &eJt8l)
+var sPiv2 = f("Status", &iSd3C, &mSd3C, nil, ke, &ePiv2)
+var s0wVw = f("StatusReason", &ilZNC, nil, nil, ks, &e0wVw)
+var sjCeu = s(&ijCeu, &mjCeu, nil, kL, &ejCeu)
+var soiYQ = f("member", &iaBoN, &maBoN, nil, kT, &eoiYQ)
+var sYMNU = s(&iYMNU, &mYMNU, nil, kT, &eYMNU)
+var sIaNW = f("Platform", &iS108, &mS108, nil, ke, &eIaNW)
+var sPQSw = f("SystemTables", &iRhGX, &mRhGX, nil, kT, &ePQSw)
+var sNMzq = f("EncryptionConfiguration", &ivG9X, &mvG9X, nil, kT, &eNMzq)
+var sRuVH = s(&iRuVH, &mRuVH, nil, kL, &eRuVH)
+var sE29z = f("member", &iYMNU, &mYMNU, nil, kT, &eE29z)
+var sHn05 = s(&iHn05, &mHn05, nil, kT, &eHn05)
+var s9frw = f("Platform", &iS108, &mS108, nil, ke, &e9frw)
+var sAFwW = f("SystemTables", &iRhGX, &mRhGX, nil, kT, &eAFwW)
+var ses5P = f("EncryptionConfiguration", &ivG9X, &mvG9X, nil, kT, &ees5P)
+var sg3gA = f("Tables", &ijCeu, &mjCeu, nil, kL, &eg3gA)
+var s62nx = s(&i62nx, &m62nx, nil, kL, &e62nx)
+var sZlp6 = f("member", &iHn05, &mHn05, nil, kT, &eZlp6)
+var svG9X = s(&ivG9X, &mvG9X, nil, kT, &evG9X)
+var s1HcB = f("KmsKeyArn", &iNyb9, nil, nil, ks, &e1HcB)
+var sH1iL = s(&iH1iL, &mH1iL, nil, ke, &eH1iL)
+var sTW0p = f("ALL", &pUnit, nil, nil, kT, &eTW0p)
+var smn0C = f("NONE", &pUnit, nil, nil, kT, &emn0C)
+var sS108 = s(&iS108, &mS108, nil, ke, &eS108)
+var slREn = f("EMR_EC2", &pUnit, nil, nil, kT, &elREn)
+var sngqS = f("EMR_SERVERLESS", &pUnit, nil, nil, kT, &engqS)
+var s89zW = f("EMR_EKS", &pUnit, nil, nil, kT, &e89zW)
+var sRhGX = s(&iRhGX, &mRhGX, nil, kT, &eRhGX)
+var sm18F = f("Mode", &iH1iL, &mH1iL, nil, ke, &em18F)
+var sSd3C = s(&iSd3C, &mSd3C, nil, ke, &eSd3C)
+var sH40B = f("DISABLED", &pUnit, nil, nil, kT, &eH40B)
+var sNBVT = f("PROVISIONING", &pUnit, nil, nil, kT, &eNBVT)
+var sKakq = f("ACTIVE", &pUnit, nil, nil, kT, &eKakq)
+var siArM = f("FAILED", &pUnit, nil, nil, kT, &eiArM)
+var slZNC = s(&ilZNC, nil, nil, ks, &elZNC)
+var sPK1b = s(&iPK1b, &mPK1b, nil, ke, &ePK1b)
+var s6x54 = f("JOB_RUNS", &pUnit, nil, nil, kT, &e6x54)
+var s3brr = f("JOB_LIFECYCLE", &pUnit, nil, nil, kT, &e3brr)
+var srsQz = f("SESSIONS", &pUnit, nil, nil, kT, &ersQz)
+var sOFem = f("SESSION_LIFECYCLE", &pUnit, nil, nil, kT, &eOFem)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &iLdlk, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iLdlk, nil, nil, ks, &eevSQ)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sOkKV = s(&iOkKV, &mOkKV, &t9, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sXLBA = s(&iXLBA, nil, nil, ki, &eXLBA)
+var s63xF = s(&i63xF, &m63xF, nil, ke, &e63xF)
+var sopVs = f("NONE", &pUnit, nil, nil, kT, &eopVs)
+var sfyEy = f("SECONDS", &pUnit, nil, nil, kT, &efyEy)
+var spxky = f("MICRO_SECONDS", &pUnit, nil, nil, kT, &epxky)
+var szAaN = f("MILLI_SECONDS", &pUnit, nil, nil, kT, &ezAaN)
+var sXcV9 = f("BYTES", &pUnit, nil, nil, kT, &eXcV9)
+var s7dKm = f("KILO_BYTES", &pUnit, nil, nil, kT, &e7dKm)
+var sRYJa = f("MEGA_BYTES", &pUnit, nil, nil, kT, &eRYJa)
+var sD04u = f("GIGA_BYTES", &pUnit, nil, nil, kT, &eD04u)
+var sHQ01 = f("TERA_BYTES", &pUnit, nil, nil, kT, &eHQ01)
+var sshAj = f("BITS", &pUnit, nil, nil, kT, &eshAj)
+var syEnk = f("KILO_BITS", &pUnit, nil, nil, kT, &eyEnk)
+var sqUTP = f("MEGA_BITS", &pUnit, nil, nil, kT, &eqUTP)
+var sr7Lo = f("GIGA_BITS", &pUnit, nil, nil, kT, &er7Lo)
+var sjPiF = f("TERA_BITS", &pUnit, nil, nil, kT, &ejPiF)
+var scTwe = f("PERCENT", &pUnit, nil, nil, kT, &ecTwe)
+var smawF = f("COUNT", &pUnit, nil, nil, kT, &emawF)
+var spJ1t = f("BYTES_PER_SECOND", &pUnit, nil, nil, kT, &epJ1t)
+var sf5IT = f("KILO_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &ef5IT)
+var sK6kx = f("MEGA_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &eK6kx)
+var s87sq = f("GIGA_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &e87sq)
+var svXKb = f("TERA_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &evXKb)
+var sp0qh = f("BITS_PER_SECOND", &pUnit, nil, nil, kT, &ep0qh)
+var s0VRi = f("KILO_BITS_PER_SECOND", &pUnit, nil, nil, kT, &e0VRi)
+var stSJ8 = f("MEGA_BITS_PER_SECOND", &pUnit, nil, nil, kT, &etSJ8)
+var sID9s = f("GIGA_BITS_PER_SECOND", &pUnit, nil, nil, kT, &eID9s)
+var sR9RR = f("TERA_BITS_PER_SECOND", &pUnit, nil, nil, kT, &eR9RR)
+var sLfzZ = f("COUNT_PER_SECOND", &pUnit, nil, nil, kT, &eLfzZ)
+var sYbkE = s(&iYbkE, nil, nil, ks, &eYbkE)
+var sxeTE = s(&ixeTE, &mxeTE, &t8, kT, &exeTE)
+var srFGN = f("Username", &iPOEP, nil, nil, ks, &erFGN)
+var sAtLP = f("Password", &iPOEP, nil, nil, ks, &eAtLP)
+var s3kiM = s(&i3kiM, nil, nil, ki, &e3kiM)
+var sOfYK = s(&iOfYK, &mOfYK, &t10, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sIfGl = s(&iIfGl, &mIfGl, nil, kT, &eIfGl)
+var sYAwX = f("VolumeType", &iLdlk, nil, nil, ks, &eYAwX)
+var sKphY = f("Iops", &iaffA, nil, nil, ki, &eKphY)
+var sOHpW = f("SizeInGB", &iaffA, nil, nil, ki, &eOHpW)
+var sLAIb = f("Throughput", &iXLBA, nil, nil, ki, &eLAIb)
+var sqF5r = s(&iqF5r, nil, nil, ki, &eqF5r)
+var sQWlj = s(&iQWlj, nil, nil, ks, &eQWlj)
+var sCnu4 = s(&iCnu4, &mCnu4, nil, kL, &eCnu4)
+var snMYv = f("member", &iQWlj, nil, nil, ks, &enMYv)
+var sPOEP = s(&iPOEP, nil, nil, ks, &ePOEP)
+var sIrGA = s(&iIrGA, &mIrGA, nil, kL, &eIrGA)
+var sBYJn = f("member", &iPOEP, nil, nil, ks, &eBYJn)
+var ssUDy = s(&isUDy, &msUDy, nil, kT, &esUDy)
+var szm6j = f("ClusterId", &iPOEP, nil, nil, ks, &ezm6j)
+var s081C = f("InstanceFleet", &ijSOv, &mjSOv, nil, kT, &e081C)
+var sRP6j = s(&iRP6j, &mRP6j, nil, kT, &eRP6j)
+var sSQ8p = f("ClusterId", &iPOEP, nil, nil, ks, &eSQ8p)
+var s1m45 = f("InstanceFleetId", &iLlzY, nil, nil, ks, &e1m45)
+var ss1MU = f("ClusterArn", &iUcDb, nil, nil, ks, &es1MU)
+var sA0aW = s(&iA0aW, &mA0aW, nil, kT, &eA0aW)
+var spzaB = f("InstanceGroups", &islje, &mslje, nil, kL, &epzaB)
+var sWJ5o = f("JobFlowId", &iPOEP, nil, nil, ks, &eWJ5o)
+var skCcj = s(&ikCcj, &mkCcj, nil, kT, &ekCcj)
+var sHVyl = f("JobFlowId", &iPOEP, nil, nil, ks, &eHVyl)
+var sFwY1 = f("InstanceGroupIds", &i2FUz, &m2FUz, nil, kL, &eFwY1)
+var snKDA = f("ClusterArn", &iUcDb, nil, nil, ks, &enKDA)
+var sepWu = s(&iepWu, &mepWu, nil, kT, &eepWu)
+var sPhWW = f("JobFlowId", &iPOEP, nil, nil, ks, &ePhWW)
+var sH1Bp = f("Steps", &ihIzm, &mhIzm, nil, kL, &eH1Bp)
+var s76J5 = f("ExecutionRoleArn", &iUcDb, nil, nil, ks, &e76J5)
+var sqK99 = s(&iqK99, &mqK99, nil, kT, &eqK99)
+var sZ8jv = f("StepIds", &iLd8N, &mLd8N, nil, kL, &eZ8jv)
+var soJaL = s(&ioJaL, &moJaL, nil, kT, &eoJaL)
+var sUZ1R = f("ResourceId", &ieUog, nil, nil, ks, &eUZ1R)
+var sy8kr = f("Tags", &ivT8A, &mvT8A, nil, kL, &ey8kr)
+var sedSa = f("ClusterId", &iccpY, nil, nil, ks, &eedSa)
+var sH4Ro = s(&iH4Ro, nil, nil, kT, &eH4Ro)
+var sxAdY = s(&ixAdY, &mxAdY, nil, kT, &exAdY)
+var slY2l = f("ClusterId", &iPOEP, nil, nil, ks, &elY2l)
+var svF7s = f("StepIds", &iLd8N, &mLd8N, nil, kL, &evF7s)
+var sAUe3 = f("StepCancellationOption", &iuE0B, &muE0B, nil, ke, &eAUe3)
+var s2ufH = s(&i2ufH, &m2ufH, nil, kT, &e2ufH)
+var shjr3 = f("CancelStepsInfoList", &iZSx7, &mZSx7, nil, kL, &ehjr3)
+var sg4jM = s(&ig4jM, &mg4jM, nil, kT, &eg4jM)
+var sgzTX = f("TargetResourceArn", &iUcDb, nil, nil, ks, &egzTX)
+var sCfRe = f("EMRContainersConfig", &iFHLq, &mFHLq, nil, kT, &eCfRe)
+var sslSQ = f("Tags", &ivT8A, &mvT8A, nil, kL, &eslSQ)
+var shgeE = f("XReferer", &iLdlk, nil, nil, ks, &ehgeE)
+var sDkwF = f("ProfilerType", &iUavg, &mUavg, nil, ke, &eDkwF)
+var sYPE1 = s(&iYPE1, &mYPE1, nil, kT, &eYPE1)
+var sDmzn = f("PersistentAppUIId", &iPOEP, nil, nil, ks, &eDmzn)
+var sqvuy = f("RuntimeRoleEnabledCluster", &iQ92R, nil, nil, kz, &eqvuy)
+var scax0 = s(&icax0, &mcax0, nil, kT, &ecax0)
+var s26lr = f("Name", &iQWlj, nil, nil, ks, &e26lr)
+var s3bS2 = f("SecurityConfiguration", &iLdlk, nil, nil, ks, &e3bS2)
+var spEbm = s(&ipEbm, &mpEbm, nil, kT, &epEbm)
+var sExqo = f("Name", &iQWlj, nil, nil, ks, &eExqo)
+var s0FqG = f("CreationDateTime", &iLagr, nil, nil, kt, &e0FqG)
+var scin5 = s(&icin5, &mcin5, nil, kT, &ecin5)
+var sL60A = f("Name", &iPOEP, nil, nil, ks, &eL60A)
+var ssxC9 = f("Description", &iPOEP, nil, nil, ks, &esxC9)
+var sB7NR = f("AuthMode", &iYx7F, &mYx7F, nil, ke, &eB7NR)
+var spdi6 = f("VpcId", &iPOEP, nil, nil, ks, &epdi6)
+var suOkV = f("SubnetIds", &ibXvG, &mbXvG, nil, kL, &euOkV)
+var s6aE4 = f("ServiceRole", &iQWlj, nil, nil, ks, &e6aE4)
+var s5fiG = f("UserRole", &iQWlj, nil, nil, ks, &e5fiG)
+var ssNYb = f("WorkspaceSecurityGroupId", &iPOEP, nil, nil, ks, &esNYb)
+var sB2WK = f("EngineSecurityGroupId", &iPOEP, nil, nil, ks, &eB2WK)
+var szlYi = f("DefaultS3Location", &iQWlj, nil, nil, ks, &ezlYi)
+var sFYKA = f("IdpAuthUrl", &iQWlj, nil, nil, ks, &eFYKA)
+var sMl9m = f("IdpRelayStateParameterName", &iPOEP, nil, nil, ks, &eMl9m)
+var ssbIf = f("Tags", &ivT8A, &mvT8A, nil, kL, &esbIf)
+var sAkhA = f("TrustedIdentityPropagationEnabled", &i3f4g, nil, nil, kz, &eAkhA)
+var sXNKz = f("IdcUserAssignment", &iwLQg, &mwLQg, nil, ke, &eXNKz)
+var sXz83 = f("IdcInstanceArn", &iUcDb, nil, nil, ks, &eXz83)
+var sfAxU = f("EncryptionKeyArn", &iQWlj, nil, nil, ks, &efAxU)
+var sks1D = s(&iks1D, &mks1D, nil, kT, &eks1D)
+var sjAQK = f("StudioId", &iPOEP, nil, nil, ks, &ejAQK)
+var sx743 = f("Url", &iQWlj, nil, nil, ks, &ex743)
+var s4HjJ = s(&i4HjJ, &m4HjJ, nil, kT, &e4HjJ)
+var sT7ur = f("StudioId", &iPOEP, nil, nil, ks, &eT7ur)
+var sYQ2R = f("IdentityId", &iPOEP, nil, nil, ks, &eYQ2R)
+var sCqxP = f("IdentityName", &iPOEP, nil, nil, ks, &eCqxP)
+var sdLR4 = f("IdentityType", &islOQ, &mslOQ, nil, ke, &edLR4)
+var s1Jp9 = f("SessionPolicyArn", &iPOEP, nil, nil, ks, &e1Jp9)
+var sNlWg = s(&iNlWg, &mNlWg, nil, kT, &eNlWg)
+var sOLC1 = f("Name", &iQWlj, nil, nil, ks, &eOLC1)
+var sie2S = s(&iie2S, nil, nil, kT, &eie2S)
+var sa25r = s(&ia25r, &ma25r, nil, kT, &ea25r)
+var slbvN = f("StudioId", &iPOEP, nil, nil, ks, &elbvN)
+var szG4r = s(&izG4r, &mzG4r, nil, kT, &ezG4r)
+var sj7vP = f("StudioId", &iPOEP, nil, nil, ks, &ej7vP)
+var s4pIK = f("IdentityId", &iPOEP, nil, nil, ks, &e4pIK)
+var svya0 = f("IdentityName", &iPOEP, nil, nil, ks, &evya0)
+var syhrY = f("IdentityType", &islOQ, &mslOQ, nil, ke, &eyhrY)
+var sfBxt = s(&ifBxt, &mfBxt, nil, kT, &efBxt)
+var svu89 = f("ClusterId", &iccpY, nil, nil, ks, &evu89)
+var svBoa = s(&ivBoa, &mvBoa, nil, kT, &evBoa)
+var sYxbw = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eYxbw)
+var sm34I = s(&im34I, &mm34I, nil, kT, &em34I)
+var sra1S = f("CreatedAfter", &iLagr, nil, nil, kt, &era1S)
+var skiJn = f("CreatedBefore", &iLagr, nil, nil, kt, &ekiJn)
+var sKJTt = f("JobFlowIds", &iCnu4, &mCnu4, nil, kL, &eKJTt)
+var slDGi = f("JobFlowStates", &iFumY, &mFumY, nil, kL, &elDGi)
+var shljp = s(&ihljp, &mhljp, nil, kT, &ehljp)
+var sKeZF = f("JobFlows", &ijymM, &mjymM, nil, kL, &eKeZF)
+var sOTrf = s(&iOTrf, &mOTrf, nil, kT, &eOTrf)
+var sf18e = f("NotebookExecutionId", &iPOEP, nil, nil, ks, &ef18e)
+var s0IRL = s(&i0IRL, &m0IRL, nil, kT, &e0IRL)
+var skVAx = f("NotebookExecution", &iLtx2, &mLtx2, nil, kT, &ekVAx)
+var swhpK = s(&iwhpK, &mwhpK, nil, kT, &ewhpK)
+var srCWp = f("PersistentAppUIId", &iPOEP, nil, nil, ks, &erCWp)
+var sgFMF = s(&igFMF, &mgFMF, nil, kT, &egFMF)
+var sxOh3 = f("PersistentAppUI", &iDmqh, &mDmqh, nil, kT, &exOh3)
+var smqQb = s(&imqQb, &mmqQb, nil, kT, &emqQb)
+var sxQbz = f("ReleaseLabel", &iLdlk, nil, nil, ks, &exQbz)
+var s9qFZ = f("NextToken", &iLdlk, nil, nil, ks, &e9qFZ)
+var slPBb = f("MaxResults", &iH7Ay, nil, nil, ki, &elPBb)
+var sGdsi = s(&iGdsi, &mGdsi, nil, kT, &eGdsi)
+var skRHh = f("ReleaseLabel", &iLdlk, nil, nil, ks, &ekRHh)
+var sG5KP = f("Applications", &iHz3C, &mHz3C, nil, kL, &eG5KP)
+var stSla = f("NextToken", &iLdlk, nil, nil, ks, &etSla)
+var smzgk = f("AvailableOSReleases", &inR7l, &mnR7l, nil, kL, &emzgk)
+var s10wK = s(&i10wK, &m10wK, nil, kT, &e10wK)
+var sJlMN = f("Name", &iQWlj, nil, nil, ks, &eJlMN)
+var syRhp = s(&iyRhp, &myRhp, nil, kT, &eyRhp)
+var sIncf = f("Name", &iQWlj, nil, nil, ks, &eIncf)
+var suUbg = f("SecurityConfiguration", &iLdlk, nil, nil, ks, &euUbg)
+var s4eFU = f("CreationDateTime", &iLagr, nil, nil, kt, &e4eFU)
+var sZNfi = s(&iZNfi, &mZNfi, nil, kT, &eZNfi)
+var sdD4q = f("ClusterId", &iccpY, nil, nil, ks, &edD4q)
+var sQclk = f("StepId", &ipujO, nil, nil, ks, &eQclk)
+var s1Lbn = s(&i1Lbn, &m1Lbn, nil, kT, &e1Lbn)
+var sQu4s = f("Step", &iqqgm, &mqqgm, nil, kT, &eQu4s)
+var s7wm4 = s(&i7wm4, &m7wm4, nil, kT, &e7wm4)
+var sUFYn = f("StudioId", &iPOEP, nil, nil, ks, &eUFYn)
+var sXXFf = s(&iXXFf, &mXXFf, nil, kT, &eXXFf)
+var s2T8H = f("Studio", &i1B9Z, &m1B9Z, nil, kT, &e2T8H)
+var s8EYt = s(&i8EYt, &m8EYt, nil, kT, &e8EYt)
+var sdHQO = f("ClusterId", &iccpY, nil, nil, ks, &edHQO)
+var sInW9 = s(&iInW9, &mInW9, nil, kT, &eInW9)
+var sJCxv = f("AutoTerminationPolicy", &itWNf, &mtWNf, nil, kT, &eJCxv)
+var se9uM = s(&ie9uM, nil, nil, kT, &ee9uM)
+var sb9p3 = s(&ib9p3, &mb9p3, nil, kT, &eb9p3)
+var sIonT = f("BlockPublicAccessConfiguration", &iH49T, &mH49T, nil, kT, &eIonT)
+var soHun = f("BlockPublicAccessConfigurationMetadata", &iInal, &mInal, nil, kT, &eoHun)
+var s9Ide = s(&i9Ide, &m9Ide, nil, kT, &e9Ide)
+var sutXJ = f("ClusterId", &iPOEP, nil, nil, ks, &eutXJ)
+var sygCU = f("ExecutionRoleArn", &iUcDb, nil, nil, ks, &eygCU)
+var s7ZoR = s(&i7ZoR, &m7ZoR, nil, kT, &e7ZoR)
+var sgESZ = f("Credentials", &iC5T6, &mC5T6, nil, kU, &egESZ)
+var sgoai = f("ExpiresAt", &iLagr, nil, nil, kt, &egoai)
+var so8vj = s(&io8vj, &mo8vj, nil, kT, &eo8vj)
+var sz2NK = f("ClusterId", &iccpY, nil, nil, ks, &ez2NK)
+var sY0Q3 = s(&iY0Q3, &mY0Q3, nil, kT, &eY0Q3)
+var sM0Jy = f("ManagedScalingPolicy", &i6GNX, &m6GNX, nil, kT, &eM0Jy)
+var sAi4e = s(&iAi4e, &mAi4e, nil, kT, &eAi4e)
+var szKjH = f("ClusterId", &iPOEP, nil, nil, ks, &ezKjH)
+var sjcI3 = f("OnClusterAppUIType", &i5ITm, &m5ITm, nil, ke, &ejcI3)
+var s7qEr = f("ApplicationId", &iPOEP, nil, nil, ks, &e7qEr)
+var sZf4A = f("DryRun", &i3f4g, nil, nil, kz, &eZf4A)
+var sTWhn = f("ExecutionRoleArn", &iUcDb, nil, nil, ks, &eTWhn)
+var slGOj = s(&ilGOj, &mlGOj, nil, kT, &elGOj)
+var sjP85 = f("PresignedURLReady", &iQ92R, nil, nil, kz, &ejP85)
+var sEQUg = f("PresignedURL", &iQWlj, nil, nil, ks, &eEQUg)
+var sJrP5 = s(&iJrP5, &mJrP5, nil, kT, &eJrP5)
+var scdGB = f("PersistentAppUIId", &iPOEP, nil, nil, ks, &ecdGB)
+var sG52R = f("PersistentAppUIType", &idPDX, &mdPDX, nil, ke, &eG52R)
+var s6knu = f("ApplicationId", &iPOEP, nil, nil, ks, &e6knu)
+var sYvoS = f("AuthProxyCall", &i3f4g, nil, nil, kz, &eYvoS)
+var sNRZL = f("ExecutionRoleArn", &iUcDb, nil, nil, ks, &eNRZL)
+var snTSv = s(&inTSv, &mnTSv, nil, kT, &enTSv)
+var setWN = f("PresignedURLReady", &iQ92R, nil, nil, kz, &eetWN)
+var sSnRH = f("PresignedURL", &iQWlj, nil, nil, ks, &eSnRH)
+var sxv6W = s(&ixv6W, &mxv6W, nil, kT, &exv6W)
+var sX2a5 = f("ClusterId", &iccpY, nil, nil, ks, &eX2a5)
+var s6UwR = f("SessionId", &im8VT, nil, nil, ks, &e6UwR)
+var sSA7d = s(&iSA7d, &mSA7d, nil, kT, &eSA7d)
+var s05tP = f("Endpoint", &iQWlj, nil, nil, ks, &e05tP)
+var snoEu = f("AuthToken", &ioSOf, nil, &t4, ks, &enoEu)
+var sbYlx = f("AuthTokenExpirationTime", &iLagr, nil, nil, kt, &ebYlx)
+var sodT3 = f("Credentials", &iC5T6, &mC5T6, nil, kU, &eodT3)
+var sIybz = s(&iIybz, &mIybz, nil, kT, &eIybz)
+var s5xxU = f("ClusterId", &iccpY, nil, nil, ks, &e5xxU)
+var sX7iV = f("SessionId", &im8VT, nil, nil, ks, &eX7iV)
+var sUlC4 = s(&iUlC4, &mUlC4, nil, kT, &eUlC4)
+var styab = f("Session", &iWNYN, &mWNYN, nil, kT, &etyab)
+var s1JkW = s(&i1JkW, &m1JkW, nil, kT, &e1JkW)
+var sfC2Z = f("StudioId", &iPOEP, nil, nil, ks, &efC2Z)
+var sc2af = f("IdentityId", &iPOEP, nil, nil, ks, &ec2af)
+var s6gCr = f("IdentityName", &iPOEP, nil, nil, ks, &e6gCr)
+var sGHD9 = f("IdentityType", &islOQ, &mslOQ, nil, ke, &eGHD9)
+var sjYIZ = s(&ijYIZ, &mjYIZ, nil, kT, &ejYIZ)
+var sAAt4 = f("SessionMapping", &iU5xG, &mU5xG, nil, kT, &eAAt4)
+var s1POy = s(&i1POy, &m1POy, nil, kT, &e1POy)
+var sr2sq = f("Platform", &iS108, &mS108, nil, ke, &er2sq)
+var sq2Rj = s(&iq2Rj, &mq2Rj, nil, kT, &eq2Rj)
+var sJwqd = f("Configurations", &i62nx, &m62nx, nil, kL, &eJwqd)
+var s8MJ6 = s(&i8MJ6, &m8MJ6, nil, kT, &e8MJ6)
+var sFTvF = f("ClusterId", &iccpY, nil, nil, ks, &eFTvF)
+var sOwXo = f("Marker", &iPJ8K, nil, nil, ks, &eOwXo)
+var sQh3a = s(&iQh3a, &mQh3a, nil, kT, &eQh3a)
+var so83L = f("BootstrapActions", &ivJIL, &mvJIL, nil, kL, &eo83L)
+var s9ERP = f("Marker", &iPJ8K, nil, nil, ks, &e9ERP)
+var sABpe = s(&iABpe, &mABpe, nil, kT, &eABpe)
+var sQ5oR = f("CreatedAfter", &iLagr, nil, nil, kt, &eQ5oR)
+var s8wDq = f("CreatedBefore", &iLagr, nil, nil, kt, &e8wDq)
+var s7QA5 = f("ClusterStates", &iQCjF, &mQCjF, nil, kL, &e7QA5)
+var s632I = f("Marker", &iPJ8K, nil, nil, ks, &e632I)
+var scbWH = s(&icbWH, &mcbWH, nil, kT, &ecbWH)
+var s7dSH = f("Clusters", &iDdLU, &mDdLU, nil, kL, &e7dSH)
+var sJaCF = f("Marker", &iPJ8K, nil, nil, ks, &eJaCF)
+var sHtkX = s(&iHtkX, &mHtkX, nil, kT, &eHtkX)
+var sJVvw = f("ClusterId", &iccpY, nil, nil, ks, &eJVvw)
+var s6Rwz = f("Marker", &iPJ8K, nil, nil, ks, &e6Rwz)
+var sFPkb = s(&iFPkb, &mFPkb, nil, kT, &eFPkb)
+var s7Cmo = f("InstanceFleets", &iKYdE, &mKYdE, nil, kL, &e7Cmo)
+var s15be = f("Marker", &iPJ8K, nil, nil, ks, &e15be)
+var scgxX = s(&icgxX, &mcgxX, nil, kT, &ecgxX)
+var sPpht = f("ClusterId", &iccpY, nil, nil, ks, &ePpht)
+var sLl1H = f("Marker", &iPJ8K, nil, nil, ks, &eLl1H)
+var spsw9 = s(&ipsw9, &mpsw9, nil, kT, &epsw9)
+var sXF7P = f("InstanceGroups", &iOPBe, &mOPBe, nil, kL, &eXF7P)
+var sN7Nq = f("Marker", &iPJ8K, nil, nil, ks, &eN7Nq)
+var sePGg = s(&iePGg, &mePGg, nil, kT, &eePGg)
+var srFIh = f("ClusterId", &iccpY, nil, nil, ks, &erFIh)
+var sfwYK = f("InstanceGroupId", &iCdlF, nil, nil, ks, &efwYK)
+var s1vI7 = f("InstanceGroupTypes", &iVwid, &mVwid, nil, kL, &e1vI7)
+var sLqYp = f("InstanceFleetId", &iLlzY, nil, nil, ks, &eLqYp)
+var scwqt = f("InstanceFleetType", &iP8Yg, &mP8Yg, nil, ke, &ecwqt)
+var sjGjF = f("InstanceStates", &iYKbD, &mYKbD, nil, kL, &ejGjF)
+var snhKV = f("Marker", &iPJ8K, nil, nil, ks, &enhKV)
+var sAuet = s(&iAuet, &mAuet, nil, kT, &eAuet)
+var sN3dE = f("Instances", &ioo4W, &moo4W, nil, kL, &eN3dE)
+var sig9g = f("Marker", &iPJ8K, nil, nil, ks, &eig9g)
+var su9De = s(&iu9De, &mu9De, nil, kT, &eu9De)
+var s3KwU = f("EditorId", &iPOEP, nil, nil, ks, &e3KwU)
+var sBdR3 = f("Status", &iAZ4R, &mAZ4R, nil, ke, &eBdR3)
+var sqks4 = f("From", &iLagr, nil, nil, kt, &eqks4)
+var slylr = f("To", &iLagr, nil, nil, kt, &elylr)
+var sw6kZ = f("Marker", &iPJ8K, nil, nil, ks, &ew6kZ)
+var s3q68 = f("ExecutionEngineId", &iQWlj, nil, nil, ks, &e3q68)
+var sIo3h = s(&iIo3h, &mIo3h, nil, kT, &eIo3h)
+var skUNO = f("NotebookExecutions", &ihOHj, &mhOHj, nil, kL, &ekUNO)
+var smN1u = f("Marker", &iPJ8K, nil, nil, ks, &emN1u)
+var sFwep = s(&iFwep, &mFwep, nil, kT, &eFwep)
+var s1c5F = f("Filters", &iGsAA, &mGsAA, nil, kT, &e1c5F)
+var s7NwJ = f("NextToken", &iLdlk, nil, nil, ks, &e7NwJ)
+var sQ7DQ = f("MaxResults", &iH7Ay, nil, nil, ki, &eQ7DQ)
+var s9cFj = s(&i9cFj, &m9cFj, nil, kT, &e9cFj)
+var syFId = f("ReleaseLabels", &i8AwC, &m8AwC, nil, kL, &eyFId)
+var stWKr = f("NextToken", &iLdlk, nil, nil, ks, &etWKr)
+var sMgIg = s(&iMgIg, &mMgIg, nil, kT, &eMgIg)
+var sz1jZ = f("Marker", &iPJ8K, nil, nil, ks, &ez1jZ)
+var s5xiX = s(&i5xiX, &m5xiX, nil, kT, &e5xiX)
+var sCabv = f("SecurityConfigurations", &iUCEj, &mUCEj, nil, kL, &eCabv)
+var sSXGa = f("Marker", &iPJ8K, nil, nil, ks, &eSXGa)
+var scbS0 = s(&icbS0, &mcbS0, nil, kT, &ecbS0)
+var siyY3 = f("ClusterId", &iccpY, nil, nil, ks, &eiyY3)
+var snuw7 = f("SessionStates", &irrTs, &mrrTs, nil, kL, &enuw7)
+var s2x3P = f("NextToken", &iLdlk, nil, nil, ks, &e2x3P)
+var s5KOi = f("MaxResults", &iH7Ay, nil, nil, ki, &e5KOi)
+var sfEWh = s(&ifEWh, &mfEWh, nil, kT, &efEWh)
+var sFjif = f("Sessions", &iL4Vb, &mL4Vb, nil, kL, &eFjif)
+var sHdqR = f("NextToken", &iLdlk, nil, nil, ks, &eHdqR)
+var sn3pr = s(&in3pr, &mn3pr, nil, kT, &en3pr)
+var s1aRm = f("ClusterId", &iccpY, nil, nil, ks, &e1aRm)
+var sQHXk = f("StepStates", &i5OyJ, &m5OyJ, nil, kL, &eQHXk)
+var sPYS3 = f("StepIds", &iCnu4, &mCnu4, nil, kL, &ePYS3)
+var sjI4x = f("Marker", &iPJ8K, nil, nil, ks, &ejI4x)
+var sf4lM = s(&if4lM, &mf4lM, nil, kT, &ef4lM)
+var sAraW = f("Steps", &i2N27, &m2N27, nil, kL, &eAraW)
+var sWqVA = f("Marker", &iPJ8K, nil, nil, ks, &eWqVA)
+var sGeon = s(&iGeon, &mGeon, nil, kT, &eGeon)
+var sF6fr = f("StudioId", &iPOEP, nil, nil, ks, &eF6fr)
+var snYxE = f("IdentityType", &islOQ, &mslOQ, nil, ke, &enYxE)
+var sbsnN = f("Marker", &iPJ8K, nil, nil, ks, &ebsnN)
+var sCXrA = s(&iCXrA, &mCXrA, nil, kT, &eCXrA)
+var s6KGS = f("SessionMappings", &i0zVj, &m0zVj, nil, kL, &e6KGS)
+var s7pL8 = f("Marker", &iPJ8K, nil, nil, ks, &e7pL8)
+var sNcf0 = s(&iNcf0, &mNcf0, nil, kT, &eNcf0)
+var s717b = f("Marker", &iPJ8K, nil, nil, ks, &e717b)
+var sIARU = s(&iIARU, &mIARU, nil, kT, &eIARU)
+var sgM60 = f("Studios", &ijF0y, &mjF0y, nil, kL, &egM60)
+var sHDqy = f("Marker", &iPJ8K, nil, nil, ks, &eHDqy)
+var sVaZr = s(&iVaZr, &mVaZr, nil, kT, &eVaZr)
+var snpkz = f("ReleaseLabel", &iLdlk, nil, nil, ks, &enpkz)
+var sUawj = f("Marker", &iLdlk, nil, nil, ks, &eUawj)
+var sCx4k = s(&iCx4k, &mCx4k, nil, kT, &eCx4k)
+var sZ7Hm = f("SupportedInstanceTypes", &iXADw, &mXADw, nil, kL, &eZ7Hm)
+var strla = f("Marker", &iLdlk, nil, nil, ks, &etrla)
+var shpKQ = s(&ihpKQ, &mhpKQ, nil, kT, &ehpKQ)
+var sksow = f("ClusterId", &iLdlk, nil, nil, ks, &eksow)
+var swqwW = f("StepConcurrencyLevel", &iaffA, nil, nil, ki, &ewqwW)
+var sLpmJ = f("ExtendedSupport", &i3f4g, nil, nil, kz, &eLpmJ)
+var spGa7 = s(&ipGa7, &mpGa7, nil, kT, &epGa7)
+var sRnGb = f("StepConcurrencyLevel", &iaffA, nil, nil, ki, &eRnGb)
+var slyAU = f("ExtendedSupport", &i3f4g, nil, nil, kz, &elyAU)
+var s5GRx = s(&i5GRx, &m5GRx, nil, kT, &e5GRx)
+var s3y9p = f("ClusterId", &iccpY, nil, nil, ks, &e3y9p)
+var sCKfy = f("InstanceFleet", &ic2Im, &mc2Im, nil, kT, &eCKfy)
+var svNfy = s(&ivNfy, &mvNfy, nil, kT, &evNfy)
+var sYnis = f("ClusterId", &iccpY, nil, nil, ks, &eYnis)
+var s9oeD = f("InstanceGroups", &iLJ8k, &mLJ8k, nil, kL, &e9oeD)
+var sp57z = s(&ip57z, &mp57z, nil, kT, &ep57z)
+var sf6Bj = f("ClusterId", &iccpY, nil, nil, ks, &ef6Bj)
+var sOcho = f("InstanceGroupId", &iCdlF, nil, nil, ks, &eOcho)
+var s5dXD = f("AutoScalingPolicy", &iHInX, &mHInX, nil, kT, &e5dXD)
+var stkoF = s(&itkoF, &mtkoF, nil, kT, &etkoF)
+var sBCpE = f("ClusterId", &iccpY, nil, nil, ks, &eBCpE)
+var sYH7R = f("InstanceGroupId", &iCdlF, nil, nil, ks, &eYH7R)
+var sCF1T = f("AutoScalingPolicy", &imJqL, &mmJqL, nil, kT, &eCF1T)
+var sndji = f("ClusterArn", &iUcDb, nil, nil, ks, &endji)
+var sngOE = s(&ingOE, &mngOE, nil, kT, &engOE)
+var s8tj0 = f("ClusterId", &iccpY, nil, nil, ks, &e8tj0)
+var sG29j = f("AutoTerminationPolicy", &itWNf, &mtWNf, nil, kT, &eG29j)
+var sJRX3 = s(&iJRX3, nil, nil, kT, &eJRX3)
+var s6uno = s(&i6uno, &m6uno, nil, kT, &e6uno)
+var sveSc = f("BlockPublicAccessConfiguration", &iH49T, &mH49T, nil, kT, &eveSc)
+var sSpaz = s(&iSpaz, nil, nil, kT, &eSpaz)
+var sNtxX = s(&iNtxX, &mNtxX, nil, kT, &eNtxX)
+var sbQA3 = f("ClusterId", &iccpY, nil, nil, ks, &ebQA3)
+var sLbpv = f("ManagedScalingPolicy", &i6GNX, &m6GNX, nil, kT, &eLbpv)
+var swM23 = s(&iwM23, nil, nil, kT, &ewM23)
+var sTZSX = s(&iTZSX, &mTZSX, nil, kT, &eTZSX)
+var sRK4f = f("Platforms", &iRuVH, &mRuVH, nil, kL, &eRK4f)
+var sbEQr = s(&ibEQr, &mbEQr, nil, kT, &ebEQr)
+var senZU = f("Configurations", &i62nx, &m62nx, nil, kL, &eenZU)
+var sfjfM = s(&ifjfM, &mfjfM, nil, kT, &efjfM)
+var sFzFk = f("ClusterId", &iccpY, nil, nil, ks, &eFzFk)
+var sbooo = f("InstanceGroupId", &iCdlF, nil, nil, ks, &ebooo)
+var s17q9 = s(&i17q9, nil, nil, kT, &e17q9)
+var sxQmL = s(&ixQmL, &mxQmL, nil, kT, &exQmL)
+var sPyuU = f("ClusterId", &iccpY, nil, nil, ks, &ePyuU)
+var saxqE = s(&iaxqE, nil, nil, kT, &eaxqE)
+var s3Vgu = s(&i3Vgu, &m3Vgu, nil, kT, &e3Vgu)
+var sm6IW = f("ClusterId", &iccpY, nil, nil, ks, &em6IW)
+var sjtbM = s(&ijtbM, nil, nil, kT, &ejtbM)
+var sN8Ok = s(&iN8Ok, &mN8Ok, nil, kT, &eN8Ok)
+var sBQvZ = f("ResourceId", &ieUog, nil, nil, ks, &eBQvZ)
+var sNZXZ = f("TagKeys", &i8AwC, &m8AwC, nil, kL, &eNZXZ)
+var suSld = f("ClusterId", &iccpY, nil, nil, ks, &euSld)
+var sYDWz = s(&iYDWz, nil, nil, kT, &eYDWz)
+var sD2VG = s(&iD2VG, &mD2VG, nil, kT, &eD2VG)
+var ssnpc = f("Name", &iPOEP, nil, nil, ks, &esnpc)
+var sMQBy = f("LogUri", &iQWlj, nil, nil, ks, &eMQBy)
+var sUS8s = f("LogEncryptionKmsKeyId", &iQWlj, nil, nil, ks, &eUS8s)
+var st98I = f("AdditionalInfo", &iQWlj, nil, nil, ks, &et98I)
+var saRkV = f("AmiVersion", &iPOEP, nil, nil, ks, &eaRkV)
+var sU3s4 = f("ReleaseLabel", &iPOEP, nil, nil, ks, &eU3s4)
+var sV3aM = f("Instances", &ii3OU, &mi3OU, nil, kT, &eV3aM)
+var sqi2d = f("Steps", &ihIzm, &mhIzm, nil, kL, &eqi2d)
+var sy9LU = f("StepExecutionRoleArn", &iUcDb, nil, nil, ks, &ey9LU)
+var sU4Cf = f("BootstrapActions", &ic9Ml, &mc9Ml, nil, kL, &eU4Cf)
+var s61dK = f("SupportedProducts", &iJ7uZ, &mJ7uZ, nil, kL, &e61dK)
+var sUgZb = f("NewSupportedProducts", &ivEmQ, &mvEmQ, nil, kL, &eUgZb)
+var sqUDZ = f("Applications", &izHcs, &mzHcs, nil, kL, &eqUDZ)
+var sKuwm = f("Configurations", &imPSQ, &mmPSQ, nil, kL, &eKuwm)
+var sBDpf = f("VisibleToAllUsers", &iQ92R, nil, nil, kz, &eBDpf)
+var sfoTz = f("JobFlowRole", &iQWlj, nil, nil, ks, &efoTz)
+var sVeuX = f("ServiceRole", &iQWlj, nil, nil, ks, &eVeuX)
+var sPMUb = f("Tags", &ivT8A, &mvT8A, nil, kL, &ePMUb)
+var sUlp5 = f("SecurityConfiguration", &iQWlj, nil, nil, ks, &eUlp5)
+var s6Ze3 = f("AutoScalingRole", &iQWlj, nil, nil, ks, &e6Ze3)
+var sVUdu = f("ScaleDownBehavior", &iiPZK, &miPZK, nil, ke, &eVUdu)
+var sl4gk = f("CustomAmiId", &iPOEP, nil, nil, ks, &el4gk)
+var sQJcT = f("EbsRootVolumeSize", &iaffA, nil, nil, ki, &eQJcT)
+var sMdzw = f("RepoUpgradeOnBoot", &iE2WC, &mE2WC, nil, ke, &eMdzw)
+var sg5iX = f("KerberosAttributes", &iiMhp, &miMhp, nil, kT, &eg5iX)
+var sPsGj = f("StepConcurrencyLevel", &iaffA, nil, nil, ki, &ePsGj)
+var soOcT = f("ManagedScalingPolicy", &i6GNX, &m6GNX, nil, kT, &eoOcT)
+var s7RTV = f("PlacementGroupConfigs", &ido2I, &mdo2I, nil, kL, &e7RTV)
+var somPT = f("AutoTerminationPolicy", &itWNf, &mtWNf, nil, kT, &eomPT)
+var sw9xQ = f("OSReleaseLabel", &iPOEP, nil, nil, ks, &ew9xQ)
+var sLRv0 = f("EbsRootVolumeIops", &iaffA, nil, nil, ki, &eLRv0)
+var sOdbh = f("EbsRootVolumeThroughput", &iaffA, nil, nil, ki, &eOdbh)
+var s3Zg6 = f("ExtendedSupport", &i3f4g, nil, nil, kz, &e3Zg6)
+var siVzl = f("MonitoringConfiguration", &it5pA, &mt5pA, nil, kT, &eiVzl)
+var sS7sS = f("SessionEnabled", &i3f4g, nil, nil, kz, &eS7sS)
+var sMZbU = s(&iMZbU, &mMZbU, nil, kT, &eMZbU)
+var satGA = f("JobFlowId", &iPOEP, nil, nil, ks, &eatGA)
+var sSJj9 = f("ClusterArn", &iUcDb, nil, nil, ks, &eSJj9)
+var sXN8W = s(&iXN8W, &mXN8W, nil, kT, &eXN8W)
+var sv3U7 = f("JobFlowIds", &iCnu4, &mCnu4, nil, kL, &ev3U7)
+var sGPCT = f("KeepJobFlowAliveWhenNoSteps", &iQ92R, nil, nil, kz, &eGPCT)
+var scwF7 = s(&icwF7, &mcwF7, nil, kT, &ecwF7)
+var sbP9L = f("JobFlowIds", &iCnu4, &mCnu4, nil, kL, &ebP9L)
+var sLCop = f("TerminationProtected", &iQ92R, nil, nil, kz, &eLCop)
+var sPZ96 = s(&iPZ96, &mPZ96, nil, kT, &ePZ96)
+var senJp = f("JobFlowIds", &iCnu4, &mCnu4, nil, kL, &eenJp)
+var sRluE = f("UnhealthyNodeReplacement", &i3f4g, nil, nil, kz, &eRluE)
+var sMmPf = s(&iMmPf, &mMmPf, nil, kT, &eMmPf)
+var ste0N = f("JobFlowIds", &iCnu4, &mCnu4, nil, kL, &ete0N)
+var srE5X = f("VisibleToAllUsers", &iQ92R, nil, nil, kz, &erE5X)
+var syEhY = s(&iyEhY, &myEhY, nil, kT, &eyEhY)
+var seKad = f("EditorId", &iPOEP, nil, nil, ks, &eeKad)
+var shmaw = f("RelativePath", &iQWlj, nil, nil, ks, &ehmaw)
+var sulGO = f("NotebookExecutionName", &iPOEP, nil, nil, ks, &eulGO)
+var sbbQY = f("NotebookParams", &iQWlj, nil, nil, ks, &ebbQY)
+var spqGK = f("ExecutionEngine", &iKFng, &mKFng, nil, kT, &epqGK)
+var sWwpl = f("ServiceRole", &iQWlj, nil, nil, ks, &eWwpl)
+var sfgbM = f("NotebookInstanceSecurityGroupId", &iPOEP, nil, nil, ks, &efgbM)
+var so1eg = f("Tags", &ivT8A, &mvT8A, nil, kL, &eo1eg)
+var sHQMT = f("NotebookS3Location", &i8h1g, &m8h1g, nil, kT, &eHQMT)
+var sCeAy = f("OutputNotebookS3Location", &iTn9W, &mTn9W, nil, kT, &eCeAy)
+var s7L1l = f("OutputNotebookFormat", &iPc3u, &mPc3u, nil, ke, &e7L1l)
+var swMbn = f("EnvironmentVariables", &iWxvw, &mWxvw, nil, kM, &ewMbn)
+var sd5GR = s(&id5GR, &md5GR, nil, kT, &ed5GR)
+var sREjl = f("NotebookExecutionId", &iPOEP, nil, nil, ks, &eREjl)
+var s3cgF = s(&i3cgF, &m3cgF, nil, kT, &e3cgF)
+var sQnPU = f("Name", &iPOEP, nil, nil, ks, &eQnPU)
+var sfXWA = f("ClusterId", &iccpY, nil, nil, ks, &efXWA)
+var sk5Hb = f("ExecutionRoleArn", &iMBZB, nil, nil, ks, &ek5Hb)
+var sxdsl = f("EngineConfigurations", &imPSQ, &mmPSQ, nil, kL, &exdsl)
+var sHHal = f("MonitoringConfiguration", &iop6f, &mop6f, nil, kT, &eHHal)
+var shn2E = f("SessionIdleTimeoutInMinutes", &ihAv0, nil, nil, kl, &ehn2E)
+var szRUM = f("ClientRequestToken", &idzfO, nil, nil, ks, &ezRUM)
+var salaO = f("Tags", &ivT8A, &mvT8A, nil, kL, &ealaO)
+var sr9ki = s(&ir9ki, &mr9ki, nil, kT, &er9ki)
+var srSId = f("Id", &im8VT, nil, nil, ks, &erSId)
+var sPi30 = f("ClusterId", &iccpY, nil, nil, ks, &ePi30)
+var sRHJR = f("Arn", &iUcDb, nil, nil, ks, &eRHJR)
+var sEnVA = f("AccountId", &iPOEP, nil, nil, ks, &eEnVA)
+var suoyb = f("State", &iTjZQ, &mTjZQ, nil, ke, &euoyb)
+var sYNLG = s(&iYNLG, &mYNLG, nil, kT, &eYNLG)
+var sy0SD = f("NotebookExecutionId", &iPOEP, nil, nil, ks, &ey0SD)
+var sTGPW = s(&iTGPW, &mTGPW, nil, kT, &eTGPW)
+var sCOpe = f("JobFlowIds", &iCnu4, &mCnu4, nil, kL, &eCOpe)
+var sf11Z = s(&if11Z, &mf11Z, nil, kT, &ef11Z)
+var svGWo = f("ClusterId", &iccpY, nil, nil, ks, &evGWo)
+var suCCV = f("SessionId", &im8VT, nil, nil, ks, &euCCV)
+var sghKh = s(&ighKh, &mghKh, nil, kT, &eghKh)
+var sJ2XG = f("ClusterId", &iccpY, nil, nil, ks, &eJ2XG)
+var sr6dW = f("SessionId", &im8VT, nil, nil, ks, &er6dW)
+var s9oSX = f("State", &iTjZQ, &mTjZQ, nil, ke, &e9oSX)
+var sVBwE = s(&iVBwE, &mVBwE, nil, kT, &eVBwE)
+var s9dy6 = f("StudioId", &iPOEP, nil, nil, ks, &e9dy6)
+var ssrYA = f("Name", &iPOEP, nil, nil, ks, &esrYA)
+var svWGM = f("Description", &iPOEP, nil, nil, ks, &evWGM)
+var s2Q0H = f("SubnetIds", &ibXvG, &mbXvG, nil, kL, &e2Q0H)
+var sV7Sx = f("DefaultS3Location", &iQWlj, nil, nil, ks, &eV7Sx)
+var sblap = f("EncryptionKeyArn", &iQWlj, nil, nil, ks, &eblap)
+var sS0Dn = s(&iS0Dn, &mS0Dn, nil, kT, &eS0Dn)
+var s2NGI = f("StudioId", &iPOEP, nil, nil, ks, &e2NGI)
+var skBp7 = f("IdentityId", &iPOEP, nil, nil, ks, &ekBp7)
+var sMA5x = f("IdentityName", &iPOEP, nil, nil, ks, &eMA5x)
+var sp2ta = f("IdentityType", &islOQ, &mslOQ, nil, ke, &ep2ta)
+var sNPdZ = f("SessionPolicyArn", &iPOEP, nil, nil, ks, &eNPdZ)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sksc7 = f("Configurations", &imPSQ, &mmPSQ, nil, kL, &eksc7)
+}
+
+var AddInstanceFleet = &s3Uvi
+
+var AddInstanceGroups = &s6iaY
+
+var AddJobFlowSteps = &s0kft
+
+var AddTags = &sJ5jq
+
+var CancelSteps = &s89H7
+
+var CreatePersistentAppUI = &saUQE
+
+var CreateSecurityConfiguration = &sdjYs
+
+var CreateStudio = &sdvHQ
+
+var CreateStudioSessionMapping = &shZIS
+
+var DeleteSecurityConfiguration = &sSDuS
+
+var DeleteStudio = &sqRyP
+
+var DeleteStudioSessionMapping = &sTPUB
+
+var DescribeCluster = &stCXn
+
+var DescribeJobFlows = &sRDUO
+
+var DescribeNotebookExecution = &sOmBm
+
+var DescribePersistentAppUI = &sQkZZ
+
+var DescribeReleaseLabel = &ss4wE
+
+var DescribeSecurityConfiguration = &sObdW
+
+var DescribeStep = &sMZKm
+
+var DescribeStudio = &skfSI
+
+var GetAutoTerminationPolicy = &sDHwl
+
+var GetBlockPublicAccessConfiguration = &srVVF
+
+var GetClusterSessionCredentials = &sNnZE
+
+var GetManagedScalingPolicy = &sLY7h
+
+var GetOnClusterAppUIPresignedURL = &sisec
+
+var GetPersistentAppUIPresignedURL = &stFkt
+
+var GetSession = &sdSlP
+
+var GetSessionEndpoint = &slwZ4
+
+var GetStudioSessionMapping = &s05wP
+
+var GetSystemTablesConfiguration = &s3fQM
+
+var ListBootstrapActions = &sfDqI
+
+var ListClusters = &sJ7zQ
+
+var ListInstanceFleets = &sjhBq
+
+var ListInstanceGroups = &sc2Sd
+
+var ListInstances = &sqE7M
+
+var ListNotebookExecutions = &ssIYx
+
+var ListReleaseLabels = &sIIRz
+
+var ListSecurityConfigurations = &srR1O
+
+var ListSessions = &sR5oh
+
+var ListSteps = &stiBp
+
+var ListStudios = &sH1dv
+
+var ListStudioSessionMappings = &shfzD
+
+var ListSupportedInstanceTypes = &s51bk
+
+var ModifyCluster = &scagD
+
+var ModifyInstanceFleet = &sYwiZ
+
+var ModifyInstanceGroups = &sATvO
+
+var PutAutoScalingPolicy = &sBu1r
+
+var PutAutoTerminationPolicy = &s5IbQ
+
+var PutBlockPublicAccessConfiguration = &s7D43
+
+var PutManagedScalingPolicy = &sOfyY
+
+var PutSystemTablesConfiguration = &sxEv2
+
+var RemoveAutoScalingPolicy = &sERVr
+
+var RemoveAutoTerminationPolicy = &ssQWu
+
+var RemoveManagedScalingPolicy = &s37Zp
+
+var RemoveTags = &sFwM0
+
+var RunJobFlow = &s71F6
+
+var SetKeepJobFlowAliveWhenNoSteps = &s8xLv
+
+var SetTerminationProtection = &sOCgn
+
+var SetUnhealthyNodeReplacement = &sVLY3
+
+var SetVisibleToAllUsers = &sjvCU
+
+var StartNotebookExecution = &sya8d
+
+var StartSession = &sOvqJ
+
+var StopNotebookExecution = &sqFPZ
+
+var TerminateJobFlows = &ss3TM
+
+var TerminateSession = &s5LxE
+
+var UpdateStudio = &sLG7i
+
+var UpdateStudioSessionMapping = &scMOW
+
+var _ElasticMapReduce = &sItJN
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var ActionOnFailure = &sUaiy
+var ActionOnFailure_TERMINATE_JOB_FLOW = &seB5z
+var ActionOnFailure_TERMINATE_CLUSTER = &sQ2L4
+var ActionOnFailure_CANCEL_AND_WAIT = &slX3n
+var ActionOnFailure_CONTINUE = &sZ6xn
+
+var AdjustmentType = &sYgS2
+var AdjustmentType_CHANGE_IN_CAPACITY = &sMRDk
+var AdjustmentType_PERCENT_CHANGE_IN_CAPACITY = &sa9MN
+var AdjustmentType_EXACT_CAPACITY = &sgoW2
+
+var Application = &sDHGW
+var Application_Name = &s5uEF
+var Application_Version = &sUG4k
+var Application_Args = &sQ1Wb
+var Application_AdditionalInfo = &svcb8
+
+var _ApplicationList = &szHcs
+var _ApplicationList_member = &s6yKz
+
+var _ArnType = &sUcDb
+
+var AuthMode = &sYx7F
+var AuthMode_SSO = &sWkSv
+var AuthMode_IAM = &s9vjf
+
+var AutoScalingPolicy = &sHInX
+var AutoScalingPolicy_Constraints = &sAO9t
+var AutoScalingPolicy_Rules = &suBE9
+
+var AutoScalingPolicyDescription = &smJqL
+var AutoScalingPolicyDescription_Status = &soaa6
+var AutoScalingPolicyDescription_Constraints = &siNp2
+var AutoScalingPolicyDescription_Rules = &s5qJH
+
+var AutoScalingPolicyState = &ssgNq
+var AutoScalingPolicyState_PENDING = &sLQK9
+var AutoScalingPolicyState_ATTACHING = &sKJyy
+var AutoScalingPolicyState_ATTACHED = &sS8Fp
+var AutoScalingPolicyState_DETACHING = &sZlWA
+var AutoScalingPolicyState_DETACHED = &sG4o2
+var AutoScalingPolicyState_FAILED = &sgDxX
+
+var AutoScalingPolicyStateChangeReason = &s9A6O
+var AutoScalingPolicyStateChangeReason_Code = &sZPHm
+var AutoScalingPolicyStateChangeReason_Message = &s9ljs
+
+var AutoScalingPolicyStateChangeReasonCode = &sUaY7
+var AutoScalingPolicyStateChangeReasonCode_USER_REQUEST = &sp2h1
+var AutoScalingPolicyStateChangeReasonCode_PROVISION_FAILURE = &sDwN3
+var AutoScalingPolicyStateChangeReasonCode_CLEANUP_FAILURE = &seaFo
+
+var AutoScalingPolicyStatus = &sV9yB
+var AutoScalingPolicyStatus_State = &sZ2lu
+var AutoScalingPolicyStatus_StateChangeReason = &s2qsf
+
+var AutoTerminationPolicy = &stWNf
+var AutoTerminationPolicy_IdleTimeout = &sueaW
+
+var BlockPublicAccessConfiguration = &sH49T
+var BlockPublicAccessConfiguration_BlockPublicSecurityGroupRules = &sTTdJ
+var BlockPublicAccessConfiguration_PermittedPublicSecurityGroupRuleRanges = &sYmJd
+var BlockPublicAccessConfiguration_Classification = &s84l2
+var BlockPublicAccessConfiguration_Configurations = &sNaqg
+var BlockPublicAccessConfiguration_Properties = &swTFb
+
+var BlockPublicAccessConfigurationMetadata = &sInal
+var BlockPublicAccessConfigurationMetadata_CreationDateTime = &s9ZfB
+var BlockPublicAccessConfigurationMetadata_CreatedByArn = &scQGB
+
+var _Boolean = &sQ92R
+
+var _BooleanObject = &s3f4g
+
+var BootstrapActionConfig = &s197W
+var BootstrapActionConfig_Name = &s0aQs
+var BootstrapActionConfig_ScriptBootstrapAction = &st4xq
+
+var _BootstrapActionConfigList = &sc9Ml
+var _BootstrapActionConfigList_member = &s2VJX
+
+var BootstrapActionDetail = &sdkf7
+var BootstrapActionDetail_BootstrapActionConfig = &scXBM
+
+var _BootstrapActionDetailList = &sufdo
+var _BootstrapActionDetailList_member = &sEwuL
+
+var CancelStepsInfo = &sAwvD
+var CancelStepsInfo_StepId = &sMdO8
+var CancelStepsInfo_Status = &siz6w
+var CancelStepsInfo_Reason = &s5LxL
+
+var _CancelStepsInfoList = &sZSx7
+var _CancelStepsInfoList_member = &sFaHr
+
+var CancelStepsRequestStatus = &soHNo
+var CancelStepsRequestStatus_SUBMITTED = &s7pfd
+var CancelStepsRequestStatus_FAILED = &sSRtH
+
+var _ClientRequestToken = &sdzfO
+
+var CloudWatchAlarmDefinition = &sU0WH
+var CloudWatchAlarmDefinition_ComparisonOperator = &s8eW2
+var CloudWatchAlarmDefinition_EvaluationPeriods = &sN0CY
+var CloudWatchAlarmDefinition_MetricName = &syIMY
+var CloudWatchAlarmDefinition_Namespace = &sBghu
+var CloudWatchAlarmDefinition_Period = &s3Ywb
+var CloudWatchAlarmDefinition_Statistic = &su7Ov
+var CloudWatchAlarmDefinition_Threshold = &s6p4D
+var CloudWatchAlarmDefinition_Unit = &svWxG
+var CloudWatchAlarmDefinition_Dimensions = &sJlvX
+
+var CloudWatchLogConfiguration = &swsiI
+var CloudWatchLogConfiguration_Enabled = &say6A
+var CloudWatchLogConfiguration_LogGroupName = &s5ADk
+var CloudWatchLogConfiguration_LogStreamNamePrefix = &s6EMe
+var CloudWatchLogConfiguration_EncryptionKeyArn = &s3YAX
+var CloudWatchLogConfiguration_LogTypes = &scrHL
+
+var Cluster = &sHpqn
+var Cluster_Id = &saxtm
+var Cluster_Name = &s4jVq
+var Cluster_Status = &sXMEE
+var Cluster_Ec2InstanceAttributes = &skQIp
+var Cluster_InstanceCollectionType = &s2cFD
+var Cluster_LogUri = &s0mre
+var Cluster_LogEncryptionKmsKeyId = &si17y
+var Cluster_RequestedAmiVersion = &sEqNi
+var Cluster_RunningAmiVersion = &sgJMU
+var Cluster_ReleaseLabel = &sfvjg
+var Cluster_AutoTerminate = &szRaY
+var Cluster_TerminationProtected = &sqRb3
+var Cluster_UnhealthyNodeReplacement = &s9i3h
+var Cluster_VisibleToAllUsers = &st7B8
+var Cluster_Applications = &sSDIV
+var Cluster_Tags = &sUqao
+var Cluster_ServiceRole = &sbLH3
+var Cluster_NormalizedInstanceHours = &sQbuU
+var Cluster_MasterPublicDnsName = &s8haK
+var Cluster_Configurations = &sVbGF
+var Cluster_SecurityConfiguration = &s4DTS
+var Cluster_AutoScalingRole = &sPS4L
+var Cluster_ScaleDownBehavior = &su3Jx
+var Cluster_CustomAmiId = &sSU8K
+var Cluster_EbsRootVolumeSize = &szKf0
+var Cluster_RepoUpgradeOnBoot = &s94w1
+var Cluster_KerberosAttributes = &sF5bT
+var Cluster_ClusterArn = &srOyO
+var Cluster_OutpostArn = &s1aCo
+var Cluster_StepConcurrencyLevel = &slnV5
+var Cluster_PlacementGroups = &saB6Y
+var Cluster_OSReleaseLabel = &s641a
+var Cluster_EbsRootVolumeIops = &sR3AZ
+var Cluster_EbsRootVolumeThroughput = &sDFF2
+var Cluster_ExtendedSupport = &sJ13g
+var Cluster_MonitoringConfiguration = &s8827
+var Cluster_SessionEnabled = &sNdbZ
+
+var _ClusterId = &sccpY
+
+var ClusterState = &sWbHt
+var ClusterState_STARTING = &sj9yY
+var ClusterState_BOOTSTRAPPING = &sp5Pn
+var ClusterState_RUNNING = &snKWo
+var ClusterState_WAITING = &sJQlT
+var ClusterState_TERMINATING = &smFrQ
+var ClusterState_TERMINATED = &sc1nA
+var ClusterState_TERMINATED_WITH_ERRORS = &szoVx
+
+var ClusterStateChangeReason = &s4HtN
+var ClusterStateChangeReason_Code = &sID5l
+var ClusterStateChangeReason_Message = &s6djo
+
+var ClusterStateChangeReasonCode = &sVEzu
+var ClusterStateChangeReasonCode_INTERNAL_ERROR = &s4hkq
+var ClusterStateChangeReasonCode_VALIDATION_ERROR = &sMlTV
+var ClusterStateChangeReasonCode_INSTANCE_FAILURE = &scPQ5
+var ClusterStateChangeReasonCode_INSTANCE_FLEET_TIMEOUT = &s88Ya
+var ClusterStateChangeReasonCode_BOOTSTRAP_FAILURE = &sApIn
+var ClusterStateChangeReasonCode_USER_REQUEST = &snE2N
+var ClusterStateChangeReasonCode_STEP_FAILURE = &sS69L
+var ClusterStateChangeReasonCode_ALL_STEPS_COMPLETED = &sS3FF
+
+var _ClusterStateList = &sQCjF
+var _ClusterStateList_member = &sFxuA
+
+var ClusterStatus = &sJYuu
+var ClusterStatus_State = &sAQCa
+var ClusterStatus_StateChangeReason = &scqgv
+var ClusterStatus_Timeline = &syqVY
+var ClusterStatus_ErrorDetails = &skquR
+
+var ClusterSummary = &sMPTG
+var ClusterSummary_Id = &s9mB8
+var ClusterSummary_Name = &s0hNL
+var ClusterSummary_Status = &siQP4
+var ClusterSummary_NormalizedInstanceHours = &sBi2x
+var ClusterSummary_ClusterArn = &sc2Xl
+var ClusterSummary_OutpostArn = &swrI7
+
+var _ClusterSummaryList = &sDdLU
+var _ClusterSummaryList_member = &s33ek
+
+var ClusterTimeline = &s5V2c
+var ClusterTimeline_CreationDateTime = &s1t70
+var ClusterTimeline_ReadyDateTime = &s7iCr
+var ClusterTimeline_EndDateTime = &szZYH
+
+var Command = &s1xTz
+var Command_Name = &sh7SI
+var Command_ScriptPath = &sIJHT
+var Command_Args = &sfoS5
+
+var _CommandList = &svJIL
+var _CommandList_member = &sOQhf
+
+var ComparisonOperator = &sbUk0
+var ComparisonOperator_GREATER_THAN_OR_EQUAL = &sbLIg
+var ComparisonOperator_GREATER_THAN = &sWMIJ
+var ComparisonOperator_LESS_THAN = &swygN
+var ComparisonOperator_LESS_THAN_OR_EQUAL = &st4q8
+
+var ComputeLimits = &scd6s
+var ComputeLimits_UnitType = &sreyM
+var ComputeLimits_MinimumCapacityUnits = &s8IxX
+var ComputeLimits_MaximumCapacityUnits = &sElm3
+var ComputeLimits_MaximumOnDemandCapacityUnits = &sxwWW
+var ComputeLimits_MaximumCoreCapacityUnits = &sO610
+
+var ComputeLimitsUnitType = &sJLoJ
+var ComputeLimitsUnitType_InstanceFleetUnits = &s7qDj
+var ComputeLimitsUnitType_Instances = &sA3Ru
+var ComputeLimitsUnitType_VCPU = &sQ2R5
+
+var Configuration = &s50Se
+var Configuration_Classification = &su61g
+var Configuration_Configurations = &sksc7
+var Configuration_Properties = &soSQw
+
+var _ConfigurationList = &smPSQ
+var _ConfigurationList_member = &s8PaL
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var Credentials = &sC5T6
+var Credentials_UsernamePassword = &s38B5
+
+var _Date = &sLagr
+
+var EbsBlockDevice = &sF2IA
+var EbsBlockDevice_VolumeSpecification = &sHH7f
+var EbsBlockDevice_Device = &ssTLK
+
+var EbsBlockDeviceConfig = &sy7ru
+var EbsBlockDeviceConfig_VolumeSpecification = &ssG0v
+var EbsBlockDeviceConfig_VolumesPerInstance = &stFbR
+
+var _EbsBlockDeviceConfigList = &sKAVQ
+var _EbsBlockDeviceConfigList_member = &st9vE
+
+var _EbsBlockDeviceList = &sGNrO
+var _EbsBlockDeviceList_member = &smuDb
+
+var EbsConfiguration = &sIVNM
+var EbsConfiguration_EbsBlockDeviceConfigs = &srUdG
+var EbsConfiguration_EbsOptimized = &sXg15
+
+var EbsVolume = &sEIM6
+var EbsVolume_Device = &sQRjl
+var EbsVolume_VolumeId = &s4YiT
+
+var _EbsVolumeList = &spwi1
+var _EbsVolumeList_member = &sTKtm
+
+var Ec2InstanceAttributes = &sDVLo
+var Ec2InstanceAttributes_Ec2KeyName = &shtf2
+var Ec2InstanceAttributes_Ec2SubnetId = &sq1UC
+var Ec2InstanceAttributes_RequestedEc2SubnetIds = &sZncH
+var Ec2InstanceAttributes_Ec2AvailabilityZone = &syGRK
+var Ec2InstanceAttributes_RequestedEc2AvailabilityZones = &sjDIX
+var Ec2InstanceAttributes_IamInstanceProfile = &sXD86
+var Ec2InstanceAttributes_EmrManagedMasterSecurityGroup = &sDzxb
+var Ec2InstanceAttributes_EmrManagedSlaveSecurityGroup = &s5vPA
+var Ec2InstanceAttributes_ServiceAccessSecurityGroup = &sthhR
+var Ec2InstanceAttributes_AdditionalMasterSecurityGroups = &srG5t
+var Ec2InstanceAttributes_AdditionalSlaveSecurityGroups = &s4W69
+
+var _EC2InstanceIdsList = &s9N4D
+var _EC2InstanceIdsList_member = &sDBAC
+
+var _EC2InstanceIdsToTerminateList = &stXmH
+var _EC2InstanceIdsToTerminateList_member = &sfuVJ
+
+var EMRContainersConfig = &sFHLq
+var EMRContainersConfig_JobRunId = &s8u6x
+
+var _EnvironmentVariablesMap = &sWxvw
+var _EnvironmentVariablesMap_key = &sH08L
+var _EnvironmentVariablesMap_value = &sd5lv
+
+var _ErrorCode = &sw8IN
+
+var _ErrorData = &syyWz
+var _ErrorData_member = &sGnRf
+
+var ErrorDetail = &sIqub
+var ErrorDetail_ErrorCode = &sqsWr
+var ErrorDetail_ErrorData = &s0PE8
+var ErrorDetail_ErrorMessage = &sA3w4
+
+var _ErrorDetailList = &siseZ
+var _ErrorDetailList_member = &s33cS
+
+var _ErrorMessage = &suPT3
+
+var ExecutionEngineConfig = &sKFng
+var ExecutionEngineConfig_Id = &s62sw
+var ExecutionEngineConfig_Type = &smvJD
+var ExecutionEngineConfig_MasterInstanceSecurityGroupId = &s5VLt
+var ExecutionEngineConfig_ExecutionRoleArn = &ssiwL
+
+var ExecutionEngineType = &sGbP1
+var ExecutionEngineType_EMR = &sU6f5
+
+var FailureDetails = &sCauj
+var FailureDetails_Reason = &sgtjk
+var FailureDetails_Message = &swHZL
+var FailureDetails_LogFile = &sQwZE
+
+var _Float = &sCA4B
+
+var HadoopJarStepConfig = &sFiV5
+var HadoopJarStepConfig_Properties = &swNwg
+var HadoopJarStepConfig_Jar = &sp608
+var HadoopJarStepConfig_MainClass = &s6GNR
+var HadoopJarStepConfig_Args = &sH2MV
+
+var HadoopStepConfig = &sgO0X
+var HadoopStepConfig_Jar = &sBkkn
+var HadoopStepConfig_Properties = &srmC4
+var HadoopStepConfig_MainClass = &st0WB
+var HadoopStepConfig_Args = &sX7o0
+
+var _IAMRoleArn = &sMBZB
+
+var IdcUserAssignment = &swLQg
+var IdcUserAssignment_REQUIRED = &sWYwE
+var IdcUserAssignment_OPTIONAL = &sSTtL
+
+var IdentityType = &sslOQ
+var IdentityType_USER = &sBTTz
+var IdentityType_GROUP = &sfpVb
+
+var Instance = &skKj0
+var Instance_Id = &sTqdy
+var Instance_Ec2InstanceId = &sUmvd
+var Instance_PublicDnsName = &snOoQ
+var Instance_PublicIpAddress = &sHdLy
+var Instance_PrivateDnsName = &swWQK
+var Instance_PrivateIpAddress = &sGrRK
+var Instance_Status = &siPJN
+var Instance_InstanceGroupId = &sEhmu
+var Instance_InstanceFleetId = &s9EJu
+var Instance_Market = &stB1t
+var Instance_InstanceType = &sZowU
+var Instance_EbsVolumes = &siIqQ
+
+var InstanceCollectionType = &sAFLq
+var InstanceCollectionType_INSTANCE_FLEET = &sBbEn
+var InstanceCollectionType_INSTANCE_GROUP = &skFPE
+
+var InstanceFleet = &sGxQ2
+var InstanceFleet_Id = &sShVT
+var InstanceFleet_Name = &sOoJ9
+var InstanceFleet_Status = &sw96b
+var InstanceFleet_InstanceFleetType = &sNiFP
+var InstanceFleet_TargetOnDemandCapacity = &sBHFd
+var InstanceFleet_TargetSpotCapacity = &sXkXZ
+var InstanceFleet_ProvisionedOnDemandCapacity = &syCJh
+var InstanceFleet_ProvisionedSpotCapacity = &sDky7
+var InstanceFleet_InstanceTypeSpecifications = &s5QNO
+var InstanceFleet_LaunchSpecifications = &sXuv9
+var InstanceFleet_ResizeSpecifications = &seXXU
+var InstanceFleet_Context = &sLAn9
+
+var InstanceFleetConfig = &sjSOv
+var InstanceFleetConfig_Name = &s1Db0
+var InstanceFleetConfig_InstanceFleetType = &syrji
+var InstanceFleetConfig_TargetOnDemandCapacity = &s1LP2
+var InstanceFleetConfig_TargetSpotCapacity = &svk7D
+var InstanceFleetConfig_InstanceTypeConfigs = &s3Ap3
+var InstanceFleetConfig_LaunchSpecifications = &s1vj4
+var InstanceFleetConfig_ResizeSpecifications = &sY9ym
+var InstanceFleetConfig_Context = &sx9Vs
+
+var _InstanceFleetConfigList = &s0nmp
+var _InstanceFleetConfigList_member = &s1IWY
+
+var _InstanceFleetId = &sLlzY
+
+var _InstanceFleetList = &sKYdE
+var _InstanceFleetList_member = &sQUoG
+
+var InstanceFleetModifyConfig = &sc2Im
+var InstanceFleetModifyConfig_InstanceFleetId = &sywmf
+var InstanceFleetModifyConfig_TargetOnDemandCapacity = &sN5tb
+var InstanceFleetModifyConfig_TargetSpotCapacity = &swvBB
+var InstanceFleetModifyConfig_ResizeSpecifications = &sJSPN
+var InstanceFleetModifyConfig_InstanceTypeConfigs = &s56cE
+var InstanceFleetModifyConfig_Context = &sUXia
+
+var InstanceFleetProvisioningSpecifications = &sCY7f
+var InstanceFleetProvisioningSpecifications_SpotSpecification = &s6cOI
+var InstanceFleetProvisioningSpecifications_OnDemandSpecification = &s2r72
+
+var InstanceFleetResizingSpecifications = &sc86n
+var InstanceFleetResizingSpecifications_SpotResizeSpecification = &szdZS
+var InstanceFleetResizingSpecifications_OnDemandResizeSpecification = &sXYx0
+
+var InstanceFleetState = &suBQR
+var InstanceFleetState_PROVISIONING = &sFfjT
+var InstanceFleetState_BOOTSTRAPPING = &sdmef
+var InstanceFleetState_RUNNING = &sfLrQ
+var InstanceFleetState_RESIZING = &sdrFK
+var InstanceFleetState_RECONFIGURING = &s7wBc
+var InstanceFleetState_SUSPENDED = &skfXq
+var InstanceFleetState_TERMINATING = &sxetE
+var InstanceFleetState_TERMINATED = &s7IWo
+
+var InstanceFleetStateChangeReason = &s02Eu
+var InstanceFleetStateChangeReason_Code = &srRE2
+var InstanceFleetStateChangeReason_Message = &sDqtA
+
+var InstanceFleetStateChangeReasonCode = &sxJjl
+var InstanceFleetStateChangeReasonCode_INTERNAL_ERROR = &sVkNw
+var InstanceFleetStateChangeReasonCode_VALIDATION_ERROR = &sHi4W
+var InstanceFleetStateChangeReasonCode_INSTANCE_FAILURE = &smYxq
+var InstanceFleetStateChangeReasonCode_CLUSTER_TERMINATED = &sAq56
+
+var InstanceFleetStatus = &sveNW
+var InstanceFleetStatus_State = &sTvXv
+var InstanceFleetStatus_StateChangeReason = &sQj3o
+var InstanceFleetStatus_Timeline = &sYhfK
+
+var InstanceFleetTimeline = &shZyi
+var InstanceFleetTimeline_CreationDateTime = &slNBG
+var InstanceFleetTimeline_ReadyDateTime = &svo0t
+var InstanceFleetTimeline_EndDateTime = &stLe3
+
+var InstanceFleetType = &sP8Yg
+var InstanceFleetType_MASTER = &snAwm
+var InstanceFleetType_CORE = &s4sOC
+var InstanceFleetType_TASK = &si9Oh
+
+var InstanceGroup = &s5RR0
+var InstanceGroup_Id = &sMNsa
+var InstanceGroup_Name = &saOYi
+var InstanceGroup_Market = &svCUM
+var InstanceGroup_InstanceGroupType = &szBNF
+var InstanceGroup_BidPrice = &s3vi1
+var InstanceGroup_InstanceType = &sSCzI
+var InstanceGroup_RequestedInstanceCount = &saeZs
+var InstanceGroup_RunningInstanceCount = &sTj2m
+var InstanceGroup_Status = &snxWM
+var InstanceGroup_Configurations = &sOZaV
+var InstanceGroup_ConfigurationsVersion = &sdMlB
+var InstanceGroup_LastSuccessfullyAppliedConfigurations = &sIiwK
+var InstanceGroup_LastSuccessfullyAppliedConfigurationsVersion = &sNOJK
+var InstanceGroup_EbsBlockDevices = &s5xb2
+var InstanceGroup_EbsOptimized = &spNRW
+var InstanceGroup_ShrinkPolicy = &sdHS9
+var InstanceGroup_AutoScalingPolicy = &sVrMB
+var InstanceGroup_CustomAmiId = &sQZiN
+
+var InstanceGroupConfig = &s9YLz
+var InstanceGroupConfig_Name = &sD6xH
+var InstanceGroupConfig_Market = &sIWPd
+var InstanceGroupConfig_InstanceRole = &sF8NW
+var InstanceGroupConfig_BidPrice = &sFBYS
+var InstanceGroupConfig_InstanceType = &sAnip
+var InstanceGroupConfig_InstanceCount = &sywHz
+var InstanceGroupConfig_Configurations = &sY6a7
+var InstanceGroupConfig_EbsConfiguration = &s3GkC
+var InstanceGroupConfig_AutoScalingPolicy = &sf16B
+var InstanceGroupConfig_CustomAmiId = &s4YRj
+
+var _InstanceGroupConfigList = &sslje
+var _InstanceGroupConfigList_member = &sAGr6
+
+var InstanceGroupDetail = &sSQGR
+var InstanceGroupDetail_InstanceGroupId = &sYqd1
+var InstanceGroupDetail_Name = &s57mI
+var InstanceGroupDetail_Market = &sq6x7
+var InstanceGroupDetail_InstanceRole = &sSp0c
+var InstanceGroupDetail_BidPrice = &syT1A
+var InstanceGroupDetail_InstanceType = &sVutm
+var InstanceGroupDetail_InstanceRequestCount = &sVX92
+var InstanceGroupDetail_InstanceRunningCount = &suMm5
+var InstanceGroupDetail_State = &soIF7
+var InstanceGroupDetail_LastStateChangeReason = &sNsG9
+var InstanceGroupDetail_CreationDateTime = &sDdrp
+var InstanceGroupDetail_StartDateTime = &sOLKk
+var InstanceGroupDetail_ReadyDateTime = &sLb3A
+var InstanceGroupDetail_EndDateTime = &sZs1R
+var InstanceGroupDetail_CustomAmiId = &sjNQU
+
+var _InstanceGroupDetailList = &sJx8s
+var _InstanceGroupDetailList_member = &sKbAw
+
+var _InstanceGroupId = &sCdlF
+
+var _InstanceGroupIdsList = &s2FUz
+var _InstanceGroupIdsList_member = &sSUAD
+
+var _InstanceGroupList = &sOPBe
+var _InstanceGroupList_member = &sEyDP
+
+var InstanceGroupModifyConfig = &seP52
+var InstanceGroupModifyConfig_InstanceGroupId = &sIFU7
+var InstanceGroupModifyConfig_InstanceCount = &sfbSi
+var InstanceGroupModifyConfig_EC2InstanceIdsToTerminate = &stToh
+var InstanceGroupModifyConfig_ShrinkPolicy = &s3ivQ
+var InstanceGroupModifyConfig_ReconfigurationType = &sI1Er
+var InstanceGroupModifyConfig_Configurations = &s4jW5
+
+var _InstanceGroupModifyConfigList = &sLJ8k
+var _InstanceGroupModifyConfigList_member = &sdrD2
+
+var InstanceGroupState = &sa9NO
+var InstanceGroupState_PROVISIONING = &sNzvr
+var InstanceGroupState_BOOTSTRAPPING = &sW7PP
+var InstanceGroupState_RUNNING = &sMdfd
+var InstanceGroupState_RECONFIGURING = &sVRMQ
+var InstanceGroupState_RESIZING = &si5rE
+var InstanceGroupState_SUSPENDED = &s5S8u
+var InstanceGroupState_TERMINATING = &s6kBT
+var InstanceGroupState_TERMINATED = &sMt2p
+var InstanceGroupState_ARRESTED = &sutRM
+var InstanceGroupState_SHUTTING_DOWN = &sLBiN
+var InstanceGroupState_ENDED = &sKi0s
+
+var InstanceGroupStateChangeReason = &s6gmK
+var InstanceGroupStateChangeReason_Code = &sDugf
+var InstanceGroupStateChangeReason_Message = &sV5rr
+
+var InstanceGroupStateChangeReasonCode = &sjcsd
+var InstanceGroupStateChangeReasonCode_INTERNAL_ERROR = &sul38
+var InstanceGroupStateChangeReasonCode_VALIDATION_ERROR = &sAlsh
+var InstanceGroupStateChangeReasonCode_INSTANCE_FAILURE = &s6IX0
+var InstanceGroupStateChangeReasonCode_CLUSTER_TERMINATED = &swOpA
+
+var InstanceGroupStatus = &sFxS5
+var InstanceGroupStatus_State = &sMnqB
+var InstanceGroupStatus_StateChangeReason = &s256c
+var InstanceGroupStatus_Timeline = &sGGOd
+
+var InstanceGroupTimeline = &sjVTO
+var InstanceGroupTimeline_CreationDateTime = &s0H78
+var InstanceGroupTimeline_ReadyDateTime = &sW2Zt
+var InstanceGroupTimeline_EndDateTime = &syscM
+
+var InstanceGroupType = &sJ7xa
+var InstanceGroupType_MASTER = &sTk1l
+var InstanceGroupType_CORE = &sqTDZ
+var InstanceGroupType_TASK = &sBWfS
+
+var _InstanceGroupTypeList = &sVwid
+var _InstanceGroupTypeList_member = &sRU93
+
+var _InstanceId = &sIBhK
+
+var _InstanceList = &soo4W
+var _InstanceList_member = &s8beU
+
+var InstanceResizePolicy = &sSamI
+var InstanceResizePolicy_InstancesToTerminate = &shCdq
+var InstanceResizePolicy_InstancesToProtect = &sIU7s
+var InstanceResizePolicy_InstanceTerminationTimeout = &sumhI
+
+var InstanceRoleType = &sPIx7
+var InstanceRoleType_MASTER = &scp1K
+var InstanceRoleType_CORE = &s4NIZ
+var InstanceRoleType_TASK = &sLY5H
+
+var InstanceState = &sU9t0
+var InstanceState_AWAITING_FULFILLMENT = &smbuD
+var InstanceState_PROVISIONING = &srr62
+var InstanceState_BOOTSTRAPPING = &sm8PY
+var InstanceState_RUNNING = &sz8gA
+var InstanceState_TERMINATED = &sDf5o
+
+var InstanceStateChangeReason = &sBj1I
+var InstanceStateChangeReason_Code = &sgwgJ
+var InstanceStateChangeReason_Message = &sWhMV
+
+var InstanceStateChangeReasonCode = &sSNRH
+var InstanceStateChangeReasonCode_INTERNAL_ERROR = &seCAB
+var InstanceStateChangeReasonCode_VALIDATION_ERROR = &s2p22
+var InstanceStateChangeReasonCode_INSTANCE_FAILURE = &sNjod
+var InstanceStateChangeReasonCode_BOOTSTRAP_FAILURE = &sXnCj
+var InstanceStateChangeReasonCode_CLUSTER_TERMINATED = &soyLa
+
+var _InstanceStateList = &sYKbD
+var _InstanceStateList_member = &sI1i4
+
+var InstanceStatus = &sgriZ
+var InstanceStatus_State = &s4Xju
+var InstanceStatus_StateChangeReason = &sGQRn
+var InstanceStatus_Timeline = &sPwz8
+
+var InstanceTimeline = &saH56
+var InstanceTimeline_CreationDateTime = &sk83J
+var InstanceTimeline_ReadyDateTime = &sj3PT
+var InstanceTimeline_EndDateTime = &sy2ky
+
+var _InstanceType = &snZp0
+
+var InstanceTypeConfig = &sL0FC
+var InstanceTypeConfig_InstanceType = &s0EAv
+var InstanceTypeConfig_WeightedCapacity = &sYla3
+var InstanceTypeConfig_BidPrice = &swOeU
+var InstanceTypeConfig_BidPriceAsPercentageOfOnDemandPrice = &s1tu2
+var InstanceTypeConfig_EbsConfiguration = &spSJl
+var InstanceTypeConfig_Configurations = &sy5KY
+var InstanceTypeConfig_CustomAmiId = &sSLeS
+var InstanceTypeConfig_Priority = &sRevk
+
+var _InstanceTypeConfigList = &s9LiO
+var _InstanceTypeConfigList_member = &sgkIE
+
+var InstanceTypeSpecification = &sOXVn
+var InstanceTypeSpecification_InstanceType = &s4OMo
+var InstanceTypeSpecification_WeightedCapacity = &sbhMA
+var InstanceTypeSpecification_BidPrice = &svZU0
+var InstanceTypeSpecification_BidPriceAsPercentageOfOnDemandPrice = &s7BkR
+var InstanceTypeSpecification_Configurations = &sL6pb
+var InstanceTypeSpecification_EbsBlockDevices = &sRzkK
+var InstanceTypeSpecification_EbsOptimized = &sgTVr
+var InstanceTypeSpecification_CustomAmiId = &sGqJy
+var InstanceTypeSpecification_Priority = &sgkMq
+
+var _InstanceTypeSpecificationList = &sAoMJ
+var _InstanceTypeSpecificationList_member = &sm8Wr
+
+var _Integer = &saffA
+
+var InternalServerError = &sz2Rg
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_ErrorCode = &sWn7q
+var InvalidRequestException_Message = &siqIo
+
+var JobFlowDetail = &so2NA
+var JobFlowDetail_JobFlowId = &sRM8Z
+var JobFlowDetail_Name = &sF5uB
+var JobFlowDetail_LogUri = &syHcu
+var JobFlowDetail_LogEncryptionKmsKeyId = &s8SXi
+var JobFlowDetail_AmiVersion = &s1NTb
+var JobFlowDetail_ExecutionStatusDetail = &ssZtN
+var JobFlowDetail_Instances = &sHOH2
+var JobFlowDetail_Steps = &s1K22
+var JobFlowDetail_BootstrapActions = &s5DYl
+var JobFlowDetail_SupportedProducts = &sEThu
+var JobFlowDetail_VisibleToAllUsers = &sMDlB
+var JobFlowDetail_JobFlowRole = &stoM2
+var JobFlowDetail_ServiceRole = &sIjKi
+var JobFlowDetail_AutoScalingRole = &sVwPf
+var JobFlowDetail_ScaleDownBehavior = &sY5QI
+
+var _JobFlowDetailList = &sjymM
+var _JobFlowDetailList_member = &s8VyE
+
+var JobFlowExecutionState = &sxQJK
+var JobFlowExecutionState_STARTING = &svDB9
+var JobFlowExecutionState_BOOTSTRAPPING = &sF6ml
+var JobFlowExecutionState_RUNNING = &sGWO1
+var JobFlowExecutionState_WAITING = &sX2kB
+var JobFlowExecutionState_SHUTTING_DOWN = &slUXv
+var JobFlowExecutionState_TERMINATED = &sa81p
+var JobFlowExecutionState_COMPLETED = &sjLlx
+var JobFlowExecutionState_FAILED = &s99jo
+
+var _JobFlowExecutionStateList = &sFumY
+var _JobFlowExecutionStateList_member = &smoqU
+
+var JobFlowExecutionStatusDetail = &sfXxE
+var JobFlowExecutionStatusDetail_State = &swRWJ
+var JobFlowExecutionStatusDetail_CreationDateTime = &sQEsj
+var JobFlowExecutionStatusDetail_StartDateTime = &sHpkh
+var JobFlowExecutionStatusDetail_ReadyDateTime = &sQkeX
+var JobFlowExecutionStatusDetail_EndDateTime = &sYCIp
+var JobFlowExecutionStatusDetail_LastStateChangeReason = &siZ3K
+
+var JobFlowInstancesConfig = &si3OU
+var JobFlowInstancesConfig_MasterInstanceType = &suuGW
+var JobFlowInstancesConfig_SlaveInstanceType = &sPe6W
+var JobFlowInstancesConfig_InstanceCount = &sAEvP
+var JobFlowInstancesConfig_InstanceGroups = &sMMx5
+var JobFlowInstancesConfig_InstanceFleets = &sY6lQ
+var JobFlowInstancesConfig_Ec2KeyName = &sDSyx
+var JobFlowInstancesConfig_Placement = &sSAtl
+var JobFlowInstancesConfig_KeepJobFlowAliveWhenNoSteps = &s6dDI
+var JobFlowInstancesConfig_TerminationProtected = &syciT
+var JobFlowInstancesConfig_UnhealthyNodeReplacement = &sFdP2
+var JobFlowInstancesConfig_HadoopVersion = &stYdQ
+var JobFlowInstancesConfig_Ec2SubnetId = &s1SO9
+var JobFlowInstancesConfig_Ec2SubnetIds = &slLlu
+var JobFlowInstancesConfig_EmrManagedMasterSecurityGroup = &sbliS
+var JobFlowInstancesConfig_EmrManagedSlaveSecurityGroup = &s1SER
+var JobFlowInstancesConfig_ServiceAccessSecurityGroup = &sjTGj
+var JobFlowInstancesConfig_AdditionalMasterSecurityGroups = &skdcb
+var JobFlowInstancesConfig_AdditionalSlaveSecurityGroups = &sQdaa
+
+var JobFlowInstancesDetail = &sJeHp
+var JobFlowInstancesDetail_MasterInstanceType = &siOKT
+var JobFlowInstancesDetail_MasterPublicDnsName = &sOfVM
+var JobFlowInstancesDetail_MasterInstanceId = &skVjh
+var JobFlowInstancesDetail_SlaveInstanceType = &s8S7P
+var JobFlowInstancesDetail_InstanceCount = &s6ckE
+var JobFlowInstancesDetail_InstanceGroups = &spTnq
+var JobFlowInstancesDetail_NormalizedInstanceHours = &sdgB6
+var JobFlowInstancesDetail_Ec2KeyName = &sQ3Eb
+var JobFlowInstancesDetail_Ec2SubnetId = &s6R0D
+var JobFlowInstancesDetail_Placement = &sYxvK
+var JobFlowInstancesDetail_KeepJobFlowAliveWhenNoSteps = &s7Rwt
+var JobFlowInstancesDetail_TerminationProtected = &s3TnV
+var JobFlowInstancesDetail_UnhealthyNodeReplacement = &szItL
+var JobFlowInstancesDetail_HadoopVersion = &shFAN
+
+var KerberosAttributes = &siMhp
+var KerberosAttributes_Realm = &sVRrw
+var KerberosAttributes_KdcAdminPassword = &s2ZPp
+var KerberosAttributes_CrossRealmTrustPrincipalPassword = &sNYuF
+var KerberosAttributes_ADDomainJoinUser = &sfukH
+var KerberosAttributes_ADDomainJoinPassword = &slxeG
+
+var KeyValue = &sFxAN
+var KeyValue_Key = &sKIKz
+var KeyValue_Value = &sqZCp
+
+var _KeyValueList = &s6LPT
+var _KeyValueList_member = &sxmT7
+
+var _KmsKeyArn = &sNyb9
+
+var LogType = &sRHSF
+var LogType_SYSTEM_LOGS = &sVYZF
+var LogType_APPLICATION_LOGS = &saVUq
+var LogType_PERSISTENT_UI_LOGS = &sOttM
+
+var _LogTypeMap = &sU6kT
+var _LogTypeMap_key = &sBQLN
+var _LogTypeMap_value = &syCvy
+
+var _LogTypesMap = &sCv8J
+var _LogTypesMap_key = &sms4q
+var _LogTypesMap_value = &sjrd2
+
+var LogUploadPolicyValue = &szHjc
+var LogUploadPolicyValue_EMR_MANAGED = &sCN3i
+var LogUploadPolicyValue_ON_CUSTOMER_S3ONLY = &syDiw
+var LogUploadPolicyValue_DISABLED = &sozhp
+
+var _Long = &shAv0
+
+var ManagedScalingPolicy = &s6GNX
+var ManagedScalingPolicy_ComputeLimits = &s7UW2
+var ManagedScalingPolicy_UtilizationPerformanceIndex = &sn8Uu
+var ManagedScalingPolicy_ScalingStrategy = &sbefQ
+
+var _Marker = &sPJ8K
+
+var MarketType = &svUYN
+var MarketType_ON_DEMAND = &sDwdP
+var MarketType_SPOT = &sMX38
+
+var _MaxResultsNumber = &sH7Ay
+
+var MetricDimension = &sLm9E
+var MetricDimension_Key = &sOudY
+var MetricDimension_Value = &skQCi
+
+var _MetricDimensionList = &sal0A
+var _MetricDimensionList_member = &sohsS
+
+var MonitoringConfiguration = &st5pA
+var MonitoringConfiguration_CloudWatchLogConfiguration = &sufmG
+var MonitoringConfiguration_S3LoggingConfiguration = &s2sPP
+
+var _NewSupportedProductsList = &svEmQ
+var _NewSupportedProductsList_member = &sVsRQ
+
+var _NonNegativeDouble = &s7QJu
+
+var NotebookExecution = &sLtx2
+var NotebookExecution_NotebookExecutionId = &sHkWL
+var NotebookExecution_EditorId = &sNztH
+var NotebookExecution_ExecutionEngine = &sMhB5
+var NotebookExecution_NotebookExecutionName = &sx17v
+var NotebookExecution_NotebookParams = &sfsmc
+var NotebookExecution_Status = &srIbM
+var NotebookExecution_StartTime = &sBJYl
+var NotebookExecution_EndTime = &sZ1tY
+var NotebookExecution_Arn = &s2EzX
+var NotebookExecution_OutputNotebookURI = &sSOIG
+var NotebookExecution_LastStateChangeReason = &sjPS7
+var NotebookExecution_NotebookInstanceSecurityGroupId = &sh2cs
+var NotebookExecution_Tags = &sqdDq
+var NotebookExecution_NotebookS3Location = &sdmKu
+var NotebookExecution_OutputNotebookS3Location = &sfV1K
+var NotebookExecution_OutputNotebookFormat = &sR3Ty
+var NotebookExecution_EnvironmentVariables = &sHejq
+
+var NotebookExecutionStatus = &sAZ4R
+var NotebookExecutionStatus_START_PENDING = &sLju1
+var NotebookExecutionStatus_STARTING = &ssChq
+var NotebookExecutionStatus_RUNNING = &s3DaT
+var NotebookExecutionStatus_FINISHING = &sqm65
+var NotebookExecutionStatus_FINISHED = &s5pJ4
+var NotebookExecutionStatus_FAILING = &siiDW
+var NotebookExecutionStatus_FAILED = &sfMnL
+var NotebookExecutionStatus_STOP_PENDING = &sbJhE
+var NotebookExecutionStatus_STOPPING = &sqd1a
+var NotebookExecutionStatus_STOPPED = &sRyuE
+
+var NotebookExecutionSummary = &sdica
+var NotebookExecutionSummary_NotebookExecutionId = &ssFj8
+var NotebookExecutionSummary_EditorId = &sAQie
+var NotebookExecutionSummary_NotebookExecutionName = &sP3Qo
+var NotebookExecutionSummary_Status = &s51FP
+var NotebookExecutionSummary_StartTime = &sk8UC
+var NotebookExecutionSummary_EndTime = &sqwia
+var NotebookExecutionSummary_NotebookS3Location = &sTwzk
+var NotebookExecutionSummary_ExecutionEngineId = &s3Vmu
+
+var _NotebookExecutionSummaryList = &shOHj
+var _NotebookExecutionSummaryList_member = &sSjot
+
+var NotebookS3LocationForOutput = &slhmb
+var NotebookS3LocationForOutput_Bucket = &sYlTb
+var NotebookS3LocationForOutput_Key = &sCtwn
+
+var NotebookS3LocationFromInput = &s8h1g
+var NotebookS3LocationFromInput_Bucket = &s1Oy9
+var NotebookS3LocationFromInput_Key = &sNLPK
+
+var OnClusterAppUIType = &s5ITm
+var OnClusterAppUIType_SparkHistoryServer = &scUK9
+var OnClusterAppUIType_YarnTimelineService = &sZvDA
+var OnClusterAppUIType_TezUI = &sfuZY
+var OnClusterAppUIType_ApplicationMaster = &s7Alq
+var OnClusterAppUIType_JobHistoryServer = &sizPR
+var OnClusterAppUIType_ResourceManager = &sqGTt
+
+var OnDemandCapacityReservationOptions = &sz1bp
+var OnDemandCapacityReservationOptions_UsageStrategy = &sHhBf
+var OnDemandCapacityReservationOptions_CapacityReservationPreference = &sDOH9
+var OnDemandCapacityReservationOptions_CapacityReservationResourceGroupArn = &sSFtb
+
+var OnDemandCapacityReservationPreference = &s1cYl
+var OnDemandCapacityReservationPreference_OPEN = &sPQT6
+var OnDemandCapacityReservationPreference_NONE = &s4GNT
+
+var OnDemandCapacityReservationUsageStrategy = &saLEV
+var OnDemandCapacityReservationUsageStrategy_USE_CAPACITY_RESERVATIONS_FIRST = &sdzRK
+
+var OnDemandProvisioningAllocationStrategy = &sAUtJ
+var OnDemandProvisioningAllocationStrategy_LOWEST_PRICE = &sR1vY
+var OnDemandProvisioningAllocationStrategy_PRIORITIZED = &seNxL
+
+var OnDemandProvisioningSpecification = &spBLc
+var OnDemandProvisioningSpecification_AllocationStrategy = &sdJZT
+var OnDemandProvisioningSpecification_CapacityReservationOptions = &sHWjC
+
+var OnDemandResizingSpecification = &s3jiJ
+var OnDemandResizingSpecification_TimeoutDurationMinutes = &sqN9h
+var OnDemandResizingSpecification_AllocationStrategy = &s05LL
+var OnDemandResizingSpecification_CapacityReservationOptions = &spVZv
+
+var _OptionalArnType = &sC5Ls
+
+var OSRelease = &sdbTs
+var OSRelease_Label = &soN2E
+
+var _OSReleaseList = &snR7l
+var _OSReleaseList_member = &s4F9J
+
+var OutputNotebookFormat = &sPc3u
+var OutputNotebookFormat_HTML = &sQWlI
+
+var OutputNotebookS3LocationForOutput = &ssMaK
+var OutputNotebookS3LocationForOutput_Bucket = &sGjHd
+var OutputNotebookS3LocationForOutput_Key = &srhoP
+
+var OutputNotebookS3LocationFromInput = &sTn9W
+var OutputNotebookS3LocationFromInput_Bucket = &sOW25
+var OutputNotebookS3LocationFromInput_Key = &syiBC
+
+var PersistentAppUI = &sDmqh
+var PersistentAppUI_PersistentAppUIId = &sENrH
+var PersistentAppUI_PersistentAppUITypeList = &si3X6
+var PersistentAppUI_PersistentAppUIStatus = &s18ZY
+var PersistentAppUI_AuthorId = &sU6R8
+var PersistentAppUI_CreationTime = &siEnL
+var PersistentAppUI_LastModifiedTime = &s4SFl
+var PersistentAppUI_LastStateChangeReason = &s6E9p
+var PersistentAppUI_Tags = &sZhz5
+
+var PersistentAppUIType = &sdPDX
+var PersistentAppUIType_SHS = &skKFX
+var PersistentAppUIType_TEZ = &sNs4l
+var PersistentAppUIType_YTS = &serGA
+
+var _PersistentAppUITypeList = &sNJ0B
+var _PersistentAppUITypeList_member = &sVTcj
+
+var PlacementGroupConfig = &sVhVh
+var PlacementGroupConfig_InstanceRole = &scy15
+var PlacementGroupConfig_PlacementStrategy = &smHLp
+
+var _PlacementGroupConfigList = &sdo2I
+var _PlacementGroupConfigList_member = &ssCvq
+
+var PlacementGroupStrategy = &sq6fB
+var PlacementGroupStrategy_SPREAD = &sDoar
+var PlacementGroupStrategy_PARTITION = &sEB6v
+var PlacementGroupStrategy_CLUSTER = &s31mj
+var PlacementGroupStrategy_NONE = &stBLz
+
+var PlacementType = &stShf
+var PlacementType_AvailabilityZone = &sFV76
+var PlacementType_AvailabilityZones = &sUice
+
+var _Port = &sG7Zg
+
+var PortRange = &s6b0Q
+var PortRange_MinRange = &s6Ipq
+var PortRange_MaxRange = &siisP
+
+var _PortRanges = &sehCT
+var _PortRanges_member = &sLUWN
+
+var ProfilerType = &sUavg
+var ProfilerType_SHS = &sVC0E
+var ProfilerType_TEZUI = &sAYCv
+var ProfilerType_YTS = &sjxai
+
+var ReconfigurationType = &sq7tK
+var ReconfigurationType_OVERWRITE = &sXOop
+var ReconfigurationType_MERGE = &sYDZW
+
+var ReleaseLabelFilter = &sGsAA
+var ReleaseLabelFilter_Prefix = &syYaW
+var ReleaseLabelFilter_Application = &sNkkS
+
+var RepoUpgradeOnBoot = &sE2WC
+var RepoUpgradeOnBoot_SECURITY = &slYW9
+var RepoUpgradeOnBoot_NONE = &s5y3V
+
+var _ResourceId = &seUog
+
+var S3LoggingConfiguration = &sTa6U
+var S3LoggingConfiguration_LogTypeUploadPolicy = &sAlaV
+
+var S3MonitoringConfiguration = &svj7c
+var S3MonitoringConfiguration_LogUri = &sfSgv
+var S3MonitoringConfiguration_EncryptionKeyArn = &siF8y
+
+var ScaleDownBehavior = &siPZK
+var ScaleDownBehavior_TERMINATE_AT_INSTANCE_HOUR = &s42Di
+var ScaleDownBehavior_TERMINATE_AT_TASK_COMPLETION = &smrr8
+
+var ScalingAction = &sMoP1
+var ScalingAction_Market = &s7Gt6
+var ScalingAction_SimpleScalingPolicyConfiguration = &sfWti
+
+var ScalingConstraints = &sb5uM
+var ScalingConstraints_MinCapacity = &spwoE
+var ScalingConstraints_MaxCapacity = &sWh1n
+
+var ScalingRule = &sgxe5
+var ScalingRule_Name = &sJEfk
+var ScalingRule_Description = &syZa7
+var ScalingRule_Action = &sa41i
+var ScalingRule_Trigger = &s1YJk
+
+var _ScalingRuleList = &sFToX
+var _ScalingRuleList_member = &srudI
+
+var ScalingStrategy = &sRpKO
+var ScalingStrategy_DEFAULT = &sKCF1
+var ScalingStrategy_ADVANCED = &sGHx8
+
+var ScalingTrigger = &shzSA
+var ScalingTrigger_CloudWatchAlarmDefinition = &sAidI
+
+var ScriptBootstrapActionConfig = &s8qnX
+var ScriptBootstrapActionConfig_Path = &srzcU
+var ScriptBootstrapActionConfig_Args = &svvDg
+
+var _SecurityConfigurationList = &sUCEj
+var _SecurityConfigurationList_member = &sk62a
+
+var SecurityConfigurationSummary = &s3463
+var SecurityConfigurationSummary_Name = &s4sxt
+var SecurityConfigurationSummary_CreationDateTime = &swDh2
+
+var _SecurityGroupsList = &sSoDS
+var _SecurityGroupsList_member = &smMXt
+
+var _SensitiveString = &soSOf
+
+var Session = &sWNYN
+var Session_Id = &sCnpZ
+var Session_ClusterId = &slRD3
+var Session_Name = &scWQI
+var Session_Arn = &sjGor
+var Session_State = &sQ72E
+var Session_StateChangeReason = &siKsH
+var Session_ReleaseLabel = &sxcjv
+var Session_ExecutionRoleArn = &snsA7
+var Session_AccountId = &sj3zw
+var Session_CreatedAt = &sZbuH
+var Session_UpdatedAt = &sZjMX
+var Session_StartedAt = &sidAE
+var Session_EndedAt = &sGJhN
+var Session_IdleSince = &sitpV
+var Session_EngineConfigurations = &sEggK
+var Session_MonitoringConfiguration = &s13a6
+var Session_SessionIdleTimeoutInMinutes = &svJwJ
+var Session_ServerUrl = &sZ1Ue
+var Session_Tags = &sArsu
+
+var SessionCloudWatchLoggingConfiguration = &ssuyp
+var SessionCloudWatchLoggingConfiguration_Enabled = &slhKF
+var SessionCloudWatchLoggingConfiguration_LogGroup = &s9yhG
+var SessionCloudWatchLoggingConfiguration_LogStreamNamePrefix = &sHdru
+var SessionCloudWatchLoggingConfiguration_EncryptionKeyArn = &scI78
+var SessionCloudWatchLoggingConfiguration_LogTypes = &sf7pt
+
+var _SessionId = &sm8VT
+
+var _SessionList = &sL4Vb
+var _SessionList_member = &s5vNf
+
+var SessionManagedLoggingConfiguration = &s4Yud
+var SessionManagedLoggingConfiguration_Enabled = &sciwy
+var SessionManagedLoggingConfiguration_EncryptionKeyArn = &so8Ne
+
+var SessionMappingDetail = &sU5xG
+var SessionMappingDetail_StudioId = &sQYy7
+var SessionMappingDetail_IdentityId = &skAnw
+var SessionMappingDetail_IdentityName = &s1mMI
+var SessionMappingDetail_IdentityType = &sGByw
+var SessionMappingDetail_SessionPolicyArn = &sVPcQ
+var SessionMappingDetail_CreationTime = &sY7F7
+var SessionMappingDetail_LastModifiedTime = &sX6n6
+
+var SessionMappingSummary = &sQUeQ
+var SessionMappingSummary_StudioId = &sxefC
+var SessionMappingSummary_IdentityId = &s2hTj
+var SessionMappingSummary_IdentityName = &sg0fh
+var SessionMappingSummary_IdentityType = &soywJ
+var SessionMappingSummary_SessionPolicyArn = &sNjm8
+var SessionMappingSummary_CreationTime = &syu0t
+
+var _SessionMappingSummaryList = &s0zVj
+var _SessionMappingSummaryList_member = &sqL15
+
+var SessionMonitoringConfiguration = &sop6f
+var SessionMonitoringConfiguration_CloudWatchLoggingConfiguration = &sAiTq
+var SessionMonitoringConfiguration_ManagedLoggingConfiguration = &s87FF
+var SessionMonitoringConfiguration_S3LoggingConfiguration = &svKHZ
+
+var SessionS3LoggingConfiguration = &syFgh
+var SessionS3LoggingConfiguration_Enabled = &sJzEI
+var SessionS3LoggingConfiguration_LogUri = &sxV0h
+var SessionS3LoggingConfiguration_EncryptionKeyArn = &siqME
+var SessionS3LoggingConfiguration_LogTypes = &sy6lS
+
+var SessionState = &sTjZQ
+var SessionState_SUBMITTED = &s4InT
+var SessionState_STARTING = &stW79
+var SessionState_STARTED = &sVfv5
+var SessionState_IDLE = &scetx
+var SessionState_BUSY = &s7lnr
+var SessionState_TERMINATING = &sRruW
+var SessionState_TERMINATED = &sQza3
+var SessionState_FAILED = &shscd
+
+var _SessionStateList = &srrTs
+var _SessionStateList_member = &svxnH
+
+var ShrinkPolicy = &sw71B
+var ShrinkPolicy_DecommissionTimeout = &sifsG
+var ShrinkPolicy_InstanceResizePolicy = &sTvSI
+
+var SimpleScalingPolicyConfiguration = &sAJwP
+var SimpleScalingPolicyConfiguration_AdjustmentType = &sEgrH
+var SimpleScalingPolicyConfiguration_ScalingAdjustment = &sh8tT
+var SimpleScalingPolicyConfiguration_CoolDown = &s2GMD
+
+var SimplifiedApplication = &sfnjU
+var SimplifiedApplication_Name = &sGEzn
+var SimplifiedApplication_Version = &sOo17
+
+var _SimplifiedApplicationList = &sHz3C
+var _SimplifiedApplicationList_member = &sazby
+
+var SpotProvisioningAllocationStrategy = &sZfKH
+var SpotProvisioningAllocationStrategy_CAPACITY_OPTIMIZED = &shfzR
+var SpotProvisioningAllocationStrategy_PRICE_CAPACITY_OPTIMIZED = &si22X
+var SpotProvisioningAllocationStrategy_LOWEST_PRICE = &sEmpu
+var SpotProvisioningAllocationStrategy_DIVERSIFIED = &sgHuH
+var SpotProvisioningAllocationStrategy_CAPACITY_OPTIMIZED_PRIORITIZED = &spI6O
+
+var SpotProvisioningSpecification = &sxFby
+var SpotProvisioningSpecification_TimeoutDurationMinutes = &sVT9b
+var SpotProvisioningSpecification_TimeoutAction = &sqbTN
+var SpotProvisioningSpecification_BlockDurationMinutes = &slRn3
+var SpotProvisioningSpecification_AllocationStrategy = &sBjxd
+
+var SpotProvisioningTimeoutAction = &s037g
+var SpotProvisioningTimeoutAction_SWITCH_TO_ON_DEMAND = &s0ndQ
+var SpotProvisioningTimeoutAction_TERMINATE_CLUSTER = &sb8px
+
+var SpotResizingSpecification = &sXufT
+var SpotResizingSpecification_TimeoutDurationMinutes = &sB4WG
+var SpotResizingSpecification_AllocationStrategy = &sXop8
+
+var Statistic = &sRw2I
+var Statistic_SAMPLE_COUNT = &sXpEJ
+var Statistic_AVERAGE = &szfUA
+var Statistic_SUM = &sRTyj
+var Statistic_MINIMUM = &siZnM
+var Statistic_MAXIMUM = &sumU3
+
+var Step = &sqqgm
+var Step_Id = &sQsDv
+var Step_Name = &sAUc7
+var Step_Config = &sTF3e
+var Step_ActionOnFailure = &sZgc3
+var Step_Status = &sJ8Ou
+var Step_ExecutionRoleArn = &s2saJ
+var Step_LogUri = &shpf8
+var Step_EncryptionKeyArn = &s700J
+var Step_AdditionalInfo = &sLoVu
+
+var StepAdditionalInfo = &sF02e
+var StepAdditionalInfo_ResourceManagerApplicationIds = &sgdz2
+var StepAdditionalInfo_ResourceManager = &sYBp4
+
+var StepCancellationOption = &suE0B
+var StepCancellationOption_SEND_INTERRUPT = &sGh7C
+var StepCancellationOption_TERMINATE_PROCESS = &s3Fj4
+
+var StepConfig = &sfV4O
+var StepConfig_Name = &s09gu
+var StepConfig_ActionOnFailure = &stGHW
+var StepConfig_HadoopJarStep = &sw9zp
+var StepConfig_StepMonitoringConfiguration = &smJpD
+
+var _StepConfigList = &shIzm
+var _StepConfigList_member = &s5QM1
+
+var StepDetail = &sYidY
+var StepDetail_StepConfig = &snzIS
+var StepDetail_ExecutionStatusDetail = &s6AIN
+
+var _StepDetailList = &sYwzW
+var _StepDetailList_member = &sHrPi
+
+var StepExecutionState = &sgQq7
+var StepExecutionState_PENDING = &siplS
+var StepExecutionState_RUNNING = &s6ZTr
+var StepExecutionState_CONTINUE = &sKiCu
+var StepExecutionState_COMPLETED = &srZb5
+var StepExecutionState_CANCELLED = &sq02c
+var StepExecutionState_FAILED = &sr8ve
+var StepExecutionState_INTERRUPTED = &s2HOy
+
+var StepExecutionStatusDetail = &s8q5u
+var StepExecutionStatusDetail_State = &sZtRT
+var StepExecutionStatusDetail_CreationDateTime = &sXiyN
+var StepExecutionStatusDetail_StartDateTime = &sEOzR
+var StepExecutionStatusDetail_EndDateTime = &si0TB
+var StepExecutionStatusDetail_LastStateChangeReason = &s86aO
+
+var _StepId = &spujO
+
+var _StepIdsList = &sLd8N
+var _StepIdsList_member = &skY5r
+
+var StepMonitoringConfiguration = &sJzPd
+var StepMonitoringConfiguration_S3MonitoringConfiguration = &sLs9P
+
+var StepState = &sYJdq
+var StepState_PENDING = &srF7n
+var StepState_CANCEL_PENDING = &su9EK
+var StepState_RUNNING = &s3Wwg
+var StepState_COMPLETED = &s1I3I
+var StepState_CANCELLED = &serQo
+var StepState_FAILED = &sMUbj
+var StepState_INTERRUPTED = &sqDzX
+
+var StepStateChangeReason = &sT6Ea
+var StepStateChangeReason_Code = &sKa74
+var StepStateChangeReason_Message = &sTYsf
+
+var StepStateChangeReasonCode = &swqym
+var StepStateChangeReasonCode_NONE = &sGmUD
+
+var _StepStateList = &s5OyJ
+var _StepStateList_member = &sJFY4
+
+var StepStatus = &sl4Td
+var StepStatus_State = &sy2Jo
+var StepStatus_StateChangeReason = &swgnd
+var StepStatus_FailureDetails = &sMUDO
+var StepStatus_Timeline = &sIObB
+
+var StepSummary = &sif6A
+var StepSummary_Id = &sL5yO
+var StepSummary_Name = &sptMZ
+var StepSummary_Config = &std92
+var StepSummary_ActionOnFailure = &sB0Uy
+var StepSummary_Status = &sc2eK
+var StepSummary_LogUri = &s8ySe
+var StepSummary_EncryptionKeyArn = &sstSS
+var StepSummary_AdditionalInfo = &sekjf
+
+var _StepSummaryList = &s2N27
+var _StepSummaryList_member = &sOLMi
+
+var StepTimeline = &s8yXy
+var StepTimeline_CreationDateTime = &sRYGN
+var StepTimeline_StartDateTime = &s9WeX
+var StepTimeline_EndDateTime = &s3eGc
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var Studio = &s1B9Z
+var Studio_StudioId = &sqoI0
+var Studio_StudioArn = &sl8vI
+var Studio_Name = &seI44
+var Studio_Description = &sAFci
+var Studio_AuthMode = &saQYH
+var Studio_VpcId = &sAvKa
+var Studio_SubnetIds = &sF4Dv
+var Studio_ServiceRole = &sgjUQ
+var Studio_UserRole = &s9nGb
+var Studio_WorkspaceSecurityGroupId = &soPfq
+var Studio_EngineSecurityGroupId = &sEDfn
+var Studio_Url = &suqYY
+var Studio_CreationTime = &svHPS
+var Studio_DefaultS3Location = &sdcLq
+var Studio_IdpAuthUrl = &snCUQ
+var Studio_IdpRelayStateParameterName = &sFVFu
+var Studio_Tags = &sDnLg
+var Studio_IdcInstanceArn = &snIae
+var Studio_TrustedIdentityPropagationEnabled = &sbQ4l
+var Studio_IdcUserAssignment = &sgfy2
+var Studio_EncryptionKeyArn = &sOlZz
+
+var StudioSummary = &ssUkv
+var StudioSummary_StudioId = &s00pP
+var StudioSummary_Name = &sHOv1
+var StudioSummary_VpcId = &s2xvm
+var StudioSummary_Description = &sYadq
+var StudioSummary_Url = &sJaPH
+var StudioSummary_AuthMode = &sr1SH
+var StudioSummary_CreationTime = &sP4To
+
+var _StudioSummaryList = &sjF0y
+var _StudioSummaryList_member = &sJAr8
+
+var _SubnetIdList = &sbXvG
+var _SubnetIdList_member = &sxg2m
+
+var SupportedInstanceType = &s9zEw
+var SupportedInstanceType_Type = &syymd
+var SupportedInstanceType_MemoryGB = &sKL7H
+var SupportedInstanceType_StorageGB = &sGQTA
+var SupportedInstanceType_VCPU = &sh8wJ
+var SupportedInstanceType_Is64BitsOnly = &s3cyx
+var SupportedInstanceType_InstanceFamilyId = &sGbEP
+var SupportedInstanceType_EbsOptimizedAvailable = &s5aSP
+var SupportedInstanceType_EbsOptimizedByDefault = &sSVgv
+var SupportedInstanceType_NumberOfDisks = &saP5F
+var SupportedInstanceType_EbsStorageOnly = &sanbo
+var SupportedInstanceType_Architecture = &sOQa7
+
+var _SupportedInstanceTypesList = &sXADw
+var _SupportedInstanceTypesList_member = &szuTy
+
+var SupportedProductConfig = &sd1Qm
+var SupportedProductConfig_Name = &sXcXZ
+var SupportedProductConfig_Args = &sOYLt
+
+var _SupportedProductsList = &sJ7uZ
+var _SupportedProductsList_member = &sQFZP
+
+var SystemTable = &saBoN
+var SystemTable_TableType = &sJt8l
+var SystemTable_Status = &sPiv2
+var SystemTable_StatusReason = &s0wVw
+
+var _SystemTableList = &sjCeu
+var _SystemTableList_member = &soiYQ
+
+var SystemTablesConfiguration = &sYMNU
+var SystemTablesConfiguration_Platform = &sIaNW
+var SystemTablesConfiguration_SystemTables = &sPQSw
+var SystemTablesConfiguration_EncryptionConfiguration = &sNMzq
+
+var _SystemTablesConfigurationList = &sRuVH
+var _SystemTablesConfigurationList_member = &sE29z
+
+var SystemTablesConfigurationSummary = &sHn05
+var SystemTablesConfigurationSummary_Platform = &s9frw
+var SystemTablesConfigurationSummary_SystemTables = &sAFwW
+var SystemTablesConfigurationSummary_EncryptionConfiguration = &ses5P
+var SystemTablesConfigurationSummary_Tables = &sg3gA
+
+var _SystemTablesConfigurationSummaryList = &s62nx
+var _SystemTablesConfigurationSummaryList_member = &sZlp6
+
+var SystemTablesEncryptionConfiguration = &svG9X
+var SystemTablesEncryptionConfiguration_KmsKeyArn = &s1HcB
+
+var SystemTablesMode = &sH1iL
+var SystemTablesMode_ALL = &sTW0p
+var SystemTablesMode_NONE = &smn0C
+
+var SystemTablesPlatform = &sS108
+var SystemTablesPlatform_EMR_EC2 = &slREn
+var SystemTablesPlatform_EMR_SERVERLESS = &sngqS
+var SystemTablesPlatform_EMR_EKS = &s89zW
+
+var SystemTablesSelection = &sRhGX
+var SystemTablesSelection_Mode = &sm18F
+
+var SystemTableStatus = &sSd3C
+var SystemTableStatus_DISABLED = &sH40B
+var SystemTableStatus_PROVISIONING = &sNBVT
+var SystemTableStatus_ACTIVE = &sKakq
+var SystemTableStatus_FAILED = &siArM
+
+var _SystemTableStatusReason = &slZNC
+
+var SystemTableType = &sPK1b
+var SystemTableType_JOB_RUNS = &s6x54
+var SystemTableType_JOB_LIFECYCLE = &s3brr
+var SystemTableType_SESSIONS = &srsQz
+var SystemTableType_SESSION_LIFECYCLE = &sOFem
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _ThroughputVal = &sXLBA
+
+var Unit = &s63xF
+var Unit_NONE = &sopVs
+var Unit_SECONDS = &sfyEy
+var Unit_MICRO_SECONDS = &spxky
+var Unit_MILLI_SECONDS = &szAaN
+var Unit_BYTES = &sXcV9
+var Unit_KILO_BYTES = &s7dKm
+var Unit_MEGA_BYTES = &sRYJa
+var Unit_GIGA_BYTES = &sD04u
+var Unit_TERA_BYTES = &sHQ01
+var Unit_BITS = &sshAj
+var Unit_KILO_BITS = &syEnk
+var Unit_MEGA_BITS = &sqUTP
+var Unit_GIGA_BITS = &sr7Lo
+var Unit_TERA_BITS = &sjPiF
+var Unit_PERCENT = &scTwe
+var Unit_COUNT = &smawF
+var Unit_BYTES_PER_SECOND = &spJ1t
+var Unit_KILO_BYTES_PER_SECOND = &sf5IT
+var Unit_MEGA_BYTES_PER_SECOND = &sK6kx
+var Unit_GIGA_BYTES_PER_SECOND = &s87sq
+var Unit_TERA_BYTES_PER_SECOND = &svXKb
+var Unit_BITS_PER_SECOND = &sp0qh
+var Unit_KILO_BITS_PER_SECOND = &s0VRi
+var Unit_MEGA_BITS_PER_SECOND = &stSJ8
+var Unit_GIGA_BITS_PER_SECOND = &sID9s
+var Unit_TERA_BITS_PER_SECOND = &sR9RR
+var Unit_COUNT_PER_SECOND = &sLfzZ
+
+var _UriString = &sYbkE
+
+var UsernamePassword = &sxeTE
+var UsernamePassword_Username = &srFGN
+var UsernamePassword_Password = &sAtLP
+
+var _UtilizationPerformanceIndexInteger = &s3kiM
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var VolumeSpecification = &sIfGl
+var VolumeSpecification_VolumeType = &sYAwX
+var VolumeSpecification_Iops = &sKphY
+var VolumeSpecification_SizeInGB = &sOHpW
+var VolumeSpecification_Throughput = &sLAIb
+
+var _WholeNumber = &sqF5r
+
+var _XmlString = &sQWlj
+
+var _XmlStringList = &sCnu4
+var _XmlStringList_member = &snMYv
+
+var _XmlStringMaxLen256 = &sPOEP
+
+var _XmlStringMaxLen256List = &sIrGA
+var _XmlStringMaxLen256List_member = &sBYJn
+
+var AddInstanceFleetInput = &ssUDy
+var AddInstanceFleetInput_ClusterId = &szm6j
+var AddInstanceFleetInput_InstanceFleet = &s081C
+
+var AddInstanceFleetOutput = &sRP6j
+var AddInstanceFleetOutput_ClusterId = &sSQ8p
+var AddInstanceFleetOutput_InstanceFleetId = &s1m45
+var AddInstanceFleetOutput_ClusterArn = &ss1MU
+
+var AddInstanceGroupsInput = &sA0aW
+var AddInstanceGroupsInput_InstanceGroups = &spzaB
+var AddInstanceGroupsInput_JobFlowId = &sWJ5o
+
+var AddInstanceGroupsOutput = &skCcj
+var AddInstanceGroupsOutput_JobFlowId = &sHVyl
+var AddInstanceGroupsOutput_InstanceGroupIds = &sFwY1
+var AddInstanceGroupsOutput_ClusterArn = &snKDA
+
+var AddJobFlowStepsInput = &sepWu
+var AddJobFlowStepsInput_JobFlowId = &sPhWW
+var AddJobFlowStepsInput_Steps = &sH1Bp
+var AddJobFlowStepsInput_ExecutionRoleArn = &s76J5
+
+var AddJobFlowStepsOutput = &sqK99
+var AddJobFlowStepsOutput_StepIds = &sZ8jv
+
+var AddTagsInput = &soJaL
+var AddTagsInput_ResourceId = &sUZ1R
+var AddTagsInput_Tags = &sy8kr
+var AddTagsInput_ClusterId = &sedSa
+
+var AddTagsOutput = &sH4Ro
+
+var CancelStepsInput = &sxAdY
+var CancelStepsInput_ClusterId = &slY2l
+var CancelStepsInput_StepIds = &svF7s
+var CancelStepsInput_StepCancellationOption = &sAUe3
+
+var CancelStepsOutput = &s2ufH
+var CancelStepsOutput_CancelStepsInfoList = &shjr3
+
+var CreatePersistentAppUIInput = &sg4jM
+var CreatePersistentAppUIInput_TargetResourceArn = &sgzTX
+var CreatePersistentAppUIInput_EMRContainersConfig = &sCfRe
+var CreatePersistentAppUIInput_Tags = &sslSQ
+var CreatePersistentAppUIInput_XReferer = &shgeE
+var CreatePersistentAppUIInput_ProfilerType = &sDkwF
+
+var CreatePersistentAppUIOutput = &sYPE1
+var CreatePersistentAppUIOutput_PersistentAppUIId = &sDmzn
+var CreatePersistentAppUIOutput_RuntimeRoleEnabledCluster = &sqvuy
+
+var CreateSecurityConfigurationInput = &scax0
+var CreateSecurityConfigurationInput_Name = &s26lr
+var CreateSecurityConfigurationInput_SecurityConfiguration = &s3bS2
+
+var CreateSecurityConfigurationOutput = &spEbm
+var CreateSecurityConfigurationOutput_Name = &sExqo
+var CreateSecurityConfigurationOutput_CreationDateTime = &s0FqG
+
+var CreateStudioInput = &scin5
+var CreateStudioInput_Name = &sL60A
+var CreateStudioInput_Description = &ssxC9
+var CreateStudioInput_AuthMode = &sB7NR
+var CreateStudioInput_VpcId = &spdi6
+var CreateStudioInput_SubnetIds = &suOkV
+var CreateStudioInput_ServiceRole = &s6aE4
+var CreateStudioInput_UserRole = &s5fiG
+var CreateStudioInput_WorkspaceSecurityGroupId = &ssNYb
+var CreateStudioInput_EngineSecurityGroupId = &sB2WK
+var CreateStudioInput_DefaultS3Location = &szlYi
+var CreateStudioInput_IdpAuthUrl = &sFYKA
+var CreateStudioInput_IdpRelayStateParameterName = &sMl9m
+var CreateStudioInput_Tags = &ssbIf
+var CreateStudioInput_TrustedIdentityPropagationEnabled = &sAkhA
+var CreateStudioInput_IdcUserAssignment = &sXNKz
+var CreateStudioInput_IdcInstanceArn = &sXz83
+var CreateStudioInput_EncryptionKeyArn = &sfAxU
+
+var CreateStudioOutput = &sks1D
+var CreateStudioOutput_StudioId = &sjAQK
+var CreateStudioOutput_Url = &sx743
+
+var CreateStudioSessionMappingInput = &s4HjJ
+var CreateStudioSessionMappingInput_StudioId = &sT7ur
+var CreateStudioSessionMappingInput_IdentityId = &sYQ2R
+var CreateStudioSessionMappingInput_IdentityName = &sCqxP
+var CreateStudioSessionMappingInput_IdentityType = &sdLR4
+var CreateStudioSessionMappingInput_SessionPolicyArn = &s1Jp9
+
+var DeleteSecurityConfigurationInput = &sNlWg
+var DeleteSecurityConfigurationInput_Name = &sOLC1
+
+var DeleteSecurityConfigurationOutput = &sie2S
+
+var DeleteStudioInput = &sa25r
+var DeleteStudioInput_StudioId = &slbvN
+
+var DeleteStudioSessionMappingInput = &szG4r
+var DeleteStudioSessionMappingInput_StudioId = &sj7vP
+var DeleteStudioSessionMappingInput_IdentityId = &s4pIK
+var DeleteStudioSessionMappingInput_IdentityName = &svya0
+var DeleteStudioSessionMappingInput_IdentityType = &syhrY
+
+var DescribeClusterInput = &sfBxt
+var DescribeClusterInput_ClusterId = &svu89
+
+var DescribeClusterOutput = &svBoa
+var DescribeClusterOutput_Cluster = &sYxbw
+
+var DescribeJobFlowsInput = &sm34I
+var DescribeJobFlowsInput_CreatedAfter = &sra1S
+var DescribeJobFlowsInput_CreatedBefore = &skiJn
+var DescribeJobFlowsInput_JobFlowIds = &sKJTt
+var DescribeJobFlowsInput_JobFlowStates = &slDGi
+
+var DescribeJobFlowsOutput = &shljp
+var DescribeJobFlowsOutput_JobFlows = &sKeZF
+
+var DescribeNotebookExecutionInput = &sOTrf
+var DescribeNotebookExecutionInput_NotebookExecutionId = &sf18e
+
+var DescribeNotebookExecutionOutput = &s0IRL
+var DescribeNotebookExecutionOutput_NotebookExecution = &skVAx
+
+var DescribePersistentAppUIInput = &swhpK
+var DescribePersistentAppUIInput_PersistentAppUIId = &srCWp
+
+var DescribePersistentAppUIOutput = &sgFMF
+var DescribePersistentAppUIOutput_PersistentAppUI = &sxOh3
+
+var DescribeReleaseLabelInput = &smqQb
+var DescribeReleaseLabelInput_ReleaseLabel = &sxQbz
+var DescribeReleaseLabelInput_NextToken = &s9qFZ
+var DescribeReleaseLabelInput_MaxResults = &slPBb
+
+var DescribeReleaseLabelOutput = &sGdsi
+var DescribeReleaseLabelOutput_ReleaseLabel = &skRHh
+var DescribeReleaseLabelOutput_Applications = &sG5KP
+var DescribeReleaseLabelOutput_NextToken = &stSla
+var DescribeReleaseLabelOutput_AvailableOSReleases = &smzgk
+
+var DescribeSecurityConfigurationInput = &s10wK
+var DescribeSecurityConfigurationInput_Name = &sJlMN
+
+var DescribeSecurityConfigurationOutput = &syRhp
+var DescribeSecurityConfigurationOutput_Name = &sIncf
+var DescribeSecurityConfigurationOutput_SecurityConfiguration = &suUbg
+var DescribeSecurityConfigurationOutput_CreationDateTime = &s4eFU
+
+var DescribeStepInput = &sZNfi
+var DescribeStepInput_ClusterId = &sdD4q
+var DescribeStepInput_StepId = &sQclk
+
+var DescribeStepOutput = &s1Lbn
+var DescribeStepOutput_Step = &sQu4s
+
+var DescribeStudioInput = &s7wm4
+var DescribeStudioInput_StudioId = &sUFYn
+
+var DescribeStudioOutput = &sXXFf
+var DescribeStudioOutput_Studio = &s2T8H
+
+var GetAutoTerminationPolicyInput = &s8EYt
+var GetAutoTerminationPolicyInput_ClusterId = &sdHQO
+
+var GetAutoTerminationPolicyOutput = &sInW9
+var GetAutoTerminationPolicyOutput_AutoTerminationPolicy = &sJCxv
+
+var GetBlockPublicAccessConfigurationInput = &se9uM
+
+var GetBlockPublicAccessConfigurationOutput = &sb9p3
+var GetBlockPublicAccessConfigurationOutput_BlockPublicAccessConfiguration = &sIonT
+var GetBlockPublicAccessConfigurationOutput_BlockPublicAccessConfigurationMetadata = &soHun
+
+var GetClusterSessionCredentialsInput = &s9Ide
+var GetClusterSessionCredentialsInput_ClusterId = &sutXJ
+var GetClusterSessionCredentialsInput_ExecutionRoleArn = &sygCU
+
+var GetClusterSessionCredentialsOutput = &s7ZoR
+var GetClusterSessionCredentialsOutput_Credentials = &sgESZ
+var GetClusterSessionCredentialsOutput_ExpiresAt = &sgoai
+
+var GetManagedScalingPolicyInput = &so8vj
+var GetManagedScalingPolicyInput_ClusterId = &sz2NK
+
+var GetManagedScalingPolicyOutput = &sY0Q3
+var GetManagedScalingPolicyOutput_ManagedScalingPolicy = &sM0Jy
+
+var GetOnClusterAppUIPresignedURLInput = &sAi4e
+var GetOnClusterAppUIPresignedURLInput_ClusterId = &szKjH
+var GetOnClusterAppUIPresignedURLInput_OnClusterAppUIType = &sjcI3
+var GetOnClusterAppUIPresignedURLInput_ApplicationId = &s7qEr
+var GetOnClusterAppUIPresignedURLInput_DryRun = &sZf4A
+var GetOnClusterAppUIPresignedURLInput_ExecutionRoleArn = &sTWhn
+
+var GetOnClusterAppUIPresignedURLOutput = &slGOj
+var GetOnClusterAppUIPresignedURLOutput_PresignedURLReady = &sjP85
+var GetOnClusterAppUIPresignedURLOutput_PresignedURL = &sEQUg
+
+var GetPersistentAppUIPresignedURLInput = &sJrP5
+var GetPersistentAppUIPresignedURLInput_PersistentAppUIId = &scdGB
+var GetPersistentAppUIPresignedURLInput_PersistentAppUIType = &sG52R
+var GetPersistentAppUIPresignedURLInput_ApplicationId = &s6knu
+var GetPersistentAppUIPresignedURLInput_AuthProxyCall = &sYvoS
+var GetPersistentAppUIPresignedURLInput_ExecutionRoleArn = &sNRZL
+
+var GetPersistentAppUIPresignedURLOutput = &snTSv
+var GetPersistentAppUIPresignedURLOutput_PresignedURLReady = &setWN
+var GetPersistentAppUIPresignedURLOutput_PresignedURL = &sSnRH
+
+var GetSessionEndpointInput = &sxv6W
+var GetSessionEndpointInput_ClusterId = &sX2a5
+var GetSessionEndpointInput_SessionId = &s6UwR
+
+var GetSessionEndpointOutput = &sSA7d
+var GetSessionEndpointOutput_Endpoint = &s05tP
+var GetSessionEndpointOutput_AuthToken = &snoEu
+var GetSessionEndpointOutput_AuthTokenExpirationTime = &sbYlx
+var GetSessionEndpointOutput_Credentials = &sodT3
+
+var GetSessionInput = &sIybz
+var GetSessionInput_ClusterId = &s5xxU
+var GetSessionInput_SessionId = &sX7iV
+
+var GetSessionOutput = &sUlC4
+var GetSessionOutput_Session = &styab
+
+var GetStudioSessionMappingInput = &s1JkW
+var GetStudioSessionMappingInput_StudioId = &sfC2Z
+var GetStudioSessionMappingInput_IdentityId = &sc2af
+var GetStudioSessionMappingInput_IdentityName = &s6gCr
+var GetStudioSessionMappingInput_IdentityType = &sGHD9
+
+var GetStudioSessionMappingOutput = &sjYIZ
+var GetStudioSessionMappingOutput_SessionMapping = &sAAt4
+
+var GetSystemTablesConfigurationInput = &s1POy
+var GetSystemTablesConfigurationInput_Platform = &sr2sq
+
+var GetSystemTablesConfigurationOutput = &sq2Rj
+var GetSystemTablesConfigurationOutput_Configurations = &sJwqd
+
+var ListBootstrapActionsInput = &s8MJ6
+var ListBootstrapActionsInput_ClusterId = &sFTvF
+var ListBootstrapActionsInput_Marker = &sOwXo
+
+var ListBootstrapActionsOutput = &sQh3a
+var ListBootstrapActionsOutput_BootstrapActions = &so83L
+var ListBootstrapActionsOutput_Marker = &s9ERP
+
+var ListClustersInput = &sABpe
+var ListClustersInput_CreatedAfter = &sQ5oR
+var ListClustersInput_CreatedBefore = &s8wDq
+var ListClustersInput_ClusterStates = &s7QA5
+var ListClustersInput_Marker = &s632I
+
+var ListClustersOutput = &scbWH
+var ListClustersOutput_Clusters = &s7dSH
+var ListClustersOutput_Marker = &sJaCF
+
+var ListInstanceFleetsInput = &sHtkX
+var ListInstanceFleetsInput_ClusterId = &sJVvw
+var ListInstanceFleetsInput_Marker = &s6Rwz
+
+var ListInstanceFleetsOutput = &sFPkb
+var ListInstanceFleetsOutput_InstanceFleets = &s7Cmo
+var ListInstanceFleetsOutput_Marker = &s15be
+
+var ListInstanceGroupsInput = &scgxX
+var ListInstanceGroupsInput_ClusterId = &sPpht
+var ListInstanceGroupsInput_Marker = &sLl1H
+
+var ListInstanceGroupsOutput = &spsw9
+var ListInstanceGroupsOutput_InstanceGroups = &sXF7P
+var ListInstanceGroupsOutput_Marker = &sN7Nq
+
+var ListInstancesInput = &sePGg
+var ListInstancesInput_ClusterId = &srFIh
+var ListInstancesInput_InstanceGroupId = &sfwYK
+var ListInstancesInput_InstanceGroupTypes = &s1vI7
+var ListInstancesInput_InstanceFleetId = &sLqYp
+var ListInstancesInput_InstanceFleetType = &scwqt
+var ListInstancesInput_InstanceStates = &sjGjF
+var ListInstancesInput_Marker = &snhKV
+
+var ListInstancesOutput = &sAuet
+var ListInstancesOutput_Instances = &sN3dE
+var ListInstancesOutput_Marker = &sig9g
+
+var ListNotebookExecutionsInput = &su9De
+var ListNotebookExecutionsInput_EditorId = &s3KwU
+var ListNotebookExecutionsInput_Status = &sBdR3
+var ListNotebookExecutionsInput_From = &sqks4
+var ListNotebookExecutionsInput_To = &slylr
+var ListNotebookExecutionsInput_Marker = &sw6kZ
+var ListNotebookExecutionsInput_ExecutionEngineId = &s3q68
+
+var ListNotebookExecutionsOutput = &sIo3h
+var ListNotebookExecutionsOutput_NotebookExecutions = &skUNO
+var ListNotebookExecutionsOutput_Marker = &smN1u
+
+var ListReleaseLabelsInput = &sFwep
+var ListReleaseLabelsInput_Filters = &s1c5F
+var ListReleaseLabelsInput_NextToken = &s7NwJ
+var ListReleaseLabelsInput_MaxResults = &sQ7DQ
+
+var ListReleaseLabelsOutput = &s9cFj
+var ListReleaseLabelsOutput_ReleaseLabels = &syFId
+var ListReleaseLabelsOutput_NextToken = &stWKr
+
+var ListSecurityConfigurationsInput = &sMgIg
+var ListSecurityConfigurationsInput_Marker = &sz1jZ
+
+var ListSecurityConfigurationsOutput = &s5xiX
+var ListSecurityConfigurationsOutput_SecurityConfigurations = &sCabv
+var ListSecurityConfigurationsOutput_Marker = &sSXGa
+
+var ListSessionsInput = &scbS0
+var ListSessionsInput_ClusterId = &siyY3
+var ListSessionsInput_SessionStates = &snuw7
+var ListSessionsInput_NextToken = &s2x3P
+var ListSessionsInput_MaxResults = &s5KOi
+
+var ListSessionsOutput = &sfEWh
+var ListSessionsOutput_Sessions = &sFjif
+var ListSessionsOutput_NextToken = &sHdqR
+
+var ListStepsInput = &sn3pr
+var ListStepsInput_ClusterId = &s1aRm
+var ListStepsInput_StepStates = &sQHXk
+var ListStepsInput_StepIds = &sPYS3
+var ListStepsInput_Marker = &sjI4x
+
+var ListStepsOutput = &sf4lM
+var ListStepsOutput_Steps = &sAraW
+var ListStepsOutput_Marker = &sWqVA
+
+var ListStudioSessionMappingsInput = &sGeon
+var ListStudioSessionMappingsInput_StudioId = &sF6fr
+var ListStudioSessionMappingsInput_IdentityType = &snYxE
+var ListStudioSessionMappingsInput_Marker = &sbsnN
+
+var ListStudioSessionMappingsOutput = &sCXrA
+var ListStudioSessionMappingsOutput_SessionMappings = &s6KGS
+var ListStudioSessionMappingsOutput_Marker = &s7pL8
+
+var ListStudiosInput = &sNcf0
+var ListStudiosInput_Marker = &s717b
+
+var ListStudiosOutput = &sIARU
+var ListStudiosOutput_Studios = &sgM60
+var ListStudiosOutput_Marker = &sHDqy
+
+var ListSupportedInstanceTypesInput = &sVaZr
+var ListSupportedInstanceTypesInput_ReleaseLabel = &snpkz
+var ListSupportedInstanceTypesInput_Marker = &sUawj
+
+var ListSupportedInstanceTypesOutput = &sCx4k
+var ListSupportedInstanceTypesOutput_SupportedInstanceTypes = &sZ7Hm
+var ListSupportedInstanceTypesOutput_Marker = &strla
+
+var ModifyClusterInput = &shpKQ
+var ModifyClusterInput_ClusterId = &sksow
+var ModifyClusterInput_StepConcurrencyLevel = &swqwW
+var ModifyClusterInput_ExtendedSupport = &sLpmJ
+
+var ModifyClusterOutput = &spGa7
+var ModifyClusterOutput_StepConcurrencyLevel = &sRnGb
+var ModifyClusterOutput_ExtendedSupport = &slyAU
+
+var ModifyInstanceFleetInput = &s5GRx
+var ModifyInstanceFleetInput_ClusterId = &s3y9p
+var ModifyInstanceFleetInput_InstanceFleet = &sCKfy
+
+var ModifyInstanceGroupsInput = &svNfy
+var ModifyInstanceGroupsInput_ClusterId = &sYnis
+var ModifyInstanceGroupsInput_InstanceGroups = &s9oeD
+
+var PutAutoScalingPolicyInput = &sp57z
+var PutAutoScalingPolicyInput_ClusterId = &sf6Bj
+var PutAutoScalingPolicyInput_InstanceGroupId = &sOcho
+var PutAutoScalingPolicyInput_AutoScalingPolicy = &s5dXD
+
+var PutAutoScalingPolicyOutput = &stkoF
+var PutAutoScalingPolicyOutput_ClusterId = &sBCpE
+var PutAutoScalingPolicyOutput_InstanceGroupId = &sYH7R
+var PutAutoScalingPolicyOutput_AutoScalingPolicy = &sCF1T
+var PutAutoScalingPolicyOutput_ClusterArn = &sndji
+
+var PutAutoTerminationPolicyInput = &sngOE
+var PutAutoTerminationPolicyInput_ClusterId = &s8tj0
+var PutAutoTerminationPolicyInput_AutoTerminationPolicy = &sG29j
+
+var PutAutoTerminationPolicyOutput = &sJRX3
+
+var PutBlockPublicAccessConfigurationInput = &s6uno
+var PutBlockPublicAccessConfigurationInput_BlockPublicAccessConfiguration = &sveSc
+
+var PutBlockPublicAccessConfigurationOutput = &sSpaz
+
+var PutManagedScalingPolicyInput = &sNtxX
+var PutManagedScalingPolicyInput_ClusterId = &sbQA3
+var PutManagedScalingPolicyInput_ManagedScalingPolicy = &sLbpv
+
+var PutManagedScalingPolicyOutput = &swM23
+
+var PutSystemTablesConfigurationInput = &sTZSX
+var PutSystemTablesConfigurationInput_Platforms = &sRK4f
+
+var PutSystemTablesConfigurationOutput = &sbEQr
+var PutSystemTablesConfigurationOutput_Configurations = &senZU
+
+var RemoveAutoScalingPolicyInput = &sfjfM
+var RemoveAutoScalingPolicyInput_ClusterId = &sFzFk
+var RemoveAutoScalingPolicyInput_InstanceGroupId = &sbooo
+
+var RemoveAutoScalingPolicyOutput = &s17q9
+
+var RemoveAutoTerminationPolicyInput = &sxQmL
+var RemoveAutoTerminationPolicyInput_ClusterId = &sPyuU
+
+var RemoveAutoTerminationPolicyOutput = &saxqE
+
+var RemoveManagedScalingPolicyInput = &s3Vgu
+var RemoveManagedScalingPolicyInput_ClusterId = &sm6IW
+
+var RemoveManagedScalingPolicyOutput = &sjtbM
+
+var RemoveTagsInput = &sN8Ok
+var RemoveTagsInput_ResourceId = &sBQvZ
+var RemoveTagsInput_TagKeys = &sNZXZ
+var RemoveTagsInput_ClusterId = &suSld
+
+var RemoveTagsOutput = &sYDWz
+
+var RunJobFlowInput = &sD2VG
+var RunJobFlowInput_Name = &ssnpc
+var RunJobFlowInput_LogUri = &sMQBy
+var RunJobFlowInput_LogEncryptionKmsKeyId = &sUS8s
+var RunJobFlowInput_AdditionalInfo = &st98I
+var RunJobFlowInput_AmiVersion = &saRkV
+var RunJobFlowInput_ReleaseLabel = &sU3s4
+var RunJobFlowInput_Instances = &sV3aM
+var RunJobFlowInput_Steps = &sqi2d
+var RunJobFlowInput_StepExecutionRoleArn = &sy9LU
+var RunJobFlowInput_BootstrapActions = &sU4Cf
+var RunJobFlowInput_SupportedProducts = &s61dK
+var RunJobFlowInput_NewSupportedProducts = &sUgZb
+var RunJobFlowInput_Applications = &sqUDZ
+var RunJobFlowInput_Configurations = &sKuwm
+var RunJobFlowInput_VisibleToAllUsers = &sBDpf
+var RunJobFlowInput_JobFlowRole = &sfoTz
+var RunJobFlowInput_ServiceRole = &sVeuX
+var RunJobFlowInput_Tags = &sPMUb
+var RunJobFlowInput_SecurityConfiguration = &sUlp5
+var RunJobFlowInput_AutoScalingRole = &s6Ze3
+var RunJobFlowInput_ScaleDownBehavior = &sVUdu
+var RunJobFlowInput_CustomAmiId = &sl4gk
+var RunJobFlowInput_EbsRootVolumeSize = &sQJcT
+var RunJobFlowInput_RepoUpgradeOnBoot = &sMdzw
+var RunJobFlowInput_KerberosAttributes = &sg5iX
+var RunJobFlowInput_StepConcurrencyLevel = &sPsGj
+var RunJobFlowInput_ManagedScalingPolicy = &soOcT
+var RunJobFlowInput_PlacementGroupConfigs = &s7RTV
+var RunJobFlowInput_AutoTerminationPolicy = &somPT
+var RunJobFlowInput_OSReleaseLabel = &sw9xQ
+var RunJobFlowInput_EbsRootVolumeIops = &sLRv0
+var RunJobFlowInput_EbsRootVolumeThroughput = &sOdbh
+var RunJobFlowInput_ExtendedSupport = &s3Zg6
+var RunJobFlowInput_MonitoringConfiguration = &siVzl
+var RunJobFlowInput_SessionEnabled = &sS7sS
+
+var RunJobFlowOutput = &sMZbU
+var RunJobFlowOutput_JobFlowId = &satGA
+var RunJobFlowOutput_ClusterArn = &sSJj9
+
+var SetKeepJobFlowAliveWhenNoStepsInput = &sXN8W
+var SetKeepJobFlowAliveWhenNoStepsInput_JobFlowIds = &sv3U7
+var SetKeepJobFlowAliveWhenNoStepsInput_KeepJobFlowAliveWhenNoSteps = &sGPCT
+
+var SetTerminationProtectionInput = &scwF7
+var SetTerminationProtectionInput_JobFlowIds = &sbP9L
+var SetTerminationProtectionInput_TerminationProtected = &sLCop
+
+var SetUnhealthyNodeReplacementInput = &sPZ96
+var SetUnhealthyNodeReplacementInput_JobFlowIds = &senJp
+var SetUnhealthyNodeReplacementInput_UnhealthyNodeReplacement = &sRluE
+
+var SetVisibleToAllUsersInput = &sMmPf
+var SetVisibleToAllUsersInput_JobFlowIds = &ste0N
+var SetVisibleToAllUsersInput_VisibleToAllUsers = &srE5X
+
+var StartNotebookExecutionInput = &syEhY
+var StartNotebookExecutionInput_EditorId = &seKad
+var StartNotebookExecutionInput_RelativePath = &shmaw
+var StartNotebookExecutionInput_NotebookExecutionName = &sulGO
+var StartNotebookExecutionInput_NotebookParams = &sbbQY
+var StartNotebookExecutionInput_ExecutionEngine = &spqGK
+var StartNotebookExecutionInput_ServiceRole = &sWwpl
+var StartNotebookExecutionInput_NotebookInstanceSecurityGroupId = &sfgbM
+var StartNotebookExecutionInput_Tags = &so1eg
+var StartNotebookExecutionInput_NotebookS3Location = &sHQMT
+var StartNotebookExecutionInput_OutputNotebookS3Location = &sCeAy
+var StartNotebookExecutionInput_OutputNotebookFormat = &s7L1l
+var StartNotebookExecutionInput_EnvironmentVariables = &swMbn
+
+var StartNotebookExecutionOutput = &sd5GR
+var StartNotebookExecutionOutput_NotebookExecutionId = &sREjl
+
+var StartSessionInput = &s3cgF
+var StartSessionInput_Name = &sQnPU
+var StartSessionInput_ClusterId = &sfXWA
+var StartSessionInput_ExecutionRoleArn = &sk5Hb
+var StartSessionInput_EngineConfigurations = &sxdsl
+var StartSessionInput_MonitoringConfiguration = &sHHal
+var StartSessionInput_SessionIdleTimeoutInMinutes = &shn2E
+var StartSessionInput_ClientRequestToken = &szRUM
+var StartSessionInput_Tags = &salaO
+
+var StartSessionOutput = &sr9ki
+var StartSessionOutput_Id = &srSId
+var StartSessionOutput_ClusterId = &sPi30
+var StartSessionOutput_Arn = &sRHJR
+var StartSessionOutput_AccountId = &sEnVA
+var StartSessionOutput_State = &suoyb
+
+var StopNotebookExecutionInput = &sYNLG
+var StopNotebookExecutionInput_NotebookExecutionId = &sy0SD
+
+var TerminateJobFlowsInput = &sTGPW
+var TerminateJobFlowsInput_JobFlowIds = &sCOpe
+
+var TerminateSessionInput = &sf11Z
+var TerminateSessionInput_ClusterId = &svGWo
+var TerminateSessionInput_SessionId = &suCCV
+
+var TerminateSessionOutput = &sghKh
+var TerminateSessionOutput_ClusterId = &sJ2XG
+var TerminateSessionOutput_SessionId = &sr6dW
+var TerminateSessionOutput_State = &s9oSX
+
+var UpdateStudioInput = &sVBwE
+var UpdateStudioInput_StudioId = &s9dy6
+var UpdateStudioInput_Name = &ssrYA
+var UpdateStudioInput_Description = &svWGM
+var UpdateStudioInput_SubnetIds = &s2Q0H
+var UpdateStudioInput_DefaultS3Location = &sV7Sx
+var UpdateStudioInput_EncryptionKeyArn = &sblap
+
+var UpdateStudioSessionMappingInput = &sS0Dn
+var UpdateStudioSessionMappingInput_StudioId = &s2NGI
+var UpdateStudioSessionMappingInput_IdentityId = &skBp7
+var UpdateStudioSessionMappingInput_IdentityName = &sMA5x
+var UpdateStudioSessionMappingInput_IdentityType = &sp2ta
+var UpdateStudioSessionMappingInput_SessionPolicyArn = &sNPdZ
+
+var ElasticMapReduce = &smithy.ServiceSchema{Schema: &sItJN, Version: "2009-03-31"}

@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/redshiftserverless/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -25,19 +27,60 @@ type Association struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Association) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Association)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Association) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomDomainCertificateArn != nil {
+		s.WriteString(schemas.Association_customDomainCertificateArn, *v.CustomDomainCertificateArn)
+	}
+	if v.CustomDomainCertificateExpiryTime != nil {
+		s.WriteTime(schemas.Association_customDomainCertificateExpiryTime, *v.CustomDomainCertificateExpiryTime)
+	}
+	if v.CustomDomainName != nil {
+		s.WriteString(schemas.Association_customDomainName, *v.CustomDomainName)
+	}
+	if v.WorkgroupName != nil {
+		s.WriteString(schemas.Association_workgroupName, *v.WorkgroupName)
+	}
+}
+func (v *Association) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Association, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Association_customDomainCertificateArn:
+			v.CustomDomainCertificateArn = new(string)
+			return d.ReadString(schemas.Association_customDomainCertificateArn, v.CustomDomainCertificateArn)
+		case schemas.Association_customDomainCertificateExpiryTime:
+			v.CustomDomainCertificateExpiryTime = new(time.Time)
+			return d.ReadTime(schemas.Association_customDomainCertificateExpiryTime, v.CustomDomainCertificateExpiryTime)
+		case schemas.Association_customDomainName:
+			v.CustomDomainName = new(string)
+			return d.ReadString(schemas.Association_customDomainName, v.CustomDomainName)
+		case schemas.Association_workgroupName:
+			v.WorkgroupName = new(string)
+			return d.ReadString(schemas.Association_workgroupName, v.WorkgroupName)
+		}
+		return nil
+	})
+}
+
 // An array of key-value pairs to set for advanced control over Amazon Redshift
 // Serverless.
 type ConfigParameter struct {
 
 	// The key of the parameter. The options are auto_mv , datestyle ,
-	// enable_case_sensitive_identifier , enable_user_activity_logging , query_group ,
-	// search_path , require_ssl , use_fips_ssl , and either wlm_json_configuration or
-	// query monitoring metrics that let you define performance boundaries. You can
-	// either specify individual query monitoring metrics (such as max_scan_row_count ,
-	// max_query_execution_time ) or use wlm_json_configuration to define query queues
-	// with rules, but not both. If you're using wlm_json_configuration , the maximum
-	// size of parameterValue is 8000 characters. For more information about query
-	// monitoring rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
+	// enable_case_sensitive_identifier , enable_large_strings_opt_in ,
+	// enable_user_activity_logging , query_group , search_path , require_ssl ,
+	// use_fips_ssl , and either wlm_json_configuration or query monitoring metrics
+	// that let you define performance boundaries. You can either specify individual
+	// query monitoring metrics (such as max_scan_row_count , max_query_execution_time
+	// ) or use wlm_json_configuration to define query queues with rules, but not
+	// both. If you're using wlm_json_configuration , the maximum size of
+	// parameterValue is 8000 characters. For more information about query monitoring
+	// rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
 	//
 	// [Query monitoring metrics for Amazon Redshift Serverless]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
 	ParameterKey *string
@@ -46,6 +89,34 @@ type ConfigParameter struct {
 	ParameterValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConfigParameter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConfigParameter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConfigParameter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ParameterKey != nil {
+		s.WriteString(schemas.ConfigParameter_parameterKey, *v.ParameterKey)
+	}
+	if v.ParameterValue != nil {
+		s.WriteString(schemas.ConfigParameter_parameterValue, *v.ParameterValue)
+	}
+}
+func (v *ConfigParameter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConfigParameter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConfigParameter_parameterKey:
+			v.ParameterKey = new(string)
+			return d.ReadString(schemas.ConfigParameter_parameterKey, v.ParameterKey)
+		case schemas.ConfigParameter_parameterValue:
+			v.ParameterValue = new(string)
+			return d.ReadString(schemas.ConfigParameter_parameterValue, v.ParameterValue)
+		}
+		return nil
+	})
 }
 
 // The parameters that you can use to configure a [scheduled action] to create a snapshot. For more
@@ -79,6 +150,45 @@ type CreateSnapshotScheduleActionParameters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSnapshotScheduleActionParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSnapshotScheduleActionParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSnapshotScheduleActionParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.CreateSnapshotScheduleActionParameters_namespaceName, *v.NamespaceName)
+	}
+	if v.RetentionPeriod != nil {
+		s.WriteInt32(schemas.CreateSnapshotScheduleActionParameters_retentionPeriod, *v.RetentionPeriod)
+	}
+	if v.SnapshotNamePrefix != nil {
+		s.WriteString(schemas.CreateSnapshotScheduleActionParameters_snapshotNamePrefix, *v.SnapshotNamePrefix)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateSnapshotScheduleActionParameters_tags, v.Tags)
+	}
+}
+func (v *CreateSnapshotScheduleActionParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateSnapshotScheduleActionParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateSnapshotScheduleActionParameters_namespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.CreateSnapshotScheduleActionParameters_namespaceName, v.NamespaceName)
+		case schemas.CreateSnapshotScheduleActionParameters_retentionPeriod:
+			v.RetentionPeriod = new(int32)
+			return d.ReadInt32(schemas.CreateSnapshotScheduleActionParameters_retentionPeriod, v.RetentionPeriod)
+		case schemas.CreateSnapshotScheduleActionParameters_snapshotNamePrefix:
+			v.SnapshotNamePrefix = new(string)
+			return d.ReadString(schemas.CreateSnapshotScheduleActionParameters_snapshotNamePrefix, v.SnapshotNamePrefix)
+		case schemas.CreateSnapshotScheduleActionParameters_tags:
+			return deserializeTagList(d, schemas.CreateSnapshotScheduleActionParameters_tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // The VPC endpoint object.
 type Endpoint struct {
 
@@ -92,6 +202,39 @@ type Endpoint struct {
 	VpcEndpoints []VpcEndpoint
 
 	noSmithyDocumentSerde
+}
+
+func (v *Endpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Endpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Endpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Address != nil {
+		s.WriteString(schemas.Endpoint_address, *v.Address)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.Endpoint_port, *v.Port)
+	}
+	if v.VpcEndpoints != nil {
+		serializeVpcEndpointList(s, schemas.Endpoint_vpcEndpoints, v.VpcEndpoints)
+	}
+}
+func (v *Endpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Endpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Endpoint_address:
+			v.Address = new(string)
+			return d.ReadString(schemas.Endpoint_address, v.Address)
+		case schemas.Endpoint_port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.Endpoint_port, v.Port)
+		case schemas.Endpoint_vpcEndpoints:
+			return deserializeVpcEndpointList(d, schemas.Endpoint_vpcEndpoints, &v.VpcEndpoints)
+		}
+		return nil
+	})
 }
 
 // Information about an Amazon Redshift Serverless VPC endpoint.
@@ -132,6 +275,612 @@ type EndpointAccess struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EndpointAccess) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EndpointAccess)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EndpointAccess) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Address != nil {
+		s.WriteString(schemas.EndpointAccess_address, *v.Address)
+	}
+	if v.EndpointArn != nil {
+		s.WriteString(schemas.EndpointAccess_endpointArn, *v.EndpointArn)
+	}
+	if v.EndpointCreateTime != nil {
+		s.WriteTime(schemas.EndpointAccess_endpointCreateTime, *v.EndpointCreateTime)
+	}
+	if v.EndpointName != nil {
+		s.WriteString(schemas.EndpointAccess_endpointName, *v.EndpointName)
+	}
+	if v.EndpointStatus != nil {
+		s.WriteString(schemas.EndpointAccess_endpointStatus, *v.EndpointStatus)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.EndpointAccess_port, *v.Port)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdList(s, schemas.EndpointAccess_subnetIds, v.SubnetIds)
+	}
+	if v.VpcEndpoint != nil {
+		s.WriteStruct(schemas.EndpointAccess_vpcEndpoint)
+		v.VpcEndpoint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcSecurityGroups != nil {
+		serializeVpcSecurityGroupMembershipList(s, schemas.EndpointAccess_vpcSecurityGroups, v.VpcSecurityGroups)
+	}
+	if v.WorkgroupName != nil {
+		s.WriteString(schemas.EndpointAccess_workgroupName, *v.WorkgroupName)
+	}
+}
+func (v *EndpointAccess) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EndpointAccess, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EndpointAccess_address:
+			v.Address = new(string)
+			return d.ReadString(schemas.EndpointAccess_address, v.Address)
+		case schemas.EndpointAccess_endpointArn:
+			v.EndpointArn = new(string)
+			return d.ReadString(schemas.EndpointAccess_endpointArn, v.EndpointArn)
+		case schemas.EndpointAccess_endpointCreateTime:
+			v.EndpointCreateTime = new(time.Time)
+			return d.ReadTime(schemas.EndpointAccess_endpointCreateTime, v.EndpointCreateTime)
+		case schemas.EndpointAccess_endpointName:
+			v.EndpointName = new(string)
+			return d.ReadString(schemas.EndpointAccess_endpointName, v.EndpointName)
+		case schemas.EndpointAccess_endpointStatus:
+			v.EndpointStatus = new(string)
+			return d.ReadString(schemas.EndpointAccess_endpointStatus, v.EndpointStatus)
+		case schemas.EndpointAccess_port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.EndpointAccess_port, v.Port)
+		case schemas.EndpointAccess_subnetIds:
+			return deserializeSubnetIdList(d, schemas.EndpointAccess_subnetIds, &v.SubnetIds)
+		case schemas.EndpointAccess_vpcEndpoint:
+			v.VpcEndpoint = &VpcEndpoint{}
+			return v.VpcEndpoint.Deserialize(d)
+		case schemas.EndpointAccess_vpcSecurityGroups:
+			return deserializeVpcSecurityGroupMembershipList(d, schemas.EndpointAccess_vpcSecurityGroups, &v.VpcSecurityGroups)
+		case schemas.EndpointAccess_workgroupName:
+			v.WorkgroupName = new(string)
+			return d.ReadString(schemas.EndpointAccess_workgroupName, v.WorkgroupName)
+		}
+		return nil
+	})
+}
+
+// The configuration of Amazon Redshift Serverless with express configuration.
+type ExpressConfiguration struct {
+
+	// An array of parameters that are set for Amazon Redshift Serverless with express
+	// configuration. The response includes default values for parameters that you
+	// haven't set. Query monitoring rule parameters such as max_join_row_count are
+	// not returned when they are not set or are set to -1 . The exception is
+	// max_query_execution_time , which defaults to 14400 .
+	ConfigParameters []ConfigParameter
+
+	// The name of the database. The value is always dev .
+	DbName *string
+
+	// The service-managed regional endpoint that you run queries against, in the form
+	// express-default.express.region.redshift-serverless.amazonaws.com . The port is
+	// always 5439 .
+	Endpoint *Endpoint
+
+	// The logging configuration of Amazon Redshift Serverless with express
+	// configuration: the audit logs exported to Amazon CloudWatch and the status of
+	// publishing system tables to Amazon S3 Tables.
+	LoggingConfiguration *LoggingConfigurationStatus
+
+	// The maximum capacity that Amazon Redshift Serverless with express configuration
+	// uses to serve queries, in Redshift Processing Units (RPUs). The response omits
+	// this field when no maximum capacity is set. In that case, capacity scales up to
+	// 512 RPUs.
+	MaxCapacity *int32
+
+	// The Amazon Resource Name (ARN) of the default endpoint, in the form
+	// arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default
+	// .
+	WorkgroupArn *string
+
+	// The name of the default endpoint. The value is always express-default .
+	WorkgroupName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExpressConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExpressConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExpressConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConfigParameters != nil {
+		serializeConfigParameterList(s, schemas.ExpressConfiguration_configParameters, v.ConfigParameters)
+	}
+	if v.DbName != nil {
+		s.WriteString(schemas.ExpressConfiguration_dbName, *v.DbName)
+	}
+	if v.Endpoint != nil {
+		s.WriteStruct(schemas.ExpressConfiguration_endpoint)
+		v.Endpoint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LoggingConfiguration != nil {
+		s.WriteStruct(schemas.ExpressConfiguration_loggingConfiguration)
+		v.LoggingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxCapacity != nil {
+		s.WriteInt32(schemas.ExpressConfiguration_maxCapacity, *v.MaxCapacity)
+	}
+	if v.WorkgroupArn != nil {
+		s.WriteString(schemas.ExpressConfiguration_workgroupArn, *v.WorkgroupArn)
+	}
+	if v.WorkgroupName != nil {
+		s.WriteString(schemas.ExpressConfiguration_workgroupName, *v.WorkgroupName)
+	}
+}
+func (v *ExpressConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExpressConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExpressConfiguration_configParameters:
+			return deserializeConfigParameterList(d, schemas.ExpressConfiguration_configParameters, &v.ConfigParameters)
+		case schemas.ExpressConfiguration_dbName:
+			v.DbName = new(string)
+			return d.ReadString(schemas.ExpressConfiguration_dbName, v.DbName)
+		case schemas.ExpressConfiguration_endpoint:
+			v.Endpoint = &Endpoint{}
+			return v.Endpoint.Deserialize(d)
+		case schemas.ExpressConfiguration_loggingConfiguration:
+			v.LoggingConfiguration = &LoggingConfigurationStatus{}
+			return v.LoggingConfiguration.Deserialize(d)
+		case schemas.ExpressConfiguration_maxCapacity:
+			v.MaxCapacity = new(int32)
+			return d.ReadInt32(schemas.ExpressConfiguration_maxCapacity, v.MaxCapacity)
+		case schemas.ExpressConfiguration_workgroupArn:
+			v.WorkgroupArn = new(string)
+			return d.ReadString(schemas.ExpressConfiguration_workgroupArn, v.WorkgroupArn)
+		case schemas.ExpressConfiguration_workgroupName:
+			v.WorkgroupName = new(string)
+			return d.ReadString(schemas.ExpressConfiguration_workgroupName, v.WorkgroupName)
+		}
+		return nil
+	})
+}
+
+// Describes the state of publishing system tables to Amazon S3 Tables for Amazon
+// Redshift Serverless with express configuration.
+type ExpressS3TablePublishStatus struct {
+
+	// true when every current and future system table is published, rather than an
+	// explicit list of tables.
+	EnabledAll *bool
+
+	// A map of system table name to the time that table last received data, as an
+	// ISO-8601 timestamp. A table that hasn't been ingested yet is absent from the
+	// map. Use it to judge data freshness.
+	LastIngestionTimes map[string]string
+
+	// The scope currently in effect: workgroup (Amazon Redshift Serverless with
+	// express configuration) or account (the Amazon Web Services account).
+	S3TableGranularity ExpressS3TableGranularity
+
+	// The identifier of the namespace in the S3 table bucket that holds the published
+	// tables.
+	S3TableNamespace *string
+
+	// The system tables currently being published.
+	S3Tables []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExpressS3TablePublishStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExpressS3TablePublishStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExpressS3TablePublishStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnabledAll != nil {
+		s.WriteBool(schemas.ExpressS3TablePublishStatus_enabledAll, *v.EnabledAll)
+	}
+	if v.LastIngestionTimes != nil {
+		serializeS3TableLastIngestionTimeMap(s, schemas.ExpressS3TablePublishStatus_lastIngestionTimes, v.LastIngestionTimes)
+	}
+	if v.S3TableGranularity != "" {
+		s.WriteString(schemas.ExpressS3TablePublishStatus_s3TableGranularity, string(v.S3TableGranularity))
+	}
+	if v.S3TableNamespace != nil {
+		s.WriteString(schemas.ExpressS3TablePublishStatus_s3TableNamespace, *v.S3TableNamespace)
+	}
+	if v.S3Tables != nil {
+		serializeS3TableNameList(s, schemas.ExpressS3TablePublishStatus_s3Tables, v.S3Tables)
+	}
+}
+func (v *ExpressS3TablePublishStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExpressS3TablePublishStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExpressS3TablePublishStatus_enabledAll:
+			v.EnabledAll = new(bool)
+			return d.ReadBool(schemas.ExpressS3TablePublishStatus_enabledAll, v.EnabledAll)
+		case schemas.ExpressS3TablePublishStatus_lastIngestionTimes:
+			return deserializeS3TableLastIngestionTimeMap(d, schemas.ExpressS3TablePublishStatus_lastIngestionTimes, &v.LastIngestionTimes)
+		case schemas.ExpressS3TablePublishStatus_s3TableGranularity:
+			var ev string
+			if err := d.ReadString(schemas.ExpressS3TablePublishStatus_s3TableGranularity, &ev); err != nil {
+				return err
+			}
+			v.S3TableGranularity = ExpressS3TableGranularity(ev)
+			return nil
+		case schemas.ExpressS3TablePublishStatus_s3TableNamespace:
+			v.S3TableNamespace = new(string)
+			return d.ReadString(schemas.ExpressS3TablePublishStatus_s3TableNamespace, v.S3TableNamespace)
+		case schemas.ExpressS3TablePublishStatus_s3Tables:
+			return deserializeS3TableNameList(d, schemas.ExpressS3TablePublishStatus_s3Tables, &v.S3Tables)
+		}
+		return nil
+	})
+}
+
+// An IAM role or IAM user, identified by its ARN.
+type IamPrincipalInput struct {
+
+	// The ARN of the IAM role or IAM user. The principal must be in the same account
+	// as the caller.
+	//
+	// This member is required.
+	Arn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IamPrincipalInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IamPrincipalInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IamPrincipalInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.IamPrincipalInput_arn, *v.Arn)
+	}
+}
+func (v *IamPrincipalInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IamPrincipalInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IamPrincipalInput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.IamPrincipalInput_arn, v.Arn)
+		}
+		return nil
+	})
+}
+
+// An IAM role or IAM user in a role association.
+type IamPrincipalOutput struct {
+
+	// The ARN of the IAM role or IAM user.
+	//
+	// This member is required.
+	Arn *string
+
+	// The unique ID that IAM assigned to the principal. Amazon Redshift looks up this
+	// ID from the principal ARN when it creates the association. Role IDs begin with
+	// AROA , and user IDs begin with AIDA . The association is tied to this ID. A
+	// deleted and recreated IAM principal with the same ARN doesn't inherit the
+	// previous principal's association. The response omits this field when an
+	// idempotent DeleteRoleAssociation request finds no existing association.
+	ResolvedUniqueId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IamPrincipalOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IamPrincipalOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IamPrincipalOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.IamPrincipalOutput_arn, *v.Arn)
+	}
+	if v.ResolvedUniqueId != nil {
+		s.WriteString(schemas.IamPrincipalOutput_resolvedUniqueId, *v.ResolvedUniqueId)
+	}
+}
+func (v *IamPrincipalOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IamPrincipalOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IamPrincipalOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.IamPrincipalOutput_arn, v.Arn)
+		case schemas.IamPrincipalOutput_resolvedUniqueId:
+			v.ResolvedUniqueId = new(string)
+			return d.ReadString(schemas.IamPrincipalOutput_resolvedUniqueId, v.ResolvedUniqueId)
+		}
+		return nil
+	})
+}
+
+// The identity configuration of a namespace.
+type IdentityConfiguration struct {
+
+	// The identity federation setting for the namespace, which controls how a TIP for
+	// IAM federated user's login is handled.
+	IdentityFederation *IdentityFederationSetting
+
+	// The system roles federation setting for the namespace, which controls the
+	// Amazon Redshift system-defined roles that an identity provider (IdP) group can
+	// grant.
+	SystemRolesFederation *SystemRolesFederationSetting
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdentityFederation != nil {
+		s.WriteStruct(schemas.IdentityConfiguration_identityFederation)
+		v.IdentityFederation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SystemRolesFederation != nil {
+		s.WriteStruct(schemas.IdentityConfiguration_systemRolesFederation)
+		v.SystemRolesFederation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *IdentityConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityConfiguration_identityFederation:
+			v.IdentityFederation = &IdentityFederationSetting{}
+			return v.IdentityFederation.Deserialize(d)
+		case schemas.IdentityConfiguration_systemRolesFederation:
+			v.SystemRolesFederation = &SystemRolesFederationSetting{}
+			return v.SystemRolesFederation.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The identity federation setting for a namespace, which controls how a TIP for
+// IAM federated user's login is handled, and whether it is inherited from the
+// account.
+type IdentityFederationSetting struct {
+
+	// Whether the identity federation mode is inherited from the account. If false ,
+	// the account-level mode is overridden for this namespace.
+	Inherited *bool
+
+	// The identity federation mode for the namespace, which determines how a TIP for
+	// IAM federated user's login is handled.
+	//
+	// Valid values are:
+	//
+	//   - DEFAULT – Preserves existing IAM role-based access and records the IAM
+	//   federated user's subject in [STL_CONNECTION_LOG]. If the IAM role has no database user, the
+	//   federated user logs in as the database user with the same name, which is created
+	//   if it doesn't exist. The login fails if that database user exists but is not
+	//   enabled for federation. Does not associate IdP groups with database roles.
+	//
+	//   - FEDERATED – Logs the IAM federated user in as the database user with the
+	//   same name, or creates that user if none exists. Does not associate IdP groups
+	//   with database roles.
+	//
+	//   - FEDERATED_WITH_GROUPS – Everything in FEDERATED . In addition, associates
+	//   each IdP group with the existing database role with the same name. Associates a
+	//   group with a system-defined role only if the system roles federation setting
+	//   allows it.
+	//
+	// [STL_CONNECTION_LOG]: https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html
+	Mode IdentityFederationMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityFederationSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityFederationSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityFederationSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Inherited != nil {
+		s.WriteBool(schemas.IdentityFederationSetting_inherited, *v.Inherited)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.IdentityFederationSetting_mode, string(v.Mode))
+	}
+}
+func (v *IdentityFederationSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityFederationSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityFederationSetting_inherited:
+			v.Inherited = new(bool)
+			return d.ReadBool(schemas.IdentityFederationSetting_inherited, v.Inherited)
+		case schemas.IdentityFederationSetting_mode:
+			var ev string
+			if err := d.ReadString(schemas.IdentityFederationSetting_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = IdentityFederationMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Specifies a change to the logging configuration of Amazon Redshift Serverless
+// with express configuration. logDestinationType selects the destination. When it
+// is s3table , the S3 Tables members apply. Omit logExports in this case. When it
+// is cloudwatch or omitted, logExports is required. Omit the S3 Tables members in
+// this case.
+type LoggingConfiguration struct {
+
+	// The destination for the log data. Valid values:
+	//
+	//   - cloudwatch - Exports audit logs to Amazon CloudWatch. This is the default.
+	//
+	//   - s3table - Publishes system tables to Amazon S3 Tables.
+	LogDestinationType LogDestinationType
+
+	// The types of logs to export to Amazon CloudWatch. Available export types are
+	// userlog , connectionlog , and useractivitylog . Specify an empty list to stop
+	// exporting logs. Required when logDestinationType is cloudwatch or omitted.
+	// Can't be specified when logDestinationType is s3table .
+	LogExports []LogExport
+
+	// Whether to enable or disable publishing system tables to Amazon S3 Tables.
+	// Valid values are Enable and Disable , and they are case-sensitive. When omitted,
+	// defaults to Enable . Valid only when logDestinationType is s3table .
+	S3TableAction S3TableAction
+
+	// The scope of the Amazon S3 Tables destination. Valid only when
+	// logDestinationType is s3table . Valid values are case-sensitive:
+	//
+	//   - workgroup - Scopes the published tables to Amazon Redshift Serverless with
+	//   express configuration. This is the default.
+	//
+	//   - account - Scopes the published tables to the Amazon Web Services account.
+	S3TableGranularity ExpressS3TableGranularity
+
+	// The identifier of the Key Management Service key used to encrypt the published
+	// Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon
+	// S3 managed keys). Valid only when logDestinationType is s3table .
+	S3TableKmsKeyId *string
+
+	// The system tables to publish (on enable) or to stop publishing (on disable).
+	// Each value is either a system table view name that begins with sys_ or the
+	// keyword all , in lowercase. Omitting this field, passing an empty list, or
+	// including all each select every current and future system table. Each name must
+	// be 1-128 characters, and the list can contain up to 256 names. Valid only when
+	// logDestinationType is s3table .
+	S3TableNames []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LoggingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoggingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogDestinationType != "" {
+		s.WriteString(schemas.LoggingConfiguration_logDestinationType, string(v.LogDestinationType))
+	}
+	if v.LogExports != nil {
+		serializeLogExportList(s, schemas.LoggingConfiguration_logExports, v.LogExports)
+	}
+	if v.S3TableAction != "" {
+		s.WriteString(schemas.LoggingConfiguration_s3TableAction, string(v.S3TableAction))
+	}
+	if v.S3TableGranularity != "" {
+		s.WriteString(schemas.LoggingConfiguration_s3TableGranularity, string(v.S3TableGranularity))
+	}
+	if v.S3TableKmsKeyId != nil {
+		s.WriteString(schemas.LoggingConfiguration_s3TableKmsKeyId, *v.S3TableKmsKeyId)
+	}
+	if v.S3TableNames != nil {
+		serializeS3TableNameList(s, schemas.LoggingConfiguration_s3TableNames, v.S3TableNames)
+	}
+}
+func (v *LoggingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingConfiguration_logDestinationType:
+			var ev string
+			if err := d.ReadString(schemas.LoggingConfiguration_logDestinationType, &ev); err != nil {
+				return err
+			}
+			v.LogDestinationType = LogDestinationType(ev)
+			return nil
+		case schemas.LoggingConfiguration_logExports:
+			return deserializeLogExportList(d, schemas.LoggingConfiguration_logExports, &v.LogExports)
+		case schemas.LoggingConfiguration_s3TableAction:
+			var ev string
+			if err := d.ReadString(schemas.LoggingConfiguration_s3TableAction, &ev); err != nil {
+				return err
+			}
+			v.S3TableAction = S3TableAction(ev)
+			return nil
+		case schemas.LoggingConfiguration_s3TableGranularity:
+			var ev string
+			if err := d.ReadString(schemas.LoggingConfiguration_s3TableGranularity, &ev); err != nil {
+				return err
+			}
+			v.S3TableGranularity = ExpressS3TableGranularity(ev)
+			return nil
+		case schemas.LoggingConfiguration_s3TableKmsKeyId:
+			v.S3TableKmsKeyId = new(string)
+			return d.ReadString(schemas.LoggingConfiguration_s3TableKmsKeyId, v.S3TableKmsKeyId)
+		case schemas.LoggingConfiguration_s3TableNames:
+			return deserializeS3TableNameList(d, schemas.LoggingConfiguration_s3TableNames, &v.S3TableNames)
+		}
+		return nil
+	})
+}
+
+// The current logging configuration of Amazon Redshift Serverless with express
+// configuration.
+type LoggingConfigurationStatus struct {
+
+	// The types of logs exported to Amazon CloudWatch for Amazon Redshift Serverless
+	// with express configuration. An empty list means no logs are exported.
+	LogExports []LogExport
+
+	// The current status of publishing system tables to Amazon S3 Tables. This field
+	// is present only when publishing to S3 Tables is configured. An
+	// UpdateExpressConfiguration response includes it only when the request enables
+	// publishing to S3 Tables. To read the status after any other update, call
+	// GetExpressConfiguration .
+	S3TablePublishStatus *ExpressS3TablePublishStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *LoggingConfigurationStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingConfigurationStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoggingConfigurationStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogExports != nil {
+		serializeLogExportList(s, schemas.LoggingConfigurationStatus_logExports, v.LogExports)
+	}
+	if v.S3TablePublishStatus != nil {
+		s.WriteStruct(schemas.LoggingConfigurationStatus_s3TablePublishStatus)
+		v.S3TablePublishStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *LoggingConfigurationStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingConfigurationStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingConfigurationStatus_logExports:
+			return deserializeLogExportList(d, schemas.LoggingConfigurationStatus_logExports, &v.LogExports)
+		case schemas.LoggingConfigurationStatus_s3TablePublishStatus:
+			v.S3TablePublishStatus = &ExpressS3TablePublishStatus{}
+			return v.S3TablePublishStatus.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A collection of Amazon Redshift compute resources managed by Glue.
 type ManagedWorkgroupListItem struct {
 
@@ -152,6 +901,56 @@ type ManagedWorkgroupListItem struct {
 	Status ManagedWorkgroupStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *ManagedWorkgroupListItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedWorkgroupListItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedWorkgroupListItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.ManagedWorkgroupListItem_creationDate, *v.CreationDate)
+	}
+	if v.ManagedWorkgroupId != nil {
+		s.WriteString(schemas.ManagedWorkgroupListItem_managedWorkgroupId, *v.ManagedWorkgroupId)
+	}
+	if v.ManagedWorkgroupName != nil {
+		s.WriteString(schemas.ManagedWorkgroupListItem_managedWorkgroupName, *v.ManagedWorkgroupName)
+	}
+	if v.SourceArn != nil {
+		s.WriteString(schemas.ManagedWorkgroupListItem_sourceArn, *v.SourceArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ManagedWorkgroupListItem_status, string(v.Status))
+	}
+}
+func (v *ManagedWorkgroupListItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedWorkgroupListItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedWorkgroupListItem_creationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.ManagedWorkgroupListItem_creationDate, v.CreationDate)
+		case schemas.ManagedWorkgroupListItem_managedWorkgroupId:
+			v.ManagedWorkgroupId = new(string)
+			return d.ReadString(schemas.ManagedWorkgroupListItem_managedWorkgroupId, v.ManagedWorkgroupId)
+		case schemas.ManagedWorkgroupListItem_managedWorkgroupName:
+			v.ManagedWorkgroupName = new(string)
+			return d.ReadString(schemas.ManagedWorkgroupListItem_managedWorkgroupName, v.ManagedWorkgroupName)
+		case schemas.ManagedWorkgroupListItem_sourceArn:
+			v.SourceArn = new(string)
+			return d.ReadString(schemas.ManagedWorkgroupListItem_sourceArn, v.SourceArn)
+		case schemas.ManagedWorkgroupListItem_status:
+			var ev string
+			if err := d.ReadString(schemas.ManagedWorkgroupListItem_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ManagedWorkgroupStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A collection of database objects and users.
@@ -185,6 +984,9 @@ type Namespace struct {
 
 	// A list of IAM roles to associate with the namespace.
 	IamRoles []string
+
+	// The identity configuration of the namespace.
+	IdentityConfiguration *IdentityConfiguration
 
 	// The ID of the Amazon Web Services Key Management Service key used to encrypt
 	// your data.
@@ -222,6 +1024,130 @@ type Namespace struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Namespace) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Namespace)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Namespace) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdminPasswordSecretArn != nil {
+		s.WriteString(schemas.Namespace_adminPasswordSecretArn, *v.AdminPasswordSecretArn)
+	}
+	if v.AdminPasswordSecretKmsKeyId != nil {
+		s.WriteString(schemas.Namespace_adminPasswordSecretKmsKeyId, *v.AdminPasswordSecretKmsKeyId)
+	}
+	if v.AdminUsername != nil {
+		s.WriteString(schemas.Namespace_adminUsername, *v.AdminUsername)
+	}
+	if v.CatalogArn != nil {
+		s.WriteString(schemas.Namespace_catalogArn, *v.CatalogArn)
+	}
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.Namespace_creationDate, *v.CreationDate)
+	}
+	if v.DbName != nil {
+		s.WriteString(schemas.Namespace_dbName, *v.DbName)
+	}
+	if v.DefaultIamRoleArn != nil {
+		s.WriteString(schemas.Namespace_defaultIamRoleArn, *v.DefaultIamRoleArn)
+	}
+	if v.IamRoles != nil {
+		serializeIamRoleArnList(s, schemas.Namespace_iamRoles, v.IamRoles)
+	}
+	if v.IdentityConfiguration != nil {
+		s.WriteStruct(schemas.Namespace_identityConfiguration)
+		v.IdentityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.Namespace_kmsKeyId, *v.KmsKeyId)
+	}
+	if v.LakehouseRegistrationStatus != nil {
+		s.WriteString(schemas.Namespace_lakehouseRegistrationStatus, *v.LakehouseRegistrationStatus)
+	}
+	if v.LogExports != nil {
+		serializeLogExportList(s, schemas.Namespace_logExports, v.LogExports)
+	}
+	if v.NamespaceArn != nil {
+		s.WriteString(schemas.Namespace_namespaceArn, *v.NamespaceArn)
+	}
+	if v.NamespaceId != nil {
+		s.WriteString(schemas.Namespace_namespaceId, *v.NamespaceId)
+	}
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.Namespace_namespaceName, *v.NamespaceName)
+	}
+	if v.S3TablePublishStatus != nil {
+		s.WriteStruct(schemas.Namespace_s3TablePublishStatus)
+		v.S3TablePublishStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Namespace_status, string(v.Status))
+	}
+}
+func (v *Namespace) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Namespace, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Namespace_adminPasswordSecretArn:
+			v.AdminPasswordSecretArn = new(string)
+			return d.ReadString(schemas.Namespace_adminPasswordSecretArn, v.AdminPasswordSecretArn)
+		case schemas.Namespace_adminPasswordSecretKmsKeyId:
+			v.AdminPasswordSecretKmsKeyId = new(string)
+			return d.ReadString(schemas.Namespace_adminPasswordSecretKmsKeyId, v.AdminPasswordSecretKmsKeyId)
+		case schemas.Namespace_adminUsername:
+			v.AdminUsername = new(string)
+			return d.ReadString(schemas.Namespace_adminUsername, v.AdminUsername)
+		case schemas.Namespace_catalogArn:
+			v.CatalogArn = new(string)
+			return d.ReadString(schemas.Namespace_catalogArn, v.CatalogArn)
+		case schemas.Namespace_creationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.Namespace_creationDate, v.CreationDate)
+		case schemas.Namespace_dbName:
+			v.DbName = new(string)
+			return d.ReadString(schemas.Namespace_dbName, v.DbName)
+		case schemas.Namespace_defaultIamRoleArn:
+			v.DefaultIamRoleArn = new(string)
+			return d.ReadString(schemas.Namespace_defaultIamRoleArn, v.DefaultIamRoleArn)
+		case schemas.Namespace_iamRoles:
+			return deserializeIamRoleArnList(d, schemas.Namespace_iamRoles, &v.IamRoles)
+		case schemas.Namespace_identityConfiguration:
+			v.IdentityConfiguration = &IdentityConfiguration{}
+			return v.IdentityConfiguration.Deserialize(d)
+		case schemas.Namespace_kmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.Namespace_kmsKeyId, v.KmsKeyId)
+		case schemas.Namespace_lakehouseRegistrationStatus:
+			v.LakehouseRegistrationStatus = new(string)
+			return d.ReadString(schemas.Namespace_lakehouseRegistrationStatus, v.LakehouseRegistrationStatus)
+		case schemas.Namespace_logExports:
+			return deserializeLogExportList(d, schemas.Namespace_logExports, &v.LogExports)
+		case schemas.Namespace_namespaceArn:
+			v.NamespaceArn = new(string)
+			return d.ReadString(schemas.Namespace_namespaceArn, v.NamespaceArn)
+		case schemas.Namespace_namespaceId:
+			v.NamespaceId = new(string)
+			return d.ReadString(schemas.Namespace_namespaceId, v.NamespaceId)
+		case schemas.Namespace_namespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.Namespace_namespaceName, v.NamespaceName)
+		case schemas.Namespace_s3TablePublishStatus:
+			v.S3TablePublishStatus = &S3TablePublishStatus{}
+			return v.S3TablePublishStatus.Deserialize(d)
+		case schemas.Namespace_status:
+			var ev string
+			if err := d.ReadString(schemas.Namespace_status, &ev); err != nil {
+				return err
+			}
+			v.Status = NamespaceStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains information about a network interface in an Amazon Redshift Serverless
 // managed VPC endpoint.
 type NetworkInterface struct {
@@ -244,6 +1170,52 @@ type NetworkInterface struct {
 	noSmithyDocumentSerde
 }
 
+func (v *NetworkInterface) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkInterface)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkInterface) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.NetworkInterface_availabilityZone, *v.AvailabilityZone)
+	}
+	if v.Ipv6Address != nil {
+		s.WriteString(schemas.NetworkInterface_ipv6Address, *v.Ipv6Address)
+	}
+	if v.NetworkInterfaceId != nil {
+		s.WriteString(schemas.NetworkInterface_networkInterfaceId, *v.NetworkInterfaceId)
+	}
+	if v.PrivateIpAddress != nil {
+		s.WriteString(schemas.NetworkInterface_privateIpAddress, *v.PrivateIpAddress)
+	}
+	if v.SubnetId != nil {
+		s.WriteString(schemas.NetworkInterface_subnetId, *v.SubnetId)
+	}
+}
+func (v *NetworkInterface) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkInterface, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkInterface_availabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.NetworkInterface_availabilityZone, v.AvailabilityZone)
+		case schemas.NetworkInterface_ipv6Address:
+			v.Ipv6Address = new(string)
+			return d.ReadString(schemas.NetworkInterface_ipv6Address, v.Ipv6Address)
+		case schemas.NetworkInterface_networkInterfaceId:
+			v.NetworkInterfaceId = new(string)
+			return d.ReadString(schemas.NetworkInterface_networkInterfaceId, v.NetworkInterfaceId)
+		case schemas.NetworkInterface_privateIpAddress:
+			v.PrivateIpAddress = new(string)
+			return d.ReadString(schemas.NetworkInterface_privateIpAddress, v.PrivateIpAddress)
+		case schemas.NetworkInterface_subnetId:
+			v.SubnetId = new(string)
+			return d.ReadString(schemas.NetworkInterface_subnetId, v.SubnetId)
+		}
+		return nil
+	})
+}
+
 // An object that represents the price performance target settings for the
 // workgroup.
 type PerformanceTarget struct {
@@ -257,6 +1229,91 @@ type PerformanceTarget struct {
 	Status PerformanceTargetStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *PerformanceTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PerformanceTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PerformanceTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Level != nil {
+		s.WriteInt32(schemas.PerformanceTarget_level, *v.Level)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PerformanceTarget_status, string(v.Status))
+	}
+}
+func (v *PerformanceTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PerformanceTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PerformanceTarget_level:
+			v.Level = new(int32)
+			return d.ReadInt32(schemas.PerformanceTarget_level, v.Level)
+		case schemas.PerformanceTarget_status:
+			var ev string
+			if err := d.ReadString(schemas.PerformanceTarget_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PerformanceTargetStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An identity principal to associate with or remove from a role type. Only IAM
+// principals are supported.
+//
+// The following types satisfy this interface:
+//
+//	PrincipalInputMemberIam
+type PrincipalInput interface {
+	isPrincipalInput()
+}
+
+// An IAM role or IAM user.
+type PrincipalInputMemberIam struct {
+	Value IamPrincipalInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PrincipalInputMemberIam) isPrincipalInput() {}
+func (v *PrincipalInputMemberIam) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalInput_iam)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PrincipalInputMemberIam) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An identity principal returned in a role association.
+//
+// The following types satisfy this interface:
+//
+//	PrincipalOutputMemberIam
+type PrincipalOutput interface {
+	isPrincipalOutput()
+}
+
+// An IAM role or IAM user.
+type PrincipalOutputMemberIam struct {
+	Value IamPrincipalOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PrincipalOutputMemberIam) isPrincipalOutput() {}
+func (v *PrincipalOutputMemberIam) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOutput_iam)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PrincipalOutputMemberIam) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The automatically created recovery point of a namespace. Recovery points are
@@ -283,6 +1340,58 @@ type RecoveryPoint struct {
 	WorkgroupName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *RecoveryPoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecoveryPoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecoveryPoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NamespaceArn != nil {
+		s.WriteString(schemas.RecoveryPoint_namespaceArn, *v.NamespaceArn)
+	}
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.RecoveryPoint_namespaceName, *v.NamespaceName)
+	}
+	if v.RecoveryPointCreateTime != nil {
+		s.WriteTime(schemas.RecoveryPoint_recoveryPointCreateTime, *v.RecoveryPointCreateTime)
+	}
+	if v.RecoveryPointId != nil {
+		s.WriteString(schemas.RecoveryPoint_recoveryPointId, *v.RecoveryPointId)
+	}
+	if v.TotalSizeInMegaBytes != nil {
+		s.WriteFloat64(schemas.RecoveryPoint_totalSizeInMegaBytes, *v.TotalSizeInMegaBytes)
+	}
+	if v.WorkgroupName != nil {
+		s.WriteString(schemas.RecoveryPoint_workgroupName, *v.WorkgroupName)
+	}
+}
+func (v *RecoveryPoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecoveryPoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecoveryPoint_namespaceArn:
+			v.NamespaceArn = new(string)
+			return d.ReadString(schemas.RecoveryPoint_namespaceArn, v.NamespaceArn)
+		case schemas.RecoveryPoint_namespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.RecoveryPoint_namespaceName, v.NamespaceName)
+		case schemas.RecoveryPoint_recoveryPointCreateTime:
+			v.RecoveryPointCreateTime = new(time.Time)
+			return d.ReadTime(schemas.RecoveryPoint_recoveryPointCreateTime, v.RecoveryPointCreateTime)
+		case schemas.RecoveryPoint_recoveryPointId:
+			v.RecoveryPointId = new(string)
+			return d.ReadString(schemas.RecoveryPoint_recoveryPointId, v.RecoveryPointId)
+		case schemas.RecoveryPoint_totalSizeInMegaBytes:
+			v.TotalSizeInMegaBytes = new(float64)
+			return d.ReadFloat64(schemas.RecoveryPoint_totalSizeInMegaBytes, v.TotalSizeInMegaBytes)
+		case schemas.RecoveryPoint_workgroupName:
+			v.WorkgroupName = new(string)
+			return d.ReadString(schemas.RecoveryPoint_workgroupName, v.WorkgroupName)
+		}
+		return nil
+	})
 }
 
 // Represents an Amazon Redshift Serverless reservation, which gives you the
@@ -326,6 +1435,65 @@ type Reservation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Reservation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Reservation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Reservation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Capacity != 0 {
+		s.WriteInt32(schemas.Reservation_capacity, v.Capacity)
+	}
+	if v.EndDate != nil {
+		s.WriteTime(schemas.Reservation_endDate, *v.EndDate)
+	}
+	if v.Offering != nil {
+		s.WriteStruct(schemas.Reservation_offering)
+		v.Offering.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReservationArn != nil {
+		s.WriteString(schemas.Reservation_reservationArn, *v.ReservationArn)
+	}
+	if v.ReservationId != nil {
+		s.WriteString(schemas.Reservation_reservationId, *v.ReservationId)
+	}
+	if v.StartDate != nil {
+		s.WriteTime(schemas.Reservation_startDate, *v.StartDate)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.Reservation_status, *v.Status)
+	}
+}
+func (v *Reservation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Reservation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Reservation_capacity:
+			return d.ReadInt32(schemas.Reservation_capacity, &v.Capacity)
+		case schemas.Reservation_endDate:
+			v.EndDate = new(time.Time)
+			return d.ReadTime(schemas.Reservation_endDate, v.EndDate)
+		case schemas.Reservation_offering:
+			v.Offering = &ReservationOffering{}
+			return v.Offering.Deserialize(d)
+		case schemas.Reservation_reservationArn:
+			v.ReservationArn = new(string)
+			return d.ReadString(schemas.Reservation_reservationArn, v.ReservationArn)
+		case schemas.Reservation_reservationId:
+			v.ReservationId = new(string)
+			return d.ReadString(schemas.Reservation_reservationId, v.ReservationId)
+		case schemas.Reservation_startDate:
+			v.StartDate = new(time.Time)
+			return d.ReadTime(schemas.Reservation_startDate, v.StartDate)
+		case schemas.Reservation_status:
+			v.Status = new(string)
+			return d.ReadString(schemas.Reservation_status, v.Status)
+		}
+		return nil
+	})
+}
+
 // The class of offering for the reservation. The offering class determines the
 // payment schedule for the reservation.
 type ReservationOffering struct {
@@ -351,6 +1519,59 @@ type ReservationOffering struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ReservationOffering) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReservationOffering)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReservationOffering) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrencyCode != nil {
+		s.WriteString(schemas.ReservationOffering_currencyCode, *v.CurrencyCode)
+	}
+	if v.Duration != 0 {
+		s.WriteInt32(schemas.ReservationOffering_duration, v.Duration)
+	}
+	if v.HourlyCharge != 0 {
+		s.WriteFloat64(schemas.ReservationOffering_hourlyCharge, v.HourlyCharge)
+	}
+	if v.OfferingId != nil {
+		s.WriteString(schemas.ReservationOffering_offeringId, *v.OfferingId)
+	}
+	if v.OfferingType != "" {
+		s.WriteString(schemas.ReservationOffering_offeringType, string(v.OfferingType))
+	}
+	if v.UpfrontCharge != 0 {
+		s.WriteFloat64(schemas.ReservationOffering_upfrontCharge, v.UpfrontCharge)
+	}
+}
+func (v *ReservationOffering) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReservationOffering, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReservationOffering_currencyCode:
+			v.CurrencyCode = new(string)
+			return d.ReadString(schemas.ReservationOffering_currencyCode, v.CurrencyCode)
+		case schemas.ReservationOffering_duration:
+			return d.ReadInt32(schemas.ReservationOffering_duration, &v.Duration)
+		case schemas.ReservationOffering_hourlyCharge:
+			return d.ReadFloat64(schemas.ReservationOffering_hourlyCharge, &v.HourlyCharge)
+		case schemas.ReservationOffering_offeringId:
+			v.OfferingId = new(string)
+			return d.ReadString(schemas.ReservationOffering_offeringId, v.OfferingId)
+		case schemas.ReservationOffering_offeringType:
+			var ev string
+			if err := d.ReadString(schemas.ReservationOffering_offeringType, &ev); err != nil {
+				return err
+			}
+			v.OfferingType = OfferingType(ev)
+			return nil
+		case schemas.ReservationOffering_upfrontCharge:
+			return d.ReadFloat64(schemas.ReservationOffering_upfrontCharge, &v.UpfrontCharge)
+		}
+		return nil
+	})
+}
+
 // The resource policy object. Currently, you can use policies to share snapshots
 // across Amazon Web Services accounts.
 type ResourcePolicy struct {
@@ -362,6 +1583,77 @@ type ResourcePolicy struct {
 	ResourceArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResourcePolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourcePolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourcePolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Policy != nil {
+		s.WriteString(schemas.ResourcePolicy_policy, *v.Policy)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.ResourcePolicy_resourceArn, *v.ResourceArn)
+	}
+}
+func (v *ResourcePolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourcePolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourcePolicy_policy:
+			v.Policy = new(string)
+			return d.ReadString(schemas.ResourcePolicy_policy, v.Policy)
+		case schemas.ResourcePolicy_resourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.ResourcePolicy_resourceArn, v.ResourceArn)
+		}
+		return nil
+	})
+}
+
+// A system-defined role and the principals associated with it.
+type RoleAssociationEntry struct {
+
+	// The principals associated with the role type.
+	//
+	// This member is required.
+	Principals []PrincipalOutput
+
+	// The system-defined role.
+	//
+	// This member is required.
+	RoleType *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoleAssociationEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoleAssociationEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoleAssociationEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Principals != nil {
+		serializePrincipalOutputList(s, schemas.RoleAssociationEntry_principals, v.Principals)
+	}
+	if v.RoleType != nil {
+		s.WriteString(schemas.RoleAssociationEntry_roleType, *v.RoleType)
+	}
+}
+func (v *RoleAssociationEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoleAssociationEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoleAssociationEntry_principals:
+			return deserializePrincipalOutputList(d, schemas.RoleAssociationEntry_principals, &v.Principals)
+		case schemas.RoleAssociationEntry_roleType:
+			v.RoleType = new(string)
+			return d.ReadString(schemas.RoleAssociationEntry_roleType, v.RoleType)
+		}
+		return nil
+	})
 }
 
 // Describes the state of Amazon S3 Tables system-table log publishing for a
@@ -390,6 +1682,54 @@ type S3TablePublishStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *S3TablePublishStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3TablePublishStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3TablePublishStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnabledAll != nil {
+		s.WriteBool(schemas.S3TablePublishStatus_enabledAll, *v.EnabledAll)
+	}
+	if v.LastIngestionTimes != nil {
+		serializeS3TableLastIngestionTimeMap(s, schemas.S3TablePublishStatus_lastIngestionTimes, v.LastIngestionTimes)
+	}
+	if v.S3TableGranularity != "" {
+		s.WriteString(schemas.S3TablePublishStatus_s3TableGranularity, string(v.S3TableGranularity))
+	}
+	if v.S3TableNamespace != nil {
+		s.WriteString(schemas.S3TablePublishStatus_s3TableNamespace, *v.S3TableNamespace)
+	}
+	if v.S3Tables != nil {
+		serializeS3TableNameList(s, schemas.S3TablePublishStatus_s3Tables, v.S3Tables)
+	}
+}
+func (v *S3TablePublishStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3TablePublishStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3TablePublishStatus_enabledAll:
+			v.EnabledAll = new(bool)
+			return d.ReadBool(schemas.S3TablePublishStatus_enabledAll, v.EnabledAll)
+		case schemas.S3TablePublishStatus_lastIngestionTimes:
+			return deserializeS3TableLastIngestionTimeMap(d, schemas.S3TablePublishStatus_lastIngestionTimes, &v.LastIngestionTimes)
+		case schemas.S3TablePublishStatus_s3TableGranularity:
+			var ev string
+			if err := d.ReadString(schemas.S3TablePublishStatus_s3TableGranularity, &ev); err != nil {
+				return err
+			}
+			v.S3TableGranularity = S3TableGranularity(ev)
+			return nil
+		case schemas.S3TablePublishStatus_s3TableNamespace:
+			v.S3TableNamespace = new(string)
+			return d.ReadString(schemas.S3TablePublishStatus_s3TableNamespace, v.S3TableNamespace)
+		case schemas.S3TablePublishStatus_s3Tables:
+			return deserializeS3TableNameList(d, schemas.S3TablePublishStatus_s3Tables, &v.S3Tables)
+		}
+		return nil
+	})
+}
+
 // The schedule of when Amazon Redshift Serverless should run the scheduled action.
 //
 // The following types satisfy this interface:
@@ -410,6 +1750,12 @@ type ScheduleMemberAt struct {
 }
 
 func (*ScheduleMemberAt) isSchedule() {}
+func (v *ScheduleMemberAt) Serialize(s smithy.ShapeSerializer) {
+	s.WriteTime(schemas.Schedule_at, v.Value)
+}
+func (v *ScheduleMemberAt) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadTime(schemas.Schedule_at, &v.Value)
+}
 
 // The cron expression to use to schedule a recurring scheduled action. Schedule
 // invocations must be separated by at least one hour. Times are in UTC.
@@ -426,6 +1772,12 @@ type ScheduleMemberCron struct {
 }
 
 func (*ScheduleMemberCron) isSchedule() {}
+func (v *ScheduleMemberCron) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.Schedule_cron, v.Value)
+}
+func (v *ScheduleMemberCron) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.Schedule_cron, &v.Value)
+}
 
 // Contains names of objects associated with a scheduled action.
 type ScheduledActionAssociation struct {
@@ -437,6 +1789,34 @@ type ScheduledActionAssociation struct {
 	ScheduledActionName *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ScheduledActionAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScheduledActionAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScheduledActionAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.ScheduledActionAssociation_namespaceName, *v.NamespaceName)
+	}
+	if v.ScheduledActionName != nil {
+		s.WriteString(schemas.ScheduledActionAssociation_scheduledActionName, *v.ScheduledActionName)
+	}
+}
+func (v *ScheduledActionAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScheduledActionAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScheduledActionAssociation_namespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.ScheduledActionAssociation_namespaceName, v.NamespaceName)
+		case schemas.ScheduledActionAssociation_scheduledActionName:
+			v.ScheduledActionName = new(string)
+			return d.ReadString(schemas.ScheduledActionAssociation_scheduledActionName, v.ScheduledActionName)
+		}
+		return nil
+	})
 }
 
 // The returned scheduled action object.
@@ -503,6 +1883,89 @@ type ScheduledActionResponse struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ScheduledActionResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScheduledActionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScheduledActionResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndTime != nil {
+		s.WriteTime(schemas.ScheduledActionResponse_endTime, *v.EndTime)
+	}
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.ScheduledActionResponse_namespaceName, *v.NamespaceName)
+	}
+	if v.NextInvocations != nil {
+		serializeNextInvocationsList(s, schemas.ScheduledActionResponse_nextInvocations, v.NextInvocations)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.ScheduledActionResponse_roleArn, *v.RoleArn)
+	}
+	if v.Schedule != nil {
+		serializeSchedule(s, schemas.ScheduledActionResponse_schedule, v.Schedule)
+	}
+	if v.ScheduledActionDescription != nil {
+		s.WriteString(schemas.ScheduledActionResponse_scheduledActionDescription, *v.ScheduledActionDescription)
+	}
+	if v.ScheduledActionName != nil {
+		s.WriteString(schemas.ScheduledActionResponse_scheduledActionName, *v.ScheduledActionName)
+	}
+	if v.ScheduledActionUuid != nil {
+		s.WriteString(schemas.ScheduledActionResponse_scheduledActionUuid, *v.ScheduledActionUuid)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.ScheduledActionResponse_startTime, *v.StartTime)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.ScheduledActionResponse_state, string(v.State))
+	}
+	if v.TargetAction != nil {
+		serializeTargetAction(s, schemas.ScheduledActionResponse_targetAction, v.TargetAction)
+	}
+}
+func (v *ScheduledActionResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScheduledActionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScheduledActionResponse_endTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.ScheduledActionResponse_endTime, v.EndTime)
+		case schemas.ScheduledActionResponse_namespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.ScheduledActionResponse_namespaceName, v.NamespaceName)
+		case schemas.ScheduledActionResponse_nextInvocations:
+			return deserializeNextInvocationsList(d, schemas.ScheduledActionResponse_nextInvocations, &v.NextInvocations)
+		case schemas.ScheduledActionResponse_roleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.ScheduledActionResponse_roleArn, v.RoleArn)
+		case schemas.ScheduledActionResponse_schedule:
+			return deserializeSchedule(d, schemas.ScheduledActionResponse_schedule, &v.Schedule)
+		case schemas.ScheduledActionResponse_scheduledActionDescription:
+			v.ScheduledActionDescription = new(string)
+			return d.ReadString(schemas.ScheduledActionResponse_scheduledActionDescription, v.ScheduledActionDescription)
+		case schemas.ScheduledActionResponse_scheduledActionName:
+			v.ScheduledActionName = new(string)
+			return d.ReadString(schemas.ScheduledActionResponse_scheduledActionName, v.ScheduledActionName)
+		case schemas.ScheduledActionResponse_scheduledActionUuid:
+			v.ScheduledActionUuid = new(string)
+			return d.ReadString(schemas.ScheduledActionResponse_scheduledActionUuid, v.ScheduledActionUuid)
+		case schemas.ScheduledActionResponse_startTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.ScheduledActionResponse_startTime, v.StartTime)
+		case schemas.ScheduledActionResponse_state:
+			var ev string
+			if err := d.ReadString(schemas.ScheduledActionResponse_state, &ev); err != nil {
+				return err
+			}
+			v.State = State(ev)
+			return nil
+		case schemas.ScheduledActionResponse_targetAction:
+			return deserializeTargetAction(d, schemas.ScheduledActionResponse_targetAction, &v.TargetAction)
+		}
+		return nil
+	})
+}
+
 // Defines a track that determines which Amazon Redshift version to apply after a
 // new version is released. If the value for ServerlessTrack is current , the
 // workgroup is updated to the most recently certified release. If the value is
@@ -519,6 +1982,39 @@ type ServerlessTrack struct {
 	WorkgroupVersion *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ServerlessTrack) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServerlessTrack)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServerlessTrack) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrackName != nil {
+		s.WriteString(schemas.ServerlessTrack_trackName, *v.TrackName)
+	}
+	if v.UpdateTargets != nil {
+		serializeUpdateTargetsList(s, schemas.ServerlessTrack_updateTargets, v.UpdateTargets)
+	}
+	if v.WorkgroupVersion != nil {
+		s.WriteString(schemas.ServerlessTrack_workgroupVersion, *v.WorkgroupVersion)
+	}
+}
+func (v *ServerlessTrack) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServerlessTrack, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServerlessTrack_trackName:
+			v.TrackName = new(string)
+			return d.ReadString(schemas.ServerlessTrack_trackName, v.TrackName)
+		case schemas.ServerlessTrack_updateTargets:
+			return deserializeUpdateTargetsList(d, schemas.ServerlessTrack_updateTargets, &v.UpdateTargets)
+		case schemas.ServerlessTrack_workgroupVersion:
+			v.WorkgroupVersion = new(string)
+			return d.ReadString(schemas.ServerlessTrack_workgroupVersion, v.WorkgroupVersion)
+		}
+		return nil
+	})
 }
 
 // A snapshot object that contains databases.
@@ -597,6 +2093,156 @@ type Snapshot struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Snapshot) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Snapshot)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Snapshot) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountsWithProvisionedRestoreAccess != nil {
+		serializeAccountIdList(s, schemas.Snapshot_accountsWithProvisionedRestoreAccess, v.AccountsWithProvisionedRestoreAccess)
+	}
+	if v.AccountsWithRestoreAccess != nil {
+		serializeAccountIdList(s, schemas.Snapshot_accountsWithRestoreAccess, v.AccountsWithRestoreAccess)
+	}
+	if v.ActualIncrementalBackupSizeInMegaBytes != nil {
+		s.WriteFloat64(schemas.Snapshot_actualIncrementalBackupSizeInMegaBytes, *v.ActualIncrementalBackupSizeInMegaBytes)
+	}
+	if v.AdminPasswordSecretArn != nil {
+		s.WriteString(schemas.Snapshot_adminPasswordSecretArn, *v.AdminPasswordSecretArn)
+	}
+	if v.AdminPasswordSecretKmsKeyId != nil {
+		s.WriteString(schemas.Snapshot_adminPasswordSecretKmsKeyId, *v.AdminPasswordSecretKmsKeyId)
+	}
+	if v.AdminUsername != nil {
+		s.WriteString(schemas.Snapshot_adminUsername, *v.AdminUsername)
+	}
+	if v.BackupProgressInMegaBytes != nil {
+		s.WriteFloat64(schemas.Snapshot_backupProgressInMegaBytes, *v.BackupProgressInMegaBytes)
+	}
+	if v.CurrentBackupRateInMegaBytesPerSecond != nil {
+		s.WriteFloat64(schemas.Snapshot_currentBackupRateInMegaBytesPerSecond, *v.CurrentBackupRateInMegaBytesPerSecond)
+	}
+	if v.ElapsedTimeInSeconds != nil {
+		s.WriteInt64(schemas.Snapshot_elapsedTimeInSeconds, *v.ElapsedTimeInSeconds)
+	}
+	if v.EstimatedSecondsToCompletion != nil {
+		s.WriteInt64(schemas.Snapshot_estimatedSecondsToCompletion, *v.EstimatedSecondsToCompletion)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.Snapshot_kmsKeyId, *v.KmsKeyId)
+	}
+	if v.NamespaceArn != nil {
+		s.WriteString(schemas.Snapshot_namespaceArn, *v.NamespaceArn)
+	}
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.Snapshot_namespaceName, *v.NamespaceName)
+	}
+	if v.OwnerAccount != nil {
+		s.WriteString(schemas.Snapshot_ownerAccount, *v.OwnerAccount)
+	}
+	if v.SnapshotArn != nil {
+		s.WriteString(schemas.Snapshot_snapshotArn, *v.SnapshotArn)
+	}
+	if v.SnapshotCreateTime != nil {
+		s.WriteTime(schemas.Snapshot_snapshotCreateTime, *v.SnapshotCreateTime)
+	}
+	if v.SnapshotName != nil {
+		s.WriteString(schemas.Snapshot_snapshotName, *v.SnapshotName)
+	}
+	if v.SnapshotRemainingDays != nil {
+		s.WriteInt32(schemas.Snapshot_snapshotRemainingDays, *v.SnapshotRemainingDays)
+	}
+	if v.SnapshotRetentionPeriod != nil {
+		s.WriteInt32(schemas.Snapshot_snapshotRetentionPeriod, *v.SnapshotRetentionPeriod)
+	}
+	if v.SnapshotRetentionStartTime != nil {
+		s.WriteTime(schemas.Snapshot_snapshotRetentionStartTime, *v.SnapshotRetentionStartTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Snapshot_status, string(v.Status))
+	}
+	if v.TotalBackupSizeInMegaBytes != nil {
+		s.WriteFloat64(schemas.Snapshot_totalBackupSizeInMegaBytes, *v.TotalBackupSizeInMegaBytes)
+	}
+}
+func (v *Snapshot) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Snapshot, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Snapshot_accountsWithProvisionedRestoreAccess:
+			return deserializeAccountIdList(d, schemas.Snapshot_accountsWithProvisionedRestoreAccess, &v.AccountsWithProvisionedRestoreAccess)
+		case schemas.Snapshot_accountsWithRestoreAccess:
+			return deserializeAccountIdList(d, schemas.Snapshot_accountsWithRestoreAccess, &v.AccountsWithRestoreAccess)
+		case schemas.Snapshot_actualIncrementalBackupSizeInMegaBytes:
+			v.ActualIncrementalBackupSizeInMegaBytes = new(float64)
+			return d.ReadFloat64(schemas.Snapshot_actualIncrementalBackupSizeInMegaBytes, v.ActualIncrementalBackupSizeInMegaBytes)
+		case schemas.Snapshot_adminPasswordSecretArn:
+			v.AdminPasswordSecretArn = new(string)
+			return d.ReadString(schemas.Snapshot_adminPasswordSecretArn, v.AdminPasswordSecretArn)
+		case schemas.Snapshot_adminPasswordSecretKmsKeyId:
+			v.AdminPasswordSecretKmsKeyId = new(string)
+			return d.ReadString(schemas.Snapshot_adminPasswordSecretKmsKeyId, v.AdminPasswordSecretKmsKeyId)
+		case schemas.Snapshot_adminUsername:
+			v.AdminUsername = new(string)
+			return d.ReadString(schemas.Snapshot_adminUsername, v.AdminUsername)
+		case schemas.Snapshot_backupProgressInMegaBytes:
+			v.BackupProgressInMegaBytes = new(float64)
+			return d.ReadFloat64(schemas.Snapshot_backupProgressInMegaBytes, v.BackupProgressInMegaBytes)
+		case schemas.Snapshot_currentBackupRateInMegaBytesPerSecond:
+			v.CurrentBackupRateInMegaBytesPerSecond = new(float64)
+			return d.ReadFloat64(schemas.Snapshot_currentBackupRateInMegaBytesPerSecond, v.CurrentBackupRateInMegaBytesPerSecond)
+		case schemas.Snapshot_elapsedTimeInSeconds:
+			v.ElapsedTimeInSeconds = new(int64)
+			return d.ReadInt64(schemas.Snapshot_elapsedTimeInSeconds, v.ElapsedTimeInSeconds)
+		case schemas.Snapshot_estimatedSecondsToCompletion:
+			v.EstimatedSecondsToCompletion = new(int64)
+			return d.ReadInt64(schemas.Snapshot_estimatedSecondsToCompletion, v.EstimatedSecondsToCompletion)
+		case schemas.Snapshot_kmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.Snapshot_kmsKeyId, v.KmsKeyId)
+		case schemas.Snapshot_namespaceArn:
+			v.NamespaceArn = new(string)
+			return d.ReadString(schemas.Snapshot_namespaceArn, v.NamespaceArn)
+		case schemas.Snapshot_namespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.Snapshot_namespaceName, v.NamespaceName)
+		case schemas.Snapshot_ownerAccount:
+			v.OwnerAccount = new(string)
+			return d.ReadString(schemas.Snapshot_ownerAccount, v.OwnerAccount)
+		case schemas.Snapshot_snapshotArn:
+			v.SnapshotArn = new(string)
+			return d.ReadString(schemas.Snapshot_snapshotArn, v.SnapshotArn)
+		case schemas.Snapshot_snapshotCreateTime:
+			v.SnapshotCreateTime = new(time.Time)
+			return d.ReadTime(schemas.Snapshot_snapshotCreateTime, v.SnapshotCreateTime)
+		case schemas.Snapshot_snapshotName:
+			v.SnapshotName = new(string)
+			return d.ReadString(schemas.Snapshot_snapshotName, v.SnapshotName)
+		case schemas.Snapshot_snapshotRemainingDays:
+			v.SnapshotRemainingDays = new(int32)
+			return d.ReadInt32(schemas.Snapshot_snapshotRemainingDays, v.SnapshotRemainingDays)
+		case schemas.Snapshot_snapshotRetentionPeriod:
+			v.SnapshotRetentionPeriod = new(int32)
+			return d.ReadInt32(schemas.Snapshot_snapshotRetentionPeriod, v.SnapshotRetentionPeriod)
+		case schemas.Snapshot_snapshotRetentionStartTime:
+			v.SnapshotRetentionStartTime = new(time.Time)
+			return d.ReadTime(schemas.Snapshot_snapshotRetentionStartTime, v.SnapshotRetentionStartTime)
+		case schemas.Snapshot_status:
+			var ev string
+			if err := d.ReadString(schemas.Snapshot_status, &ev); err != nil {
+				return err
+			}
+			v.Status = SnapshotStatus(ev)
+			return nil
+		case schemas.Snapshot_totalBackupSizeInMegaBytes:
+			v.TotalBackupSizeInMegaBytes = new(float64)
+			return d.ReadFloat64(schemas.Snapshot_totalBackupSizeInMegaBytes, v.TotalBackupSizeInMegaBytes)
+		}
+		return nil
+	})
+}
+
 // The object that you configure to copy snapshots from one namespace to a
 // namespace in another Amazon Web Services Region.
 type SnapshotCopyConfiguration struct {
@@ -623,6 +2269,105 @@ type SnapshotCopyConfiguration struct {
 	SnapshotRetentionPeriod *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *SnapshotCopyConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SnapshotCopyConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SnapshotCopyConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationKmsKeyId != nil {
+		s.WriteString(schemas.SnapshotCopyConfiguration_destinationKmsKeyId, *v.DestinationKmsKeyId)
+	}
+	if v.DestinationRegion != nil {
+		s.WriteString(schemas.SnapshotCopyConfiguration_destinationRegion, *v.DestinationRegion)
+	}
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.SnapshotCopyConfiguration_namespaceName, *v.NamespaceName)
+	}
+	if v.SnapshotCopyConfigurationArn != nil {
+		s.WriteString(schemas.SnapshotCopyConfiguration_snapshotCopyConfigurationArn, *v.SnapshotCopyConfigurationArn)
+	}
+	if v.SnapshotCopyConfigurationId != nil {
+		s.WriteString(schemas.SnapshotCopyConfiguration_snapshotCopyConfigurationId, *v.SnapshotCopyConfigurationId)
+	}
+	if v.SnapshotRetentionPeriod != nil {
+		s.WriteInt32(schemas.SnapshotCopyConfiguration_snapshotRetentionPeriod, *v.SnapshotRetentionPeriod)
+	}
+}
+func (v *SnapshotCopyConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SnapshotCopyConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SnapshotCopyConfiguration_destinationKmsKeyId:
+			v.DestinationKmsKeyId = new(string)
+			return d.ReadString(schemas.SnapshotCopyConfiguration_destinationKmsKeyId, v.DestinationKmsKeyId)
+		case schemas.SnapshotCopyConfiguration_destinationRegion:
+			v.DestinationRegion = new(string)
+			return d.ReadString(schemas.SnapshotCopyConfiguration_destinationRegion, v.DestinationRegion)
+		case schemas.SnapshotCopyConfiguration_namespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.SnapshotCopyConfiguration_namespaceName, v.NamespaceName)
+		case schemas.SnapshotCopyConfiguration_snapshotCopyConfigurationArn:
+			v.SnapshotCopyConfigurationArn = new(string)
+			return d.ReadString(schemas.SnapshotCopyConfiguration_snapshotCopyConfigurationArn, v.SnapshotCopyConfigurationArn)
+		case schemas.SnapshotCopyConfiguration_snapshotCopyConfigurationId:
+			v.SnapshotCopyConfigurationId = new(string)
+			return d.ReadString(schemas.SnapshotCopyConfiguration_snapshotCopyConfigurationId, v.SnapshotCopyConfigurationId)
+		case schemas.SnapshotCopyConfiguration_snapshotRetentionPeriod:
+			v.SnapshotRetentionPeriod = new(int32)
+			return d.ReadInt32(schemas.SnapshotCopyConfiguration_snapshotRetentionPeriod, v.SnapshotRetentionPeriod)
+		}
+		return nil
+	})
+}
+
+// The system roles federation setting for a namespace, which controls the Amazon
+// Redshift system-defined roles that an identity provider (IdP) group can grant to
+// a TIP for IAM federated user with groups, and whether it is inherited from the
+// account.
+type SystemRolesFederationSetting struct {
+
+	// Whether the system roles federation setting is inherited from the account. If
+	// false , the account-level setting is overridden for this namespace.
+	Inherited *bool
+
+	// The Amazon Redshift system-defined roles that an IdP group can grant to a TIP
+	// for IAM federated user with groups. An empty list means no system-defined roles.
+	// For the available roles, see [System-defined roles]in the Amazon Redshift Database Developer Guide.
+	//
+	// [System-defined roles]: https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html
+	Roles []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SystemRolesFederationSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemRolesFederationSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemRolesFederationSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Inherited != nil {
+		s.WriteBool(schemas.SystemRolesFederationSetting_inherited, *v.Inherited)
+	}
+	if v.Roles != nil {
+		serializeSystemRoleNameList(s, schemas.SystemRolesFederationSetting_roles, v.Roles)
+	}
+}
+func (v *SystemRolesFederationSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemRolesFederationSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemRolesFederationSetting_inherited:
+			v.Inherited = new(bool)
+			return d.ReadBool(schemas.SystemRolesFederationSetting_inherited, v.Inherited)
+		case schemas.SystemRolesFederationSetting_roles:
+			return deserializeSystemRoleNameList(d, schemas.SystemRolesFederationSetting_roles, &v.Roles)
+		}
+		return nil
+	})
 }
 
 // Contains information about a table restore request.
@@ -682,6 +2427,118 @@ type TableRestoreStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TableRestoreStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TableRestoreStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TableRestoreStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TableRestoreStatus_message, *v.Message)
+	}
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.TableRestoreStatus_namespaceName, *v.NamespaceName)
+	}
+	if v.NewTableName != nil {
+		s.WriteString(schemas.TableRestoreStatus_newTableName, *v.NewTableName)
+	}
+	if v.ProgressInMegaBytes != nil {
+		s.WriteInt64(schemas.TableRestoreStatus_progressInMegaBytes, *v.ProgressInMegaBytes)
+	}
+	if v.RecoveryPointId != nil {
+		s.WriteString(schemas.TableRestoreStatus_recoveryPointId, *v.RecoveryPointId)
+	}
+	if v.RequestTime != nil {
+		s.WriteTime(schemas.TableRestoreStatus_requestTime, *v.RequestTime)
+	}
+	if v.SnapshotName != nil {
+		s.WriteString(schemas.TableRestoreStatus_snapshotName, *v.SnapshotName)
+	}
+	if v.SourceDatabaseName != nil {
+		s.WriteString(schemas.TableRestoreStatus_sourceDatabaseName, *v.SourceDatabaseName)
+	}
+	if v.SourceSchemaName != nil {
+		s.WriteString(schemas.TableRestoreStatus_sourceSchemaName, *v.SourceSchemaName)
+	}
+	if v.SourceTableName != nil {
+		s.WriteString(schemas.TableRestoreStatus_sourceTableName, *v.SourceTableName)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.TableRestoreStatus_status, *v.Status)
+	}
+	if v.TableRestoreRequestId != nil {
+		s.WriteString(schemas.TableRestoreStatus_tableRestoreRequestId, *v.TableRestoreRequestId)
+	}
+	if v.TargetDatabaseName != nil {
+		s.WriteString(schemas.TableRestoreStatus_targetDatabaseName, *v.TargetDatabaseName)
+	}
+	if v.TargetSchemaName != nil {
+		s.WriteString(schemas.TableRestoreStatus_targetSchemaName, *v.TargetSchemaName)
+	}
+	if v.TotalDataInMegaBytes != nil {
+		s.WriteInt64(schemas.TableRestoreStatus_totalDataInMegaBytes, *v.TotalDataInMegaBytes)
+	}
+	if v.WorkgroupName != nil {
+		s.WriteString(schemas.TableRestoreStatus_workgroupName, *v.WorkgroupName)
+	}
+}
+func (v *TableRestoreStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TableRestoreStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TableRestoreStatus_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_message, v.Message)
+		case schemas.TableRestoreStatus_namespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_namespaceName, v.NamespaceName)
+		case schemas.TableRestoreStatus_newTableName:
+			v.NewTableName = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_newTableName, v.NewTableName)
+		case schemas.TableRestoreStatus_progressInMegaBytes:
+			v.ProgressInMegaBytes = new(int64)
+			return d.ReadInt64(schemas.TableRestoreStatus_progressInMegaBytes, v.ProgressInMegaBytes)
+		case schemas.TableRestoreStatus_recoveryPointId:
+			v.RecoveryPointId = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_recoveryPointId, v.RecoveryPointId)
+		case schemas.TableRestoreStatus_requestTime:
+			v.RequestTime = new(time.Time)
+			return d.ReadTime(schemas.TableRestoreStatus_requestTime, v.RequestTime)
+		case schemas.TableRestoreStatus_snapshotName:
+			v.SnapshotName = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_snapshotName, v.SnapshotName)
+		case schemas.TableRestoreStatus_sourceDatabaseName:
+			v.SourceDatabaseName = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_sourceDatabaseName, v.SourceDatabaseName)
+		case schemas.TableRestoreStatus_sourceSchemaName:
+			v.SourceSchemaName = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_sourceSchemaName, v.SourceSchemaName)
+		case schemas.TableRestoreStatus_sourceTableName:
+			v.SourceTableName = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_sourceTableName, v.SourceTableName)
+		case schemas.TableRestoreStatus_status:
+			v.Status = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_status, v.Status)
+		case schemas.TableRestoreStatus_tableRestoreRequestId:
+			v.TableRestoreRequestId = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_tableRestoreRequestId, v.TableRestoreRequestId)
+		case schemas.TableRestoreStatus_targetDatabaseName:
+			v.TargetDatabaseName = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_targetDatabaseName, v.TargetDatabaseName)
+		case schemas.TableRestoreStatus_targetSchemaName:
+			v.TargetSchemaName = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_targetSchemaName, v.TargetSchemaName)
+		case schemas.TableRestoreStatus_totalDataInMegaBytes:
+			v.TotalDataInMegaBytes = new(int64)
+			return d.ReadInt64(schemas.TableRestoreStatus_totalDataInMegaBytes, v.TotalDataInMegaBytes)
+		case schemas.TableRestoreStatus_workgroupName:
+			v.WorkgroupName = new(string)
+			return d.ReadString(schemas.TableRestoreStatus_workgroupName, v.WorkgroupName)
+		}
+		return nil
+	})
+}
+
 // A map of key-value pairs.
 type Tag struct {
 
@@ -696,6 +2553,34 @@ type Tag struct {
 	Value *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_key, v.Key)
+		case schemas.Tag_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_value, v.Value)
+		}
+		return nil
+	})
 }
 
 // A JSON format string of the Amazon Redshift Serverless API operation with input
@@ -723,6 +2608,14 @@ type TargetActionMemberCreateSnapshot struct {
 }
 
 func (*TargetActionMemberCreateSnapshot) isTargetAction() {}
+func (v *TargetActionMemberCreateSnapshot) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetAction_createSnapshot)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TargetActionMemberCreateSnapshot) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
 
 // A track that you can switch the current track to.
 type UpdateTarget struct {
@@ -734,6 +2627,34 @@ type UpdateTarget struct {
 	WorkgroupVersion *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrackName != nil {
+		s.WriteString(schemas.UpdateTarget_trackName, *v.TrackName)
+	}
+	if v.WorkgroupVersion != nil {
+		s.WriteString(schemas.UpdateTarget_workgroupVersion, *v.WorkgroupVersion)
+	}
+}
+func (v *UpdateTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateTarget_trackName:
+			v.TrackName = new(string)
+			return d.ReadString(schemas.UpdateTarget_trackName, v.TrackName)
+		case schemas.UpdateTarget_workgroupVersion:
+			v.WorkgroupVersion = new(string)
+			return d.ReadString(schemas.UpdateTarget_workgroupVersion, v.WorkgroupVersion)
+		}
+		return nil
+	})
 }
 
 // The usage limit object.
@@ -767,6 +2688,76 @@ type UsageLimit struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UsageLimit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UsageLimit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UsageLimit) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteInt64(schemas.UsageLimit_amount, *v.Amount)
+	}
+	if v.BreachAction != "" {
+		s.WriteString(schemas.UsageLimit_breachAction, string(v.BreachAction))
+	}
+	if v.Period != "" {
+		s.WriteString(schemas.UsageLimit_period, string(v.Period))
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.UsageLimit_resourceArn, *v.ResourceArn)
+	}
+	if v.UsageLimitArn != nil {
+		s.WriteString(schemas.UsageLimit_usageLimitArn, *v.UsageLimitArn)
+	}
+	if v.UsageLimitId != nil {
+		s.WriteString(schemas.UsageLimit_usageLimitId, *v.UsageLimitId)
+	}
+	if v.UsageType != "" {
+		s.WriteString(schemas.UsageLimit_usageType, string(v.UsageType))
+	}
+}
+func (v *UsageLimit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UsageLimit, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UsageLimit_amount:
+			v.Amount = new(int64)
+			return d.ReadInt64(schemas.UsageLimit_amount, v.Amount)
+		case schemas.UsageLimit_breachAction:
+			var ev string
+			if err := d.ReadString(schemas.UsageLimit_breachAction, &ev); err != nil {
+				return err
+			}
+			v.BreachAction = UsageLimitBreachAction(ev)
+			return nil
+		case schemas.UsageLimit_period:
+			var ev string
+			if err := d.ReadString(schemas.UsageLimit_period, &ev); err != nil {
+				return err
+			}
+			v.Period = UsageLimitPeriod(ev)
+			return nil
+		case schemas.UsageLimit_resourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.UsageLimit_resourceArn, v.ResourceArn)
+		case schemas.UsageLimit_usageLimitArn:
+			v.UsageLimitArn = new(string)
+			return d.ReadString(schemas.UsageLimit_usageLimitArn, v.UsageLimitArn)
+		case schemas.UsageLimit_usageLimitId:
+			v.UsageLimitId = new(string)
+			return d.ReadString(schemas.UsageLimit_usageLimitId, v.UsageLimitId)
+		case schemas.UsageLimit_usageType:
+			var ev string
+			if err := d.ReadString(schemas.UsageLimit_usageType, &ev); err != nil {
+				return err
+			}
+			v.UsageType = UsageLimitUsageType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The connection endpoint for connecting to Amazon Redshift Serverless through
 // the proxy.
 type VpcEndpoint struct {
@@ -784,6 +2775,39 @@ type VpcEndpoint struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkInterfaces != nil {
+		serializeNetworkInterfaceList(s, schemas.VpcEndpoint_networkInterfaces, v.NetworkInterfaces)
+	}
+	if v.VpcEndpointId != nil {
+		s.WriteString(schemas.VpcEndpoint_vpcEndpointId, *v.VpcEndpointId)
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.VpcEndpoint_vpcId, *v.VpcId)
+	}
+}
+func (v *VpcEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcEndpoint_networkInterfaces:
+			return deserializeNetworkInterfaceList(d, schemas.VpcEndpoint_networkInterfaces, &v.NetworkInterfaces)
+		case schemas.VpcEndpoint_vpcEndpointId:
+			v.VpcEndpointId = new(string)
+			return d.ReadString(schemas.VpcEndpoint_vpcEndpointId, v.VpcEndpointId)
+		case schemas.VpcEndpoint_vpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.VpcEndpoint_vpcId, v.VpcId)
+		}
+		return nil
+	})
+}
+
 // Describes the members of a VPC security group.
 type VpcSecurityGroupMembership struct {
 
@@ -796,6 +2820,34 @@ type VpcSecurityGroupMembership struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcSecurityGroupMembership) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcSecurityGroupMembership)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcSecurityGroupMembership) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != nil {
+		s.WriteString(schemas.VpcSecurityGroupMembership_status, *v.Status)
+	}
+	if v.VpcSecurityGroupId != nil {
+		s.WriteString(schemas.VpcSecurityGroupMembership_vpcSecurityGroupId, *v.VpcSecurityGroupId)
+	}
+}
+func (v *VpcSecurityGroupMembership) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcSecurityGroupMembership, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcSecurityGroupMembership_status:
+			v.Status = new(string)
+			return d.ReadString(schemas.VpcSecurityGroupMembership_status, v.Status)
+		case schemas.VpcSecurityGroupMembership_vpcSecurityGroupId:
+			v.VpcSecurityGroupId = new(string)
+			return d.ReadString(schemas.VpcSecurityGroupMembership_vpcSecurityGroupId, v.VpcSecurityGroupId)
+		}
+		return nil
+	})
+}
+
 // The collection of computing resources from which an endpoint is created.
 type Workgroup struct {
 
@@ -805,14 +2857,14 @@ type Workgroup struct {
 
 	// An array of parameters to set for advanced control over a database. The options
 	// are auto_mv , datestyle , enable_case_sensitive_identifier ,
-	// enable_user_activity_logging , query_group , search_path , require_ssl ,
-	// use_fips_ssl , and either wlm_json_configuration or query monitoring metrics
-	// that let you define performance boundaries. You can either specify individual
-	// query monitoring metrics (such as max_scan_row_count , max_query_execution_time
-	// ) or use wlm_json_configuration to define query queues with rules, but not
-	// both. If you're using wlm_json_configuration , the maximum size of
-	// parameterValue is 8000 characters. For more information about query monitoring
-	// rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
+	// enable_large_strings_opt_in , enable_user_activity_logging , query_group ,
+	// search_path , require_ssl , use_fips_ssl , and either wlm_json_configuration or
+	// query monitoring metrics that let you define performance boundaries. You can
+	// either specify individual query monitoring metrics (such as max_scan_row_count ,
+	// max_query_execution_time ) or use wlm_json_configuration to define query queues
+	// with rules, but not both. If you're using wlm_json_configuration , the maximum
+	// size of parameterValue is 8000 characters. For more information about query
+	// monitoring rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
 	//
 	// [Query monitoring metrics for Amazon Redshift Serverless]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
 	ConfigParameters []ConfigParameter
@@ -912,6 +2964,182 @@ type Workgroup struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Workgroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Workgroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Workgroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BaseCapacity != nil {
+		s.WriteInt32(schemas.Workgroup_baseCapacity, *v.BaseCapacity)
+	}
+	if v.ConfigParameters != nil {
+		serializeConfigParameterList(s, schemas.Workgroup_configParameters, v.ConfigParameters)
+	}
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.Workgroup_creationDate, *v.CreationDate)
+	}
+	if v.CrossAccountVpcs != nil {
+		serializeVpcIds(s, schemas.Workgroup_crossAccountVpcs, v.CrossAccountVpcs)
+	}
+	if v.CustomDomainCertificateArn != nil {
+		s.WriteString(schemas.Workgroup_customDomainCertificateArn, *v.CustomDomainCertificateArn)
+	}
+	if v.CustomDomainCertificateExpiryTime != nil {
+		s.WriteTime(schemas.Workgroup_customDomainCertificateExpiryTime, *v.CustomDomainCertificateExpiryTime)
+	}
+	if v.CustomDomainName != nil {
+		s.WriteString(schemas.Workgroup_customDomainName, *v.CustomDomainName)
+	}
+	if v.Endpoint != nil {
+		s.WriteStruct(schemas.Workgroup_endpoint)
+		v.Endpoint.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EnhancedVpcRouting != nil {
+		s.WriteBool(schemas.Workgroup_enhancedVpcRouting, *v.EnhancedVpcRouting)
+	}
+	if v.ExtraComputeForAutomaticOptimization != nil {
+		s.WriteBool(schemas.Workgroup_extraComputeForAutomaticOptimization, *v.ExtraComputeForAutomaticOptimization)
+	}
+	if v.IpAddressType != nil {
+		s.WriteString(schemas.Workgroup_ipAddressType, *v.IpAddressType)
+	}
+	if v.MaxCapacity != nil {
+		s.WriteInt32(schemas.Workgroup_maxCapacity, *v.MaxCapacity)
+	}
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.Workgroup_namespaceName, *v.NamespaceName)
+	}
+	if v.PatchVersion != nil {
+		s.WriteString(schemas.Workgroup_patchVersion, *v.PatchVersion)
+	}
+	if v.PendingTrackName != nil {
+		s.WriteString(schemas.Workgroup_pendingTrackName, *v.PendingTrackName)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.Workgroup_port, *v.Port)
+	}
+	if v.PricePerformanceTarget != nil {
+		s.WriteStruct(schemas.Workgroup_pricePerformanceTarget)
+		v.PricePerformanceTarget.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PubliclyAccessible != nil {
+		s.WriteBool(schemas.Workgroup_publiclyAccessible, *v.PubliclyAccessible)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.Workgroup_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Workgroup_status, string(v.Status))
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdList(s, schemas.Workgroup_subnetIds, v.SubnetIds)
+	}
+	if v.TrackName != nil {
+		s.WriteString(schemas.Workgroup_trackName, *v.TrackName)
+	}
+	if v.WorkgroupArn != nil {
+		s.WriteString(schemas.Workgroup_workgroupArn, *v.WorkgroupArn)
+	}
+	if v.WorkgroupId != nil {
+		s.WriteString(schemas.Workgroup_workgroupId, *v.WorkgroupId)
+	}
+	if v.WorkgroupName != nil {
+		s.WriteString(schemas.Workgroup_workgroupName, *v.WorkgroupName)
+	}
+	if v.WorkgroupVersion != nil {
+		s.WriteString(schemas.Workgroup_workgroupVersion, *v.WorkgroupVersion)
+	}
+}
+func (v *Workgroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Workgroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Workgroup_baseCapacity:
+			v.BaseCapacity = new(int32)
+			return d.ReadInt32(schemas.Workgroup_baseCapacity, v.BaseCapacity)
+		case schemas.Workgroup_configParameters:
+			return deserializeConfigParameterList(d, schemas.Workgroup_configParameters, &v.ConfigParameters)
+		case schemas.Workgroup_creationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.Workgroup_creationDate, v.CreationDate)
+		case schemas.Workgroup_crossAccountVpcs:
+			return deserializeVpcIds(d, schemas.Workgroup_crossAccountVpcs, &v.CrossAccountVpcs)
+		case schemas.Workgroup_customDomainCertificateArn:
+			v.CustomDomainCertificateArn = new(string)
+			return d.ReadString(schemas.Workgroup_customDomainCertificateArn, v.CustomDomainCertificateArn)
+		case schemas.Workgroup_customDomainCertificateExpiryTime:
+			v.CustomDomainCertificateExpiryTime = new(time.Time)
+			return d.ReadTime(schemas.Workgroup_customDomainCertificateExpiryTime, v.CustomDomainCertificateExpiryTime)
+		case schemas.Workgroup_customDomainName:
+			v.CustomDomainName = new(string)
+			return d.ReadString(schemas.Workgroup_customDomainName, v.CustomDomainName)
+		case schemas.Workgroup_endpoint:
+			v.Endpoint = &Endpoint{}
+			return v.Endpoint.Deserialize(d)
+		case schemas.Workgroup_enhancedVpcRouting:
+			v.EnhancedVpcRouting = new(bool)
+			return d.ReadBool(schemas.Workgroup_enhancedVpcRouting, v.EnhancedVpcRouting)
+		case schemas.Workgroup_extraComputeForAutomaticOptimization:
+			v.ExtraComputeForAutomaticOptimization = new(bool)
+			return d.ReadBool(schemas.Workgroup_extraComputeForAutomaticOptimization, v.ExtraComputeForAutomaticOptimization)
+		case schemas.Workgroup_ipAddressType:
+			v.IpAddressType = new(string)
+			return d.ReadString(schemas.Workgroup_ipAddressType, v.IpAddressType)
+		case schemas.Workgroup_maxCapacity:
+			v.MaxCapacity = new(int32)
+			return d.ReadInt32(schemas.Workgroup_maxCapacity, v.MaxCapacity)
+		case schemas.Workgroup_namespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.Workgroup_namespaceName, v.NamespaceName)
+		case schemas.Workgroup_patchVersion:
+			v.PatchVersion = new(string)
+			return d.ReadString(schemas.Workgroup_patchVersion, v.PatchVersion)
+		case schemas.Workgroup_pendingTrackName:
+			v.PendingTrackName = new(string)
+			return d.ReadString(schemas.Workgroup_pendingTrackName, v.PendingTrackName)
+		case schemas.Workgroup_port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.Workgroup_port, v.Port)
+		case schemas.Workgroup_pricePerformanceTarget:
+			v.PricePerformanceTarget = &PerformanceTarget{}
+			return v.PricePerformanceTarget.Deserialize(d)
+		case schemas.Workgroup_publiclyAccessible:
+			v.PubliclyAccessible = new(bool)
+			return d.ReadBool(schemas.Workgroup_publiclyAccessible, v.PubliclyAccessible)
+		case schemas.Workgroup_securityGroupIds:
+			return deserializeSecurityGroupIdList(d, schemas.Workgroup_securityGroupIds, &v.SecurityGroupIds)
+		case schemas.Workgroup_status:
+			var ev string
+			if err := d.ReadString(schemas.Workgroup_status, &ev); err != nil {
+				return err
+			}
+			v.Status = WorkgroupStatus(ev)
+			return nil
+		case schemas.Workgroup_subnetIds:
+			return deserializeSubnetIdList(d, schemas.Workgroup_subnetIds, &v.SubnetIds)
+		case schemas.Workgroup_trackName:
+			v.TrackName = new(string)
+			return d.ReadString(schemas.Workgroup_trackName, v.TrackName)
+		case schemas.Workgroup_workgroupArn:
+			v.WorkgroupArn = new(string)
+			return d.ReadString(schemas.Workgroup_workgroupArn, v.WorkgroupArn)
+		case schemas.Workgroup_workgroupId:
+			v.WorkgroupId = new(string)
+			return d.ReadString(schemas.Workgroup_workgroupId, v.WorkgroupId)
+		case schemas.Workgroup_workgroupName:
+			v.WorkgroupName = new(string)
+			return d.ReadString(schemas.Workgroup_workgroupName, v.WorkgroupName)
+		case schemas.Workgroup_workgroupVersion:
+			v.WorkgroupVersion = new(string)
+			return d.ReadString(schemas.Workgroup_workgroupVersion, v.WorkgroupVersion)
+		}
+		return nil
+	})
+}
+
 type noSmithyDocumentSerde = smithydocument.NoSerde
 
 // UnknownUnionMember is returned when a union member is returned over the wire,
@@ -923,5 +3151,7 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isSchedule()     {}
-func (*UnknownUnionMember) isTargetAction() {}
+func (*UnknownUnionMember) isPrincipalInput()  {}
+func (*UnknownUnionMember) isPrincipalOutput() {}
+func (*UnknownUnionMember) isSchedule()        {}
+func (*UnknownUnionMember) isTargetAction()    {}

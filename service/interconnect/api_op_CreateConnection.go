@@ -17,8 +17,8 @@ import (
 // end of the connection should attach. You can see a list of the available
 // Environments by calling ListEnvironments
 //
-// The Attach Point specifies where within the AWS Network your connection will
-// logically connect.
+// The AttachPoint specifies where within the Amazon Web Services Network your connection
+// will logically connect.
 //
 // After a successful call to this method, the resulting Connection will return an
 // Activation Key which will need to be brought to the specific partner's portal to
@@ -40,7 +40,7 @@ func (c *Client) CreateConnection(ctx context.Context, params *CreateConnectionI
 
 type CreateConnectionInput struct {
 
-	// The Attach Point to which the connection should be associated."
+	// The AttachPoint to which the connection should be associated.
 	//
 	// This member is required.
 	AttachPoint types.AttachPoint
@@ -80,7 +80,9 @@ func (v *CreateConnectionInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreateConnectionInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttachPoint(s, schemas.CreateConnectionRequest_attachPoint, v.AttachPoint)
+	if v.AttachPoint != nil {
+		serializeAttachPoint(s, schemas.CreateConnectionRequest_attachPoint, v.AttachPoint)
+	}
 	if v.Bandwidth != nil {
 		s.WriteString(schemas.CreateConnectionRequest_bandwidth, *v.Bandwidth)
 	}
@@ -93,8 +95,12 @@ func (v *CreateConnectionInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EnvironmentId != nil {
 		s.WriteString(schemas.CreateConnectionRequest_environmentId, *v.EnvironmentId)
 	}
-	serializeRemoteAccountIdentifier(s, schemas.CreateConnectionRequest_remoteAccount, v.RemoteAccount)
-	serializeTagMap(s, schemas.CreateConnectionRequest_tags, v.Tags)
+	if v.RemoteAccount != nil {
+		serializeRemoteAccountIdentifier(s, schemas.CreateConnectionRequest_remoteAccount, v.RemoteAccount)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateConnectionRequest_tags, v.Tags)
+	}
 }
 
 type CreateConnectionOutput struct {

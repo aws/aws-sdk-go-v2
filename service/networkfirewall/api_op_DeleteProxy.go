@@ -9,7 +9,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes the specified Proxy.
+// Deletes the specified proxy.
 //
 // Detaches a Proxy configuration from a NAT Gateway.
 func (c *Client) DeleteProxy(ctx context.Context, params *DeleteProxyInput, optFns ...func(*Options)) (*DeleteProxyOutput, error) {
@@ -132,6 +132,9 @@ func (c *Client) addOperationDeleteProxyMiddlewares(stack *middleware.Stack, opt
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

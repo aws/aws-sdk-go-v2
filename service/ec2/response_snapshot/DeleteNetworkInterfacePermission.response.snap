@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteNetworkInterfacePermissionResponse><return>true</return></DeleteNetworkInterfacePermissionResponse>

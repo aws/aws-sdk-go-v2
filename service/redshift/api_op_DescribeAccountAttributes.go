@@ -4,11 +4,14 @@ package redshift
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/redshift/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshift/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Returns a list of attributes attached to an account
+// Returns the attributes and account-level settings of your Amazon Redshift
+// account, grouped by functional area.
 func (c *Client) DescribeAccountAttributes(ctx context.Context, params *DescribeAccountAttributesInput, optFns ...func(*Options)) (*DescribeAccountAttributesOutput, error) {
 	if params == nil {
 		params = &DescribeAccountAttributesInput{}
@@ -32,10 +35,27 @@ type DescribeAccountAttributesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeAccountAttributesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeAccountAttributesMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeAccountAttributesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeNames != nil {
+		serializeAttributeNameList(s, schemas.DescribeAccountAttributesMessage_AttributeNames, v.AttributeNames)
+	}
+}
+
 type DescribeAccountAttributesOutput struct {
 
 	// A list of attributes assigned to an account.
 	AccountAttributes []types.AccountAttribute
+
+	// The account-level identity configuration. Account-level settings are the
+	// default for provisioned clusters and Redshift Serverless namespaces in the
+	// Region that don't override them.
+	IdentityConfiguration *types.AccountIdentityConfiguration
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -43,13 +63,39 @@ type DescribeAccountAttributesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeAccountAttributesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountAttributeList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeAccountAttributesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountAttributes != nil {
+		serializeAttributeList(s, schemas.AccountAttributeList_AccountAttributes, v.AccountAttributes)
+	}
+	if v.IdentityConfiguration != nil {
+		s.WriteStruct(schemas.AccountAttributeList_IdentityConfiguration)
+		v.IdentityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DescribeAccountAttributesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountAttributeList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountAttributeList_AccountAttributes:
+			return deserializeAttributeList(d, schemas.AccountAttributeList_AccountAttributes, &v.AccountAttributes)
+		case schemas.AccountAttributeList_IdentityConfiguration:
+			v.IdentityConfiguration = &types.AccountIdentityConfiguration{}
+			return v.IdentityConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeAccountAttributesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDescribeAccountAttributes{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeAccountAttributes, schemas.DescribeAccountAttributesMessage, schemas.AccountAttributeList)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDescribeAccountAttributes{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeAccountAttributes, schemas.DescribeAccountAttributesMessage, schemas.AccountAttributeList), output: &DescribeAccountAttributesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

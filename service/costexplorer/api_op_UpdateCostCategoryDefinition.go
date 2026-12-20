@@ -10,9 +10,10 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Updates an existing cost category. Changes made to the cost category rules will
-// be used to categorize the current month’s expenses and future expenses. This
-// won’t change categorization for the previous months.
+// Updates an existing cost category. Changes apply from EffectiveStart , or from
+// the first day of the current month if you don't specify it. To apply changes to
+// earlier months, set EffectiveStart to the first day of a month in the previous
+// 12 months.
 func (c *Client) UpdateCostCategoryDefinition(ctx context.Context, params *UpdateCostCategoryDefinitionInput, optFns ...func(*Options)) (*UpdateCostCategoryDefinitionOutput, error) {
 	if params == nil {
 		params = &UpdateCostCategoryDefinitionInput{}
@@ -82,8 +83,12 @@ func (v *UpdateCostCategoryDefinitionInput) SerializeMembers(s smithy.ShapeSeria
 	if v.RuleVersion != "" {
 		s.WriteString(schemas.UpdateCostCategoryDefinitionRequest_RuleVersion, string(v.RuleVersion))
 	}
-	serializeCostCategoryRulesList(s, schemas.UpdateCostCategoryDefinitionRequest_Rules, v.Rules)
-	serializeCostCategorySplitChargeRulesList(s, schemas.UpdateCostCategoryDefinitionRequest_SplitChargeRules, v.SplitChargeRules)
+	if v.Rules != nil {
+		serializeCostCategoryRulesList(s, schemas.UpdateCostCategoryDefinitionRequest_Rules, v.Rules)
+	}
+	if v.SplitChargeRules != nil {
+		serializeCostCategorySplitChargeRulesList(s, schemas.UpdateCostCategoryDefinitionRequest_SplitChargeRules, v.SplitChargeRules)
+	}
 }
 
 type UpdateCostCategoryDefinitionOutput struct {

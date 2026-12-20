@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetTransitGatewayRouteTablePropagationsResponse><nextToken>__NextToken__</nextToken><transitGatewayRouteTablePropagations><item><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><state>enabling</state><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayRouteTableAnnouncementId>__TransitGatewayRouteTableAnnouncementId__</transitGatewayRouteTableAnnouncementId></item><item><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><state>enabling</state><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayRouteTableAnnouncementId>__TransitGatewayRouteTableAnnouncementId__</transitGatewayRouteTableAnnouncementId></item></transitGatewayRouteTablePropagations></GetTransitGatewayRouteTablePropagationsResponse>

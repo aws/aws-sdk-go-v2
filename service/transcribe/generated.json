@@ -46,6 +46,7 @@
         "api_op_StartMedicalTranscriptionJob.go",
         "api_op_StartTranscriptionJob.go",
         "api_op_TagResource.go",
+        "api_op_TranscribeAudio.go",
         "api_op_UntagResource.go",
         "api_op_UpdateCallAnalyticsCategory.go",
         "api_op_UpdateLanguageModel.go",
@@ -76,7 +77,7 @@
         "types/types_exported_test.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/transcribe",
     "unstable": false
 }

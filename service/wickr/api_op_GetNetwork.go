@@ -4,7 +4,9 @@ package wickr
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/wickr/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/wickr/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -33,6 +35,18 @@ type GetNetworkInput struct {
 	NetworkId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetNetworkInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetNetworkRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetNetworkInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkId != nil {
+		s.WriteString(schemas.GetNetworkRequest_networkId, *v.NetworkId)
+	}
 }
 
 type GetNetworkOutput struct {
@@ -77,19 +91,98 @@ type GetNetworkOutput struct {
 	// The current standing or status of the network.
 	Standing *int32
 
+	// The tag key-value pairs associated with the network.
+	Tags map[string]string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
 	noSmithyDocumentSerde
 }
 
+func (v *GetNetworkOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetNetworkResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetNetworkOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessLevel != "" {
+		s.WriteString(schemas.GetNetworkResponse_accessLevel, string(v.AccessLevel))
+	}
+	if v.AwsAccountId != nil {
+		s.WriteString(schemas.GetNetworkResponse_awsAccountId, *v.AwsAccountId)
+	}
+	if v.EncryptionKeyArn != nil {
+		s.WriteString(schemas.GetNetworkResponse_encryptionKeyArn, *v.EncryptionKeyArn)
+	}
+	if v.FreeTrialExpiration != nil {
+		s.WriteString(schemas.GetNetworkResponse_freeTrialExpiration, *v.FreeTrialExpiration)
+	}
+	if v.MigrationState != nil {
+		s.WriteInt32(schemas.GetNetworkResponse_migrationState, *v.MigrationState)
+	}
+	if v.NetworkArn != nil {
+		s.WriteString(schemas.GetNetworkResponse_networkArn, *v.NetworkArn)
+	}
+	if v.NetworkId != nil {
+		s.WriteString(schemas.GetNetworkResponse_networkId, *v.NetworkId)
+	}
+	if v.NetworkName != nil {
+		s.WriteString(schemas.GetNetworkResponse_networkName, *v.NetworkName)
+	}
+	if v.Standing != nil {
+		s.WriteInt32(schemas.GetNetworkResponse_standing, *v.Standing)
+	}
+	if v.Tags != nil {
+		serializeNetworkTags(s, schemas.GetNetworkResponse_tags, v.Tags)
+	}
+}
+func (v *GetNetworkOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetNetworkResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetNetworkResponse_accessLevel:
+			var ev string
+			if err := d.ReadString(schemas.GetNetworkResponse_accessLevel, &ev); err != nil {
+				return err
+			}
+			v.AccessLevel = types.AccessLevel(ev)
+			return nil
+		case schemas.GetNetworkResponse_awsAccountId:
+			v.AwsAccountId = new(string)
+			return d.ReadString(schemas.GetNetworkResponse_awsAccountId, v.AwsAccountId)
+		case schemas.GetNetworkResponse_encryptionKeyArn:
+			v.EncryptionKeyArn = new(string)
+			return d.ReadString(schemas.GetNetworkResponse_encryptionKeyArn, v.EncryptionKeyArn)
+		case schemas.GetNetworkResponse_freeTrialExpiration:
+			v.FreeTrialExpiration = new(string)
+			return d.ReadString(schemas.GetNetworkResponse_freeTrialExpiration, v.FreeTrialExpiration)
+		case schemas.GetNetworkResponse_migrationState:
+			v.MigrationState = new(int32)
+			return d.ReadInt32(schemas.GetNetworkResponse_migrationState, v.MigrationState)
+		case schemas.GetNetworkResponse_networkArn:
+			v.NetworkArn = new(string)
+			return d.ReadString(schemas.GetNetworkResponse_networkArn, v.NetworkArn)
+		case schemas.GetNetworkResponse_networkId:
+			v.NetworkId = new(string)
+			return d.ReadString(schemas.GetNetworkResponse_networkId, v.NetworkId)
+		case schemas.GetNetworkResponse_networkName:
+			v.NetworkName = new(string)
+			return d.ReadString(schemas.GetNetworkResponse_networkName, v.NetworkName)
+		case schemas.GetNetworkResponse_standing:
+			v.Standing = new(int32)
+			return d.ReadInt32(schemas.GetNetworkResponse_standing, v.Standing)
+		case schemas.GetNetworkResponse_tags:
+			return deserializeNetworkTags(d, schemas.GetNetworkResponse_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetNetworkMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetNetwork{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetNetwork, schemas.GetNetworkRequest, schemas.GetNetworkResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetNetwork{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetNetwork, schemas.GetNetworkRequest, schemas.GetNetworkResponse), output: &GetNetworkOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

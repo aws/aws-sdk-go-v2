@@ -53,6 +53,11 @@ type BatchGetPartitionInput struct {
 	// A structure used as a protocol between query engines and Lake Formation or
 	// Glue. Contains both a Lake Formation generated authorization identifier and
 	// information from the request's authorization context.
+	//
+	// For more information about how to utilize QuerySessionContext, see [Lake Formation workflow for application integration API operations] in the
+	// developer guide.
+	//
+	// [Lake Formation workflow for application integration API operations]: https://docs.aws.amazon.com/lake-formation/latest/dg/api-overview.html
 	QuerySessionContext *types.QuerySessionContext
 
 	noSmithyDocumentSerde
@@ -76,7 +81,9 @@ func (v *BatchGetPartitionInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DatabaseName != nil {
 		s.WriteString(schemas.BatchGetPartitionRequest_DatabaseName, *v.DatabaseName)
 	}
-	serializeBatchGetPartitionValueList(s, schemas.BatchGetPartitionRequest_PartitionsToGet, v.PartitionsToGet)
+	if v.PartitionsToGet != nil {
+		serializeBatchGetPartitionValueList(s, schemas.BatchGetPartitionRequest_PartitionsToGet, v.PartitionsToGet)
+	}
 	if v.QuerySessionContext != nil {
 		s.WriteStruct(schemas.BatchGetPartitionRequest_QuerySessionContext)
 		v.QuerySessionContext.SerializeMembers(s)
@@ -109,8 +116,12 @@ func (v *BatchGetPartitionOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BatchGetPartitionOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePartitionList(s, schemas.BatchGetPartitionResponse_Partitions, v.Partitions)
-	serializeBatchGetPartitionValueList(s, schemas.BatchGetPartitionResponse_UnprocessedKeys, v.UnprocessedKeys)
+	if v.Partitions != nil {
+		serializePartitionList(s, schemas.BatchGetPartitionResponse_Partitions, v.Partitions)
+	}
+	if v.UnprocessedKeys != nil {
+		serializeBatchGetPartitionValueList(s, schemas.BatchGetPartitionResponse_UnprocessedKeys, v.UnprocessedKeys)
+	}
 }
 func (v *BatchGetPartitionOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BatchGetPartitionResponse, func(s *smithy.Schema) error {

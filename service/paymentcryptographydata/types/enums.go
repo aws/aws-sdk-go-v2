@@ -500,3 +500,37 @@ func (WrappedKeyMaterialFormat) Values() []WrappedKeyMaterialFormat {
 		"TR34_KEY_BLOCK",
 	}
 }
+
+type ZkaEncryptionMode string
+
+// Enum values for ZkaEncryptionMode
+const (
+	ZkaEncryptionModeCbc ZkaEncryptionMode = "CBC"
+)
+
+// Values returns all known values for ZkaEncryptionMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ZkaEncryptionMode) Values() []ZkaEncryptionMode {
+	return []ZkaEncryptionMode{
+		"CBC",
+	}
+}
+
+type ZkaMacAlgorithm string
+
+// Enum values for ZkaMacAlgorithm
+const (
+	ZkaMacAlgorithmIso9797Algorithm3 ZkaMacAlgorithm = "ISO9797_ALGORITHM3"
+)
+
+// Values returns all known values for ZkaMacAlgorithm. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ZkaMacAlgorithm) Values() []ZkaMacAlgorithm {
+	return []ZkaMacAlgorithm{
+		"ISO9797_ALGORITHM3",
+	}
+}

@@ -4,4797 +4,3912 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchCreateVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchCreateVariable",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchGetVariable",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelBatchImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CancelBatchImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelBatchPredictionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CancelBatchPredictionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateBatchImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateBatchImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateBatchPredictionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateBatchPredictionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDetectorVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateDetectorVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateList",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateModel",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateModelVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateModelVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateVariable",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteBatchImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteBatchImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteBatchPredictionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteBatchPredictionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDetector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteDetector",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDetectorVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteDetectorVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEntityType",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEvent",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEventsByEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEventsByEventType",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEventType",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteExternalModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteExternalModel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteLabel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteList",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteModel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteModelVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteModelVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteOutcome",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteVariable",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDetector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DescribeDetector",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeModelVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DescribeModelVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetBatchImportJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetBatchImportJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetBatchPredictionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetBatchPredictionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDeleteEventsByEventTypeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetDeleteEventsByEventTypeStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDetectors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetDetectors",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDetectorVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetDetectorVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEntityTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEntityTypes",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEvent",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEventPrediction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventPrediction",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEventPredictionMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventPredictionMetadata",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEventTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventTypes",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetExternalModels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetExternalModels",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetKMSEncryptionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetKMSEncryptionKey",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetLabels",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetListElements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetListElements",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetListsMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetListsMetadata",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetModels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetModels",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetModelVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetModelVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOutcomes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetOutcomes",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetRules",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetVariables = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetVariables",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEventPredictions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListEventPredictions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutDetector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutDetector",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutEntityType",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutEventType",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutExternalModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutExternalModel",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutKMSEncryptionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutKMSEncryptionKey",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutLabel",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutOutcome",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "SendEvent",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDetectorVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateDetectorVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDetectorVersionMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateDetectorVersionMetadata",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDetectorVersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateDetectorVersionStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateEventLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateEventLabel",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateList",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateModel",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateModelVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateModelVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateModelVersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateModelVersionStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateRuleMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateRuleMetadata",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateRuleVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateRuleVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateVariable",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSHawksNestServiceFacade = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "AWSHawksNestServiceFacade",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://hawksnest.amazonaws.com/doc/2019-11-15"})
-
-var AWSHawksNestServiceFacade = smithy.NewServiceSchema(_AWSHawksNestServiceFacade, "2019-11-15")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AggregatedLogOddsMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "AggregatedLogOddsMetric",
-}, smithy.ShapeTypeStructure, 2)
-var AggregatedLogOddsMetric_variableNames *smithy.Schema
-
-var AggregatedLogOddsMetric_aggregatedVariablesImportance *smithy.Schema
-
-var AggregatedVariablesImpactExplanation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "AggregatedVariablesImpactExplanation",
-}, smithy.ShapeTypeStructure, 3)
-var AggregatedVariablesImpactExplanation_eventVariableNames *smithy.Schema
-
-var AggregatedVariablesImpactExplanation_relativeImpact *smithy.Schema
-
-var AggregatedVariablesImpactExplanation_logOddsImpact *smithy.Schema
-
-var AggregatedVariablesImportanceMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "AggregatedVariablesImportanceMetrics",
-}, smithy.ShapeTypeStructure, 1)
-var AggregatedVariablesImportanceMetrics_logOddsMetrics *smithy.Schema
-
-var AllowDenyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "AllowDenyList",
-}, smithy.ShapeTypeStructure, 6)
-var AllowDenyList_name *smithy.Schema
-
-var AllowDenyList_description *smithy.Schema
-
-var AllowDenyList_variableType *smithy.Schema
-
-var AllowDenyList_createdTime *smithy.Schema
-
-var AllowDenyList_updatedTime *smithy.Schema
-
-var AllowDenyList_arn *smithy.Schema
-
-var _AllowDenyLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "AllowDenyLists",
-}, smithy.ShapeTypeList, 1)
-var _AllowDenyLists_member *smithy.Schema
-
-var AsyncJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "AsyncJobStatus",
-}, smithy.ShapeTypeEnum, 6)
-var AsyncJobStatus_IN_PROGRESS_INITIALIZING *smithy.Schema
-
-var AsyncJobStatus_IN_PROGRESS *smithy.Schema
-
-var AsyncJobStatus_CANCEL_IN_PROGRESS *smithy.Schema
-
-var AsyncJobStatus_CANCELED *smithy.Schema
-
-var AsyncJobStatus_COMPLETE *smithy.Schema
-
-var AsyncJobStatus_FAILED *smithy.Schema
-
-var ATIMetricDataPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ATIMetricDataPoint",
-}, smithy.ShapeTypeStructure, 4)
-var ATIMetricDataPoint_cr *smithy.Schema
-
-var ATIMetricDataPoint_adr *smithy.Schema
-
-var ATIMetricDataPoint_threshold *smithy.Schema
-
-var ATIMetricDataPoint_atodr *smithy.Schema
-
-var _ATIMetricDataPointsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ATIMetricDataPointsList",
-}, smithy.ShapeTypeList, 1)
-var _ATIMetricDataPointsList_member *smithy.Schema
-
-var ATIModelPerformance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ATIModelPerformance",
-}, smithy.ShapeTypeStructure, 1)
-var ATIModelPerformance_asi *smithy.Schema
-
-var ATITrainingMetricsValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ATITrainingMetricsValue",
-}, smithy.ShapeTypeStructure, 2)
-var ATITrainingMetricsValue_metricDataPoints *smithy.Schema
-
-var ATITrainingMetricsValue_modelPerformance *smithy.Schema
-
-var _attributeKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "attributeKey",
-}, smithy.ShapeTypeString, 0)
-
-var _attributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "attributeValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var BatchCreateVariableError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchCreateVariableError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchCreateVariableError_name *smithy.Schema
-
-var BatchCreateVariableError_code *smithy.Schema
-
-var BatchCreateVariableError_message *smithy.Schema
-
-var _BatchCreateVariableErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchCreateVariableErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateVariableErrorList_member *smithy.Schema
-
-var BatchGetVariableError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchGetVariableError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetVariableError_name *smithy.Schema
-
-var BatchGetVariableError_code *smithy.Schema
-
-var BatchGetVariableError_message *smithy.Schema
-
-var _BatchGetVariableErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchGetVariableErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetVariableErrorList_member *smithy.Schema
-
-var BatchImport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchImport",
-}, smithy.ShapeTypeStructure, 13)
-var BatchImport_jobId *smithy.Schema
-
-var BatchImport_status *smithy.Schema
-
-var BatchImport_failureReason *smithy.Schema
-
-var BatchImport_startTime *smithy.Schema
-
-var BatchImport_completionTime *smithy.Schema
-
-var BatchImport_inputPath *smithy.Schema
-
-var BatchImport_outputPath *smithy.Schema
-
-var BatchImport_eventTypeName *smithy.Schema
-
-var BatchImport_iamRoleArn *smithy.Schema
-
-var BatchImport_arn *smithy.Schema
-
-var BatchImport_processedRecordsCount *smithy.Schema
-
-var BatchImport_failedRecordsCount *smithy.Schema
-
-var BatchImport_totalRecordsCount *smithy.Schema
-
-var _BatchImportList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchImportList",
-}, smithy.ShapeTypeList, 1)
-var _BatchImportList_member *smithy.Schema
-
-var _batchImportsMaxPageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "batchImportsMaxPageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var BatchPrediction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchPrediction",
-}, smithy.ShapeTypeStructure, 15)
-var BatchPrediction_jobId *smithy.Schema
-
-var BatchPrediction_status *smithy.Schema
-
-var BatchPrediction_failureReason *smithy.Schema
-
-var BatchPrediction_startTime *smithy.Schema
-
-var BatchPrediction_completionTime *smithy.Schema
-
-var BatchPrediction_lastHeartbeatTime *smithy.Schema
-
-var BatchPrediction_inputPath *smithy.Schema
-
-var BatchPrediction_outputPath *smithy.Schema
-
-var BatchPrediction_eventTypeName *smithy.Schema
-
-var BatchPrediction_detectorName *smithy.Schema
-
-var BatchPrediction_detectorVersion *smithy.Schema
-
-var BatchPrediction_iamRoleArn *smithy.Schema
-
-var BatchPrediction_arn *smithy.Schema
-
-var BatchPrediction_processedRecordsCount *smithy.Schema
-
-var BatchPrediction_totalRecordsCount *smithy.Schema
-
-var _BatchPredictionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchPredictionList",
-}, smithy.ShapeTypeList, 1)
-var _BatchPredictionList_member *smithy.Schema
-
-var _batchPredictionsMaxPageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "batchPredictionsMaxPageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _blob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "blob",
-}, smithy.ShapeTypeBlob, 0)
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var _contentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "contentType",
-}, smithy.ShapeTypeString, 0)
-
-var _CsvIndexToVariableMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CsvIndexToVariableMap",
-}, smithy.ShapeTypeMap, 2)
-var _CsvIndexToVariableMap_key *smithy.Schema
-
-var _CsvIndexToVariableMap_value *smithy.Schema
-
-var DataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DataSource",
-}, smithy.ShapeTypeEnum, 3)
-var DataSource_EVENT *smithy.Schema
-
-var DataSource_MODEL_SCORE *smithy.Schema
-
-var DataSource_EXTERNAL_MODEL_SCORE *smithy.Schema
-
-var DataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DataType",
-}, smithy.ShapeTypeEnum, 5)
-var DataType_STRING *smithy.Schema
-
-var DataType_INTEGER *smithy.Schema
-
-var DataType_FLOAT *smithy.Schema
-
-var DataType_BOOLEAN *smithy.Schema
-
-var DataType_DATETIME *smithy.Schema
-
-var DataValidationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DataValidationMetrics",
-}, smithy.ShapeTypeStructure, 2)
-var DataValidationMetrics_fileLevelMessages *smithy.Schema
-
-var DataValidationMetrics_fieldLevelMessages *smithy.Schema
-
-var _DeleteAuditHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteAuditHistory",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "description",
-}, smithy.ShapeTypeString, 0)
-
-var Detector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Detector",
-}, smithy.ShapeTypeStructure, 6)
-var Detector_detectorId *smithy.Schema
-
-var Detector_description *smithy.Schema
-
-var Detector_eventTypeName *smithy.Schema
-
-var Detector_lastUpdatedTime *smithy.Schema
-
-var Detector_createdTime *smithy.Schema
-
-var Detector_arn *smithy.Schema
-
-var _DetectorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DetectorList",
-}, smithy.ShapeTypeList, 1)
-var _DetectorList_member *smithy.Schema
-
-var _DetectorsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DetectorsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _DetectorVersionMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DetectorVersionMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var DetectorVersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DetectorVersionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DetectorVersionStatus_DRAFT *smithy.Schema
-
-var DetectorVersionStatus_ACTIVE *smithy.Schema
-
-var DetectorVersionStatus_INACTIVE *smithy.Schema
-
-var DetectorVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DetectorVersionSummary",
-}, smithy.ShapeTypeStructure, 4)
-var DetectorVersionSummary_detectorVersionId *smithy.Schema
-
-var DetectorVersionSummary_status *smithy.Schema
-
-var DetectorVersionSummary_description *smithy.Schema
-
-var DetectorVersionSummary_lastUpdatedTime *smithy.Schema
-
-var _DetectorVersionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DetectorVersionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _DetectorVersionSummaryList_member *smithy.Schema
-
-var _Elements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Elements",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ElementsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ElementsList",
-}, smithy.ShapeTypeList, 1)
-var _ElementsList_member *smithy.Schema
-
-var Entity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Entity",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var Entity_entityType *smithy.Schema
-
-var Entity_entityId *smithy.Schema
-
-var _entityRestrictedString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "entityRestrictedString",
-}, smithy.ShapeTypeString, 0)
-
-var EntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EntityType",
-}, smithy.ShapeTypeStructure, 5)
-var EntityType_name *smithy.Schema
-
-var EntityType_description *smithy.Schema
-
-var EntityType_lastUpdatedTime *smithy.Schema
-
-var EntityType_createdTime *smithy.Schema
-
-var EntityType_arn *smithy.Schema
-
-var _entityTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "entityTypeList",
-}, smithy.ShapeTypeList, 1)
-var _entityTypeList_member *smithy.Schema
-
-var _entityTypesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "entityTypesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var EvaluatedExternalModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EvaluatedExternalModel",
-}, smithy.ShapeTypeStructure, 4)
-var EvaluatedExternalModel_modelEndpoint *smithy.Schema
-
-var EvaluatedExternalModel_useEventVariables *smithy.Schema
-
-var EvaluatedExternalModel_inputVariables *smithy.Schema
-
-var EvaluatedExternalModel_outputVariables *smithy.Schema
-
-var EvaluatedModelVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EvaluatedModelVersion",
-}, smithy.ShapeTypeStructure, 4)
-var EvaluatedModelVersion_modelId *smithy.Schema
-
-var EvaluatedModelVersion_modelVersion *smithy.Schema
-
-var EvaluatedModelVersion_modelType *smithy.Schema
-
-var EvaluatedModelVersion_evaluations *smithy.Schema
-
-var EvaluatedRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EvaluatedRule",
-}, smithy.ShapeTypeStructure, 7)
-var EvaluatedRule_ruleId *smithy.Schema
-
-var EvaluatedRule_ruleVersion *smithy.Schema
-
-var EvaluatedRule_expression *smithy.Schema
-
-var EvaluatedRule_expressionWithValues *smithy.Schema
-
-var EvaluatedRule_outcomes *smithy.Schema
-
-var EvaluatedRule_evaluated *smithy.Schema
-
-var EvaluatedRule_matched *smithy.Schema
-
-var _EvaluatedRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EvaluatedRuleList",
-}, smithy.ShapeTypeList, 1)
-var _EvaluatedRuleList_member *smithy.Schema
-
-var Event = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Event",
-}, smithy.ShapeTypeStructure, 7)
-var Event_eventId *smithy.Schema
-
-var Event_eventTypeName *smithy.Schema
-
-var Event_eventTimestamp *smithy.Schema
-
-var Event_eventVariables *smithy.Schema
-
-var Event_currentLabel *smithy.Schema
-
-var Event_labelTimestamp *smithy.Schema
-
-var Event_entities *smithy.Schema
-
-var _EventAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EventAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _EventAttributeMap_key *smithy.Schema
-
-var _EventAttributeMap_value *smithy.Schema
-
-var EventIngestion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EventIngestion",
-}, smithy.ShapeTypeEnum, 2)
-var EventIngestion_ENABLED *smithy.Schema
-
-var EventIngestion_DISABLED *smithy.Schema
-
-var EventOrchestration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EventOrchestration",
-}, smithy.ShapeTypeStructure, 1)
-var EventOrchestration_eventBridgeEnabled *smithy.Schema
-
-var _EventPredictionsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EventPredictionsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var EventPredictionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EventPredictionSummary",
-}, smithy.ShapeTypeStructure, 6)
-var EventPredictionSummary_eventId *smithy.Schema
-
-var EventPredictionSummary_eventTypeName *smithy.Schema
-
-var EventPredictionSummary_eventTimestamp *smithy.Schema
-
-var EventPredictionSummary_predictionTimestamp *smithy.Schema
-
-var EventPredictionSummary_detectorId *smithy.Schema
-
-var EventPredictionSummary_detectorVersionId *smithy.Schema
-
-var EventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EventType",
-}, smithy.ShapeTypeStructure, 11, &smithytraits.Sensitive{})
-var EventType_name *smithy.Schema
-
-var EventType_description *smithy.Schema
-
-var EventType_eventVariables *smithy.Schema
-
-var EventType_labels *smithy.Schema
-
-var EventType_entityTypes *smithy.Schema
-
-var EventType_eventIngestion *smithy.Schema
-
-var EventType_ingestedEventStatistics *smithy.Schema
-
-var EventType_lastUpdatedTime *smithy.Schema
-
-var EventType_createdTime *smithy.Schema
-
-var EventType_arn *smithy.Schema
-
-var EventType_eventOrchestration *smithy.Schema
-
-var _eventTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "eventTypeList",
-}, smithy.ShapeTypeList, 1)
-var _eventTypeList_member *smithy.Schema
-
-var _eventTypesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "eventTypesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _EventVariableMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EventVariableMap",
-}, smithy.ShapeTypeMap, 2)
-var _EventVariableMap_key *smithy.Schema
-
-var _EventVariableMap_value *smithy.Schema
-
-var EventVariableSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "EventVariableSummary",
-}, smithy.ShapeTypeStructure, 3)
-var EventVariableSummary_name *smithy.Schema
-
-var EventVariableSummary_value *smithy.Schema
-
-var EventVariableSummary_source *smithy.Schema
-
-var ExternalEventsDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ExternalEventsDetail",
-}, smithy.ShapeTypeStructure, 2)
-var ExternalEventsDetail_dataLocation *smithy.Schema
-
-var ExternalEventsDetail_dataAccessRoleArn *smithy.Schema
-
-var ExternalModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ExternalModel",
-}, smithy.ShapeTypeStructure, 9)
-var ExternalModel_modelEndpoint *smithy.Schema
-
-var ExternalModel_modelSource *smithy.Schema
-
-var ExternalModel_invokeModelEndpointRoleArn *smithy.Schema
-
-var ExternalModel_inputConfiguration *smithy.Schema
-
-var ExternalModel_outputConfiguration *smithy.Schema
-
-var ExternalModel_modelEndpointStatus *smithy.Schema
-
-var ExternalModel_lastUpdatedTime *smithy.Schema
-
-var ExternalModel_createdTime *smithy.Schema
-
-var ExternalModel_arn *smithy.Schema
-
-var _ExternalModelEndpointDataBlobMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ExternalModelEndpointDataBlobMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _ExternalModelEndpointDataBlobMap_key *smithy.Schema
-
-var _ExternalModelEndpointDataBlobMap_value *smithy.Schema
-
-var _ExternalModelList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ExternalModelList",
-}, smithy.ShapeTypeList, 1)
-var _ExternalModelList_member *smithy.Schema
-
-var ExternalModelOutputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ExternalModelOutputs",
-}, smithy.ShapeTypeStructure, 2)
-var ExternalModelOutputs_externalModel *smithy.Schema
-
-var ExternalModelOutputs_outputs *smithy.Schema
-
-var _ExternalModelPredictionMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ExternalModelPredictionMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExternalModelPredictionMap_key *smithy.Schema
-
-var _ExternalModelPredictionMap_value *smithy.Schema
-
-var _ExternalModelsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ExternalModelsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var ExternalModelSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ExternalModelSummary",
-}, smithy.ShapeTypeStructure, 2)
-var ExternalModelSummary_modelEndpoint *smithy.Schema
-
-var ExternalModelSummary_modelSource *smithy.Schema
-
-var FieldValidationMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "FieldValidationMessage",
-}, smithy.ShapeTypeStructure, 5)
-var FieldValidationMessage_fieldName *smithy.Schema
-
-var FieldValidationMessage_identifier *smithy.Schema
-
-var FieldValidationMessage_title *smithy.Schema
-
-var FieldValidationMessage_content *smithy.Schema
-
-var FieldValidationMessage_type *smithy.Schema
-
-var _fieldValidationMessageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "fieldValidationMessageList",
-}, smithy.ShapeTypeList, 1)
-var _fieldValidationMessageList_member *smithy.Schema
-
-var FileValidationMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "FileValidationMessage",
-}, smithy.ShapeTypeStructure, 3)
-var FileValidationMessage_title *smithy.Schema
-
-var FileValidationMessage_content *smithy.Schema
-
-var FileValidationMessage_type *smithy.Schema
-
-var _fileValidationMessageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "fileValidationMessageList",
-}, smithy.ShapeTypeList, 1)
-var _fileValidationMessageList_member *smithy.Schema
-
-var FilterCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "FilterCondition",
-}, smithy.ShapeTypeStructure, 1)
-var FilterCondition_value *smithy.Schema
-
-var _filterString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "filterString",
-}, smithy.ShapeTypeString, 0)
-
-var _float = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "float",
-}, smithy.ShapeTypeFloat, 0)
-
-var _floatVersionString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "floatVersionString",
-}, smithy.ShapeTypeString, 0)
-
-var _fraudDetectorArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "fraudDetectorArn",
-}, smithy.ShapeTypeString, 0)
-
-var _iamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "iamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "identifier",
-}, smithy.ShapeTypeString, 0)
-
-var IngestedEventsDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "IngestedEventsDetail",
-}, smithy.ShapeTypeStructure, 1)
-var IngestedEventsDetail_ingestedEventsTimeWindow *smithy.Schema
-
-var IngestedEventStatistics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "IngestedEventStatistics",
-}, smithy.ShapeTypeStructure, 5)
-var IngestedEventStatistics_numberOfEvents *smithy.Schema
-
-var IngestedEventStatistics_eventDataSizeInBytes *smithy.Schema
-
-var IngestedEventStatistics_leastRecentEvent *smithy.Schema
-
-var IngestedEventStatistics_mostRecentEvent *smithy.Schema
-
-var IngestedEventStatistics_lastUpdatedTime *smithy.Schema
-
-var IngestedEventsTimeWindow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "IngestedEventsTimeWindow",
-}, smithy.ShapeTypeStructure, 2)
-var IngestedEventsTimeWindow_startTime *smithy.Schema
-
-var IngestedEventsTimeWindow_endTime *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Integer2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Integer2",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var _JsonKeyToVariableMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "JsonKeyToVariableMap",
-}, smithy.ShapeTypeMap, 2)
-var _JsonKeyToVariableMap_key *smithy.Schema
-
-var _JsonKeyToVariableMap_value *smithy.Schema
-
-var _KmsEncryptionKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "KmsEncryptionKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var KMSKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "KMSKey",
-}, smithy.ShapeTypeStructure, 1)
-var KMSKey_kmsEncryptionKeyArn *smithy.Schema
-
-var Label = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Label",
-}, smithy.ShapeTypeStructure, 5)
-var Label_name *smithy.Schema
-
-var Label_description *smithy.Schema
-
-var Label_lastUpdatedTime *smithy.Schema
-
-var Label_createdTime *smithy.Schema
-
-var Label_arn *smithy.Schema
-
-var _labelList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "labelList",
-}, smithy.ShapeTypeList, 1)
-var _labelList_member *smithy.Schema
-
-var _labelMapper = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "labelMapper",
-}, smithy.ShapeTypeMap, 2)
-var _labelMapper_key *smithy.Schema
-
-var _labelMapper_value *smithy.Schema
-
-var LabelSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "LabelSchema",
-}, smithy.ShapeTypeStructure, 2)
-var LabelSchema_labelMapper *smithy.Schema
-
-var LabelSchema_unlabeledEventsTreatment *smithy.Schema
-
-var _labelsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "labelsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var Language = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Language",
-}, smithy.ShapeTypeEnum, 1)
-var Language_DETECTORPL *smithy.Schema
-
-var _ListOfAggregatedLogOddsMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfAggregatedLogOddsMetrics",
-}, smithy.ShapeTypeList, 1)
-var _ListOfAggregatedLogOddsMetrics_member *smithy.Schema
-
-var _ListOfAggregatedVariablesImpactExplanations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfAggregatedVariablesImpactExplanations",
-}, smithy.ShapeTypeList, 1)
-var _ListOfAggregatedVariablesImpactExplanations_member *smithy.Schema
-
-var _listOfEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "listOfEntities",
-}, smithy.ShapeTypeList, 1)
-var _listOfEntities_member *smithy.Schema
-
-var _ListOfEvaluatedExternalModels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfEvaluatedExternalModels",
-}, smithy.ShapeTypeList, 1)
-var _ListOfEvaluatedExternalModels_member *smithy.Schema
-
-var _ListOfEvaluatedModelVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfEvaluatedModelVersions",
-}, smithy.ShapeTypeList, 1)
-var _ListOfEvaluatedModelVersions_member *smithy.Schema
-
-var _ListOfEventPredictionSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfEventPredictionSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ListOfEventPredictionSummaries_member *smithy.Schema
-
-var _ListOfEventVariableSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfEventVariableSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ListOfEventVariableSummaries_member *smithy.Schema
-
-var _ListOfExternalModelOutputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfExternalModelOutputs",
-}, smithy.ShapeTypeList, 1)
-var _ListOfExternalModelOutputs_member *smithy.Schema
-
-var _ListOfLogOddsMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfLogOddsMetrics",
-}, smithy.ShapeTypeList, 1)
-var _ListOfLogOddsMetrics_member *smithy.Schema
-
-var _ListOfModelScores = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfModelScores",
-}, smithy.ShapeTypeList, 1)
-var _ListOfModelScores_member *smithy.Schema
-
-var _ListOfModelVersionEvaluations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfModelVersionEvaluations",
-}, smithy.ShapeTypeList, 1)
-var _ListOfModelVersionEvaluations_member *smithy.Schema
-
-var _ListOfModelVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfModelVersions",
-}, smithy.ShapeTypeList, 1)
-var _ListOfModelVersions_member *smithy.Schema
-
-var _ListOfRuleResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfRuleResults",
-}, smithy.ShapeTypeList, 1)
-var _ListOfRuleResults_member *smithy.Schema
-
-var _ListOfStrings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListOfStrings",
-}, smithy.ShapeTypeList, 1)
-var _ListOfStrings_member *smithy.Schema
-
-var _listOfVariableImpactExplanations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "listOfVariableImpactExplanations",
-}, smithy.ShapeTypeList, 1)
-var _listOfVariableImpactExplanations_member *smithy.Schema
-
-var _ListsElementsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListsElementsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListsMetadataMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListsMetadataMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var ListUpdateMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListUpdateMode",
-}, smithy.ShapeTypeEnum, 3)
-var ListUpdateMode_REPLACE *smithy.Schema
-
-var ListUpdateMode_APPEND *smithy.Schema
-
-var ListUpdateMode_REMOVE *smithy.Schema
-
-var LogOddsMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "LogOddsMetric",
-}, smithy.ShapeTypeStructure, 3)
-var LogOddsMetric_variableName *smithy.Schema
-
-var LogOddsMetric_variableType *smithy.Schema
-
-var LogOddsMetric_variableImportance *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _MapOfStrings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "MapOfStrings",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _MapOfStrings_key *smithy.Schema
-
-var _MapOfStrings_value *smithy.Schema
-
-var MetricDataPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "MetricDataPoint",
-}, smithy.ShapeTypeStructure, 4)
-var MetricDataPoint_fpr *smithy.Schema
-
-var MetricDataPoint_precision *smithy.Schema
-
-var MetricDataPoint_tpr *smithy.Schema
-
-var MetricDataPoint_threshold *smithy.Schema
-
-var _metricDataPointsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "metricDataPointsList",
-}, smithy.ShapeTypeList, 1)
-var _metricDataPointsList_member *smithy.Schema
-
-var Model = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Model",
-}, smithy.ShapeTypeStructure, 7)
-var Model_modelId *smithy.Schema
-
-var Model_modelType *smithy.Schema
-
-var Model_description *smithy.Schema
-
-var Model_eventTypeName *smithy.Schema
-
-var Model_createdTime *smithy.Schema
-
-var Model_lastUpdatedTime *smithy.Schema
-
-var Model_arn *smithy.Schema
-
-var ModelEndpointDataBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelEndpointDataBlob",
-}, smithy.ShapeTypeStructure, 2)
-var ModelEndpointDataBlob_byteBuffer *smithy.Schema
-
-var ModelEndpointDataBlob_contentType *smithy.Schema
-
-var ModelEndpointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelEndpointStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ModelEndpointStatus_ASSOCIATED *smithy.Schema
-
-var ModelEndpointStatus_DISSOCIATED *smithy.Schema
-
-var _modelIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "modelIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var ModelInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelInputConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var ModelInputConfiguration_eventTypeName *smithy.Schema
-
-var ModelInputConfiguration_format *smithy.Schema
-
-var ModelInputConfiguration_useEventVariables *smithy.Schema
-
-var ModelInputConfiguration_jsonInputTemplate *smithy.Schema
-
-var ModelInputConfiguration_csvInputTemplate *smithy.Schema
-
-var ModelInputDataFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelInputDataFormat",
-}, smithy.ShapeTypeEnum, 2)
-var ModelInputDataFormat_CSV *smithy.Schema
-
-var ModelInputDataFormat_JSON *smithy.Schema
-
-var _modelInputTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "modelInputTemplate",
-}, smithy.ShapeTypeString, 0)
-
-var _modelList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "modelList",
-}, smithy.ShapeTypeList, 1)
-var _modelList_member *smithy.Schema
-
-var ModelOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelOutputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ModelOutputConfiguration_format *smithy.Schema
-
-var ModelOutputConfiguration_jsonKeyToVariableMap *smithy.Schema
-
-var ModelOutputConfiguration_csvIndexToVariableMap *smithy.Schema
-
-var ModelOutputDataFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelOutputDataFormat",
-}, smithy.ShapeTypeEnum, 2)
-var ModelOutputDataFormat_CSV *smithy.Schema
-
-var ModelOutputDataFormat_JSONLINES *smithy.Schema
-
-var _ModelPredictionMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelPredictionMap",
-}, smithy.ShapeTypeMap, 2)
-var _ModelPredictionMap_key *smithy.Schema
-
-var _ModelPredictionMap_value *smithy.Schema
-
-var ModelScores = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelScores",
-}, smithy.ShapeTypeStructure, 2)
-var ModelScores_modelVersion *smithy.Schema
-
-var ModelScores_scores *smithy.Schema
-
-var _modelsMaxPageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "modelsMaxPageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var ModelSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelSource",
-}, smithy.ShapeTypeEnum, 1)
-var ModelSource_SAGEMAKER *smithy.Schema
-
-var ModelTypeEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelTypeEnum",
-}, smithy.ShapeTypeEnum, 3)
-var ModelTypeEnum_ONLINE_FRAUD_INSIGHTS *smithy.Schema
-
-var ModelTypeEnum_TRANSACTION_FRAUD_INSIGHTS *smithy.Schema
-
-var ModelTypeEnum_ACCOUNT_TAKEOVER_INSIGHTS *smithy.Schema
-
-var ModelVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelVersion",
-}, smithy.ShapeTypeStructure, 4)
-var ModelVersion_modelId *smithy.Schema
-
-var ModelVersion_modelType *smithy.Schema
-
-var ModelVersion_modelVersionNumber *smithy.Schema
-
-var ModelVersion_arn *smithy.Schema
-
-var ModelVersionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelVersionDetail",
-}, smithy.ShapeTypeStructure, 13)
-var ModelVersionDetail_modelId *smithy.Schema
-
-var ModelVersionDetail_modelType *smithy.Schema
-
-var ModelVersionDetail_modelVersionNumber *smithy.Schema
-
-var ModelVersionDetail_status *smithy.Schema
-
-var ModelVersionDetail_trainingDataSource *smithy.Schema
-
-var ModelVersionDetail_trainingDataSchema *smithy.Schema
-
-var ModelVersionDetail_externalEventsDetail *smithy.Schema
-
-var ModelVersionDetail_ingestedEventsDetail *smithy.Schema
-
-var ModelVersionDetail_trainingResult *smithy.Schema
-
-var ModelVersionDetail_lastUpdatedTime *smithy.Schema
-
-var ModelVersionDetail_createdTime *smithy.Schema
-
-var ModelVersionDetail_arn *smithy.Schema
-
-var ModelVersionDetail_trainingResultV2 *smithy.Schema
-
-var _modelVersionDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "modelVersionDetailList",
-}, smithy.ShapeTypeList, 1)
-var _modelVersionDetailList_member *smithy.Schema
-
-var ModelVersionEvaluation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelVersionEvaluation",
-}, smithy.ShapeTypeStructure, 3)
-var ModelVersionEvaluation_outputVariableName *smithy.Schema
-
-var ModelVersionEvaluation_evaluationScore *smithy.Schema
-
-var ModelVersionEvaluation_predictionExplanations *smithy.Schema
-
-var ModelVersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ModelVersionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ModelVersionStatus_ACTIVE *smithy.Schema
-
-var ModelVersionStatus_INACTIVE *smithy.Schema
-
-var ModelVersionStatus_TRAINING_CANCELLED *smithy.Schema
-
-var _NameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "NameList",
-}, smithy.ShapeTypeList, 1)
-var _NameList_member *smithy.Schema
-
-var _nextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "nextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _noDashIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "noDashIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _NonEmptyListOfStrings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "NonEmptyListOfStrings",
-}, smithy.ShapeTypeList, 1)
-var _NonEmptyListOfStrings_member *smithy.Schema
-
-var OFIMetricDataPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "OFIMetricDataPoint",
-}, smithy.ShapeTypeStructure, 4)
-var OFIMetricDataPoint_fpr *smithy.Schema
-
-var OFIMetricDataPoint_precision *smithy.Schema
-
-var OFIMetricDataPoint_tpr *smithy.Schema
-
-var OFIMetricDataPoint_threshold *smithy.Schema
-
-var _OFIMetricDataPointsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "OFIMetricDataPointsList",
-}, smithy.ShapeTypeList, 1)
-var _OFIMetricDataPointsList_member *smithy.Schema
-
-var OFIModelPerformance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "OFIModelPerformance",
-}, smithy.ShapeTypeStructure, 2)
-var OFIModelPerformance_auc *smithy.Schema
-
-var OFIModelPerformance_uncertaintyRange *smithy.Schema
-
-var OFITrainingMetricsValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "OFITrainingMetricsValue",
-}, smithy.ShapeTypeStructure, 2)
-var OFITrainingMetricsValue_metricDataPoints *smithy.Schema
-
-var OFITrainingMetricsValue_modelPerformance *smithy.Schema
-
-var Outcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Outcome",
-}, smithy.ShapeTypeStructure, 5)
-var Outcome_name *smithy.Schema
-
-var Outcome_description *smithy.Schema
-
-var Outcome_lastUpdatedTime *smithy.Schema
-
-var Outcome_createdTime *smithy.Schema
-
-var Outcome_arn *smithy.Schema
-
-var _OutcomeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "OutcomeList",
-}, smithy.ShapeTypeList, 1)
-var _OutcomeList_member *smithy.Schema
-
-var _OutcomesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "OutcomesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var PredictionExplanations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PredictionExplanations",
-}, smithy.ShapeTypeStructure, 2)
-var PredictionExplanations_variableImpactExplanations *smithy.Schema
-
-var PredictionExplanations_aggregatedVariablesImpactExplanations *smithy.Schema
-
-var PredictionTimeRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PredictionTimeRange",
-}, smithy.ShapeTypeStructure, 2)
-var PredictionTimeRange_startTime *smithy.Schema
-
-var PredictionTimeRange_endTime *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ResourceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceUnavailableException_message *smithy.Schema
-
-var Rule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Rule",
-}, smithy.ShapeTypeStructure, 3)
-var Rule_detectorId *smithy.Schema
-
-var Rule_ruleId *smithy.Schema
-
-var Rule_ruleVersion *smithy.Schema
-
-var RuleDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "RuleDetail",
-}, smithy.ShapeTypeStructure, 10)
-var RuleDetail_ruleId *smithy.Schema
-
-var RuleDetail_description *smithy.Schema
-
-var RuleDetail_detectorId *smithy.Schema
-
-var RuleDetail_ruleVersion *smithy.Schema
-
-var RuleDetail_expression *smithy.Schema
-
-var RuleDetail_language *smithy.Schema
-
-var RuleDetail_outcomes *smithy.Schema
-
-var RuleDetail_lastUpdatedTime *smithy.Schema
-
-var RuleDetail_createdTime *smithy.Schema
-
-var RuleDetail_arn *smithy.Schema
-
-var _RuleDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "RuleDetailList",
-}, smithy.ShapeTypeList, 1)
-var _RuleDetailList_member *smithy.Schema
-
-var RuleExecutionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "RuleExecutionMode",
-}, smithy.ShapeTypeEnum, 2)
-var RuleExecutionMode_ALL_MATCHED *smithy.Schema
-
-var RuleExecutionMode_FIRST_MATCHED *smithy.Schema
-
-var _ruleExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ruleExpression",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _RuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "RuleList",
-}, smithy.ShapeTypeList, 1)
-var _RuleList_member *smithy.Schema
-
-var RuleResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "RuleResult",
-}, smithy.ShapeTypeStructure, 2)
-var RuleResult_ruleId *smithy.Schema
-
-var RuleResult_outcomes *smithy.Schema
-
-var _RulesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "RulesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _s3BucketLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "s3BucketLocation",
-}, smithy.ShapeTypeString, 0)
-
-var _sageMakerEndpointIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "sageMakerEndpointIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _sensitiveString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "sensitiveString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "string",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_key *smithy.Schema
-
-var Tag_value *smithy.Schema
-
-var _tagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "tagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _tagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "tagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _tagKeyList_member *smithy.Schema
-
-var _tagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "tagList",
-}, smithy.ShapeTypeList, 1)
-var _tagList_member *smithy.Schema
-
-var _TagsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TagsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _tagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "tagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TFIMetricDataPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TFIMetricDataPoint",
-}, smithy.ShapeTypeStructure, 4)
-var TFIMetricDataPoint_fpr *smithy.Schema
-
-var TFIMetricDataPoint_precision *smithy.Schema
-
-var TFIMetricDataPoint_tpr *smithy.Schema
-
-var TFIMetricDataPoint_threshold *smithy.Schema
-
-var _TFIMetricDataPointsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TFIMetricDataPointsList",
-}, smithy.ShapeTypeList, 1)
-var _TFIMetricDataPointsList_member *smithy.Schema
-
-var TFIModelPerformance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TFIModelPerformance",
-}, smithy.ShapeTypeStructure, 2)
-var TFIModelPerformance_auc *smithy.Schema
-
-var TFIModelPerformance_uncertaintyRange *smithy.Schema
-
-var TFITrainingMetricsValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TFITrainingMetricsValue",
-}, smithy.ShapeTypeStructure, 2)
-var TFITrainingMetricsValue_metricDataPoints *smithy.Schema
-
-var TFITrainingMetricsValue_modelPerformance *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var _time = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "time",
-}, smithy.ShapeTypeString, 0)
-
-var TrainingDataSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TrainingDataSchema",
-}, smithy.ShapeTypeStructure, 2)
-var TrainingDataSchema_modelVariables *smithy.Schema
-
-var TrainingDataSchema_labelSchema *smithy.Schema
-
-var TrainingDataSourceEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TrainingDataSourceEnum",
-}, smithy.ShapeTypeEnum, 2)
-var TrainingDataSourceEnum_EXTERNAL_EVENTS *smithy.Schema
-
-var TrainingDataSourceEnum_INGESTED_EVENTS *smithy.Schema
-
-var TrainingMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TrainingMetrics",
-}, smithy.ShapeTypeStructure, 2)
-var TrainingMetrics_auc *smithy.Schema
-
-var TrainingMetrics_metricDataPoints *smithy.Schema
-
-var TrainingMetricsV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TrainingMetricsV2",
-}, smithy.ShapeTypeStructure, 3)
-var TrainingMetricsV2_ofi *smithy.Schema
-
-var TrainingMetricsV2_tfi *smithy.Schema
-
-var TrainingMetricsV2_ati *smithy.Schema
-
-var TrainingResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TrainingResult",
-}, smithy.ShapeTypeStructure, 3)
-var TrainingResult_dataValidationMetrics *smithy.Schema
-
-var TrainingResult_trainingMetrics *smithy.Schema
-
-var TrainingResult_variableImportanceMetrics *smithy.Schema
-
-var TrainingResultV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TrainingResultV2",
-}, smithy.ShapeTypeStructure, 4)
-var TrainingResultV2_dataValidationMetrics *smithy.Schema
-
-var TrainingResultV2_trainingMetricsV2 *smithy.Schema
-
-var TrainingResultV2_variableImportanceMetrics *smithy.Schema
-
-var TrainingResultV2_aggregatedVariablesImportanceMetrics *smithy.Schema
-
-var UncertaintyRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UncertaintyRange",
-}, smithy.ShapeTypeStructure, 2)
-var UncertaintyRange_lowerBoundValue *smithy.Schema
-
-var UncertaintyRange_upperBoundValue *smithy.Schema
-
-var UnlabeledEventsTreatment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UnlabeledEventsTreatment",
-}, smithy.ShapeTypeEnum, 4)
-var UnlabeledEventsTreatment_IGNORE *smithy.Schema
-
-var UnlabeledEventsTreatment_FRAUD *smithy.Schema
-
-var UnlabeledEventsTreatment_LEGIT *smithy.Schema
-
-var UnlabeledEventsTreatment_AUTO *smithy.Schema
-
-var _UseEventVariables = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UseEventVariables",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _utcTimestampISO8601 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "utcTimestampISO8601",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var Variable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "Variable",
-}, smithy.ShapeTypeStructure, 9)
-var Variable_name *smithy.Schema
-
-var Variable_dataType *smithy.Schema
-
-var Variable_dataSource *smithy.Schema
-
-var Variable_defaultValue *smithy.Schema
-
-var Variable_description *smithy.Schema
-
-var Variable_variableType *smithy.Schema
-
-var Variable_lastUpdatedTime *smithy.Schema
-
-var Variable_createdTime *smithy.Schema
-
-var Variable_arn *smithy.Schema
-
-var VariableEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "VariableEntry",
-}, smithy.ShapeTypeStructure, 6)
-var VariableEntry_name *smithy.Schema
-
-var VariableEntry_dataType *smithy.Schema
-
-var VariableEntry_dataSource *smithy.Schema
-
-var VariableEntry_defaultValue *smithy.Schema
-
-var VariableEntry_description *smithy.Schema
-
-var VariableEntry_variableType *smithy.Schema
-
-var _VariableEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "VariableEntryList",
-}, smithy.ShapeTypeList, 1)
-var _VariableEntryList_member *smithy.Schema
-
-var VariableImpactExplanation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "VariableImpactExplanation",
-}, smithy.ShapeTypeStructure, 3)
-var VariableImpactExplanation_eventVariableName *smithy.Schema
-
-var VariableImpactExplanation_relativeImpact *smithy.Schema
-
-var VariableImpactExplanation_logOddsImpact *smithy.Schema
-
-var VariableImportanceMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "VariableImportanceMetrics",
-}, smithy.ShapeTypeStructure, 1)
-var VariableImportanceMetrics_logOddsMetrics *smithy.Schema
-
-var _VariableList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "VariableList",
-}, smithy.ShapeTypeList, 1)
-var _VariableList_member *smithy.Schema
-
-var _variableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "variableName",
-}, smithy.ShapeTypeString, 0)
-
-var _VariablesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "VariablesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _variableType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "variableType",
-}, smithy.ShapeTypeString, 0)
-
-var _variableValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "variableValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _wholeNumberVersionString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "wholeNumberVersionString",
-}, smithy.ShapeTypeString, 0)
-
-var BatchCreateVariableRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchCreateVariableRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchCreateVariableRequest_variableEntries *smithy.Schema
-
-var BatchCreateVariableRequest_tags *smithy.Schema
-
-var BatchCreateVariableResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchCreateVariableResult",
-}, smithy.ShapeTypeStructure, 1)
-var BatchCreateVariableResult_errors *smithy.Schema
-
-var BatchGetVariableRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchGetVariableRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetVariableRequest_names *smithy.Schema
-
-var BatchGetVariableResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "BatchGetVariableResult",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetVariableResult_variables *smithy.Schema
-
-var BatchGetVariableResult_errors *smithy.Schema
-
-var CancelBatchImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CancelBatchImportJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelBatchImportJobRequest_jobId *smithy.Schema
-
-var CancelBatchImportJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CancelBatchImportJobResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var CancelBatchPredictionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CancelBatchPredictionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelBatchPredictionJobRequest_jobId *smithy.Schema
-
-var CancelBatchPredictionJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CancelBatchPredictionJobResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateBatchImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateBatchImportJobRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateBatchImportJobRequest_jobId *smithy.Schema
-
-var CreateBatchImportJobRequest_inputPath *smithy.Schema
-
-var CreateBatchImportJobRequest_outputPath *smithy.Schema
-
-var CreateBatchImportJobRequest_eventTypeName *smithy.Schema
-
-var CreateBatchImportJobRequest_iamRoleArn *smithy.Schema
-
-var CreateBatchImportJobRequest_tags *smithy.Schema
-
-var CreateBatchImportJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateBatchImportJobResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateBatchPredictionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateBatchPredictionJobRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateBatchPredictionJobRequest_jobId *smithy.Schema
-
-var CreateBatchPredictionJobRequest_inputPath *smithy.Schema
-
-var CreateBatchPredictionJobRequest_outputPath *smithy.Schema
-
-var CreateBatchPredictionJobRequest_eventTypeName *smithy.Schema
-
-var CreateBatchPredictionJobRequest_detectorName *smithy.Schema
-
-var CreateBatchPredictionJobRequest_detectorVersion *smithy.Schema
-
-var CreateBatchPredictionJobRequest_iamRoleArn *smithy.Schema
-
-var CreateBatchPredictionJobRequest_tags *smithy.Schema
-
-var CreateBatchPredictionJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateBatchPredictionJobResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateDetectorVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateDetectorVersionRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateDetectorVersionRequest_detectorId *smithy.Schema
-
-var CreateDetectorVersionRequest_description *smithy.Schema
-
-var CreateDetectorVersionRequest_externalModelEndpoints *smithy.Schema
-
-var CreateDetectorVersionRequest_rules *smithy.Schema
-
-var CreateDetectorVersionRequest_modelVersions *smithy.Schema
-
-var CreateDetectorVersionRequest_ruleExecutionMode *smithy.Schema
-
-var CreateDetectorVersionRequest_tags *smithy.Schema
-
-var CreateDetectorVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateDetectorVersionResult",
-}, smithy.ShapeTypeStructure, 3)
-var CreateDetectorVersionResult_detectorId *smithy.Schema
-
-var CreateDetectorVersionResult_detectorVersionId *smithy.Schema
-
-var CreateDetectorVersionResult_status *smithy.Schema
-
-var CreateListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateListRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateListRequest_name *smithy.Schema
-
-var CreateListRequest_elements *smithy.Schema
-
-var CreateListRequest_variableType *smithy.Schema
-
-var CreateListRequest_description *smithy.Schema
-
-var CreateListRequest_tags *smithy.Schema
-
-var CreateListResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateListResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateModelRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateModelRequest_modelId *smithy.Schema
-
-var CreateModelRequest_modelType *smithy.Schema
-
-var CreateModelRequest_description *smithy.Schema
-
-var CreateModelRequest_eventTypeName *smithy.Schema
-
-var CreateModelRequest_tags *smithy.Schema
-
-var CreateModelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateModelResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateModelVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateModelVersionRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateModelVersionRequest_modelId *smithy.Schema
-
-var CreateModelVersionRequest_modelType *smithy.Schema
-
-var CreateModelVersionRequest_trainingDataSource *smithy.Schema
-
-var CreateModelVersionRequest_trainingDataSchema *smithy.Schema
-
-var CreateModelVersionRequest_externalEventsDetail *smithy.Schema
-
-var CreateModelVersionRequest_ingestedEventsDetail *smithy.Schema
-
-var CreateModelVersionRequest_tags *smithy.Schema
-
-var CreateModelVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateModelVersionResult",
-}, smithy.ShapeTypeStructure, 4)
-var CreateModelVersionResult_modelId *smithy.Schema
-
-var CreateModelVersionResult_modelType *smithy.Schema
-
-var CreateModelVersionResult_modelVersionNumber *smithy.Schema
-
-var CreateModelVersionResult_status *smithy.Schema
-
-var CreateRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateRuleRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateRuleRequest_ruleId *smithy.Schema
-
-var CreateRuleRequest_detectorId *smithy.Schema
-
-var CreateRuleRequest_description *smithy.Schema
-
-var CreateRuleRequest_expression *smithy.Schema
-
-var CreateRuleRequest_language *smithy.Schema
-
-var CreateRuleRequest_outcomes *smithy.Schema
-
-var CreateRuleRequest_tags *smithy.Schema
-
-var CreateRuleResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateRuleResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRuleResult_rule *smithy.Schema
-
-var CreateVariableRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateVariableRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateVariableRequest_name *smithy.Schema
-
-var CreateVariableRequest_dataType *smithy.Schema
-
-var CreateVariableRequest_dataSource *smithy.Schema
-
-var CreateVariableRequest_defaultValue *smithy.Schema
-
-var CreateVariableRequest_description *smithy.Schema
-
-var CreateVariableRequest_variableType *smithy.Schema
-
-var CreateVariableRequest_tags *smithy.Schema
-
-var CreateVariableResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "CreateVariableResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteBatchImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteBatchImportJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBatchImportJobRequest_jobId *smithy.Schema
-
-var DeleteBatchImportJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteBatchImportJobResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteBatchPredictionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteBatchPredictionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBatchPredictionJobRequest_jobId *smithy.Schema
-
-var DeleteBatchPredictionJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteBatchPredictionJobResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteDetectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteDetectorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDetectorRequest_detectorId *smithy.Schema
-
-var DeleteDetectorResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteDetectorResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteDetectorVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteDetectorVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteDetectorVersionRequest_detectorId *smithy.Schema
-
-var DeleteDetectorVersionRequest_detectorVersionId *smithy.Schema
-
-var DeleteDetectorVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteDetectorVersionResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteEntityTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEntityTypeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEntityTypeRequest_name *smithy.Schema
-
-var DeleteEntityTypeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEntityTypeResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteEventRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEventRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteEventRequest_eventId *smithy.Schema
-
-var DeleteEventRequest_eventTypeName *smithy.Schema
-
-var DeleteEventRequest_deleteAuditHistory *smithy.Schema
-
-var DeleteEventResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEventResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteEventsByEventTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEventsByEventTypeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEventsByEventTypeRequest_eventTypeName *smithy.Schema
-
-var DeleteEventsByEventTypeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEventsByEventTypeResult",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteEventsByEventTypeResult_eventTypeName *smithy.Schema
-
-var DeleteEventsByEventTypeResult_eventsDeletionStatus *smithy.Schema
-
-var DeleteEventTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEventTypeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEventTypeRequest_name *smithy.Schema
-
-var DeleteEventTypeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteEventTypeResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteExternalModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteExternalModelRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteExternalModelRequest_modelEndpoint *smithy.Schema
-
-var DeleteExternalModelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteExternalModelResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLabelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteLabelRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLabelRequest_name *smithy.Schema
-
-var DeleteLabelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteLabelResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteListRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteListRequest_name *smithy.Schema
-
-var DeleteListResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteListResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteModelRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteModelRequest_modelId *smithy.Schema
-
-var DeleteModelRequest_modelType *smithy.Schema
-
-var DeleteModelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteModelResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteModelVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteModelVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteModelVersionRequest_modelId *smithy.Schema
-
-var DeleteModelVersionRequest_modelType *smithy.Schema
-
-var DeleteModelVersionRequest_modelVersionNumber *smithy.Schema
-
-var DeleteModelVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteModelVersionResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteOutcomeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteOutcomeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteOutcomeRequest_name *smithy.Schema
-
-var DeleteOutcomeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteOutcomeResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteRuleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRuleRequest_rule *smithy.Schema
-
-var DeleteRuleResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteRuleResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteVariableRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteVariableRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVariableRequest_name *smithy.Schema
-
-var DeleteVariableResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DeleteVariableResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeDetectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DescribeDetectorRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeDetectorRequest_detectorId *smithy.Schema
-
-var DescribeDetectorRequest_nextToken *smithy.Schema
-
-var DescribeDetectorRequest_maxResults *smithy.Schema
-
-var DescribeDetectorResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DescribeDetectorResult",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeDetectorResult_detectorId *smithy.Schema
-
-var DescribeDetectorResult_detectorVersionSummaries *smithy.Schema
-
-var DescribeDetectorResult_nextToken *smithy.Schema
-
-var DescribeDetectorResult_arn *smithy.Schema
-
-var DescribeModelVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DescribeModelVersionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeModelVersionsRequest_modelId *smithy.Schema
-
-var DescribeModelVersionsRequest_modelVersionNumber *smithy.Schema
-
-var DescribeModelVersionsRequest_modelType *smithy.Schema
-
-var DescribeModelVersionsRequest_nextToken *smithy.Schema
-
-var DescribeModelVersionsRequest_maxResults *smithy.Schema
-
-var DescribeModelVersionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "DescribeModelVersionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeModelVersionsResult_modelVersionDetails *smithy.Schema
-
-var DescribeModelVersionsResult_nextToken *smithy.Schema
-
-var GetBatchImportJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetBatchImportJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetBatchImportJobsRequest_jobId *smithy.Schema
-
-var GetBatchImportJobsRequest_maxResults *smithy.Schema
-
-var GetBatchImportJobsRequest_nextToken *smithy.Schema
-
-var GetBatchImportJobsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetBatchImportJobsResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetBatchImportJobsResult_batchImports *smithy.Schema
-
-var GetBatchImportJobsResult_nextToken *smithy.Schema
-
-var GetBatchPredictionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetBatchPredictionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetBatchPredictionJobsRequest_jobId *smithy.Schema
-
-var GetBatchPredictionJobsRequest_maxResults *smithy.Schema
-
-var GetBatchPredictionJobsRequest_nextToken *smithy.Schema
-
-var GetBatchPredictionJobsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetBatchPredictionJobsResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetBatchPredictionJobsResult_batchPredictions *smithy.Schema
-
-var GetBatchPredictionJobsResult_nextToken *smithy.Schema
-
-var GetDeleteEventsByEventTypeStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetDeleteEventsByEventTypeStatusRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeleteEventsByEventTypeStatusRequest_eventTypeName *smithy.Schema
-
-var GetDeleteEventsByEventTypeStatusResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetDeleteEventsByEventTypeStatusResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetDeleteEventsByEventTypeStatusResult_eventTypeName *smithy.Schema
-
-var GetDeleteEventsByEventTypeStatusResult_eventsDeletionStatus *smithy.Schema
-
-var GetDetectorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetDetectorsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetDetectorsRequest_detectorId *smithy.Schema
-
-var GetDetectorsRequest_nextToken *smithy.Schema
-
-var GetDetectorsRequest_maxResults *smithy.Schema
-
-var GetDetectorsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetDetectorsResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetDetectorsResult_detectors *smithy.Schema
-
-var GetDetectorsResult_nextToken *smithy.Schema
-
-var GetDetectorVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetDetectorVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetDetectorVersionRequest_detectorId *smithy.Schema
-
-var GetDetectorVersionRequest_detectorVersionId *smithy.Schema
-
-var GetDetectorVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetDetectorVersionResult",
-}, smithy.ShapeTypeStructure, 11)
-var GetDetectorVersionResult_detectorId *smithy.Schema
-
-var GetDetectorVersionResult_detectorVersionId *smithy.Schema
-
-var GetDetectorVersionResult_description *smithy.Schema
-
-var GetDetectorVersionResult_externalModelEndpoints *smithy.Schema
-
-var GetDetectorVersionResult_modelVersions *smithy.Schema
-
-var GetDetectorVersionResult_rules *smithy.Schema
-
-var GetDetectorVersionResult_status *smithy.Schema
-
-var GetDetectorVersionResult_lastUpdatedTime *smithy.Schema
-
-var GetDetectorVersionResult_createdTime *smithy.Schema
-
-var GetDetectorVersionResult_ruleExecutionMode *smithy.Schema
-
-var GetDetectorVersionResult_arn *smithy.Schema
-
-var GetEntityTypesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEntityTypesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetEntityTypesRequest_name *smithy.Schema
-
-var GetEntityTypesRequest_nextToken *smithy.Schema
-
-var GetEntityTypesRequest_maxResults *smithy.Schema
-
-var GetEntityTypesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEntityTypesResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetEntityTypesResult_entityTypes *smithy.Schema
-
-var GetEntityTypesResult_nextToken *smithy.Schema
-
-var GetEventRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetEventRequest_eventId *smithy.Schema
-
-var GetEventRequest_eventTypeName *smithy.Schema
-
-var GetEventResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetEventResult_event *smithy.Schema
-
-var GetEventPredictionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventPredictionRequest",
-}, smithy.ShapeTypeStructure, 8)
-var GetEventPredictionRequest_detectorId *smithy.Schema
-
-var GetEventPredictionRequest_detectorVersionId *smithy.Schema
-
-var GetEventPredictionRequest_eventId *smithy.Schema
-
-var GetEventPredictionRequest_eventTypeName *smithy.Schema
-
-var GetEventPredictionRequest_entities *smithy.Schema
-
-var GetEventPredictionRequest_eventTimestamp *smithy.Schema
-
-var GetEventPredictionRequest_eventVariables *smithy.Schema
-
-var GetEventPredictionRequest_externalModelEndpointDataBlobs *smithy.Schema
-
-var GetEventPredictionMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventPredictionMetadataRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetEventPredictionMetadataRequest_eventId *smithy.Schema
-
-var GetEventPredictionMetadataRequest_eventTypeName *smithy.Schema
-
-var GetEventPredictionMetadataRequest_detectorId *smithy.Schema
-
-var GetEventPredictionMetadataRequest_detectorVersionId *smithy.Schema
-
-var GetEventPredictionMetadataRequest_predictionTimestamp *smithy.Schema
-
-var GetEventPredictionMetadataResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventPredictionMetadataResult",
-}, smithy.ShapeTypeStructure, 15)
-var GetEventPredictionMetadataResult_eventId *smithy.Schema
-
-var GetEventPredictionMetadataResult_eventTypeName *smithy.Schema
-
-var GetEventPredictionMetadataResult_entityId *smithy.Schema
-
-var GetEventPredictionMetadataResult_entityType *smithy.Schema
-
-var GetEventPredictionMetadataResult_eventTimestamp *smithy.Schema
-
-var GetEventPredictionMetadataResult_detectorId *smithy.Schema
-
-var GetEventPredictionMetadataResult_detectorVersionId *smithy.Schema
-
-var GetEventPredictionMetadataResult_detectorVersionStatus *smithy.Schema
-
-var GetEventPredictionMetadataResult_eventVariables *smithy.Schema
-
-var GetEventPredictionMetadataResult_rules *smithy.Schema
-
-var GetEventPredictionMetadataResult_ruleExecutionMode *smithy.Schema
-
-var GetEventPredictionMetadataResult_outcomes *smithy.Schema
-
-var GetEventPredictionMetadataResult_evaluatedModelVersions *smithy.Schema
-
-var GetEventPredictionMetadataResult_evaluatedExternalModels *smithy.Schema
-
-var GetEventPredictionMetadataResult_predictionTimestamp *smithy.Schema
-
-var GetEventPredictionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventPredictionResult",
-}, smithy.ShapeTypeStructure, 3)
-var GetEventPredictionResult_modelScores *smithy.Schema
-
-var GetEventPredictionResult_ruleResults *smithy.Schema
-
-var GetEventPredictionResult_externalModelOutputs *smithy.Schema
-
-var GetEventTypesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventTypesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetEventTypesRequest_name *smithy.Schema
-
-var GetEventTypesRequest_nextToken *smithy.Schema
-
-var GetEventTypesRequest_maxResults *smithy.Schema
-
-var GetEventTypesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetEventTypesResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetEventTypesResult_eventTypes *smithy.Schema
-
-var GetEventTypesResult_nextToken *smithy.Schema
-
-var GetExternalModelsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetExternalModelsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetExternalModelsRequest_modelEndpoint *smithy.Schema
-
-var GetExternalModelsRequest_nextToken *smithy.Schema
-
-var GetExternalModelsRequest_maxResults *smithy.Schema
-
-var GetExternalModelsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetExternalModelsResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetExternalModelsResult_externalModels *smithy.Schema
-
-var GetExternalModelsResult_nextToken *smithy.Schema
-
-var GetKMSEncryptionKeyResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetKMSEncryptionKeyResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetKMSEncryptionKeyResult_kmsKey *smithy.Schema
-
-var GetLabelsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetLabelsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetLabelsRequest_name *smithy.Schema
-
-var GetLabelsRequest_nextToken *smithy.Schema
-
-var GetLabelsRequest_maxResults *smithy.Schema
-
-var GetLabelsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetLabelsResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetLabelsResult_labels *smithy.Schema
-
-var GetLabelsResult_nextToken *smithy.Schema
-
-var GetListElementsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetListElementsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetListElementsRequest_name *smithy.Schema
-
-var GetListElementsRequest_nextToken *smithy.Schema
-
-var GetListElementsRequest_maxResults *smithy.Schema
-
-var GetListElementsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetListElementsResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetListElementsResult_elements *smithy.Schema
-
-var GetListElementsResult_nextToken *smithy.Schema
-
-var GetListsMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetListsMetadataRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetListsMetadataRequest_name *smithy.Schema
-
-var GetListsMetadataRequest_nextToken *smithy.Schema
-
-var GetListsMetadataRequest_maxResults *smithy.Schema
-
-var GetListsMetadataResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetListsMetadataResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetListsMetadataResult_lists *smithy.Schema
-
-var GetListsMetadataResult_nextToken *smithy.Schema
-
-var GetModelsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetModelsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetModelsRequest_modelId *smithy.Schema
-
-var GetModelsRequest_modelType *smithy.Schema
-
-var GetModelsRequest_nextToken *smithy.Schema
-
-var GetModelsRequest_maxResults *smithy.Schema
-
-var GetModelsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetModelsResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetModelsResult_nextToken *smithy.Schema
-
-var GetModelsResult_models *smithy.Schema
-
-var GetModelVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetModelVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetModelVersionRequest_modelId *smithy.Schema
-
-var GetModelVersionRequest_modelType *smithy.Schema
-
-var GetModelVersionRequest_modelVersionNumber *smithy.Schema
-
-var GetModelVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetModelVersionResult",
-}, smithy.ShapeTypeStructure, 9)
-var GetModelVersionResult_modelId *smithy.Schema
-
-var GetModelVersionResult_modelType *smithy.Schema
-
-var GetModelVersionResult_modelVersionNumber *smithy.Schema
-
-var GetModelVersionResult_trainingDataSource *smithy.Schema
-
-var GetModelVersionResult_trainingDataSchema *smithy.Schema
-
-var GetModelVersionResult_externalEventsDetail *smithy.Schema
-
-var GetModelVersionResult_ingestedEventsDetail *smithy.Schema
-
-var GetModelVersionResult_status *smithy.Schema
-
-var GetModelVersionResult_arn *smithy.Schema
-
-var GetOutcomesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetOutcomesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetOutcomesRequest_name *smithy.Schema
-
-var GetOutcomesRequest_nextToken *smithy.Schema
-
-var GetOutcomesRequest_maxResults *smithy.Schema
-
-var GetOutcomesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetOutcomesResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetOutcomesResult_outcomes *smithy.Schema
-
-var GetOutcomesResult_nextToken *smithy.Schema
-
-var GetRulesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetRulesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetRulesRequest_ruleId *smithy.Schema
-
-var GetRulesRequest_detectorId *smithy.Schema
-
-var GetRulesRequest_ruleVersion *smithy.Schema
-
-var GetRulesRequest_nextToken *smithy.Schema
-
-var GetRulesRequest_maxResults *smithy.Schema
-
-var GetRulesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetRulesResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetRulesResult_ruleDetails *smithy.Schema
-
-var GetRulesResult_nextToken *smithy.Schema
-
-var GetVariablesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetVariablesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetVariablesRequest_name *smithy.Schema
-
-var GetVariablesRequest_nextToken *smithy.Schema
-
-var GetVariablesRequest_maxResults *smithy.Schema
-
-var GetVariablesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "GetVariablesResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetVariablesResult_variables *smithy.Schema
-
-var GetVariablesResult_nextToken *smithy.Schema
-
-var ListEventPredictionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListEventPredictionsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListEventPredictionsRequest_eventId *smithy.Schema
-
-var ListEventPredictionsRequest_eventType *smithy.Schema
-
-var ListEventPredictionsRequest_detectorId *smithy.Schema
-
-var ListEventPredictionsRequest_detectorVersionId *smithy.Schema
-
-var ListEventPredictionsRequest_predictionTimeRange *smithy.Schema
-
-var ListEventPredictionsRequest_nextToken *smithy.Schema
-
-var ListEventPredictionsRequest_maxResults *smithy.Schema
-
-var ListEventPredictionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListEventPredictionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListEventPredictionsResult_eventPredictionSummaries *smithy.Schema
-
-var ListEventPredictionsResult_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagsForResourceRequest_resourceARN *smithy.Schema
-
-var ListTagsForResourceRequest_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest_maxResults *smithy.Schema
-
-var ListTagsForResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "ListTagsForResourceResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceResult_tags *smithy.Schema
-
-var ListTagsForResourceResult_nextToken *smithy.Schema
-
-var PutDetectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutDetectorRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutDetectorRequest_detectorId *smithy.Schema
-
-var PutDetectorRequest_description *smithy.Schema
-
-var PutDetectorRequest_eventTypeName *smithy.Schema
-
-var PutDetectorRequest_tags *smithy.Schema
-
-var PutDetectorResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutDetectorResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutEntityTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutEntityTypeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutEntityTypeRequest_name *smithy.Schema
-
-var PutEntityTypeRequest_description *smithy.Schema
-
-var PutEntityTypeRequest_tags *smithy.Schema
-
-var PutEntityTypeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutEntityTypeResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutEventTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutEventTypeRequest",
-}, smithy.ShapeTypeStructure, 8)
-var PutEventTypeRequest_name *smithy.Schema
-
-var PutEventTypeRequest_description *smithy.Schema
-
-var PutEventTypeRequest_eventVariables *smithy.Schema
-
-var PutEventTypeRequest_labels *smithy.Schema
-
-var PutEventTypeRequest_entityTypes *smithy.Schema
-
-var PutEventTypeRequest_eventIngestion *smithy.Schema
-
-var PutEventTypeRequest_tags *smithy.Schema
-
-var PutEventTypeRequest_eventOrchestration *smithy.Schema
-
-var PutEventTypeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutEventTypeResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutExternalModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutExternalModelRequest",
-}, smithy.ShapeTypeStructure, 7)
-var PutExternalModelRequest_modelEndpoint *smithy.Schema
-
-var PutExternalModelRequest_modelSource *smithy.Schema
-
-var PutExternalModelRequest_invokeModelEndpointRoleArn *smithy.Schema
-
-var PutExternalModelRequest_inputConfiguration *smithy.Schema
-
-var PutExternalModelRequest_outputConfiguration *smithy.Schema
-
-var PutExternalModelRequest_modelEndpointStatus *smithy.Schema
-
-var PutExternalModelRequest_tags *smithy.Schema
-
-var PutExternalModelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutExternalModelResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutKMSEncryptionKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutKMSEncryptionKeyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var PutKMSEncryptionKeyRequest_kmsEncryptionKeyArn *smithy.Schema
-
-var PutKMSEncryptionKeyResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutKMSEncryptionKeyResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutLabelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutLabelRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutLabelRequest_name *smithy.Schema
-
-var PutLabelRequest_description *smithy.Schema
-
-var PutLabelRequest_tags *smithy.Schema
-
-var PutLabelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutLabelResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutOutcomeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutOutcomeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutOutcomeRequest_name *smithy.Schema
-
-var PutOutcomeRequest_description *smithy.Schema
-
-var PutOutcomeRequest_tags *smithy.Schema
-
-var PutOutcomeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "PutOutcomeResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var SendEventRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "SendEventRequest",
-}, smithy.ShapeTypeStructure, 7)
-var SendEventRequest_eventId *smithy.Schema
-
-var SendEventRequest_eventTypeName *smithy.Schema
-
-var SendEventRequest_eventTimestamp *smithy.Schema
-
-var SendEventRequest_eventVariables *smithy.Schema
-
-var SendEventRequest_assignedLabel *smithy.Schema
-
-var SendEventRequest_labelTimestamp *smithy.Schema
-
-var SendEventRequest_entities *smithy.Schema
-
-var SendEventResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "SendEventResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceARN *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "TagResourceResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceARN *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UntagResourceResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDetectorVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateDetectorVersionRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateDetectorVersionRequest_detectorId *smithy.Schema
-
-var UpdateDetectorVersionRequest_detectorVersionId *smithy.Schema
-
-var UpdateDetectorVersionRequest_externalModelEndpoints *smithy.Schema
-
-var UpdateDetectorVersionRequest_rules *smithy.Schema
-
-var UpdateDetectorVersionRequest_description *smithy.Schema
-
-var UpdateDetectorVersionRequest_modelVersions *smithy.Schema
-
-var UpdateDetectorVersionRequest_ruleExecutionMode *smithy.Schema
-
-var UpdateDetectorVersionMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateDetectorVersionMetadataRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateDetectorVersionMetadataRequest_detectorId *smithy.Schema
-
-var UpdateDetectorVersionMetadataRequest_detectorVersionId *smithy.Schema
-
-var UpdateDetectorVersionMetadataRequest_description *smithy.Schema
-
-var UpdateDetectorVersionMetadataResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateDetectorVersionMetadataResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDetectorVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateDetectorVersionResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDetectorVersionStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateDetectorVersionStatusRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateDetectorVersionStatusRequest_detectorId *smithy.Schema
-
-var UpdateDetectorVersionStatusRequest_detectorVersionId *smithy.Schema
-
-var UpdateDetectorVersionStatusRequest_status *smithy.Schema
-
-var UpdateDetectorVersionStatusResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateDetectorVersionStatusResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateEventLabelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateEventLabelRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateEventLabelRequest_eventId *smithy.Schema
-
-var UpdateEventLabelRequest_eventTypeName *smithy.Schema
-
-var UpdateEventLabelRequest_assignedLabel *smithy.Schema
-
-var UpdateEventLabelRequest_labelTimestamp *smithy.Schema
-
-var UpdateEventLabelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateEventLabelResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateListRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateListRequest_name *smithy.Schema
-
-var UpdateListRequest_elements *smithy.Schema
-
-var UpdateListRequest_description *smithy.Schema
-
-var UpdateListRequest_updateMode *smithy.Schema
-
-var UpdateListRequest_variableType *smithy.Schema
-
-var UpdateListResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateListResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateModelRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateModelRequest_modelId *smithy.Schema
-
-var UpdateModelRequest_modelType *smithy.Schema
-
-var UpdateModelRequest_description *smithy.Schema
-
-var UpdateModelResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateModelResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateModelVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateModelVersionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateModelVersionRequest_modelId *smithy.Schema
-
-var UpdateModelVersionRequest_modelType *smithy.Schema
-
-var UpdateModelVersionRequest_majorVersionNumber *smithy.Schema
-
-var UpdateModelVersionRequest_externalEventsDetail *smithy.Schema
-
-var UpdateModelVersionRequest_ingestedEventsDetail *smithy.Schema
-
-var UpdateModelVersionRequest_tags *smithy.Schema
-
-var UpdateModelVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateModelVersionResult",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateModelVersionResult_modelId *smithy.Schema
-
-var UpdateModelVersionResult_modelType *smithy.Schema
-
-var UpdateModelVersionResult_modelVersionNumber *smithy.Schema
-
-var UpdateModelVersionResult_status *smithy.Schema
-
-var UpdateModelVersionStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateModelVersionStatusRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateModelVersionStatusRequest_modelId *smithy.Schema
-
-var UpdateModelVersionStatusRequest_modelType *smithy.Schema
-
-var UpdateModelVersionStatusRequest_modelVersionNumber *smithy.Schema
-
-var UpdateModelVersionStatusRequest_status *smithy.Schema
-
-var UpdateModelVersionStatusResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateModelVersionStatusResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateRuleMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateRuleMetadataRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateRuleMetadataRequest_rule *smithy.Schema
-
-var UpdateRuleMetadataRequest_description *smithy.Schema
-
-var UpdateRuleMetadataResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateRuleMetadataResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateRuleVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateRuleVersionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateRuleVersionRequest_rule *smithy.Schema
-
-var UpdateRuleVersionRequest_description *smithy.Schema
-
-var UpdateRuleVersionRequest_expression *smithy.Schema
-
-var UpdateRuleVersionRequest_language *smithy.Schema
-
-var UpdateRuleVersionRequest_outcomes *smithy.Schema
-
-var UpdateRuleVersionRequest_tags *smithy.Schema
-
-var UpdateRuleVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateRuleVersionResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateRuleVersionResult_rule *smithy.Schema
-
-var UpdateVariableRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateVariableRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateVariableRequest_name *smithy.Schema
-
-var UpdateVariableRequest_defaultValue *smithy.Schema
-
-var UpdateVariableRequest_description *smithy.Schema
-
-var UpdateVariableRequest_variableType *smithy.Schema
-
-var UpdateVariableResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.frauddetector",
-	Name:      "UpdateVariableResult",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _string)
-
-	_ListOfStrings_member = _ListOfStrings.AddMember("member", _string)
-
-	AggregatedLogOddsMetric_variableNames = AggregatedLogOddsMetric.AddMember("variableNames", _ListOfStrings)
-
-	AggregatedLogOddsMetric_aggregatedVariablesImportance = AggregatedLogOddsMetric.AddMember("aggregatedVariablesImportance", _float)
-
-	AggregatedVariablesImpactExplanation_eventVariableNames = AggregatedVariablesImpactExplanation.AddMember("eventVariableNames", _ListOfStrings)
-
-	AggregatedVariablesImpactExplanation_relativeImpact = AggregatedVariablesImpactExplanation.AddMember("relativeImpact", _string)
-
-	AggregatedVariablesImpactExplanation_logOddsImpact = AggregatedVariablesImpactExplanation.AddMember("logOddsImpact", _float)
-
-	_ListOfAggregatedLogOddsMetrics_member = _ListOfAggregatedLogOddsMetrics.AddMember("member", AggregatedLogOddsMetric)
-
-	AggregatedVariablesImportanceMetrics_logOddsMetrics = AggregatedVariablesImportanceMetrics.AddMember("logOddsMetrics", _ListOfAggregatedLogOddsMetrics)
-
-	AllowDenyList_name = AllowDenyList.AddMember("name", _noDashIdentifier)
-
-	AllowDenyList_description = AllowDenyList.AddMember("description", _description)
-
-	AllowDenyList_variableType = AllowDenyList.AddMember("variableType", _variableType)
-
-	AllowDenyList_createdTime = AllowDenyList.AddMember("createdTime", _time)
-
-	AllowDenyList_updatedTime = AllowDenyList.AddMember("updatedTime", _time)
-
-	AllowDenyList_arn = AllowDenyList.AddMember("arn", _fraudDetectorArn)
-
-	_AllowDenyLists_member = _AllowDenyLists.AddMember("member", AllowDenyList)
-
-	AsyncJobStatus_IN_PROGRESS_INITIALIZING = AsyncJobStatus.AddMember("IN_PROGRESS_INITIALIZING", smithyprelude.Unit)
-
-	AsyncJobStatus_IN_PROGRESS = AsyncJobStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	AsyncJobStatus_CANCEL_IN_PROGRESS = AsyncJobStatus.AddMember("CANCEL_IN_PROGRESS", smithyprelude.Unit)
-
-	AsyncJobStatus_CANCELED = AsyncJobStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	AsyncJobStatus_COMPLETE = AsyncJobStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	AsyncJobStatus_FAILED = AsyncJobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ATIMetricDataPoint_cr = ATIMetricDataPoint.AddMember("cr", _float)
-
-	ATIMetricDataPoint_adr = ATIMetricDataPoint.AddMember("adr", _float)
-
-	ATIMetricDataPoint_threshold = ATIMetricDataPoint.AddMember("threshold", _float)
-
-	ATIMetricDataPoint_atodr = ATIMetricDataPoint.AddMember("atodr", _float)
-
-	_ATIMetricDataPointsList_member = _ATIMetricDataPointsList.AddMember("member", ATIMetricDataPoint)
-
-	ATIModelPerformance_asi = ATIModelPerformance.AddMember("asi", _float)
-
-	ATITrainingMetricsValue_metricDataPoints = ATITrainingMetricsValue.AddMember("metricDataPoints", _ATIMetricDataPointsList)
-
-	ATITrainingMetricsValue_modelPerformance = ATITrainingMetricsValue.AddMember("modelPerformance", ATIModelPerformance)
-
-	BatchCreateVariableError_name = BatchCreateVariableError.AddMember("name", _string)
-
-	BatchCreateVariableError_code = BatchCreateVariableError.AddMember("code", _Integer2)
-
-	BatchCreateVariableError_message = BatchCreateVariableError.AddMember("message", _string)
-
-	_BatchCreateVariableErrorList_member = _BatchCreateVariableErrorList.AddMember("member", BatchCreateVariableError)
-
-	BatchGetVariableError_name = BatchGetVariableError.AddMember("name", _string)
-
-	BatchGetVariableError_code = BatchGetVariableError.AddMember("code", _Integer2)
-
-	BatchGetVariableError_message = BatchGetVariableError.AddMember("message", _string)
-
-	_BatchGetVariableErrorList_member = _BatchGetVariableErrorList.AddMember("member", BatchGetVariableError)
-
-	BatchImport_jobId = BatchImport.AddMember("jobId", _identifier)
-
-	BatchImport_status = BatchImport.AddMember("status", AsyncJobStatus)
-
-	BatchImport_failureReason = BatchImport.AddMember("failureReason", _string)
-
-	BatchImport_startTime = BatchImport.AddMember("startTime", _time)
-
-	BatchImport_completionTime = BatchImport.AddMember("completionTime", _time)
-
-	BatchImport_inputPath = BatchImport.AddMember("inputPath", _s3BucketLocation)
-
-	BatchImport_outputPath = BatchImport.AddMember("outputPath", _s3BucketLocation)
-
-	BatchImport_eventTypeName = BatchImport.AddMember("eventTypeName", _identifier)
-
-	BatchImport_iamRoleArn = BatchImport.AddMember("iamRoleArn", _iamRoleArn)
-
-	BatchImport_arn = BatchImport.AddMember("arn", _fraudDetectorArn)
-
-	BatchImport_processedRecordsCount = BatchImport.AddMember("processedRecordsCount", _Integer)
-
-	BatchImport_failedRecordsCount = BatchImport.AddMember("failedRecordsCount", _Integer)
-
-	BatchImport_totalRecordsCount = BatchImport.AddMember("totalRecordsCount", _Integer)
-
-	_BatchImportList_member = _BatchImportList.AddMember("member", BatchImport)
-
-	BatchPrediction_jobId = BatchPrediction.AddMember("jobId", _identifier)
-
-	BatchPrediction_status = BatchPrediction.AddMember("status", AsyncJobStatus)
-
-	BatchPrediction_failureReason = BatchPrediction.AddMember("failureReason", _string)
-
-	BatchPrediction_startTime = BatchPrediction.AddMember("startTime", _time)
-
-	BatchPrediction_completionTime = BatchPrediction.AddMember("completionTime", _time)
-
-	BatchPrediction_lastHeartbeatTime = BatchPrediction.AddMember("lastHeartbeatTime", _time)
-
-	BatchPrediction_inputPath = BatchPrediction.AddMember("inputPath", _s3BucketLocation)
-
-	BatchPrediction_outputPath = BatchPrediction.AddMember("outputPath", _s3BucketLocation)
-
-	BatchPrediction_eventTypeName = BatchPrediction.AddMember("eventTypeName", _identifier)
-
-	BatchPrediction_detectorName = BatchPrediction.AddMember("detectorName", _identifier)
-
-	BatchPrediction_detectorVersion = BatchPrediction.AddMember("detectorVersion", _floatVersionString)
-
-	BatchPrediction_iamRoleArn = BatchPrediction.AddMember("iamRoleArn", _iamRoleArn)
-
-	BatchPrediction_arn = BatchPrediction.AddMember("arn", _fraudDetectorArn)
-
-	BatchPrediction_processedRecordsCount = BatchPrediction.AddMember("processedRecordsCount", _Integer)
-
-	BatchPrediction_totalRecordsCount = BatchPrediction.AddMember("totalRecordsCount", _Integer)
-
-	_BatchPredictionList_member = _BatchPredictionList.AddMember("member", BatchPrediction)
-
-	ConflictException_message = ConflictException.AddMember("message", _string)
-
-	_CsvIndexToVariableMap_key = _CsvIndexToVariableMap.AddMember("key", _string)
-
-	_CsvIndexToVariableMap_value = _CsvIndexToVariableMap.AddMember("value", _string)
-
-	DataSource_EVENT = DataSource.AddMember("EVENT", smithyprelude.Unit)
-
-	DataSource_MODEL_SCORE = DataSource.AddMember("MODEL_SCORE", smithyprelude.Unit)
-
-	DataSource_EXTERNAL_MODEL_SCORE = DataSource.AddMember("EXTERNAL_MODEL_SCORE", smithyprelude.Unit)
-
-	DataType_STRING = DataType.AddMember("STRING", smithyprelude.Unit)
-
-	DataType_INTEGER = DataType.AddMember("INTEGER", smithyprelude.Unit)
-
-	DataType_FLOAT = DataType.AddMember("FLOAT", smithyprelude.Unit)
-
-	DataType_BOOLEAN = DataType.AddMember("BOOLEAN", smithyprelude.Unit)
-
-	DataType_DATETIME = DataType.AddMember("DATETIME", smithyprelude.Unit)
-
-	FileValidationMessage_title = FileValidationMessage.AddMember("title", _string)
-
-	FileValidationMessage_content = FileValidationMessage.AddMember("content", _string)
-
-	FileValidationMessage_type = FileValidationMessage.AddMember("type", _string)
-
-	_fileValidationMessageList_member = _fileValidationMessageList.AddMember("member", FileValidationMessage)
-
-	FieldValidationMessage_fieldName = FieldValidationMessage.AddMember("fieldName", _string)
-
-	FieldValidationMessage_identifier = FieldValidationMessage.AddMember("identifier", _string)
-
-	FieldValidationMessage_title = FieldValidationMessage.AddMember("title", _string)
-
-	FieldValidationMessage_content = FieldValidationMessage.AddMember("content", _string)
-
-	FieldValidationMessage_type = FieldValidationMessage.AddMember("type", _string)
-
-	_fieldValidationMessageList_member = _fieldValidationMessageList.AddMember("member", FieldValidationMessage)
-
-	DataValidationMetrics_fileLevelMessages = DataValidationMetrics.AddMember("fileLevelMessages", _fileValidationMessageList)
-
-	DataValidationMetrics_fieldLevelMessages = DataValidationMetrics.AddMember("fieldLevelMessages", _fieldValidationMessageList)
-
-	Detector_detectorId = Detector.AddMember("detectorId", _identifier)
-
-	Detector_description = Detector.AddMember("description", _description)
-
-	Detector_eventTypeName = Detector.AddMember("eventTypeName", _identifier)
-
-	Detector_lastUpdatedTime = Detector.AddMember("lastUpdatedTime", _time)
-
-	Detector_createdTime = Detector.AddMember("createdTime", _time)
-
-	Detector_arn = Detector.AddMember("arn", _fraudDetectorArn)
-
-	_DetectorList_member = _DetectorList.AddMember("member", Detector)
-
-	DetectorVersionStatus_DRAFT = DetectorVersionStatus.AddMember("DRAFT", smithyprelude.Unit)
-
-	DetectorVersionStatus_ACTIVE = DetectorVersionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	DetectorVersionStatus_INACTIVE = DetectorVersionStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	DetectorVersionSummary_detectorVersionId = DetectorVersionSummary.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	DetectorVersionSummary_status = DetectorVersionSummary.AddMember("status", DetectorVersionStatus)
-
-	DetectorVersionSummary_description = DetectorVersionSummary.AddMember("description", _description)
-
-	DetectorVersionSummary_lastUpdatedTime = DetectorVersionSummary.AddMember("lastUpdatedTime", _time)
-
-	_DetectorVersionSummaryList_member = _DetectorVersionSummaryList.AddMember("member", DetectorVersionSummary)
-
-	_ElementsList_member = _ElementsList.AddMember("member", _Elements)
-
-	Entity_entityType = Entity.AddMember("entityType", _string)
-
-	Entity_entityId = Entity.AddMember("entityId", _entityRestrictedString)
-
-	EntityType_name = EntityType.AddMember("name", _string)
-
-	EntityType_description = EntityType.AddMember("description", _description)
-
-	EntityType_lastUpdatedTime = EntityType.AddMember("lastUpdatedTime", _time)
-
-	EntityType_createdTime = EntityType.AddMember("createdTime", _time)
-
-	EntityType_arn = EntityType.AddMember("arn", _fraudDetectorArn)
-
-	_entityTypeList_member = _entityTypeList.AddMember("member", EntityType)
-
-	_MapOfStrings_key = _MapOfStrings.AddMember("key", _string)
-
-	_MapOfStrings_value = _MapOfStrings.AddMember("value", _string)
-
-	EvaluatedExternalModel_modelEndpoint = EvaluatedExternalModel.AddMember("modelEndpoint", _string)
-
-	EvaluatedExternalModel_useEventVariables = EvaluatedExternalModel.AddMember("useEventVariables", _Boolean)
-
-	EvaluatedExternalModel_inputVariables = EvaluatedExternalModel.AddMember("inputVariables", _MapOfStrings)
-
-	EvaluatedExternalModel_outputVariables = EvaluatedExternalModel.AddMember("outputVariables", _MapOfStrings)
-
-	VariableImpactExplanation_eventVariableName = VariableImpactExplanation.AddMember("eventVariableName", _string)
-
-	VariableImpactExplanation_relativeImpact = VariableImpactExplanation.AddMember("relativeImpact", _string)
-
-	VariableImpactExplanation_logOddsImpact = VariableImpactExplanation.AddMember("logOddsImpact", _float)
-
-	_listOfVariableImpactExplanations_member = _listOfVariableImpactExplanations.AddMember("member", VariableImpactExplanation)
-
-	_ListOfAggregatedVariablesImpactExplanations_member = _ListOfAggregatedVariablesImpactExplanations.AddMember("member", AggregatedVariablesImpactExplanation)
-
-	PredictionExplanations_variableImpactExplanations = PredictionExplanations.AddMember("variableImpactExplanations", _listOfVariableImpactExplanations)
-
-	PredictionExplanations_aggregatedVariablesImpactExplanations = PredictionExplanations.AddMember("aggregatedVariablesImpactExplanations", _ListOfAggregatedVariablesImpactExplanations)
-
-	ModelVersionEvaluation_outputVariableName = ModelVersionEvaluation.AddMember("outputVariableName", _string)
-
-	ModelVersionEvaluation_evaluationScore = ModelVersionEvaluation.AddMember("evaluationScore", _string)
-
-	ModelVersionEvaluation_predictionExplanations = ModelVersionEvaluation.AddMember("predictionExplanations", PredictionExplanations)
-
-	_ListOfModelVersionEvaluations_member = _ListOfModelVersionEvaluations.AddMember("member", ModelVersionEvaluation)
-
-	EvaluatedModelVersion_modelId = EvaluatedModelVersion.AddMember("modelId", _string)
-
-	EvaluatedModelVersion_modelVersion = EvaluatedModelVersion.AddMember("modelVersion", _string)
-
-	EvaluatedModelVersion_modelType = EvaluatedModelVersion.AddMember("modelType", _string)
-
-	EvaluatedModelVersion_evaluations = EvaluatedModelVersion.AddMember("evaluations", _ListOfModelVersionEvaluations)
-
-	EvaluatedRule_ruleId = EvaluatedRule.AddMember("ruleId", _identifier)
-
-	EvaluatedRule_ruleVersion = EvaluatedRule.AddMember("ruleVersion", _wholeNumberVersionString)
-
-	EvaluatedRule_expression = EvaluatedRule.AddMember("expression", _sensitiveString)
-
-	EvaluatedRule_expressionWithValues = EvaluatedRule.AddMember("expressionWithValues", _sensitiveString)
-
-	EvaluatedRule_outcomes = EvaluatedRule.AddMember("outcomes", _ListOfStrings)
-
-	EvaluatedRule_evaluated = EvaluatedRule.AddMember("evaluated", _Boolean)
-
-	EvaluatedRule_matched = EvaluatedRule.AddMember("matched", _Boolean)
-
-	_EvaluatedRuleList_member = _EvaluatedRuleList.AddMember("member", EvaluatedRule)
-
-	_EventAttributeMap_key = _EventAttributeMap.AddMember("key", _attributeKey)
-
-	_EventAttributeMap_value = _EventAttributeMap.AddMember("value", _attributeValue)
-
-	_listOfEntities_member = _listOfEntities.AddMember("member", Entity)
-
-	Event_eventId = Event.AddMember("eventId", _string)
-
-	Event_eventTypeName = Event.AddMember("eventTypeName", _string)
-
-	Event_eventTimestamp = Event.AddMember("eventTimestamp", _string)
-
-	Event_eventVariables = Event.AddMember("eventVariables", _EventAttributeMap)
-
-	Event_currentLabel = Event.AddMember("currentLabel", _string)
-
-	Event_labelTimestamp = Event.AddMember("labelTimestamp", _string)
-
-	Event_entities = Event.AddMember("entities", _listOfEntities)
-
-	EventIngestion_ENABLED = EventIngestion.AddMember("ENABLED", smithyprelude.Unit)
-
-	EventIngestion_DISABLED = EventIngestion.AddMember("DISABLED", smithyprelude.Unit)
-
-	EventOrchestration_eventBridgeEnabled = EventOrchestration.AddMember("eventBridgeEnabled", _Boolean)
-
-	EventPredictionSummary_eventId = EventPredictionSummary.AddMember("eventId", _identifier)
-
-	EventPredictionSummary_eventTypeName = EventPredictionSummary.AddMember("eventTypeName", _identifier)
-
-	EventPredictionSummary_eventTimestamp = EventPredictionSummary.AddMember("eventTimestamp", _time)
-
-	EventPredictionSummary_predictionTimestamp = EventPredictionSummary.AddMember("predictionTimestamp", _time)
-
-	EventPredictionSummary_detectorId = EventPredictionSummary.AddMember("detectorId", _identifier)
-
-	EventPredictionSummary_detectorVersionId = EventPredictionSummary.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	_NonEmptyListOfStrings_member = _NonEmptyListOfStrings.AddMember("member", _string)
-
-	IngestedEventStatistics_numberOfEvents = IngestedEventStatistics.AddMember("numberOfEvents", _Long)
-
-	IngestedEventStatistics_eventDataSizeInBytes = IngestedEventStatistics.AddMember("eventDataSizeInBytes", _Long)
-
-	IngestedEventStatistics_leastRecentEvent = IngestedEventStatistics.AddMember("leastRecentEvent", _time)
-
-	IngestedEventStatistics_mostRecentEvent = IngestedEventStatistics.AddMember("mostRecentEvent", _time)
-
-	IngestedEventStatistics_lastUpdatedTime = IngestedEventStatistics.AddMember("lastUpdatedTime", _time)
-
-	EventType_name = EventType.AddMember("name", _string)
-
-	EventType_description = EventType.AddMember("description", _description)
-
-	EventType_eventVariables = EventType.AddMember("eventVariables", _ListOfStrings)
-
-	EventType_labels = EventType.AddMember("labels", _ListOfStrings)
-
-	EventType_entityTypes = EventType.AddMember("entityTypes", _NonEmptyListOfStrings)
-
-	EventType_eventIngestion = EventType.AddMember("eventIngestion", EventIngestion)
-
-	EventType_ingestedEventStatistics = EventType.AddMember("ingestedEventStatistics", IngestedEventStatistics)
-
-	EventType_lastUpdatedTime = EventType.AddMember("lastUpdatedTime", _time)
-
-	EventType_createdTime = EventType.AddMember("createdTime", _time)
-
-	EventType_arn = EventType.AddMember("arn", _fraudDetectorArn)
-
-	EventType_eventOrchestration = EventType.AddMember("eventOrchestration", EventOrchestration)
-
-	_eventTypeList_member = _eventTypeList.AddMember("member", EventType)
-
-	_EventVariableMap_key = _EventVariableMap.AddMember("key", _variableName)
-
-	_EventVariableMap_value = _EventVariableMap.AddMember("value", _variableValue)
-
-	EventVariableSummary_name = EventVariableSummary.AddMember("name", _sensitiveString)
-
-	EventVariableSummary_value = EventVariableSummary.AddMember("value", _sensitiveString)
-
-	EventVariableSummary_source = EventVariableSummary.AddMember("source", _sensitiveString)
-
-	ExternalEventsDetail_dataLocation = ExternalEventsDetail.AddMember("dataLocation", _s3BucketLocation)
-
-	ExternalEventsDetail_dataAccessRoleArn = ExternalEventsDetail.AddMember("dataAccessRoleArn", _iamRoleArn)
-
-	ModelSource_SAGEMAKER = ModelSource.AddMember("SAGEMAKER", smithyprelude.Unit)
-
-	ModelInputDataFormat_CSV = ModelInputDataFormat.AddMember("CSV", smithyprelude.Unit)
-
-	ModelInputDataFormat_JSON = ModelInputDataFormat.AddMember("JSON", smithyprelude.Unit)
-
-	ModelInputConfiguration_eventTypeName = ModelInputConfiguration.AddMember("eventTypeName", _identifier)
-
-	ModelInputConfiguration_format = ModelInputConfiguration.AddMember("format", ModelInputDataFormat)
-
-	ModelInputConfiguration_useEventVariables = ModelInputConfiguration.AddMember("useEventVariables", _UseEventVariables)
-
-	ModelInputConfiguration_jsonInputTemplate = ModelInputConfiguration.AddMember("jsonInputTemplate", _modelInputTemplate)
-
-	ModelInputConfiguration_csvInputTemplate = ModelInputConfiguration.AddMember("csvInputTemplate", _modelInputTemplate)
-
-	ModelOutputDataFormat_CSV = ModelOutputDataFormat.AddMember("CSV", smithyprelude.Unit)
-
-	ModelOutputDataFormat_JSONLINES = ModelOutputDataFormat.AddMember("JSONLINES", smithyprelude.Unit)
-
-	_JsonKeyToVariableMap_key = _JsonKeyToVariableMap.AddMember("key", _string)
-
-	_JsonKeyToVariableMap_value = _JsonKeyToVariableMap.AddMember("value", _string)
-
-	ModelOutputConfiguration_format = ModelOutputConfiguration.AddMember("format", ModelOutputDataFormat)
-
-	ModelOutputConfiguration_jsonKeyToVariableMap = ModelOutputConfiguration.AddMember("jsonKeyToVariableMap", _JsonKeyToVariableMap)
-
-	ModelOutputConfiguration_csvIndexToVariableMap = ModelOutputConfiguration.AddMember("csvIndexToVariableMap", _CsvIndexToVariableMap)
-
-	ModelEndpointStatus_ASSOCIATED = ModelEndpointStatus.AddMember("ASSOCIATED", smithyprelude.Unit)
-
-	ModelEndpointStatus_DISSOCIATED = ModelEndpointStatus.AddMember("DISSOCIATED", smithyprelude.Unit)
-
-	ExternalModel_modelEndpoint = ExternalModel.AddMember("modelEndpoint", _string)
-
-	ExternalModel_modelSource = ExternalModel.AddMember("modelSource", ModelSource)
-
-	ExternalModel_invokeModelEndpointRoleArn = ExternalModel.AddMember("invokeModelEndpointRoleArn", _string)
-
-	ExternalModel_inputConfiguration = ExternalModel.AddMember("inputConfiguration", ModelInputConfiguration)
-
-	ExternalModel_outputConfiguration = ExternalModel.AddMember("outputConfiguration", ModelOutputConfiguration)
-
-	ExternalModel_modelEndpointStatus = ExternalModel.AddMember("modelEndpointStatus", ModelEndpointStatus)
-
-	ExternalModel_lastUpdatedTime = ExternalModel.AddMember("lastUpdatedTime", _time)
-
-	ExternalModel_createdTime = ExternalModel.AddMember("createdTime", _time)
-
-	ExternalModel_arn = ExternalModel.AddMember("arn", _fraudDetectorArn)
-
-	ModelEndpointDataBlob_byteBuffer = ModelEndpointDataBlob.AddMember("byteBuffer", _blob)
-
-	ModelEndpointDataBlob_contentType = ModelEndpointDataBlob.AddMember("contentType", _contentType)
-
-	_ExternalModelEndpointDataBlobMap_key = _ExternalModelEndpointDataBlobMap.AddMember("key", _sageMakerEndpointIdentifier)
-
-	_ExternalModelEndpointDataBlobMap_value = _ExternalModelEndpointDataBlobMap.AddMember("value", ModelEndpointDataBlob)
-
-	_ExternalModelList_member = _ExternalModelList.AddMember("member", ExternalModel)
-
-	ExternalModelSummary_modelEndpoint = ExternalModelSummary.AddMember("modelEndpoint", _string)
-
-	ExternalModelSummary_modelSource = ExternalModelSummary.AddMember("modelSource", ModelSource)
-
-	_ExternalModelPredictionMap_key = _ExternalModelPredictionMap.AddMember("key", _string)
-
-	_ExternalModelPredictionMap_value = _ExternalModelPredictionMap.AddMember("value", _string)
-
-	ExternalModelOutputs_externalModel = ExternalModelOutputs.AddMember("externalModel", ExternalModelSummary)
-
-	ExternalModelOutputs_outputs = ExternalModelOutputs.AddMember("outputs", _ExternalModelPredictionMap)
-
-	FilterCondition_value = FilterCondition.AddMember("value", _filterString)
-
-	IngestedEventsTimeWindow_startTime = IngestedEventsTimeWindow.AddMember("startTime", _time)
-
-	IngestedEventsTimeWindow_endTime = IngestedEventsTimeWindow.AddMember("endTime", _time)
-
-	IngestedEventsDetail_ingestedEventsTimeWindow = IngestedEventsDetail.AddMember("ingestedEventsTimeWindow", IngestedEventsTimeWindow)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _string)
-
-	KMSKey_kmsEncryptionKeyArn = KMSKey.AddMember("kmsEncryptionKeyArn", _KmsEncryptionKeyArn)
-
-	Label_name = Label.AddMember("name", _string)
-
-	Label_description = Label.AddMember("description", _description)
-
-	Label_lastUpdatedTime = Label.AddMember("lastUpdatedTime", _time)
-
-	Label_createdTime = Label.AddMember("createdTime", _time)
-
-	Label_arn = Label.AddMember("arn", _fraudDetectorArn)
-
-	_labelList_member = _labelList.AddMember("member", Label)
-
-	_labelMapper_key = _labelMapper.AddMember("key", _string)
-
-	_labelMapper_value = _labelMapper.AddMember("value", _ListOfStrings)
-
-	UnlabeledEventsTreatment_IGNORE = UnlabeledEventsTreatment.AddMember("IGNORE", smithyprelude.Unit)
-
-	UnlabeledEventsTreatment_FRAUD = UnlabeledEventsTreatment.AddMember("FRAUD", smithyprelude.Unit)
-
-	UnlabeledEventsTreatment_LEGIT = UnlabeledEventsTreatment.AddMember("LEGIT", smithyprelude.Unit)
-
-	UnlabeledEventsTreatment_AUTO = UnlabeledEventsTreatment.AddMember("AUTO", smithyprelude.Unit)
-
-	LabelSchema_labelMapper = LabelSchema.AddMember("labelMapper", _labelMapper)
-
-	LabelSchema_unlabeledEventsTreatment = LabelSchema.AddMember("unlabeledEventsTreatment", UnlabeledEventsTreatment)
-
-	Language_DETECTORPL = Language.AddMember("DETECTORPL", smithyprelude.Unit)
-
-	_ListOfEvaluatedExternalModels_member = _ListOfEvaluatedExternalModels.AddMember("member", EvaluatedExternalModel)
-
-	_ListOfEvaluatedModelVersions_member = _ListOfEvaluatedModelVersions.AddMember("member", EvaluatedModelVersion)
-
-	_ListOfEventPredictionSummaries_member = _ListOfEventPredictionSummaries.AddMember("member", EventPredictionSummary)
-
-	_ListOfEventVariableSummaries_member = _ListOfEventVariableSummaries.AddMember("member", EventVariableSummary)
-
-	_ListOfExternalModelOutputs_member = _ListOfExternalModelOutputs.AddMember("member", ExternalModelOutputs)
-
-	LogOddsMetric_variableName = LogOddsMetric.AddMember("variableName", _string)
-
-	LogOddsMetric_variableType = LogOddsMetric.AddMember("variableType", _string)
-
-	LogOddsMetric_variableImportance = LogOddsMetric.AddMember("variableImportance", _float)
-
-	_ListOfLogOddsMetrics_member = _ListOfLogOddsMetrics.AddMember("member", LogOddsMetric)
-
-	ModelTypeEnum_ONLINE_FRAUD_INSIGHTS = ModelTypeEnum.AddMember("ONLINE_FRAUD_INSIGHTS", smithyprelude.Unit)
-
-	ModelTypeEnum_TRANSACTION_FRAUD_INSIGHTS = ModelTypeEnum.AddMember("TRANSACTION_FRAUD_INSIGHTS", smithyprelude.Unit)
-
-	ModelTypeEnum_ACCOUNT_TAKEOVER_INSIGHTS = ModelTypeEnum.AddMember("ACCOUNT_TAKEOVER_INSIGHTS", smithyprelude.Unit)
-
-	ModelVersion_modelId = ModelVersion.AddMember("modelId", _modelIdentifier)
-
-	ModelVersion_modelType = ModelVersion.AddMember("modelType", ModelTypeEnum)
-
-	ModelVersion_modelVersionNumber = ModelVersion.AddMember("modelVersionNumber", _floatVersionString)
-
-	ModelVersion_arn = ModelVersion.AddMember("arn", _fraudDetectorArn)
-
-	_ModelPredictionMap_key = _ModelPredictionMap.AddMember("key", _string)
-
-	_ModelPredictionMap_value = _ModelPredictionMap.AddMember("value", _float)
-
-	ModelScores_modelVersion = ModelScores.AddMember("modelVersion", ModelVersion)
-
-	ModelScores_scores = ModelScores.AddMember("scores", _ModelPredictionMap)
-
-	_ListOfModelScores_member = _ListOfModelScores.AddMember("member", ModelScores)
-
-	_ListOfModelVersions_member = _ListOfModelVersions.AddMember("member", ModelVersion)
-
-	RuleResult_ruleId = RuleResult.AddMember("ruleId", _string)
-
-	RuleResult_outcomes = RuleResult.AddMember("outcomes", _ListOfStrings)
-
-	_ListOfRuleResults_member = _ListOfRuleResults.AddMember("member", RuleResult)
-
-	ListUpdateMode_REPLACE = ListUpdateMode.AddMember("REPLACE", smithyprelude.Unit)
-
-	ListUpdateMode_APPEND = ListUpdateMode.AddMember("APPEND", smithyprelude.Unit)
-
-	ListUpdateMode_REMOVE = ListUpdateMode.AddMember("REMOVE", smithyprelude.Unit)
-
-	MetricDataPoint_fpr = MetricDataPoint.AddMember("fpr", _float)
-
-	MetricDataPoint_precision = MetricDataPoint.AddMember("precision", _float)
-
-	MetricDataPoint_tpr = MetricDataPoint.AddMember("tpr", _float)
-
-	MetricDataPoint_threshold = MetricDataPoint.AddMember("threshold", _float)
-
-	_metricDataPointsList_member = _metricDataPointsList.AddMember("member", MetricDataPoint)
-
-	Model_modelId = Model.AddMember("modelId", _modelIdentifier)
-
-	Model_modelType = Model.AddMember("modelType", ModelTypeEnum)
-
-	Model_description = Model.AddMember("description", _description)
-
-	Model_eventTypeName = Model.AddMember("eventTypeName", _string)
-
-	Model_createdTime = Model.AddMember("createdTime", _time)
-
-	Model_lastUpdatedTime = Model.AddMember("lastUpdatedTime", _time)
-
-	Model_arn = Model.AddMember("arn", _fraudDetectorArn)
-
-	_modelList_member = _modelList.AddMember("member", Model)
-
-	TrainingDataSourceEnum_EXTERNAL_EVENTS = TrainingDataSourceEnum.AddMember("EXTERNAL_EVENTS", smithyprelude.Unit)
-
-	TrainingDataSourceEnum_INGESTED_EVENTS = TrainingDataSourceEnum.AddMember("INGESTED_EVENTS", smithyprelude.Unit)
-
-	TrainingDataSchema_modelVariables = TrainingDataSchema.AddMember("modelVariables", _ListOfStrings)
-
-	TrainingDataSchema_labelSchema = TrainingDataSchema.AddMember("labelSchema", LabelSchema)
-
-	TrainingMetrics_auc = TrainingMetrics.AddMember("auc", _float)
-
-	TrainingMetrics_metricDataPoints = TrainingMetrics.AddMember("metricDataPoints", _metricDataPointsList)
-
-	VariableImportanceMetrics_logOddsMetrics = VariableImportanceMetrics.AddMember("logOddsMetrics", _ListOfLogOddsMetrics)
-
-	TrainingResult_dataValidationMetrics = TrainingResult.AddMember("dataValidationMetrics", DataValidationMetrics)
-
-	TrainingResult_trainingMetrics = TrainingResult.AddMember("trainingMetrics", TrainingMetrics)
-
-	TrainingResult_variableImportanceMetrics = TrainingResult.AddMember("variableImportanceMetrics", VariableImportanceMetrics)
-
-	OFIMetricDataPoint_fpr = OFIMetricDataPoint.AddMember("fpr", _float)
-
-	OFIMetricDataPoint_precision = OFIMetricDataPoint.AddMember("precision", _float)
-
-	OFIMetricDataPoint_tpr = OFIMetricDataPoint.AddMember("tpr", _float)
-
-	OFIMetricDataPoint_threshold = OFIMetricDataPoint.AddMember("threshold", _float)
-
-	_OFIMetricDataPointsList_member = _OFIMetricDataPointsList.AddMember("member", OFIMetricDataPoint)
-
-	UncertaintyRange_lowerBoundValue = UncertaintyRange.AddMember("lowerBoundValue", _float)
-
-	UncertaintyRange_upperBoundValue = UncertaintyRange.AddMember("upperBoundValue", _float)
-
-	OFIModelPerformance_auc = OFIModelPerformance.AddMember("auc", _float)
-
-	OFIModelPerformance_uncertaintyRange = OFIModelPerformance.AddMember("uncertaintyRange", UncertaintyRange)
-
-	OFITrainingMetricsValue_metricDataPoints = OFITrainingMetricsValue.AddMember("metricDataPoints", _OFIMetricDataPointsList)
-
-	OFITrainingMetricsValue_modelPerformance = OFITrainingMetricsValue.AddMember("modelPerformance", OFIModelPerformance)
-
-	TFIMetricDataPoint_fpr = TFIMetricDataPoint.AddMember("fpr", _float)
-
-	TFIMetricDataPoint_precision = TFIMetricDataPoint.AddMember("precision", _float)
-
-	TFIMetricDataPoint_tpr = TFIMetricDataPoint.AddMember("tpr", _float)
-
-	TFIMetricDataPoint_threshold = TFIMetricDataPoint.AddMember("threshold", _float)
-
-	_TFIMetricDataPointsList_member = _TFIMetricDataPointsList.AddMember("member", TFIMetricDataPoint)
-
-	TFIModelPerformance_auc = TFIModelPerformance.AddMember("auc", _float)
-
-	TFIModelPerformance_uncertaintyRange = TFIModelPerformance.AddMember("uncertaintyRange", UncertaintyRange)
-
-	TFITrainingMetricsValue_metricDataPoints = TFITrainingMetricsValue.AddMember("metricDataPoints", _TFIMetricDataPointsList)
-
-	TFITrainingMetricsValue_modelPerformance = TFITrainingMetricsValue.AddMember("modelPerformance", TFIModelPerformance)
-
-	TrainingMetricsV2_ofi = TrainingMetricsV2.AddMember("ofi", OFITrainingMetricsValue)
-
-	TrainingMetricsV2_tfi = TrainingMetricsV2.AddMember("tfi", TFITrainingMetricsValue)
-
-	TrainingMetricsV2_ati = TrainingMetricsV2.AddMember("ati", ATITrainingMetricsValue)
-
-	TrainingResultV2_dataValidationMetrics = TrainingResultV2.AddMember("dataValidationMetrics", DataValidationMetrics)
-
-	TrainingResultV2_trainingMetricsV2 = TrainingResultV2.AddMember("trainingMetricsV2", TrainingMetricsV2)
-
-	TrainingResultV2_variableImportanceMetrics = TrainingResultV2.AddMember("variableImportanceMetrics", VariableImportanceMetrics)
-
-	TrainingResultV2_aggregatedVariablesImportanceMetrics = TrainingResultV2.AddMember("aggregatedVariablesImportanceMetrics", AggregatedVariablesImportanceMetrics)
-
-	ModelVersionDetail_modelId = ModelVersionDetail.AddMember("modelId", _modelIdentifier)
-
-	ModelVersionDetail_modelType = ModelVersionDetail.AddMember("modelType", ModelTypeEnum)
-
-	ModelVersionDetail_modelVersionNumber = ModelVersionDetail.AddMember("modelVersionNumber", _floatVersionString)
-
-	ModelVersionDetail_status = ModelVersionDetail.AddMember("status", _string)
-
-	ModelVersionDetail_trainingDataSource = ModelVersionDetail.AddMember("trainingDataSource", TrainingDataSourceEnum)
-
-	ModelVersionDetail_trainingDataSchema = ModelVersionDetail.AddMember("trainingDataSchema", TrainingDataSchema)
-
-	ModelVersionDetail_externalEventsDetail = ModelVersionDetail.AddMember("externalEventsDetail", ExternalEventsDetail)
-
-	ModelVersionDetail_ingestedEventsDetail = ModelVersionDetail.AddMember("ingestedEventsDetail", IngestedEventsDetail)
-
-	ModelVersionDetail_trainingResult = ModelVersionDetail.AddMember("trainingResult", TrainingResult)
-
-	ModelVersionDetail_lastUpdatedTime = ModelVersionDetail.AddMember("lastUpdatedTime", _time)
-
-	ModelVersionDetail_createdTime = ModelVersionDetail.AddMember("createdTime", _time)
-
-	ModelVersionDetail_arn = ModelVersionDetail.AddMember("arn", _fraudDetectorArn)
-
-	ModelVersionDetail_trainingResultV2 = ModelVersionDetail.AddMember("trainingResultV2", TrainingResultV2)
-
-	_modelVersionDetailList_member = _modelVersionDetailList.AddMember("member", ModelVersionDetail)
-
-	ModelVersionStatus_ACTIVE = ModelVersionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ModelVersionStatus_INACTIVE = ModelVersionStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	ModelVersionStatus_TRAINING_CANCELLED = ModelVersionStatus.AddMember("TRAINING_CANCELLED", smithyprelude.Unit)
-
-	_NameList_member = _NameList.AddMember("member", _string)
-
-	Outcome_name = Outcome.AddMember("name", _identifier)
-
-	Outcome_description = Outcome.AddMember("description", _description)
-
-	Outcome_lastUpdatedTime = Outcome.AddMember("lastUpdatedTime", _time)
-
-	Outcome_createdTime = Outcome.AddMember("createdTime", _time)
-
-	Outcome_arn = Outcome.AddMember("arn", _fraudDetectorArn)
-
-	_OutcomeList_member = _OutcomeList.AddMember("member", Outcome)
-
-	PredictionTimeRange_startTime = PredictionTimeRange.AddMember("startTime", _time)
-
-	PredictionTimeRange_endTime = PredictionTimeRange.AddMember("endTime", _time)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _string)
-
-	ResourceUnavailableException_message = ResourceUnavailableException.AddMember("message", _string)
-
-	Rule_detectorId = Rule.AddMember("detectorId", _identifier)
-
-	Rule_ruleId = Rule.AddMember("ruleId", _identifier)
-
-	Rule_ruleVersion = Rule.AddMember("ruleVersion", _wholeNumberVersionString)
-
-	RuleDetail_ruleId = RuleDetail.AddMember("ruleId", _identifier)
-
-	RuleDetail_description = RuleDetail.AddMember("description", _description)
-
-	RuleDetail_detectorId = RuleDetail.AddMember("detectorId", _identifier)
-
-	RuleDetail_ruleVersion = RuleDetail.AddMember("ruleVersion", _wholeNumberVersionString)
-
-	RuleDetail_expression = RuleDetail.AddMember("expression", _ruleExpression)
-
-	RuleDetail_language = RuleDetail.AddMember("language", Language)
-
-	RuleDetail_outcomes = RuleDetail.AddMember("outcomes", _NonEmptyListOfStrings)
-
-	RuleDetail_lastUpdatedTime = RuleDetail.AddMember("lastUpdatedTime", _time)
-
-	RuleDetail_createdTime = RuleDetail.AddMember("createdTime", _time)
-
-	RuleDetail_arn = RuleDetail.AddMember("arn", _fraudDetectorArn)
-
-	_RuleDetailList_member = _RuleDetailList.AddMember("member", RuleDetail)
-
-	RuleExecutionMode_ALL_MATCHED = RuleExecutionMode.AddMember("ALL_MATCHED", smithyprelude.Unit)
-
-	RuleExecutionMode_FIRST_MATCHED = RuleExecutionMode.AddMember("FIRST_MATCHED", smithyprelude.Unit)
-
-	_RuleList_member = _RuleList.AddMember("member", Rule)
-
-	Tag_key = Tag.AddMember("key", _tagKey)
-
-	Tag_value = Tag.AddMember("value", _tagValue)
-
-	_tagKeyList_member = _tagKeyList.AddMember("member", _tagKey)
-
-	_tagList_member = _tagList.AddMember("member", Tag)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _string)
-
-	ValidationException_message = ValidationException.AddMember("message", _string)
-
-	Variable_name = Variable.AddMember("name", _string)
-
-	Variable_dataType = Variable.AddMember("dataType", DataType)
-
-	Variable_dataSource = Variable.AddMember("dataSource", DataSource)
-
-	Variable_defaultValue = Variable.AddMember("defaultValue", _string)
-
-	Variable_description = Variable.AddMember("description", _string)
-
-	Variable_variableType = Variable.AddMember("variableType", _string)
-
-	Variable_lastUpdatedTime = Variable.AddMember("lastUpdatedTime", _time)
-
-	Variable_createdTime = Variable.AddMember("createdTime", _time)
-
-	Variable_arn = Variable.AddMember("arn", _fraudDetectorArn)
-
-	VariableEntry_name = VariableEntry.AddMember("name", _string)
-
-	VariableEntry_dataType = VariableEntry.AddMember("dataType", _string)
-
-	VariableEntry_dataSource = VariableEntry.AddMember("dataSource", _string)
-
-	VariableEntry_defaultValue = VariableEntry.AddMember("defaultValue", _string)
-
-	VariableEntry_description = VariableEntry.AddMember("description", _string)
-
-	VariableEntry_variableType = VariableEntry.AddMember("variableType", _string)
-
-	_VariableEntryList_member = _VariableEntryList.AddMember("member", VariableEntry)
-
-	_VariableList_member = _VariableList.AddMember("member", Variable)
-
-	BatchCreateVariableRequest_variableEntries = BatchCreateVariableRequest.AddMember("variableEntries", _VariableEntryList)
-
-	BatchCreateVariableRequest_tags = BatchCreateVariableRequest.AddMember("tags", _tagList)
-
-	BatchCreateVariableResult_errors = BatchCreateVariableResult.AddMember("errors", _BatchCreateVariableErrorList)
-
-	BatchGetVariableRequest_names = BatchGetVariableRequest.AddMember("names", _NameList)
-
-	BatchGetVariableResult_variables = BatchGetVariableResult.AddMember("variables", _VariableList)
-
-	BatchGetVariableResult_errors = BatchGetVariableResult.AddMember("errors", _BatchGetVariableErrorList)
-
-	CancelBatchImportJobRequest_jobId = CancelBatchImportJobRequest.AddMember("jobId", _identifier)
-
-	CancelBatchPredictionJobRequest_jobId = CancelBatchPredictionJobRequest.AddMember("jobId", _identifier)
-
-	CreateBatchImportJobRequest_jobId = CreateBatchImportJobRequest.AddMember("jobId", _identifier)
-
-	CreateBatchImportJobRequest_inputPath = CreateBatchImportJobRequest.AddMember("inputPath", _s3BucketLocation)
-
-	CreateBatchImportJobRequest_outputPath = CreateBatchImportJobRequest.AddMember("outputPath", _s3BucketLocation)
-
-	CreateBatchImportJobRequest_eventTypeName = CreateBatchImportJobRequest.AddMember("eventTypeName", _identifier)
-
-	CreateBatchImportJobRequest_iamRoleArn = CreateBatchImportJobRequest.AddMember("iamRoleArn", _iamRoleArn)
-
-	CreateBatchImportJobRequest_tags = CreateBatchImportJobRequest.AddMember("tags", _tagList)
-
-	CreateBatchPredictionJobRequest_jobId = CreateBatchPredictionJobRequest.AddMember("jobId", _identifier)
-
-	CreateBatchPredictionJobRequest_inputPath = CreateBatchPredictionJobRequest.AddMember("inputPath", _s3BucketLocation)
-
-	CreateBatchPredictionJobRequest_outputPath = CreateBatchPredictionJobRequest.AddMember("outputPath", _s3BucketLocation)
-
-	CreateBatchPredictionJobRequest_eventTypeName = CreateBatchPredictionJobRequest.AddMember("eventTypeName", _identifier)
-
-	CreateBatchPredictionJobRequest_detectorName = CreateBatchPredictionJobRequest.AddMember("detectorName", _identifier)
-
-	CreateBatchPredictionJobRequest_detectorVersion = CreateBatchPredictionJobRequest.AddMember("detectorVersion", _wholeNumberVersionString)
-
-	CreateBatchPredictionJobRequest_iamRoleArn = CreateBatchPredictionJobRequest.AddMember("iamRoleArn", _iamRoleArn)
-
-	CreateBatchPredictionJobRequest_tags = CreateBatchPredictionJobRequest.AddMember("tags", _tagList)
-
-	CreateDetectorVersionRequest_detectorId = CreateDetectorVersionRequest.AddMember("detectorId", _identifier)
-
-	CreateDetectorVersionRequest_description = CreateDetectorVersionRequest.AddMember("description", _description)
-
-	CreateDetectorVersionRequest_externalModelEndpoints = CreateDetectorVersionRequest.AddMember("externalModelEndpoints", _ListOfStrings)
-
-	CreateDetectorVersionRequest_rules = CreateDetectorVersionRequest.AddMember("rules", _RuleList)
-
-	CreateDetectorVersionRequest_modelVersions = CreateDetectorVersionRequest.AddMember("modelVersions", _ListOfModelVersions)
-
-	CreateDetectorVersionRequest_ruleExecutionMode = CreateDetectorVersionRequest.AddMember("ruleExecutionMode", RuleExecutionMode)
-
-	CreateDetectorVersionRequest_tags = CreateDetectorVersionRequest.AddMember("tags", _tagList)
-
-	CreateDetectorVersionResult_detectorId = CreateDetectorVersionResult.AddMember("detectorId", _identifier)
-
-	CreateDetectorVersionResult_detectorVersionId = CreateDetectorVersionResult.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	CreateDetectorVersionResult_status = CreateDetectorVersionResult.AddMember("status", DetectorVersionStatus)
-
-	CreateListRequest_name = CreateListRequest.AddMember("name", _noDashIdentifier)
-
-	CreateListRequest_elements = CreateListRequest.AddMember("elements", _ElementsList)
-
-	CreateListRequest_variableType = CreateListRequest.AddMember("variableType", _variableType)
-
-	CreateListRequest_description = CreateListRequest.AddMember("description", _description)
-
-	CreateListRequest_tags = CreateListRequest.AddMember("tags", _tagList)
-
-	CreateModelRequest_modelId = CreateModelRequest.AddMember("modelId", _modelIdentifier)
-
-	CreateModelRequest_modelType = CreateModelRequest.AddMember("modelType", ModelTypeEnum)
-
-	CreateModelRequest_description = CreateModelRequest.AddMember("description", _description)
-
-	CreateModelRequest_eventTypeName = CreateModelRequest.AddMember("eventTypeName", _string)
-
-	CreateModelRequest_tags = CreateModelRequest.AddMember("tags", _tagList)
-
-	CreateModelVersionRequest_modelId = CreateModelVersionRequest.AddMember("modelId", _modelIdentifier)
-
-	CreateModelVersionRequest_modelType = CreateModelVersionRequest.AddMember("modelType", ModelTypeEnum)
-
-	CreateModelVersionRequest_trainingDataSource = CreateModelVersionRequest.AddMember("trainingDataSource", TrainingDataSourceEnum)
-
-	CreateModelVersionRequest_trainingDataSchema = CreateModelVersionRequest.AddMember("trainingDataSchema", TrainingDataSchema)
-
-	CreateModelVersionRequest_externalEventsDetail = CreateModelVersionRequest.AddMember("externalEventsDetail", ExternalEventsDetail)
-
-	CreateModelVersionRequest_ingestedEventsDetail = CreateModelVersionRequest.AddMember("ingestedEventsDetail", IngestedEventsDetail)
-
-	CreateModelVersionRequest_tags = CreateModelVersionRequest.AddMember("tags", _tagList)
-
-	CreateModelVersionResult_modelId = CreateModelVersionResult.AddMember("modelId", _modelIdentifier)
-
-	CreateModelVersionResult_modelType = CreateModelVersionResult.AddMember("modelType", ModelTypeEnum)
-
-	CreateModelVersionResult_modelVersionNumber = CreateModelVersionResult.AddMember("modelVersionNumber", _floatVersionString)
-
-	CreateModelVersionResult_status = CreateModelVersionResult.AddMember("status", _string)
-
-	CreateRuleRequest_ruleId = CreateRuleRequest.AddMember("ruleId", _identifier)
-
-	CreateRuleRequest_detectorId = CreateRuleRequest.AddMember("detectorId", _identifier)
-
-	CreateRuleRequest_description = CreateRuleRequest.AddMember("description", _description)
-
-	CreateRuleRequest_expression = CreateRuleRequest.AddMember("expression", _ruleExpression)
-
-	CreateRuleRequest_language = CreateRuleRequest.AddMember("language", Language)
-
-	CreateRuleRequest_outcomes = CreateRuleRequest.AddMember("outcomes", _NonEmptyListOfStrings)
-
-	CreateRuleRequest_tags = CreateRuleRequest.AddMember("tags", _tagList)
-
-	CreateRuleResult_rule = CreateRuleResult.AddMember("rule", Rule)
-
-	CreateVariableRequest_name = CreateVariableRequest.AddMember("name", _string)
-
-	CreateVariableRequest_dataType = CreateVariableRequest.AddMember("dataType", DataType)
-
-	CreateVariableRequest_dataSource = CreateVariableRequest.AddMember("dataSource", DataSource)
-
-	CreateVariableRequest_defaultValue = CreateVariableRequest.AddMember("defaultValue", _string)
-
-	CreateVariableRequest_description = CreateVariableRequest.AddMember("description", _string)
-
-	CreateVariableRequest_variableType = CreateVariableRequest.AddMember("variableType", _string)
-
-	CreateVariableRequest_tags = CreateVariableRequest.AddMember("tags", _tagList)
-
-	DeleteBatchImportJobRequest_jobId = DeleteBatchImportJobRequest.AddMember("jobId", _identifier)
-
-	DeleteBatchPredictionJobRequest_jobId = DeleteBatchPredictionJobRequest.AddMember("jobId", _identifier)
-
-	DeleteDetectorRequest_detectorId = DeleteDetectorRequest.AddMember("detectorId", _identifier)
-
-	DeleteDetectorVersionRequest_detectorId = DeleteDetectorVersionRequest.AddMember("detectorId", _identifier)
-
-	DeleteDetectorVersionRequest_detectorVersionId = DeleteDetectorVersionRequest.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	DeleteEntityTypeRequest_name = DeleteEntityTypeRequest.AddMember("name", _identifier)
-
-	DeleteEventRequest_eventId = DeleteEventRequest.AddMember("eventId", _identifier)
-
-	DeleteEventRequest_eventTypeName = DeleteEventRequest.AddMember("eventTypeName", _identifier)
-
-	DeleteEventRequest_deleteAuditHistory = DeleteEventRequest.AddMember("deleteAuditHistory", _DeleteAuditHistory)
-
-	DeleteEventsByEventTypeRequest_eventTypeName = DeleteEventsByEventTypeRequest.AddMember("eventTypeName", _identifier)
-
-	DeleteEventsByEventTypeResult_eventTypeName = DeleteEventsByEventTypeResult.AddMember("eventTypeName", _identifier)
-
-	DeleteEventsByEventTypeResult_eventsDeletionStatus = DeleteEventsByEventTypeResult.AddMember("eventsDeletionStatus", _string)
-
-	DeleteEventTypeRequest_name = DeleteEventTypeRequest.AddMember("name", _identifier)
-
-	DeleteExternalModelRequest_modelEndpoint = DeleteExternalModelRequest.AddMember("modelEndpoint", _sageMakerEndpointIdentifier)
-
-	DeleteLabelRequest_name = DeleteLabelRequest.AddMember("name", _identifier)
-
-	DeleteListRequest_name = DeleteListRequest.AddMember("name", _noDashIdentifier)
-
-	DeleteModelRequest_modelId = DeleteModelRequest.AddMember("modelId", _modelIdentifier)
-
-	DeleteModelRequest_modelType = DeleteModelRequest.AddMember("modelType", ModelTypeEnum)
-
-	DeleteModelVersionRequest_modelId = DeleteModelVersionRequest.AddMember("modelId", _modelIdentifier)
-
-	DeleteModelVersionRequest_modelType = DeleteModelVersionRequest.AddMember("modelType", ModelTypeEnum)
-
-	DeleteModelVersionRequest_modelVersionNumber = DeleteModelVersionRequest.AddMember("modelVersionNumber", _floatVersionString)
-
-	DeleteOutcomeRequest_name = DeleteOutcomeRequest.AddMember("name", _identifier)
-
-	DeleteRuleRequest_rule = DeleteRuleRequest.AddMember("rule", Rule)
-
-	DeleteVariableRequest_name = DeleteVariableRequest.AddMember("name", _string)
-
-	DescribeDetectorRequest_detectorId = DescribeDetectorRequest.AddMember("detectorId", _identifier)
-
-	DescribeDetectorRequest_nextToken = DescribeDetectorRequest.AddMember("nextToken", _string)
-
-	DescribeDetectorRequest_maxResults = DescribeDetectorRequest.AddMember("maxResults", _DetectorVersionMaxResults)
-
-	DescribeDetectorResult_detectorId = DescribeDetectorResult.AddMember("detectorId", _identifier)
-
-	DescribeDetectorResult_detectorVersionSummaries = DescribeDetectorResult.AddMember("detectorVersionSummaries", _DetectorVersionSummaryList)
-
-	DescribeDetectorResult_nextToken = DescribeDetectorResult.AddMember("nextToken", _string)
-
-	DescribeDetectorResult_arn = DescribeDetectorResult.AddMember("arn", _fraudDetectorArn)
-
-	DescribeModelVersionsRequest_modelId = DescribeModelVersionsRequest.AddMember("modelId", _modelIdentifier)
-
-	DescribeModelVersionsRequest_modelVersionNumber = DescribeModelVersionsRequest.AddMember("modelVersionNumber", _floatVersionString)
-
-	DescribeModelVersionsRequest_modelType = DescribeModelVersionsRequest.AddMember("modelType", ModelTypeEnum)
-
-	DescribeModelVersionsRequest_nextToken = DescribeModelVersionsRequest.AddMember("nextToken", _string)
-
-	DescribeModelVersionsRequest_maxResults = DescribeModelVersionsRequest.AddMember("maxResults", _modelsMaxPageSize)
-
-	DescribeModelVersionsResult_modelVersionDetails = DescribeModelVersionsResult.AddMember("modelVersionDetails", _modelVersionDetailList)
-
-	DescribeModelVersionsResult_nextToken = DescribeModelVersionsResult.AddMember("nextToken", _string)
-
-	GetBatchImportJobsRequest_jobId = GetBatchImportJobsRequest.AddMember("jobId", _identifier)
-
-	GetBatchImportJobsRequest_maxResults = GetBatchImportJobsRequest.AddMember("maxResults", _batchImportsMaxPageSize)
-
-	GetBatchImportJobsRequest_nextToken = GetBatchImportJobsRequest.AddMember("nextToken", _string)
-
-	GetBatchImportJobsResult_batchImports = GetBatchImportJobsResult.AddMember("batchImports", _BatchImportList)
-
-	GetBatchImportJobsResult_nextToken = GetBatchImportJobsResult.AddMember("nextToken", _string)
-
-	GetBatchPredictionJobsRequest_jobId = GetBatchPredictionJobsRequest.AddMember("jobId", _identifier)
-
-	GetBatchPredictionJobsRequest_maxResults = GetBatchPredictionJobsRequest.AddMember("maxResults", _batchPredictionsMaxPageSize)
-
-	GetBatchPredictionJobsRequest_nextToken = GetBatchPredictionJobsRequest.AddMember("nextToken", _string)
-
-	GetBatchPredictionJobsResult_batchPredictions = GetBatchPredictionJobsResult.AddMember("batchPredictions", _BatchPredictionList)
-
-	GetBatchPredictionJobsResult_nextToken = GetBatchPredictionJobsResult.AddMember("nextToken", _string)
-
-	GetDeleteEventsByEventTypeStatusRequest_eventTypeName = GetDeleteEventsByEventTypeStatusRequest.AddMember("eventTypeName", _identifier)
-
-	GetDeleteEventsByEventTypeStatusResult_eventTypeName = GetDeleteEventsByEventTypeStatusResult.AddMember("eventTypeName", _identifier)
-
-	GetDeleteEventsByEventTypeStatusResult_eventsDeletionStatus = GetDeleteEventsByEventTypeStatusResult.AddMember("eventsDeletionStatus", AsyncJobStatus)
-
-	GetDetectorsRequest_detectorId = GetDetectorsRequest.AddMember("detectorId", _identifier)
-
-	GetDetectorsRequest_nextToken = GetDetectorsRequest.AddMember("nextToken", _string)
-
-	GetDetectorsRequest_maxResults = GetDetectorsRequest.AddMember("maxResults", _DetectorsMaxResults)
-
-	GetDetectorsResult_detectors = GetDetectorsResult.AddMember("detectors", _DetectorList)
-
-	GetDetectorsResult_nextToken = GetDetectorsResult.AddMember("nextToken", _string)
-
-	GetDetectorVersionRequest_detectorId = GetDetectorVersionRequest.AddMember("detectorId", _identifier)
-
-	GetDetectorVersionRequest_detectorVersionId = GetDetectorVersionRequest.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	GetDetectorVersionResult_detectorId = GetDetectorVersionResult.AddMember("detectorId", _identifier)
-
-	GetDetectorVersionResult_detectorVersionId = GetDetectorVersionResult.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	GetDetectorVersionResult_description = GetDetectorVersionResult.AddMember("description", _description)
-
-	GetDetectorVersionResult_externalModelEndpoints = GetDetectorVersionResult.AddMember("externalModelEndpoints", _ListOfStrings)
-
-	GetDetectorVersionResult_modelVersions = GetDetectorVersionResult.AddMember("modelVersions", _ListOfModelVersions)
-
-	GetDetectorVersionResult_rules = GetDetectorVersionResult.AddMember("rules", _RuleList)
-
-	GetDetectorVersionResult_status = GetDetectorVersionResult.AddMember("status", DetectorVersionStatus)
-
-	GetDetectorVersionResult_lastUpdatedTime = GetDetectorVersionResult.AddMember("lastUpdatedTime", _time)
-
-	GetDetectorVersionResult_createdTime = GetDetectorVersionResult.AddMember("createdTime", _time)
-
-	GetDetectorVersionResult_ruleExecutionMode = GetDetectorVersionResult.AddMember("ruleExecutionMode", RuleExecutionMode)
-
-	GetDetectorVersionResult_arn = GetDetectorVersionResult.AddMember("arn", _fraudDetectorArn)
-
-	GetEntityTypesRequest_name = GetEntityTypesRequest.AddMember("name", _identifier)
-
-	GetEntityTypesRequest_nextToken = GetEntityTypesRequest.AddMember("nextToken", _string)
-
-	GetEntityTypesRequest_maxResults = GetEntityTypesRequest.AddMember("maxResults", _entityTypesMaxResults)
-
-	GetEntityTypesResult_entityTypes = GetEntityTypesResult.AddMember("entityTypes", _entityTypeList)
-
-	GetEntityTypesResult_nextToken = GetEntityTypesResult.AddMember("nextToken", _string)
-
-	GetEventRequest_eventId = GetEventRequest.AddMember("eventId", _string)
-
-	GetEventRequest_eventTypeName = GetEventRequest.AddMember("eventTypeName", _string)
-
-	GetEventResult_event = GetEventResult.AddMember("event", Event)
-
-	GetEventPredictionRequest_detectorId = GetEventPredictionRequest.AddMember("detectorId", _string)
-
-	GetEventPredictionRequest_detectorVersionId = GetEventPredictionRequest.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	GetEventPredictionRequest_eventId = GetEventPredictionRequest.AddMember("eventId", _string)
-
-	GetEventPredictionRequest_eventTypeName = GetEventPredictionRequest.AddMember("eventTypeName", _string)
-
-	GetEventPredictionRequest_entities = GetEventPredictionRequest.AddMember("entities", _listOfEntities)
-
-	GetEventPredictionRequest_eventTimestamp = GetEventPredictionRequest.AddMember("eventTimestamp", _utcTimestampISO8601)
-
-	GetEventPredictionRequest_eventVariables = GetEventPredictionRequest.AddMember("eventVariables", _EventVariableMap)
-
-	GetEventPredictionRequest_externalModelEndpointDataBlobs = GetEventPredictionRequest.AddMember("externalModelEndpointDataBlobs", _ExternalModelEndpointDataBlobMap)
-
-	GetEventPredictionMetadataRequest_eventId = GetEventPredictionMetadataRequest.AddMember("eventId", _identifier)
-
-	GetEventPredictionMetadataRequest_eventTypeName = GetEventPredictionMetadataRequest.AddMember("eventTypeName", _identifier)
-
-	GetEventPredictionMetadataRequest_detectorId = GetEventPredictionMetadataRequest.AddMember("detectorId", _identifier)
-
-	GetEventPredictionMetadataRequest_detectorVersionId = GetEventPredictionMetadataRequest.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	GetEventPredictionMetadataRequest_predictionTimestamp = GetEventPredictionMetadataRequest.AddMember("predictionTimestamp", _time)
-
-	GetEventPredictionMetadataResult_eventId = GetEventPredictionMetadataResult.AddMember("eventId", _identifier)
-
-	GetEventPredictionMetadataResult_eventTypeName = GetEventPredictionMetadataResult.AddMember("eventTypeName", _identifier)
-
-	GetEventPredictionMetadataResult_entityId = GetEventPredictionMetadataResult.AddMember("entityId", _string)
-
-	GetEventPredictionMetadataResult_entityType = GetEventPredictionMetadataResult.AddMember("entityType", _string)
-
-	GetEventPredictionMetadataResult_eventTimestamp = GetEventPredictionMetadataResult.AddMember("eventTimestamp", _time)
-
-	GetEventPredictionMetadataResult_detectorId = GetEventPredictionMetadataResult.AddMember("detectorId", _identifier)
-
-	GetEventPredictionMetadataResult_detectorVersionId = GetEventPredictionMetadataResult.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	GetEventPredictionMetadataResult_detectorVersionStatus = GetEventPredictionMetadataResult.AddMember("detectorVersionStatus", _string)
-
-	GetEventPredictionMetadataResult_eventVariables = GetEventPredictionMetadataResult.AddMember("eventVariables", _ListOfEventVariableSummaries)
-
-	GetEventPredictionMetadataResult_rules = GetEventPredictionMetadataResult.AddMember("rules", _EvaluatedRuleList)
-
-	GetEventPredictionMetadataResult_ruleExecutionMode = GetEventPredictionMetadataResult.AddMember("ruleExecutionMode", RuleExecutionMode)
-
-	GetEventPredictionMetadataResult_outcomes = GetEventPredictionMetadataResult.AddMember("outcomes", _ListOfStrings)
-
-	GetEventPredictionMetadataResult_evaluatedModelVersions = GetEventPredictionMetadataResult.AddMember("evaluatedModelVersions", _ListOfEvaluatedModelVersions)
-
-	GetEventPredictionMetadataResult_evaluatedExternalModels = GetEventPredictionMetadataResult.AddMember("evaluatedExternalModels", _ListOfEvaluatedExternalModels)
-
-	GetEventPredictionMetadataResult_predictionTimestamp = GetEventPredictionMetadataResult.AddMember("predictionTimestamp", _time)
-
-	GetEventPredictionResult_modelScores = GetEventPredictionResult.AddMember("modelScores", _ListOfModelScores)
-
-	GetEventPredictionResult_ruleResults = GetEventPredictionResult.AddMember("ruleResults", _ListOfRuleResults)
-
-	GetEventPredictionResult_externalModelOutputs = GetEventPredictionResult.AddMember("externalModelOutputs", _ListOfExternalModelOutputs)
-
-	GetEventTypesRequest_name = GetEventTypesRequest.AddMember("name", _identifier)
-
-	GetEventTypesRequest_nextToken = GetEventTypesRequest.AddMember("nextToken", _string)
-
-	GetEventTypesRequest_maxResults = GetEventTypesRequest.AddMember("maxResults", _eventTypesMaxResults)
-
-	GetEventTypesResult_eventTypes = GetEventTypesResult.AddMember("eventTypes", _eventTypeList)
-
-	GetEventTypesResult_nextToken = GetEventTypesResult.AddMember("nextToken", _string)
-
-	GetExternalModelsRequest_modelEndpoint = GetExternalModelsRequest.AddMember("modelEndpoint", _string)
-
-	GetExternalModelsRequest_nextToken = GetExternalModelsRequest.AddMember("nextToken", _string)
-
-	GetExternalModelsRequest_maxResults = GetExternalModelsRequest.AddMember("maxResults", _ExternalModelsMaxResults)
-
-	GetExternalModelsResult_externalModels = GetExternalModelsResult.AddMember("externalModels", _ExternalModelList)
-
-	GetExternalModelsResult_nextToken = GetExternalModelsResult.AddMember("nextToken", _string)
-
-	GetKMSEncryptionKeyResult_kmsKey = GetKMSEncryptionKeyResult.AddMember("kmsKey", KMSKey)
-
-	GetLabelsRequest_name = GetLabelsRequest.AddMember("name", _identifier)
-
-	GetLabelsRequest_nextToken = GetLabelsRequest.AddMember("nextToken", _string)
-
-	GetLabelsRequest_maxResults = GetLabelsRequest.AddMember("maxResults", _labelsMaxResults)
-
-	GetLabelsResult_labels = GetLabelsResult.AddMember("labels", _labelList)
-
-	GetLabelsResult_nextToken = GetLabelsResult.AddMember("nextToken", _string)
-
-	GetListElementsRequest_name = GetListElementsRequest.AddMember("name", _noDashIdentifier)
-
-	GetListElementsRequest_nextToken = GetListElementsRequest.AddMember("nextToken", _nextToken)
-
-	GetListElementsRequest_maxResults = GetListElementsRequest.AddMember("maxResults", _ListsElementsMaxResults)
-
-	GetListElementsResult_elements = GetListElementsResult.AddMember("elements", _ElementsList)
-
-	GetListElementsResult_nextToken = GetListElementsResult.AddMember("nextToken", _nextToken)
-
-	GetListsMetadataRequest_name = GetListsMetadataRequest.AddMember("name", _noDashIdentifier)
-
-	GetListsMetadataRequest_nextToken = GetListsMetadataRequest.AddMember("nextToken", _nextToken)
-
-	GetListsMetadataRequest_maxResults = GetListsMetadataRequest.AddMember("maxResults", _ListsMetadataMaxResults)
-
-	GetListsMetadataResult_lists = GetListsMetadataResult.AddMember("lists", _AllowDenyLists)
-
-	GetListsMetadataResult_nextToken = GetListsMetadataResult.AddMember("nextToken", _nextToken)
-
-	GetModelsRequest_modelId = GetModelsRequest.AddMember("modelId", _modelIdentifier)
-
-	GetModelsRequest_modelType = GetModelsRequest.AddMember("modelType", ModelTypeEnum)
-
-	GetModelsRequest_nextToken = GetModelsRequest.AddMember("nextToken", _string)
-
-	GetModelsRequest_maxResults = GetModelsRequest.AddMember("maxResults", _modelsMaxPageSize)
-
-	GetModelsResult_nextToken = GetModelsResult.AddMember("nextToken", _string)
-
-	GetModelsResult_models = GetModelsResult.AddMember("models", _modelList)
-
-	GetModelVersionRequest_modelId = GetModelVersionRequest.AddMember("modelId", _modelIdentifier)
-
-	GetModelVersionRequest_modelType = GetModelVersionRequest.AddMember("modelType", ModelTypeEnum)
-
-	GetModelVersionRequest_modelVersionNumber = GetModelVersionRequest.AddMember("modelVersionNumber", _floatVersionString)
-
-	GetModelVersionResult_modelId = GetModelVersionResult.AddMember("modelId", _modelIdentifier)
-
-	GetModelVersionResult_modelType = GetModelVersionResult.AddMember("modelType", ModelTypeEnum)
-
-	GetModelVersionResult_modelVersionNumber = GetModelVersionResult.AddMember("modelVersionNumber", _floatVersionString)
-
-	GetModelVersionResult_trainingDataSource = GetModelVersionResult.AddMember("trainingDataSource", TrainingDataSourceEnum)
-
-	GetModelVersionResult_trainingDataSchema = GetModelVersionResult.AddMember("trainingDataSchema", TrainingDataSchema)
-
-	GetModelVersionResult_externalEventsDetail = GetModelVersionResult.AddMember("externalEventsDetail", ExternalEventsDetail)
-
-	GetModelVersionResult_ingestedEventsDetail = GetModelVersionResult.AddMember("ingestedEventsDetail", IngestedEventsDetail)
-
-	GetModelVersionResult_status = GetModelVersionResult.AddMember("status", _string)
-
-	GetModelVersionResult_arn = GetModelVersionResult.AddMember("arn", _fraudDetectorArn)
-
-	GetOutcomesRequest_name = GetOutcomesRequest.AddMember("name", _identifier)
-
-	GetOutcomesRequest_nextToken = GetOutcomesRequest.AddMember("nextToken", _string)
-
-	GetOutcomesRequest_maxResults = GetOutcomesRequest.AddMember("maxResults", _OutcomesMaxResults)
-
-	GetOutcomesResult_outcomes = GetOutcomesResult.AddMember("outcomes", _OutcomeList)
-
-	GetOutcomesResult_nextToken = GetOutcomesResult.AddMember("nextToken", _string)
-
-	GetRulesRequest_ruleId = GetRulesRequest.AddMember("ruleId", _identifier)
-
-	GetRulesRequest_detectorId = GetRulesRequest.AddMember("detectorId", _identifier)
-
-	GetRulesRequest_ruleVersion = GetRulesRequest.AddMember("ruleVersion", _wholeNumberVersionString)
-
-	GetRulesRequest_nextToken = GetRulesRequest.AddMember("nextToken", _string)
-
-	GetRulesRequest_maxResults = GetRulesRequest.AddMember("maxResults", _RulesMaxResults)
-
-	GetRulesResult_ruleDetails = GetRulesResult.AddMember("ruleDetails", _RuleDetailList)
-
-	GetRulesResult_nextToken = GetRulesResult.AddMember("nextToken", _string)
-
-	GetVariablesRequest_name = GetVariablesRequest.AddMember("name", _string)
-
-	GetVariablesRequest_nextToken = GetVariablesRequest.AddMember("nextToken", _string)
-
-	GetVariablesRequest_maxResults = GetVariablesRequest.AddMember("maxResults", _VariablesMaxResults)
-
-	GetVariablesResult_variables = GetVariablesResult.AddMember("variables", _VariableList)
-
-	GetVariablesResult_nextToken = GetVariablesResult.AddMember("nextToken", _string)
-
-	ListEventPredictionsRequest_eventId = ListEventPredictionsRequest.AddMember("eventId", FilterCondition)
-
-	ListEventPredictionsRequest_eventType = ListEventPredictionsRequest.AddMember("eventType", FilterCondition)
-
-	ListEventPredictionsRequest_detectorId = ListEventPredictionsRequest.AddMember("detectorId", FilterCondition)
-
-	ListEventPredictionsRequest_detectorVersionId = ListEventPredictionsRequest.AddMember("detectorVersionId", FilterCondition)
-
-	ListEventPredictionsRequest_predictionTimeRange = ListEventPredictionsRequest.AddMember("predictionTimeRange", PredictionTimeRange)
-
-	ListEventPredictionsRequest_nextToken = ListEventPredictionsRequest.AddMember("nextToken", _string)
-
-	ListEventPredictionsRequest_maxResults = ListEventPredictionsRequest.AddMember("maxResults", _EventPredictionsMaxResults)
-
-	ListEventPredictionsResult_eventPredictionSummaries = ListEventPredictionsResult.AddMember("eventPredictionSummaries", _ListOfEventPredictionSummaries)
-
-	ListEventPredictionsResult_nextToken = ListEventPredictionsResult.AddMember("nextToken", _string)
-
-	ListTagsForResourceRequest_resourceARN = ListTagsForResourceRequest.AddMember("resourceARN", _fraudDetectorArn)
-
-	ListTagsForResourceRequest_nextToken = ListTagsForResourceRequest.AddMember("nextToken", _string)
-
-	ListTagsForResourceRequest_maxResults = ListTagsForResourceRequest.AddMember("maxResults", _TagsMaxResults)
-
-	ListTagsForResourceResult_tags = ListTagsForResourceResult.AddMember("tags", _tagList)
-
-	ListTagsForResourceResult_nextToken = ListTagsForResourceResult.AddMember("nextToken", _string)
-
-	PutDetectorRequest_detectorId = PutDetectorRequest.AddMember("detectorId", _identifier)
-
-	PutDetectorRequest_description = PutDetectorRequest.AddMember("description", _description)
-
-	PutDetectorRequest_eventTypeName = PutDetectorRequest.AddMember("eventTypeName", _identifier)
-
-	PutDetectorRequest_tags = PutDetectorRequest.AddMember("tags", _tagList)
-
-	PutEntityTypeRequest_name = PutEntityTypeRequest.AddMember("name", _identifier)
-
-	PutEntityTypeRequest_description = PutEntityTypeRequest.AddMember("description", _description)
-
-	PutEntityTypeRequest_tags = PutEntityTypeRequest.AddMember("tags", _tagList)
-
-	PutEventTypeRequest_name = PutEventTypeRequest.AddMember("name", _identifier)
-
-	PutEventTypeRequest_description = PutEventTypeRequest.AddMember("description", _description)
-
-	PutEventTypeRequest_eventVariables = PutEventTypeRequest.AddMember("eventVariables", _NonEmptyListOfStrings)
-
-	PutEventTypeRequest_labels = PutEventTypeRequest.AddMember("labels", _ListOfStrings)
-
-	PutEventTypeRequest_entityTypes = PutEventTypeRequest.AddMember("entityTypes", _NonEmptyListOfStrings)
-
-	PutEventTypeRequest_eventIngestion = PutEventTypeRequest.AddMember("eventIngestion", EventIngestion)
-
-	PutEventTypeRequest_tags = PutEventTypeRequest.AddMember("tags", _tagList)
-
-	PutEventTypeRequest_eventOrchestration = PutEventTypeRequest.AddMember("eventOrchestration", EventOrchestration)
-
-	PutExternalModelRequest_modelEndpoint = PutExternalModelRequest.AddMember("modelEndpoint", _sageMakerEndpointIdentifier)
-
-	PutExternalModelRequest_modelSource = PutExternalModelRequest.AddMember("modelSource", ModelSource)
-
-	PutExternalModelRequest_invokeModelEndpointRoleArn = PutExternalModelRequest.AddMember("invokeModelEndpointRoleArn", _string)
-
-	PutExternalModelRequest_inputConfiguration = PutExternalModelRequest.AddMember("inputConfiguration", ModelInputConfiguration)
-
-	PutExternalModelRequest_outputConfiguration = PutExternalModelRequest.AddMember("outputConfiguration", ModelOutputConfiguration)
-
-	PutExternalModelRequest_modelEndpointStatus = PutExternalModelRequest.AddMember("modelEndpointStatus", ModelEndpointStatus)
-
-	PutExternalModelRequest_tags = PutExternalModelRequest.AddMember("tags", _tagList)
-
-	PutKMSEncryptionKeyRequest_kmsEncryptionKeyArn = PutKMSEncryptionKeyRequest.AddMember("kmsEncryptionKeyArn", _KmsEncryptionKeyArn)
-
-	PutLabelRequest_name = PutLabelRequest.AddMember("name", _identifier)
-
-	PutLabelRequest_description = PutLabelRequest.AddMember("description", _description)
-
-	PutLabelRequest_tags = PutLabelRequest.AddMember("tags", _tagList)
-
-	PutOutcomeRequest_name = PutOutcomeRequest.AddMember("name", _identifier)
-
-	PutOutcomeRequest_description = PutOutcomeRequest.AddMember("description", _description)
-
-	PutOutcomeRequest_tags = PutOutcomeRequest.AddMember("tags", _tagList)
-
-	SendEventRequest_eventId = SendEventRequest.AddMember("eventId", _identifier)
-
-	SendEventRequest_eventTypeName = SendEventRequest.AddMember("eventTypeName", _identifier)
-
-	SendEventRequest_eventTimestamp = SendEventRequest.AddMember("eventTimestamp", _utcTimestampISO8601)
-
-	SendEventRequest_eventVariables = SendEventRequest.AddMember("eventVariables", _EventVariableMap)
-
-	SendEventRequest_assignedLabel = SendEventRequest.AddMember("assignedLabel", _identifier)
-
-	SendEventRequest_labelTimestamp = SendEventRequest.AddMember("labelTimestamp", _utcTimestampISO8601)
-
-	SendEventRequest_entities = SendEventRequest.AddMember("entities", _listOfEntities)
-
-	TagResourceRequest_resourceARN = TagResourceRequest.AddMember("resourceARN", _fraudDetectorArn)
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _tagList)
-
-	UntagResourceRequest_resourceARN = UntagResourceRequest.AddMember("resourceARN", _fraudDetectorArn)
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _tagKeyList)
-
-	UpdateDetectorVersionRequest_detectorId = UpdateDetectorVersionRequest.AddMember("detectorId", _identifier)
-
-	UpdateDetectorVersionRequest_detectorVersionId = UpdateDetectorVersionRequest.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	UpdateDetectorVersionRequest_externalModelEndpoints = UpdateDetectorVersionRequest.AddMember("externalModelEndpoints", _ListOfStrings)
-
-	UpdateDetectorVersionRequest_rules = UpdateDetectorVersionRequest.AddMember("rules", _RuleList)
-
-	UpdateDetectorVersionRequest_description = UpdateDetectorVersionRequest.AddMember("description", _description)
-
-	UpdateDetectorVersionRequest_modelVersions = UpdateDetectorVersionRequest.AddMember("modelVersions", _ListOfModelVersions)
-
-	UpdateDetectorVersionRequest_ruleExecutionMode = UpdateDetectorVersionRequest.AddMember("ruleExecutionMode", RuleExecutionMode)
-
-	UpdateDetectorVersionMetadataRequest_detectorId = UpdateDetectorVersionMetadataRequest.AddMember("detectorId", _identifier)
-
-	UpdateDetectorVersionMetadataRequest_detectorVersionId = UpdateDetectorVersionMetadataRequest.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	UpdateDetectorVersionMetadataRequest_description = UpdateDetectorVersionMetadataRequest.AddMember("description", _description)
-
-	UpdateDetectorVersionStatusRequest_detectorId = UpdateDetectorVersionStatusRequest.AddMember("detectorId", _identifier)
-
-	UpdateDetectorVersionStatusRequest_detectorVersionId = UpdateDetectorVersionStatusRequest.AddMember("detectorVersionId", _wholeNumberVersionString)
-
-	UpdateDetectorVersionStatusRequest_status = UpdateDetectorVersionStatusRequest.AddMember("status", DetectorVersionStatus)
-
-	UpdateEventLabelRequest_eventId = UpdateEventLabelRequest.AddMember("eventId", _identifier)
-
-	UpdateEventLabelRequest_eventTypeName = UpdateEventLabelRequest.AddMember("eventTypeName", _identifier)
-
-	UpdateEventLabelRequest_assignedLabel = UpdateEventLabelRequest.AddMember("assignedLabel", _identifier)
-
-	UpdateEventLabelRequest_labelTimestamp = UpdateEventLabelRequest.AddMember("labelTimestamp", _utcTimestampISO8601)
-
-	UpdateListRequest_name = UpdateListRequest.AddMember("name", _noDashIdentifier)
-
-	UpdateListRequest_elements = UpdateListRequest.AddMember("elements", _ElementsList)
-
-	UpdateListRequest_description = UpdateListRequest.AddMember("description", _description)
-
-	UpdateListRequest_updateMode = UpdateListRequest.AddMember("updateMode", ListUpdateMode)
-
-	UpdateListRequest_variableType = UpdateListRequest.AddMember("variableType", _variableType)
-
-	UpdateModelRequest_modelId = UpdateModelRequest.AddMember("modelId", _modelIdentifier)
-
-	UpdateModelRequest_modelType = UpdateModelRequest.AddMember("modelType", ModelTypeEnum)
-
-	UpdateModelRequest_description = UpdateModelRequest.AddMember("description", _description)
-
-	UpdateModelVersionRequest_modelId = UpdateModelVersionRequest.AddMember("modelId", _modelIdentifier)
-
-	UpdateModelVersionRequest_modelType = UpdateModelVersionRequest.AddMember("modelType", ModelTypeEnum)
-
-	UpdateModelVersionRequest_majorVersionNumber = UpdateModelVersionRequest.AddMember("majorVersionNumber", _wholeNumberVersionString)
-
-	UpdateModelVersionRequest_externalEventsDetail = UpdateModelVersionRequest.AddMember("externalEventsDetail", ExternalEventsDetail)
-
-	UpdateModelVersionRequest_ingestedEventsDetail = UpdateModelVersionRequest.AddMember("ingestedEventsDetail", IngestedEventsDetail)
-
-	UpdateModelVersionRequest_tags = UpdateModelVersionRequest.AddMember("tags", _tagList)
-
-	UpdateModelVersionResult_modelId = UpdateModelVersionResult.AddMember("modelId", _modelIdentifier)
-
-	UpdateModelVersionResult_modelType = UpdateModelVersionResult.AddMember("modelType", ModelTypeEnum)
-
-	UpdateModelVersionResult_modelVersionNumber = UpdateModelVersionResult.AddMember("modelVersionNumber", _floatVersionString)
-
-	UpdateModelVersionResult_status = UpdateModelVersionResult.AddMember("status", _string)
-
-	UpdateModelVersionStatusRequest_modelId = UpdateModelVersionStatusRequest.AddMember("modelId", _modelIdentifier)
-
-	UpdateModelVersionStatusRequest_modelType = UpdateModelVersionStatusRequest.AddMember("modelType", ModelTypeEnum)
-
-	UpdateModelVersionStatusRequest_modelVersionNumber = UpdateModelVersionStatusRequest.AddMember("modelVersionNumber", _floatVersionString)
-
-	UpdateModelVersionStatusRequest_status = UpdateModelVersionStatusRequest.AddMember("status", ModelVersionStatus)
-
-	UpdateRuleMetadataRequest_rule = UpdateRuleMetadataRequest.AddMember("rule", Rule)
-
-	UpdateRuleMetadataRequest_description = UpdateRuleMetadataRequest.AddMember("description", _description)
-
-	UpdateRuleVersionRequest_rule = UpdateRuleVersionRequest.AddMember("rule", Rule)
-
-	UpdateRuleVersionRequest_description = UpdateRuleVersionRequest.AddMember("description", _description)
-
-	UpdateRuleVersionRequest_expression = UpdateRuleVersionRequest.AddMember("expression", _ruleExpression)
-
-	UpdateRuleVersionRequest_language = UpdateRuleVersionRequest.AddMember("language", Language)
-
-	UpdateRuleVersionRequest_outcomes = UpdateRuleVersionRequest.AddMember("outcomes", _NonEmptyListOfStrings)
-
-	UpdateRuleVersionRequest_tags = UpdateRuleVersionRequest.AddMember("tags", _tagList)
-
-	UpdateRuleVersionResult_rule = UpdateRuleVersionResult.AddMember("rule", Rule)
-
-	UpdateVariableRequest_name = UpdateVariableRequest.AddMember("name", _string)
-
-	UpdateVariableRequest_defaultValue = UpdateVariableRequest.AddMember("defaultValue", _string)
-
-	UpdateVariableRequest_description = UpdateVariableRequest.AddMember("description", _string)
-
-	UpdateVariableRequest_variableType = UpdateVariableRequest.AddMember("variableType", _string)
-
+const ns = "com.amazonaws.frauddetector"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eRWAA,
+	eX6s9,
+	ertiz,
+	e4503,
+	eHuIa,
+	ejBOK,
+	e5Pdt,
+	esACp,
+	eZ0ck,
+	eBzNU,
+	ebkne,
+	eg6zU,
+	enuGb,
+	eYRVR,
+	eE6R2,
+	eYx2t,
+	eTTLS,
+	eLzmY,
+	e1NNT,
+	evZ6V,
+	eJq3G,
+	eE0CD,
+	e0dn4,
+	eGRMu,
+	eVWSv,
+	ezM6n,
+	elJYD,
+	eGMRr,
+	e3QWy,
+	eRub3,
+	eiXlE,
+	etVrM,
+	eUlZO,
+	e03U5,
+	eAJ5C,
+	eVDB2,
+	ep4In,
+	e26Ez,
+	e2wuF,
+	ejLkw,
+	eLu90,
+	ed5iQ,
+	e5tLh,
+	eAegb,
+	eLGKJ,
+	eemfj,
+	ethoY,
+	edbbp,
+	eMjps,
+	e1BoV,
+	ejM9f,
+	eM9Sf,
+	eed8g,
+	eVkMW,
+	e7ukR,
+	ebNDo,
+	egGHT,
+	eQPjs,
+	eX8WS,
+	eCs3x,
+	eTF9d,
+	edZFM,
+	e9nc0,
+	eaF4y,
+	eM3cy,
+	eMJ3E,
+	erhUj,
+	exTDo,
+	edwbe,
+	ePTtW,
+	ekh3y,
+	eGihZ,
+	eo355,
+	eDkcL,
+	erhKV, eeVOu,
+	eL23V, eMhGC, eoSwW,
+	evKEA, eDxVJ, eCj4j, eX0ys,
+	ebL9G, ei1P2,
+	eBAY3, eNQHE, eXsfp, eWfoH, eCV8x, en8cM, e4nJE,
+	ec9kM, eE9om,
+	evUif, edonu, eT9Jk, eJ83v, enPB0, e4hid, e8SIp,
+	ezg1w, eVlKA, eIpCc, eQROg, eAJHX,
+	eNajH, ekLmj,
+	e85ic, esRae,
+	ecgDD, eVVQy, eKE4B,
+	e954i,
+	eoIjJ,
+	eLeMc, eakUK, e8e0o, ejdMd,
+	ee0Ib, eFdQx,
+	eAEiz, enRT6, e8mrp, et6XK,
+	eBVFn, emEPK,
+	eQEXR, eILeD, e6ZrN, eLwmU, eWRJx, eHvZ4, efvQZ, esO6r, eAGjK, evgk7, egUmO, e2k2W, emGea, eELa4,
+	e0PYI, eXzOh,
+	eezO1,
+	ejGrw, eW1k9, edDB2, eXRhS, eQpWi, ee6lN, ezdqa, erQQJ, esMQl, eJVxF, e32RZ, ejhm7, e1XJz, eFmNz, ek9nL, eivdC,
+	eZIdu, edZIe,
+	ePMUZ,
+	emMNE,
+	eQ92R,
+	erXRE, eXdI4,
+	eVe6M,
+	epCAL, eokcM, eHh6b,
+	eVaEN, e5iRo, eY4TU, e3IqM,
+	ereV2, ei8AC, eahPZ, epqIG, eebwv, eeMZg,
+	ePMF4, eCUNr, elh2m,
+	egiLj,
+	ep4qz,
+	eK5dh, e9rd1, eFNTl, eqiSw, eSQN4, eNk4e, eZRl9,
+	eivPy, ejdrR,
+	eZZZE,
+	ebYxh,
+	e0WOi, e4gPh, ezOS1, euopq,
+	erxPX, eO8QO, ez9nf, eBIxT, edpdw,
+	emo5f, ez33H,
+	eVE3T,
+	eabmA, ejwu4,
+	eanCn, eFjgl, e5gNy,
+	e3tdT,
+	eKOhj, eAOU9, eTbya, e2ZR9, ePitO, e9X6T,
+	e8ONP, eH4rp,
+	eEoDI,
+	ezSyr, ez2nn, eooxH, eCHst, eg8I7,
+	efJmD, emwf2, eyYo2, e6VjK, eCfTw,
+	eLGjJ, eo5fL, eBmDl, eMsRs, eEbQf, eytuN, e0qMA, eLKfy,
+	eoZgh, e1NOn,
+	eo44t, eZpSL, edJ5K, eNsnz, eCeqA, eapru, eSELb, eWbdg,
+	eYusm, eRgYE, ewR6r,
+	e2jIZ, eIRE6, eWJ7Z,
+	eLMnA, eYpS7,
+	eVpaa,
+	eOb8G, e1pDA, eJkJ0, ek1Am, eAiIn, e8Oep, enwjf,
+	eTc7z, eXGwg, efijg, evpD4, e833x, eiO9e, eblOq, eyx1O, eXaZX, ezxru, eERZn, eeEbB,
+	esGCa, e3i9l,
+	euDOz,
+	ef5PP, e1aQv, e73zW,
+	eDSvs, epAsW, evHYU, eWIWa,
+	eNG1X, esNfD, eFeEO,
+	eQF2c, edqcC, eCuEx, efjQp, ee59m, ewRKV, e5MQe, ejfcV, eRGHe, eeNtk,
+	exvDZ, eUJJy, epGBt,
+	erifh, e6X8r,
+	efvO6, eq3Wt, edyPw,
+	euQxz, eoz2e, eJ8wE,
+	e8KpA,
+	ebYH3, esPaK, e40bH,
+	eY7SP, e4wAd, e8xXJ, e31sw, eNSmy, en3j7,
+	eG2US, esdPZ,
+	epoGS, empUb, ePNma, eymmO,
+	eKzqo, eolYq,
+	eC9aO, ezndF,
+	ebtsM,
+	eSox6,
+	eLVxO,
+	eF0f3,
+	e8jhs,
+	em5br,
+	eh99k, ebk9u,
+	eKPIs, eFd37, e6QE2, eaKkg, e15Cn, e2jC1,
+	edNlR, eAPZ5, ehSUw,
+	eaffA,
+	eTcVX,
+	ew1MU, eFXmQ,
+	ebfTT, elJpj, eomad,
+	eusF9,
+	eY8Pv, epGgI,
+	eohTT, eKsM3, eNvTo, eRT9k, eCTPw, ePrxu,
+	e17ZU, ec5uR,
+	eqSc7, e40z4, ex7Aw,
+	eEtSl, eLpEE, eSva0,
+	eIHJS,
+	eGwaT, ef2Of,
+	ewVJO, e29Tv,
+	edaB1, eME63,
+	ei3g3, ezPVn,
+	edGLg, e3hHT,
+	e9DDb, eqVWz,
+	eLxJs, esfr9,
+	eXX1a, ebIA9,
+	e3ejC, ecsxQ,
+	eSMDO, er5wp,
+	eITCw, eSYLQ,
+	e8AO9, ewan9,
+	eHRX4, egoH5,
+	eZBpB, eCnT5,
+	eQZo4, eITkh,
+	eD4Jj, evIXE,
+	euZH7,
+	e1D98,
+	eieBh, eP9gk, eK3gX, eoDje,
+	e1TYw, eB6uZ, ebllX, ekPG6,
+	ehAv0,
+	eGM50, eoSR5, eAZ4w,
+	erJi6, e64kb, eV9kh, eRW2I, exOQO,
+	eczkw, eNgHd,
+	el9pL, erUuy, ew5F7, eR7sA, e6kei, eHK9P, eHYIx, eaYaM,
+	e7f4j, eFtp9, ebgme,
+	e9xww, eWa3X, ee5Dr,
+	eeGYs,
+	epY8C, eDf5P, eBReO, edx9R, euqsZ, eYXPU,
+	eKGgX, eFcqU, eu8Rt,
+	exF9I,
+	eY2c3, ewyym,
+	e85An, eBxbC, eZiRP, egKci,
+	edGMe, eMIt7, ef5YV,
+	eLl1N, eRS4M, e2WvN,
+	ehHGg, eBWjw, ecLqj,
+	e34PG,
+	e4FsR, ec8lo,
+	eyWSc, eOVxm, e9E42, ewjpi,
+	eOt0d, eIhA8, eCiJj, ecP0M, eo4vD,
+	eJFcv, eTCg4, ekh7I, elhjo, eV7SE, eGQxS, evRMq, et667, eO8JC, erjK3, eh6Hw, eKkeE, eMaLm, eaOot,
+	eUCAk, e0ndU,
+	ezgcO, eOjuH, e5dek, e4nNa,
+	eJjUD, eSI1G, ebHnv, eIk8H,
+	ewLhV, e2WZI,
+	e0qW6,
+	ew5Wn,
+	eklqI, eA1pZ,
+	eyz4b, eiia8, eoNqQ, e78uK, eOxD1,
+	e3Zj9, euq4L,
+	ekSPn, ePS8Q, el4lo,
+	eauzi, e7Uyp, eoPPJ,
+	eFejq, eUf7O, e54qE, ehmux, e8Zj4, eGNWb,
+	eiWTM, eu6YD,
+	e9k3b,
+	eM1xf, e4Cj5, ewbMJ,
+	e8SiN, eqsrp, eJvXt,
+	evunP, ezfzD,
+	eZr70, edwfM,
+	eBU3s, em2xP, e50Rd, ejWF5,
+	ezRnO, e8siQ, eQVBZ, eSIMU, eKCJt, e6DJZ, e2Jk8, e2XSU, euA84, eBdOM, eLO2g,
+	etkjK, eTZDD,
+	eG5eA, eF3BN, es3sL,
+	eKa6D,
+	eak75, eQnRI,
+	ebWpU, etuR4, eRNbN,
+	ehVT3,
+	eT49S,
+	eYBUJ,
+	eZymz,
+	e3cUl,
+	e40B7, e0SLl, eLq6I,
+	ej4TH,
+	eywiR, ejyAx,
+	e0lGB, e2mkg,
+	ea0KA,
+	eqYzj,
+	ewf4Q, eNr5r, eI0Ba, ewANF, e9VSC,
+	eAxxG, ehsmi,
+	e5QF7, eXIJH, eszDZ,
+	eRBUD, eoz5R, euoCr,
+	eOkKV, eJb8b,
+	edCf6,
+	eXgae, e582A, eFKXl,
+	ejVhW, eNtps, ezeqr,
+	e48Fm, eZQSm, eAv7d,
+	eM6FM, eccyB, e5DTY, eEiWx,
+	eg4az, eZKvH, eXZBI, eLioV,
+	eM3fP, eKpIQ, eVg96, eLkVl, eTI1X,
+	eHfTm, esZkN, eu3C6,
+	eoltQ, e2wsb, eWNm9, e9Vee, eODcp,
+	eyx8Z,
+	elr3c,
+	eOfYK, eCVAt,
+	eiZMM, eLECm, eGP6w, ehJcb, emWLO, eRQdV, egAhY, ej5nK, e7yHM, eAkCF,
+	eg9jm, eTuuG, eYLMb, es9M9, eK1R4, eMenf, ejjfU,
+	eYyX6, ebwg1,
+	eHuag, eQEw2, eE5QM, eGBGi,
+	e78gy, eddor,
+	ecW6i, eB57z,
+	eDDhw,
+	eavoU,
+	eJgnB,
+	eXs45,
+	eAsYM,
+	eXyW8, ejT0e, eGrGT,
+	efeEY, eS00B,
+	eMiOj, eDXWA,
+	eSYCp, e2Epz, eAdQD,
+	eP4PO, eftV4,
+	e7n1c,
+	elLZF, eCeiR,
+	e1SDZ,
+	eqkh3, efvir, eaYzm, eqqqG, euZSu, eiLdK, eBsJ3,
+	eSHb3,
+	e337A, emowI, eLKsr, er8wo, ehojg, eotTq, e8544, euK0x, eOxXo,
+	eIVeN,
+	eTBSG, eOxZC, emWgm, eRROU, eF23F, eLe5n, e3ezo, eETsX,
+	eYIMd, eUas6, e6w8Y, ezYIR,
+	e3bdk, eJKVI, eDmOZ, e2qek, es5JV, enrKb,
+	epmip,
+	ewMMi, eE5QY, eEVLC, eCuNo, ef2zH, eMuSH,
+	eTODL,
+	eh0pc, eRN7C, evLVW, eMpPN, eyEBf, eRZar, exAjF, ega43,
+	eUAPP, eGur7, eEiEY, e8xOA, eHiH3,
+	euM6h, eRKfy, eMiCh, embGG, eTtCH, etpUl, ezRsm, e0YQo,
+	eAeQ8, eGUHV,
+	eUS7U, eg7Wi, eSQO3, eIdNU, eO50c, euiZD, eTLyC, eCPzh,
+	eoOSp,
+	euBj3, eSuPo,
+	eT6T5,
+	eLl2g, eIKH9,
+	eJNyR,
+	es6KX, e4EOo,
+	eSYcs,
+	e9nEj, eInFA, eyh5Y,
+	e7vmj,
+	epg5u, eW0ds,
+	eJ1Vi,
+	e8Slf, eFY5m, e0ehA, ejrHk,
+	e3PHj,
+	eEalj, eCuVt,
+	eGdQO, eJsC2, eVMIj,
+	e7Pzk, eHyZ4,
+	eV3HI,
+	ea5m6, eXNCy,
+	exfTs,
+	ea1L2, ezCgN,
+	e7cYc,
+	e5SBM, eikQ2,
+	eKiqV,
+	eGeyo, eYDFQ, eA7ZO,
+	eJ3K5,
+	eXi0a, eMdcg, e6vxl, euo73,
+	eHloF,
+	eNp8k, eeMUc,
+	eSsiZ,
+	efekd, eS8rr,
+	e8hkp,
+	eENFg, e9FPG,
+	eFfDP,
+	eFE58, euCO0, ehCMn, euq25,
+	eJKV2, ehvmA, evr5l, ej22u, e61iC,
+	eGN4A, ezr9b, e6qzw, ej0Et, eBvw8, ecGfN,
+	e5hDA, e4CnA, eRUbw,
+	eKZ6P, ehuBe, eN8ag, egl4F,
+	eHvMq, epWhX, e8RaF,
+	eaDOe, ePtCj, eKr4R, e2w2a,
+	e0P9t, eHAra, eAGnc,
+	eHwIl, e81hg,
+	e6e2M, e1jip, em2Wt,
+	eY81K, eSo9b, e5cp4, e5NbT,
+	eRUhC, egbiR, edPjK,
+	eiX3S, eYHhc, exh5z,
+	eIcCi, ezxGZ, eiWKm, eS2i8, eRmoC, eClrh, e9tBI, eW4QN, eI4p5, esEPf, eYGko, ePQ6k,
+	eRZo3, ezbvK, e3l8W, eXKab,
+	etrRm, ej1eb, eS9UV,
+	etAKV, epvHp, ebuW8,
+	ewfCl, eX3sA,
+	enlTH, eJMXd, e9z9X, eJ0qD, eY7wn, eHI8x, e1Lvj, eNh3R, ebU43,
+	eooVq, e6nwp, eIy0Y, elIYn, eONST, eA6uP,
+	edE8V, ee8I8, eGuiQ, ev2B8, eM4m7, eME9m, euvLf, eI0Ji, e4R1I, evia2, egt9S, e9jKx, ejygM, efmbG, eFNef, e6308,
+	eiYax, ev3Pc, e2PH2, eRzom,
+	ea6CJ, esBey, e3sSx, eRCfT,
+	ee1Ak, extcb, enbcc,
+	ei91S, eccu1, ehCNj, enE42,
+	eSfc0, eDsNL, eNTWJ,
+	eu1RU, eUSFc,
+	eSxHi, eW3Hh, e2uvC, eQZWY,
+	e3sQg, eaDmT, etTtg,
+	egrxD, e3mFo, eaSLj, e1MP5,
+	eiUUM, ecp0t, eVUrj,
+	ebVPz, etEoa, eXK6X, ehQ7P,
+	eZziC, edybk, etbyr,
+	ef3rf, etUym, e87rQ, egGCT, eyjoy,
+	e4AAM, e4sdG, eBuW7,
+	eiGED, efYQt, eHoUw, e2VsC,
+	ePcAG, e3KpK, e9ymb, e7q52, eHao7, eERvD, ehNfz, eCop8, eBdwn, e4XYr,
+	e66bX, e3RHw, e8RJq, eIp5b,
+	en5gj, e8P9j, ex3bb,
+	ePC4w, eOjwS, eq8bG, eZeD2, eZSDM, e6Pzm,
+	eUfZw, eGbeY, eIYzt,
+	est2r, ehs5k, eXwIz, e2OpR,
+	euc9F, ep4No, e03va,
+	efVW4, e2rM7, eE5m6, eIX58, evJhu, eetUD, eZ2Os, eIN0A,
+	etxwB, eoctd, eJfSE,
+	ehTxW, egkcz, eIE1J, eWiXI,
+	eq0Qz, eBWFN, eotlN,
+	ek3S9, eNeHa, ein0M, eoDVp, eCAZp,
+	eYPP4,
+	euqVV, eCxWe, eZElh, ey0Ro,
+	eZJbV,
+	eI2Rt, e2kIm, ejQhi, eNKBd, elyWw, enMUC, eFfkp, eUVkE, eidyC,
+	eRvzG,
+	e8j1C, edi14, eDT0X, e25Bt, e6gVO, e2Geu, eYgDk, eMenK,
+	eFl4e,
+	eXbVg, eSEbO,
+	enxc9,
+	eb8XL, eyxSV, eOpYl, eU2Lm,
+	eVepu,
+	efnbH, eNWTb, ectTM, egkni,
+	eQc9N,
+	e2waW, eaPT0, epPXe, eg5Ti, eIJM3, evi74, e1nwF, e2zbR,
+	egbhz,
+	eHpCO, eJEGj, eTwZT,
+	eejn4,
+	eHL0K, ezRKm, e38Ee,
+	epciD,
+	eJiGG, enm4j, e3JKx, e6de4, e2wVW, eN61k, eK1nP, e1RDr,
+	e9fyr, eqR5G, eVRYu, eBU82,
+	eltje,
+	eQ1hb,
+	eU2rC, eZWEp, el9FE, eKj55,
+	eBdFC,
+	eipAn, eL3VP, ea9Xw, emrmS, eUM0V,
+	eowzI,
+	eLyql, ez4Et, e9y0j, eXvgB, eWBCX, ekgzT,
+	eeXa9,
+	ecFzG, eBZhF, eRP9h, e3YtY,
+	e4Nx1,
+	eZxED, etHUc, eZYTB, ewzKq, eKSym, eqXjT, eAYBv,
+	eAnby, enMCT, esHKM, eWFOd, ebHjU,
+	eHgos, exzo6, eTWiJ, ekgAU, eCADO,
+	egX9E,
+	e5hya, eN1gv, eDKMW,
+	eWBwG,
+	er8J3, eWLCv, e3tJJ, eTDlU, ec7lB, e9OMm, eMuXl,
+	eS4Wm, ecudW,
+	eGyws, emHJy, ebqD7, eyCNn, eYBVY,
+	e1CPs smithy.SchemaExtensions
+
+var iRWAA = n("BatchCreateVariable")
+var iX6s9 = n("BatchGetVariable")
+var irtiz = n("CancelBatchImportJob")
+var i4503 = n("CancelBatchPredictionJob")
+var iHuIa = n("CreateBatchImportJob")
+var ijBOK = n("CreateBatchPredictionJob")
+var i5Pdt = n("CreateDetectorVersion")
+var isACp = n("CreateList")
+var iZ0ck = n("CreateModel")
+var iBzNU = n("CreateModelVersion")
+var ibkne = n("CreateRule")
+var ig6zU = n("CreateVariable")
+var inuGb = n("DeleteBatchImportJob")
+var iYRVR = n("DeleteBatchPredictionJob")
+var iE6R2 = n("DeleteDetector")
+var iYx2t = n("DeleteDetectorVersion")
+var iTTLS = n("DeleteEntityType")
+var iLzmY = n("DeleteEvent")
+var i1NNT = n("DeleteEventsByEventType")
+var ivZ6V = n("DeleteEventType")
+var iJq3G = n("DeleteExternalModel")
+var iE0CD = n("DeleteLabel")
+var i0dn4 = n("DeleteList")
+var iGRMu = n("DeleteModel")
+var iVWSv = n("DeleteModelVersion")
+var izM6n = n("DeleteOutcome")
+var ilJYD = n("DeleteRule")
+var iGMRr = n("DeleteVariable")
+var i3QWy = n("DescribeDetector")
+var iRub3 = n("DescribeModelVersions")
+var iiXlE = n("GetBatchImportJobs")
+var itVrM = n("GetBatchPredictionJobs")
+var iUlZO = n("GetDeleteEventsByEventTypeStatus")
+var i03U5 = n("GetDetectors")
+var iAJ5C = n("GetDetectorVersion")
+var iVDB2 = n("GetEntityTypes")
+var ip4In = n("GetEvent")
+var i26Ez = n("GetEventPrediction")
+var i2wuF = n("GetEventPredictionMetadata")
+var ijLkw = n("GetEventTypes")
+var iLu90 = n("GetExternalModels")
+var id5iQ = n("GetKMSEncryptionKey")
+var i5tLh = n("GetLabels")
+var iAegb = n("GetListElements")
+var iLGKJ = n("GetListsMetadata")
+var iemfj = n("GetModels")
+var ithoY = n("GetModelVersion")
+var idbbp = n("GetOutcomes")
+var iMjps = n("GetRules")
+var i1BoV = n("GetVariables")
+var ijM9f = n("ListEventPredictions")
+var iM9Sf = n("ListTagsForResource")
+var ied8g = n("PutDetector")
+var iVkMW = n("PutEntityType")
+var i7ukR = n("PutEventType")
+var ibNDo = n("PutExternalModel")
+var igGHT = n("PutKMSEncryptionKey")
+var iQPjs = n("PutLabel")
+var iX8WS = n("PutOutcome")
+var iCs3x = n("SendEvent")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i9nc0 = n("UpdateDetectorVersion")
+var iaF4y = n("UpdateDetectorVersionMetadata")
+var iM3cy = n("UpdateDetectorVersionStatus")
+var iMJ3E = n("UpdateEventLabel")
+var irhUj = n("UpdateList")
+var ixTDo = n("UpdateModel")
+var idwbe = n("UpdateModelVersion")
+var iPTtW = n("UpdateModelVersionStatus")
+var ikh3y = n("UpdateRuleMetadata")
+var iGihZ = n("UpdateRuleVersion")
+var io355 = n("UpdateVariable")
+var iDkcL = n("AWSHawksNestServiceFacade")
+var irhKV = n("AccessDeniedException")
+var iL23V = n("AggregatedLogOddsMetric")
+var ivKEA = n("AggregatedVariablesImpactExplanation")
+var ibL9G = n("AggregatedVariablesImportanceMetrics")
+var iBAY3 = n("AllowDenyList")
+var ic9kM = n("AllowDenyLists")
+var ivUif = n("AsyncJobStatus")
+var izg1w = n("ATIMetricDataPoint")
+var iNajH = n("ATIMetricDataPointsList")
+var i85ic = n("ATIModelPerformance")
+var icgDD = n("ATITrainingMetricsValue")
+var i954i = n("attributeKey")
+var ioIjJ = n("attributeValue")
+var iLeMc = n("BatchCreateVariableError")
+var ie0Ib = n("BatchCreateVariableErrorList")
+var iAEiz = n("BatchGetVariableError")
+var iBVFn = n("BatchGetVariableErrorList")
+var iQEXR = n("BatchImport")
+var i0PYI = n("BatchImportList")
+var iezO1 = n("batchImportsMaxPageSize")
+var ijGrw = n("BatchPrediction")
+var iZIdu = n("BatchPredictionList")
+var iPMUZ = n("batchPredictionsMaxPageSize")
+var imMNE = n("blob")
+var iQ92R = n("Boolean")
+var irXRE = n("ConflictException")
+var iVe6M = n("contentType")
+var ipCAL = n("CsvIndexToVariableMap")
+var iVaEN = n("DataSource")
+var ireV2 = n("DataType")
+var iPMF4 = n("DataValidationMetrics")
+var igiLj = n("DeleteAuditHistory")
+var ip4qz = n("description")
+var iK5dh = n("Detector")
+var iivPy = n("DetectorList")
+var iZZZE = n("DetectorsMaxResults")
+var ibYxh = n("DetectorVersionMaxResults")
+var i0WOi = n("DetectorVersionStatus")
+var irxPX = n("DetectorVersionSummary")
+var imo5f = n("DetectorVersionSummaryList")
+var iVE3T = n("Elements")
+var iabmA = n("ElementsList")
+var ianCn = n("Entity")
+var i3tdT = n("entityRestrictedString")
+var iKOhj = n("EntityType")
+var i8ONP = n("entityTypeList")
+var iEoDI = n("entityTypesMaxResults")
+var izSyr = n("EvaluatedExternalModel")
+var ifJmD = n("EvaluatedModelVersion")
+var iLGjJ = n("EvaluatedRule")
+var ioZgh = n("EvaluatedRuleList")
+var io44t = n("Event")
+var iYusm = n("EventAttributeMap")
+var i2jIZ = n("EventIngestion")
+var iLMnA = n("EventOrchestration")
+var iVpaa = n("EventPredictionsMaxResults")
+var iOb8G = n("EventPredictionSummary")
+var iTc7z = n("EventType")
+var isGCa = n("eventTypeList")
+var iuDOz = n("eventTypesMaxResults")
+var if5PP = n("EventVariableMap")
+var iDSvs = n("EventVariableSummary")
+var iNG1X = n("ExternalEventsDetail")
+var iQF2c = n("ExternalModel")
+var ixvDZ = n("ExternalModelEndpointDataBlobMap")
+var irifh = n("ExternalModelList")
+var ifvO6 = n("ExternalModelOutputs")
+var iuQxz = n("ExternalModelPredictionMap")
+var i8KpA = n("ExternalModelsMaxResults")
+var ibYH3 = n("ExternalModelSummary")
+var iY7SP = n("FieldValidationMessage")
+var iG2US = n("fieldValidationMessageList")
+var ipoGS = n("FileValidationMessage")
+var iKzqo = n("fileValidationMessageList")
+var iC9aO = n("FilterCondition")
+var ibtsM = n("filterString")
+var iSox6 = n("float")
+var iLVxO = n("floatVersionString")
+var iF0f3 = n("fraudDetectorArn")
+var i8jhs = n("iamRoleArn")
+var im5br = n("identifier")
+var ih99k = n("IngestedEventsDetail")
+var iKPIs = n("IngestedEventStatistics")
+var idNlR = n("IngestedEventsTimeWindow")
+var iaffA = n("Integer")
+var iTcVX = n("Integer2")
+var iw1MU = n("InternalServerException")
+var ibfTT = n("JsonKeyToVariableMap")
+var iusF9 = n("KmsEncryptionKeyArn")
+var iY8Pv = n("KMSKey")
+var iohTT = n("Label")
+var i17ZU = n("labelList")
+var iqSc7 = n("labelMapper")
+var iEtSl = n("LabelSchema")
+var iIHJS = n("labelsMaxResults")
+var iGwaT = n("Language")
+var iwVJO = n("ListOfAggregatedLogOddsMetrics")
+var idaB1 = n("ListOfAggregatedVariablesImpactExplanations")
+var ii3g3 = n("listOfEntities")
+var idGLg = n("ListOfEvaluatedExternalModels")
+var i9DDb = n("ListOfEvaluatedModelVersions")
+var iLxJs = n("ListOfEventPredictionSummaries")
+var iXX1a = n("ListOfEventVariableSummaries")
+var i3ejC = n("ListOfExternalModelOutputs")
+var iSMDO = n("ListOfLogOddsMetrics")
+var iITCw = n("ListOfModelScores")
+var i8AO9 = n("ListOfModelVersionEvaluations")
+var iHRX4 = n("ListOfModelVersions")
+var iZBpB = n("ListOfRuleResults")
+var iQZo4 = n("ListOfStrings")
+var iD4Jj = n("listOfVariableImpactExplanations")
+var iuZH7 = n("ListsElementsMaxResults")
+var i1D98 = n("ListsMetadataMaxResults")
+var iieBh = n("ListUpdateMode")
+var i1TYw = n("LogOddsMetric")
+var ihAv0 = n("Long")
+var iGM50 = n("MapOfStrings")
+var irJi6 = n("MetricDataPoint")
+var iczkw = n("metricDataPointsList")
+var il9pL = n("Model")
+var i7f4j = n("ModelEndpointDataBlob")
+var i9xww = n("ModelEndpointStatus")
+var ieGYs = n("modelIdentifier")
+var ipY8C = n("ModelInputConfiguration")
+var iKGgX = n("ModelInputDataFormat")
+var ixF9I = n("modelInputTemplate")
+var iY2c3 = n("modelList")
+var i85An = n("ModelOutputConfiguration")
+var idGMe = n("ModelOutputDataFormat")
+var iLl1N = n("ModelPredictionMap")
+var ihHGg = n("ModelScores")
+var i34PG = n("modelsMaxPageSize")
+var i4FsR = n("ModelSource")
+var iyWSc = n("ModelTypeEnum")
+var iOt0d = n("ModelVersion")
+var iJFcv = n("ModelVersionDetail")
+var iUCAk = n("modelVersionDetailList")
+var izgcO = n("ModelVersionEvaluation")
+var iJjUD = n("ModelVersionStatus")
+var iwLhV = n("NameList")
+var i0qW6 = n("nextToken")
+var iw5Wn = n("noDashIdentifier")
+var iklqI = n("NonEmptyListOfStrings")
+var iyz4b = n("OFIMetricDataPoint")
+var i3Zj9 = n("OFIMetricDataPointsList")
+var ikSPn = n("OFIModelPerformance")
+var iauzi = n("OFITrainingMetricsValue")
+var iFejq = n("Outcome")
+var iiWTM = n("OutcomeList")
+var i9k3b = n("OutcomesMaxResults")
+var iM1xf = n("PredictionExplanations")
+var i8SiN = n("PredictionTimeRange")
+var ivunP = n("ResourceNotFoundException")
+var iZr70 = n("ResourceUnavailableException")
+var iBU3s = n("Rule")
+var izRnO = n("RuleDetail")
+var itkjK = n("RuleDetailList")
+var iG5eA = n("RuleExecutionMode")
+var iKa6D = n("ruleExpression")
+var iak75 = n("RuleList")
+var ibWpU = n("RuleResult")
+var ihVT3 = n("RulesMaxResults")
+var iT49S = n("s3BucketLocation")
+var iYBUJ = n("sageMakerEndpointIdentifier")
+var iZymz = n("sensitiveString")
+var i3cUl = n("string")
+var i40B7 = n("Tag")
+var ij4TH = n("tagKey")
+var iywiR = n("tagKeyList")
+var i0lGB = n("tagList")
+var ia0KA = n("TagsMaxResults")
+var iqYzj = n("tagValue")
+var iwf4Q = n("TFIMetricDataPoint")
+var iAxxG = n("TFIMetricDataPointsList")
+var i5QF7 = n("TFIModelPerformance")
+var iRBUD = n("TFITrainingMetricsValue")
+var iOkKV = n("ThrottlingException")
+var idCf6 = n("time")
+var iXgae = n("TrainingDataSchema")
+var ijVhW = n("TrainingDataSourceEnum")
+var i48Fm = n("TrainingMetrics")
+var iM6FM = n("TrainingMetricsV2")
+var ig4az = n("TrainingResult")
+var iM3fP = n("TrainingResultV2")
+var iHfTm = n("UncertaintyRange")
+var ioltQ = n("UnlabeledEventsTreatment")
+var iyx8Z = n("UseEventVariables")
+var ilr3c = n("utcTimestampISO8601")
+var iOfYK = n("ValidationException")
+var iiZMM = n("Variable")
+var ig9jm = n("VariableEntry")
+var iYyX6 = n("VariableEntryList")
+var iHuag = n("VariableImpactExplanation")
+var i78gy = n("VariableImportanceMetrics")
+var icW6i = n("VariableList")
+var iDDhw = n("variableName")
+var iavoU = n("VariablesMaxResults")
+var iJgnB = n("variableType")
+var iXs45 = n("variableValue")
+var iAsYM = n("wholeNumberVersionString")
+var iXyW8 = n("BatchCreateVariableRequest")
+var ifeEY = n("BatchCreateVariableResult")
+var iMiOj = n("BatchGetVariableRequest")
+var iSYCp = n("BatchGetVariableResult")
+var iP4PO = n("CancelBatchImportJobRequest")
+var i7n1c = n("CancelBatchImportJobResult")
+var ilLZF = n("CancelBatchPredictionJobRequest")
+var i1SDZ = n("CancelBatchPredictionJobResult")
+var iqkh3 = n("CreateBatchImportJobRequest")
+var iSHb3 = n("CreateBatchImportJobResult")
+var i337A = n("CreateBatchPredictionJobRequest")
+var iIVeN = n("CreateBatchPredictionJobResult")
+var iTBSG = n("CreateDetectorVersionRequest")
+var iYIMd = n("CreateDetectorVersionResult")
+var i3bdk = n("CreateListRequest")
+var ipmip = n("CreateListResult")
+var iwMMi = n("CreateModelRequest")
+var iTODL = n("CreateModelResult")
+var ih0pc = n("CreateModelVersionRequest")
+var iUAPP = n("CreateModelVersionResult")
+var iuM6h = n("CreateRuleRequest")
+var iAeQ8 = n("CreateRuleResult")
+var iUS7U = n("CreateVariableRequest")
+var ioOSp = n("CreateVariableResult")
+var iuBj3 = n("DeleteBatchImportJobRequest")
+var iT6T5 = n("DeleteBatchImportJobResult")
+var iLl2g = n("DeleteBatchPredictionJobRequest")
+var iJNyR = n("DeleteBatchPredictionJobResult")
+var is6KX = n("DeleteDetectorRequest")
+var iSYcs = n("DeleteDetectorResult")
+var i9nEj = n("DeleteDetectorVersionRequest")
+var i7vmj = n("DeleteDetectorVersionResult")
+var ipg5u = n("DeleteEntityTypeRequest")
+var iJ1Vi = n("DeleteEntityTypeResult")
+var i8Slf = n("DeleteEventRequest")
+var i3PHj = n("DeleteEventResult")
+var iEalj = n("DeleteEventsByEventTypeRequest")
+var iGdQO = n("DeleteEventsByEventTypeResult")
+var i7Pzk = n("DeleteEventTypeRequest")
+var iV3HI = n("DeleteEventTypeResult")
+var ia5m6 = n("DeleteExternalModelRequest")
+var ixfTs = n("DeleteExternalModelResult")
+var ia1L2 = n("DeleteLabelRequest")
+var i7cYc = n("DeleteLabelResult")
+var i5SBM = n("DeleteListRequest")
+var iKiqV = n("DeleteListResult")
+var iGeyo = n("DeleteModelRequest")
+var iJ3K5 = n("DeleteModelResult")
+var iXi0a = n("DeleteModelVersionRequest")
+var iHloF = n("DeleteModelVersionResult")
+var iNp8k = n("DeleteOutcomeRequest")
+var iSsiZ = n("DeleteOutcomeResult")
+var ifekd = n("DeleteRuleRequest")
+var i8hkp = n("DeleteRuleResult")
+var iENFg = n("DeleteVariableRequest")
+var iFfDP = n("DeleteVariableResult")
+var iFE58 = n("DescribeDetectorRequest")
+var iJKV2 = n("DescribeDetectorResult")
+var iGN4A = n("DescribeModelVersionsRequest")
+var i5hDA = n("DescribeModelVersionsResult")
+var iKZ6P = n("GetBatchImportJobsRequest")
+var iHvMq = n("GetBatchImportJobsResult")
+var iaDOe = n("GetBatchPredictionJobsRequest")
+var i0P9t = n("GetBatchPredictionJobsResult")
+var iHwIl = n("GetDeleteEventsByEventTypeStatusRequest")
+var i6e2M = n("GetDeleteEventsByEventTypeStatusResult")
+var iY81K = n("GetDetectorsRequest")
+var iRUhC = n("GetDetectorsResult")
+var iiX3S = n("GetDetectorVersionRequest")
+var iIcCi = n("GetDetectorVersionResult")
+var iRZo3 = n("GetEntityTypesRequest")
+var itrRm = n("GetEntityTypesResult")
+var itAKV = n("GetEventRequest")
+var iwfCl = n("GetEventResult")
+var inlTH = n("GetEventPredictionRequest")
+var iooVq = n("GetEventPredictionMetadataRequest")
+var idE8V = n("GetEventPredictionMetadataResult")
+var iiYax = n("GetEventPredictionResult")
+var ia6CJ = n("GetEventTypesRequest")
+var ie1Ak = n("GetEventTypesResult")
+var ii91S = n("GetExternalModelsRequest")
+var iSfc0 = n("GetExternalModelsResult")
+var iu1RU = n("GetKMSEncryptionKeyResult")
+var iSxHi = n("GetLabelsRequest")
+var i3sQg = n("GetLabelsResult")
+var igrxD = n("GetListElementsRequest")
+var iiUUM = n("GetListElementsResult")
+var ibVPz = n("GetListsMetadataRequest")
+var iZziC = n("GetListsMetadataResult")
+var if3rf = n("GetModelsRequest")
+var i4AAM = n("GetModelsResult")
+var iiGED = n("GetModelVersionRequest")
+var iPcAG = n("GetModelVersionResult")
+var i66bX = n("GetOutcomesRequest")
+var in5gj = n("GetOutcomesResult")
+var iPC4w = n("GetRulesRequest")
+var iUfZw = n("GetRulesResult")
+var ist2r = n("GetVariablesRequest")
+var iuc9F = n("GetVariablesResult")
+var ifVW4 = n("ListEventPredictionsRequest")
+var itxwB = n("ListEventPredictionsResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iq0Qz = n("ListTagsForResourceResult")
+var ik3S9 = n("PutDetectorRequest")
+var iYPP4 = n("PutDetectorResult")
+var iuqVV = n("PutEntityTypeRequest")
+var iZJbV = n("PutEntityTypeResult")
+var iI2Rt = n("PutEventTypeRequest")
+var iRvzG = n("PutEventTypeResult")
+var i8j1C = n("PutExternalModelRequest")
+var iFl4e = n("PutExternalModelResult")
+var iXbVg = n("PutKMSEncryptionKeyRequest")
+var inxc9 = n("PutKMSEncryptionKeyResult")
+var ib8XL = n("PutLabelRequest")
+var iVepu = n("PutLabelResult")
+var ifnbH = n("PutOutcomeRequest")
+var iQc9N = n("PutOutcomeResult")
+var i2waW = n("SendEventRequest")
+var igbhz = n("SendEventResult")
+var iHpCO = n("TagResourceRequest")
+var iejn4 = n("TagResourceResult")
+var iHL0K = n("UntagResourceRequest")
+var ipciD = n("UntagResourceResult")
+var iJiGG = n("UpdateDetectorVersionRequest")
+var i9fyr = n("UpdateDetectorVersionMetadataRequest")
+var iltje = n("UpdateDetectorVersionMetadataResult")
+var iQ1hb = n("UpdateDetectorVersionResult")
+var iU2rC = n("UpdateDetectorVersionStatusRequest")
+var iBdFC = n("UpdateDetectorVersionStatusResult")
+var iipAn = n("UpdateEventLabelRequest")
+var iowzI = n("UpdateEventLabelResult")
+var iLyql = n("UpdateListRequest")
+var ieXa9 = n("UpdateListResult")
+var icFzG = n("UpdateModelRequest")
+var i4Nx1 = n("UpdateModelResult")
+var iZxED = n("UpdateModelVersionRequest")
+var iAnby = n("UpdateModelVersionResult")
+var iHgos = n("UpdateModelVersionStatusRequest")
+var igX9E = n("UpdateModelVersionStatusResult")
+var i5hya = n("UpdateRuleMetadataRequest")
+var iWBwG = n("UpdateRuleMetadataResult")
+var ir8J3 = n("UpdateRuleVersionRequest")
+var iS4Wm = n("UpdateRuleVersionResult")
+var iGyws = n("UpdateVariableRequest")
+var i1CPs = n("UpdateVariableResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://hawksnest.amazonaws.com/doc/2019-11-15"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&seVOu)
+var mL23V = l(&sMhGC, &soSwW)
+var mvKEA = l(&sDxVJ, &sCj4j, &sX0ys)
+var mbL9G = l(&si1P2)
+var mBAY3 = l(&sNQHE, &sXsfp, &sWfoH, &sCV8x, &sn8cM, &s4nJE)
+var mc9kM = l(&sE9om)
+var mvUif = l(&sdonu, &sT9Jk, &sJ83v, &snPB0, &s4hid, &s8SIp)
+var mzg1w = l(&sVlKA, &sIpCc, &sQROg, &sAJHX)
+var mNajH = l(&skLmj)
+var m85ic = l(&ssRae)
+var mcgDD = l(&sVVQy, &sKE4B)
+var mLeMc = l(&sakUK, &s8e0o, &sjdMd)
+var me0Ib = l(&sFdQx)
+var mAEiz = l(&snRT6, &s8mrp, &st6XK)
+var mBVFn = l(&smEPK)
+var mQEXR = lh(&hQEXR, &sILeD, &s6ZrN, &sLwmU, &sWRJx, &sHvZ4, &sfvQZ, &ssO6r, &sAGjK, &svgk7, &sgUmO, &s2k2W, &smGea, &sELa4)
+var m0PYI = l(&sXzOh)
+var mjGrw = lh(&hjGrw, &sW1k9, &sdDB2, &sXRhS, &sQpWi, &se6lN, &szdqa, &srQQJ, &ssMQl, &sJVxF, &s32RZ, &sjhm7, &s1XJz, &sFmNz, &sk9nL, &sivdC)
+var mZIdu = l(&sdZIe)
+var mrXRE = l(&sXdI4)
+var mpCAL = l(&sokcM, &sHh6b)
+var mVaEN = l(&s5iRo, &sY4TU, &s3IqM)
+var mreV2 = l(&si8AC, &sahPZ, &spqIG, &sebwv, &seMZg)
+var mPMF4 = l(&sCUNr, &slh2m)
+var mK5dh = l(&s9rd1, &sFNTl, &sqiSw, &sSQN4, &sNk4e, &sZRl9)
+var mivPy = l(&sjdrR)
+var m0WOi = l(&s4gPh, &szOS1, &suopq)
+var mrxPX = l(&sO8QO, &sz9nf, &sBIxT, &sdpdw)
+var mmo5f = l(&sz33H)
+var mabmA = l(&sjwu4)
+var manCn = l(&sFjgl, &s5gNy)
+var mKOhj = l(&sAOU9, &sTbya, &s2ZR9, &sPitO, &s9X6T)
+var m8ONP = l(&sH4rp)
+var mzSyr = l(&sz2nn, &sooxH, &sCHst, &sg8I7)
+var mfJmD = l(&smwf2, &syYo2, &s6VjK, &sCfTw)
+var mLGjJ = l(&so5fL, &sBmDl, &sMsRs, &sEbQf, &sytuN, &s0qMA, &sLKfy)
+var moZgh = l(&s1NOn)
+var mo44t = l(&sZpSL, &sdJ5K, &sNsnz, &sCeqA, &sapru, &sSELb, &sWbdg)
+var mYusm = l(&sRgYE, &swR6r)
+var m2jIZ = l(&sIRE6, &sWJ7Z)
+var mLMnA = l(&sYpS7)
+var mOb8G = l(&s1pDA, &sJkJ0, &sk1Am, &sAiIn, &s8Oep, &snwjf)
+var mTc7z = lh(&hTc7z, &sXGwg, &sfijg, &svpD4, &s833x, &siO9e, &sblOq, &syx1O, &sXaZX, &szxru, &sERZn, &seEbB)
+var msGCa = l(&s3i9l)
+var mf5PP = l(&s1aQv, &s73zW)
+var mDSvs = l(&spAsW, &svHYU, &sWIWa)
+var mNG1X = l(&ssNfD, &sFeEO)
+var mQF2c = lh(&hQF2c, &sdqcC, &sCuEx, &sfjQp, &se59m, &swRKV, &s5MQe, &sjfcV, &sRGHe, &seNtk)
+var mxvDZ = l(&sUJJy, &spGBt)
+var mrifh = l(&s6X8r)
+var mfvO6 = l(&sq3Wt, &sdyPw)
+var muQxz = l(&soz2e, &sJ8wE)
+var mbYH3 = l(&ssPaK, &s40bH)
+var mY7SP = l(&s4wAd, &s8xXJ, &s31sw, &sNSmy, &sn3j7)
+var mG2US = l(&ssdPZ)
+var mpoGS = l(&smpUb, &sPNma, &symmO)
+var mKzqo = l(&solYq)
+var mC9aO = l(&szndF)
+var mh99k = l(&sbk9u)
+var mKPIs = l(&sFd37, &s6QE2, &saKkg, &s15Cn, &s2jC1)
+var mdNlR = l(&sAPZ5, &shSUw)
+var mw1MU = l(&sFXmQ)
+var mbfTT = l(&slJpj, &somad)
+var mY8Pv = l(&spGgI)
+var mohTT = l(&sKsM3, &sNvTo, &sRT9k, &sCTPw, &sPrxu)
+var m17ZU = l(&sc5uR)
+var mqSc7 = l(&s40z4, &sx7Aw)
+var mEtSl = l(&sLpEE, &sSva0)
+var mGwaT = l(&sf2Of)
+var mwVJO = l(&s29Tv)
+var mdaB1 = l(&sME63)
+var mi3g3 = l(&szPVn)
+var mdGLg = l(&s3hHT)
+var m9DDb = l(&sqVWz)
+var mLxJs = l(&ssfr9)
+var mXX1a = l(&sbIA9)
+var m3ejC = l(&scsxQ)
+var mSMDO = l(&sr5wp)
+var mITCw = l(&sSYLQ)
+var m8AO9 = l(&swan9)
+var mHRX4 = l(&sgoH5)
+var mZBpB = l(&sCnT5)
+var mQZo4 = l(&sITkh)
+var mD4Jj = l(&svIXE)
+var mieBh = l(&sP9gk, &sK3gX, &soDje)
+var m1TYw = l(&sB6uZ, &sbllX, &skPG6)
+var mGM50 = l(&soSR5, &sAZ4w)
+var mrJi6 = l(&s64kb, &sV9kh, &sRW2I, &sxOQO)
+var mczkw = l(&sNgHd)
+var ml9pL = l(&srUuy, &sw5F7, &sR7sA, &s6kei, &sHK9P, &sHYIx, &saYaM)
+var m7f4j = l(&sFtp9, &sbgme)
+var m9xww = l(&sWa3X, &se5Dr)
+var mpY8C = l(&sDf5P, &sBReO, &sdx9R, &suqsZ, &sYXPU)
+var mKGgX = l(&sFcqU, &su8Rt)
+var mY2c3 = l(&swyym)
+var m85An = l(&sBxbC, &sZiRP, &sgKci)
+var mdGMe = l(&sMIt7, &sf5YV)
+var mLl1N = l(&sRS4M, &s2WvN)
+var mhHGg = l(&sBWjw, &scLqj)
+var m4FsR = l(&sc8lo)
+var myWSc = l(&sOVxm, &s9E42, &swjpi)
+var mOt0d = l(&sIhA8, &sCiJj, &scP0M, &so4vD)
+var mJFcv = lh(&hJFcv, &sTCg4, &skh7I, &slhjo, &sV7SE, &sGQxS, &svRMq, &st667, &sO8JC, &srjK3, &sh6Hw, &sKkeE, &sMaLm, &saOot)
+var mUCAk = l(&s0ndU)
+var mzgcO = l(&sOjuH, &s5dek, &s4nNa)
+var mJjUD = l(&sSI1G, &sbHnv, &sIk8H)
+var mwLhV = l(&s2WZI)
+var mklqI = l(&sA1pZ)
+var myz4b = l(&siia8, &soNqQ, &s78uK, &sOxD1)
+var m3Zj9 = l(&suq4L)
+var mkSPn = l(&sPS8Q, &sl4lo)
+var mauzi = l(&s7Uyp, &soPPJ)
+var mFejq = l(&sUf7O, &s54qE, &shmux, &s8Zj4, &sGNWb)
+var miWTM = l(&su6YD)
+var mM1xf = l(&s4Cj5, &swbMJ)
+var m8SiN = l(&sqsrp, &sJvXt)
+var mvunP = l(&szfzD)
+var mZr70 = l(&sdwfM)
+var mBU3s = l(&sm2xP, &s50Rd, &sjWF5)
+var mzRnO = lh(&hzRnO, &s8siQ, &sQVBZ, &sSIMU, &sKCJt, &s6DJZ, &s2Jk8, &s2XSU, &suA84, &sBdOM, &sLO2g)
+var mtkjK = l(&sTZDD)
+var mG5eA = l(&sF3BN, &ss3sL)
+var mak75 = l(&sQnRI)
+var mbWpU = l(&stuR4, &sRNbN)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mywiR = l(&sjyAx)
+var m0lGB = l(&s2mkg)
+var mwf4Q = l(&sNr5r, &sI0Ba, &swANF, &s9VSC)
+var mAxxG = l(&shsmi)
+var m5QF7 = l(&sXIJH, &sszDZ)
+var mRBUD = l(&soz5R, &suoCr)
+var mOkKV = l(&sJb8b)
+var mXgae = l(&s582A, &sFKXl)
+var mjVhW = l(&sNtps, &szeqr)
+var m48Fm = l(&sZQSm, &sAv7d)
+var mM6FM = l(&sccyB, &s5DTY, &sEiWx)
+var mg4az = l(&sZKvH, &sXZBI, &sLioV)
+var mM3fP = l(&sKpIQ, &sVg96, &sLkVl, &sTI1X)
+var mHfTm = l(&ssZkN, &su3C6)
+var moltQ = l(&s2wsb, &sWNm9, &s9Vee, &sODcp)
+var mOfYK = l(&sCVAt)
+var miZMM = lh(&hiZMM, &sLECm, &sGP6w, &shJcb, &smWLO, &sRQdV, &sgAhY, &sj5nK, &s7yHM, &sAkCF)
+var mg9jm = l(&sTuuG, &sYLMb, &ss9M9, &sK1R4, &sMenf, &sjjfU)
+var mYyX6 = l(&sbwg1)
+var mHuag = l(&sQEw2, &sE5QM, &sGBGi)
+var m78gy = l(&sddor)
+var mcW6i = l(&sB57z)
+var mXyW8 = l(&sjT0e, &sGrGT)
+var mfeEY = l(&sS00B)
+var mMiOj = l(&sDXWA)
+var mSYCp = l(&s2Epz, &sAdQD)
+var mP4PO = l(&sftV4)
+var mlLZF = l(&sCeiR)
+var mqkh3 = l(&sfvir, &saYzm, &sqqqG, &suZSu, &siLdK, &sBsJ3)
+var m337A = l(&smowI, &sLKsr, &sr8wo, &shojg, &sotTq, &s8544, &suK0x, &sOxXo)
+var mTBSG = l(&sOxZC, &smWgm, &sRROU, &sF23F, &sLe5n, &s3ezo, &sETsX)
+var mYIMd = l(&sUas6, &s6w8Y, &szYIR)
+var m3bdk = l(&sJKVI, &sDmOZ, &s2qek, &ss5JV, &snrKb)
+var mwMMi = l(&sE5QY, &sEVLC, &sCuNo, &sf2zH, &sMuSH)
+var mh0pc = l(&sRN7C, &svLVW, &sMpPN, &syEBf, &sRZar, &sxAjF, &sga43)
+var mUAPP = l(&sGur7, &sEiEY, &s8xOA, &sHiH3)
+var muM6h = l(&sRKfy, &sMiCh, &smbGG, &sTtCH, &stpUl, &szRsm, &s0YQo)
+var mAeQ8 = l(&sGUHV)
+var mUS7U = l(&sg7Wi, &sSQO3, &sIdNU, &sO50c, &suiZD, &sTLyC, &sCPzh)
+var muBj3 = l(&sSuPo)
+var mLl2g = l(&sIKH9)
+var ms6KX = l(&s4EOo)
+var m9nEj = l(&sInFA, &syh5Y)
+var mpg5u = l(&sW0ds)
+var m8Slf = l(&sFY5m, &s0ehA, &sjrHk)
+var mEalj = l(&sCuVt)
+var mGdQO = l(&sJsC2, &sVMIj)
+var m7Pzk = l(&sHyZ4)
+var ma5m6 = l(&sXNCy)
+var ma1L2 = l(&szCgN)
+var m5SBM = l(&sikQ2)
+var mGeyo = l(&sYDFQ, &sA7ZO)
+var mXi0a = l(&sMdcg, &s6vxl, &suo73)
+var mNp8k = l(&seMUc)
+var mfekd = l(&sS8rr)
+var mENFg = l(&s9FPG)
+var mFE58 = l(&suCO0, &shCMn, &suq25)
+var mJKV2 = l(&shvmA, &svr5l, &sj22u, &s61iC)
+var mGN4A = l(&szr9b, &s6qzw, &sj0Et, &sBvw8, &scGfN)
+var m5hDA = l(&s4CnA, &sRUbw)
+var mKZ6P = l(&shuBe, &sN8ag, &sgl4F)
+var mHvMq = l(&spWhX, &s8RaF)
+var maDOe = l(&sPtCj, &sKr4R, &s2w2a)
+var m0P9t = l(&sHAra, &sAGnc)
+var mHwIl = l(&s81hg)
+var m6e2M = l(&s1jip, &sm2Wt)
+var mY81K = l(&sSo9b, &s5cp4, &s5NbT)
+var mRUhC = l(&sgbiR, &sdPjK)
+var miX3S = l(&sYHhc, &sxh5z)
+var mIcCi = lh(&hIcCi, &szxGZ, &siWKm, &sS2i8, &sRmoC, &sClrh, &s9tBI, &sW4QN, &sI4p5, &ssEPf, &sYGko, &sPQ6k)
+var mRZo3 = l(&szbvK, &s3l8W, &sXKab)
+var mtrRm = l(&sj1eb, &sS9UV)
+var mtAKV = l(&spvHp, &sbuW8)
+var mwfCl = l(&sX3sA)
+var mnlTH = l(&sJMXd, &s9z9X, &sJ0qD, &sY7wn, &sHI8x, &s1Lvj, &sNh3R, &sbU43)
+var mooVq = l(&s6nwp, &sIy0Y, &slIYn, &sONST, &sA6uP)
+var mdE8V = lh(&hdE8V, &se8I8, &sGuiQ, &sv2B8, &sM4m7, &sME9m, &suvLf, &sI0Ji, &s4R1I, &svia2, &sgt9S, &s9jKx, &sjygM, &sfmbG, &sFNef, &s6308)
+var miYax = l(&sv3Pc, &s2PH2, &sRzom)
+var ma6CJ = l(&ssBey, &s3sSx, &sRCfT)
+var me1Ak = l(&sxtcb, &snbcc)
+var mi91S = l(&sccu1, &shCNj, &snE42)
+var mSfc0 = l(&sDsNL, &sNTWJ)
+var mu1RU = l(&sUSFc)
+var mSxHi = l(&sW3Hh, &s2uvC, &sQZWY)
+var m3sQg = l(&saDmT, &stTtg)
+var mgrxD = l(&s3mFo, &saSLj, &s1MP5)
+var miUUM = l(&scp0t, &sVUrj)
+var mbVPz = l(&stEoa, &sXK6X, &shQ7P)
+var mZziC = l(&sdybk, &stbyr)
+var mf3rf = l(&stUym, &s87rQ, &sgGCT, &syjoy)
+var m4AAM = l(&s4sdG, &sBuW7)
+var miGED = l(&sfYQt, &sHoUw, &s2VsC)
+var mPcAG = lh(&hPcAG, &s3KpK, &s9ymb, &s7q52, &sHao7, &sERvD, &shNfz, &sCop8, &sBdwn, &s4XYr)
+var m66bX = l(&s3RHw, &s8RJq, &sIp5b)
+var mn5gj = l(&s8P9j, &sx3bb)
+var mPC4w = l(&sOjwS, &sq8bG, &sZeD2, &sZSDM, &s6Pzm)
+var mUfZw = l(&sGbeY, &sIYzt)
+var mst2r = l(&shs5k, &sXwIz, &s2OpR)
+var muc9F = l(&sp4No, &s03va)
+var mfVW4 = l(&s2rM7, &sE5m6, &sIX58, &svJhu, &setUD, &sZ2Os, &sIN0A)
+var mtxwB = l(&soctd, &sJfSE)
+var mhTxW = l(&sgkcz, &sIE1J, &sWiXI)
+var mq0Qz = l(&sBWFN, &sotlN)
+var mk3S9 = l(&sNeHa, &sin0M, &soDVp, &sCAZp)
+var muqVV = l(&sCxWe, &sZElh, &sy0Ro)
+var mI2Rt = l(&s2kIm, &sjQhi, &sNKBd, &slyWw, &snMUC, &sFfkp, &sUVkE, &sidyC)
+var m8j1C = l(&sdi14, &sDT0X, &s25Bt, &s6gVO, &s2Geu, &sYgDk, &sMenK)
+var mXbVg = l(&sSEbO)
+var mb8XL = l(&syxSV, &sOpYl, &sU2Lm)
+var mfnbH = l(&sNWTb, &sctTM, &sgkni)
+var m2waW = l(&saPT0, &spPXe, &sg5Ti, &sIJM3, &svi74, &s1nwF, &s2zbR)
+var mHpCO = l(&sJEGj, &sTwZT)
+var mHL0K = l(&szRKm, &s38Ee)
+var mJiGG = l(&snm4j, &s3JKx, &s6de4, &s2wVW, &sN61k, &sK1nP, &s1RDr)
+var m9fyr = l(&sqR5G, &sVRYu, &sBU82)
+var mU2rC = l(&sZWEp, &sl9FE, &sKj55)
+var mipAn = l(&sL3VP, &sa9Xw, &smrmS, &sUM0V)
+var mLyql = l(&sz4Et, &s9y0j, &sXvgB, &sWBCX, &skgzT)
+var mcFzG = l(&sBZhF, &sRP9h, &s3YtY)
+var mZxED = l(&stHUc, &sZYTB, &swzKq, &sKSym, &sqXjT, &sAYBv)
+var mAnby = l(&snMCT, &ssHKM, &sWFOd, &sbHjU)
+var mHgos = l(&sxzo6, &sTWiJ, &skgAU, &sCADO)
+var m5hya = l(&sN1gv, &sDKMW)
+var mr8J3 = l(&sWLCv, &s3tJJ, &sTDlU, &sc7lB, &s9OMm, &sMuXl)
+var mS4Wm = l(&scudW)
+var mGyws = l(&smHJy, &sbqD7, &syCNn, &sYBVY)
+
+var hQEXR = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	0, 3, 0, 7, 0, 0, 0, 0, 2, 0, 0, 0, 0, 4, 12, 1, 8, 5, 0, 0, 0, 0, 9, 11,
+	0, 13, 0, 0, 0, 10, 6, 0,
+}}
+var hjGrw = smithy.MemberHash{Seed: 74, Slots: []uint16{
+	0, 0, 0, 0, 12, 0, 1, 0, 0, 0, 3, 0, 6, 2, 0, 10, 14, 0, 8, 15, 0, 13, 11, 0,
+	9, 0, 5, 7, 0, 4, 0, 0,
+}}
+var hTc7z = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	2, 10, 0, 0, 0, 11, 0, 0, 7, 5, 0, 0, 0, 9, 0, 0, 0, 4, 0, 8, 0, 0, 0, 6,
+	0, 3, 0, 0, 0, 0, 0, 1,
+}}
+var hQF2c = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	6, 0, 1, 3, 4, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 8, 5, 0, 0, 0, 0, 0, 7,
+	0, 0, 0, 0, 0, 0, 2, 0,
+}}
+var hJFcv = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 0, 5, 0, 0, 10, 1, 0, 0, 11, 9, 0, 13, 0, 0, 2, 0, 8, 0, 0, 0, 0, 7, 0,
+	4, 0, 0, 0, 6, 0, 12, 3,
+}}
+var hzRnO = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	10, 0, 0, 0, 0, 7, 0, 0, 0, 5, 0, 0, 0, 1, 6, 0, 0, 0, 0, 0, 0, 0, 0, 4,
+	2, 9, 8, 0, 0, 3, 0, 0,
+}}
+var hiZMM = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	9, 0, 0, 6, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 0, 4, 0, 0, 0,
+	5, 8, 7, 0, 0, 0, 0, 0,
+}}
+var hIcCi = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	11, 8, 1, 0, 4, 0, 0, 0, 0, 5, 0, 0, 0, 3, 2, 0, 6, 0, 7, 0, 0, 0, 10, 0,
+	0, 0, 9, 0, 0, 0, 0, 0,
+}}
+var hdE8V = smithy.MemberHash{Seed: 69, Slots: []uint16{
+	7, 1, 2, 6, 8, 0, 5, 0, 0, 0, 0, 0, 9, 12, 10, 0, 0, 14, 0, 0, 11, 15, 0, 0,
+	3, 0, 13, 0, 0, 4, 0, 0,
+}}
+var hPcAG = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	9, 0, 0, 0, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 1, 3, 8, 0,
+	0, 2, 0, 0, 0, 4, 0, 0,
+}}
+
+var sRWAA = s(&iRWAA, nil, nil, kO, &eRWAA)
+var sX6s9 = s(&iX6s9, nil, nil, kO, &eX6s9)
+var srtiz = s(&irtiz, nil, nil, kO, &ertiz)
+var s4503 = s(&i4503, nil, nil, kO, &e4503)
+var sHuIa = s(&iHuIa, nil, nil, kO, &eHuIa)
+var sjBOK = s(&ijBOK, nil, nil, kO, &ejBOK)
+var s5Pdt = s(&i5Pdt, nil, nil, kO, &e5Pdt)
+var ssACp = s(&isACp, nil, nil, kO, &esACp)
+var sZ0ck = s(&iZ0ck, nil, nil, kO, &eZ0ck)
+var sBzNU = s(&iBzNU, nil, nil, kO, &eBzNU)
+var sbkne = s(&ibkne, nil, nil, kO, &ebkne)
+var sg6zU = s(&ig6zU, nil, nil, kO, &eg6zU)
+var snuGb = s(&inuGb, nil, nil, kO, &enuGb)
+var sYRVR = s(&iYRVR, nil, nil, kO, &eYRVR)
+var sE6R2 = s(&iE6R2, nil, nil, kO, &eE6R2)
+var sYx2t = s(&iYx2t, nil, nil, kO, &eYx2t)
+var sTTLS = s(&iTTLS, nil, nil, kO, &eTTLS)
+var sLzmY = s(&iLzmY, nil, nil, kO, &eLzmY)
+var s1NNT = s(&i1NNT, nil, nil, kO, &e1NNT)
+var svZ6V = s(&ivZ6V, nil, nil, kO, &evZ6V)
+var sJq3G = s(&iJq3G, nil, nil, kO, &eJq3G)
+var sE0CD = s(&iE0CD, nil, nil, kO, &eE0CD)
+var s0dn4 = s(&i0dn4, nil, nil, kO, &e0dn4)
+var sGRMu = s(&iGRMu, nil, nil, kO, &eGRMu)
+var sVWSv = s(&iVWSv, nil, nil, kO, &eVWSv)
+var szM6n = s(&izM6n, nil, nil, kO, &ezM6n)
+var slJYD = s(&ilJYD, nil, nil, kO, &elJYD)
+var sGMRr = s(&iGMRr, nil, nil, kO, &eGMRr)
+var s3QWy = s(&i3QWy, nil, nil, kO, &e3QWy)
+var sRub3 = s(&iRub3, nil, nil, kO, &eRub3)
+var siXlE = s(&iiXlE, nil, nil, kO, &eiXlE)
+var stVrM = s(&itVrM, nil, nil, kO, &etVrM)
+var sUlZO = s(&iUlZO, nil, nil, kO, &eUlZO)
+var s03U5 = s(&i03U5, nil, nil, kO, &e03U5)
+var sAJ5C = s(&iAJ5C, nil, nil, kO, &eAJ5C)
+var sVDB2 = s(&iVDB2, nil, nil, kO, &eVDB2)
+var sp4In = s(&ip4In, nil, nil, kO, &ep4In)
+var s26Ez = s(&i26Ez, nil, nil, kO, &e26Ez)
+var s2wuF = s(&i2wuF, nil, nil, kO, &e2wuF)
+var sjLkw = s(&ijLkw, nil, nil, kO, &ejLkw)
+var sLu90 = s(&iLu90, nil, nil, kO, &eLu90)
+var sd5iQ = s(&id5iQ, nil, nil, kO, &ed5iQ)
+var s5tLh = s(&i5tLh, nil, nil, kO, &e5tLh)
+var sAegb = s(&iAegb, nil, nil, kO, &eAegb)
+var sLGKJ = s(&iLGKJ, nil, nil, kO, &eLGKJ)
+var semfj = s(&iemfj, nil, nil, kO, &eemfj)
+var sthoY = s(&ithoY, nil, nil, kO, &ethoY)
+var sdbbp = s(&idbbp, nil, nil, kO, &edbbp)
+var sMjps = s(&iMjps, nil, nil, kO, &eMjps)
+var s1BoV = s(&i1BoV, nil, nil, kO, &e1BoV)
+var sjM9f = s(&ijM9f, nil, nil, kO, &ejM9f)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sed8g = s(&ied8g, nil, nil, kO, &eed8g)
+var sVkMW = s(&iVkMW, nil, nil, kO, &eVkMW)
+var s7ukR = s(&i7ukR, nil, nil, kO, &e7ukR)
+var sbNDo = s(&ibNDo, nil, nil, kO, &ebNDo)
+var sgGHT = s(&igGHT, nil, nil, kO, &egGHT)
+var sQPjs = s(&iQPjs, nil, nil, kO, &eQPjs)
+var sX8WS = s(&iX8WS, nil, nil, kO, &eX8WS)
+var sCs3x = s(&iCs3x, nil, nil, kO, &eCs3x)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s9nc0 = s(&i9nc0, nil, nil, kO, &e9nc0)
+var saF4y = s(&iaF4y, nil, nil, kO, &eaF4y)
+var sM3cy = s(&iM3cy, nil, nil, kO, &eM3cy)
+var sMJ3E = s(&iMJ3E, nil, nil, kO, &eMJ3E)
+var srhUj = s(&irhUj, nil, nil, kO, &erhUj)
+var sxTDo = s(&ixTDo, nil, nil, kO, &exTDo)
+var sdwbe = s(&idwbe, nil, nil, kO, &edwbe)
+var sPTtW = s(&iPTtW, nil, nil, kO, &ePTtW)
+var skh3y = s(&ikh3y, nil, nil, kO, &ekh3y)
+var sGihZ = s(&iGihZ, nil, nil, kO, &eGihZ)
+var so355 = s(&io355, nil, nil, kO, &eo355)
+var sDkcL = s(&iDkcL, nil, &t1, kV, &eDkcL)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var seVOu = f("message", &i3cUl, nil, nil, ks, &eeVOu)
+var sL23V = s(&iL23V, &mL23V, nil, kT, &eL23V)
+var sMhGC = f("variableNames", &iQZo4, &mQZo4, nil, kL, &eMhGC)
+var soSwW = f("aggregatedVariablesImportance", &iSox6, nil, nil, kf, &eoSwW)
+var svKEA = s(&ivKEA, &mvKEA, nil, kT, &evKEA)
+var sDxVJ = f("eventVariableNames", &iQZo4, &mQZo4, nil, kL, &eDxVJ)
+var sCj4j = f("relativeImpact", &i3cUl, nil, nil, ks, &eCj4j)
+var sX0ys = f("logOddsImpact", &iSox6, nil, nil, kf, &eX0ys)
+var sbL9G = s(&ibL9G, &mbL9G, nil, kT, &ebL9G)
+var si1P2 = f("logOddsMetrics", &iwVJO, &mwVJO, nil, kL, &ei1P2)
+var sBAY3 = s(&iBAY3, &mBAY3, nil, kT, &eBAY3)
+var sNQHE = f("name", &iw5Wn, nil, nil, ks, &eNQHE)
+var sXsfp = f("description", &ip4qz, nil, nil, ks, &eXsfp)
+var sWfoH = f("variableType", &iJgnB, nil, nil, ks, &eWfoH)
+var sCV8x = f("createdTime", &idCf6, nil, nil, ks, &eCV8x)
+var sn8cM = f("updatedTime", &idCf6, nil, nil, ks, &en8cM)
+var s4nJE = f("arn", &iF0f3, nil, nil, ks, &e4nJE)
+var sc9kM = s(&ic9kM, &mc9kM, nil, kL, &ec9kM)
+var sE9om = f("member", &iBAY3, &mBAY3, nil, kT, &eE9om)
+var svUif = s(&ivUif, &mvUif, nil, ke, &evUif)
+var sdonu = f("IN_PROGRESS_INITIALIZING", &pUnit, nil, nil, kT, &edonu)
+var sT9Jk = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eT9Jk)
+var sJ83v = f("CANCEL_IN_PROGRESS", &pUnit, nil, nil, kT, &eJ83v)
+var snPB0 = f("CANCELED", &pUnit, nil, nil, kT, &enPB0)
+var s4hid = f("COMPLETE", &pUnit, nil, nil, kT, &e4hid)
+var s8SIp = f("FAILED", &pUnit, nil, nil, kT, &e8SIp)
+var szg1w = s(&izg1w, &mzg1w, nil, kT, &ezg1w)
+var sVlKA = f("cr", &iSox6, nil, nil, kf, &eVlKA)
+var sIpCc = f("adr", &iSox6, nil, nil, kf, &eIpCc)
+var sQROg = f("threshold", &iSox6, nil, nil, kf, &eQROg)
+var sAJHX = f("atodr", &iSox6, nil, nil, kf, &eAJHX)
+var sNajH = s(&iNajH, &mNajH, nil, kL, &eNajH)
+var skLmj = f("member", &izg1w, &mzg1w, nil, kT, &ekLmj)
+var s85ic = s(&i85ic, &m85ic, nil, kT, &e85ic)
+var ssRae = f("asi", &iSox6, nil, nil, kf, &esRae)
+var scgDD = s(&icgDD, &mcgDD, nil, kT, &ecgDD)
+var sVVQy = f("metricDataPoints", &iNajH, &mNajH, nil, kL, &eVVQy)
+var sKE4B = f("modelPerformance", &i85ic, &m85ic, nil, kT, &eKE4B)
+var s954i = s(&i954i, nil, nil, ks, &e954i)
+var soIjJ = s(&ioIjJ, nil, &t3, ks, &eoIjJ)
+var sLeMc = s(&iLeMc, &mLeMc, nil, kT, &eLeMc)
+var sakUK = f("name", &i3cUl, nil, nil, ks, &eakUK)
+var s8e0o = f("code", &iTcVX, nil, nil, ki, &e8e0o)
+var sjdMd = f("message", &i3cUl, nil, nil, ks, &ejdMd)
+var se0Ib = s(&ie0Ib, &me0Ib, nil, kL, &ee0Ib)
+var sFdQx = f("member", &iLeMc, &mLeMc, nil, kT, &eFdQx)
+var sAEiz = s(&iAEiz, &mAEiz, nil, kT, &eAEiz)
+var snRT6 = f("name", &i3cUl, nil, nil, ks, &enRT6)
+var s8mrp = f("code", &iTcVX, nil, nil, ki, &e8mrp)
+var st6XK = f("message", &i3cUl, nil, nil, ks, &et6XK)
+var sBVFn = s(&iBVFn, &mBVFn, nil, kL, &eBVFn)
+var smEPK = f("member", &iAEiz, &mAEiz, nil, kT, &emEPK)
+var sQEXR = s(&iQEXR, &mQEXR, nil, kT, &eQEXR)
+var sILeD = f("jobId", &im5br, nil, nil, ks, &eILeD)
+var s6ZrN = f("status", &ivUif, &mvUif, nil, ke, &e6ZrN)
+var sLwmU = f("failureReason", &i3cUl, nil, nil, ks, &eLwmU)
+var sWRJx = f("startTime", &idCf6, nil, nil, ks, &eWRJx)
+var sHvZ4 = f("completionTime", &idCf6, nil, nil, ks, &eHvZ4)
+var sfvQZ = f("inputPath", &iT49S, nil, nil, ks, &efvQZ)
+var ssO6r = f("outputPath", &iT49S, nil, nil, ks, &esO6r)
+var sAGjK = f("eventTypeName", &im5br, nil, nil, ks, &eAGjK)
+var svgk7 = f("iamRoleArn", &i8jhs, nil, nil, ks, &evgk7)
+var sgUmO = f("arn", &iF0f3, nil, nil, ks, &egUmO)
+var s2k2W = f("processedRecordsCount", &iaffA, nil, nil, ki, &e2k2W)
+var smGea = f("failedRecordsCount", &iaffA, nil, nil, ki, &emGea)
+var sELa4 = f("totalRecordsCount", &iaffA, nil, nil, ki, &eELa4)
+var s0PYI = s(&i0PYI, &m0PYI, nil, kL, &e0PYI)
+var sXzOh = f("member", &iQEXR, &mQEXR, nil, kT, &eXzOh)
+var sezO1 = s(&iezO1, nil, nil, ki, &eezO1)
+var sjGrw = s(&ijGrw, &mjGrw, nil, kT, &ejGrw)
+var sW1k9 = f("jobId", &im5br, nil, nil, ks, &eW1k9)
+var sdDB2 = f("status", &ivUif, &mvUif, nil, ke, &edDB2)
+var sXRhS = f("failureReason", &i3cUl, nil, nil, ks, &eXRhS)
+var sQpWi = f("startTime", &idCf6, nil, nil, ks, &eQpWi)
+var se6lN = f("completionTime", &idCf6, nil, nil, ks, &ee6lN)
+var szdqa = f("lastHeartbeatTime", &idCf6, nil, nil, ks, &ezdqa)
+var srQQJ = f("inputPath", &iT49S, nil, nil, ks, &erQQJ)
+var ssMQl = f("outputPath", &iT49S, nil, nil, ks, &esMQl)
+var sJVxF = f("eventTypeName", &im5br, nil, nil, ks, &eJVxF)
+var s32RZ = f("detectorName", &im5br, nil, nil, ks, &e32RZ)
+var sjhm7 = f("detectorVersion", &iLVxO, nil, nil, ks, &ejhm7)
+var s1XJz = f("iamRoleArn", &i8jhs, nil, nil, ks, &e1XJz)
+var sFmNz = f("arn", &iF0f3, nil, nil, ks, &eFmNz)
+var sk9nL = f("processedRecordsCount", &iaffA, nil, nil, ki, &ek9nL)
+var sivdC = f("totalRecordsCount", &iaffA, nil, nil, ki, &eivdC)
+var sZIdu = s(&iZIdu, &mZIdu, nil, kL, &eZIdu)
+var sdZIe = f("member", &ijGrw, &mjGrw, nil, kT, &edZIe)
+var sPMUZ = s(&iPMUZ, nil, nil, ki, &ePMUZ)
+var smMNE = s(&imMNE, nil, nil, kb, &emMNE)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sXdI4 = f("message", &i3cUl, nil, nil, ks, &eXdI4)
+var sVe6M = s(&iVe6M, nil, nil, ks, &eVe6M)
+var spCAL = s(&ipCAL, &mpCAL, nil, kM, &epCAL)
+var sokcM = f("key", &i3cUl, nil, nil, ks, &eokcM)
+var sHh6b = f("value", &i3cUl, nil, nil, ks, &eHh6b)
+var sVaEN = s(&iVaEN, &mVaEN, nil, ke, &eVaEN)
+var s5iRo = f("EVENT", &pUnit, nil, nil, kT, &e5iRo)
+var sY4TU = f("MODEL_SCORE", &pUnit, nil, nil, kT, &eY4TU)
+var s3IqM = f("EXTERNAL_MODEL_SCORE", &pUnit, nil, nil, kT, &e3IqM)
+var sreV2 = s(&ireV2, &mreV2, nil, ke, &ereV2)
+var si8AC = f("STRING", &pUnit, nil, nil, kT, &ei8AC)
+var sahPZ = f("INTEGER", &pUnit, nil, nil, kT, &eahPZ)
+var spqIG = f("FLOAT", &pUnit, nil, nil, kT, &epqIG)
+var sebwv = f("BOOLEAN", &pUnit, nil, nil, kT, &eebwv)
+var seMZg = f("DATETIME", &pUnit, nil, nil, kT, &eeMZg)
+var sPMF4 = s(&iPMF4, &mPMF4, nil, kT, &ePMF4)
+var sCUNr = f("fileLevelMessages", &iKzqo, &mKzqo, nil, kL, &eCUNr)
+var slh2m = f("fieldLevelMessages", &iG2US, &mG2US, nil, kL, &elh2m)
+var sgiLj = s(&igiLj, nil, nil, kz, &egiLj)
+var sp4qz = s(&ip4qz, nil, nil, ks, &ep4qz)
+var sK5dh = s(&iK5dh, &mK5dh, nil, kT, &eK5dh)
+var s9rd1 = f("detectorId", &im5br, nil, nil, ks, &e9rd1)
+var sFNTl = f("description", &ip4qz, nil, nil, ks, &eFNTl)
+var sqiSw = f("eventTypeName", &im5br, nil, nil, ks, &eqiSw)
+var sSQN4 = f("lastUpdatedTime", &idCf6, nil, nil, ks, &eSQN4)
+var sNk4e = f("createdTime", &idCf6, nil, nil, ks, &eNk4e)
+var sZRl9 = f("arn", &iF0f3, nil, nil, ks, &eZRl9)
+var sivPy = s(&iivPy, &mivPy, nil, kL, &eivPy)
+var sjdrR = f("member", &iK5dh, &mK5dh, nil, kT, &ejdrR)
+var sZZZE = s(&iZZZE, nil, nil, ki, &eZZZE)
+var sbYxh = s(&ibYxh, nil, nil, ki, &ebYxh)
+var s0WOi = s(&i0WOi, &m0WOi, nil, ke, &e0WOi)
+var s4gPh = f("DRAFT", &pUnit, nil, nil, kT, &e4gPh)
+var szOS1 = f("ACTIVE", &pUnit, nil, nil, kT, &ezOS1)
+var suopq = f("INACTIVE", &pUnit, nil, nil, kT, &euopq)
+var srxPX = s(&irxPX, &mrxPX, nil, kT, &erxPX)
+var sO8QO = f("detectorVersionId", &iAsYM, nil, nil, ks, &eO8QO)
+var sz9nf = f("status", &i0WOi, &m0WOi, nil, ke, &ez9nf)
+var sBIxT = f("description", &ip4qz, nil, nil, ks, &eBIxT)
+var sdpdw = f("lastUpdatedTime", &idCf6, nil, nil, ks, &edpdw)
+var smo5f = s(&imo5f, &mmo5f, nil, kL, &emo5f)
+var sz33H = f("member", &irxPX, &mrxPX, nil, kT, &ez33H)
+var sVE3T = s(&iVE3T, nil, &t3, ks, &eVE3T)
+var sabmA = s(&iabmA, &mabmA, nil, kL, &eabmA)
+var sjwu4 = f("member", &iVE3T, nil, &t5, ks, &ejwu4)
+var sanCn = s(&ianCn, &manCn, &t3, kT, &eanCn)
+var sFjgl = f("entityType", &i3cUl, nil, nil, ks, &eFjgl)
+var s5gNy = f("entityId", &i3tdT, nil, nil, ks, &e5gNy)
+var s3tdT = s(&i3tdT, nil, nil, ks, &e3tdT)
+var sKOhj = s(&iKOhj, &mKOhj, nil, kT, &eKOhj)
+var sAOU9 = f("name", &i3cUl, nil, nil, ks, &eAOU9)
+var sTbya = f("description", &ip4qz, nil, nil, ks, &eTbya)
+var s2ZR9 = f("lastUpdatedTime", &idCf6, nil, nil, ks, &e2ZR9)
+var sPitO = f("createdTime", &idCf6, nil, nil, ks, &ePitO)
+var s9X6T = f("arn", &iF0f3, nil, nil, ks, &e9X6T)
+var s8ONP = s(&i8ONP, &m8ONP, nil, kL, &e8ONP)
+var sH4rp = f("member", &iKOhj, &mKOhj, nil, kT, &eH4rp)
+var sEoDI = s(&iEoDI, nil, nil, ki, &eEoDI)
+var szSyr = s(&izSyr, &mzSyr, nil, kT, &ezSyr)
+var sz2nn = f("modelEndpoint", &i3cUl, nil, nil, ks, &ez2nn)
+var sooxH = f("useEventVariables", &iQ92R, nil, nil, kz, &eooxH)
+var sCHst = f("inputVariables", &iGM50, &mGM50, &t5, kM, &eCHst)
+var sg8I7 = f("outputVariables", &iGM50, &mGM50, &t5, kM, &eg8I7)
+var sfJmD = s(&ifJmD, &mfJmD, nil, kT, &efJmD)
+var smwf2 = f("modelId", &i3cUl, nil, nil, ks, &emwf2)
+var syYo2 = f("modelVersion", &i3cUl, nil, nil, ks, &eyYo2)
+var s6VjK = f("modelType", &i3cUl, nil, nil, ks, &e6VjK)
+var sCfTw = f("evaluations", &i8AO9, &m8AO9, nil, kL, &eCfTw)
+var sLGjJ = s(&iLGjJ, &mLGjJ, nil, kT, &eLGjJ)
+var so5fL = f("ruleId", &im5br, nil, nil, ks, &eo5fL)
+var sBmDl = f("ruleVersion", &iAsYM, nil, nil, ks, &eBmDl)
+var sMsRs = f("expression", &iZymz, nil, &t5, ks, &eMsRs)
+var sEbQf = f("expressionWithValues", &iZymz, nil, &t5, ks, &eEbQf)
+var sytuN = f("outcomes", &iQZo4, &mQZo4, nil, kL, &eytuN)
+var s0qMA = f("evaluated", &iQ92R, nil, nil, kz, &e0qMA)
+var sLKfy = f("matched", &iQ92R, nil, nil, kz, &eLKfy)
+var soZgh = s(&ioZgh, &moZgh, nil, kL, &eoZgh)
+var s1NOn = f("member", &iLGjJ, &mLGjJ, nil, kT, &e1NOn)
+var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
+var sZpSL = f("eventId", &i3cUl, nil, nil, ks, &eZpSL)
+var sdJ5K = f("eventTypeName", &i3cUl, nil, nil, ks, &edJ5K)
+var sNsnz = f("eventTimestamp", &i3cUl, nil, nil, ks, &eNsnz)
+var sCeqA = f("eventVariables", &iYusm, &mYusm, nil, kM, &eCeqA)
+var sapru = f("currentLabel", &i3cUl, nil, nil, ks, &eapru)
+var sSELb = f("labelTimestamp", &i3cUl, nil, nil, ks, &eSELb)
+var sWbdg = f("entities", &ii3g3, &mi3g3, nil, kL, &eWbdg)
+var sYusm = s(&iYusm, &mYusm, nil, kM, &eYusm)
+var sRgYE = f("key", &i954i, nil, nil, ks, &eRgYE)
+var swR6r = f("value", &ioIjJ, nil, &t5, ks, &ewR6r)
+var s2jIZ = s(&i2jIZ, &m2jIZ, nil, ke, &e2jIZ)
+var sIRE6 = f("ENABLED", &pUnit, nil, nil, kT, &eIRE6)
+var sWJ7Z = f("DISABLED", &pUnit, nil, nil, kT, &eWJ7Z)
+var sLMnA = s(&iLMnA, &mLMnA, nil, kT, &eLMnA)
+var sYpS7 = f("eventBridgeEnabled", &iQ92R, nil, nil, kz, &eYpS7)
+var sVpaa = s(&iVpaa, nil, nil, ki, &eVpaa)
+var sOb8G = s(&iOb8G, &mOb8G, nil, kT, &eOb8G)
+var s1pDA = f("eventId", &im5br, nil, nil, ks, &e1pDA)
+var sJkJ0 = f("eventTypeName", &im5br, nil, nil, ks, &eJkJ0)
+var sk1Am = f("eventTimestamp", &idCf6, nil, nil, ks, &ek1Am)
+var sAiIn = f("predictionTimestamp", &idCf6, nil, nil, ks, &eAiIn)
+var s8Oep = f("detectorId", &im5br, nil, nil, ks, &e8Oep)
+var snwjf = f("detectorVersionId", &iAsYM, nil, nil, ks, &enwjf)
+var sTc7z = s(&iTc7z, &mTc7z, &t3, kT, &eTc7z)
+var sXGwg = f("name", &i3cUl, nil, nil, ks, &eXGwg)
+var sfijg = f("description", &ip4qz, nil, nil, ks, &efijg)
+var svpD4 = f("eventVariables", &iQZo4, &mQZo4, nil, kL, &evpD4)
+var s833x = f("labels", &iQZo4, &mQZo4, nil, kL, &e833x)
+var siO9e = f("entityTypes", &iklqI, &mklqI, nil, kL, &eiO9e)
+var sblOq = f("eventIngestion", &i2jIZ, &m2jIZ, nil, ke, &eblOq)
+var syx1O = f("ingestedEventStatistics", &iKPIs, &mKPIs, nil, kT, &eyx1O)
+var sXaZX = f("lastUpdatedTime", &idCf6, nil, nil, ks, &eXaZX)
+var szxru = f("createdTime", &idCf6, nil, nil, ks, &ezxru)
+var sERZn = f("arn", &iF0f3, nil, nil, ks, &eERZn)
+var seEbB = f("eventOrchestration", &iLMnA, &mLMnA, nil, kT, &eeEbB)
+var ssGCa = s(&isGCa, &msGCa, nil, kL, &esGCa)
+var s3i9l = f("member", &iTc7z, &mTc7z, &t5, kT, &e3i9l)
+var suDOz = s(&iuDOz, nil, nil, ki, &euDOz)
+var sf5PP = s(&if5PP, &mf5PP, nil, kM, &ef5PP)
+var s1aQv = f("key", &iDDhw, nil, nil, ks, &e1aQv)
+var s73zW = f("value", &iXs45, nil, &t5, ks, &e73zW)
+var sDSvs = s(&iDSvs, &mDSvs, nil, kT, &eDSvs)
+var spAsW = f("name", &iZymz, nil, &t5, ks, &epAsW)
+var svHYU = f("value", &iZymz, nil, &t5, ks, &evHYU)
+var sWIWa = f("source", &iZymz, nil, &t5, ks, &eWIWa)
+var sNG1X = s(&iNG1X, &mNG1X, nil, kT, &eNG1X)
+var ssNfD = f("dataLocation", &iT49S, nil, nil, ks, &esNfD)
+var sFeEO = f("dataAccessRoleArn", &i8jhs, nil, nil, ks, &eFeEO)
+var sQF2c = s(&iQF2c, &mQF2c, nil, kT, &eQF2c)
+var sdqcC = f("modelEndpoint", &i3cUl, nil, nil, ks, &edqcC)
+var sCuEx = f("modelSource", &i4FsR, &m4FsR, nil, ke, &eCuEx)
+var sfjQp = f("invokeModelEndpointRoleArn", &i3cUl, nil, nil, ks, &efjQp)
+var se59m = f("inputConfiguration", &ipY8C, &mpY8C, nil, kT, &ee59m)
+var swRKV = f("outputConfiguration", &i85An, &m85An, nil, kT, &ewRKV)
+var s5MQe = f("modelEndpointStatus", &i9xww, &m9xww, nil, ke, &e5MQe)
+var sjfcV = f("lastUpdatedTime", &idCf6, nil, nil, ks, &ejfcV)
+var sRGHe = f("createdTime", &idCf6, nil, nil, ks, &eRGHe)
+var seNtk = f("arn", &iF0f3, nil, nil, ks, &eeNtk)
+var sxvDZ = s(&ixvDZ, &mxvDZ, &t3, kM, &exvDZ)
+var sUJJy = f("key", &iYBUJ, nil, nil, ks, &eUJJy)
+var spGBt = f("value", &i7f4j, &m7f4j, nil, kT, &epGBt)
+var srifh = s(&irifh, &mrifh, nil, kL, &erifh)
+var s6X8r = f("member", &iQF2c, &mQF2c, nil, kT, &e6X8r)
+var sfvO6 = s(&ifvO6, &mfvO6, nil, kT, &efvO6)
+var sq3Wt = f("externalModel", &ibYH3, &mbYH3, nil, kT, &eq3Wt)
+var sdyPw = f("outputs", &iuQxz, &muQxz, nil, kM, &edyPw)
+var suQxz = s(&iuQxz, &muQxz, nil, kM, &euQxz)
+var soz2e = f("key", &i3cUl, nil, nil, ks, &eoz2e)
+var sJ8wE = f("value", &i3cUl, nil, nil, ks, &eJ8wE)
+var s8KpA = s(&i8KpA, nil, nil, ki, &e8KpA)
+var sbYH3 = s(&ibYH3, &mbYH3, nil, kT, &ebYH3)
+var ssPaK = f("modelEndpoint", &i3cUl, nil, nil, ks, &esPaK)
+var s40bH = f("modelSource", &i4FsR, &m4FsR, nil, ke, &e40bH)
+var sY7SP = s(&iY7SP, &mY7SP, nil, kT, &eY7SP)
+var s4wAd = f("fieldName", &i3cUl, nil, nil, ks, &e4wAd)
+var s8xXJ = f("identifier", &i3cUl, nil, nil, ks, &e8xXJ)
+var s31sw = f("title", &i3cUl, nil, nil, ks, &e31sw)
+var sNSmy = f("content", &i3cUl, nil, nil, ks, &eNSmy)
+var sn3j7 = f("type", &i3cUl, nil, nil, ks, &en3j7)
+var sG2US = s(&iG2US, &mG2US, nil, kL, &eG2US)
+var ssdPZ = f("member", &iY7SP, &mY7SP, nil, kT, &esdPZ)
+var spoGS = s(&ipoGS, &mpoGS, nil, kT, &epoGS)
+var smpUb = f("title", &i3cUl, nil, nil, ks, &empUb)
+var sPNma = f("content", &i3cUl, nil, nil, ks, &ePNma)
+var symmO = f("type", &i3cUl, nil, nil, ks, &eymmO)
+var sKzqo = s(&iKzqo, &mKzqo, nil, kL, &eKzqo)
+var solYq = f("member", &ipoGS, &mpoGS, nil, kT, &eolYq)
+var sC9aO = s(&iC9aO, &mC9aO, nil, kT, &eC9aO)
+var szndF = f("value", &ibtsM, nil, nil, ks, &ezndF)
+var sbtsM = s(&ibtsM, nil, nil, ks, &ebtsM)
+var sSox6 = s(&iSox6, nil, nil, kf, &eSox6)
+var sLVxO = s(&iLVxO, nil, nil, ks, &eLVxO)
+var sF0f3 = s(&iF0f3, nil, nil, ks, &eF0f3)
+var s8jhs = s(&i8jhs, nil, nil, ks, &e8jhs)
+var sm5br = s(&im5br, nil, nil, ks, &em5br)
+var sh99k = s(&ih99k, &mh99k, nil, kT, &eh99k)
+var sbk9u = f("ingestedEventsTimeWindow", &idNlR, &mdNlR, nil, kT, &ebk9u)
+var sKPIs = s(&iKPIs, &mKPIs, nil, kT, &eKPIs)
+var sFd37 = f("numberOfEvents", &ihAv0, nil, nil, kl, &eFd37)
+var s6QE2 = f("eventDataSizeInBytes", &ihAv0, nil, nil, kl, &e6QE2)
+var saKkg = f("leastRecentEvent", &idCf6, nil, nil, ks, &eaKkg)
+var s15Cn = f("mostRecentEvent", &idCf6, nil, nil, ks, &e15Cn)
+var s2jC1 = f("lastUpdatedTime", &idCf6, nil, nil, ks, &e2jC1)
+var sdNlR = s(&idNlR, &mdNlR, nil, kT, &edNlR)
+var sAPZ5 = f("startTime", &idCf6, nil, nil, ks, &eAPZ5)
+var shSUw = f("endTime", &idCf6, nil, nil, ks, &ehSUw)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sTcVX = s(&iTcVX, nil, nil, ki, &eTcVX)
+var sw1MU = s(&iw1MU, &mw1MU, &t6, kT, &ew1MU)
+var sFXmQ = f("message", &i3cUl, nil, nil, ks, &eFXmQ)
+var sbfTT = s(&ibfTT, &mbfTT, nil, kM, &ebfTT)
+var slJpj = f("key", &i3cUl, nil, nil, ks, &elJpj)
+var somad = f("value", &i3cUl, nil, nil, ks, &eomad)
+var susF9 = s(&iusF9, nil, nil, ks, &eusF9)
+var sY8Pv = s(&iY8Pv, &mY8Pv, nil, kT, &eY8Pv)
+var spGgI = f("kmsEncryptionKeyArn", &iusF9, nil, nil, ks, &epGgI)
+var sohTT = s(&iohTT, &mohTT, nil, kT, &eohTT)
+var sKsM3 = f("name", &i3cUl, nil, nil, ks, &eKsM3)
+var sNvTo = f("description", &ip4qz, nil, nil, ks, &eNvTo)
+var sRT9k = f("lastUpdatedTime", &idCf6, nil, nil, ks, &eRT9k)
+var sCTPw = f("createdTime", &idCf6, nil, nil, ks, &eCTPw)
+var sPrxu = f("arn", &iF0f3, nil, nil, ks, &ePrxu)
+var s17ZU = s(&i17ZU, &m17ZU, nil, kL, &e17ZU)
+var sc5uR = f("member", &iohTT, &mohTT, nil, kT, &ec5uR)
+var sqSc7 = s(&iqSc7, &mqSc7, nil, kM, &eqSc7)
+var s40z4 = f("key", &i3cUl, nil, nil, ks, &e40z4)
+var sx7Aw = f("value", &iQZo4, &mQZo4, nil, kL, &ex7Aw)
+var sEtSl = s(&iEtSl, &mEtSl, nil, kT, &eEtSl)
+var sLpEE = f("labelMapper", &iqSc7, &mqSc7, nil, kM, &eLpEE)
+var sSva0 = f("unlabeledEventsTreatment", &ioltQ, &moltQ, nil, ke, &eSva0)
+var sIHJS = s(&iIHJS, nil, nil, ki, &eIHJS)
+var sGwaT = s(&iGwaT, &mGwaT, nil, ke, &eGwaT)
+var sf2Of = f("DETECTORPL", &pUnit, nil, nil, kT, &ef2Of)
+var swVJO = s(&iwVJO, &mwVJO, nil, kL, &ewVJO)
+var s29Tv = f("member", &iL23V, &mL23V, nil, kT, &e29Tv)
+var sdaB1 = s(&idaB1, &mdaB1, nil, kL, &edaB1)
+var sME63 = f("member", &ivKEA, &mvKEA, nil, kT, &eME63)
+var si3g3 = s(&ii3g3, &mi3g3, nil, kL, &ei3g3)
+var szPVn = f("member", &ianCn, &manCn, &t5, kT, &ezPVn)
+var sdGLg = s(&idGLg, &mdGLg, nil, kL, &edGLg)
+var s3hHT = f("member", &izSyr, &mzSyr, nil, kT, &e3hHT)
+var s9DDb = s(&i9DDb, &m9DDb, nil, kL, &e9DDb)
+var sqVWz = f("member", &ifJmD, &mfJmD, nil, kT, &eqVWz)
+var sLxJs = s(&iLxJs, &mLxJs, nil, kL, &eLxJs)
+var ssfr9 = f("member", &iOb8G, &mOb8G, nil, kT, &esfr9)
+var sXX1a = s(&iXX1a, &mXX1a, nil, kL, &eXX1a)
+var sbIA9 = f("member", &iDSvs, &mDSvs, nil, kT, &ebIA9)
+var s3ejC = s(&i3ejC, &m3ejC, nil, kL, &e3ejC)
+var scsxQ = f("member", &ifvO6, &mfvO6, nil, kT, &ecsxQ)
+var sSMDO = s(&iSMDO, &mSMDO, nil, kL, &eSMDO)
+var sr5wp = f("member", &i1TYw, &m1TYw, nil, kT, &er5wp)
+var sITCw = s(&iITCw, &mITCw, nil, kL, &eITCw)
+var sSYLQ = f("member", &ihHGg, &mhHGg, nil, kT, &eSYLQ)
+var s8AO9 = s(&i8AO9, &m8AO9, nil, kL, &e8AO9)
+var swan9 = f("member", &izgcO, &mzgcO, nil, kT, &ewan9)
+var sHRX4 = s(&iHRX4, &mHRX4, nil, kL, &eHRX4)
+var sgoH5 = f("member", &iOt0d, &mOt0d, nil, kT, &egoH5)
+var sZBpB = s(&iZBpB, &mZBpB, nil, kL, &eZBpB)
+var sCnT5 = f("member", &ibWpU, &mbWpU, nil, kT, &eCnT5)
+var sQZo4 = s(&iQZo4, &mQZo4, nil, kL, &eQZo4)
+var sITkh = f("member", &i3cUl, nil, nil, ks, &eITkh)
+var sD4Jj = s(&iD4Jj, &mD4Jj, nil, kL, &eD4Jj)
+var svIXE = f("member", &iHuag, &mHuag, nil, kT, &evIXE)
+var suZH7 = s(&iuZH7, nil, nil, ki, &euZH7)
+var s1D98 = s(&i1D98, nil, nil, ki, &e1D98)
+var sieBh = s(&iieBh, &mieBh, nil, ke, &eieBh)
+var sP9gk = f("REPLACE", &pUnit, nil, nil, kT, &eP9gk)
+var sK3gX = f("APPEND", &pUnit, nil, nil, kT, &eK3gX)
+var soDje = f("REMOVE", &pUnit, nil, nil, kT, &eoDje)
+var s1TYw = s(&i1TYw, &m1TYw, nil, kT, &e1TYw)
+var sB6uZ = f("variableName", &i3cUl, nil, nil, ks, &eB6uZ)
+var sbllX = f("variableType", &i3cUl, nil, nil, ks, &ebllX)
+var skPG6 = f("variableImportance", &iSox6, nil, nil, kf, &ekPG6)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sGM50 = s(&iGM50, &mGM50, &t3, kM, &eGM50)
+var soSR5 = f("key", &i3cUl, nil, nil, ks, &eoSR5)
+var sAZ4w = f("value", &i3cUl, nil, nil, ks, &eAZ4w)
+var srJi6 = s(&irJi6, &mrJi6, nil, kT, &erJi6)
+var s64kb = f("fpr", &iSox6, nil, nil, kf, &e64kb)
+var sV9kh = f("precision", &iSox6, nil, nil, kf, &eV9kh)
+var sRW2I = f("tpr", &iSox6, nil, nil, kf, &eRW2I)
+var sxOQO = f("threshold", &iSox6, nil, nil, kf, &exOQO)
+var sczkw = s(&iczkw, &mczkw, nil, kL, &eczkw)
+var sNgHd = f("member", &irJi6, &mrJi6, nil, kT, &eNgHd)
+var sl9pL = s(&il9pL, &ml9pL, nil, kT, &el9pL)
+var srUuy = f("modelId", &ieGYs, nil, nil, ks, &erUuy)
+var sw5F7 = f("modelType", &iyWSc, &myWSc, nil, ke, &ew5F7)
+var sR7sA = f("description", &ip4qz, nil, nil, ks, &eR7sA)
+var s6kei = f("eventTypeName", &i3cUl, nil, nil, ks, &e6kei)
+var sHK9P = f("createdTime", &idCf6, nil, nil, ks, &eHK9P)
+var sHYIx = f("lastUpdatedTime", &idCf6, nil, nil, ks, &eHYIx)
+var saYaM = f("arn", &iF0f3, nil, nil, ks, &eaYaM)
+var s7f4j = s(&i7f4j, &m7f4j, nil, kT, &e7f4j)
+var sFtp9 = f("byteBuffer", &imMNE, nil, nil, kb, &eFtp9)
+var sbgme = f("contentType", &iVe6M, nil, nil, ks, &ebgme)
+var s9xww = s(&i9xww, &m9xww, nil, ke, &e9xww)
+var sWa3X = f("ASSOCIATED", &pUnit, nil, nil, kT, &eWa3X)
+var se5Dr = f("DISSOCIATED", &pUnit, nil, nil, kT, &ee5Dr)
+var seGYs = s(&ieGYs, nil, nil, ks, &eeGYs)
+var spY8C = s(&ipY8C, &mpY8C, nil, kT, &epY8C)
+var sDf5P = f("eventTypeName", &im5br, nil, nil, ks, &eDf5P)
+var sBReO = f("format", &iKGgX, &mKGgX, nil, ke, &eBReO)
+var sdx9R = f("useEventVariables", &iyx8Z, nil, nil, kz, &edx9R)
+var suqsZ = f("jsonInputTemplate", &ixF9I, nil, nil, ks, &euqsZ)
+var sYXPU = f("csvInputTemplate", &ixF9I, nil, nil, ks, &eYXPU)
+var sKGgX = s(&iKGgX, &mKGgX, nil, ke, &eKGgX)
+var sFcqU = f("CSV", &pUnit, nil, nil, kT, &eFcqU)
+var su8Rt = f("JSON", &pUnit, nil, nil, kT, &eu8Rt)
+var sxF9I = s(&ixF9I, nil, nil, ks, &exF9I)
+var sY2c3 = s(&iY2c3, &mY2c3, nil, kL, &eY2c3)
+var swyym = f("member", &il9pL, &ml9pL, nil, kT, &ewyym)
+var s85An = s(&i85An, &m85An, nil, kT, &e85An)
+var sBxbC = f("format", &idGMe, &mdGMe, nil, ke, &eBxbC)
+var sZiRP = f("jsonKeyToVariableMap", &ibfTT, &mbfTT, nil, kM, &eZiRP)
+var sgKci = f("csvIndexToVariableMap", &ipCAL, &mpCAL, nil, kM, &egKci)
+var sdGMe = s(&idGMe, &mdGMe, nil, ke, &edGMe)
+var sMIt7 = f("CSV", &pUnit, nil, nil, kT, &eMIt7)
+var sf5YV = f("JSONLINES", &pUnit, nil, nil, kT, &ef5YV)
+var sLl1N = s(&iLl1N, &mLl1N, nil, kM, &eLl1N)
+var sRS4M = f("key", &i3cUl, nil, nil, ks, &eRS4M)
+var s2WvN = f("value", &iSox6, nil, nil, kf, &e2WvN)
+var shHGg = s(&ihHGg, &mhHGg, nil, kT, &ehHGg)
+var sBWjw = f("modelVersion", &iOt0d, &mOt0d, nil, kT, &eBWjw)
+var scLqj = f("scores", &iLl1N, &mLl1N, nil, kM, &ecLqj)
+var s34PG = s(&i34PG, nil, nil, ki, &e34PG)
+var s4FsR = s(&i4FsR, &m4FsR, nil, ke, &e4FsR)
+var sc8lo = f("SAGEMAKER", &pUnit, nil, nil, kT, &ec8lo)
+var syWSc = s(&iyWSc, &myWSc, nil, ke, &eyWSc)
+var sOVxm = f("ONLINE_FRAUD_INSIGHTS", &pUnit, nil, nil, kT, &eOVxm)
+var s9E42 = f("TRANSACTION_FRAUD_INSIGHTS", &pUnit, nil, nil, kT, &e9E42)
+var swjpi = f("ACCOUNT_TAKEOVER_INSIGHTS", &pUnit, nil, nil, kT, &ewjpi)
+var sOt0d = s(&iOt0d, &mOt0d, nil, kT, &eOt0d)
+var sIhA8 = f("modelId", &ieGYs, nil, nil, ks, &eIhA8)
+var sCiJj = f("modelType", &iyWSc, &myWSc, nil, ke, &eCiJj)
+var scP0M = f("modelVersionNumber", &iLVxO, nil, nil, ks, &ecP0M)
+var so4vD = f("arn", &iF0f3, nil, nil, ks, &eo4vD)
+var sJFcv = s(&iJFcv, &mJFcv, nil, kT, &eJFcv)
+var sTCg4 = f("modelId", &ieGYs, nil, nil, ks, &eTCg4)
+var skh7I = f("modelType", &iyWSc, &myWSc, nil, ke, &ekh7I)
+var slhjo = f("modelVersionNumber", &iLVxO, nil, nil, ks, &elhjo)
+var sV7SE = f("status", &i3cUl, nil, nil, ks, &eV7SE)
+var sGQxS = f("trainingDataSource", &ijVhW, &mjVhW, nil, ke, &eGQxS)
+var svRMq = f("trainingDataSchema", &iXgae, &mXgae, nil, kT, &evRMq)
+var st667 = f("externalEventsDetail", &iNG1X, &mNG1X, nil, kT, &et667)
+var sO8JC = f("ingestedEventsDetail", &ih99k, &mh99k, nil, kT, &eO8JC)
+var srjK3 = f("trainingResult", &ig4az, &mg4az, nil, kT, &erjK3)
+var sh6Hw = f("lastUpdatedTime", &idCf6, nil, nil, ks, &eh6Hw)
+var sKkeE = f("createdTime", &idCf6, nil, nil, ks, &eKkeE)
+var sMaLm = f("arn", &iF0f3, nil, nil, ks, &eMaLm)
+var saOot = f("trainingResultV2", &iM3fP, &mM3fP, nil, kT, &eaOot)
+var sUCAk = s(&iUCAk, &mUCAk, nil, kL, &eUCAk)
+var s0ndU = f("member", &iJFcv, &mJFcv, nil, kT, &e0ndU)
+var szgcO = s(&izgcO, &mzgcO, nil, kT, &ezgcO)
+var sOjuH = f("outputVariableName", &i3cUl, nil, nil, ks, &eOjuH)
+var s5dek = f("evaluationScore", &i3cUl, nil, nil, ks, &e5dek)
+var s4nNa = f("predictionExplanations", &iM1xf, &mM1xf, nil, kT, &e4nNa)
+var sJjUD = s(&iJjUD, &mJjUD, nil, ke, &eJjUD)
+var sSI1G = f("ACTIVE", &pUnit, nil, nil, kT, &eSI1G)
+var sbHnv = f("INACTIVE", &pUnit, nil, nil, kT, &ebHnv)
+var sIk8H = f("TRAINING_CANCELLED", &pUnit, nil, nil, kT, &eIk8H)
+var swLhV = s(&iwLhV, &mwLhV, nil, kL, &ewLhV)
+var s2WZI = f("member", &i3cUl, nil, nil, ks, &e2WZI)
+var s0qW6 = s(&i0qW6, nil, nil, ks, &e0qW6)
+var sw5Wn = s(&iw5Wn, nil, nil, ks, &ew5Wn)
+var sklqI = s(&iklqI, &mklqI, nil, kL, &eklqI)
+var sA1pZ = f("member", &i3cUl, nil, nil, ks, &eA1pZ)
+var syz4b = s(&iyz4b, &myz4b, nil, kT, &eyz4b)
+var siia8 = f("fpr", &iSox6, nil, nil, kf, &eiia8)
+var soNqQ = f("precision", &iSox6, nil, nil, kf, &eoNqQ)
+var s78uK = f("tpr", &iSox6, nil, nil, kf, &e78uK)
+var sOxD1 = f("threshold", &iSox6, nil, nil, kf, &eOxD1)
+var s3Zj9 = s(&i3Zj9, &m3Zj9, nil, kL, &e3Zj9)
+var suq4L = f("member", &iyz4b, &myz4b, nil, kT, &euq4L)
+var skSPn = s(&ikSPn, &mkSPn, nil, kT, &ekSPn)
+var sPS8Q = f("auc", &iSox6, nil, nil, kf, &ePS8Q)
+var sl4lo = f("uncertaintyRange", &iHfTm, &mHfTm, nil, kT, &el4lo)
+var sauzi = s(&iauzi, &mauzi, nil, kT, &eauzi)
+var s7Uyp = f("metricDataPoints", &i3Zj9, &m3Zj9, nil, kL, &e7Uyp)
+var soPPJ = f("modelPerformance", &ikSPn, &mkSPn, nil, kT, &eoPPJ)
+var sFejq = s(&iFejq, &mFejq, nil, kT, &eFejq)
+var sUf7O = f("name", &im5br, nil, nil, ks, &eUf7O)
+var s54qE = f("description", &ip4qz, nil, nil, ks, &e54qE)
+var shmux = f("lastUpdatedTime", &idCf6, nil, nil, ks, &ehmux)
+var s8Zj4 = f("createdTime", &idCf6, nil, nil, ks, &e8Zj4)
+var sGNWb = f("arn", &iF0f3, nil, nil, ks, &eGNWb)
+var siWTM = s(&iiWTM, &miWTM, nil, kL, &eiWTM)
+var su6YD = f("member", &iFejq, &mFejq, nil, kT, &eu6YD)
+var s9k3b = s(&i9k3b, nil, nil, ki, &e9k3b)
+var sM1xf = s(&iM1xf, &mM1xf, nil, kT, &eM1xf)
+var s4Cj5 = f("variableImpactExplanations", &iD4Jj, &mD4Jj, nil, kL, &e4Cj5)
+var swbMJ = f("aggregatedVariablesImpactExplanations", &idaB1, &mdaB1, nil, kL, &ewbMJ)
+var s8SiN = s(&i8SiN, &m8SiN, nil, kT, &e8SiN)
+var sqsrp = f("startTime", &idCf6, nil, nil, ks, &eqsrp)
+var sJvXt = f("endTime", &idCf6, nil, nil, ks, &eJvXt)
+var svunP = s(&ivunP, &mvunP, &t7, kT, &evunP)
+var szfzD = f("message", &i3cUl, nil, nil, ks, &ezfzD)
+var sZr70 = s(&iZr70, &mZr70, &t4, kT, &eZr70)
+var sdwfM = f("message", &i3cUl, nil, nil, ks, &edwfM)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
+var sm2xP = f("detectorId", &im5br, nil, nil, ks, &em2xP)
+var s50Rd = f("ruleId", &im5br, nil, nil, ks, &e50Rd)
+var sjWF5 = f("ruleVersion", &iAsYM, nil, nil, ks, &ejWF5)
+var szRnO = s(&izRnO, &mzRnO, nil, kT, &ezRnO)
+var s8siQ = f("ruleId", &im5br, nil, nil, ks, &e8siQ)
+var sQVBZ = f("description", &ip4qz, nil, nil, ks, &eQVBZ)
+var sSIMU = f("detectorId", &im5br, nil, nil, ks, &eSIMU)
+var sKCJt = f("ruleVersion", &iAsYM, nil, nil, ks, &eKCJt)
+var s6DJZ = f("expression", &iKa6D, nil, &t5, ks, &e6DJZ)
+var s2Jk8 = f("language", &iGwaT, &mGwaT, nil, ke, &e2Jk8)
+var s2XSU = f("outcomes", &iklqI, &mklqI, nil, kL, &e2XSU)
+var suA84 = f("lastUpdatedTime", &idCf6, nil, nil, ks, &euA84)
+var sBdOM = f("createdTime", &idCf6, nil, nil, ks, &eBdOM)
+var sLO2g = f("arn", &iF0f3, nil, nil, ks, &eLO2g)
+var stkjK = s(&itkjK, &mtkjK, nil, kL, &etkjK)
+var sTZDD = f("member", &izRnO, &mzRnO, nil, kT, &eTZDD)
+var sG5eA = s(&iG5eA, &mG5eA, nil, ke, &eG5eA)
+var sF3BN = f("ALL_MATCHED", &pUnit, nil, nil, kT, &eF3BN)
+var ss3sL = f("FIRST_MATCHED", &pUnit, nil, nil, kT, &es3sL)
+var sKa6D = s(&iKa6D, nil, &t3, ks, &eKa6D)
+var sak75 = s(&iak75, &mak75, nil, kL, &eak75)
+var sQnRI = f("member", &iBU3s, &mBU3s, nil, kT, &eQnRI)
+var sbWpU = s(&ibWpU, &mbWpU, nil, kT, &ebWpU)
+var stuR4 = f("ruleId", &i3cUl, nil, nil, ks, &etuR4)
+var sRNbN = f("outcomes", &iQZo4, &mQZo4, nil, kL, &eRNbN)
+var shVT3 = s(&ihVT3, nil, nil, ki, &ehVT3)
+var sT49S = s(&iT49S, nil, nil, ks, &eT49S)
+var sYBUJ = s(&iYBUJ, nil, nil, ks, &eYBUJ)
+var sZymz = s(&iZymz, nil, &t3, ks, &eZymz)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &ij4TH, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iqYzj, nil, nil, ks, &eLq6I)
+var sj4TH = s(&ij4TH, nil, nil, ks, &ej4TH)
+var sywiR = s(&iywiR, &mywiR, nil, kL, &eywiR)
+var sjyAx = f("member", &ij4TH, nil, nil, ks, &ejyAx)
+var s0lGB = s(&i0lGB, &m0lGB, nil, kL, &e0lGB)
+var s2mkg = f("member", &i40B7, &m40B7, nil, kT, &e2mkg)
+var sa0KA = s(&ia0KA, nil, nil, ki, &ea0KA)
+var sqYzj = s(&iqYzj, nil, nil, ks, &eqYzj)
+var swf4Q = s(&iwf4Q, &mwf4Q, nil, kT, &ewf4Q)
+var sNr5r = f("fpr", &iSox6, nil, nil, kf, &eNr5r)
+var sI0Ba = f("precision", &iSox6, nil, nil, kf, &eI0Ba)
+var swANF = f("tpr", &iSox6, nil, nil, kf, &ewANF)
+var s9VSC = f("threshold", &iSox6, nil, nil, kf, &e9VSC)
+var sAxxG = s(&iAxxG, &mAxxG, nil, kL, &eAxxG)
+var shsmi = f("member", &iwf4Q, &mwf4Q, nil, kT, &ehsmi)
+var s5QF7 = s(&i5QF7, &m5QF7, nil, kT, &e5QF7)
+var sXIJH = f("auc", &iSox6, nil, nil, kf, &eXIJH)
+var sszDZ = f("uncertaintyRange", &iHfTm, &mHfTm, nil, kT, &eszDZ)
+var sRBUD = s(&iRBUD, &mRBUD, nil, kT, &eRBUD)
+var soz5R = f("metricDataPoints", &iAxxG, &mAxxG, nil, kL, &eoz5R)
+var suoCr = f("modelPerformance", &i5QF7, &m5QF7, nil, kT, &euoCr)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var sJb8b = f("message", &i3cUl, nil, nil, ks, &eJb8b)
+var sdCf6 = s(&idCf6, nil, nil, ks, &edCf6)
+var sXgae = s(&iXgae, &mXgae, nil, kT, &eXgae)
+var s582A = f("modelVariables", &iQZo4, &mQZo4, nil, kL, &e582A)
+var sFKXl = f("labelSchema", &iEtSl, &mEtSl, nil, kT, &eFKXl)
+var sjVhW = s(&ijVhW, &mjVhW, nil, ke, &ejVhW)
+var sNtps = f("EXTERNAL_EVENTS", &pUnit, nil, nil, kT, &eNtps)
+var szeqr = f("INGESTED_EVENTS", &pUnit, nil, nil, kT, &ezeqr)
+var s48Fm = s(&i48Fm, &m48Fm, nil, kT, &e48Fm)
+var sZQSm = f("auc", &iSox6, nil, nil, kf, &eZQSm)
+var sAv7d = f("metricDataPoints", &iczkw, &mczkw, nil, kL, &eAv7d)
+var sM6FM = s(&iM6FM, &mM6FM, nil, kT, &eM6FM)
+var sccyB = f("ofi", &iauzi, &mauzi, nil, kT, &eccyB)
+var s5DTY = f("tfi", &iRBUD, &mRBUD, nil, kT, &e5DTY)
+var sEiWx = f("ati", &icgDD, &mcgDD, nil, kT, &eEiWx)
+var sg4az = s(&ig4az, &mg4az, nil, kT, &eg4az)
+var sZKvH = f("dataValidationMetrics", &iPMF4, &mPMF4, nil, kT, &eZKvH)
+var sXZBI = f("trainingMetrics", &i48Fm, &m48Fm, nil, kT, &eXZBI)
+var sLioV = f("variableImportanceMetrics", &i78gy, &m78gy, nil, kT, &eLioV)
+var sM3fP = s(&iM3fP, &mM3fP, nil, kT, &eM3fP)
+var sKpIQ = f("dataValidationMetrics", &iPMF4, &mPMF4, nil, kT, &eKpIQ)
+var sVg96 = f("trainingMetricsV2", &iM6FM, &mM6FM, nil, kT, &eVg96)
+var sLkVl = f("variableImportanceMetrics", &i78gy, &m78gy, nil, kT, &eLkVl)
+var sTI1X = f("aggregatedVariablesImportanceMetrics", &ibL9G, &mbL9G, nil, kT, &eTI1X)
+var sHfTm = s(&iHfTm, &mHfTm, nil, kT, &eHfTm)
+var ssZkN = f("lowerBoundValue", &iSox6, nil, nil, kf, &esZkN)
+var su3C6 = f("upperBoundValue", &iSox6, nil, nil, kf, &eu3C6)
+var soltQ = s(&ioltQ, &moltQ, nil, ke, &eoltQ)
+var s2wsb = f("IGNORE", &pUnit, nil, nil, kT, &e2wsb)
+var sWNm9 = f("FRAUD", &pUnit, nil, nil, kT, &eWNm9)
+var s9Vee = f("LEGIT", &pUnit, nil, nil, kT, &e9Vee)
+var sODcp = f("AUTO", &pUnit, nil, nil, kT, &eODcp)
+var syx8Z = s(&iyx8Z, nil, nil, kz, &eyx8Z)
+var slr3c = s(&ilr3c, nil, nil, ks, &elr3c)
+var sOfYK = s(&iOfYK, &mOfYK, &t9, kT, &eOfYK)
+var sCVAt = f("message", &i3cUl, nil, nil, ks, &eCVAt)
+var siZMM = s(&iiZMM, &miZMM, nil, kT, &eiZMM)
+var sLECm = f("name", &i3cUl, nil, nil, ks, &eLECm)
+var sGP6w = f("dataType", &ireV2, &mreV2, nil, ke, &eGP6w)
+var shJcb = f("dataSource", &iVaEN, &mVaEN, nil, ke, &ehJcb)
+var smWLO = f("defaultValue", &i3cUl, nil, nil, ks, &emWLO)
+var sRQdV = f("description", &i3cUl, nil, nil, ks, &eRQdV)
+var sgAhY = f("variableType", &i3cUl, nil, nil, ks, &egAhY)
+var sj5nK = f("lastUpdatedTime", &idCf6, nil, nil, ks, &ej5nK)
+var s7yHM = f("createdTime", &idCf6, nil, nil, ks, &e7yHM)
+var sAkCF = f("arn", &iF0f3, nil, nil, ks, &eAkCF)
+var sg9jm = s(&ig9jm, &mg9jm, nil, kT, &eg9jm)
+var sTuuG = f("name", &i3cUl, nil, nil, ks, &eTuuG)
+var sYLMb = f("dataType", &i3cUl, nil, nil, ks, &eYLMb)
+var ss9M9 = f("dataSource", &i3cUl, nil, nil, ks, &es9M9)
+var sK1R4 = f("defaultValue", &i3cUl, nil, nil, ks, &eK1R4)
+var sMenf = f("description", &i3cUl, nil, nil, ks, &eMenf)
+var sjjfU = f("variableType", &i3cUl, nil, nil, ks, &ejjfU)
+var sYyX6 = s(&iYyX6, &mYyX6, nil, kL, &eYyX6)
+var sbwg1 = f("member", &ig9jm, &mg9jm, nil, kT, &ebwg1)
+var sHuag = s(&iHuag, &mHuag, nil, kT, &eHuag)
+var sQEw2 = f("eventVariableName", &i3cUl, nil, nil, ks, &eQEw2)
+var sE5QM = f("relativeImpact", &i3cUl, nil, nil, ks, &eE5QM)
+var sGBGi = f("logOddsImpact", &iSox6, nil, nil, kf, &eGBGi)
+var s78gy = s(&i78gy, &m78gy, nil, kT, &e78gy)
+var sddor = f("logOddsMetrics", &iSMDO, &mSMDO, nil, kL, &eddor)
+var scW6i = s(&icW6i, &mcW6i, nil, kL, &ecW6i)
+var sB57z = f("member", &iiZMM, &miZMM, nil, kT, &eB57z)
+var sDDhw = s(&iDDhw, nil, nil, ks, &eDDhw)
+var savoU = s(&iavoU, nil, nil, ki, &eavoU)
+var sJgnB = s(&iJgnB, nil, nil, ks, &eJgnB)
+var sXs45 = s(&iXs45, nil, &t3, ks, &eXs45)
+var sAsYM = s(&iAsYM, nil, nil, ks, &eAsYM)
+var sXyW8 = s(&iXyW8, &mXyW8, nil, kT, &eXyW8)
+var sjT0e = f("variableEntries", &iYyX6, &mYyX6, nil, kL, &ejT0e)
+var sGrGT = f("tags", &i0lGB, &m0lGB, nil, kL, &eGrGT)
+var sfeEY = s(&ifeEY, &mfeEY, nil, kT, &efeEY)
+var sS00B = f("errors", &ie0Ib, &me0Ib, nil, kL, &eS00B)
+var sMiOj = s(&iMiOj, &mMiOj, nil, kT, &eMiOj)
+var sDXWA = f("names", &iwLhV, &mwLhV, nil, kL, &eDXWA)
+var sSYCp = s(&iSYCp, &mSYCp, nil, kT, &eSYCp)
+var s2Epz = f("variables", &icW6i, &mcW6i, nil, kL, &e2Epz)
+var sAdQD = f("errors", &iBVFn, &mBVFn, nil, kL, &eAdQD)
+var sP4PO = s(&iP4PO, &mP4PO, nil, kT, &eP4PO)
+var sftV4 = f("jobId", &im5br, nil, nil, ks, &eftV4)
+var s7n1c = s(&i7n1c, nil, nil, kT, &e7n1c)
+var slLZF = s(&ilLZF, &mlLZF, nil, kT, &elLZF)
+var sCeiR = f("jobId", &im5br, nil, nil, ks, &eCeiR)
+var s1SDZ = s(&i1SDZ, nil, nil, kT, &e1SDZ)
+var sqkh3 = s(&iqkh3, &mqkh3, nil, kT, &eqkh3)
+var sfvir = f("jobId", &im5br, nil, nil, ks, &efvir)
+var saYzm = f("inputPath", &iT49S, nil, nil, ks, &eaYzm)
+var sqqqG = f("outputPath", &iT49S, nil, nil, ks, &eqqqG)
+var suZSu = f("eventTypeName", &im5br, nil, nil, ks, &euZSu)
+var siLdK = f("iamRoleArn", &i8jhs, nil, nil, ks, &eiLdK)
+var sBsJ3 = f("tags", &i0lGB, &m0lGB, nil, kL, &eBsJ3)
+var sSHb3 = s(&iSHb3, nil, nil, kT, &eSHb3)
+var s337A = s(&i337A, &m337A, nil, kT, &e337A)
+var smowI = f("jobId", &im5br, nil, nil, ks, &emowI)
+var sLKsr = f("inputPath", &iT49S, nil, nil, ks, &eLKsr)
+var sr8wo = f("outputPath", &iT49S, nil, nil, ks, &er8wo)
+var shojg = f("eventTypeName", &im5br, nil, nil, ks, &ehojg)
+var sotTq = f("detectorName", &im5br, nil, nil, ks, &eotTq)
+var s8544 = f("detectorVersion", &iAsYM, nil, nil, ks, &e8544)
+var suK0x = f("iamRoleArn", &i8jhs, nil, nil, ks, &euK0x)
+var sOxXo = f("tags", &i0lGB, &m0lGB, nil, kL, &eOxXo)
+var sIVeN = s(&iIVeN, nil, nil, kT, &eIVeN)
+var sTBSG = s(&iTBSG, &mTBSG, nil, kT, &eTBSG)
+var sOxZC = f("detectorId", &im5br, nil, nil, ks, &eOxZC)
+var smWgm = f("description", &ip4qz, nil, nil, ks, &emWgm)
+var sRROU = f("externalModelEndpoints", &iQZo4, &mQZo4, nil, kL, &eRROU)
+var sF23F = f("rules", &iak75, &mak75, nil, kL, &eF23F)
+var sLe5n = f("modelVersions", &iHRX4, &mHRX4, nil, kL, &eLe5n)
+var s3ezo = f("ruleExecutionMode", &iG5eA, &mG5eA, nil, ke, &e3ezo)
+var sETsX = f("tags", &i0lGB, &m0lGB, nil, kL, &eETsX)
+var sYIMd = s(&iYIMd, &mYIMd, nil, kT, &eYIMd)
+var sUas6 = f("detectorId", &im5br, nil, nil, ks, &eUas6)
+var s6w8Y = f("detectorVersionId", &iAsYM, nil, nil, ks, &e6w8Y)
+var szYIR = f("status", &i0WOi, &m0WOi, nil, ke, &ezYIR)
+var s3bdk = s(&i3bdk, &m3bdk, nil, kT, &e3bdk)
+var sJKVI = f("name", &iw5Wn, nil, nil, ks, &eJKVI)
+var sDmOZ = f("elements", &iabmA, &mabmA, nil, kL, &eDmOZ)
+var s2qek = f("variableType", &iJgnB, nil, nil, ks, &e2qek)
+var ss5JV = f("description", &ip4qz, nil, nil, ks, &es5JV)
+var snrKb = f("tags", &i0lGB, &m0lGB, nil, kL, &enrKb)
+var spmip = s(&ipmip, nil, nil, kT, &epmip)
+var swMMi = s(&iwMMi, &mwMMi, nil, kT, &ewMMi)
+var sE5QY = f("modelId", &ieGYs, nil, nil, ks, &eE5QY)
+var sEVLC = f("modelType", &iyWSc, &myWSc, nil, ke, &eEVLC)
+var sCuNo = f("description", &ip4qz, nil, nil, ks, &eCuNo)
+var sf2zH = f("eventTypeName", &i3cUl, nil, nil, ks, &ef2zH)
+var sMuSH = f("tags", &i0lGB, &m0lGB, nil, kL, &eMuSH)
+var sTODL = s(&iTODL, nil, nil, kT, &eTODL)
+var sh0pc = s(&ih0pc, &mh0pc, nil, kT, &eh0pc)
+var sRN7C = f("modelId", &ieGYs, nil, nil, ks, &eRN7C)
+var svLVW = f("modelType", &iyWSc, &myWSc, nil, ke, &evLVW)
+var sMpPN = f("trainingDataSource", &ijVhW, &mjVhW, nil, ke, &eMpPN)
+var syEBf = f("trainingDataSchema", &iXgae, &mXgae, nil, kT, &eyEBf)
+var sRZar = f("externalEventsDetail", &iNG1X, &mNG1X, nil, kT, &eRZar)
+var sxAjF = f("ingestedEventsDetail", &ih99k, &mh99k, nil, kT, &exAjF)
+var sga43 = f("tags", &i0lGB, &m0lGB, nil, kL, &ega43)
+var sUAPP = s(&iUAPP, &mUAPP, nil, kT, &eUAPP)
+var sGur7 = f("modelId", &ieGYs, nil, nil, ks, &eGur7)
+var sEiEY = f("modelType", &iyWSc, &myWSc, nil, ke, &eEiEY)
+var s8xOA = f("modelVersionNumber", &iLVxO, nil, nil, ks, &e8xOA)
+var sHiH3 = f("status", &i3cUl, nil, nil, ks, &eHiH3)
+var suM6h = s(&iuM6h, &muM6h, nil, kT, &euM6h)
+var sRKfy = f("ruleId", &im5br, nil, nil, ks, &eRKfy)
+var sMiCh = f("detectorId", &im5br, nil, nil, ks, &eMiCh)
+var smbGG = f("description", &ip4qz, nil, nil, ks, &embGG)
+var sTtCH = f("expression", &iKa6D, nil, &t5, ks, &eTtCH)
+var stpUl = f("language", &iGwaT, &mGwaT, nil, ke, &etpUl)
+var szRsm = f("outcomes", &iklqI, &mklqI, nil, kL, &ezRsm)
+var s0YQo = f("tags", &i0lGB, &m0lGB, nil, kL, &e0YQo)
+var sAeQ8 = s(&iAeQ8, &mAeQ8, nil, kT, &eAeQ8)
+var sGUHV = f("rule", &iBU3s, &mBU3s, nil, kT, &eGUHV)
+var sUS7U = s(&iUS7U, &mUS7U, nil, kT, &eUS7U)
+var sg7Wi = f("name", &i3cUl, nil, nil, ks, &eg7Wi)
+var sSQO3 = f("dataType", &ireV2, &mreV2, nil, ke, &eSQO3)
+var sIdNU = f("dataSource", &iVaEN, &mVaEN, nil, ke, &eIdNU)
+var sO50c = f("defaultValue", &i3cUl, nil, nil, ks, &eO50c)
+var suiZD = f("description", &i3cUl, nil, nil, ks, &euiZD)
+var sTLyC = f("variableType", &i3cUl, nil, nil, ks, &eTLyC)
+var sCPzh = f("tags", &i0lGB, &m0lGB, nil, kL, &eCPzh)
+var soOSp = s(&ioOSp, nil, nil, kT, &eoOSp)
+var suBj3 = s(&iuBj3, &muBj3, nil, kT, &euBj3)
+var sSuPo = f("jobId", &im5br, nil, nil, ks, &eSuPo)
+var sT6T5 = s(&iT6T5, nil, nil, kT, &eT6T5)
+var sLl2g = s(&iLl2g, &mLl2g, nil, kT, &eLl2g)
+var sIKH9 = f("jobId", &im5br, nil, nil, ks, &eIKH9)
+var sJNyR = s(&iJNyR, nil, nil, kT, &eJNyR)
+var ss6KX = s(&is6KX, &ms6KX, nil, kT, &es6KX)
+var s4EOo = f("detectorId", &im5br, nil, nil, ks, &e4EOo)
+var sSYcs = s(&iSYcs, nil, nil, kT, &eSYcs)
+var s9nEj = s(&i9nEj, &m9nEj, nil, kT, &e9nEj)
+var sInFA = f("detectorId", &im5br, nil, nil, ks, &eInFA)
+var syh5Y = f("detectorVersionId", &iAsYM, nil, nil, ks, &eyh5Y)
+var s7vmj = s(&i7vmj, nil, nil, kT, &e7vmj)
+var spg5u = s(&ipg5u, &mpg5u, nil, kT, &epg5u)
+var sW0ds = f("name", &im5br, nil, nil, ks, &eW0ds)
+var sJ1Vi = s(&iJ1Vi, nil, nil, kT, &eJ1Vi)
+var s8Slf = s(&i8Slf, &m8Slf, nil, kT, &e8Slf)
+var sFY5m = f("eventId", &im5br, nil, nil, ks, &eFY5m)
+var s0ehA = f("eventTypeName", &im5br, nil, nil, ks, &e0ehA)
+var sjrHk = f("deleteAuditHistory", &igiLj, nil, nil, kz, &ejrHk)
+var s3PHj = s(&i3PHj, nil, nil, kT, &e3PHj)
+var sEalj = s(&iEalj, &mEalj, nil, kT, &eEalj)
+var sCuVt = f("eventTypeName", &im5br, nil, nil, ks, &eCuVt)
+var sGdQO = s(&iGdQO, &mGdQO, nil, kT, &eGdQO)
+var sJsC2 = f("eventTypeName", &im5br, nil, nil, ks, &eJsC2)
+var sVMIj = f("eventsDeletionStatus", &i3cUl, nil, nil, ks, &eVMIj)
+var s7Pzk = s(&i7Pzk, &m7Pzk, nil, kT, &e7Pzk)
+var sHyZ4 = f("name", &im5br, nil, nil, ks, &eHyZ4)
+var sV3HI = s(&iV3HI, nil, nil, kT, &eV3HI)
+var sa5m6 = s(&ia5m6, &ma5m6, nil, kT, &ea5m6)
+var sXNCy = f("modelEndpoint", &iYBUJ, nil, nil, ks, &eXNCy)
+var sxfTs = s(&ixfTs, nil, nil, kT, &exfTs)
+var sa1L2 = s(&ia1L2, &ma1L2, nil, kT, &ea1L2)
+var szCgN = f("name", &im5br, nil, nil, ks, &ezCgN)
+var s7cYc = s(&i7cYc, nil, nil, kT, &e7cYc)
+var s5SBM = s(&i5SBM, &m5SBM, nil, kT, &e5SBM)
+var sikQ2 = f("name", &iw5Wn, nil, nil, ks, &eikQ2)
+var sKiqV = s(&iKiqV, nil, nil, kT, &eKiqV)
+var sGeyo = s(&iGeyo, &mGeyo, nil, kT, &eGeyo)
+var sYDFQ = f("modelId", &ieGYs, nil, nil, ks, &eYDFQ)
+var sA7ZO = f("modelType", &iyWSc, &myWSc, nil, ke, &eA7ZO)
+var sJ3K5 = s(&iJ3K5, nil, nil, kT, &eJ3K5)
+var sXi0a = s(&iXi0a, &mXi0a, nil, kT, &eXi0a)
+var sMdcg = f("modelId", &ieGYs, nil, nil, ks, &eMdcg)
+var s6vxl = f("modelType", &iyWSc, &myWSc, nil, ke, &e6vxl)
+var suo73 = f("modelVersionNumber", &iLVxO, nil, nil, ks, &euo73)
+var sHloF = s(&iHloF, nil, nil, kT, &eHloF)
+var sNp8k = s(&iNp8k, &mNp8k, nil, kT, &eNp8k)
+var seMUc = f("name", &im5br, nil, nil, ks, &eeMUc)
+var sSsiZ = s(&iSsiZ, nil, nil, kT, &eSsiZ)
+var sfekd = s(&ifekd, &mfekd, nil, kT, &efekd)
+var sS8rr = f("rule", &iBU3s, &mBU3s, nil, kT, &eS8rr)
+var s8hkp = s(&i8hkp, nil, nil, kT, &e8hkp)
+var sENFg = s(&iENFg, &mENFg, nil, kT, &eENFg)
+var s9FPG = f("name", &i3cUl, nil, nil, ks, &e9FPG)
+var sFfDP = s(&iFfDP, nil, nil, kT, &eFfDP)
+var sFE58 = s(&iFE58, &mFE58, nil, kT, &eFE58)
+var suCO0 = f("detectorId", &im5br, nil, nil, ks, &euCO0)
+var shCMn = f("nextToken", &i3cUl, nil, nil, ks, &ehCMn)
+var suq25 = f("maxResults", &ibYxh, nil, nil, ki, &euq25)
+var sJKV2 = s(&iJKV2, &mJKV2, nil, kT, &eJKV2)
+var shvmA = f("detectorId", &im5br, nil, nil, ks, &ehvmA)
+var svr5l = f("detectorVersionSummaries", &imo5f, &mmo5f, nil, kL, &evr5l)
+var sj22u = f("nextToken", &i3cUl, nil, nil, ks, &ej22u)
+var s61iC = f("arn", &iF0f3, nil, nil, ks, &e61iC)
+var sGN4A = s(&iGN4A, &mGN4A, nil, kT, &eGN4A)
+var szr9b = f("modelId", &ieGYs, nil, nil, ks, &ezr9b)
+var s6qzw = f("modelVersionNumber", &iLVxO, nil, nil, ks, &e6qzw)
+var sj0Et = f("modelType", &iyWSc, &myWSc, nil, ke, &ej0Et)
+var sBvw8 = f("nextToken", &i3cUl, nil, nil, ks, &eBvw8)
+var scGfN = f("maxResults", &i34PG, nil, nil, ki, &ecGfN)
+var s5hDA = s(&i5hDA, &m5hDA, nil, kT, &e5hDA)
+var s4CnA = f("modelVersionDetails", &iUCAk, &mUCAk, nil, kL, &e4CnA)
+var sRUbw = f("nextToken", &i3cUl, nil, nil, ks, &eRUbw)
+var sKZ6P = s(&iKZ6P, &mKZ6P, nil, kT, &eKZ6P)
+var shuBe = f("jobId", &im5br, nil, nil, ks, &ehuBe)
+var sN8ag = f("maxResults", &iezO1, nil, nil, ki, &eN8ag)
+var sgl4F = f("nextToken", &i3cUl, nil, nil, ks, &egl4F)
+var sHvMq = s(&iHvMq, &mHvMq, nil, kT, &eHvMq)
+var spWhX = f("batchImports", &i0PYI, &m0PYI, nil, kL, &epWhX)
+var s8RaF = f("nextToken", &i3cUl, nil, nil, ks, &e8RaF)
+var saDOe = s(&iaDOe, &maDOe, nil, kT, &eaDOe)
+var sPtCj = f("jobId", &im5br, nil, nil, ks, &ePtCj)
+var sKr4R = f("maxResults", &iPMUZ, nil, nil, ki, &eKr4R)
+var s2w2a = f("nextToken", &i3cUl, nil, nil, ks, &e2w2a)
+var s0P9t = s(&i0P9t, &m0P9t, nil, kT, &e0P9t)
+var sHAra = f("batchPredictions", &iZIdu, &mZIdu, nil, kL, &eHAra)
+var sAGnc = f("nextToken", &i3cUl, nil, nil, ks, &eAGnc)
+var sHwIl = s(&iHwIl, &mHwIl, nil, kT, &eHwIl)
+var s81hg = f("eventTypeName", &im5br, nil, nil, ks, &e81hg)
+var s6e2M = s(&i6e2M, &m6e2M, nil, kT, &e6e2M)
+var s1jip = f("eventTypeName", &im5br, nil, nil, ks, &e1jip)
+var sm2Wt = f("eventsDeletionStatus", &ivUif, &mvUif, nil, ke, &em2Wt)
+var sY81K = s(&iY81K, &mY81K, nil, kT, &eY81K)
+var sSo9b = f("detectorId", &im5br, nil, nil, ks, &eSo9b)
+var s5cp4 = f("nextToken", &i3cUl, nil, nil, ks, &e5cp4)
+var s5NbT = f("maxResults", &iZZZE, nil, nil, ki, &e5NbT)
+var sRUhC = s(&iRUhC, &mRUhC, nil, kT, &eRUhC)
+var sgbiR = f("detectors", &iivPy, &mivPy, nil, kL, &egbiR)
+var sdPjK = f("nextToken", &i3cUl, nil, nil, ks, &edPjK)
+var siX3S = s(&iiX3S, &miX3S, nil, kT, &eiX3S)
+var sYHhc = f("detectorId", &im5br, nil, nil, ks, &eYHhc)
+var sxh5z = f("detectorVersionId", &iAsYM, nil, nil, ks, &exh5z)
+var sIcCi = s(&iIcCi, &mIcCi, nil, kT, &eIcCi)
+var szxGZ = f("detectorId", &im5br, nil, nil, ks, &ezxGZ)
+var siWKm = f("detectorVersionId", &iAsYM, nil, nil, ks, &eiWKm)
+var sS2i8 = f("description", &ip4qz, nil, nil, ks, &eS2i8)
+var sRmoC = f("externalModelEndpoints", &iQZo4, &mQZo4, nil, kL, &eRmoC)
+var sClrh = f("modelVersions", &iHRX4, &mHRX4, nil, kL, &eClrh)
+var s9tBI = f("rules", &iak75, &mak75, nil, kL, &e9tBI)
+var sW4QN = f("status", &i0WOi, &m0WOi, nil, ke, &eW4QN)
+var sI4p5 = f("lastUpdatedTime", &idCf6, nil, nil, ks, &eI4p5)
+var ssEPf = f("createdTime", &idCf6, nil, nil, ks, &esEPf)
+var sYGko = f("ruleExecutionMode", &iG5eA, &mG5eA, nil, ke, &eYGko)
+var sPQ6k = f("arn", &iF0f3, nil, nil, ks, &ePQ6k)
+var sRZo3 = s(&iRZo3, &mRZo3, nil, kT, &eRZo3)
+var szbvK = f("name", &im5br, nil, nil, ks, &ezbvK)
+var s3l8W = f("nextToken", &i3cUl, nil, nil, ks, &e3l8W)
+var sXKab = f("maxResults", &iEoDI, nil, nil, ki, &eXKab)
+var strRm = s(&itrRm, &mtrRm, nil, kT, &etrRm)
+var sj1eb = f("entityTypes", &i8ONP, &m8ONP, nil, kL, &ej1eb)
+var sS9UV = f("nextToken", &i3cUl, nil, nil, ks, &eS9UV)
+var stAKV = s(&itAKV, &mtAKV, nil, kT, &etAKV)
+var spvHp = f("eventId", &i3cUl, nil, nil, ks, &epvHp)
+var sbuW8 = f("eventTypeName", &i3cUl, nil, nil, ks, &ebuW8)
+var swfCl = s(&iwfCl, &mwfCl, nil, kT, &ewfCl)
+var sX3sA = f("event", &io44t, &mo44t, nil, kT, &eX3sA)
+var snlTH = s(&inlTH, &mnlTH, nil, kT, &enlTH)
+var sJMXd = f("detectorId", &i3cUl, nil, nil, ks, &eJMXd)
+var s9z9X = f("detectorVersionId", &iAsYM, nil, nil, ks, &e9z9X)
+var sJ0qD = f("eventId", &i3cUl, nil, nil, ks, &eJ0qD)
+var sY7wn = f("eventTypeName", &i3cUl, nil, nil, ks, &eY7wn)
+var sHI8x = f("entities", &ii3g3, &mi3g3, nil, kL, &eHI8x)
+var s1Lvj = f("eventTimestamp", &ilr3c, nil, nil, ks, &e1Lvj)
+var sNh3R = f("eventVariables", &if5PP, &mf5PP, nil, kM, &eNh3R)
+var sbU43 = f("externalModelEndpointDataBlobs", &ixvDZ, &mxvDZ, &t5, kM, &ebU43)
+var sooVq = s(&iooVq, &mooVq, nil, kT, &eooVq)
+var s6nwp = f("eventId", &im5br, nil, nil, ks, &e6nwp)
+var sIy0Y = f("eventTypeName", &im5br, nil, nil, ks, &eIy0Y)
+var slIYn = f("detectorId", &im5br, nil, nil, ks, &elIYn)
+var sONST = f("detectorVersionId", &iAsYM, nil, nil, ks, &eONST)
+var sA6uP = f("predictionTimestamp", &idCf6, nil, nil, ks, &eA6uP)
+var sdE8V = s(&idE8V, &mdE8V, nil, kT, &edE8V)
+var se8I8 = f("eventId", &im5br, nil, nil, ks, &ee8I8)
+var sGuiQ = f("eventTypeName", &im5br, nil, nil, ks, &eGuiQ)
+var sv2B8 = f("entityId", &i3cUl, nil, nil, ks, &ev2B8)
+var sM4m7 = f("entityType", &i3cUl, nil, nil, ks, &eM4m7)
+var sME9m = f("eventTimestamp", &idCf6, nil, nil, ks, &eME9m)
+var suvLf = f("detectorId", &im5br, nil, nil, ks, &euvLf)
+var sI0Ji = f("detectorVersionId", &iAsYM, nil, nil, ks, &eI0Ji)
+var s4R1I = f("detectorVersionStatus", &i3cUl, nil, nil, ks, &e4R1I)
+var svia2 = f("eventVariables", &iXX1a, &mXX1a, nil, kL, &evia2)
+var sgt9S = f("rules", &ioZgh, &moZgh, nil, kL, &egt9S)
+var s9jKx = f("ruleExecutionMode", &iG5eA, &mG5eA, nil, ke, &e9jKx)
+var sjygM = f("outcomes", &iQZo4, &mQZo4, nil, kL, &ejygM)
+var sfmbG = f("evaluatedModelVersions", &i9DDb, &m9DDb, nil, kL, &efmbG)
+var sFNef = f("evaluatedExternalModels", &idGLg, &mdGLg, nil, kL, &eFNef)
+var s6308 = f("predictionTimestamp", &idCf6, nil, nil, ks, &e6308)
+var siYax = s(&iiYax, &miYax, nil, kT, &eiYax)
+var sv3Pc = f("modelScores", &iITCw, &mITCw, nil, kL, &ev3Pc)
+var s2PH2 = f("ruleResults", &iZBpB, &mZBpB, nil, kL, &e2PH2)
+var sRzom = f("externalModelOutputs", &i3ejC, &m3ejC, nil, kL, &eRzom)
+var sa6CJ = s(&ia6CJ, &ma6CJ, nil, kT, &ea6CJ)
+var ssBey = f("name", &im5br, nil, nil, ks, &esBey)
+var s3sSx = f("nextToken", &i3cUl, nil, nil, ks, &e3sSx)
+var sRCfT = f("maxResults", &iuDOz, nil, nil, ki, &eRCfT)
+var se1Ak = s(&ie1Ak, &me1Ak, nil, kT, &ee1Ak)
+var sxtcb = f("eventTypes", &isGCa, &msGCa, nil, kL, &extcb)
+var snbcc = f("nextToken", &i3cUl, nil, nil, ks, &enbcc)
+var si91S = s(&ii91S, &mi91S, nil, kT, &ei91S)
+var sccu1 = f("modelEndpoint", &i3cUl, nil, nil, ks, &eccu1)
+var shCNj = f("nextToken", &i3cUl, nil, nil, ks, &ehCNj)
+var snE42 = f("maxResults", &i8KpA, nil, nil, ki, &enE42)
+var sSfc0 = s(&iSfc0, &mSfc0, nil, kT, &eSfc0)
+var sDsNL = f("externalModels", &irifh, &mrifh, nil, kL, &eDsNL)
+var sNTWJ = f("nextToken", &i3cUl, nil, nil, ks, &eNTWJ)
+var su1RU = s(&iu1RU, &mu1RU, nil, kT, &eu1RU)
+var sUSFc = f("kmsKey", &iY8Pv, &mY8Pv, nil, kT, &eUSFc)
+var sSxHi = s(&iSxHi, &mSxHi, nil, kT, &eSxHi)
+var sW3Hh = f("name", &im5br, nil, nil, ks, &eW3Hh)
+var s2uvC = f("nextToken", &i3cUl, nil, nil, ks, &e2uvC)
+var sQZWY = f("maxResults", &iIHJS, nil, nil, ki, &eQZWY)
+var s3sQg = s(&i3sQg, &m3sQg, nil, kT, &e3sQg)
+var saDmT = f("labels", &i17ZU, &m17ZU, nil, kL, &eaDmT)
+var stTtg = f("nextToken", &i3cUl, nil, nil, ks, &etTtg)
+var sgrxD = s(&igrxD, &mgrxD, nil, kT, &egrxD)
+var s3mFo = f("name", &iw5Wn, nil, nil, ks, &e3mFo)
+var saSLj = f("nextToken", &i0qW6, nil, nil, ks, &eaSLj)
+var s1MP5 = f("maxResults", &iuZH7, nil, nil, ki, &e1MP5)
+var siUUM = s(&iiUUM, &miUUM, nil, kT, &eiUUM)
+var scp0t = f("elements", &iabmA, &mabmA, nil, kL, &ecp0t)
+var sVUrj = f("nextToken", &i0qW6, nil, nil, ks, &eVUrj)
+var sbVPz = s(&ibVPz, &mbVPz, nil, kT, &ebVPz)
+var stEoa = f("name", &iw5Wn, nil, nil, ks, &etEoa)
+var sXK6X = f("nextToken", &i0qW6, nil, nil, ks, &eXK6X)
+var shQ7P = f("maxResults", &i1D98, nil, nil, ki, &ehQ7P)
+var sZziC = s(&iZziC, &mZziC, nil, kT, &eZziC)
+var sdybk = f("lists", &ic9kM, &mc9kM, nil, kL, &edybk)
+var stbyr = f("nextToken", &i0qW6, nil, nil, ks, &etbyr)
+var sf3rf = s(&if3rf, &mf3rf, nil, kT, &ef3rf)
+var stUym = f("modelId", &ieGYs, nil, nil, ks, &etUym)
+var s87rQ = f("modelType", &iyWSc, &myWSc, nil, ke, &e87rQ)
+var sgGCT = f("nextToken", &i3cUl, nil, nil, ks, &egGCT)
+var syjoy = f("maxResults", &i34PG, nil, nil, ki, &eyjoy)
+var s4AAM = s(&i4AAM, &m4AAM, nil, kT, &e4AAM)
+var s4sdG = f("nextToken", &i3cUl, nil, nil, ks, &e4sdG)
+var sBuW7 = f("models", &iY2c3, &mY2c3, nil, kL, &eBuW7)
+var siGED = s(&iiGED, &miGED, nil, kT, &eiGED)
+var sfYQt = f("modelId", &ieGYs, nil, nil, ks, &efYQt)
+var sHoUw = f("modelType", &iyWSc, &myWSc, nil, ke, &eHoUw)
+var s2VsC = f("modelVersionNumber", &iLVxO, nil, nil, ks, &e2VsC)
+var sPcAG = s(&iPcAG, &mPcAG, nil, kT, &ePcAG)
+var s3KpK = f("modelId", &ieGYs, nil, nil, ks, &e3KpK)
+var s9ymb = f("modelType", &iyWSc, &myWSc, nil, ke, &e9ymb)
+var s7q52 = f("modelVersionNumber", &iLVxO, nil, nil, ks, &e7q52)
+var sHao7 = f("trainingDataSource", &ijVhW, &mjVhW, nil, ke, &eHao7)
+var sERvD = f("trainingDataSchema", &iXgae, &mXgae, nil, kT, &eERvD)
+var shNfz = f("externalEventsDetail", &iNG1X, &mNG1X, nil, kT, &ehNfz)
+var sCop8 = f("ingestedEventsDetail", &ih99k, &mh99k, nil, kT, &eCop8)
+var sBdwn = f("status", &i3cUl, nil, nil, ks, &eBdwn)
+var s4XYr = f("arn", &iF0f3, nil, nil, ks, &e4XYr)
+var s66bX = s(&i66bX, &m66bX, nil, kT, &e66bX)
+var s3RHw = f("name", &im5br, nil, nil, ks, &e3RHw)
+var s8RJq = f("nextToken", &i3cUl, nil, nil, ks, &e8RJq)
+var sIp5b = f("maxResults", &i9k3b, nil, nil, ki, &eIp5b)
+var sn5gj = s(&in5gj, &mn5gj, nil, kT, &en5gj)
+var s8P9j = f("outcomes", &iiWTM, &miWTM, nil, kL, &e8P9j)
+var sx3bb = f("nextToken", &i3cUl, nil, nil, ks, &ex3bb)
+var sPC4w = s(&iPC4w, &mPC4w, nil, kT, &ePC4w)
+var sOjwS = f("ruleId", &im5br, nil, nil, ks, &eOjwS)
+var sq8bG = f("detectorId", &im5br, nil, nil, ks, &eq8bG)
+var sZeD2 = f("ruleVersion", &iAsYM, nil, nil, ks, &eZeD2)
+var sZSDM = f("nextToken", &i3cUl, nil, nil, ks, &eZSDM)
+var s6Pzm = f("maxResults", &ihVT3, nil, nil, ki, &e6Pzm)
+var sUfZw = s(&iUfZw, &mUfZw, nil, kT, &eUfZw)
+var sGbeY = f("ruleDetails", &itkjK, &mtkjK, nil, kL, &eGbeY)
+var sIYzt = f("nextToken", &i3cUl, nil, nil, ks, &eIYzt)
+var sst2r = s(&ist2r, &mst2r, nil, kT, &est2r)
+var shs5k = f("name", &i3cUl, nil, nil, ks, &ehs5k)
+var sXwIz = f("nextToken", &i3cUl, nil, nil, ks, &eXwIz)
+var s2OpR = f("maxResults", &iavoU, nil, nil, ki, &e2OpR)
+var suc9F = s(&iuc9F, &muc9F, nil, kT, &euc9F)
+var sp4No = f("variables", &icW6i, &mcW6i, nil, kL, &ep4No)
+var s03va = f("nextToken", &i3cUl, nil, nil, ks, &e03va)
+var sfVW4 = s(&ifVW4, &mfVW4, nil, kT, &efVW4)
+var s2rM7 = f("eventId", &iC9aO, &mC9aO, nil, kT, &e2rM7)
+var sE5m6 = f("eventType", &iC9aO, &mC9aO, nil, kT, &eE5m6)
+var sIX58 = f("detectorId", &iC9aO, &mC9aO, nil, kT, &eIX58)
+var svJhu = f("detectorVersionId", &iC9aO, &mC9aO, nil, kT, &evJhu)
+var setUD = f("predictionTimeRange", &i8SiN, &m8SiN, nil, kT, &eetUD)
+var sZ2Os = f("nextToken", &i3cUl, nil, nil, ks, &eZ2Os)
+var sIN0A = f("maxResults", &iVpaa, nil, nil, ki, &eIN0A)
+var stxwB = s(&itxwB, &mtxwB, nil, kT, &etxwB)
+var soctd = f("eventPredictionSummaries", &iLxJs, &mLxJs, nil, kL, &eoctd)
+var sJfSE = f("nextToken", &i3cUl, nil, nil, ks, &eJfSE)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sgkcz = f("resourceARN", &iF0f3, nil, nil, ks, &egkcz)
+var sIE1J = f("nextToken", &i3cUl, nil, nil, ks, &eIE1J)
+var sWiXI = f("maxResults", &ia0KA, nil, nil, ki, &eWiXI)
+var sq0Qz = s(&iq0Qz, &mq0Qz, nil, kT, &eq0Qz)
+var sBWFN = f("tags", &i0lGB, &m0lGB, nil, kL, &eBWFN)
+var sotlN = f("nextToken", &i3cUl, nil, nil, ks, &eotlN)
+var sk3S9 = s(&ik3S9, &mk3S9, nil, kT, &ek3S9)
+var sNeHa = f("detectorId", &im5br, nil, nil, ks, &eNeHa)
+var sin0M = f("description", &ip4qz, nil, nil, ks, &ein0M)
+var soDVp = f("eventTypeName", &im5br, nil, nil, ks, &eoDVp)
+var sCAZp = f("tags", &i0lGB, &m0lGB, nil, kL, &eCAZp)
+var sYPP4 = s(&iYPP4, nil, nil, kT, &eYPP4)
+var suqVV = s(&iuqVV, &muqVV, nil, kT, &euqVV)
+var sCxWe = f("name", &im5br, nil, nil, ks, &eCxWe)
+var sZElh = f("description", &ip4qz, nil, nil, ks, &eZElh)
+var sy0Ro = f("tags", &i0lGB, &m0lGB, nil, kL, &ey0Ro)
+var sZJbV = s(&iZJbV, nil, nil, kT, &eZJbV)
+var sI2Rt = s(&iI2Rt, &mI2Rt, nil, kT, &eI2Rt)
+var s2kIm = f("name", &im5br, nil, nil, ks, &e2kIm)
+var sjQhi = f("description", &ip4qz, nil, nil, ks, &ejQhi)
+var sNKBd = f("eventVariables", &iklqI, &mklqI, nil, kL, &eNKBd)
+var slyWw = f("labels", &iQZo4, &mQZo4, nil, kL, &elyWw)
+var snMUC = f("entityTypes", &iklqI, &mklqI, nil, kL, &enMUC)
+var sFfkp = f("eventIngestion", &i2jIZ, &m2jIZ, nil, ke, &eFfkp)
+var sUVkE = f("tags", &i0lGB, &m0lGB, nil, kL, &eUVkE)
+var sidyC = f("eventOrchestration", &iLMnA, &mLMnA, nil, kT, &eidyC)
+var sRvzG = s(&iRvzG, nil, nil, kT, &eRvzG)
+var s8j1C = s(&i8j1C, &m8j1C, nil, kT, &e8j1C)
+var sdi14 = f("modelEndpoint", &iYBUJ, nil, nil, ks, &edi14)
+var sDT0X = f("modelSource", &i4FsR, &m4FsR, nil, ke, &eDT0X)
+var s25Bt = f("invokeModelEndpointRoleArn", &i3cUl, nil, nil, ks, &e25Bt)
+var s6gVO = f("inputConfiguration", &ipY8C, &mpY8C, nil, kT, &e6gVO)
+var s2Geu = f("outputConfiguration", &i85An, &m85An, nil, kT, &e2Geu)
+var sYgDk = f("modelEndpointStatus", &i9xww, &m9xww, nil, ke, &eYgDk)
+var sMenK = f("tags", &i0lGB, &m0lGB, nil, kL, &eMenK)
+var sFl4e = s(&iFl4e, nil, nil, kT, &eFl4e)
+var sXbVg = s(&iXbVg, &mXbVg, nil, kT, &eXbVg)
+var sSEbO = f("kmsEncryptionKeyArn", &iusF9, nil, nil, ks, &eSEbO)
+var snxc9 = s(&inxc9, nil, nil, kT, &enxc9)
+var sb8XL = s(&ib8XL, &mb8XL, nil, kT, &eb8XL)
+var syxSV = f("name", &im5br, nil, nil, ks, &eyxSV)
+var sOpYl = f("description", &ip4qz, nil, nil, ks, &eOpYl)
+var sU2Lm = f("tags", &i0lGB, &m0lGB, nil, kL, &eU2Lm)
+var sVepu = s(&iVepu, nil, nil, kT, &eVepu)
+var sfnbH = s(&ifnbH, &mfnbH, nil, kT, &efnbH)
+var sNWTb = f("name", &im5br, nil, nil, ks, &eNWTb)
+var sctTM = f("description", &ip4qz, nil, nil, ks, &ectTM)
+var sgkni = f("tags", &i0lGB, &m0lGB, nil, kL, &egkni)
+var sQc9N = s(&iQc9N, nil, nil, kT, &eQc9N)
+var s2waW = s(&i2waW, &m2waW, nil, kT, &e2waW)
+var saPT0 = f("eventId", &im5br, nil, nil, ks, &eaPT0)
+var spPXe = f("eventTypeName", &im5br, nil, nil, ks, &epPXe)
+var sg5Ti = f("eventTimestamp", &ilr3c, nil, nil, ks, &eg5Ti)
+var sIJM3 = f("eventVariables", &if5PP, &mf5PP, nil, kM, &eIJM3)
+var svi74 = f("assignedLabel", &im5br, nil, nil, ks, &evi74)
+var s1nwF = f("labelTimestamp", &ilr3c, nil, nil, ks, &e1nwF)
+var s2zbR = f("entities", &ii3g3, &mi3g3, nil, kL, &e2zbR)
+var sgbhz = s(&igbhz, nil, nil, kT, &egbhz)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sJEGj = f("resourceARN", &iF0f3, nil, nil, ks, &eJEGj)
+var sTwZT = f("tags", &i0lGB, &m0lGB, nil, kL, &eTwZT)
+var sejn4 = s(&iejn4, nil, nil, kT, &eejn4)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var szRKm = f("resourceARN", &iF0f3, nil, nil, ks, &ezRKm)
+var s38Ee = f("tagKeys", &iywiR, &mywiR, nil, kL, &e38Ee)
+var spciD = s(&ipciD, nil, nil, kT, &epciD)
+var sJiGG = s(&iJiGG, &mJiGG, nil, kT, &eJiGG)
+var snm4j = f("detectorId", &im5br, nil, nil, ks, &enm4j)
+var s3JKx = f("detectorVersionId", &iAsYM, nil, nil, ks, &e3JKx)
+var s6de4 = f("externalModelEndpoints", &iQZo4, &mQZo4, nil, kL, &e6de4)
+var s2wVW = f("rules", &iak75, &mak75, nil, kL, &e2wVW)
+var sN61k = f("description", &ip4qz, nil, nil, ks, &eN61k)
+var sK1nP = f("modelVersions", &iHRX4, &mHRX4, nil, kL, &eK1nP)
+var s1RDr = f("ruleExecutionMode", &iG5eA, &mG5eA, nil, ke, &e1RDr)
+var s9fyr = s(&i9fyr, &m9fyr, nil, kT, &e9fyr)
+var sqR5G = f("detectorId", &im5br, nil, nil, ks, &eqR5G)
+var sVRYu = f("detectorVersionId", &iAsYM, nil, nil, ks, &eVRYu)
+var sBU82 = f("description", &ip4qz, nil, nil, ks, &eBU82)
+var sltje = s(&iltje, nil, nil, kT, &eltje)
+var sQ1hb = s(&iQ1hb, nil, nil, kT, &eQ1hb)
+var sU2rC = s(&iU2rC, &mU2rC, nil, kT, &eU2rC)
+var sZWEp = f("detectorId", &im5br, nil, nil, ks, &eZWEp)
+var sl9FE = f("detectorVersionId", &iAsYM, nil, nil, ks, &el9FE)
+var sKj55 = f("status", &i0WOi, &m0WOi, nil, ke, &eKj55)
+var sBdFC = s(&iBdFC, nil, nil, kT, &eBdFC)
+var sipAn = s(&iipAn, &mipAn, nil, kT, &eipAn)
+var sL3VP = f("eventId", &im5br, nil, nil, ks, &eL3VP)
+var sa9Xw = f("eventTypeName", &im5br, nil, nil, ks, &ea9Xw)
+var smrmS = f("assignedLabel", &im5br, nil, nil, ks, &emrmS)
+var sUM0V = f("labelTimestamp", &ilr3c, nil, nil, ks, &eUM0V)
+var sowzI = s(&iowzI, nil, nil, kT, &eowzI)
+var sLyql = s(&iLyql, &mLyql, nil, kT, &eLyql)
+var sz4Et = f("name", &iw5Wn, nil, nil, ks, &ez4Et)
+var s9y0j = f("elements", &iabmA, &mabmA, nil, kL, &e9y0j)
+var sXvgB = f("description", &ip4qz, nil, nil, ks, &eXvgB)
+var sWBCX = f("updateMode", &iieBh, &mieBh, nil, ke, &eWBCX)
+var skgzT = f("variableType", &iJgnB, nil, nil, ks, &ekgzT)
+var seXa9 = s(&ieXa9, nil, nil, kT, &eeXa9)
+var scFzG = s(&icFzG, &mcFzG, nil, kT, &ecFzG)
+var sBZhF = f("modelId", &ieGYs, nil, nil, ks, &eBZhF)
+var sRP9h = f("modelType", &iyWSc, &myWSc, nil, ke, &eRP9h)
+var s3YtY = f("description", &ip4qz, nil, nil, ks, &e3YtY)
+var s4Nx1 = s(&i4Nx1, nil, nil, kT, &e4Nx1)
+var sZxED = s(&iZxED, &mZxED, nil, kT, &eZxED)
+var stHUc = f("modelId", &ieGYs, nil, nil, ks, &etHUc)
+var sZYTB = f("modelType", &iyWSc, &myWSc, nil, ke, &eZYTB)
+var swzKq = f("majorVersionNumber", &iAsYM, nil, nil, ks, &ewzKq)
+var sKSym = f("externalEventsDetail", &iNG1X, &mNG1X, nil, kT, &eKSym)
+var sqXjT = f("ingestedEventsDetail", &ih99k, &mh99k, nil, kT, &eqXjT)
+var sAYBv = f("tags", &i0lGB, &m0lGB, nil, kL, &eAYBv)
+var sAnby = s(&iAnby, &mAnby, nil, kT, &eAnby)
+var snMCT = f("modelId", &ieGYs, nil, nil, ks, &enMCT)
+var ssHKM = f("modelType", &iyWSc, &myWSc, nil, ke, &esHKM)
+var sWFOd = f("modelVersionNumber", &iLVxO, nil, nil, ks, &eWFOd)
+var sbHjU = f("status", &i3cUl, nil, nil, ks, &ebHjU)
+var sHgos = s(&iHgos, &mHgos, nil, kT, &eHgos)
+var sxzo6 = f("modelId", &ieGYs, nil, nil, ks, &exzo6)
+var sTWiJ = f("modelType", &iyWSc, &myWSc, nil, ke, &eTWiJ)
+var skgAU = f("modelVersionNumber", &iLVxO, nil, nil, ks, &ekgAU)
+var sCADO = f("status", &iJjUD, &mJjUD, nil, ke, &eCADO)
+var sgX9E = s(&igX9E, nil, nil, kT, &egX9E)
+var s5hya = s(&i5hya, &m5hya, nil, kT, &e5hya)
+var sN1gv = f("rule", &iBU3s, &mBU3s, nil, kT, &eN1gv)
+var sDKMW = f("description", &ip4qz, nil, nil, ks, &eDKMW)
+var sWBwG = s(&iWBwG, nil, nil, kT, &eWBwG)
+var sr8J3 = s(&ir8J3, &mr8J3, nil, kT, &er8J3)
+var sWLCv = f("rule", &iBU3s, &mBU3s, nil, kT, &eWLCv)
+var s3tJJ = f("description", &ip4qz, nil, nil, ks, &e3tJJ)
+var sTDlU = f("expression", &iKa6D, nil, &t5, ks, &eTDlU)
+var sc7lB = f("language", &iGwaT, &mGwaT, nil, ke, &ec7lB)
+var s9OMm = f("outcomes", &iklqI, &mklqI, nil, kL, &e9OMm)
+var sMuXl = f("tags", &i0lGB, &m0lGB, nil, kL, &eMuXl)
+var sS4Wm = s(&iS4Wm, &mS4Wm, nil, kT, &eS4Wm)
+var scudW = f("rule", &iBU3s, &mBU3s, nil, kT, &ecudW)
+var sGyws = s(&iGyws, &mGyws, nil, kT, &eGyws)
+var smHJy = f("name", &i3cUl, nil, nil, ks, &emHJy)
+var sbqD7 = f("defaultValue", &i3cUl, nil, nil, ks, &ebqD7)
+var syCNn = f("description", &i3cUl, nil, nil, ks, &eyCNn)
+var sYBVY = f("variableType", &i3cUl, nil, nil, ks, &eYBVY)
+var s1CPs = s(&i1CPs, nil, nil, kT, &e1CPs)
+
+var BatchCreateVariable = &sRWAA
+
+var BatchGetVariable = &sX6s9
+
+var CancelBatchImportJob = &srtiz
+
+var CancelBatchPredictionJob = &s4503
+
+var CreateBatchImportJob = &sHuIa
+
+var CreateBatchPredictionJob = &sjBOK
+
+var CreateDetectorVersion = &s5Pdt
+
+var CreateList = &ssACp
+
+var CreateModel = &sZ0ck
+
+var CreateModelVersion = &sBzNU
+
+var CreateRule = &sbkne
+
+var CreateVariable = &sg6zU
+
+var DeleteBatchImportJob = &snuGb
+
+var DeleteBatchPredictionJob = &sYRVR
+
+var DeleteDetector = &sE6R2
+
+var DeleteDetectorVersion = &sYx2t
+
+var DeleteEntityType = &sTTLS
+
+var DeleteEvent = &sLzmY
+
+var DeleteEventsByEventType = &s1NNT
+
+var DeleteEventType = &svZ6V
+
+var DeleteExternalModel = &sJq3G
+
+var DeleteLabel = &sE0CD
+
+var DeleteList = &s0dn4
+
+var DeleteModel = &sGRMu
+
+var DeleteModelVersion = &sVWSv
+
+var DeleteOutcome = &szM6n
+
+var DeleteRule = &slJYD
+
+var DeleteVariable = &sGMRr
+
+var DescribeDetector = &s3QWy
+
+var DescribeModelVersions = &sRub3
+
+var GetBatchImportJobs = &siXlE
+
+var GetBatchPredictionJobs = &stVrM
+
+var GetDeleteEventsByEventTypeStatus = &sUlZO
+
+var GetDetectors = &s03U5
+
+var GetDetectorVersion = &sAJ5C
+
+var GetEntityTypes = &sVDB2
+
+var GetEvent = &sp4In
+
+var GetEventPrediction = &s26Ez
+
+var GetEventPredictionMetadata = &s2wuF
+
+var GetEventTypes = &sjLkw
+
+var GetExternalModels = &sLu90
+
+var GetKMSEncryptionKey = &sd5iQ
+
+var GetLabels = &s5tLh
+
+var GetListElements = &sAegb
+
+var GetListsMetadata = &sLGKJ
+
+var GetModels = &semfj
+
+var GetModelVersion = &sthoY
+
+var GetOutcomes = &sdbbp
+
+var GetRules = &sMjps
+
+var GetVariables = &s1BoV
+
+var ListEventPredictions = &sjM9f
+
+var ListTagsForResource = &sM9Sf
+
+var PutDetector = &sed8g
+
+var PutEntityType = &sVkMW
+
+var PutEventType = &s7ukR
+
+var PutExternalModel = &sbNDo
+
+var PutKMSEncryptionKey = &sgGHT
+
+var PutLabel = &sQPjs
+
+var PutOutcome = &sX8WS
+
+var SendEvent = &sCs3x
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDetectorVersion = &s9nc0
+
+var UpdateDetectorVersionMetadata = &saF4y
+
+var UpdateDetectorVersionStatus = &sM3cy
+
+var UpdateEventLabel = &sMJ3E
+
+var UpdateList = &srhUj
+
+var UpdateModel = &sxTDo
+
+var UpdateModelVersion = &sdwbe
+
+var UpdateModelVersionStatus = &sPTtW
+
+var UpdateRuleMetadata = &skh3y
+
+var UpdateRuleVersion = &sGihZ
+
+var UpdateVariable = &so355
+
+var _AWSHawksNestServiceFacade = &sDkcL
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AggregatedLogOddsMetric = &sL23V
+var AggregatedLogOddsMetric_variableNames = &sMhGC
+var AggregatedLogOddsMetric_aggregatedVariablesImportance = &soSwW
+
+var AggregatedVariablesImpactExplanation = &svKEA
+var AggregatedVariablesImpactExplanation_eventVariableNames = &sDxVJ
+var AggregatedVariablesImpactExplanation_relativeImpact = &sCj4j
+var AggregatedVariablesImpactExplanation_logOddsImpact = &sX0ys
+
+var AggregatedVariablesImportanceMetrics = &sbL9G
+var AggregatedVariablesImportanceMetrics_logOddsMetrics = &si1P2
+
+var AllowDenyList = &sBAY3
+var AllowDenyList_name = &sNQHE
+var AllowDenyList_description = &sXsfp
+var AllowDenyList_variableType = &sWfoH
+var AllowDenyList_createdTime = &sCV8x
+var AllowDenyList_updatedTime = &sn8cM
+var AllowDenyList_arn = &s4nJE
+
+var _AllowDenyLists = &sc9kM
+var _AllowDenyLists_member = &sE9om
+
+var AsyncJobStatus = &svUif
+var AsyncJobStatus_IN_PROGRESS_INITIALIZING = &sdonu
+var AsyncJobStatus_IN_PROGRESS = &sT9Jk
+var AsyncJobStatus_CANCEL_IN_PROGRESS = &sJ83v
+var AsyncJobStatus_CANCELED = &snPB0
+var AsyncJobStatus_COMPLETE = &s4hid
+var AsyncJobStatus_FAILED = &s8SIp
+
+var ATIMetricDataPoint = &szg1w
+var ATIMetricDataPoint_cr = &sVlKA
+var ATIMetricDataPoint_adr = &sIpCc
+var ATIMetricDataPoint_threshold = &sQROg
+var ATIMetricDataPoint_atodr = &sAJHX
+
+var _ATIMetricDataPointsList = &sNajH
+var _ATIMetricDataPointsList_member = &skLmj
+
+var ATIModelPerformance = &s85ic
+var ATIModelPerformance_asi = &ssRae
+
+var ATITrainingMetricsValue = &scgDD
+var ATITrainingMetricsValue_metricDataPoints = &sVVQy
+var ATITrainingMetricsValue_modelPerformance = &sKE4B
+
+var _attributeKey = &s954i
+
+var _attributeValue = &soIjJ
+
+var BatchCreateVariableError = &sLeMc
+var BatchCreateVariableError_name = &sakUK
+var BatchCreateVariableError_code = &s8e0o
+var BatchCreateVariableError_message = &sjdMd
+
+var _BatchCreateVariableErrorList = &se0Ib
+var _BatchCreateVariableErrorList_member = &sFdQx
+
+var BatchGetVariableError = &sAEiz
+var BatchGetVariableError_name = &snRT6
+var BatchGetVariableError_code = &s8mrp
+var BatchGetVariableError_message = &st6XK
+
+var _BatchGetVariableErrorList = &sBVFn
+var _BatchGetVariableErrorList_member = &smEPK
+
+var BatchImport = &sQEXR
+var BatchImport_jobId = &sILeD
+var BatchImport_status = &s6ZrN
+var BatchImport_failureReason = &sLwmU
+var BatchImport_startTime = &sWRJx
+var BatchImport_completionTime = &sHvZ4
+var BatchImport_inputPath = &sfvQZ
+var BatchImport_outputPath = &ssO6r
+var BatchImport_eventTypeName = &sAGjK
+var BatchImport_iamRoleArn = &svgk7
+var BatchImport_arn = &sgUmO
+var BatchImport_processedRecordsCount = &s2k2W
+var BatchImport_failedRecordsCount = &smGea
+var BatchImport_totalRecordsCount = &sELa4
+
+var _BatchImportList = &s0PYI
+var _BatchImportList_member = &sXzOh
+
+var _batchImportsMaxPageSize = &sezO1
+
+var BatchPrediction = &sjGrw
+var BatchPrediction_jobId = &sW1k9
+var BatchPrediction_status = &sdDB2
+var BatchPrediction_failureReason = &sXRhS
+var BatchPrediction_startTime = &sQpWi
+var BatchPrediction_completionTime = &se6lN
+var BatchPrediction_lastHeartbeatTime = &szdqa
+var BatchPrediction_inputPath = &srQQJ
+var BatchPrediction_outputPath = &ssMQl
+var BatchPrediction_eventTypeName = &sJVxF
+var BatchPrediction_detectorName = &s32RZ
+var BatchPrediction_detectorVersion = &sjhm7
+var BatchPrediction_iamRoleArn = &s1XJz
+var BatchPrediction_arn = &sFmNz
+var BatchPrediction_processedRecordsCount = &sk9nL
+var BatchPrediction_totalRecordsCount = &sivdC
+
+var _BatchPredictionList = &sZIdu
+var _BatchPredictionList_member = &sdZIe
+
+var _batchPredictionsMaxPageSize = &sPMUZ
+
+var _blob = &smMNE
+
+var _Boolean = &sQ92R
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _contentType = &sVe6M
+
+var _CsvIndexToVariableMap = &spCAL
+var _CsvIndexToVariableMap_key = &sokcM
+var _CsvIndexToVariableMap_value = &sHh6b
+
+var DataSource = &sVaEN
+var DataSource_EVENT = &s5iRo
+var DataSource_MODEL_SCORE = &sY4TU
+var DataSource_EXTERNAL_MODEL_SCORE = &s3IqM
+
+var DataType = &sreV2
+var DataType_STRING = &si8AC
+var DataType_INTEGER = &sahPZ
+var DataType_FLOAT = &spqIG
+var DataType_BOOLEAN = &sebwv
+var DataType_DATETIME = &seMZg
+
+var DataValidationMetrics = &sPMF4
+var DataValidationMetrics_fileLevelMessages = &sCUNr
+var DataValidationMetrics_fieldLevelMessages = &slh2m
+
+var _DeleteAuditHistory = &sgiLj
+
+var _description = &sp4qz
+
+var Detector = &sK5dh
+var Detector_detectorId = &s9rd1
+var Detector_description = &sFNTl
+var Detector_eventTypeName = &sqiSw
+var Detector_lastUpdatedTime = &sSQN4
+var Detector_createdTime = &sNk4e
+var Detector_arn = &sZRl9
+
+var _DetectorList = &sivPy
+var _DetectorList_member = &sjdrR
+
+var _DetectorsMaxResults = &sZZZE
+
+var _DetectorVersionMaxResults = &sbYxh
+
+var DetectorVersionStatus = &s0WOi
+var DetectorVersionStatus_DRAFT = &s4gPh
+var DetectorVersionStatus_ACTIVE = &szOS1
+var DetectorVersionStatus_INACTIVE = &suopq
+
+var DetectorVersionSummary = &srxPX
+var DetectorVersionSummary_detectorVersionId = &sO8QO
+var DetectorVersionSummary_status = &sz9nf
+var DetectorVersionSummary_description = &sBIxT
+var DetectorVersionSummary_lastUpdatedTime = &sdpdw
+
+var _DetectorVersionSummaryList = &smo5f
+var _DetectorVersionSummaryList_member = &sz33H
+
+var _Elements = &sVE3T
+
+var _ElementsList = &sabmA
+var _ElementsList_member = &sjwu4
+
+var Entity = &sanCn
+var Entity_entityType = &sFjgl
+var Entity_entityId = &s5gNy
+
+var _entityRestrictedString = &s3tdT
+
+var EntityType = &sKOhj
+var EntityType_name = &sAOU9
+var EntityType_description = &sTbya
+var EntityType_lastUpdatedTime = &s2ZR9
+var EntityType_createdTime = &sPitO
+var EntityType_arn = &s9X6T
+
+var _entityTypeList = &s8ONP
+var _entityTypeList_member = &sH4rp
+
+var _entityTypesMaxResults = &sEoDI
+
+var EvaluatedExternalModel = &szSyr
+var EvaluatedExternalModel_modelEndpoint = &sz2nn
+var EvaluatedExternalModel_useEventVariables = &sooxH
+var EvaluatedExternalModel_inputVariables = &sCHst
+var EvaluatedExternalModel_outputVariables = &sg8I7
+
+var EvaluatedModelVersion = &sfJmD
+var EvaluatedModelVersion_modelId = &smwf2
+var EvaluatedModelVersion_modelVersion = &syYo2
+var EvaluatedModelVersion_modelType = &s6VjK
+var EvaluatedModelVersion_evaluations = &sCfTw
+
+var EvaluatedRule = &sLGjJ
+var EvaluatedRule_ruleId = &so5fL
+var EvaluatedRule_ruleVersion = &sBmDl
+var EvaluatedRule_expression = &sMsRs
+var EvaluatedRule_expressionWithValues = &sEbQf
+var EvaluatedRule_outcomes = &sytuN
+var EvaluatedRule_evaluated = &s0qMA
+var EvaluatedRule_matched = &sLKfy
+
+var _EvaluatedRuleList = &soZgh
+var _EvaluatedRuleList_member = &s1NOn
+
+var Event = &so44t
+var Event_eventId = &sZpSL
+var Event_eventTypeName = &sdJ5K
+var Event_eventTimestamp = &sNsnz
+var Event_eventVariables = &sCeqA
+var Event_currentLabel = &sapru
+var Event_labelTimestamp = &sSELb
+var Event_entities = &sWbdg
+
+var _EventAttributeMap = &sYusm
+var _EventAttributeMap_key = &sRgYE
+var _EventAttributeMap_value = &swR6r
+
+var EventIngestion = &s2jIZ
+var EventIngestion_ENABLED = &sIRE6
+var EventIngestion_DISABLED = &sWJ7Z
+
+var EventOrchestration = &sLMnA
+var EventOrchestration_eventBridgeEnabled = &sYpS7
+
+var _EventPredictionsMaxResults = &sVpaa
+
+var EventPredictionSummary = &sOb8G
+var EventPredictionSummary_eventId = &s1pDA
+var EventPredictionSummary_eventTypeName = &sJkJ0
+var EventPredictionSummary_eventTimestamp = &sk1Am
+var EventPredictionSummary_predictionTimestamp = &sAiIn
+var EventPredictionSummary_detectorId = &s8Oep
+var EventPredictionSummary_detectorVersionId = &snwjf
+
+var EventType = &sTc7z
+var EventType_name = &sXGwg
+var EventType_description = &sfijg
+var EventType_eventVariables = &svpD4
+var EventType_labels = &s833x
+var EventType_entityTypes = &siO9e
+var EventType_eventIngestion = &sblOq
+var EventType_ingestedEventStatistics = &syx1O
+var EventType_lastUpdatedTime = &sXaZX
+var EventType_createdTime = &szxru
+var EventType_arn = &sERZn
+var EventType_eventOrchestration = &seEbB
+
+var _eventTypeList = &ssGCa
+var _eventTypeList_member = &s3i9l
+
+var _eventTypesMaxResults = &suDOz
+
+var _EventVariableMap = &sf5PP
+var _EventVariableMap_key = &s1aQv
+var _EventVariableMap_value = &s73zW
+
+var EventVariableSummary = &sDSvs
+var EventVariableSummary_name = &spAsW
+var EventVariableSummary_value = &svHYU
+var EventVariableSummary_source = &sWIWa
+
+var ExternalEventsDetail = &sNG1X
+var ExternalEventsDetail_dataLocation = &ssNfD
+var ExternalEventsDetail_dataAccessRoleArn = &sFeEO
+
+var ExternalModel = &sQF2c
+var ExternalModel_modelEndpoint = &sdqcC
+var ExternalModel_modelSource = &sCuEx
+var ExternalModel_invokeModelEndpointRoleArn = &sfjQp
+var ExternalModel_inputConfiguration = &se59m
+var ExternalModel_outputConfiguration = &swRKV
+var ExternalModel_modelEndpointStatus = &s5MQe
+var ExternalModel_lastUpdatedTime = &sjfcV
+var ExternalModel_createdTime = &sRGHe
+var ExternalModel_arn = &seNtk
+
+var _ExternalModelEndpointDataBlobMap = &sxvDZ
+var _ExternalModelEndpointDataBlobMap_key = &sUJJy
+var _ExternalModelEndpointDataBlobMap_value = &spGBt
+
+var _ExternalModelList = &srifh
+var _ExternalModelList_member = &s6X8r
+
+var ExternalModelOutputs = &sfvO6
+var ExternalModelOutputs_externalModel = &sq3Wt
+var ExternalModelOutputs_outputs = &sdyPw
+
+var _ExternalModelPredictionMap = &suQxz
+var _ExternalModelPredictionMap_key = &soz2e
+var _ExternalModelPredictionMap_value = &sJ8wE
+
+var _ExternalModelsMaxResults = &s8KpA
+
+var ExternalModelSummary = &sbYH3
+var ExternalModelSummary_modelEndpoint = &ssPaK
+var ExternalModelSummary_modelSource = &s40bH
+
+var FieldValidationMessage = &sY7SP
+var FieldValidationMessage_fieldName = &s4wAd
+var FieldValidationMessage_identifier = &s8xXJ
+var FieldValidationMessage_title = &s31sw
+var FieldValidationMessage_content = &sNSmy
+var FieldValidationMessage_type = &sn3j7
+
+var _fieldValidationMessageList = &sG2US
+var _fieldValidationMessageList_member = &ssdPZ
+
+var FileValidationMessage = &spoGS
+var FileValidationMessage_title = &smpUb
+var FileValidationMessage_content = &sPNma
+var FileValidationMessage_type = &symmO
+
+var _fileValidationMessageList = &sKzqo
+var _fileValidationMessageList_member = &solYq
+
+var FilterCondition = &sC9aO
+var FilterCondition_value = &szndF
+
+var _filterString = &sbtsM
+
+var _float = &sSox6
+
+var _floatVersionString = &sLVxO
+
+var _fraudDetectorArn = &sF0f3
+
+var _iamRoleArn = &s8jhs
+
+var _identifier = &sm5br
+
+var IngestedEventsDetail = &sh99k
+var IngestedEventsDetail_ingestedEventsTimeWindow = &sbk9u
+
+var IngestedEventStatistics = &sKPIs
+var IngestedEventStatistics_numberOfEvents = &sFd37
+var IngestedEventStatistics_eventDataSizeInBytes = &s6QE2
+var IngestedEventStatistics_leastRecentEvent = &saKkg
+var IngestedEventStatistics_mostRecentEvent = &s15Cn
+var IngestedEventStatistics_lastUpdatedTime = &s2jC1
+
+var IngestedEventsTimeWindow = &sdNlR
+var IngestedEventsTimeWindow_startTime = &sAPZ5
+var IngestedEventsTimeWindow_endTime = &shSUw
+
+var _Integer = &saffA
+
+var _Integer2 = &sTcVX
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _JsonKeyToVariableMap = &sbfTT
+var _JsonKeyToVariableMap_key = &slJpj
+var _JsonKeyToVariableMap_value = &somad
+
+var _KmsEncryptionKeyArn = &susF9
+
+var KMSKey = &sY8Pv
+var KMSKey_kmsEncryptionKeyArn = &spGgI
+
+var Label = &sohTT
+var Label_name = &sKsM3
+var Label_description = &sNvTo
+var Label_lastUpdatedTime = &sRT9k
+var Label_createdTime = &sCTPw
+var Label_arn = &sPrxu
+
+var _labelList = &s17ZU
+var _labelList_member = &sc5uR
+
+var _labelMapper = &sqSc7
+var _labelMapper_key = &s40z4
+var _labelMapper_value = &sx7Aw
+
+var LabelSchema = &sEtSl
+var LabelSchema_labelMapper = &sLpEE
+var LabelSchema_unlabeledEventsTreatment = &sSva0
+
+var _labelsMaxResults = &sIHJS
+
+var Language = &sGwaT
+var Language_DETECTORPL = &sf2Of
+
+var _ListOfAggregatedLogOddsMetrics = &swVJO
+var _ListOfAggregatedLogOddsMetrics_member = &s29Tv
+
+var _ListOfAggregatedVariablesImpactExplanations = &sdaB1
+var _ListOfAggregatedVariablesImpactExplanations_member = &sME63
+
+var _listOfEntities = &si3g3
+var _listOfEntities_member = &szPVn
+
+var _ListOfEvaluatedExternalModels = &sdGLg
+var _ListOfEvaluatedExternalModels_member = &s3hHT
+
+var _ListOfEvaluatedModelVersions = &s9DDb
+var _ListOfEvaluatedModelVersions_member = &sqVWz
+
+var _ListOfEventPredictionSummaries = &sLxJs
+var _ListOfEventPredictionSummaries_member = &ssfr9
+
+var _ListOfEventVariableSummaries = &sXX1a
+var _ListOfEventVariableSummaries_member = &sbIA9
+
+var _ListOfExternalModelOutputs = &s3ejC
+var _ListOfExternalModelOutputs_member = &scsxQ
+
+var _ListOfLogOddsMetrics = &sSMDO
+var _ListOfLogOddsMetrics_member = &sr5wp
+
+var _ListOfModelScores = &sITCw
+var _ListOfModelScores_member = &sSYLQ
+
+var _ListOfModelVersionEvaluations = &s8AO9
+var _ListOfModelVersionEvaluations_member = &swan9
+
+var _ListOfModelVersions = &sHRX4
+var _ListOfModelVersions_member = &sgoH5
+
+var _ListOfRuleResults = &sZBpB
+var _ListOfRuleResults_member = &sCnT5
+
+var _ListOfStrings = &sQZo4
+var _ListOfStrings_member = &sITkh
+
+var _listOfVariableImpactExplanations = &sD4Jj
+var _listOfVariableImpactExplanations_member = &svIXE
+
+var _ListsElementsMaxResults = &suZH7
+
+var _ListsMetadataMaxResults = &s1D98
+
+var ListUpdateMode = &sieBh
+var ListUpdateMode_REPLACE = &sP9gk
+var ListUpdateMode_APPEND = &sK3gX
+var ListUpdateMode_REMOVE = &soDje
+
+var LogOddsMetric = &s1TYw
+var LogOddsMetric_variableName = &sB6uZ
+var LogOddsMetric_variableType = &sbllX
+var LogOddsMetric_variableImportance = &skPG6
+
+var _Long = &shAv0
+
+var _MapOfStrings = &sGM50
+var _MapOfStrings_key = &soSR5
+var _MapOfStrings_value = &sAZ4w
+
+var MetricDataPoint = &srJi6
+var MetricDataPoint_fpr = &s64kb
+var MetricDataPoint_precision = &sV9kh
+var MetricDataPoint_tpr = &sRW2I
+var MetricDataPoint_threshold = &sxOQO
+
+var _metricDataPointsList = &sczkw
+var _metricDataPointsList_member = &sNgHd
+
+var Model = &sl9pL
+var Model_modelId = &srUuy
+var Model_modelType = &sw5F7
+var Model_description = &sR7sA
+var Model_eventTypeName = &s6kei
+var Model_createdTime = &sHK9P
+var Model_lastUpdatedTime = &sHYIx
+var Model_arn = &saYaM
+
+var ModelEndpointDataBlob = &s7f4j
+var ModelEndpointDataBlob_byteBuffer = &sFtp9
+var ModelEndpointDataBlob_contentType = &sbgme
+
+var ModelEndpointStatus = &s9xww
+var ModelEndpointStatus_ASSOCIATED = &sWa3X
+var ModelEndpointStatus_DISSOCIATED = &se5Dr
+
+var _modelIdentifier = &seGYs
+
+var ModelInputConfiguration = &spY8C
+var ModelInputConfiguration_eventTypeName = &sDf5P
+var ModelInputConfiguration_format = &sBReO
+var ModelInputConfiguration_useEventVariables = &sdx9R
+var ModelInputConfiguration_jsonInputTemplate = &suqsZ
+var ModelInputConfiguration_csvInputTemplate = &sYXPU
+
+var ModelInputDataFormat = &sKGgX
+var ModelInputDataFormat_CSV = &sFcqU
+var ModelInputDataFormat_JSON = &su8Rt
+
+var _modelInputTemplate = &sxF9I
+
+var _modelList = &sY2c3
+var _modelList_member = &swyym
+
+var ModelOutputConfiguration = &s85An
+var ModelOutputConfiguration_format = &sBxbC
+var ModelOutputConfiguration_jsonKeyToVariableMap = &sZiRP
+var ModelOutputConfiguration_csvIndexToVariableMap = &sgKci
+
+var ModelOutputDataFormat = &sdGMe
+var ModelOutputDataFormat_CSV = &sMIt7
+var ModelOutputDataFormat_JSONLINES = &sf5YV
+
+var _ModelPredictionMap = &sLl1N
+var _ModelPredictionMap_key = &sRS4M
+var _ModelPredictionMap_value = &s2WvN
+
+var ModelScores = &shHGg
+var ModelScores_modelVersion = &sBWjw
+var ModelScores_scores = &scLqj
+
+var _modelsMaxPageSize = &s34PG
+
+var ModelSource = &s4FsR
+var ModelSource_SAGEMAKER = &sc8lo
+
+var ModelTypeEnum = &syWSc
+var ModelTypeEnum_ONLINE_FRAUD_INSIGHTS = &sOVxm
+var ModelTypeEnum_TRANSACTION_FRAUD_INSIGHTS = &s9E42
+var ModelTypeEnum_ACCOUNT_TAKEOVER_INSIGHTS = &swjpi
+
+var ModelVersion = &sOt0d
+var ModelVersion_modelId = &sIhA8
+var ModelVersion_modelType = &sCiJj
+var ModelVersion_modelVersionNumber = &scP0M
+var ModelVersion_arn = &so4vD
+
+var ModelVersionDetail = &sJFcv
+var ModelVersionDetail_modelId = &sTCg4
+var ModelVersionDetail_modelType = &skh7I
+var ModelVersionDetail_modelVersionNumber = &slhjo
+var ModelVersionDetail_status = &sV7SE
+var ModelVersionDetail_trainingDataSource = &sGQxS
+var ModelVersionDetail_trainingDataSchema = &svRMq
+var ModelVersionDetail_externalEventsDetail = &st667
+var ModelVersionDetail_ingestedEventsDetail = &sO8JC
+var ModelVersionDetail_trainingResult = &srjK3
+var ModelVersionDetail_lastUpdatedTime = &sh6Hw
+var ModelVersionDetail_createdTime = &sKkeE
+var ModelVersionDetail_arn = &sMaLm
+var ModelVersionDetail_trainingResultV2 = &saOot
+
+var _modelVersionDetailList = &sUCAk
+var _modelVersionDetailList_member = &s0ndU
+
+var ModelVersionEvaluation = &szgcO
+var ModelVersionEvaluation_outputVariableName = &sOjuH
+var ModelVersionEvaluation_evaluationScore = &s5dek
+var ModelVersionEvaluation_predictionExplanations = &s4nNa
+
+var ModelVersionStatus = &sJjUD
+var ModelVersionStatus_ACTIVE = &sSI1G
+var ModelVersionStatus_INACTIVE = &sbHnv
+var ModelVersionStatus_TRAINING_CANCELLED = &sIk8H
+
+var _NameList = &swLhV
+var _NameList_member = &s2WZI
+
+var _nextToken = &s0qW6
+
+var _noDashIdentifier = &sw5Wn
+
+var _NonEmptyListOfStrings = &sklqI
+var _NonEmptyListOfStrings_member = &sA1pZ
+
+var OFIMetricDataPoint = &syz4b
+var OFIMetricDataPoint_fpr = &siia8
+var OFIMetricDataPoint_precision = &soNqQ
+var OFIMetricDataPoint_tpr = &s78uK
+var OFIMetricDataPoint_threshold = &sOxD1
+
+var _OFIMetricDataPointsList = &s3Zj9
+var _OFIMetricDataPointsList_member = &suq4L
+
+var OFIModelPerformance = &skSPn
+var OFIModelPerformance_auc = &sPS8Q
+var OFIModelPerformance_uncertaintyRange = &sl4lo
+
+var OFITrainingMetricsValue = &sauzi
+var OFITrainingMetricsValue_metricDataPoints = &s7Uyp
+var OFITrainingMetricsValue_modelPerformance = &soPPJ
+
+var Outcome = &sFejq
+var Outcome_name = &sUf7O
+var Outcome_description = &s54qE
+var Outcome_lastUpdatedTime = &shmux
+var Outcome_createdTime = &s8Zj4
+var Outcome_arn = &sGNWb
+
+var _OutcomeList = &siWTM
+var _OutcomeList_member = &su6YD
+
+var _OutcomesMaxResults = &s9k3b
+
+var PredictionExplanations = &sM1xf
+var PredictionExplanations_variableImpactExplanations = &s4Cj5
+var PredictionExplanations_aggregatedVariablesImpactExplanations = &swbMJ
+
+var PredictionTimeRange = &s8SiN
+var PredictionTimeRange_startTime = &sqsrp
+var PredictionTimeRange_endTime = &sJvXt
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceUnavailableException = &sZr70
+var ResourceUnavailableException_message = &sdwfM
+
+var Rule = &sBU3s
+var Rule_detectorId = &sm2xP
+var Rule_ruleId = &s50Rd
+var Rule_ruleVersion = &sjWF5
+
+var RuleDetail = &szRnO
+var RuleDetail_ruleId = &s8siQ
+var RuleDetail_description = &sQVBZ
+var RuleDetail_detectorId = &sSIMU
+var RuleDetail_ruleVersion = &sKCJt
+var RuleDetail_expression = &s6DJZ
+var RuleDetail_language = &s2Jk8
+var RuleDetail_outcomes = &s2XSU
+var RuleDetail_lastUpdatedTime = &suA84
+var RuleDetail_createdTime = &sBdOM
+var RuleDetail_arn = &sLO2g
+
+var _RuleDetailList = &stkjK
+var _RuleDetailList_member = &sTZDD
+
+var RuleExecutionMode = &sG5eA
+var RuleExecutionMode_ALL_MATCHED = &sF3BN
+var RuleExecutionMode_FIRST_MATCHED = &ss3sL
+
+var _ruleExpression = &sKa6D
+
+var _RuleList = &sak75
+var _RuleList_member = &sQnRI
+
+var RuleResult = &sbWpU
+var RuleResult_ruleId = &stuR4
+var RuleResult_outcomes = &sRNbN
+
+var _RulesMaxResults = &shVT3
+
+var _s3BucketLocation = &sT49S
+
+var _sageMakerEndpointIdentifier = &sYBUJ
+
+var _sensitiveString = &sZymz
+
+var _string = &s3cUl
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _tagKey = &sj4TH
+
+var _tagKeyList = &sywiR
+var _tagKeyList_member = &sjyAx
+
+var _tagList = &s0lGB
+var _tagList_member = &s2mkg
+
+var _TagsMaxResults = &sa0KA
+
+var _tagValue = &sqYzj
+
+var TFIMetricDataPoint = &swf4Q
+var TFIMetricDataPoint_fpr = &sNr5r
+var TFIMetricDataPoint_precision = &sI0Ba
+var TFIMetricDataPoint_tpr = &swANF
+var TFIMetricDataPoint_threshold = &s9VSC
+
+var _TFIMetricDataPointsList = &sAxxG
+var _TFIMetricDataPointsList_member = &shsmi
+
+var TFIModelPerformance = &s5QF7
+var TFIModelPerformance_auc = &sXIJH
+var TFIModelPerformance_uncertaintyRange = &sszDZ
+
+var TFITrainingMetricsValue = &sRBUD
+var TFITrainingMetricsValue_metricDataPoints = &soz5R
+var TFITrainingMetricsValue_modelPerformance = &suoCr
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _time = &sdCf6
+
+var TrainingDataSchema = &sXgae
+var TrainingDataSchema_modelVariables = &s582A
+var TrainingDataSchema_labelSchema = &sFKXl
+
+var TrainingDataSourceEnum = &sjVhW
+var TrainingDataSourceEnum_EXTERNAL_EVENTS = &sNtps
+var TrainingDataSourceEnum_INGESTED_EVENTS = &szeqr
+
+var TrainingMetrics = &s48Fm
+var TrainingMetrics_auc = &sZQSm
+var TrainingMetrics_metricDataPoints = &sAv7d
+
+var TrainingMetricsV2 = &sM6FM
+var TrainingMetricsV2_ofi = &sccyB
+var TrainingMetricsV2_tfi = &s5DTY
+var TrainingMetricsV2_ati = &sEiWx
+
+var TrainingResult = &sg4az
+var TrainingResult_dataValidationMetrics = &sZKvH
+var TrainingResult_trainingMetrics = &sXZBI
+var TrainingResult_variableImportanceMetrics = &sLioV
+
+var TrainingResultV2 = &sM3fP
+var TrainingResultV2_dataValidationMetrics = &sKpIQ
+var TrainingResultV2_trainingMetricsV2 = &sVg96
+var TrainingResultV2_variableImportanceMetrics = &sLkVl
+var TrainingResultV2_aggregatedVariablesImportanceMetrics = &sTI1X
+
+var UncertaintyRange = &sHfTm
+var UncertaintyRange_lowerBoundValue = &ssZkN
+var UncertaintyRange_upperBoundValue = &su3C6
+
+var UnlabeledEventsTreatment = &soltQ
+var UnlabeledEventsTreatment_IGNORE = &s2wsb
+var UnlabeledEventsTreatment_FRAUD = &sWNm9
+var UnlabeledEventsTreatment_LEGIT = &s9Vee
+var UnlabeledEventsTreatment_AUTO = &sODcp
+
+var _UseEventVariables = &syx8Z
+
+var _utcTimestampISO8601 = &slr3c
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var Variable = &siZMM
+var Variable_name = &sLECm
+var Variable_dataType = &sGP6w
+var Variable_dataSource = &shJcb
+var Variable_defaultValue = &smWLO
+var Variable_description = &sRQdV
+var Variable_variableType = &sgAhY
+var Variable_lastUpdatedTime = &sj5nK
+var Variable_createdTime = &s7yHM
+var Variable_arn = &sAkCF
+
+var VariableEntry = &sg9jm
+var VariableEntry_name = &sTuuG
+var VariableEntry_dataType = &sYLMb
+var VariableEntry_dataSource = &ss9M9
+var VariableEntry_defaultValue = &sK1R4
+var VariableEntry_description = &sMenf
+var VariableEntry_variableType = &sjjfU
+
+var _VariableEntryList = &sYyX6
+var _VariableEntryList_member = &sbwg1
+
+var VariableImpactExplanation = &sHuag
+var VariableImpactExplanation_eventVariableName = &sQEw2
+var VariableImpactExplanation_relativeImpact = &sE5QM
+var VariableImpactExplanation_logOddsImpact = &sGBGi
+
+var VariableImportanceMetrics = &s78gy
+var VariableImportanceMetrics_logOddsMetrics = &sddor
+
+var _VariableList = &scW6i
+var _VariableList_member = &sB57z
+
+var _variableName = &sDDhw
+
+var _VariablesMaxResults = &savoU
+
+var _variableType = &sJgnB
+
+var _variableValue = &sXs45
+
+var _wholeNumberVersionString = &sAsYM
+
+var BatchCreateVariableRequest = &sXyW8
+var BatchCreateVariableRequest_variableEntries = &sjT0e
+var BatchCreateVariableRequest_tags = &sGrGT
+
+var BatchCreateVariableResult = &sfeEY
+var BatchCreateVariableResult_errors = &sS00B
+
+var BatchGetVariableRequest = &sMiOj
+var BatchGetVariableRequest_names = &sDXWA
+
+var BatchGetVariableResult = &sSYCp
+var BatchGetVariableResult_variables = &s2Epz
+var BatchGetVariableResult_errors = &sAdQD
+
+var CancelBatchImportJobRequest = &sP4PO
+var CancelBatchImportJobRequest_jobId = &sftV4
+
+var CancelBatchImportJobResult = &s7n1c
+
+var CancelBatchPredictionJobRequest = &slLZF
+var CancelBatchPredictionJobRequest_jobId = &sCeiR
+
+var CancelBatchPredictionJobResult = &s1SDZ
+
+var CreateBatchImportJobRequest = &sqkh3
+var CreateBatchImportJobRequest_jobId = &sfvir
+var CreateBatchImportJobRequest_inputPath = &saYzm
+var CreateBatchImportJobRequest_outputPath = &sqqqG
+var CreateBatchImportJobRequest_eventTypeName = &suZSu
+var CreateBatchImportJobRequest_iamRoleArn = &siLdK
+var CreateBatchImportJobRequest_tags = &sBsJ3
+
+var CreateBatchImportJobResult = &sSHb3
+
+var CreateBatchPredictionJobRequest = &s337A
+var CreateBatchPredictionJobRequest_jobId = &smowI
+var CreateBatchPredictionJobRequest_inputPath = &sLKsr
+var CreateBatchPredictionJobRequest_outputPath = &sr8wo
+var CreateBatchPredictionJobRequest_eventTypeName = &shojg
+var CreateBatchPredictionJobRequest_detectorName = &sotTq
+var CreateBatchPredictionJobRequest_detectorVersion = &s8544
+var CreateBatchPredictionJobRequest_iamRoleArn = &suK0x
+var CreateBatchPredictionJobRequest_tags = &sOxXo
+
+var CreateBatchPredictionJobResult = &sIVeN
+
+var CreateDetectorVersionRequest = &sTBSG
+var CreateDetectorVersionRequest_detectorId = &sOxZC
+var CreateDetectorVersionRequest_description = &smWgm
+var CreateDetectorVersionRequest_externalModelEndpoints = &sRROU
+var CreateDetectorVersionRequest_rules = &sF23F
+var CreateDetectorVersionRequest_modelVersions = &sLe5n
+var CreateDetectorVersionRequest_ruleExecutionMode = &s3ezo
+var CreateDetectorVersionRequest_tags = &sETsX
+
+var CreateDetectorVersionResult = &sYIMd
+var CreateDetectorVersionResult_detectorId = &sUas6
+var CreateDetectorVersionResult_detectorVersionId = &s6w8Y
+var CreateDetectorVersionResult_status = &szYIR
+
+var CreateListRequest = &s3bdk
+var CreateListRequest_name = &sJKVI
+var CreateListRequest_elements = &sDmOZ
+var CreateListRequest_variableType = &s2qek
+var CreateListRequest_description = &ss5JV
+var CreateListRequest_tags = &snrKb
+
+var CreateListResult = &spmip
+
+var CreateModelRequest = &swMMi
+var CreateModelRequest_modelId = &sE5QY
+var CreateModelRequest_modelType = &sEVLC
+var CreateModelRequest_description = &sCuNo
+var CreateModelRequest_eventTypeName = &sf2zH
+var CreateModelRequest_tags = &sMuSH
+
+var CreateModelResult = &sTODL
+
+var CreateModelVersionRequest = &sh0pc
+var CreateModelVersionRequest_modelId = &sRN7C
+var CreateModelVersionRequest_modelType = &svLVW
+var CreateModelVersionRequest_trainingDataSource = &sMpPN
+var CreateModelVersionRequest_trainingDataSchema = &syEBf
+var CreateModelVersionRequest_externalEventsDetail = &sRZar
+var CreateModelVersionRequest_ingestedEventsDetail = &sxAjF
+var CreateModelVersionRequest_tags = &sga43
+
+var CreateModelVersionResult = &sUAPP
+var CreateModelVersionResult_modelId = &sGur7
+var CreateModelVersionResult_modelType = &sEiEY
+var CreateModelVersionResult_modelVersionNumber = &s8xOA
+var CreateModelVersionResult_status = &sHiH3
+
+var CreateRuleRequest = &suM6h
+var CreateRuleRequest_ruleId = &sRKfy
+var CreateRuleRequest_detectorId = &sMiCh
+var CreateRuleRequest_description = &smbGG
+var CreateRuleRequest_expression = &sTtCH
+var CreateRuleRequest_language = &stpUl
+var CreateRuleRequest_outcomes = &szRsm
+var CreateRuleRequest_tags = &s0YQo
+
+var CreateRuleResult = &sAeQ8
+var CreateRuleResult_rule = &sGUHV
+
+var CreateVariableRequest = &sUS7U
+var CreateVariableRequest_name = &sg7Wi
+var CreateVariableRequest_dataType = &sSQO3
+var CreateVariableRequest_dataSource = &sIdNU
+var CreateVariableRequest_defaultValue = &sO50c
+var CreateVariableRequest_description = &suiZD
+var CreateVariableRequest_variableType = &sTLyC
+var CreateVariableRequest_tags = &sCPzh
+
+var CreateVariableResult = &soOSp
+
+var DeleteBatchImportJobRequest = &suBj3
+var DeleteBatchImportJobRequest_jobId = &sSuPo
+
+var DeleteBatchImportJobResult = &sT6T5
+
+var DeleteBatchPredictionJobRequest = &sLl2g
+var DeleteBatchPredictionJobRequest_jobId = &sIKH9
+
+var DeleteBatchPredictionJobResult = &sJNyR
+
+var DeleteDetectorRequest = &ss6KX
+var DeleteDetectorRequest_detectorId = &s4EOo
+
+var DeleteDetectorResult = &sSYcs
+
+var DeleteDetectorVersionRequest = &s9nEj
+var DeleteDetectorVersionRequest_detectorId = &sInFA
+var DeleteDetectorVersionRequest_detectorVersionId = &syh5Y
+
+var DeleteDetectorVersionResult = &s7vmj
+
+var DeleteEntityTypeRequest = &spg5u
+var DeleteEntityTypeRequest_name = &sW0ds
+
+var DeleteEntityTypeResult = &sJ1Vi
+
+var DeleteEventRequest = &s8Slf
+var DeleteEventRequest_eventId = &sFY5m
+var DeleteEventRequest_eventTypeName = &s0ehA
+var DeleteEventRequest_deleteAuditHistory = &sjrHk
+
+var DeleteEventResult = &s3PHj
+
+var DeleteEventsByEventTypeRequest = &sEalj
+var DeleteEventsByEventTypeRequest_eventTypeName = &sCuVt
+
+var DeleteEventsByEventTypeResult = &sGdQO
+var DeleteEventsByEventTypeResult_eventTypeName = &sJsC2
+var DeleteEventsByEventTypeResult_eventsDeletionStatus = &sVMIj
+
+var DeleteEventTypeRequest = &s7Pzk
+var DeleteEventTypeRequest_name = &sHyZ4
+
+var DeleteEventTypeResult = &sV3HI
+
+var DeleteExternalModelRequest = &sa5m6
+var DeleteExternalModelRequest_modelEndpoint = &sXNCy
+
+var DeleteExternalModelResult = &sxfTs
+
+var DeleteLabelRequest = &sa1L2
+var DeleteLabelRequest_name = &szCgN
+
+var DeleteLabelResult = &s7cYc
+
+var DeleteListRequest = &s5SBM
+var DeleteListRequest_name = &sikQ2
+
+var DeleteListResult = &sKiqV
+
+var DeleteModelRequest = &sGeyo
+var DeleteModelRequest_modelId = &sYDFQ
+var DeleteModelRequest_modelType = &sA7ZO
+
+var DeleteModelResult = &sJ3K5
+
+var DeleteModelVersionRequest = &sXi0a
+var DeleteModelVersionRequest_modelId = &sMdcg
+var DeleteModelVersionRequest_modelType = &s6vxl
+var DeleteModelVersionRequest_modelVersionNumber = &suo73
+
+var DeleteModelVersionResult = &sHloF
+
+var DeleteOutcomeRequest = &sNp8k
+var DeleteOutcomeRequest_name = &seMUc
+
+var DeleteOutcomeResult = &sSsiZ
+
+var DeleteRuleRequest = &sfekd
+var DeleteRuleRequest_rule = &sS8rr
+
+var DeleteRuleResult = &s8hkp
+
+var DeleteVariableRequest = &sENFg
+var DeleteVariableRequest_name = &s9FPG
+
+var DeleteVariableResult = &sFfDP
+
+var DescribeDetectorRequest = &sFE58
+var DescribeDetectorRequest_detectorId = &suCO0
+var DescribeDetectorRequest_nextToken = &shCMn
+var DescribeDetectorRequest_maxResults = &suq25
+
+var DescribeDetectorResult = &sJKV2
+var DescribeDetectorResult_detectorId = &shvmA
+var DescribeDetectorResult_detectorVersionSummaries = &svr5l
+var DescribeDetectorResult_nextToken = &sj22u
+var DescribeDetectorResult_arn = &s61iC
+
+var DescribeModelVersionsRequest = &sGN4A
+var DescribeModelVersionsRequest_modelId = &szr9b
+var DescribeModelVersionsRequest_modelVersionNumber = &s6qzw
+var DescribeModelVersionsRequest_modelType = &sj0Et
+var DescribeModelVersionsRequest_nextToken = &sBvw8
+var DescribeModelVersionsRequest_maxResults = &scGfN
+
+var DescribeModelVersionsResult = &s5hDA
+var DescribeModelVersionsResult_modelVersionDetails = &s4CnA
+var DescribeModelVersionsResult_nextToken = &sRUbw
+
+var GetBatchImportJobsRequest = &sKZ6P
+var GetBatchImportJobsRequest_jobId = &shuBe
+var GetBatchImportJobsRequest_maxResults = &sN8ag
+var GetBatchImportJobsRequest_nextToken = &sgl4F
+
+var GetBatchImportJobsResult = &sHvMq
+var GetBatchImportJobsResult_batchImports = &spWhX
+var GetBatchImportJobsResult_nextToken = &s8RaF
+
+var GetBatchPredictionJobsRequest = &saDOe
+var GetBatchPredictionJobsRequest_jobId = &sPtCj
+var GetBatchPredictionJobsRequest_maxResults = &sKr4R
+var GetBatchPredictionJobsRequest_nextToken = &s2w2a
+
+var GetBatchPredictionJobsResult = &s0P9t
+var GetBatchPredictionJobsResult_batchPredictions = &sHAra
+var GetBatchPredictionJobsResult_nextToken = &sAGnc
+
+var GetDeleteEventsByEventTypeStatusRequest = &sHwIl
+var GetDeleteEventsByEventTypeStatusRequest_eventTypeName = &s81hg
+
+var GetDeleteEventsByEventTypeStatusResult = &s6e2M
+var GetDeleteEventsByEventTypeStatusResult_eventTypeName = &s1jip
+var GetDeleteEventsByEventTypeStatusResult_eventsDeletionStatus = &sm2Wt
+
+var GetDetectorsRequest = &sY81K
+var GetDetectorsRequest_detectorId = &sSo9b
+var GetDetectorsRequest_nextToken = &s5cp4
+var GetDetectorsRequest_maxResults = &s5NbT
+
+var GetDetectorsResult = &sRUhC
+var GetDetectorsResult_detectors = &sgbiR
+var GetDetectorsResult_nextToken = &sdPjK
+
+var GetDetectorVersionRequest = &siX3S
+var GetDetectorVersionRequest_detectorId = &sYHhc
+var GetDetectorVersionRequest_detectorVersionId = &sxh5z
+
+var GetDetectorVersionResult = &sIcCi
+var GetDetectorVersionResult_detectorId = &szxGZ
+var GetDetectorVersionResult_detectorVersionId = &siWKm
+var GetDetectorVersionResult_description = &sS2i8
+var GetDetectorVersionResult_externalModelEndpoints = &sRmoC
+var GetDetectorVersionResult_modelVersions = &sClrh
+var GetDetectorVersionResult_rules = &s9tBI
+var GetDetectorVersionResult_status = &sW4QN
+var GetDetectorVersionResult_lastUpdatedTime = &sI4p5
+var GetDetectorVersionResult_createdTime = &ssEPf
+var GetDetectorVersionResult_ruleExecutionMode = &sYGko
+var GetDetectorVersionResult_arn = &sPQ6k
+
+var GetEntityTypesRequest = &sRZo3
+var GetEntityTypesRequest_name = &szbvK
+var GetEntityTypesRequest_nextToken = &s3l8W
+var GetEntityTypesRequest_maxResults = &sXKab
+
+var GetEntityTypesResult = &strRm
+var GetEntityTypesResult_entityTypes = &sj1eb
+var GetEntityTypesResult_nextToken = &sS9UV
+
+var GetEventRequest = &stAKV
+var GetEventRequest_eventId = &spvHp
+var GetEventRequest_eventTypeName = &sbuW8
+
+var GetEventResult = &swfCl
+var GetEventResult_event = &sX3sA
+
+var GetEventPredictionRequest = &snlTH
+var GetEventPredictionRequest_detectorId = &sJMXd
+var GetEventPredictionRequest_detectorVersionId = &s9z9X
+var GetEventPredictionRequest_eventId = &sJ0qD
+var GetEventPredictionRequest_eventTypeName = &sY7wn
+var GetEventPredictionRequest_entities = &sHI8x
+var GetEventPredictionRequest_eventTimestamp = &s1Lvj
+var GetEventPredictionRequest_eventVariables = &sNh3R
+var GetEventPredictionRequest_externalModelEndpointDataBlobs = &sbU43
+
+var GetEventPredictionMetadataRequest = &sooVq
+var GetEventPredictionMetadataRequest_eventId = &s6nwp
+var GetEventPredictionMetadataRequest_eventTypeName = &sIy0Y
+var GetEventPredictionMetadataRequest_detectorId = &slIYn
+var GetEventPredictionMetadataRequest_detectorVersionId = &sONST
+var GetEventPredictionMetadataRequest_predictionTimestamp = &sA6uP
+
+var GetEventPredictionMetadataResult = &sdE8V
+var GetEventPredictionMetadataResult_eventId = &se8I8
+var GetEventPredictionMetadataResult_eventTypeName = &sGuiQ
+var GetEventPredictionMetadataResult_entityId = &sv2B8
+var GetEventPredictionMetadataResult_entityType = &sM4m7
+var GetEventPredictionMetadataResult_eventTimestamp = &sME9m
+var GetEventPredictionMetadataResult_detectorId = &suvLf
+var GetEventPredictionMetadataResult_detectorVersionId = &sI0Ji
+var GetEventPredictionMetadataResult_detectorVersionStatus = &s4R1I
+var GetEventPredictionMetadataResult_eventVariables = &svia2
+var GetEventPredictionMetadataResult_rules = &sgt9S
+var GetEventPredictionMetadataResult_ruleExecutionMode = &s9jKx
+var GetEventPredictionMetadataResult_outcomes = &sjygM
+var GetEventPredictionMetadataResult_evaluatedModelVersions = &sfmbG
+var GetEventPredictionMetadataResult_evaluatedExternalModels = &sFNef
+var GetEventPredictionMetadataResult_predictionTimestamp = &s6308
+
+var GetEventPredictionResult = &siYax
+var GetEventPredictionResult_modelScores = &sv3Pc
+var GetEventPredictionResult_ruleResults = &s2PH2
+var GetEventPredictionResult_externalModelOutputs = &sRzom
+
+var GetEventTypesRequest = &sa6CJ
+var GetEventTypesRequest_name = &ssBey
+var GetEventTypesRequest_nextToken = &s3sSx
+var GetEventTypesRequest_maxResults = &sRCfT
+
+var GetEventTypesResult = &se1Ak
+var GetEventTypesResult_eventTypes = &sxtcb
+var GetEventTypesResult_nextToken = &snbcc
+
+var GetExternalModelsRequest = &si91S
+var GetExternalModelsRequest_modelEndpoint = &sccu1
+var GetExternalModelsRequest_nextToken = &shCNj
+var GetExternalModelsRequest_maxResults = &snE42
+
+var GetExternalModelsResult = &sSfc0
+var GetExternalModelsResult_externalModels = &sDsNL
+var GetExternalModelsResult_nextToken = &sNTWJ
+
+var GetKMSEncryptionKeyResult = &su1RU
+var GetKMSEncryptionKeyResult_kmsKey = &sUSFc
+
+var GetLabelsRequest = &sSxHi
+var GetLabelsRequest_name = &sW3Hh
+var GetLabelsRequest_nextToken = &s2uvC
+var GetLabelsRequest_maxResults = &sQZWY
+
+var GetLabelsResult = &s3sQg
+var GetLabelsResult_labels = &saDmT
+var GetLabelsResult_nextToken = &stTtg
+
+var GetListElementsRequest = &sgrxD
+var GetListElementsRequest_name = &s3mFo
+var GetListElementsRequest_nextToken = &saSLj
+var GetListElementsRequest_maxResults = &s1MP5
+
+var GetListElementsResult = &siUUM
+var GetListElementsResult_elements = &scp0t
+var GetListElementsResult_nextToken = &sVUrj
+
+var GetListsMetadataRequest = &sbVPz
+var GetListsMetadataRequest_name = &stEoa
+var GetListsMetadataRequest_nextToken = &sXK6X
+var GetListsMetadataRequest_maxResults = &shQ7P
+
+var GetListsMetadataResult = &sZziC
+var GetListsMetadataResult_lists = &sdybk
+var GetListsMetadataResult_nextToken = &stbyr
+
+var GetModelsRequest = &sf3rf
+var GetModelsRequest_modelId = &stUym
+var GetModelsRequest_modelType = &s87rQ
+var GetModelsRequest_nextToken = &sgGCT
+var GetModelsRequest_maxResults = &syjoy
+
+var GetModelsResult = &s4AAM
+var GetModelsResult_nextToken = &s4sdG
+var GetModelsResult_models = &sBuW7
+
+var GetModelVersionRequest = &siGED
+var GetModelVersionRequest_modelId = &sfYQt
+var GetModelVersionRequest_modelType = &sHoUw
+var GetModelVersionRequest_modelVersionNumber = &s2VsC
+
+var GetModelVersionResult = &sPcAG
+var GetModelVersionResult_modelId = &s3KpK
+var GetModelVersionResult_modelType = &s9ymb
+var GetModelVersionResult_modelVersionNumber = &s7q52
+var GetModelVersionResult_trainingDataSource = &sHao7
+var GetModelVersionResult_trainingDataSchema = &sERvD
+var GetModelVersionResult_externalEventsDetail = &shNfz
+var GetModelVersionResult_ingestedEventsDetail = &sCop8
+var GetModelVersionResult_status = &sBdwn
+var GetModelVersionResult_arn = &s4XYr
+
+var GetOutcomesRequest = &s66bX
+var GetOutcomesRequest_name = &s3RHw
+var GetOutcomesRequest_nextToken = &s8RJq
+var GetOutcomesRequest_maxResults = &sIp5b
+
+var GetOutcomesResult = &sn5gj
+var GetOutcomesResult_outcomes = &s8P9j
+var GetOutcomesResult_nextToken = &sx3bb
+
+var GetRulesRequest = &sPC4w
+var GetRulesRequest_ruleId = &sOjwS
+var GetRulesRequest_detectorId = &sq8bG
+var GetRulesRequest_ruleVersion = &sZeD2
+var GetRulesRequest_nextToken = &sZSDM
+var GetRulesRequest_maxResults = &s6Pzm
+
+var GetRulesResult = &sUfZw
+var GetRulesResult_ruleDetails = &sGbeY
+var GetRulesResult_nextToken = &sIYzt
+
+var GetVariablesRequest = &sst2r
+var GetVariablesRequest_name = &shs5k
+var GetVariablesRequest_nextToken = &sXwIz
+var GetVariablesRequest_maxResults = &s2OpR
+
+var GetVariablesResult = &suc9F
+var GetVariablesResult_variables = &sp4No
+var GetVariablesResult_nextToken = &s03va
+
+var ListEventPredictionsRequest = &sfVW4
+var ListEventPredictionsRequest_eventId = &s2rM7
+var ListEventPredictionsRequest_eventType = &sE5m6
+var ListEventPredictionsRequest_detectorId = &sIX58
+var ListEventPredictionsRequest_detectorVersionId = &svJhu
+var ListEventPredictionsRequest_predictionTimeRange = &setUD
+var ListEventPredictionsRequest_nextToken = &sZ2Os
+var ListEventPredictionsRequest_maxResults = &sIN0A
+
+var ListEventPredictionsResult = &stxwB
+var ListEventPredictionsResult_eventPredictionSummaries = &soctd
+var ListEventPredictionsResult_nextToken = &sJfSE
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceARN = &sgkcz
+var ListTagsForResourceRequest_nextToken = &sIE1J
+var ListTagsForResourceRequest_maxResults = &sWiXI
+
+var ListTagsForResourceResult = &sq0Qz
+var ListTagsForResourceResult_tags = &sBWFN
+var ListTagsForResourceResult_nextToken = &sotlN
+
+var PutDetectorRequest = &sk3S9
+var PutDetectorRequest_detectorId = &sNeHa
+var PutDetectorRequest_description = &sin0M
+var PutDetectorRequest_eventTypeName = &soDVp
+var PutDetectorRequest_tags = &sCAZp
+
+var PutDetectorResult = &sYPP4
+
+var PutEntityTypeRequest = &suqVV
+var PutEntityTypeRequest_name = &sCxWe
+var PutEntityTypeRequest_description = &sZElh
+var PutEntityTypeRequest_tags = &sy0Ro
+
+var PutEntityTypeResult = &sZJbV
+
+var PutEventTypeRequest = &sI2Rt
+var PutEventTypeRequest_name = &s2kIm
+var PutEventTypeRequest_description = &sjQhi
+var PutEventTypeRequest_eventVariables = &sNKBd
+var PutEventTypeRequest_labels = &slyWw
+var PutEventTypeRequest_entityTypes = &snMUC
+var PutEventTypeRequest_eventIngestion = &sFfkp
+var PutEventTypeRequest_tags = &sUVkE
+var PutEventTypeRequest_eventOrchestration = &sidyC
+
+var PutEventTypeResult = &sRvzG
+
+var PutExternalModelRequest = &s8j1C
+var PutExternalModelRequest_modelEndpoint = &sdi14
+var PutExternalModelRequest_modelSource = &sDT0X
+var PutExternalModelRequest_invokeModelEndpointRoleArn = &s25Bt
+var PutExternalModelRequest_inputConfiguration = &s6gVO
+var PutExternalModelRequest_outputConfiguration = &s2Geu
+var PutExternalModelRequest_modelEndpointStatus = &sYgDk
+var PutExternalModelRequest_tags = &sMenK
+
+var PutExternalModelResult = &sFl4e
+
+var PutKMSEncryptionKeyRequest = &sXbVg
+var PutKMSEncryptionKeyRequest_kmsEncryptionKeyArn = &sSEbO
+
+var PutKMSEncryptionKeyResult = &snxc9
+
+var PutLabelRequest = &sb8XL
+var PutLabelRequest_name = &syxSV
+var PutLabelRequest_description = &sOpYl
+var PutLabelRequest_tags = &sU2Lm
+
+var PutLabelResult = &sVepu
+
+var PutOutcomeRequest = &sfnbH
+var PutOutcomeRequest_name = &sNWTb
+var PutOutcomeRequest_description = &sctTM
+var PutOutcomeRequest_tags = &sgkni
+
+var PutOutcomeResult = &sQc9N
+
+var SendEventRequest = &s2waW
+var SendEventRequest_eventId = &saPT0
+var SendEventRequest_eventTypeName = &spPXe
+var SendEventRequest_eventTimestamp = &sg5Ti
+var SendEventRequest_eventVariables = &sIJM3
+var SendEventRequest_assignedLabel = &svi74
+var SendEventRequest_labelTimestamp = &s1nwF
+var SendEventRequest_entities = &s2zbR
+
+var SendEventResult = &sgbhz
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceARN = &sJEGj
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResult = &sejn4
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceARN = &szRKm
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResult = &spciD
+
+var UpdateDetectorVersionRequest = &sJiGG
+var UpdateDetectorVersionRequest_detectorId = &snm4j
+var UpdateDetectorVersionRequest_detectorVersionId = &s3JKx
+var UpdateDetectorVersionRequest_externalModelEndpoints = &s6de4
+var UpdateDetectorVersionRequest_rules = &s2wVW
+var UpdateDetectorVersionRequest_description = &sN61k
+var UpdateDetectorVersionRequest_modelVersions = &sK1nP
+var UpdateDetectorVersionRequest_ruleExecutionMode = &s1RDr
+
+var UpdateDetectorVersionMetadataRequest = &s9fyr
+var UpdateDetectorVersionMetadataRequest_detectorId = &sqR5G
+var UpdateDetectorVersionMetadataRequest_detectorVersionId = &sVRYu
+var UpdateDetectorVersionMetadataRequest_description = &sBU82
+
+var UpdateDetectorVersionMetadataResult = &sltje
+
+var UpdateDetectorVersionResult = &sQ1hb
+
+var UpdateDetectorVersionStatusRequest = &sU2rC
+var UpdateDetectorVersionStatusRequest_detectorId = &sZWEp
+var UpdateDetectorVersionStatusRequest_detectorVersionId = &sl9FE
+var UpdateDetectorVersionStatusRequest_status = &sKj55
+
+var UpdateDetectorVersionStatusResult = &sBdFC
+
+var UpdateEventLabelRequest = &sipAn
+var UpdateEventLabelRequest_eventId = &sL3VP
+var UpdateEventLabelRequest_eventTypeName = &sa9Xw
+var UpdateEventLabelRequest_assignedLabel = &smrmS
+var UpdateEventLabelRequest_labelTimestamp = &sUM0V
+
+var UpdateEventLabelResult = &sowzI
+
+var UpdateListRequest = &sLyql
+var UpdateListRequest_name = &sz4Et
+var UpdateListRequest_elements = &s9y0j
+var UpdateListRequest_description = &sXvgB
+var UpdateListRequest_updateMode = &sWBCX
+var UpdateListRequest_variableType = &skgzT
+
+var UpdateListResult = &seXa9
+
+var UpdateModelRequest = &scFzG
+var UpdateModelRequest_modelId = &sBZhF
+var UpdateModelRequest_modelType = &sRP9h
+var UpdateModelRequest_description = &s3YtY
+
+var UpdateModelResult = &s4Nx1
+
+var UpdateModelVersionRequest = &sZxED
+var UpdateModelVersionRequest_modelId = &stHUc
+var UpdateModelVersionRequest_modelType = &sZYTB
+var UpdateModelVersionRequest_majorVersionNumber = &swzKq
+var UpdateModelVersionRequest_externalEventsDetail = &sKSym
+var UpdateModelVersionRequest_ingestedEventsDetail = &sqXjT
+var UpdateModelVersionRequest_tags = &sAYBv
+
+var UpdateModelVersionResult = &sAnby
+var UpdateModelVersionResult_modelId = &snMCT
+var UpdateModelVersionResult_modelType = &ssHKM
+var UpdateModelVersionResult_modelVersionNumber = &sWFOd
+var UpdateModelVersionResult_status = &sbHjU
+
+var UpdateModelVersionStatusRequest = &sHgos
+var UpdateModelVersionStatusRequest_modelId = &sxzo6
+var UpdateModelVersionStatusRequest_modelType = &sTWiJ
+var UpdateModelVersionStatusRequest_modelVersionNumber = &skgAU
+var UpdateModelVersionStatusRequest_status = &sCADO
+
+var UpdateModelVersionStatusResult = &sgX9E
+
+var UpdateRuleMetadataRequest = &s5hya
+var UpdateRuleMetadataRequest_rule = &sN1gv
+var UpdateRuleMetadataRequest_description = &sDKMW
+
+var UpdateRuleMetadataResult = &sWBwG
+
+var UpdateRuleVersionRequest = &sr8J3
+var UpdateRuleVersionRequest_rule = &sWLCv
+var UpdateRuleVersionRequest_description = &s3tJJ
+var UpdateRuleVersionRequest_expression = &sTDlU
+var UpdateRuleVersionRequest_language = &sc7lB
+var UpdateRuleVersionRequest_outcomes = &s9OMm
+var UpdateRuleVersionRequest_tags = &sMuXl
+
+var UpdateRuleVersionResult = &sS4Wm
+var UpdateRuleVersionResult_rule = &scudW
+
+var UpdateVariableRequest = &sGyws
+var UpdateVariableRequest_name = &smHJy
+var UpdateVariableRequest_defaultValue = &sbqD7
+var UpdateVariableRequest_description = &syCNn
+var UpdateVariableRequest_variableType = &sYBVY
+
+var UpdateVariableResult = &s1CPs
+
+var AWSHawksNestServiceFacade = &smithy.ServiceSchema{Schema: &sDkcL, Version: "2019-11-15"}

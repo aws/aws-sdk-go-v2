@@ -4,4672 +4,3980 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
+	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateFirewallRuleGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateFirewallRuleGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateResolverEndpointIpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateResolverEndpointIpAddress",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateResolverQueryLogConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateResolverQueryLogConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateResolverRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateResolverRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchCreateFirewallRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchCreateFirewallRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchDeleteFirewallRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchDeleteFirewallRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchUpdateFirewallRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchUpdateFirewallRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFirewallDomainList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallDomainList",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFirewallRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFirewallRuleGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallRuleGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateOutpostResolver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateOutpostResolver",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateResolverEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateResolverEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateResolverQueryLogConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateResolverQueryLogConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateResolverRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateResolverRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFirewallDomainList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallDomainList",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFirewallRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFirewallRuleGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallRuleGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteOutpostResolver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteOutpostResolver",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResolverEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteResolverEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResolverQueryLogConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteResolverQueryLogConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResolverRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteResolverRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateFirewallRuleGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateFirewallRuleGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateResolverEndpointIpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateResolverEndpointIpAddress",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateResolverQueryLogConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateResolverQueryLogConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateResolverRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateResolverRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetFirewallConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetFirewallDomainList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallDomainList",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetFirewallRuleGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallRuleGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetFirewallRuleGroupAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallRuleGroupAssociation",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetFirewallRuleGroupPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallRuleGroupPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOutpostResolver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetOutpostResolver",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResolverConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResolverDnssecConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverDnssecConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResolverEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResolverQueryLogConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverQueryLogConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResolverQueryLogConfigAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverQueryLogConfigAssociation",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResolverQueryLogConfigPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverQueryLogConfigPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResolverRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResolverRuleAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverRuleAssociation",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResolverRulePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverRulePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var ImportFirewallDomains = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ImportFirewallDomains",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFirewallConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallConfigs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFirewallDomainLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallDomainLists",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFirewallDomains = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallDomains",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFirewallRuleGroupAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRuleGroupAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFirewallRuleGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRuleGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFirewallRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRules",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFirewallRuleTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRuleTypes",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListOutpostResolvers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListOutpostResolvers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResolverConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverConfigs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResolverDnssecConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverDnssecConfigs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResolverEndpointIpAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverEndpointIpAddresses",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResolverEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverEndpoints",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResolverQueryLogConfigAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverQueryLogConfigAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResolverQueryLogConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverQueryLogConfigs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResolverRuleAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverRuleAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResolverRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverRules",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutFirewallRuleGroupPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PutFirewallRuleGroupPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutResolverQueryLogConfigPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PutResolverQueryLogConfigPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutResolverRulePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PutResolverRulePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFirewallConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFirewallDomains = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallDomains",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFirewallRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFirewallRuleGroupAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallRuleGroupAssociation",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateOutpostResolver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateOutpostResolver",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateResolverConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateResolverDnssecConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverDnssecConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateResolverEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateResolverRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var _Route53Resolver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Route53Resolver",
-}, smithy.ShapeTypeService, 0)
-
-var Route53Resolver = smithy.NewServiceSchema(_Route53Resolver, "2018-04-01")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1)
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var Action = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Action",
-}, smithy.ShapeTypeEnum, 3)
-var Action_ALLOW *smithy.Schema
-
-var Action_BLOCK *smithy.Schema
-
-var Action_ALERT *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var AutodefinedReverseFlag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AutodefinedReverseFlag",
-}, smithy.ShapeTypeEnum, 3)
-var AutodefinedReverseFlag_ENABLE *smithy.Schema
-
-var AutodefinedReverseFlag_DISABLE *smithy.Schema
-
-var AutodefinedReverseFlag_USE_LOCAL_RESOURCE_SETTING *smithy.Schema
-
-var BatchCreateFirewallRuleError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchCreateFirewallRuleError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchCreateFirewallRuleError_FirewallRule *smithy.Schema
-
-var BatchCreateFirewallRuleError_Code *smithy.Schema
-
-var BatchCreateFirewallRuleError_Message *smithy.Schema
-
-var _BatchCreateFirewallRuleErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchCreateFirewallRuleErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateFirewallRuleErrors_member *smithy.Schema
-
-var BatchDeleteFirewallRuleError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchDeleteFirewallRuleError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchDeleteFirewallRuleError_FirewallRule *smithy.Schema
-
-var BatchDeleteFirewallRuleError_Code *smithy.Schema
-
-var BatchDeleteFirewallRuleError_Message *smithy.Schema
-
-var _BatchDeleteFirewallRuleErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchDeleteFirewallRuleErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchDeleteFirewallRuleErrors_member *smithy.Schema
-
-var BatchUpdateFirewallRuleError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchUpdateFirewallRuleError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchUpdateFirewallRuleError_FirewallRule *smithy.Schema
-
-var BatchUpdateFirewallRuleError_Code *smithy.Schema
-
-var BatchUpdateFirewallRuleError_Message *smithy.Schema
-
-var _BatchUpdateFirewallRuleErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchUpdateFirewallRuleErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchUpdateFirewallRuleErrors_member *smithy.Schema
-
-var BlockOverrideDnsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BlockOverrideDnsType",
-}, smithy.ShapeTypeEnum, 1)
-var BlockOverrideDnsType_CNAME *smithy.Schema
-
-var _BlockOverrideDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BlockOverrideDomain",
-}, smithy.ShapeTypeString, 0)
-
-var _BlockOverrideTtl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BlockOverrideTtl",
-}, smithy.ShapeTypeInteger, 0)
-
-var BlockResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BlockResponse",
-}, smithy.ShapeTypeEnum, 3)
-var BlockResponse_NODATA *smithy.Schema
-
-var BlockResponse_NXDOMAIN *smithy.Schema
-
-var BlockResponse_OVERRIDE *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _Category = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Category",
-}, smithy.ShapeTypeString, 0)
-
-var ConfidenceThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ConfidenceThreshold",
-}, smithy.ShapeTypeEnum, 3)
-var ConfidenceThreshold_LOW *smithy.Schema
-
-var ConfidenceThreshold_MEDIUM *smithy.Schema
-
-var ConfidenceThreshold_HIGH *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1)
-var ConflictException_Message *smithy.Schema
-
-var _Count = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Count",
-}, smithy.ShapeTypeInteger, 0)
-
-var _CreateFirewallRuleEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallRuleEntries",
-}, smithy.ShapeTypeList, 1)
-var _CreateFirewallRuleEntries_member *smithy.Schema
-
-var CreateFirewallRuleEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallRuleEntry",
-}, smithy.ShapeTypeStructure, 15)
-var CreateFirewallRuleEntry_CreatorRequestId *smithy.Schema
-
-var CreateFirewallRuleEntry_FirewallRuleGroupId *smithy.Schema
-
-var CreateFirewallRuleEntry_FirewallDomainListId *smithy.Schema
-
-var CreateFirewallRuleEntry_Priority *smithy.Schema
-
-var CreateFirewallRuleEntry_Action *smithy.Schema
-
-var CreateFirewallRuleEntry_BlockResponse *smithy.Schema
-
-var CreateFirewallRuleEntry_BlockOverrideDomain *smithy.Schema
-
-var CreateFirewallRuleEntry_BlockOverrideDnsType *smithy.Schema
-
-var CreateFirewallRuleEntry_BlockOverrideTtl *smithy.Schema
-
-var CreateFirewallRuleEntry_Name *smithy.Schema
-
-var CreateFirewallRuleEntry_FirewallDomainRedirectionAction *smithy.Schema
-
-var CreateFirewallRuleEntry_Qtype *smithy.Schema
-
-var CreateFirewallRuleEntry_DnsThreatProtection *smithy.Schema
-
-var CreateFirewallRuleEntry_ConfidenceThreshold *smithy.Schema
-
-var CreateFirewallRuleEntry_FirewallRuleType *smithy.Schema
-
-var _CreatorRequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreatorRequestId",
-}, smithy.ShapeTypeString, 0)
-
-var _DelegationRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DelegationRecord",
-}, smithy.ShapeTypeString, 0)
-
-var _DeleteFirewallRuleEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallRuleEntries",
-}, smithy.ShapeTypeList, 1)
-var _DeleteFirewallRuleEntries_member *smithy.Schema
-
-var DeleteFirewallRuleEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallRuleEntry",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteFirewallRuleEntry_FirewallRuleGroupId *smithy.Schema
-
-var DeleteFirewallRuleEntry_FirewallDomainListId *smithy.Schema
-
-var DeleteFirewallRuleEntry_FirewallThreatProtectionId *smithy.Schema
-
-var DeleteFirewallRuleEntry_Qtype *smithy.Schema
-
-var _DestinationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DestinationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _DisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var _Dns64Enabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Dns64Enabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var DnsThreatProtection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DnsThreatProtection",
-}, smithy.ShapeTypeEnum, 3)
-var DnsThreatProtection_DGA *smithy.Schema
-
-var DnsThreatProtection_DNS_TUNNELING *smithy.Schema
-
-var DnsThreatProtection_DICTIONARY_DGA *smithy.Schema
-
-var DnsThreatProtectionRuleTypeConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DnsThreatProtectionRuleTypeConfig",
-}, smithy.ShapeTypeStructure, 2)
-var DnsThreatProtectionRuleTypeConfig_Value *smithy.Schema
-
-var DnsThreatProtectionRuleTypeConfig_ConfidenceThreshold *smithy.Schema
-
-var _DnsThreatProtectionRuleTypeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DnsThreatProtectionRuleTypeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainListFileUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DomainListFileUrl",
-}, smithy.ShapeTypeString, 0)
-
-var DomainListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DomainListType",
-}, smithy.ShapeTypeEnum, 2)
-var DomainListType_THREAT *smithy.Schema
-
-var DomainListType_CONTENT *smithy.Schema
-
-var _DomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DomainName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_Name *smithy.Schema
-
-var Filter_Values *smithy.Schema
-
-var _FilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _Filters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Filters",
-}, smithy.ShapeTypeList, 1)
-var _Filters_member *smithy.Schema
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var FirewallAdvancedContentCategoryConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallAdvancedContentCategoryConfig",
-}, smithy.ShapeTypeStructure, 1)
-var FirewallAdvancedContentCategoryConfig_Category *smithy.Schema
-
-var _FirewallAdvancedContentCategoryValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallAdvancedContentCategoryValue",
-}, smithy.ShapeTypeString, 0)
-
-var FirewallAdvancedThreatCategoryConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallAdvancedThreatCategoryConfig",
-}, smithy.ShapeTypeStructure, 1)
-var FirewallAdvancedThreatCategoryConfig_Category *smithy.Schema
-
-var _FirewallAdvancedThreatCategoryValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallAdvancedThreatCategoryValue",
-}, smithy.ShapeTypeString, 0)
-
-var FirewallConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallConfig",
-}, smithy.ShapeTypeStructure, 4)
-var FirewallConfig_Id *smithy.Schema
-
-var FirewallConfig_ResourceId *smithy.Schema
-
-var FirewallConfig_OwnerId *smithy.Schema
-
-var FirewallConfig_FirewallFailOpen *smithy.Schema
-
-var _FirewallConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallConfigList",
-}, smithy.ShapeTypeList, 1)
-var _FirewallConfigList_member *smithy.Schema
-
-var FirewallDomainImportOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallDomainImportOperation",
-}, smithy.ShapeTypeEnum, 1)
-var FirewallDomainImportOperation_REPLACE *smithy.Schema
-
-var FirewallDomainList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallDomainList",
-}, smithy.ShapeTypeStructure, 12)
-var FirewallDomainList_Id *smithy.Schema
-
-var FirewallDomainList_Arn *smithy.Schema
-
-var FirewallDomainList_Name *smithy.Schema
-
-var FirewallDomainList_DomainCount *smithy.Schema
-
-var FirewallDomainList_Status *smithy.Schema
-
-var FirewallDomainList_StatusMessage *smithy.Schema
-
-var FirewallDomainList_ManagedOwnerName *smithy.Schema
-
-var FirewallDomainList_CreatorRequestId *smithy.Schema
-
-var FirewallDomainList_CreationTime *smithy.Schema
-
-var FirewallDomainList_ModificationTime *smithy.Schema
-
-var FirewallDomainList_Category *smithy.Schema
-
-var FirewallDomainList_ManagedListType *smithy.Schema
-
-var FirewallDomainListMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallDomainListMetadata",
-}, smithy.ShapeTypeStructure, 7)
-var FirewallDomainListMetadata_Id *smithy.Schema
-
-var FirewallDomainListMetadata_Arn *smithy.Schema
-
-var FirewallDomainListMetadata_Name *smithy.Schema
-
-var FirewallDomainListMetadata_CreatorRequestId *smithy.Schema
-
-var FirewallDomainListMetadata_ManagedOwnerName *smithy.Schema
-
-var FirewallDomainListMetadata_ManagedListType *smithy.Schema
-
-var FirewallDomainListMetadata_Category *smithy.Schema
-
-var _FirewallDomainListMetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallDomainListMetadataList",
-}, smithy.ShapeTypeList, 1)
-var _FirewallDomainListMetadataList_member *smithy.Schema
-
-var FirewallDomainListStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallDomainListStatus",
-}, smithy.ShapeTypeEnum, 5)
-var FirewallDomainListStatus_COMPLETE *smithy.Schema
-
-var FirewallDomainListStatus_COMPLETE_IMPORT_FAILED *smithy.Schema
-
-var FirewallDomainListStatus_IMPORTING *smithy.Schema
-
-var FirewallDomainListStatus_DELETING *smithy.Schema
-
-var FirewallDomainListStatus_UPDATING *smithy.Schema
-
-var _FirewallDomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallDomainName",
-}, smithy.ShapeTypeString, 0)
-
-var FirewallDomainRedirectionAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallDomainRedirectionAction",
-}, smithy.ShapeTypeEnum, 2)
-var FirewallDomainRedirectionAction_INSPECT_REDIRECTION_DOMAIN *smithy.Schema
-
-var FirewallDomainRedirectionAction_TRUST_REDIRECTION_DOMAIN *smithy.Schema
-
-var _FirewallDomains = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallDomains",
-}, smithy.ShapeTypeList, 1)
-var _FirewallDomains_member *smithy.Schema
-
-var FirewallDomainUpdateOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallDomainUpdateOperation",
-}, smithy.ShapeTypeEnum, 3)
-var FirewallDomainUpdateOperation_ADD *smithy.Schema
-
-var FirewallDomainUpdateOperation_REMOVE *smithy.Schema
-
-var FirewallDomainUpdateOperation_REPLACE *smithy.Schema
-
-var FirewallFailOpenStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallFailOpenStatus",
-}, smithy.ShapeTypeEnum, 3)
-var FirewallFailOpenStatus_ENABLED *smithy.Schema
-
-var FirewallFailOpenStatus_DISABLED *smithy.Schema
-
-var FirewallFailOpenStatus_USE_LOCAL_RESOURCE_SETTING *smithy.Schema
-
-var FirewallRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRule",
-}, smithy.ShapeTypeStructure, 20)
-var FirewallRule_FirewallRuleGroupId *smithy.Schema
-
-var FirewallRule_FirewallDomainListId *smithy.Schema
-
-var FirewallRule_FirewallThreatProtectionId *smithy.Schema
-
-var FirewallRule_Name *smithy.Schema
-
-var FirewallRule_Priority *smithy.Schema
-
-var FirewallRule_Action *smithy.Schema
-
-var FirewallRule_BlockResponse *smithy.Schema
-
-var FirewallRule_BlockOverrideDomain *smithy.Schema
-
-var FirewallRule_BlockOverrideDnsType *smithy.Schema
-
-var FirewallRule_BlockOverrideTtl *smithy.Schema
-
-var FirewallRule_CreatorRequestId *smithy.Schema
-
-var FirewallRule_CreationTime *smithy.Schema
-
-var FirewallRule_ModificationTime *smithy.Schema
-
-var FirewallRule_FirewallDomainRedirectionAction *smithy.Schema
-
-var FirewallRule_Qtype *smithy.Schema
-
-var FirewallRule_DnsThreatProtection *smithy.Schema
-
-var FirewallRule_ConfidenceThreshold *smithy.Schema
-
-var FirewallRule_FirewallRuleType *smithy.Schema
-
-var FirewallRule_Status *smithy.Schema
-
-var FirewallRule_StatusMessage *smithy.Schema
-
-var FirewallRuleGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleGroup",
-}, smithy.ShapeTypeStructure, 11)
-var FirewallRuleGroup_Id *smithy.Schema
-
-var FirewallRuleGroup_Arn *smithy.Schema
-
-var FirewallRuleGroup_Name *smithy.Schema
-
-var FirewallRuleGroup_RuleCount *smithy.Schema
-
-var FirewallRuleGroup_Status *smithy.Schema
-
-var FirewallRuleGroup_StatusMessage *smithy.Schema
-
-var FirewallRuleGroup_OwnerId *smithy.Schema
-
-var FirewallRuleGroup_CreatorRequestId *smithy.Schema
-
-var FirewallRuleGroup_ShareStatus *smithy.Schema
-
-var FirewallRuleGroup_CreationTime *smithy.Schema
-
-var FirewallRuleGroup_ModificationTime *smithy.Schema
-
-var FirewallRuleGroupAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleGroupAssociation",
-}, smithy.ShapeTypeStructure, 13)
-var FirewallRuleGroupAssociation_Id *smithy.Schema
-
-var FirewallRuleGroupAssociation_Arn *smithy.Schema
-
-var FirewallRuleGroupAssociation_FirewallRuleGroupId *smithy.Schema
-
-var FirewallRuleGroupAssociation_VpcId *smithy.Schema
-
-var FirewallRuleGroupAssociation_Name *smithy.Schema
-
-var FirewallRuleGroupAssociation_Priority *smithy.Schema
-
-var FirewallRuleGroupAssociation_MutationProtection *smithy.Schema
-
-var FirewallRuleGroupAssociation_ManagedOwnerName *smithy.Schema
-
-var FirewallRuleGroupAssociation_Status *smithy.Schema
-
-var FirewallRuleGroupAssociation_StatusMessage *smithy.Schema
-
-var FirewallRuleGroupAssociation_CreatorRequestId *smithy.Schema
-
-var FirewallRuleGroupAssociation_CreationTime *smithy.Schema
-
-var FirewallRuleGroupAssociation_ModificationTime *smithy.Schema
-
-var _FirewallRuleGroupAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleGroupAssociations",
-}, smithy.ShapeTypeList, 1)
-var _FirewallRuleGroupAssociations_member *smithy.Schema
-
-var FirewallRuleGroupAssociationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleGroupAssociationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var FirewallRuleGroupAssociationStatus_COMPLETE *smithy.Schema
-
-var FirewallRuleGroupAssociationStatus_DELETING *smithy.Schema
-
-var FirewallRuleGroupAssociationStatus_UPDATING *smithy.Schema
-
-var FirewallRuleGroupMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleGroupMetadata",
-}, smithy.ShapeTypeStructure, 6)
-var FirewallRuleGroupMetadata_Id *smithy.Schema
-
-var FirewallRuleGroupMetadata_Arn *smithy.Schema
-
-var FirewallRuleGroupMetadata_Name *smithy.Schema
-
-var FirewallRuleGroupMetadata_OwnerId *smithy.Schema
-
-var FirewallRuleGroupMetadata_CreatorRequestId *smithy.Schema
-
-var FirewallRuleGroupMetadata_ShareStatus *smithy.Schema
-
-var _FirewallRuleGroupMetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleGroupMetadataList",
-}, smithy.ShapeTypeList, 1)
-var _FirewallRuleGroupMetadataList_member *smithy.Schema
-
-var _FirewallRuleGroupPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleGroupPolicy",
-}, smithy.ShapeTypeString, 0)
-
-var FirewallRuleGroupStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleGroupStatus",
-}, smithy.ShapeTypeEnum, 3)
-var FirewallRuleGroupStatus_COMPLETE *smithy.Schema
-
-var FirewallRuleGroupStatus_DELETING *smithy.Schema
-
-var FirewallRuleGroupStatus_UPDATING *smithy.Schema
-
-var _FirewallRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRules",
-}, smithy.ShapeTypeList, 1)
-var _FirewallRules_member *smithy.Schema
-
-var _FirewallRuleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _FirewallRuleStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var FirewallRuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleType",
-}, smithy.ShapeTypeStructure, 4)
-var FirewallRuleType_PartnerThreatProtection *smithy.Schema
-
-var FirewallRuleType_FirewallAdvancedContentCategory *smithy.Schema
-
-var FirewallRuleType_FirewallAdvancedThreatCategory *smithy.Schema
-
-var FirewallRuleType_DnsThreatProtection *smithy.Schema
-
-var FirewallRuleTypeDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleTypeDefinition",
-}, smithy.ShapeTypeStructure, 5)
-var FirewallRuleTypeDefinition_RuleType *smithy.Schema
-
-var FirewallRuleTypeDefinition_Value *smithy.Schema
-
-var FirewallRuleTypeDefinition_DisplayName *smithy.Schema
-
-var FirewallRuleTypeDefinition_Description *smithy.Schema
-
-var FirewallRuleTypeDefinition_SubscriptionInfo *smithy.Schema
-
-var _FirewallRuleTypeDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "FirewallRuleTypeDefinitions",
-}, smithy.ShapeTypeList, 1)
-var _FirewallRuleTypeDefinitions_member *smithy.Schema
-
-var _InstanceCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "InstanceCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServiceErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "InternalServiceErrorException",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServiceErrorException_Message *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidNextTokenException_Message *smithy.Schema
-
-var InvalidParameterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "InvalidParameterException",
-}, smithy.ShapeTypeStructure, 2)
-var InvalidParameterException_Message *smithy.Schema
-
-var InvalidParameterException_FieldName *smithy.Schema
-
-var InvalidPolicyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "InvalidPolicyDocument",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidPolicyDocument_Message *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidRequestException_Message *smithy.Schema
-
-var InvalidTagException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "InvalidTagException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTagException_Message *smithy.Schema
-
-var _Ip = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Ip",
-}, smithy.ShapeTypeString, 0)
-
-var _IpAddressCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "IpAddressCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IpAddressesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "IpAddressesRequest",
-}, smithy.ShapeTypeList, 1)
-var _IpAddressesRequest_member *smithy.Schema
-
-var _IpAddressesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "IpAddressesResponse",
-}, smithy.ShapeTypeList, 1)
-var _IpAddressesResponse_member *smithy.Schema
-
-var IpAddressRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "IpAddressRequest",
-}, smithy.ShapeTypeStructure, 3)
-var IpAddressRequest_SubnetId *smithy.Schema
-
-var IpAddressRequest_Ip *smithy.Schema
-
-var IpAddressRequest_Ipv6 *smithy.Schema
-
-var IpAddressResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "IpAddressResponse",
-}, smithy.ShapeTypeStructure, 8)
-var IpAddressResponse_IpId *smithy.Schema
-
-var IpAddressResponse_SubnetId *smithy.Schema
-
-var IpAddressResponse_Ip *smithy.Schema
-
-var IpAddressResponse_Ipv6 *smithy.Schema
-
-var IpAddressResponse_Status *smithy.Schema
-
-var IpAddressResponse_StatusMessage *smithy.Schema
-
-var IpAddressResponse_CreationTime *smithy.Schema
-
-var IpAddressResponse_ModificationTime *smithy.Schema
-
-var IpAddressStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "IpAddressStatus",
-}, smithy.ShapeTypeEnum, 14)
-var IpAddressStatus_Creating *smithy.Schema
-
-var IpAddressStatus_FailedCreation *smithy.Schema
-
-var IpAddressStatus_FailedCreationInsufficientEC2CapacityInOutpost *smithy.Schema
-
-var IpAddressStatus_Attaching *smithy.Schema
-
-var IpAddressStatus_Attached *smithy.Schema
-
-var IpAddressStatus_RemapDetaching *smithy.Schema
-
-var IpAddressStatus_RemapAttaching *smithy.Schema
-
-var IpAddressStatus_Detaching *smithy.Schema
-
-var IpAddressStatus_FailedResourceGone *smithy.Schema
-
-var IpAddressStatus_Deleting *smithy.Schema
-
-var IpAddressStatus_DeleteFailedFasExpired *smithy.Schema
-
-var IpAddressStatus_Updating *smithy.Schema
-
-var IpAddressStatus_UpdateFailed *smithy.Schema
-
-var IpAddressStatus_Isolated *smithy.Schema
-
-var IpAddressUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "IpAddressUpdate",
-}, smithy.ShapeTypeStructure, 4)
-var IpAddressUpdate_IpId *smithy.Schema
-
-var IpAddressUpdate_SubnetId *smithy.Schema
-
-var IpAddressUpdate_Ip *smithy.Schema
-
-var IpAddressUpdate_Ipv6 *smithy.Schema
-
-var _Ipv6 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Ipv6",
-}, smithy.ShapeTypeString, 0)
-
-var _Ipv6InternetAccessEnabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Ipv6InternetAccessEnabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 2)
-var LimitExceededException_Message *smithy.Schema
-
-var LimitExceededException_ResourceType *smithy.Schema
-
-var _ListDomainMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListDomainMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListFirewallConfigsMaxResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallConfigsMaxResult",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListResolverConfigsMaxResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverConfigsMaxResult",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MutationProtectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "MutationProtectionStatus",
-}, smithy.ShapeTypeEnum, 2)
-var MutationProtectionStatus_ENABLED *smithy.Schema
-
-var MutationProtectionStatus_DISABLED *smithy.Schema
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _OutpostArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "OutpostArn",
-}, smithy.ShapeTypeString, 0)
-
-var _OutpostInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "OutpostInstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var OutpostResolver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "OutpostResolver",
-}, smithy.ShapeTypeStructure, 11)
-var OutpostResolver_Arn *smithy.Schema
-
-var OutpostResolver_CreationTime *smithy.Schema
-
-var OutpostResolver_ModificationTime *smithy.Schema
-
-var OutpostResolver_CreatorRequestId *smithy.Schema
-
-var OutpostResolver_Id *smithy.Schema
-
-var OutpostResolver_InstanceCount *smithy.Schema
-
-var OutpostResolver_PreferredInstanceType *smithy.Schema
-
-var OutpostResolver_Name *smithy.Schema
-
-var OutpostResolver_Status *smithy.Schema
-
-var OutpostResolver_StatusMessage *smithy.Schema
-
-var OutpostResolver_OutpostArn *smithy.Schema
-
-var _OutpostResolverList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "OutpostResolverList",
-}, smithy.ShapeTypeList, 1)
-var _OutpostResolverList_member *smithy.Schema
-
-var _OutpostResolverName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "OutpostResolverName",
-}, smithy.ShapeTypeString, 0)
-
-var OutpostResolverStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "OutpostResolverStatus",
-}, smithy.ShapeTypeEnum, 7)
-var OutpostResolverStatus_CREATING *smithy.Schema
-
-var OutpostResolverStatus_OPERATIONAL *smithy.Schema
-
-var OutpostResolverStatus_UPDATING *smithy.Schema
-
-var OutpostResolverStatus_DELETING *smithy.Schema
-
-var OutpostResolverStatus_ACTION_NEEDED *smithy.Schema
-
-var OutpostResolverStatus_FAILED_CREATION *smithy.Schema
-
-var OutpostResolverStatus_FAILED_DELETION *smithy.Schema
-
-var _OutpostResolverStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "OutpostResolverStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var PartnerThreatProtectionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PartnerThreatProtectionConfig",
-}, smithy.ShapeTypeStructure, 1)
-var PartnerThreatProtectionConfig_Partner *smithy.Schema
-
-var _PartnerValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PartnerValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Port = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Port",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Priority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Priority",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ProductId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ProductId",
-}, smithy.ShapeTypeString, 0)
-
-var Protocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Protocol",
-}, smithy.ShapeTypeEnum, 3)
-var Protocol_DOH *smithy.Schema
-
-var Protocol_DO53 *smithy.Schema
-
-var Protocol_DOHFIPS *smithy.Schema
-
-var _ProtocolList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ProtocolList",
-}, smithy.ShapeTypeList, 1)
-var _ProtocolList_member *smithy.Schema
-
-var _Qtype = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Qtype",
-}, smithy.ShapeTypeString, 0)
-
-var ResolverAutodefinedReverseStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverAutodefinedReverseStatus",
-}, smithy.ShapeTypeEnum, 6)
-var ResolverAutodefinedReverseStatus_Enabling *smithy.Schema
-
-var ResolverAutodefinedReverseStatus_Enabled *smithy.Schema
-
-var ResolverAutodefinedReverseStatus_Disabling *smithy.Schema
-
-var ResolverAutodefinedReverseStatus_Disabled *smithy.Schema
-
-var ResolverAutodefinedReverseStatus_UpdatingToUseLocalResourceSetting *smithy.Schema
-
-var ResolverAutodefinedReverseStatus_UseLocalResourceSetting *smithy.Schema
-
-var ResolverConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverConfig",
-}, smithy.ShapeTypeStructure, 4)
-var ResolverConfig_Id *smithy.Schema
-
-var ResolverConfig_ResourceId *smithy.Schema
-
-var ResolverConfig_OwnerId *smithy.Schema
-
-var ResolverConfig_AutodefinedReverse *smithy.Schema
-
-var _ResolverConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverConfigList",
-}, smithy.ShapeTypeList, 1)
-var _ResolverConfigList_member *smithy.Schema
-
-var ResolverDnssecConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverDnssecConfig",
-}, smithy.ShapeTypeStructure, 4)
-var ResolverDnssecConfig_Id *smithy.Schema
-
-var ResolverDnssecConfig_OwnerId *smithy.Schema
-
-var ResolverDnssecConfig_ResourceId *smithy.Schema
-
-var ResolverDnssecConfig_ValidationStatus *smithy.Schema
-
-var _ResolverDnssecConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverDnssecConfigList",
-}, smithy.ShapeTypeList, 1)
-var _ResolverDnssecConfigList_member *smithy.Schema
-
-var ResolverDNSSECValidationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverDNSSECValidationStatus",
-}, smithy.ShapeTypeEnum, 6)
-var ResolverDNSSECValidationStatus_Enabling *smithy.Schema
-
-var ResolverDNSSECValidationStatus_Enabled *smithy.Schema
-
-var ResolverDNSSECValidationStatus_Disabling *smithy.Schema
-
-var ResolverDNSSECValidationStatus_Disabled *smithy.Schema
-
-var ResolverDNSSECValidationStatus_UpdateToUseLocalResourceSetting *smithy.Schema
-
-var ResolverDNSSECValidationStatus_UseLocalResourceSetting *smithy.Schema
-
-var ResolverEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverEndpoint",
-}, smithy.ShapeTypeStructure, 20)
-var ResolverEndpoint_Id *smithy.Schema
-
-var ResolverEndpoint_CreatorRequestId *smithy.Schema
-
-var ResolverEndpoint_Arn *smithy.Schema
-
-var ResolverEndpoint_Name *smithy.Schema
-
-var ResolverEndpoint_SecurityGroupIds *smithy.Schema
-
-var ResolverEndpoint_Direction *smithy.Schema
-
-var ResolverEndpoint_IpAddressCount *smithy.Schema
-
-var ResolverEndpoint_HostVPCId *smithy.Schema
-
-var ResolverEndpoint_Status *smithy.Schema
-
-var ResolverEndpoint_StatusMessage *smithy.Schema
-
-var ResolverEndpoint_CreationTime *smithy.Schema
-
-var ResolverEndpoint_ModificationTime *smithy.Schema
-
-var ResolverEndpoint_OutpostArn *smithy.Schema
-
-var ResolverEndpoint_PreferredInstanceType *smithy.Schema
-
-var ResolverEndpoint_ResolverEndpointType *smithy.Schema
-
-var ResolverEndpoint_Protocols *smithy.Schema
-
-var ResolverEndpoint_RniEnhancedMetricsEnabled *smithy.Schema
-
-var ResolverEndpoint_TargetNameServerMetricsEnabled *smithy.Schema
-
-var ResolverEndpoint_Dns64Enabled *smithy.Schema
-
-var ResolverEndpoint_Ipv6InternetAccessEnabled *smithy.Schema
-
-var ResolverEndpointDirection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverEndpointDirection",
-}, smithy.ShapeTypeEnum, 3)
-var ResolverEndpointDirection_Inbound *smithy.Schema
-
-var ResolverEndpointDirection_Outbound *smithy.Schema
-
-var ResolverEndpointDirection_InboundDelegation *smithy.Schema
-
-var _ResolverEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverEndpoints",
-}, smithy.ShapeTypeList, 1)
-var _ResolverEndpoints_member *smithy.Schema
-
-var ResolverEndpointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverEndpointStatus",
-}, smithy.ShapeTypeEnum, 6)
-var ResolverEndpointStatus_Creating *smithy.Schema
-
-var ResolverEndpointStatus_Operational *smithy.Schema
-
-var ResolverEndpointStatus_Updating *smithy.Schema
-
-var ResolverEndpointStatus_AutoRecovering *smithy.Schema
-
-var ResolverEndpointStatus_ActionNeeded *smithy.Schema
-
-var ResolverEndpointStatus_Deleting *smithy.Schema
-
-var ResolverEndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverEndpointType",
-}, smithy.ShapeTypeEnum, 3)
-var ResolverEndpointType_IPV6 *smithy.Schema
-
-var ResolverEndpointType_IPV4 *smithy.Schema
-
-var ResolverEndpointType_DUALSTACK *smithy.Schema
-
-var ResolverQueryLogConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfig",
-}, smithy.ShapeTypeStructure, 10)
-var ResolverQueryLogConfig_Id *smithy.Schema
-
-var ResolverQueryLogConfig_OwnerId *smithy.Schema
-
-var ResolverQueryLogConfig_Status *smithy.Schema
-
-var ResolverQueryLogConfig_ShareStatus *smithy.Schema
-
-var ResolverQueryLogConfig_AssociationCount *smithy.Schema
-
-var ResolverQueryLogConfig_Arn *smithy.Schema
-
-var ResolverQueryLogConfig_Name *smithy.Schema
-
-var ResolverQueryLogConfig_DestinationArn *smithy.Schema
-
-var ResolverQueryLogConfig_CreatorRequestId *smithy.Schema
-
-var ResolverQueryLogConfig_CreationTime *smithy.Schema
-
-var ResolverQueryLogConfigAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfigAssociation",
-}, smithy.ShapeTypeStructure, 7)
-var ResolverQueryLogConfigAssociation_Id *smithy.Schema
-
-var ResolverQueryLogConfigAssociation_ResolverQueryLogConfigId *smithy.Schema
-
-var ResolverQueryLogConfigAssociation_ResourceId *smithy.Schema
-
-var ResolverQueryLogConfigAssociation_Status *smithy.Schema
-
-var ResolverQueryLogConfigAssociation_Error *smithy.Schema
-
-var ResolverQueryLogConfigAssociation_ErrorMessage *smithy.Schema
-
-var ResolverQueryLogConfigAssociation_CreationTime *smithy.Schema
-
-var ResolverQueryLogConfigAssociationError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfigAssociationError",
-}, smithy.ShapeTypeEnum, 4)
-var ResolverQueryLogConfigAssociationError_None *smithy.Schema
-
-var ResolverQueryLogConfigAssociationError_DestinationNotFound *smithy.Schema
-
-var ResolverQueryLogConfigAssociationError_AccessDenied *smithy.Schema
-
-var ResolverQueryLogConfigAssociationError_InternalServiceError *smithy.Schema
-
-var _ResolverQueryLogConfigAssociationErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfigAssociationErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ResolverQueryLogConfigAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfigAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _ResolverQueryLogConfigAssociationList_member *smithy.Schema
-
-var ResolverQueryLogConfigAssociationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfigAssociationStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ResolverQueryLogConfigAssociationStatus_Creating *smithy.Schema
-
-var ResolverQueryLogConfigAssociationStatus_Active *smithy.Schema
-
-var ResolverQueryLogConfigAssociationStatus_ActionNeeded *smithy.Schema
-
-var ResolverQueryLogConfigAssociationStatus_Deleting *smithy.Schema
-
-var ResolverQueryLogConfigAssociationStatus_Failed *smithy.Schema
-
-var _ResolverQueryLogConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfigList",
-}, smithy.ShapeTypeList, 1)
-var _ResolverQueryLogConfigList_member *smithy.Schema
-
-var _ResolverQueryLogConfigName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfigName",
-}, smithy.ShapeTypeString, 0)
-
-var _ResolverQueryLogConfigPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfigPolicy",
-}, smithy.ShapeTypeString, 0)
-
-var ResolverQueryLogConfigStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverQueryLogConfigStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ResolverQueryLogConfigStatus_Creating *smithy.Schema
-
-var ResolverQueryLogConfigStatus_Created *smithy.Schema
-
-var ResolverQueryLogConfigStatus_Deleting *smithy.Schema
-
-var ResolverQueryLogConfigStatus_Failed *smithy.Schema
-
-var ResolverRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverRule",
-}, smithy.ShapeTypeStructure, 15)
-var ResolverRule_Id *smithy.Schema
-
-var ResolverRule_CreatorRequestId *smithy.Schema
-
-var ResolverRule_Arn *smithy.Schema
-
-var ResolverRule_DomainName *smithy.Schema
-
-var ResolverRule_Status *smithy.Schema
-
-var ResolverRule_StatusMessage *smithy.Schema
-
-var ResolverRule_RuleType *smithy.Schema
-
-var ResolverRule_Name *smithy.Schema
-
-var ResolverRule_TargetIps *smithy.Schema
-
-var ResolverRule_ResolverEndpointId *smithy.Schema
-
-var ResolverRule_OwnerId *smithy.Schema
-
-var ResolverRule_ShareStatus *smithy.Schema
-
-var ResolverRule_CreationTime *smithy.Schema
-
-var ResolverRule_ModificationTime *smithy.Schema
-
-var ResolverRule_DelegationRecord *smithy.Schema
-
-var ResolverRuleAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverRuleAssociation",
-}, smithy.ShapeTypeStructure, 6)
-var ResolverRuleAssociation_Id *smithy.Schema
-
-var ResolverRuleAssociation_ResolverRuleId *smithy.Schema
-
-var ResolverRuleAssociation_Name *smithy.Schema
-
-var ResolverRuleAssociation_VPCId *smithy.Schema
-
-var ResolverRuleAssociation_Status *smithy.Schema
-
-var ResolverRuleAssociation_StatusMessage *smithy.Schema
-
-var _ResolverRuleAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverRuleAssociations",
-}, smithy.ShapeTypeList, 1)
-var _ResolverRuleAssociations_member *smithy.Schema
-
-var ResolverRuleAssociationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverRuleAssociationStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ResolverRuleAssociationStatus_Creating *smithy.Schema
-
-var ResolverRuleAssociationStatus_Complete *smithy.Schema
-
-var ResolverRuleAssociationStatus_Deleting *smithy.Schema
-
-var ResolverRuleAssociationStatus_Failed *smithy.Schema
-
-var ResolverRuleAssociationStatus_Overridden *smithy.Schema
-
-var ResolverRuleConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverRuleConfig",
-}, smithy.ShapeTypeStructure, 3)
-var ResolverRuleConfig_Name *smithy.Schema
-
-var ResolverRuleConfig_TargetIps *smithy.Schema
-
-var ResolverRuleConfig_ResolverEndpointId *smithy.Schema
-
-var _ResolverRulePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverRulePolicy",
-}, smithy.ShapeTypeString, 0)
-
-var _ResolverRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverRules",
-}, smithy.ShapeTypeList, 1)
-var _ResolverRules_member *smithy.Schema
-
-var ResolverRuleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResolverRuleStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ResolverRuleStatus_Complete *smithy.Schema
-
-var ResolverRuleStatus_Deleting *smithy.Schema
-
-var ResolverRuleStatus_Updating *smithy.Schema
-
-var ResolverRuleStatus_Failed *smithy.Schema
-
-var ResourceExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResourceExistsException",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceExistsException_Message *smithy.Schema
-
-var ResourceExistsException_ResourceType *smithy.Schema
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceInUseException_Message *smithy.Schema
-
-var ResourceInUseException_ResourceType *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var ResourceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ResourceUnavailableException",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceUnavailableException_Message *smithy.Schema
-
-var ResourceUnavailableException_ResourceType *smithy.Schema
-
-var _Rfc3339TimeString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Rfc3339TimeString",
-}, smithy.ShapeTypeString, 0)
-
-var _RniEnhancedMetricsEnabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "RniEnhancedMetricsEnabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _RuleTypeDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "RuleTypeDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "RuleTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var RuleTypeOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "RuleTypeOption",
-}, smithy.ShapeTypeEnum, 4)
-var RuleTypeOption_Forward *smithy.Schema
-
-var RuleTypeOption_System *smithy.Schema
-
-var RuleTypeOption_Recursive *smithy.Schema
-
-var RuleTypeOption_Delegate *smithy.Schema
-
-var _RuleTypeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "RuleTypeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "SecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIds_member *smithy.Schema
-
-var _ServerNameIndication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ServerNameIndication",
-}, smithy.ShapeTypeString, 0)
-
-var _ServicePrinciple = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ServicePrinciple",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ShareStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ShareStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ShareStatus_NotShared *smithy.Schema
-
-var ShareStatus_SharedWithMe *smithy.Schema
-
-var ShareStatus_SharedByMe *smithy.Schema
-
-var _SortByKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "SortByKey",
-}, smithy.ShapeTypeString, 0)
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_Ascending *smithy.Schema
-
-var SortOrder_Descending *smithy.Schema
-
-var _StatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "StatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var SubscriptionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "SubscriptionInfo",
-}, smithy.ShapeTypeStructure, 2)
-var SubscriptionInfo_VendorName *smithy.Schema
-
-var SubscriptionInfo_ProductId *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TargetAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TargetAddress",
-}, smithy.ShapeTypeStructure, 5)
-var TargetAddress_Ip *smithy.Schema
-
-var TargetAddress_Port *smithy.Schema
-
-var TargetAddress_Ipv6 *smithy.Schema
-
-var TargetAddress_Protocol *smithy.Schema
-
-var TargetAddress_ServerNameIndication *smithy.Schema
-
-var _TargetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TargetList",
-}, smithy.ShapeTypeList, 1)
-var _TargetList_member *smithy.Schema
-
-var _TargetNameServerMetricsEnabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TargetNameServerMetricsEnabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1)
-var ThrottlingException_Message *smithy.Schema
-
-var UnknownResourceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UnknownResourceException",
-}, smithy.ShapeTypeStructure, 1)
-var UnknownResourceException_Message *smithy.Schema
-
-var _Unsigned = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Unsigned",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UpdateFirewallRuleEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallRuleEntries",
-}, smithy.ShapeTypeList, 1)
-var _UpdateFirewallRuleEntries_member *smithy.Schema
-
-var UpdateFirewallRuleEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallRuleEntry",
-}, smithy.ShapeTypeStructure, 15)
-var UpdateFirewallRuleEntry_FirewallRuleGroupId *smithy.Schema
-
-var UpdateFirewallRuleEntry_FirewallDomainListId *smithy.Schema
-
-var UpdateFirewallRuleEntry_FirewallThreatProtectionId *smithy.Schema
-
-var UpdateFirewallRuleEntry_Priority *smithy.Schema
-
-var UpdateFirewallRuleEntry_Action *smithy.Schema
-
-var UpdateFirewallRuleEntry_BlockResponse *smithy.Schema
-
-var UpdateFirewallRuleEntry_BlockOverrideDomain *smithy.Schema
-
-var UpdateFirewallRuleEntry_BlockOverrideDnsType *smithy.Schema
-
-var UpdateFirewallRuleEntry_BlockOverrideTtl *smithy.Schema
-
-var UpdateFirewallRuleEntry_Name *smithy.Schema
-
-var UpdateFirewallRuleEntry_FirewallDomainRedirectionAction *smithy.Schema
-
-var UpdateFirewallRuleEntry_Qtype *smithy.Schema
-
-var UpdateFirewallRuleEntry_DnsThreatProtection *smithy.Schema
-
-var UpdateFirewallRuleEntry_ConfidenceThreshold *smithy.Schema
-
-var UpdateFirewallRuleEntry_FirewallRuleType *smithy.Schema
-
-var UpdateIpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateIpAddress",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateIpAddress_IpId *smithy.Schema
-
-var UpdateIpAddress_Ipv6 *smithy.Schema
-
-var _UpdateIpAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateIpAddresses",
-}, smithy.ShapeTypeList, 1)
-var _UpdateIpAddresses_member *smithy.Schema
-
-var Validation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "Validation",
-}, smithy.ShapeTypeEnum, 3)
-var Validation_ENABLE *smithy.Schema
-
-var Validation_DISABLE *smithy.Schema
-
-var Validation_USE_LOCAL_RESOURCE_SETTING *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1)
-var ValidationException_Message *smithy.Schema
-
-var _VendorName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "VendorName",
-}, smithy.ShapeTypeString, 0)
-
-var AssociateFirewallRuleGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateFirewallRuleGroupRequest",
-}, smithy.ShapeTypeStructure, 7)
-var AssociateFirewallRuleGroupRequest_CreatorRequestId *smithy.Schema
-
-var AssociateFirewallRuleGroupRequest_FirewallRuleGroupId *smithy.Schema
-
-var AssociateFirewallRuleGroupRequest_VpcId *smithy.Schema
-
-var AssociateFirewallRuleGroupRequest_Priority *smithy.Schema
-
-var AssociateFirewallRuleGroupRequest_Name *smithy.Schema
-
-var AssociateFirewallRuleGroupRequest_MutationProtection *smithy.Schema
-
-var AssociateFirewallRuleGroupRequest_Tags *smithy.Schema
-
-var AssociateFirewallRuleGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateFirewallRuleGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateFirewallRuleGroupResponse_FirewallRuleGroupAssociation *smithy.Schema
-
-var AssociateResolverEndpointIpAddressRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateResolverEndpointIpAddressRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateResolverEndpointIpAddressRequest_ResolverEndpointId *smithy.Schema
-
-var AssociateResolverEndpointIpAddressRequest_IpAddress *smithy.Schema
-
-var AssociateResolverEndpointIpAddressResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateResolverEndpointIpAddressResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateResolverEndpointIpAddressResponse_ResolverEndpoint *smithy.Schema
-
-var AssociateResolverQueryLogConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateResolverQueryLogConfigRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateResolverQueryLogConfigRequest_ResolverQueryLogConfigId *smithy.Schema
-
-var AssociateResolverQueryLogConfigRequest_ResourceId *smithy.Schema
-
-var AssociateResolverQueryLogConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateResolverQueryLogConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateResolverQueryLogConfigResponse_ResolverQueryLogConfigAssociation *smithy.Schema
-
-var AssociateResolverRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateResolverRuleRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AssociateResolverRuleRequest_ResolverRuleId *smithy.Schema
-
-var AssociateResolverRuleRequest_Name *smithy.Schema
-
-var AssociateResolverRuleRequest_VPCId *smithy.Schema
-
-var AssociateResolverRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "AssociateResolverRuleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateResolverRuleResponse_ResolverRuleAssociation *smithy.Schema
-
-var BatchCreateFirewallRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchCreateFirewallRuleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchCreateFirewallRuleRequest_CreateFirewallRuleEntries *smithy.Schema
-
-var BatchCreateFirewallRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchCreateFirewallRuleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchCreateFirewallRuleResponse_CreatedFirewallRules *smithy.Schema
-
-var BatchCreateFirewallRuleResponse_CreateErrors *smithy.Schema
-
-var BatchDeleteFirewallRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchDeleteFirewallRuleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchDeleteFirewallRuleRequest_DeleteFirewallRuleEntries *smithy.Schema
-
-var BatchDeleteFirewallRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchDeleteFirewallRuleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDeleteFirewallRuleResponse_DeletedFirewallRules *smithy.Schema
-
-var BatchDeleteFirewallRuleResponse_DeleteErrors *smithy.Schema
-
-var BatchUpdateFirewallRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchUpdateFirewallRuleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchUpdateFirewallRuleRequest_UpdateFirewallRuleEntries *smithy.Schema
-
-var BatchUpdateFirewallRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "BatchUpdateFirewallRuleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchUpdateFirewallRuleResponse_UpdatedFirewallRules *smithy.Schema
-
-var BatchUpdateFirewallRuleResponse_UpdateErrors *smithy.Schema
-
-var CreateFirewallDomainListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallDomainListRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateFirewallDomainListRequest_CreatorRequestId *smithy.Schema
-
-var CreateFirewallDomainListRequest_Name *smithy.Schema
-
-var CreateFirewallDomainListRequest_Tags *smithy.Schema
-
-var CreateFirewallDomainListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallDomainListResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFirewallDomainListResponse_FirewallDomainList *smithy.Schema
-
-var CreateFirewallRuleGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallRuleGroupRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateFirewallRuleGroupRequest_CreatorRequestId *smithy.Schema
-
-var CreateFirewallRuleGroupRequest_Name *smithy.Schema
-
-var CreateFirewallRuleGroupRequest_Tags *smithy.Schema
-
-var CreateFirewallRuleGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallRuleGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFirewallRuleGroupResponse_FirewallRuleGroup *smithy.Schema
-
-var CreateFirewallRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallRuleRequest",
-}, smithy.ShapeTypeStructure, 15)
-var CreateFirewallRuleRequest_CreatorRequestId *smithy.Schema
-
-var CreateFirewallRuleRequest_FirewallRuleGroupId *smithy.Schema
-
-var CreateFirewallRuleRequest_FirewallDomainListId *smithy.Schema
-
-var CreateFirewallRuleRequest_Priority *smithy.Schema
-
-var CreateFirewallRuleRequest_Action *smithy.Schema
-
-var CreateFirewallRuleRequest_BlockResponse *smithy.Schema
-
-var CreateFirewallRuleRequest_BlockOverrideDomain *smithy.Schema
-
-var CreateFirewallRuleRequest_BlockOverrideDnsType *smithy.Schema
-
-var CreateFirewallRuleRequest_BlockOverrideTtl *smithy.Schema
-
-var CreateFirewallRuleRequest_Name *smithy.Schema
-
-var CreateFirewallRuleRequest_FirewallDomainRedirectionAction *smithy.Schema
-
-var CreateFirewallRuleRequest_Qtype *smithy.Schema
-
-var CreateFirewallRuleRequest_DnsThreatProtection *smithy.Schema
-
-var CreateFirewallRuleRequest_ConfidenceThreshold *smithy.Schema
-
-var CreateFirewallRuleRequest_FirewallRuleType *smithy.Schema
-
-var CreateFirewallRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateFirewallRuleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFirewallRuleResponse_FirewallRule *smithy.Schema
-
-var CreateOutpostResolverRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateOutpostResolverRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateOutpostResolverRequest_CreatorRequestId *smithy.Schema
-
-var CreateOutpostResolverRequest_Name *smithy.Schema
-
-var CreateOutpostResolverRequest_InstanceCount *smithy.Schema
-
-var CreateOutpostResolverRequest_PreferredInstanceType *smithy.Schema
-
-var CreateOutpostResolverRequest_OutpostArn *smithy.Schema
-
-var CreateOutpostResolverRequest_Tags *smithy.Schema
-
-var CreateOutpostResolverResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateOutpostResolverResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateOutpostResolverResponse_OutpostResolver *smithy.Schema
-
-var CreateResolverEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateResolverEndpointRequest",
-}, smithy.ShapeTypeStructure, 14)
-var CreateResolverEndpointRequest_CreatorRequestId *smithy.Schema
-
-var CreateResolverEndpointRequest_Name *smithy.Schema
-
-var CreateResolverEndpointRequest_SecurityGroupIds *smithy.Schema
-
-var CreateResolverEndpointRequest_Direction *smithy.Schema
-
-var CreateResolverEndpointRequest_IpAddresses *smithy.Schema
-
-var CreateResolverEndpointRequest_OutpostArn *smithy.Schema
-
-var CreateResolverEndpointRequest_PreferredInstanceType *smithy.Schema
-
-var CreateResolverEndpointRequest_Tags *smithy.Schema
-
-var CreateResolverEndpointRequest_ResolverEndpointType *smithy.Schema
-
-var CreateResolverEndpointRequest_Protocols *smithy.Schema
-
-var CreateResolverEndpointRequest_RniEnhancedMetricsEnabled *smithy.Schema
-
-var CreateResolverEndpointRequest_TargetNameServerMetricsEnabled *smithy.Schema
-
-var CreateResolverEndpointRequest_Dns64Enabled *smithy.Schema
-
-var CreateResolverEndpointRequest_Ipv6InternetAccessEnabled *smithy.Schema
-
-var CreateResolverEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateResolverEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateResolverEndpointResponse_ResolverEndpoint *smithy.Schema
-
-var CreateResolverQueryLogConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateResolverQueryLogConfigRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateResolverQueryLogConfigRequest_Name *smithy.Schema
-
-var CreateResolverQueryLogConfigRequest_DestinationArn *smithy.Schema
-
-var CreateResolverQueryLogConfigRequest_CreatorRequestId *smithy.Schema
-
-var CreateResolverQueryLogConfigRequest_Tags *smithy.Schema
-
-var CreateResolverQueryLogConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateResolverQueryLogConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateResolverQueryLogConfigResponse_ResolverQueryLogConfig *smithy.Schema
-
-var CreateResolverRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateResolverRuleRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateResolverRuleRequest_CreatorRequestId *smithy.Schema
-
-var CreateResolverRuleRequest_Name *smithy.Schema
-
-var CreateResolverRuleRequest_RuleType *smithy.Schema
-
-var CreateResolverRuleRequest_DomainName *smithy.Schema
-
-var CreateResolverRuleRequest_TargetIps *smithy.Schema
-
-var CreateResolverRuleRequest_ResolverEndpointId *smithy.Schema
-
-var CreateResolverRuleRequest_Tags *smithy.Schema
-
-var CreateResolverRuleRequest_DelegationRecord *smithy.Schema
-
-var CreateResolverRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "CreateResolverRuleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateResolverRuleResponse_ResolverRule *smithy.Schema
-
-var DeleteFirewallDomainListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallDomainListRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFirewallDomainListRequest_FirewallDomainListId *smithy.Schema
-
-var DeleteFirewallDomainListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallDomainListResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFirewallDomainListResponse_FirewallDomainList *smithy.Schema
-
-var DeleteFirewallRuleGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallRuleGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFirewallRuleGroupRequest_FirewallRuleGroupId *smithy.Schema
-
-var DeleteFirewallRuleGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallRuleGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFirewallRuleGroupResponse_FirewallRuleGroup *smithy.Schema
-
-var DeleteFirewallRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallRuleRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteFirewallRuleRequest_FirewallRuleGroupId *smithy.Schema
-
-var DeleteFirewallRuleRequest_FirewallDomainListId *smithy.Schema
-
-var DeleteFirewallRuleRequest_FirewallThreatProtectionId *smithy.Schema
-
-var DeleteFirewallRuleRequest_Qtype *smithy.Schema
-
-var DeleteFirewallRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteFirewallRuleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFirewallRuleResponse_FirewallRule *smithy.Schema
-
-var DeleteOutpostResolverRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteOutpostResolverRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteOutpostResolverRequest_Id *smithy.Schema
-
-var DeleteOutpostResolverResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteOutpostResolverResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteOutpostResolverResponse_OutpostResolver *smithy.Schema
-
-var DeleteResolverEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteResolverEndpointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResolverEndpointRequest_ResolverEndpointId *smithy.Schema
-
-var DeleteResolverEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteResolverEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResolverEndpointResponse_ResolverEndpoint *smithy.Schema
-
-var DeleteResolverQueryLogConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteResolverQueryLogConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResolverQueryLogConfigRequest_ResolverQueryLogConfigId *smithy.Schema
-
-var DeleteResolverQueryLogConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteResolverQueryLogConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResolverQueryLogConfigResponse_ResolverQueryLogConfig *smithy.Schema
-
-var DeleteResolverRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteResolverRuleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResolverRuleRequest_ResolverRuleId *smithy.Schema
-
-var DeleteResolverRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DeleteResolverRuleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResolverRuleResponse_ResolverRule *smithy.Schema
-
-var DisassociateFirewallRuleGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateFirewallRuleGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateFirewallRuleGroupRequest_FirewallRuleGroupAssociationId *smithy.Schema
-
-var DisassociateFirewallRuleGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateFirewallRuleGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateFirewallRuleGroupResponse_FirewallRuleGroupAssociation *smithy.Schema
-
-var DisassociateResolverEndpointIpAddressRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateResolverEndpointIpAddressRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateResolverEndpointIpAddressRequest_ResolverEndpointId *smithy.Schema
-
-var DisassociateResolverEndpointIpAddressRequest_IpAddress *smithy.Schema
-
-var DisassociateResolverEndpointIpAddressResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateResolverEndpointIpAddressResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateResolverEndpointIpAddressResponse_ResolverEndpoint *smithy.Schema
-
-var DisassociateResolverQueryLogConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateResolverQueryLogConfigRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateResolverQueryLogConfigRequest_ResolverQueryLogConfigId *smithy.Schema
-
-var DisassociateResolverQueryLogConfigRequest_ResourceId *smithy.Schema
-
-var DisassociateResolverQueryLogConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateResolverQueryLogConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateResolverQueryLogConfigResponse_ResolverQueryLogConfigAssociation *smithy.Schema
-
-var DisassociateResolverRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateResolverRuleRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateResolverRuleRequest_VPCId *smithy.Schema
-
-var DisassociateResolverRuleRequest_ResolverRuleId *smithy.Schema
-
-var DisassociateResolverRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "DisassociateResolverRuleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateResolverRuleResponse_ResolverRuleAssociation *smithy.Schema
-
-var GetFirewallConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallConfigRequest_ResourceId *smithy.Schema
-
-var GetFirewallConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallConfigResponse_FirewallConfig *smithy.Schema
-
-var GetFirewallDomainListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallDomainListRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallDomainListRequest_FirewallDomainListId *smithy.Schema
-
-var GetFirewallDomainListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallDomainListResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallDomainListResponse_FirewallDomainList *smithy.Schema
-
-var GetFirewallRuleGroupAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallRuleGroupAssociationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallRuleGroupAssociationRequest_FirewallRuleGroupAssociationId *smithy.Schema
-
-var GetFirewallRuleGroupAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallRuleGroupAssociationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallRuleGroupAssociationResponse_FirewallRuleGroupAssociation *smithy.Schema
-
-var GetFirewallRuleGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallRuleGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallRuleGroupRequest_FirewallRuleGroupId *smithy.Schema
-
-var GetFirewallRuleGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallRuleGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallRuleGroupResponse_FirewallRuleGroup *smithy.Schema
-
-var GetFirewallRuleGroupPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallRuleGroupPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallRuleGroupPolicyRequest_Arn *smithy.Schema
-
-var GetFirewallRuleGroupPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetFirewallRuleGroupPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetFirewallRuleGroupPolicyResponse_FirewallRuleGroupPolicy *smithy.Schema
-
-var GetOutpostResolverRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetOutpostResolverRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetOutpostResolverRequest_Id *smithy.Schema
-
-var GetOutpostResolverResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetOutpostResolverResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetOutpostResolverResponse_OutpostResolver *smithy.Schema
-
-var GetResolverConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverConfigRequest_ResourceId *smithy.Schema
-
-var GetResolverConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverConfigResponse_ResolverConfig *smithy.Schema
-
-var GetResolverDnssecConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverDnssecConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverDnssecConfigRequest_ResourceId *smithy.Schema
-
-var GetResolverDnssecConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverDnssecConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverDnssecConfigResponse_ResolverDNSSECConfig *smithy.Schema
-
-var GetResolverEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverEndpointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverEndpointRequest_ResolverEndpointId *smithy.Schema
-
-var GetResolverEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverEndpointResponse_ResolverEndpoint *smithy.Schema
-
-var GetResolverQueryLogConfigAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverQueryLogConfigAssociationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverQueryLogConfigAssociationRequest_ResolverQueryLogConfigAssociationId *smithy.Schema
-
-var GetResolverQueryLogConfigAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverQueryLogConfigAssociationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverQueryLogConfigAssociationResponse_ResolverQueryLogConfigAssociation *smithy.Schema
-
-var GetResolverQueryLogConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverQueryLogConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverQueryLogConfigRequest_ResolverQueryLogConfigId *smithy.Schema
-
-var GetResolverQueryLogConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverQueryLogConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverQueryLogConfigResponse_ResolverQueryLogConfig *smithy.Schema
-
-var GetResolverQueryLogConfigPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverQueryLogConfigPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverQueryLogConfigPolicyRequest_Arn *smithy.Schema
-
-var GetResolverQueryLogConfigPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverQueryLogConfigPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverQueryLogConfigPolicyResponse_ResolverQueryLogConfigPolicy *smithy.Schema
-
-var GetResolverRuleAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverRuleAssociationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverRuleAssociationRequest_ResolverRuleAssociationId *smithy.Schema
-
-var GetResolverRuleAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverRuleAssociationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverRuleAssociationResponse_ResolverRuleAssociation *smithy.Schema
-
-var GetResolverRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverRuleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverRuleRequest_ResolverRuleId *smithy.Schema
-
-var GetResolverRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverRuleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverRuleResponse_ResolverRule *smithy.Schema
-
-var GetResolverRulePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverRulePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverRulePolicyRequest_Arn *smithy.Schema
-
-var GetResolverRulePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "GetResolverRulePolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResolverRulePolicyResponse_ResolverRulePolicy *smithy.Schema
-
-var ImportFirewallDomainsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ImportFirewallDomainsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ImportFirewallDomainsRequest_FirewallDomainListId *smithy.Schema
-
-var ImportFirewallDomainsRequest_Operation *smithy.Schema
-
-var ImportFirewallDomainsRequest_DomainFileUrl *smithy.Schema
-
-var ImportFirewallDomainsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ImportFirewallDomainsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ImportFirewallDomainsResponse_Id *smithy.Schema
-
-var ImportFirewallDomainsResponse_Name *smithy.Schema
-
-var ImportFirewallDomainsResponse_Status *smithy.Schema
-
-var ImportFirewallDomainsResponse_StatusMessage *smithy.Schema
-
-var ListFirewallConfigsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallConfigsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallConfigsRequest_MaxResults *smithy.Schema
-
-var ListFirewallConfigsRequest_NextToken *smithy.Schema
-
-var ListFirewallConfigsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallConfigsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallConfigsResponse_NextToken *smithy.Schema
-
-var ListFirewallConfigsResponse_FirewallConfigs *smithy.Schema
-
-var ListFirewallDomainListsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallDomainListsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallDomainListsRequest_MaxResults *smithy.Schema
-
-var ListFirewallDomainListsRequest_NextToken *smithy.Schema
-
-var ListFirewallDomainListsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallDomainListsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallDomainListsResponse_NextToken *smithy.Schema
-
-var ListFirewallDomainListsResponse_FirewallDomainLists *smithy.Schema
-
-var ListFirewallDomainsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallDomainsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFirewallDomainsRequest_FirewallDomainListId *smithy.Schema
-
-var ListFirewallDomainsRequest_MaxResults *smithy.Schema
-
-var ListFirewallDomainsRequest_NextToken *smithy.Schema
-
-var ListFirewallDomainsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallDomainsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallDomainsResponse_NextToken *smithy.Schema
-
-var ListFirewallDomainsResponse_Domains *smithy.Schema
-
-var ListFirewallRuleGroupAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRuleGroupAssociationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListFirewallRuleGroupAssociationsRequest_FirewallRuleGroupId *smithy.Schema
-
-var ListFirewallRuleGroupAssociationsRequest_VpcId *smithy.Schema
-
-var ListFirewallRuleGroupAssociationsRequest_Priority *smithy.Schema
-
-var ListFirewallRuleGroupAssociationsRequest_Status *smithy.Schema
-
-var ListFirewallRuleGroupAssociationsRequest_MaxResults *smithy.Schema
-
-var ListFirewallRuleGroupAssociationsRequest_NextToken *smithy.Schema
-
-var ListFirewallRuleGroupAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRuleGroupAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallRuleGroupAssociationsResponse_NextToken *smithy.Schema
-
-var ListFirewallRuleGroupAssociationsResponse_FirewallRuleGroupAssociations *smithy.Schema
-
-var ListFirewallRuleGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRuleGroupsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallRuleGroupsRequest_MaxResults *smithy.Schema
-
-var ListFirewallRuleGroupsRequest_NextToken *smithy.Schema
-
-var ListFirewallRuleGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRuleGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallRuleGroupsResponse_NextToken *smithy.Schema
-
-var ListFirewallRuleGroupsResponse_FirewallRuleGroups *smithy.Schema
-
-var ListFirewallRulesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRulesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListFirewallRulesRequest_FirewallRuleGroupId *smithy.Schema
-
-var ListFirewallRulesRequest_Priority *smithy.Schema
-
-var ListFirewallRulesRequest_Action *smithy.Schema
-
-var ListFirewallRulesRequest_MaxResults *smithy.Schema
-
-var ListFirewallRulesRequest_NextToken *smithy.Schema
-
-var ListFirewallRulesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRulesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallRulesResponse_NextToken *smithy.Schema
-
-var ListFirewallRulesResponse_FirewallRules *smithy.Schema
-
-var ListFirewallRuleTypesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRuleTypesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFirewallRuleTypesRequest_RuleType *smithy.Schema
-
-var ListFirewallRuleTypesRequest_MaxResults *smithy.Schema
-
-var ListFirewallRuleTypesRequest_NextToken *smithy.Schema
-
-var ListFirewallRuleTypesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListFirewallRuleTypesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFirewallRuleTypesResponse_FirewallRuleTypes *smithy.Schema
-
-var ListFirewallRuleTypesResponse_NextToken *smithy.Schema
-
-var ListOutpostResolversRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListOutpostResolversRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListOutpostResolversRequest_OutpostArn *smithy.Schema
-
-var ListOutpostResolversRequest_MaxResults *smithy.Schema
-
-var ListOutpostResolversRequest_NextToken *smithy.Schema
-
-var ListOutpostResolversResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListOutpostResolversResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListOutpostResolversResponse_OutpostResolvers *smithy.Schema
-
-var ListOutpostResolversResponse_NextToken *smithy.Schema
-
-var ListResolverConfigsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverConfigsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListResolverConfigsRequest_MaxResults *smithy.Schema
-
-var ListResolverConfigsRequest_NextToken *smithy.Schema
-
-var ListResolverConfigsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverConfigsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResolverConfigsResponse_NextToken *smithy.Schema
-
-var ListResolverConfigsResponse_ResolverConfigs *smithy.Schema
-
-var ListResolverDnssecConfigsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverDnssecConfigsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResolverDnssecConfigsRequest_MaxResults *smithy.Schema
-
-var ListResolverDnssecConfigsRequest_NextToken *smithy.Schema
-
-var ListResolverDnssecConfigsRequest_Filters *smithy.Schema
-
-var ListResolverDnssecConfigsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverDnssecConfigsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResolverDnssecConfigsResponse_NextToken *smithy.Schema
-
-var ListResolverDnssecConfigsResponse_ResolverDnssecConfigs *smithy.Schema
-
-var ListResolverEndpointIpAddressesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverEndpointIpAddressesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResolverEndpointIpAddressesRequest_ResolverEndpointId *smithy.Schema
-
-var ListResolverEndpointIpAddressesRequest_MaxResults *smithy.Schema
-
-var ListResolverEndpointIpAddressesRequest_NextToken *smithy.Schema
-
-var ListResolverEndpointIpAddressesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverEndpointIpAddressesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListResolverEndpointIpAddressesResponse_NextToken *smithy.Schema
-
-var ListResolverEndpointIpAddressesResponse_MaxResults *smithy.Schema
-
-var ListResolverEndpointIpAddressesResponse_IpAddresses *smithy.Schema
-
-var ListResolverEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverEndpointsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResolverEndpointsRequest_MaxResults *smithy.Schema
-
-var ListResolverEndpointsRequest_NextToken *smithy.Schema
-
-var ListResolverEndpointsRequest_Filters *smithy.Schema
-
-var ListResolverEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverEndpointsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListResolverEndpointsResponse_NextToken *smithy.Schema
-
-var ListResolverEndpointsResponse_MaxResults *smithy.Schema
-
-var ListResolverEndpointsResponse_ResolverEndpoints *smithy.Schema
-
-var ListResolverQueryLogConfigAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverQueryLogConfigAssociationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListResolverQueryLogConfigAssociationsRequest_MaxResults *smithy.Schema
-
-var ListResolverQueryLogConfigAssociationsRequest_NextToken *smithy.Schema
-
-var ListResolverQueryLogConfigAssociationsRequest_Filters *smithy.Schema
-
-var ListResolverQueryLogConfigAssociationsRequest_SortBy *smithy.Schema
-
-var ListResolverQueryLogConfigAssociationsRequest_SortOrder *smithy.Schema
-
-var ListResolverQueryLogConfigAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverQueryLogConfigAssociationsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ListResolverQueryLogConfigAssociationsResponse_NextToken *smithy.Schema
-
-var ListResolverQueryLogConfigAssociationsResponse_TotalCount *smithy.Schema
-
-var ListResolverQueryLogConfigAssociationsResponse_TotalFilteredCount *smithy.Schema
-
-var ListResolverQueryLogConfigAssociationsResponse_ResolverQueryLogConfigAssociations *smithy.Schema
-
-var ListResolverQueryLogConfigsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverQueryLogConfigsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListResolverQueryLogConfigsRequest_MaxResults *smithy.Schema
-
-var ListResolverQueryLogConfigsRequest_NextToken *smithy.Schema
-
-var ListResolverQueryLogConfigsRequest_Filters *smithy.Schema
-
-var ListResolverQueryLogConfigsRequest_SortBy *smithy.Schema
-
-var ListResolverQueryLogConfigsRequest_SortOrder *smithy.Schema
-
-var ListResolverQueryLogConfigsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverQueryLogConfigsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ListResolverQueryLogConfigsResponse_NextToken *smithy.Schema
-
-var ListResolverQueryLogConfigsResponse_TotalCount *smithy.Schema
-
-var ListResolverQueryLogConfigsResponse_TotalFilteredCount *smithy.Schema
-
-var ListResolverQueryLogConfigsResponse_ResolverQueryLogConfigs *smithy.Schema
-
-var ListResolverRuleAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverRuleAssociationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResolverRuleAssociationsRequest_MaxResults *smithy.Schema
-
-var ListResolverRuleAssociationsRequest_NextToken *smithy.Schema
-
-var ListResolverRuleAssociationsRequest_Filters *smithy.Schema
-
-var ListResolverRuleAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverRuleAssociationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListResolverRuleAssociationsResponse_NextToken *smithy.Schema
-
-var ListResolverRuleAssociationsResponse_MaxResults *smithy.Schema
-
-var ListResolverRuleAssociationsResponse_ResolverRuleAssociations *smithy.Schema
-
-var ListResolverRulesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverRulesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResolverRulesRequest_MaxResults *smithy.Schema
-
-var ListResolverRulesRequest_NextToken *smithy.Schema
-
-var ListResolverRulesRequest_Filters *smithy.Schema
-
-var ListResolverRulesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListResolverRulesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListResolverRulesResponse_NextToken *smithy.Schema
-
-var ListResolverRulesResponse_MaxResults *smithy.Schema
-
-var ListResolverRulesResponse_ResolverRules *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceRequest_MaxResults *smithy.Schema
-
-var ListTagsForResourceRequest_NextToken *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListTagsForResourceResponse_NextToken *smithy.Schema
-
-var PutFirewallRuleGroupPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PutFirewallRuleGroupPolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutFirewallRuleGroupPolicyRequest_Arn *smithy.Schema
-
-var PutFirewallRuleGroupPolicyRequest_FirewallRuleGroupPolicy *smithy.Schema
-
-var PutFirewallRuleGroupPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PutFirewallRuleGroupPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutFirewallRuleGroupPolicyResponse_ReturnValue *smithy.Schema
-
-var PutResolverQueryLogConfigPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PutResolverQueryLogConfigPolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutResolverQueryLogConfigPolicyRequest_Arn *smithy.Schema
-
-var PutResolverQueryLogConfigPolicyRequest_ResolverQueryLogConfigPolicy *smithy.Schema
-
-var PutResolverQueryLogConfigPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PutResolverQueryLogConfigPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutResolverQueryLogConfigPolicyResponse_ReturnValue *smithy.Schema
-
-var PutResolverRulePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PutResolverRulePolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutResolverRulePolicyRequest_Arn *smithy.Schema
-
-var PutResolverRulePolicyRequest_ResolverRulePolicy *smithy.Schema
-
-var PutResolverRulePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "PutResolverRulePolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutResolverRulePolicyResponse_ReturnValue *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateFirewallConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallConfigRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFirewallConfigRequest_ResourceId *smithy.Schema
-
-var UpdateFirewallConfigRequest_FirewallFailOpen *smithy.Schema
-
-var UpdateFirewallConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFirewallConfigResponse_FirewallConfig *smithy.Schema
-
-var UpdateFirewallDomainsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallDomainsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateFirewallDomainsRequest_FirewallDomainListId *smithy.Schema
-
-var UpdateFirewallDomainsRequest_Operation *smithy.Schema
-
-var UpdateFirewallDomainsRequest_Domains *smithy.Schema
-
-var UpdateFirewallDomainsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallDomainsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateFirewallDomainsResponse_Id *smithy.Schema
-
-var UpdateFirewallDomainsResponse_Name *smithy.Schema
-
-var UpdateFirewallDomainsResponse_Status *smithy.Schema
-
-var UpdateFirewallDomainsResponse_StatusMessage *smithy.Schema
-
-var UpdateFirewallRuleGroupAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallRuleGroupAssociationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateFirewallRuleGroupAssociationRequest_FirewallRuleGroupAssociationId *smithy.Schema
-
-var UpdateFirewallRuleGroupAssociationRequest_Priority *smithy.Schema
-
-var UpdateFirewallRuleGroupAssociationRequest_MutationProtection *smithy.Schema
-
-var UpdateFirewallRuleGroupAssociationRequest_Name *smithy.Schema
-
-var UpdateFirewallRuleGroupAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallRuleGroupAssociationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFirewallRuleGroupAssociationResponse_FirewallRuleGroupAssociation *smithy.Schema
-
-var UpdateFirewallRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallRuleRequest",
-}, smithy.ShapeTypeStructure, 15)
-var UpdateFirewallRuleRequest_FirewallRuleGroupId *smithy.Schema
-
-var UpdateFirewallRuleRequest_FirewallDomainListId *smithy.Schema
-
-var UpdateFirewallRuleRequest_FirewallThreatProtectionId *smithy.Schema
-
-var UpdateFirewallRuleRequest_Priority *smithy.Schema
-
-var UpdateFirewallRuleRequest_Action *smithy.Schema
-
-var UpdateFirewallRuleRequest_BlockResponse *smithy.Schema
-
-var UpdateFirewallRuleRequest_BlockOverrideDomain *smithy.Schema
-
-var UpdateFirewallRuleRequest_BlockOverrideDnsType *smithy.Schema
-
-var UpdateFirewallRuleRequest_BlockOverrideTtl *smithy.Schema
-
-var UpdateFirewallRuleRequest_Name *smithy.Schema
-
-var UpdateFirewallRuleRequest_FirewallDomainRedirectionAction *smithy.Schema
-
-var UpdateFirewallRuleRequest_Qtype *smithy.Schema
-
-var UpdateFirewallRuleRequest_DnsThreatProtection *smithy.Schema
-
-var UpdateFirewallRuleRequest_ConfidenceThreshold *smithy.Schema
-
-var UpdateFirewallRuleRequest_FirewallRuleType *smithy.Schema
-
-var UpdateFirewallRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateFirewallRuleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFirewallRuleResponse_FirewallRule *smithy.Schema
-
-var UpdateOutpostResolverRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateOutpostResolverRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateOutpostResolverRequest_Id *smithy.Schema
-
-var UpdateOutpostResolverRequest_Name *smithy.Schema
-
-var UpdateOutpostResolverRequest_InstanceCount *smithy.Schema
-
-var UpdateOutpostResolverRequest_PreferredInstanceType *smithy.Schema
-
-var UpdateOutpostResolverResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateOutpostResolverResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateOutpostResolverResponse_OutpostResolver *smithy.Schema
-
-var UpdateResolverConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverConfigRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateResolverConfigRequest_ResourceId *smithy.Schema
-
-var UpdateResolverConfigRequest_AutodefinedReverseFlag *smithy.Schema
-
-var UpdateResolverConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateResolverConfigResponse_ResolverConfig *smithy.Schema
-
-var UpdateResolverDnssecConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverDnssecConfigRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateResolverDnssecConfigRequest_ResourceId *smithy.Schema
-
-var UpdateResolverDnssecConfigRequest_Validation *smithy.Schema
-
-var UpdateResolverDnssecConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverDnssecConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateResolverDnssecConfigResponse_ResolverDNSSECConfig *smithy.Schema
-
-var UpdateResolverEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverEndpointRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateResolverEndpointRequest_ResolverEndpointId *smithy.Schema
-
-var UpdateResolverEndpointRequest_Name *smithy.Schema
-
-var UpdateResolverEndpointRequest_ResolverEndpointType *smithy.Schema
-
-var UpdateResolverEndpointRequest_UpdateIpAddresses *smithy.Schema
-
-var UpdateResolverEndpointRequest_Protocols *smithy.Schema
-
-var UpdateResolverEndpointRequest_RniEnhancedMetricsEnabled *smithy.Schema
-
-var UpdateResolverEndpointRequest_TargetNameServerMetricsEnabled *smithy.Schema
-
-var UpdateResolverEndpointRequest_Dns64Enabled *smithy.Schema
-
-var UpdateResolverEndpointRequest_Ipv6InternetAccessEnabled *smithy.Schema
-
-var UpdateResolverEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateResolverEndpointResponse_ResolverEndpoint *smithy.Schema
-
-var UpdateResolverRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverRuleRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateResolverRuleRequest_ResolverRuleId *smithy.Schema
-
-var UpdateResolverRuleRequest_Config *smithy.Schema
-
-var UpdateResolverRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.route53resolver",
-	Name:      "UpdateResolverRuleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateResolverRuleResponse_ResolverRule *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ExceptionMessage)
-
-	Action_ALLOW = Action.AddMember("ALLOW", smithyprelude.Unit)
-
-	Action_BLOCK = Action.AddMember("BLOCK", smithyprelude.Unit)
-
-	Action_ALERT = Action.AddMember("ALERT", smithyprelude.Unit)
-
-	AutodefinedReverseFlag_ENABLE = AutodefinedReverseFlag.AddMember("ENABLE", smithyprelude.Unit)
-
-	AutodefinedReverseFlag_DISABLE = AutodefinedReverseFlag.AddMember("DISABLE", smithyprelude.Unit)
-
-	AutodefinedReverseFlag_USE_LOCAL_RESOURCE_SETTING = AutodefinedReverseFlag.AddMember("USE_LOCAL_RESOURCE_SETTING", smithyprelude.Unit)
-
-	BlockResponse_NODATA = BlockResponse.AddMember("NODATA", smithyprelude.Unit)
-
-	BlockResponse_NXDOMAIN = BlockResponse.AddMember("NXDOMAIN", smithyprelude.Unit)
-
-	BlockResponse_OVERRIDE = BlockResponse.AddMember("OVERRIDE", smithyprelude.Unit)
-
-	BlockOverrideDnsType_CNAME = BlockOverrideDnsType.AddMember("CNAME", smithyprelude.Unit)
-
-	FirewallDomainRedirectionAction_INSPECT_REDIRECTION_DOMAIN = FirewallDomainRedirectionAction.AddMember("INSPECT_REDIRECTION_DOMAIN", smithyprelude.Unit)
-
-	FirewallDomainRedirectionAction_TRUST_REDIRECTION_DOMAIN = FirewallDomainRedirectionAction.AddMember("TRUST_REDIRECTION_DOMAIN", smithyprelude.Unit)
-
-	DnsThreatProtection_DGA = DnsThreatProtection.AddMember("DGA", smithyprelude.Unit)
-
-	DnsThreatProtection_DNS_TUNNELING = DnsThreatProtection.AddMember("DNS_TUNNELING", smithyprelude.Unit)
-
-	DnsThreatProtection_DICTIONARY_DGA = DnsThreatProtection.AddMember("DICTIONARY_DGA", smithyprelude.Unit)
-
-	ConfidenceThreshold_LOW = ConfidenceThreshold.AddMember("LOW", smithyprelude.Unit)
-
-	ConfidenceThreshold_MEDIUM = ConfidenceThreshold.AddMember("MEDIUM", smithyprelude.Unit)
-
-	ConfidenceThreshold_HIGH = ConfidenceThreshold.AddMember("HIGH", smithyprelude.Unit)
-
-	PartnerThreatProtectionConfig_Partner = PartnerThreatProtectionConfig.AddMember("Partner", _PartnerValue)
-
-	FirewallAdvancedContentCategoryConfig_Category = FirewallAdvancedContentCategoryConfig.AddMember("Category", _FirewallAdvancedContentCategoryValue)
-
-	FirewallAdvancedThreatCategoryConfig_Category = FirewallAdvancedThreatCategoryConfig.AddMember("Category", _FirewallAdvancedThreatCategoryValue)
-
-	DnsThreatProtectionRuleTypeConfig_Value = DnsThreatProtectionRuleTypeConfig.AddMember("Value", _DnsThreatProtectionRuleTypeValue)
-
-	DnsThreatProtectionRuleTypeConfig_ConfidenceThreshold = DnsThreatProtectionRuleTypeConfig.AddMember("ConfidenceThreshold", ConfidenceThreshold)
-
-	FirewallRuleType_PartnerThreatProtection = FirewallRuleType.AddMember("PartnerThreatProtection", PartnerThreatProtectionConfig)
-
-	FirewallRuleType_FirewallAdvancedContentCategory = FirewallRuleType.AddMember("FirewallAdvancedContentCategory", FirewallAdvancedContentCategoryConfig)
-
-	FirewallRuleType_FirewallAdvancedThreatCategory = FirewallRuleType.AddMember("FirewallAdvancedThreatCategory", FirewallAdvancedThreatCategoryConfig)
-
-	FirewallRuleType_DnsThreatProtection = FirewallRuleType.AddMember("DnsThreatProtection", DnsThreatProtectionRuleTypeConfig)
-
-	CreateFirewallRuleEntry_CreatorRequestId = CreateFirewallRuleEntry.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	CreateFirewallRuleEntry_FirewallRuleGroupId = CreateFirewallRuleEntry.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	CreateFirewallRuleEntry_FirewallDomainListId = CreateFirewallRuleEntry.AddMember("FirewallDomainListId", _ResourceId)
-
-	CreateFirewallRuleEntry_Priority = CreateFirewallRuleEntry.AddMember("Priority", _Priority)
-
-	CreateFirewallRuleEntry_Action = CreateFirewallRuleEntry.AddMember("Action", Action)
-
-	CreateFirewallRuleEntry_BlockResponse = CreateFirewallRuleEntry.AddMember("BlockResponse", BlockResponse)
-
-	CreateFirewallRuleEntry_BlockOverrideDomain = CreateFirewallRuleEntry.AddMember("BlockOverrideDomain", _BlockOverrideDomain)
-
-	CreateFirewallRuleEntry_BlockOverrideDnsType = CreateFirewallRuleEntry.AddMember("BlockOverrideDnsType", BlockOverrideDnsType)
-
-	CreateFirewallRuleEntry_BlockOverrideTtl = CreateFirewallRuleEntry.AddMember("BlockOverrideTtl", _BlockOverrideTtl)
-
-	CreateFirewallRuleEntry_Name = CreateFirewallRuleEntry.AddMember("Name", _Name)
-
-	CreateFirewallRuleEntry_FirewallDomainRedirectionAction = CreateFirewallRuleEntry.AddMember("FirewallDomainRedirectionAction", FirewallDomainRedirectionAction)
-
-	CreateFirewallRuleEntry_Qtype = CreateFirewallRuleEntry.AddMember("Qtype", _Qtype)
-
-	CreateFirewallRuleEntry_DnsThreatProtection = CreateFirewallRuleEntry.AddMember("DnsThreatProtection", DnsThreatProtection)
-
-	CreateFirewallRuleEntry_ConfidenceThreshold = CreateFirewallRuleEntry.AddMember("ConfidenceThreshold", ConfidenceThreshold)
-
-	CreateFirewallRuleEntry_FirewallRuleType = CreateFirewallRuleEntry.AddMember("FirewallRuleType", FirewallRuleType)
-
-	BatchCreateFirewallRuleError_FirewallRule = BatchCreateFirewallRuleError.AddMember("FirewallRule", CreateFirewallRuleEntry)
-
-	BatchCreateFirewallRuleError_Code = BatchCreateFirewallRuleError.AddMember("Code", _String)
-
-	BatchCreateFirewallRuleError_Message = BatchCreateFirewallRuleError.AddMember("Message", _String)
-
-	_BatchCreateFirewallRuleErrors_member = _BatchCreateFirewallRuleErrors.AddMember("member", BatchCreateFirewallRuleError)
-
-	DeleteFirewallRuleEntry_FirewallRuleGroupId = DeleteFirewallRuleEntry.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	DeleteFirewallRuleEntry_FirewallDomainListId = DeleteFirewallRuleEntry.AddMember("FirewallDomainListId", _ResourceId)
-
-	DeleteFirewallRuleEntry_FirewallThreatProtectionId = DeleteFirewallRuleEntry.AddMember("FirewallThreatProtectionId", _ResourceId)
-
-	DeleteFirewallRuleEntry_Qtype = DeleteFirewallRuleEntry.AddMember("Qtype", _Qtype)
-
-	BatchDeleteFirewallRuleError_FirewallRule = BatchDeleteFirewallRuleError.AddMember("FirewallRule", DeleteFirewallRuleEntry)
-
-	BatchDeleteFirewallRuleError_Code = BatchDeleteFirewallRuleError.AddMember("Code", _String)
-
-	BatchDeleteFirewallRuleError_Message = BatchDeleteFirewallRuleError.AddMember("Message", _String)
-
-	_BatchDeleteFirewallRuleErrors_member = _BatchDeleteFirewallRuleErrors.AddMember("member", BatchDeleteFirewallRuleError)
-
-	UpdateFirewallRuleEntry_FirewallRuleGroupId = UpdateFirewallRuleEntry.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	UpdateFirewallRuleEntry_FirewallDomainListId = UpdateFirewallRuleEntry.AddMember("FirewallDomainListId", _ResourceId)
-
-	UpdateFirewallRuleEntry_FirewallThreatProtectionId = UpdateFirewallRuleEntry.AddMember("FirewallThreatProtectionId", _ResourceId)
-
-	UpdateFirewallRuleEntry_Priority = UpdateFirewallRuleEntry.AddMember("Priority", _Priority)
-
-	UpdateFirewallRuleEntry_Action = UpdateFirewallRuleEntry.AddMember("Action", Action)
-
-	UpdateFirewallRuleEntry_BlockResponse = UpdateFirewallRuleEntry.AddMember("BlockResponse", BlockResponse)
-
-	UpdateFirewallRuleEntry_BlockOverrideDomain = UpdateFirewallRuleEntry.AddMember("BlockOverrideDomain", _BlockOverrideDomain)
-
-	UpdateFirewallRuleEntry_BlockOverrideDnsType = UpdateFirewallRuleEntry.AddMember("BlockOverrideDnsType", BlockOverrideDnsType)
-
-	UpdateFirewallRuleEntry_BlockOverrideTtl = UpdateFirewallRuleEntry.AddMember("BlockOverrideTtl", _BlockOverrideTtl)
-
-	UpdateFirewallRuleEntry_Name = UpdateFirewallRuleEntry.AddMember("Name", _Name)
-
-	UpdateFirewallRuleEntry_FirewallDomainRedirectionAction = UpdateFirewallRuleEntry.AddMember("FirewallDomainRedirectionAction", FirewallDomainRedirectionAction)
-
-	UpdateFirewallRuleEntry_Qtype = UpdateFirewallRuleEntry.AddMember("Qtype", _Qtype)
-
-	UpdateFirewallRuleEntry_DnsThreatProtection = UpdateFirewallRuleEntry.AddMember("DnsThreatProtection", DnsThreatProtection)
-
-	UpdateFirewallRuleEntry_ConfidenceThreshold = UpdateFirewallRuleEntry.AddMember("ConfidenceThreshold", ConfidenceThreshold)
-
-	UpdateFirewallRuleEntry_FirewallRuleType = UpdateFirewallRuleEntry.AddMember("FirewallRuleType", FirewallRuleType)
-
-	BatchUpdateFirewallRuleError_FirewallRule = BatchUpdateFirewallRuleError.AddMember("FirewallRule", UpdateFirewallRuleEntry)
-
-	BatchUpdateFirewallRuleError_Code = BatchUpdateFirewallRuleError.AddMember("Code", _String)
-
-	BatchUpdateFirewallRuleError_Message = BatchUpdateFirewallRuleError.AddMember("Message", _String)
-
-	_BatchUpdateFirewallRuleErrors_member = _BatchUpdateFirewallRuleErrors.AddMember("member", BatchUpdateFirewallRuleError)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ExceptionMessage)
-
-	_CreateFirewallRuleEntries_member = _CreateFirewallRuleEntries.AddMember("member", CreateFirewallRuleEntry)
-
-	_DeleteFirewallRuleEntries_member = _DeleteFirewallRuleEntries.AddMember("member", DeleteFirewallRuleEntry)
-
-	DomainListType_THREAT = DomainListType.AddMember("THREAT", smithyprelude.Unit)
-
-	DomainListType_CONTENT = DomainListType.AddMember("CONTENT", smithyprelude.Unit)
-
-	_FilterValues_member = _FilterValues.AddMember("member", _FilterValue)
-
-	Filter_Name = Filter.AddMember("Name", _FilterName)
-
-	Filter_Values = Filter.AddMember("Values", _FilterValues)
-
-	_Filters_member = _Filters.AddMember("member", Filter)
-
-	FirewallFailOpenStatus_ENABLED = FirewallFailOpenStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	FirewallFailOpenStatus_DISABLED = FirewallFailOpenStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	FirewallFailOpenStatus_USE_LOCAL_RESOURCE_SETTING = FirewallFailOpenStatus.AddMember("USE_LOCAL_RESOURCE_SETTING", smithyprelude.Unit)
-
-	FirewallConfig_Id = FirewallConfig.AddMember("Id", _ResourceId)
-
-	FirewallConfig_ResourceId = FirewallConfig.AddMember("ResourceId", _ResourceId)
-
-	FirewallConfig_OwnerId = FirewallConfig.AddMember("OwnerId", _AccountId)
-
-	FirewallConfig_FirewallFailOpen = FirewallConfig.AddMember("FirewallFailOpen", FirewallFailOpenStatus)
-
-	_FirewallConfigList_member = _FirewallConfigList.AddMember("member", FirewallConfig)
-
-	FirewallDomainImportOperation_REPLACE = FirewallDomainImportOperation.AddMember("REPLACE", smithyprelude.Unit)
-
-	FirewallDomainListStatus_COMPLETE = FirewallDomainListStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	FirewallDomainListStatus_COMPLETE_IMPORT_FAILED = FirewallDomainListStatus.AddMember("COMPLETE_IMPORT_FAILED", smithyprelude.Unit)
-
-	FirewallDomainListStatus_IMPORTING = FirewallDomainListStatus.AddMember("IMPORTING", smithyprelude.Unit)
-
-	FirewallDomainListStatus_DELETING = FirewallDomainListStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	FirewallDomainListStatus_UPDATING = FirewallDomainListStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	FirewallDomainList_Id = FirewallDomainList.AddMember("Id", _ResourceId)
-
-	FirewallDomainList_Arn = FirewallDomainList.AddMember("Arn", _Arn)
-
-	FirewallDomainList_Name = FirewallDomainList.AddMember("Name", _Name)
-
-	FirewallDomainList_DomainCount = FirewallDomainList.AddMember("DomainCount", _Unsigned)
-
-	FirewallDomainList_Status = FirewallDomainList.AddMember("Status", FirewallDomainListStatus)
-
-	FirewallDomainList_StatusMessage = FirewallDomainList.AddMember("StatusMessage", _StatusMessage)
-
-	FirewallDomainList_ManagedOwnerName = FirewallDomainList.AddMember("ManagedOwnerName", _ServicePrinciple)
-
-	FirewallDomainList_CreatorRequestId = FirewallDomainList.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	FirewallDomainList_CreationTime = FirewallDomainList.AddMember("CreationTime", _Rfc3339TimeString)
-
-	FirewallDomainList_ModificationTime = FirewallDomainList.AddMember("ModificationTime", _Rfc3339TimeString)
-
-	FirewallDomainList_Category = FirewallDomainList.AddMember("Category", _Category)
-
-	FirewallDomainList_ManagedListType = FirewallDomainList.AddMember("ManagedListType", DomainListType)
-
-	FirewallDomainListMetadata_Id = FirewallDomainListMetadata.AddMember("Id", _ResourceId)
-
-	FirewallDomainListMetadata_Arn = FirewallDomainListMetadata.AddMember("Arn", _Arn)
-
-	FirewallDomainListMetadata_Name = FirewallDomainListMetadata.AddMember("Name", _Name)
-
-	FirewallDomainListMetadata_CreatorRequestId = FirewallDomainListMetadata.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	FirewallDomainListMetadata_ManagedOwnerName = FirewallDomainListMetadata.AddMember("ManagedOwnerName", _ServicePrinciple)
-
-	FirewallDomainListMetadata_ManagedListType = FirewallDomainListMetadata.AddMember("ManagedListType", DomainListType)
-
-	FirewallDomainListMetadata_Category = FirewallDomainListMetadata.AddMember("Category", _Category)
-
-	_FirewallDomainListMetadataList_member = _FirewallDomainListMetadataList.AddMember("member", FirewallDomainListMetadata)
-
-	_FirewallDomains_member = _FirewallDomains.AddMember("member", _FirewallDomainName)
-
-	FirewallDomainUpdateOperation_ADD = FirewallDomainUpdateOperation.AddMember("ADD", smithyprelude.Unit)
-
-	FirewallDomainUpdateOperation_REMOVE = FirewallDomainUpdateOperation.AddMember("REMOVE", smithyprelude.Unit)
-
-	FirewallDomainUpdateOperation_REPLACE = FirewallDomainUpdateOperation.AddMember("REPLACE", smithyprelude.Unit)
-
-	FirewallRule_FirewallRuleGroupId = FirewallRule.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	FirewallRule_FirewallDomainListId = FirewallRule.AddMember("FirewallDomainListId", _ResourceId)
-
-	FirewallRule_FirewallThreatProtectionId = FirewallRule.AddMember("FirewallThreatProtectionId", _ResourceId)
-
-	FirewallRule_Name = FirewallRule.AddMember("Name", _Name)
-
-	FirewallRule_Priority = FirewallRule.AddMember("Priority", _Priority)
-
-	FirewallRule_Action = FirewallRule.AddMember("Action", Action)
-
-	FirewallRule_BlockResponse = FirewallRule.AddMember("BlockResponse", BlockResponse)
-
-	FirewallRule_BlockOverrideDomain = FirewallRule.AddMember("BlockOverrideDomain", _BlockOverrideDomain)
-
-	FirewallRule_BlockOverrideDnsType = FirewallRule.AddMember("BlockOverrideDnsType", BlockOverrideDnsType)
-
-	FirewallRule_BlockOverrideTtl = FirewallRule.AddMember("BlockOverrideTtl", _Unsigned)
-
-	FirewallRule_CreatorRequestId = FirewallRule.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	FirewallRule_CreationTime = FirewallRule.AddMember("CreationTime", _Rfc3339TimeString)
-
-	FirewallRule_ModificationTime = FirewallRule.AddMember("ModificationTime", _Rfc3339TimeString)
-
-	FirewallRule_FirewallDomainRedirectionAction = FirewallRule.AddMember("FirewallDomainRedirectionAction", FirewallDomainRedirectionAction)
-
-	FirewallRule_Qtype = FirewallRule.AddMember("Qtype", _Qtype)
-
-	FirewallRule_DnsThreatProtection = FirewallRule.AddMember("DnsThreatProtection", DnsThreatProtection)
-
-	FirewallRule_ConfidenceThreshold = FirewallRule.AddMember("ConfidenceThreshold", ConfidenceThreshold)
-
-	FirewallRule_FirewallRuleType = FirewallRule.AddMember("FirewallRuleType", FirewallRuleType)
-
-	FirewallRule_Status = FirewallRule.AddMember("Status", _FirewallRuleStatus)
-
-	FirewallRule_StatusMessage = FirewallRule.AddMember("StatusMessage", _FirewallRuleStatusMessage)
-
-	FirewallRuleGroupStatus_COMPLETE = FirewallRuleGroupStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	FirewallRuleGroupStatus_DELETING = FirewallRuleGroupStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	FirewallRuleGroupStatus_UPDATING = FirewallRuleGroupStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	ShareStatus_NotShared = ShareStatus.AddMember("NotShared", smithyprelude.Unit)
-
-	ShareStatus_SharedWithMe = ShareStatus.AddMember("SharedWithMe", smithyprelude.Unit)
-
-	ShareStatus_SharedByMe = ShareStatus.AddMember("SharedByMe", smithyprelude.Unit)
-
-	FirewallRuleGroup_Id = FirewallRuleGroup.AddMember("Id", _ResourceId)
-
-	FirewallRuleGroup_Arn = FirewallRuleGroup.AddMember("Arn", _Arn)
-
-	FirewallRuleGroup_Name = FirewallRuleGroup.AddMember("Name", _Name)
-
-	FirewallRuleGroup_RuleCount = FirewallRuleGroup.AddMember("RuleCount", _Unsigned)
-
-	FirewallRuleGroup_Status = FirewallRuleGroup.AddMember("Status", FirewallRuleGroupStatus)
-
-	FirewallRuleGroup_StatusMessage = FirewallRuleGroup.AddMember("StatusMessage", _StatusMessage)
-
-	FirewallRuleGroup_OwnerId = FirewallRuleGroup.AddMember("OwnerId", _AccountId)
-
-	FirewallRuleGroup_CreatorRequestId = FirewallRuleGroup.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	FirewallRuleGroup_ShareStatus = FirewallRuleGroup.AddMember("ShareStatus", ShareStatus)
-
-	FirewallRuleGroup_CreationTime = FirewallRuleGroup.AddMember("CreationTime", _Rfc3339TimeString)
-
-	FirewallRuleGroup_ModificationTime = FirewallRuleGroup.AddMember("ModificationTime", _Rfc3339TimeString)
-
-	MutationProtectionStatus_ENABLED = MutationProtectionStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	MutationProtectionStatus_DISABLED = MutationProtectionStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	FirewallRuleGroupAssociationStatus_COMPLETE = FirewallRuleGroupAssociationStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	FirewallRuleGroupAssociationStatus_DELETING = FirewallRuleGroupAssociationStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	FirewallRuleGroupAssociationStatus_UPDATING = FirewallRuleGroupAssociationStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	FirewallRuleGroupAssociation_Id = FirewallRuleGroupAssociation.AddMember("Id", _ResourceId)
-
-	FirewallRuleGroupAssociation_Arn = FirewallRuleGroupAssociation.AddMember("Arn", _Arn)
-
-	FirewallRuleGroupAssociation_FirewallRuleGroupId = FirewallRuleGroupAssociation.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	FirewallRuleGroupAssociation_VpcId = FirewallRuleGroupAssociation.AddMember("VpcId", _ResourceId)
-
-	FirewallRuleGroupAssociation_Name = FirewallRuleGroupAssociation.AddMember("Name", _Name)
-
-	FirewallRuleGroupAssociation_Priority = FirewallRuleGroupAssociation.AddMember("Priority", _Priority)
-
-	FirewallRuleGroupAssociation_MutationProtection = FirewallRuleGroupAssociation.AddMember("MutationProtection", MutationProtectionStatus)
-
-	FirewallRuleGroupAssociation_ManagedOwnerName = FirewallRuleGroupAssociation.AddMember("ManagedOwnerName", _ServicePrinciple)
-
-	FirewallRuleGroupAssociation_Status = FirewallRuleGroupAssociation.AddMember("Status", FirewallRuleGroupAssociationStatus)
-
-	FirewallRuleGroupAssociation_StatusMessage = FirewallRuleGroupAssociation.AddMember("StatusMessage", _StatusMessage)
-
-	FirewallRuleGroupAssociation_CreatorRequestId = FirewallRuleGroupAssociation.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	FirewallRuleGroupAssociation_CreationTime = FirewallRuleGroupAssociation.AddMember("CreationTime", _Rfc3339TimeString)
-
-	FirewallRuleGroupAssociation_ModificationTime = FirewallRuleGroupAssociation.AddMember("ModificationTime", _Rfc3339TimeString)
-
-	_FirewallRuleGroupAssociations_member = _FirewallRuleGroupAssociations.AddMember("member", FirewallRuleGroupAssociation)
-
-	FirewallRuleGroupMetadata_Id = FirewallRuleGroupMetadata.AddMember("Id", _ResourceId)
-
-	FirewallRuleGroupMetadata_Arn = FirewallRuleGroupMetadata.AddMember("Arn", _Arn)
-
-	FirewallRuleGroupMetadata_Name = FirewallRuleGroupMetadata.AddMember("Name", _Name)
-
-	FirewallRuleGroupMetadata_OwnerId = FirewallRuleGroupMetadata.AddMember("OwnerId", _AccountId)
-
-	FirewallRuleGroupMetadata_CreatorRequestId = FirewallRuleGroupMetadata.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	FirewallRuleGroupMetadata_ShareStatus = FirewallRuleGroupMetadata.AddMember("ShareStatus", ShareStatus)
-
-	_FirewallRuleGroupMetadataList_member = _FirewallRuleGroupMetadataList.AddMember("member", FirewallRuleGroupMetadata)
-
-	_FirewallRules_member = _FirewallRules.AddMember("member", FirewallRule)
-
-	SubscriptionInfo_VendorName = SubscriptionInfo.AddMember("VendorName", _VendorName)
-
-	SubscriptionInfo_ProductId = SubscriptionInfo.AddMember("ProductId", _ProductId)
-
-	FirewallRuleTypeDefinition_RuleType = FirewallRuleTypeDefinition.AddMember("RuleType", _RuleTypeName)
-
-	FirewallRuleTypeDefinition_Value = FirewallRuleTypeDefinition.AddMember("Value", _RuleTypeValue)
-
-	FirewallRuleTypeDefinition_DisplayName = FirewallRuleTypeDefinition.AddMember("DisplayName", _DisplayName)
-
-	FirewallRuleTypeDefinition_Description = FirewallRuleTypeDefinition.AddMember("Description", _RuleTypeDescription)
-
-	FirewallRuleTypeDefinition_SubscriptionInfo = FirewallRuleTypeDefinition.AddMember("SubscriptionInfo", SubscriptionInfo)
-
-	_FirewallRuleTypeDefinitions_member = _FirewallRuleTypeDefinitions.AddMember("member", FirewallRuleTypeDefinition)
-
-	InternalServiceErrorException_Message = InternalServiceErrorException.AddMember("Message", _ExceptionMessage)
-
-	InvalidNextTokenException_Message = InvalidNextTokenException.AddMember("Message", _String)
-
-	InvalidParameterException_Message = InvalidParameterException.AddMember("Message", _ExceptionMessage)
-
-	InvalidParameterException_FieldName = InvalidParameterException.AddMember("FieldName", _String)
-
-	InvalidPolicyDocument_Message = InvalidPolicyDocument.AddMember("Message", _ExceptionMessage)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _ExceptionMessage)
-
-	InvalidTagException_Message = InvalidTagException.AddMember("Message", _ExceptionMessage)
-
-	IpAddressRequest_SubnetId = IpAddressRequest.AddMember("SubnetId", _SubnetId)
-
-	IpAddressRequest_Ip = IpAddressRequest.AddMember("Ip", _Ip)
-
-	IpAddressRequest_Ipv6 = IpAddressRequest.AddMember("Ipv6", _Ipv6)
-
-	_IpAddressesRequest_member = _IpAddressesRequest.AddMember("member", IpAddressRequest)
-
-	IpAddressStatus_Creating = IpAddressStatus.AddMember("Creating", smithyprelude.Unit)
-
-	IpAddressStatus_FailedCreation = IpAddressStatus.AddMember("FailedCreation", smithyprelude.Unit)
-
-	IpAddressStatus_FailedCreationInsufficientEC2CapacityInOutpost = IpAddressStatus.AddMember("FailedCreationInsufficientEC2CapacityInOutpost", smithyprelude.Unit)
-
-	IpAddressStatus_Attaching = IpAddressStatus.AddMember("Attaching", smithyprelude.Unit)
-
-	IpAddressStatus_Attached = IpAddressStatus.AddMember("Attached", smithyprelude.Unit)
-
-	IpAddressStatus_RemapDetaching = IpAddressStatus.AddMember("RemapDetaching", smithyprelude.Unit)
-
-	IpAddressStatus_RemapAttaching = IpAddressStatus.AddMember("RemapAttaching", smithyprelude.Unit)
-
-	IpAddressStatus_Detaching = IpAddressStatus.AddMember("Detaching", smithyprelude.Unit)
-
-	IpAddressStatus_FailedResourceGone = IpAddressStatus.AddMember("FailedResourceGone", smithyprelude.Unit)
-
-	IpAddressStatus_Deleting = IpAddressStatus.AddMember("Deleting", smithyprelude.Unit)
-
-	IpAddressStatus_DeleteFailedFasExpired = IpAddressStatus.AddMember("DeleteFailedFasExpired", smithyprelude.Unit)
-
-	IpAddressStatus_Updating = IpAddressStatus.AddMember("Updating", smithyprelude.Unit)
-
-	IpAddressStatus_UpdateFailed = IpAddressStatus.AddMember("UpdateFailed", smithyprelude.Unit)
-
-	IpAddressStatus_Isolated = IpAddressStatus.AddMember("Isolated", smithyprelude.Unit)
-
-	IpAddressResponse_IpId = IpAddressResponse.AddMember("IpId", _ResourceId)
-
-	IpAddressResponse_SubnetId = IpAddressResponse.AddMember("SubnetId", _SubnetId)
-
-	IpAddressResponse_Ip = IpAddressResponse.AddMember("Ip", _Ip)
-
-	IpAddressResponse_Ipv6 = IpAddressResponse.AddMember("Ipv6", _Ipv6)
-
-	IpAddressResponse_Status = IpAddressResponse.AddMember("Status", IpAddressStatus)
-
-	IpAddressResponse_StatusMessage = IpAddressResponse.AddMember("StatusMessage", _StatusMessage)
-
-	IpAddressResponse_CreationTime = IpAddressResponse.AddMember("CreationTime", _Rfc3339TimeString)
-
-	IpAddressResponse_ModificationTime = IpAddressResponse.AddMember("ModificationTime", _Rfc3339TimeString)
-
-	_IpAddressesResponse_member = _IpAddressesResponse.AddMember("member", IpAddressResponse)
-
-	IpAddressUpdate_IpId = IpAddressUpdate.AddMember("IpId", _ResourceId)
-
-	IpAddressUpdate_SubnetId = IpAddressUpdate.AddMember("SubnetId", _SubnetId)
-
-	IpAddressUpdate_Ip = IpAddressUpdate.AddMember("Ip", _Ip)
-
-	IpAddressUpdate_Ipv6 = IpAddressUpdate.AddMember("Ipv6", _Ipv6)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _String)
-
-	LimitExceededException_ResourceType = LimitExceededException.AddMember("ResourceType", _String)
-
-	OutpostResolverStatus_CREATING = OutpostResolverStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	OutpostResolverStatus_OPERATIONAL = OutpostResolverStatus.AddMember("OPERATIONAL", smithyprelude.Unit)
-
-	OutpostResolverStatus_UPDATING = OutpostResolverStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	OutpostResolverStatus_DELETING = OutpostResolverStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	OutpostResolverStatus_ACTION_NEEDED = OutpostResolverStatus.AddMember("ACTION_NEEDED", smithyprelude.Unit)
-
-	OutpostResolverStatus_FAILED_CREATION = OutpostResolverStatus.AddMember("FAILED_CREATION", smithyprelude.Unit)
-
-	OutpostResolverStatus_FAILED_DELETION = OutpostResolverStatus.AddMember("FAILED_DELETION", smithyprelude.Unit)
-
-	OutpostResolver_Arn = OutpostResolver.AddMember("Arn", _Arn)
-
-	OutpostResolver_CreationTime = OutpostResolver.AddMember("CreationTime", _Rfc3339TimeString)
-
-	OutpostResolver_ModificationTime = OutpostResolver.AddMember("ModificationTime", _Rfc3339TimeString)
-
-	OutpostResolver_CreatorRequestId = OutpostResolver.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	OutpostResolver_Id = OutpostResolver.AddMember("Id", _ResourceId)
-
-	OutpostResolver_InstanceCount = OutpostResolver.AddMember("InstanceCount", _InstanceCount)
-
-	OutpostResolver_PreferredInstanceType = OutpostResolver.AddMember("PreferredInstanceType", _OutpostInstanceType)
-
-	OutpostResolver_Name = OutpostResolver.AddMember("Name", _OutpostResolverName)
-
-	OutpostResolver_Status = OutpostResolver.AddMember("Status", OutpostResolverStatus)
-
-	OutpostResolver_StatusMessage = OutpostResolver.AddMember("StatusMessage", _OutpostResolverStatusMessage)
-
-	OutpostResolver_OutpostArn = OutpostResolver.AddMember("OutpostArn", _OutpostArn)
-
-	_OutpostResolverList_member = _OutpostResolverList.AddMember("member", OutpostResolver)
-
-	Protocol_DOH = Protocol.AddMember("DOH", smithyprelude.Unit)
-
-	Protocol_DO53 = Protocol.AddMember("DO53", smithyprelude.Unit)
-
-	Protocol_DOHFIPS = Protocol.AddMember("DOHFIPS", smithyprelude.Unit)
-
-	_ProtocolList_member = _ProtocolList.AddMember("member", Protocol)
-
-	ResolverAutodefinedReverseStatus_Enabling = ResolverAutodefinedReverseStatus.AddMember("Enabling", smithyprelude.Unit)
-
-	ResolverAutodefinedReverseStatus_Enabled = ResolverAutodefinedReverseStatus.AddMember("Enabled", smithyprelude.Unit)
-
-	ResolverAutodefinedReverseStatus_Disabling = ResolverAutodefinedReverseStatus.AddMember("Disabling", smithyprelude.Unit)
-
-	ResolverAutodefinedReverseStatus_Disabled = ResolverAutodefinedReverseStatus.AddMember("Disabled", smithyprelude.Unit)
-
-	ResolverAutodefinedReverseStatus_UpdatingToUseLocalResourceSetting = ResolverAutodefinedReverseStatus.AddMember("UpdatingToUseLocalResourceSetting", smithyprelude.Unit)
-
-	ResolverAutodefinedReverseStatus_UseLocalResourceSetting = ResolverAutodefinedReverseStatus.AddMember("UseLocalResourceSetting", smithyprelude.Unit)
-
-	ResolverConfig_Id = ResolverConfig.AddMember("Id", _ResourceId)
-
-	ResolverConfig_ResourceId = ResolverConfig.AddMember("ResourceId", _ResourceId)
-
-	ResolverConfig_OwnerId = ResolverConfig.AddMember("OwnerId", _AccountId)
-
-	ResolverConfig_AutodefinedReverse = ResolverConfig.AddMember("AutodefinedReverse", ResolverAutodefinedReverseStatus)
-
-	_ResolverConfigList_member = _ResolverConfigList.AddMember("member", ResolverConfig)
-
-	ResolverDNSSECValidationStatus_Enabling = ResolverDNSSECValidationStatus.AddMember("Enabling", smithyprelude.Unit)
-
-	ResolverDNSSECValidationStatus_Enabled = ResolverDNSSECValidationStatus.AddMember("Enabled", smithyprelude.Unit)
-
-	ResolverDNSSECValidationStatus_Disabling = ResolverDNSSECValidationStatus.AddMember("Disabling", smithyprelude.Unit)
-
-	ResolverDNSSECValidationStatus_Disabled = ResolverDNSSECValidationStatus.AddMember("Disabled", smithyprelude.Unit)
-
-	ResolverDNSSECValidationStatus_UpdateToUseLocalResourceSetting = ResolverDNSSECValidationStatus.AddMember("UpdateToUseLocalResourceSetting", smithyprelude.Unit)
-
-	ResolverDNSSECValidationStatus_UseLocalResourceSetting = ResolverDNSSECValidationStatus.AddMember("UseLocalResourceSetting", smithyprelude.Unit)
-
-	ResolverDnssecConfig_Id = ResolverDnssecConfig.AddMember("Id", _ResourceId)
-
-	ResolverDnssecConfig_OwnerId = ResolverDnssecConfig.AddMember("OwnerId", _AccountId)
-
-	ResolverDnssecConfig_ResourceId = ResolverDnssecConfig.AddMember("ResourceId", _ResourceId)
-
-	ResolverDnssecConfig_ValidationStatus = ResolverDnssecConfig.AddMember("ValidationStatus", ResolverDNSSECValidationStatus)
-
-	_ResolverDnssecConfigList_member = _ResolverDnssecConfigList.AddMember("member", ResolverDnssecConfig)
-
-	_SecurityGroupIds_member = _SecurityGroupIds.AddMember("member", _ResourceId)
-
-	ResolverEndpointDirection_Inbound = ResolverEndpointDirection.AddMember("Inbound", smithyprelude.Unit)
-
-	ResolverEndpointDirection_Outbound = ResolverEndpointDirection.AddMember("Outbound", smithyprelude.Unit)
-
-	ResolverEndpointDirection_InboundDelegation = ResolverEndpointDirection.AddMember("InboundDelegation", smithyprelude.Unit)
-
-	ResolverEndpointStatus_Creating = ResolverEndpointStatus.AddMember("Creating", smithyprelude.Unit)
-
-	ResolverEndpointStatus_Operational = ResolverEndpointStatus.AddMember("Operational", smithyprelude.Unit)
-
-	ResolverEndpointStatus_Updating = ResolverEndpointStatus.AddMember("Updating", smithyprelude.Unit)
-
-	ResolverEndpointStatus_AutoRecovering = ResolverEndpointStatus.AddMember("AutoRecovering", smithyprelude.Unit)
-
-	ResolverEndpointStatus_ActionNeeded = ResolverEndpointStatus.AddMember("ActionNeeded", smithyprelude.Unit)
-
-	ResolverEndpointStatus_Deleting = ResolverEndpointStatus.AddMember("Deleting", smithyprelude.Unit)
-
-	ResolverEndpointType_IPV6 = ResolverEndpointType.AddMember("IPV6", smithyprelude.Unit)
-
-	ResolverEndpointType_IPV4 = ResolverEndpointType.AddMember("IPV4", smithyprelude.Unit)
-
-	ResolverEndpointType_DUALSTACK = ResolverEndpointType.AddMember("DUALSTACK", smithyprelude.Unit)
-
-	ResolverEndpoint_Id = ResolverEndpoint.AddMember("Id", _ResourceId)
-
-	ResolverEndpoint_CreatorRequestId = ResolverEndpoint.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	ResolverEndpoint_Arn = ResolverEndpoint.AddMember("Arn", _Arn)
-
-	ResolverEndpoint_Name = ResolverEndpoint.AddMember("Name", _Name)
-
-	ResolverEndpoint_SecurityGroupIds = ResolverEndpoint.AddMember("SecurityGroupIds", _SecurityGroupIds)
-
-	ResolverEndpoint_Direction = ResolverEndpoint.AddMember("Direction", ResolverEndpointDirection)
-
-	ResolverEndpoint_IpAddressCount = ResolverEndpoint.AddMember("IpAddressCount", _IpAddressCount)
-
-	ResolverEndpoint_HostVPCId = ResolverEndpoint.AddMember("HostVPCId", _ResourceId)
-
-	ResolverEndpoint_Status = ResolverEndpoint.AddMember("Status", ResolverEndpointStatus)
-
-	ResolverEndpoint_StatusMessage = ResolverEndpoint.AddMember("StatusMessage", _StatusMessage)
-
-	ResolverEndpoint_CreationTime = ResolverEndpoint.AddMember("CreationTime", _Rfc3339TimeString)
-
-	ResolverEndpoint_ModificationTime = ResolverEndpoint.AddMember("ModificationTime", _Rfc3339TimeString)
-
-	ResolverEndpoint_OutpostArn = ResolverEndpoint.AddMember("OutpostArn", _OutpostArn)
-
-	ResolverEndpoint_PreferredInstanceType = ResolverEndpoint.AddMember("PreferredInstanceType", _OutpostInstanceType)
-
-	ResolverEndpoint_ResolverEndpointType = ResolverEndpoint.AddMember("ResolverEndpointType", ResolverEndpointType)
-
-	ResolverEndpoint_Protocols = ResolverEndpoint.AddMember("Protocols", _ProtocolList)
-
-	ResolverEndpoint_RniEnhancedMetricsEnabled = ResolverEndpoint.AddMember("RniEnhancedMetricsEnabled", _RniEnhancedMetricsEnabled)
-
-	ResolverEndpoint_TargetNameServerMetricsEnabled = ResolverEndpoint.AddMember("TargetNameServerMetricsEnabled", _TargetNameServerMetricsEnabled)
-
-	ResolverEndpoint_Dns64Enabled = ResolverEndpoint.AddMember("Dns64Enabled", _Dns64Enabled)
-
-	ResolverEndpoint_Ipv6InternetAccessEnabled = ResolverEndpoint.AddMember("Ipv6InternetAccessEnabled", _Ipv6InternetAccessEnabled)
-
-	_ResolverEndpoints_member = _ResolverEndpoints.AddMember("member", ResolverEndpoint)
-
-	ResolverQueryLogConfigStatus_Creating = ResolverQueryLogConfigStatus.AddMember("Creating", smithyprelude.Unit)
-
-	ResolverQueryLogConfigStatus_Created = ResolverQueryLogConfigStatus.AddMember("Created", smithyprelude.Unit)
-
-	ResolverQueryLogConfigStatus_Deleting = ResolverQueryLogConfigStatus.AddMember("Deleting", smithyprelude.Unit)
-
-	ResolverQueryLogConfigStatus_Failed = ResolverQueryLogConfigStatus.AddMember("Failed", smithyprelude.Unit)
-
-	ResolverQueryLogConfig_Id = ResolverQueryLogConfig.AddMember("Id", _ResourceId)
-
-	ResolverQueryLogConfig_OwnerId = ResolverQueryLogConfig.AddMember("OwnerId", _AccountId)
-
-	ResolverQueryLogConfig_Status = ResolverQueryLogConfig.AddMember("Status", ResolverQueryLogConfigStatus)
-
-	ResolverQueryLogConfig_ShareStatus = ResolverQueryLogConfig.AddMember("ShareStatus", ShareStatus)
-
-	ResolverQueryLogConfig_AssociationCount = ResolverQueryLogConfig.AddMember("AssociationCount", _Count)
-
-	ResolverQueryLogConfig_Arn = ResolverQueryLogConfig.AddMember("Arn", _Arn)
-
-	ResolverQueryLogConfig_Name = ResolverQueryLogConfig.AddMember("Name", _ResolverQueryLogConfigName)
-
-	ResolverQueryLogConfig_DestinationArn = ResolverQueryLogConfig.AddMember("DestinationArn", _DestinationArn)
-
-	ResolverQueryLogConfig_CreatorRequestId = ResolverQueryLogConfig.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	ResolverQueryLogConfig_CreationTime = ResolverQueryLogConfig.AddMember("CreationTime", _Rfc3339TimeString)
-
-	ResolverQueryLogConfigAssociationStatus_Creating = ResolverQueryLogConfigAssociationStatus.AddMember("Creating", smithyprelude.Unit)
-
-	ResolverQueryLogConfigAssociationStatus_Active = ResolverQueryLogConfigAssociationStatus.AddMember("Active", smithyprelude.Unit)
-
-	ResolverQueryLogConfigAssociationStatus_ActionNeeded = ResolverQueryLogConfigAssociationStatus.AddMember("ActionNeeded", smithyprelude.Unit)
-
-	ResolverQueryLogConfigAssociationStatus_Deleting = ResolverQueryLogConfigAssociationStatus.AddMember("Deleting", smithyprelude.Unit)
-
-	ResolverQueryLogConfigAssociationStatus_Failed = ResolverQueryLogConfigAssociationStatus.AddMember("Failed", smithyprelude.Unit)
-
-	ResolverQueryLogConfigAssociationError_None = ResolverQueryLogConfigAssociationError.AddMember("None", smithyprelude.Unit)
-
-	ResolverQueryLogConfigAssociationError_DestinationNotFound = ResolverQueryLogConfigAssociationError.AddMember("DestinationNotFound", smithyprelude.Unit)
-
-	ResolverQueryLogConfigAssociationError_AccessDenied = ResolverQueryLogConfigAssociationError.AddMember("AccessDenied", smithyprelude.Unit)
-
-	ResolverQueryLogConfigAssociationError_InternalServiceError = ResolverQueryLogConfigAssociationError.AddMember("InternalServiceError", smithyprelude.Unit)
-
-	ResolverQueryLogConfigAssociation_Id = ResolverQueryLogConfigAssociation.AddMember("Id", _ResourceId)
-
-	ResolverQueryLogConfigAssociation_ResolverQueryLogConfigId = ResolverQueryLogConfigAssociation.AddMember("ResolverQueryLogConfigId", _ResourceId)
-
-	ResolverQueryLogConfigAssociation_ResourceId = ResolverQueryLogConfigAssociation.AddMember("ResourceId", _ResourceId)
-
-	ResolverQueryLogConfigAssociation_Status = ResolverQueryLogConfigAssociation.AddMember("Status", ResolverQueryLogConfigAssociationStatus)
-
-	ResolverQueryLogConfigAssociation_Error = ResolverQueryLogConfigAssociation.AddMember("Error", ResolverQueryLogConfigAssociationError)
-
-	ResolverQueryLogConfigAssociation_ErrorMessage = ResolverQueryLogConfigAssociation.AddMember("ErrorMessage", _ResolverQueryLogConfigAssociationErrorMessage)
-
-	ResolverQueryLogConfigAssociation_CreationTime = ResolverQueryLogConfigAssociation.AddMember("CreationTime", _Rfc3339TimeString)
-
-	_ResolverQueryLogConfigAssociationList_member = _ResolverQueryLogConfigAssociationList.AddMember("member", ResolverQueryLogConfigAssociation)
-
-	_ResolverQueryLogConfigList_member = _ResolverQueryLogConfigList.AddMember("member", ResolverQueryLogConfig)
-
-	ResolverRuleStatus_Complete = ResolverRuleStatus.AddMember("Complete", smithyprelude.Unit)
-
-	ResolverRuleStatus_Deleting = ResolverRuleStatus.AddMember("Deleting", smithyprelude.Unit)
-
-	ResolverRuleStatus_Updating = ResolverRuleStatus.AddMember("Updating", smithyprelude.Unit)
-
-	ResolverRuleStatus_Failed = ResolverRuleStatus.AddMember("Failed", smithyprelude.Unit)
-
-	RuleTypeOption_Forward = RuleTypeOption.AddMember("Forward", smithyprelude.Unit)
-
-	RuleTypeOption_System = RuleTypeOption.AddMember("System", smithyprelude.Unit)
-
-	RuleTypeOption_Recursive = RuleTypeOption.AddMember("Recursive", smithyprelude.Unit)
-
-	RuleTypeOption_Delegate = RuleTypeOption.AddMember("Delegate", smithyprelude.Unit)
-
-	TargetAddress_Ip = TargetAddress.AddMember("Ip", _Ip)
-
-	TargetAddress_Port = TargetAddress.AddMember("Port", _Port)
-
-	TargetAddress_Ipv6 = TargetAddress.AddMember("Ipv6", _Ipv6)
-
-	TargetAddress_Protocol = TargetAddress.AddMember("Protocol", Protocol)
-
-	TargetAddress_ServerNameIndication = TargetAddress.AddMember("ServerNameIndication", _ServerNameIndication)
-
-	_TargetList_member = _TargetList.AddMember("member", TargetAddress)
-
-	ResolverRule_Id = ResolverRule.AddMember("Id", _ResourceId)
-
-	ResolverRule_CreatorRequestId = ResolverRule.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	ResolverRule_Arn = ResolverRule.AddMember("Arn", _Arn)
-
-	ResolverRule_DomainName = ResolverRule.AddMember("DomainName", _DomainName)
-
-	ResolverRule_Status = ResolverRule.AddMember("Status", ResolverRuleStatus)
-
-	ResolverRule_StatusMessage = ResolverRule.AddMember("StatusMessage", _StatusMessage)
-
-	ResolverRule_RuleType = ResolverRule.AddMember("RuleType", RuleTypeOption)
-
-	ResolverRule_Name = ResolverRule.AddMember("Name", _Name)
-
-	ResolverRule_TargetIps = ResolverRule.AddMember("TargetIps", _TargetList)
-
-	ResolverRule_ResolverEndpointId = ResolverRule.AddMember("ResolverEndpointId", _ResourceId)
-
-	ResolverRule_OwnerId = ResolverRule.AddMember("OwnerId", _AccountId)
-
-	ResolverRule_ShareStatus = ResolverRule.AddMember("ShareStatus", ShareStatus)
-
-	ResolverRule_CreationTime = ResolverRule.AddMember("CreationTime", _Rfc3339TimeString)
-
-	ResolverRule_ModificationTime = ResolverRule.AddMember("ModificationTime", _Rfc3339TimeString)
-
-	ResolverRule_DelegationRecord = ResolverRule.AddMember("DelegationRecord", _DelegationRecord)
-
-	ResolverRuleAssociationStatus_Creating = ResolverRuleAssociationStatus.AddMember("Creating", smithyprelude.Unit)
-
-	ResolverRuleAssociationStatus_Complete = ResolverRuleAssociationStatus.AddMember("Complete", smithyprelude.Unit)
-
-	ResolverRuleAssociationStatus_Deleting = ResolverRuleAssociationStatus.AddMember("Deleting", smithyprelude.Unit)
-
-	ResolverRuleAssociationStatus_Failed = ResolverRuleAssociationStatus.AddMember("Failed", smithyprelude.Unit)
-
-	ResolverRuleAssociationStatus_Overridden = ResolverRuleAssociationStatus.AddMember("Overridden", smithyprelude.Unit)
-
-	ResolverRuleAssociation_Id = ResolverRuleAssociation.AddMember("Id", _ResourceId)
-
-	ResolverRuleAssociation_ResolverRuleId = ResolverRuleAssociation.AddMember("ResolverRuleId", _ResourceId)
-
-	ResolverRuleAssociation_Name = ResolverRuleAssociation.AddMember("Name", _Name)
-
-	ResolverRuleAssociation_VPCId = ResolverRuleAssociation.AddMember("VPCId", _ResourceId)
-
-	ResolverRuleAssociation_Status = ResolverRuleAssociation.AddMember("Status", ResolverRuleAssociationStatus)
-
-	ResolverRuleAssociation_StatusMessage = ResolverRuleAssociation.AddMember("StatusMessage", _StatusMessage)
-
-	_ResolverRuleAssociations_member = _ResolverRuleAssociations.AddMember("member", ResolverRuleAssociation)
-
-	ResolverRuleConfig_Name = ResolverRuleConfig.AddMember("Name", _Name)
-
-	ResolverRuleConfig_TargetIps = ResolverRuleConfig.AddMember("TargetIps", _TargetList)
-
-	ResolverRuleConfig_ResolverEndpointId = ResolverRuleConfig.AddMember("ResolverEndpointId", _ResourceId)
-
-	_ResolverRules_member = _ResolverRules.AddMember("member", ResolverRule)
-
-	ResourceExistsException_Message = ResourceExistsException.AddMember("Message", _String)
-
-	ResourceExistsException_ResourceType = ResourceExistsException.AddMember("ResourceType", _String)
-
-	ResourceInUseException_Message = ResourceInUseException.AddMember("Message", _String)
-
-	ResourceInUseException_ResourceType = ResourceInUseException.AddMember("ResourceType", _String)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _String)
-
-	ResourceUnavailableException_Message = ResourceUnavailableException.AddMember("Message", _String)
-
-	ResourceUnavailableException_ResourceType = ResourceUnavailableException.AddMember("ResourceType", _String)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ExceptionMessage)
-
-	SortOrder_Ascending = SortOrder.AddMember("Ascending", smithyprelude.Unit)
-
-	SortOrder_Descending = SortOrder.AddMember("Descending", smithyprelude.Unit)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ExceptionMessage)
-
-	UnknownResourceException_Message = UnknownResourceException.AddMember("Message", _ExceptionMessage)
-
-	_UpdateFirewallRuleEntries_member = _UpdateFirewallRuleEntries.AddMember("member", UpdateFirewallRuleEntry)
-
-	UpdateIpAddress_IpId = UpdateIpAddress.AddMember("IpId", _ResourceId)
-
-	UpdateIpAddress_Ipv6 = UpdateIpAddress.AddMember("Ipv6", _Ipv6)
-
-	_UpdateIpAddresses_member = _UpdateIpAddresses.AddMember("member", UpdateIpAddress)
-
-	Validation_ENABLE = Validation.AddMember("ENABLE", smithyprelude.Unit)
-
-	Validation_DISABLE = Validation.AddMember("DISABLE", smithyprelude.Unit)
-
-	Validation_USE_LOCAL_RESOURCE_SETTING = Validation.AddMember("USE_LOCAL_RESOURCE_SETTING", smithyprelude.Unit)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ExceptionMessage)
-
-	AssociateFirewallRuleGroupRequest_CreatorRequestId = AssociateFirewallRuleGroupRequest.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	AssociateFirewallRuleGroupRequest_FirewallRuleGroupId = AssociateFirewallRuleGroupRequest.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	AssociateFirewallRuleGroupRequest_VpcId = AssociateFirewallRuleGroupRequest.AddMember("VpcId", _ResourceId)
-
-	AssociateFirewallRuleGroupRequest_Priority = AssociateFirewallRuleGroupRequest.AddMember("Priority", _Priority)
-
-	AssociateFirewallRuleGroupRequest_Name = AssociateFirewallRuleGroupRequest.AddMember("Name", _Name)
-
-	AssociateFirewallRuleGroupRequest_MutationProtection = AssociateFirewallRuleGroupRequest.AddMember("MutationProtection", MutationProtectionStatus)
-
-	AssociateFirewallRuleGroupRequest_Tags = AssociateFirewallRuleGroupRequest.AddMember("Tags", _TagList)
-
-	AssociateFirewallRuleGroupResponse_FirewallRuleGroupAssociation = AssociateFirewallRuleGroupResponse.AddMember("FirewallRuleGroupAssociation", FirewallRuleGroupAssociation)
-
-	AssociateResolverEndpointIpAddressRequest_ResolverEndpointId = AssociateResolverEndpointIpAddressRequest.AddMember("ResolverEndpointId", _ResourceId)
-
-	AssociateResolverEndpointIpAddressRequest_IpAddress = AssociateResolverEndpointIpAddressRequest.AddMember("IpAddress", IpAddressUpdate)
-
-	AssociateResolverEndpointIpAddressResponse_ResolverEndpoint = AssociateResolverEndpointIpAddressResponse.AddMember("ResolverEndpoint", ResolverEndpoint)
-
-	AssociateResolverQueryLogConfigRequest_ResolverQueryLogConfigId = AssociateResolverQueryLogConfigRequest.AddMember("ResolverQueryLogConfigId", _ResourceId)
-
-	AssociateResolverQueryLogConfigRequest_ResourceId = AssociateResolverQueryLogConfigRequest.AddMember("ResourceId", _ResourceId)
-
-	AssociateResolverQueryLogConfigResponse_ResolverQueryLogConfigAssociation = AssociateResolverQueryLogConfigResponse.AddMember("ResolverQueryLogConfigAssociation", ResolverQueryLogConfigAssociation)
-
-	AssociateResolverRuleRequest_ResolverRuleId = AssociateResolverRuleRequest.AddMember("ResolverRuleId", _ResourceId)
-
-	AssociateResolverRuleRequest_Name = AssociateResolverRuleRequest.AddMember("Name", _Name)
-
-	AssociateResolverRuleRequest_VPCId = AssociateResolverRuleRequest.AddMember("VPCId", _ResourceId)
-
-	AssociateResolverRuleResponse_ResolverRuleAssociation = AssociateResolverRuleResponse.AddMember("ResolverRuleAssociation", ResolverRuleAssociation)
-
-	BatchCreateFirewallRuleRequest_CreateFirewallRuleEntries = BatchCreateFirewallRuleRequest.AddMember("CreateFirewallRuleEntries", _CreateFirewallRuleEntries)
-
-	BatchCreateFirewallRuleResponse_CreatedFirewallRules = BatchCreateFirewallRuleResponse.AddMember("CreatedFirewallRules", _FirewallRules)
-
-	BatchCreateFirewallRuleResponse_CreateErrors = BatchCreateFirewallRuleResponse.AddMember("CreateErrors", _BatchCreateFirewallRuleErrors)
-
-	BatchDeleteFirewallRuleRequest_DeleteFirewallRuleEntries = BatchDeleteFirewallRuleRequest.AddMember("DeleteFirewallRuleEntries", _DeleteFirewallRuleEntries)
-
-	BatchDeleteFirewallRuleResponse_DeletedFirewallRules = BatchDeleteFirewallRuleResponse.AddMember("DeletedFirewallRules", _FirewallRules)
-
-	BatchDeleteFirewallRuleResponse_DeleteErrors = BatchDeleteFirewallRuleResponse.AddMember("DeleteErrors", _BatchDeleteFirewallRuleErrors)
-
-	BatchUpdateFirewallRuleRequest_UpdateFirewallRuleEntries = BatchUpdateFirewallRuleRequest.AddMember("UpdateFirewallRuleEntries", _UpdateFirewallRuleEntries)
-
-	BatchUpdateFirewallRuleResponse_UpdatedFirewallRules = BatchUpdateFirewallRuleResponse.AddMember("UpdatedFirewallRules", _FirewallRules)
-
-	BatchUpdateFirewallRuleResponse_UpdateErrors = BatchUpdateFirewallRuleResponse.AddMember("UpdateErrors", _BatchUpdateFirewallRuleErrors)
-
-	CreateFirewallDomainListRequest_CreatorRequestId = CreateFirewallDomainListRequest.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	CreateFirewallDomainListRequest_Name = CreateFirewallDomainListRequest.AddMember("Name", _Name)
-
-	CreateFirewallDomainListRequest_Tags = CreateFirewallDomainListRequest.AddMember("Tags", _TagList)
-
-	CreateFirewallDomainListResponse_FirewallDomainList = CreateFirewallDomainListResponse.AddMember("FirewallDomainList", FirewallDomainList)
-
-	CreateFirewallRuleGroupRequest_CreatorRequestId = CreateFirewallRuleGroupRequest.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	CreateFirewallRuleGroupRequest_Name = CreateFirewallRuleGroupRequest.AddMember("Name", _Name)
-
-	CreateFirewallRuleGroupRequest_Tags = CreateFirewallRuleGroupRequest.AddMember("Tags", _TagList)
-
-	CreateFirewallRuleGroupResponse_FirewallRuleGroup = CreateFirewallRuleGroupResponse.AddMember("FirewallRuleGroup", FirewallRuleGroup)
-
-	CreateFirewallRuleRequest_CreatorRequestId = CreateFirewallRuleRequest.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	CreateFirewallRuleRequest_FirewallRuleGroupId = CreateFirewallRuleRequest.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	CreateFirewallRuleRequest_FirewallDomainListId = CreateFirewallRuleRequest.AddMember("FirewallDomainListId", _ResourceId)
-
-	CreateFirewallRuleRequest_Priority = CreateFirewallRuleRequest.AddMember("Priority", _Priority)
-
-	CreateFirewallRuleRequest_Action = CreateFirewallRuleRequest.AddMember("Action", Action)
-
-	CreateFirewallRuleRequest_BlockResponse = CreateFirewallRuleRequest.AddMember("BlockResponse", BlockResponse)
-
-	CreateFirewallRuleRequest_BlockOverrideDomain = CreateFirewallRuleRequest.AddMember("BlockOverrideDomain", _BlockOverrideDomain)
-
-	CreateFirewallRuleRequest_BlockOverrideDnsType = CreateFirewallRuleRequest.AddMember("BlockOverrideDnsType", BlockOverrideDnsType)
-
-	CreateFirewallRuleRequest_BlockOverrideTtl = CreateFirewallRuleRequest.AddMember("BlockOverrideTtl", _BlockOverrideTtl)
-
-	CreateFirewallRuleRequest_Name = CreateFirewallRuleRequest.AddMember("Name", _Name)
-
-	CreateFirewallRuleRequest_FirewallDomainRedirectionAction = CreateFirewallRuleRequest.AddMember("FirewallDomainRedirectionAction", FirewallDomainRedirectionAction)
-
-	CreateFirewallRuleRequest_Qtype = CreateFirewallRuleRequest.AddMember("Qtype", _Qtype)
-
-	CreateFirewallRuleRequest_DnsThreatProtection = CreateFirewallRuleRequest.AddMember("DnsThreatProtection", DnsThreatProtection)
-
-	CreateFirewallRuleRequest_ConfidenceThreshold = CreateFirewallRuleRequest.AddMember("ConfidenceThreshold", ConfidenceThreshold)
-
-	CreateFirewallRuleRequest_FirewallRuleType = CreateFirewallRuleRequest.AddMember("FirewallRuleType", FirewallRuleType)
-
-	CreateFirewallRuleResponse_FirewallRule = CreateFirewallRuleResponse.AddMember("FirewallRule", FirewallRule)
-
-	CreateOutpostResolverRequest_CreatorRequestId = CreateOutpostResolverRequest.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	CreateOutpostResolverRequest_Name = CreateOutpostResolverRequest.AddMember("Name", _OutpostResolverName)
-
-	CreateOutpostResolverRequest_InstanceCount = CreateOutpostResolverRequest.AddMember("InstanceCount", _InstanceCount)
-
-	CreateOutpostResolverRequest_PreferredInstanceType = CreateOutpostResolverRequest.AddMember("PreferredInstanceType", _OutpostInstanceType)
-
-	CreateOutpostResolverRequest_OutpostArn = CreateOutpostResolverRequest.AddMember("OutpostArn", _OutpostArn)
-
-	CreateOutpostResolverRequest_Tags = CreateOutpostResolverRequest.AddMember("Tags", _TagList)
-
-	CreateOutpostResolverResponse_OutpostResolver = CreateOutpostResolverResponse.AddMember("OutpostResolver", OutpostResolver)
-
-	CreateResolverEndpointRequest_CreatorRequestId = CreateResolverEndpointRequest.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	CreateResolverEndpointRequest_Name = CreateResolverEndpointRequest.AddMember("Name", _Name)
-
-	CreateResolverEndpointRequest_SecurityGroupIds = CreateResolverEndpointRequest.AddMember("SecurityGroupIds", _SecurityGroupIds)
-
-	CreateResolverEndpointRequest_Direction = CreateResolverEndpointRequest.AddMember("Direction", ResolverEndpointDirection)
-
-	CreateResolverEndpointRequest_IpAddresses = CreateResolverEndpointRequest.AddMember("IpAddresses", _IpAddressesRequest)
-
-	CreateResolverEndpointRequest_OutpostArn = CreateResolverEndpointRequest.AddMember("OutpostArn", _OutpostArn)
-
-	CreateResolverEndpointRequest_PreferredInstanceType = CreateResolverEndpointRequest.AddMember("PreferredInstanceType", _OutpostInstanceType)
-
-	CreateResolverEndpointRequest_Tags = CreateResolverEndpointRequest.AddMember("Tags", _TagList)
-
-	CreateResolverEndpointRequest_ResolverEndpointType = CreateResolverEndpointRequest.AddMember("ResolverEndpointType", ResolverEndpointType)
-
-	CreateResolverEndpointRequest_Protocols = CreateResolverEndpointRequest.AddMember("Protocols", _ProtocolList)
-
-	CreateResolverEndpointRequest_RniEnhancedMetricsEnabled = CreateResolverEndpointRequest.AddMember("RniEnhancedMetricsEnabled", _RniEnhancedMetricsEnabled)
-
-	CreateResolverEndpointRequest_TargetNameServerMetricsEnabled = CreateResolverEndpointRequest.AddMember("TargetNameServerMetricsEnabled", _TargetNameServerMetricsEnabled)
-
-	CreateResolverEndpointRequest_Dns64Enabled = CreateResolverEndpointRequest.AddMember("Dns64Enabled", _Dns64Enabled)
-
-	CreateResolverEndpointRequest_Ipv6InternetAccessEnabled = CreateResolverEndpointRequest.AddMember("Ipv6InternetAccessEnabled", _Ipv6InternetAccessEnabled)
-
-	CreateResolverEndpointResponse_ResolverEndpoint = CreateResolverEndpointResponse.AddMember("ResolverEndpoint", ResolverEndpoint)
-
-	CreateResolverQueryLogConfigRequest_Name = CreateResolverQueryLogConfigRequest.AddMember("Name", _ResolverQueryLogConfigName)
-
-	CreateResolverQueryLogConfigRequest_DestinationArn = CreateResolverQueryLogConfigRequest.AddMember("DestinationArn", _DestinationArn)
-
-	CreateResolverQueryLogConfigRequest_CreatorRequestId = CreateResolverQueryLogConfigRequest.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	CreateResolverQueryLogConfigRequest_Tags = CreateResolverQueryLogConfigRequest.AddMember("Tags", _TagList)
-
-	CreateResolverQueryLogConfigResponse_ResolverQueryLogConfig = CreateResolverQueryLogConfigResponse.AddMember("ResolverQueryLogConfig", ResolverQueryLogConfig)
-
-	CreateResolverRuleRequest_CreatorRequestId = CreateResolverRuleRequest.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	CreateResolverRuleRequest_Name = CreateResolverRuleRequest.AddMember("Name", _Name)
-
-	CreateResolverRuleRequest_RuleType = CreateResolverRuleRequest.AddMember("RuleType", RuleTypeOption)
-
-	CreateResolverRuleRequest_DomainName = CreateResolverRuleRequest.AddMember("DomainName", _DomainName)
-
-	CreateResolverRuleRequest_TargetIps = CreateResolverRuleRequest.AddMember("TargetIps", _TargetList)
-
-	CreateResolverRuleRequest_ResolverEndpointId = CreateResolverRuleRequest.AddMember("ResolverEndpointId", _ResourceId)
-
-	CreateResolverRuleRequest_Tags = CreateResolverRuleRequest.AddMember("Tags", _TagList)
-
-	CreateResolverRuleRequest_DelegationRecord = CreateResolverRuleRequest.AddMember("DelegationRecord", _DelegationRecord)
-
-	CreateResolverRuleResponse_ResolverRule = CreateResolverRuleResponse.AddMember("ResolverRule", ResolverRule)
-
-	DeleteFirewallDomainListRequest_FirewallDomainListId = DeleteFirewallDomainListRequest.AddMember("FirewallDomainListId", _ResourceId)
-
-	DeleteFirewallDomainListResponse_FirewallDomainList = DeleteFirewallDomainListResponse.AddMember("FirewallDomainList", FirewallDomainList)
-
-	DeleteFirewallRuleGroupRequest_FirewallRuleGroupId = DeleteFirewallRuleGroupRequest.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	DeleteFirewallRuleGroupResponse_FirewallRuleGroup = DeleteFirewallRuleGroupResponse.AddMember("FirewallRuleGroup", FirewallRuleGroup)
-
-	DeleteFirewallRuleRequest_FirewallRuleGroupId = DeleteFirewallRuleRequest.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	DeleteFirewallRuleRequest_FirewallDomainListId = DeleteFirewallRuleRequest.AddMember("FirewallDomainListId", _ResourceId)
-
-	DeleteFirewallRuleRequest_FirewallThreatProtectionId = DeleteFirewallRuleRequest.AddMember("FirewallThreatProtectionId", _ResourceId)
-
-	DeleteFirewallRuleRequest_Qtype = DeleteFirewallRuleRequest.AddMember("Qtype", _Qtype)
-
-	DeleteFirewallRuleResponse_FirewallRule = DeleteFirewallRuleResponse.AddMember("FirewallRule", FirewallRule)
-
-	DeleteOutpostResolverRequest_Id = DeleteOutpostResolverRequest.AddMember("Id", _ResourceId)
-
-	DeleteOutpostResolverResponse_OutpostResolver = DeleteOutpostResolverResponse.AddMember("OutpostResolver", OutpostResolver)
-
-	DeleteResolverEndpointRequest_ResolverEndpointId = DeleteResolverEndpointRequest.AddMember("ResolverEndpointId", _ResourceId)
-
-	DeleteResolverEndpointResponse_ResolverEndpoint = DeleteResolverEndpointResponse.AddMember("ResolverEndpoint", ResolverEndpoint)
-
-	DeleteResolverQueryLogConfigRequest_ResolverQueryLogConfigId = DeleteResolverQueryLogConfigRequest.AddMember("ResolverQueryLogConfigId", _ResourceId)
-
-	DeleteResolverQueryLogConfigResponse_ResolverQueryLogConfig = DeleteResolverQueryLogConfigResponse.AddMember("ResolverQueryLogConfig", ResolverQueryLogConfig)
-
-	DeleteResolverRuleRequest_ResolverRuleId = DeleteResolverRuleRequest.AddMember("ResolverRuleId", _ResourceId)
-
-	DeleteResolverRuleResponse_ResolverRule = DeleteResolverRuleResponse.AddMember("ResolverRule", ResolverRule)
-
-	DisassociateFirewallRuleGroupRequest_FirewallRuleGroupAssociationId = DisassociateFirewallRuleGroupRequest.AddMember("FirewallRuleGroupAssociationId", _ResourceId)
-
-	DisassociateFirewallRuleGroupResponse_FirewallRuleGroupAssociation = DisassociateFirewallRuleGroupResponse.AddMember("FirewallRuleGroupAssociation", FirewallRuleGroupAssociation)
-
-	DisassociateResolverEndpointIpAddressRequest_ResolverEndpointId = DisassociateResolverEndpointIpAddressRequest.AddMember("ResolverEndpointId", _ResourceId)
-
-	DisassociateResolverEndpointIpAddressRequest_IpAddress = DisassociateResolverEndpointIpAddressRequest.AddMember("IpAddress", IpAddressUpdate)
-
-	DisassociateResolverEndpointIpAddressResponse_ResolverEndpoint = DisassociateResolverEndpointIpAddressResponse.AddMember("ResolverEndpoint", ResolverEndpoint)
-
-	DisassociateResolverQueryLogConfigRequest_ResolverQueryLogConfigId = DisassociateResolverQueryLogConfigRequest.AddMember("ResolverQueryLogConfigId", _ResourceId)
-
-	DisassociateResolverQueryLogConfigRequest_ResourceId = DisassociateResolverQueryLogConfigRequest.AddMember("ResourceId", _ResourceId)
-
-	DisassociateResolverQueryLogConfigResponse_ResolverQueryLogConfigAssociation = DisassociateResolverQueryLogConfigResponse.AddMember("ResolverQueryLogConfigAssociation", ResolverQueryLogConfigAssociation)
-
-	DisassociateResolverRuleRequest_VPCId = DisassociateResolverRuleRequest.AddMember("VPCId", _ResourceId)
-
-	DisassociateResolverRuleRequest_ResolverRuleId = DisassociateResolverRuleRequest.AddMember("ResolverRuleId", _ResourceId)
-
-	DisassociateResolverRuleResponse_ResolverRuleAssociation = DisassociateResolverRuleResponse.AddMember("ResolverRuleAssociation", ResolverRuleAssociation)
-
-	GetFirewallConfigRequest_ResourceId = GetFirewallConfigRequest.AddMember("ResourceId", _ResourceId)
-
-	GetFirewallConfigResponse_FirewallConfig = GetFirewallConfigResponse.AddMember("FirewallConfig", FirewallConfig)
-
-	GetFirewallDomainListRequest_FirewallDomainListId = GetFirewallDomainListRequest.AddMember("FirewallDomainListId", _ResourceId)
-
-	GetFirewallDomainListResponse_FirewallDomainList = GetFirewallDomainListResponse.AddMember("FirewallDomainList", FirewallDomainList)
-
-	GetFirewallRuleGroupAssociationRequest_FirewallRuleGroupAssociationId = GetFirewallRuleGroupAssociationRequest.AddMember("FirewallRuleGroupAssociationId", _ResourceId)
-
-	GetFirewallRuleGroupAssociationResponse_FirewallRuleGroupAssociation = GetFirewallRuleGroupAssociationResponse.AddMember("FirewallRuleGroupAssociation", FirewallRuleGroupAssociation)
-
-	GetFirewallRuleGroupRequest_FirewallRuleGroupId = GetFirewallRuleGroupRequest.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	GetFirewallRuleGroupResponse_FirewallRuleGroup = GetFirewallRuleGroupResponse.AddMember("FirewallRuleGroup", FirewallRuleGroup)
-
-	GetFirewallRuleGroupPolicyRequest_Arn = GetFirewallRuleGroupPolicyRequest.AddMember("Arn", _Arn)
-
-	GetFirewallRuleGroupPolicyResponse_FirewallRuleGroupPolicy = GetFirewallRuleGroupPolicyResponse.AddMember("FirewallRuleGroupPolicy", _FirewallRuleGroupPolicy)
-
-	GetOutpostResolverRequest_Id = GetOutpostResolverRequest.AddMember("Id", _ResourceId)
-
-	GetOutpostResolverResponse_OutpostResolver = GetOutpostResolverResponse.AddMember("OutpostResolver", OutpostResolver)
-
-	GetResolverConfigRequest_ResourceId = GetResolverConfigRequest.AddMember("ResourceId", _ResourceId)
-
-	GetResolverConfigResponse_ResolverConfig = GetResolverConfigResponse.AddMember("ResolverConfig", ResolverConfig)
-
-	GetResolverDnssecConfigRequest_ResourceId = GetResolverDnssecConfigRequest.AddMember("ResourceId", _ResourceId)
-
-	GetResolverDnssecConfigResponse_ResolverDNSSECConfig = GetResolverDnssecConfigResponse.AddMember("ResolverDNSSECConfig", ResolverDnssecConfig)
-
-	GetResolverEndpointRequest_ResolverEndpointId = GetResolverEndpointRequest.AddMember("ResolverEndpointId", _ResourceId)
-
-	GetResolverEndpointResponse_ResolverEndpoint = GetResolverEndpointResponse.AddMember("ResolverEndpoint", ResolverEndpoint)
-
-	GetResolverQueryLogConfigAssociationRequest_ResolverQueryLogConfigAssociationId = GetResolverQueryLogConfigAssociationRequest.AddMember("ResolverQueryLogConfigAssociationId", _ResourceId)
-
-	GetResolverQueryLogConfigAssociationResponse_ResolverQueryLogConfigAssociation = GetResolverQueryLogConfigAssociationResponse.AddMember("ResolverQueryLogConfigAssociation", ResolverQueryLogConfigAssociation)
-
-	GetResolverQueryLogConfigRequest_ResolverQueryLogConfigId = GetResolverQueryLogConfigRequest.AddMember("ResolverQueryLogConfigId", _ResourceId)
-
-	GetResolverQueryLogConfigResponse_ResolverQueryLogConfig = GetResolverQueryLogConfigResponse.AddMember("ResolverQueryLogConfig", ResolverQueryLogConfig)
-
-	GetResolverQueryLogConfigPolicyRequest_Arn = GetResolverQueryLogConfigPolicyRequest.AddMember("Arn", _Arn)
-
-	GetResolverQueryLogConfigPolicyResponse_ResolverQueryLogConfigPolicy = GetResolverQueryLogConfigPolicyResponse.AddMember("ResolverQueryLogConfigPolicy", _ResolverQueryLogConfigPolicy)
-
-	GetResolverRuleAssociationRequest_ResolverRuleAssociationId = GetResolverRuleAssociationRequest.AddMember("ResolverRuleAssociationId", _ResourceId)
-
-	GetResolverRuleAssociationResponse_ResolverRuleAssociation = GetResolverRuleAssociationResponse.AddMember("ResolverRuleAssociation", ResolverRuleAssociation)
-
-	GetResolverRuleRequest_ResolverRuleId = GetResolverRuleRequest.AddMember("ResolverRuleId", _ResourceId)
-
-	GetResolverRuleResponse_ResolverRule = GetResolverRuleResponse.AddMember("ResolverRule", ResolverRule)
-
-	GetResolverRulePolicyRequest_Arn = GetResolverRulePolicyRequest.AddMember("Arn", _Arn)
-
-	GetResolverRulePolicyResponse_ResolverRulePolicy = GetResolverRulePolicyResponse.AddMember("ResolverRulePolicy", _ResolverRulePolicy)
-
-	ImportFirewallDomainsRequest_FirewallDomainListId = ImportFirewallDomainsRequest.AddMember("FirewallDomainListId", _ResourceId)
-
-	ImportFirewallDomainsRequest_Operation = ImportFirewallDomainsRequest.AddMember("Operation", FirewallDomainImportOperation)
-
-	ImportFirewallDomainsRequest_DomainFileUrl = ImportFirewallDomainsRequest.AddMember("DomainFileUrl", _DomainListFileUrl)
-
-	ImportFirewallDomainsResponse_Id = ImportFirewallDomainsResponse.AddMember("Id", _ResourceId)
-
-	ImportFirewallDomainsResponse_Name = ImportFirewallDomainsResponse.AddMember("Name", _Name)
-
-	ImportFirewallDomainsResponse_Status = ImportFirewallDomainsResponse.AddMember("Status", FirewallDomainListStatus)
-
-	ImportFirewallDomainsResponse_StatusMessage = ImportFirewallDomainsResponse.AddMember("StatusMessage", _StatusMessage)
-
-	ListFirewallConfigsRequest_MaxResults = ListFirewallConfigsRequest.AddMember("MaxResults", _ListFirewallConfigsMaxResult)
-
-	ListFirewallConfigsRequest_NextToken = ListFirewallConfigsRequest.AddMember("NextToken", _NextToken)
-
-	ListFirewallConfigsResponse_NextToken = ListFirewallConfigsResponse.AddMember("NextToken", _NextToken)
-
-	ListFirewallConfigsResponse_FirewallConfigs = ListFirewallConfigsResponse.AddMember("FirewallConfigs", _FirewallConfigList)
-
-	ListFirewallDomainListsRequest_MaxResults = ListFirewallDomainListsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListFirewallDomainListsRequest_NextToken = ListFirewallDomainListsRequest.AddMember("NextToken", _NextToken)
-
-	ListFirewallDomainListsResponse_NextToken = ListFirewallDomainListsResponse.AddMember("NextToken", _NextToken)
-
-	ListFirewallDomainListsResponse_FirewallDomainLists = ListFirewallDomainListsResponse.AddMember("FirewallDomainLists", _FirewallDomainListMetadataList)
-
-	ListFirewallDomainsRequest_FirewallDomainListId = ListFirewallDomainsRequest.AddMember("FirewallDomainListId", _ResourceId)
-
-	ListFirewallDomainsRequest_MaxResults = ListFirewallDomainsRequest.AddMember("MaxResults", _ListDomainMaxResults)
-
-	ListFirewallDomainsRequest_NextToken = ListFirewallDomainsRequest.AddMember("NextToken", _NextToken)
-
-	ListFirewallDomainsResponse_NextToken = ListFirewallDomainsResponse.AddMember("NextToken", _NextToken)
-
-	ListFirewallDomainsResponse_Domains = ListFirewallDomainsResponse.AddMember("Domains", _FirewallDomains)
-
-	ListFirewallRuleGroupAssociationsRequest_FirewallRuleGroupId = ListFirewallRuleGroupAssociationsRequest.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	ListFirewallRuleGroupAssociationsRequest_VpcId = ListFirewallRuleGroupAssociationsRequest.AddMember("VpcId", _ResourceId)
-
-	ListFirewallRuleGroupAssociationsRequest_Priority = ListFirewallRuleGroupAssociationsRequest.AddMember("Priority", _Priority)
-
-	ListFirewallRuleGroupAssociationsRequest_Status = ListFirewallRuleGroupAssociationsRequest.AddMember("Status", FirewallRuleGroupAssociationStatus)
-
-	ListFirewallRuleGroupAssociationsRequest_MaxResults = ListFirewallRuleGroupAssociationsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListFirewallRuleGroupAssociationsRequest_NextToken = ListFirewallRuleGroupAssociationsRequest.AddMember("NextToken", _NextToken)
-
-	ListFirewallRuleGroupAssociationsResponse_NextToken = ListFirewallRuleGroupAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	ListFirewallRuleGroupAssociationsResponse_FirewallRuleGroupAssociations = ListFirewallRuleGroupAssociationsResponse.AddMember("FirewallRuleGroupAssociations", _FirewallRuleGroupAssociations)
-
-	ListFirewallRuleGroupsRequest_MaxResults = ListFirewallRuleGroupsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListFirewallRuleGroupsRequest_NextToken = ListFirewallRuleGroupsRequest.AddMember("NextToken", _NextToken)
-
-	ListFirewallRuleGroupsResponse_NextToken = ListFirewallRuleGroupsResponse.AddMember("NextToken", _NextToken)
-
-	ListFirewallRuleGroupsResponse_FirewallRuleGroups = ListFirewallRuleGroupsResponse.AddMember("FirewallRuleGroups", _FirewallRuleGroupMetadataList)
-
-	ListFirewallRulesRequest_FirewallRuleGroupId = ListFirewallRulesRequest.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	ListFirewallRulesRequest_Priority = ListFirewallRulesRequest.AddMember("Priority", _Priority)
-
-	ListFirewallRulesRequest_Action = ListFirewallRulesRequest.AddMember("Action", Action)
-
-	ListFirewallRulesRequest_MaxResults = ListFirewallRulesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListFirewallRulesRequest_NextToken = ListFirewallRulesRequest.AddMember("NextToken", _NextToken)
-
-	ListFirewallRulesResponse_NextToken = ListFirewallRulesResponse.AddMember("NextToken", _NextToken)
-
-	ListFirewallRulesResponse_FirewallRules = ListFirewallRulesResponse.AddMember("FirewallRules", _FirewallRules)
-
-	ListFirewallRuleTypesRequest_RuleType = ListFirewallRuleTypesRequest.AddMember("RuleType", _RuleTypeName)
-
-	ListFirewallRuleTypesRequest_MaxResults = ListFirewallRuleTypesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListFirewallRuleTypesRequest_NextToken = ListFirewallRuleTypesRequest.AddMember("NextToken", _NextToken)
-
-	ListFirewallRuleTypesResponse_FirewallRuleTypes = ListFirewallRuleTypesResponse.AddMember("FirewallRuleTypes", _FirewallRuleTypeDefinitions)
-
-	ListFirewallRuleTypesResponse_NextToken = ListFirewallRuleTypesResponse.AddMember("NextToken", _NextToken)
-
-	ListOutpostResolversRequest_OutpostArn = ListOutpostResolversRequest.AddMember("OutpostArn", _OutpostArn)
-
-	ListOutpostResolversRequest_MaxResults = ListOutpostResolversRequest.AddMember("MaxResults", _MaxResults)
-
-	ListOutpostResolversRequest_NextToken = ListOutpostResolversRequest.AddMember("NextToken", _NextToken)
-
-	ListOutpostResolversResponse_OutpostResolvers = ListOutpostResolversResponse.AddMember("OutpostResolvers", _OutpostResolverList)
-
-	ListOutpostResolversResponse_NextToken = ListOutpostResolversResponse.AddMember("NextToken", _NextToken)
-
-	ListResolverConfigsRequest_MaxResults = ListResolverConfigsRequest.AddMember("MaxResults", _ListResolverConfigsMaxResult)
-
-	ListResolverConfigsRequest_NextToken = ListResolverConfigsRequest.AddMember("NextToken", _NextToken)
-
-	ListResolverConfigsResponse_NextToken = ListResolverConfigsResponse.AddMember("NextToken", _NextToken)
-
-	ListResolverConfigsResponse_ResolverConfigs = ListResolverConfigsResponse.AddMember("ResolverConfigs", _ResolverConfigList)
-
-	ListResolverDnssecConfigsRequest_MaxResults = ListResolverDnssecConfigsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListResolverDnssecConfigsRequest_NextToken = ListResolverDnssecConfigsRequest.AddMember("NextToken", _NextToken)
-
-	ListResolverDnssecConfigsRequest_Filters = ListResolverDnssecConfigsRequest.AddMember("Filters", _Filters)
-
-	ListResolverDnssecConfigsResponse_NextToken = ListResolverDnssecConfigsResponse.AddMember("NextToken", _NextToken)
-
-	ListResolverDnssecConfigsResponse_ResolverDnssecConfigs = ListResolverDnssecConfigsResponse.AddMember("ResolverDnssecConfigs", _ResolverDnssecConfigList)
-
-	ListResolverEndpointIpAddressesRequest_ResolverEndpointId = ListResolverEndpointIpAddressesRequest.AddMember("ResolverEndpointId", _ResourceId)
-
-	ListResolverEndpointIpAddressesRequest_MaxResults = ListResolverEndpointIpAddressesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListResolverEndpointIpAddressesRequest_NextToken = ListResolverEndpointIpAddressesRequest.AddMember("NextToken", _NextToken)
-
-	ListResolverEndpointIpAddressesResponse_NextToken = ListResolverEndpointIpAddressesResponse.AddMember("NextToken", _NextToken)
-
-	ListResolverEndpointIpAddressesResponse_MaxResults = ListResolverEndpointIpAddressesResponse.AddMember("MaxResults", _MaxResults)
-
-	ListResolverEndpointIpAddressesResponse_IpAddresses = ListResolverEndpointIpAddressesResponse.AddMember("IpAddresses", _IpAddressesResponse)
-
-	ListResolverEndpointsRequest_MaxResults = ListResolverEndpointsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListResolverEndpointsRequest_NextToken = ListResolverEndpointsRequest.AddMember("NextToken", _NextToken)
-
-	ListResolverEndpointsRequest_Filters = ListResolverEndpointsRequest.AddMember("Filters", _Filters)
-
-	ListResolverEndpointsResponse_NextToken = ListResolverEndpointsResponse.AddMember("NextToken", _NextToken)
-
-	ListResolverEndpointsResponse_MaxResults = ListResolverEndpointsResponse.AddMember("MaxResults", _MaxResults)
-
-	ListResolverEndpointsResponse_ResolverEndpoints = ListResolverEndpointsResponse.AddMember("ResolverEndpoints", _ResolverEndpoints)
-
-	ListResolverQueryLogConfigAssociationsRequest_MaxResults = ListResolverQueryLogConfigAssociationsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListResolverQueryLogConfigAssociationsRequest_NextToken = ListResolverQueryLogConfigAssociationsRequest.AddMember("NextToken", _NextToken)
-
-	ListResolverQueryLogConfigAssociationsRequest_Filters = ListResolverQueryLogConfigAssociationsRequest.AddMember("Filters", _Filters)
-
-	ListResolverQueryLogConfigAssociationsRequest_SortBy = ListResolverQueryLogConfigAssociationsRequest.AddMember("SortBy", _SortByKey)
-
-	ListResolverQueryLogConfigAssociationsRequest_SortOrder = ListResolverQueryLogConfigAssociationsRequest.AddMember("SortOrder", SortOrder)
-
-	ListResolverQueryLogConfigAssociationsResponse_NextToken = ListResolverQueryLogConfigAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	ListResolverQueryLogConfigAssociationsResponse_TotalCount = ListResolverQueryLogConfigAssociationsResponse.AddMember("TotalCount", _Count)
-
-	ListResolverQueryLogConfigAssociationsResponse_TotalFilteredCount = ListResolverQueryLogConfigAssociationsResponse.AddMember("TotalFilteredCount", _Count)
-
-	ListResolverQueryLogConfigAssociationsResponse_ResolverQueryLogConfigAssociations = ListResolverQueryLogConfigAssociationsResponse.AddMember("ResolverQueryLogConfigAssociations", _ResolverQueryLogConfigAssociationList)
-
-	ListResolverQueryLogConfigsRequest_MaxResults = ListResolverQueryLogConfigsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListResolverQueryLogConfigsRequest_NextToken = ListResolverQueryLogConfigsRequest.AddMember("NextToken", _NextToken)
-
-	ListResolverQueryLogConfigsRequest_Filters = ListResolverQueryLogConfigsRequest.AddMember("Filters", _Filters)
-
-	ListResolverQueryLogConfigsRequest_SortBy = ListResolverQueryLogConfigsRequest.AddMember("SortBy", _SortByKey)
-
-	ListResolverQueryLogConfigsRequest_SortOrder = ListResolverQueryLogConfigsRequest.AddMember("SortOrder", SortOrder)
-
-	ListResolverQueryLogConfigsResponse_NextToken = ListResolverQueryLogConfigsResponse.AddMember("NextToken", _NextToken)
-
-	ListResolverQueryLogConfigsResponse_TotalCount = ListResolverQueryLogConfigsResponse.AddMember("TotalCount", _Count)
-
-	ListResolverQueryLogConfigsResponse_TotalFilteredCount = ListResolverQueryLogConfigsResponse.AddMember("TotalFilteredCount", _Count)
-
-	ListResolverQueryLogConfigsResponse_ResolverQueryLogConfigs = ListResolverQueryLogConfigsResponse.AddMember("ResolverQueryLogConfigs", _ResolverQueryLogConfigList)
-
-	ListResolverRuleAssociationsRequest_MaxResults = ListResolverRuleAssociationsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListResolverRuleAssociationsRequest_NextToken = ListResolverRuleAssociationsRequest.AddMember("NextToken", _NextToken)
-
-	ListResolverRuleAssociationsRequest_Filters = ListResolverRuleAssociationsRequest.AddMember("Filters", _Filters)
-
-	ListResolverRuleAssociationsResponse_NextToken = ListResolverRuleAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	ListResolverRuleAssociationsResponse_MaxResults = ListResolverRuleAssociationsResponse.AddMember("MaxResults", _MaxResults)
-
-	ListResolverRuleAssociationsResponse_ResolverRuleAssociations = ListResolverRuleAssociationsResponse.AddMember("ResolverRuleAssociations", _ResolverRuleAssociations)
-
-	ListResolverRulesRequest_MaxResults = ListResolverRulesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListResolverRulesRequest_NextToken = ListResolverRulesRequest.AddMember("NextToken", _NextToken)
-
-	ListResolverRulesRequest_Filters = ListResolverRulesRequest.AddMember("Filters", _Filters)
-
-	ListResolverRulesResponse_NextToken = ListResolverRulesResponse.AddMember("NextToken", _NextToken)
-
-	ListResolverRulesResponse_MaxResults = ListResolverRulesResponse.AddMember("MaxResults", _MaxResults)
-
-	ListResolverRulesResponse_ResolverRules = ListResolverRulesResponse.AddMember("ResolverRules", _ResolverRules)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _Arn)
-
-	ListTagsForResourceRequest_MaxResults = ListTagsForResourceRequest.AddMember("MaxResults", _MaxResults)
-
-	ListTagsForResourceRequest_NextToken = ListTagsForResourceRequest.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ListTagsForResourceResponse_NextToken = ListTagsForResourceResponse.AddMember("NextToken", _NextToken)
-
-	PutFirewallRuleGroupPolicyRequest_Arn = PutFirewallRuleGroupPolicyRequest.AddMember("Arn", _Arn)
-
-	PutFirewallRuleGroupPolicyRequest_FirewallRuleGroupPolicy = PutFirewallRuleGroupPolicyRequest.AddMember("FirewallRuleGroupPolicy", _FirewallRuleGroupPolicy)
-
-	PutFirewallRuleGroupPolicyResponse_ReturnValue = PutFirewallRuleGroupPolicyResponse.AddMember("ReturnValue", _Boolean)
-
-	PutResolverQueryLogConfigPolicyRequest_Arn = PutResolverQueryLogConfigPolicyRequest.AddMember("Arn", _Arn)
-
-	PutResolverQueryLogConfigPolicyRequest_ResolverQueryLogConfigPolicy = PutResolverQueryLogConfigPolicyRequest.AddMember("ResolverQueryLogConfigPolicy", _ResolverQueryLogConfigPolicy)
-
-	PutResolverQueryLogConfigPolicyResponse_ReturnValue = PutResolverQueryLogConfigPolicyResponse.AddMember("ReturnValue", _Boolean)
-
-	PutResolverRulePolicyRequest_Arn = PutResolverRulePolicyRequest.AddMember("Arn", _Arn)
-
-	PutResolverRulePolicyRequest_ResolverRulePolicy = PutResolverRulePolicyRequest.AddMember("ResolverRulePolicy", _ResolverRulePolicy)
-
-	PutResolverRulePolicyResponse_ReturnValue = PutResolverRulePolicyResponse.AddMember("ReturnValue", _Boolean)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _Arn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _Arn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateFirewallConfigRequest_ResourceId = UpdateFirewallConfigRequest.AddMember("ResourceId", _ResourceId)
-
-	UpdateFirewallConfigRequest_FirewallFailOpen = UpdateFirewallConfigRequest.AddMember("FirewallFailOpen", FirewallFailOpenStatus)
-
-	UpdateFirewallConfigResponse_FirewallConfig = UpdateFirewallConfigResponse.AddMember("FirewallConfig", FirewallConfig)
-
-	UpdateFirewallDomainsRequest_FirewallDomainListId = UpdateFirewallDomainsRequest.AddMember("FirewallDomainListId", _ResourceId)
-
-	UpdateFirewallDomainsRequest_Operation = UpdateFirewallDomainsRequest.AddMember("Operation", FirewallDomainUpdateOperation)
-
-	UpdateFirewallDomainsRequest_Domains = UpdateFirewallDomainsRequest.AddMember("Domains", _FirewallDomains)
-
-	UpdateFirewallDomainsResponse_Id = UpdateFirewallDomainsResponse.AddMember("Id", _ResourceId)
-
-	UpdateFirewallDomainsResponse_Name = UpdateFirewallDomainsResponse.AddMember("Name", _Name)
-
-	UpdateFirewallDomainsResponse_Status = UpdateFirewallDomainsResponse.AddMember("Status", FirewallDomainListStatus)
-
-	UpdateFirewallDomainsResponse_StatusMessage = UpdateFirewallDomainsResponse.AddMember("StatusMessage", _StatusMessage)
-
-	UpdateFirewallRuleGroupAssociationRequest_FirewallRuleGroupAssociationId = UpdateFirewallRuleGroupAssociationRequest.AddMember("FirewallRuleGroupAssociationId", _ResourceId)
-
-	UpdateFirewallRuleGroupAssociationRequest_Priority = UpdateFirewallRuleGroupAssociationRequest.AddMember("Priority", _Priority)
-
-	UpdateFirewallRuleGroupAssociationRequest_MutationProtection = UpdateFirewallRuleGroupAssociationRequest.AddMember("MutationProtection", MutationProtectionStatus)
-
-	UpdateFirewallRuleGroupAssociationRequest_Name = UpdateFirewallRuleGroupAssociationRequest.AddMember("Name", _Name)
-
-	UpdateFirewallRuleGroupAssociationResponse_FirewallRuleGroupAssociation = UpdateFirewallRuleGroupAssociationResponse.AddMember("FirewallRuleGroupAssociation", FirewallRuleGroupAssociation)
-
-	UpdateFirewallRuleRequest_FirewallRuleGroupId = UpdateFirewallRuleRequest.AddMember("FirewallRuleGroupId", _ResourceId)
-
-	UpdateFirewallRuleRequest_FirewallDomainListId = UpdateFirewallRuleRequest.AddMember("FirewallDomainListId", _ResourceId)
-
-	UpdateFirewallRuleRequest_FirewallThreatProtectionId = UpdateFirewallRuleRequest.AddMember("FirewallThreatProtectionId", _ResourceId)
-
-	UpdateFirewallRuleRequest_Priority = UpdateFirewallRuleRequest.AddMember("Priority", _Priority)
-
-	UpdateFirewallRuleRequest_Action = UpdateFirewallRuleRequest.AddMember("Action", Action)
-
-	UpdateFirewallRuleRequest_BlockResponse = UpdateFirewallRuleRequest.AddMember("BlockResponse", BlockResponse)
-
-	UpdateFirewallRuleRequest_BlockOverrideDomain = UpdateFirewallRuleRequest.AddMember("BlockOverrideDomain", _BlockOverrideDomain)
-
-	UpdateFirewallRuleRequest_BlockOverrideDnsType = UpdateFirewallRuleRequest.AddMember("BlockOverrideDnsType", BlockOverrideDnsType)
-
-	UpdateFirewallRuleRequest_BlockOverrideTtl = UpdateFirewallRuleRequest.AddMember("BlockOverrideTtl", _BlockOverrideTtl)
-
-	UpdateFirewallRuleRequest_Name = UpdateFirewallRuleRequest.AddMember("Name", _Name)
-
-	UpdateFirewallRuleRequest_FirewallDomainRedirectionAction = UpdateFirewallRuleRequest.AddMember("FirewallDomainRedirectionAction", FirewallDomainRedirectionAction)
-
-	UpdateFirewallRuleRequest_Qtype = UpdateFirewallRuleRequest.AddMember("Qtype", _Qtype)
-
-	UpdateFirewallRuleRequest_DnsThreatProtection = UpdateFirewallRuleRequest.AddMember("DnsThreatProtection", DnsThreatProtection)
-
-	UpdateFirewallRuleRequest_ConfidenceThreshold = UpdateFirewallRuleRequest.AddMember("ConfidenceThreshold", ConfidenceThreshold)
-
-	UpdateFirewallRuleRequest_FirewallRuleType = UpdateFirewallRuleRequest.AddMember("FirewallRuleType", FirewallRuleType)
-
-	UpdateFirewallRuleResponse_FirewallRule = UpdateFirewallRuleResponse.AddMember("FirewallRule", FirewallRule)
-
-	UpdateOutpostResolverRequest_Id = UpdateOutpostResolverRequest.AddMember("Id", _ResourceId)
-
-	UpdateOutpostResolverRequest_Name = UpdateOutpostResolverRequest.AddMember("Name", _OutpostResolverName)
-
-	UpdateOutpostResolverRequest_InstanceCount = UpdateOutpostResolverRequest.AddMember("InstanceCount", _InstanceCount)
-
-	UpdateOutpostResolverRequest_PreferredInstanceType = UpdateOutpostResolverRequest.AddMember("PreferredInstanceType", _OutpostInstanceType)
-
-	UpdateOutpostResolverResponse_OutpostResolver = UpdateOutpostResolverResponse.AddMember("OutpostResolver", OutpostResolver)
-
-	UpdateResolverConfigRequest_ResourceId = UpdateResolverConfigRequest.AddMember("ResourceId", _ResourceId)
-
-	UpdateResolverConfigRequest_AutodefinedReverseFlag = UpdateResolverConfigRequest.AddMember("AutodefinedReverseFlag", AutodefinedReverseFlag)
-
-	UpdateResolverConfigResponse_ResolverConfig = UpdateResolverConfigResponse.AddMember("ResolverConfig", ResolverConfig)
-
-	UpdateResolverDnssecConfigRequest_ResourceId = UpdateResolverDnssecConfigRequest.AddMember("ResourceId", _ResourceId)
-
-	UpdateResolverDnssecConfigRequest_Validation = UpdateResolverDnssecConfigRequest.AddMember("Validation", Validation)
-
-	UpdateResolverDnssecConfigResponse_ResolverDNSSECConfig = UpdateResolverDnssecConfigResponse.AddMember("ResolverDNSSECConfig", ResolverDnssecConfig)
-
-	UpdateResolverEndpointRequest_ResolverEndpointId = UpdateResolverEndpointRequest.AddMember("ResolverEndpointId", _ResourceId)
-
-	UpdateResolverEndpointRequest_Name = UpdateResolverEndpointRequest.AddMember("Name", _Name)
-
-	UpdateResolverEndpointRequest_ResolverEndpointType = UpdateResolverEndpointRequest.AddMember("ResolverEndpointType", ResolverEndpointType)
-
-	UpdateResolverEndpointRequest_UpdateIpAddresses = UpdateResolverEndpointRequest.AddMember("UpdateIpAddresses", _UpdateIpAddresses)
-
-	UpdateResolverEndpointRequest_Protocols = UpdateResolverEndpointRequest.AddMember("Protocols", _ProtocolList)
-
-	UpdateResolverEndpointRequest_RniEnhancedMetricsEnabled = UpdateResolverEndpointRequest.AddMember("RniEnhancedMetricsEnabled", _RniEnhancedMetricsEnabled)
-
-	UpdateResolverEndpointRequest_TargetNameServerMetricsEnabled = UpdateResolverEndpointRequest.AddMember("TargetNameServerMetricsEnabled", _TargetNameServerMetricsEnabled)
-
-	UpdateResolverEndpointRequest_Dns64Enabled = UpdateResolverEndpointRequest.AddMember("Dns64Enabled", _Dns64Enabled)
-
-	UpdateResolverEndpointRequest_Ipv6InternetAccessEnabled = UpdateResolverEndpointRequest.AddMember("Ipv6InternetAccessEnabled", _Ipv6InternetAccessEnabled)
-
-	UpdateResolverEndpointResponse_ResolverEndpoint = UpdateResolverEndpointResponse.AddMember("ResolverEndpoint", ResolverEndpoint)
-
-	UpdateResolverRuleRequest_ResolverRuleId = UpdateResolverRuleRequest.AddMember("ResolverRuleId", _ResourceId)
-
-	UpdateResolverRuleRequest_Config = UpdateResolverRuleRequest.AddMember("Config", ResolverRuleConfig)
-
-	UpdateResolverRuleResponse_ResolverRule = UpdateResolverRuleResponse.AddMember("ResolverRule", ResolverRule)
-
+const ns = "com.amazonaws.route53resolver"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eRiY4,
+	elXan,
+	eMESP,
+	erVXg,
+	eoSJk,
+	ecZl5,
+	eF9Fp,
+	ewDwq,
+	e6HME,
+	eQh8C,
+	eXNv3,
+	eLmX8,
+	eLAeL,
+	eZ3sc,
+	eo4CB,
+	eiYV7,
+	eq2g0,
+	eJMJ7,
+	edvQy,
+	e5OKJ,
+	e9YmX,
+	eRyjj,
+	etZtY,
+	evCPE,
+	emk91,
+	ec3Pz,
+	e1Y9U,
+	eA1tZ,
+	e2eAK,
+	e32i3,
+	eT2H3,
+	el510,
+	eoOo0,
+	eQepd,
+	eNi2m,
+	eIIUJ,
+	eaye3,
+	eRtqr,
+	eZveS,
+	erw3V,
+	eIO3G,
+	eTv6L,
+	eeg6u,
+	ejQTK,
+	eTuUP,
+	ebMh6,
+	eC9bf,
+	e3eya,
+	eixN7,
+	e58UH,
+	ef1NM,
+	eCuNH,
+	e7dNh,
+	eVXoj,
+	eectD,
+	eTgp8,
+	eWEck,
+	e6Hrx,
+	eM9Sf,
+	eWyqZ,
+	egTLh,
+	ebpE3,
+	eTF9d,
+	edZFM,
+	exAbs,
+	eHwe0,
+	eXZSq,
+	eYb02,
+	eVKGw,
+	eihGv,
+	eqL9k,
+	edgtH,
+	e9272,
+	eeoPe,
+	erhKV, exSnA,
+	eB6R6,
+	ewjkT, eCOH0, eKatc, etsYX,
+	ec9eP,
+	e6dHG, etzrA, e99DO, eMngE,
+	eWlCT, eia0U, ezxyD, eFAYi,
+	eSbMU, eA0Ta, eM2W9, ebou6,
+	e6w9f, ep7uU,
+	eyjt5, e3kx2, eEPro, eRbsK,
+	euS0k, eiRav,
+	etoB0, ezfMQ, eLLcU, e0R0d,
+	eOhde, eTI3X,
+	erFIs, eOWVY,
+	eDDfi,
+	eKrgl,
+	e5tEz, etqCO, edYMC, etSz4,
+	eQ92R,
+	eXNKW,
+	eH4rB, eH6MO, eHhEw, exqJV,
+	erXRE, eNc7w,
+	eLJM3,
+	eW3Ke, eaE2x,
+	ehuE0, eBz3o, exvNY, ecjG4, eEqLz, efdu3, et7kI, epqFE, etD2E, e98E6, eWXTC, euCkZ, eDRew, eXpSv, eYzQF, efp7Q,
+	e1x0x,
+	eppj1,
+	e9f1p, eOoVJ,
+	evlpO, e1Hu7, eOrbw, egxpz, epA8G,
+	elrbE,
+	eKtJd,
+	eHXbE,
+	eRrRJ, eNaLx, ejeZ9, eff5T,
+	eXDQ6, eSYe8, eNjlm,
+	eNkGe,
+	eIfNo,
+	e40gE, e4bAx, eXTrU, eEGrq,
+	evlIr,
+	e9iqi,
+	eq2Rq, eioYp, eezw1,
+	eaAOg,
+	e0Bz0, eCgzy,
+	eRotc,
+	eCagl, egy5m,
+	egDyw, emN9x,
+	eoFQq,
+	eBdIX, eKeMJ,
+	eyPvU,
+	egkg7, eSftx, env2T, ekEE6, ekfJo,
+	eIBVU, evkrS,
+	eaQQT, erFgp,
+	eNMaq, ezrQS, eEYFU, ecaka, e07WS, etBFV, eMmGQ, eFWc9, egfl3, ekIL1, e1gOk, eOLMP, eQS2R,
+	eyoow, e65kY, e8vlO, edGPs, eA9Bz, eVibR, euv3s, eXTLV, eJA9Q, eXltK, exRfO,
+	euiqN, eHGX2,
+	e6T9H, e8YTs, eSxcR, eHz3M, ez8h6, elUFj,
+	eAQRO,
+	eugBA, eLe4W, eDr9o,
+	etsqb, ejNp6,
+	eCukc, evKYB, eb03e, e8yq7, emno1,
+	emxp1, eK0fD, eXreY, e5Utt,
+	eKMKq, eXDlL, eLMZR, ehTu2, eHcMq,
+	efBtY, eihma, ebKyL, eJU5V,
+	eG4PI, enDoU, efI0u, efKa0, eLZAc, eInLC, eL5hY, eR7vD, e2WUO, eVVBw, eM4A8, ehpDc, ekUgQ, e61Cm, egbb9, ewe8J, evUNB, elVRe, e1nmm, e3sQj, el5pL,
+	eYnAg, exCK0, edTUr, etkyu, eQpLg, eB0Pf,
+	ecMQI,
+	eqQ4C, e5SiP,
+	e4nJz, euX6L, ewaGi, eeXwe,
+	eTOGQ, el6Nu, eqJ5j,
+	eltVG, ewEo1, eai4E, er6QL, eju2D, eijPH, epuLZ, eGBNm, eHvnz, etO3S, ehKWQ, ej9ij,
+	etFvR, eEwd6, e1s1p, ebg32, eZbtB, eS4d0, epzOd, esK6P, eMmSO, eDsnx, eZRBE, eJ6xB, eCAmg, erYWl,
+	edEGE, eyul5,
+	en82s, epnZA, eRi9D, ezrMb,
+	egoEr, emKxo, ehMlh, eAatX, e3fAP, e8lqJ, e3joO,
+	eN8hO, evGbF,
+	e6r9e,
+	e3Pw4, ev8Fz, eZZMp, ePyyv,
+	eI7mL, e4kpO,
+	ehZ9E,
+	en4kb,
+	eWRT2, en2rn, esOgV, elOUv, ekvHZ, eAOYG,
+	e3QpC, evsJA, epFGI, eFjjP, eYd6p, emFOu,
+	eQU4U, eaG19,
+	eeMBW,
+	eERT7,
+	eoRfl, etzui,
+	e5b4x, eWWNk,
+	eYGNY, elPnG, eXn4P,
+	epF39, eMBBz,
+	eZR0K, eiqIo,
+	eeSpK, eVBgz,
+	evNFS,
+	e4ct4,
+	eUWQ0, eAPsz,
+	eCNf4, euU81,
+	eq5uv, e5tjr, eHnQn, ewl8i,
+	et7sB, e5C1E, eoKWJ, euULJ, eQOLj, erA0r, eQ4PC, e8I1O, eMizS,
+	ebh44, ep0Dg, eEyF0, e93Ct, e8zbn, exH9d, ePUn2, eNqXe, eLeqD, ewKJd, eS3z8, eP972, e5eK4, e8Ald, e1AUF,
+	ePwqT, eg0bl, era4A, eeGWh, eyrZY,
+	eTcyO,
+	eOzYC,
+	eeC8n, eSrIW, eczXH,
+	efFiU,
+	eG9ke,
+	epQVt, ebiYk, eNkYH, enEld, ehGHW,
+	eG8Pk,
+	eXYwW,
+	eEeo5, eFEWJ, esSi1,
+	eLDAO,
+	eEW8R,
+	eoUxu,
+	eObJu,
+	eqnYh, ewIsW, eJX27, e7j7m, eOZpB, eYhwi, ezKOh, e4pib, enQFa, esbwV, eCgVn, eP7Tj,
+	eMtyf, ee0G4,
+	e8S2k,
+	eA02g, eED7f, eFlrs, e0c5M, e5kd3, ekUG3, ex7eJ, eI924,
+	ehZBs,
+	eH9wS, ekXQF,
+	emPLs,
+	eG7Zg,
+	e4Jsi,
+	ekokM,
+	efxsP, ee1YY, eVqeS, e9ihB,
+	ezNo6, emUiU,
+	eHYis,
+	eNdqB, ezwtH, eslnC, eYWVq, ezp7i, eiJB5, eYlc6,
+	edzfA, e5Nky, ey79v, ej0wh, ePKsw,
+	erNys, ewWKg,
+	eHE2X, eDtDn, e4egh, enBiO, eFPAX,
+	eI9gL, eFRh2,
+	eAxBm, eQgMX, eZY6G, egPKN, eL4IN, etuMs, equCB,
+	epxVD, eLgKz, eawE2, eOp0g, ec0N2, eY1bu, ehjH9, evI7Y, eHjDf, eHiUh, e592k, e8BJx, eWCI7, ewKCE, e0dva, eSxyd, eH4h0, eVDp8, eCdFp, eY6Ry, ePtlH,
+	eBl5t, ePj3B, epBo9, edHdH,
+	eAFPJ, ehJWF,
+	edS0b, ecZ4Z, e7WPp, eF1GM, eAKFs, eOxQm, ew4qT,
+	ecKMX, etoiw, eo3W9, eLm91,
+	ebbZF, e280N, eNGjp, eRrii, ed125, eSJ3l, ew8gz, egMp9, ebsvE, e8cXb, eYtOz,
+	e2QMn, eqRTL, eXVND, eSQji, epH7V, e9mNB, e0zrH, e0Oj7,
+	e3sKk, eLUz6, eGcmE, ezcd9, enVVf,
+	euEdB,
+	eCh16, eJvRa,
+	eJdAV, egylr, eHt7i, enxSJ, eEdDr, eedEL,
+	e9823, eWSOx,
+	edIVZ,
+	eMW46,
+	eQdnn, eBMo9, eLWzs, eHD8V, es3oB,
+	eZ75x, ewTtQ, eXkuR, eqIxe, eglne, ecl2g, eKv2Y, emdOZ, eSk2o, eur0J, eu2JL, eYVtx, eLQyK, eisV6, eOwLg, eI6j0,
+	ey0qO, eMFfI, eAFj5, ezTHG, ejo2K, eTSth, e6jcT,
+	eNnal, eigKW,
+	exiHC, eum5p, eroU1, eNGdo, e4od3, ewLhT,
+	elVm7, eNIe6, eINcq, esRCI,
+	eQRn7,
+	eugSj, eC2TC,
+	eLzdN, ejvqZ, eOnKw, eLOwq, eIxCB,
+	enCBK, euSfW, et6GG,
+	eeUog,
+	eLBAp, eZKgt, e8NoN,
+	evunP, eYgrR, ezgDS,
+	eZr70, ei6KE, eO1Eu,
+	eRO7o,
+	ew0Jk,
+	eBxRL,
+	ezwq8,
+	ejqAl, eAkAx, eN9m9, evvmj, eotYT,
+	eTLa1,
+	eP7pJ, e0WCH,
+	eDPq7,
+	ezBbW,
+	e0a0b, eCqnO,
+	eaYu0, e6tYg, eAkoD, eRulB,
+	e7o4H,
+	eUAS0, eVErt, ezZP5,
+	ebS30,
+	eLdlk,
+	epeDF,
+	elwwJ, epgoo, eLsr7,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eERFj, ePFRT, e6z4L, eknbb, e2mMS, e79NU,
+	eU1yW, eb1iz,
+	eNQTa,
+	eOkKV, emGb8,
+	eM3xG, elLk8,
+	eBuOW,
+	eib8n, ebszs,
+	eRwT0, exZyl, eDhWC, edUrh, ey6Qy, e25Ca, eiIPJ, eUdZo, en5aX, e6Ia5, evP7J, eMBwi, eM8Q4, e1VpB, eULJg, eHrDI,
+	eQbXC, ekUeL, eV73m,
+	erMcf, eCfgR,
+	eJ1yK, e1BxV, elKFc, e8mtR,
+	eOfYK, ed9Ix,
+	ezGIy,
+	eEWPC, elNsn, eHyto, eMjOT, eKHSw, eaEd5, ebkom, ec1aW,
+	e0j4C, e7SYV,
+	etNeG, e3X7q, eXRuL,
+	eGPuv, eIaKd,
+	e4v5B, ewBFE, e84bz,
+	eiwdv, eTNwW,
+	es273, eH4SL, e9YbX, eHmvW,
+	e5GkQ, eMdgi,
+	eRaxn, eoMgR,
+	e0JWo, eY2f5, efd07,
+	e11Py, e9kXk,
+	e0vA8, eaS19, eBkNt,
+	eXIQy, eo2qK,
+	eMKN7, eesmC, e3v1U,
+	ezCOz, ek54T, eiWdH, e25RV,
+	ex1SP, ePmGJ,
+	epSj1, eaUmu, eRv5n, eXhvW,
+	epkfa, efbxJ,
+	efNoI, eNPTX, ev3dE, eA3QA, eXo2t, emK2r, eiTgp, eDBph, e85hO, eoV2N, elhPe, e3Y7H, eTWP0, eq7PJ, eaR9a, eU9BR,
+	eNZxr, etn5H,
+	ejNmV, eaNEB, eu7ig, eXaOa, ey5c6, eszgi, ewcX0,
+	eJGxI, eruCe,
+	evUU9, ejYao, edLEm, eTNzM, ehpb8, eiwVr, efAJ8, e60eH, ebUcx, e4GYR, ej5gR, eWlH5, edL2s, eX4rx, e0YSb,
+	eH7OX, eZaXB,
+	evUe2, eexE7, eg15l, e8UiL, eZ6Wl,
+	e2sZH, emnJJ,
+	e2o5A, e2ZF3, exV5t, ewF3s, eb9K6, erMzs, e64K9, evASv, e48kc,
+	eGMRD, eEn5x,
+	eno7g, eAQ5j,
+	eXo4R, e99Sv,
+	eFBkd, e4Ln8,
+	eLbOd, eezrQ,
+	eZ7Yh, e7mCx, elgxL, eJkwR, eAVJk,
+	eCn5Y, eYbg5,
+	e7QHY, eIIp0,
+	eccLb, exuGm,
+	eryYo, erol3,
+	ehV4P, enJRE,
+	eVYPp, eusli,
+	eQDRE, ep99Q,
+	ep4hR, eSwrs,
+	ePudJ, eWc6g,
+	e4gJM, eHO29,
+	e7IMD, eF8LB,
+	ewjY1, eX9eI, eIGMv,
+	e8Rfs, euPqf,
+	euvjx, eojey, eIddU,
+	ezRpb, ehLgC,
+	eO7Hd, ewo8I, efnJQ,
+	enIuS, eSRQg,
+	eMIOE, eKSzV,
+	eBieZ, eMfNE,
+	eAwqP, eCPG1,
+	ecc5Y, eAjmA, eSAqP, e21kR,
+	eBN6D, eJRVx,
+	ehMS4, e2dmk,
+	ezz1q, ecwCx,
+	ei3hX, eDd6Y,
+	efnFv, e5nNe,
+	eFHbW, e37o1,
+	ecCKK, ePKyU,
+	ex1co, emszW,
+	erN1s, eNMQQ,
+	eTWck, eZFrA,
+	eN7HL, ebTXg,
+	ejr9u, eZfLE,
+	eGjmS, eZEED,
+	evkZm, embsg,
+	e2Oqo, erqIH,
+	eCLKR, eEFKX,
+	e9B1j, eeJ8R,
+	eN1ej, ejqy6,
+	enQE6, esaWE,
+	eB9aw, e1bdE,
+	e4Ppz, eB8ou,
+	ekwHf, eQsH7,
+	e4IGZ, epEmD,
+	edGZ5, eYsz5,
+	emEph, eAt4s,
+	eJSaD, ewNxS,
+	eBgpl, e80OG, eCtJC, eRgJG,
+	eBBNL, eHJ6N, elB56, escwO, eXBGm,
+	eE4zX, emU2G, eSFDN,
+	eceVx, e5g9X, ehihR,
+	eGhHz, e4jBi, egYUU,
+	eOzUF, eM7Lu, elrmX,
+	e5fNG, eNH24, epwgf, exr8n,
+	e5ZDP, ebbFz, ecFr4,
+	eknnw, e5oro, eqZz3, eac7w, etMSG, eLMOf, ezlib,
+	erRVJ, elmRH, eu7T3,
+	eCV5o, ellc0, ehtKV, eFg2Q, eBklH, ep45h, eOr8y,
+	eBFo3, eYUPj, eyi8b,
+	eRsRo, eIk4p, ec3kL,
+	e2Vzo, eMh1v, eN9Dz,
+	epTBg, evZMD, eiLI4, evhD0, eqtW3, emIUI,
+	eSVZo, eBz78, ez2Vd,
+	ePTe7, eJikK, eyl40, eNYmM,
+	ea1Zi, eQjBw, eaXl6,
+	eqjgn, eakhX, eQWwk, eM5ls,
+	euOu5, eYGHV, e7Wzb,
+	eZ62K, eKh98, ew6EI,
+	ebnGL, eRXUe, eKWdk,
+	eL1ad, euHXK, eBywE, enzT0,
+	e2i5c, eTsYm, eGtpz,
+	eXpuW, e9ZCz, eg7zt, eRRGX,
+	eqhTF, eOjBP, e3oO2, eDP5P,
+	eH91e, euPlr, e3y05, e3eo9,
+	ekQeZ, ebzHn, efDac, eom88,
+	eFsOj, eh9hQ, eBwkw, etzUe, e1z12, eCPjZ,
+	eedLN, erjSY, ejVQL, eZ84p, eSQlj,
+	efUAk, e3gzk, eQAOJ, ePyz2, eHE9C, emBDf,
+	epbuf, ezuui, eHcaS, e3ZNg, ewjUT,
+	eeDcI, emJ2n, eJEUP, eD9a0,
+	eGVYt, e2Xh3, eACMW, ep4Av,
+	eg8oH, eiT4f, eD28r, ezXwY,
+	eCc54, eph4O, eH0AY, e1d3x,
+	ehTxW, ecWhG, egT4H, efPPX,
+	eafXZ, eXaSM, ep5cC,
+	eanw2, eNhka, eKc5e,
+	eFJdo, eApT3,
+	eX7wa, etQQo, et1Hr,
+	eJhzD, elop4,
+	eOVLE, ezaxr, er2GO,
+	eyoPk, eWeI4,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	etNzs, exGjA, eLD8F,
+	eQcE0, eW3HM,
+	eNLP7, eFMQi, e4TMP, ehteH,
+	eSilL, e9RpH, etlU7, e6erQ, ehZtI,
+	ez5qr, evwHM, egnI2, er7Zk, emmXW,
+	ei7gX, eh3nJ,
+	eXeSH, eqoez, e6EFi, eCEYD, eekck, enin6, e7EpV, eT41k, eheno, eWnPX, et9qe, euIJZ, e1PFP, eDfld, eiU73, e3phx,
+	ei3qn, eLhqV,
+	ey0zr, eZiec, eAfJw, enE7k, ehWKr,
+	eKeGS, eosMP,
+	eWOum, e12oA, enARv,
+	el4Jl, e6EzQ,
+	eoJAH, eSh7z, ehSz2,
+	euyaT, egHH0,
+	eqnHG, ecuDs, eWNge, eEf0c, e3SSA, e3Sn7, ezePI, eFm62, ea7qz, esCkH,
+	e3N7Y, eOYjd,
+	eII9U, ekhLg, eXmGF,
+	eTxeV, e9O19 smithy.SchemaExtensions
+
+var iRiY4 = n("AssociateFirewallRuleGroup")
+var ilXan = n("AssociateResolverEndpointIpAddress")
+var iMESP = n("AssociateResolverQueryLogConfig")
+var irVXg = n("AssociateResolverRule")
+var ioSJk = n("BatchCreateFirewallRule")
+var icZl5 = n("BatchDeleteFirewallRule")
+var iF9Fp = n("BatchUpdateFirewallRule")
+var iwDwq = n("CreateFirewallDomainList")
+var i6HME = n("CreateFirewallRule")
+var iQh8C = n("CreateFirewallRuleGroup")
+var iXNv3 = n("CreateOutpostResolver")
+var iLmX8 = n("CreateResolverEndpoint")
+var iLAeL = n("CreateResolverQueryLogConfig")
+var iZ3sc = n("CreateResolverRule")
+var io4CB = n("DeleteFirewallDomainList")
+var iiYV7 = n("DeleteFirewallRule")
+var iq2g0 = n("DeleteFirewallRuleGroup")
+var iJMJ7 = n("DeleteOutpostResolver")
+var idvQy = n("DeleteResolverEndpoint")
+var i5OKJ = n("DeleteResolverQueryLogConfig")
+var i9YmX = n("DeleteResolverRule")
+var iRyjj = n("DisassociateFirewallRuleGroup")
+var itZtY = n("DisassociateResolverEndpointIpAddress")
+var ivCPE = n("DisassociateResolverQueryLogConfig")
+var imk91 = n("DisassociateResolverRule")
+var ic3Pz = n("GetFirewallConfig")
+var i1Y9U = n("GetFirewallDomainList")
+var iA1tZ = n("GetFirewallRuleGroup")
+var i2eAK = n("GetFirewallRuleGroupAssociation")
+var i32i3 = n("GetFirewallRuleGroupPolicy")
+var iT2H3 = n("GetOutpostResolver")
+var il510 = n("GetResolverConfig")
+var ioOo0 = n("GetResolverDnssecConfig")
+var iQepd = n("GetResolverEndpoint")
+var iNi2m = n("GetResolverQueryLogConfig")
+var iIIUJ = n("GetResolverQueryLogConfigAssociation")
+var iaye3 = n("GetResolverQueryLogConfigPolicy")
+var iRtqr = n("GetResolverRule")
+var iZveS = n("GetResolverRuleAssociation")
+var irw3V = n("GetResolverRulePolicy")
+var iIO3G = n("ImportFirewallDomains")
+var iTv6L = n("ListFirewallConfigs")
+var ieg6u = n("ListFirewallDomainLists")
+var ijQTK = n("ListFirewallDomains")
+var iTuUP = n("ListFirewallRuleDomains")
+var ibMh6 = n("ListFirewallRuleGroupAssociations")
+var iC9bf = n("ListFirewallRuleGroups")
+var i3eya = n("ListFirewallRules")
+var iixN7 = n("ListFirewallRuleTypes")
+var i58UH = n("ListOutpostResolvers")
+var if1NM = n("ListResolverConfigs")
+var iCuNH = n("ListResolverDnssecConfigs")
+var i7dNh = n("ListResolverEndpointIpAddresses")
+var iVXoj = n("ListResolverEndpoints")
+var iectD = n("ListResolverQueryLogConfigAssociations")
+var iTgp8 = n("ListResolverQueryLogConfigs")
+var iWEck = n("ListResolverRuleAssociations")
+var i6Hrx = n("ListResolverRules")
+var iM9Sf = n("ListTagsForResource")
+var iWyqZ = n("PutFirewallRuleGroupPolicy")
+var igTLh = n("PutResolverQueryLogConfigPolicy")
+var ibpE3 = n("PutResolverRulePolicy")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ixAbs = n("UpdateFirewallConfig")
+var iHwe0 = n("UpdateFirewallDomains")
+var iXZSq = n("UpdateFirewallRule")
+var iYb02 = n("UpdateFirewallRuleGroupAssociation")
+var iVKGw = n("UpdateOutpostResolver")
+var iihGv = n("UpdateResolverConfig")
+var iqL9k = n("UpdateResolverDnssecConfig")
+var idgtH = n("UpdateResolverEndpoint")
+var i9272 = n("UpdateResolverRule")
+var ieoPe = n("Route53Resolver")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var iwjkT = n("Action")
+var ic9eP = n("Arn")
+var i6dHG = n("AutoAllowlistConfig")
+var iWlCT = n("AutodefinedReverseFlag")
+var iSbMU = n("BatchCreateFirewallRuleError")
+var i6w9f = n("BatchCreateFirewallRuleErrors")
+var iyjt5 = n("BatchDeleteFirewallRuleError")
+var iuS0k = n("BatchDeleteFirewallRuleErrors")
+var itoB0 = n("BatchUpdateFirewallRuleError")
+var iOhde = n("BatchUpdateFirewallRuleErrors")
+var irFIs = n("BlockOverrideDnsType")
+var iDDfi = n("BlockOverrideDomain")
+var iKrgl = n("BlockOverrideTtl")
+var i5tEz = n("BlockResponse")
+var iQ92R = n("Boolean")
+var iXNKW = n("Category")
+var iH4rB = n("ConfidenceThreshold")
+var irXRE = n("ConflictException")
+var iLJM3 = n("Count")
+var iW3Ke = n("CreateFirewallRuleEntries")
+var ihuE0 = n("CreateFirewallRuleEntry")
+var i1x0x = n("CreatorRequestId")
+var ippj1 = n("DelegationRecord")
+var i9f1p = n("DeleteFirewallRuleEntries")
+var ivlpO = n("DeleteFirewallRuleEntry")
+var ilrbE = n("DestinationArn")
+var iKtJd = n("DisplayName")
+var iHXbE = n("Dns64Enabled")
+var iRrRJ = n("DnsThreatProtection")
+var iXDQ6 = n("DnsThreatProtectionRuleTypeConfig")
+var iNkGe = n("DnsThreatProtectionRuleTypeValue")
+var iIfNo = n("DomainListFileUrl")
+var i40gE = n("DomainListType")
+var ivlIr = n("DomainName")
+var i9iqi = n("ExceptionMessage")
+var iq2Rq = n("Filter")
+var iaAOg = n("FilterName")
+var i0Bz0 = n("Filters")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var igDyw = n("FirewallAdvancedContentCategoryConfig")
+var ioFQq = n("FirewallAdvancedContentCategoryValue")
+var iBdIX = n("FirewallAdvancedThreatCategoryConfig")
+var iyPvU = n("FirewallAdvancedThreatCategoryValue")
+var igkg7 = n("FirewallConfig")
+var iIBVU = n("FirewallConfigList")
+var iaQQT = n("FirewallDomainImportOperation")
+var iNMaq = n("FirewallDomainList")
+var iyoow = n("FirewallDomainListMetadata")
+var iuiqN = n("FirewallDomainListMetadataList")
+var i6T9H = n("FirewallDomainListStatus")
+var iAQRO = n("FirewallDomainName")
+var iugBA = n("FirewallDomainRedirectionAction")
+var itsqb = n("FirewallDomains")
+var iCukc = n("FirewallDomainStatus")
+var imxp1 = n("FirewallDomainStatusFilter")
+var iKMKq = n("FirewallDomainUpdateOperation")
+var ifBtY = n("FirewallFailOpenStatus")
+var iG4PI = n("FirewallRule")
+var iYnAg = n("FirewallRuleDomain")
+var icMQI = n("FirewallRuleDomainRequestCount")
+var iqQ4C = n("FirewallRuleDomains")
+var i4nJz = n("FirewallRuleDomainSortBy")
+var iTOGQ = n("FirewallRuleDomainSortOrder")
+var iltVG = n("FirewallRuleGroup")
+var itFvR = n("FirewallRuleGroupAssociation")
+var idEGE = n("FirewallRuleGroupAssociations")
+var in82s = n("FirewallRuleGroupAssociationStatus")
+var igoEr = n("FirewallRuleGroupMetadata")
+var iN8hO = n("FirewallRuleGroupMetadataList")
+var i6r9e = n("FirewallRuleGroupPolicy")
+var i3Pw4 = n("FirewallRuleGroupStatus")
+var iI7mL = n("FirewallRules")
+var ihZ9E = n("FirewallRuleStatus")
+var in4kb = n("FirewallRuleStatusMessage")
+var iWRT2 = n("FirewallRuleType")
+var i3QpC = n("FirewallRuleTypeDefinition")
+var iQU4U = n("FirewallRuleTypeDefinitions")
+var ieMBW = n("InitialDataTimeframeHours")
+var iERT7 = n("InstanceCount")
+var ioRfl = n("InternalServiceErrorException")
+var i5b4x = n("InvalidNextTokenException")
+var iYGNY = n("InvalidParameterException")
+var ipF39 = n("InvalidPolicyDocument")
+var iZR0K = n("InvalidRequestException")
+var ieSpK = n("InvalidTagException")
+var ivNFS = n("Ip")
+var i4ct4 = n("IpAddressCount")
+var iUWQ0 = n("IpAddressesRequest")
+var iCNf4 = n("IpAddressesResponse")
+var iq5uv = n("IpAddressRequest")
+var it7sB = n("IpAddressResponse")
+var ibh44 = n("IpAddressStatus")
+var iPwqT = n("IpAddressUpdate")
+var iTcyO = n("Ipv6")
+var iOzYC = n("Ipv6InternetAccessEnabled")
+var ieC8n = n("LimitExceededException")
+var ifFiU = n("ListDomainMaxResults")
+var iG9ke = n("ListFirewallConfigsMaxResult")
+var ipQVt = n("ListFirewallRuleDomainsQueryOptions")
+var iG8Pk = n("ListResolverConfigsMaxResult")
+var iXYwW = n("MaxResults")
+var iEeo5 = n("MutationProtectionStatus")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var ioUxu = n("OutpostArn")
+var iObJu = n("OutpostInstanceType")
+var iqnYh = n("OutpostResolver")
+var iMtyf = n("OutpostResolverList")
+var i8S2k = n("OutpostResolverName")
+var iA02g = n("OutpostResolverStatus")
+var ihZBs = n("OutpostResolverStatusMessage")
+var iH9wS = n("PartnerThreatProtectionConfig")
+var imPLs = n("PartnerValue")
+var iG7Zg = n("Port")
+var i4Jsi = n("Priority")
+var ikokM = n("ProductId")
+var ifxsP = n("Protocol")
+var izNo6 = n("ProtocolList")
+var iHYis = n("Qtype")
+var iNdqB = n("ResolverAutodefinedReverseStatus")
+var idzfA = n("ResolverConfig")
+var irNys = n("ResolverConfigList")
+var iHE2X = n("ResolverDnssecConfig")
+var iI9gL = n("ResolverDnssecConfigList")
+var iAxBm = n("ResolverDNSSECValidationStatus")
+var ipxVD = n("ResolverEndpoint")
+var iBl5t = n("ResolverEndpointDirection")
+var iAFPJ = n("ResolverEndpoints")
+var idS0b = n("ResolverEndpointStatus")
+var icKMX = n("ResolverEndpointType")
+var ibbZF = n("ResolverQueryLogConfig")
+var i2QMn = n("ResolverQueryLogConfigAssociation")
+var i3sKk = n("ResolverQueryLogConfigAssociationError")
+var iuEdB = n("ResolverQueryLogConfigAssociationErrorMessage")
+var iCh16 = n("ResolverQueryLogConfigAssociationList")
+var iJdAV = n("ResolverQueryLogConfigAssociationStatus")
+var i9823 = n("ResolverQueryLogConfigList")
+var idIVZ = n("ResolverQueryLogConfigName")
+var iMW46 = n("ResolverQueryLogConfigPolicy")
+var iQdnn = n("ResolverQueryLogConfigStatus")
+var iZ75x = n("ResolverRule")
+var iy0qO = n("ResolverRuleAssociation")
+var iNnal = n("ResolverRuleAssociations")
+var ixiHC = n("ResolverRuleAssociationStatus")
+var ilVm7 = n("ResolverRuleConfig")
+var iQRn7 = n("ResolverRulePolicy")
+var iugSj = n("ResolverRules")
+var iLzdN = n("ResolverRuleStatus")
+var inCBK = n("ResourceExistsException")
+var ieUog = n("ResourceId")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iZr70 = n("ResourceUnavailableException")
+var iRO7o = n("Rfc3339TimeString")
+var iw0Jk = n("RniEnhancedMetricsEnabled")
+var iBxRL = n("RuleTypeDescription")
+var izwq8 = n("RuleTypeName")
+var ijqAl = n("RuleTypeOption")
+var iTLa1 = n("RuleTypeValue")
+var iP7pJ = n("SecurityGroupIds")
+var iDPq7 = n("ServerNameIndication")
+var izBbW = n("ServicePrinciple")
+var i0a0b = n("ServiceQuotaExceededException")
+var iaYu0 = n("ShareStatus")
+var i7o4H = n("SortByKey")
+var iUAS0 = n("SortOrder")
+var ibS30 = n("StatusMessage")
+var iLdlk = n("String")
+var ipeDF = n("SubnetId")
+var ilwwJ = n("SubscriptionInfo")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iERFj = n("TargetAddress")
+var iU1yW = n("TargetList")
+var iNQTa = n("TargetNameServerMetricsEnabled")
+var iOkKV = n("ThrottlingException")
+var iM3xG = n("UnknownResourceException")
+var iBuOW = n("Unsigned")
+var iib8n = n("UpdateFirewallRuleEntries")
+var iRwT0 = n("UpdateFirewallRuleEntry")
+var iQbXC = n("UpdateIpAddress")
+var irMcf = n("UpdateIpAddresses")
+var iJ1yK = n("Validation")
+var iOfYK = n("ValidationException")
+var izGIy = n("VendorName")
+var iEWPC = n("AssociateFirewallRuleGroupRequest")
+var i0j4C = n("AssociateFirewallRuleGroupResponse")
+var itNeG = n("AssociateResolverEndpointIpAddressRequest")
+var iGPuv = n("AssociateResolverEndpointIpAddressResponse")
+var i4v5B = n("AssociateResolverQueryLogConfigRequest")
+var iiwdv = n("AssociateResolverQueryLogConfigResponse")
+var is273 = n("AssociateResolverRuleRequest")
+var i5GkQ = n("AssociateResolverRuleResponse")
+var iRaxn = n("BatchCreateFirewallRuleRequest")
+var i0JWo = n("BatchCreateFirewallRuleResponse")
+var i11Py = n("BatchDeleteFirewallRuleRequest")
+var i0vA8 = n("BatchDeleteFirewallRuleResponse")
+var iXIQy = n("BatchUpdateFirewallRuleRequest")
+var iMKN7 = n("BatchUpdateFirewallRuleResponse")
+var izCOz = n("CreateFirewallDomainListRequest")
+var ix1SP = n("CreateFirewallDomainListResponse")
+var ipSj1 = n("CreateFirewallRuleGroupRequest")
+var ipkfa = n("CreateFirewallRuleGroupResponse")
+var ifNoI = n("CreateFirewallRuleRequest")
+var iNZxr = n("CreateFirewallRuleResponse")
+var ijNmV = n("CreateOutpostResolverRequest")
+var iJGxI = n("CreateOutpostResolverResponse")
+var ivUU9 = n("CreateResolverEndpointRequest")
+var iH7OX = n("CreateResolverEndpointResponse")
+var ivUe2 = n("CreateResolverQueryLogConfigRequest")
+var i2sZH = n("CreateResolverQueryLogConfigResponse")
+var i2o5A = n("CreateResolverRuleRequest")
+var iGMRD = n("CreateResolverRuleResponse")
+var ino7g = n("DeleteFirewallDomainListRequest")
+var iXo4R = n("DeleteFirewallDomainListResponse")
+var iFBkd = n("DeleteFirewallRuleGroupRequest")
+var iLbOd = n("DeleteFirewallRuleGroupResponse")
+var iZ7Yh = n("DeleteFirewallRuleRequest")
+var iCn5Y = n("DeleteFirewallRuleResponse")
+var i7QHY = n("DeleteOutpostResolverRequest")
+var iccLb = n("DeleteOutpostResolverResponse")
+var iryYo = n("DeleteResolverEndpointRequest")
+var ihV4P = n("DeleteResolverEndpointResponse")
+var iVYPp = n("DeleteResolverQueryLogConfigRequest")
+var iQDRE = n("DeleteResolverQueryLogConfigResponse")
+var ip4hR = n("DeleteResolverRuleRequest")
+var iPudJ = n("DeleteResolverRuleResponse")
+var i4gJM = n("DisassociateFirewallRuleGroupRequest")
+var i7IMD = n("DisassociateFirewallRuleGroupResponse")
+var iwjY1 = n("DisassociateResolverEndpointIpAddressRequest")
+var i8Rfs = n("DisassociateResolverEndpointIpAddressResponse")
+var iuvjx = n("DisassociateResolverQueryLogConfigRequest")
+var izRpb = n("DisassociateResolverQueryLogConfigResponse")
+var iO7Hd = n("DisassociateResolverRuleRequest")
+var inIuS = n("DisassociateResolverRuleResponse")
+var iMIOE = n("GetFirewallConfigRequest")
+var iBieZ = n("GetFirewallConfigResponse")
+var iAwqP = n("GetFirewallDomainListRequest")
+var icc5Y = n("GetFirewallDomainListResponse")
+var iBN6D = n("GetFirewallRuleGroupAssociationRequest")
+var ihMS4 = n("GetFirewallRuleGroupAssociationResponse")
+var izz1q = n("GetFirewallRuleGroupRequest")
+var ii3hX = n("GetFirewallRuleGroupResponse")
+var ifnFv = n("GetFirewallRuleGroupPolicyRequest")
+var iFHbW = n("GetFirewallRuleGroupPolicyResponse")
+var icCKK = n("GetOutpostResolverRequest")
+var ix1co = n("GetOutpostResolverResponse")
+var irN1s = n("GetResolverConfigRequest")
+var iTWck = n("GetResolverConfigResponse")
+var iN7HL = n("GetResolverDnssecConfigRequest")
+var ijr9u = n("GetResolverDnssecConfigResponse")
+var iGjmS = n("GetResolverEndpointRequest")
+var ivkZm = n("GetResolverEndpointResponse")
+var i2Oqo = n("GetResolverQueryLogConfigAssociationRequest")
+var iCLKR = n("GetResolverQueryLogConfigAssociationResponse")
+var i9B1j = n("GetResolverQueryLogConfigRequest")
+var iN1ej = n("GetResolverQueryLogConfigResponse")
+var inQE6 = n("GetResolverQueryLogConfigPolicyRequest")
+var iB9aw = n("GetResolverQueryLogConfigPolicyResponse")
+var i4Ppz = n("GetResolverRuleAssociationRequest")
+var ikwHf = n("GetResolverRuleAssociationResponse")
+var i4IGZ = n("GetResolverRuleRequest")
+var idGZ5 = n("GetResolverRuleResponse")
+var imEph = n("GetResolverRulePolicyRequest")
+var iJSaD = n("GetResolverRulePolicyResponse")
+var iBgpl = n("ImportFirewallDomainsRequest")
+var iBBNL = n("ImportFirewallDomainsResponse")
+var iE4zX = n("ListFirewallConfigsRequest")
+var iceVx = n("ListFirewallConfigsResponse")
+var iGhHz = n("ListFirewallDomainListsRequest")
+var iOzUF = n("ListFirewallDomainListsResponse")
+var i5fNG = n("ListFirewallDomainsRequest")
+var i5ZDP = n("ListFirewallDomainsResponse")
+var iknnw = n("ListFirewallRuleDomainsRequest")
+var irRVJ = n("ListFirewallRuleDomainsResponse")
+var iCV5o = n("ListFirewallRuleGroupAssociationsRequest")
+var iBFo3 = n("ListFirewallRuleGroupAssociationsResponse")
+var iRsRo = n("ListFirewallRuleGroupsRequest")
+var i2Vzo = n("ListFirewallRuleGroupsResponse")
+var ipTBg = n("ListFirewallRulesRequest")
+var iSVZo = n("ListFirewallRulesResponse")
+var iPTe7 = n("ListFirewallRuleTypesRequest")
+var ia1Zi = n("ListFirewallRuleTypesResponse")
+var iqjgn = n("ListOutpostResolversRequest")
+var iuOu5 = n("ListOutpostResolversResponse")
+var iZ62K = n("ListResolverConfigsRequest")
+var ibnGL = n("ListResolverConfigsResponse")
+var iL1ad = n("ListResolverDnssecConfigsRequest")
+var i2i5c = n("ListResolverDnssecConfigsResponse")
+var iXpuW = n("ListResolverEndpointIpAddressesRequest")
+var iqhTF = n("ListResolverEndpointIpAddressesResponse")
+var iH91e = n("ListResolverEndpointsRequest")
+var ikQeZ = n("ListResolverEndpointsResponse")
+var iFsOj = n("ListResolverQueryLogConfigAssociationsRequest")
+var iedLN = n("ListResolverQueryLogConfigAssociationsResponse")
+var ifUAk = n("ListResolverQueryLogConfigsRequest")
+var ipbuf = n("ListResolverQueryLogConfigsResponse")
+var ieDcI = n("ListResolverRuleAssociationsRequest")
+var iGVYt = n("ListResolverRuleAssociationsResponse")
+var ig8oH = n("ListResolverRulesRequest")
+var iCc54 = n("ListResolverRulesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ianw2 = n("PutFirewallRuleGroupPolicyRequest")
+var iFJdo = n("PutFirewallRuleGroupPolicyResponse")
+var iX7wa = n("PutResolverQueryLogConfigPolicyRequest")
+var iJhzD = n("PutResolverQueryLogConfigPolicyResponse")
+var iOVLE = n("PutResolverRulePolicyRequest")
+var iyoPk = n("PutResolverRulePolicyResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var itNzs = n("UpdateFirewallConfigRequest")
+var iQcE0 = n("UpdateFirewallConfigResponse")
+var iNLP7 = n("UpdateFirewallDomainsRequest")
+var iSilL = n("UpdateFirewallDomainsResponse")
+var iz5qr = n("UpdateFirewallRuleGroupAssociationRequest")
+var ii7gX = n("UpdateFirewallRuleGroupAssociationResponse")
+var iXeSH = n("UpdateFirewallRuleRequest")
+var ii3qn = n("UpdateFirewallRuleResponse")
+var iy0zr = n("UpdateOutpostResolverRequest")
+var iKeGS = n("UpdateOutpostResolverResponse")
+var iWOum = n("UpdateResolverConfigRequest")
+var il4Jl = n("UpdateResolverConfigResponse")
+var ioJAH = n("UpdateResolverDnssecConfigRequest")
+var iuyaT = n("UpdateResolverDnssecConfigResponse")
+var iqnHG = n("UpdateResolverEndpointRequest")
+var i3N7Y = n("UpdateResolverEndpointResponse")
+var iII9U = n("UpdateResolverRuleRequest")
+var iTxeV = n("UpdateResolverRuleResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+
+var mrhKV = l(&sxSnA)
+var mwjkT = l(&sCOH0, &sKatc, &stsYX)
+var m6dHG = l(&stzrA, &s99DO, &sMngE)
+var mWlCT = l(&sia0U, &szxyD, &sFAYi)
+var mSbMU = l(&sA0Ta, &sM2W9, &sbou6)
+var m6w9f = l(&sp7uU)
+var myjt5 = l(&s3kx2, &sEPro, &sRbsK)
+var muS0k = l(&siRav)
+var mtoB0 = l(&szfMQ, &sLLcU, &s0R0d)
+var mOhde = l(&sTI3X)
+var mrFIs = l(&sOWVY)
+var m5tEz = l(&stqCO, &sdYMC, &stSz4)
+var mH4rB = l(&sH6MO, &sHhEw, &sxqJV)
+var mrXRE = l(&sNc7w)
+var mW3Ke = l(&saE2x)
+var mhuE0 = lh(&hhuE0, &sBz3o, &sxvNY, &scjG4, &sEqLz, &sfdu3, &st7kI, &spqFE, &stD2E, &s98E6, &sWXTC, &suCkZ, &sDRew, &sXpSv, &sYzQF, &sfp7Q)
+var m9f1p = l(&sOoVJ)
+var mvlpO = l(&s1Hu7, &sOrbw, &sgxpz, &spA8G)
+var mRrRJ = l(&sNaLx, &sjeZ9, &sff5T)
+var mXDQ6 = l(&sSYe8, &sNjlm)
+var m40gE = l(&s4bAx, &sXTrU, &sEGrq)
+var mq2Rq = l(&sioYp, &sezw1)
+var m0Bz0 = l(&sCgzy)
+var mCagl = l(&sgy5m)
+var mgDyw = l(&smN9x)
+var mBdIX = l(&sKeMJ)
+var mgkg7 = l(&sSftx, &snv2T, &skEE6, &skfJo)
+var mIBVU = l(&svkrS)
+var maQQT = l(&srFgp)
+var mNMaq = lh(&hNMaq, &szrQS, &sEYFU, &scaka, &s07WS, &stBFV, &sMmGQ, &sFWc9, &sgfl3, &skIL1, &s1gOk, &sOLMP, &sQS2R)
+var myoow = lh(&hyoow, &s65kY, &s8vlO, &sdGPs, &sA9Bz, &sVibR, &suv3s, &sXTLV, &sJA9Q, &sXltK, &sxRfO)
+var muiqN = l(&sHGX2)
+var m6T9H = l(&s8YTs, &sSxcR, &sHz3M, &sz8h6, &slUFj)
+var mugBA = l(&sLe4W, &sDr9o)
+var mtsqb = l(&sjNp6)
+var mCukc = l(&svKYB, &sb03e, &s8yq7, &smno1)
+var mmxp1 = l(&sK0fD, &sXreY, &s5Utt)
+var mKMKq = l(&sXDlL, &sLMZR, &shTu2, &sHcMq)
+var mfBtY = l(&sihma, &sbKyL, &sJU5V)
+var mG4PI = lh(&hG4PI, &snDoU, &sfI0u, &sfKa0, &sLZAc, &sInLC, &sL5hY, &sR7vD, &s2WUO, &sVVBw, &sM4A8, &shpDc, &skUgQ, &s61Cm, &sgbb9, &swe8J, &svUNB, &slVRe, &s1nmm, &s3sQj, &sl5pL)
+var mYnAg = l(&sxCK0, &sdTUr, &stkyu, &sQpLg, &sB0Pf)
+var mqQ4C = l(&s5SiP)
+var m4nJz = l(&suX6L, &swaGi, &seXwe)
+var mTOGQ = l(&sl6Nu, &sqJ5j)
+var mltVG = lh(&hltVG, &swEo1, &sai4E, &sr6QL, &sju2D, &sijPH, &spuLZ, &sGBNm, &sHvnz, &stO3S, &shKWQ, &sj9ij)
+var mtFvR = lh(&htFvR, &sEwd6, &s1s1p, &sbg32, &sZbtB, &sS4d0, &spzOd, &ssK6P, &sMmSO, &sDsnx, &sZRBE, &sJ6xB, &sCAmg, &srYWl)
+var mdEGE = l(&syul5)
+var mn82s = l(&spnZA, &sRi9D, &szrMb)
+var mgoEr = l(&smKxo, &shMlh, &sAatX, &s3fAP, &s8lqJ, &s3joO)
+var mN8hO = l(&svGbF)
+var m3Pw4 = l(&sv8Fz, &sZZMp, &sPyyv)
+var mI7mL = l(&s4kpO)
+var mWRT2 = l(&sn2rn, &ssOgV, &slOUv, &skvHZ, &sAOYG)
+var m3QpC = l(&svsJA, &spFGI, &sFjjP, &sYd6p, &smFOu)
+var mQU4U = l(&saG19)
+var moRfl = l(&stzui)
+var m5b4x = l(&sWWNk)
+var mYGNY = l(&slPnG, &sXn4P)
+var mpF39 = l(&sMBBz)
+var mZR0K = l(&siqIo)
+var meSpK = l(&sVBgz)
+var mUWQ0 = l(&sAPsz)
+var mCNf4 = l(&suU81)
+var mq5uv = l(&s5tjr, &sHnQn, &swl8i)
+var mt7sB = l(&s5C1E, &soKWJ, &suULJ, &sQOLj, &srA0r, &sQ4PC, &s8I1O, &sMizS)
+var mbh44 = lh(&hbh44, &sp0Dg, &sEyF0, &s93Ct, &s8zbn, &sxH9d, &sPUn2, &sNqXe, &sLeqD, &swKJd, &sS3z8, &sP972, &s5eK4, &s8Ald, &s1AUF)
+var mPwqT = l(&sg0bl, &sra4A, &seGWh, &syrZY)
+var meC8n = l(&sSrIW, &sczXH)
+var mpQVt = l(&sbiYk, &sNkYH, &snEld, &shGHW)
+var mEeo5 = l(&sFEWJ, &ssSi1)
+var mqnYh = lh(&hqnYh, &swIsW, &sJX27, &s7j7m, &sOZpB, &sYhwi, &szKOh, &s4pib, &snQFa, &ssbwV, &sCgVn, &sP7Tj)
+var mMtyf = l(&se0G4)
+var mA02g = l(&sED7f, &sFlrs, &s0c5M, &s5kd3, &skUG3, &sx7eJ, &sI924)
+var mH9wS = l(&skXQF)
+var mfxsP = l(&se1YY, &sVqeS, &s9ihB)
+var mzNo6 = l(&smUiU)
+var mNdqB = l(&szwtH, &sslnC, &sYWVq, &szp7i, &siJB5, &sYlc6)
+var mdzfA = l(&s5Nky, &sy79v, &sj0wh, &sPKsw)
+var mrNys = l(&swWKg)
+var mHE2X = l(&sDtDn, &s4egh, &snBiO, &sFPAX)
+var mI9gL = l(&sFRh2)
+var mAxBm = l(&sQgMX, &sZY6G, &sgPKN, &sL4IN, &stuMs, &squCB)
+var mpxVD = lh(&hpxVD, &sLgKz, &sawE2, &sOp0g, &sc0N2, &sY1bu, &shjH9, &svI7Y, &sHjDf, &sHiUh, &s592k, &s8BJx, &sWCI7, &swKCE, &s0dva, &sSxyd, &sH4h0, &sVDp8, &sCdFp, &sY6Ry, &sPtlH)
+var mBl5t = l(&sPj3B, &spBo9, &sdHdH)
+var mAFPJ = l(&shJWF)
+var mdS0b = l(&scZ4Z, &s7WPp, &sF1GM, &sAKFs, &sOxQm, &sw4qT)
+var mcKMX = l(&stoiw, &so3W9, &sLm91)
+var mbbZF = lh(&hbbZF, &s280N, &sNGjp, &sRrii, &sd125, &sSJ3l, &sw8gz, &sgMp9, &sbsvE, &s8cXb, &sYtOz)
+var m2QMn = l(&sqRTL, &sXVND, &sSQji, &spH7V, &s9mNB, &s0zrH, &s0Oj7)
+var m3sKk = l(&sLUz6, &sGcmE, &szcd9, &snVVf)
+var mCh16 = l(&sJvRa)
+var mJdAV = l(&sgylr, &sHt7i, &snxSJ, &sEdDr, &sedEL)
+var m9823 = l(&sWSOx)
+var mQdnn = l(&sBMo9, &sLWzs, &sHD8V, &ss3oB)
+var mZ75x = lh(&hZ75x, &swTtQ, &sXkuR, &sqIxe, &sglne, &scl2g, &sKv2Y, &smdOZ, &sSk2o, &sur0J, &su2JL, &sYVtx, &sLQyK, &sisV6, &sOwLg, &sI6j0)
+var my0qO = l(&sMFfI, &sAFj5, &szTHG, &sjo2K, &sTSth, &s6jcT)
+var mNnal = l(&sigKW)
+var mxiHC = l(&sum5p, &sroU1, &sNGdo, &s4od3, &swLhT)
+var mlVm7 = l(&sNIe6, &sINcq, &ssRCI)
+var mugSj = l(&sC2TC)
+var mLzdN = l(&sjvqZ, &sOnKw, &sLOwq, &sIxCB)
+var mnCBK = l(&suSfW, &st6GG)
+var mLBAp = l(&sZKgt, &s8NoN)
+var mvunP = l(&sYgrR, &szgDS)
+var mZr70 = l(&si6KE, &sO1Eu)
+var mjqAl = l(&sAkAx, &sN9m9, &svvmj, &sotYT)
+var mP7pJ = l(&s0WCH)
+var m0a0b = l(&sCqnO)
+var maYu0 = l(&s6tYg, &sAkoD, &sRulB)
+var mUAS0 = l(&sVErt, &szZP5)
+var mlwwJ = l(&spgoo, &sLsr7)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mERFj = l(&sPFRT, &s6z4L, &sknbb, &s2mMS, &s79NU)
+var mU1yW = l(&sb1iz)
+var mOkKV = l(&smGb8)
+var mM3xG = l(&slLk8)
+var mib8n = l(&sbszs)
+var mRwT0 = lh(&hRwT0, &sxZyl, &sDhWC, &sdUrh, &sy6Qy, &s25Ca, &siIPJ, &sUdZo, &sn5aX, &s6Ia5, &svP7J, &sMBwi, &sM8Q4, &s1VpB, &sULJg, &sHrDI)
+var mQbXC = l(&skUeL, &sV73m)
+var mrMcf = l(&sCfgR)
+var mJ1yK = l(&s1BxV, &slKFc, &s8mtR)
+var mOfYK = l(&sd9Ix)
+var mEWPC = l(&slNsn, &sHyto, &sMjOT, &sKHSw, &saEd5, &sbkom, &sc1aW)
+var m0j4C = l(&s7SYV)
+var mtNeG = l(&s3X7q, &sXRuL)
+var mGPuv = l(&sIaKd)
+var m4v5B = l(&swBFE, &s84bz)
+var miwdv = l(&sTNwW)
+var ms273 = l(&sH4SL, &s9YbX, &sHmvW)
+var m5GkQ = l(&sMdgi)
+var mRaxn = l(&soMgR)
+var m0JWo = l(&sY2f5, &sfd07)
+var m11Py = l(&s9kXk)
+var m0vA8 = l(&saS19, &sBkNt)
+var mXIQy = l(&so2qK)
+var mMKN7 = l(&sesmC, &s3v1U)
+var mzCOz = l(&sk54T, &siWdH, &s25RV)
+var mx1SP = l(&sPmGJ)
+var mpSj1 = l(&saUmu, &sRv5n, &sXhvW)
+var mpkfa = l(&sfbxJ)
+var mfNoI = lh(&hfNoI, &sNPTX, &sv3dE, &sA3QA, &sXo2t, &smK2r, &siTgp, &sDBph, &s85hO, &soV2N, &slhPe, &s3Y7H, &sTWP0, &sq7PJ, &saR9a, &sU9BR)
+var mNZxr = l(&stn5H)
+var mjNmV = l(&saNEB, &su7ig, &sXaOa, &sy5c6, &sszgi, &swcX0)
+var mJGxI = l(&sruCe)
+var mvUU9 = lh(&hvUU9, &sjYao, &sdLEm, &sTNzM, &shpb8, &siwVr, &sfAJ8, &s60eH, &sbUcx, &s4GYR, &sj5gR, &sWlH5, &sdL2s, &sX4rx, &s0YSb)
+var mH7OX = l(&sZaXB)
+var mvUe2 = l(&sexE7, &sg15l, &s8UiL, &sZ6Wl)
+var m2sZH = l(&smnJJ)
+var m2o5A = l(&s2ZF3, &sxV5t, &swF3s, &sb9K6, &srMzs, &s64K9, &svASv, &s48kc)
+var mGMRD = l(&sEn5x)
+var mno7g = l(&sAQ5j)
+var mXo4R = l(&s99Sv)
+var mFBkd = l(&s4Ln8)
+var mLbOd = l(&sezrQ)
+var mZ7Yh = l(&s7mCx, &slgxL, &sJkwR, &sAVJk)
+var mCn5Y = l(&sYbg5)
+var m7QHY = l(&sIIp0)
+var mccLb = l(&sxuGm)
+var mryYo = l(&srol3)
+var mhV4P = l(&snJRE)
+var mVYPp = l(&susli)
+var mQDRE = l(&sp99Q)
+var mp4hR = l(&sSwrs)
+var mPudJ = l(&sWc6g)
+var m4gJM = l(&sHO29)
+var m7IMD = l(&sF8LB)
+var mwjY1 = l(&sX9eI, &sIGMv)
+var m8Rfs = l(&suPqf)
+var muvjx = l(&sojey, &sIddU)
+var mzRpb = l(&shLgC)
+var mO7Hd = l(&swo8I, &sfnJQ)
+var mnIuS = l(&sSRQg)
+var mMIOE = l(&sKSzV)
+var mBieZ = l(&sMfNE)
+var mAwqP = l(&sCPG1)
+var mcc5Y = l(&sAjmA, &sSAqP, &s21kR)
+var mBN6D = l(&sJRVx)
+var mhMS4 = l(&s2dmk)
+var mzz1q = l(&scwCx)
+var mi3hX = l(&sDd6Y)
+var mfnFv = l(&s5nNe)
+var mFHbW = l(&s37o1)
+var mcCKK = l(&sPKyU)
+var mx1co = l(&smszW)
+var mrN1s = l(&sNMQQ)
+var mTWck = l(&sZFrA)
+var mN7HL = l(&sbTXg)
+var mjr9u = l(&sZfLE)
+var mGjmS = l(&sZEED)
+var mvkZm = l(&smbsg)
+var m2Oqo = l(&srqIH)
+var mCLKR = l(&sEFKX)
+var m9B1j = l(&seJ8R)
+var mN1ej = l(&sjqy6)
+var mnQE6 = l(&ssaWE)
+var mB9aw = l(&s1bdE)
+var m4Ppz = l(&sB8ou)
+var mkwHf = l(&sQsH7)
+var m4IGZ = l(&spEmD)
+var mdGZ5 = l(&sYsz5)
+var mmEph = l(&sAt4s)
+var mJSaD = l(&swNxS)
+var mBgpl = l(&s80OG, &sCtJC, &sRgJG)
+var mBBNL = l(&sHJ6N, &slB56, &sscwO, &sXBGm)
+var mE4zX = l(&smU2G, &sSFDN)
+var mceVx = l(&s5g9X, &shihR)
+var mGhHz = l(&s4jBi, &sgYUU)
+var mOzUF = l(&sM7Lu, &slrmX)
+var m5fNG = l(&sNH24, &spwgf, &sxr8n)
+var m5ZDP = l(&sbbFz, &scFr4)
+var mknnw = l(&s5oro, &sqZz3, &sac7w, &stMSG, &sLMOf, &szlib)
+var mrRVJ = l(&slmRH, &su7T3)
+var mCV5o = l(&sllc0, &shtKV, &sFg2Q, &sBklH, &sp45h, &sOr8y)
+var mBFo3 = l(&sYUPj, &syi8b)
+var mRsRo = l(&sIk4p, &sc3kL)
+var m2Vzo = l(&sMh1v, &sN9Dz)
+var mpTBg = l(&svZMD, &siLI4, &svhD0, &sqtW3, &smIUI)
+var mSVZo = l(&sBz78, &sz2Vd)
+var mPTe7 = l(&sJikK, &syl40, &sNYmM)
+var ma1Zi = l(&sQjBw, &saXl6)
+var mqjgn = l(&sakhX, &sQWwk, &sM5ls)
+var muOu5 = l(&sYGHV, &s7Wzb)
+var mZ62K = l(&sKh98, &sw6EI)
+var mbnGL = l(&sRXUe, &sKWdk)
+var mL1ad = l(&suHXK, &sBywE, &snzT0)
+var m2i5c = l(&sTsYm, &sGtpz)
+var mXpuW = l(&s9ZCz, &sg7zt, &sRRGX)
+var mqhTF = l(&sOjBP, &s3oO2, &sDP5P)
+var mH91e = l(&suPlr, &s3y05, &s3eo9)
+var mkQeZ = l(&sbzHn, &sfDac, &som88)
+var mFsOj = l(&sh9hQ, &sBwkw, &stzUe, &s1z12, &sCPjZ)
+var medLN = l(&srjSY, &sjVQL, &sZ84p, &sSQlj)
+var mfUAk = l(&s3gzk, &sQAOJ, &sPyz2, &sHE9C, &smBDf)
+var mpbuf = l(&szuui, &sHcaS, &s3ZNg, &swjUT)
+var meDcI = l(&smJ2n, &sJEUP, &sD9a0)
+var mGVYt = l(&s2Xh3, &sACMW, &sp4Av)
+var mg8oH = l(&siT4f, &sD28r, &szXwY)
+var mCc54 = l(&sph4O, &sH0AY, &s1d3x)
+var mhTxW = l(&scWhG, &sgT4H, &sfPPX)
+var mafXZ = l(&sXaSM, &sp5cC)
+var manw2 = l(&sNhka, &sKc5e)
+var mFJdo = l(&sApT3)
+var mX7wa = l(&stQQo, &st1Hr)
+var mJhzD = l(&slop4)
+var mOVLE = l(&szaxr, &sr2GO)
+var myoPk = l(&sWeI4)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mtNzs = l(&sxGjA, &sLD8F)
+var mQcE0 = l(&sW3HM)
+var mNLP7 = l(&sFMQi, &s4TMP, &shteH)
+var mSilL = l(&s9RpH, &stlU7, &s6erQ, &shZtI)
+var mz5qr = l(&svwHM, &sgnI2, &sr7Zk, &smmXW)
+var mi7gX = l(&sh3nJ)
+var mXeSH = lh(&hXeSH, &sqoez, &s6EFi, &sCEYD, &sekck, &snin6, &s7EpV, &sT41k, &sheno, &sWnPX, &st9qe, &suIJZ, &s1PFP, &sDfld, &siU73, &s3phx)
+var mi3qn = l(&sLhqV)
+var my0zr = l(&sZiec, &sAfJw, &snE7k, &shWKr)
+var mKeGS = l(&sosMP)
+var mWOum = l(&s12oA, &snARv)
+var ml4Jl = l(&s6EzQ)
+var moJAH = l(&sSh7z, &shSz2)
+var muyaT = l(&sgHH0)
+var mqnHG = lh(&hqnHG, &scuDs, &sWNge, &sEf0c, &s3SSA, &s3Sn7, &szePI, &sFm62, &sa7qz, &ssCkH)
+var m3N7Y = l(&sOYjd)
+var mII9U = l(&skhLg, &sXmGF)
+var mTxeV = l(&s9O19)
+
+var hhuE0 = smithy.MemberHash{Seed: 67, Slots: []uint16{
+	6, 0, 0, 0, 0, 15, 10, 0, 4, 0, 2, 9, 7, 0, 13, 11, 14, 0, 5, 12, 0, 0, 3, 0,
+	0, 8, 0, 1, 0, 0, 0, 0,
+}}
+var hNMaq = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	7, 0, 9, 0, 0, 0, 0, 12, 0, 1, 0, 2, 11, 4, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 10, 0, 0, 6, 5, 3, 0,
+}}
+var hyoow = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 0, 2, 5, 0,
+	0, 0, 0, 8, 0, 10, 7, 6,
+}}
+var hG4PI = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 14, 0, 0, 0, 0, 0, 8, 3, 0, 0, 16, 0, 0, 4, 0, 0, 0, 0, 0, 0, 7, 0, 17,
+	20, 0, 0, 2, 0, 0, 0, 0, 12, 5, 0, 1, 19, 0, 0, 0, 9, 0, 0, 15, 0, 0, 0, 0,
+	18, 0, 0, 0, 0, 0, 0, 0, 10, 0, 6, 0, 13, 0, 11, 0,
+}}
+var hltVG = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	0, 0, 7, 0, 3, 4, 0, 0, 5, 6, 0, 0, 0, 2, 10, 0, 0, 0, 0, 9, 11, 0, 0, 0,
+	0, 0, 8, 0, 0, 0, 1, 0,
+}}
+var htFvR = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	8, 0, 12, 6, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 11, 0, 7, 0, 0, 0, 3, 0, 4,
+	0, 13, 0, 0, 10, 9, 5, 0,
+}}
+var hbh44 = smithy.MemberHash{Seed: 40, Slots: []uint16{
+	0, 11, 8, 0, 4, 0, 0, 0, 13, 3, 2, 0, 0, 0, 9, 7, 0, 10, 0, 0, 0, 1, 14, 0,
+	0, 0, 5, 12, 0, 0, 0, 6,
+}}
+var hqnYh = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 5, 8, 0, 0, 9, 0, 0, 0, 11, 0, 3, 0, 10, 0, 1, 0, 7, 0, 2, 0, 0,
+	0, 6, 0, 0, 0, 0, 4, 0,
+}}
+var hpxVD = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	4, 0, 16, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0,
+	9, 0, 0, 0, 0, 8, 5, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 15, 0, 0, 2, 12, 0, 0,
+	3, 0, 20, 1, 0, 0, 13, 0, 0, 6, 0, 0, 0, 17, 19, 10,
+}}
+var hbbZF = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 7, 0, 0, 4, 0, 0, 2, 3, 0, 0, 0, 5, 0, 9, 0, 6, 0, 0, 0, 0,
+	0, 0, 10, 0, 1, 0, 0, 8,
+}}
+var hZ75x = smithy.MemberHash{Seed: 50, Slots: []uint16{
+	3, 10, 0, 1, 0, 0, 15, 0, 8, 14, 0, 0, 11, 9, 0, 0, 0, 0, 13, 5, 0, 0, 6, 0,
+	0, 7, 0, 0, 12, 0, 2, 4,
+}}
+var hRwT0 = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	0, 10, 14, 6, 5, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 1, 2, 3, 0, 0, 13, 0, 15, 9,
+	0, 0, 0, 12, 0, 8, 11, 0,
+}}
+var hfNoI = smithy.MemberHash{Seed: 67, Slots: []uint16{
+	6, 0, 0, 0, 0, 15, 10, 0, 4, 0, 2, 9, 7, 0, 13, 11, 14, 0, 5, 12, 0, 0, 3, 0,
+	0, 8, 0, 1, 0, 0, 0, 0,
+}}
+var hvUU9 = smithy.MemberHash{Seed: 33, Slots: []uint16{
+	0, 0, 3, 0, 0, 0, 1, 5, 0, 0, 10, 7, 0, 14, 0, 0, 13, 9, 0, 6, 0, 8, 0, 2,
+	11, 0, 0, 12, 0, 4, 0, 0,
+}}
+var hXeSH = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	0, 10, 14, 6, 5, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 1, 2, 3, 0, 0, 13, 0, 15, 9,
+	0, 0, 0, 12, 0, 8, 11, 0,
+}}
+var hqnHG = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 6, 0, 2, 0, 1, 0, 3, 0, 0, 7, 9, 5, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0,
+	8, 0, 0, 0, 0, 0, 0, 0,
+}}
+
+var sRiY4 = s(&iRiY4, nil, nil, kO, &eRiY4)
+var slXan = s(&ilXan, nil, nil, kO, &elXan)
+var sMESP = s(&iMESP, nil, nil, kO, &eMESP)
+var srVXg = s(&irVXg, nil, nil, kO, &erVXg)
+var soSJk = s(&ioSJk, nil, nil, kO, &eoSJk)
+var scZl5 = s(&icZl5, nil, nil, kO, &ecZl5)
+var sF9Fp = s(&iF9Fp, nil, nil, kO, &eF9Fp)
+var swDwq = s(&iwDwq, nil, nil, kO, &ewDwq)
+var s6HME = s(&i6HME, nil, nil, kO, &e6HME)
+var sQh8C = s(&iQh8C, nil, nil, kO, &eQh8C)
+var sXNv3 = s(&iXNv3, nil, nil, kO, &eXNv3)
+var sLmX8 = s(&iLmX8, nil, nil, kO, &eLmX8)
+var sLAeL = s(&iLAeL, nil, nil, kO, &eLAeL)
+var sZ3sc = s(&iZ3sc, nil, nil, kO, &eZ3sc)
+var so4CB = s(&io4CB, nil, nil, kO, &eo4CB)
+var siYV7 = s(&iiYV7, nil, nil, kO, &eiYV7)
+var sq2g0 = s(&iq2g0, nil, nil, kO, &eq2g0)
+var sJMJ7 = s(&iJMJ7, nil, nil, kO, &eJMJ7)
+var sdvQy = s(&idvQy, nil, nil, kO, &edvQy)
+var s5OKJ = s(&i5OKJ, nil, nil, kO, &e5OKJ)
+var s9YmX = s(&i9YmX, nil, nil, kO, &e9YmX)
+var sRyjj = s(&iRyjj, nil, nil, kO, &eRyjj)
+var stZtY = s(&itZtY, nil, nil, kO, &etZtY)
+var svCPE = s(&ivCPE, nil, nil, kO, &evCPE)
+var smk91 = s(&imk91, nil, nil, kO, &emk91)
+var sc3Pz = s(&ic3Pz, nil, nil, kO, &ec3Pz)
+var s1Y9U = s(&i1Y9U, nil, nil, kO, &e1Y9U)
+var sA1tZ = s(&iA1tZ, nil, nil, kO, &eA1tZ)
+var s2eAK = s(&i2eAK, nil, nil, kO, &e2eAK)
+var s32i3 = s(&i32i3, nil, nil, kO, &e32i3)
+var sT2H3 = s(&iT2H3, nil, nil, kO, &eT2H3)
+var sl510 = s(&il510, nil, nil, kO, &el510)
+var soOo0 = s(&ioOo0, nil, nil, kO, &eoOo0)
+var sQepd = s(&iQepd, nil, nil, kO, &eQepd)
+var sNi2m = s(&iNi2m, nil, nil, kO, &eNi2m)
+var sIIUJ = s(&iIIUJ, nil, nil, kO, &eIIUJ)
+var saye3 = s(&iaye3, nil, nil, kO, &eaye3)
+var sRtqr = s(&iRtqr, nil, nil, kO, &eRtqr)
+var sZveS = s(&iZveS, nil, nil, kO, &eZveS)
+var srw3V = s(&irw3V, nil, nil, kO, &erw3V)
+var sIO3G = s(&iIO3G, nil, nil, kO, &eIO3G)
+var sTv6L = s(&iTv6L, nil, nil, kO, &eTv6L)
+var seg6u = s(&ieg6u, nil, nil, kO, &eeg6u)
+var sjQTK = s(&ijQTK, nil, nil, kO, &ejQTK)
+var sTuUP = s(&iTuUP, nil, nil, kO, &eTuUP)
+var sbMh6 = s(&ibMh6, nil, nil, kO, &ebMh6)
+var sC9bf = s(&iC9bf, nil, nil, kO, &eC9bf)
+var s3eya = s(&i3eya, nil, nil, kO, &e3eya)
+var sixN7 = s(&iixN7, nil, nil, kO, &eixN7)
+var s58UH = s(&i58UH, nil, nil, kO, &e58UH)
+var sf1NM = s(&if1NM, nil, nil, kO, &ef1NM)
+var sCuNH = s(&iCuNH, nil, nil, kO, &eCuNH)
+var s7dNh = s(&i7dNh, nil, nil, kO, &e7dNh)
+var sVXoj = s(&iVXoj, nil, nil, kO, &eVXoj)
+var sectD = s(&iectD, nil, nil, kO, &eectD)
+var sTgp8 = s(&iTgp8, nil, nil, kO, &eTgp8)
+var sWEck = s(&iWEck, nil, nil, kO, &eWEck)
+var s6Hrx = s(&i6Hrx, nil, nil, kO, &e6Hrx)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sWyqZ = s(&iWyqZ, nil, nil, kO, &eWyqZ)
+var sgTLh = s(&igTLh, nil, nil, kO, &egTLh)
+var sbpE3 = s(&ibpE3, nil, nil, kO, &ebpE3)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sxAbs = s(&ixAbs, nil, nil, kO, &exAbs)
+var sHwe0 = s(&iHwe0, nil, nil, kO, &eHwe0)
+var sXZSq = s(&iXZSq, nil, nil, kO, &eXZSq)
+var sYb02 = s(&iYb02, nil, nil, kO, &eYb02)
+var sVKGw = s(&iVKGw, nil, nil, kO, &eVKGw)
+var sihGv = s(&iihGv, nil, nil, kO, &eihGv)
+var sqL9k = s(&iqL9k, nil, nil, kO, &eqL9k)
+var sdgtH = s(&idgtH, nil, nil, kO, &edgtH)
+var s9272 = s(&i9272, nil, nil, kO, &e9272)
+var seoPe = s(&ieoPe, nil, nil, kV, &eeoPe)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &i9iqi, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var swjkT = s(&iwjkT, &mwjkT, nil, ke, &ewjkT)
+var sCOH0 = f("ALLOW", &pUnit, nil, nil, kT, &eCOH0)
+var sKatc = f("BLOCK", &pUnit, nil, nil, kT, &eKatc)
+var stsYX = f("ALERT", &pUnit, nil, nil, kT, &etsYX)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var s6dHG = s(&i6dHG, &m6dHG, nil, kT, &e6dHG)
+var stzrA = f("InitialDataTimeframeHours", &ieMBW, nil, nil, ki, &etzrA)
+var s99DO = f("ImportFromFirewallDomainListId", &ieUog, nil, nil, ks, &e99DO)
+var sMngE = f("AutoAllowlistFirewallDomainListId", &ieUog, nil, nil, ks, &eMngE)
+var sWlCT = s(&iWlCT, &mWlCT, nil, ke, &eWlCT)
+var sia0U = f("ENABLE", &pUnit, nil, nil, kT, &eia0U)
+var szxyD = f("DISABLE", &pUnit, nil, nil, kT, &ezxyD)
+var sFAYi = f("USE_LOCAL_RESOURCE_SETTING", &pUnit, nil, nil, kT, &eFAYi)
+var sSbMU = s(&iSbMU, &mSbMU, nil, kT, &eSbMU)
+var sA0Ta = f("FirewallRule", &ihuE0, &mhuE0, nil, kT, &eA0Ta)
+var sM2W9 = f("Code", &iLdlk, nil, nil, ks, &eM2W9)
+var sbou6 = f("Message", &iLdlk, nil, nil, ks, &ebou6)
+var s6w9f = s(&i6w9f, &m6w9f, nil, kL, &e6w9f)
+var sp7uU = f("member", &iSbMU, &mSbMU, nil, kT, &ep7uU)
+var syjt5 = s(&iyjt5, &myjt5, nil, kT, &eyjt5)
+var s3kx2 = f("FirewallRule", &ivlpO, &mvlpO, nil, kT, &e3kx2)
+var sEPro = f("Code", &iLdlk, nil, nil, ks, &eEPro)
+var sRbsK = f("Message", &iLdlk, nil, nil, ks, &eRbsK)
+var suS0k = s(&iuS0k, &muS0k, nil, kL, &euS0k)
+var siRav = f("member", &iyjt5, &myjt5, nil, kT, &eiRav)
+var stoB0 = s(&itoB0, &mtoB0, nil, kT, &etoB0)
+var szfMQ = f("FirewallRule", &iRwT0, &mRwT0, nil, kT, &ezfMQ)
+var sLLcU = f("Code", &iLdlk, nil, nil, ks, &eLLcU)
+var s0R0d = f("Message", &iLdlk, nil, nil, ks, &e0R0d)
+var sOhde = s(&iOhde, &mOhde, nil, kL, &eOhde)
+var sTI3X = f("member", &itoB0, &mtoB0, nil, kT, &eTI3X)
+var srFIs = s(&irFIs, &mrFIs, nil, ke, &erFIs)
+var sOWVY = f("CNAME", &pUnit, nil, nil, kT, &eOWVY)
+var sDDfi = s(&iDDfi, nil, nil, ks, &eDDfi)
+var sKrgl = s(&iKrgl, nil, nil, ki, &eKrgl)
+var s5tEz = s(&i5tEz, &m5tEz, nil, ke, &e5tEz)
+var stqCO = f("NODATA", &pUnit, nil, nil, kT, &etqCO)
+var sdYMC = f("NXDOMAIN", &pUnit, nil, nil, kT, &edYMC)
+var stSz4 = f("OVERRIDE", &pUnit, nil, nil, kT, &etSz4)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sXNKW = s(&iXNKW, nil, nil, ks, &eXNKW)
+var sH4rB = s(&iH4rB, &mH4rB, nil, ke, &eH4rB)
+var sH6MO = f("LOW", &pUnit, nil, nil, kT, &eH6MO)
+var sHhEw = f("MEDIUM", &pUnit, nil, nil, kT, &eHhEw)
+var sxqJV = f("HIGH", &pUnit, nil, nil, kT, &exqJV)
+var srXRE = s(&irXRE, &mrXRE, &t1, kT, &erXRE)
+var sNc7w = f("Message", &i9iqi, nil, nil, ks, &eNc7w)
+var sLJM3 = s(&iLJM3, nil, nil, ki, &eLJM3)
+var sW3Ke = s(&iW3Ke, &mW3Ke, nil, kL, &eW3Ke)
+var saE2x = f("member", &ihuE0, &mhuE0, nil, kT, &eaE2x)
+var shuE0 = s(&ihuE0, &mhuE0, nil, kT, &ehuE0)
+var sBz3o = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eBz3o)
+var sxvNY = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &exvNY)
+var scjG4 = f("FirewallDomainListId", &ieUog, nil, nil, ks, &ecjG4)
+var sEqLz = f("Priority", &i4Jsi, nil, nil, ki, &eEqLz)
+var sfdu3 = f("Action", &iwjkT, &mwjkT, nil, ke, &efdu3)
+var st7kI = f("BlockResponse", &i5tEz, &m5tEz, nil, ke, &et7kI)
+var spqFE = f("BlockOverrideDomain", &iDDfi, nil, nil, ks, &epqFE)
+var stD2E = f("BlockOverrideDnsType", &irFIs, &mrFIs, nil, ke, &etD2E)
+var s98E6 = f("BlockOverrideTtl", &iKrgl, nil, nil, ki, &e98E6)
+var sWXTC = f("Name", &iLDAO, nil, nil, ks, &eWXTC)
+var suCkZ = f("FirewallDomainRedirectionAction", &iugBA, &mugBA, nil, ke, &euCkZ)
+var sDRew = f("Qtype", &iHYis, nil, nil, ks, &eDRew)
+var sXpSv = f("DnsThreatProtection", &iRrRJ, &mRrRJ, nil, ke, &eXpSv)
+var sYzQF = f("ConfidenceThreshold", &iH4rB, &mH4rB, nil, ke, &eYzQF)
+var sfp7Q = f("FirewallRuleType", &iWRT2, &mWRT2, nil, kT, &efp7Q)
+var s1x0x = s(&i1x0x, nil, nil, ks, &e1x0x)
+var sppj1 = s(&ippj1, nil, nil, ks, &eppj1)
+var s9f1p = s(&i9f1p, &m9f1p, nil, kL, &e9f1p)
+var sOoVJ = f("member", &ivlpO, &mvlpO, nil, kT, &eOoVJ)
+var svlpO = s(&ivlpO, &mvlpO, nil, kT, &evlpO)
+var s1Hu7 = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &e1Hu7)
+var sOrbw = f("FirewallDomainListId", &ieUog, nil, nil, ks, &eOrbw)
+var sgxpz = f("FirewallThreatProtectionId", &ieUog, nil, nil, ks, &egxpz)
+var spA8G = f("Qtype", &iHYis, nil, nil, ks, &epA8G)
+var slrbE = s(&ilrbE, nil, nil, ks, &elrbE)
+var sKtJd = s(&iKtJd, nil, nil, ks, &eKtJd)
+var sHXbE = s(&iHXbE, nil, nil, kz, &eHXbE)
+var sRrRJ = s(&iRrRJ, &mRrRJ, nil, ke, &eRrRJ)
+var sNaLx = f("DGA", &pUnit, nil, nil, kT, &eNaLx)
+var sjeZ9 = f("DNS_TUNNELING", &pUnit, nil, nil, kT, &ejeZ9)
+var sff5T = f("DICTIONARY_DGA", &pUnit, nil, nil, kT, &eff5T)
+var sXDQ6 = s(&iXDQ6, &mXDQ6, nil, kT, &eXDQ6)
+var sSYe8 = f("Value", &iNkGe, nil, nil, ks, &eSYe8)
+var sNjlm = f("ConfidenceThreshold", &iH4rB, &mH4rB, nil, ke, &eNjlm)
+var sNkGe = s(&iNkGe, nil, nil, ks, &eNkGe)
+var sIfNo = s(&iIfNo, nil, nil, ks, &eIfNo)
+var s40gE = s(&i40gE, &m40gE, nil, ke, &e40gE)
+var s4bAx = f("THREAT", &pUnit, nil, nil, kT, &e4bAx)
+var sXTrU = f("CONTENT", &pUnit, nil, nil, kT, &eXTrU)
+var sEGrq = f("AUTOALLOWLIST", &pUnit, nil, nil, kT, &eEGrq)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sioYp = f("Name", &iaAOg, nil, nil, ks, &eioYp)
+var sezw1 = f("Values", &iCagl, &mCagl, nil, kL, &eezw1)
+var saAOg = s(&iaAOg, nil, nil, ks, &eaAOg)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kL, &e0Bz0)
+var sCgzy = f("member", &iq2Rq, &mq2Rq, nil, kT, &eCgzy)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, nil, ks, &egy5m)
+var sgDyw = s(&igDyw, &mgDyw, nil, kT, &egDyw)
+var smN9x = f("Category", &ioFQq, nil, nil, ks, &emN9x)
+var soFQq = s(&ioFQq, nil, nil, ks, &eoFQq)
+var sBdIX = s(&iBdIX, &mBdIX, nil, kT, &eBdIX)
+var sKeMJ = f("Category", &iyPvU, nil, nil, ks, &eKeMJ)
+var syPvU = s(&iyPvU, nil, nil, ks, &eyPvU)
+var sgkg7 = s(&igkg7, &mgkg7, nil, kT, &egkg7)
+var sSftx = f("Id", &ieUog, nil, nil, ks, &eSftx)
+var snv2T = f("ResourceId", &ieUog, nil, nil, ks, &env2T)
+var skEE6 = f("OwnerId", &iB6R6, nil, nil, ks, &ekEE6)
+var skfJo = f("FirewallFailOpen", &ifBtY, &mfBtY, nil, ke, &ekfJo)
+var sIBVU = s(&iIBVU, &mIBVU, nil, kL, &eIBVU)
+var svkrS = f("member", &igkg7, &mgkg7, nil, kT, &evkrS)
+var saQQT = s(&iaQQT, &maQQT, nil, ke, &eaQQT)
+var srFgp = f("REPLACE", &pUnit, nil, nil, kT, &erFgp)
+var sNMaq = s(&iNMaq, &mNMaq, nil, kT, &eNMaq)
+var szrQS = f("Id", &ieUog, nil, nil, ks, &ezrQS)
+var sEYFU = f("Arn", &ic9eP, nil, nil, ks, &eEYFU)
+var scaka = f("Name", &iLDAO, nil, nil, ks, &ecaka)
+var s07WS = f("DomainCount", &iBuOW, nil, nil, ki, &e07WS)
+var stBFV = f("Status", &i6T9H, &m6T9H, nil, ke, &etBFV)
+var sMmGQ = f("StatusMessage", &ibS30, nil, nil, ks, &eMmGQ)
+var sFWc9 = f("ManagedOwnerName", &izBbW, nil, nil, ks, &eFWc9)
+var sgfl3 = f("CreatorRequestId", &i1x0x, nil, nil, ks, &egfl3)
+var skIL1 = f("CreationTime", &iRO7o, nil, nil, ks, &ekIL1)
+var s1gOk = f("ModificationTime", &iRO7o, nil, nil, ks, &e1gOk)
+var sOLMP = f("Category", &iXNKW, nil, nil, ks, &eOLMP)
+var sQS2R = f("ManagedListType", &i40gE, &m40gE, nil, ke, &eQS2R)
+var syoow = s(&iyoow, &myoow, nil, kT, &eyoow)
+var s65kY = f("Id", &ieUog, nil, nil, ks, &e65kY)
+var s8vlO = f("Arn", &ic9eP, nil, nil, ks, &e8vlO)
+var sdGPs = f("Name", &iLDAO, nil, nil, ks, &edGPs)
+var sA9Bz = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eA9Bz)
+var sVibR = f("ManagedOwnerName", &izBbW, nil, nil, ks, &eVibR)
+var suv3s = f("ManagedListType", &i40gE, &m40gE, nil, ke, &euv3s)
+var sXTLV = f("Category", &iXNKW, nil, nil, ks, &eXTLV)
+var sJA9Q = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &eJA9Q)
+var sXltK = f("FirewallThreatProtectionId", &ieUog, nil, nil, ks, &eXltK)
+var sxRfO = f("Status", &i6T9H, &m6T9H, nil, ke, &exRfO)
+var suiqN = s(&iuiqN, &muiqN, nil, kL, &euiqN)
+var sHGX2 = f("member", &iyoow, &myoow, nil, kT, &eHGX2)
+var s6T9H = s(&i6T9H, &m6T9H, nil, ke, &e6T9H)
+var s8YTs = f("COMPLETE", &pUnit, nil, nil, kT, &e8YTs)
+var sSxcR = f("COMPLETE_IMPORT_FAILED", &pUnit, nil, nil, kT, &eSxcR)
+var sHz3M = f("IMPORTING", &pUnit, nil, nil, kT, &eHz3M)
+var sz8h6 = f("DELETING", &pUnit, nil, nil, kT, &ez8h6)
+var slUFj = f("UPDATING", &pUnit, nil, nil, kT, &elUFj)
+var sAQRO = s(&iAQRO, nil, nil, ks, &eAQRO)
+var sugBA = s(&iugBA, &mugBA, nil, ke, &eugBA)
+var sLe4W = f("INSPECT_REDIRECTION_DOMAIN", &pUnit, nil, nil, kT, &eLe4W)
+var sDr9o = f("TRUST_REDIRECTION_DOMAIN", &pUnit, nil, nil, kT, &eDr9o)
+var stsqb = s(&itsqb, &mtsqb, nil, kL, &etsqb)
+var sjNp6 = f("member", &iAQRO, nil, nil, ks, &ejNp6)
+var sCukc = s(&iCukc, &mCukc, nil, ke, &eCukc)
+var svKYB = f("OBSERVED", &pUnit, nil, nil, kT, &evKYB)
+var sb03e = f("ALLOWED", &pUnit, nil, nil, kT, &eb03e)
+var s8yq7 = f("DENIED", &pUnit, nil, nil, kT, &e8yq7)
+var smno1 = f("UNKNOWN", &pUnit, nil, nil, kT, &emno1)
+var smxp1 = s(&imxp1, &mmxp1, nil, ke, &emxp1)
+var sK0fD = f("OBSERVED", &pUnit, nil, nil, kT, &eK0fD)
+var sXreY = f("ALLOWED", &pUnit, nil, nil, kT, &eXreY)
+var s5Utt = f("DENIED", &pUnit, nil, nil, kT, &e5Utt)
+var sKMKq = s(&iKMKq, &mKMKq, nil, ke, &eKMKq)
+var sXDlL = f("ADD", &pUnit, nil, nil, kT, &eXDlL)
+var sLMZR = f("REMOVE", &pUnit, nil, nil, kT, &eLMZR)
+var shTu2 = f("REPLACE", &pUnit, nil, nil, kT, &ehTu2)
+var sHcMq = f("DENY", &pUnit, nil, nil, kT, &eHcMq)
+var sfBtY = s(&ifBtY, &mfBtY, nil, ke, &efBtY)
+var sihma = f("ENABLED", &pUnit, nil, nil, kT, &eihma)
+var sbKyL = f("DISABLED", &pUnit, nil, nil, kT, &ebKyL)
+var sJU5V = f("USE_LOCAL_RESOURCE_SETTING", &pUnit, nil, nil, kT, &eJU5V)
+var sG4PI = s(&iG4PI, &mG4PI, nil, kT, &eG4PI)
+var snDoU = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &enDoU)
+var sfI0u = f("FirewallDomainListId", &ieUog, nil, nil, ks, &efI0u)
+var sfKa0 = f("FirewallThreatProtectionId", &ieUog, nil, nil, ks, &efKa0)
+var sLZAc = f("Name", &iLDAO, nil, nil, ks, &eLZAc)
+var sInLC = f("Priority", &i4Jsi, nil, nil, ki, &eInLC)
+var sL5hY = f("Action", &iwjkT, &mwjkT, nil, ke, &eL5hY)
+var sR7vD = f("BlockResponse", &i5tEz, &m5tEz, nil, ke, &eR7vD)
+var s2WUO = f("BlockOverrideDomain", &iDDfi, nil, nil, ks, &e2WUO)
+var sVVBw = f("BlockOverrideDnsType", &irFIs, &mrFIs, nil, ke, &eVVBw)
+var sM4A8 = f("BlockOverrideTtl", &iBuOW, nil, nil, ki, &eM4A8)
+var shpDc = f("CreatorRequestId", &i1x0x, nil, nil, ks, &ehpDc)
+var skUgQ = f("CreationTime", &iRO7o, nil, nil, ks, &ekUgQ)
+var s61Cm = f("ModificationTime", &iRO7o, nil, nil, ks, &e61Cm)
+var sgbb9 = f("FirewallDomainRedirectionAction", &iugBA, &mugBA, nil, ke, &egbb9)
+var swe8J = f("Qtype", &iHYis, nil, nil, ks, &ewe8J)
+var svUNB = f("DnsThreatProtection", &iRrRJ, &mRrRJ, nil, ke, &evUNB)
+var slVRe = f("ConfidenceThreshold", &iH4rB, &mH4rB, nil, ke, &elVRe)
+var s1nmm = f("FirewallRuleType", &iWRT2, &mWRT2, nil, kT, &e1nmm)
+var s3sQj = f("Status", &ihZ9E, nil, nil, ks, &e3sQj)
+var sl5pL = f("StatusMessage", &in4kb, nil, nil, ks, &el5pL)
+var sYnAg = s(&iYnAg, &mYnAg, nil, kT, &eYnAg)
+var sxCK0 = f("DomainName", &iAQRO, nil, nil, ks, &exCK0)
+var sdTUr = f("DomainStatus", &iCukc, &mCukc, nil, ke, &edTUr)
+var stkyu = f("Last24HourRequests", &icMQI, nil, nil, kl, &etkyu)
+var sQpLg = f("TotalRequests", &icMQI, nil, nil, kl, &eQpLg)
+var sB0Pf = f("AddedTime", &iRO7o, nil, nil, ks, &eB0Pf)
+var scMQI = s(&icMQI, nil, nil, kl, &ecMQI)
+var sqQ4C = s(&iqQ4C, &mqQ4C, nil, kL, &eqQ4C)
+var s5SiP = f("member", &iYnAg, &mYnAg, nil, kT, &e5SiP)
+var s4nJz = s(&i4nJz, &m4nJz, nil, ke, &e4nJz)
+var suX6L = f("TIME_ADDED", &pUnit, nil, nil, kT, &euX6L)
+var swaGi = f("DAILY_TOTAL", &pUnit, nil, nil, kT, &ewaGi)
+var seXwe = f("TOTAL_REQUESTS", &pUnit, nil, nil, kT, &eeXwe)
+var sTOGQ = s(&iTOGQ, &mTOGQ, nil, ke, &eTOGQ)
+var sl6Nu = f("ASC", &pUnit, nil, nil, kT, &el6Nu)
+var sqJ5j = f("DESC", &pUnit, nil, nil, kT, &eqJ5j)
+var sltVG = s(&iltVG, &mltVG, nil, kT, &eltVG)
+var swEo1 = f("Id", &ieUog, nil, nil, ks, &ewEo1)
+var sai4E = f("Arn", &ic9eP, nil, nil, ks, &eai4E)
+var sr6QL = f("Name", &iLDAO, nil, nil, ks, &er6QL)
+var sju2D = f("RuleCount", &iBuOW, nil, nil, ki, &eju2D)
+var sijPH = f("Status", &i3Pw4, &m3Pw4, nil, ke, &eijPH)
+var spuLZ = f("StatusMessage", &ibS30, nil, nil, ks, &epuLZ)
+var sGBNm = f("OwnerId", &iB6R6, nil, nil, ks, &eGBNm)
+var sHvnz = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eHvnz)
+var stO3S = f("ShareStatus", &iaYu0, &maYu0, nil, ke, &etO3S)
+var shKWQ = f("CreationTime", &iRO7o, nil, nil, ks, &ehKWQ)
+var sj9ij = f("ModificationTime", &iRO7o, nil, nil, ks, &ej9ij)
+var stFvR = s(&itFvR, &mtFvR, nil, kT, &etFvR)
+var sEwd6 = f("Id", &ieUog, nil, nil, ks, &eEwd6)
+var s1s1p = f("Arn", &ic9eP, nil, nil, ks, &e1s1p)
+var sbg32 = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &ebg32)
+var sZbtB = f("VpcId", &ieUog, nil, nil, ks, &eZbtB)
+var sS4d0 = f("Name", &iLDAO, nil, nil, ks, &eS4d0)
+var spzOd = f("Priority", &i4Jsi, nil, nil, ki, &epzOd)
+var ssK6P = f("MutationProtection", &iEeo5, &mEeo5, nil, ke, &esK6P)
+var sMmSO = f("ManagedOwnerName", &izBbW, nil, nil, ks, &eMmSO)
+var sDsnx = f("Status", &in82s, &mn82s, nil, ke, &eDsnx)
+var sZRBE = f("StatusMessage", &ibS30, nil, nil, ks, &eZRBE)
+var sJ6xB = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eJ6xB)
+var sCAmg = f("CreationTime", &iRO7o, nil, nil, ks, &eCAmg)
+var srYWl = f("ModificationTime", &iRO7o, nil, nil, ks, &erYWl)
+var sdEGE = s(&idEGE, &mdEGE, nil, kL, &edEGE)
+var syul5 = f("member", &itFvR, &mtFvR, nil, kT, &eyul5)
+var sn82s = s(&in82s, &mn82s, nil, ke, &en82s)
+var spnZA = f("COMPLETE", &pUnit, nil, nil, kT, &epnZA)
+var sRi9D = f("DELETING", &pUnit, nil, nil, kT, &eRi9D)
+var szrMb = f("UPDATING", &pUnit, nil, nil, kT, &ezrMb)
+var sgoEr = s(&igoEr, &mgoEr, nil, kT, &egoEr)
+var smKxo = f("Id", &ieUog, nil, nil, ks, &emKxo)
+var shMlh = f("Arn", &ic9eP, nil, nil, ks, &ehMlh)
+var sAatX = f("Name", &iLDAO, nil, nil, ks, &eAatX)
+var s3fAP = f("OwnerId", &iB6R6, nil, nil, ks, &e3fAP)
+var s8lqJ = f("CreatorRequestId", &i1x0x, nil, nil, ks, &e8lqJ)
+var s3joO = f("ShareStatus", &iaYu0, &maYu0, nil, ke, &e3joO)
+var sN8hO = s(&iN8hO, &mN8hO, nil, kL, &eN8hO)
+var svGbF = f("member", &igoEr, &mgoEr, nil, kT, &evGbF)
+var s6r9e = s(&i6r9e, nil, nil, ks, &e6r9e)
+var s3Pw4 = s(&i3Pw4, &m3Pw4, nil, ke, &e3Pw4)
+var sv8Fz = f("COMPLETE", &pUnit, nil, nil, kT, &ev8Fz)
+var sZZMp = f("DELETING", &pUnit, nil, nil, kT, &eZZMp)
+var sPyyv = f("UPDATING", &pUnit, nil, nil, kT, &ePyyv)
+var sI7mL = s(&iI7mL, &mI7mL, nil, kL, &eI7mL)
+var s4kpO = f("member", &iG4PI, &mG4PI, nil, kT, &e4kpO)
+var shZ9E = s(&ihZ9E, nil, nil, ks, &ehZ9E)
+var sn4kb = s(&in4kb, nil, nil, ks, &en4kb)
+var sWRT2 = s(&iWRT2, &mWRT2, nil, kT, &eWRT2)
+var sn2rn = f("PartnerThreatProtection", &iH9wS, &mH9wS, nil, kT, &en2rn)
+var ssOgV = f("FirewallAdvancedContentCategory", &igDyw, &mgDyw, nil, kT, &esOgV)
+var slOUv = f("FirewallAdvancedThreatCategory", &iBdIX, &mBdIX, nil, kT, &elOUv)
+var skvHZ = f("DnsThreatProtection", &iXDQ6, &mXDQ6, nil, kT, &ekvHZ)
+var sAOYG = f("AutoAllowlist", &i6dHG, &m6dHG, nil, kT, &eAOYG)
+var s3QpC = s(&i3QpC, &m3QpC, nil, kT, &e3QpC)
+var svsJA = f("RuleType", &izwq8, nil, nil, ks, &evsJA)
+var spFGI = f("Value", &iTLa1, nil, nil, ks, &epFGI)
+var sFjjP = f("DisplayName", &iKtJd, nil, nil, ks, &eFjjP)
+var sYd6p = f("Description", &iBxRL, nil, nil, ks, &eYd6p)
+var smFOu = f("SubscriptionInfo", &ilwwJ, &mlwwJ, nil, kT, &emFOu)
+var sQU4U = s(&iQU4U, &mQU4U, nil, kL, &eQU4U)
+var saG19 = f("member", &i3QpC, &m3QpC, nil, kT, &eaG19)
+var seMBW = s(&ieMBW, nil, nil, ki, &eeMBW)
+var sERT7 = s(&iERT7, nil, nil, ki, &eERT7)
+var soRfl = s(&ioRfl, &moRfl, &t1, kT, &eoRfl)
+var stzui = f("Message", &i9iqi, nil, nil, ks, &etzui)
+var s5b4x = s(&i5b4x, &m5b4x, &t1, kT, &e5b4x)
+var sWWNk = f("Message", &iLdlk, nil, nil, ks, &eWWNk)
+var sYGNY = s(&iYGNY, &mYGNY, &t1, kT, &eYGNY)
+var slPnG = f("Message", &i9iqi, nil, nil, ks, &elPnG)
+var sXn4P = f("FieldName", &iLdlk, nil, nil, ks, &eXn4P)
+var spF39 = s(&ipF39, &mpF39, &t1, kT, &epF39)
+var sMBBz = f("Message", &i9iqi, nil, nil, ks, &eMBBz)
+var sZR0K = s(&iZR0K, &mZR0K, &t1, kT, &eZR0K)
+var siqIo = f("Message", &i9iqi, nil, nil, ks, &eiqIo)
+var seSpK = s(&ieSpK, &meSpK, &t1, kT, &eeSpK)
+var sVBgz = f("Message", &i9iqi, nil, nil, ks, &eVBgz)
+var svNFS = s(&ivNFS, nil, nil, ks, &evNFS)
+var s4ct4 = s(&i4ct4, nil, nil, ki, &e4ct4)
+var sUWQ0 = s(&iUWQ0, &mUWQ0, nil, kL, &eUWQ0)
+var sAPsz = f("member", &iq5uv, &mq5uv, nil, kT, &eAPsz)
+var sCNf4 = s(&iCNf4, &mCNf4, nil, kL, &eCNf4)
+var suU81 = f("member", &it7sB, &mt7sB, nil, kT, &euU81)
+var sq5uv = s(&iq5uv, &mq5uv, nil, kT, &eq5uv)
+var s5tjr = f("SubnetId", &ipeDF, nil, nil, ks, &e5tjr)
+var sHnQn = f("Ip", &ivNFS, nil, nil, ks, &eHnQn)
+var swl8i = f("Ipv6", &iTcyO, nil, nil, ks, &ewl8i)
+var st7sB = s(&it7sB, &mt7sB, nil, kT, &et7sB)
+var s5C1E = f("IpId", &ieUog, nil, nil, ks, &e5C1E)
+var soKWJ = f("SubnetId", &ipeDF, nil, nil, ks, &eoKWJ)
+var suULJ = f("Ip", &ivNFS, nil, nil, ks, &euULJ)
+var sQOLj = f("Ipv6", &iTcyO, nil, nil, ks, &eQOLj)
+var srA0r = f("Status", &ibh44, &mbh44, nil, ke, &erA0r)
+var sQ4PC = f("StatusMessage", &ibS30, nil, nil, ks, &eQ4PC)
+var s8I1O = f("CreationTime", &iRO7o, nil, nil, ks, &e8I1O)
+var sMizS = f("ModificationTime", &iRO7o, nil, nil, ks, &eMizS)
+var sbh44 = s(&ibh44, &mbh44, nil, ke, &ebh44)
+var sp0Dg = f("Creating", &pUnit, nil, nil, kT, &ep0Dg)
+var sEyF0 = f("FailedCreation", &pUnit, nil, nil, kT, &eEyF0)
+var s93Ct = f("FailedCreationInsufficientEC2CapacityInOutpost", &pUnit, nil, nil, kT, &e93Ct)
+var s8zbn = f("Attaching", &pUnit, nil, nil, kT, &e8zbn)
+var sxH9d = f("Attached", &pUnit, nil, nil, kT, &exH9d)
+var sPUn2 = f("RemapDetaching", &pUnit, nil, nil, kT, &ePUn2)
+var sNqXe = f("RemapAttaching", &pUnit, nil, nil, kT, &eNqXe)
+var sLeqD = f("Detaching", &pUnit, nil, nil, kT, &eLeqD)
+var swKJd = f("FailedResourceGone", &pUnit, nil, nil, kT, &ewKJd)
+var sS3z8 = f("Deleting", &pUnit, nil, nil, kT, &eS3z8)
+var sP972 = f("DeleteFailedFasExpired", &pUnit, nil, nil, kT, &eP972)
+var s5eK4 = f("Updating", &pUnit, nil, nil, kT, &e5eK4)
+var s8Ald = f("UpdateFailed", &pUnit, nil, nil, kT, &e8Ald)
+var s1AUF = f("Isolated", &pUnit, nil, nil, kT, &e1AUF)
+var sPwqT = s(&iPwqT, &mPwqT, nil, kT, &ePwqT)
+var sg0bl = f("IpId", &ieUog, nil, nil, ks, &eg0bl)
+var sra4A = f("SubnetId", &ipeDF, nil, nil, ks, &era4A)
+var seGWh = f("Ip", &ivNFS, nil, nil, ks, &eeGWh)
+var syrZY = f("Ipv6", &iTcyO, nil, nil, ks, &eyrZY)
+var sTcyO = s(&iTcyO, nil, nil, ks, &eTcyO)
+var sOzYC = s(&iOzYC, nil, nil, kz, &eOzYC)
+var seC8n = s(&ieC8n, &meC8n, &t1, kT, &eeC8n)
+var sSrIW = f("Message", &iLdlk, nil, nil, ks, &eSrIW)
+var sczXH = f("ResourceType", &iLdlk, nil, nil, ks, &eczXH)
+var sfFiU = s(&ifFiU, nil, nil, ki, &efFiU)
+var sG9ke = s(&iG9ke, nil, nil, ki, &eG9ke)
+var spQVt = s(&ipQVt, &mpQVt, nil, kT, &epQVt)
+var sbiYk = f("DomainStatus", &imxp1, &mmxp1, nil, ke, &ebiYk)
+var sNkYH = f("SortBy", &i4nJz, &m4nJz, nil, ke, &eNkYH)
+var snEld = f("SortOrder", &iTOGQ, &mTOGQ, nil, ke, &enEld)
+var shGHW = f("DomainNameFilter", &iAQRO, nil, nil, ks, &ehGHW)
+var sG8Pk = s(&iG8Pk, nil, nil, ki, &eG8Pk)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEeo5 = s(&iEeo5, &mEeo5, nil, ke, &eEeo5)
+var sFEWJ = f("ENABLED", &pUnit, nil, nil, kT, &eFEWJ)
+var ssSi1 = f("DISABLED", &pUnit, nil, nil, kT, &esSi1)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soUxu = s(&ioUxu, nil, nil, ks, &eoUxu)
+var sObJu = s(&iObJu, nil, nil, ks, &eObJu)
+var sqnYh = s(&iqnYh, &mqnYh, nil, kT, &eqnYh)
+var swIsW = f("Arn", &ic9eP, nil, nil, ks, &ewIsW)
+var sJX27 = f("CreationTime", &iRO7o, nil, nil, ks, &eJX27)
+var s7j7m = f("ModificationTime", &iRO7o, nil, nil, ks, &e7j7m)
+var sOZpB = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eOZpB)
+var sYhwi = f("Id", &ieUog, nil, nil, ks, &eYhwi)
+var szKOh = f("InstanceCount", &iERT7, nil, nil, ki, &ezKOh)
+var s4pib = f("PreferredInstanceType", &iObJu, nil, nil, ks, &e4pib)
+var snQFa = f("Name", &i8S2k, nil, nil, ks, &enQFa)
+var ssbwV = f("Status", &iA02g, &mA02g, nil, ke, &esbwV)
+var sCgVn = f("StatusMessage", &ihZBs, nil, nil, ks, &eCgVn)
+var sP7Tj = f("OutpostArn", &ioUxu, nil, nil, ks, &eP7Tj)
+var sMtyf = s(&iMtyf, &mMtyf, nil, kL, &eMtyf)
+var se0G4 = f("member", &iqnYh, &mqnYh, nil, kT, &ee0G4)
+var s8S2k = s(&i8S2k, nil, nil, ks, &e8S2k)
+var sA02g = s(&iA02g, &mA02g, nil, ke, &eA02g)
+var sED7f = f("CREATING", &pUnit, nil, nil, kT, &eED7f)
+var sFlrs = f("OPERATIONAL", &pUnit, nil, nil, kT, &eFlrs)
+var s0c5M = f("UPDATING", &pUnit, nil, nil, kT, &e0c5M)
+var s5kd3 = f("DELETING", &pUnit, nil, nil, kT, &e5kd3)
+var skUG3 = f("ACTION_NEEDED", &pUnit, nil, nil, kT, &ekUG3)
+var sx7eJ = f("FAILED_CREATION", &pUnit, nil, nil, kT, &ex7eJ)
+var sI924 = f("FAILED_DELETION", &pUnit, nil, nil, kT, &eI924)
+var shZBs = s(&ihZBs, nil, nil, ks, &ehZBs)
+var sH9wS = s(&iH9wS, &mH9wS, nil, kT, &eH9wS)
+var skXQF = f("Partner", &imPLs, nil, nil, ks, &ekXQF)
+var smPLs = s(&imPLs, nil, nil, ks, &emPLs)
+var sG7Zg = s(&iG7Zg, nil, nil, ki, &eG7Zg)
+var s4Jsi = s(&i4Jsi, nil, nil, ki, &e4Jsi)
+var skokM = s(&ikokM, nil, nil, ks, &ekokM)
+var sfxsP = s(&ifxsP, &mfxsP, nil, ke, &efxsP)
+var se1YY = f("DOH", &pUnit, nil, nil, kT, &ee1YY)
+var sVqeS = f("DO53", &pUnit, nil, nil, kT, &eVqeS)
+var s9ihB = f("DOHFIPS", &pUnit, nil, nil, kT, &e9ihB)
+var szNo6 = s(&izNo6, &mzNo6, nil, kL, &ezNo6)
+var smUiU = f("member", &ifxsP, &mfxsP, nil, ke, &emUiU)
+var sHYis = s(&iHYis, nil, nil, ks, &eHYis)
+var sNdqB = s(&iNdqB, &mNdqB, nil, ke, &eNdqB)
+var szwtH = f("Enabling", &pUnit, nil, nil, kT, &ezwtH)
+var sslnC = f("Enabled", &pUnit, nil, nil, kT, &eslnC)
+var sYWVq = f("Disabling", &pUnit, nil, nil, kT, &eYWVq)
+var szp7i = f("Disabled", &pUnit, nil, nil, kT, &ezp7i)
+var siJB5 = f("UpdatingToUseLocalResourceSetting", &pUnit, nil, nil, kT, &eiJB5)
+var sYlc6 = f("UseLocalResourceSetting", &pUnit, nil, nil, kT, &eYlc6)
+var sdzfA = s(&idzfA, &mdzfA, nil, kT, &edzfA)
+var s5Nky = f("Id", &ieUog, nil, nil, ks, &e5Nky)
+var sy79v = f("ResourceId", &ieUog, nil, nil, ks, &ey79v)
+var sj0wh = f("OwnerId", &iB6R6, nil, nil, ks, &ej0wh)
+var sPKsw = f("AutodefinedReverse", &iNdqB, &mNdqB, nil, ke, &ePKsw)
+var srNys = s(&irNys, &mrNys, nil, kL, &erNys)
+var swWKg = f("member", &idzfA, &mdzfA, nil, kT, &ewWKg)
+var sHE2X = s(&iHE2X, &mHE2X, nil, kT, &eHE2X)
+var sDtDn = f("Id", &ieUog, nil, nil, ks, &eDtDn)
+var s4egh = f("OwnerId", &iB6R6, nil, nil, ks, &e4egh)
+var snBiO = f("ResourceId", &ieUog, nil, nil, ks, &enBiO)
+var sFPAX = f("ValidationStatus", &iAxBm, &mAxBm, nil, ke, &eFPAX)
+var sI9gL = s(&iI9gL, &mI9gL, nil, kL, &eI9gL)
+var sFRh2 = f("member", &iHE2X, &mHE2X, nil, kT, &eFRh2)
+var sAxBm = s(&iAxBm, &mAxBm, nil, ke, &eAxBm)
+var sQgMX = f("Enabling", &pUnit, nil, nil, kT, &eQgMX)
+var sZY6G = f("Enabled", &pUnit, nil, nil, kT, &eZY6G)
+var sgPKN = f("Disabling", &pUnit, nil, nil, kT, &egPKN)
+var sL4IN = f("Disabled", &pUnit, nil, nil, kT, &eL4IN)
+var stuMs = f("UpdateToUseLocalResourceSetting", &pUnit, nil, nil, kT, &etuMs)
+var squCB = f("UseLocalResourceSetting", &pUnit, nil, nil, kT, &equCB)
+var spxVD = s(&ipxVD, &mpxVD, nil, kT, &epxVD)
+var sLgKz = f("Id", &ieUog, nil, nil, ks, &eLgKz)
+var sawE2 = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eawE2)
+var sOp0g = f("Arn", &ic9eP, nil, nil, ks, &eOp0g)
+var sc0N2 = f("Name", &iLDAO, nil, nil, ks, &ec0N2)
+var sY1bu = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eY1bu)
+var shjH9 = f("Direction", &iBl5t, &mBl5t, nil, ke, &ehjH9)
+var svI7Y = f("IpAddressCount", &i4ct4, nil, nil, ki, &evI7Y)
+var sHjDf = f("HostVPCId", &ieUog, nil, nil, ks, &eHjDf)
+var sHiUh = f("Status", &idS0b, &mdS0b, nil, ke, &eHiUh)
+var s592k = f("StatusMessage", &ibS30, nil, nil, ks, &e592k)
+var s8BJx = f("CreationTime", &iRO7o, nil, nil, ks, &e8BJx)
+var sWCI7 = f("ModificationTime", &iRO7o, nil, nil, ks, &eWCI7)
+var swKCE = f("OutpostArn", &ioUxu, nil, nil, ks, &ewKCE)
+var s0dva = f("PreferredInstanceType", &iObJu, nil, nil, ks, &e0dva)
+var sSxyd = f("ResolverEndpointType", &icKMX, &mcKMX, nil, ke, &eSxyd)
+var sH4h0 = f("Protocols", &izNo6, &mzNo6, nil, kL, &eH4h0)
+var sVDp8 = f("RniEnhancedMetricsEnabled", &iw0Jk, nil, nil, kz, &eVDp8)
+var sCdFp = f("TargetNameServerMetricsEnabled", &iNQTa, nil, nil, kz, &eCdFp)
+var sY6Ry = f("Dns64Enabled", &iHXbE, nil, nil, kz, &eY6Ry)
+var sPtlH = f("Ipv6InternetAccessEnabled", &iOzYC, nil, nil, kz, &ePtlH)
+var sBl5t = s(&iBl5t, &mBl5t, nil, ke, &eBl5t)
+var sPj3B = f("Inbound", &pUnit, nil, nil, kT, &ePj3B)
+var spBo9 = f("Outbound", &pUnit, nil, nil, kT, &epBo9)
+var sdHdH = f("InboundDelegation", &pUnit, nil, nil, kT, &edHdH)
+var sAFPJ = s(&iAFPJ, &mAFPJ, nil, kL, &eAFPJ)
+var shJWF = f("member", &ipxVD, &mpxVD, nil, kT, &ehJWF)
+var sdS0b = s(&idS0b, &mdS0b, nil, ke, &edS0b)
+var scZ4Z = f("Creating", &pUnit, nil, nil, kT, &ecZ4Z)
+var s7WPp = f("Operational", &pUnit, nil, nil, kT, &e7WPp)
+var sF1GM = f("Updating", &pUnit, nil, nil, kT, &eF1GM)
+var sAKFs = f("AutoRecovering", &pUnit, nil, nil, kT, &eAKFs)
+var sOxQm = f("ActionNeeded", &pUnit, nil, nil, kT, &eOxQm)
+var sw4qT = f("Deleting", &pUnit, nil, nil, kT, &ew4qT)
+var scKMX = s(&icKMX, &mcKMX, nil, ke, &ecKMX)
+var stoiw = f("IPV6", &pUnit, nil, nil, kT, &etoiw)
+var so3W9 = f("IPV4", &pUnit, nil, nil, kT, &eo3W9)
+var sLm91 = f("DUALSTACK", &pUnit, nil, nil, kT, &eLm91)
+var sbbZF = s(&ibbZF, &mbbZF, nil, kT, &ebbZF)
+var s280N = f("Id", &ieUog, nil, nil, ks, &e280N)
+var sNGjp = f("OwnerId", &iB6R6, nil, nil, ks, &eNGjp)
+var sRrii = f("Status", &iQdnn, &mQdnn, nil, ke, &eRrii)
+var sd125 = f("ShareStatus", &iaYu0, &maYu0, nil, ke, &ed125)
+var sSJ3l = f("AssociationCount", &iLJM3, nil, nil, ki, &eSJ3l)
+var sw8gz = f("Arn", &ic9eP, nil, nil, ks, &ew8gz)
+var sgMp9 = f("Name", &idIVZ, nil, nil, ks, &egMp9)
+var sbsvE = f("DestinationArn", &ilrbE, nil, nil, ks, &ebsvE)
+var s8cXb = f("CreatorRequestId", &i1x0x, nil, nil, ks, &e8cXb)
+var sYtOz = f("CreationTime", &iRO7o, nil, nil, ks, &eYtOz)
+var s2QMn = s(&i2QMn, &m2QMn, nil, kT, &e2QMn)
+var sqRTL = f("Id", &ieUog, nil, nil, ks, &eqRTL)
+var sXVND = f("ResolverQueryLogConfigId", &ieUog, nil, nil, ks, &eXVND)
+var sSQji = f("ResourceId", &ieUog, nil, nil, ks, &eSQji)
+var spH7V = f("Status", &iJdAV, &mJdAV, nil, ke, &epH7V)
+var s9mNB = f("Error", &i3sKk, &m3sKk, nil, ke, &e9mNB)
+var s0zrH = f("ErrorMessage", &iuEdB, nil, nil, ks, &e0zrH)
+var s0Oj7 = f("CreationTime", &iRO7o, nil, nil, ks, &e0Oj7)
+var s3sKk = s(&i3sKk, &m3sKk, nil, ke, &e3sKk)
+var sLUz6 = f("None", &pUnit, nil, nil, kT, &eLUz6)
+var sGcmE = f("DestinationNotFound", &pUnit, nil, nil, kT, &eGcmE)
+var szcd9 = f("AccessDenied", &pUnit, nil, nil, kT, &ezcd9)
+var snVVf = f("InternalServiceError", &pUnit, nil, nil, kT, &enVVf)
+var suEdB = s(&iuEdB, nil, nil, ks, &euEdB)
+var sCh16 = s(&iCh16, &mCh16, nil, kL, &eCh16)
+var sJvRa = f("member", &i2QMn, &m2QMn, nil, kT, &eJvRa)
+var sJdAV = s(&iJdAV, &mJdAV, nil, ke, &eJdAV)
+var sgylr = f("Creating", &pUnit, nil, nil, kT, &egylr)
+var sHt7i = f("Active", &pUnit, nil, nil, kT, &eHt7i)
+var snxSJ = f("ActionNeeded", &pUnit, nil, nil, kT, &enxSJ)
+var sEdDr = f("Deleting", &pUnit, nil, nil, kT, &eEdDr)
+var sedEL = f("Failed", &pUnit, nil, nil, kT, &eedEL)
+var s9823 = s(&i9823, &m9823, nil, kL, &e9823)
+var sWSOx = f("member", &ibbZF, &mbbZF, nil, kT, &eWSOx)
+var sdIVZ = s(&idIVZ, nil, nil, ks, &edIVZ)
+var sMW46 = s(&iMW46, nil, nil, ks, &eMW46)
+var sQdnn = s(&iQdnn, &mQdnn, nil, ke, &eQdnn)
+var sBMo9 = f("Creating", &pUnit, nil, nil, kT, &eBMo9)
+var sLWzs = f("Created", &pUnit, nil, nil, kT, &eLWzs)
+var sHD8V = f("Deleting", &pUnit, nil, nil, kT, &eHD8V)
+var ss3oB = f("Failed", &pUnit, nil, nil, kT, &es3oB)
+var sZ75x = s(&iZ75x, &mZ75x, nil, kT, &eZ75x)
+var swTtQ = f("Id", &ieUog, nil, nil, ks, &ewTtQ)
+var sXkuR = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eXkuR)
+var sqIxe = f("Arn", &ic9eP, nil, nil, ks, &eqIxe)
+var sglne = f("DomainName", &ivlIr, nil, nil, ks, &eglne)
+var scl2g = f("Status", &iLzdN, &mLzdN, nil, ke, &ecl2g)
+var sKv2Y = f("StatusMessage", &ibS30, nil, nil, ks, &eKv2Y)
+var smdOZ = f("RuleType", &ijqAl, &mjqAl, nil, ke, &emdOZ)
+var sSk2o = f("Name", &iLDAO, nil, nil, ks, &eSk2o)
+var sur0J = f("TargetIps", &iU1yW, &mU1yW, nil, kL, &eur0J)
+var su2JL = f("ResolverEndpointId", &ieUog, nil, nil, ks, &eu2JL)
+var sYVtx = f("OwnerId", &iB6R6, nil, nil, ks, &eYVtx)
+var sLQyK = f("ShareStatus", &iaYu0, &maYu0, nil, ke, &eLQyK)
+var sisV6 = f("CreationTime", &iRO7o, nil, nil, ks, &eisV6)
+var sOwLg = f("ModificationTime", &iRO7o, nil, nil, ks, &eOwLg)
+var sI6j0 = f("DelegationRecord", &ippj1, nil, nil, ks, &eI6j0)
+var sy0qO = s(&iy0qO, &my0qO, nil, kT, &ey0qO)
+var sMFfI = f("Id", &ieUog, nil, nil, ks, &eMFfI)
+var sAFj5 = f("ResolverRuleId", &ieUog, nil, nil, ks, &eAFj5)
+var szTHG = f("Name", &iLDAO, nil, nil, ks, &ezTHG)
+var sjo2K = f("VPCId", &ieUog, nil, nil, ks, &ejo2K)
+var sTSth = f("Status", &ixiHC, &mxiHC, nil, ke, &eTSth)
+var s6jcT = f("StatusMessage", &ibS30, nil, nil, ks, &e6jcT)
+var sNnal = s(&iNnal, &mNnal, nil, kL, &eNnal)
+var sigKW = f("member", &iy0qO, &my0qO, nil, kT, &eigKW)
+var sxiHC = s(&ixiHC, &mxiHC, nil, ke, &exiHC)
+var sum5p = f("Creating", &pUnit, nil, nil, kT, &eum5p)
+var sroU1 = f("Complete", &pUnit, nil, nil, kT, &eroU1)
+var sNGdo = f("Deleting", &pUnit, nil, nil, kT, &eNGdo)
+var s4od3 = f("Failed", &pUnit, nil, nil, kT, &e4od3)
+var swLhT = f("Overridden", &pUnit, nil, nil, kT, &ewLhT)
+var slVm7 = s(&ilVm7, &mlVm7, nil, kT, &elVm7)
+var sNIe6 = f("Name", &iLDAO, nil, nil, ks, &eNIe6)
+var sINcq = f("TargetIps", &iU1yW, &mU1yW, nil, kL, &eINcq)
+var ssRCI = f("ResolverEndpointId", &ieUog, nil, nil, ks, &esRCI)
+var sQRn7 = s(&iQRn7, nil, nil, ks, &eQRn7)
+var sugSj = s(&iugSj, &mugSj, nil, kL, &eugSj)
+var sC2TC = f("member", &iZ75x, &mZ75x, nil, kT, &eC2TC)
+var sLzdN = s(&iLzdN, &mLzdN, nil, ke, &eLzdN)
+var sjvqZ = f("Complete", &pUnit, nil, nil, kT, &ejvqZ)
+var sOnKw = f("Deleting", &pUnit, nil, nil, kT, &eOnKw)
+var sLOwq = f("Updating", &pUnit, nil, nil, kT, &eLOwq)
+var sIxCB = f("Failed", &pUnit, nil, nil, kT, &eIxCB)
+var snCBK = s(&inCBK, &mnCBK, &t1, kT, &enCBK)
+var suSfW = f("Message", &iLdlk, nil, nil, ks, &euSfW)
+var st6GG = f("ResourceType", &iLdlk, nil, nil, ks, &et6GG)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sLBAp = s(&iLBAp, &mLBAp, &t1, kT, &eLBAp)
+var sZKgt = f("Message", &iLdlk, nil, nil, ks, &eZKgt)
+var s8NoN = f("ResourceType", &iLdlk, nil, nil, ks, &e8NoN)
+var svunP = s(&ivunP, &mvunP, &t1, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var szgDS = f("ResourceType", &iLdlk, nil, nil, ks, &ezgDS)
+var sZr70 = s(&iZr70, &mZr70, &t1, kT, &eZr70)
+var si6KE = f("Message", &iLdlk, nil, nil, ks, &ei6KE)
+var sO1Eu = f("ResourceType", &iLdlk, nil, nil, ks, &eO1Eu)
+var sRO7o = s(&iRO7o, nil, nil, ks, &eRO7o)
+var sw0Jk = s(&iw0Jk, nil, nil, kz, &ew0Jk)
+var sBxRL = s(&iBxRL, nil, nil, ks, &eBxRL)
+var szwq8 = s(&izwq8, nil, nil, ks, &ezwq8)
+var sjqAl = s(&ijqAl, &mjqAl, nil, ke, &ejqAl)
+var sAkAx = f("Forward", &pUnit, nil, nil, kT, &eAkAx)
+var sN9m9 = f("System", &pUnit, nil, nil, kT, &eN9m9)
+var svvmj = f("Recursive", &pUnit, nil, nil, kT, &evvmj)
+var sotYT = f("Delegate", &pUnit, nil, nil, kT, &eotYT)
+var sTLa1 = s(&iTLa1, nil, nil, ks, &eTLa1)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &ieUog, nil, nil, ks, &e0WCH)
+var sDPq7 = s(&iDPq7, nil, nil, ks, &eDPq7)
+var szBbW = s(&izBbW, nil, nil, ks, &ezBbW)
+var s0a0b = s(&i0a0b, &m0a0b, &t1, kT, &e0a0b)
+var sCqnO = f("Message", &i9iqi, nil, nil, ks, &eCqnO)
+var saYu0 = s(&iaYu0, &maYu0, nil, ke, &eaYu0)
+var s6tYg = f("NotShared", &pUnit, nil, nil, kT, &e6tYg)
+var sAkoD = f("SharedWithMe", &pUnit, nil, nil, kT, &eAkoD)
+var sRulB = f("SharedByMe", &pUnit, nil, nil, kT, &eRulB)
+var s7o4H = s(&i7o4H, nil, nil, ks, &e7o4H)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var sVErt = f("Ascending", &pUnit, nil, nil, kT, &eVErt)
+var szZP5 = f("Descending", &pUnit, nil, nil, kT, &ezZP5)
+var sbS30 = s(&ibS30, nil, nil, ks, &ebS30)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var slwwJ = s(&ilwwJ, &mlwwJ, nil, kT, &elwwJ)
+var spgoo = f("VendorName", &izGIy, nil, nil, ks, &epgoo)
+var sLsr7 = f("ProductId", &ikokM, nil, nil, ks, &eLsr7)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sERFj = s(&iERFj, &mERFj, nil, kT, &eERFj)
+var sPFRT = f("Ip", &ivNFS, nil, nil, ks, &ePFRT)
+var s6z4L = f("Port", &iG7Zg, nil, nil, ki, &e6z4L)
+var sknbb = f("Ipv6", &iTcyO, nil, nil, ks, &eknbb)
+var s2mMS = f("Protocol", &ifxsP, &mfxsP, nil, ke, &e2mMS)
+var s79NU = f("ServerNameIndication", &iDPq7, nil, nil, ks, &e79NU)
+var sU1yW = s(&iU1yW, &mU1yW, nil, kL, &eU1yW)
+var sb1iz = f("member", &iERFj, &mERFj, nil, kT, &eb1iz)
+var sNQTa = s(&iNQTa, nil, nil, kz, &eNQTa)
+var sOkKV = s(&iOkKV, &mOkKV, &t1, kT, &eOkKV)
+var smGb8 = f("Message", &i9iqi, nil, nil, ks, &emGb8)
+var sM3xG = s(&iM3xG, &mM3xG, &t1, kT, &eM3xG)
+var slLk8 = f("Message", &i9iqi, nil, nil, ks, &elLk8)
+var sBuOW = s(&iBuOW, nil, nil, ki, &eBuOW)
+var sib8n = s(&iib8n, &mib8n, nil, kL, &eib8n)
+var sbszs = f("member", &iRwT0, &mRwT0, nil, kT, &ebszs)
+var sRwT0 = s(&iRwT0, &mRwT0, nil, kT, &eRwT0)
+var sxZyl = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &exZyl)
+var sDhWC = f("FirewallDomainListId", &ieUog, nil, nil, ks, &eDhWC)
+var sdUrh = f("FirewallThreatProtectionId", &ieUog, nil, nil, ks, &edUrh)
+var sy6Qy = f("Priority", &i4Jsi, nil, nil, ki, &ey6Qy)
+var s25Ca = f("Action", &iwjkT, &mwjkT, nil, ke, &e25Ca)
+var siIPJ = f("BlockResponse", &i5tEz, &m5tEz, nil, ke, &eiIPJ)
+var sUdZo = f("BlockOverrideDomain", &iDDfi, nil, nil, ks, &eUdZo)
+var sn5aX = f("BlockOverrideDnsType", &irFIs, &mrFIs, nil, ke, &en5aX)
+var s6Ia5 = f("BlockOverrideTtl", &iKrgl, nil, nil, ki, &e6Ia5)
+var svP7J = f("Name", &iLDAO, nil, nil, ks, &evP7J)
+var sMBwi = f("FirewallDomainRedirectionAction", &iugBA, &mugBA, nil, ke, &eMBwi)
+var sM8Q4 = f("Qtype", &iHYis, nil, nil, ks, &eM8Q4)
+var s1VpB = f("DnsThreatProtection", &iRrRJ, &mRrRJ, nil, ke, &e1VpB)
+var sULJg = f("ConfidenceThreshold", &iH4rB, &mH4rB, nil, ke, &eULJg)
+var sHrDI = f("FirewallRuleType", &iWRT2, &mWRT2, nil, kT, &eHrDI)
+var sQbXC = s(&iQbXC, &mQbXC, nil, kT, &eQbXC)
+var skUeL = f("IpId", &ieUog, nil, nil, ks, &ekUeL)
+var sV73m = f("Ipv6", &iTcyO, nil, nil, ks, &eV73m)
+var srMcf = s(&irMcf, &mrMcf, nil, kL, &erMcf)
+var sCfgR = f("member", &iQbXC, &mQbXC, nil, kT, &eCfgR)
+var sJ1yK = s(&iJ1yK, &mJ1yK, nil, ke, &eJ1yK)
+var s1BxV = f("ENABLE", &pUnit, nil, nil, kT, &e1BxV)
+var slKFc = f("DISABLE", &pUnit, nil, nil, kT, &elKFc)
+var s8mtR = f("USE_LOCAL_RESOURCE_SETTING", &pUnit, nil, nil, kT, &e8mtR)
+var sOfYK = s(&iOfYK, &mOfYK, &t1, kT, &eOfYK)
+var sd9Ix = f("Message", &i9iqi, nil, nil, ks, &ed9Ix)
+var szGIy = s(&izGIy, nil, nil, ks, &ezGIy)
+var sEWPC = s(&iEWPC, &mEWPC, nil, kT, &eEWPC)
+var slNsn = f("CreatorRequestId", &i1x0x, nil, nil, ks, &elNsn)
+var sHyto = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &eHyto)
+var sMjOT = f("VpcId", &ieUog, nil, nil, ks, &eMjOT)
+var sKHSw = f("Priority", &i4Jsi, nil, nil, ki, &eKHSw)
+var saEd5 = f("Name", &iLDAO, nil, nil, ks, &eaEd5)
+var sbkom = f("MutationProtection", &iEeo5, &mEeo5, nil, ke, &ebkom)
+var sc1aW = f("Tags", &ivT8A, &mvT8A, nil, kL, &ec1aW)
+var s0j4C = s(&i0j4C, &m0j4C, nil, kT, &e0j4C)
+var s7SYV = f("FirewallRuleGroupAssociation", &itFvR, &mtFvR, nil, kT, &e7SYV)
+var stNeG = s(&itNeG, &mtNeG, nil, kT, &etNeG)
+var s3X7q = f("ResolverEndpointId", &ieUog, nil, nil, ks, &e3X7q)
+var sXRuL = f("IpAddress", &iPwqT, &mPwqT, nil, kT, &eXRuL)
+var sGPuv = s(&iGPuv, &mGPuv, nil, kT, &eGPuv)
+var sIaKd = f("ResolverEndpoint", &ipxVD, &mpxVD, nil, kT, &eIaKd)
+var s4v5B = s(&i4v5B, &m4v5B, nil, kT, &e4v5B)
+var swBFE = f("ResolverQueryLogConfigId", &ieUog, nil, nil, ks, &ewBFE)
+var s84bz = f("ResourceId", &ieUog, nil, nil, ks, &e84bz)
+var siwdv = s(&iiwdv, &miwdv, nil, kT, &eiwdv)
+var sTNwW = f("ResolverQueryLogConfigAssociation", &i2QMn, &m2QMn, nil, kT, &eTNwW)
+var ss273 = s(&is273, &ms273, nil, kT, &es273)
+var sH4SL = f("ResolverRuleId", &ieUog, nil, nil, ks, &eH4SL)
+var s9YbX = f("Name", &iLDAO, nil, nil, ks, &e9YbX)
+var sHmvW = f("VPCId", &ieUog, nil, nil, ks, &eHmvW)
+var s5GkQ = s(&i5GkQ, &m5GkQ, nil, kT, &e5GkQ)
+var sMdgi = f("ResolverRuleAssociation", &iy0qO, &my0qO, nil, kT, &eMdgi)
+var sRaxn = s(&iRaxn, &mRaxn, nil, kT, &eRaxn)
+var soMgR = f("CreateFirewallRuleEntries", &iW3Ke, &mW3Ke, nil, kL, &eoMgR)
+var s0JWo = s(&i0JWo, &m0JWo, nil, kT, &e0JWo)
+var sY2f5 = f("CreatedFirewallRules", &iI7mL, &mI7mL, nil, kL, &eY2f5)
+var sfd07 = f("CreateErrors", &i6w9f, &m6w9f, nil, kL, &efd07)
+var s11Py = s(&i11Py, &m11Py, nil, kT, &e11Py)
+var s9kXk = f("DeleteFirewallRuleEntries", &i9f1p, &m9f1p, nil, kL, &e9kXk)
+var s0vA8 = s(&i0vA8, &m0vA8, nil, kT, &e0vA8)
+var saS19 = f("DeletedFirewallRules", &iI7mL, &mI7mL, nil, kL, &eaS19)
+var sBkNt = f("DeleteErrors", &iuS0k, &muS0k, nil, kL, &eBkNt)
+var sXIQy = s(&iXIQy, &mXIQy, nil, kT, &eXIQy)
+var so2qK = f("UpdateFirewallRuleEntries", &iib8n, &mib8n, nil, kL, &eo2qK)
+var sMKN7 = s(&iMKN7, &mMKN7, nil, kT, &eMKN7)
+var sesmC = f("UpdatedFirewallRules", &iI7mL, &mI7mL, nil, kL, &eesmC)
+var s3v1U = f("UpdateErrors", &iOhde, &mOhde, nil, kL, &e3v1U)
+var szCOz = s(&izCOz, &mzCOz, nil, kT, &ezCOz)
+var sk54T = f("CreatorRequestId", &i1x0x, nil, nil, ks, &ek54T)
+var siWdH = f("Name", &iLDAO, nil, nil, ks, &eiWdH)
+var s25RV = f("Tags", &ivT8A, &mvT8A, nil, kL, &e25RV)
+var sx1SP = s(&ix1SP, &mx1SP, nil, kT, &ex1SP)
+var sPmGJ = f("FirewallDomainList", &iNMaq, &mNMaq, nil, kT, &ePmGJ)
+var spSj1 = s(&ipSj1, &mpSj1, nil, kT, &epSj1)
+var saUmu = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eaUmu)
+var sRv5n = f("Name", &iLDAO, nil, nil, ks, &eRv5n)
+var sXhvW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXhvW)
+var spkfa = s(&ipkfa, &mpkfa, nil, kT, &epkfa)
+var sfbxJ = f("FirewallRuleGroup", &iltVG, &mltVG, nil, kT, &efbxJ)
+var sfNoI = s(&ifNoI, &mfNoI, nil, kT, &efNoI)
+var sNPTX = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eNPTX)
+var sv3dE = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &ev3dE)
+var sA3QA = f("FirewallDomainListId", &ieUog, nil, nil, ks, &eA3QA)
+var sXo2t = f("Priority", &i4Jsi, nil, nil, ki, &eXo2t)
+var smK2r = f("Action", &iwjkT, &mwjkT, nil, ke, &emK2r)
+var siTgp = f("BlockResponse", &i5tEz, &m5tEz, nil, ke, &eiTgp)
+var sDBph = f("BlockOverrideDomain", &iDDfi, nil, nil, ks, &eDBph)
+var s85hO = f("BlockOverrideDnsType", &irFIs, &mrFIs, nil, ke, &e85hO)
+var soV2N = f("BlockOverrideTtl", &iKrgl, nil, nil, ki, &eoV2N)
+var slhPe = f("Name", &iLDAO, nil, nil, ks, &elhPe)
+var s3Y7H = f("FirewallDomainRedirectionAction", &iugBA, &mugBA, nil, ke, &e3Y7H)
+var sTWP0 = f("Qtype", &iHYis, nil, nil, ks, &eTWP0)
+var sq7PJ = f("DnsThreatProtection", &iRrRJ, &mRrRJ, nil, ke, &eq7PJ)
+var saR9a = f("ConfidenceThreshold", &iH4rB, &mH4rB, nil, ke, &eaR9a)
+var sU9BR = f("FirewallRuleType", &iWRT2, &mWRT2, nil, kT, &eU9BR)
+var sNZxr = s(&iNZxr, &mNZxr, nil, kT, &eNZxr)
+var stn5H = f("FirewallRule", &iG4PI, &mG4PI, nil, kT, &etn5H)
+var sjNmV = s(&ijNmV, &mjNmV, nil, kT, &ejNmV)
+var saNEB = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eaNEB)
+var su7ig = f("Name", &i8S2k, nil, nil, ks, &eu7ig)
+var sXaOa = f("InstanceCount", &iERT7, nil, nil, ki, &eXaOa)
+var sy5c6 = f("PreferredInstanceType", &iObJu, nil, nil, ks, &ey5c6)
+var sszgi = f("OutpostArn", &ioUxu, nil, nil, ks, &eszgi)
+var swcX0 = f("Tags", &ivT8A, &mvT8A, nil, kL, &ewcX0)
+var sJGxI = s(&iJGxI, &mJGxI, nil, kT, &eJGxI)
+var sruCe = f("OutpostResolver", &iqnYh, &mqnYh, nil, kT, &eruCe)
+var svUU9 = s(&ivUU9, &mvUU9, nil, kT, &evUU9)
+var sjYao = f("CreatorRequestId", &i1x0x, nil, nil, ks, &ejYao)
+var sdLEm = f("Name", &iLDAO, nil, nil, ks, &edLEm)
+var sTNzM = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eTNzM)
+var shpb8 = f("Direction", &iBl5t, &mBl5t, nil, ke, &ehpb8)
+var siwVr = f("IpAddresses", &iUWQ0, &mUWQ0, nil, kL, &eiwVr)
+var sfAJ8 = f("OutpostArn", &ioUxu, nil, nil, ks, &efAJ8)
+var s60eH = f("PreferredInstanceType", &iObJu, nil, nil, ks, &e60eH)
+var sbUcx = f("Tags", &ivT8A, &mvT8A, nil, kL, &ebUcx)
+var s4GYR = f("ResolverEndpointType", &icKMX, &mcKMX, nil, ke, &e4GYR)
+var sj5gR = f("Protocols", &izNo6, &mzNo6, nil, kL, &ej5gR)
+var sWlH5 = f("RniEnhancedMetricsEnabled", &iw0Jk, nil, nil, kz, &eWlH5)
+var sdL2s = f("TargetNameServerMetricsEnabled", &iNQTa, nil, nil, kz, &edL2s)
+var sX4rx = f("Dns64Enabled", &iHXbE, nil, nil, kz, &eX4rx)
+var s0YSb = f("Ipv6InternetAccessEnabled", &iOzYC, nil, nil, kz, &e0YSb)
+var sH7OX = s(&iH7OX, &mH7OX, nil, kT, &eH7OX)
+var sZaXB = f("ResolverEndpoint", &ipxVD, &mpxVD, nil, kT, &eZaXB)
+var svUe2 = s(&ivUe2, &mvUe2, nil, kT, &evUe2)
+var sexE7 = f("Name", &idIVZ, nil, nil, ks, &eexE7)
+var sg15l = f("DestinationArn", &ilrbE, nil, nil, ks, &eg15l)
+var s8UiL = f("CreatorRequestId", &i1x0x, nil, nil, ks, &e8UiL)
+var sZ6Wl = f("Tags", &ivT8A, &mvT8A, nil, kL, &eZ6Wl)
+var s2sZH = s(&i2sZH, &m2sZH, nil, kT, &e2sZH)
+var smnJJ = f("ResolverQueryLogConfig", &ibbZF, &mbbZF, nil, kT, &emnJJ)
+var s2o5A = s(&i2o5A, &m2o5A, nil, kT, &e2o5A)
+var s2ZF3 = f("CreatorRequestId", &i1x0x, nil, nil, ks, &e2ZF3)
+var sxV5t = f("Name", &iLDAO, nil, nil, ks, &exV5t)
+var swF3s = f("RuleType", &ijqAl, &mjqAl, nil, ke, &ewF3s)
+var sb9K6 = f("DomainName", &ivlIr, nil, nil, ks, &eb9K6)
+var srMzs = f("TargetIps", &iU1yW, &mU1yW, nil, kL, &erMzs)
+var s64K9 = f("ResolverEndpointId", &ieUog, nil, nil, ks, &e64K9)
+var svASv = f("Tags", &ivT8A, &mvT8A, nil, kL, &evASv)
+var s48kc = f("DelegationRecord", &ippj1, nil, nil, ks, &e48kc)
+var sGMRD = s(&iGMRD, &mGMRD, nil, kT, &eGMRD)
+var sEn5x = f("ResolverRule", &iZ75x, &mZ75x, nil, kT, &eEn5x)
+var sno7g = s(&ino7g, &mno7g, nil, kT, &eno7g)
+var sAQ5j = f("FirewallDomainListId", &ieUog, nil, nil, ks, &eAQ5j)
+var sXo4R = s(&iXo4R, &mXo4R, nil, kT, &eXo4R)
+var s99Sv = f("FirewallDomainList", &iNMaq, &mNMaq, nil, kT, &e99Sv)
+var sFBkd = s(&iFBkd, &mFBkd, nil, kT, &eFBkd)
+var s4Ln8 = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &e4Ln8)
+var sLbOd = s(&iLbOd, &mLbOd, nil, kT, &eLbOd)
+var sezrQ = f("FirewallRuleGroup", &iltVG, &mltVG, nil, kT, &eezrQ)
+var sZ7Yh = s(&iZ7Yh, &mZ7Yh, nil, kT, &eZ7Yh)
+var s7mCx = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &e7mCx)
+var slgxL = f("FirewallDomainListId", &ieUog, nil, nil, ks, &elgxL)
+var sJkwR = f("FirewallThreatProtectionId", &ieUog, nil, nil, ks, &eJkwR)
+var sAVJk = f("Qtype", &iHYis, nil, nil, ks, &eAVJk)
+var sCn5Y = s(&iCn5Y, &mCn5Y, nil, kT, &eCn5Y)
+var sYbg5 = f("FirewallRule", &iG4PI, &mG4PI, nil, kT, &eYbg5)
+var s7QHY = s(&i7QHY, &m7QHY, nil, kT, &e7QHY)
+var sIIp0 = f("Id", &ieUog, nil, nil, ks, &eIIp0)
+var sccLb = s(&iccLb, &mccLb, nil, kT, &eccLb)
+var sxuGm = f("OutpostResolver", &iqnYh, &mqnYh, nil, kT, &exuGm)
+var sryYo = s(&iryYo, &mryYo, nil, kT, &eryYo)
+var srol3 = f("ResolverEndpointId", &ieUog, nil, nil, ks, &erol3)
+var shV4P = s(&ihV4P, &mhV4P, nil, kT, &ehV4P)
+var snJRE = f("ResolverEndpoint", &ipxVD, &mpxVD, nil, kT, &enJRE)
+var sVYPp = s(&iVYPp, &mVYPp, nil, kT, &eVYPp)
+var susli = f("ResolverQueryLogConfigId", &ieUog, nil, nil, ks, &eusli)
+var sQDRE = s(&iQDRE, &mQDRE, nil, kT, &eQDRE)
+var sp99Q = f("ResolverQueryLogConfig", &ibbZF, &mbbZF, nil, kT, &ep99Q)
+var sp4hR = s(&ip4hR, &mp4hR, nil, kT, &ep4hR)
+var sSwrs = f("ResolverRuleId", &ieUog, nil, nil, ks, &eSwrs)
+var sPudJ = s(&iPudJ, &mPudJ, nil, kT, &ePudJ)
+var sWc6g = f("ResolverRule", &iZ75x, &mZ75x, nil, kT, &eWc6g)
+var s4gJM = s(&i4gJM, &m4gJM, nil, kT, &e4gJM)
+var sHO29 = f("FirewallRuleGroupAssociationId", &ieUog, nil, nil, ks, &eHO29)
+var s7IMD = s(&i7IMD, &m7IMD, nil, kT, &e7IMD)
+var sF8LB = f("FirewallRuleGroupAssociation", &itFvR, &mtFvR, nil, kT, &eF8LB)
+var swjY1 = s(&iwjY1, &mwjY1, nil, kT, &ewjY1)
+var sX9eI = f("ResolverEndpointId", &ieUog, nil, nil, ks, &eX9eI)
+var sIGMv = f("IpAddress", &iPwqT, &mPwqT, nil, kT, &eIGMv)
+var s8Rfs = s(&i8Rfs, &m8Rfs, nil, kT, &e8Rfs)
+var suPqf = f("ResolverEndpoint", &ipxVD, &mpxVD, nil, kT, &euPqf)
+var suvjx = s(&iuvjx, &muvjx, nil, kT, &euvjx)
+var sojey = f("ResolverQueryLogConfigId", &ieUog, nil, nil, ks, &eojey)
+var sIddU = f("ResourceId", &ieUog, nil, nil, ks, &eIddU)
+var szRpb = s(&izRpb, &mzRpb, nil, kT, &ezRpb)
+var shLgC = f("ResolverQueryLogConfigAssociation", &i2QMn, &m2QMn, nil, kT, &ehLgC)
+var sO7Hd = s(&iO7Hd, &mO7Hd, nil, kT, &eO7Hd)
+var swo8I = f("VPCId", &ieUog, nil, nil, ks, &ewo8I)
+var sfnJQ = f("ResolverRuleId", &ieUog, nil, nil, ks, &efnJQ)
+var snIuS = s(&inIuS, &mnIuS, nil, kT, &enIuS)
+var sSRQg = f("ResolverRuleAssociation", &iy0qO, &my0qO, nil, kT, &eSRQg)
+var sMIOE = s(&iMIOE, &mMIOE, nil, kT, &eMIOE)
+var sKSzV = f("ResourceId", &ieUog, nil, nil, ks, &eKSzV)
+var sBieZ = s(&iBieZ, &mBieZ, nil, kT, &eBieZ)
+var sMfNE = f("FirewallConfig", &igkg7, &mgkg7, nil, kT, &eMfNE)
+var sAwqP = s(&iAwqP, &mAwqP, nil, kT, &eAwqP)
+var sCPG1 = f("FirewallDomainListId", &ieUog, nil, nil, ks, &eCPG1)
+var scc5Y = s(&icc5Y, &mcc5Y, nil, kT, &ecc5Y)
+var sAjmA = f("FirewallDomainList", &iNMaq, &mNMaq, nil, kT, &eAjmA)
+var sSAqP = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &eSAqP)
+var s21kR = f("FirewallThreatProtectionId", &ieUog, nil, nil, ks, &e21kR)
+var sBN6D = s(&iBN6D, &mBN6D, nil, kT, &eBN6D)
+var sJRVx = f("FirewallRuleGroupAssociationId", &ieUog, nil, nil, ks, &eJRVx)
+var shMS4 = s(&ihMS4, &mhMS4, nil, kT, &ehMS4)
+var s2dmk = f("FirewallRuleGroupAssociation", &itFvR, &mtFvR, nil, kT, &e2dmk)
+var szz1q = s(&izz1q, &mzz1q, nil, kT, &ezz1q)
+var scwCx = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &ecwCx)
+var si3hX = s(&ii3hX, &mi3hX, nil, kT, &ei3hX)
+var sDd6Y = f("FirewallRuleGroup", &iltVG, &mltVG, nil, kT, &eDd6Y)
+var sfnFv = s(&ifnFv, &mfnFv, nil, kT, &efnFv)
+var s5nNe = f("Arn", &ic9eP, nil, nil, ks, &e5nNe)
+var sFHbW = s(&iFHbW, &mFHbW, nil, kT, &eFHbW)
+var s37o1 = f("FirewallRuleGroupPolicy", &i6r9e, nil, nil, ks, &e37o1)
+var scCKK = s(&icCKK, &mcCKK, nil, kT, &ecCKK)
+var sPKyU = f("Id", &ieUog, nil, nil, ks, &ePKyU)
+var sx1co = s(&ix1co, &mx1co, nil, kT, &ex1co)
+var smszW = f("OutpostResolver", &iqnYh, &mqnYh, nil, kT, &emszW)
+var srN1s = s(&irN1s, &mrN1s, nil, kT, &erN1s)
+var sNMQQ = f("ResourceId", &ieUog, nil, nil, ks, &eNMQQ)
+var sTWck = s(&iTWck, &mTWck, nil, kT, &eTWck)
+var sZFrA = f("ResolverConfig", &idzfA, &mdzfA, nil, kT, &eZFrA)
+var sN7HL = s(&iN7HL, &mN7HL, nil, kT, &eN7HL)
+var sbTXg = f("ResourceId", &ieUog, nil, nil, ks, &ebTXg)
+var sjr9u = s(&ijr9u, &mjr9u, nil, kT, &ejr9u)
+var sZfLE = f("ResolverDNSSECConfig", &iHE2X, &mHE2X, nil, kT, &eZfLE)
+var sGjmS = s(&iGjmS, &mGjmS, nil, kT, &eGjmS)
+var sZEED = f("ResolverEndpointId", &ieUog, nil, nil, ks, &eZEED)
+var svkZm = s(&ivkZm, &mvkZm, nil, kT, &evkZm)
+var smbsg = f("ResolverEndpoint", &ipxVD, &mpxVD, nil, kT, &embsg)
+var s2Oqo = s(&i2Oqo, &m2Oqo, nil, kT, &e2Oqo)
+var srqIH = f("ResolverQueryLogConfigAssociationId", &ieUog, nil, nil, ks, &erqIH)
+var sCLKR = s(&iCLKR, &mCLKR, nil, kT, &eCLKR)
+var sEFKX = f("ResolverQueryLogConfigAssociation", &i2QMn, &m2QMn, nil, kT, &eEFKX)
+var s9B1j = s(&i9B1j, &m9B1j, nil, kT, &e9B1j)
+var seJ8R = f("ResolverQueryLogConfigId", &ieUog, nil, nil, ks, &eeJ8R)
+var sN1ej = s(&iN1ej, &mN1ej, nil, kT, &eN1ej)
+var sjqy6 = f("ResolverQueryLogConfig", &ibbZF, &mbbZF, nil, kT, &ejqy6)
+var snQE6 = s(&inQE6, &mnQE6, nil, kT, &enQE6)
+var ssaWE = f("Arn", &ic9eP, nil, nil, ks, &esaWE)
+var sB9aw = s(&iB9aw, &mB9aw, nil, kT, &eB9aw)
+var s1bdE = f("ResolverQueryLogConfigPolicy", &iMW46, nil, nil, ks, &e1bdE)
+var s4Ppz = s(&i4Ppz, &m4Ppz, nil, kT, &e4Ppz)
+var sB8ou = f("ResolverRuleAssociationId", &ieUog, nil, nil, ks, &eB8ou)
+var skwHf = s(&ikwHf, &mkwHf, nil, kT, &ekwHf)
+var sQsH7 = f("ResolverRuleAssociation", &iy0qO, &my0qO, nil, kT, &eQsH7)
+var s4IGZ = s(&i4IGZ, &m4IGZ, nil, kT, &e4IGZ)
+var spEmD = f("ResolverRuleId", &ieUog, nil, nil, ks, &epEmD)
+var sdGZ5 = s(&idGZ5, &mdGZ5, nil, kT, &edGZ5)
+var sYsz5 = f("ResolverRule", &iZ75x, &mZ75x, nil, kT, &eYsz5)
+var smEph = s(&imEph, &mmEph, nil, kT, &emEph)
+var sAt4s = f("Arn", &ic9eP, nil, nil, ks, &eAt4s)
+var sJSaD = s(&iJSaD, &mJSaD, nil, kT, &eJSaD)
+var swNxS = f("ResolverRulePolicy", &iQRn7, nil, nil, ks, &ewNxS)
+var sBgpl = s(&iBgpl, &mBgpl, nil, kT, &eBgpl)
+var s80OG = f("FirewallDomainListId", &ieUog, nil, nil, ks, &e80OG)
+var sCtJC = f("Operation", &iaQQT, &maQQT, nil, ke, &eCtJC)
+var sRgJG = f("DomainFileUrl", &iIfNo, nil, nil, ks, &eRgJG)
+var sBBNL = s(&iBBNL, &mBBNL, nil, kT, &eBBNL)
+var sHJ6N = f("Id", &ieUog, nil, nil, ks, &eHJ6N)
+var slB56 = f("Name", &iLDAO, nil, nil, ks, &elB56)
+var sscwO = f("Status", &i6T9H, &m6T9H, nil, ke, &escwO)
+var sXBGm = f("StatusMessage", &ibS30, nil, nil, ks, &eXBGm)
+var sE4zX = s(&iE4zX, &mE4zX, nil, kT, &eE4zX)
+var smU2G = f("MaxResults", &iG9ke, nil, nil, ki, &emU2G)
+var sSFDN = f("NextToken", &iEW8R, nil, nil, ks, &eSFDN)
+var sceVx = s(&iceVx, &mceVx, nil, kT, &eceVx)
+var s5g9X = f("NextToken", &iEW8R, nil, nil, ks, &e5g9X)
+var shihR = f("FirewallConfigs", &iIBVU, &mIBVU, nil, kL, &ehihR)
+var sGhHz = s(&iGhHz, &mGhHz, nil, kT, &eGhHz)
+var s4jBi = f("MaxResults", &iXYwW, nil, nil, ki, &e4jBi)
+var sgYUU = f("NextToken", &iEW8R, nil, nil, ks, &egYUU)
+var sOzUF = s(&iOzUF, &mOzUF, nil, kT, &eOzUF)
+var sM7Lu = f("NextToken", &iEW8R, nil, nil, ks, &eM7Lu)
+var slrmX = f("FirewallDomainLists", &iuiqN, &muiqN, nil, kL, &elrmX)
+var s5fNG = s(&i5fNG, &m5fNG, nil, kT, &e5fNG)
+var sNH24 = f("FirewallDomainListId", &ieUog, nil, nil, ks, &eNH24)
+var spwgf = f("MaxResults", &ifFiU, nil, nil, ki, &epwgf)
+var sxr8n = f("NextToken", &iEW8R, nil, nil, ks, &exr8n)
+var s5ZDP = s(&i5ZDP, &m5ZDP, nil, kT, &e5ZDP)
+var sbbFz = f("NextToken", &iEW8R, nil, nil, ks, &ebbFz)
+var scFr4 = f("Domains", &itsqb, &mtsqb, nil, kL, &ecFr4)
+var sknnw = s(&iknnw, &mknnw, nil, kT, &eknnw)
+var s5oro = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &e5oro)
+var sqZz3 = f("FirewallThreatProtectionId", &ieUog, nil, nil, ks, &eqZz3)
+var sac7w = f("FirewallDomainListId", &ieUog, nil, nil, ks, &eac7w)
+var stMSG = f("QueryOptions", &ipQVt, &mpQVt, nil, kT, &etMSG)
+var sLMOf = f("MaxResults", &iXYwW, nil, nil, ki, &eLMOf)
+var szlib = f("NextToken", &iEW8R, nil, nil, ks, &ezlib)
+var srRVJ = s(&irRVJ, &mrRVJ, nil, kT, &erRVJ)
+var slmRH = f("Domains", &iqQ4C, &mqQ4C, nil, kL, &elmRH)
+var su7T3 = f("NextToken", &iEW8R, nil, nil, ks, &eu7T3)
+var sCV5o = s(&iCV5o, &mCV5o, nil, kT, &eCV5o)
+var sllc0 = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &ellc0)
+var shtKV = f("VpcId", &ieUog, nil, nil, ks, &ehtKV)
+var sFg2Q = f("Priority", &i4Jsi, nil, nil, ki, &eFg2Q)
+var sBklH = f("Status", &in82s, &mn82s, nil, ke, &eBklH)
+var sp45h = f("MaxResults", &iXYwW, nil, nil, ki, &ep45h)
+var sOr8y = f("NextToken", &iEW8R, nil, nil, ks, &eOr8y)
+var sBFo3 = s(&iBFo3, &mBFo3, nil, kT, &eBFo3)
+var sYUPj = f("NextToken", &iEW8R, nil, nil, ks, &eYUPj)
+var syi8b = f("FirewallRuleGroupAssociations", &idEGE, &mdEGE, nil, kL, &eyi8b)
+var sRsRo = s(&iRsRo, &mRsRo, nil, kT, &eRsRo)
+var sIk4p = f("MaxResults", &iXYwW, nil, nil, ki, &eIk4p)
+var sc3kL = f("NextToken", &iEW8R, nil, nil, ks, &ec3kL)
+var s2Vzo = s(&i2Vzo, &m2Vzo, nil, kT, &e2Vzo)
+var sMh1v = f("NextToken", &iEW8R, nil, nil, ks, &eMh1v)
+var sN9Dz = f("FirewallRuleGroups", &iN8hO, &mN8hO, nil, kL, &eN9Dz)
+var spTBg = s(&ipTBg, &mpTBg, nil, kT, &epTBg)
+var svZMD = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &evZMD)
+var siLI4 = f("Priority", &i4Jsi, nil, nil, ki, &eiLI4)
+var svhD0 = f("Action", &iwjkT, &mwjkT, nil, ke, &evhD0)
+var sqtW3 = f("MaxResults", &iXYwW, nil, nil, ki, &eqtW3)
+var smIUI = f("NextToken", &iEW8R, nil, nil, ks, &emIUI)
+var sSVZo = s(&iSVZo, &mSVZo, nil, kT, &eSVZo)
+var sBz78 = f("NextToken", &iEW8R, nil, nil, ks, &eBz78)
+var sz2Vd = f("FirewallRules", &iI7mL, &mI7mL, nil, kL, &ez2Vd)
+var sPTe7 = s(&iPTe7, &mPTe7, nil, kT, &ePTe7)
+var sJikK = f("RuleType", &izwq8, nil, nil, ks, &eJikK)
+var syl40 = f("MaxResults", &iXYwW, nil, nil, ki, &eyl40)
+var sNYmM = f("NextToken", &iEW8R, nil, nil, ks, &eNYmM)
+var sa1Zi = s(&ia1Zi, &ma1Zi, nil, kT, &ea1Zi)
+var sQjBw = f("FirewallRuleTypes", &iQU4U, &mQU4U, nil, kL, &eQjBw)
+var saXl6 = f("NextToken", &iEW8R, nil, nil, ks, &eaXl6)
+var sqjgn = s(&iqjgn, &mqjgn, nil, kT, &eqjgn)
+var sakhX = f("OutpostArn", &ioUxu, nil, nil, ks, &eakhX)
+var sQWwk = f("MaxResults", &iXYwW, nil, nil, ki, &eQWwk)
+var sM5ls = f("NextToken", &iEW8R, nil, nil, ks, &eM5ls)
+var suOu5 = s(&iuOu5, &muOu5, nil, kT, &euOu5)
+var sYGHV = f("OutpostResolvers", &iMtyf, &mMtyf, nil, kL, &eYGHV)
+var s7Wzb = f("NextToken", &iEW8R, nil, nil, ks, &e7Wzb)
+var sZ62K = s(&iZ62K, &mZ62K, nil, kT, &eZ62K)
+var sKh98 = f("MaxResults", &iG8Pk, nil, nil, ki, &eKh98)
+var sw6EI = f("NextToken", &iEW8R, nil, nil, ks, &ew6EI)
+var sbnGL = s(&ibnGL, &mbnGL, nil, kT, &ebnGL)
+var sRXUe = f("NextToken", &iEW8R, nil, nil, ks, &eRXUe)
+var sKWdk = f("ResolverConfigs", &irNys, &mrNys, nil, kL, &eKWdk)
+var sL1ad = s(&iL1ad, &mL1ad, nil, kT, &eL1ad)
+var suHXK = f("MaxResults", &iXYwW, nil, nil, ki, &euHXK)
+var sBywE = f("NextToken", &iEW8R, nil, nil, ks, &eBywE)
+var snzT0 = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &enzT0)
+var s2i5c = s(&i2i5c, &m2i5c, nil, kT, &e2i5c)
+var sTsYm = f("NextToken", &iEW8R, nil, nil, ks, &eTsYm)
+var sGtpz = f("ResolverDnssecConfigs", &iI9gL, &mI9gL, nil, kL, &eGtpz)
+var sXpuW = s(&iXpuW, &mXpuW, nil, kT, &eXpuW)
+var s9ZCz = f("ResolverEndpointId", &ieUog, nil, nil, ks, &e9ZCz)
+var sg7zt = f("MaxResults", &iXYwW, nil, nil, ki, &eg7zt)
+var sRRGX = f("NextToken", &iEW8R, nil, nil, ks, &eRRGX)
+var sqhTF = s(&iqhTF, &mqhTF, nil, kT, &eqhTF)
+var sOjBP = f("NextToken", &iEW8R, nil, nil, ks, &eOjBP)
+var s3oO2 = f("MaxResults", &iXYwW, nil, nil, ki, &e3oO2)
+var sDP5P = f("IpAddresses", &iCNf4, &mCNf4, nil, kL, &eDP5P)
+var sH91e = s(&iH91e, &mH91e, nil, kT, &eH91e)
+var suPlr = f("MaxResults", &iXYwW, nil, nil, ki, &euPlr)
+var s3y05 = f("NextToken", &iEW8R, nil, nil, ks, &e3y05)
+var s3eo9 = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &e3eo9)
+var skQeZ = s(&ikQeZ, &mkQeZ, nil, kT, &ekQeZ)
+var sbzHn = f("NextToken", &iEW8R, nil, nil, ks, &ebzHn)
+var sfDac = f("MaxResults", &iXYwW, nil, nil, ki, &efDac)
+var som88 = f("ResolverEndpoints", &iAFPJ, &mAFPJ, nil, kL, &eom88)
+var sFsOj = s(&iFsOj, &mFsOj, nil, kT, &eFsOj)
+var sh9hQ = f("MaxResults", &iXYwW, nil, nil, ki, &eh9hQ)
+var sBwkw = f("NextToken", &iEW8R, nil, nil, ks, &eBwkw)
+var stzUe = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &etzUe)
+var s1z12 = f("SortBy", &i7o4H, nil, nil, ks, &e1z12)
+var sCPjZ = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &eCPjZ)
+var sedLN = s(&iedLN, &medLN, nil, kT, &eedLN)
+var srjSY = f("NextToken", &iEW8R, nil, nil, ks, &erjSY)
+var sjVQL = f("TotalCount", &iLJM3, nil, nil, ki, &ejVQL)
+var sZ84p = f("TotalFilteredCount", &iLJM3, nil, nil, ki, &eZ84p)
+var sSQlj = f("ResolverQueryLogConfigAssociations", &iCh16, &mCh16, nil, kL, &eSQlj)
+var sfUAk = s(&ifUAk, &mfUAk, nil, kT, &efUAk)
+var s3gzk = f("MaxResults", &iXYwW, nil, nil, ki, &e3gzk)
+var sQAOJ = f("NextToken", &iEW8R, nil, nil, ks, &eQAOJ)
+var sPyz2 = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &ePyz2)
+var sHE9C = f("SortBy", &i7o4H, nil, nil, ks, &eHE9C)
+var smBDf = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &emBDf)
+var spbuf = s(&ipbuf, &mpbuf, nil, kT, &epbuf)
+var szuui = f("NextToken", &iEW8R, nil, nil, ks, &ezuui)
+var sHcaS = f("TotalCount", &iLJM3, nil, nil, ki, &eHcaS)
+var s3ZNg = f("TotalFilteredCount", &iLJM3, nil, nil, ki, &e3ZNg)
+var swjUT = f("ResolverQueryLogConfigs", &i9823, &m9823, nil, kL, &ewjUT)
+var seDcI = s(&ieDcI, &meDcI, nil, kT, &eeDcI)
+var smJ2n = f("MaxResults", &iXYwW, nil, nil, ki, &emJ2n)
+var sJEUP = f("NextToken", &iEW8R, nil, nil, ks, &eJEUP)
+var sD9a0 = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &eD9a0)
+var sGVYt = s(&iGVYt, &mGVYt, nil, kT, &eGVYt)
+var s2Xh3 = f("NextToken", &iEW8R, nil, nil, ks, &e2Xh3)
+var sACMW = f("MaxResults", &iXYwW, nil, nil, ki, &eACMW)
+var sp4Av = f("ResolverRuleAssociations", &iNnal, &mNnal, nil, kL, &ep4Av)
+var sg8oH = s(&ig8oH, &mg8oH, nil, kT, &eg8oH)
+var siT4f = f("MaxResults", &iXYwW, nil, nil, ki, &eiT4f)
+var sD28r = f("NextToken", &iEW8R, nil, nil, ks, &eD28r)
+var szXwY = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &ezXwY)
+var sCc54 = s(&iCc54, &mCc54, nil, kT, &eCc54)
+var sph4O = f("NextToken", &iEW8R, nil, nil, ks, &eph4O)
+var sH0AY = f("MaxResults", &iXYwW, nil, nil, ki, &eH0AY)
+var s1d3x = f("ResolverRules", &iugSj, &mugSj, nil, kL, &e1d3x)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, nil, ks, &ecWhG)
+var sgT4H = f("MaxResults", &iXYwW, nil, nil, ki, &egT4H)
+var sfPPX = f("NextToken", &iEW8R, nil, nil, ks, &efPPX)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sp5cC = f("NextToken", &iEW8R, nil, nil, ks, &ep5cC)
+var sanw2 = s(&ianw2, &manw2, nil, kT, &eanw2)
+var sNhka = f("Arn", &ic9eP, nil, nil, ks, &eNhka)
+var sKc5e = f("FirewallRuleGroupPolicy", &i6r9e, nil, nil, ks, &eKc5e)
+var sFJdo = s(&iFJdo, &mFJdo, nil, kT, &eFJdo)
+var sApT3 = f("ReturnValue", &iQ92R, nil, nil, kz, &eApT3)
+var sX7wa = s(&iX7wa, &mX7wa, nil, kT, &eX7wa)
+var stQQo = f("Arn", &ic9eP, nil, nil, ks, &etQQo)
+var st1Hr = f("ResolverQueryLogConfigPolicy", &iMW46, nil, nil, ks, &et1Hr)
+var sJhzD = s(&iJhzD, &mJhzD, nil, kT, &eJhzD)
+var slop4 = f("ReturnValue", &iQ92R, nil, nil, kz, &elop4)
+var sOVLE = s(&iOVLE, &mOVLE, nil, kT, &eOVLE)
+var szaxr = f("Arn", &ic9eP, nil, nil, ks, &ezaxr)
+var sr2GO = f("ResolverRulePolicy", &iQRn7, nil, nil, ks, &er2GO)
+var syoPk = s(&iyoPk, &myoPk, nil, kT, &eyoPk)
+var sWeI4 = f("ReturnValue", &iQ92R, nil, nil, kz, &eWeI4)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var stNzs = s(&itNzs, &mtNzs, nil, kT, &etNzs)
+var sxGjA = f("ResourceId", &ieUog, nil, nil, ks, &exGjA)
+var sLD8F = f("FirewallFailOpen", &ifBtY, &mfBtY, nil, ke, &eLD8F)
+var sQcE0 = s(&iQcE0, &mQcE0, nil, kT, &eQcE0)
+var sW3HM = f("FirewallConfig", &igkg7, &mgkg7, nil, kT, &eW3HM)
+var sNLP7 = s(&iNLP7, &mNLP7, nil, kT, &eNLP7)
+var sFMQi = f("FirewallDomainListId", &ieUog, nil, nil, ks, &eFMQi)
+var s4TMP = f("Operation", &iKMKq, &mKMKq, nil, ke, &e4TMP)
+var shteH = f("Domains", &itsqb, &mtsqb, nil, kL, &ehteH)
+var sSilL = s(&iSilL, &mSilL, nil, kT, &eSilL)
+var s9RpH = f("Id", &ieUog, nil, nil, ks, &e9RpH)
+var stlU7 = f("Name", &iLDAO, nil, nil, ks, &etlU7)
+var s6erQ = f("Status", &i6T9H, &m6T9H, nil, ke, &e6erQ)
+var shZtI = f("StatusMessage", &ibS30, nil, nil, ks, &ehZtI)
+var sz5qr = s(&iz5qr, &mz5qr, nil, kT, &ez5qr)
+var svwHM = f("FirewallRuleGroupAssociationId", &ieUog, nil, nil, ks, &evwHM)
+var sgnI2 = f("Priority", &i4Jsi, nil, nil, ki, &egnI2)
+var sr7Zk = f("MutationProtection", &iEeo5, &mEeo5, nil, ke, &er7Zk)
+var smmXW = f("Name", &iLDAO, nil, nil, ks, &emmXW)
+var si7gX = s(&ii7gX, &mi7gX, nil, kT, &ei7gX)
+var sh3nJ = f("FirewallRuleGroupAssociation", &itFvR, &mtFvR, nil, kT, &eh3nJ)
+var sXeSH = s(&iXeSH, &mXeSH, nil, kT, &eXeSH)
+var sqoez = f("FirewallRuleGroupId", &ieUog, nil, nil, ks, &eqoez)
+var s6EFi = f("FirewallDomainListId", &ieUog, nil, nil, ks, &e6EFi)
+var sCEYD = f("FirewallThreatProtectionId", &ieUog, nil, nil, ks, &eCEYD)
+var sekck = f("Priority", &i4Jsi, nil, nil, ki, &eekck)
+var snin6 = f("Action", &iwjkT, &mwjkT, nil, ke, &enin6)
+var s7EpV = f("BlockResponse", &i5tEz, &m5tEz, nil, ke, &e7EpV)
+var sT41k = f("BlockOverrideDomain", &iDDfi, nil, nil, ks, &eT41k)
+var sheno = f("BlockOverrideDnsType", &irFIs, &mrFIs, nil, ke, &eheno)
+var sWnPX = f("BlockOverrideTtl", &iKrgl, nil, nil, ki, &eWnPX)
+var st9qe = f("Name", &iLDAO, nil, nil, ks, &et9qe)
+var suIJZ = f("FirewallDomainRedirectionAction", &iugBA, &mugBA, nil, ke, &euIJZ)
+var s1PFP = f("Qtype", &iHYis, nil, nil, ks, &e1PFP)
+var sDfld = f("DnsThreatProtection", &iRrRJ, &mRrRJ, nil, ke, &eDfld)
+var siU73 = f("ConfidenceThreshold", &iH4rB, &mH4rB, nil, ke, &eiU73)
+var s3phx = f("FirewallRuleType", &iWRT2, &mWRT2, nil, kT, &e3phx)
+var si3qn = s(&ii3qn, &mi3qn, nil, kT, &ei3qn)
+var sLhqV = f("FirewallRule", &iG4PI, &mG4PI, nil, kT, &eLhqV)
+var sy0zr = s(&iy0zr, &my0zr, nil, kT, &ey0zr)
+var sZiec = f("Id", &ieUog, nil, nil, ks, &eZiec)
+var sAfJw = f("Name", &i8S2k, nil, nil, ks, &eAfJw)
+var snE7k = f("InstanceCount", &iERT7, nil, nil, ki, &enE7k)
+var shWKr = f("PreferredInstanceType", &iObJu, nil, nil, ks, &ehWKr)
+var sKeGS = s(&iKeGS, &mKeGS, nil, kT, &eKeGS)
+var sosMP = f("OutpostResolver", &iqnYh, &mqnYh, nil, kT, &eosMP)
+var sWOum = s(&iWOum, &mWOum, nil, kT, &eWOum)
+var s12oA = f("ResourceId", &ieUog, nil, nil, ks, &e12oA)
+var snARv = f("AutodefinedReverseFlag", &iWlCT, &mWlCT, nil, ke, &enARv)
+var sl4Jl = s(&il4Jl, &ml4Jl, nil, kT, &el4Jl)
+var s6EzQ = f("ResolverConfig", &idzfA, &mdzfA, nil, kT, &e6EzQ)
+var soJAH = s(&ioJAH, &moJAH, nil, kT, &eoJAH)
+var sSh7z = f("ResourceId", &ieUog, nil, nil, ks, &eSh7z)
+var shSz2 = f("Validation", &iJ1yK, &mJ1yK, nil, ke, &ehSz2)
+var suyaT = s(&iuyaT, &muyaT, nil, kT, &euyaT)
+var sgHH0 = f("ResolverDNSSECConfig", &iHE2X, &mHE2X, nil, kT, &egHH0)
+var sqnHG = s(&iqnHG, &mqnHG, nil, kT, &eqnHG)
+var scuDs = f("ResolverEndpointId", &ieUog, nil, nil, ks, &ecuDs)
+var sWNge = f("Name", &iLDAO, nil, nil, ks, &eWNge)
+var sEf0c = f("ResolverEndpointType", &icKMX, &mcKMX, nil, ke, &eEf0c)
+var s3SSA = f("UpdateIpAddresses", &irMcf, &mrMcf, nil, kL, &e3SSA)
+var s3Sn7 = f("Protocols", &izNo6, &mzNo6, nil, kL, &e3Sn7)
+var szePI = f("RniEnhancedMetricsEnabled", &iw0Jk, nil, nil, kz, &ezePI)
+var sFm62 = f("TargetNameServerMetricsEnabled", &iNQTa, nil, nil, kz, &eFm62)
+var sa7qz = f("Dns64Enabled", &iHXbE, nil, nil, kz, &ea7qz)
+var ssCkH = f("Ipv6InternetAccessEnabled", &iOzYC, nil, nil, kz, &esCkH)
+var s3N7Y = s(&i3N7Y, &m3N7Y, nil, kT, &e3N7Y)
+var sOYjd = f("ResolverEndpoint", &ipxVD, &mpxVD, nil, kT, &eOYjd)
+var sII9U = s(&iII9U, &mII9U, nil, kT, &eII9U)
+var skhLg = f("ResolverRuleId", &ieUog, nil, nil, ks, &ekhLg)
+var sXmGF = f("Config", &ilVm7, &mlVm7, nil, kT, &eXmGF)
+var sTxeV = s(&iTxeV, &mTxeV, nil, kT, &eTxeV)
+var s9O19 = f("ResolverRule", &iZ75x, &mZ75x, nil, kT, &e9O19)
+
+var AssociateFirewallRuleGroup = &sRiY4
+
+var AssociateResolverEndpointIpAddress = &slXan
+
+var AssociateResolverQueryLogConfig = &sMESP
+
+var AssociateResolverRule = &srVXg
+
+var BatchCreateFirewallRule = &soSJk
+
+var BatchDeleteFirewallRule = &scZl5
+
+var BatchUpdateFirewallRule = &sF9Fp
+
+var CreateFirewallDomainList = &swDwq
+
+var CreateFirewallRule = &s6HME
+
+var CreateFirewallRuleGroup = &sQh8C
+
+var CreateOutpostResolver = &sXNv3
+
+var CreateResolverEndpoint = &sLmX8
+
+var CreateResolverQueryLogConfig = &sLAeL
+
+var CreateResolverRule = &sZ3sc
+
+var DeleteFirewallDomainList = &so4CB
+
+var DeleteFirewallRule = &siYV7
+
+var DeleteFirewallRuleGroup = &sq2g0
+
+var DeleteOutpostResolver = &sJMJ7
+
+var DeleteResolverEndpoint = &sdvQy
+
+var DeleteResolverQueryLogConfig = &s5OKJ
+
+var DeleteResolverRule = &s9YmX
+
+var DisassociateFirewallRuleGroup = &sRyjj
+
+var DisassociateResolverEndpointIpAddress = &stZtY
+
+var DisassociateResolverQueryLogConfig = &svCPE
+
+var DisassociateResolverRule = &smk91
+
+var GetFirewallConfig = &sc3Pz
+
+var GetFirewallDomainList = &s1Y9U
+
+var GetFirewallRuleGroup = &sA1tZ
+
+var GetFirewallRuleGroupAssociation = &s2eAK
+
+var GetFirewallRuleGroupPolicy = &s32i3
+
+var GetOutpostResolver = &sT2H3
+
+var GetResolverConfig = &sl510
+
+var GetResolverDnssecConfig = &soOo0
+
+var GetResolverEndpoint = &sQepd
+
+var GetResolverQueryLogConfig = &sNi2m
+
+var GetResolverQueryLogConfigAssociation = &sIIUJ
+
+var GetResolverQueryLogConfigPolicy = &saye3
+
+var GetResolverRule = &sRtqr
+
+var GetResolverRuleAssociation = &sZveS
+
+var GetResolverRulePolicy = &srw3V
+
+var ImportFirewallDomains = &sIO3G
+
+var ListFirewallConfigs = &sTv6L
+
+var ListFirewallDomainLists = &seg6u
+
+var ListFirewallDomains = &sjQTK
+
+var ListFirewallRuleDomains = &sTuUP
+
+var ListFirewallRuleGroupAssociations = &sbMh6
+
+var ListFirewallRuleGroups = &sC9bf
+
+var ListFirewallRules = &s3eya
+
+var ListFirewallRuleTypes = &sixN7
+
+var ListOutpostResolvers = &s58UH
+
+var ListResolverConfigs = &sf1NM
+
+var ListResolverDnssecConfigs = &sCuNH
+
+var ListResolverEndpointIpAddresses = &s7dNh
+
+var ListResolverEndpoints = &sVXoj
+
+var ListResolverQueryLogConfigAssociations = &sectD
+
+var ListResolverQueryLogConfigs = &sTgp8
+
+var ListResolverRuleAssociations = &sWEck
+
+var ListResolverRules = &s6Hrx
+
+var ListTagsForResource = &sM9Sf
+
+var PutFirewallRuleGroupPolicy = &sWyqZ
+
+var PutResolverQueryLogConfigPolicy = &sgTLh
+
+var PutResolverRulePolicy = &sbpE3
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateFirewallConfig = &sxAbs
+
+var UpdateFirewallDomains = &sHwe0
+
+var UpdateFirewallRule = &sXZSq
+
+var UpdateFirewallRuleGroupAssociation = &sYb02
+
+var UpdateOutpostResolver = &sVKGw
+
+var UpdateResolverConfig = &sihGv
+
+var UpdateResolverDnssecConfig = &sqL9k
+
+var UpdateResolverEndpoint = &sdgtH
+
+var UpdateResolverRule = &s9272
+
+var _Route53Resolver = &seoPe
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var Action = &swjkT
+var Action_ALLOW = &sCOH0
+var Action_BLOCK = &sKatc
+var Action_ALERT = &stsYX
+
+var _Arn = &sc9eP
+
+var AutoAllowlistConfig = &s6dHG
+var AutoAllowlistConfig_InitialDataTimeframeHours = &stzrA
+var AutoAllowlistConfig_ImportFromFirewallDomainListId = &s99DO
+var AutoAllowlistConfig_AutoAllowlistFirewallDomainListId = &sMngE
+
+var AutodefinedReverseFlag = &sWlCT
+var AutodefinedReverseFlag_ENABLE = &sia0U
+var AutodefinedReverseFlag_DISABLE = &szxyD
+var AutodefinedReverseFlag_USE_LOCAL_RESOURCE_SETTING = &sFAYi
+
+var BatchCreateFirewallRuleError = &sSbMU
+var BatchCreateFirewallRuleError_FirewallRule = &sA0Ta
+var BatchCreateFirewallRuleError_Code = &sM2W9
+var BatchCreateFirewallRuleError_Message = &sbou6
+
+var _BatchCreateFirewallRuleErrors = &s6w9f
+var _BatchCreateFirewallRuleErrors_member = &sp7uU
+
+var BatchDeleteFirewallRuleError = &syjt5
+var BatchDeleteFirewallRuleError_FirewallRule = &s3kx2
+var BatchDeleteFirewallRuleError_Code = &sEPro
+var BatchDeleteFirewallRuleError_Message = &sRbsK
+
+var _BatchDeleteFirewallRuleErrors = &suS0k
+var _BatchDeleteFirewallRuleErrors_member = &siRav
+
+var BatchUpdateFirewallRuleError = &stoB0
+var BatchUpdateFirewallRuleError_FirewallRule = &szfMQ
+var BatchUpdateFirewallRuleError_Code = &sLLcU
+var BatchUpdateFirewallRuleError_Message = &s0R0d
+
+var _BatchUpdateFirewallRuleErrors = &sOhde
+var _BatchUpdateFirewallRuleErrors_member = &sTI3X
+
+var BlockOverrideDnsType = &srFIs
+var BlockOverrideDnsType_CNAME = &sOWVY
+
+var _BlockOverrideDomain = &sDDfi
+
+var _BlockOverrideTtl = &sKrgl
+
+var BlockResponse = &s5tEz
+var BlockResponse_NODATA = &stqCO
+var BlockResponse_NXDOMAIN = &sdYMC
+var BlockResponse_OVERRIDE = &stSz4
+
+var _Boolean = &sQ92R
+
+var _Category = &sXNKW
+
+var ConfidenceThreshold = &sH4rB
+var ConfidenceThreshold_LOW = &sH6MO
+var ConfidenceThreshold_MEDIUM = &sHhEw
+var ConfidenceThreshold_HIGH = &sxqJV
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _Count = &sLJM3
+
+var _CreateFirewallRuleEntries = &sW3Ke
+var _CreateFirewallRuleEntries_member = &saE2x
+
+var CreateFirewallRuleEntry = &shuE0
+var CreateFirewallRuleEntry_CreatorRequestId = &sBz3o
+var CreateFirewallRuleEntry_FirewallRuleGroupId = &sxvNY
+var CreateFirewallRuleEntry_FirewallDomainListId = &scjG4
+var CreateFirewallRuleEntry_Priority = &sEqLz
+var CreateFirewallRuleEntry_Action = &sfdu3
+var CreateFirewallRuleEntry_BlockResponse = &st7kI
+var CreateFirewallRuleEntry_BlockOverrideDomain = &spqFE
+var CreateFirewallRuleEntry_BlockOverrideDnsType = &stD2E
+var CreateFirewallRuleEntry_BlockOverrideTtl = &s98E6
+var CreateFirewallRuleEntry_Name = &sWXTC
+var CreateFirewallRuleEntry_FirewallDomainRedirectionAction = &suCkZ
+var CreateFirewallRuleEntry_Qtype = &sDRew
+var CreateFirewallRuleEntry_DnsThreatProtection = &sXpSv
+var CreateFirewallRuleEntry_ConfidenceThreshold = &sYzQF
+var CreateFirewallRuleEntry_FirewallRuleType = &sfp7Q
+
+var _CreatorRequestId = &s1x0x
+
+var _DelegationRecord = &sppj1
+
+var _DeleteFirewallRuleEntries = &s9f1p
+var _DeleteFirewallRuleEntries_member = &sOoVJ
+
+var DeleteFirewallRuleEntry = &svlpO
+var DeleteFirewallRuleEntry_FirewallRuleGroupId = &s1Hu7
+var DeleteFirewallRuleEntry_FirewallDomainListId = &sOrbw
+var DeleteFirewallRuleEntry_FirewallThreatProtectionId = &sgxpz
+var DeleteFirewallRuleEntry_Qtype = &spA8G
+
+var _DestinationArn = &slrbE
+
+var _DisplayName = &sKtJd
+
+var _Dns64Enabled = &sHXbE
+
+var DnsThreatProtection = &sRrRJ
+var DnsThreatProtection_DGA = &sNaLx
+var DnsThreatProtection_DNS_TUNNELING = &sjeZ9
+var DnsThreatProtection_DICTIONARY_DGA = &sff5T
+
+var DnsThreatProtectionRuleTypeConfig = &sXDQ6
+var DnsThreatProtectionRuleTypeConfig_Value = &sSYe8
+var DnsThreatProtectionRuleTypeConfig_ConfidenceThreshold = &sNjlm
+
+var _DnsThreatProtectionRuleTypeValue = &sNkGe
+
+var _DomainListFileUrl = &sIfNo
+
+var DomainListType = &s40gE
+var DomainListType_THREAT = &s4bAx
+var DomainListType_CONTENT = &sXTrU
+var DomainListType_AUTOALLOWLIST = &sEGrq
+
+var _DomainName = &svlIr
+
+var _ExceptionMessage = &s9iqi
+
+var Filter = &sq2Rq
+var Filter_Name = &sioYp
+var Filter_Values = &sezw1
+
+var _FilterName = &saAOg
+
+var _Filters = &s0Bz0
+var _Filters_member = &sCgzy
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var FirewallAdvancedContentCategoryConfig = &sgDyw
+var FirewallAdvancedContentCategoryConfig_Category = &smN9x
+
+var _FirewallAdvancedContentCategoryValue = &soFQq
+
+var FirewallAdvancedThreatCategoryConfig = &sBdIX
+var FirewallAdvancedThreatCategoryConfig_Category = &sKeMJ
+
+var _FirewallAdvancedThreatCategoryValue = &syPvU
+
+var FirewallConfig = &sgkg7
+var FirewallConfig_Id = &sSftx
+var FirewallConfig_ResourceId = &snv2T
+var FirewallConfig_OwnerId = &skEE6
+var FirewallConfig_FirewallFailOpen = &skfJo
+
+var _FirewallConfigList = &sIBVU
+var _FirewallConfigList_member = &svkrS
+
+var FirewallDomainImportOperation = &saQQT
+var FirewallDomainImportOperation_REPLACE = &srFgp
+
+var FirewallDomainList = &sNMaq
+var FirewallDomainList_Id = &szrQS
+var FirewallDomainList_Arn = &sEYFU
+var FirewallDomainList_Name = &scaka
+var FirewallDomainList_DomainCount = &s07WS
+var FirewallDomainList_Status = &stBFV
+var FirewallDomainList_StatusMessage = &sMmGQ
+var FirewallDomainList_ManagedOwnerName = &sFWc9
+var FirewallDomainList_CreatorRequestId = &sgfl3
+var FirewallDomainList_CreationTime = &skIL1
+var FirewallDomainList_ModificationTime = &s1gOk
+var FirewallDomainList_Category = &sOLMP
+var FirewallDomainList_ManagedListType = &sQS2R
+
+var FirewallDomainListMetadata = &syoow
+var FirewallDomainListMetadata_Id = &s65kY
+var FirewallDomainListMetadata_Arn = &s8vlO
+var FirewallDomainListMetadata_Name = &sdGPs
+var FirewallDomainListMetadata_CreatorRequestId = &sA9Bz
+var FirewallDomainListMetadata_ManagedOwnerName = &sVibR
+var FirewallDomainListMetadata_ManagedListType = &suv3s
+var FirewallDomainListMetadata_Category = &sXTLV
+var FirewallDomainListMetadata_FirewallRuleGroupId = &sJA9Q
+var FirewallDomainListMetadata_FirewallThreatProtectionId = &sXltK
+var FirewallDomainListMetadata_Status = &sxRfO
+
+var _FirewallDomainListMetadataList = &suiqN
+var _FirewallDomainListMetadataList_member = &sHGX2
+
+var FirewallDomainListStatus = &s6T9H
+var FirewallDomainListStatus_COMPLETE = &s8YTs
+var FirewallDomainListStatus_COMPLETE_IMPORT_FAILED = &sSxcR
+var FirewallDomainListStatus_IMPORTING = &sHz3M
+var FirewallDomainListStatus_DELETING = &sz8h6
+var FirewallDomainListStatus_UPDATING = &slUFj
+
+var _FirewallDomainName = &sAQRO
+
+var FirewallDomainRedirectionAction = &sugBA
+var FirewallDomainRedirectionAction_INSPECT_REDIRECTION_DOMAIN = &sLe4W
+var FirewallDomainRedirectionAction_TRUST_REDIRECTION_DOMAIN = &sDr9o
+
+var _FirewallDomains = &stsqb
+var _FirewallDomains_member = &sjNp6
+
+var FirewallDomainStatus = &sCukc
+var FirewallDomainStatus_OBSERVED = &svKYB
+var FirewallDomainStatus_ALLOWED = &sb03e
+var FirewallDomainStatus_DENIED = &s8yq7
+var FirewallDomainStatus_UNKNOWN = &smno1
+
+var FirewallDomainStatusFilter = &smxp1
+var FirewallDomainStatusFilter_OBSERVED = &sK0fD
+var FirewallDomainStatusFilter_ALLOWED = &sXreY
+var FirewallDomainStatusFilter_DENIED = &s5Utt
+
+var FirewallDomainUpdateOperation = &sKMKq
+var FirewallDomainUpdateOperation_ADD = &sXDlL
+var FirewallDomainUpdateOperation_REMOVE = &sLMZR
+var FirewallDomainUpdateOperation_REPLACE = &shTu2
+var FirewallDomainUpdateOperation_DENY = &sHcMq
+
+var FirewallFailOpenStatus = &sfBtY
+var FirewallFailOpenStatus_ENABLED = &sihma
+var FirewallFailOpenStatus_DISABLED = &sbKyL
+var FirewallFailOpenStatus_USE_LOCAL_RESOURCE_SETTING = &sJU5V
+
+var FirewallRule = &sG4PI
+var FirewallRule_FirewallRuleGroupId = &snDoU
+var FirewallRule_FirewallDomainListId = &sfI0u
+var FirewallRule_FirewallThreatProtectionId = &sfKa0
+var FirewallRule_Name = &sLZAc
+var FirewallRule_Priority = &sInLC
+var FirewallRule_Action = &sL5hY
+var FirewallRule_BlockResponse = &sR7vD
+var FirewallRule_BlockOverrideDomain = &s2WUO
+var FirewallRule_BlockOverrideDnsType = &sVVBw
+var FirewallRule_BlockOverrideTtl = &sM4A8
+var FirewallRule_CreatorRequestId = &shpDc
+var FirewallRule_CreationTime = &skUgQ
+var FirewallRule_ModificationTime = &s61Cm
+var FirewallRule_FirewallDomainRedirectionAction = &sgbb9
+var FirewallRule_Qtype = &swe8J
+var FirewallRule_DnsThreatProtection = &svUNB
+var FirewallRule_ConfidenceThreshold = &slVRe
+var FirewallRule_FirewallRuleType = &s1nmm
+var FirewallRule_Status = &s3sQj
+var FirewallRule_StatusMessage = &sl5pL
+
+var FirewallRuleDomain = &sYnAg
+var FirewallRuleDomain_DomainName = &sxCK0
+var FirewallRuleDomain_DomainStatus = &sdTUr
+var FirewallRuleDomain_Last24HourRequests = &stkyu
+var FirewallRuleDomain_TotalRequests = &sQpLg
+var FirewallRuleDomain_AddedTime = &sB0Pf
+
+var _FirewallRuleDomainRequestCount = &scMQI
+
+var _FirewallRuleDomains = &sqQ4C
+var _FirewallRuleDomains_member = &s5SiP
+
+var FirewallRuleDomainSortBy = &s4nJz
+var FirewallRuleDomainSortBy_TIME_ADDED = &suX6L
+var FirewallRuleDomainSortBy_DAILY_TOTAL = &swaGi
+var FirewallRuleDomainSortBy_TOTAL_REQUESTS = &seXwe
+
+var FirewallRuleDomainSortOrder = &sTOGQ
+var FirewallRuleDomainSortOrder_ASC = &sl6Nu
+var FirewallRuleDomainSortOrder_DESC = &sqJ5j
+
+var FirewallRuleGroup = &sltVG
+var FirewallRuleGroup_Id = &swEo1
+var FirewallRuleGroup_Arn = &sai4E
+var FirewallRuleGroup_Name = &sr6QL
+var FirewallRuleGroup_RuleCount = &sju2D
+var FirewallRuleGroup_Status = &sijPH
+var FirewallRuleGroup_StatusMessage = &spuLZ
+var FirewallRuleGroup_OwnerId = &sGBNm
+var FirewallRuleGroup_CreatorRequestId = &sHvnz
+var FirewallRuleGroup_ShareStatus = &stO3S
+var FirewallRuleGroup_CreationTime = &shKWQ
+var FirewallRuleGroup_ModificationTime = &sj9ij
+
+var FirewallRuleGroupAssociation = &stFvR
+var FirewallRuleGroupAssociation_Id = &sEwd6
+var FirewallRuleGroupAssociation_Arn = &s1s1p
+var FirewallRuleGroupAssociation_FirewallRuleGroupId = &sbg32
+var FirewallRuleGroupAssociation_VpcId = &sZbtB
+var FirewallRuleGroupAssociation_Name = &sS4d0
+var FirewallRuleGroupAssociation_Priority = &spzOd
+var FirewallRuleGroupAssociation_MutationProtection = &ssK6P
+var FirewallRuleGroupAssociation_ManagedOwnerName = &sMmSO
+var FirewallRuleGroupAssociation_Status = &sDsnx
+var FirewallRuleGroupAssociation_StatusMessage = &sZRBE
+var FirewallRuleGroupAssociation_CreatorRequestId = &sJ6xB
+var FirewallRuleGroupAssociation_CreationTime = &sCAmg
+var FirewallRuleGroupAssociation_ModificationTime = &srYWl
+
+var _FirewallRuleGroupAssociations = &sdEGE
+var _FirewallRuleGroupAssociations_member = &syul5
+
+var FirewallRuleGroupAssociationStatus = &sn82s
+var FirewallRuleGroupAssociationStatus_COMPLETE = &spnZA
+var FirewallRuleGroupAssociationStatus_DELETING = &sRi9D
+var FirewallRuleGroupAssociationStatus_UPDATING = &szrMb
+
+var FirewallRuleGroupMetadata = &sgoEr
+var FirewallRuleGroupMetadata_Id = &smKxo
+var FirewallRuleGroupMetadata_Arn = &shMlh
+var FirewallRuleGroupMetadata_Name = &sAatX
+var FirewallRuleGroupMetadata_OwnerId = &s3fAP
+var FirewallRuleGroupMetadata_CreatorRequestId = &s8lqJ
+var FirewallRuleGroupMetadata_ShareStatus = &s3joO
+
+var _FirewallRuleGroupMetadataList = &sN8hO
+var _FirewallRuleGroupMetadataList_member = &svGbF
+
+var _FirewallRuleGroupPolicy = &s6r9e
+
+var FirewallRuleGroupStatus = &s3Pw4
+var FirewallRuleGroupStatus_COMPLETE = &sv8Fz
+var FirewallRuleGroupStatus_DELETING = &sZZMp
+var FirewallRuleGroupStatus_UPDATING = &sPyyv
+
+var _FirewallRules = &sI7mL
+var _FirewallRules_member = &s4kpO
+
+var _FirewallRuleStatus = &shZ9E
+
+var _FirewallRuleStatusMessage = &sn4kb
+
+var FirewallRuleType = &sWRT2
+var FirewallRuleType_PartnerThreatProtection = &sn2rn
+var FirewallRuleType_FirewallAdvancedContentCategory = &ssOgV
+var FirewallRuleType_FirewallAdvancedThreatCategory = &slOUv
+var FirewallRuleType_DnsThreatProtection = &skvHZ
+var FirewallRuleType_AutoAllowlist = &sAOYG
+
+var FirewallRuleTypeDefinition = &s3QpC
+var FirewallRuleTypeDefinition_RuleType = &svsJA
+var FirewallRuleTypeDefinition_Value = &spFGI
+var FirewallRuleTypeDefinition_DisplayName = &sFjjP
+var FirewallRuleTypeDefinition_Description = &sYd6p
+var FirewallRuleTypeDefinition_SubscriptionInfo = &smFOu
+
+var _FirewallRuleTypeDefinitions = &sQU4U
+var _FirewallRuleTypeDefinitions_member = &saG19
+
+var _InitialDataTimeframeHours = &seMBW
+
+var _InstanceCount = &sERT7
+
+var InternalServiceErrorException = &soRfl
+var InternalServiceErrorException_Message = &stzui
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
+var InvalidParameterException_FieldName = &sXn4P
+
+var InvalidPolicyDocument = &spF39
+var InvalidPolicyDocument_Message = &sMBBz
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var InvalidTagException = &seSpK
+var InvalidTagException_Message = &sVBgz
+
+var _Ip = &svNFS
+
+var _IpAddressCount = &s4ct4
+
+var _IpAddressesRequest = &sUWQ0
+var _IpAddressesRequest_member = &sAPsz
+
+var _IpAddressesResponse = &sCNf4
+var _IpAddressesResponse_member = &suU81
+
+var IpAddressRequest = &sq5uv
+var IpAddressRequest_SubnetId = &s5tjr
+var IpAddressRequest_Ip = &sHnQn
+var IpAddressRequest_Ipv6 = &swl8i
+
+var IpAddressResponse = &st7sB
+var IpAddressResponse_IpId = &s5C1E
+var IpAddressResponse_SubnetId = &soKWJ
+var IpAddressResponse_Ip = &suULJ
+var IpAddressResponse_Ipv6 = &sQOLj
+var IpAddressResponse_Status = &srA0r
+var IpAddressResponse_StatusMessage = &sQ4PC
+var IpAddressResponse_CreationTime = &s8I1O
+var IpAddressResponse_ModificationTime = &sMizS
+
+var IpAddressStatus = &sbh44
+var IpAddressStatus_Creating = &sp0Dg
+var IpAddressStatus_FailedCreation = &sEyF0
+var IpAddressStatus_FailedCreationInsufficientEC2CapacityInOutpost = &s93Ct
+var IpAddressStatus_Attaching = &s8zbn
+var IpAddressStatus_Attached = &sxH9d
+var IpAddressStatus_RemapDetaching = &sPUn2
+var IpAddressStatus_RemapAttaching = &sNqXe
+var IpAddressStatus_Detaching = &sLeqD
+var IpAddressStatus_FailedResourceGone = &swKJd
+var IpAddressStatus_Deleting = &sS3z8
+var IpAddressStatus_DeleteFailedFasExpired = &sP972
+var IpAddressStatus_Updating = &s5eK4
+var IpAddressStatus_UpdateFailed = &s8Ald
+var IpAddressStatus_Isolated = &s1AUF
+
+var IpAddressUpdate = &sPwqT
+var IpAddressUpdate_IpId = &sg0bl
+var IpAddressUpdate_SubnetId = &sra4A
+var IpAddressUpdate_Ip = &seGWh
+var IpAddressUpdate_Ipv6 = &syrZY
+
+var _Ipv6 = &sTcyO
+
+var _Ipv6InternetAccessEnabled = &sOzYC
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+var LimitExceededException_ResourceType = &sczXH
+
+var _ListDomainMaxResults = &sfFiU
+
+var _ListFirewallConfigsMaxResult = &sG9ke
+
+var ListFirewallRuleDomainsQueryOptions = &spQVt
+var ListFirewallRuleDomainsQueryOptions_DomainStatus = &sbiYk
+var ListFirewallRuleDomainsQueryOptions_SortBy = &sNkYH
+var ListFirewallRuleDomainsQueryOptions_SortOrder = &snEld
+var ListFirewallRuleDomainsQueryOptions_DomainNameFilter = &shGHW
+
+var _ListResolverConfigsMaxResult = &sG8Pk
+
+var _MaxResults = &sXYwW
+
+var MutationProtectionStatus = &sEeo5
+var MutationProtectionStatus_ENABLED = &sFEWJ
+var MutationProtectionStatus_DISABLED = &ssSi1
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var _OutpostArn = &soUxu
+
+var _OutpostInstanceType = &sObJu
+
+var OutpostResolver = &sqnYh
+var OutpostResolver_Arn = &swIsW
+var OutpostResolver_CreationTime = &sJX27
+var OutpostResolver_ModificationTime = &s7j7m
+var OutpostResolver_CreatorRequestId = &sOZpB
+var OutpostResolver_Id = &sYhwi
+var OutpostResolver_InstanceCount = &szKOh
+var OutpostResolver_PreferredInstanceType = &s4pib
+var OutpostResolver_Name = &snQFa
+var OutpostResolver_Status = &ssbwV
+var OutpostResolver_StatusMessage = &sCgVn
+var OutpostResolver_OutpostArn = &sP7Tj
+
+var _OutpostResolverList = &sMtyf
+var _OutpostResolverList_member = &se0G4
+
+var _OutpostResolverName = &s8S2k
+
+var OutpostResolverStatus = &sA02g
+var OutpostResolverStatus_CREATING = &sED7f
+var OutpostResolverStatus_OPERATIONAL = &sFlrs
+var OutpostResolverStatus_UPDATING = &s0c5M
+var OutpostResolverStatus_DELETING = &s5kd3
+var OutpostResolverStatus_ACTION_NEEDED = &skUG3
+var OutpostResolverStatus_FAILED_CREATION = &sx7eJ
+var OutpostResolverStatus_FAILED_DELETION = &sI924
+
+var _OutpostResolverStatusMessage = &shZBs
+
+var PartnerThreatProtectionConfig = &sH9wS
+var PartnerThreatProtectionConfig_Partner = &skXQF
+
+var _PartnerValue = &smPLs
+
+var _Port = &sG7Zg
+
+var _Priority = &s4Jsi
+
+var _ProductId = &skokM
+
+var Protocol = &sfxsP
+var Protocol_DOH = &se1YY
+var Protocol_DO53 = &sVqeS
+var Protocol_DOHFIPS = &s9ihB
+
+var _ProtocolList = &szNo6
+var _ProtocolList_member = &smUiU
+
+var _Qtype = &sHYis
+
+var ResolverAutodefinedReverseStatus = &sNdqB
+var ResolverAutodefinedReverseStatus_Enabling = &szwtH
+var ResolverAutodefinedReverseStatus_Enabled = &sslnC
+var ResolverAutodefinedReverseStatus_Disabling = &sYWVq
+var ResolverAutodefinedReverseStatus_Disabled = &szp7i
+var ResolverAutodefinedReverseStatus_UpdatingToUseLocalResourceSetting = &siJB5
+var ResolverAutodefinedReverseStatus_UseLocalResourceSetting = &sYlc6
+
+var ResolverConfig = &sdzfA
+var ResolverConfig_Id = &s5Nky
+var ResolverConfig_ResourceId = &sy79v
+var ResolverConfig_OwnerId = &sj0wh
+var ResolverConfig_AutodefinedReverse = &sPKsw
+
+var _ResolverConfigList = &srNys
+var _ResolverConfigList_member = &swWKg
+
+var ResolverDnssecConfig = &sHE2X
+var ResolverDnssecConfig_Id = &sDtDn
+var ResolverDnssecConfig_OwnerId = &s4egh
+var ResolverDnssecConfig_ResourceId = &snBiO
+var ResolverDnssecConfig_ValidationStatus = &sFPAX
+
+var _ResolverDnssecConfigList = &sI9gL
+var _ResolverDnssecConfigList_member = &sFRh2
+
+var ResolverDNSSECValidationStatus = &sAxBm
+var ResolverDNSSECValidationStatus_Enabling = &sQgMX
+var ResolverDNSSECValidationStatus_Enabled = &sZY6G
+var ResolverDNSSECValidationStatus_Disabling = &sgPKN
+var ResolverDNSSECValidationStatus_Disabled = &sL4IN
+var ResolverDNSSECValidationStatus_UpdateToUseLocalResourceSetting = &stuMs
+var ResolverDNSSECValidationStatus_UseLocalResourceSetting = &squCB
+
+var ResolverEndpoint = &spxVD
+var ResolverEndpoint_Id = &sLgKz
+var ResolverEndpoint_CreatorRequestId = &sawE2
+var ResolverEndpoint_Arn = &sOp0g
+var ResolverEndpoint_Name = &sc0N2
+var ResolverEndpoint_SecurityGroupIds = &sY1bu
+var ResolverEndpoint_Direction = &shjH9
+var ResolverEndpoint_IpAddressCount = &svI7Y
+var ResolverEndpoint_HostVPCId = &sHjDf
+var ResolverEndpoint_Status = &sHiUh
+var ResolverEndpoint_StatusMessage = &s592k
+var ResolverEndpoint_CreationTime = &s8BJx
+var ResolverEndpoint_ModificationTime = &sWCI7
+var ResolverEndpoint_OutpostArn = &swKCE
+var ResolverEndpoint_PreferredInstanceType = &s0dva
+var ResolverEndpoint_ResolverEndpointType = &sSxyd
+var ResolverEndpoint_Protocols = &sH4h0
+var ResolverEndpoint_RniEnhancedMetricsEnabled = &sVDp8
+var ResolverEndpoint_TargetNameServerMetricsEnabled = &sCdFp
+var ResolverEndpoint_Dns64Enabled = &sY6Ry
+var ResolverEndpoint_Ipv6InternetAccessEnabled = &sPtlH
+
+var ResolverEndpointDirection = &sBl5t
+var ResolverEndpointDirection_Inbound = &sPj3B
+var ResolverEndpointDirection_Outbound = &spBo9
+var ResolverEndpointDirection_InboundDelegation = &sdHdH
+
+var _ResolverEndpoints = &sAFPJ
+var _ResolverEndpoints_member = &shJWF
+
+var ResolverEndpointStatus = &sdS0b
+var ResolverEndpointStatus_Creating = &scZ4Z
+var ResolverEndpointStatus_Operational = &s7WPp
+var ResolverEndpointStatus_Updating = &sF1GM
+var ResolverEndpointStatus_AutoRecovering = &sAKFs
+var ResolverEndpointStatus_ActionNeeded = &sOxQm
+var ResolverEndpointStatus_Deleting = &sw4qT
+
+var ResolverEndpointType = &scKMX
+var ResolverEndpointType_IPV6 = &stoiw
+var ResolverEndpointType_IPV4 = &so3W9
+var ResolverEndpointType_DUALSTACK = &sLm91
+
+var ResolverQueryLogConfig = &sbbZF
+var ResolverQueryLogConfig_Id = &s280N
+var ResolverQueryLogConfig_OwnerId = &sNGjp
+var ResolverQueryLogConfig_Status = &sRrii
+var ResolverQueryLogConfig_ShareStatus = &sd125
+var ResolverQueryLogConfig_AssociationCount = &sSJ3l
+var ResolverQueryLogConfig_Arn = &sw8gz
+var ResolverQueryLogConfig_Name = &sgMp9
+var ResolverQueryLogConfig_DestinationArn = &sbsvE
+var ResolverQueryLogConfig_CreatorRequestId = &s8cXb
+var ResolverQueryLogConfig_CreationTime = &sYtOz
+
+var ResolverQueryLogConfigAssociation = &s2QMn
+var ResolverQueryLogConfigAssociation_Id = &sqRTL
+var ResolverQueryLogConfigAssociation_ResolverQueryLogConfigId = &sXVND
+var ResolverQueryLogConfigAssociation_ResourceId = &sSQji
+var ResolverQueryLogConfigAssociation_Status = &spH7V
+var ResolverQueryLogConfigAssociation_Error = &s9mNB
+var ResolverQueryLogConfigAssociation_ErrorMessage = &s0zrH
+var ResolverQueryLogConfigAssociation_CreationTime = &s0Oj7
+
+var ResolverQueryLogConfigAssociationError = &s3sKk
+var ResolverQueryLogConfigAssociationError_None = &sLUz6
+var ResolverQueryLogConfigAssociationError_DestinationNotFound = &sGcmE
+var ResolverQueryLogConfigAssociationError_AccessDenied = &szcd9
+var ResolverQueryLogConfigAssociationError_InternalServiceError = &snVVf
+
+var _ResolverQueryLogConfigAssociationErrorMessage = &suEdB
+
+var _ResolverQueryLogConfigAssociationList = &sCh16
+var _ResolverQueryLogConfigAssociationList_member = &sJvRa
+
+var ResolverQueryLogConfigAssociationStatus = &sJdAV
+var ResolverQueryLogConfigAssociationStatus_Creating = &sgylr
+var ResolverQueryLogConfigAssociationStatus_Active = &sHt7i
+var ResolverQueryLogConfigAssociationStatus_ActionNeeded = &snxSJ
+var ResolverQueryLogConfigAssociationStatus_Deleting = &sEdDr
+var ResolverQueryLogConfigAssociationStatus_Failed = &sedEL
+
+var _ResolverQueryLogConfigList = &s9823
+var _ResolverQueryLogConfigList_member = &sWSOx
+
+var _ResolverQueryLogConfigName = &sdIVZ
+
+var _ResolverQueryLogConfigPolicy = &sMW46
+
+var ResolverQueryLogConfigStatus = &sQdnn
+var ResolverQueryLogConfigStatus_Creating = &sBMo9
+var ResolverQueryLogConfigStatus_Created = &sLWzs
+var ResolverQueryLogConfigStatus_Deleting = &sHD8V
+var ResolverQueryLogConfigStatus_Failed = &ss3oB
+
+var ResolverRule = &sZ75x
+var ResolverRule_Id = &swTtQ
+var ResolverRule_CreatorRequestId = &sXkuR
+var ResolverRule_Arn = &sqIxe
+var ResolverRule_DomainName = &sglne
+var ResolverRule_Status = &scl2g
+var ResolverRule_StatusMessage = &sKv2Y
+var ResolverRule_RuleType = &smdOZ
+var ResolverRule_Name = &sSk2o
+var ResolverRule_TargetIps = &sur0J
+var ResolverRule_ResolverEndpointId = &su2JL
+var ResolverRule_OwnerId = &sYVtx
+var ResolverRule_ShareStatus = &sLQyK
+var ResolverRule_CreationTime = &sisV6
+var ResolverRule_ModificationTime = &sOwLg
+var ResolverRule_DelegationRecord = &sI6j0
+
+var ResolverRuleAssociation = &sy0qO
+var ResolverRuleAssociation_Id = &sMFfI
+var ResolverRuleAssociation_ResolverRuleId = &sAFj5
+var ResolverRuleAssociation_Name = &szTHG
+var ResolverRuleAssociation_VPCId = &sjo2K
+var ResolverRuleAssociation_Status = &sTSth
+var ResolverRuleAssociation_StatusMessage = &s6jcT
+
+var _ResolverRuleAssociations = &sNnal
+var _ResolverRuleAssociations_member = &sigKW
+
+var ResolverRuleAssociationStatus = &sxiHC
+var ResolverRuleAssociationStatus_Creating = &sum5p
+var ResolverRuleAssociationStatus_Complete = &sroU1
+var ResolverRuleAssociationStatus_Deleting = &sNGdo
+var ResolverRuleAssociationStatus_Failed = &s4od3
+var ResolverRuleAssociationStatus_Overridden = &swLhT
+
+var ResolverRuleConfig = &slVm7
+var ResolverRuleConfig_Name = &sNIe6
+var ResolverRuleConfig_TargetIps = &sINcq
+var ResolverRuleConfig_ResolverEndpointId = &ssRCI
+
+var _ResolverRulePolicy = &sQRn7
+
+var _ResolverRules = &sugSj
+var _ResolverRules_member = &sC2TC
+
+var ResolverRuleStatus = &sLzdN
+var ResolverRuleStatus_Complete = &sjvqZ
+var ResolverRuleStatus_Deleting = &sOnKw
+var ResolverRuleStatus_Updating = &sLOwq
+var ResolverRuleStatus_Failed = &sIxCB
+
+var ResourceExistsException = &snCBK
+var ResourceExistsException_Message = &suSfW
+var ResourceExistsException_ResourceType = &st6GG
+
+var _ResourceId = &seUog
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_Message = &sZKgt
+var ResourceInUseException_ResourceType = &s8NoN
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var ResourceUnavailableException = &sZr70
+var ResourceUnavailableException_Message = &si6KE
+var ResourceUnavailableException_ResourceType = &sO1Eu
+
+var _Rfc3339TimeString = &sRO7o
+
+var _RniEnhancedMetricsEnabled = &sw0Jk
+
+var _RuleTypeDescription = &sBxRL
+
+var _RuleTypeName = &szwq8
+
+var RuleTypeOption = &sjqAl
+var RuleTypeOption_Forward = &sAkAx
+var RuleTypeOption_System = &sN9m9
+var RuleTypeOption_Recursive = &svvmj
+var RuleTypeOption_Delegate = &sotYT
+
+var _RuleTypeValue = &sTLa1
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var _ServerNameIndication = &sDPq7
+
+var _ServicePrinciple = &szBbW
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var ShareStatus = &saYu0
+var ShareStatus_NotShared = &s6tYg
+var ShareStatus_SharedWithMe = &sAkoD
+var ShareStatus_SharedByMe = &sRulB
+
+var _SortByKey = &s7o4H
+
+var SortOrder = &sUAS0
+var SortOrder_Ascending = &sVErt
+var SortOrder_Descending = &szZP5
+
+var _StatusMessage = &sbS30
+
+var _String = &sLdlk
+
+var _SubnetId = &speDF
+
+var SubscriptionInfo = &slwwJ
+var SubscriptionInfo_VendorName = &spgoo
+var SubscriptionInfo_ProductId = &sLsr7
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TargetAddress = &sERFj
+var TargetAddress_Ip = &sPFRT
+var TargetAddress_Port = &s6z4L
+var TargetAddress_Ipv6 = &sknbb
+var TargetAddress_Protocol = &s2mMS
+var TargetAddress_ServerNameIndication = &s79NU
+
+var _TargetList = &sU1yW
+var _TargetList_member = &sb1iz
+
+var _TargetNameServerMetricsEnabled = &sNQTa
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var UnknownResourceException = &sM3xG
+var UnknownResourceException_Message = &slLk8
+
+var _Unsigned = &sBuOW
+
+var _UpdateFirewallRuleEntries = &sib8n
+var _UpdateFirewallRuleEntries_member = &sbszs
+
+var UpdateFirewallRuleEntry = &sRwT0
+var UpdateFirewallRuleEntry_FirewallRuleGroupId = &sxZyl
+var UpdateFirewallRuleEntry_FirewallDomainListId = &sDhWC
+var UpdateFirewallRuleEntry_FirewallThreatProtectionId = &sdUrh
+var UpdateFirewallRuleEntry_Priority = &sy6Qy
+var UpdateFirewallRuleEntry_Action = &s25Ca
+var UpdateFirewallRuleEntry_BlockResponse = &siIPJ
+var UpdateFirewallRuleEntry_BlockOverrideDomain = &sUdZo
+var UpdateFirewallRuleEntry_BlockOverrideDnsType = &sn5aX
+var UpdateFirewallRuleEntry_BlockOverrideTtl = &s6Ia5
+var UpdateFirewallRuleEntry_Name = &svP7J
+var UpdateFirewallRuleEntry_FirewallDomainRedirectionAction = &sMBwi
+var UpdateFirewallRuleEntry_Qtype = &sM8Q4
+var UpdateFirewallRuleEntry_DnsThreatProtection = &s1VpB
+var UpdateFirewallRuleEntry_ConfidenceThreshold = &sULJg
+var UpdateFirewallRuleEntry_FirewallRuleType = &sHrDI
+
+var UpdateIpAddress = &sQbXC
+var UpdateIpAddress_IpId = &skUeL
+var UpdateIpAddress_Ipv6 = &sV73m
+
+var _UpdateIpAddresses = &srMcf
+var _UpdateIpAddresses_member = &sCfgR
+
+var Validation = &sJ1yK
+var Validation_ENABLE = &s1BxV
+var Validation_DISABLE = &slKFc
+var Validation_USE_LOCAL_RESOURCE_SETTING = &s8mtR
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _VendorName = &szGIy
+
+var AssociateFirewallRuleGroupRequest = &sEWPC
+var AssociateFirewallRuleGroupRequest_CreatorRequestId = &slNsn
+var AssociateFirewallRuleGroupRequest_FirewallRuleGroupId = &sHyto
+var AssociateFirewallRuleGroupRequest_VpcId = &sMjOT
+var AssociateFirewallRuleGroupRequest_Priority = &sKHSw
+var AssociateFirewallRuleGroupRequest_Name = &saEd5
+var AssociateFirewallRuleGroupRequest_MutationProtection = &sbkom
+var AssociateFirewallRuleGroupRequest_Tags = &sc1aW
+
+var AssociateFirewallRuleGroupResponse = &s0j4C
+var AssociateFirewallRuleGroupResponse_FirewallRuleGroupAssociation = &s7SYV
+
+var AssociateResolverEndpointIpAddressRequest = &stNeG
+var AssociateResolverEndpointIpAddressRequest_ResolverEndpointId = &s3X7q
+var AssociateResolverEndpointIpAddressRequest_IpAddress = &sXRuL
+
+var AssociateResolverEndpointIpAddressResponse = &sGPuv
+var AssociateResolverEndpointIpAddressResponse_ResolverEndpoint = &sIaKd
+
+var AssociateResolverQueryLogConfigRequest = &s4v5B
+var AssociateResolverQueryLogConfigRequest_ResolverQueryLogConfigId = &swBFE
+var AssociateResolverQueryLogConfigRequest_ResourceId = &s84bz
+
+var AssociateResolverQueryLogConfigResponse = &siwdv
+var AssociateResolverQueryLogConfigResponse_ResolverQueryLogConfigAssociation = &sTNwW
+
+var AssociateResolverRuleRequest = &ss273
+var AssociateResolverRuleRequest_ResolverRuleId = &sH4SL
+var AssociateResolverRuleRequest_Name = &s9YbX
+var AssociateResolverRuleRequest_VPCId = &sHmvW
+
+var AssociateResolverRuleResponse = &s5GkQ
+var AssociateResolverRuleResponse_ResolverRuleAssociation = &sMdgi
+
+var BatchCreateFirewallRuleRequest = &sRaxn
+var BatchCreateFirewallRuleRequest_CreateFirewallRuleEntries = &soMgR
+
+var BatchCreateFirewallRuleResponse = &s0JWo
+var BatchCreateFirewallRuleResponse_CreatedFirewallRules = &sY2f5
+var BatchCreateFirewallRuleResponse_CreateErrors = &sfd07
+
+var BatchDeleteFirewallRuleRequest = &s11Py
+var BatchDeleteFirewallRuleRequest_DeleteFirewallRuleEntries = &s9kXk
+
+var BatchDeleteFirewallRuleResponse = &s0vA8
+var BatchDeleteFirewallRuleResponse_DeletedFirewallRules = &saS19
+var BatchDeleteFirewallRuleResponse_DeleteErrors = &sBkNt
+
+var BatchUpdateFirewallRuleRequest = &sXIQy
+var BatchUpdateFirewallRuleRequest_UpdateFirewallRuleEntries = &so2qK
+
+var BatchUpdateFirewallRuleResponse = &sMKN7
+var BatchUpdateFirewallRuleResponse_UpdatedFirewallRules = &sesmC
+var BatchUpdateFirewallRuleResponse_UpdateErrors = &s3v1U
+
+var CreateFirewallDomainListRequest = &szCOz
+var CreateFirewallDomainListRequest_CreatorRequestId = &sk54T
+var CreateFirewallDomainListRequest_Name = &siWdH
+var CreateFirewallDomainListRequest_Tags = &s25RV
+
+var CreateFirewallDomainListResponse = &sx1SP
+var CreateFirewallDomainListResponse_FirewallDomainList = &sPmGJ
+
+var CreateFirewallRuleGroupRequest = &spSj1
+var CreateFirewallRuleGroupRequest_CreatorRequestId = &saUmu
+var CreateFirewallRuleGroupRequest_Name = &sRv5n
+var CreateFirewallRuleGroupRequest_Tags = &sXhvW
+
+var CreateFirewallRuleGroupResponse = &spkfa
+var CreateFirewallRuleGroupResponse_FirewallRuleGroup = &sfbxJ
+
+var CreateFirewallRuleRequest = &sfNoI
+var CreateFirewallRuleRequest_CreatorRequestId = &sNPTX
+var CreateFirewallRuleRequest_FirewallRuleGroupId = &sv3dE
+var CreateFirewallRuleRequest_FirewallDomainListId = &sA3QA
+var CreateFirewallRuleRequest_Priority = &sXo2t
+var CreateFirewallRuleRequest_Action = &smK2r
+var CreateFirewallRuleRequest_BlockResponse = &siTgp
+var CreateFirewallRuleRequest_BlockOverrideDomain = &sDBph
+var CreateFirewallRuleRequest_BlockOverrideDnsType = &s85hO
+var CreateFirewallRuleRequest_BlockOverrideTtl = &soV2N
+var CreateFirewallRuleRequest_Name = &slhPe
+var CreateFirewallRuleRequest_FirewallDomainRedirectionAction = &s3Y7H
+var CreateFirewallRuleRequest_Qtype = &sTWP0
+var CreateFirewallRuleRequest_DnsThreatProtection = &sq7PJ
+var CreateFirewallRuleRequest_ConfidenceThreshold = &saR9a
+var CreateFirewallRuleRequest_FirewallRuleType = &sU9BR
+
+var CreateFirewallRuleResponse = &sNZxr
+var CreateFirewallRuleResponse_FirewallRule = &stn5H
+
+var CreateOutpostResolverRequest = &sjNmV
+var CreateOutpostResolverRequest_CreatorRequestId = &saNEB
+var CreateOutpostResolverRequest_Name = &su7ig
+var CreateOutpostResolverRequest_InstanceCount = &sXaOa
+var CreateOutpostResolverRequest_PreferredInstanceType = &sy5c6
+var CreateOutpostResolverRequest_OutpostArn = &sszgi
+var CreateOutpostResolverRequest_Tags = &swcX0
+
+var CreateOutpostResolverResponse = &sJGxI
+var CreateOutpostResolverResponse_OutpostResolver = &sruCe
+
+var CreateResolverEndpointRequest = &svUU9
+var CreateResolverEndpointRequest_CreatorRequestId = &sjYao
+var CreateResolverEndpointRequest_Name = &sdLEm
+var CreateResolverEndpointRequest_SecurityGroupIds = &sTNzM
+var CreateResolverEndpointRequest_Direction = &shpb8
+var CreateResolverEndpointRequest_IpAddresses = &siwVr
+var CreateResolverEndpointRequest_OutpostArn = &sfAJ8
+var CreateResolverEndpointRequest_PreferredInstanceType = &s60eH
+var CreateResolverEndpointRequest_Tags = &sbUcx
+var CreateResolverEndpointRequest_ResolverEndpointType = &s4GYR
+var CreateResolverEndpointRequest_Protocols = &sj5gR
+var CreateResolverEndpointRequest_RniEnhancedMetricsEnabled = &sWlH5
+var CreateResolverEndpointRequest_TargetNameServerMetricsEnabled = &sdL2s
+var CreateResolverEndpointRequest_Dns64Enabled = &sX4rx
+var CreateResolverEndpointRequest_Ipv6InternetAccessEnabled = &s0YSb
+
+var CreateResolverEndpointResponse = &sH7OX
+var CreateResolverEndpointResponse_ResolverEndpoint = &sZaXB
+
+var CreateResolverQueryLogConfigRequest = &svUe2
+var CreateResolverQueryLogConfigRequest_Name = &sexE7
+var CreateResolverQueryLogConfigRequest_DestinationArn = &sg15l
+var CreateResolverQueryLogConfigRequest_CreatorRequestId = &s8UiL
+var CreateResolverQueryLogConfigRequest_Tags = &sZ6Wl
+
+var CreateResolverQueryLogConfigResponse = &s2sZH
+var CreateResolverQueryLogConfigResponse_ResolverQueryLogConfig = &smnJJ
+
+var CreateResolverRuleRequest = &s2o5A
+var CreateResolverRuleRequest_CreatorRequestId = &s2ZF3
+var CreateResolverRuleRequest_Name = &sxV5t
+var CreateResolverRuleRequest_RuleType = &swF3s
+var CreateResolverRuleRequest_DomainName = &sb9K6
+var CreateResolverRuleRequest_TargetIps = &srMzs
+var CreateResolverRuleRequest_ResolverEndpointId = &s64K9
+var CreateResolverRuleRequest_Tags = &svASv
+var CreateResolverRuleRequest_DelegationRecord = &s48kc
+
+var CreateResolverRuleResponse = &sGMRD
+var CreateResolverRuleResponse_ResolverRule = &sEn5x
+
+var DeleteFirewallDomainListRequest = &sno7g
+var DeleteFirewallDomainListRequest_FirewallDomainListId = &sAQ5j
+
+var DeleteFirewallDomainListResponse = &sXo4R
+var DeleteFirewallDomainListResponse_FirewallDomainList = &s99Sv
+
+var DeleteFirewallRuleGroupRequest = &sFBkd
+var DeleteFirewallRuleGroupRequest_FirewallRuleGroupId = &s4Ln8
+
+var DeleteFirewallRuleGroupResponse = &sLbOd
+var DeleteFirewallRuleGroupResponse_FirewallRuleGroup = &sezrQ
+
+var DeleteFirewallRuleRequest = &sZ7Yh
+var DeleteFirewallRuleRequest_FirewallRuleGroupId = &s7mCx
+var DeleteFirewallRuleRequest_FirewallDomainListId = &slgxL
+var DeleteFirewallRuleRequest_FirewallThreatProtectionId = &sJkwR
+var DeleteFirewallRuleRequest_Qtype = &sAVJk
+
+var DeleteFirewallRuleResponse = &sCn5Y
+var DeleteFirewallRuleResponse_FirewallRule = &sYbg5
+
+var DeleteOutpostResolverRequest = &s7QHY
+var DeleteOutpostResolverRequest_Id = &sIIp0
+
+var DeleteOutpostResolverResponse = &sccLb
+var DeleteOutpostResolverResponse_OutpostResolver = &sxuGm
+
+var DeleteResolverEndpointRequest = &sryYo
+var DeleteResolverEndpointRequest_ResolverEndpointId = &srol3
+
+var DeleteResolverEndpointResponse = &shV4P
+var DeleteResolverEndpointResponse_ResolverEndpoint = &snJRE
+
+var DeleteResolverQueryLogConfigRequest = &sVYPp
+var DeleteResolverQueryLogConfigRequest_ResolverQueryLogConfigId = &susli
+
+var DeleteResolverQueryLogConfigResponse = &sQDRE
+var DeleteResolverQueryLogConfigResponse_ResolverQueryLogConfig = &sp99Q
+
+var DeleteResolverRuleRequest = &sp4hR
+var DeleteResolverRuleRequest_ResolverRuleId = &sSwrs
+
+var DeleteResolverRuleResponse = &sPudJ
+var DeleteResolverRuleResponse_ResolverRule = &sWc6g
+
+var DisassociateFirewallRuleGroupRequest = &s4gJM
+var DisassociateFirewallRuleGroupRequest_FirewallRuleGroupAssociationId = &sHO29
+
+var DisassociateFirewallRuleGroupResponse = &s7IMD
+var DisassociateFirewallRuleGroupResponse_FirewallRuleGroupAssociation = &sF8LB
+
+var DisassociateResolverEndpointIpAddressRequest = &swjY1
+var DisassociateResolverEndpointIpAddressRequest_ResolverEndpointId = &sX9eI
+var DisassociateResolverEndpointIpAddressRequest_IpAddress = &sIGMv
+
+var DisassociateResolverEndpointIpAddressResponse = &s8Rfs
+var DisassociateResolverEndpointIpAddressResponse_ResolverEndpoint = &suPqf
+
+var DisassociateResolverQueryLogConfigRequest = &suvjx
+var DisassociateResolverQueryLogConfigRequest_ResolverQueryLogConfigId = &sojey
+var DisassociateResolverQueryLogConfigRequest_ResourceId = &sIddU
+
+var DisassociateResolverQueryLogConfigResponse = &szRpb
+var DisassociateResolverQueryLogConfigResponse_ResolverQueryLogConfigAssociation = &shLgC
+
+var DisassociateResolverRuleRequest = &sO7Hd
+var DisassociateResolverRuleRequest_VPCId = &swo8I
+var DisassociateResolverRuleRequest_ResolverRuleId = &sfnJQ
+
+var DisassociateResolverRuleResponse = &snIuS
+var DisassociateResolverRuleResponse_ResolverRuleAssociation = &sSRQg
+
+var GetFirewallConfigRequest = &sMIOE
+var GetFirewallConfigRequest_ResourceId = &sKSzV
+
+var GetFirewallConfigResponse = &sBieZ
+var GetFirewallConfigResponse_FirewallConfig = &sMfNE
+
+var GetFirewallDomainListRequest = &sAwqP
+var GetFirewallDomainListRequest_FirewallDomainListId = &sCPG1
+
+var GetFirewallDomainListResponse = &scc5Y
+var GetFirewallDomainListResponse_FirewallDomainList = &sAjmA
+var GetFirewallDomainListResponse_FirewallRuleGroupId = &sSAqP
+var GetFirewallDomainListResponse_FirewallThreatProtectionId = &s21kR
+
+var GetFirewallRuleGroupAssociationRequest = &sBN6D
+var GetFirewallRuleGroupAssociationRequest_FirewallRuleGroupAssociationId = &sJRVx
+
+var GetFirewallRuleGroupAssociationResponse = &shMS4
+var GetFirewallRuleGroupAssociationResponse_FirewallRuleGroupAssociation = &s2dmk
+
+var GetFirewallRuleGroupRequest = &szz1q
+var GetFirewallRuleGroupRequest_FirewallRuleGroupId = &scwCx
+
+var GetFirewallRuleGroupResponse = &si3hX
+var GetFirewallRuleGroupResponse_FirewallRuleGroup = &sDd6Y
+
+var GetFirewallRuleGroupPolicyRequest = &sfnFv
+var GetFirewallRuleGroupPolicyRequest_Arn = &s5nNe
+
+var GetFirewallRuleGroupPolicyResponse = &sFHbW
+var GetFirewallRuleGroupPolicyResponse_FirewallRuleGroupPolicy = &s37o1
+
+var GetOutpostResolverRequest = &scCKK
+var GetOutpostResolverRequest_Id = &sPKyU
+
+var GetOutpostResolverResponse = &sx1co
+var GetOutpostResolverResponse_OutpostResolver = &smszW
+
+var GetResolverConfigRequest = &srN1s
+var GetResolverConfigRequest_ResourceId = &sNMQQ
+
+var GetResolverConfigResponse = &sTWck
+var GetResolverConfigResponse_ResolverConfig = &sZFrA
+
+var GetResolverDnssecConfigRequest = &sN7HL
+var GetResolverDnssecConfigRequest_ResourceId = &sbTXg
+
+var GetResolverDnssecConfigResponse = &sjr9u
+var GetResolverDnssecConfigResponse_ResolverDNSSECConfig = &sZfLE
+
+var GetResolverEndpointRequest = &sGjmS
+var GetResolverEndpointRequest_ResolverEndpointId = &sZEED
+
+var GetResolverEndpointResponse = &svkZm
+var GetResolverEndpointResponse_ResolverEndpoint = &smbsg
+
+var GetResolverQueryLogConfigAssociationRequest = &s2Oqo
+var GetResolverQueryLogConfigAssociationRequest_ResolverQueryLogConfigAssociationId = &srqIH
+
+var GetResolverQueryLogConfigAssociationResponse = &sCLKR
+var GetResolverQueryLogConfigAssociationResponse_ResolverQueryLogConfigAssociation = &sEFKX
+
+var GetResolverQueryLogConfigRequest = &s9B1j
+var GetResolverQueryLogConfigRequest_ResolverQueryLogConfigId = &seJ8R
+
+var GetResolverQueryLogConfigResponse = &sN1ej
+var GetResolverQueryLogConfigResponse_ResolverQueryLogConfig = &sjqy6
+
+var GetResolverQueryLogConfigPolicyRequest = &snQE6
+var GetResolverQueryLogConfigPolicyRequest_Arn = &ssaWE
+
+var GetResolverQueryLogConfigPolicyResponse = &sB9aw
+var GetResolverQueryLogConfigPolicyResponse_ResolverQueryLogConfigPolicy = &s1bdE
+
+var GetResolverRuleAssociationRequest = &s4Ppz
+var GetResolverRuleAssociationRequest_ResolverRuleAssociationId = &sB8ou
+
+var GetResolverRuleAssociationResponse = &skwHf
+var GetResolverRuleAssociationResponse_ResolverRuleAssociation = &sQsH7
+
+var GetResolverRuleRequest = &s4IGZ
+var GetResolverRuleRequest_ResolverRuleId = &spEmD
+
+var GetResolverRuleResponse = &sdGZ5
+var GetResolverRuleResponse_ResolverRule = &sYsz5
+
+var GetResolverRulePolicyRequest = &smEph
+var GetResolverRulePolicyRequest_Arn = &sAt4s
+
+var GetResolverRulePolicyResponse = &sJSaD
+var GetResolverRulePolicyResponse_ResolverRulePolicy = &swNxS
+
+var ImportFirewallDomainsRequest = &sBgpl
+var ImportFirewallDomainsRequest_FirewallDomainListId = &s80OG
+var ImportFirewallDomainsRequest_Operation = &sCtJC
+var ImportFirewallDomainsRequest_DomainFileUrl = &sRgJG
+
+var ImportFirewallDomainsResponse = &sBBNL
+var ImportFirewallDomainsResponse_Id = &sHJ6N
+var ImportFirewallDomainsResponse_Name = &slB56
+var ImportFirewallDomainsResponse_Status = &sscwO
+var ImportFirewallDomainsResponse_StatusMessage = &sXBGm
+
+var ListFirewallConfigsRequest = &sE4zX
+var ListFirewallConfigsRequest_MaxResults = &smU2G
+var ListFirewallConfigsRequest_NextToken = &sSFDN
+
+var ListFirewallConfigsResponse = &sceVx
+var ListFirewallConfigsResponse_NextToken = &s5g9X
+var ListFirewallConfigsResponse_FirewallConfigs = &shihR
+
+var ListFirewallDomainListsRequest = &sGhHz
+var ListFirewallDomainListsRequest_MaxResults = &s4jBi
+var ListFirewallDomainListsRequest_NextToken = &sgYUU
+
+var ListFirewallDomainListsResponse = &sOzUF
+var ListFirewallDomainListsResponse_NextToken = &sM7Lu
+var ListFirewallDomainListsResponse_FirewallDomainLists = &slrmX
+
+var ListFirewallDomainsRequest = &s5fNG
+var ListFirewallDomainsRequest_FirewallDomainListId = &sNH24
+var ListFirewallDomainsRequest_MaxResults = &spwgf
+var ListFirewallDomainsRequest_NextToken = &sxr8n
+
+var ListFirewallDomainsResponse = &s5ZDP
+var ListFirewallDomainsResponse_NextToken = &sbbFz
+var ListFirewallDomainsResponse_Domains = &scFr4
+
+var ListFirewallRuleDomainsRequest = &sknnw
+var ListFirewallRuleDomainsRequest_FirewallRuleGroupId = &s5oro
+var ListFirewallRuleDomainsRequest_FirewallThreatProtectionId = &sqZz3
+var ListFirewallRuleDomainsRequest_FirewallDomainListId = &sac7w
+var ListFirewallRuleDomainsRequest_QueryOptions = &stMSG
+var ListFirewallRuleDomainsRequest_MaxResults = &sLMOf
+var ListFirewallRuleDomainsRequest_NextToken = &szlib
+
+var ListFirewallRuleDomainsResponse = &srRVJ
+var ListFirewallRuleDomainsResponse_Domains = &slmRH
+var ListFirewallRuleDomainsResponse_NextToken = &su7T3
+
+var ListFirewallRuleGroupAssociationsRequest = &sCV5o
+var ListFirewallRuleGroupAssociationsRequest_FirewallRuleGroupId = &sllc0
+var ListFirewallRuleGroupAssociationsRequest_VpcId = &shtKV
+var ListFirewallRuleGroupAssociationsRequest_Priority = &sFg2Q
+var ListFirewallRuleGroupAssociationsRequest_Status = &sBklH
+var ListFirewallRuleGroupAssociationsRequest_MaxResults = &sp45h
+var ListFirewallRuleGroupAssociationsRequest_NextToken = &sOr8y
+
+var ListFirewallRuleGroupAssociationsResponse = &sBFo3
+var ListFirewallRuleGroupAssociationsResponse_NextToken = &sYUPj
+var ListFirewallRuleGroupAssociationsResponse_FirewallRuleGroupAssociations = &syi8b
+
+var ListFirewallRuleGroupsRequest = &sRsRo
+var ListFirewallRuleGroupsRequest_MaxResults = &sIk4p
+var ListFirewallRuleGroupsRequest_NextToken = &sc3kL
+
+var ListFirewallRuleGroupsResponse = &s2Vzo
+var ListFirewallRuleGroupsResponse_NextToken = &sMh1v
+var ListFirewallRuleGroupsResponse_FirewallRuleGroups = &sN9Dz
+
+var ListFirewallRulesRequest = &spTBg
+var ListFirewallRulesRequest_FirewallRuleGroupId = &svZMD
+var ListFirewallRulesRequest_Priority = &siLI4
+var ListFirewallRulesRequest_Action = &svhD0
+var ListFirewallRulesRequest_MaxResults = &sqtW3
+var ListFirewallRulesRequest_NextToken = &smIUI
+
+var ListFirewallRulesResponse = &sSVZo
+var ListFirewallRulesResponse_NextToken = &sBz78
+var ListFirewallRulesResponse_FirewallRules = &sz2Vd
+
+var ListFirewallRuleTypesRequest = &sPTe7
+var ListFirewallRuleTypesRequest_RuleType = &sJikK
+var ListFirewallRuleTypesRequest_MaxResults = &syl40
+var ListFirewallRuleTypesRequest_NextToken = &sNYmM
+
+var ListFirewallRuleTypesResponse = &sa1Zi
+var ListFirewallRuleTypesResponse_FirewallRuleTypes = &sQjBw
+var ListFirewallRuleTypesResponse_NextToken = &saXl6
+
+var ListOutpostResolversRequest = &sqjgn
+var ListOutpostResolversRequest_OutpostArn = &sakhX
+var ListOutpostResolversRequest_MaxResults = &sQWwk
+var ListOutpostResolversRequest_NextToken = &sM5ls
+
+var ListOutpostResolversResponse = &suOu5
+var ListOutpostResolversResponse_OutpostResolvers = &sYGHV
+var ListOutpostResolversResponse_NextToken = &s7Wzb
+
+var ListResolverConfigsRequest = &sZ62K
+var ListResolverConfigsRequest_MaxResults = &sKh98
+var ListResolverConfigsRequest_NextToken = &sw6EI
+
+var ListResolverConfigsResponse = &sbnGL
+var ListResolverConfigsResponse_NextToken = &sRXUe
+var ListResolverConfigsResponse_ResolverConfigs = &sKWdk
+
+var ListResolverDnssecConfigsRequest = &sL1ad
+var ListResolverDnssecConfigsRequest_MaxResults = &suHXK
+var ListResolverDnssecConfigsRequest_NextToken = &sBywE
+var ListResolverDnssecConfigsRequest_Filters = &snzT0
+
+var ListResolverDnssecConfigsResponse = &s2i5c
+var ListResolverDnssecConfigsResponse_NextToken = &sTsYm
+var ListResolverDnssecConfigsResponse_ResolverDnssecConfigs = &sGtpz
+
+var ListResolverEndpointIpAddressesRequest = &sXpuW
+var ListResolverEndpointIpAddressesRequest_ResolverEndpointId = &s9ZCz
+var ListResolverEndpointIpAddressesRequest_MaxResults = &sg7zt
+var ListResolverEndpointIpAddressesRequest_NextToken = &sRRGX
+
+var ListResolverEndpointIpAddressesResponse = &sqhTF
+var ListResolverEndpointIpAddressesResponse_NextToken = &sOjBP
+var ListResolverEndpointIpAddressesResponse_MaxResults = &s3oO2
+var ListResolverEndpointIpAddressesResponse_IpAddresses = &sDP5P
+
+var ListResolverEndpointsRequest = &sH91e
+var ListResolverEndpointsRequest_MaxResults = &suPlr
+var ListResolverEndpointsRequest_NextToken = &s3y05
+var ListResolverEndpointsRequest_Filters = &s3eo9
+
+var ListResolverEndpointsResponse = &skQeZ
+var ListResolverEndpointsResponse_NextToken = &sbzHn
+var ListResolverEndpointsResponse_MaxResults = &sfDac
+var ListResolverEndpointsResponse_ResolverEndpoints = &som88
+
+var ListResolverQueryLogConfigAssociationsRequest = &sFsOj
+var ListResolverQueryLogConfigAssociationsRequest_MaxResults = &sh9hQ
+var ListResolverQueryLogConfigAssociationsRequest_NextToken = &sBwkw
+var ListResolverQueryLogConfigAssociationsRequest_Filters = &stzUe
+var ListResolverQueryLogConfigAssociationsRequest_SortBy = &s1z12
+var ListResolverQueryLogConfigAssociationsRequest_SortOrder = &sCPjZ
+
+var ListResolverQueryLogConfigAssociationsResponse = &sedLN
+var ListResolverQueryLogConfigAssociationsResponse_NextToken = &srjSY
+var ListResolverQueryLogConfigAssociationsResponse_TotalCount = &sjVQL
+var ListResolverQueryLogConfigAssociationsResponse_TotalFilteredCount = &sZ84p
+var ListResolverQueryLogConfigAssociationsResponse_ResolverQueryLogConfigAssociations = &sSQlj
+
+var ListResolverQueryLogConfigsRequest = &sfUAk
+var ListResolverQueryLogConfigsRequest_MaxResults = &s3gzk
+var ListResolverQueryLogConfigsRequest_NextToken = &sQAOJ
+var ListResolverQueryLogConfigsRequest_Filters = &sPyz2
+var ListResolverQueryLogConfigsRequest_SortBy = &sHE9C
+var ListResolverQueryLogConfigsRequest_SortOrder = &smBDf
+
+var ListResolverQueryLogConfigsResponse = &spbuf
+var ListResolverQueryLogConfigsResponse_NextToken = &szuui
+var ListResolverQueryLogConfigsResponse_TotalCount = &sHcaS
+var ListResolverQueryLogConfigsResponse_TotalFilteredCount = &s3ZNg
+var ListResolverQueryLogConfigsResponse_ResolverQueryLogConfigs = &swjUT
+
+var ListResolverRuleAssociationsRequest = &seDcI
+var ListResolverRuleAssociationsRequest_MaxResults = &smJ2n
+var ListResolverRuleAssociationsRequest_NextToken = &sJEUP
+var ListResolverRuleAssociationsRequest_Filters = &sD9a0
+
+var ListResolverRuleAssociationsResponse = &sGVYt
+var ListResolverRuleAssociationsResponse_NextToken = &s2Xh3
+var ListResolverRuleAssociationsResponse_MaxResults = &sACMW
+var ListResolverRuleAssociationsResponse_ResolverRuleAssociations = &sp4Av
+
+var ListResolverRulesRequest = &sg8oH
+var ListResolverRulesRequest_MaxResults = &siT4f
+var ListResolverRulesRequest_NextToken = &sD28r
+var ListResolverRulesRequest_Filters = &szXwY
+
+var ListResolverRulesResponse = &sCc54
+var ListResolverRulesResponse_NextToken = &sph4O
+var ListResolverRulesResponse_MaxResults = &sH0AY
+var ListResolverRulesResponse_ResolverRules = &s1d3x
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+var ListTagsForResourceRequest_MaxResults = &sgT4H
+var ListTagsForResourceRequest_NextToken = &sfPPX
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+var ListTagsForResourceResponse_NextToken = &sp5cC
+
+var PutFirewallRuleGroupPolicyRequest = &sanw2
+var PutFirewallRuleGroupPolicyRequest_Arn = &sNhka
+var PutFirewallRuleGroupPolicyRequest_FirewallRuleGroupPolicy = &sKc5e
+
+var PutFirewallRuleGroupPolicyResponse = &sFJdo
+var PutFirewallRuleGroupPolicyResponse_ReturnValue = &sApT3
+
+var PutResolverQueryLogConfigPolicyRequest = &sX7wa
+var PutResolverQueryLogConfigPolicyRequest_Arn = &stQQo
+var PutResolverQueryLogConfigPolicyRequest_ResolverQueryLogConfigPolicy = &st1Hr
+
+var PutResolverQueryLogConfigPolicyResponse = &sJhzD
+var PutResolverQueryLogConfigPolicyResponse_ReturnValue = &slop4
+
+var PutResolverRulePolicyRequest = &sOVLE
+var PutResolverRulePolicyRequest_Arn = &szaxr
+var PutResolverRulePolicyRequest_ResolverRulePolicy = &sr2GO
+
+var PutResolverRulePolicyResponse = &syoPk
+var PutResolverRulePolicyResponse_ReturnValue = &sWeI4
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateFirewallConfigRequest = &stNzs
+var UpdateFirewallConfigRequest_ResourceId = &sxGjA
+var UpdateFirewallConfigRequest_FirewallFailOpen = &sLD8F
+
+var UpdateFirewallConfigResponse = &sQcE0
+var UpdateFirewallConfigResponse_FirewallConfig = &sW3HM
+
+var UpdateFirewallDomainsRequest = &sNLP7
+var UpdateFirewallDomainsRequest_FirewallDomainListId = &sFMQi
+var UpdateFirewallDomainsRequest_Operation = &s4TMP
+var UpdateFirewallDomainsRequest_Domains = &shteH
+
+var UpdateFirewallDomainsResponse = &sSilL
+var UpdateFirewallDomainsResponse_Id = &s9RpH
+var UpdateFirewallDomainsResponse_Name = &stlU7
+var UpdateFirewallDomainsResponse_Status = &s6erQ
+var UpdateFirewallDomainsResponse_StatusMessage = &shZtI
+
+var UpdateFirewallRuleGroupAssociationRequest = &sz5qr
+var UpdateFirewallRuleGroupAssociationRequest_FirewallRuleGroupAssociationId = &svwHM
+var UpdateFirewallRuleGroupAssociationRequest_Priority = &sgnI2
+var UpdateFirewallRuleGroupAssociationRequest_MutationProtection = &sr7Zk
+var UpdateFirewallRuleGroupAssociationRequest_Name = &smmXW
+
+var UpdateFirewallRuleGroupAssociationResponse = &si7gX
+var UpdateFirewallRuleGroupAssociationResponse_FirewallRuleGroupAssociation = &sh3nJ
+
+var UpdateFirewallRuleRequest = &sXeSH
+var UpdateFirewallRuleRequest_FirewallRuleGroupId = &sqoez
+var UpdateFirewallRuleRequest_FirewallDomainListId = &s6EFi
+var UpdateFirewallRuleRequest_FirewallThreatProtectionId = &sCEYD
+var UpdateFirewallRuleRequest_Priority = &sekck
+var UpdateFirewallRuleRequest_Action = &snin6
+var UpdateFirewallRuleRequest_BlockResponse = &s7EpV
+var UpdateFirewallRuleRequest_BlockOverrideDomain = &sT41k
+var UpdateFirewallRuleRequest_BlockOverrideDnsType = &sheno
+var UpdateFirewallRuleRequest_BlockOverrideTtl = &sWnPX
+var UpdateFirewallRuleRequest_Name = &st9qe
+var UpdateFirewallRuleRequest_FirewallDomainRedirectionAction = &suIJZ
+var UpdateFirewallRuleRequest_Qtype = &s1PFP
+var UpdateFirewallRuleRequest_DnsThreatProtection = &sDfld
+var UpdateFirewallRuleRequest_ConfidenceThreshold = &siU73
+var UpdateFirewallRuleRequest_FirewallRuleType = &s3phx
+
+var UpdateFirewallRuleResponse = &si3qn
+var UpdateFirewallRuleResponse_FirewallRule = &sLhqV
+
+var UpdateOutpostResolverRequest = &sy0zr
+var UpdateOutpostResolverRequest_Id = &sZiec
+var UpdateOutpostResolverRequest_Name = &sAfJw
+var UpdateOutpostResolverRequest_InstanceCount = &snE7k
+var UpdateOutpostResolverRequest_PreferredInstanceType = &shWKr
+
+var UpdateOutpostResolverResponse = &sKeGS
+var UpdateOutpostResolverResponse_OutpostResolver = &sosMP
+
+var UpdateResolverConfigRequest = &sWOum
+var UpdateResolverConfigRequest_ResourceId = &s12oA
+var UpdateResolverConfigRequest_AutodefinedReverseFlag = &snARv
+
+var UpdateResolverConfigResponse = &sl4Jl
+var UpdateResolverConfigResponse_ResolverConfig = &s6EzQ
+
+var UpdateResolverDnssecConfigRequest = &soJAH
+var UpdateResolverDnssecConfigRequest_ResourceId = &sSh7z
+var UpdateResolverDnssecConfigRequest_Validation = &shSz2
+
+var UpdateResolverDnssecConfigResponse = &suyaT
+var UpdateResolverDnssecConfigResponse_ResolverDNSSECConfig = &sgHH0
+
+var UpdateResolverEndpointRequest = &sqnHG
+var UpdateResolverEndpointRequest_ResolverEndpointId = &scuDs
+var UpdateResolverEndpointRequest_Name = &sWNge
+var UpdateResolverEndpointRequest_ResolverEndpointType = &sEf0c
+var UpdateResolverEndpointRequest_UpdateIpAddresses = &s3SSA
+var UpdateResolverEndpointRequest_Protocols = &s3Sn7
+var UpdateResolverEndpointRequest_RniEnhancedMetricsEnabled = &szePI
+var UpdateResolverEndpointRequest_TargetNameServerMetricsEnabled = &sFm62
+var UpdateResolverEndpointRequest_Dns64Enabled = &sa7qz
+var UpdateResolverEndpointRequest_Ipv6InternetAccessEnabled = &ssCkH
+
+var UpdateResolverEndpointResponse = &s3N7Y
+var UpdateResolverEndpointResponse_ResolverEndpoint = &sOYjd
+
+var UpdateResolverRuleRequest = &sII9U
+var UpdateResolverRuleRequest_ResolverRuleId = &skhLg
+var UpdateResolverRuleRequest_Config = &sXmGF
+
+var UpdateResolverRuleResponse = &sTxeV
+var UpdateResolverRuleResponse_ResolverRule = &s9O19
+
+var Route53Resolver = &smithy.ServiceSchema{Schema: &seoPe, Version: "2018-04-01"}

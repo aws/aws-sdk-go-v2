@@ -7,9 +7,6 @@ import (
 )
 
 func serializeBandwidthRateLimitIntervals(s smithy.ShapeSerializer, schema *smithy.Schema, v []BandwidthRateLimitInterval) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -20,9 +17,6 @@ func serializeBandwidthRateLimitIntervals(s smithy.ShapeSerializer, schema *smit
 }
 
 func serializeDaysOfWeek(s smithy.ShapeSerializer, schema *smithy.Schema, v []int32) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteInt32(schema.ListMember(), int32(vv))
@@ -31,9 +25,6 @@ func serializeDaysOfWeek(s smithy.ShapeSerializer, schema *smithy.Schema, v []in
 }
 
 func serializeGateways(s smithy.ShapeSerializer, schema *smithy.Schema, v []Gateway) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -44,9 +35,6 @@ func serializeGateways(s smithy.ShapeSerializer, schema *smithy.Schema, v []Gate
 }
 
 func serializeHypervisors(s smithy.ShapeSerializer, schema *smithy.Schema, v []Hypervisor) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -57,9 +45,6 @@ func serializeHypervisors(s smithy.ShapeSerializer, schema *smithy.Schema, v []H
 }
 
 func serializeTagKeys(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -68,9 +53,6 @@ func serializeTagKeys(s smithy.ShapeSerializer, schema *smithy.Schema, v []strin
 }
 
 func serializeTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -81,9 +63,6 @@ func serializeTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) {
 }
 
 func serializeVirtualMachines(s smithy.ShapeSerializer, schema *smithy.Schema, v []VirtualMachine) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -94,9 +73,6 @@ func serializeVirtualMachines(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeVmwareTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []VmwareTag) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -107,9 +83,6 @@ func serializeVmwareTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []Vm
 }
 
 func serializeVmwareToAwsTagMappings(s smithy.ShapeSerializer, schema *smithy.Schema, v []VmwareToAwsTagMapping) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -123,6 +96,14 @@ func deserializeBandwidthRateLimitIntervals(d smithy.ShapeDeserializer, s *smith
 	*v = make([]BandwidthRateLimitInterval, 0)
 	var vv BandwidthRateLimitInterval
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BandwidthRateLimitInterval
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = BandwidthRateLimitInterval{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -137,6 +118,13 @@ func deserializeDaysOfWeek(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]in
 	*v = make([]int32, 0)
 	var vv int32
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero int32
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadInt32(s.ListMember(), &vv); err != nil {
 			return err
@@ -151,6 +139,14 @@ func deserializeGateways(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Gate
 	*v = make([]Gateway, 0)
 	var vv Gateway
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Gateway
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Gateway{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -165,6 +161,14 @@ func deserializeHypervisors(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]H
 	*v = make([]Hypervisor, 0)
 	var vv Hypervisor
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Hypervisor
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Hypervisor{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -179,6 +183,13 @@ func deserializeTagKeys(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]strin
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -193,6 +204,14 @@ func deserializeTags(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Tag) err
 	*v = make([]Tag, 0)
 	var vv Tag
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Tag
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Tag{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -207,6 +226,14 @@ func deserializeVirtualMachines(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]VirtualMachine, 0)
 	var vv VirtualMachine
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero VirtualMachine
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = VirtualMachine{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -221,6 +248,14 @@ func deserializeVmwareTags(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Vm
 	*v = make([]VmwareTag, 0)
 	var vv VmwareTag
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero VmwareTag
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = VmwareTag{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -235,6 +270,14 @@ func deserializeVmwareToAwsTagMappings(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]VmwareToAwsTagMapping, 0)
 	var vv VmwareToAwsTagMapping
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero VmwareToAwsTagMapping
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = VmwareToAwsTagMapping{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

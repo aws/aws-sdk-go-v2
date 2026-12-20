@@ -4,1855 +4,1599 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AddApplicationCloudWatchLoggingOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationCloudWatchLoggingOption",
-}, smithy.ShapeTypeOperation, 0)
-
-var AddApplicationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationInput",
-}, smithy.ShapeTypeOperation, 0)
-
-var AddApplicationInputProcessingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationInputProcessingConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var AddApplicationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationOutput",
-}, smithy.ShapeTypeOperation, 0)
-
-var AddApplicationReferenceDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationReferenceDataSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CreateApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteApplicationCloudWatchLoggingOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationCloudWatchLoggingOption",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteApplicationInputProcessingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationInputProcessingConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteApplicationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationOutput",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteApplicationReferenceDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationReferenceDataSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DescribeApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var DiscoverInputSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DiscoverInputSchema",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ListApplications",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "StartApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "StopApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "UpdateApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var _KinesisAnalytics_20150814 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisAnalytics_20150814",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://analytics.kinesis.amazonaws.com/doc/2015-08-14"})
-
-var KinesisAnalytics_20150814 = smithy.NewServiceSchema(_KinesisAnalytics_20150814, "2015-08-14")
-
-var _ApplicationCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ApplicationCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ApplicationDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ApplicationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ApplicationDetail",
-}, smithy.ShapeTypeStructure, 12)
-var ApplicationDetail_ApplicationName *smithy.Schema
-
-var ApplicationDetail_ApplicationDescription *smithy.Schema
-
-var ApplicationDetail_ApplicationARN *smithy.Schema
-
-var ApplicationDetail_ApplicationStatus *smithy.Schema
-
-var ApplicationDetail_CreateTimestamp *smithy.Schema
-
-var ApplicationDetail_LastUpdateTimestamp *smithy.Schema
-
-var ApplicationDetail_InputDescriptions *smithy.Schema
-
-var ApplicationDetail_OutputDescriptions *smithy.Schema
-
-var ApplicationDetail_ReferenceDataSourceDescriptions *smithy.Schema
-
-var ApplicationDetail_CloudWatchLoggingOptionDescriptions *smithy.Schema
-
-var ApplicationDetail_ApplicationCode *smithy.Schema
-
-var ApplicationDetail_ApplicationVersionId *smithy.Schema
-
-var _ApplicationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ApplicationName",
-}, smithy.ShapeTypeString, 0)
-
-var ApplicationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ApplicationStatus",
-}, smithy.ShapeTypeEnum, 6)
-var ApplicationStatus_DELETING *smithy.Schema
-
-var ApplicationStatus_STARTING *smithy.Schema
-
-var ApplicationStatus_STOPPING *smithy.Schema
-
-var ApplicationStatus_READY *smithy.Schema
-
-var ApplicationStatus_RUNNING *smithy.Schema
-
-var ApplicationStatus_UPDATING *smithy.Schema
-
-var _ApplicationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ApplicationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationSummaries_member *smithy.Schema
-
-var ApplicationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ApplicationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ApplicationSummary_ApplicationName *smithy.Schema
-
-var ApplicationSummary_ApplicationARN *smithy.Schema
-
-var ApplicationSummary_ApplicationStatus *smithy.Schema
-
-var ApplicationUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ApplicationUpdate",
-}, smithy.ShapeTypeStructure, 5)
-var ApplicationUpdate_InputUpdates *smithy.Schema
-
-var ApplicationUpdate_ApplicationCodeUpdate *smithy.Schema
-
-var ApplicationUpdate_OutputUpdates *smithy.Schema
-
-var ApplicationUpdate_ReferenceDataSourceUpdates *smithy.Schema
-
-var ApplicationUpdate_CloudWatchLoggingOptionUpdates *smithy.Schema
-
-var _ApplicationVersionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ApplicationVersionId",
-}, smithy.ShapeTypeLong, 0)
-
-var _BooleanObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "BooleanObject",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _BucketARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "BucketARN",
-}, smithy.ShapeTypeString, 0)
-
-var CloudWatchLoggingOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CloudWatchLoggingOption",
-}, smithy.ShapeTypeStructure, 2)
-var CloudWatchLoggingOption_LogStreamARN *smithy.Schema
-
-var CloudWatchLoggingOption_RoleARN *smithy.Schema
-
-var CloudWatchLoggingOptionDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CloudWatchLoggingOptionDescription",
-}, smithy.ShapeTypeStructure, 3)
-var CloudWatchLoggingOptionDescription_CloudWatchLoggingOptionId *smithy.Schema
-
-var CloudWatchLoggingOptionDescription_LogStreamARN *smithy.Schema
-
-var CloudWatchLoggingOptionDescription_RoleARN *smithy.Schema
-
-var _CloudWatchLoggingOptionDescriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CloudWatchLoggingOptionDescriptions",
-}, smithy.ShapeTypeList, 1)
-var _CloudWatchLoggingOptionDescriptions_member *smithy.Schema
-
-var _CloudWatchLoggingOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CloudWatchLoggingOptions",
-}, smithy.ShapeTypeList, 1)
-var _CloudWatchLoggingOptions_member *smithy.Schema
-
-var CloudWatchLoggingOptionUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CloudWatchLoggingOptionUpdate",
-}, smithy.ShapeTypeStructure, 3)
-var CloudWatchLoggingOptionUpdate_CloudWatchLoggingOptionId *smithy.Schema
-
-var CloudWatchLoggingOptionUpdate_LogStreamARNUpdate *smithy.Schema
-
-var CloudWatchLoggingOptionUpdate_RoleARNUpdate *smithy.Schema
-
-var _CloudWatchLoggingOptionUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CloudWatchLoggingOptionUpdates",
-}, smithy.ShapeTypeList, 1)
-var _CloudWatchLoggingOptionUpdates_member *smithy.Schema
-
-var CodeValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CodeValidationException",
-}, smithy.ShapeTypeStructure, 1)
-var CodeValidationException_message *smithy.Schema
-
-var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ConcurrentModificationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConcurrentModificationException_message *smithy.Schema
-
-var CSVMappingParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CSVMappingParameters",
-}, smithy.ShapeTypeStructure, 2)
-var CSVMappingParameters_RecordRowDelimiter *smithy.Schema
-
-var CSVMappingParameters_RecordColumnDelimiter *smithy.Schema
-
-var DestinationSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DestinationSchema",
-}, smithy.ShapeTypeStructure, 1)
-var DestinationSchema_RecordFormatType *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _FileKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "FileKey",
-}, smithy.ShapeTypeString, 0)
-
-var _Id = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "Id",
-}, smithy.ShapeTypeString, 0)
-
-var _InAppStreamName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InAppStreamName",
-}, smithy.ShapeTypeString, 0)
-
-var _InAppStreamNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InAppStreamNames",
-}, smithy.ShapeTypeList, 1)
-var _InAppStreamNames_member *smithy.Schema
-
-var _InAppTableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InAppTableName",
-}, smithy.ShapeTypeString, 0)
-
-var Input = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "Input",
-}, smithy.ShapeTypeStructure, 6)
-var Input_NamePrefix *smithy.Schema
-
-var Input_InputProcessingConfiguration *smithy.Schema
-
-var Input_KinesisStreamsInput *smithy.Schema
-
-var Input_KinesisFirehoseInput *smithy.Schema
-
-var Input_InputParallelism *smithy.Schema
-
-var Input_InputSchema *smithy.Schema
-
-var InputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var InputConfiguration_Id *smithy.Schema
-
-var InputConfiguration_InputStartingPositionConfiguration *smithy.Schema
-
-var _InputConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _InputConfigurations_member *smithy.Schema
-
-var InputDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputDescription",
-}, smithy.ShapeTypeStructure, 9)
-var InputDescription_InputId *smithy.Schema
-
-var InputDescription_NamePrefix *smithy.Schema
-
-var InputDescription_InAppStreamNames *smithy.Schema
-
-var InputDescription_InputProcessingConfigurationDescription *smithy.Schema
-
-var InputDescription_KinesisStreamsInputDescription *smithy.Schema
-
-var InputDescription_KinesisFirehoseInputDescription *smithy.Schema
-
-var InputDescription_InputSchema *smithy.Schema
-
-var InputDescription_InputParallelism *smithy.Schema
-
-var InputDescription_InputStartingPositionConfiguration *smithy.Schema
-
-var _InputDescriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputDescriptions",
-}, smithy.ShapeTypeList, 1)
-var _InputDescriptions_member *smithy.Schema
-
-var InputLambdaProcessor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputLambdaProcessor",
-}, smithy.ShapeTypeStructure, 2)
-var InputLambdaProcessor_ResourceARN *smithy.Schema
-
-var InputLambdaProcessor_RoleARN *smithy.Schema
-
-var InputLambdaProcessorDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputLambdaProcessorDescription",
-}, smithy.ShapeTypeStructure, 2)
-var InputLambdaProcessorDescription_ResourceARN *smithy.Schema
-
-var InputLambdaProcessorDescription_RoleARN *smithy.Schema
-
-var InputLambdaProcessorUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputLambdaProcessorUpdate",
-}, smithy.ShapeTypeStructure, 2)
-var InputLambdaProcessorUpdate_ResourceARNUpdate *smithy.Schema
-
-var InputLambdaProcessorUpdate_RoleARNUpdate *smithy.Schema
-
-var InputParallelism = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputParallelism",
-}, smithy.ShapeTypeStructure, 1)
-var InputParallelism_Count *smithy.Schema
-
-var _InputParallelismCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputParallelismCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var InputParallelismUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputParallelismUpdate",
-}, smithy.ShapeTypeStructure, 1)
-var InputParallelismUpdate_CountUpdate *smithy.Schema
-
-var InputProcessingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputProcessingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var InputProcessingConfiguration_InputLambdaProcessor *smithy.Schema
-
-var InputProcessingConfigurationDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputProcessingConfigurationDescription",
-}, smithy.ShapeTypeStructure, 1)
-var InputProcessingConfigurationDescription_InputLambdaProcessorDescription *smithy.Schema
-
-var InputProcessingConfigurationUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputProcessingConfigurationUpdate",
-}, smithy.ShapeTypeStructure, 1)
-var InputProcessingConfigurationUpdate_InputLambdaProcessorUpdate *smithy.Schema
-
-var _Inputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "Inputs",
-}, smithy.ShapeTypeList, 1)
-var _Inputs_member *smithy.Schema
-
-var InputSchemaUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputSchemaUpdate",
-}, smithy.ShapeTypeStructure, 3)
-var InputSchemaUpdate_RecordFormatUpdate *smithy.Schema
-
-var InputSchemaUpdate_RecordEncodingUpdate *smithy.Schema
-
-var InputSchemaUpdate_RecordColumnUpdates *smithy.Schema
-
-var InputStartingPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputStartingPosition",
-}, smithy.ShapeTypeEnum, 3)
-var InputStartingPosition_NOW *smithy.Schema
-
-var InputStartingPosition_TRIM_HORIZON *smithy.Schema
-
-var InputStartingPosition_LAST_STOPPED_POINT *smithy.Schema
-
-var InputStartingPositionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputStartingPositionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var InputStartingPositionConfiguration_InputStartingPosition *smithy.Schema
-
-var InputUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputUpdate",
-}, smithy.ShapeTypeStructure, 7)
-var InputUpdate_InputId *smithy.Schema
-
-var InputUpdate_NamePrefixUpdate *smithy.Schema
-
-var InputUpdate_InputProcessingConfigurationUpdate *smithy.Schema
-
-var InputUpdate_KinesisStreamsInputUpdate *smithy.Schema
-
-var InputUpdate_KinesisFirehoseInputUpdate *smithy.Schema
-
-var InputUpdate_InputSchemaUpdate *smithy.Schema
-
-var InputUpdate_InputParallelismUpdate *smithy.Schema
-
-var _InputUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InputUpdates",
-}, smithy.ShapeTypeList, 1)
-var _InputUpdates_member *smithy.Schema
-
-var InvalidApplicationConfigurationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InvalidApplicationConfigurationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidApplicationConfigurationException_message *smithy.Schema
-
-var InvalidArgumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "InvalidArgumentException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidArgumentException_message *smithy.Schema
-
-var JSONMappingParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "JSONMappingParameters",
-}, smithy.ShapeTypeStructure, 1)
-var JSONMappingParameters_RecordRowPath *smithy.Schema
-
-var _KinesisAnalyticsARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisAnalyticsARN",
-}, smithy.ShapeTypeString, 0)
-
-var KinesisFirehoseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisFirehoseInput",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisFirehoseInput_ResourceARN *smithy.Schema
-
-var KinesisFirehoseInput_RoleARN *smithy.Schema
-
-var KinesisFirehoseInputDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisFirehoseInputDescription",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisFirehoseInputDescription_ResourceARN *smithy.Schema
-
-var KinesisFirehoseInputDescription_RoleARN *smithy.Schema
-
-var KinesisFirehoseInputUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisFirehoseInputUpdate",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisFirehoseInputUpdate_ResourceARNUpdate *smithy.Schema
-
-var KinesisFirehoseInputUpdate_RoleARNUpdate *smithy.Schema
-
-var KinesisFirehoseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisFirehoseOutput",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisFirehoseOutput_ResourceARN *smithy.Schema
-
-var KinesisFirehoseOutput_RoleARN *smithy.Schema
-
-var KinesisFirehoseOutputDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisFirehoseOutputDescription",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisFirehoseOutputDescription_ResourceARN *smithy.Schema
-
-var KinesisFirehoseOutputDescription_RoleARN *smithy.Schema
-
-var KinesisFirehoseOutputUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisFirehoseOutputUpdate",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisFirehoseOutputUpdate_ResourceARNUpdate *smithy.Schema
-
-var KinesisFirehoseOutputUpdate_RoleARNUpdate *smithy.Schema
-
-var KinesisStreamsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisStreamsInput",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisStreamsInput_ResourceARN *smithy.Schema
-
-var KinesisStreamsInput_RoleARN *smithy.Schema
-
-var KinesisStreamsInputDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisStreamsInputDescription",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisStreamsInputDescription_ResourceARN *smithy.Schema
-
-var KinesisStreamsInputDescription_RoleARN *smithy.Schema
-
-var KinesisStreamsInputUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisStreamsInputUpdate",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisStreamsInputUpdate_ResourceARNUpdate *smithy.Schema
-
-var KinesisStreamsInputUpdate_RoleARNUpdate *smithy.Schema
-
-var KinesisStreamsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisStreamsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisStreamsOutput_ResourceARN *smithy.Schema
-
-var KinesisStreamsOutput_RoleARN *smithy.Schema
-
-var KinesisStreamsOutputDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisStreamsOutputDescription",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisStreamsOutputDescription_ResourceARN *smithy.Schema
-
-var KinesisStreamsOutputDescription_RoleARN *smithy.Schema
-
-var KinesisStreamsOutputUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "KinesisStreamsOutputUpdate",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisStreamsOutputUpdate_ResourceARNUpdate *smithy.Schema
-
-var KinesisStreamsOutputUpdate_RoleARNUpdate *smithy.Schema
-
-var LambdaOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "LambdaOutput",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaOutput_ResourceARN *smithy.Schema
-
-var LambdaOutput_RoleARN *smithy.Schema
-
-var LambdaOutputDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "LambdaOutputDescription",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaOutputDescription_ResourceARN *smithy.Schema
-
-var LambdaOutputDescription_RoleARN *smithy.Schema
-
-var LambdaOutputUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "LambdaOutputUpdate",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaOutputUpdate_ResourceARNUpdate *smithy.Schema
-
-var LambdaOutputUpdate_RoleARNUpdate *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var LimitExceededException_message *smithy.Schema
-
-var _ListApplicationsInputLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ListApplicationsInputLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LogStreamARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "LogStreamARN",
-}, smithy.ShapeTypeString, 0)
-
-var MappingParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "MappingParameters",
-}, smithy.ShapeTypeStructure, 2)
-var MappingParameters_JSONMappingParameters *smithy.Schema
-
-var MappingParameters_CSVMappingParameters *smithy.Schema
-
-var Output = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "Output",
-}, smithy.ShapeTypeStructure, 5)
-var Output_Name *smithy.Schema
-
-var Output_KinesisStreamsOutput *smithy.Schema
-
-var Output_KinesisFirehoseOutput *smithy.Schema
-
-var Output_LambdaOutput *smithy.Schema
-
-var Output_DestinationSchema *smithy.Schema
-
-var OutputDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "OutputDescription",
-}, smithy.ShapeTypeStructure, 6)
-var OutputDescription_OutputId *smithy.Schema
-
-var OutputDescription_Name *smithy.Schema
-
-var OutputDescription_KinesisStreamsOutputDescription *smithy.Schema
-
-var OutputDescription_KinesisFirehoseOutputDescription *smithy.Schema
-
-var OutputDescription_LambdaOutputDescription *smithy.Schema
-
-var OutputDescription_DestinationSchema *smithy.Schema
-
-var _OutputDescriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "OutputDescriptions",
-}, smithy.ShapeTypeList, 1)
-var _OutputDescriptions_member *smithy.Schema
-
-var _Outputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "Outputs",
-}, smithy.ShapeTypeList, 1)
-var _Outputs_member *smithy.Schema
-
-var OutputUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "OutputUpdate",
-}, smithy.ShapeTypeStructure, 6)
-var OutputUpdate_OutputId *smithy.Schema
-
-var OutputUpdate_NameUpdate *smithy.Schema
-
-var OutputUpdate_KinesisStreamsOutputUpdate *smithy.Schema
-
-var OutputUpdate_KinesisFirehoseOutputUpdate *smithy.Schema
-
-var OutputUpdate_LambdaOutputUpdate *smithy.Schema
-
-var OutputUpdate_DestinationSchemaUpdate *smithy.Schema
-
-var _OutputUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "OutputUpdates",
-}, smithy.ShapeTypeList, 1)
-var _OutputUpdates_member *smithy.Schema
-
-var _ParsedInputRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ParsedInputRecord",
-}, smithy.ShapeTypeList, 1)
-var _ParsedInputRecord_member *smithy.Schema
-
-var _ParsedInputRecordField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ParsedInputRecordField",
-}, smithy.ShapeTypeString, 0)
-
-var _ParsedInputRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ParsedInputRecords",
-}, smithy.ShapeTypeList, 1)
-var _ParsedInputRecords_member *smithy.Schema
-
-var _ProcessedInputRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ProcessedInputRecord",
-}, smithy.ShapeTypeString, 0)
-
-var _ProcessedInputRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ProcessedInputRecords",
-}, smithy.ShapeTypeList, 1)
-var _ProcessedInputRecords_member *smithy.Schema
-
-var _RawInputRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RawInputRecord",
-}, smithy.ShapeTypeString, 0)
-
-var _RawInputRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RawInputRecords",
-}, smithy.ShapeTypeList, 1)
-var _RawInputRecords_member *smithy.Schema
-
-var RecordColumn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordColumn",
-}, smithy.ShapeTypeStructure, 3)
-var RecordColumn_Name *smithy.Schema
-
-var RecordColumn_Mapping *smithy.Schema
-
-var RecordColumn_SqlType *smithy.Schema
-
-var _RecordColumnDelimiter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordColumnDelimiter",
-}, smithy.ShapeTypeString, 0)
-
-var _RecordColumnMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordColumnMapping",
-}, smithy.ShapeTypeString, 0)
-
-var _RecordColumnName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordColumnName",
-}, smithy.ShapeTypeString, 0)
-
-var _RecordColumns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordColumns",
-}, smithy.ShapeTypeList, 1)
-var _RecordColumns_member *smithy.Schema
-
-var _RecordColumnSqlType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordColumnSqlType",
-}, smithy.ShapeTypeString, 0)
-
-var _RecordEncoding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordEncoding",
-}, smithy.ShapeTypeString, 0)
-
-var RecordFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordFormat",
-}, smithy.ShapeTypeStructure, 2)
-var RecordFormat_RecordFormatType *smithy.Schema
-
-var RecordFormat_MappingParameters *smithy.Schema
-
-var RecordFormatType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordFormatType",
-}, smithy.ShapeTypeEnum, 2)
-var RecordFormatType_JSON *smithy.Schema
-
-var RecordFormatType_CSV *smithy.Schema
-
-var _RecordRowDelimiter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordRowDelimiter",
-}, smithy.ShapeTypeString, 0)
-
-var _RecordRowPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RecordRowPath",
-}, smithy.ShapeTypeString, 0)
-
-var ReferenceDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ReferenceDataSource",
-}, smithy.ShapeTypeStructure, 3)
-var ReferenceDataSource_TableName *smithy.Schema
-
-var ReferenceDataSource_S3ReferenceDataSource *smithy.Schema
-
-var ReferenceDataSource_ReferenceSchema *smithy.Schema
-
-var ReferenceDataSourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ReferenceDataSourceDescription",
-}, smithy.ShapeTypeStructure, 4)
-var ReferenceDataSourceDescription_ReferenceId *smithy.Schema
-
-var ReferenceDataSourceDescription_TableName *smithy.Schema
-
-var ReferenceDataSourceDescription_S3ReferenceDataSourceDescription *smithy.Schema
-
-var ReferenceDataSourceDescription_ReferenceSchema *smithy.Schema
-
-var _ReferenceDataSourceDescriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ReferenceDataSourceDescriptions",
-}, smithy.ShapeTypeList, 1)
-var _ReferenceDataSourceDescriptions_member *smithy.Schema
-
-var ReferenceDataSourceUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ReferenceDataSourceUpdate",
-}, smithy.ShapeTypeStructure, 4)
-var ReferenceDataSourceUpdate_ReferenceId *smithy.Schema
-
-var ReferenceDataSourceUpdate_TableNameUpdate *smithy.Schema
-
-var ReferenceDataSourceUpdate_S3ReferenceDataSourceUpdate *smithy.Schema
-
-var ReferenceDataSourceUpdate_ReferenceSchemaUpdate *smithy.Schema
-
-var _ReferenceDataSourceUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ReferenceDataSourceUpdates",
-}, smithy.ShapeTypeList, 1)
-var _ReferenceDataSourceUpdates_member *smithy.Schema
-
-var _ResourceARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ResourceARN",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceInUseException_message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceProvisionedThroughputExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ResourceProvisionedThroughputExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceProvisionedThroughputExceededException_message *smithy.Schema
-
-var _RoleARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "RoleARN",
-}, smithy.ShapeTypeString, 0)
-
-var S3Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "S3Configuration",
-}, smithy.ShapeTypeStructure, 3)
-var S3Configuration_RoleARN *smithy.Schema
-
-var S3Configuration_BucketARN *smithy.Schema
-
-var S3Configuration_FileKey *smithy.Schema
-
-var S3ReferenceDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "S3ReferenceDataSource",
-}, smithy.ShapeTypeStructure, 3)
-var S3ReferenceDataSource_BucketARN *smithy.Schema
-
-var S3ReferenceDataSource_FileKey *smithy.Schema
-
-var S3ReferenceDataSource_ReferenceRoleARN *smithy.Schema
-
-var S3ReferenceDataSourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "S3ReferenceDataSourceDescription",
-}, smithy.ShapeTypeStructure, 3)
-var S3ReferenceDataSourceDescription_BucketARN *smithy.Schema
-
-var S3ReferenceDataSourceDescription_FileKey *smithy.Schema
-
-var S3ReferenceDataSourceDescription_ReferenceRoleARN *smithy.Schema
-
-var S3ReferenceDataSourceUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "S3ReferenceDataSourceUpdate",
-}, smithy.ShapeTypeStructure, 3)
-var S3ReferenceDataSourceUpdate_BucketARNUpdate *smithy.Schema
-
-var S3ReferenceDataSourceUpdate_FileKeyUpdate *smithy.Schema
-
-var S3ReferenceDataSourceUpdate_ReferenceRoleARNUpdate *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_message *smithy.Schema
-
-var SourceSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "SourceSchema",
-}, smithy.ShapeTypeStructure, 3)
-var SourceSchema_RecordFormat *smithy.Schema
-
-var SourceSchema_RecordEncoding *smithy.Schema
-
-var SourceSchema_RecordColumns *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "Tags",
-}, smithy.ShapeTypeList, 1)
-var _Tags_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 1)
-var TooManyTagsException_message *smithy.Schema
-
-var UnableToDetectSchemaException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "UnableToDetectSchemaException",
-}, smithy.ShapeTypeStructure, 3)
-var UnableToDetectSchemaException_message *smithy.Schema
-
-var UnableToDetectSchemaException_RawInputRecords *smithy.Schema
-
-var UnableToDetectSchemaException_ProcessedInputRecords *smithy.Schema
-
-var UnsupportedOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "UnsupportedOperationException",
-}, smithy.ShapeTypeStructure, 1)
-var UnsupportedOperationException_message *smithy.Schema
-
-var AddApplicationCloudWatchLoggingOptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationCloudWatchLoggingOptionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AddApplicationCloudWatchLoggingOptionRequest_ApplicationName *smithy.Schema
-
-var AddApplicationCloudWatchLoggingOptionRequest_CurrentApplicationVersionId *smithy.Schema
-
-var AddApplicationCloudWatchLoggingOptionRequest_CloudWatchLoggingOption *smithy.Schema
-
-var AddApplicationCloudWatchLoggingOptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationCloudWatchLoggingOptionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AddApplicationInputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationInputRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AddApplicationInputRequest_ApplicationName *smithy.Schema
-
-var AddApplicationInputRequest_CurrentApplicationVersionId *smithy.Schema
-
-var AddApplicationInputRequest_Input *smithy.Schema
-
-var AddApplicationInputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationInputResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AddApplicationInputProcessingConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationInputProcessingConfigurationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AddApplicationInputProcessingConfigurationRequest_ApplicationName *smithy.Schema
-
-var AddApplicationInputProcessingConfigurationRequest_CurrentApplicationVersionId *smithy.Schema
-
-var AddApplicationInputProcessingConfigurationRequest_InputId *smithy.Schema
-
-var AddApplicationInputProcessingConfigurationRequest_InputProcessingConfiguration *smithy.Schema
-
-var AddApplicationInputProcessingConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationInputProcessingConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AddApplicationOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationOutputRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AddApplicationOutputRequest_ApplicationName *smithy.Schema
-
-var AddApplicationOutputRequest_CurrentApplicationVersionId *smithy.Schema
-
-var AddApplicationOutputRequest_Output *smithy.Schema
-
-var AddApplicationOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationOutputResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AddApplicationReferenceDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationReferenceDataSourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AddApplicationReferenceDataSourceRequest_ApplicationName *smithy.Schema
-
-var AddApplicationReferenceDataSourceRequest_CurrentApplicationVersionId *smithy.Schema
-
-var AddApplicationReferenceDataSourceRequest_ReferenceDataSource *smithy.Schema
-
-var AddApplicationReferenceDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "AddApplicationReferenceDataSourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CreateApplicationRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateApplicationRequest_ApplicationName *smithy.Schema
-
-var CreateApplicationRequest_ApplicationDescription *smithy.Schema
-
-var CreateApplicationRequest_Inputs *smithy.Schema
-
-var CreateApplicationRequest_Outputs *smithy.Schema
-
-var CreateApplicationRequest_CloudWatchLoggingOptions *smithy.Schema
-
-var CreateApplicationRequest_ApplicationCode *smithy.Schema
-
-var CreateApplicationRequest_Tags *smithy.Schema
-
-var CreateApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "CreateApplicationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateApplicationResponse_ApplicationSummary *smithy.Schema
-
-var DeleteApplicationCloudWatchLoggingOptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationCloudWatchLoggingOptionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteApplicationCloudWatchLoggingOptionRequest_ApplicationName *smithy.Schema
-
-var DeleteApplicationCloudWatchLoggingOptionRequest_CurrentApplicationVersionId *smithy.Schema
-
-var DeleteApplicationCloudWatchLoggingOptionRequest_CloudWatchLoggingOptionId *smithy.Schema
-
-var DeleteApplicationCloudWatchLoggingOptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationCloudWatchLoggingOptionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteApplicationRequest_ApplicationName *smithy.Schema
-
-var DeleteApplicationRequest_CreateTimestamp *smithy.Schema
-
-var DeleteApplicationInputProcessingConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationInputProcessingConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteApplicationInputProcessingConfigurationRequest_ApplicationName *smithy.Schema
-
-var DeleteApplicationInputProcessingConfigurationRequest_CurrentApplicationVersionId *smithy.Schema
-
-var DeleteApplicationInputProcessingConfigurationRequest_InputId *smithy.Schema
-
-var DeleteApplicationInputProcessingConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationInputProcessingConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteApplicationOutputRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationOutputRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteApplicationOutputRequest_ApplicationName *smithy.Schema
-
-var DeleteApplicationOutputRequest_CurrentApplicationVersionId *smithy.Schema
-
-var DeleteApplicationOutputRequest_OutputId *smithy.Schema
-
-var DeleteApplicationOutputResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationOutputResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteApplicationReferenceDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationReferenceDataSourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteApplicationReferenceDataSourceRequest_ApplicationName *smithy.Schema
-
-var DeleteApplicationReferenceDataSourceRequest_CurrentApplicationVersionId *smithy.Schema
-
-var DeleteApplicationReferenceDataSourceRequest_ReferenceId *smithy.Schema
-
-var DeleteApplicationReferenceDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DeleteApplicationReferenceDataSourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DescribeApplicationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeApplicationRequest_ApplicationName *smithy.Schema
-
-var DescribeApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DescribeApplicationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeApplicationResponse_ApplicationDetail *smithy.Schema
-
-var DiscoverInputSchemaRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DiscoverInputSchemaRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DiscoverInputSchemaRequest_ResourceARN *smithy.Schema
-
-var DiscoverInputSchemaRequest_RoleARN *smithy.Schema
-
-var DiscoverInputSchemaRequest_InputStartingPositionConfiguration *smithy.Schema
-
-var DiscoverInputSchemaRequest_S3Configuration *smithy.Schema
-
-var DiscoverInputSchemaRequest_InputProcessingConfiguration *smithy.Schema
-
-var DiscoverInputSchemaResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "DiscoverInputSchemaResponse",
-}, smithy.ShapeTypeStructure, 4)
-var DiscoverInputSchemaResponse_InputSchema *smithy.Schema
-
-var DiscoverInputSchemaResponse_ParsedInputRecords *smithy.Schema
-
-var DiscoverInputSchemaResponse_ProcessedInputRecords *smithy.Schema
-
-var DiscoverInputSchemaResponse_RawInputRecords *smithy.Schema
-
-var ListApplicationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ListApplicationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationsRequest_Limit *smithy.Schema
-
-var ListApplicationsRequest_ExclusiveStartApplicationName *smithy.Schema
-
-var ListApplicationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ListApplicationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationsResponse_ApplicationSummaries *smithy.Schema
-
-var ListApplicationsResponse_HasMoreApplications *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var StartApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "StartApplicationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartApplicationRequest_ApplicationName *smithy.Schema
-
-var StartApplicationRequest_InputConfigurations *smithy.Schema
-
-var StartApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "StartApplicationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "StopApplicationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopApplicationRequest_ApplicationName *smithy.Schema
-
-var StopApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "StopApplicationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "UpdateApplicationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateApplicationRequest_ApplicationName *smithy.Schema
-
-var UpdateApplicationRequest_CurrentApplicationVersionId *smithy.Schema
-
-var UpdateApplicationRequest_ApplicationUpdate *smithy.Schema
-
-var UpdateApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesisanalytics",
-	Name:      "UpdateApplicationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ApplicationStatus_DELETING = ApplicationStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ApplicationStatus_STARTING = ApplicationStatus.AddMember("STARTING", smithyprelude.Unit)
-
-	ApplicationStatus_STOPPING = ApplicationStatus.AddMember("STOPPING", smithyprelude.Unit)
-
-	ApplicationStatus_READY = ApplicationStatus.AddMember("READY", smithyprelude.Unit)
-
-	ApplicationStatus_RUNNING = ApplicationStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	ApplicationStatus_UPDATING = ApplicationStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	_InAppStreamNames_member = _InAppStreamNames.AddMember("member", _InAppStreamName)
-
-	InputLambdaProcessorDescription_ResourceARN = InputLambdaProcessorDescription.AddMember("ResourceARN", _ResourceARN)
-
-	InputLambdaProcessorDescription_RoleARN = InputLambdaProcessorDescription.AddMember("RoleARN", _RoleARN)
-
-	InputProcessingConfigurationDescription_InputLambdaProcessorDescription = InputProcessingConfigurationDescription.AddMember("InputLambdaProcessorDescription", InputLambdaProcessorDescription)
-
-	KinesisStreamsInputDescription_ResourceARN = KinesisStreamsInputDescription.AddMember("ResourceARN", _ResourceARN)
-
-	KinesisStreamsInputDescription_RoleARN = KinesisStreamsInputDescription.AddMember("RoleARN", _RoleARN)
-
-	KinesisFirehoseInputDescription_ResourceARN = KinesisFirehoseInputDescription.AddMember("ResourceARN", _ResourceARN)
-
-	KinesisFirehoseInputDescription_RoleARN = KinesisFirehoseInputDescription.AddMember("RoleARN", _RoleARN)
-
-	RecordFormatType_JSON = RecordFormatType.AddMember("JSON", smithyprelude.Unit)
-
-	RecordFormatType_CSV = RecordFormatType.AddMember("CSV", smithyprelude.Unit)
-
-	JSONMappingParameters_RecordRowPath = JSONMappingParameters.AddMember("RecordRowPath", _RecordRowPath)
-
-	CSVMappingParameters_RecordRowDelimiter = CSVMappingParameters.AddMember("RecordRowDelimiter", _RecordRowDelimiter)
-
-	CSVMappingParameters_RecordColumnDelimiter = CSVMappingParameters.AddMember("RecordColumnDelimiter", _RecordColumnDelimiter)
-
-	MappingParameters_JSONMappingParameters = MappingParameters.AddMember("JSONMappingParameters", JSONMappingParameters)
-
-	MappingParameters_CSVMappingParameters = MappingParameters.AddMember("CSVMappingParameters", CSVMappingParameters)
-
-	RecordFormat_RecordFormatType = RecordFormat.AddMember("RecordFormatType", RecordFormatType)
-
-	RecordFormat_MappingParameters = RecordFormat.AddMember("MappingParameters", MappingParameters)
-
-	RecordColumn_Name = RecordColumn.AddMember("Name", _RecordColumnName)
-
-	RecordColumn_Mapping = RecordColumn.AddMember("Mapping", _RecordColumnMapping)
-
-	RecordColumn_SqlType = RecordColumn.AddMember("SqlType", _RecordColumnSqlType)
-
-	_RecordColumns_member = _RecordColumns.AddMember("member", RecordColumn)
-
-	SourceSchema_RecordFormat = SourceSchema.AddMember("RecordFormat", RecordFormat)
-
-	SourceSchema_RecordEncoding = SourceSchema.AddMember("RecordEncoding", _RecordEncoding)
-
-	SourceSchema_RecordColumns = SourceSchema.AddMember("RecordColumns", _RecordColumns)
-
-	InputParallelism_Count = InputParallelism.AddMember("Count", _InputParallelismCount)
-
-	InputStartingPosition_NOW = InputStartingPosition.AddMember("NOW", smithyprelude.Unit)
-
-	InputStartingPosition_TRIM_HORIZON = InputStartingPosition.AddMember("TRIM_HORIZON", smithyprelude.Unit)
-
-	InputStartingPosition_LAST_STOPPED_POINT = InputStartingPosition.AddMember("LAST_STOPPED_POINT", smithyprelude.Unit)
-
-	InputStartingPositionConfiguration_InputStartingPosition = InputStartingPositionConfiguration.AddMember("InputStartingPosition", InputStartingPosition)
-
-	InputDescription_InputId = InputDescription.AddMember("InputId", _Id)
-
-	InputDescription_NamePrefix = InputDescription.AddMember("NamePrefix", _InAppStreamName)
-
-	InputDescription_InAppStreamNames = InputDescription.AddMember("InAppStreamNames", _InAppStreamNames)
-
-	InputDescription_InputProcessingConfigurationDescription = InputDescription.AddMember("InputProcessingConfigurationDescription", InputProcessingConfigurationDescription)
-
-	InputDescription_KinesisStreamsInputDescription = InputDescription.AddMember("KinesisStreamsInputDescription", KinesisStreamsInputDescription)
-
-	InputDescription_KinesisFirehoseInputDescription = InputDescription.AddMember("KinesisFirehoseInputDescription", KinesisFirehoseInputDescription)
-
-	InputDescription_InputSchema = InputDescription.AddMember("InputSchema", SourceSchema)
-
-	InputDescription_InputParallelism = InputDescription.AddMember("InputParallelism", InputParallelism)
-
-	InputDescription_InputStartingPositionConfiguration = InputDescription.AddMember("InputStartingPositionConfiguration", InputStartingPositionConfiguration)
-
-	_InputDescriptions_member = _InputDescriptions.AddMember("member", InputDescription)
-
-	KinesisStreamsOutputDescription_ResourceARN = KinesisStreamsOutputDescription.AddMember("ResourceARN", _ResourceARN)
-
-	KinesisStreamsOutputDescription_RoleARN = KinesisStreamsOutputDescription.AddMember("RoleARN", _RoleARN)
-
-	KinesisFirehoseOutputDescription_ResourceARN = KinesisFirehoseOutputDescription.AddMember("ResourceARN", _ResourceARN)
-
-	KinesisFirehoseOutputDescription_RoleARN = KinesisFirehoseOutputDescription.AddMember("RoleARN", _RoleARN)
-
-	LambdaOutputDescription_ResourceARN = LambdaOutputDescription.AddMember("ResourceARN", _ResourceARN)
-
-	LambdaOutputDescription_RoleARN = LambdaOutputDescription.AddMember("RoleARN", _RoleARN)
-
-	DestinationSchema_RecordFormatType = DestinationSchema.AddMember("RecordFormatType", RecordFormatType)
-
-	OutputDescription_OutputId = OutputDescription.AddMember("OutputId", _Id)
-
-	OutputDescription_Name = OutputDescription.AddMember("Name", _InAppStreamName)
-
-	OutputDescription_KinesisStreamsOutputDescription = OutputDescription.AddMember("KinesisStreamsOutputDescription", KinesisStreamsOutputDescription)
-
-	OutputDescription_KinesisFirehoseOutputDescription = OutputDescription.AddMember("KinesisFirehoseOutputDescription", KinesisFirehoseOutputDescription)
-
-	OutputDescription_LambdaOutputDescription = OutputDescription.AddMember("LambdaOutputDescription", LambdaOutputDescription)
-
-	OutputDescription_DestinationSchema = OutputDescription.AddMember("DestinationSchema", DestinationSchema)
-
-	_OutputDescriptions_member = _OutputDescriptions.AddMember("member", OutputDescription)
-
-	S3ReferenceDataSourceDescription_BucketARN = S3ReferenceDataSourceDescription.AddMember("BucketARN", _BucketARN)
-
-	S3ReferenceDataSourceDescription_FileKey = S3ReferenceDataSourceDescription.AddMember("FileKey", _FileKey)
-
-	S3ReferenceDataSourceDescription_ReferenceRoleARN = S3ReferenceDataSourceDescription.AddMember("ReferenceRoleARN", _RoleARN)
-
-	ReferenceDataSourceDescription_ReferenceId = ReferenceDataSourceDescription.AddMember("ReferenceId", _Id)
-
-	ReferenceDataSourceDescription_TableName = ReferenceDataSourceDescription.AddMember("TableName", _InAppTableName)
-
-	ReferenceDataSourceDescription_S3ReferenceDataSourceDescription = ReferenceDataSourceDescription.AddMember("S3ReferenceDataSourceDescription", S3ReferenceDataSourceDescription)
-
-	ReferenceDataSourceDescription_ReferenceSchema = ReferenceDataSourceDescription.AddMember("ReferenceSchema", SourceSchema)
-
-	_ReferenceDataSourceDescriptions_member = _ReferenceDataSourceDescriptions.AddMember("member", ReferenceDataSourceDescription)
-
-	CloudWatchLoggingOptionDescription_CloudWatchLoggingOptionId = CloudWatchLoggingOptionDescription.AddMember("CloudWatchLoggingOptionId", _Id)
-
-	CloudWatchLoggingOptionDescription_LogStreamARN = CloudWatchLoggingOptionDescription.AddMember("LogStreamARN", _LogStreamARN)
-
-	CloudWatchLoggingOptionDescription_RoleARN = CloudWatchLoggingOptionDescription.AddMember("RoleARN", _RoleARN)
-
-	_CloudWatchLoggingOptionDescriptions_member = _CloudWatchLoggingOptionDescriptions.AddMember("member", CloudWatchLoggingOptionDescription)
-
-	ApplicationDetail_ApplicationName = ApplicationDetail.AddMember("ApplicationName", _ApplicationName)
-
-	ApplicationDetail_ApplicationDescription = ApplicationDetail.AddMember("ApplicationDescription", _ApplicationDescription)
-
-	ApplicationDetail_ApplicationARN = ApplicationDetail.AddMember("ApplicationARN", _ResourceARN)
-
-	ApplicationDetail_ApplicationStatus = ApplicationDetail.AddMember("ApplicationStatus", ApplicationStatus)
-
-	ApplicationDetail_CreateTimestamp = ApplicationDetail.AddMember("CreateTimestamp", _Timestamp)
-
-	ApplicationDetail_LastUpdateTimestamp = ApplicationDetail.AddMember("LastUpdateTimestamp", _Timestamp)
-
-	ApplicationDetail_InputDescriptions = ApplicationDetail.AddMember("InputDescriptions", _InputDescriptions)
-
-	ApplicationDetail_OutputDescriptions = ApplicationDetail.AddMember("OutputDescriptions", _OutputDescriptions)
-
-	ApplicationDetail_ReferenceDataSourceDescriptions = ApplicationDetail.AddMember("ReferenceDataSourceDescriptions", _ReferenceDataSourceDescriptions)
-
-	ApplicationDetail_CloudWatchLoggingOptionDescriptions = ApplicationDetail.AddMember("CloudWatchLoggingOptionDescriptions", _CloudWatchLoggingOptionDescriptions)
-
-	ApplicationDetail_ApplicationCode = ApplicationDetail.AddMember("ApplicationCode", _ApplicationCode)
-
-	ApplicationDetail_ApplicationVersionId = ApplicationDetail.AddMember("ApplicationVersionId", _ApplicationVersionId)
-
-	ApplicationSummary_ApplicationName = ApplicationSummary.AddMember("ApplicationName", _ApplicationName)
-
-	ApplicationSummary_ApplicationARN = ApplicationSummary.AddMember("ApplicationARN", _ResourceARN)
-
-	ApplicationSummary_ApplicationStatus = ApplicationSummary.AddMember("ApplicationStatus", ApplicationStatus)
-
-	_ApplicationSummaries_member = _ApplicationSummaries.AddMember("member", ApplicationSummary)
-
-	InputLambdaProcessorUpdate_ResourceARNUpdate = InputLambdaProcessorUpdate.AddMember("ResourceARNUpdate", _ResourceARN)
-
-	InputLambdaProcessorUpdate_RoleARNUpdate = InputLambdaProcessorUpdate.AddMember("RoleARNUpdate", _RoleARN)
-
-	InputProcessingConfigurationUpdate_InputLambdaProcessorUpdate = InputProcessingConfigurationUpdate.AddMember("InputLambdaProcessorUpdate", InputLambdaProcessorUpdate)
-
-	KinesisStreamsInputUpdate_ResourceARNUpdate = KinesisStreamsInputUpdate.AddMember("ResourceARNUpdate", _ResourceARN)
-
-	KinesisStreamsInputUpdate_RoleARNUpdate = KinesisStreamsInputUpdate.AddMember("RoleARNUpdate", _RoleARN)
-
-	KinesisFirehoseInputUpdate_ResourceARNUpdate = KinesisFirehoseInputUpdate.AddMember("ResourceARNUpdate", _ResourceARN)
-
-	KinesisFirehoseInputUpdate_RoleARNUpdate = KinesisFirehoseInputUpdate.AddMember("RoleARNUpdate", _RoleARN)
-
-	InputSchemaUpdate_RecordFormatUpdate = InputSchemaUpdate.AddMember("RecordFormatUpdate", RecordFormat)
-
-	InputSchemaUpdate_RecordEncodingUpdate = InputSchemaUpdate.AddMember("RecordEncodingUpdate", _RecordEncoding)
-
-	InputSchemaUpdate_RecordColumnUpdates = InputSchemaUpdate.AddMember("RecordColumnUpdates", _RecordColumns)
-
-	InputParallelismUpdate_CountUpdate = InputParallelismUpdate.AddMember("CountUpdate", _InputParallelismCount)
-
-	InputUpdate_InputId = InputUpdate.AddMember("InputId", _Id)
-
-	InputUpdate_NamePrefixUpdate = InputUpdate.AddMember("NamePrefixUpdate", _InAppStreamName)
-
-	InputUpdate_InputProcessingConfigurationUpdate = InputUpdate.AddMember("InputProcessingConfigurationUpdate", InputProcessingConfigurationUpdate)
-
-	InputUpdate_KinesisStreamsInputUpdate = InputUpdate.AddMember("KinesisStreamsInputUpdate", KinesisStreamsInputUpdate)
-
-	InputUpdate_KinesisFirehoseInputUpdate = InputUpdate.AddMember("KinesisFirehoseInputUpdate", KinesisFirehoseInputUpdate)
-
-	InputUpdate_InputSchemaUpdate = InputUpdate.AddMember("InputSchemaUpdate", InputSchemaUpdate)
-
-	InputUpdate_InputParallelismUpdate = InputUpdate.AddMember("InputParallelismUpdate", InputParallelismUpdate)
-
-	_InputUpdates_member = _InputUpdates.AddMember("member", InputUpdate)
-
-	KinesisStreamsOutputUpdate_ResourceARNUpdate = KinesisStreamsOutputUpdate.AddMember("ResourceARNUpdate", _ResourceARN)
-
-	KinesisStreamsOutputUpdate_RoleARNUpdate = KinesisStreamsOutputUpdate.AddMember("RoleARNUpdate", _RoleARN)
-
-	KinesisFirehoseOutputUpdate_ResourceARNUpdate = KinesisFirehoseOutputUpdate.AddMember("ResourceARNUpdate", _ResourceARN)
-
-	KinesisFirehoseOutputUpdate_RoleARNUpdate = KinesisFirehoseOutputUpdate.AddMember("RoleARNUpdate", _RoleARN)
-
-	LambdaOutputUpdate_ResourceARNUpdate = LambdaOutputUpdate.AddMember("ResourceARNUpdate", _ResourceARN)
-
-	LambdaOutputUpdate_RoleARNUpdate = LambdaOutputUpdate.AddMember("RoleARNUpdate", _RoleARN)
-
-	OutputUpdate_OutputId = OutputUpdate.AddMember("OutputId", _Id)
-
-	OutputUpdate_NameUpdate = OutputUpdate.AddMember("NameUpdate", _InAppStreamName)
-
-	OutputUpdate_KinesisStreamsOutputUpdate = OutputUpdate.AddMember("KinesisStreamsOutputUpdate", KinesisStreamsOutputUpdate)
-
-	OutputUpdate_KinesisFirehoseOutputUpdate = OutputUpdate.AddMember("KinesisFirehoseOutputUpdate", KinesisFirehoseOutputUpdate)
-
-	OutputUpdate_LambdaOutputUpdate = OutputUpdate.AddMember("LambdaOutputUpdate", LambdaOutputUpdate)
-
-	OutputUpdate_DestinationSchemaUpdate = OutputUpdate.AddMember("DestinationSchemaUpdate", DestinationSchema)
-
-	_OutputUpdates_member = _OutputUpdates.AddMember("member", OutputUpdate)
-
-	S3ReferenceDataSourceUpdate_BucketARNUpdate = S3ReferenceDataSourceUpdate.AddMember("BucketARNUpdate", _BucketARN)
-
-	S3ReferenceDataSourceUpdate_FileKeyUpdate = S3ReferenceDataSourceUpdate.AddMember("FileKeyUpdate", _FileKey)
-
-	S3ReferenceDataSourceUpdate_ReferenceRoleARNUpdate = S3ReferenceDataSourceUpdate.AddMember("ReferenceRoleARNUpdate", _RoleARN)
-
-	ReferenceDataSourceUpdate_ReferenceId = ReferenceDataSourceUpdate.AddMember("ReferenceId", _Id)
-
-	ReferenceDataSourceUpdate_TableNameUpdate = ReferenceDataSourceUpdate.AddMember("TableNameUpdate", _InAppTableName)
-
-	ReferenceDataSourceUpdate_S3ReferenceDataSourceUpdate = ReferenceDataSourceUpdate.AddMember("S3ReferenceDataSourceUpdate", S3ReferenceDataSourceUpdate)
-
-	ReferenceDataSourceUpdate_ReferenceSchemaUpdate = ReferenceDataSourceUpdate.AddMember("ReferenceSchemaUpdate", SourceSchema)
-
-	_ReferenceDataSourceUpdates_member = _ReferenceDataSourceUpdates.AddMember("member", ReferenceDataSourceUpdate)
-
-	CloudWatchLoggingOptionUpdate_CloudWatchLoggingOptionId = CloudWatchLoggingOptionUpdate.AddMember("CloudWatchLoggingOptionId", _Id)
-
-	CloudWatchLoggingOptionUpdate_LogStreamARNUpdate = CloudWatchLoggingOptionUpdate.AddMember("LogStreamARNUpdate", _LogStreamARN)
-
-	CloudWatchLoggingOptionUpdate_RoleARNUpdate = CloudWatchLoggingOptionUpdate.AddMember("RoleARNUpdate", _RoleARN)
-
-	_CloudWatchLoggingOptionUpdates_member = _CloudWatchLoggingOptionUpdates.AddMember("member", CloudWatchLoggingOptionUpdate)
-
-	ApplicationUpdate_InputUpdates = ApplicationUpdate.AddMember("InputUpdates", _InputUpdates)
-
-	ApplicationUpdate_ApplicationCodeUpdate = ApplicationUpdate.AddMember("ApplicationCodeUpdate", _ApplicationCode)
-
-	ApplicationUpdate_OutputUpdates = ApplicationUpdate.AddMember("OutputUpdates", _OutputUpdates)
-
-	ApplicationUpdate_ReferenceDataSourceUpdates = ApplicationUpdate.AddMember("ReferenceDataSourceUpdates", _ReferenceDataSourceUpdates)
-
-	ApplicationUpdate_CloudWatchLoggingOptionUpdates = ApplicationUpdate.AddMember("CloudWatchLoggingOptionUpdates", _CloudWatchLoggingOptionUpdates)
-
-	CloudWatchLoggingOption_LogStreamARN = CloudWatchLoggingOption.AddMember("LogStreamARN", _LogStreamARN)
-
-	CloudWatchLoggingOption_RoleARN = CloudWatchLoggingOption.AddMember("RoleARN", _RoleARN)
-
-	_CloudWatchLoggingOptions_member = _CloudWatchLoggingOptions.AddMember("member", CloudWatchLoggingOption)
-
-	CodeValidationException_message = CodeValidationException.AddMember("message", _ErrorMessage)
-
-	ConcurrentModificationException_message = ConcurrentModificationException.AddMember("message", _ErrorMessage)
-
-	InputLambdaProcessor_ResourceARN = InputLambdaProcessor.AddMember("ResourceARN", _ResourceARN)
-
-	InputLambdaProcessor_RoleARN = InputLambdaProcessor.AddMember("RoleARN", _RoleARN)
-
-	InputProcessingConfiguration_InputLambdaProcessor = InputProcessingConfiguration.AddMember("InputLambdaProcessor", InputLambdaProcessor)
-
-	KinesisStreamsInput_ResourceARN = KinesisStreamsInput.AddMember("ResourceARN", _ResourceARN)
-
-	KinesisStreamsInput_RoleARN = KinesisStreamsInput.AddMember("RoleARN", _RoleARN)
-
-	KinesisFirehoseInput_ResourceARN = KinesisFirehoseInput.AddMember("ResourceARN", _ResourceARN)
-
-	KinesisFirehoseInput_RoleARN = KinesisFirehoseInput.AddMember("RoleARN", _RoleARN)
-
-	Input_NamePrefix = Input.AddMember("NamePrefix", _InAppStreamName)
-
-	Input_InputProcessingConfiguration = Input.AddMember("InputProcessingConfiguration", InputProcessingConfiguration)
-
-	Input_KinesisStreamsInput = Input.AddMember("KinesisStreamsInput", KinesisStreamsInput)
-
-	Input_KinesisFirehoseInput = Input.AddMember("KinesisFirehoseInput", KinesisFirehoseInput)
-
-	Input_InputParallelism = Input.AddMember("InputParallelism", InputParallelism)
-
-	Input_InputSchema = Input.AddMember("InputSchema", SourceSchema)
-
-	InputConfiguration_Id = InputConfiguration.AddMember("Id", _Id)
-
-	InputConfiguration_InputStartingPositionConfiguration = InputConfiguration.AddMember("InputStartingPositionConfiguration", InputStartingPositionConfiguration)
-
-	_InputConfigurations_member = _InputConfigurations.AddMember("member", InputConfiguration)
-
-	_Inputs_member = _Inputs.AddMember("member", Input)
-
-	InvalidApplicationConfigurationException_message = InvalidApplicationConfigurationException.AddMember("message", _ErrorMessage)
-
-	InvalidArgumentException_message = InvalidArgumentException.AddMember("message", _ErrorMessage)
-
-	KinesisFirehoseOutput_ResourceARN = KinesisFirehoseOutput.AddMember("ResourceARN", _ResourceARN)
-
-	KinesisFirehoseOutput_RoleARN = KinesisFirehoseOutput.AddMember("RoleARN", _RoleARN)
-
-	KinesisStreamsOutput_ResourceARN = KinesisStreamsOutput.AddMember("ResourceARN", _ResourceARN)
-
-	KinesisStreamsOutput_RoleARN = KinesisStreamsOutput.AddMember("RoleARN", _RoleARN)
-
-	LambdaOutput_ResourceARN = LambdaOutput.AddMember("ResourceARN", _ResourceARN)
-
-	LambdaOutput_RoleARN = LambdaOutput.AddMember("RoleARN", _RoleARN)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _ErrorMessage)
-
-	Output_Name = Output.AddMember("Name", _InAppStreamName)
-
-	Output_KinesisStreamsOutput = Output.AddMember("KinesisStreamsOutput", KinesisStreamsOutput)
-
-	Output_KinesisFirehoseOutput = Output.AddMember("KinesisFirehoseOutput", KinesisFirehoseOutput)
-
-	Output_LambdaOutput = Output.AddMember("LambdaOutput", LambdaOutput)
-
-	Output_DestinationSchema = Output.AddMember("DestinationSchema", DestinationSchema)
-
-	_Outputs_member = _Outputs.AddMember("member", Output)
-
-	_ParsedInputRecord_member = _ParsedInputRecord.AddMember("member", _ParsedInputRecordField)
-
-	_ParsedInputRecords_member = _ParsedInputRecords.AddMember("member", _ParsedInputRecord)
-
-	_ProcessedInputRecords_member = _ProcessedInputRecords.AddMember("member", _ProcessedInputRecord)
-
-	_RawInputRecords_member = _RawInputRecords.AddMember("member", _RawInputRecord)
-
-	S3ReferenceDataSource_BucketARN = S3ReferenceDataSource.AddMember("BucketARN", _BucketARN)
-
-	S3ReferenceDataSource_FileKey = S3ReferenceDataSource.AddMember("FileKey", _FileKey)
-
-	S3ReferenceDataSource_ReferenceRoleARN = S3ReferenceDataSource.AddMember("ReferenceRoleARN", _RoleARN)
-
-	ReferenceDataSource_TableName = ReferenceDataSource.AddMember("TableName", _InAppTableName)
-
-	ReferenceDataSource_S3ReferenceDataSource = ReferenceDataSource.AddMember("S3ReferenceDataSource", S3ReferenceDataSource)
-
-	ReferenceDataSource_ReferenceSchema = ReferenceDataSource.AddMember("ReferenceSchema", SourceSchema)
-
-	ResourceInUseException_message = ResourceInUseException.AddMember("message", _ErrorMessage)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	ResourceProvisionedThroughputExceededException_message = ResourceProvisionedThroughputExceededException.AddMember("message", _ErrorMessage)
-
-	S3Configuration_RoleARN = S3Configuration.AddMember("RoleARN", _RoleARN)
-
-	S3Configuration_BucketARN = S3Configuration.AddMember("BucketARN", _BucketARN)
-
-	S3Configuration_FileKey = S3Configuration.AddMember("FileKey", _FileKey)
-
-	ServiceUnavailableException_message = ServiceUnavailableException.AddMember("message", _ErrorMessage)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	_Tags_member = _Tags.AddMember("member", Tag)
-
-	TooManyTagsException_message = TooManyTagsException.AddMember("message", _ErrorMessage)
-
-	UnableToDetectSchemaException_message = UnableToDetectSchemaException.AddMember("message", _ErrorMessage)
-
-	UnableToDetectSchemaException_RawInputRecords = UnableToDetectSchemaException.AddMember("RawInputRecords", _RawInputRecords)
-
-	UnableToDetectSchemaException_ProcessedInputRecords = UnableToDetectSchemaException.AddMember("ProcessedInputRecords", _ProcessedInputRecords)
-
-	UnsupportedOperationException_message = UnsupportedOperationException.AddMember("message", _ErrorMessage)
-
-	AddApplicationCloudWatchLoggingOptionRequest_ApplicationName = AddApplicationCloudWatchLoggingOptionRequest.AddMember("ApplicationName", _ApplicationName)
-
-	AddApplicationCloudWatchLoggingOptionRequest_CurrentApplicationVersionId = AddApplicationCloudWatchLoggingOptionRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	AddApplicationCloudWatchLoggingOptionRequest_CloudWatchLoggingOption = AddApplicationCloudWatchLoggingOptionRequest.AddMember("CloudWatchLoggingOption", CloudWatchLoggingOption)
-
-	AddApplicationInputRequest_ApplicationName = AddApplicationInputRequest.AddMember("ApplicationName", _ApplicationName)
-
-	AddApplicationInputRequest_CurrentApplicationVersionId = AddApplicationInputRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	AddApplicationInputRequest_Input = AddApplicationInputRequest.AddMember("Input", Input)
-
-	AddApplicationInputProcessingConfigurationRequest_ApplicationName = AddApplicationInputProcessingConfigurationRequest.AddMember("ApplicationName", _ApplicationName)
-
-	AddApplicationInputProcessingConfigurationRequest_CurrentApplicationVersionId = AddApplicationInputProcessingConfigurationRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	AddApplicationInputProcessingConfigurationRequest_InputId = AddApplicationInputProcessingConfigurationRequest.AddMember("InputId", _Id)
-
-	AddApplicationInputProcessingConfigurationRequest_InputProcessingConfiguration = AddApplicationInputProcessingConfigurationRequest.AddMember("InputProcessingConfiguration", InputProcessingConfiguration)
-
-	AddApplicationOutputRequest_ApplicationName = AddApplicationOutputRequest.AddMember("ApplicationName", _ApplicationName)
-
-	AddApplicationOutputRequest_CurrentApplicationVersionId = AddApplicationOutputRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	AddApplicationOutputRequest_Output = AddApplicationOutputRequest.AddMember("Output", Output)
-
-	AddApplicationReferenceDataSourceRequest_ApplicationName = AddApplicationReferenceDataSourceRequest.AddMember("ApplicationName", _ApplicationName)
-
-	AddApplicationReferenceDataSourceRequest_CurrentApplicationVersionId = AddApplicationReferenceDataSourceRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	AddApplicationReferenceDataSourceRequest_ReferenceDataSource = AddApplicationReferenceDataSourceRequest.AddMember("ReferenceDataSource", ReferenceDataSource)
-
-	CreateApplicationRequest_ApplicationName = CreateApplicationRequest.AddMember("ApplicationName", _ApplicationName)
-
-	CreateApplicationRequest_ApplicationDescription = CreateApplicationRequest.AddMember("ApplicationDescription", _ApplicationDescription)
-
-	CreateApplicationRequest_Inputs = CreateApplicationRequest.AddMember("Inputs", _Inputs)
-
-	CreateApplicationRequest_Outputs = CreateApplicationRequest.AddMember("Outputs", _Outputs)
-
-	CreateApplicationRequest_CloudWatchLoggingOptions = CreateApplicationRequest.AddMember("CloudWatchLoggingOptions", _CloudWatchLoggingOptions)
-
-	CreateApplicationRequest_ApplicationCode = CreateApplicationRequest.AddMember("ApplicationCode", _ApplicationCode)
-
-	CreateApplicationRequest_Tags = CreateApplicationRequest.AddMember("Tags", _Tags)
-
-	CreateApplicationResponse_ApplicationSummary = CreateApplicationResponse.AddMember("ApplicationSummary", ApplicationSummary)
-
-	DeleteApplicationCloudWatchLoggingOptionRequest_ApplicationName = DeleteApplicationCloudWatchLoggingOptionRequest.AddMember("ApplicationName", _ApplicationName)
-
-	DeleteApplicationCloudWatchLoggingOptionRequest_CurrentApplicationVersionId = DeleteApplicationCloudWatchLoggingOptionRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	DeleteApplicationCloudWatchLoggingOptionRequest_CloudWatchLoggingOptionId = DeleteApplicationCloudWatchLoggingOptionRequest.AddMember("CloudWatchLoggingOptionId", _Id)
-
-	DeleteApplicationRequest_ApplicationName = DeleteApplicationRequest.AddMember("ApplicationName", _ApplicationName)
-
-	DeleteApplicationRequest_CreateTimestamp = DeleteApplicationRequest.AddMember("CreateTimestamp", _Timestamp)
-
-	DeleteApplicationInputProcessingConfigurationRequest_ApplicationName = DeleteApplicationInputProcessingConfigurationRequest.AddMember("ApplicationName", _ApplicationName)
-
-	DeleteApplicationInputProcessingConfigurationRequest_CurrentApplicationVersionId = DeleteApplicationInputProcessingConfigurationRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	DeleteApplicationInputProcessingConfigurationRequest_InputId = DeleteApplicationInputProcessingConfigurationRequest.AddMember("InputId", _Id)
-
-	DeleteApplicationOutputRequest_ApplicationName = DeleteApplicationOutputRequest.AddMember("ApplicationName", _ApplicationName)
-
-	DeleteApplicationOutputRequest_CurrentApplicationVersionId = DeleteApplicationOutputRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	DeleteApplicationOutputRequest_OutputId = DeleteApplicationOutputRequest.AddMember("OutputId", _Id)
-
-	DeleteApplicationReferenceDataSourceRequest_ApplicationName = DeleteApplicationReferenceDataSourceRequest.AddMember("ApplicationName", _ApplicationName)
-
-	DeleteApplicationReferenceDataSourceRequest_CurrentApplicationVersionId = DeleteApplicationReferenceDataSourceRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	DeleteApplicationReferenceDataSourceRequest_ReferenceId = DeleteApplicationReferenceDataSourceRequest.AddMember("ReferenceId", _Id)
-
-	DescribeApplicationRequest_ApplicationName = DescribeApplicationRequest.AddMember("ApplicationName", _ApplicationName)
-
-	DescribeApplicationResponse_ApplicationDetail = DescribeApplicationResponse.AddMember("ApplicationDetail", ApplicationDetail)
-
-	DiscoverInputSchemaRequest_ResourceARN = DiscoverInputSchemaRequest.AddMember("ResourceARN", _ResourceARN)
-
-	DiscoverInputSchemaRequest_RoleARN = DiscoverInputSchemaRequest.AddMember("RoleARN", _RoleARN)
-
-	DiscoverInputSchemaRequest_InputStartingPositionConfiguration = DiscoverInputSchemaRequest.AddMember("InputStartingPositionConfiguration", InputStartingPositionConfiguration)
-
-	DiscoverInputSchemaRequest_S3Configuration = DiscoverInputSchemaRequest.AddMember("S3Configuration", S3Configuration)
-
-	DiscoverInputSchemaRequest_InputProcessingConfiguration = DiscoverInputSchemaRequest.AddMember("InputProcessingConfiguration", InputProcessingConfiguration)
-
-	DiscoverInputSchemaResponse_InputSchema = DiscoverInputSchemaResponse.AddMember("InputSchema", SourceSchema)
-
-	DiscoverInputSchemaResponse_ParsedInputRecords = DiscoverInputSchemaResponse.AddMember("ParsedInputRecords", _ParsedInputRecords)
-
-	DiscoverInputSchemaResponse_ProcessedInputRecords = DiscoverInputSchemaResponse.AddMember("ProcessedInputRecords", _ProcessedInputRecords)
-
-	DiscoverInputSchemaResponse_RawInputRecords = DiscoverInputSchemaResponse.AddMember("RawInputRecords", _RawInputRecords)
-
-	ListApplicationsRequest_Limit = ListApplicationsRequest.AddMember("Limit", _ListApplicationsInputLimit)
-
-	ListApplicationsRequest_ExclusiveStartApplicationName = ListApplicationsRequest.AddMember("ExclusiveStartApplicationName", _ApplicationName)
-
-	ListApplicationsResponse_ApplicationSummaries = ListApplicationsResponse.AddMember("ApplicationSummaries", _ApplicationSummaries)
-
-	ListApplicationsResponse_HasMoreApplications = ListApplicationsResponse.AddMember("HasMoreApplications", _BooleanObject)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _KinesisAnalyticsARN)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _Tags)
-
-	StartApplicationRequest_ApplicationName = StartApplicationRequest.AddMember("ApplicationName", _ApplicationName)
-
-	StartApplicationRequest_InputConfigurations = StartApplicationRequest.AddMember("InputConfigurations", _InputConfigurations)
-
-	StopApplicationRequest_ApplicationName = StopApplicationRequest.AddMember("ApplicationName", _ApplicationName)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _KinesisAnalyticsARN)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _Tags)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _KinesisAnalyticsARN)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeys)
-
-	UpdateApplicationRequest_ApplicationName = UpdateApplicationRequest.AddMember("ApplicationName", _ApplicationName)
-
-	UpdateApplicationRequest_CurrentApplicationVersionId = UpdateApplicationRequest.AddMember("CurrentApplicationVersionId", _ApplicationVersionId)
-
-	UpdateApplicationRequest_ApplicationUpdate = UpdateApplicationRequest.AddMember("ApplicationUpdate", ApplicationUpdate)
-
+const ns = "com.amazonaws.kinesisanalytics"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e89Tw,
+	e8ZZe,
+	ehNtv,
+	elDzw,
+	eDE4C,
+	e3gdN,
+	eE6nC,
+	eXTKn,
+	ejCc4,
+	e0gio,
+	e3Xvb,
+	ebRMH,
+	etPQi,
+	evyQH,
+	eM9Sf,
+	e38at,
+	edWdD,
+	eTF9d,
+	edZFM,
+	emJVB,
+	eSY1L,
+	eWaFx,
+	evV1o,
+	ezjWf, ehakf, ekKap, e4LPm, eaalw, ey6G8, ej5vR, eyvaI, efAnZ, egOpv, eFpzI, egZvE, eYCi5,
+	evCPf,
+	eU6g2, ecHWa, e9DZy, eM1wr, edi7s, ecBH3, eyKzt,
+	eJx5Y, evvTW,
+	ennph, euICi, e3rJ0, evxn6,
+	eUeLu, eEut2, eAa3W, eC3zR, eIxWX, e7H52,
+	exNVv,
+	e3f4g,
+	eYi00,
+	eH3Ev, eYPXH, eJlpq,
+	eq3P3, eqKzz, exJh3, eekj0,
+	ey3tp, e7U2b,
+	eGobH, eNfsG,
+	e055Q, e0Xo5, eDSyb, eNnxW,
+	eGmNq, e1uEW,
+	ekH3x, ebj4v,
+	eXhbY, eUGpQ,
+	e0oWb, e1XGc, eFtQM,
+	e9Avv, esjuJ,
+	euPT3,
+	ePBvL,
+	etlYD,
+	ejSti,
+	ev9Jx, eXOGb,
+	excmz,
+	elWF0, eMJ58, eezW4, e6pQU, eAWJU, efaeD, edc2z,
+	ePLdu, e9ZVN, eq3W5,
+	eg3ww, e2Zd0,
+	eD7f2, e4joD, ehZSE, exE8Z, ebsIb, exLk6, ePyZ1, eZev6, ewQIT, exvOT,
+	e24IJ, e3Ib7,
+	emx92, e9HNS, eDZDQ,
+	egLBq, eTesk, edFrq,
+	eNCys, eNTmx, esTt0,
+	eK4k5, e5grB,
+	eOCm4,
+	eaH52, e9MwH,
+	et2KG, eV3qx,
+	ep9cj, ej9gP,
+	edI3l, eMWbI,
+	et3le, eNhqG,
+	eSsXG, eWVSM, ensPa, e2GyI,
+	e0kKZ, e3KuI, eARNH, e495E,
+	eYKD8, em2Ps,
+	eufuY, ehd37, e81Mz, eTHu9, eS1DR, evq79, eVoAN, eWXlX,
+	eQ2Xr, eISaa,
+	ePlqr, eJ6Xe,
+	eUyIE, eS78C,
+	eRDNK, eRL8a,
+	euvR1,
+	eBRWK, eyW2L, et7Tn,
+	eZM1V, eSzpZ, e82W2,
+	eZhZp, e6W8r, eTkMv,
+	e1lG9, eMGco, ebfIJ,
+	eivMF, ecQK6, e91pw,
+	ef994, eUyAd, eSa75,
+	etPb2, e6liE, eSSvx,
+	eeUEd, euIEQ, e9bh4,
+	epYl1, eBqBC, epDEo,
+	eskjQ, emvi6, eT9bb,
+	e6s06, eFncv, eindE,
+	ebol2, eQf1Y, e3eqW,
+	e8nxY, eFWTa, e9Svr,
+	eXbjG, e6cMM, edS9H,
+	eDfYu, eHhKR, eTG4k,
+	eeC8n, ejZ9s,
+	eIR6B,
+	ej0Ic,
+	er3O3, es6NR, e0tfj,
+	eMUT4, eHUHQ, erjcN, eRsKX, eYCcU, eeLit,
+	ehymi, ewdG6, eWBuO, esO78, eZt9f, elF5F, eHvug,
+	eqSR0, eDp4P,
+	efLv6, eHvbo,
+	ebiOt, etA3Q, eBAti, eSSqE, ea2ra, ectR0, eUuLs,
+	eq8mW, ecDK9,
+	eXL4P, eA1WI,
+	e32Aj,
+	edgJF, ePCdC,
+	elJSg,
+	e0nnf, ezQD3,
+	epf2Y,
+	e9Su9, ea2H0,
+	e9tpZ, eQh9P, et8vg, exQXC,
+	e4jjo,
+	eOSgh,
+	erRCU,
+	eesU5, e22j4,
+	eJNBG,
+	esL2L,
+	eLdGj, eJ4KA, eHcv3,
+	e4ucK, eq9hW, epYCU,
+	ea3pg,
+	eDa0E,
+	efsyS, es09s, ePn4J, eMa6L,
+	e5HYN, efcm1, eaRao, eA7Qj, eNCFI,
+	eiR2W, ewuAA,
+	e2VeW, e27KR, eRLBg, eCLpd, ec8sj,
+	eOhB5, edRTE,
+	eOvvl,
+	eLBAp, esgjQ,
+	evunP, ezfzD,
+	eLRzU, evGbz,
+	ebpdh,
+	eMRnk, e5bvU, eeufK, eg07A,
+	eWonb, ebUwc, eYecU, eCfsX,
+	eJXdM, eJTkH, e0cal, eQq43,
+	eqkBV, eFVJe, eDlj7, evgEY,
+	eywKk, elNco,
+	ekiRX, elDgK, eK9ZA, esLtm,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	enIVj,
+	eMPOC, ej1Vo,
+	e4KhS, emWK2, eyUlm, e4D0K,
+	e1xfn, eCawu,
+	eOhUr, eJatD, eOtNK, errN5,
+	eTFV3,
+	euASB, ezeRv, eDDSX, ewsXw,
+	eg3Nt,
+	eI1Hs, eYn4f, eGNvu, eqx80, emoJP,
+	eg7GA,
+	e8it8, es5kW, eT0ZZ, e1bC1,
+	eTmbe,
+	evFjf, ePKsv, eQcxE, eIZdj,
+	e2vFJ,
+	extqj, eYuUF, e48Tu, eZVIT, e2ZeO, euhLL, eR4Uz, eE8FS,
+	eRjpK, e3HqQ,
+	eEZ9j, ema0O, ejFPW, enoxo,
+	eTrjG,
+	eU60K, eMch8, eOQ1V,
+	erjfI, e6OvA, eTo7x, eiDLX,
+	eiyTH,
+	ehn6N,
+	e6DHG, eu3NV, eqijh, eVZna,
+	e1CMs,
+	eGVns, eY11U, ebyli, eIkJq,
+	ezr5L,
+	eBetu, efwO5,
+	erBka, eJfPz,
+	e7DOw, ebDj5, eboff, er24p, eHhEA, etPT2,
+	e6LIr, eW5sz, eyTSD, ecU6Q, edSwV,
+	elCNQ, e7kKN, eRSC3,
+	em9f6, eCtXT, eXViw,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	e8wGq, eUVwn, eET53,
+	en6Zq,
+	eA1qs, eMYeL,
+	eXo0l,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	eS3Ed, eK0CU, efi5J, evz4j,
+	e2lom smithy.SchemaExtensions
+
+var i89Tw = n("AddApplicationCloudWatchLoggingOption")
+var i8ZZe = n("AddApplicationInput")
+var ihNtv = n("AddApplicationInputProcessingConfiguration")
+var ilDzw = n("AddApplicationOutput")
+var iDE4C = n("AddApplicationReferenceDataSource")
+var i3gdN = n("CreateApplication")
+var iE6nC = n("DeleteApplication")
+var iXTKn = n("DeleteApplicationCloudWatchLoggingOption")
+var ijCc4 = n("DeleteApplicationInputProcessingConfiguration")
+var i0gio = n("DeleteApplicationOutput")
+var i3Xvb = n("DeleteApplicationReferenceDataSource")
+var ibRMH = n("DescribeApplication")
+var itPQi = n("DiscoverInputSchema")
+var ivyQH = n("ListApplications")
+var iM9Sf = n("ListTagsForResource")
+var i38at = n("StartApplication")
+var idWdD = n("StopApplication")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var imJVB = n("UpdateApplication")
+var iSY1L = n("KinesisAnalytics_20150814")
+var iWaFx = n("ApplicationCode")
+var ivV1o = n("ApplicationDescription")
+var izjWf = n("ApplicationDetail")
+var ivCPf = n("ApplicationName")
+var iU6g2 = n("ApplicationStatus")
+var iJx5Y = n("ApplicationSummaries")
+var innph = n("ApplicationSummary")
+var iUeLu = n("ApplicationUpdate")
+var ixNVv = n("ApplicationVersionId")
+var i3f4g = n("BooleanObject")
+var iYi00 = n("BucketARN")
+var iH3Ev = n("CloudWatchLoggingOption")
+var iq3P3 = n("CloudWatchLoggingOptionDescription")
+var iy3tp = n("CloudWatchLoggingOptionDescriptions")
+var iGobH = n("CloudWatchLoggingOptions")
+var i055Q = n("CloudWatchLoggingOptionUpdate")
+var iGmNq = n("CloudWatchLoggingOptionUpdates")
+var ikH3x = n("CodeValidationException")
+var iXhbY = n("ConcurrentModificationException")
+var i0oWb = n("CSVMappingParameters")
+var i9Avv = n("DestinationSchema")
+var iuPT3 = n("ErrorMessage")
+var iPBvL = n("FileKey")
+var itlYD = n("Id")
+var ijSti = n("InAppStreamName")
+var iv9Jx = n("InAppStreamNames")
+var ixcmz = n("InAppTableName")
+var ilWF0 = n("Input")
+var iPLdu = n("InputConfiguration")
+var ig3ww = n("InputConfigurations")
+var iD7f2 = n("InputDescription")
+var i24IJ = n("InputDescriptions")
+var imx92 = n("InputLambdaProcessor")
+var igLBq = n("InputLambdaProcessorDescription")
+var iNCys = n("InputLambdaProcessorUpdate")
+var iK4k5 = n("InputParallelism")
+var iOCm4 = n("InputParallelismCount")
+var iaH52 = n("InputParallelismUpdate")
+var it2KG = n("InputProcessingConfiguration")
+var ip9cj = n("InputProcessingConfigurationDescription")
+var idI3l = n("InputProcessingConfigurationUpdate")
+var it3le = n("Inputs")
+var iSsXG = n("InputSchemaUpdate")
+var i0kKZ = n("InputStartingPosition")
+var iYKD8 = n("InputStartingPositionConfiguration")
+var iufuY = n("InputUpdate")
+var iQ2Xr = n("InputUpdates")
+var iPlqr = n("InvalidApplicationConfigurationException")
+var iUyIE = n("InvalidArgumentException")
+var iRDNK = n("JSONMappingParameters")
+var iuvR1 = n("KinesisAnalyticsARN")
+var iBRWK = n("KinesisFirehoseInput")
+var iZM1V = n("KinesisFirehoseInputDescription")
+var iZhZp = n("KinesisFirehoseInputUpdate")
+var i1lG9 = n("KinesisFirehoseOutput")
+var iivMF = n("KinesisFirehoseOutputDescription")
+var if994 = n("KinesisFirehoseOutputUpdate")
+var itPb2 = n("KinesisStreamsInput")
+var ieUEd = n("KinesisStreamsInputDescription")
+var ipYl1 = n("KinesisStreamsInputUpdate")
+var iskjQ = n("KinesisStreamsOutput")
+var i6s06 = n("KinesisStreamsOutputDescription")
+var ibol2 = n("KinesisStreamsOutputUpdate")
+var i8nxY = n("LambdaOutput")
+var iXbjG = n("LambdaOutputDescription")
+var iDfYu = n("LambdaOutputUpdate")
+var ieC8n = n("LimitExceededException")
+var iIR6B = n("ListApplicationsInputLimit")
+var ij0Ic = n("LogStreamARN")
+var ir3O3 = n("MappingParameters")
+var iMUT4 = n("Output")
+var ihymi = n("OutputDescription")
+var iqSR0 = n("OutputDescriptions")
+var ifLv6 = n("Outputs")
+var ibiOt = n("OutputUpdate")
+var iq8mW = n("OutputUpdates")
+var iXL4P = n("ParsedInputRecord")
+var i32Aj = n("ParsedInputRecordField")
+var idgJF = n("ParsedInputRecords")
+var ilJSg = n("ProcessedInputRecord")
+var i0nnf = n("ProcessedInputRecords")
+var ipf2Y = n("RawInputRecord")
+var i9Su9 = n("RawInputRecords")
+var i9tpZ = n("RecordColumn")
+var i4jjo = n("RecordColumnDelimiter")
+var iOSgh = n("RecordColumnMapping")
+var irRCU = n("RecordColumnName")
+var iesU5 = n("RecordColumns")
+var iJNBG = n("RecordColumnSqlType")
+var isL2L = n("RecordEncoding")
+var iLdGj = n("RecordFormat")
+var i4ucK = n("RecordFormatType")
+var ia3pg = n("RecordRowDelimiter")
+var iDa0E = n("RecordRowPath")
+var ifsyS = n("ReferenceDataSource")
+var i5HYN = n("ReferenceDataSourceDescription")
+var iiR2W = n("ReferenceDataSourceDescriptions")
+var i2VeW = n("ReferenceDataSourceUpdate")
+var iOhB5 = n("ReferenceDataSourceUpdates")
+var iOvvl = n("ResourceARN")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iLRzU = n("ResourceProvisionedThroughputExceededException")
+var ibpdh = n("RoleARN")
+var iMRnk = n("S3Configuration")
+var iWonb = n("S3ReferenceDataSource")
+var iJXdM = n("S3ReferenceDataSourceDescription")
+var iqkBV = n("S3ReferenceDataSourceUpdate")
+var iywKk = n("ServiceUnavailableException")
+var ikiRX = n("SourceSchema")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var inIVj = n("Timestamp")
+var iMPOC = n("TooManyTagsException")
+var i4KhS = n("UnableToDetectSchemaException")
+var i1xfn = n("UnsupportedOperationException")
+var iOhUr = n("AddApplicationCloudWatchLoggingOptionRequest")
+var iTFV3 = n("AddApplicationCloudWatchLoggingOptionResponse")
+var iuASB = n("AddApplicationInputRequest")
+var ig3Nt = n("AddApplicationInputResponse")
+var iI1Hs = n("AddApplicationInputProcessingConfigurationRequest")
+var ig7GA = n("AddApplicationInputProcessingConfigurationResponse")
+var i8it8 = n("AddApplicationOutputRequest")
+var iTmbe = n("AddApplicationOutputResponse")
+var ivFjf = n("AddApplicationReferenceDataSourceRequest")
+var i2vFJ = n("AddApplicationReferenceDataSourceResponse")
+var ixtqj = n("CreateApplicationRequest")
+var iRjpK = n("CreateApplicationResponse")
+var iEZ9j = n("DeleteApplicationCloudWatchLoggingOptionRequest")
+var iTrjG = n("DeleteApplicationCloudWatchLoggingOptionResponse")
+var iU60K = n("DeleteApplicationRequest")
+var irjfI = n("DeleteApplicationInputProcessingConfigurationRequest")
+var iiyTH = n("DeleteApplicationInputProcessingConfigurationResponse")
+var ihn6N = n("DeleteApplicationResponse")
+var i6DHG = n("DeleteApplicationOutputRequest")
+var i1CMs = n("DeleteApplicationOutputResponse")
+var iGVns = n("DeleteApplicationReferenceDataSourceRequest")
+var izr5L = n("DeleteApplicationReferenceDataSourceResponse")
+var iBetu = n("DescribeApplicationRequest")
+var irBka = n("DescribeApplicationResponse")
+var i7DOw = n("DiscoverInputSchemaRequest")
+var i6LIr = n("DiscoverInputSchemaResponse")
+var ilCNQ = n("ListApplicationsRequest")
+var im9f6 = n("ListApplicationsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i8wGq = n("StartApplicationRequest")
+var in6Zq = n("StartApplicationResponse")
+var iA1qs = n("StopApplicationRequest")
+var iXo0l = n("StopApplicationResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iS3Ed = n("UpdateApplicationRequest")
+var i2lom = n("UpdateApplicationResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://analytics.kinesis.amazonaws.com/doc/2015-08-14"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+
+var mzjWf = lh(&hzjWf, &shakf, &skKap, &s4LPm, &saalw, &sy6G8, &sj5vR, &syvaI, &sfAnZ, &sgOpv, &sFpzI, &sgZvE, &sYCi5)
+var mU6g2 = l(&scHWa, &s9DZy, &sM1wr, &sdi7s, &scBH3, &syKzt)
+var mJx5Y = l(&svvTW)
+var mnnph = l(&suICi, &s3rJ0, &svxn6)
+var mUeLu = l(&sEut2, &sAa3W, &sC3zR, &sIxWX, &s7H52)
+var mH3Ev = l(&sYPXH, &sJlpq)
+var mq3P3 = l(&sqKzz, &sxJh3, &sekj0)
+var my3tp = l(&s7U2b)
+var mGobH = l(&sNfsG)
+var m055Q = l(&s0Xo5, &sDSyb, &sNnxW)
+var mGmNq = l(&s1uEW)
+var mkH3x = l(&sbj4v)
+var mXhbY = l(&sUGpQ)
+var m0oWb = l(&s1XGc, &sFtQM)
+var m9Avv = l(&ssjuJ)
+var mv9Jx = l(&sXOGb)
+var mlWF0 = l(&sMJ58, &sezW4, &s6pQU, &sAWJU, &sfaeD, &sdc2z)
+var mPLdu = l(&s9ZVN, &sq3W5)
+var mg3ww = l(&s2Zd0)
+var mD7f2 = lh(&hD7f2, &s4joD, &shZSE, &sxE8Z, &sbsIb, &sxLk6, &sPyZ1, &sZev6, &swQIT, &sxvOT)
+var m24IJ = l(&s3Ib7)
+var mmx92 = l(&s9HNS, &sDZDQ)
+var mgLBq = l(&sTesk, &sdFrq)
+var mNCys = l(&sNTmx, &ssTt0)
+var mK4k5 = l(&s5grB)
+var maH52 = l(&s9MwH)
+var mt2KG = l(&sV3qx)
+var mp9cj = l(&sj9gP)
+var mdI3l = l(&sMWbI)
+var mt3le = l(&sNhqG)
+var mSsXG = l(&sWVSM, &snsPa, &s2GyI)
+var m0kKZ = l(&s3KuI, &sARNH, &s495E)
+var mYKD8 = l(&sm2Ps)
+var mufuY = l(&shd37, &s81Mz, &sTHu9, &sS1DR, &svq79, &sVoAN, &sWXlX)
+var mQ2Xr = l(&sISaa)
+var mPlqr = l(&sJ6Xe)
+var mUyIE = l(&sS78C)
+var mRDNK = l(&sRL8a)
+var mBRWK = l(&syW2L, &st7Tn)
+var mZM1V = l(&sSzpZ, &s82W2)
+var mZhZp = l(&s6W8r, &sTkMv)
+var m1lG9 = l(&sMGco, &sbfIJ)
+var mivMF = l(&scQK6, &s91pw)
+var mf994 = l(&sUyAd, &sSa75)
+var mtPb2 = l(&s6liE, &sSSvx)
+var meUEd = l(&suIEQ, &s9bh4)
+var mpYl1 = l(&sBqBC, &spDEo)
+var mskjQ = l(&smvi6, &sT9bb)
+var m6s06 = l(&sFncv, &sindE)
+var mbol2 = l(&sQf1Y, &s3eqW)
+var m8nxY = l(&sFWTa, &s9Svr)
+var mXbjG = l(&s6cMM, &sdS9H)
+var mDfYu = l(&sHhKR, &sTG4k)
+var meC8n = l(&sjZ9s)
+var mr3O3 = l(&ss6NR, &s0tfj)
+var mMUT4 = l(&sHUHQ, &srjcN, &sRsKX, &sYCcU, &seLit)
+var mhymi = l(&swdG6, &sWBuO, &ssO78, &sZt9f, &slF5F, &sHvug)
+var mqSR0 = l(&sDp4P)
+var mfLv6 = l(&sHvbo)
+var mbiOt = l(&stA3Q, &sBAti, &sSSqE, &sa2ra, &sctR0, &sUuLs)
+var mq8mW = l(&scDK9)
+var mXL4P = l(&sA1WI)
+var mdgJF = l(&sPCdC)
+var m0nnf = l(&szQD3)
+var m9Su9 = l(&sa2H0)
+var m9tpZ = l(&sQh9P, &st8vg, &sxQXC)
+var mesU5 = l(&s22j4)
+var mLdGj = l(&sJ4KA, &sHcv3)
+var m4ucK = l(&sq9hW, &spYCU)
+var mfsyS = l(&ss09s, &sPn4J, &sMa6L)
+var m5HYN = l(&sfcm1, &saRao, &sA7Qj, &sNCFI)
+var miR2W = l(&swuAA)
+var m2VeW = l(&s27KR, &sRLBg, &sCLpd, &sc8sj)
+var mOhB5 = l(&sdRTE)
+var mLBAp = l(&ssgjQ)
+var mvunP = l(&szfzD)
+var mLRzU = l(&svGbz)
+var mMRnk = l(&s5bvU, &seufK, &sg07A)
+var mWonb = l(&sbUwc, &sYecU, &sCfsX)
+var mJXdM = l(&sJTkH, &s0cal, &sQq43)
+var mqkBV = l(&sFVJe, &sDlj7, &svgEY)
+var mywKk = l(&slNco)
+var mkiRX = l(&slDgK, &sK9ZA, &ssLtm)
+var m40B7 = l(&stmIz, &sevSQ)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mMPOC = l(&sj1Vo)
+var m4KhS = l(&smWK2, &syUlm, &s4D0K)
+var m1xfn = l(&sCawu)
+var mOhUr = l(&sJatD, &sOtNK, &srrN5)
+var muASB = l(&szeRv, &sDDSX, &swsXw)
+var mI1Hs = l(&sYn4f, &sGNvu, &sqx80, &smoJP)
+var m8it8 = l(&ss5kW, &sT0ZZ, &s1bC1)
+var mvFjf = l(&sPKsv, &sQcxE, &sIZdj)
+var mxtqj = l(&sYuUF, &s48Tu, &sZVIT, &s2ZeO, &suhLL, &sR4Uz, &sE8FS)
+var mRjpK = l(&s3HqQ)
+var mEZ9j = l(&sma0O, &sjFPW, &snoxo)
+var mU60K = l(&sMch8, &sOQ1V)
+var mrjfI = l(&s6OvA, &sTo7x, &siDLX)
+var m6DHG = l(&su3NV, &sqijh, &sVZna)
+var mGVns = l(&sY11U, &sbyli, &sIkJq)
+var mBetu = l(&sfwO5)
+var mrBka = l(&sJfPz)
+var m7DOw = l(&sbDj5, &sboff, &sr24p, &sHhEA, &stPT2)
+var m6LIr = l(&sW5sz, &syTSD, &scU6Q, &sdSwV)
+var mlCNQ = l(&s7kKN, &sRSC3)
+var mm9f6 = l(&sCtXT, &sXViw)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var m8wGq = l(&sUVwn, &sET53)
+var mA1qs = l(&sMYeL)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mS3Ed = l(&sK0CU, &sfi5J, &svz4j)
+
+var hzjWf = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	3, 0, 2, 0, 11, 0, 0, 0, 0, 0, 0, 0, 9, 0, 8, 0, 0, 5, 4, 12, 0, 0, 0, 0,
+	0, 6, 10, 7, 1, 0, 0, 0,
+}}
+var hD7f2 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2, 1, 9, 0, 0, 0, 0, 0, 0, 5, 0, 8,
+	0, 0, 4, 0, 0, 7, 0, 6,
+}}
+
+var s89Tw = s(&i89Tw, nil, nil, kO, &e89Tw)
+var s8ZZe = s(&i8ZZe, nil, nil, kO, &e8ZZe)
+var shNtv = s(&ihNtv, nil, nil, kO, &ehNtv)
+var slDzw = s(&ilDzw, nil, nil, kO, &elDzw)
+var sDE4C = s(&iDE4C, nil, nil, kO, &eDE4C)
+var s3gdN = s(&i3gdN, nil, nil, kO, &e3gdN)
+var sE6nC = s(&iE6nC, nil, nil, kO, &eE6nC)
+var sXTKn = s(&iXTKn, nil, nil, kO, &eXTKn)
+var sjCc4 = s(&ijCc4, nil, nil, kO, &ejCc4)
+var s0gio = s(&i0gio, nil, nil, kO, &e0gio)
+var s3Xvb = s(&i3Xvb, nil, nil, kO, &e3Xvb)
+var sbRMH = s(&ibRMH, nil, nil, kO, &ebRMH)
+var stPQi = s(&itPQi, nil, nil, kO, &etPQi)
+var svyQH = s(&ivyQH, nil, nil, kO, &evyQH)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var s38at = s(&i38at, nil, nil, kO, &e38at)
+var sdWdD = s(&idWdD, nil, nil, kO, &edWdD)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var smJVB = s(&imJVB, nil, nil, kO, &emJVB)
+var sSY1L = s(&iSY1L, nil, &t1, kV, &eSY1L)
+var sWaFx = s(&iWaFx, nil, nil, ks, &eWaFx)
+var svV1o = s(&ivV1o, nil, nil, ks, &evV1o)
+var szjWf = s(&izjWf, &mzjWf, nil, kT, &ezjWf)
+var shakf = f("ApplicationName", &ivCPf, nil, nil, ks, &ehakf)
+var skKap = f("ApplicationDescription", &ivV1o, nil, nil, ks, &ekKap)
+var s4LPm = f("ApplicationARN", &iOvvl, nil, nil, ks, &e4LPm)
+var saalw = f("ApplicationStatus", &iU6g2, &mU6g2, nil, ke, &eaalw)
+var sy6G8 = f("CreateTimestamp", &inIVj, nil, nil, kt, &ey6G8)
+var sj5vR = f("LastUpdateTimestamp", &inIVj, nil, nil, kt, &ej5vR)
+var syvaI = f("InputDescriptions", &i24IJ, &m24IJ, nil, kL, &eyvaI)
+var sfAnZ = f("OutputDescriptions", &iqSR0, &mqSR0, nil, kL, &efAnZ)
+var sgOpv = f("ReferenceDataSourceDescriptions", &iiR2W, &miR2W, nil, kL, &egOpv)
+var sFpzI = f("CloudWatchLoggingOptionDescriptions", &iy3tp, &my3tp, nil, kL, &eFpzI)
+var sgZvE = f("ApplicationCode", &iWaFx, nil, nil, ks, &egZvE)
+var sYCi5 = f("ApplicationVersionId", &ixNVv, nil, nil, kl, &eYCi5)
+var svCPf = s(&ivCPf, nil, nil, ks, &evCPf)
+var sU6g2 = s(&iU6g2, &mU6g2, nil, ke, &eU6g2)
+var scHWa = f("DELETING", &pUnit, nil, nil, kT, &ecHWa)
+var s9DZy = f("STARTING", &pUnit, nil, nil, kT, &e9DZy)
+var sM1wr = f("STOPPING", &pUnit, nil, nil, kT, &eM1wr)
+var sdi7s = f("READY", &pUnit, nil, nil, kT, &edi7s)
+var scBH3 = f("RUNNING", &pUnit, nil, nil, kT, &ecBH3)
+var syKzt = f("UPDATING", &pUnit, nil, nil, kT, &eyKzt)
+var sJx5Y = s(&iJx5Y, &mJx5Y, nil, kL, &eJx5Y)
+var svvTW = f("member", &innph, &mnnph, nil, kT, &evvTW)
+var snnph = s(&innph, &mnnph, nil, kT, &ennph)
+var suICi = f("ApplicationName", &ivCPf, nil, nil, ks, &euICi)
+var s3rJ0 = f("ApplicationARN", &iOvvl, nil, nil, ks, &e3rJ0)
+var svxn6 = f("ApplicationStatus", &iU6g2, &mU6g2, nil, ke, &evxn6)
+var sUeLu = s(&iUeLu, &mUeLu, nil, kT, &eUeLu)
+var sEut2 = f("InputUpdates", &iQ2Xr, &mQ2Xr, nil, kL, &eEut2)
+var sAa3W = f("ApplicationCodeUpdate", &iWaFx, nil, nil, ks, &eAa3W)
+var sC3zR = f("OutputUpdates", &iq8mW, &mq8mW, nil, kL, &eC3zR)
+var sIxWX = f("ReferenceDataSourceUpdates", &iOhB5, &mOhB5, nil, kL, &eIxWX)
+var s7H52 = f("CloudWatchLoggingOptionUpdates", &iGmNq, &mGmNq, nil, kL, &e7H52)
+var sxNVv = s(&ixNVv, nil, nil, kl, &exNVv)
+var s3f4g = s(&i3f4g, nil, nil, kz, &e3f4g)
+var sYi00 = s(&iYi00, nil, nil, ks, &eYi00)
+var sH3Ev = s(&iH3Ev, &mH3Ev, nil, kT, &eH3Ev)
+var sYPXH = f("LogStreamARN", &ij0Ic, nil, nil, ks, &eYPXH)
+var sJlpq = f("RoleARN", &ibpdh, nil, nil, ks, &eJlpq)
+var sq3P3 = s(&iq3P3, &mq3P3, nil, kT, &eq3P3)
+var sqKzz = f("CloudWatchLoggingOptionId", &itlYD, nil, nil, ks, &eqKzz)
+var sxJh3 = f("LogStreamARN", &ij0Ic, nil, nil, ks, &exJh3)
+var sekj0 = f("RoleARN", &ibpdh, nil, nil, ks, &eekj0)
+var sy3tp = s(&iy3tp, &my3tp, nil, kL, &ey3tp)
+var s7U2b = f("member", &iq3P3, &mq3P3, nil, kT, &e7U2b)
+var sGobH = s(&iGobH, &mGobH, nil, kL, &eGobH)
+var sNfsG = f("member", &iH3Ev, &mH3Ev, nil, kT, &eNfsG)
+var s055Q = s(&i055Q, &m055Q, nil, kT, &e055Q)
+var s0Xo5 = f("CloudWatchLoggingOptionId", &itlYD, nil, nil, ks, &e0Xo5)
+var sDSyb = f("LogStreamARNUpdate", &ij0Ic, nil, nil, ks, &eDSyb)
+var sNnxW = f("RoleARNUpdate", &ibpdh, nil, nil, ks, &eNnxW)
+var sGmNq = s(&iGmNq, &mGmNq, nil, kL, &eGmNq)
+var s1uEW = f("member", &i055Q, &m055Q, nil, kT, &e1uEW)
+var skH3x = s(&ikH3x, &mkH3x, &t2, kT, &ekH3x)
+var sbj4v = f("message", &iuPT3, nil, nil, ks, &ebj4v)
+var sXhbY = s(&iXhbY, &mXhbY, &t3, kT, &eXhbY)
+var sUGpQ = f("message", &iuPT3, nil, nil, ks, &eUGpQ)
+var s0oWb = s(&i0oWb, &m0oWb, nil, kT, &e0oWb)
+var s1XGc = f("RecordRowDelimiter", &ia3pg, nil, nil, ks, &e1XGc)
+var sFtQM = f("RecordColumnDelimiter", &i4jjo, nil, nil, ks, &eFtQM)
+var s9Avv = s(&i9Avv, &m9Avv, nil, kT, &e9Avv)
+var ssjuJ = f("RecordFormatType", &i4ucK, &m4ucK, nil, ke, &esjuJ)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sPBvL = s(&iPBvL, nil, nil, ks, &ePBvL)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var sjSti = s(&ijSti, nil, nil, ks, &ejSti)
+var sv9Jx = s(&iv9Jx, &mv9Jx, nil, kL, &ev9Jx)
+var sXOGb = f("member", &ijSti, nil, nil, ks, &eXOGb)
+var sxcmz = s(&ixcmz, nil, nil, ks, &excmz)
+var slWF0 = s(&ilWF0, &mlWF0, nil, kT, &elWF0)
+var sMJ58 = f("NamePrefix", &ijSti, nil, nil, ks, &eMJ58)
+var sezW4 = f("InputProcessingConfiguration", &it2KG, &mt2KG, nil, kT, &eezW4)
+var s6pQU = f("KinesisStreamsInput", &itPb2, &mtPb2, nil, kT, &e6pQU)
+var sAWJU = f("KinesisFirehoseInput", &iBRWK, &mBRWK, nil, kT, &eAWJU)
+var sfaeD = f("InputParallelism", &iK4k5, &mK4k5, nil, kT, &efaeD)
+var sdc2z = f("InputSchema", &ikiRX, &mkiRX, nil, kT, &edc2z)
+var sPLdu = s(&iPLdu, &mPLdu, nil, kT, &ePLdu)
+var s9ZVN = f("Id", &itlYD, nil, nil, ks, &e9ZVN)
+var sq3W5 = f("InputStartingPositionConfiguration", &iYKD8, &mYKD8, nil, kT, &eq3W5)
+var sg3ww = s(&ig3ww, &mg3ww, nil, kL, &eg3ww)
+var s2Zd0 = f("member", &iPLdu, &mPLdu, nil, kT, &e2Zd0)
+var sD7f2 = s(&iD7f2, &mD7f2, nil, kT, &eD7f2)
+var s4joD = f("InputId", &itlYD, nil, nil, ks, &e4joD)
+var shZSE = f("NamePrefix", &ijSti, nil, nil, ks, &ehZSE)
+var sxE8Z = f("InAppStreamNames", &iv9Jx, &mv9Jx, nil, kL, &exE8Z)
+var sbsIb = f("InputProcessingConfigurationDescription", &ip9cj, &mp9cj, nil, kT, &ebsIb)
+var sxLk6 = f("KinesisStreamsInputDescription", &ieUEd, &meUEd, nil, kT, &exLk6)
+var sPyZ1 = f("KinesisFirehoseInputDescription", &iZM1V, &mZM1V, nil, kT, &ePyZ1)
+var sZev6 = f("InputSchema", &ikiRX, &mkiRX, nil, kT, &eZev6)
+var swQIT = f("InputParallelism", &iK4k5, &mK4k5, nil, kT, &ewQIT)
+var sxvOT = f("InputStartingPositionConfiguration", &iYKD8, &mYKD8, nil, kT, &exvOT)
+var s24IJ = s(&i24IJ, &m24IJ, nil, kL, &e24IJ)
+var s3Ib7 = f("member", &iD7f2, &mD7f2, nil, kT, &e3Ib7)
+var smx92 = s(&imx92, &mmx92, nil, kT, &emx92)
+var s9HNS = f("ResourceARN", &iOvvl, nil, nil, ks, &e9HNS)
+var sDZDQ = f("RoleARN", &ibpdh, nil, nil, ks, &eDZDQ)
+var sgLBq = s(&igLBq, &mgLBq, nil, kT, &egLBq)
+var sTesk = f("ResourceARN", &iOvvl, nil, nil, ks, &eTesk)
+var sdFrq = f("RoleARN", &ibpdh, nil, nil, ks, &edFrq)
+var sNCys = s(&iNCys, &mNCys, nil, kT, &eNCys)
+var sNTmx = f("ResourceARNUpdate", &iOvvl, nil, nil, ks, &eNTmx)
+var ssTt0 = f("RoleARNUpdate", &ibpdh, nil, nil, ks, &esTt0)
+var sK4k5 = s(&iK4k5, &mK4k5, nil, kT, &eK4k5)
+var s5grB = f("Count", &iOCm4, nil, nil, ki, &e5grB)
+var sOCm4 = s(&iOCm4, nil, nil, ki, &eOCm4)
+var saH52 = s(&iaH52, &maH52, nil, kT, &eaH52)
+var s9MwH = f("CountUpdate", &iOCm4, nil, nil, ki, &e9MwH)
+var st2KG = s(&it2KG, &mt2KG, nil, kT, &et2KG)
+var sV3qx = f("InputLambdaProcessor", &imx92, &mmx92, nil, kT, &eV3qx)
+var sp9cj = s(&ip9cj, &mp9cj, nil, kT, &ep9cj)
+var sj9gP = f("InputLambdaProcessorDescription", &igLBq, &mgLBq, nil, kT, &ej9gP)
+var sdI3l = s(&idI3l, &mdI3l, nil, kT, &edI3l)
+var sMWbI = f("InputLambdaProcessorUpdate", &iNCys, &mNCys, nil, kT, &eMWbI)
+var st3le = s(&it3le, &mt3le, nil, kL, &et3le)
+var sNhqG = f("member", &ilWF0, &mlWF0, nil, kT, &eNhqG)
+var sSsXG = s(&iSsXG, &mSsXG, nil, kT, &eSsXG)
+var sWVSM = f("RecordFormatUpdate", &iLdGj, &mLdGj, nil, kT, &eWVSM)
+var snsPa = f("RecordEncodingUpdate", &isL2L, nil, nil, ks, &ensPa)
+var s2GyI = f("RecordColumnUpdates", &iesU5, &mesU5, nil, kL, &e2GyI)
+var s0kKZ = s(&i0kKZ, &m0kKZ, nil, ke, &e0kKZ)
+var s3KuI = f("NOW", &pUnit, nil, nil, kT, &e3KuI)
+var sARNH = f("TRIM_HORIZON", &pUnit, nil, nil, kT, &eARNH)
+var s495E = f("LAST_STOPPED_POINT", &pUnit, nil, nil, kT, &e495E)
+var sYKD8 = s(&iYKD8, &mYKD8, nil, kT, &eYKD8)
+var sm2Ps = f("InputStartingPosition", &i0kKZ, &m0kKZ, nil, ke, &em2Ps)
+var sufuY = s(&iufuY, &mufuY, nil, kT, &eufuY)
+var shd37 = f("InputId", &itlYD, nil, nil, ks, &ehd37)
+var s81Mz = f("NamePrefixUpdate", &ijSti, nil, nil, ks, &e81Mz)
+var sTHu9 = f("InputProcessingConfigurationUpdate", &idI3l, &mdI3l, nil, kT, &eTHu9)
+var sS1DR = f("KinesisStreamsInputUpdate", &ipYl1, &mpYl1, nil, kT, &eS1DR)
+var svq79 = f("KinesisFirehoseInputUpdate", &iZhZp, &mZhZp, nil, kT, &evq79)
+var sVoAN = f("InputSchemaUpdate", &iSsXG, &mSsXG, nil, kT, &eVoAN)
+var sWXlX = f("InputParallelismUpdate", &iaH52, &maH52, nil, kT, &eWXlX)
+var sQ2Xr = s(&iQ2Xr, &mQ2Xr, nil, kL, &eQ2Xr)
+var sISaa = f("member", &iufuY, &mufuY, nil, kT, &eISaa)
+var sPlqr = s(&iPlqr, &mPlqr, &t2, kT, &ePlqr)
+var sJ6Xe = f("message", &iuPT3, nil, nil, ks, &eJ6Xe)
+var sUyIE = s(&iUyIE, &mUyIE, &t2, kT, &eUyIE)
+var sS78C = f("message", &iuPT3, nil, nil, ks, &eS78C)
+var sRDNK = s(&iRDNK, &mRDNK, nil, kT, &eRDNK)
+var sRL8a = f("RecordRowPath", &iDa0E, nil, nil, ks, &eRL8a)
+var suvR1 = s(&iuvR1, nil, nil, ks, &euvR1)
+var sBRWK = s(&iBRWK, &mBRWK, nil, kT, &eBRWK)
+var syW2L = f("ResourceARN", &iOvvl, nil, nil, ks, &eyW2L)
+var st7Tn = f("RoleARN", &ibpdh, nil, nil, ks, &et7Tn)
+var sZM1V = s(&iZM1V, &mZM1V, nil, kT, &eZM1V)
+var sSzpZ = f("ResourceARN", &iOvvl, nil, nil, ks, &eSzpZ)
+var s82W2 = f("RoleARN", &ibpdh, nil, nil, ks, &e82W2)
+var sZhZp = s(&iZhZp, &mZhZp, nil, kT, &eZhZp)
+var s6W8r = f("ResourceARNUpdate", &iOvvl, nil, nil, ks, &e6W8r)
+var sTkMv = f("RoleARNUpdate", &ibpdh, nil, nil, ks, &eTkMv)
+var s1lG9 = s(&i1lG9, &m1lG9, nil, kT, &e1lG9)
+var sMGco = f("ResourceARN", &iOvvl, nil, nil, ks, &eMGco)
+var sbfIJ = f("RoleARN", &ibpdh, nil, nil, ks, &ebfIJ)
+var sivMF = s(&iivMF, &mivMF, nil, kT, &eivMF)
+var scQK6 = f("ResourceARN", &iOvvl, nil, nil, ks, &ecQK6)
+var s91pw = f("RoleARN", &ibpdh, nil, nil, ks, &e91pw)
+var sf994 = s(&if994, &mf994, nil, kT, &ef994)
+var sUyAd = f("ResourceARNUpdate", &iOvvl, nil, nil, ks, &eUyAd)
+var sSa75 = f("RoleARNUpdate", &ibpdh, nil, nil, ks, &eSa75)
+var stPb2 = s(&itPb2, &mtPb2, nil, kT, &etPb2)
+var s6liE = f("ResourceARN", &iOvvl, nil, nil, ks, &e6liE)
+var sSSvx = f("RoleARN", &ibpdh, nil, nil, ks, &eSSvx)
+var seUEd = s(&ieUEd, &meUEd, nil, kT, &eeUEd)
+var suIEQ = f("ResourceARN", &iOvvl, nil, nil, ks, &euIEQ)
+var s9bh4 = f("RoleARN", &ibpdh, nil, nil, ks, &e9bh4)
+var spYl1 = s(&ipYl1, &mpYl1, nil, kT, &epYl1)
+var sBqBC = f("ResourceARNUpdate", &iOvvl, nil, nil, ks, &eBqBC)
+var spDEo = f("RoleARNUpdate", &ibpdh, nil, nil, ks, &epDEo)
+var sskjQ = s(&iskjQ, &mskjQ, nil, kT, &eskjQ)
+var smvi6 = f("ResourceARN", &iOvvl, nil, nil, ks, &emvi6)
+var sT9bb = f("RoleARN", &ibpdh, nil, nil, ks, &eT9bb)
+var s6s06 = s(&i6s06, &m6s06, nil, kT, &e6s06)
+var sFncv = f("ResourceARN", &iOvvl, nil, nil, ks, &eFncv)
+var sindE = f("RoleARN", &ibpdh, nil, nil, ks, &eindE)
+var sbol2 = s(&ibol2, &mbol2, nil, kT, &ebol2)
+var sQf1Y = f("ResourceARNUpdate", &iOvvl, nil, nil, ks, &eQf1Y)
+var s3eqW = f("RoleARNUpdate", &ibpdh, nil, nil, ks, &e3eqW)
+var s8nxY = s(&i8nxY, &m8nxY, nil, kT, &e8nxY)
+var sFWTa = f("ResourceARN", &iOvvl, nil, nil, ks, &eFWTa)
+var s9Svr = f("RoleARN", &ibpdh, nil, nil, ks, &e9Svr)
+var sXbjG = s(&iXbjG, &mXbjG, nil, kT, &eXbjG)
+var s6cMM = f("ResourceARN", &iOvvl, nil, nil, ks, &e6cMM)
+var sdS9H = f("RoleARN", &ibpdh, nil, nil, ks, &edS9H)
+var sDfYu = s(&iDfYu, &mDfYu, nil, kT, &eDfYu)
+var sHhKR = f("ResourceARNUpdate", &iOvvl, nil, nil, ks, &eHhKR)
+var sTG4k = f("RoleARNUpdate", &ibpdh, nil, nil, ks, &eTG4k)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sIR6B = s(&iIR6B, nil, nil, ki, &eIR6B)
+var sj0Ic = s(&ij0Ic, nil, nil, ks, &ej0Ic)
+var sr3O3 = s(&ir3O3, &mr3O3, nil, kT, &er3O3)
+var ss6NR = f("JSONMappingParameters", &iRDNK, &mRDNK, nil, kT, &es6NR)
+var s0tfj = f("CSVMappingParameters", &i0oWb, &m0oWb, nil, kT, &e0tfj)
+var sMUT4 = s(&iMUT4, &mMUT4, nil, kT, &eMUT4)
+var sHUHQ = f("Name", &ijSti, nil, nil, ks, &eHUHQ)
+var srjcN = f("KinesisStreamsOutput", &iskjQ, &mskjQ, nil, kT, &erjcN)
+var sRsKX = f("KinesisFirehoseOutput", &i1lG9, &m1lG9, nil, kT, &eRsKX)
+var sYCcU = f("LambdaOutput", &i8nxY, &m8nxY, nil, kT, &eYCcU)
+var seLit = f("DestinationSchema", &i9Avv, &m9Avv, nil, kT, &eeLit)
+var shymi = s(&ihymi, &mhymi, nil, kT, &ehymi)
+var swdG6 = f("OutputId", &itlYD, nil, nil, ks, &ewdG6)
+var sWBuO = f("Name", &ijSti, nil, nil, ks, &eWBuO)
+var ssO78 = f("KinesisStreamsOutputDescription", &i6s06, &m6s06, nil, kT, &esO78)
+var sZt9f = f("KinesisFirehoseOutputDescription", &iivMF, &mivMF, nil, kT, &eZt9f)
+var slF5F = f("LambdaOutputDescription", &iXbjG, &mXbjG, nil, kT, &elF5F)
+var sHvug = f("DestinationSchema", &i9Avv, &m9Avv, nil, kT, &eHvug)
+var sqSR0 = s(&iqSR0, &mqSR0, nil, kL, &eqSR0)
+var sDp4P = f("member", &ihymi, &mhymi, nil, kT, &eDp4P)
+var sfLv6 = s(&ifLv6, &mfLv6, nil, kL, &efLv6)
+var sHvbo = f("member", &iMUT4, &mMUT4, nil, kT, &eHvbo)
+var sbiOt = s(&ibiOt, &mbiOt, nil, kT, &ebiOt)
+var stA3Q = f("OutputId", &itlYD, nil, nil, ks, &etA3Q)
+var sBAti = f("NameUpdate", &ijSti, nil, nil, ks, &eBAti)
+var sSSqE = f("KinesisStreamsOutputUpdate", &ibol2, &mbol2, nil, kT, &eSSqE)
+var sa2ra = f("KinesisFirehoseOutputUpdate", &if994, &mf994, nil, kT, &ea2ra)
+var sctR0 = f("LambdaOutputUpdate", &iDfYu, &mDfYu, nil, kT, &ectR0)
+var sUuLs = f("DestinationSchemaUpdate", &i9Avv, &m9Avv, nil, kT, &eUuLs)
+var sq8mW = s(&iq8mW, &mq8mW, nil, kL, &eq8mW)
+var scDK9 = f("member", &ibiOt, &mbiOt, nil, kT, &ecDK9)
+var sXL4P = s(&iXL4P, &mXL4P, nil, kL, &eXL4P)
+var sA1WI = f("member", &i32Aj, nil, nil, ks, &eA1WI)
+var s32Aj = s(&i32Aj, nil, nil, ks, &e32Aj)
+var sdgJF = s(&idgJF, &mdgJF, nil, kL, &edgJF)
+var sPCdC = f("member", &iXL4P, &mXL4P, nil, kL, &ePCdC)
+var slJSg = s(&ilJSg, nil, nil, ks, &elJSg)
+var s0nnf = s(&i0nnf, &m0nnf, nil, kL, &e0nnf)
+var szQD3 = f("member", &ilJSg, nil, nil, ks, &ezQD3)
+var spf2Y = s(&ipf2Y, nil, nil, ks, &epf2Y)
+var s9Su9 = s(&i9Su9, &m9Su9, nil, kL, &e9Su9)
+var sa2H0 = f("member", &ipf2Y, nil, nil, ks, &ea2H0)
+var s9tpZ = s(&i9tpZ, &m9tpZ, nil, kT, &e9tpZ)
+var sQh9P = f("Name", &irRCU, nil, nil, ks, &eQh9P)
+var st8vg = f("Mapping", &iOSgh, nil, nil, ks, &et8vg)
+var sxQXC = f("SqlType", &iJNBG, nil, nil, ks, &exQXC)
+var s4jjo = s(&i4jjo, nil, nil, ks, &e4jjo)
+var sOSgh = s(&iOSgh, nil, nil, ks, &eOSgh)
+var srRCU = s(&irRCU, nil, nil, ks, &erRCU)
+var sesU5 = s(&iesU5, &mesU5, nil, kL, &eesU5)
+var s22j4 = f("member", &i9tpZ, &m9tpZ, nil, kT, &e22j4)
+var sJNBG = s(&iJNBG, nil, nil, ks, &eJNBG)
+var ssL2L = s(&isL2L, nil, nil, ks, &esL2L)
+var sLdGj = s(&iLdGj, &mLdGj, nil, kT, &eLdGj)
+var sJ4KA = f("RecordFormatType", &i4ucK, &m4ucK, nil, ke, &eJ4KA)
+var sHcv3 = f("MappingParameters", &ir3O3, &mr3O3, nil, kT, &eHcv3)
+var s4ucK = s(&i4ucK, &m4ucK, nil, ke, &e4ucK)
+var sq9hW = f("JSON", &pUnit, nil, nil, kT, &eq9hW)
+var spYCU = f("CSV", &pUnit, nil, nil, kT, &epYCU)
+var sa3pg = s(&ia3pg, nil, nil, ks, &ea3pg)
+var sDa0E = s(&iDa0E, nil, nil, ks, &eDa0E)
+var sfsyS = s(&ifsyS, &mfsyS, nil, kT, &efsyS)
+var ss09s = f("TableName", &ixcmz, nil, nil, ks, &es09s)
+var sPn4J = f("S3ReferenceDataSource", &iWonb, &mWonb, nil, kT, &ePn4J)
+var sMa6L = f("ReferenceSchema", &ikiRX, &mkiRX, nil, kT, &eMa6L)
+var s5HYN = s(&i5HYN, &m5HYN, nil, kT, &e5HYN)
+var sfcm1 = f("ReferenceId", &itlYD, nil, nil, ks, &efcm1)
+var saRao = f("TableName", &ixcmz, nil, nil, ks, &eaRao)
+var sA7Qj = f("S3ReferenceDataSourceDescription", &iJXdM, &mJXdM, nil, kT, &eA7Qj)
+var sNCFI = f("ReferenceSchema", &ikiRX, &mkiRX, nil, kT, &eNCFI)
+var siR2W = s(&iiR2W, &miR2W, nil, kL, &eiR2W)
+var swuAA = f("member", &i5HYN, &m5HYN, nil, kT, &ewuAA)
+var s2VeW = s(&i2VeW, &m2VeW, nil, kT, &e2VeW)
+var s27KR = f("ReferenceId", &itlYD, nil, nil, ks, &e27KR)
+var sRLBg = f("TableNameUpdate", &ixcmz, nil, nil, ks, &eRLBg)
+var sCLpd = f("S3ReferenceDataSourceUpdate", &iqkBV, &mqkBV, nil, kT, &eCLpd)
+var sc8sj = f("ReferenceSchemaUpdate", &ikiRX, &mkiRX, nil, kT, &ec8sj)
+var sOhB5 = s(&iOhB5, &mOhB5, nil, kL, &eOhB5)
+var sdRTE = f("member", &i2VeW, &m2VeW, nil, kT, &edRTE)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var sLBAp = s(&iLBAp, &mLBAp, &t2, kT, &eLBAp)
+var ssgjQ = f("message", &iuPT3, nil, nil, ks, &esgjQ)
+var svunP = s(&ivunP, &mvunP, &t2, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sLRzU = s(&iLRzU, &mLRzU, &t2, kT, &eLRzU)
+var svGbz = f("message", &iuPT3, nil, nil, ks, &evGbz)
+var sbpdh = s(&ibpdh, nil, nil, ks, &ebpdh)
+var sMRnk = s(&iMRnk, &mMRnk, nil, kT, &eMRnk)
+var s5bvU = f("RoleARN", &ibpdh, nil, nil, ks, &e5bvU)
+var seufK = f("BucketARN", &iYi00, nil, nil, ks, &eeufK)
+var sg07A = f("FileKey", &iPBvL, nil, nil, ks, &eg07A)
+var sWonb = s(&iWonb, &mWonb, nil, kT, &eWonb)
+var sbUwc = f("BucketARN", &iYi00, nil, nil, ks, &ebUwc)
+var sYecU = f("FileKey", &iPBvL, nil, nil, ks, &eYecU)
+var sCfsX = f("ReferenceRoleARN", &ibpdh, nil, nil, ks, &eCfsX)
+var sJXdM = s(&iJXdM, &mJXdM, nil, kT, &eJXdM)
+var sJTkH = f("BucketARN", &iYi00, nil, nil, ks, &eJTkH)
+var s0cal = f("FileKey", &iPBvL, nil, nil, ks, &e0cal)
+var sQq43 = f("ReferenceRoleARN", &ibpdh, nil, nil, ks, &eQq43)
+var sqkBV = s(&iqkBV, &mqkBV, nil, kT, &eqkBV)
+var sFVJe = f("BucketARNUpdate", &iYi00, nil, nil, ks, &eFVJe)
+var sDlj7 = f("FileKeyUpdate", &iPBvL, nil, nil, ks, &eDlj7)
+var svgEY = f("ReferenceRoleARNUpdate", &ibpdh, nil, nil, ks, &evgEY)
+var sywKk = s(&iywKk, &mywKk, &t4, kT, &eywKk)
+var slNco = f("message", &iuPT3, nil, nil, ks, &elNco)
+var skiRX = s(&ikiRX, &mkiRX, nil, kT, &ekiRX)
+var slDgK = f("RecordFormat", &iLdGj, &mLdGj, nil, kT, &elDgK)
+var sK9ZA = f("RecordEncoding", &isL2L, nil, nil, ks, &eK9ZA)
+var ssLtm = f("RecordColumns", &iesU5, &mesU5, nil, kL, &esLtm)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sMPOC = s(&iMPOC, &mMPOC, &t2, kT, &eMPOC)
+var sj1Vo = f("message", &iuPT3, nil, nil, ks, &ej1Vo)
+var s4KhS = s(&i4KhS, &m4KhS, &t2, kT, &e4KhS)
+var smWK2 = f("message", &iuPT3, nil, nil, ks, &emWK2)
+var syUlm = f("RawInputRecords", &i9Su9, &m9Su9, nil, kL, &eyUlm)
+var s4D0K = f("ProcessedInputRecords", &i0nnf, &m0nnf, nil, kL, &e4D0K)
+var s1xfn = s(&i1xfn, &m1xfn, &t2, kT, &e1xfn)
+var sCawu = f("message", &iuPT3, nil, nil, ks, &eCawu)
+var sOhUr = s(&iOhUr, &mOhUr, nil, kT, &eOhUr)
+var sJatD = f("ApplicationName", &ivCPf, nil, nil, ks, &eJatD)
+var sOtNK = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &eOtNK)
+var srrN5 = f("CloudWatchLoggingOption", &iH3Ev, &mH3Ev, nil, kT, &errN5)
+var sTFV3 = s(&iTFV3, nil, nil, kT, &eTFV3)
+var suASB = s(&iuASB, &muASB, nil, kT, &euASB)
+var szeRv = f("ApplicationName", &ivCPf, nil, nil, ks, &ezeRv)
+var sDDSX = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &eDDSX)
+var swsXw = f("Input", &ilWF0, &mlWF0, nil, kT, &ewsXw)
+var sg3Nt = s(&ig3Nt, nil, nil, kT, &eg3Nt)
+var sI1Hs = s(&iI1Hs, &mI1Hs, nil, kT, &eI1Hs)
+var sYn4f = f("ApplicationName", &ivCPf, nil, nil, ks, &eYn4f)
+var sGNvu = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &eGNvu)
+var sqx80 = f("InputId", &itlYD, nil, nil, ks, &eqx80)
+var smoJP = f("InputProcessingConfiguration", &it2KG, &mt2KG, nil, kT, &emoJP)
+var sg7GA = s(&ig7GA, nil, nil, kT, &eg7GA)
+var s8it8 = s(&i8it8, &m8it8, nil, kT, &e8it8)
+var ss5kW = f("ApplicationName", &ivCPf, nil, nil, ks, &es5kW)
+var sT0ZZ = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &eT0ZZ)
+var s1bC1 = f("Output", &iMUT4, &mMUT4, nil, kT, &e1bC1)
+var sTmbe = s(&iTmbe, nil, nil, kT, &eTmbe)
+var svFjf = s(&ivFjf, &mvFjf, nil, kT, &evFjf)
+var sPKsv = f("ApplicationName", &ivCPf, nil, nil, ks, &ePKsv)
+var sQcxE = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &eQcxE)
+var sIZdj = f("ReferenceDataSource", &ifsyS, &mfsyS, nil, kT, &eIZdj)
+var s2vFJ = s(&i2vFJ, nil, nil, kT, &e2vFJ)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var sYuUF = f("ApplicationName", &ivCPf, nil, nil, ks, &eYuUF)
+var s48Tu = f("ApplicationDescription", &ivV1o, nil, nil, ks, &e48Tu)
+var sZVIT = f("Inputs", &it3le, &mt3le, nil, kL, &eZVIT)
+var s2ZeO = f("Outputs", &ifLv6, &mfLv6, nil, kL, &e2ZeO)
+var suhLL = f("CloudWatchLoggingOptions", &iGobH, &mGobH, nil, kL, &euhLL)
+var sR4Uz = f("ApplicationCode", &iWaFx, nil, nil, ks, &eR4Uz)
+var sE8FS = f("Tags", &ioKcR, &moKcR, nil, kL, &eE8FS)
+var sRjpK = s(&iRjpK, &mRjpK, nil, kT, &eRjpK)
+var s3HqQ = f("ApplicationSummary", &innph, &mnnph, nil, kT, &e3HqQ)
+var sEZ9j = s(&iEZ9j, &mEZ9j, nil, kT, &eEZ9j)
+var sma0O = f("ApplicationName", &ivCPf, nil, nil, ks, &ema0O)
+var sjFPW = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &ejFPW)
+var snoxo = f("CloudWatchLoggingOptionId", &itlYD, nil, nil, ks, &enoxo)
+var sTrjG = s(&iTrjG, nil, nil, kT, &eTrjG)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var sMch8 = f("ApplicationName", &ivCPf, nil, nil, ks, &eMch8)
+var sOQ1V = f("CreateTimestamp", &inIVj, nil, nil, kt, &eOQ1V)
+var srjfI = s(&irjfI, &mrjfI, nil, kT, &erjfI)
+var s6OvA = f("ApplicationName", &ivCPf, nil, nil, ks, &e6OvA)
+var sTo7x = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &eTo7x)
+var siDLX = f("InputId", &itlYD, nil, nil, ks, &eiDLX)
+var siyTH = s(&iiyTH, nil, nil, kT, &eiyTH)
+var shn6N = s(&ihn6N, nil, nil, kT, &ehn6N)
+var s6DHG = s(&i6DHG, &m6DHG, nil, kT, &e6DHG)
+var su3NV = f("ApplicationName", &ivCPf, nil, nil, ks, &eu3NV)
+var sqijh = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &eqijh)
+var sVZna = f("OutputId", &itlYD, nil, nil, ks, &eVZna)
+var s1CMs = s(&i1CMs, nil, nil, kT, &e1CMs)
+var sGVns = s(&iGVns, &mGVns, nil, kT, &eGVns)
+var sY11U = f("ApplicationName", &ivCPf, nil, nil, ks, &eY11U)
+var sbyli = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &ebyli)
+var sIkJq = f("ReferenceId", &itlYD, nil, nil, ks, &eIkJq)
+var szr5L = s(&izr5L, nil, nil, kT, &ezr5L)
+var sBetu = s(&iBetu, &mBetu, nil, kT, &eBetu)
+var sfwO5 = f("ApplicationName", &ivCPf, nil, nil, ks, &efwO5)
+var srBka = s(&irBka, &mrBka, nil, kT, &erBka)
+var sJfPz = f("ApplicationDetail", &izjWf, &mzjWf, nil, kT, &eJfPz)
+var s7DOw = s(&i7DOw, &m7DOw, nil, kT, &e7DOw)
+var sbDj5 = f("ResourceARN", &iOvvl, nil, nil, ks, &ebDj5)
+var sboff = f("RoleARN", &ibpdh, nil, nil, ks, &eboff)
+var sr24p = f("InputStartingPositionConfiguration", &iYKD8, &mYKD8, nil, kT, &er24p)
+var sHhEA = f("S3Configuration", &iMRnk, &mMRnk, nil, kT, &eHhEA)
+var stPT2 = f("InputProcessingConfiguration", &it2KG, &mt2KG, nil, kT, &etPT2)
+var s6LIr = s(&i6LIr, &m6LIr, nil, kT, &e6LIr)
+var sW5sz = f("InputSchema", &ikiRX, &mkiRX, nil, kT, &eW5sz)
+var syTSD = f("ParsedInputRecords", &idgJF, &mdgJF, nil, kL, &eyTSD)
+var scU6Q = f("ProcessedInputRecords", &i0nnf, &m0nnf, nil, kL, &ecU6Q)
+var sdSwV = f("RawInputRecords", &i9Su9, &m9Su9, nil, kL, &edSwV)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var s7kKN = f("Limit", &iIR6B, nil, nil, ki, &e7kKN)
+var sRSC3 = f("ExclusiveStartApplicationName", &ivCPf, nil, nil, ks, &eRSC3)
+var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
+var sCtXT = f("ApplicationSummaries", &iJx5Y, &mJx5Y, nil, kL, &eCtXT)
+var sXViw = f("HasMoreApplications", &i3f4g, nil, nil, kz, &eXViw)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &iuvR1, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, nil, kL, &eXaSM)
+var s8wGq = s(&i8wGq, &m8wGq, nil, kT, &e8wGq)
+var sUVwn = f("ApplicationName", &ivCPf, nil, nil, ks, &eUVwn)
+var sET53 = f("InputConfigurations", &ig3ww, &mg3ww, nil, kL, &eET53)
+var sn6Zq = s(&in6Zq, nil, nil, kT, &en6Zq)
+var sA1qs = s(&iA1qs, &mA1qs, nil, kT, &eA1qs)
+var sMYeL = f("ApplicationName", &ivCPf, nil, nil, ks, &eMYeL)
+var sXo0l = s(&iXo0l, nil, nil, kT, &eXo0l)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &iuvR1, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &iuvR1, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iZ7sN, &mZ7sN, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sS3Ed = s(&iS3Ed, &mS3Ed, nil, kT, &eS3Ed)
+var sK0CU = f("ApplicationName", &ivCPf, nil, nil, ks, &eK0CU)
+var sfi5J = f("CurrentApplicationVersionId", &ixNVv, nil, nil, kl, &efi5J)
+var svz4j = f("ApplicationUpdate", &iUeLu, &mUeLu, nil, kT, &evz4j)
+var s2lom = s(&i2lom, nil, nil, kT, &e2lom)
+
+var AddApplicationCloudWatchLoggingOption = &s89Tw
+
+var AddApplicationInput = &s8ZZe
+
+var AddApplicationInputProcessingConfiguration = &shNtv
+
+var AddApplicationOutput = &slDzw
+
+var AddApplicationReferenceDataSource = &sDE4C
+
+var CreateApplication = &s3gdN
+
+var DeleteApplication = &sE6nC
+
+var DeleteApplicationCloudWatchLoggingOption = &sXTKn
+
+var DeleteApplicationInputProcessingConfiguration = &sjCc4
+
+var DeleteApplicationOutput = &s0gio
+
+var DeleteApplicationReferenceDataSource = &s3Xvb
+
+var DescribeApplication = &sbRMH
+
+var DiscoverInputSchema = &stPQi
+
+var ListApplications = &svyQH
+
+var ListTagsForResource = &sM9Sf
+
+var StartApplication = &s38at
+
+var StopApplication = &sdWdD
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApplication = &smJVB
+
+var _KinesisAnalytics_20150814 = &sSY1L
+
+var _ApplicationCode = &sWaFx
+
+var _ApplicationDescription = &svV1o
+
+var ApplicationDetail = &szjWf
+var ApplicationDetail_ApplicationName = &shakf
+var ApplicationDetail_ApplicationDescription = &skKap
+var ApplicationDetail_ApplicationARN = &s4LPm
+var ApplicationDetail_ApplicationStatus = &saalw
+var ApplicationDetail_CreateTimestamp = &sy6G8
+var ApplicationDetail_LastUpdateTimestamp = &sj5vR
+var ApplicationDetail_InputDescriptions = &syvaI
+var ApplicationDetail_OutputDescriptions = &sfAnZ
+var ApplicationDetail_ReferenceDataSourceDescriptions = &sgOpv
+var ApplicationDetail_CloudWatchLoggingOptionDescriptions = &sFpzI
+var ApplicationDetail_ApplicationCode = &sgZvE
+var ApplicationDetail_ApplicationVersionId = &sYCi5
+
+var _ApplicationName = &svCPf
+
+var ApplicationStatus = &sU6g2
+var ApplicationStatus_DELETING = &scHWa
+var ApplicationStatus_STARTING = &s9DZy
+var ApplicationStatus_STOPPING = &sM1wr
+var ApplicationStatus_READY = &sdi7s
+var ApplicationStatus_RUNNING = &scBH3
+var ApplicationStatus_UPDATING = &syKzt
+
+var _ApplicationSummaries = &sJx5Y
+var _ApplicationSummaries_member = &svvTW
+
+var ApplicationSummary = &snnph
+var ApplicationSummary_ApplicationName = &suICi
+var ApplicationSummary_ApplicationARN = &s3rJ0
+var ApplicationSummary_ApplicationStatus = &svxn6
+
+var ApplicationUpdate = &sUeLu
+var ApplicationUpdate_InputUpdates = &sEut2
+var ApplicationUpdate_ApplicationCodeUpdate = &sAa3W
+var ApplicationUpdate_OutputUpdates = &sC3zR
+var ApplicationUpdate_ReferenceDataSourceUpdates = &sIxWX
+var ApplicationUpdate_CloudWatchLoggingOptionUpdates = &s7H52
+
+var _ApplicationVersionId = &sxNVv
+
+var _BooleanObject = &s3f4g
+
+var _BucketARN = &sYi00
+
+var CloudWatchLoggingOption = &sH3Ev
+var CloudWatchLoggingOption_LogStreamARN = &sYPXH
+var CloudWatchLoggingOption_RoleARN = &sJlpq
+
+var CloudWatchLoggingOptionDescription = &sq3P3
+var CloudWatchLoggingOptionDescription_CloudWatchLoggingOptionId = &sqKzz
+var CloudWatchLoggingOptionDescription_LogStreamARN = &sxJh3
+var CloudWatchLoggingOptionDescription_RoleARN = &sekj0
+
+var _CloudWatchLoggingOptionDescriptions = &sy3tp
+var _CloudWatchLoggingOptionDescriptions_member = &s7U2b
+
+var _CloudWatchLoggingOptions = &sGobH
+var _CloudWatchLoggingOptions_member = &sNfsG
+
+var CloudWatchLoggingOptionUpdate = &s055Q
+var CloudWatchLoggingOptionUpdate_CloudWatchLoggingOptionId = &s0Xo5
+var CloudWatchLoggingOptionUpdate_LogStreamARNUpdate = &sDSyb
+var CloudWatchLoggingOptionUpdate_RoleARNUpdate = &sNnxW
+
+var _CloudWatchLoggingOptionUpdates = &sGmNq
+var _CloudWatchLoggingOptionUpdates_member = &s1uEW
+
+var CodeValidationException = &skH3x
+var CodeValidationException_message = &sbj4v
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_message = &sUGpQ
+
+var CSVMappingParameters = &s0oWb
+var CSVMappingParameters_RecordRowDelimiter = &s1XGc
+var CSVMappingParameters_RecordColumnDelimiter = &sFtQM
+
+var DestinationSchema = &s9Avv
+var DestinationSchema_RecordFormatType = &ssjuJ
+
+var _ErrorMessage = &suPT3
+
+var _FileKey = &sPBvL
+
+var _Id = &stlYD
+
+var _InAppStreamName = &sjSti
+
+var _InAppStreamNames = &sv9Jx
+var _InAppStreamNames_member = &sXOGb
+
+var _InAppTableName = &sxcmz
+
+var Input = &slWF0
+var Input_NamePrefix = &sMJ58
+var Input_InputProcessingConfiguration = &sezW4
+var Input_KinesisStreamsInput = &s6pQU
+var Input_KinesisFirehoseInput = &sAWJU
+var Input_InputParallelism = &sfaeD
+var Input_InputSchema = &sdc2z
+
+var InputConfiguration = &sPLdu
+var InputConfiguration_Id = &s9ZVN
+var InputConfiguration_InputStartingPositionConfiguration = &sq3W5
+
+var _InputConfigurations = &sg3ww
+var _InputConfigurations_member = &s2Zd0
+
+var InputDescription = &sD7f2
+var InputDescription_InputId = &s4joD
+var InputDescription_NamePrefix = &shZSE
+var InputDescription_InAppStreamNames = &sxE8Z
+var InputDescription_InputProcessingConfigurationDescription = &sbsIb
+var InputDescription_KinesisStreamsInputDescription = &sxLk6
+var InputDescription_KinesisFirehoseInputDescription = &sPyZ1
+var InputDescription_InputSchema = &sZev6
+var InputDescription_InputParallelism = &swQIT
+var InputDescription_InputStartingPositionConfiguration = &sxvOT
+
+var _InputDescriptions = &s24IJ
+var _InputDescriptions_member = &s3Ib7
+
+var InputLambdaProcessor = &smx92
+var InputLambdaProcessor_ResourceARN = &s9HNS
+var InputLambdaProcessor_RoleARN = &sDZDQ
+
+var InputLambdaProcessorDescription = &sgLBq
+var InputLambdaProcessorDescription_ResourceARN = &sTesk
+var InputLambdaProcessorDescription_RoleARN = &sdFrq
+
+var InputLambdaProcessorUpdate = &sNCys
+var InputLambdaProcessorUpdate_ResourceARNUpdate = &sNTmx
+var InputLambdaProcessorUpdate_RoleARNUpdate = &ssTt0
+
+var InputParallelism = &sK4k5
+var InputParallelism_Count = &s5grB
+
+var _InputParallelismCount = &sOCm4
+
+var InputParallelismUpdate = &saH52
+var InputParallelismUpdate_CountUpdate = &s9MwH
+
+var InputProcessingConfiguration = &st2KG
+var InputProcessingConfiguration_InputLambdaProcessor = &sV3qx
+
+var InputProcessingConfigurationDescription = &sp9cj
+var InputProcessingConfigurationDescription_InputLambdaProcessorDescription = &sj9gP
+
+var InputProcessingConfigurationUpdate = &sdI3l
+var InputProcessingConfigurationUpdate_InputLambdaProcessorUpdate = &sMWbI
+
+var _Inputs = &st3le
+var _Inputs_member = &sNhqG
+
+var InputSchemaUpdate = &sSsXG
+var InputSchemaUpdate_RecordFormatUpdate = &sWVSM
+var InputSchemaUpdate_RecordEncodingUpdate = &snsPa
+var InputSchemaUpdate_RecordColumnUpdates = &s2GyI
+
+var InputStartingPosition = &s0kKZ
+var InputStartingPosition_NOW = &s3KuI
+var InputStartingPosition_TRIM_HORIZON = &sARNH
+var InputStartingPosition_LAST_STOPPED_POINT = &s495E
+
+var InputStartingPositionConfiguration = &sYKD8
+var InputStartingPositionConfiguration_InputStartingPosition = &sm2Ps
+
+var InputUpdate = &sufuY
+var InputUpdate_InputId = &shd37
+var InputUpdate_NamePrefixUpdate = &s81Mz
+var InputUpdate_InputProcessingConfigurationUpdate = &sTHu9
+var InputUpdate_KinesisStreamsInputUpdate = &sS1DR
+var InputUpdate_KinesisFirehoseInputUpdate = &svq79
+var InputUpdate_InputSchemaUpdate = &sVoAN
+var InputUpdate_InputParallelismUpdate = &sWXlX
+
+var _InputUpdates = &sQ2Xr
+var _InputUpdates_member = &sISaa
+
+var InvalidApplicationConfigurationException = &sPlqr
+var InvalidApplicationConfigurationException_message = &sJ6Xe
+
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_message = &sS78C
+
+var JSONMappingParameters = &sRDNK
+var JSONMappingParameters_RecordRowPath = &sRL8a
+
+var _KinesisAnalyticsARN = &suvR1
+
+var KinesisFirehoseInput = &sBRWK
+var KinesisFirehoseInput_ResourceARN = &syW2L
+var KinesisFirehoseInput_RoleARN = &st7Tn
+
+var KinesisFirehoseInputDescription = &sZM1V
+var KinesisFirehoseInputDescription_ResourceARN = &sSzpZ
+var KinesisFirehoseInputDescription_RoleARN = &s82W2
+
+var KinesisFirehoseInputUpdate = &sZhZp
+var KinesisFirehoseInputUpdate_ResourceARNUpdate = &s6W8r
+var KinesisFirehoseInputUpdate_RoleARNUpdate = &sTkMv
+
+var KinesisFirehoseOutput = &s1lG9
+var KinesisFirehoseOutput_ResourceARN = &sMGco
+var KinesisFirehoseOutput_RoleARN = &sbfIJ
+
+var KinesisFirehoseOutputDescription = &sivMF
+var KinesisFirehoseOutputDescription_ResourceARN = &scQK6
+var KinesisFirehoseOutputDescription_RoleARN = &s91pw
+
+var KinesisFirehoseOutputUpdate = &sf994
+var KinesisFirehoseOutputUpdate_ResourceARNUpdate = &sUyAd
+var KinesisFirehoseOutputUpdate_RoleARNUpdate = &sSa75
+
+var KinesisStreamsInput = &stPb2
+var KinesisStreamsInput_ResourceARN = &s6liE
+var KinesisStreamsInput_RoleARN = &sSSvx
+
+var KinesisStreamsInputDescription = &seUEd
+var KinesisStreamsInputDescription_ResourceARN = &suIEQ
+var KinesisStreamsInputDescription_RoleARN = &s9bh4
+
+var KinesisStreamsInputUpdate = &spYl1
+var KinesisStreamsInputUpdate_ResourceARNUpdate = &sBqBC
+var KinesisStreamsInputUpdate_RoleARNUpdate = &spDEo
+
+var KinesisStreamsOutput = &sskjQ
+var KinesisStreamsOutput_ResourceARN = &smvi6
+var KinesisStreamsOutput_RoleARN = &sT9bb
+
+var KinesisStreamsOutputDescription = &s6s06
+var KinesisStreamsOutputDescription_ResourceARN = &sFncv
+var KinesisStreamsOutputDescription_RoleARN = &sindE
+
+var KinesisStreamsOutputUpdate = &sbol2
+var KinesisStreamsOutputUpdate_ResourceARNUpdate = &sQf1Y
+var KinesisStreamsOutputUpdate_RoleARNUpdate = &s3eqW
+
+var LambdaOutput = &s8nxY
+var LambdaOutput_ResourceARN = &sFWTa
+var LambdaOutput_RoleARN = &s9Svr
+
+var LambdaOutputDescription = &sXbjG
+var LambdaOutputDescription_ResourceARN = &s6cMM
+var LambdaOutputDescription_RoleARN = &sdS9H
+
+var LambdaOutputUpdate = &sDfYu
+var LambdaOutputUpdate_ResourceARNUpdate = &sHhKR
+var LambdaOutputUpdate_RoleARNUpdate = &sTG4k
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _ListApplicationsInputLimit = &sIR6B
+
+var _LogStreamARN = &sj0Ic
+
+var MappingParameters = &sr3O3
+var MappingParameters_JSONMappingParameters = &ss6NR
+var MappingParameters_CSVMappingParameters = &s0tfj
+
+var Output = &sMUT4
+var Output_Name = &sHUHQ
+var Output_KinesisStreamsOutput = &srjcN
+var Output_KinesisFirehoseOutput = &sRsKX
+var Output_LambdaOutput = &sYCcU
+var Output_DestinationSchema = &seLit
+
+var OutputDescription = &shymi
+var OutputDescription_OutputId = &swdG6
+var OutputDescription_Name = &sWBuO
+var OutputDescription_KinesisStreamsOutputDescription = &ssO78
+var OutputDescription_KinesisFirehoseOutputDescription = &sZt9f
+var OutputDescription_LambdaOutputDescription = &slF5F
+var OutputDescription_DestinationSchema = &sHvug
+
+var _OutputDescriptions = &sqSR0
+var _OutputDescriptions_member = &sDp4P
+
+var _Outputs = &sfLv6
+var _Outputs_member = &sHvbo
+
+var OutputUpdate = &sbiOt
+var OutputUpdate_OutputId = &stA3Q
+var OutputUpdate_NameUpdate = &sBAti
+var OutputUpdate_KinesisStreamsOutputUpdate = &sSSqE
+var OutputUpdate_KinesisFirehoseOutputUpdate = &sa2ra
+var OutputUpdate_LambdaOutputUpdate = &sctR0
+var OutputUpdate_DestinationSchemaUpdate = &sUuLs
+
+var _OutputUpdates = &sq8mW
+var _OutputUpdates_member = &scDK9
+
+var _ParsedInputRecord = &sXL4P
+var _ParsedInputRecord_member = &sA1WI
+
+var _ParsedInputRecordField = &s32Aj
+
+var _ParsedInputRecords = &sdgJF
+var _ParsedInputRecords_member = &sPCdC
+
+var _ProcessedInputRecord = &slJSg
+
+var _ProcessedInputRecords = &s0nnf
+var _ProcessedInputRecords_member = &szQD3
+
+var _RawInputRecord = &spf2Y
+
+var _RawInputRecords = &s9Su9
+var _RawInputRecords_member = &sa2H0
+
+var RecordColumn = &s9tpZ
+var RecordColumn_Name = &sQh9P
+var RecordColumn_Mapping = &st8vg
+var RecordColumn_SqlType = &sxQXC
+
+var _RecordColumnDelimiter = &s4jjo
+
+var _RecordColumnMapping = &sOSgh
+
+var _RecordColumnName = &srRCU
+
+var _RecordColumns = &sesU5
+var _RecordColumns_member = &s22j4
+
+var _RecordColumnSqlType = &sJNBG
+
+var _RecordEncoding = &ssL2L
+
+var RecordFormat = &sLdGj
+var RecordFormat_RecordFormatType = &sJ4KA
+var RecordFormat_MappingParameters = &sHcv3
+
+var RecordFormatType = &s4ucK
+var RecordFormatType_JSON = &sq9hW
+var RecordFormatType_CSV = &spYCU
+
+var _RecordRowDelimiter = &sa3pg
+
+var _RecordRowPath = &sDa0E
+
+var ReferenceDataSource = &sfsyS
+var ReferenceDataSource_TableName = &ss09s
+var ReferenceDataSource_S3ReferenceDataSource = &sPn4J
+var ReferenceDataSource_ReferenceSchema = &sMa6L
+
+var ReferenceDataSourceDescription = &s5HYN
+var ReferenceDataSourceDescription_ReferenceId = &sfcm1
+var ReferenceDataSourceDescription_TableName = &saRao
+var ReferenceDataSourceDescription_S3ReferenceDataSourceDescription = &sA7Qj
+var ReferenceDataSourceDescription_ReferenceSchema = &sNCFI
+
+var _ReferenceDataSourceDescriptions = &siR2W
+var _ReferenceDataSourceDescriptions_member = &swuAA
+
+var ReferenceDataSourceUpdate = &s2VeW
+var ReferenceDataSourceUpdate_ReferenceId = &s27KR
+var ReferenceDataSourceUpdate_TableNameUpdate = &sRLBg
+var ReferenceDataSourceUpdate_S3ReferenceDataSourceUpdate = &sCLpd
+var ReferenceDataSourceUpdate_ReferenceSchemaUpdate = &sc8sj
+
+var _ReferenceDataSourceUpdates = &sOhB5
+var _ReferenceDataSourceUpdates_member = &sdRTE
+
+var _ResourceARN = &sOvvl
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_message = &ssgjQ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceProvisionedThroughputExceededException = &sLRzU
+var ResourceProvisionedThroughputExceededException_message = &svGbz
+
+var _RoleARN = &sbpdh
+
+var S3Configuration = &sMRnk
+var S3Configuration_RoleARN = &s5bvU
+var S3Configuration_BucketARN = &seufK
+var S3Configuration_FileKey = &sg07A
+
+var S3ReferenceDataSource = &sWonb
+var S3ReferenceDataSource_BucketARN = &sbUwc
+var S3ReferenceDataSource_FileKey = &sYecU
+var S3ReferenceDataSource_ReferenceRoleARN = &sCfsX
+
+var S3ReferenceDataSourceDescription = &sJXdM
+var S3ReferenceDataSourceDescription_BucketARN = &sJTkH
+var S3ReferenceDataSourceDescription_FileKey = &s0cal
+var S3ReferenceDataSourceDescription_ReferenceRoleARN = &sQq43
+
+var S3ReferenceDataSourceUpdate = &sqkBV
+var S3ReferenceDataSourceUpdate_BucketARNUpdate = &sFVJe
+var S3ReferenceDataSourceUpdate_FileKeyUpdate = &sDlj7
+var S3ReferenceDataSourceUpdate_ReferenceRoleARNUpdate = &svgEY
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var SourceSchema = &skiRX
+var SourceSchema_RecordFormat = &slDgK
+var SourceSchema_RecordEncoding = &sK9ZA
+var SourceSchema_RecordColumns = &ssLtm
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _Timestamp = &snIVj
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var UnableToDetectSchemaException = &s4KhS
+var UnableToDetectSchemaException_message = &smWK2
+var UnableToDetectSchemaException_RawInputRecords = &syUlm
+var UnableToDetectSchemaException_ProcessedInputRecords = &s4D0K
+
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_message = &sCawu
+
+var AddApplicationCloudWatchLoggingOptionRequest = &sOhUr
+var AddApplicationCloudWatchLoggingOptionRequest_ApplicationName = &sJatD
+var AddApplicationCloudWatchLoggingOptionRequest_CurrentApplicationVersionId = &sOtNK
+var AddApplicationCloudWatchLoggingOptionRequest_CloudWatchLoggingOption = &srrN5
+
+var AddApplicationCloudWatchLoggingOptionResponse = &sTFV3
+
+var AddApplicationInputRequest = &suASB
+var AddApplicationInputRequest_ApplicationName = &szeRv
+var AddApplicationInputRequest_CurrentApplicationVersionId = &sDDSX
+var AddApplicationInputRequest_Input = &swsXw
+
+var AddApplicationInputResponse = &sg3Nt
+
+var AddApplicationInputProcessingConfigurationRequest = &sI1Hs
+var AddApplicationInputProcessingConfigurationRequest_ApplicationName = &sYn4f
+var AddApplicationInputProcessingConfigurationRequest_CurrentApplicationVersionId = &sGNvu
+var AddApplicationInputProcessingConfigurationRequest_InputId = &sqx80
+var AddApplicationInputProcessingConfigurationRequest_InputProcessingConfiguration = &smoJP
+
+var AddApplicationInputProcessingConfigurationResponse = &sg7GA
+
+var AddApplicationOutputRequest = &s8it8
+var AddApplicationOutputRequest_ApplicationName = &ss5kW
+var AddApplicationOutputRequest_CurrentApplicationVersionId = &sT0ZZ
+var AddApplicationOutputRequest_Output = &s1bC1
+
+var AddApplicationOutputResponse = &sTmbe
+
+var AddApplicationReferenceDataSourceRequest = &svFjf
+var AddApplicationReferenceDataSourceRequest_ApplicationName = &sPKsv
+var AddApplicationReferenceDataSourceRequest_CurrentApplicationVersionId = &sQcxE
+var AddApplicationReferenceDataSourceRequest_ReferenceDataSource = &sIZdj
+
+var AddApplicationReferenceDataSourceResponse = &s2vFJ
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_ApplicationName = &sYuUF
+var CreateApplicationRequest_ApplicationDescription = &s48Tu
+var CreateApplicationRequest_Inputs = &sZVIT
+var CreateApplicationRequest_Outputs = &s2ZeO
+var CreateApplicationRequest_CloudWatchLoggingOptions = &suhLL
+var CreateApplicationRequest_ApplicationCode = &sR4Uz
+var CreateApplicationRequest_Tags = &sE8FS
+
+var CreateApplicationResponse = &sRjpK
+var CreateApplicationResponse_ApplicationSummary = &s3HqQ
+
+var DeleteApplicationCloudWatchLoggingOptionRequest = &sEZ9j
+var DeleteApplicationCloudWatchLoggingOptionRequest_ApplicationName = &sma0O
+var DeleteApplicationCloudWatchLoggingOptionRequest_CurrentApplicationVersionId = &sjFPW
+var DeleteApplicationCloudWatchLoggingOptionRequest_CloudWatchLoggingOptionId = &snoxo
+
+var DeleteApplicationCloudWatchLoggingOptionResponse = &sTrjG
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_ApplicationName = &sMch8
+var DeleteApplicationRequest_CreateTimestamp = &sOQ1V
+
+var DeleteApplicationInputProcessingConfigurationRequest = &srjfI
+var DeleteApplicationInputProcessingConfigurationRequest_ApplicationName = &s6OvA
+var DeleteApplicationInputProcessingConfigurationRequest_CurrentApplicationVersionId = &sTo7x
+var DeleteApplicationInputProcessingConfigurationRequest_InputId = &siDLX
+
+var DeleteApplicationInputProcessingConfigurationResponse = &siyTH
+
+var DeleteApplicationResponse = &shn6N
+
+var DeleteApplicationOutputRequest = &s6DHG
+var DeleteApplicationOutputRequest_ApplicationName = &su3NV
+var DeleteApplicationOutputRequest_CurrentApplicationVersionId = &sqijh
+var DeleteApplicationOutputRequest_OutputId = &sVZna
+
+var DeleteApplicationOutputResponse = &s1CMs
+
+var DeleteApplicationReferenceDataSourceRequest = &sGVns
+var DeleteApplicationReferenceDataSourceRequest_ApplicationName = &sY11U
+var DeleteApplicationReferenceDataSourceRequest_CurrentApplicationVersionId = &sbyli
+var DeleteApplicationReferenceDataSourceRequest_ReferenceId = &sIkJq
+
+var DeleteApplicationReferenceDataSourceResponse = &szr5L
+
+var DescribeApplicationRequest = &sBetu
+var DescribeApplicationRequest_ApplicationName = &sfwO5
+
+var DescribeApplicationResponse = &srBka
+var DescribeApplicationResponse_ApplicationDetail = &sJfPz
+
+var DiscoverInputSchemaRequest = &s7DOw
+var DiscoverInputSchemaRequest_ResourceARN = &sbDj5
+var DiscoverInputSchemaRequest_RoleARN = &sboff
+var DiscoverInputSchemaRequest_InputStartingPositionConfiguration = &sr24p
+var DiscoverInputSchemaRequest_S3Configuration = &sHhEA
+var DiscoverInputSchemaRequest_InputProcessingConfiguration = &stPT2
+
+var DiscoverInputSchemaResponse = &s6LIr
+var DiscoverInputSchemaResponse_InputSchema = &sW5sz
+var DiscoverInputSchemaResponse_ParsedInputRecords = &syTSD
+var DiscoverInputSchemaResponse_ProcessedInputRecords = &scU6Q
+var DiscoverInputSchemaResponse_RawInputRecords = &sdSwV
+
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_Limit = &s7kKN
+var ListApplicationsRequest_ExclusiveStartApplicationName = &sRSC3
+
+var ListApplicationsResponse = &sm9f6
+var ListApplicationsResponse_ApplicationSummaries = &sCtXT
+var ListApplicationsResponse_HasMoreApplications = &sXViw
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var StartApplicationRequest = &s8wGq
+var StartApplicationRequest_ApplicationName = &sUVwn
+var StartApplicationRequest_InputConfigurations = &sET53
+
+var StartApplicationResponse = &sn6Zq
+
+var StopApplicationRequest = &sA1qs
+var StopApplicationRequest_ApplicationName = &sMYeL
+
+var StopApplicationResponse = &sXo0l
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateApplicationRequest = &sS3Ed
+var UpdateApplicationRequest_ApplicationName = &sK0CU
+var UpdateApplicationRequest_CurrentApplicationVersionId = &sfi5J
+var UpdateApplicationRequest_ApplicationUpdate = &svz4j
+
+var UpdateApplicationResponse = &s2lom
+
+var KinesisAnalytics_20150814 = &smithy.ServiceSchema{Schema: &sSY1L, Version: "2015-08-14"}

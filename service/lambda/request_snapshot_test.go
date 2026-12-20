@@ -277,6 +277,34 @@ func TestCheckRequestSnapshot_AddPermission(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CancelDurableExecutionJob(t *testing.T) {
+	input := &CancelDurableExecutionJobInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		JobId:        ptr.String("__JobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelDurableExecutionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelDurableExecutionJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CheckpointDurableExecution(t *testing.T) {
 	input := &CheckpointDurableExecutionInput{
 		DurableExecutionArn: ptr.String("__DurableExecutionArn__"),
@@ -313,8 +341,10 @@ func TestCheckRequestSnapshot_CheckpointDurableExecution(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -348,8 +378,10 @@ func TestCheckRequestSnapshot_CheckpointDurableExecution(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -663,6 +695,7 @@ func TestCheckRequestSnapshot_CreateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -808,6 +841,13 @@ func TestCheckRequestSnapshot_CreateFunction(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -878,6 +918,37 @@ func TestCheckRequestSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateFunctionUrlConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateLayer(t *testing.T) {
+	input := &CreateLayerInput{
+		LayerName:   ptr.String("__LayerName__"),
+		Description: ptr.String("__Description__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateLayer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateLayer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -960,6 +1031,33 @@ func TestCheckRequestSnapshot_DeleteCodeSigningConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCodeSigningConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteDurableExecution(t *testing.T) {
+	input := &DeleteDurableExecutionInput{
+		DurableExecutionArn: ptr.String("__DurableExecutionArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDurableExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDurableExecution"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1125,6 +1223,33 @@ func TestCheckRequestSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteFunctionUrlConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteLayer(t *testing.T) {
+	input := &DeleteLayerInput{
+		LayerName: ptr.String("__LayerName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteLayer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteLayer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1375,6 +1500,34 @@ func TestCheckRequestSnapshot_GetDurableExecutionHistory(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDurableExecutionHistory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetDurableExecutionJob(t *testing.T) {
+	input := &GetDurableExecutionJobInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		JobId:        ptr.String("__JobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetDurableExecutionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDurableExecutionJob"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1653,6 +1806,33 @@ func TestCheckRequestSnapshot_GetFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetFunctionUrlConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetLayer(t *testing.T) {
+	input := &GetLayerInput{
+		LayerName: ptr.String("__LayerName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLayer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLayer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2000,6 +2180,42 @@ func TestCheckRequestSnapshot_ListCodeSigningConfigs(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListDurableExecutionJobs(t *testing.T) {
+	input := &ListDurableExecutionJobsInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		Qualifier:    ptr.String("__Qualifier__"),
+		JobStatuses: []types.DurableExecutionJobStatus{
+			types.DurableExecutionJobStatus("IN_PROGRESS"),
+			types.DurableExecutionJobStatus("IN_PROGRESS"),
+		},
+		JobType:  types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		DryRun:   ptr.Bool(true),
+		Marker:   ptr.String("__Marker__"),
+		MaxItems: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListDurableExecutionJobs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDurableExecutionJobs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListDurableExecutionsByFunction(t *testing.T) {
 	input := &ListDurableExecutionsByFunctionInput{
 		FunctionName:         ptr.String("__FunctionName__"),
@@ -2220,6 +2436,10 @@ func TestCheckRequestSnapshot_ListLayers(t *testing.T) {
 		CompatibleRuntime:      types.Runtime("nodejs"),
 		Marker:                 ptr.String("__Marker__"),
 		MaxItems:               ptr.Int32(1),
+		States: []types.LayerStateFilter{
+			types.LayerStateFilter("None"),
+			types.LayerStateFilter("None"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2356,6 +2576,36 @@ func TestCheckRequestSnapshot_ListVersionsByFunction(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListVersionsByFunction"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PauseDurableExecution(t *testing.T) {
+	input := &PauseDurableExecutionInput{
+		DurableExecutionArn:    ptr.String("__DurableExecutionArn__"),
+		ClientToken:            ptr.String("__ClientToken__"),
+		Reason:                 ptr.String("__Reason__"),
+		ExecutionTimeoutPaused: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PauseDurableExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PauseDurableExecution"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2737,6 +2987,35 @@ func TestCheckRequestSnapshot_RemovePermission(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ResumeDurableExecution(t *testing.T) {
+	input := &ResumeDurableExecutionInput{
+		DurableExecutionArn: ptr.String("__DurableExecutionArn__"),
+		ClientToken:         ptr.String("__ClientToken__"),
+		Reason:              ptr.String("__Reason__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResumeDurableExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResumeDurableExecution"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_SendDurableExecutionCallbackFailure(t *testing.T) {
 	input := &SendDurableExecutionCallbackFailureInput{
 		CallbackId: ptr.String("__CallbackId__"),
@@ -2860,6 +3139,41 @@ func TestCheckRequestSnapshot_StopDurableExecution(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopDurableExecution"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StopDurableExecutionsByFunction(t *testing.T) {
+	input := &StopDurableExecutionsByFunctionInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		ExecutionStatuses: []types.StopDurableExecutionsByFunctionStatusFilter{
+			types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+			types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+		},
+		Qualifier:     ptr.String("__Qualifier__"),
+		StartedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StopReason:    ptr.String("__StopReason__"),
+		DryRun:        true,
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopDurableExecutionsByFunction(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopDurableExecutionsByFunction"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3157,6 +3471,7 @@ func TestCheckRequestSnapshot_UpdateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -3322,6 +3637,13 @@ func TestCheckRequestSnapshot_UpdateFunctionConfiguration(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3433,6 +3755,34 @@ func TestCheckRequestSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckRequestSnapshot_UpdateLayer(t *testing.T) {
+	input := &UpdateLayerInput{
+		LayerName:   ptr.String("__LayerName__"),
+		Description: ptr.String("__Description__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateLayer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateLayer"); err != nil {
+		t.Fatal(err)
+	}
+}
 func TestUpdateRequestSnapshot_AddLayerVersionPermission(t *testing.T) {
 	input := &AddLayerVersionPermissionInput{
 		LayerName:      ptr.String("__LayerName__"),
@@ -3504,6 +3854,34 @@ func TestUpdateRequestSnapshot_AddPermission(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CancelDurableExecutionJob(t *testing.T) {
+	input := &CancelDurableExecutionJobInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		JobId:        ptr.String("__JobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelDurableExecutionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelDurableExecutionJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CheckpointDurableExecution(t *testing.T) {
 	input := &CheckpointDurableExecutionInput{
 		DurableExecutionArn: ptr.String("__DurableExecutionArn__"),
@@ -3540,8 +3918,10 @@ func TestUpdateRequestSnapshot_CheckpointDurableExecution(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -3575,8 +3955,10 @@ func TestUpdateRequestSnapshot_CheckpointDurableExecution(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -3890,6 +4272,7 @@ func TestUpdateRequestSnapshot_CreateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -4035,6 +4418,13 @@ func TestUpdateRequestSnapshot_CreateFunction(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4105,6 +4495,37 @@ func TestUpdateRequestSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateFunctionUrlConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateLayer(t *testing.T) {
+	input := &CreateLayerInput{
+		LayerName:   ptr.String("__LayerName__"),
+		Description: ptr.String("__Description__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateLayer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateLayer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4187,6 +4608,33 @@ func TestUpdateRequestSnapshot_DeleteCodeSigningConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCodeSigningConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteDurableExecution(t *testing.T) {
+	input := &DeleteDurableExecutionInput{
+		DurableExecutionArn: ptr.String("__DurableExecutionArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDurableExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDurableExecution"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4352,6 +4800,33 @@ func TestUpdateRequestSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteFunctionUrlConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteLayer(t *testing.T) {
+	input := &DeleteLayerInput{
+		LayerName: ptr.String("__LayerName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteLayer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteLayer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4602,6 +5077,34 @@ func TestUpdateRequestSnapshot_GetDurableExecutionHistory(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDurableExecutionHistory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetDurableExecutionJob(t *testing.T) {
+	input := &GetDurableExecutionJobInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		JobId:        ptr.String("__JobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetDurableExecutionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDurableExecutionJob"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4880,6 +5383,33 @@ func TestUpdateRequestSnapshot_GetFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetFunctionUrlConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetLayer(t *testing.T) {
+	input := &GetLayerInput{
+		LayerName: ptr.String("__LayerName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLayer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLayer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5227,6 +5757,42 @@ func TestUpdateRequestSnapshot_ListCodeSigningConfigs(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListDurableExecutionJobs(t *testing.T) {
+	input := &ListDurableExecutionJobsInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		Qualifier:    ptr.String("__Qualifier__"),
+		JobStatuses: []types.DurableExecutionJobStatus{
+			types.DurableExecutionJobStatus("IN_PROGRESS"),
+			types.DurableExecutionJobStatus("IN_PROGRESS"),
+		},
+		JobType:  types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		DryRun:   ptr.Bool(true),
+		Marker:   ptr.String("__Marker__"),
+		MaxItems: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListDurableExecutionJobs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDurableExecutionJobs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListDurableExecutionsByFunction(t *testing.T) {
 	input := &ListDurableExecutionsByFunctionInput{
 		FunctionName:         ptr.String("__FunctionName__"),
@@ -5447,6 +6013,10 @@ func TestUpdateRequestSnapshot_ListLayers(t *testing.T) {
 		CompatibleRuntime:      types.Runtime("nodejs"),
 		Marker:                 ptr.String("__Marker__"),
 		MaxItems:               ptr.Int32(1),
+		States: []types.LayerStateFilter{
+			types.LayerStateFilter("None"),
+			types.LayerStateFilter("None"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5583,6 +6153,36 @@ func TestUpdateRequestSnapshot_ListVersionsByFunction(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListVersionsByFunction"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PauseDurableExecution(t *testing.T) {
+	input := &PauseDurableExecutionInput{
+		DurableExecutionArn:    ptr.String("__DurableExecutionArn__"),
+		ClientToken:            ptr.String("__ClientToken__"),
+		Reason:                 ptr.String("__Reason__"),
+		ExecutionTimeoutPaused: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PauseDurableExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PauseDurableExecution"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5964,6 +6564,35 @@ func TestUpdateRequestSnapshot_RemovePermission(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ResumeDurableExecution(t *testing.T) {
+	input := &ResumeDurableExecutionInput{
+		DurableExecutionArn: ptr.String("__DurableExecutionArn__"),
+		ClientToken:         ptr.String("__ClientToken__"),
+		Reason:              ptr.String("__Reason__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResumeDurableExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResumeDurableExecution"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_SendDurableExecutionCallbackFailure(t *testing.T) {
 	input := &SendDurableExecutionCallbackFailureInput{
 		CallbackId: ptr.String("__CallbackId__"),
@@ -6087,6 +6716,41 @@ func TestUpdateRequestSnapshot_StopDurableExecution(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopDurableExecution"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StopDurableExecutionsByFunction(t *testing.T) {
+	input := &StopDurableExecutionsByFunctionInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		ExecutionStatuses: []types.StopDurableExecutionsByFunctionStatusFilter{
+			types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+			types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+		},
+		Qualifier:     ptr.String("__Qualifier__"),
+		StartedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StopReason:    ptr.String("__StopReason__"),
+		DryRun:        true,
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopDurableExecutionsByFunction(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopDurableExecutionsByFunction"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6384,6 +7048,7 @@ func TestUpdateRequestSnapshot_UpdateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -6549,6 +7214,13 @@ func TestUpdateRequestSnapshot_UpdateFunctionConfiguration(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6657,6 +7329,34 @@ func TestUpdateRequestSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateFunctionUrlConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateLayer(t *testing.T) {
+	input := &UpdateLayerInput{
+		LayerName:   ptr.String("__LayerName__"),
+		Description: ptr.String("__Description__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateLayer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateLayer"); err != nil {
 		t.Fatal(err)
 	}
 }

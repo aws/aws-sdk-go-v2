@@ -128,6 +128,18 @@ type CreateFleetInput struct {
 	//
 	//   - stream.graphics.gr6f.4xlarge
 	//
+	//   - stream.graphics.g7.2xlarge
+	//
+	//   - stream.graphics.g7.4xlarge
+	//
+	//   - stream.graphics.g7.8xlarge
+	//
+	//   - stream.graphics.g7.12xlarge
+	//
+	//   - stream.graphics.g7.24xlarge
+	//
+	//   - stream.graphics.g7.48xlarge
+	//
 	// The following instance types are available for Elastic fleets:
 	//
 	//   - stream.standard.small
@@ -158,9 +170,11 @@ type CreateFleetInput struct {
 	// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce
 	// IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
 	//
-	// Before disabling IMDSv1, ensure your WorkSpaces Applications images are running
-	// the agent version or managed image update released on or after January 16, 2024
-	// to support IMDSv2 enforcement.
+	// Starting July 8, 2026, resources default to IMDSv2 only when this parameter is
+	// not explicitly set, if the fleet uses a compatible image or is an elastic fleet.
+	// A compatible image uses a base image or managed image update released on or
+	// after January 16, 2024. Elastic fleets always use compatible base images. To
+	// retain IMDSv1 access, explicitly set this parameter to false.
 	DisableIMDSV1 *bool
 
 	// The amount of time that a streaming session remains active after users
@@ -169,7 +183,7 @@ type CreateFleetInput struct {
 	// connected to their previous session. Otherwise, they are connected to a new
 	// session with a new streaming instance.
 	//
-	// Specify a value between 60 and 36000.
+	// Specify a value between 60 and 432000.
 	DisconnectTimeoutInSeconds *int32
 
 	// The fleet name to display.
@@ -380,8 +394,12 @@ func (v *CreateFleetInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StreamView != "" {
 		s.WriteString(schemas.CreateFleetRequest_StreamView, string(v.StreamView))
 	}
-	serializeTags(s, schemas.CreateFleetRequest_Tags, v.Tags)
-	serializeUsbDeviceFilterStrings(s, schemas.CreateFleetRequest_UsbDeviceFilterStrings, v.UsbDeviceFilterStrings)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateFleetRequest_Tags, v.Tags)
+	}
+	if v.UsbDeviceFilterStrings != nil {
+		serializeUsbDeviceFilterStrings(s, schemas.CreateFleetRequest_UsbDeviceFilterStrings, v.UsbDeviceFilterStrings)
+	}
 	if v.VpcConfig != nil {
 		s.WriteStruct(schemas.CreateFleetRequest_VpcConfig)
 		v.VpcConfig.SerializeMembers(s)

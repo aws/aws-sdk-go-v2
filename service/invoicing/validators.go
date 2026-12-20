@@ -110,6 +110,26 @@ func (m *validateOpDeleteProcurementPortalPreference) HandleInitialize(ctx conte
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetEinvoiceDocument struct {
+}
+
+func (*validateOpGetEinvoiceDocument) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetEinvoiceDocument) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetEinvoiceDocumentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetEinvoiceDocumentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetInvoicePDF struct {
 }
 
@@ -388,6 +408,10 @@ func addOpDeleteInvoiceUnitValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDeleteProcurementPortalPreferenceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteProcurementPortalPreference{}, middleware.After)
+}
+
+func addOpGetEinvoiceDocumentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetEinvoiceDocument{}, middleware.After)
 }
 
 func addOpGetInvoicePDFValidationMiddleware(stack *middleware.Stack) error {
@@ -681,9 +705,6 @@ func validateOpCreateProcurementPortalPreferenceInput(v *CreateProcurementPortal
 	if v.PurchaseOrderRetrievalEnabled == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PurchaseOrderRetrievalEnabled"))
 	}
-	if v.Contacts == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Contacts"))
-	}
 	if v.ResourceTags != nil {
 		if err := validateResourceTagList(v.ResourceTags); err != nil {
 			invalidParams.AddNested("ResourceTags", err.(smithy.InvalidParamsError))
@@ -718,6 +739,24 @@ func validateOpDeleteProcurementPortalPreferenceInput(v *DeleteProcurementPortal
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteProcurementPortalPreferenceInput"}
 	if v.ProcurementPortalPreferenceArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ProcurementPortalPreferenceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetEinvoiceDocumentInput(v *GetEinvoiceDocumentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetEinvoiceDocumentInput"}
+	if v.EinvoiceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EinvoiceId"))
+	}
+	if len(v.DocumentFormat) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DocumentFormat"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -848,9 +887,6 @@ func validateOpPutProcurementPortalPreferenceInput(v *PutProcurementPortalPrefer
 	}
 	if v.PurchaseOrderRetrievalEnabled == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PurchaseOrderRetrievalEnabled"))
-	}
-	if v.Contacts == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Contacts"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

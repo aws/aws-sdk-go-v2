@@ -1,0 +1,4 @@
+400
+Content-Type: application/json
+
+{"__type":"ValidationException","errors":[{"fieldConstraint":{"constraint":"__Constraint__","constraintValuesFrom":["__Member__","__Member__"],"field":"__Field__","value":"__Value__"}},{"fieldConstraint":{"constraint":"__Constraint__","constraintValuesFrom":["__Member__","__Member__"],"field":"__Field__","value":"__Value__"}}],"message":"__Message__","reason":"FIELD_VALIDATION_FAILED"}

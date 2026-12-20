@@ -229,9 +229,6 @@ func deserializeKeyspacesCellValue(d smithy.ShapeDeserializer, s *smithy.Schema,
 }
 
 func serializeKeyspacesCellList(s smithy.ShapeSerializer, schema *smithy.Schema, v []KeyspacesCell) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -242,9 +239,6 @@ func serializeKeyspacesCellList(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeKeyspacesCellMap(s smithy.ShapeSerializer, schema *smithy.Schema, v []KeyspacesCellMapDefinition) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -255,9 +249,6 @@ func serializeKeyspacesCellMap(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeRecordList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Record) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -268,9 +259,6 @@ func serializeRecordList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Re
 }
 
 func serializeShardDescriptionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Shard) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -281,9 +269,6 @@ func serializeShardDescriptionList(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeShardIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -292,9 +277,6 @@ func serializeShardIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []s
 }
 
 func serializeStreamList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Stream) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -308,6 +290,14 @@ func deserializeKeyspacesCellList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]KeyspacesCell, 0)
 	var vv KeyspacesCell
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero KeyspacesCell
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = KeyspacesCell{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -322,6 +312,14 @@ func deserializeKeyspacesCellMap(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]KeyspacesCellMapDefinition, 0)
 	var vv KeyspacesCellMapDefinition
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero KeyspacesCellMapDefinition
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = KeyspacesCellMapDefinition{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -336,6 +334,14 @@ func deserializeRecordList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Re
 	*v = make([]Record, 0)
 	var vv Record
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Record
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Record{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -350,6 +356,14 @@ func deserializeShardDescriptionList(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]Shard, 0)
 	var vv Shard
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Shard
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Shard{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -364,6 +378,13 @@ func deserializeShardIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]s
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -378,6 +399,14 @@ func deserializeStreamList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]St
 	*v = make([]Stream, 0)
 	var vv Stream
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Stream
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Stream{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -389,9 +418,6 @@ func deserializeStreamList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]St
 }
 
 func serializeKeyspacesCells(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]KeyspacesCell) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -403,9 +429,6 @@ func serializeKeyspacesCells(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeKeyspacesKeysMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]KeyspacesCellValue) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -415,9 +438,6 @@ func serializeKeyspacesKeysMap(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeKeyspacesUdtMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]KeyspacesCell) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -432,6 +452,14 @@ func deserializeKeyspacesCells(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make(map[string]KeyspacesCell)
 	var vv KeyspacesCell
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero KeyspacesCell
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = KeyspacesCell{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -446,6 +474,13 @@ func deserializeKeyspacesKeysMap(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make(map[string]KeyspacesCellValue)
 	var vv KeyspacesCellValue
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero KeyspacesCellValue
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := deserializeKeyspacesCellValue(d, s.MapValue(), &vv); err != nil {
 			return err
@@ -460,6 +495,14 @@ func deserializeKeyspacesUdtMap(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make(map[string]KeyspacesCell)
 	var vv KeyspacesCell
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero KeyspacesCell
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = KeyspacesCell{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

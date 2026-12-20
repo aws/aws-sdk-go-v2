@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetTrustBundlesResponse><GetTrustBundlesResult><TrustBundles><member><Bundle>__Bundle__</Bundle><TrustDomain>__TrustDomain__</TrustDomain></member><member><Bundle>__Bundle__</Bundle><TrustDomain>__TrustDomain__</TrustDomain></member></TrustBundles></GetTrustBundlesResult></GetTrustBundlesResponse>

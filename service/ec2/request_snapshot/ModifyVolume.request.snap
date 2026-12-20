@@ -2,4 +2,4 @@ POST /
 
 Content-Type: application/x-www-form-urlencoded
 
-Action=ModifyVolume&DryRun=true&Iops=1&MultiAttachEnabled=true&Size=1&Throughput=1&Version=2016-11-15&VolumeId=__VolumeId__&VolumeType=standard
+Action=ModifyVolume&DryRun=true&Iops=1&MultiAttachEnabled=true&MultiAvailabilityZoneConfiguration.ConfigurationType=multi-az-1&MultiAvailabilityZoneConfiguration.ForceDetachStandby=true&MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZone=__AvailabilityZone__&MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZoneId=__AvailabilityZoneId__&MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZone=__AvailabilityZone__&MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZoneId=__AvailabilityZoneId__&Size=1&Throughput=1&TrimOnAttach=enabled&Version=2016-11-15&VolumeId=__VolumeId__&VolumeType=standard

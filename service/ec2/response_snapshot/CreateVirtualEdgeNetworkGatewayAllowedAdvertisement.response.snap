@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse><virtualEdgeNetworkGatewayAllowedAdvertisement><ipamPoolId>__IpamPoolId__</ipamPoolId><ipv4CidrBlock>__Ipv4CidrBlock__</ipv4CidrBlock><ipv6CidrBlock>__Ipv6CidrBlock__</ipv6CidrBlock><ownerId>__OwnerId__</ownerId><state>create-in-progress</state><stateReason>__StateReason__</stateReason><typeSet><item>internet</item><item>internet</item></typeSet><virtualEdgeNetworkGatewayId>__VirtualEdgeNetworkGatewayId__</virtualEdgeNetworkGatewayId></virtualEdgeNetworkGatewayAllowedAdvertisement></CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse>

@@ -215,6 +215,9 @@ type DescribeTrainingJobOutput struct {
 	// training job.
 	DebugRuleEvaluationStatuses []types.DebugRuleEvaluationStatus
 
+	// The detailed metrics configuration of the training job.
+	DetailedObservabilityConfig *types.DetailedObservabilityConfig
+
 	// To encrypt all communications between ML compute instances in distributed
 	// training, choose True . Encryption provides greater security for distributed
 	// training, but training might take longer. How long it takes depends on the
@@ -417,8 +420,17 @@ func (v *DescribeTrainingJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DebugHookConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDebugRuleConfigurations(s, schemas.DescribeTrainingJobResponse_DebugRuleConfigurations, v.DebugRuleConfigurations)
-	serializeDebugRuleEvaluationStatuses(s, schemas.DescribeTrainingJobResponse_DebugRuleEvaluationStatuses, v.DebugRuleEvaluationStatuses)
+	if v.DebugRuleConfigurations != nil {
+		serializeDebugRuleConfigurations(s, schemas.DescribeTrainingJobResponse_DebugRuleConfigurations, v.DebugRuleConfigurations)
+	}
+	if v.DebugRuleEvaluationStatuses != nil {
+		serializeDebugRuleEvaluationStatuses(s, schemas.DescribeTrainingJobResponse_DebugRuleEvaluationStatuses, v.DebugRuleEvaluationStatuses)
+	}
+	if v.DetailedObservabilityConfig != nil {
+		s.WriteStruct(schemas.DescribeTrainingJobResponse_DetailedObservabilityConfig)
+		v.DetailedObservabilityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.EnableInterContainerTrafficEncryption != nil {
 		s.WriteBool(schemas.DescribeTrainingJobResponse_EnableInterContainerTrafficEncryption, *v.EnableInterContainerTrafficEncryption)
 	}
@@ -428,7 +440,9 @@ func (v *DescribeTrainingJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EnableNetworkIsolation != nil {
 		s.WriteBool(schemas.DescribeTrainingJobResponse_EnableNetworkIsolation, *v.EnableNetworkIsolation)
 	}
-	serializeTrainingEnvironmentMap(s, schemas.DescribeTrainingJobResponse_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeTrainingEnvironmentMap(s, schemas.DescribeTrainingJobResponse_Environment, v.Environment)
+	}
 	if v.ExperimentConfig != nil {
 		s.WriteStruct(schemas.DescribeTrainingJobResponse_ExperimentConfig)
 		v.ExperimentConfig.SerializeMembers(s)
@@ -437,14 +451,20 @@ func (v *DescribeTrainingJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FailureReason != nil {
 		s.WriteString(schemas.DescribeTrainingJobResponse_FailureReason, *v.FailureReason)
 	}
-	serializeFinalMetricDataList(s, schemas.DescribeTrainingJobResponse_FinalMetricDataList, v.FinalMetricDataList)
-	serializeHyperParameters(s, schemas.DescribeTrainingJobResponse_HyperParameters, v.HyperParameters)
+	if v.FinalMetricDataList != nil {
+		serializeFinalMetricDataList(s, schemas.DescribeTrainingJobResponse_FinalMetricDataList, v.FinalMetricDataList)
+	}
+	if v.HyperParameters != nil {
+		serializeHyperParameters(s, schemas.DescribeTrainingJobResponse_HyperParameters, v.HyperParameters)
+	}
 	if v.InfraCheckConfig != nil {
 		s.WriteStruct(schemas.DescribeTrainingJobResponse_InfraCheckConfig)
 		v.InfraCheckConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeInputDataConfig(s, schemas.DescribeTrainingJobResponse_InputDataConfig, v.InputDataConfig)
+	if v.InputDataConfig != nil {
+		serializeInputDataConfig(s, schemas.DescribeTrainingJobResponse_InputDataConfig, v.InputDataConfig)
+	}
 	if v.LabelingJobArn != nil {
 		s.WriteString(schemas.DescribeTrainingJobResponse_LabelingJobArn, *v.LabelingJobArn)
 	}
@@ -484,8 +504,12 @@ func (v *DescribeTrainingJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ProfilerConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeProfilerRuleConfigurations(s, schemas.DescribeTrainingJobResponse_ProfilerRuleConfigurations, v.ProfilerRuleConfigurations)
-	serializeProfilerRuleEvaluationStatuses(s, schemas.DescribeTrainingJobResponse_ProfilerRuleEvaluationStatuses, v.ProfilerRuleEvaluationStatuses)
+	if v.ProfilerRuleConfigurations != nil {
+		serializeProfilerRuleConfigurations(s, schemas.DescribeTrainingJobResponse_ProfilerRuleConfigurations, v.ProfilerRuleConfigurations)
+	}
+	if v.ProfilerRuleEvaluationStatuses != nil {
+		serializeProfilerRuleEvaluationStatuses(s, schemas.DescribeTrainingJobResponse_ProfilerRuleEvaluationStatuses, v.ProfilerRuleEvaluationStatuses)
+	}
 	if v.ProfilingStatus != "" {
 		s.WriteString(schemas.DescribeTrainingJobResponse_ProfilingStatus, string(v.ProfilingStatus))
 	}
@@ -515,7 +539,9 @@ func (v *DescribeTrainingJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SecondaryStatus != "" {
 		s.WriteString(schemas.DescribeTrainingJobResponse_SecondaryStatus, string(v.SecondaryStatus))
 	}
-	serializeSecondaryStatusTransitions(s, schemas.DescribeTrainingJobResponse_SecondaryStatusTransitions, v.SecondaryStatusTransitions)
+	if v.SecondaryStatusTransitions != nil {
+		serializeSecondaryStatusTransitions(s, schemas.DescribeTrainingJobResponse_SecondaryStatusTransitions, v.SecondaryStatusTransitions)
+	}
 	if v.ServerlessJobConfig != nil {
 		s.WriteStruct(schemas.DescribeTrainingJobResponse_ServerlessJobConfig)
 		v.ServerlessJobConfig.SerializeMembers(s)
@@ -591,6 +617,9 @@ func (v *DescribeTrainingJobOutput) Deserialize(d smithy.ShapeDeserializer) erro
 			return deserializeDebugRuleConfigurations(d, schemas.DescribeTrainingJobResponse_DebugRuleConfigurations, &v.DebugRuleConfigurations)
 		case schemas.DescribeTrainingJobResponse_DebugRuleEvaluationStatuses:
 			return deserializeDebugRuleEvaluationStatuses(d, schemas.DescribeTrainingJobResponse_DebugRuleEvaluationStatuses, &v.DebugRuleEvaluationStatuses)
+		case schemas.DescribeTrainingJobResponse_DetailedObservabilityConfig:
+			v.DetailedObservabilityConfig = &types.DetailedObservabilityConfig{}
+			return v.DetailedObservabilityConfig.Deserialize(d)
 		case schemas.DescribeTrainingJobResponse_EnableInterContainerTrafficEncryption:
 			v.EnableInterContainerTrafficEncryption = new(bool)
 			return d.ReadBool(schemas.DescribeTrainingJobResponse_EnableInterContainerTrafficEncryption, v.EnableInterContainerTrafficEncryption)

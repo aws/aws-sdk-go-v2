@@ -4,1588 +4,1371 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AddPermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "AddPermission",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelMessageMoveTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "CancelMessageMoveTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var ChangeMessageVisibility = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ChangeMessageVisibility",
-}, smithy.ShapeTypeOperation, 0)
-
-var ChangeMessageVisibilityBatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ChangeMessageVisibilityBatch",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "CreateQueue",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteMessageBatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteMessageBatch",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteQueue",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetQueueAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "GetQueueAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetQueueUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "GetQueueUrl",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDeadLetterSourceQueues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListDeadLetterSourceQueues",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListMessageMoveTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListMessageMoveTasks",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListQueues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListQueues",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListQueueTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListQueueTags",
-}, smithy.ShapeTypeOperation, 0)
-
-var PurgeQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "PurgeQueue",
-}, smithy.ShapeTypeOperation, 0)
-
-var ReceiveMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ReceiveMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemovePermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "RemovePermission",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendMessageBatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessageBatch",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetQueueAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SetQueueAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartMessageMoveTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "StartMessageMoveTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "TagQueue",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "UntagQueue",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AmazonSQS = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "AmazonSQS",
-}, smithy.ShapeTypeService, 0, &smithytraits.AWSQueryCompatible{})
-
-var AmazonSQS = smithy.NewServiceSchema(_AmazonSQS, "2012-11-05")
-
-var _ActionNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ActionNameList",
-}, smithy.ShapeTypeList, 1)
-var _ActionNameList_member *smithy.Schema
-
-var _AttributeNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "AttributeNameList",
-}, smithy.ShapeTypeList, 1)
-var _AttributeNameList_member *smithy.Schema
-
-var _AWSAccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "AWSAccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _AWSAccountIdList_member *smithy.Schema
-
-var BatchEntryIdsNotDistinct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "BatchEntryIdsNotDistinct",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.BatchEntryIdsNotDistinct",
-		StatusCode: 400})
-var BatchEntryIdsNotDistinct_message *smithy.Schema
-
-var BatchRequestTooLong = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "BatchRequestTooLong",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.BatchRequestTooLong",
-		StatusCode: 400})
-var BatchRequestTooLong_message *smithy.Schema
-
-var BatchResultErrorEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "BatchResultErrorEntry",
-}, smithy.ShapeTypeStructure, 4)
-var BatchResultErrorEntry_Id *smithy.Schema
-
-var BatchResultErrorEntry_SenderFault *smithy.Schema
-
-var BatchResultErrorEntry_Code *smithy.Schema
-
-var BatchResultErrorEntry_Message *smithy.Schema
-
-var _BatchResultErrorEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "BatchResultErrorEntryList",
-}, smithy.ShapeTypeList, 1)
-var _BatchResultErrorEntryList_member *smithy.Schema
-
-var _Binary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "Binary",
-}, smithy.ShapeTypeBlob, 0)
-
-var _BinaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "BinaryList",
-}, smithy.ShapeTypeList, 1)
-var _BinaryList_member *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _BoxedInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "BoxedInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var ChangeMessageVisibilityBatchRequestEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ChangeMessageVisibilityBatchRequestEntry",
-}, smithy.ShapeTypeStructure, 3)
-var ChangeMessageVisibilityBatchRequestEntry_Id *smithy.Schema
-
-var ChangeMessageVisibilityBatchRequestEntry_ReceiptHandle *smithy.Schema
-
-var ChangeMessageVisibilityBatchRequestEntry_VisibilityTimeout *smithy.Schema
-
-var _ChangeMessageVisibilityBatchRequestEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ChangeMessageVisibilityBatchRequestEntryList",
-}, smithy.ShapeTypeList, 1)
-var _ChangeMessageVisibilityBatchRequestEntryList_member *smithy.Schema
-
-var ChangeMessageVisibilityBatchResultEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ChangeMessageVisibilityBatchResultEntry",
-}, smithy.ShapeTypeStructure, 1)
-var ChangeMessageVisibilityBatchResultEntry_Id *smithy.Schema
-
-var _ChangeMessageVisibilityBatchResultEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ChangeMessageVisibilityBatchResultEntryList",
-}, smithy.ShapeTypeList, 1)
-var _ChangeMessageVisibilityBatchResultEntryList_member *smithy.Schema
-
-var DeleteMessageBatchRequestEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteMessageBatchRequestEntry",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteMessageBatchRequestEntry_Id *smithy.Schema
-
-var DeleteMessageBatchRequestEntry_ReceiptHandle *smithy.Schema
-
-var _DeleteMessageBatchRequestEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteMessageBatchRequestEntryList",
-}, smithy.ShapeTypeList, 1)
-var _DeleteMessageBatchRequestEntryList_member *smithy.Schema
-
-var DeleteMessageBatchResultEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteMessageBatchResultEntry",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMessageBatchResultEntry_Id *smithy.Schema
-
-var _DeleteMessageBatchResultEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteMessageBatchResultEntryList",
-}, smithy.ShapeTypeList, 1)
-var _DeleteMessageBatchResultEntryList_member *smithy.Schema
-
-var EmptyBatchRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "EmptyBatchRequest",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.EmptyBatchRequest",
-		StatusCode: 400})
-var EmptyBatchRequest_message *smithy.Schema
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InvalidAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "InvalidAddress",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidAddress",
-		StatusCode: 404})
-var InvalidAddress_message *smithy.Schema
-
-var InvalidAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "InvalidAttributeName",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidAttributeName_message *smithy.Schema
-
-var InvalidAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "InvalidAttributeValue",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidAttributeValue_message *smithy.Schema
-
-var InvalidBatchEntryId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "InvalidBatchEntryId",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.InvalidBatchEntryId",
-		StatusCode: 400})
-var InvalidBatchEntryId_message *smithy.Schema
-
-var InvalidIdFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "InvalidIdFormat",
-}, smithy.ShapeTypeStructure, 0)
-
-var InvalidMessageContents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "InvalidMessageContents",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidMessageContents_message *smithy.Schema
-
-var InvalidSecurity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "InvalidSecurity",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidSecurity",
-		StatusCode: 403})
-var InvalidSecurity_message *smithy.Schema
-
-var KmsAccessDenied = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "KmsAccessDenied",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "KMS.AccessDeniedException",
-		StatusCode: 400})
-var KmsAccessDenied_message *smithy.Schema
-
-var KmsDisabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "KmsDisabled",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "KMS.DisabledException",
-		StatusCode: 400})
-var KmsDisabled_message *smithy.Schema
-
-var KmsInvalidKeyUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "KmsInvalidKeyUsage",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "KMS.InvalidKeyUsageException",
-		StatusCode: 400})
-var KmsInvalidKeyUsage_message *smithy.Schema
-
-var KmsInvalidState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "KmsInvalidState",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "KMS.InvalidStateException",
-		StatusCode: 400})
-var KmsInvalidState_message *smithy.Schema
-
-var KmsNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "KmsNotFound",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "KMS.NotFoundException",
-		StatusCode: 400})
-var KmsNotFound_message *smithy.Schema
-
-var KmsOptInRequired = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "KmsOptInRequired",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403},
-	&smithytraits.AWSQueryError{ErrorCode: "KMS.OptInRequired",
-		StatusCode: 403})
-var KmsOptInRequired_message *smithy.Schema
-
-var KmsThrottled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "KmsThrottled",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "KMS.ThrottlingException",
-		StatusCode: 400})
-var KmsThrottled_message *smithy.Schema
-
-var ListMessageMoveTasksResultEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListMessageMoveTasksResultEntry",
-}, smithy.ShapeTypeStructure, 9)
-var ListMessageMoveTasksResultEntry_TaskHandle *smithy.Schema
-
-var ListMessageMoveTasksResultEntry_Status *smithy.Schema
-
-var ListMessageMoveTasksResultEntry_SourceArn *smithy.Schema
-
-var ListMessageMoveTasksResultEntry_DestinationArn *smithy.Schema
-
-var ListMessageMoveTasksResultEntry_MaxNumberOfMessagesPerSecond *smithy.Schema
-
-var ListMessageMoveTasksResultEntry_ApproximateNumberOfMessagesMoved *smithy.Schema
-
-var ListMessageMoveTasksResultEntry_ApproximateNumberOfMessagesToMove *smithy.Schema
-
-var ListMessageMoveTasksResultEntry_FailureReason *smithy.Schema
-
-var ListMessageMoveTasksResultEntry_StartedTimestamp *smithy.Schema
-
-var _ListMessageMoveTasksResultEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListMessageMoveTasksResultEntryList",
-}, smithy.ShapeTypeList, 1)
-var _ListMessageMoveTasksResultEntryList_member *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "Message",
-}, smithy.ShapeTypeStructure, 7)
-var Message_MessageId *smithy.Schema
-
-var Message_ReceiptHandle *smithy.Schema
-
-var Message_MD5OfBody *smithy.Schema
-
-var Message_Body *smithy.Schema
-
-var Message_Attributes *smithy.Schema
-
-var Message_MD5OfMessageAttributes *smithy.Schema
-
-var Message_MessageAttributes *smithy.Schema
-
-var _MessageAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageAttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var _MessageAttributeNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageAttributeNameList",
-}, smithy.ShapeTypeList, 1)
-var _MessageAttributeNameList_member *smithy.Schema
-
-var MessageAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageAttributeValue",
-}, smithy.ShapeTypeStructure, 5)
-var MessageAttributeValue_StringValue *smithy.Schema
-
-var MessageAttributeValue_BinaryValue *smithy.Schema
-
-var MessageAttributeValue_StringListValues *smithy.Schema
-
-var MessageAttributeValue_BinaryListValues *smithy.Schema
-
-var MessageAttributeValue_DataType *smithy.Schema
-
-var _MessageBodyAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageBodyAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _MessageBodyAttributeMap_key *smithy.Schema
-
-var _MessageBodyAttributeMap_value *smithy.Schema
-
-var _MessageBodySystemAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageBodySystemAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _MessageBodySystemAttributeMap_key *smithy.Schema
-
-var _MessageBodySystemAttributeMap_value *smithy.Schema
-
-var _MessageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageList",
-}, smithy.ShapeTypeList, 1)
-var _MessageList_member *smithy.Schema
-
-var MessageNotInflight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageNotInflight",
-}, smithy.ShapeTypeStructure, 0, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.MessageNotInflight",
-		StatusCode: 400})
-
-var _MessageSystemAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageSystemAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _MessageSystemAttributeList_member *smithy.Schema
-
-var _MessageSystemAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageSystemAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _MessageSystemAttributeMap_key *smithy.Schema
-
-var _MessageSystemAttributeMap_value *smithy.Schema
-
-var MessageSystemAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageSystemAttributeName",
-}, smithy.ShapeTypeEnum, 10)
-var MessageSystemAttributeName_All *smithy.Schema
-
-var MessageSystemAttributeName_SenderId *smithy.Schema
-
-var MessageSystemAttributeName_SentTimestamp *smithy.Schema
-
-var MessageSystemAttributeName_ApproximateReceiveCount *smithy.Schema
-
-var MessageSystemAttributeName_ApproximateFirstReceiveTimestamp *smithy.Schema
-
-var MessageSystemAttributeName_SequenceNumber *smithy.Schema
-
-var MessageSystemAttributeName_MessageDeduplicationId *smithy.Schema
-
-var MessageSystemAttributeName_MessageGroupId *smithy.Schema
-
-var MessageSystemAttributeName_AWSTraceHeader *smithy.Schema
-
-var MessageSystemAttributeName_DeadLetterQueueSourceArn *smithy.Schema
-
-var MessageSystemAttributeNameForSends = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageSystemAttributeNameForSends",
-}, smithy.ShapeTypeEnum, 1)
-var MessageSystemAttributeNameForSends_AWSTraceHeader *smithy.Schema
-
-var MessageSystemAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "MessageSystemAttributeValue",
-}, smithy.ShapeTypeStructure, 5)
-var MessageSystemAttributeValue_StringValue *smithy.Schema
-
-var MessageSystemAttributeValue_BinaryValue *smithy.Schema
-
-var MessageSystemAttributeValue_StringListValues *smithy.Schema
-
-var MessageSystemAttributeValue_BinaryListValues *smithy.Schema
-
-var MessageSystemAttributeValue_DataType *smithy.Schema
-
-var _NullableInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "NullableInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NullableLong = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "NullableLong",
-}, smithy.ShapeTypeLong, 0)
-
-var OverLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "OverLimit",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403},
-	&smithytraits.AWSQueryError{ErrorCode: "OverLimit",
-		StatusCode: 403})
-var OverLimit_message *smithy.Schema
-
-var PurgeQueueInProgress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "PurgeQueueInProgress",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.PurgeQueueInProgress",
-		StatusCode: 403})
-var PurgeQueueInProgress_message *smithy.Schema
-
-var _QueueAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "QueueAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _QueueAttributeMap_key *smithy.Schema
-
-var _QueueAttributeMap_value *smithy.Schema
-
-var QueueAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "QueueAttributeName",
-}, smithy.ShapeTypeEnum, 22)
-var QueueAttributeName_All *smithy.Schema
-
-var QueueAttributeName_Policy *smithy.Schema
-
-var QueueAttributeName_VisibilityTimeout *smithy.Schema
-
-var QueueAttributeName_MaximumMessageSize *smithy.Schema
-
-var QueueAttributeName_MessageRetentionPeriod *smithy.Schema
-
-var QueueAttributeName_ApproximateNumberOfMessages *smithy.Schema
-
-var QueueAttributeName_ApproximateNumberOfMessagesNotVisible *smithy.Schema
-
-var QueueAttributeName_CreatedTimestamp *smithy.Schema
-
-var QueueAttributeName_LastModifiedTimestamp *smithy.Schema
-
-var QueueAttributeName_QueueArn *smithy.Schema
-
-var QueueAttributeName_ApproximateNumberOfMessagesDelayed *smithy.Schema
-
-var QueueAttributeName_DelaySeconds *smithy.Schema
-
-var QueueAttributeName_ReceiveMessageWaitTimeSeconds *smithy.Schema
-
-var QueueAttributeName_RedrivePolicy *smithy.Schema
-
-var QueueAttributeName_FifoQueue *smithy.Schema
-
-var QueueAttributeName_ContentBasedDeduplication *smithy.Schema
-
-var QueueAttributeName_KmsMasterKeyId *smithy.Schema
-
-var QueueAttributeName_KmsDataKeyReusePeriodSeconds *smithy.Schema
-
-var QueueAttributeName_DeduplicationScope *smithy.Schema
-
-var QueueAttributeName_FifoThroughputLimit *smithy.Schema
-
-var QueueAttributeName_RedriveAllowPolicy *smithy.Schema
-
-var QueueAttributeName_SqsManagedSseEnabled *smithy.Schema
-
-var QueueDeletedRecently = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "QueueDeletedRecently",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.QueueDeletedRecently",
-		StatusCode: 400})
-var QueueDeletedRecently_message *smithy.Schema
-
-var QueueDoesNotExist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "QueueDoesNotExist",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.NonExistentQueue",
-		StatusCode: 400})
-var QueueDoesNotExist_message *smithy.Schema
-
-var QueueNameExists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "QueueNameExists",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "QueueAlreadyExists",
-		StatusCode: 400})
-var QueueNameExists_message *smithy.Schema
-
-var _QueueUrlList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "QueueUrlList",
-}, smithy.ShapeTypeList, 1)
-var _QueueUrlList_member *smithy.Schema
-
-var ReceiptHandleIsInvalid = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ReceiptHandleIsInvalid",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ReceiptHandleIsInvalid",
-		StatusCode: 404})
-var ReceiptHandleIsInvalid_message *smithy.Schema
-
-var RequestThrottled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "RequestThrottled",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403},
-	&smithytraits.AWSQueryError{ErrorCode: "RequestThrottled",
-		StatusCode: 403})
-var RequestThrottled_message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
-		StatusCode: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var SendMessageBatchRequestEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessageBatchRequestEntry",
-}, smithy.ShapeTypeStructure, 7)
-var SendMessageBatchRequestEntry_Id *smithy.Schema
-
-var SendMessageBatchRequestEntry_MessageBody *smithy.Schema
-
-var SendMessageBatchRequestEntry_DelaySeconds *smithy.Schema
-
-var SendMessageBatchRequestEntry_MessageAttributes *smithy.Schema
-
-var SendMessageBatchRequestEntry_MessageSystemAttributes *smithy.Schema
-
-var SendMessageBatchRequestEntry_MessageDeduplicationId *smithy.Schema
-
-var SendMessageBatchRequestEntry_MessageGroupId *smithy.Schema
-
-var _SendMessageBatchRequestEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessageBatchRequestEntryList",
-}, smithy.ShapeTypeList, 1)
-var _SendMessageBatchRequestEntryList_member *smithy.Schema
-
-var SendMessageBatchResultEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessageBatchResultEntry",
-}, smithy.ShapeTypeStructure, 6)
-var SendMessageBatchResultEntry_Id *smithy.Schema
-
-var SendMessageBatchResultEntry_MessageId *smithy.Schema
-
-var SendMessageBatchResultEntry_MD5OfMessageBody *smithy.Schema
-
-var SendMessageBatchResultEntry_MD5OfMessageAttributes *smithy.Schema
-
-var SendMessageBatchResultEntry_MD5OfMessageSystemAttributes *smithy.Schema
-
-var SendMessageBatchResultEntry_SequenceNumber *smithy.Schema
-
-var _SendMessageBatchResultEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessageBatchResultEntryList",
-}, smithy.ShapeTypeList, 1)
-var _SendMessageBatchResultEntryList_member *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Token = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "Token",
-}, smithy.ShapeTypeString, 0)
-
-var TooManyEntriesInBatchRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "TooManyEntriesInBatchRequest",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.TooManyEntriesInBatchRequest",
-		StatusCode: 400})
-var TooManyEntriesInBatchRequest_message *smithy.Schema
-
-var UnsupportedOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "UnsupportedOperation",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.UnsupportedOperation",
-		StatusCode: 400})
-var UnsupportedOperation_message *smithy.Schema
-
-var AddPermissionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "AddPermissionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AddPermissionRequest_QueueUrl *smithy.Schema
-
-var AddPermissionRequest_Label *smithy.Schema
-
-var AddPermissionRequest_AWSAccountIds *smithy.Schema
-
-var AddPermissionRequest_Actions *smithy.Schema
-
-var CancelMessageMoveTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "CancelMessageMoveTaskRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelMessageMoveTaskRequest_TaskHandle *smithy.Schema
-
-var CancelMessageMoveTaskResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "CancelMessageMoveTaskResult",
-}, smithy.ShapeTypeStructure, 1)
-var CancelMessageMoveTaskResult_ApproximateNumberOfMessagesMoved *smithy.Schema
-
-var ChangeMessageVisibilityBatchRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ChangeMessageVisibilityBatchRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ChangeMessageVisibilityBatchRequest_QueueUrl *smithy.Schema
-
-var ChangeMessageVisibilityBatchRequest_Entries *smithy.Schema
-
-var ChangeMessageVisibilityBatchResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ChangeMessageVisibilityBatchResult",
-}, smithy.ShapeTypeStructure, 2)
-var ChangeMessageVisibilityBatchResult_Successful *smithy.Schema
-
-var ChangeMessageVisibilityBatchResult_Failed *smithy.Schema
-
-var ChangeMessageVisibilityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ChangeMessageVisibilityRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ChangeMessageVisibilityRequest_QueueUrl *smithy.Schema
-
-var ChangeMessageVisibilityRequest_ReceiptHandle *smithy.Schema
-
-var ChangeMessageVisibilityRequest_VisibilityTimeout *smithy.Schema
-
-var CreateQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "CreateQueueRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateQueueRequest_QueueName *smithy.Schema
-
-var CreateQueueRequest_Attributes *smithy.Schema
-
-var CreateQueueRequest_tags *smithy.Schema
-
-var CreateQueueResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "CreateQueueResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateQueueResult_QueueUrl *smithy.Schema
-
-var DeleteMessageBatchRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteMessageBatchRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteMessageBatchRequest_QueueUrl *smithy.Schema
-
-var DeleteMessageBatchRequest_Entries *smithy.Schema
-
-var DeleteMessageBatchResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteMessageBatchResult",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteMessageBatchResult_Successful *smithy.Schema
-
-var DeleteMessageBatchResult_Failed *smithy.Schema
-
-var DeleteMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteMessageRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteMessageRequest_QueueUrl *smithy.Schema
-
-var DeleteMessageRequest_ReceiptHandle *smithy.Schema
-
-var DeleteQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "DeleteQueueRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteQueueRequest_QueueUrl *smithy.Schema
-
-var GetQueueAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "GetQueueAttributesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetQueueAttributesRequest_QueueUrl *smithy.Schema
-
-var GetQueueAttributesRequest_AttributeNames *smithy.Schema
-
-var GetQueueAttributesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "GetQueueAttributesResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetQueueAttributesResult_Attributes *smithy.Schema
-
-var GetQueueUrlRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "GetQueueUrlRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetQueueUrlRequest_QueueName *smithy.Schema
-
-var GetQueueUrlRequest_QueueOwnerAWSAccountId *smithy.Schema
-
-var GetQueueUrlResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "GetQueueUrlResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetQueueUrlResult_QueueUrl *smithy.Schema
-
-var ListDeadLetterSourceQueuesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListDeadLetterSourceQueuesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDeadLetterSourceQueuesRequest_QueueUrl *smithy.Schema
-
-var ListDeadLetterSourceQueuesRequest_NextToken *smithy.Schema
-
-var ListDeadLetterSourceQueuesRequest_MaxResults *smithy.Schema
-
-var ListDeadLetterSourceQueuesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListDeadLetterSourceQueuesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeadLetterSourceQueuesResult_queueUrls *smithy.Schema
-
-var ListDeadLetterSourceQueuesResult_NextToken *smithy.Schema
-
-var ListMessageMoveTasksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListMessageMoveTasksRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListMessageMoveTasksRequest_SourceArn *smithy.Schema
-
-var ListMessageMoveTasksRequest_MaxResults *smithy.Schema
-
-var ListMessageMoveTasksResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListMessageMoveTasksResult",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.XMLName{Name: "ListMessageMoveTasksResult"})
-var ListMessageMoveTasksResult_Results *smithy.Schema
-
-var ListQueuesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListQueuesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListQueuesRequest_QueueNamePrefix *smithy.Schema
-
-var ListQueuesRequest_NextToken *smithy.Schema
-
-var ListQueuesRequest_MaxResults *smithy.Schema
-
-var ListQueuesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListQueuesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListQueuesResult_QueueUrls *smithy.Schema
-
-var ListQueuesResult_NextToken *smithy.Schema
-
-var ListQueueTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListQueueTagsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListQueueTagsRequest_QueueUrl *smithy.Schema
-
-var ListQueueTagsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ListQueueTagsResult",
-}, smithy.ShapeTypeStructure, 1)
-var ListQueueTagsResult_Tags *smithy.Schema
-
-var PurgeQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "PurgeQueueRequest",
-}, smithy.ShapeTypeStructure, 1)
-var PurgeQueueRequest_QueueUrl *smithy.Schema
-
-var ReceiveMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ReceiveMessageRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ReceiveMessageRequest_QueueUrl *smithy.Schema
-
-var ReceiveMessageRequest_AttributeNames *smithy.Schema
-
-var ReceiveMessageRequest_MessageSystemAttributeNames *smithy.Schema
-
-var ReceiveMessageRequest_MessageAttributeNames *smithy.Schema
-
-var ReceiveMessageRequest_MaxNumberOfMessages *smithy.Schema
-
-var ReceiveMessageRequest_VisibilityTimeout *smithy.Schema
-
-var ReceiveMessageRequest_WaitTimeSeconds *smithy.Schema
-
-var ReceiveMessageRequest_ReceiveRequestAttemptId *smithy.Schema
-
-var ReceiveMessageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "ReceiveMessageResult",
-}, smithy.ShapeTypeStructure, 1)
-var ReceiveMessageResult_Messages *smithy.Schema
-
-var RemovePermissionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "RemovePermissionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemovePermissionRequest_QueueUrl *smithy.Schema
-
-var RemovePermissionRequest_Label *smithy.Schema
-
-var SendMessageBatchRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessageBatchRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SendMessageBatchRequest_QueueUrl *smithy.Schema
-
-var SendMessageBatchRequest_Entries *smithy.Schema
-
-var SendMessageBatchResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessageBatchResult",
-}, smithy.ShapeTypeStructure, 2)
-var SendMessageBatchResult_Successful *smithy.Schema
-
-var SendMessageBatchResult_Failed *smithy.Schema
-
-var SendMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessageRequest",
-}, smithy.ShapeTypeStructure, 7)
-var SendMessageRequest_QueueUrl *smithy.Schema
-
-var SendMessageRequest_MessageBody *smithy.Schema
-
-var SendMessageRequest_DelaySeconds *smithy.Schema
-
-var SendMessageRequest_MessageAttributes *smithy.Schema
-
-var SendMessageRequest_MessageSystemAttributes *smithy.Schema
-
-var SendMessageRequest_MessageDeduplicationId *smithy.Schema
-
-var SendMessageRequest_MessageGroupId *smithy.Schema
-
-var SendMessageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SendMessageResult",
-}, smithy.ShapeTypeStructure, 5)
-var SendMessageResult_MD5OfMessageBody *smithy.Schema
-
-var SendMessageResult_MD5OfMessageAttributes *smithy.Schema
-
-var SendMessageResult_MD5OfMessageSystemAttributes *smithy.Schema
-
-var SendMessageResult_MessageId *smithy.Schema
-
-var SendMessageResult_SequenceNumber *smithy.Schema
-
-var SetQueueAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "SetQueueAttributesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SetQueueAttributesRequest_QueueUrl *smithy.Schema
-
-var SetQueueAttributesRequest_Attributes *smithy.Schema
-
-var StartMessageMoveTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "StartMessageMoveTaskRequest",
-}, smithy.ShapeTypeStructure, 3)
-var StartMessageMoveTaskRequest_SourceArn *smithy.Schema
-
-var StartMessageMoveTaskRequest_DestinationArn *smithy.Schema
-
-var StartMessageMoveTaskRequest_MaxNumberOfMessagesPerSecond *smithy.Schema
-
-var StartMessageMoveTaskResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "StartMessageMoveTaskResult",
-}, smithy.ShapeTypeStructure, 1)
-var StartMessageMoveTaskResult_TaskHandle *smithy.Schema
-
-var TagQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "TagQueueRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagQueueRequest_QueueUrl *smithy.Schema
-
-var TagQueueRequest_Tags *smithy.Schema
-
-var UntagQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sqs",
-	Name:      "UntagQueueRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagQueueRequest_QueueUrl *smithy.Schema
-
-var UntagQueueRequest_TagKeys *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	_ActionNameList_member = _ActionNameList.AddMember("member", _String)
-
-	QueueAttributeName_All = QueueAttributeName.AddMember("All", smithyprelude.Unit)
-
-	QueueAttributeName_Policy = QueueAttributeName.AddMember("Policy", smithyprelude.Unit)
-
-	QueueAttributeName_VisibilityTimeout = QueueAttributeName.AddMember("VisibilityTimeout", smithyprelude.Unit)
-
-	QueueAttributeName_MaximumMessageSize = QueueAttributeName.AddMember("MaximumMessageSize", smithyprelude.Unit)
-
-	QueueAttributeName_MessageRetentionPeriod = QueueAttributeName.AddMember("MessageRetentionPeriod", smithyprelude.Unit)
-
-	QueueAttributeName_ApproximateNumberOfMessages = QueueAttributeName.AddMember("ApproximateNumberOfMessages", smithyprelude.Unit)
-
-	QueueAttributeName_ApproximateNumberOfMessagesNotVisible = QueueAttributeName.AddMember("ApproximateNumberOfMessagesNotVisible", smithyprelude.Unit)
-
-	QueueAttributeName_CreatedTimestamp = QueueAttributeName.AddMember("CreatedTimestamp", smithyprelude.Unit)
-
-	QueueAttributeName_LastModifiedTimestamp = QueueAttributeName.AddMember("LastModifiedTimestamp", smithyprelude.Unit)
-
-	QueueAttributeName_QueueArn = QueueAttributeName.AddMember("QueueArn", smithyprelude.Unit)
-
-	QueueAttributeName_ApproximateNumberOfMessagesDelayed = QueueAttributeName.AddMember("ApproximateNumberOfMessagesDelayed", smithyprelude.Unit)
-
-	QueueAttributeName_DelaySeconds = QueueAttributeName.AddMember("DelaySeconds", smithyprelude.Unit)
-
-	QueueAttributeName_ReceiveMessageWaitTimeSeconds = QueueAttributeName.AddMember("ReceiveMessageWaitTimeSeconds", smithyprelude.Unit)
-
-	QueueAttributeName_RedrivePolicy = QueueAttributeName.AddMember("RedrivePolicy", smithyprelude.Unit)
-
-	QueueAttributeName_FifoQueue = QueueAttributeName.AddMember("FifoQueue", smithyprelude.Unit)
-
-	QueueAttributeName_ContentBasedDeduplication = QueueAttributeName.AddMember("ContentBasedDeduplication", smithyprelude.Unit)
-
-	QueueAttributeName_KmsMasterKeyId = QueueAttributeName.AddMember("KmsMasterKeyId", smithyprelude.Unit)
-
-	QueueAttributeName_KmsDataKeyReusePeriodSeconds = QueueAttributeName.AddMember("KmsDataKeyReusePeriodSeconds", smithyprelude.Unit)
-
-	QueueAttributeName_DeduplicationScope = QueueAttributeName.AddMember("DeduplicationScope", smithyprelude.Unit)
-
-	QueueAttributeName_FifoThroughputLimit = QueueAttributeName.AddMember("FifoThroughputLimit", smithyprelude.Unit)
-
-	QueueAttributeName_RedriveAllowPolicy = QueueAttributeName.AddMember("RedriveAllowPolicy", smithyprelude.Unit)
-
-	QueueAttributeName_SqsManagedSseEnabled = QueueAttributeName.AddMember("SqsManagedSseEnabled", smithyprelude.Unit)
-
-	_AttributeNameList_member = _AttributeNameList.AddMember("member", QueueAttributeName)
-
-	_AWSAccountIdList_member = _AWSAccountIdList.AddMember("member", _String)
-
-	BatchEntryIdsNotDistinct_message = BatchEntryIdsNotDistinct.AddMember("message", _ExceptionMessage)
-
-	BatchRequestTooLong_message = BatchRequestTooLong.AddMember("message", _ExceptionMessage)
-
-	BatchResultErrorEntry_Id = BatchResultErrorEntry.AddMember("Id", _String)
-
-	BatchResultErrorEntry_SenderFault = BatchResultErrorEntry.AddMember("SenderFault", _Boolean)
-
-	BatchResultErrorEntry_Code = BatchResultErrorEntry.AddMember("Code", _String)
-
-	BatchResultErrorEntry_Message = BatchResultErrorEntry.AddMember("Message", _String)
-
-	_BatchResultErrorEntryList_member = _BatchResultErrorEntryList.AddMember("member", BatchResultErrorEntry)
-
-	_BinaryList_member = _BinaryList.AddMember("member", _Binary, &smithytraits.XMLName{Name: "BinaryListValue"})
-
-	ChangeMessageVisibilityBatchRequestEntry_Id = ChangeMessageVisibilityBatchRequestEntry.AddMember("Id", _String)
-
-	ChangeMessageVisibilityBatchRequestEntry_ReceiptHandle = ChangeMessageVisibilityBatchRequestEntry.AddMember("ReceiptHandle", _String)
-
-	ChangeMessageVisibilityBatchRequestEntry_VisibilityTimeout = ChangeMessageVisibilityBatchRequestEntry.AddMember("VisibilityTimeout", _Integer)
-
-	_ChangeMessageVisibilityBatchRequestEntryList_member = _ChangeMessageVisibilityBatchRequestEntryList.AddMember("member", ChangeMessageVisibilityBatchRequestEntry)
-
-	ChangeMessageVisibilityBatchResultEntry_Id = ChangeMessageVisibilityBatchResultEntry.AddMember("Id", _String)
-
-	_ChangeMessageVisibilityBatchResultEntryList_member = _ChangeMessageVisibilityBatchResultEntryList.AddMember("member", ChangeMessageVisibilityBatchResultEntry)
-
-	DeleteMessageBatchRequestEntry_Id = DeleteMessageBatchRequestEntry.AddMember("Id", _String)
-
-	DeleteMessageBatchRequestEntry_ReceiptHandle = DeleteMessageBatchRequestEntry.AddMember("ReceiptHandle", _String)
-
-	_DeleteMessageBatchRequestEntryList_member = _DeleteMessageBatchRequestEntryList.AddMember("member", DeleteMessageBatchRequestEntry)
-
-	DeleteMessageBatchResultEntry_Id = DeleteMessageBatchResultEntry.AddMember("Id", _String)
-
-	_DeleteMessageBatchResultEntryList_member = _DeleteMessageBatchResultEntryList.AddMember("member", DeleteMessageBatchResultEntry)
-
-	EmptyBatchRequest_message = EmptyBatchRequest.AddMember("message", _ExceptionMessage)
-
-	InvalidAddress_message = InvalidAddress.AddMember("message", _ExceptionMessage)
-
-	InvalidAttributeName_message = InvalidAttributeName.AddMember("message", _ExceptionMessage)
-
-	InvalidAttributeValue_message = InvalidAttributeValue.AddMember("message", _ExceptionMessage)
-
-	InvalidBatchEntryId_message = InvalidBatchEntryId.AddMember("message", _ExceptionMessage)
-
-	InvalidMessageContents_message = InvalidMessageContents.AddMember("message", _ExceptionMessage)
-
-	InvalidSecurity_message = InvalidSecurity.AddMember("message", _ExceptionMessage)
-
-	KmsAccessDenied_message = KmsAccessDenied.AddMember("message", _ExceptionMessage)
-
-	KmsDisabled_message = KmsDisabled.AddMember("message", _ExceptionMessage)
-
-	KmsInvalidKeyUsage_message = KmsInvalidKeyUsage.AddMember("message", _ExceptionMessage)
-
-	KmsInvalidState_message = KmsInvalidState.AddMember("message", _ExceptionMessage)
-
-	KmsNotFound_message = KmsNotFound.AddMember("message", _ExceptionMessage)
-
-	KmsOptInRequired_message = KmsOptInRequired.AddMember("message", _ExceptionMessage)
-
-	KmsThrottled_message = KmsThrottled.AddMember("message", _ExceptionMessage)
-
-	ListMessageMoveTasksResultEntry_TaskHandle = ListMessageMoveTasksResultEntry.AddMember("TaskHandle", _String)
-
-	ListMessageMoveTasksResultEntry_Status = ListMessageMoveTasksResultEntry.AddMember("Status", _String)
-
-	ListMessageMoveTasksResultEntry_SourceArn = ListMessageMoveTasksResultEntry.AddMember("SourceArn", _String)
-
-	ListMessageMoveTasksResultEntry_DestinationArn = ListMessageMoveTasksResultEntry.AddMember("DestinationArn", _String)
-
-	ListMessageMoveTasksResultEntry_MaxNumberOfMessagesPerSecond = ListMessageMoveTasksResultEntry.AddMember("MaxNumberOfMessagesPerSecond", _NullableInteger)
-
-	ListMessageMoveTasksResultEntry_ApproximateNumberOfMessagesMoved = ListMessageMoveTasksResultEntry.AddMember("ApproximateNumberOfMessagesMoved", _Long)
-
-	ListMessageMoveTasksResultEntry_ApproximateNumberOfMessagesToMove = ListMessageMoveTasksResultEntry.AddMember("ApproximateNumberOfMessagesToMove", _NullableLong)
-
-	ListMessageMoveTasksResultEntry_FailureReason = ListMessageMoveTasksResultEntry.AddMember("FailureReason", _String)
-
-	ListMessageMoveTasksResultEntry_StartedTimestamp = ListMessageMoveTasksResultEntry.AddMember("StartedTimestamp", _Long)
-
-	_ListMessageMoveTasksResultEntryList_member = _ListMessageMoveTasksResultEntryList.AddMember("member", ListMessageMoveTasksResultEntry)
-
-	MessageSystemAttributeName_All = MessageSystemAttributeName.AddMember("All", smithyprelude.Unit)
-
-	MessageSystemAttributeName_SenderId = MessageSystemAttributeName.AddMember("SenderId", smithyprelude.Unit)
-
-	MessageSystemAttributeName_SentTimestamp = MessageSystemAttributeName.AddMember("SentTimestamp", smithyprelude.Unit)
-
-	MessageSystemAttributeName_ApproximateReceiveCount = MessageSystemAttributeName.AddMember("ApproximateReceiveCount", smithyprelude.Unit)
-
-	MessageSystemAttributeName_ApproximateFirstReceiveTimestamp = MessageSystemAttributeName.AddMember("ApproximateFirstReceiveTimestamp", smithyprelude.Unit)
-
-	MessageSystemAttributeName_SequenceNumber = MessageSystemAttributeName.AddMember("SequenceNumber", smithyprelude.Unit)
-
-	MessageSystemAttributeName_MessageDeduplicationId = MessageSystemAttributeName.AddMember("MessageDeduplicationId", smithyprelude.Unit)
-
-	MessageSystemAttributeName_MessageGroupId = MessageSystemAttributeName.AddMember("MessageGroupId", smithyprelude.Unit)
-
-	MessageSystemAttributeName_AWSTraceHeader = MessageSystemAttributeName.AddMember("AWSTraceHeader", smithyprelude.Unit)
-
-	MessageSystemAttributeName_DeadLetterQueueSourceArn = MessageSystemAttributeName.AddMember("DeadLetterQueueSourceArn", smithyprelude.Unit)
-
-	_MessageSystemAttributeMap_key = _MessageSystemAttributeMap.AddMember("key", MessageSystemAttributeName, &smithytraits.XMLName{Name: "Name"})
-
-	_MessageSystemAttributeMap_value = _MessageSystemAttributeMap.AddMember("value", _String, &smithytraits.XMLName{Name: "Value"})
-
-	_StringList_member = _StringList.AddMember("member", _String, &smithytraits.XMLName{Name: "StringListValue"})
-
-	MessageAttributeValue_StringValue = MessageAttributeValue.AddMember("StringValue", _String)
-
-	MessageAttributeValue_BinaryValue = MessageAttributeValue.AddMember("BinaryValue", _Binary)
-
-	MessageAttributeValue_StringListValues = MessageAttributeValue.AddMember("StringListValues", _StringList, &smithytraits.XMLName{Name: "StringListValue"},
-		&smithytraits.XMLFlattened{})
-
-	MessageAttributeValue_BinaryListValues = MessageAttributeValue.AddMember("BinaryListValues", _BinaryList, &smithytraits.XMLName{Name: "BinaryListValue"},
-		&smithytraits.XMLFlattened{})
-
-	MessageAttributeValue_DataType = MessageAttributeValue.AddMember("DataType", _String)
-
-	_MessageBodyAttributeMap_key = _MessageBodyAttributeMap.AddMember("key", _String, &smithytraits.XMLName{Name: "Name"})
-
-	_MessageBodyAttributeMap_value = _MessageBodyAttributeMap.AddMember("value", MessageAttributeValue, &smithytraits.XMLName{Name: "Value"})
-
-	Message_MessageId = Message.AddMember("MessageId", _String)
-
-	Message_ReceiptHandle = Message.AddMember("ReceiptHandle", _String)
-
-	Message_MD5OfBody = Message.AddMember("MD5OfBody", _String)
-
-	Message_Body = Message.AddMember("Body", _String)
-
-	Message_Attributes = Message.AddMember("Attributes", _MessageSystemAttributeMap, &smithytraits.XMLName{Name: "Attribute"},
-		&smithytraits.XMLFlattened{})
-
-	Message_MD5OfMessageAttributes = Message.AddMember("MD5OfMessageAttributes", _String)
-
-	Message_MessageAttributes = Message.AddMember("MessageAttributes", _MessageBodyAttributeMap, &smithytraits.XMLName{Name: "MessageAttribute"},
-		&smithytraits.XMLFlattened{})
-
-	_MessageAttributeNameList_member = _MessageAttributeNameList.AddMember("member", _MessageAttributeName)
-
-	MessageSystemAttributeNameForSends_AWSTraceHeader = MessageSystemAttributeNameForSends.AddMember("AWSTraceHeader", smithyprelude.Unit)
-
-	MessageSystemAttributeValue_StringValue = MessageSystemAttributeValue.AddMember("StringValue", _String)
-
-	MessageSystemAttributeValue_BinaryValue = MessageSystemAttributeValue.AddMember("BinaryValue", _Binary)
-
-	MessageSystemAttributeValue_StringListValues = MessageSystemAttributeValue.AddMember("StringListValues", _StringList, &smithytraits.XMLName{Name: "StringListValue"},
-		&smithytraits.XMLFlattened{})
-
-	MessageSystemAttributeValue_BinaryListValues = MessageSystemAttributeValue.AddMember("BinaryListValues", _BinaryList, &smithytraits.XMLName{Name: "BinaryListValue"},
-		&smithytraits.XMLFlattened{})
-
-	MessageSystemAttributeValue_DataType = MessageSystemAttributeValue.AddMember("DataType", _String)
-
-	_MessageBodySystemAttributeMap_key = _MessageBodySystemAttributeMap.AddMember("key", MessageSystemAttributeNameForSends, &smithytraits.XMLName{Name: "Name"})
-
-	_MessageBodySystemAttributeMap_value = _MessageBodySystemAttributeMap.AddMember("value", MessageSystemAttributeValue, &smithytraits.XMLName{Name: "Value"})
-
-	_MessageList_member = _MessageList.AddMember("member", Message)
-
-	_MessageSystemAttributeList_member = _MessageSystemAttributeList.AddMember("member", MessageSystemAttributeName)
-
-	OverLimit_message = OverLimit.AddMember("message", _ExceptionMessage)
-
-	PurgeQueueInProgress_message = PurgeQueueInProgress.AddMember("message", _ExceptionMessage)
-
-	_QueueAttributeMap_key = _QueueAttributeMap.AddMember("key", QueueAttributeName, &smithytraits.XMLName{Name: "Name"})
-
-	_QueueAttributeMap_value = _QueueAttributeMap.AddMember("value", _String, &smithytraits.XMLName{Name: "Value"})
-
-	QueueDeletedRecently_message = QueueDeletedRecently.AddMember("message", _ExceptionMessage)
-
-	QueueDoesNotExist_message = QueueDoesNotExist.AddMember("message", _ExceptionMessage)
-
-	QueueNameExists_message = QueueNameExists.AddMember("message", _ExceptionMessage)
-
-	_QueueUrlList_member = _QueueUrlList.AddMember("member", _String)
-
-	ReceiptHandleIsInvalid_message = ReceiptHandleIsInvalid.AddMember("message", _ExceptionMessage)
-
-	RequestThrottled_message = RequestThrottled.AddMember("message", _ExceptionMessage)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ExceptionMessage)
-
-	SendMessageBatchRequestEntry_Id = SendMessageBatchRequestEntry.AddMember("Id", _String)
-
-	SendMessageBatchRequestEntry_MessageBody = SendMessageBatchRequestEntry.AddMember("MessageBody", _String)
-
-	SendMessageBatchRequestEntry_DelaySeconds = SendMessageBatchRequestEntry.AddMember("DelaySeconds", _Integer)
-
-	SendMessageBatchRequestEntry_MessageAttributes = SendMessageBatchRequestEntry.AddMember("MessageAttributes", _MessageBodyAttributeMap, &smithytraits.XMLName{Name: "MessageAttribute"},
-		&smithytraits.XMLFlattened{})
-
-	SendMessageBatchRequestEntry_MessageSystemAttributes = SendMessageBatchRequestEntry.AddMember("MessageSystemAttributes", _MessageBodySystemAttributeMap, &smithytraits.XMLName{Name: "MessageSystemAttribute"},
-		&smithytraits.XMLFlattened{})
-
-	SendMessageBatchRequestEntry_MessageDeduplicationId = SendMessageBatchRequestEntry.AddMember("MessageDeduplicationId", _String)
-
-	SendMessageBatchRequestEntry_MessageGroupId = SendMessageBatchRequestEntry.AddMember("MessageGroupId", _String)
-
-	_SendMessageBatchRequestEntryList_member = _SendMessageBatchRequestEntryList.AddMember("member", SendMessageBatchRequestEntry)
-
-	SendMessageBatchResultEntry_Id = SendMessageBatchResultEntry.AddMember("Id", _String)
-
-	SendMessageBatchResultEntry_MessageId = SendMessageBatchResultEntry.AddMember("MessageId", _String)
-
-	SendMessageBatchResultEntry_MD5OfMessageBody = SendMessageBatchResultEntry.AddMember("MD5OfMessageBody", _String)
-
-	SendMessageBatchResultEntry_MD5OfMessageAttributes = SendMessageBatchResultEntry.AddMember("MD5OfMessageAttributes", _String)
-
-	SendMessageBatchResultEntry_MD5OfMessageSystemAttributes = SendMessageBatchResultEntry.AddMember("MD5OfMessageSystemAttributes", _String)
-
-	SendMessageBatchResultEntry_SequenceNumber = SendMessageBatchResultEntry.AddMember("SequenceNumber", _String)
-
-	_SendMessageBatchResultEntryList_member = _SendMessageBatchResultEntryList.AddMember("member", SendMessageBatchResultEntry)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey, &smithytraits.XMLName{Name: "Key"})
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue, &smithytraits.XMLName{Name: "Value"})
-
-	TooManyEntriesInBatchRequest_message = TooManyEntriesInBatchRequest.AddMember("message", _ExceptionMessage)
-
-	UnsupportedOperation_message = UnsupportedOperation.AddMember("message", _ExceptionMessage)
-
-	AddPermissionRequest_QueueUrl = AddPermissionRequest.AddMember("QueueUrl", _String)
-
-	AddPermissionRequest_Label = AddPermissionRequest.AddMember("Label", _String)
-
-	AddPermissionRequest_AWSAccountIds = AddPermissionRequest.AddMember("AWSAccountIds", _AWSAccountIdList, &smithytraits.XMLName{Name: "AWSAccountId"},
-
-		&smithytraits.XMLFlattened{})
-
-	AddPermissionRequest_Actions = AddPermissionRequest.AddMember("Actions", _ActionNameList, &smithytraits.XMLName{Name: "ActionName"},
-
-		&smithytraits.XMLFlattened{})
-
-	CancelMessageMoveTaskRequest_TaskHandle = CancelMessageMoveTaskRequest.AddMember("TaskHandle", _String)
-
-	CancelMessageMoveTaskResult_ApproximateNumberOfMessagesMoved = CancelMessageMoveTaskResult.AddMember("ApproximateNumberOfMessagesMoved", _Long)
-
-	ChangeMessageVisibilityBatchRequest_QueueUrl = ChangeMessageVisibilityBatchRequest.AddMember("QueueUrl", _String)
-
-	ChangeMessageVisibilityBatchRequest_Entries = ChangeMessageVisibilityBatchRequest.AddMember("Entries", _ChangeMessageVisibilityBatchRequestEntryList, &smithytraits.XMLName{Name: "ChangeMessageVisibilityBatchRequestEntry"},
-
-		&smithytraits.XMLFlattened{})
-
-	ChangeMessageVisibilityBatchResult_Successful = ChangeMessageVisibilityBatchResult.AddMember("Successful", _ChangeMessageVisibilityBatchResultEntryList, &smithytraits.XMLName{Name: "ChangeMessageVisibilityBatchResultEntry"},
-
-		&smithytraits.XMLFlattened{})
-
-	ChangeMessageVisibilityBatchResult_Failed = ChangeMessageVisibilityBatchResult.AddMember("Failed", _BatchResultErrorEntryList, &smithytraits.XMLName{Name: "BatchResultErrorEntry"},
-
-		&smithytraits.XMLFlattened{})
-
-	ChangeMessageVisibilityRequest_QueueUrl = ChangeMessageVisibilityRequest.AddMember("QueueUrl", _String)
-
-	ChangeMessageVisibilityRequest_ReceiptHandle = ChangeMessageVisibilityRequest.AddMember("ReceiptHandle", _String)
-
-	ChangeMessageVisibilityRequest_VisibilityTimeout = ChangeMessageVisibilityRequest.AddMember("VisibilityTimeout", _Integer)
-
-	CreateQueueRequest_QueueName = CreateQueueRequest.AddMember("QueueName", _String)
-
-	CreateQueueRequest_Attributes = CreateQueueRequest.AddMember("Attributes", _QueueAttributeMap, &smithytraits.XMLName{Name: "Attribute"},
-		&smithytraits.XMLFlattened{})
-
-	CreateQueueRequest_tags = CreateQueueRequest.AddMember("tags", _TagMap, &smithytraits.XMLName{Name: "Tag"},
-		&smithytraits.XMLFlattened{})
-
-	CreateQueueResult_QueueUrl = CreateQueueResult.AddMember("QueueUrl", _String)
-
-	DeleteMessageBatchRequest_QueueUrl = DeleteMessageBatchRequest.AddMember("QueueUrl", _String)
-
-	DeleteMessageBatchRequest_Entries = DeleteMessageBatchRequest.AddMember("Entries", _DeleteMessageBatchRequestEntryList, &smithytraits.XMLName{Name: "DeleteMessageBatchRequestEntry"},
-
-		&smithytraits.XMLFlattened{})
-
-	DeleteMessageBatchResult_Successful = DeleteMessageBatchResult.AddMember("Successful", _DeleteMessageBatchResultEntryList, &smithytraits.XMLName{Name: "DeleteMessageBatchResultEntry"},
-
-		&smithytraits.XMLFlattened{})
-
-	DeleteMessageBatchResult_Failed = DeleteMessageBatchResult.AddMember("Failed", _BatchResultErrorEntryList, &smithytraits.XMLName{Name: "BatchResultErrorEntry"},
-
-		&smithytraits.XMLFlattened{})
-
-	DeleteMessageRequest_QueueUrl = DeleteMessageRequest.AddMember("QueueUrl", _String)
-
-	DeleteMessageRequest_ReceiptHandle = DeleteMessageRequest.AddMember("ReceiptHandle", _String)
-
-	DeleteQueueRequest_QueueUrl = DeleteQueueRequest.AddMember("QueueUrl", _String)
-
-	GetQueueAttributesRequest_QueueUrl = GetQueueAttributesRequest.AddMember("QueueUrl", _String)
-
-	GetQueueAttributesRequest_AttributeNames = GetQueueAttributesRequest.AddMember("AttributeNames", _AttributeNameList, &smithytraits.XMLName{Name: "AttributeName"},
-		&smithytraits.XMLFlattened{})
-
-	GetQueueAttributesResult_Attributes = GetQueueAttributesResult.AddMember("Attributes", _QueueAttributeMap, &smithytraits.XMLName{Name: "Attribute"},
-		&smithytraits.XMLFlattened{})
-
-	GetQueueUrlRequest_QueueName = GetQueueUrlRequest.AddMember("QueueName", _String)
-
-	GetQueueUrlRequest_QueueOwnerAWSAccountId = GetQueueUrlRequest.AddMember("QueueOwnerAWSAccountId", _String)
-
-	GetQueueUrlResult_QueueUrl = GetQueueUrlResult.AddMember("QueueUrl", _String)
-
-	ListDeadLetterSourceQueuesRequest_QueueUrl = ListDeadLetterSourceQueuesRequest.AddMember("QueueUrl", _String)
-
-	ListDeadLetterSourceQueuesRequest_NextToken = ListDeadLetterSourceQueuesRequest.AddMember("NextToken", _Token)
-
-	ListDeadLetterSourceQueuesRequest_MaxResults = ListDeadLetterSourceQueuesRequest.AddMember("MaxResults", _BoxedInteger)
-
-	ListDeadLetterSourceQueuesResult_queueUrls = ListDeadLetterSourceQueuesResult.AddMember("queueUrls", _QueueUrlList, &smithytraits.XMLName{Name: "QueueUrl"},
-
-		&smithytraits.XMLFlattened{})
-
-	ListDeadLetterSourceQueuesResult_NextToken = ListDeadLetterSourceQueuesResult.AddMember("NextToken", _Token)
-
-	ListMessageMoveTasksRequest_SourceArn = ListMessageMoveTasksRequest.AddMember("SourceArn", _String)
-
-	ListMessageMoveTasksRequest_MaxResults = ListMessageMoveTasksRequest.AddMember("MaxResults", _NullableInteger)
-
-	ListMessageMoveTasksResult_Results = ListMessageMoveTasksResult.AddMember("Results", _ListMessageMoveTasksResultEntryList, &smithytraits.XMLName{Name: "ListMessageMoveTasksResultEntry"},
-		&smithytraits.XMLFlattened{})
-
-	ListQueuesRequest_QueueNamePrefix = ListQueuesRequest.AddMember("QueueNamePrefix", _String)
-
-	ListQueuesRequest_NextToken = ListQueuesRequest.AddMember("NextToken", _Token)
-
-	ListQueuesRequest_MaxResults = ListQueuesRequest.AddMember("MaxResults", _BoxedInteger)
-
-	ListQueuesResult_QueueUrls = ListQueuesResult.AddMember("QueueUrls", _QueueUrlList, &smithytraits.XMLName{Name: "QueueUrl"},
-		&smithytraits.XMLFlattened{})
-
-	ListQueuesResult_NextToken = ListQueuesResult.AddMember("NextToken", _Token)
-
-	ListQueueTagsRequest_QueueUrl = ListQueueTagsRequest.AddMember("QueueUrl", _String)
-
-	ListQueueTagsResult_Tags = ListQueueTagsResult.AddMember("Tags", _TagMap, &smithytraits.XMLName{Name: "Tag"},
-		&smithytraits.XMLFlattened{})
-
-	PurgeQueueRequest_QueueUrl = PurgeQueueRequest.AddMember("QueueUrl", _String)
-
-	ReceiveMessageRequest_QueueUrl = ReceiveMessageRequest.AddMember("QueueUrl", _String)
-
-	ReceiveMessageRequest_AttributeNames = ReceiveMessageRequest.AddMember("AttributeNames", _AttributeNameList, &smithytraits.XMLName{Name: "AttributeName"},
-
-		&smithytraits.XMLFlattened{})
-
-	ReceiveMessageRequest_MessageSystemAttributeNames = ReceiveMessageRequest.AddMember("MessageSystemAttributeNames", _MessageSystemAttributeList, &smithytraits.XMLName{Name: "AttributeName"},
-		&smithytraits.XMLFlattened{})
-
-	ReceiveMessageRequest_MessageAttributeNames = ReceiveMessageRequest.AddMember("MessageAttributeNames", _MessageAttributeNameList, &smithytraits.XMLName{Name: "MessageAttributeName"},
-		&smithytraits.XMLFlattened{})
-
-	ReceiveMessageRequest_MaxNumberOfMessages = ReceiveMessageRequest.AddMember("MaxNumberOfMessages", _Integer)
-
-	ReceiveMessageRequest_VisibilityTimeout = ReceiveMessageRequest.AddMember("VisibilityTimeout", _Integer)
-
-	ReceiveMessageRequest_WaitTimeSeconds = ReceiveMessageRequest.AddMember("WaitTimeSeconds", _Integer)
-
-	ReceiveMessageRequest_ReceiveRequestAttemptId = ReceiveMessageRequest.AddMember("ReceiveRequestAttemptId", _String)
-
-	ReceiveMessageResult_Messages = ReceiveMessageResult.AddMember("Messages", _MessageList, &smithytraits.XMLName{Name: "Message"},
-		&smithytraits.XMLFlattened{})
-
-	RemovePermissionRequest_QueueUrl = RemovePermissionRequest.AddMember("QueueUrl", _String)
-
-	RemovePermissionRequest_Label = RemovePermissionRequest.AddMember("Label", _String)
-
-	SendMessageBatchRequest_QueueUrl = SendMessageBatchRequest.AddMember("QueueUrl", _String)
-
-	SendMessageBatchRequest_Entries = SendMessageBatchRequest.AddMember("Entries", _SendMessageBatchRequestEntryList, &smithytraits.XMLName{Name: "SendMessageBatchRequestEntry"},
-
-		&smithytraits.XMLFlattened{})
-
-	SendMessageBatchResult_Successful = SendMessageBatchResult.AddMember("Successful", _SendMessageBatchResultEntryList, &smithytraits.XMLName{Name: "SendMessageBatchResultEntry"},
-
-		&smithytraits.XMLFlattened{})
-
-	SendMessageBatchResult_Failed = SendMessageBatchResult.AddMember("Failed", _BatchResultErrorEntryList, &smithytraits.XMLName{Name: "BatchResultErrorEntry"},
-
-		&smithytraits.XMLFlattened{})
-
-	SendMessageRequest_QueueUrl = SendMessageRequest.AddMember("QueueUrl", _String)
-
-	SendMessageRequest_MessageBody = SendMessageRequest.AddMember("MessageBody", _String)
-
-	SendMessageRequest_DelaySeconds = SendMessageRequest.AddMember("DelaySeconds", _Integer)
-
-	SendMessageRequest_MessageAttributes = SendMessageRequest.AddMember("MessageAttributes", _MessageBodyAttributeMap, &smithytraits.XMLName{Name: "MessageAttribute"},
-		&smithytraits.XMLFlattened{})
-
-	SendMessageRequest_MessageSystemAttributes = SendMessageRequest.AddMember("MessageSystemAttributes", _MessageBodySystemAttributeMap, &smithytraits.XMLName{Name: "MessageSystemAttribute"},
-		&smithytraits.XMLFlattened{})
-
-	SendMessageRequest_MessageDeduplicationId = SendMessageRequest.AddMember("MessageDeduplicationId", _String)
-
-	SendMessageRequest_MessageGroupId = SendMessageRequest.AddMember("MessageGroupId", _String)
-
-	SendMessageResult_MD5OfMessageBody = SendMessageResult.AddMember("MD5OfMessageBody", _String)
-
-	SendMessageResult_MD5OfMessageAttributes = SendMessageResult.AddMember("MD5OfMessageAttributes", _String)
-
-	SendMessageResult_MD5OfMessageSystemAttributes = SendMessageResult.AddMember("MD5OfMessageSystemAttributes", _String)
-
-	SendMessageResult_MessageId = SendMessageResult.AddMember("MessageId", _String)
-
-	SendMessageResult_SequenceNumber = SendMessageResult.AddMember("SequenceNumber", _String)
-
-	SetQueueAttributesRequest_QueueUrl = SetQueueAttributesRequest.AddMember("QueueUrl", _String)
-
-	SetQueueAttributesRequest_Attributes = SetQueueAttributesRequest.AddMember("Attributes", _QueueAttributeMap, &smithytraits.XMLName{Name: "Attribute"},
-
-		&smithytraits.XMLFlattened{})
-
-	StartMessageMoveTaskRequest_SourceArn = StartMessageMoveTaskRequest.AddMember("SourceArn", _String)
-
-	StartMessageMoveTaskRequest_DestinationArn = StartMessageMoveTaskRequest.AddMember("DestinationArn", _String)
-
-	StartMessageMoveTaskRequest_MaxNumberOfMessagesPerSecond = StartMessageMoveTaskRequest.AddMember("MaxNumberOfMessagesPerSecond", _NullableInteger)
-
-	StartMessageMoveTaskResult_TaskHandle = StartMessageMoveTaskResult.AddMember("TaskHandle", _String)
-
-	TagQueueRequest_QueueUrl = TagQueueRequest.AddMember("QueueUrl", _String)
-
-	TagQueueRequest_Tags = TagQueueRequest.AddMember("Tags", _TagMap, &smithytraits.XMLName{Name: "Tag"},
-
-		&smithytraits.XMLFlattened{})
-
-	UntagQueueRequest_QueueUrl = UntagQueueRequest.AddMember("QueueUrl", _String)
-
-	UntagQueueRequest_TagKeys = UntagQueueRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.XMLName{Name: "TagKey"},
-
-		&smithytraits.XMLFlattened{})
-
+const ns = "com.amazonaws.sqs"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ebvrj,
+	eGok3,
+	e0LFH,
+	efXcs,
+	epKcK,
+	eVEAF,
+	esYQJ,
+	eYuqA,
+	elGm2,
+	eVGBT,
+	eMDRY,
+	eWXWM,
+	eMqti,
+	eQiIa,
+	eeLW3,
+	eT1Jc,
+	eVMAz,
+	eIkcY,
+	e2En7,
+	eWr00,
+	enAc5,
+	edJzD,
+	elxsU,
+	eGYSc,
+	eXv38, ee6x8,
+	ecLaM, eUqyg,
+	ecZpI, ejWhw,
+	ekvy8, e3Hcw,
+	eMNOr, e5kMK,
+	eHMYB, eR0sK, eM4Yd, ef92J, eHrpp,
+	e0JPV, eLlcH,
+	em6Ad,
+	eGNbh, e7AoM,
+	eQ92R,
+	ewf9F,
+	eXf7l, emWai, efdSv, el2lI,
+	eKRZL, eVVBw,
+	eqJgi, evvQx,
+	e6s4g, e6zzf,
+	eiFDx, eoovH, em3Vo,
+	eM6ra, ePodC,
+	e8zqN, eZSys,
+	eOpDe, e6kZ2,
+	eYAHO, e6B1l,
+	e9iqi,
+	eaffA,
+	eS2Yl, elapy,
+	eTNKL, eT92F,
+	ekPCG, euh9P,
+	eJxqo, eFhyH,
+	eKu42,
+	ebe6l, eLNn3,
+	evsVV, exqY4,
+	eUMls, eE4V6,
+	eP1G4, emu84,
+	e6QtG, eWhDU,
+	eqb7P, eNIaW,
+	eiiyT, e14IU,
+	eyoJr, e0flQ,
+	eCjUD, eiBk7,
+	e5JNC, enUwk, ewtBm, e9ubB, eV2X7, erXog, eztDy, eU8lo, ehOTz, ekAxO,
+	eE02K, ecQf8,
+	ehAv0,
+	e5Cct, ewe2f, eAjgx, eJQJV, eazIC, eujAn, exCNm, e5otE,
+	ecDPI,
+	eoUWh, eqVqY,
+	edk9r, eA4M3, e9q3N, eVtMK, eFmz2, em2SJ,
+	eUe1W, eIk8a, ej5Up,
+	eDxA6, eVK60, e0Tnm,
+	e4bAA, eXV8b,
+	eno2g,
+	eJuKP, eMVrj,
+	e1APw, ebi3K, eIVYn,
+	eV1lT, eobIF, e2czr, eO7a3, eMsie, eCrki, ez5AN, eLoLD, esrRo, ePcML, eR68N,
+	eVWaJ, eJqT3,
+	eVDin, eR9el, eYWQ2, exMl0, e0jE1, emOT5,
+	edvhv,
+	engWi,
+	eDz6p, eFkIN,
+	epcmm, eNTik,
+	eYXqk, eJrrL, emoAQ,
+	eICU1, eWwyd, e01Nr, eyOAA, eO8La, eUx4z, enTOF, eJB1E, e2iVf, emzWQ, edV8v, eflbS, eWeYl, epHla, eIxgA, emzGk, eFCyn, edwHW, eBwlk, enLnH, e1lX6, evhjw, e19Cl,
+	euH3N, evaGX,
+	ewh5e, ejmtb,
+	eIDiZ, elzC4,
+	e3TmI, eiP1W,
+	eb7Rz, eniHU,
+	eeEqX, e1ibV,
+	evunP, ezfzD,
+	eXOQw, e2Y9X, eFhKE, e6Vrc, eHvv5, eL6wK, ephHU, eXOUJ,
+	ej7Zk, evAGA,
+	eo8Rg, e4LJc, e3Drs, eL09t, ed0py, eCCZh, e6GQu,
+	egZNv, eAAh0,
+	eLdlk,
+	e8AwC, eC1Gl,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eu3R1,
+	exs59, e4quM,
+	eS70k, egEuj,
+	eTXXT, ewb41, eiieV, eJ1Wh, ecaKF,
+	eYsZo, ep189,
+	eVoq5, etkwP,
+	ei5qi, eeu7z, e7fuh,
+	eXKiV, e4VmB, eFWTY,
+	eS0hB, e3ZP9, eU35A, ezTdH,
+	erLzo, emDTy, eRWxa, eNHiK,
+	eFQlJ, e16sA,
+	ejJYn, eBEw5, e31m5,
+	ef0tW, erCm0, e4paz,
+	etg7U, edwar, ev3PE,
+	ezn1T, efElQ,
+	ejOf3, eAH81, e5XSe,
+	eVStA, e4I0G,
+	e8RjG, eCWzV, egPB8,
+	eTa5O, eyghU,
+	eEC5u, eGD3B, ecaR4, eGTGx,
+	el1Du, eR9LY, eGyDd,
+	e8mwZ, eQ3ET, eQEUq,
+	eKucY, eYriL,
+	eibIV, ek5xJ, eDlrw, egJOV,
+	epHgP, ekJHD, e80lp,
+	eUHgs, efdCh,
+	eSc6m, e3pWP,
+	epqiO, ezRuA,
+	eDhba, eYxhx, eILR4, eshxF, eUQsv, eL0Mz, eLwPL, e7y8d, eoBIH,
+	eusAZ, e5XIO,
+	eq3VV, eFeRI, evhMs,
+	e7SPR, eYuwp, eUGlP,
+	ehvbB, el3R1, eoAuR,
+	eKOSc, ejtoZ, eR7o9, eme6o, efysH, eWLio, ebW13, echQf,
+	eMrlP, e40mG, eKNEY, ezyQN, eUKyV, ebONb,
+	eHBJ6, eLSy8, ej8J8,
+	eCePP, ee7Lv, eKOcD, eMNuQ,
+	end1Q, eZxKA,
+	eitgA, eAADU, eNGIG,
+	ewPcN, egTGi, ev7FZ smithy.SchemaExtensions
+
+var ibvrj = n("AddPermission")
+var iGok3 = n("CancelMessageMoveTask")
+var i0LFH = n("ChangeMessageVisibility")
+var ifXcs = n("ChangeMessageVisibilityBatch")
+var ipKcK = n("CreateQueue")
+var iVEAF = n("DeleteMessage")
+var isYQJ = n("DeleteMessageBatch")
+var iYuqA = n("DeleteQueue")
+var ilGm2 = n("GetQueueAttributes")
+var iVGBT = n("GetQueueUrl")
+var iMDRY = n("ListDeadLetterSourceQueues")
+var iWXWM = n("ListMessageMoveTasks")
+var iMqti = n("ListQueues")
+var iQiIa = n("ListQueueTags")
+var ieLW3 = n("PurgeQueue")
+var iT1Jc = n("ReceiveMessage")
+var iVMAz = n("RemovePermission")
+var iIkcY = n("SendMessage")
+var i2En7 = n("SendMessageBatch")
+var iWr00 = n("SetQueueAttributes")
+var inAc5 = n("StartMessageMoveTask")
+var idJzD = n("TagQueue")
+var ilxsU = n("UntagQueue")
+var iGYSc = n("AmazonSQS")
+var iXv38 = n("ActionNameList")
+var icLaM = n("AttributeNameList")
+var icZpI = n("AWSAccountIdList")
+var ikvy8 = n("BatchEntryIdsNotDistinct")
+var iMNOr = n("BatchRequestTooLong")
+var iHMYB = n("BatchResultErrorEntry")
+var i0JPV = n("BatchResultErrorEntryList")
+var im6Ad = n("Binary")
+var iGNbh = n("BinaryList")
+var iQ92R = n("Boolean")
+var iwf9F = n("BoxedInteger")
+var iXf7l = n("ChangeMessageVisibilityBatchRequestEntry")
+var iKRZL = n("ChangeMessageVisibilityBatchRequestEntryList")
+var iqJgi = n("ChangeMessageVisibilityBatchResultEntry")
+var i6s4g = n("ChangeMessageVisibilityBatchResultEntryList")
+var iiFDx = n("DeleteMessageBatchRequestEntry")
+var iM6ra = n("DeleteMessageBatchRequestEntryList")
+var i8zqN = n("DeleteMessageBatchResultEntry")
+var iOpDe = n("DeleteMessageBatchResultEntryList")
+var iYAHO = n("EmptyBatchRequest")
+var i9iqi = n("ExceptionMessage")
+var iaffA = n("Integer")
+var iS2Yl = n("InvalidAddress")
+var iTNKL = n("InvalidAttributeName")
+var ikPCG = n("InvalidAttributeValue")
+var iJxqo = n("InvalidBatchEntryId")
+var iKu42 = n("InvalidIdFormat")
+var ibe6l = n("InvalidMessageContents")
+var ivsVV = n("InvalidSecurity")
+var iUMls = n("KmsAccessDenied")
+var iP1G4 = n("KmsDisabled")
+var i6QtG = n("KmsInvalidKeyUsage")
+var iqb7P = n("KmsInvalidState")
+var iiiyT = n("KmsNotFound")
+var iyoJr = n("KmsOptInRequired")
+var iCjUD = n("KmsThrottled")
+var i5JNC = n("ListMessageMoveTasksResultEntry")
+var iE02K = n("ListMessageMoveTasksResultEntryList")
+var ihAv0 = n("Long")
+var i5Cct = n("Message")
+var icDPI = n("MessageAttributeName")
+var ioUWh = n("MessageAttributeNameList")
+var idk9r = n("MessageAttributeValue")
+var iUe1W = n("MessageBodyAttributeMap")
+var iDxA6 = n("MessageBodySystemAttributeMap")
+var i4bAA = n("MessageList")
+var ino2g = n("MessageNotInflight")
+var iJuKP = n("MessageSystemAttributeList")
+var i1APw = n("MessageSystemAttributeMap")
+var iV1lT = n("MessageSystemAttributeName")
+var iVWaJ = n("MessageSystemAttributeNameForSends")
+var iVDin = n("MessageSystemAttributeValue")
+var idvhv = n("NullableInteger")
+var ingWi = n("NullableLong")
+var iDz6p = n("OverLimit")
+var ipcmm = n("PurgeQueueInProgress")
+var iYXqk = n("QueueAttributeMap")
+var iICU1 = n("QueueAttributeName")
+var iuH3N = n("QueueDeletedRecently")
+var iwh5e = n("QueueDoesNotExist")
+var iIDiZ = n("QueueNameExists")
+var i3TmI = n("QueueUrlList")
+var ib7Rz = n("ReceiptHandleIsInvalid")
+var ieEqX = n("RequestThrottled")
+var ivunP = n("ResourceNotFoundException")
+var iXOQw = n("SendMessageBatchRequestEntry")
+var ij7Zk = n("SendMessageBatchRequestEntryList")
+var io8Rg = n("SendMessageBatchResultEntry")
+var igZNv = n("SendMessageBatchResultEntryList")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iu3R1 = n("Token")
+var ixs59 = n("TooManyEntriesInBatchRequest")
+var iS70k = n("UnsupportedOperation")
+var iTXXT = n("AddPermissionRequest")
+var iYsZo = n("CancelMessageMoveTaskRequest")
+var iVoq5 = n("CancelMessageMoveTaskResult")
+var ii5qi = n("ChangeMessageVisibilityBatchRequest")
+var iXKiV = n("ChangeMessageVisibilityBatchResult")
+var iS0hB = n("ChangeMessageVisibilityRequest")
+var irLzo = n("CreateQueueRequest")
+var iFQlJ = n("CreateQueueResult")
+var ijJYn = n("DeleteMessageBatchRequest")
+var if0tW = n("DeleteMessageBatchResult")
+var itg7U = n("DeleteMessageRequest")
+var izn1T = n("DeleteQueueRequest")
+var ijOf3 = n("GetQueueAttributesRequest")
+var iVStA = n("GetQueueAttributesResult")
+var i8RjG = n("GetQueueUrlRequest")
+var iTa5O = n("GetQueueUrlResult")
+var iEC5u = n("ListDeadLetterSourceQueuesRequest")
+var il1Du = n("ListDeadLetterSourceQueuesResult")
+var i8mwZ = n("ListMessageMoveTasksRequest")
+var iKucY = n("ListMessageMoveTasksResult")
+var iibIV = n("ListQueuesRequest")
+var ipHgP = n("ListQueuesResult")
+var iUHgs = n("ListQueueTagsRequest")
+var iSc6m = n("ListQueueTagsResult")
+var ipqiO = n("PurgeQueueRequest")
+var iDhba = n("ReceiveMessageRequest")
+var iusAZ = n("ReceiveMessageResult")
+var iq3VV = n("RemovePermissionRequest")
+var i7SPR = n("SendMessageBatchRequest")
+var ihvbB = n("SendMessageBatchResult")
+var iKOSc = n("SendMessageRequest")
+var iMrlP = n("SendMessageResult")
+var iHBJ6 = n("SetQueueAttributesRequest")
+var iCePP = n("StartMessageMoveTaskRequest")
+var ind1Q = n("StartMessageMoveTaskResult")
+var iitgA = n("TagQueueRequest")
+var iwPcN = n("UntagQueueRequest")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.AWSQueryCompatible{}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.BatchEntryIdsNotDistinct",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.BatchRequestTooLong",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "BinaryListValue"}}, DirectMask: 0x8}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.EmptyBatchRequest",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidAddress",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t7 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.InvalidBatchEntryId",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSecurity",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMS.AccessDeniedException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMS.DisabledException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMS.InvalidKeyUsageException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMS.InvalidStateException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMS.NotFoundException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMS.OptInRequired",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMS.ThrottlingException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Attribute"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "MessageAttribute"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "StringListValue"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "BinaryListValue"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Name"}}, DirectMask: 0x8}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Value"}}, DirectMask: 0x8}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.MessageNotInflight",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OverLimit",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.PurgeQueueInProgress",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.QueueDeletedRecently",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.NonExistentQueue",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "QueueAlreadyExists",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ReceiptHandleIsInvalid",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "RequestThrottled",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "MessageSystemAttribute"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "StringListValue"}}, DirectMask: 0x8}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Key"}}, DirectMask: 0x8}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.TooManyEntriesInBatchRequest",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AWS.SimpleQueueService.UnsupportedOperation",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "AWSAccountId"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ActionName"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ChangeMessageVisibilityBatchRequestEntry"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ChangeMessageVisibilityBatchResultEntry"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "BatchResultErrorEntry"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Tag"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "DeleteMessageBatchRequestEntry"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "DeleteMessageBatchResultEntry"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "AttributeName"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "QueueUrl"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ListMessageMoveTasksResult"}}, DirectMask: 0x8}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ListMessageMoveTasksResultEntry"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "MessageAttributeName"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Message"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "SendMessageBatchRequestEntry"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "SendMessageBatchResultEntry"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "TagKey"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+
+var mXv38 = l(&se6x8)
+var mcLaM = l(&sUqyg)
+var mcZpI = l(&sjWhw)
+var mkvy8 = l(&s3Hcw)
+var mMNOr = l(&s5kMK)
+var mHMYB = l(&sR0sK, &sM4Yd, &sf92J, &sHrpp)
+var m0JPV = l(&sLlcH)
+var mGNbh = l(&s7AoM)
+var mXf7l = l(&smWai, &sfdSv, &sl2lI)
+var mKRZL = l(&sVVBw)
+var mqJgi = l(&svvQx)
+var m6s4g = l(&s6zzf)
+var miFDx = l(&soovH, &sm3Vo)
+var mM6ra = l(&sPodC)
+var m8zqN = l(&sZSys)
+var mOpDe = l(&s6kZ2)
+var mYAHO = l(&s6B1l)
+var mS2Yl = l(&slapy)
+var mTNKL = l(&sT92F)
+var mkPCG = l(&suh9P)
+var mJxqo = l(&sFhyH)
+var mbe6l = l(&sLNn3)
+var mvsVV = l(&sxqY4)
+var mUMls = l(&sE4V6)
+var mP1G4 = l(&smu84)
+var m6QtG = l(&sWhDU)
+var mqb7P = l(&sNIaW)
+var miiyT = l(&s14IU)
+var myoJr = l(&s0flQ)
+var mCjUD = l(&siBk7)
+var m5JNC = lh(&h5JNC, &snUwk, &swtBm, &s9ubB, &sV2X7, &srXog, &sztDy, &sU8lo, &shOTz, &skAxO)
+var mE02K = l(&scQf8)
+var m5Cct = l(&swe2f, &sAjgx, &sJQJV, &sazIC, &sujAn, &sxCNm, &s5otE)
+var moUWh = l(&sqVqY)
+var mdk9r = l(&sA4M3, &s9q3N, &sVtMK, &sFmz2, &sm2SJ)
+var mUe1W = l(&sIk8a, &sj5Up)
+var mDxA6 = l(&sVK60, &s0Tnm)
+var m4bAA = l(&sXV8b)
+var mJuKP = l(&sMVrj)
+var m1APw = l(&sbi3K, &sIVYn)
+var mV1lT = lh(&hV1lT, &sobIF, &s2czr, &sO7a3, &sMsie, &sCrki, &sz5AN, &sLoLD, &ssrRo, &sPcML, &sR68N)
+var mVWaJ = l(&sJqT3)
+var mVDin = l(&sR9el, &sYWQ2, &sxMl0, &s0jE1, &smOT5)
+var mDz6p = l(&sFkIN)
+var mpcmm = l(&sNTik)
+var mYXqk = l(&sJrrL, &smoAQ)
+var mICU1 = lh(&hICU1, &sWwyd, &s01Nr, &syOAA, &sO8La, &sUx4z, &snTOF, &sJB1E, &s2iVf, &smzWQ, &sdV8v, &sflbS, &sWeYl, &spHla, &sIxgA, &smzGk, &sFCyn, &sdwHW, &sBwlk, &snLnH, &s1lX6, &svhjw, &s19Cl)
+var muH3N = l(&svaGX)
+var mwh5e = l(&sjmtb)
+var mIDiZ = l(&slzC4)
+var m3TmI = l(&siP1W)
+var mb7Rz = l(&sniHU)
+var meEqX = l(&s1ibV)
+var mvunP = l(&szfzD)
+var mXOQw = l(&s2Y9X, &sFhKE, &s6Vrc, &sHvv5, &sL6wK, &sphHU, &sXOUJ)
+var mj7Zk = l(&svAGA)
+var mo8Rg = l(&s4LJc, &s3Drs, &sL09t, &sd0py, &sCCZh, &s6GQu)
+var mgZNv = l(&sAAh0)
+var m8AwC = l(&sC1Gl)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mxs59 = l(&s4quM)
+var mS70k = l(&sgEuj)
+var mTXXT = l(&swb41, &siieV, &sJ1Wh, &scaKF)
+var mYsZo = l(&sp189)
+var mVoq5 = l(&stkwP)
+var mi5qi = l(&seu7z, &s7fuh)
+var mXKiV = l(&s4VmB, &sFWTY)
+var mS0hB = l(&s3ZP9, &sU35A, &szTdH)
+var mrLzo = l(&smDTy, &sRWxa, &sNHiK)
+var mFQlJ = l(&s16sA)
+var mjJYn = l(&sBEw5, &s31m5)
+var mf0tW = l(&srCm0, &s4paz)
+var mtg7U = l(&sdwar, &sv3PE)
+var mzn1T = l(&sfElQ)
+var mjOf3 = l(&sAH81, &s5XSe)
+var mVStA = l(&s4I0G)
+var m8RjG = l(&sCWzV, &sgPB8)
+var mTa5O = l(&syghU)
+var mEC5u = l(&sGD3B, &scaR4, &sGTGx)
+var ml1Du = l(&sR9LY, &sGyDd)
+var m8mwZ = l(&sQ3ET, &sQEUq)
+var mKucY = l(&sYriL)
+var mibIV = l(&sk5xJ, &sDlrw, &sgJOV)
+var mpHgP = l(&skJHD, &s80lp)
+var mUHgs = l(&sfdCh)
+var mSc6m = l(&s3pWP)
+var mpqiO = l(&szRuA)
+var mDhba = l(&sYxhx, &sILR4, &sshxF, &sUQsv, &sL0Mz, &sLwPL, &s7y8d, &soBIH)
+var musAZ = l(&s5XIO)
+var mq3VV = l(&sFeRI, &svhMs)
+var m7SPR = l(&sYuwp, &sUGlP)
+var mhvbB = l(&sl3R1, &soAuR)
+var mKOSc = l(&sjtoZ, &sR7o9, &sme6o, &sfysH, &sWLio, &sbW13, &schQf)
+var mMrlP = l(&s40mG, &sKNEY, &szyQN, &sUKyV, &sbONb)
+var mHBJ6 = l(&sLSy8, &sj8J8)
+var mCePP = l(&se7Lv, &sKOcD, &sMNuQ)
+var mnd1Q = l(&sZxKA)
+var mitgA = l(&sAADU, &sNGIG)
+var mwPcN = l(&sgTGi, &sv7FZ)
+
+var h5JNC = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	5, 1, 0, 0, 2, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 7, 0, 0,
+	0, 0, 0, 0, 8, 6, 0, 0,
+}}
+var hV1lT = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	8, 0, 0, 0, 0, 10, 3, 0, 0, 4, 0, 0, 6, 0, 5, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+	0, 9, 0, 0, 0, 7, 2, 0,
+}}
+var hICU1 = smithy.MemberHash{Seed: 218, Slots: []uint16{
+	17, 0, 0, 0, 11, 15, 16, 2, 12, 0, 0, 0, 0, 0, 18, 19, 0, 14, 0, 0, 21, 0, 0, 0,
+	0, 13, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 3, 4, 20, 1, 0,
+	0, 5, 6, 0, 7, 0, 0, 0, 0, 22, 0, 0, 0, 0, 8, 0,
+}}
+
+var sbvrj = s(&ibvrj, nil, nil, kO, &ebvrj)
+var sGok3 = s(&iGok3, nil, nil, kO, &eGok3)
+var s0LFH = s(&i0LFH, nil, nil, kO, &e0LFH)
+var sfXcs = s(&ifXcs, nil, nil, kO, &efXcs)
+var spKcK = s(&ipKcK, nil, nil, kO, &epKcK)
+var sVEAF = s(&iVEAF, nil, nil, kO, &eVEAF)
+var ssYQJ = s(&isYQJ, nil, nil, kO, &esYQJ)
+var sYuqA = s(&iYuqA, nil, nil, kO, &eYuqA)
+var slGm2 = s(&ilGm2, nil, nil, kO, &elGm2)
+var sVGBT = s(&iVGBT, nil, nil, kO, &eVGBT)
+var sMDRY = s(&iMDRY, nil, nil, kO, &eMDRY)
+var sWXWM = s(&iWXWM, nil, nil, kO, &eWXWM)
+var sMqti = s(&iMqti, nil, nil, kO, &eMqti)
+var sQiIa = s(&iQiIa, nil, nil, kO, &eQiIa)
+var seLW3 = s(&ieLW3, nil, nil, kO, &eeLW3)
+var sT1Jc = s(&iT1Jc, nil, nil, kO, &eT1Jc)
+var sVMAz = s(&iVMAz, nil, nil, kO, &eVMAz)
+var sIkcY = s(&iIkcY, nil, nil, kO, &eIkcY)
+var s2En7 = s(&i2En7, nil, nil, kO, &e2En7)
+var sWr00 = s(&iWr00, nil, nil, kO, &eWr00)
+var snAc5 = s(&inAc5, nil, nil, kO, &enAc5)
+var sdJzD = s(&idJzD, nil, nil, kO, &edJzD)
+var slxsU = s(&ilxsU, nil, nil, kO, &elxsU)
+var sGYSc = s(&iGYSc, nil, &t1, kV, &eGYSc)
+var sXv38 = s(&iXv38, &mXv38, nil, kL, &eXv38)
+var se6x8 = f("member", &iLdlk, nil, nil, ks, &ee6x8)
+var scLaM = s(&icLaM, &mcLaM, nil, kL, &ecLaM)
+var sUqyg = f("member", &iICU1, &mICU1, nil, ke, &eUqyg)
+var scZpI = s(&icZpI, &mcZpI, nil, kL, &ecZpI)
+var sjWhw = f("member", &iLdlk, nil, nil, ks, &ejWhw)
+var skvy8 = s(&ikvy8, &mkvy8, &t2, kT, &ekvy8)
+var s3Hcw = f("message", &i9iqi, nil, nil, ks, &e3Hcw)
+var sMNOr = s(&iMNOr, &mMNOr, &t3, kT, &eMNOr)
+var s5kMK = f("message", &i9iqi, nil, nil, ks, &e5kMK)
+var sHMYB = s(&iHMYB, &mHMYB, nil, kT, &eHMYB)
+var sR0sK = f("Id", &iLdlk, nil, nil, ks, &eR0sK)
+var sM4Yd = f("SenderFault", &iQ92R, nil, nil, kz, &eM4Yd)
+var sf92J = f("Code", &iLdlk, nil, nil, ks, &ef92J)
+var sHrpp = f("Message", &iLdlk, nil, nil, ks, &eHrpp)
+var s0JPV = s(&i0JPV, &m0JPV, nil, kL, &e0JPV)
+var sLlcH = f("member", &iHMYB, &mHMYB, nil, kT, &eLlcH)
+var sm6Ad = s(&im6Ad, nil, nil, kb, &em6Ad)
+var sGNbh = s(&iGNbh, &mGNbh, nil, kL, &eGNbh)
+var s7AoM = f("member", &im6Ad, nil, &t4, kb, &e7AoM)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var swf9F = s(&iwf9F, nil, nil, ki, &ewf9F)
+var sXf7l = s(&iXf7l, &mXf7l, nil, kT, &eXf7l)
+var smWai = f("Id", &iLdlk, nil, nil, ks, &emWai)
+var sfdSv = f("ReceiptHandle", &iLdlk, nil, nil, ks, &efdSv)
+var sl2lI = f("VisibilityTimeout", &iaffA, nil, nil, ki, &el2lI)
+var sKRZL = s(&iKRZL, &mKRZL, nil, kL, &eKRZL)
+var sVVBw = f("member", &iXf7l, &mXf7l, nil, kT, &eVVBw)
+var sqJgi = s(&iqJgi, &mqJgi, nil, kT, &eqJgi)
+var svvQx = f("Id", &iLdlk, nil, nil, ks, &evvQx)
+var s6s4g = s(&i6s4g, &m6s4g, nil, kL, &e6s4g)
+var s6zzf = f("member", &iqJgi, &mqJgi, nil, kT, &e6zzf)
+var siFDx = s(&iiFDx, &miFDx, nil, kT, &eiFDx)
+var soovH = f("Id", &iLdlk, nil, nil, ks, &eoovH)
+var sm3Vo = f("ReceiptHandle", &iLdlk, nil, nil, ks, &em3Vo)
+var sM6ra = s(&iM6ra, &mM6ra, nil, kL, &eM6ra)
+var sPodC = f("member", &iiFDx, &miFDx, nil, kT, &ePodC)
+var s8zqN = s(&i8zqN, &m8zqN, nil, kT, &e8zqN)
+var sZSys = f("Id", &iLdlk, nil, nil, ks, &eZSys)
+var sOpDe = s(&iOpDe, &mOpDe, nil, kL, &eOpDe)
+var s6kZ2 = f("member", &i8zqN, &m8zqN, nil, kT, &e6kZ2)
+var sYAHO = s(&iYAHO, &mYAHO, &t5, kT, &eYAHO)
+var s6B1l = f("message", &i9iqi, nil, nil, ks, &e6B1l)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sS2Yl = s(&iS2Yl, &mS2Yl, &t6, kT, &eS2Yl)
+var slapy = f("message", &i9iqi, nil, nil, ks, &elapy)
+var sTNKL = s(&iTNKL, &mTNKL, &t7, kT, &eTNKL)
+var sT92F = f("message", &i9iqi, nil, nil, ks, &eT92F)
+var skPCG = s(&ikPCG, &mkPCG, &t7, kT, &ekPCG)
+var suh9P = f("message", &i9iqi, nil, nil, ks, &euh9P)
+var sJxqo = s(&iJxqo, &mJxqo, &t8, kT, &eJxqo)
+var sFhyH = f("message", &i9iqi, nil, nil, ks, &eFhyH)
+var sKu42 = s(&iKu42, nil, &t7, kT, &eKu42)
+var sbe6l = s(&ibe6l, &mbe6l, &t7, kT, &ebe6l)
+var sLNn3 = f("message", &i9iqi, nil, nil, ks, &eLNn3)
+var svsVV = s(&ivsVV, &mvsVV, &t9, kT, &evsVV)
+var sxqY4 = f("message", &i9iqi, nil, nil, ks, &exqY4)
+var sUMls = s(&iUMls, &mUMls, &t10, kT, &eUMls)
+var sE4V6 = f("message", &i9iqi, nil, nil, ks, &eE4V6)
+var sP1G4 = s(&iP1G4, &mP1G4, &t11, kT, &eP1G4)
+var smu84 = f("message", &i9iqi, nil, nil, ks, &emu84)
+var s6QtG = s(&i6QtG, &m6QtG, &t12, kT, &e6QtG)
+var sWhDU = f("message", &i9iqi, nil, nil, ks, &eWhDU)
+var sqb7P = s(&iqb7P, &mqb7P, &t13, kT, &eqb7P)
+var sNIaW = f("message", &i9iqi, nil, nil, ks, &eNIaW)
+var siiyT = s(&iiiyT, &miiyT, &t14, kT, &eiiyT)
+var s14IU = f("message", &i9iqi, nil, nil, ks, &e14IU)
+var syoJr = s(&iyoJr, &myoJr, &t15, kT, &eyoJr)
+var s0flQ = f("message", &i9iqi, nil, nil, ks, &e0flQ)
+var sCjUD = s(&iCjUD, &mCjUD, &t16, kT, &eCjUD)
+var siBk7 = f("message", &i9iqi, nil, nil, ks, &eiBk7)
+var s5JNC = s(&i5JNC, &m5JNC, nil, kT, &e5JNC)
+var snUwk = f("TaskHandle", &iLdlk, nil, nil, ks, &enUwk)
+var swtBm = f("Status", &iLdlk, nil, nil, ks, &ewtBm)
+var s9ubB = f("SourceArn", &iLdlk, nil, nil, ks, &e9ubB)
+var sV2X7 = f("DestinationArn", &iLdlk, nil, nil, ks, &eV2X7)
+var srXog = f("MaxNumberOfMessagesPerSecond", &idvhv, nil, nil, ki, &erXog)
+var sztDy = f("ApproximateNumberOfMessagesMoved", &ihAv0, nil, nil, kl, &eztDy)
+var sU8lo = f("ApproximateNumberOfMessagesToMove", &ingWi, nil, nil, kl, &eU8lo)
+var shOTz = f("FailureReason", &iLdlk, nil, nil, ks, &ehOTz)
+var skAxO = f("StartedTimestamp", &ihAv0, nil, nil, kl, &ekAxO)
+var sE02K = s(&iE02K, &mE02K, nil, kL, &eE02K)
+var scQf8 = f("member", &i5JNC, &m5JNC, nil, kT, &ecQf8)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var s5Cct = s(&i5Cct, &m5Cct, nil, kT, &e5Cct)
+var swe2f = f("MessageId", &iLdlk, nil, nil, ks, &ewe2f)
+var sAjgx = f("ReceiptHandle", &iLdlk, nil, nil, ks, &eAjgx)
+var sJQJV = f("MD5OfBody", &iLdlk, nil, nil, ks, &eJQJV)
+var sazIC = f("Body", &iLdlk, nil, nil, ks, &eazIC)
+var sujAn = f("Attributes", &i1APw, &m1APw, &t17, kM, &eujAn)
+var sxCNm = f("MD5OfMessageAttributes", &iLdlk, nil, nil, ks, &exCNm)
+var s5otE = f("MessageAttributes", &iUe1W, &mUe1W, &t18, kM, &e5otE)
+var scDPI = s(&icDPI, nil, nil, ks, &ecDPI)
+var soUWh = s(&ioUWh, &moUWh, nil, kL, &eoUWh)
+var sqVqY = f("member", &icDPI, nil, nil, ks, &eqVqY)
+var sdk9r = s(&idk9r, &mdk9r, nil, kT, &edk9r)
+var sA4M3 = f("StringValue", &iLdlk, nil, nil, ks, &eA4M3)
+var s9q3N = f("BinaryValue", &im6Ad, nil, nil, kb, &e9q3N)
+var sVtMK = f("StringListValues", &i8AwC, &m8AwC, &t19, kL, &eVtMK)
+var sFmz2 = f("BinaryListValues", &iGNbh, &mGNbh, &t20, kL, &eFmz2)
+var sm2SJ = f("DataType", &iLdlk, nil, nil, ks, &em2SJ)
+var sUe1W = s(&iUe1W, &mUe1W, nil, kM, &eUe1W)
+var sIk8a = f("key", &iLdlk, nil, &t21, ks, &eIk8a)
+var sj5Up = f("value", &idk9r, &mdk9r, &t22, kT, &ej5Up)
+var sDxA6 = s(&iDxA6, &mDxA6, nil, kM, &eDxA6)
+var sVK60 = f("key", &iVWaJ, &mVWaJ, &t21, ke, &eVK60)
+var s0Tnm = f("value", &iVDin, &mVDin, &t22, kT, &e0Tnm)
+var s4bAA = s(&i4bAA, &m4bAA, nil, kL, &e4bAA)
+var sXV8b = f("member", &i5Cct, &m5Cct, nil, kT, &eXV8b)
+var sno2g = s(&ino2g, nil, &t23, kT, &eno2g)
+var sJuKP = s(&iJuKP, &mJuKP, nil, kL, &eJuKP)
+var sMVrj = f("member", &iV1lT, &mV1lT, nil, ke, &eMVrj)
+var s1APw = s(&i1APw, &m1APw, nil, kM, &e1APw)
+var sbi3K = f("key", &iV1lT, &mV1lT, &t21, ke, &ebi3K)
+var sIVYn = f("value", &iLdlk, nil, &t22, ks, &eIVYn)
+var sV1lT = s(&iV1lT, &mV1lT, nil, ke, &eV1lT)
+var sobIF = f("All", &pUnit, nil, nil, kT, &eobIF)
+var s2czr = f("SenderId", &pUnit, nil, nil, kT, &e2czr)
+var sO7a3 = f("SentTimestamp", &pUnit, nil, nil, kT, &eO7a3)
+var sMsie = f("ApproximateReceiveCount", &pUnit, nil, nil, kT, &eMsie)
+var sCrki = f("ApproximateFirstReceiveTimestamp", &pUnit, nil, nil, kT, &eCrki)
+var sz5AN = f("SequenceNumber", &pUnit, nil, nil, kT, &ez5AN)
+var sLoLD = f("MessageDeduplicationId", &pUnit, nil, nil, kT, &eLoLD)
+var ssrRo = f("MessageGroupId", &pUnit, nil, nil, kT, &esrRo)
+var sPcML = f("AWSTraceHeader", &pUnit, nil, nil, kT, &ePcML)
+var sR68N = f("DeadLetterQueueSourceArn", &pUnit, nil, nil, kT, &eR68N)
+var sVWaJ = s(&iVWaJ, &mVWaJ, nil, ke, &eVWaJ)
+var sJqT3 = f("AWSTraceHeader", &pUnit, nil, nil, kT, &eJqT3)
+var sVDin = s(&iVDin, &mVDin, nil, kT, &eVDin)
+var sR9el = f("StringValue", &iLdlk, nil, nil, ks, &eR9el)
+var sYWQ2 = f("BinaryValue", &im6Ad, nil, nil, kb, &eYWQ2)
+var sxMl0 = f("StringListValues", &i8AwC, &m8AwC, &t19, kL, &exMl0)
+var s0jE1 = f("BinaryListValues", &iGNbh, &mGNbh, &t20, kL, &e0jE1)
+var smOT5 = f("DataType", &iLdlk, nil, nil, ks, &emOT5)
+var sdvhv = s(&idvhv, nil, nil, ki, &edvhv)
+var sngWi = s(&ingWi, nil, nil, kl, &engWi)
+var sDz6p = s(&iDz6p, &mDz6p, &t24, kT, &eDz6p)
+var sFkIN = f("message", &i9iqi, nil, nil, ks, &eFkIN)
+var spcmm = s(&ipcmm, &mpcmm, &t25, kT, &epcmm)
+var sNTik = f("message", &i9iqi, nil, nil, ks, &eNTik)
+var sYXqk = s(&iYXqk, &mYXqk, nil, kM, &eYXqk)
+var sJrrL = f("key", &iICU1, &mICU1, &t21, ke, &eJrrL)
+var smoAQ = f("value", &iLdlk, nil, &t22, ks, &emoAQ)
+var sICU1 = s(&iICU1, &mICU1, nil, ke, &eICU1)
+var sWwyd = f("All", &pUnit, nil, nil, kT, &eWwyd)
+var s01Nr = f("Policy", &pUnit, nil, nil, kT, &e01Nr)
+var syOAA = f("VisibilityTimeout", &pUnit, nil, nil, kT, &eyOAA)
+var sO8La = f("MaximumMessageSize", &pUnit, nil, nil, kT, &eO8La)
+var sUx4z = f("MessageRetentionPeriod", &pUnit, nil, nil, kT, &eUx4z)
+var snTOF = f("ApproximateNumberOfMessages", &pUnit, nil, nil, kT, &enTOF)
+var sJB1E = f("ApproximateNumberOfMessagesNotVisible", &pUnit, nil, nil, kT, &eJB1E)
+var s2iVf = f("CreatedTimestamp", &pUnit, nil, nil, kT, &e2iVf)
+var smzWQ = f("LastModifiedTimestamp", &pUnit, nil, nil, kT, &emzWQ)
+var sdV8v = f("QueueArn", &pUnit, nil, nil, kT, &edV8v)
+var sflbS = f("ApproximateNumberOfMessagesDelayed", &pUnit, nil, nil, kT, &eflbS)
+var sWeYl = f("DelaySeconds", &pUnit, nil, nil, kT, &eWeYl)
+var spHla = f("ReceiveMessageWaitTimeSeconds", &pUnit, nil, nil, kT, &epHla)
+var sIxgA = f("RedrivePolicy", &pUnit, nil, nil, kT, &eIxgA)
+var smzGk = f("FifoQueue", &pUnit, nil, nil, kT, &emzGk)
+var sFCyn = f("ContentBasedDeduplication", &pUnit, nil, nil, kT, &eFCyn)
+var sdwHW = f("KmsMasterKeyId", &pUnit, nil, nil, kT, &edwHW)
+var sBwlk = f("KmsDataKeyReusePeriodSeconds", &pUnit, nil, nil, kT, &eBwlk)
+var snLnH = f("DeduplicationScope", &pUnit, nil, nil, kT, &enLnH)
+var s1lX6 = f("FifoThroughputLimit", &pUnit, nil, nil, kT, &e1lX6)
+var svhjw = f("RedriveAllowPolicy", &pUnit, nil, nil, kT, &evhjw)
+var s19Cl = f("SqsManagedSseEnabled", &pUnit, nil, nil, kT, &e19Cl)
+var suH3N = s(&iuH3N, &muH3N, &t26, kT, &euH3N)
+var svaGX = f("message", &i9iqi, nil, nil, ks, &evaGX)
+var swh5e = s(&iwh5e, &mwh5e, &t27, kT, &ewh5e)
+var sjmtb = f("message", &i9iqi, nil, nil, ks, &ejmtb)
+var sIDiZ = s(&iIDiZ, &mIDiZ, &t28, kT, &eIDiZ)
+var slzC4 = f("message", &i9iqi, nil, nil, ks, &elzC4)
+var s3TmI = s(&i3TmI, &m3TmI, nil, kL, &e3TmI)
+var siP1W = f("member", &iLdlk, nil, nil, ks, &eiP1W)
+var sb7Rz = s(&ib7Rz, &mb7Rz, &t29, kT, &eb7Rz)
+var sniHU = f("message", &i9iqi, nil, nil, ks, &eniHU)
+var seEqX = s(&ieEqX, &meEqX, &t30, kT, &eeEqX)
+var s1ibV = f("message", &i9iqi, nil, nil, ks, &e1ibV)
+var svunP = s(&ivunP, &mvunP, &t31, kT, &evunP)
+var szfzD = f("message", &i9iqi, nil, nil, ks, &ezfzD)
+var sXOQw = s(&iXOQw, &mXOQw, nil, kT, &eXOQw)
+var s2Y9X = f("Id", &iLdlk, nil, nil, ks, &e2Y9X)
+var sFhKE = f("MessageBody", &iLdlk, nil, nil, ks, &eFhKE)
+var s6Vrc = f("DelaySeconds", &iaffA, nil, nil, ki, &e6Vrc)
+var sHvv5 = f("MessageAttributes", &iUe1W, &mUe1W, &t18, kM, &eHvv5)
+var sL6wK = f("MessageSystemAttributes", &iDxA6, &mDxA6, &t32, kM, &eL6wK)
+var sphHU = f("MessageDeduplicationId", &iLdlk, nil, nil, ks, &ephHU)
+var sXOUJ = f("MessageGroupId", &iLdlk, nil, nil, ks, &eXOUJ)
+var sj7Zk = s(&ij7Zk, &mj7Zk, nil, kL, &ej7Zk)
+var svAGA = f("member", &iXOQw, &mXOQw, nil, kT, &evAGA)
+var so8Rg = s(&io8Rg, &mo8Rg, nil, kT, &eo8Rg)
+var s4LJc = f("Id", &iLdlk, nil, nil, ks, &e4LJc)
+var s3Drs = f("MessageId", &iLdlk, nil, nil, ks, &e3Drs)
+var sL09t = f("MD5OfMessageBody", &iLdlk, nil, nil, ks, &eL09t)
+var sd0py = f("MD5OfMessageAttributes", &iLdlk, nil, nil, ks, &ed0py)
+var sCCZh = f("MD5OfMessageSystemAttributes", &iLdlk, nil, nil, ks, &eCCZh)
+var s6GQu = f("SequenceNumber", &iLdlk, nil, nil, ks, &e6GQu)
+var sgZNv = s(&igZNv, &mgZNv, nil, kL, &egZNv)
+var sAAh0 = f("member", &io8Rg, &mo8Rg, nil, kT, &eAAh0)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, &t33, ks, &eC1Gl)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, &t34, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, &t22, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sxs59 = s(&ixs59, &mxs59, &t35, kT, &exs59)
+var s4quM = f("message", &i9iqi, nil, nil, ks, &e4quM)
+var sS70k = s(&iS70k, &mS70k, &t36, kT, &eS70k)
+var sgEuj = f("message", &i9iqi, nil, nil, ks, &egEuj)
+var sTXXT = s(&iTXXT, &mTXXT, nil, kT, &eTXXT)
+var swb41 = f("QueueUrl", &iLdlk, nil, nil, ks, &ewb41)
+var siieV = f("Label", &iLdlk, nil, nil, ks, &eiieV)
+var sJ1Wh = f("AWSAccountIds", &icZpI, &mcZpI, &t37, kL, &eJ1Wh)
+var scaKF = f("Actions", &iXv38, &mXv38, &t38, kL, &ecaKF)
+var sYsZo = s(&iYsZo, &mYsZo, nil, kT, &eYsZo)
+var sp189 = f("TaskHandle", &iLdlk, nil, nil, ks, &ep189)
+var sVoq5 = s(&iVoq5, &mVoq5, nil, kT, &eVoq5)
+var stkwP = f("ApproximateNumberOfMessagesMoved", &ihAv0, nil, nil, kl, &etkwP)
+var si5qi = s(&ii5qi, &mi5qi, nil, kT, &ei5qi)
+var seu7z = f("QueueUrl", &iLdlk, nil, nil, ks, &eeu7z)
+var s7fuh = f("Entries", &iKRZL, &mKRZL, &t39, kL, &e7fuh)
+var sXKiV = s(&iXKiV, &mXKiV, nil, kT, &eXKiV)
+var s4VmB = f("Successful", &i6s4g, &m6s4g, &t40, kL, &e4VmB)
+var sFWTY = f("Failed", &i0JPV, &m0JPV, &t41, kL, &eFWTY)
+var sS0hB = s(&iS0hB, &mS0hB, nil, kT, &eS0hB)
+var s3ZP9 = f("QueueUrl", &iLdlk, nil, nil, ks, &e3ZP9)
+var sU35A = f("ReceiptHandle", &iLdlk, nil, nil, ks, &eU35A)
+var szTdH = f("VisibilityTimeout", &iaffA, nil, nil, ki, &ezTdH)
+var srLzo = s(&irLzo, &mrLzo, nil, kT, &erLzo)
+var smDTy = f("QueueName", &iLdlk, nil, nil, ks, &emDTy)
+var sRWxa = f("Attributes", &iYXqk, &mYXqk, &t17, kM, &eRWxa)
+var sNHiK = f("tags", &i3suJ, &m3suJ, &t42, kM, &eNHiK)
+var sFQlJ = s(&iFQlJ, &mFQlJ, nil, kT, &eFQlJ)
+var s16sA = f("QueueUrl", &iLdlk, nil, nil, ks, &e16sA)
+var sjJYn = s(&ijJYn, &mjJYn, nil, kT, &ejJYn)
+var sBEw5 = f("QueueUrl", &iLdlk, nil, nil, ks, &eBEw5)
+var s31m5 = f("Entries", &iM6ra, &mM6ra, &t43, kL, &e31m5)
+var sf0tW = s(&if0tW, &mf0tW, nil, kT, &ef0tW)
+var srCm0 = f("Successful", &iOpDe, &mOpDe, &t44, kL, &erCm0)
+var s4paz = f("Failed", &i0JPV, &m0JPV, &t41, kL, &e4paz)
+var stg7U = s(&itg7U, &mtg7U, nil, kT, &etg7U)
+var sdwar = f("QueueUrl", &iLdlk, nil, nil, ks, &edwar)
+var sv3PE = f("ReceiptHandle", &iLdlk, nil, nil, ks, &ev3PE)
+var szn1T = s(&izn1T, &mzn1T, nil, kT, &ezn1T)
+var sfElQ = f("QueueUrl", &iLdlk, nil, nil, ks, &efElQ)
+var sjOf3 = s(&ijOf3, &mjOf3, nil, kT, &ejOf3)
+var sAH81 = f("QueueUrl", &iLdlk, nil, nil, ks, &eAH81)
+var s5XSe = f("AttributeNames", &icLaM, &mcLaM, &t45, kL, &e5XSe)
+var sVStA = s(&iVStA, &mVStA, nil, kT, &eVStA)
+var s4I0G = f("Attributes", &iYXqk, &mYXqk, &t17, kM, &e4I0G)
+var s8RjG = s(&i8RjG, &m8RjG, nil, kT, &e8RjG)
+var sCWzV = f("QueueName", &iLdlk, nil, nil, ks, &eCWzV)
+var sgPB8 = f("QueueOwnerAWSAccountId", &iLdlk, nil, nil, ks, &egPB8)
+var sTa5O = s(&iTa5O, &mTa5O, nil, kT, &eTa5O)
+var syghU = f("QueueUrl", &iLdlk, nil, nil, ks, &eyghU)
+var sEC5u = s(&iEC5u, &mEC5u, nil, kT, &eEC5u)
+var sGD3B = f("QueueUrl", &iLdlk, nil, nil, ks, &eGD3B)
+var scaR4 = f("NextToken", &iu3R1, nil, nil, ks, &ecaR4)
+var sGTGx = f("MaxResults", &iwf9F, nil, nil, ki, &eGTGx)
+var sl1Du = s(&il1Du, &ml1Du, nil, kT, &el1Du)
+var sR9LY = f("queueUrls", &i3TmI, &m3TmI, &t46, kL, &eR9LY)
+var sGyDd = f("NextToken", &iu3R1, nil, nil, ks, &eGyDd)
+var s8mwZ = s(&i8mwZ, &m8mwZ, nil, kT, &e8mwZ)
+var sQ3ET = f("SourceArn", &iLdlk, nil, nil, ks, &eQ3ET)
+var sQEUq = f("MaxResults", &idvhv, nil, nil, ki, &eQEUq)
+var sKucY = s(&iKucY, &mKucY, &t47, kT, &eKucY)
+var sYriL = f("Results", &iE02K, &mE02K, &t48, kL, &eYriL)
+var sibIV = s(&iibIV, &mibIV, nil, kT, &eibIV)
+var sk5xJ = f("QueueNamePrefix", &iLdlk, nil, nil, ks, &ek5xJ)
+var sDlrw = f("NextToken", &iu3R1, nil, nil, ks, &eDlrw)
+var sgJOV = f("MaxResults", &iwf9F, nil, nil, ki, &egJOV)
+var spHgP = s(&ipHgP, &mpHgP, nil, kT, &epHgP)
+var skJHD = f("QueueUrls", &i3TmI, &m3TmI, &t46, kL, &ekJHD)
+var s80lp = f("NextToken", &iu3R1, nil, nil, ks, &e80lp)
+var sUHgs = s(&iUHgs, &mUHgs, nil, kT, &eUHgs)
+var sfdCh = f("QueueUrl", &iLdlk, nil, nil, ks, &efdCh)
+var sSc6m = s(&iSc6m, &mSc6m, nil, kT, &eSc6m)
+var s3pWP = f("Tags", &i3suJ, &m3suJ, &t42, kM, &e3pWP)
+var spqiO = s(&ipqiO, &mpqiO, nil, kT, &epqiO)
+var szRuA = f("QueueUrl", &iLdlk, nil, nil, ks, &ezRuA)
+var sDhba = s(&iDhba, &mDhba, nil, kT, &eDhba)
+var sYxhx = f("QueueUrl", &iLdlk, nil, nil, ks, &eYxhx)
+var sILR4 = f("AttributeNames", &icLaM, &mcLaM, &t45, kL, &eILR4)
+var sshxF = f("MessageSystemAttributeNames", &iJuKP, &mJuKP, &t45, kL, &eshxF)
+var sUQsv = f("MessageAttributeNames", &ioUWh, &moUWh, &t49, kL, &eUQsv)
+var sL0Mz = f("MaxNumberOfMessages", &iaffA, nil, nil, ki, &eL0Mz)
+var sLwPL = f("VisibilityTimeout", &iaffA, nil, nil, ki, &eLwPL)
+var s7y8d = f("WaitTimeSeconds", &iaffA, nil, nil, ki, &e7y8d)
+var soBIH = f("ReceiveRequestAttemptId", &iLdlk, nil, nil, ks, &eoBIH)
+var susAZ = s(&iusAZ, &musAZ, nil, kT, &eusAZ)
+var s5XIO = f("Messages", &i4bAA, &m4bAA, &t50, kL, &e5XIO)
+var sq3VV = s(&iq3VV, &mq3VV, nil, kT, &eq3VV)
+var sFeRI = f("QueueUrl", &iLdlk, nil, nil, ks, &eFeRI)
+var svhMs = f("Label", &iLdlk, nil, nil, ks, &evhMs)
+var s7SPR = s(&i7SPR, &m7SPR, nil, kT, &e7SPR)
+var sYuwp = f("QueueUrl", &iLdlk, nil, nil, ks, &eYuwp)
+var sUGlP = f("Entries", &ij7Zk, &mj7Zk, &t51, kL, &eUGlP)
+var shvbB = s(&ihvbB, &mhvbB, nil, kT, &ehvbB)
+var sl3R1 = f("Successful", &igZNv, &mgZNv, &t52, kL, &el3R1)
+var soAuR = f("Failed", &i0JPV, &m0JPV, &t41, kL, &eoAuR)
+var sKOSc = s(&iKOSc, &mKOSc, nil, kT, &eKOSc)
+var sjtoZ = f("QueueUrl", &iLdlk, nil, nil, ks, &ejtoZ)
+var sR7o9 = f("MessageBody", &iLdlk, nil, nil, ks, &eR7o9)
+var sme6o = f("DelaySeconds", &iaffA, nil, nil, ki, &eme6o)
+var sfysH = f("MessageAttributes", &iUe1W, &mUe1W, &t18, kM, &efysH)
+var sWLio = f("MessageSystemAttributes", &iDxA6, &mDxA6, &t32, kM, &eWLio)
+var sbW13 = f("MessageDeduplicationId", &iLdlk, nil, nil, ks, &ebW13)
+var schQf = f("MessageGroupId", &iLdlk, nil, nil, ks, &echQf)
+var sMrlP = s(&iMrlP, &mMrlP, nil, kT, &eMrlP)
+var s40mG = f("MD5OfMessageBody", &iLdlk, nil, nil, ks, &e40mG)
+var sKNEY = f("MD5OfMessageAttributes", &iLdlk, nil, nil, ks, &eKNEY)
+var szyQN = f("MD5OfMessageSystemAttributes", &iLdlk, nil, nil, ks, &ezyQN)
+var sUKyV = f("MessageId", &iLdlk, nil, nil, ks, &eUKyV)
+var sbONb = f("SequenceNumber", &iLdlk, nil, nil, ks, &ebONb)
+var sHBJ6 = s(&iHBJ6, &mHBJ6, nil, kT, &eHBJ6)
+var sLSy8 = f("QueueUrl", &iLdlk, nil, nil, ks, &eLSy8)
+var sj8J8 = f("Attributes", &iYXqk, &mYXqk, &t17, kM, &ej8J8)
+var sCePP = s(&iCePP, &mCePP, nil, kT, &eCePP)
+var se7Lv = f("SourceArn", &iLdlk, nil, nil, ks, &ee7Lv)
+var sKOcD = f("DestinationArn", &iLdlk, nil, nil, ks, &eKOcD)
+var sMNuQ = f("MaxNumberOfMessagesPerSecond", &idvhv, nil, nil, ki, &eMNuQ)
+var snd1Q = s(&ind1Q, &mnd1Q, nil, kT, &end1Q)
+var sZxKA = f("TaskHandle", &iLdlk, nil, nil, ks, &eZxKA)
+var sitgA = s(&iitgA, &mitgA, nil, kT, &eitgA)
+var sAADU = f("QueueUrl", &iLdlk, nil, nil, ks, &eAADU)
+var sNGIG = f("Tags", &i3suJ, &m3suJ, &t42, kM, &eNGIG)
+var swPcN = s(&iwPcN, &mwPcN, nil, kT, &ewPcN)
+var sgTGi = f("QueueUrl", &iLdlk, nil, nil, ks, &egTGi)
+var sv7FZ = f("TagKeys", &iB7IJ, &mB7IJ, &t53, kL, &ev7FZ)
+
+var AddPermission = &sbvrj
+
+var CancelMessageMoveTask = &sGok3
+
+var ChangeMessageVisibility = &s0LFH
+
+var ChangeMessageVisibilityBatch = &sfXcs
+
+var CreateQueue = &spKcK
+
+var DeleteMessage = &sVEAF
+
+var DeleteMessageBatch = &ssYQJ
+
+var DeleteQueue = &sYuqA
+
+var GetQueueAttributes = &slGm2
+
+var GetQueueUrl = &sVGBT
+
+var ListDeadLetterSourceQueues = &sMDRY
+
+var ListMessageMoveTasks = &sWXWM
+
+var ListQueues = &sMqti
+
+var ListQueueTags = &sQiIa
+
+var PurgeQueue = &seLW3
+
+var ReceiveMessage = &sT1Jc
+
+var RemovePermission = &sVMAz
+
+var SendMessage = &sIkcY
+
+var SendMessageBatch = &s2En7
+
+var SetQueueAttributes = &sWr00
+
+var StartMessageMoveTask = &snAc5
+
+var TagQueue = &sdJzD
+
+var UntagQueue = &slxsU
+
+var _AmazonSQS = &sGYSc
+
+var _ActionNameList = &sXv38
+var _ActionNameList_member = &se6x8
+
+var _AttributeNameList = &scLaM
+var _AttributeNameList_member = &sUqyg
+
+var _AWSAccountIdList = &scZpI
+var _AWSAccountIdList_member = &sjWhw
+
+var BatchEntryIdsNotDistinct = &skvy8
+var BatchEntryIdsNotDistinct_message = &s3Hcw
+
+var BatchRequestTooLong = &sMNOr
+var BatchRequestTooLong_message = &s5kMK
+
+var BatchResultErrorEntry = &sHMYB
+var BatchResultErrorEntry_Id = &sR0sK
+var BatchResultErrorEntry_SenderFault = &sM4Yd
+var BatchResultErrorEntry_Code = &sf92J
+var BatchResultErrorEntry_Message = &sHrpp
+
+var _BatchResultErrorEntryList = &s0JPV
+var _BatchResultErrorEntryList_member = &sLlcH
+
+var _Binary = &sm6Ad
+
+var _BinaryList = &sGNbh
+var _BinaryList_member = &s7AoM
+
+var _Boolean = &sQ92R
+
+var _BoxedInteger = &swf9F
+
+var ChangeMessageVisibilityBatchRequestEntry = &sXf7l
+var ChangeMessageVisibilityBatchRequestEntry_Id = &smWai
+var ChangeMessageVisibilityBatchRequestEntry_ReceiptHandle = &sfdSv
+var ChangeMessageVisibilityBatchRequestEntry_VisibilityTimeout = &sl2lI
+
+var _ChangeMessageVisibilityBatchRequestEntryList = &sKRZL
+var _ChangeMessageVisibilityBatchRequestEntryList_member = &sVVBw
+
+var ChangeMessageVisibilityBatchResultEntry = &sqJgi
+var ChangeMessageVisibilityBatchResultEntry_Id = &svvQx
+
+var _ChangeMessageVisibilityBatchResultEntryList = &s6s4g
+var _ChangeMessageVisibilityBatchResultEntryList_member = &s6zzf
+
+var DeleteMessageBatchRequestEntry = &siFDx
+var DeleteMessageBatchRequestEntry_Id = &soovH
+var DeleteMessageBatchRequestEntry_ReceiptHandle = &sm3Vo
+
+var _DeleteMessageBatchRequestEntryList = &sM6ra
+var _DeleteMessageBatchRequestEntryList_member = &sPodC
+
+var DeleteMessageBatchResultEntry = &s8zqN
+var DeleteMessageBatchResultEntry_Id = &sZSys
+
+var _DeleteMessageBatchResultEntryList = &sOpDe
+var _DeleteMessageBatchResultEntryList_member = &s6kZ2
+
+var EmptyBatchRequest = &sYAHO
+var EmptyBatchRequest_message = &s6B1l
+
+var _ExceptionMessage = &s9iqi
+
+var _Integer = &saffA
+
+var InvalidAddress = &sS2Yl
+var InvalidAddress_message = &slapy
+
+var InvalidAttributeName = &sTNKL
+var InvalidAttributeName_message = &sT92F
+
+var InvalidAttributeValue = &skPCG
+var InvalidAttributeValue_message = &suh9P
+
+var InvalidBatchEntryId = &sJxqo
+var InvalidBatchEntryId_message = &sFhyH
+
+var InvalidIdFormat = &sKu42
+
+var InvalidMessageContents = &sbe6l
+var InvalidMessageContents_message = &sLNn3
+
+var InvalidSecurity = &svsVV
+var InvalidSecurity_message = &sxqY4
+
+var KmsAccessDenied = &sUMls
+var KmsAccessDenied_message = &sE4V6
+
+var KmsDisabled = &sP1G4
+var KmsDisabled_message = &smu84
+
+var KmsInvalidKeyUsage = &s6QtG
+var KmsInvalidKeyUsage_message = &sWhDU
+
+var KmsInvalidState = &sqb7P
+var KmsInvalidState_message = &sNIaW
+
+var KmsNotFound = &siiyT
+var KmsNotFound_message = &s14IU
+
+var KmsOptInRequired = &syoJr
+var KmsOptInRequired_message = &s0flQ
+
+var KmsThrottled = &sCjUD
+var KmsThrottled_message = &siBk7
+
+var ListMessageMoveTasksResultEntry = &s5JNC
+var ListMessageMoveTasksResultEntry_TaskHandle = &snUwk
+var ListMessageMoveTasksResultEntry_Status = &swtBm
+var ListMessageMoveTasksResultEntry_SourceArn = &s9ubB
+var ListMessageMoveTasksResultEntry_DestinationArn = &sV2X7
+var ListMessageMoveTasksResultEntry_MaxNumberOfMessagesPerSecond = &srXog
+var ListMessageMoveTasksResultEntry_ApproximateNumberOfMessagesMoved = &sztDy
+var ListMessageMoveTasksResultEntry_ApproximateNumberOfMessagesToMove = &sU8lo
+var ListMessageMoveTasksResultEntry_FailureReason = &shOTz
+var ListMessageMoveTasksResultEntry_StartedTimestamp = &skAxO
+
+var _ListMessageMoveTasksResultEntryList = &sE02K
+var _ListMessageMoveTasksResultEntryList_member = &scQf8
+
+var _Long = &shAv0
+
+var Message = &s5Cct
+var Message_MessageId = &swe2f
+var Message_ReceiptHandle = &sAjgx
+var Message_MD5OfBody = &sJQJV
+var Message_Body = &sazIC
+var Message_Attributes = &sujAn
+var Message_MD5OfMessageAttributes = &sxCNm
+var Message_MessageAttributes = &s5otE
+
+var _MessageAttributeName = &scDPI
+
+var _MessageAttributeNameList = &soUWh
+var _MessageAttributeNameList_member = &sqVqY
+
+var MessageAttributeValue = &sdk9r
+var MessageAttributeValue_StringValue = &sA4M3
+var MessageAttributeValue_BinaryValue = &s9q3N
+var MessageAttributeValue_StringListValues = &sVtMK
+var MessageAttributeValue_BinaryListValues = &sFmz2
+var MessageAttributeValue_DataType = &sm2SJ
+
+var _MessageBodyAttributeMap = &sUe1W
+var _MessageBodyAttributeMap_key = &sIk8a
+var _MessageBodyAttributeMap_value = &sj5Up
+
+var _MessageBodySystemAttributeMap = &sDxA6
+var _MessageBodySystemAttributeMap_key = &sVK60
+var _MessageBodySystemAttributeMap_value = &s0Tnm
+
+var _MessageList = &s4bAA
+var _MessageList_member = &sXV8b
+
+var MessageNotInflight = &sno2g
+
+var _MessageSystemAttributeList = &sJuKP
+var _MessageSystemAttributeList_member = &sMVrj
+
+var _MessageSystemAttributeMap = &s1APw
+var _MessageSystemAttributeMap_key = &sbi3K
+var _MessageSystemAttributeMap_value = &sIVYn
+
+var MessageSystemAttributeName = &sV1lT
+var MessageSystemAttributeName_All = &sobIF
+var MessageSystemAttributeName_SenderId = &s2czr
+var MessageSystemAttributeName_SentTimestamp = &sO7a3
+var MessageSystemAttributeName_ApproximateReceiveCount = &sMsie
+var MessageSystemAttributeName_ApproximateFirstReceiveTimestamp = &sCrki
+var MessageSystemAttributeName_SequenceNumber = &sz5AN
+var MessageSystemAttributeName_MessageDeduplicationId = &sLoLD
+var MessageSystemAttributeName_MessageGroupId = &ssrRo
+var MessageSystemAttributeName_AWSTraceHeader = &sPcML
+var MessageSystemAttributeName_DeadLetterQueueSourceArn = &sR68N
+
+var MessageSystemAttributeNameForSends = &sVWaJ
+var MessageSystemAttributeNameForSends_AWSTraceHeader = &sJqT3
+
+var MessageSystemAttributeValue = &sVDin
+var MessageSystemAttributeValue_StringValue = &sR9el
+var MessageSystemAttributeValue_BinaryValue = &sYWQ2
+var MessageSystemAttributeValue_StringListValues = &sxMl0
+var MessageSystemAttributeValue_BinaryListValues = &s0jE1
+var MessageSystemAttributeValue_DataType = &smOT5
+
+var _NullableInteger = &sdvhv
+
+var _NullableLong = &sngWi
+
+var OverLimit = &sDz6p
+var OverLimit_message = &sFkIN
+
+var PurgeQueueInProgress = &spcmm
+var PurgeQueueInProgress_message = &sNTik
+
+var _QueueAttributeMap = &sYXqk
+var _QueueAttributeMap_key = &sJrrL
+var _QueueAttributeMap_value = &smoAQ
+
+var QueueAttributeName = &sICU1
+var QueueAttributeName_All = &sWwyd
+var QueueAttributeName_Policy = &s01Nr
+var QueueAttributeName_VisibilityTimeout = &syOAA
+var QueueAttributeName_MaximumMessageSize = &sO8La
+var QueueAttributeName_MessageRetentionPeriod = &sUx4z
+var QueueAttributeName_ApproximateNumberOfMessages = &snTOF
+var QueueAttributeName_ApproximateNumberOfMessagesNotVisible = &sJB1E
+var QueueAttributeName_CreatedTimestamp = &s2iVf
+var QueueAttributeName_LastModifiedTimestamp = &smzWQ
+var QueueAttributeName_QueueArn = &sdV8v
+var QueueAttributeName_ApproximateNumberOfMessagesDelayed = &sflbS
+var QueueAttributeName_DelaySeconds = &sWeYl
+var QueueAttributeName_ReceiveMessageWaitTimeSeconds = &spHla
+var QueueAttributeName_RedrivePolicy = &sIxgA
+var QueueAttributeName_FifoQueue = &smzGk
+var QueueAttributeName_ContentBasedDeduplication = &sFCyn
+var QueueAttributeName_KmsMasterKeyId = &sdwHW
+var QueueAttributeName_KmsDataKeyReusePeriodSeconds = &sBwlk
+var QueueAttributeName_DeduplicationScope = &snLnH
+var QueueAttributeName_FifoThroughputLimit = &s1lX6
+var QueueAttributeName_RedriveAllowPolicy = &svhjw
+var QueueAttributeName_SqsManagedSseEnabled = &s19Cl
+
+var QueueDeletedRecently = &suH3N
+var QueueDeletedRecently_message = &svaGX
+
+var QueueDoesNotExist = &swh5e
+var QueueDoesNotExist_message = &sjmtb
+
+var QueueNameExists = &sIDiZ
+var QueueNameExists_message = &slzC4
+
+var _QueueUrlList = &s3TmI
+var _QueueUrlList_member = &siP1W
+
+var ReceiptHandleIsInvalid = &sb7Rz
+var ReceiptHandleIsInvalid_message = &sniHU
+
+var RequestThrottled = &seEqX
+var RequestThrottled_message = &s1ibV
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var SendMessageBatchRequestEntry = &sXOQw
+var SendMessageBatchRequestEntry_Id = &s2Y9X
+var SendMessageBatchRequestEntry_MessageBody = &sFhKE
+var SendMessageBatchRequestEntry_DelaySeconds = &s6Vrc
+var SendMessageBatchRequestEntry_MessageAttributes = &sHvv5
+var SendMessageBatchRequestEntry_MessageSystemAttributes = &sL6wK
+var SendMessageBatchRequestEntry_MessageDeduplicationId = &sphHU
+var SendMessageBatchRequestEntry_MessageGroupId = &sXOUJ
+
+var _SendMessageBatchRequestEntryList = &sj7Zk
+var _SendMessageBatchRequestEntryList_member = &svAGA
+
+var SendMessageBatchResultEntry = &so8Rg
+var SendMessageBatchResultEntry_Id = &s4LJc
+var SendMessageBatchResultEntry_MessageId = &s3Drs
+var SendMessageBatchResultEntry_MD5OfMessageBody = &sL09t
+var SendMessageBatchResultEntry_MD5OfMessageAttributes = &sd0py
+var SendMessageBatchResultEntry_MD5OfMessageSystemAttributes = &sCCZh
+var SendMessageBatchResultEntry_SequenceNumber = &s6GQu
+
+var _SendMessageBatchResultEntryList = &sgZNv
+var _SendMessageBatchResultEntryList_member = &sAAh0
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _Token = &su3R1
+
+var TooManyEntriesInBatchRequest = &sxs59
+var TooManyEntriesInBatchRequest_message = &s4quM
+
+var UnsupportedOperation = &sS70k
+var UnsupportedOperation_message = &sgEuj
+
+var AddPermissionRequest = &sTXXT
+var AddPermissionRequest_QueueUrl = &swb41
+var AddPermissionRequest_Label = &siieV
+var AddPermissionRequest_AWSAccountIds = &sJ1Wh
+var AddPermissionRequest_Actions = &scaKF
+
+var CancelMessageMoveTaskRequest = &sYsZo
+var CancelMessageMoveTaskRequest_TaskHandle = &sp189
+
+var CancelMessageMoveTaskResult = &sVoq5
+var CancelMessageMoveTaskResult_ApproximateNumberOfMessagesMoved = &stkwP
+
+var ChangeMessageVisibilityBatchRequest = &si5qi
+var ChangeMessageVisibilityBatchRequest_QueueUrl = &seu7z
+var ChangeMessageVisibilityBatchRequest_Entries = &s7fuh
+
+var ChangeMessageVisibilityBatchResult = &sXKiV
+var ChangeMessageVisibilityBatchResult_Successful = &s4VmB
+var ChangeMessageVisibilityBatchResult_Failed = &sFWTY
+
+var ChangeMessageVisibilityRequest = &sS0hB
+var ChangeMessageVisibilityRequest_QueueUrl = &s3ZP9
+var ChangeMessageVisibilityRequest_ReceiptHandle = &sU35A
+var ChangeMessageVisibilityRequest_VisibilityTimeout = &szTdH
+
+var CreateQueueRequest = &srLzo
+var CreateQueueRequest_QueueName = &smDTy
+var CreateQueueRequest_Attributes = &sRWxa
+var CreateQueueRequest_tags = &sNHiK
+
+var CreateQueueResult = &sFQlJ
+var CreateQueueResult_QueueUrl = &s16sA
+
+var DeleteMessageBatchRequest = &sjJYn
+var DeleteMessageBatchRequest_QueueUrl = &sBEw5
+var DeleteMessageBatchRequest_Entries = &s31m5
+
+var DeleteMessageBatchResult = &sf0tW
+var DeleteMessageBatchResult_Successful = &srCm0
+var DeleteMessageBatchResult_Failed = &s4paz
+
+var DeleteMessageRequest = &stg7U
+var DeleteMessageRequest_QueueUrl = &sdwar
+var DeleteMessageRequest_ReceiptHandle = &sv3PE
+
+var DeleteQueueRequest = &szn1T
+var DeleteQueueRequest_QueueUrl = &sfElQ
+
+var GetQueueAttributesRequest = &sjOf3
+var GetQueueAttributesRequest_QueueUrl = &sAH81
+var GetQueueAttributesRequest_AttributeNames = &s5XSe
+
+var GetQueueAttributesResult = &sVStA
+var GetQueueAttributesResult_Attributes = &s4I0G
+
+var GetQueueUrlRequest = &s8RjG
+var GetQueueUrlRequest_QueueName = &sCWzV
+var GetQueueUrlRequest_QueueOwnerAWSAccountId = &sgPB8
+
+var GetQueueUrlResult = &sTa5O
+var GetQueueUrlResult_QueueUrl = &syghU
+
+var ListDeadLetterSourceQueuesRequest = &sEC5u
+var ListDeadLetterSourceQueuesRequest_QueueUrl = &sGD3B
+var ListDeadLetterSourceQueuesRequest_NextToken = &scaR4
+var ListDeadLetterSourceQueuesRequest_MaxResults = &sGTGx
+
+var ListDeadLetterSourceQueuesResult = &sl1Du
+var ListDeadLetterSourceQueuesResult_queueUrls = &sR9LY
+var ListDeadLetterSourceQueuesResult_NextToken = &sGyDd
+
+var ListMessageMoveTasksRequest = &s8mwZ
+var ListMessageMoveTasksRequest_SourceArn = &sQ3ET
+var ListMessageMoveTasksRequest_MaxResults = &sQEUq
+
+var ListMessageMoveTasksResult = &sKucY
+var ListMessageMoveTasksResult_Results = &sYriL
+
+var ListQueuesRequest = &sibIV
+var ListQueuesRequest_QueueNamePrefix = &sk5xJ
+var ListQueuesRequest_NextToken = &sDlrw
+var ListQueuesRequest_MaxResults = &sgJOV
+
+var ListQueuesResult = &spHgP
+var ListQueuesResult_QueueUrls = &skJHD
+var ListQueuesResult_NextToken = &s80lp
+
+var ListQueueTagsRequest = &sUHgs
+var ListQueueTagsRequest_QueueUrl = &sfdCh
+
+var ListQueueTagsResult = &sSc6m
+var ListQueueTagsResult_Tags = &s3pWP
+
+var PurgeQueueRequest = &spqiO
+var PurgeQueueRequest_QueueUrl = &szRuA
+
+var ReceiveMessageRequest = &sDhba
+var ReceiveMessageRequest_QueueUrl = &sYxhx
+var ReceiveMessageRequest_AttributeNames = &sILR4
+var ReceiveMessageRequest_MessageSystemAttributeNames = &sshxF
+var ReceiveMessageRequest_MessageAttributeNames = &sUQsv
+var ReceiveMessageRequest_MaxNumberOfMessages = &sL0Mz
+var ReceiveMessageRequest_VisibilityTimeout = &sLwPL
+var ReceiveMessageRequest_WaitTimeSeconds = &s7y8d
+var ReceiveMessageRequest_ReceiveRequestAttemptId = &soBIH
+
+var ReceiveMessageResult = &susAZ
+var ReceiveMessageResult_Messages = &s5XIO
+
+var RemovePermissionRequest = &sq3VV
+var RemovePermissionRequest_QueueUrl = &sFeRI
+var RemovePermissionRequest_Label = &svhMs
+
+var SendMessageBatchRequest = &s7SPR
+var SendMessageBatchRequest_QueueUrl = &sYuwp
+var SendMessageBatchRequest_Entries = &sUGlP
+
+var SendMessageBatchResult = &shvbB
+var SendMessageBatchResult_Successful = &sl3R1
+var SendMessageBatchResult_Failed = &soAuR
+
+var SendMessageRequest = &sKOSc
+var SendMessageRequest_QueueUrl = &sjtoZ
+var SendMessageRequest_MessageBody = &sR7o9
+var SendMessageRequest_DelaySeconds = &sme6o
+var SendMessageRequest_MessageAttributes = &sfysH
+var SendMessageRequest_MessageSystemAttributes = &sWLio
+var SendMessageRequest_MessageDeduplicationId = &sbW13
+var SendMessageRequest_MessageGroupId = &schQf
+
+var SendMessageResult = &sMrlP
+var SendMessageResult_MD5OfMessageBody = &s40mG
+var SendMessageResult_MD5OfMessageAttributes = &sKNEY
+var SendMessageResult_MD5OfMessageSystemAttributes = &szyQN
+var SendMessageResult_MessageId = &sUKyV
+var SendMessageResult_SequenceNumber = &sbONb
+
+var SetQueueAttributesRequest = &sHBJ6
+var SetQueueAttributesRequest_QueueUrl = &sLSy8
+var SetQueueAttributesRequest_Attributes = &sj8J8
+
+var StartMessageMoveTaskRequest = &sCePP
+var StartMessageMoveTaskRequest_SourceArn = &se7Lv
+var StartMessageMoveTaskRequest_DestinationArn = &sKOcD
+var StartMessageMoveTaskRequest_MaxNumberOfMessagesPerSecond = &sMNuQ
+
+var StartMessageMoveTaskResult = &snd1Q
+var StartMessageMoveTaskResult_TaskHandle = &sZxKA
+
+var TagQueueRequest = &sitgA
+var TagQueueRequest_QueueUrl = &sAADU
+var TagQueueRequest_Tags = &sNGIG
+
+var UntagQueueRequest = &swPcN
+var UntagQueueRequest_QueueUrl = &sgTGi
+var UntagQueueRequest_TagKeys = &sv7FZ
+
+var AmazonSQS = &smithy.ServiceSchema{Schema: &sGYSc, Version: "2012-11-05"}

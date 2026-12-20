@@ -11,6 +11,348 @@ import (
 	"time"
 )
 
+// An access control application. It defines how an external client signs in to
+// Quick Sight with OAuth 2.0. Client secret values are never included.
+type AccessControlApplication struct {
+
+	// The ID of the access control application.
+	//
+	// This member is required.
+	ApplicationId *string
+
+	// The ARN of the access control application.
+	//
+	// This member is required.
+	Arn *string
+
+	// The authentication protocol that the access control application uses.
+	//
+	// This member is required.
+	AuthenticationType AccessControlApplicationAuthenticationType
+
+	// The time when the access control application was created.
+	//
+	// This member is required.
+	CreatedTime *time.Time
+
+	// The time when the access control application was last updated.
+	//
+	// This member is required.
+	LastUpdatedTime *time.Time
+
+	// The name of the access control application.
+	//
+	// This member is required.
+	Name *string
+
+	// The Quick Sight namespace that the access control application belongs to.
+	//
+	// This member is required.
+	Namespace *string
+
+	// The status of the access control application.
+	//
+	// This member is required.
+	Status AccessControlApplicationStatus
+
+	// The tenant URL of the access control application. This URL hosts the OAuth 2.0
+	// and OpenID Connect endpoints for the application, such as /authorize , /token ,
+	// /.well-known/openid-configuration , and /jwks .
+	//
+	// This member is required.
+	TenantUrl *string
+
+	// The description of the access control application.
+	Description *string
+
+	// The ARN of the Amazon Web Services IAM Identity Center application that Quick
+	// Sight manages for this access control application. This value is present when
+	// the IdpAuthorizingType is IDC_AUTH_CODE , or when a trusted token issuer is
+	// configured.
+	IdcApplicationArn *string
+
+	// The identity provider configuration of the access control application. Client
+	// secret values are never included.
+	IdpAuthorizingConfiguration *IdpAuthorizingConfig
+
+	// The Quick Sight authentication configuration of the access control application.
+	// Client secret values are never included.
+	QuickAuthenticationConfiguration *QuickAuthenticationConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccessControlApplication) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessControlApplication)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessControlApplication) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationId != nil {
+		s.WriteString(schemas.AccessControlApplication_ApplicationId, *v.ApplicationId)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.AccessControlApplication_Arn, *v.Arn)
+	}
+	if v.AuthenticationType != "" {
+		s.WriteString(schemas.AccessControlApplication_AuthenticationType, string(v.AuthenticationType))
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.AccessControlApplication_CreatedTime, *v.CreatedTime)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AccessControlApplication_Description, *v.Description)
+	}
+	if v.IdcApplicationArn != nil {
+		s.WriteString(schemas.AccessControlApplication_IdcApplicationArn, *v.IdcApplicationArn)
+	}
+	if v.IdpAuthorizingConfiguration != nil {
+		s.WriteStruct(schemas.AccessControlApplication_IdpAuthorizingConfiguration)
+		v.IdpAuthorizingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.AccessControlApplication_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AccessControlApplication_Name, *v.Name)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.AccessControlApplication_Namespace, *v.Namespace)
+	}
+	if v.QuickAuthenticationConfiguration != nil {
+		s.WriteStruct(schemas.AccessControlApplication_QuickAuthenticationConfiguration)
+		v.QuickAuthenticationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AccessControlApplication_Status, string(v.Status))
+	}
+	if v.TenantUrl != nil {
+		s.WriteString(schemas.AccessControlApplication_TenantUrl, *v.TenantUrl)
+	}
+}
+func (v *AccessControlApplication) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessControlApplication, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessControlApplication_ApplicationId:
+			v.ApplicationId = new(string)
+			return d.ReadString(schemas.AccessControlApplication_ApplicationId, v.ApplicationId)
+		case schemas.AccessControlApplication_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AccessControlApplication_Arn, v.Arn)
+		case schemas.AccessControlApplication_AuthenticationType:
+			var ev string
+			if err := d.ReadString(schemas.AccessControlApplication_AuthenticationType, &ev); err != nil {
+				return err
+			}
+			v.AuthenticationType = AccessControlApplicationAuthenticationType(ev)
+			return nil
+		case schemas.AccessControlApplication_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.AccessControlApplication_CreatedTime, v.CreatedTime)
+		case schemas.AccessControlApplication_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AccessControlApplication_Description, v.Description)
+		case schemas.AccessControlApplication_IdcApplicationArn:
+			v.IdcApplicationArn = new(string)
+			return d.ReadString(schemas.AccessControlApplication_IdcApplicationArn, v.IdcApplicationArn)
+		case schemas.AccessControlApplication_IdpAuthorizingConfiguration:
+			v.IdpAuthorizingConfiguration = &IdpAuthorizingConfig{}
+			return v.IdpAuthorizingConfiguration.Deserialize(d)
+		case schemas.AccessControlApplication_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.AccessControlApplication_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.AccessControlApplication_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AccessControlApplication_Name, v.Name)
+		case schemas.AccessControlApplication_Namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.AccessControlApplication_Namespace, v.Namespace)
+		case schemas.AccessControlApplication_QuickAuthenticationConfiguration:
+			v.QuickAuthenticationConfiguration = &QuickAuthenticationConfig{}
+			return v.QuickAuthenticationConfiguration.Deserialize(d)
+		case schemas.AccessControlApplication_Status:
+			var ev string
+			if err := d.ReadString(schemas.AccessControlApplication_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AccessControlApplicationStatus(ev)
+			return nil
+		case schemas.AccessControlApplication_TenantUrl:
+			v.TenantUrl = new(string)
+			return d.ReadString(schemas.AccessControlApplication_TenantUrl, v.TenantUrl)
+		}
+		return nil
+	})
+}
+
+// A summary of an access control application, including its ID, ARN, name,
+// namespace, authentication type, status, and timestamps.
+type AccessControlApplicationSummary struct {
+
+	// The ID of the access control application.
+	//
+	// This member is required.
+	ApplicationId *string
+
+	// The ARN of the access control application.
+	//
+	// This member is required.
+	Arn *string
+
+	// The authentication protocol that the access control application uses.
+	//
+	// This member is required.
+	AuthenticationType AccessControlApplicationAuthenticationType
+
+	// The time when the access control application was created.
+	//
+	// This member is required.
+	CreatedTime *time.Time
+
+	// The time when the access control application was last updated.
+	//
+	// This member is required.
+	LastUpdatedTime *time.Time
+
+	// The name of the access control application.
+	//
+	// This member is required.
+	Name *string
+
+	// The Quick Sight namespace that the access control application belongs to.
+	//
+	// This member is required.
+	Namespace *string
+
+	// The status of the access control application.
+	//
+	// This member is required.
+	Status AccessControlApplicationStatus
+
+	// The tenant URL of the access control application. This URL hosts the OAuth 2.0
+	// and OpenID Connect endpoints for the application, such as /authorize , /token ,
+	// /.well-known/openid-configuration , and /jwks .
+	//
+	// This member is required.
+	TenantUrl *string
+
+	// The description of the access control application.
+	Description *string
+
+	// A summary of the identity provider configuration of the access control
+	// application, without client secret information.
+	IdpAuthorizingConfiguration *IdpAuthorizingConfigSummary
+
+	// The Quick Sight authentication configuration of the access control application.
+	// Client secret values are never included.
+	QuickAuthenticationConfiguration *QuickAuthenticationConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccessControlApplicationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessControlApplicationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessControlApplicationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationId != nil {
+		s.WriteString(schemas.AccessControlApplicationSummary_ApplicationId, *v.ApplicationId)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.AccessControlApplicationSummary_Arn, *v.Arn)
+	}
+	if v.AuthenticationType != "" {
+		s.WriteString(schemas.AccessControlApplicationSummary_AuthenticationType, string(v.AuthenticationType))
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.AccessControlApplicationSummary_CreatedTime, *v.CreatedTime)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AccessControlApplicationSummary_Description, *v.Description)
+	}
+	if v.IdpAuthorizingConfiguration != nil {
+		s.WriteStruct(schemas.AccessControlApplicationSummary_IdpAuthorizingConfiguration)
+		v.IdpAuthorizingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.AccessControlApplicationSummary_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AccessControlApplicationSummary_Name, *v.Name)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.AccessControlApplicationSummary_Namespace, *v.Namespace)
+	}
+	if v.QuickAuthenticationConfiguration != nil {
+		s.WriteStruct(schemas.AccessControlApplicationSummary_QuickAuthenticationConfiguration)
+		v.QuickAuthenticationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AccessControlApplicationSummary_Status, string(v.Status))
+	}
+	if v.TenantUrl != nil {
+		s.WriteString(schemas.AccessControlApplicationSummary_TenantUrl, *v.TenantUrl)
+	}
+}
+func (v *AccessControlApplicationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessControlApplicationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessControlApplicationSummary_ApplicationId:
+			v.ApplicationId = new(string)
+			return d.ReadString(schemas.AccessControlApplicationSummary_ApplicationId, v.ApplicationId)
+		case schemas.AccessControlApplicationSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AccessControlApplicationSummary_Arn, v.Arn)
+		case schemas.AccessControlApplicationSummary_AuthenticationType:
+			var ev string
+			if err := d.ReadString(schemas.AccessControlApplicationSummary_AuthenticationType, &ev); err != nil {
+				return err
+			}
+			v.AuthenticationType = AccessControlApplicationAuthenticationType(ev)
+			return nil
+		case schemas.AccessControlApplicationSummary_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.AccessControlApplicationSummary_CreatedTime, v.CreatedTime)
+		case schemas.AccessControlApplicationSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AccessControlApplicationSummary_Description, v.Description)
+		case schemas.AccessControlApplicationSummary_IdpAuthorizingConfiguration:
+			v.IdpAuthorizingConfiguration = &IdpAuthorizingConfigSummary{}
+			return v.IdpAuthorizingConfiguration.Deserialize(d)
+		case schemas.AccessControlApplicationSummary_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.AccessControlApplicationSummary_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.AccessControlApplicationSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AccessControlApplicationSummary_Name, v.Name)
+		case schemas.AccessControlApplicationSummary_Namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.AccessControlApplicationSummary_Namespace, v.Namespace)
+		case schemas.AccessControlApplicationSummary_QuickAuthenticationConfiguration:
+			v.QuickAuthenticationConfiguration = &QuickAuthenticationConfig{}
+			return v.QuickAuthenticationConfiguration.Deserialize(d)
+		case schemas.AccessControlApplicationSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.AccessControlApplicationSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AccessControlApplicationStatus(ev)
+			return nil
+		case schemas.AccessControlApplicationSummary_TenantUrl:
+			v.TenantUrl = new(string)
+			return d.ReadString(schemas.AccessControlApplicationSummary_TenantUrl, v.TenantUrl)
+		}
+		return nil
+	})
+}
+
 // The access control settings for a knowledge base. Use this structure to enable
 // or disable document-level access control lists (ACLs) that filter query results
 // based on the permissions from the source data connector.
@@ -352,7 +694,9 @@ func (v *ActionConnector) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.ActionConnector_Description, *v.Description)
 	}
-	serializeActionIdList(s, schemas.ActionConnector_EnabledActions, v.EnabledActions)
+	if v.EnabledActions != nil {
+		serializeActionIdList(s, schemas.ActionConnector_EnabledActions, v.EnabledActions)
+	}
 	if v.Error != nil {
 		s.WriteStruct(schemas.ActionConnector_Error)
 		v.Error.SerializeMembers(s)
@@ -834,7 +1178,9 @@ func (v *Agent) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Agent) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAgentActionConnectorsList(s, schemas.Agent_ActionConnectors, v.ActionConnectors)
+	if v.ActionConnectors != nil {
+		serializeAgentActionConnectorsList(s, schemas.Agent_ActionConnectors, v.ActionConnectors)
+	}
 	if v.AgentId != nil {
 		s.WriteString(schemas.Agent_AgentId, *v.AgentId)
 	}
@@ -870,8 +1216,12 @@ func (v *Agent) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.Agent_Name, *v.Name)
 	}
-	serializeAgentSpacesList(s, schemas.Agent_Spaces, v.Spaces)
-	serializeStarterPromptList(s, schemas.Agent_StarterPrompts, v.StarterPrompts)
+	if v.Spaces != nil {
+		serializeAgentSpacesList(s, schemas.Agent_Spaces, v.Spaces)
+	}
+	if v.StarterPrompts != nil {
+		serializeStarterPromptList(s, schemas.Agent_StarterPrompts, v.StarterPrompts)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.Agent_UpdatedAt, *v.UpdatedAt)
 	}
@@ -1120,7 +1470,9 @@ func (v *AggFunction) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Aggregation != "" {
 		s.WriteString(schemas.AggFunction_Aggregation, string(v.Aggregation))
 	}
-	serializeAggFunctionParamMap(s, schemas.AggFunction_AggregationFunctionParameters, v.AggregationFunctionParameters)
+	if v.AggregationFunctionParameters != nil {
+		serializeAggFunctionParamMap(s, schemas.AggFunction_AggregationFunctionParameters, v.AggregationFunctionParameters)
+	}
 	if v.Period != "" {
 		s.WriteString(schemas.AggFunction_Period, string(v.Period))
 	}
@@ -1189,11 +1541,15 @@ func (v *AggregateOperation) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AggregateOperation) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAggregationList(s, schemas.AggregateOperation_Aggregations, v.Aggregations)
+	if v.Aggregations != nil {
+		serializeAggregationList(s, schemas.AggregateOperation_Aggregations, v.Aggregations)
+	}
 	if v.Alias != nil {
 		s.WriteString(schemas.AggregateOperation_Alias, *v.Alias)
 	}
-	serializeGroupByColumnNameList(s, schemas.AggregateOperation_GroupByColumnNames, v.GroupByColumnNames)
+	if v.GroupByColumnNames != nil {
+		serializeGroupByColumnNameList(s, schemas.AggregateOperation_GroupByColumnNames, v.GroupByColumnNames)
+	}
 	if v.Source != nil {
 		s.WriteStruct(schemas.AggregateOperation_Source)
 		v.Source.SerializeMembers(s)
@@ -1719,22 +2075,30 @@ func (v *Analysis) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedTime != nil {
 		s.WriteTime(schemas.Analysis_CreatedTime, *v.CreatedTime)
 	}
-	serializeDataSetArnsList(s, schemas.Analysis_DataSetArns, v.DataSetArns)
-	serializeAnalysisErrorList(s, schemas.Analysis_Errors, v.Errors)
+	if v.DataSetArns != nil {
+		serializeDataSetArnsList(s, schemas.Analysis_DataSetArns, v.DataSetArns)
+	}
+	if v.Errors != nil {
+		serializeAnalysisErrorList(s, schemas.Analysis_Errors, v.Errors)
+	}
 	if v.LastUpdatedTime != nil {
 		s.WriteTime(schemas.Analysis_LastUpdatedTime, *v.LastUpdatedTime)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.Analysis_Name, *v.Name)
 	}
-	serializeSheetList(s, schemas.Analysis_Sheets, v.Sheets)
+	if v.Sheets != nil {
+		serializeSheetList(s, schemas.Analysis_Sheets, v.Sheets)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.Analysis_Status, string(v.Status))
 	}
 	if v.ThemeArn != nil {
 		s.WriteString(schemas.Analysis_ThemeArn, *v.ThemeArn)
 	}
-	serializeTopicArnsList(s, schemas.Analysis_TopicArns, v.TopicArns)
+	if v.TopicArns != nil {
+		serializeTopicArnsList(s, schemas.Analysis_TopicArns, v.TopicArns)
+	}
 }
 func (v *Analysis) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Analysis, func(s *smithy.Schema) error {
@@ -1885,25 +2249,43 @@ func (v *AnalysisDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AnalysisDefaults.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeCalculatedFields(s, schemas.AnalysisDefinition_CalculatedFields, v.CalculatedFields)
-	serializeColumnConfigurationList(s, schemas.AnalysisDefinition_ColumnConfigurations, v.ColumnConfigurations)
-	serializeDataSetIdentifierDeclarationList(s, schemas.AnalysisDefinition_DataSetIdentifierDeclarations, v.DataSetIdentifierDeclarations)
-	serializeFilterGroupList(s, schemas.AnalysisDefinition_FilterGroups, v.FilterGroups)
+	if v.CalculatedFields != nil {
+		serializeCalculatedFields(s, schemas.AnalysisDefinition_CalculatedFields, v.CalculatedFields)
+	}
+	if v.ColumnConfigurations != nil {
+		serializeColumnConfigurationList(s, schemas.AnalysisDefinition_ColumnConfigurations, v.ColumnConfigurations)
+	}
+	if v.DataSetIdentifierDeclarations != nil {
+		serializeDataSetIdentifierDeclarationList(s, schemas.AnalysisDefinition_DataSetIdentifierDeclarations, v.DataSetIdentifierDeclarations)
+	}
+	if v.FilterGroups != nil {
+		serializeFilterGroupList(s, schemas.AnalysisDefinition_FilterGroups, v.FilterGroups)
+	}
 	if v.Options != nil {
 		s.WriteStruct(schemas.AnalysisDefinition_Options)
 		v.Options.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeParameterDeclarationList(s, schemas.AnalysisDefinition_ParameterDeclarations, v.ParameterDeclarations)
+	if v.ParameterDeclarations != nil {
+		serializeParameterDeclarationList(s, schemas.AnalysisDefinition_ParameterDeclarations, v.ParameterDeclarations)
+	}
 	if v.QueryExecutionOptions != nil {
 		s.WriteStruct(schemas.AnalysisDefinition_QueryExecutionOptions)
 		v.QueryExecutionOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSheetDefinitionList(s, schemas.AnalysisDefinition_Sheets, v.Sheets)
-	serializeStaticFileList(s, schemas.AnalysisDefinition_StaticFiles, v.StaticFiles)
-	serializeTooltipSheetDefinitionList(s, schemas.AnalysisDefinition_TooltipSheets, v.TooltipSheets)
-	serializeTopicIdentifierDeclarationList(s, schemas.AnalysisDefinition_TopicIdentifierDeclarations, v.TopicIdentifierDeclarations)
+	if v.Sheets != nil {
+		serializeSheetDefinitionList(s, schemas.AnalysisDefinition_Sheets, v.Sheets)
+	}
+	if v.StaticFiles != nil {
+		serializeStaticFileList(s, schemas.AnalysisDefinition_StaticFiles, v.StaticFiles)
+	}
+	if v.TooltipSheets != nil {
+		serializeTooltipSheetDefinitionList(s, schemas.AnalysisDefinition_TooltipSheets, v.TooltipSheets)
+	}
+	if v.TopicIdentifierDeclarations != nil {
+		serializeTopicIdentifierDeclarationList(s, schemas.AnalysisDefinition_TopicIdentifierDeclarations, v.TopicIdentifierDeclarations)
+	}
 }
 func (v *AnalysisDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AnalysisDefinition, func(s *smithy.Schema) error {
@@ -1968,7 +2350,9 @@ func (v *AnalysisError) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Type != "" {
 		s.WriteString(schemas.AnalysisError_Type, string(v.Type))
 	}
-	serializeEntityList(s, schemas.AnalysisError_ViolatedEntities, v.ViolatedEntities)
+	if v.ViolatedEntities != nil {
+		serializeEntityList(s, schemas.AnalysisError_ViolatedEntities, v.ViolatedEntities)
+	}
 }
 func (v *AnalysisError) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AnalysisError, func(s *smithy.Schema) error {
@@ -2150,8 +2534,12 @@ func (v *AnalysisSourceTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.AnalysisSourceTemplate_Arn, *v.Arn)
 	}
-	serializeDataSetReferenceList(s, schemas.AnalysisSourceTemplate_DataSetReferences, v.DataSetReferences)
-	serializeTopicReferenceList(s, schemas.AnalysisSourceTemplate_TopicReferences, v.TopicReferences)
+	if v.DataSetReferences != nil {
+		serializeDataSetReferenceList(s, schemas.AnalysisSourceTemplate_DataSetReferences, v.DataSetReferences)
+	}
+	if v.TopicReferences != nil {
+		serializeTopicReferenceList(s, schemas.AnalysisSourceTemplate_TopicReferences, v.TopicReferences)
+	}
 }
 func (v *AnalysisSourceTemplate) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AnalysisSourceTemplate, func(s *smithy.Schema) error {
@@ -2383,8 +2771,12 @@ func (v *AnonymousUserDashboardEmbeddingConfiguration) Serialize(s smithy.ShapeS
 }
 
 func (v *AnonymousUserDashboardEmbeddingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAnonymousUserDashboardEmbeddingConfigurationDisabledFeatures(s, schemas.AnonymousUserDashboardEmbeddingConfiguration_DisabledFeatures, v.DisabledFeatures)
-	serializeAnonymousUserDashboardEmbeddingConfigurationEnabledFeatures(s, schemas.AnonymousUserDashboardEmbeddingConfiguration_EnabledFeatures, v.EnabledFeatures)
+	if v.DisabledFeatures != nil {
+		serializeAnonymousUserDashboardEmbeddingConfigurationDisabledFeatures(s, schemas.AnonymousUserDashboardEmbeddingConfiguration_DisabledFeatures, v.DisabledFeatures)
+	}
+	if v.EnabledFeatures != nil {
+		serializeAnonymousUserDashboardEmbeddingConfigurationEnabledFeatures(s, schemas.AnonymousUserDashboardEmbeddingConfiguration_EnabledFeatures, v.EnabledFeatures)
+	}
 	if v.FeatureConfigurations != nil {
 		s.WriteStruct(schemas.AnonymousUserDashboardEmbeddingConfiguration_FeatureConfigurations)
 		v.FeatureConfigurations.SerializeMembers(s)
@@ -2655,7 +3047,9 @@ func (v *AnonymousUserSnapshotJobResult) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AnonymousUserSnapshotJobResult) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSnapshotJobResultFileGroupList(s, schemas.AnonymousUserSnapshotJobResult_FileGroups, v.FileGroups)
+	if v.FileGroups != nil {
+		serializeSnapshotJobResultFileGroupList(s, schemas.AnonymousUserSnapshotJobResult_FileGroups, v.FileGroups)
+	}
 }
 func (v *AnonymousUserSnapshotJobResult) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AnonymousUserSnapshotJobResult, func(s *smithy.Schema) error {
@@ -2799,7 +3193,9 @@ func (v *AppendOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Alias != nil {
 		s.WriteString(schemas.AppendOperation_Alias, *v.Alias)
 	}
-	serializeAppendedColumnList(s, schemas.AppendOperation_AppendedColumns, v.AppendedColumns)
+	if v.AppendedColumns != nil {
+		serializeAppendedColumnList(s, schemas.AppendOperation_AppendedColumns, v.AppendedColumns)
+	}
 	if v.FirstSource != nil {
 		s.WriteStruct(schemas.AppendOperation_FirstSource)
 		v.FirstSource.SerializeMembers(s)
@@ -2856,7 +3252,9 @@ func (v *ApplicableTo) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ApplicableTo) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGroupArnList(s, schemas.ApplicableTo_GroupArns, v.GroupArns)
+	if v.GroupArns != nil {
+		serializeGroupArnList(s, schemas.ApplicableTo_GroupArns, v.GroupArns)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.ApplicableTo_Type, string(v.Type))
 	}
@@ -2995,14 +3393,20 @@ func (v *ApprovalPolicy) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ApprovalPolicy) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGovernedActionList(s, schemas.ApprovalPolicy_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeGovernedActionList(s, schemas.ApprovalPolicy_Actions, v.Actions)
+	}
 	if v.ApplicableTo != nil {
 		s.WriteStruct(schemas.ApprovalPolicy_ApplicableTo)
 		v.ApplicableTo.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeApprovalGroupList(s, schemas.ApprovalPolicy_ApprovalGroups, v.ApprovalGroups)
-	serializeAssetTypeList(s, schemas.ApprovalPolicy_AssetTypes, v.AssetTypes)
+	if v.ApprovalGroups != nil {
+		serializeApprovalGroupList(s, schemas.ApprovalPolicy_ApprovalGroups, v.ApprovalGroups)
+	}
+	if v.AssetTypes != nil {
+		serializeAssetTypeList(s, schemas.ApprovalPolicy_AssetTypes, v.AssetTypes)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.ApprovalPolicy_CreatedAt, *v.CreatedAt)
 	}
@@ -3352,20 +3756,38 @@ func (v *AssetBundleCloudFormationOverridePropertyConfiguration) Serialize(s smi
 }
 
 func (v *AssetBundleCloudFormationOverridePropertyConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleExportJobAnalysisOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_Analyses, v.Analyses)
-	serializeAssetBundleExportJobDashboardOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_Dashboards, v.Dashboards)
-	serializeAssetBundleExportJobDataSetOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_DataSets, v.DataSets)
-	serializeAssetBundleExportJobDataSourceOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_DataSources, v.DataSources)
-	serializeAssetBundleExportJobFolderOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_Folders, v.Folders)
-	serializeAssetBundleExportJobRefreshScheduleOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_RefreshSchedules, v.RefreshSchedules)
+	if v.Analyses != nil {
+		serializeAssetBundleExportJobAnalysisOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_Analyses, v.Analyses)
+	}
+	if v.Dashboards != nil {
+		serializeAssetBundleExportJobDashboardOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_Dashboards, v.Dashboards)
+	}
+	if v.DataSets != nil {
+		serializeAssetBundleExportJobDataSetOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_DataSets, v.DataSets)
+	}
+	if v.DataSources != nil {
+		serializeAssetBundleExportJobDataSourceOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_DataSources, v.DataSources)
+	}
+	if v.Folders != nil {
+		serializeAssetBundleExportJobFolderOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_Folders, v.Folders)
+	}
+	if v.RefreshSchedules != nil {
+		serializeAssetBundleExportJobRefreshScheduleOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_RefreshSchedules, v.RefreshSchedules)
+	}
 	if v.ResourceIdOverrideConfiguration != nil {
 		s.WriteStruct(schemas.AssetBundleCloudFormationOverridePropertyConfiguration_ResourceIdOverrideConfiguration)
 		v.ResourceIdOverrideConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAssetBundleExportJobThemeOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_Themes, v.Themes)
-	serializeAssetBundleExportJobTopicV2OverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_TopicsV2, v.TopicsV2)
-	serializeAssetBundleExportJobVPCConnectionOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_VPCConnections, v.VPCConnections)
+	if v.Themes != nil {
+		serializeAssetBundleExportJobThemeOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_Themes, v.Themes)
+	}
+	if v.TopicsV2 != nil {
+		serializeAssetBundleExportJobTopicV2OverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_TopicsV2, v.TopicsV2)
+	}
+	if v.VPCConnections != nil {
+		serializeAssetBundleExportJobVPCConnectionOverridePropertiesList(s, schemas.AssetBundleCloudFormationOverridePropertyConfiguration_VPCConnections, v.VPCConnections)
+	}
 }
 func (v *AssetBundleCloudFormationOverridePropertyConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleCloudFormationOverridePropertyConfiguration, func(s *smithy.Schema) error {
@@ -3425,7 +3847,9 @@ func (v *AssetBundleExportJobAnalysisOverrideProperties) SerializeMembers(s smit
 	if v.Arn != nil {
 		s.WriteString(schemas.AssetBundleExportJobAnalysisOverrideProperties_Arn, *v.Arn)
 	}
-	serializeAssetBundleExportJobAnalysisPropertyToOverrideList(s, schemas.AssetBundleExportJobAnalysisOverrideProperties_Properties, v.Properties)
+	if v.Properties != nil {
+		serializeAssetBundleExportJobAnalysisPropertyToOverrideList(s, schemas.AssetBundleExportJobAnalysisOverrideProperties_Properties, v.Properties)
+	}
 }
 func (v *AssetBundleExportJobAnalysisOverrideProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleExportJobAnalysisOverrideProperties, func(s *smithy.Schema) error {
@@ -3469,7 +3893,9 @@ func (v *AssetBundleExportJobDashboardOverrideProperties) SerializeMembers(s smi
 	if v.Arn != nil {
 		s.WriteString(schemas.AssetBundleExportJobDashboardOverrideProperties_Arn, *v.Arn)
 	}
-	serializeAssetBundleExportJobDashboardPropertyToOverrideList(s, schemas.AssetBundleExportJobDashboardOverrideProperties_Properties, v.Properties)
+	if v.Properties != nil {
+		serializeAssetBundleExportJobDashboardPropertyToOverrideList(s, schemas.AssetBundleExportJobDashboardOverrideProperties_Properties, v.Properties)
+	}
 }
 func (v *AssetBundleExportJobDashboardOverrideProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleExportJobDashboardOverrideProperties, func(s *smithy.Schema) error {
@@ -3513,7 +3939,9 @@ func (v *AssetBundleExportJobDataSetOverrideProperties) SerializeMembers(s smith
 	if v.Arn != nil {
 		s.WriteString(schemas.AssetBundleExportJobDataSetOverrideProperties_Arn, *v.Arn)
 	}
-	serializeAssetBundleExportJobDataSetPropertyToOverrideList(s, schemas.AssetBundleExportJobDataSetOverrideProperties_Properties, v.Properties)
+	if v.Properties != nil {
+		serializeAssetBundleExportJobDataSetPropertyToOverrideList(s, schemas.AssetBundleExportJobDataSetOverrideProperties_Properties, v.Properties)
+	}
 }
 func (v *AssetBundleExportJobDataSetOverrideProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleExportJobDataSetOverrideProperties, func(s *smithy.Schema) error {
@@ -3557,7 +3985,9 @@ func (v *AssetBundleExportJobDataSourceOverrideProperties) SerializeMembers(s sm
 	if v.Arn != nil {
 		s.WriteString(schemas.AssetBundleExportJobDataSourceOverrideProperties_Arn, *v.Arn)
 	}
-	serializeAssetBundleExportJobDataSourcePropertyToOverrideList(s, schemas.AssetBundleExportJobDataSourceOverrideProperties_Properties, v.Properties)
+	if v.Properties != nil {
+		serializeAssetBundleExportJobDataSourcePropertyToOverrideList(s, schemas.AssetBundleExportJobDataSourceOverrideProperties_Properties, v.Properties)
+	}
 }
 func (v *AssetBundleExportJobDataSourceOverrideProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleExportJobDataSourceOverrideProperties, func(s *smithy.Schema) error {
@@ -3650,7 +4080,9 @@ func (v *AssetBundleExportJobFolderOverrideProperties) SerializeMembers(s smithy
 	if v.Arn != nil {
 		s.WriteString(schemas.AssetBundleExportJobFolderOverrideProperties_Arn, *v.Arn)
 	}
-	serializeAssetBundleExportJobFolderPropertyToOverrideList(s, schemas.AssetBundleExportJobFolderOverrideProperties_Properties, v.Properties)
+	if v.Properties != nil {
+		serializeAssetBundleExportJobFolderPropertyToOverrideList(s, schemas.AssetBundleExportJobFolderOverrideProperties_Properties, v.Properties)
+	}
 }
 func (v *AssetBundleExportJobFolderOverrideProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleExportJobFolderOverrideProperties, func(s *smithy.Schema) error {
@@ -3694,7 +4126,9 @@ func (v *AssetBundleExportJobRefreshScheduleOverrideProperties) SerializeMembers
 	if v.Arn != nil {
 		s.WriteString(schemas.AssetBundleExportJobRefreshScheduleOverrideProperties_Arn, *v.Arn)
 	}
-	serializeAssetBundleExportJobRefreshSchedulePropertyToOverrideList(s, schemas.AssetBundleExportJobRefreshScheduleOverrideProperties_Properties, v.Properties)
+	if v.Properties != nil {
+		serializeAssetBundleExportJobRefreshSchedulePropertyToOverrideList(s, schemas.AssetBundleExportJobRefreshScheduleOverrideProperties_Properties, v.Properties)
+	}
 }
 func (v *AssetBundleExportJobRefreshScheduleOverrideProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleExportJobRefreshScheduleOverrideProperties, func(s *smithy.Schema) error {
@@ -3873,7 +4307,9 @@ func (v *AssetBundleExportJobThemeOverrideProperties) SerializeMembers(s smithy.
 	if v.Arn != nil {
 		s.WriteString(schemas.AssetBundleExportJobThemeOverrideProperties_Arn, *v.Arn)
 	}
-	serializeAssetBundleExportJobThemePropertyToOverrideList(s, schemas.AssetBundleExportJobThemeOverrideProperties_Properties, v.Properties)
+	if v.Properties != nil {
+		serializeAssetBundleExportJobThemePropertyToOverrideList(s, schemas.AssetBundleExportJobThemeOverrideProperties_Properties, v.Properties)
+	}
 }
 func (v *AssetBundleExportJobThemeOverrideProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleExportJobThemeOverrideProperties, func(s *smithy.Schema) error {
@@ -3917,7 +4353,9 @@ func (v *AssetBundleExportJobTopicV2OverrideProperties) SerializeMembers(s smith
 	if v.Arn != nil {
 		s.WriteString(schemas.AssetBundleExportJobTopicV2OverrideProperties_Arn, *v.Arn)
 	}
-	serializeAssetBundleExportJobTopicV2PropertyToOverrideList(s, schemas.AssetBundleExportJobTopicV2OverrideProperties_Properties, v.Properties)
+	if v.Properties != nil {
+		serializeAssetBundleExportJobTopicV2PropertyToOverrideList(s, schemas.AssetBundleExportJobTopicV2OverrideProperties_Properties, v.Properties)
+	}
 }
 func (v *AssetBundleExportJobTopicV2OverrideProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleExportJobTopicV2OverrideProperties, func(s *smithy.Schema) error {
@@ -3994,7 +4432,9 @@ func (v *AssetBundleExportJobVPCConnectionOverrideProperties) SerializeMembers(s
 	if v.Arn != nil {
 		s.WriteString(schemas.AssetBundleExportJobVPCConnectionOverrideProperties_Arn, *v.Arn)
 	}
-	serializeAssetBundleExportJobVPCConnectionPropertyToOverrideList(s, schemas.AssetBundleExportJobVPCConnectionOverrideProperties_Properties, v.Properties)
+	if v.Properties != nil {
+		serializeAssetBundleExportJobVPCConnectionPropertyToOverrideList(s, schemas.AssetBundleExportJobVPCConnectionOverrideProperties_Properties, v.Properties)
+	}
 }
 func (v *AssetBundleExportJobVPCConnectionOverrideProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleExportJobVPCConnectionOverrideProperties, func(s *smithy.Schema) error {
@@ -4116,7 +4556,9 @@ func (v *AssetBundleImportJobAnalysisOverridePermissions) Serialize(s smithy.Sha
 }
 
 func (v *AssetBundleImportJobAnalysisOverridePermissions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobAnalysisOverridePermissions_AnalysisIds, v.AnalysisIds)
+	if v.AnalysisIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobAnalysisOverridePermissions_AnalysisIds, v.AnalysisIds)
+	}
 	if v.Permissions != nil {
 		s.WriteStruct(schemas.AssetBundleImportJobAnalysisOverridePermissions_Permissions)
 		v.Permissions.SerializeMembers(s)
@@ -4160,8 +4602,12 @@ func (v *AssetBundleImportJobAnalysisOverrideTags) Serialize(s smithy.ShapeSeria
 }
 
 func (v *AssetBundleImportJobAnalysisOverrideTags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobAnalysisOverrideTags_AnalysisIds, v.AnalysisIds)
-	serializeTagList(s, schemas.AssetBundleImportJobAnalysisOverrideTags_Tags, v.Tags)
+	if v.AnalysisIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobAnalysisOverrideTags_AnalysisIds, v.AnalysisIds)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AssetBundleImportJobAnalysisOverrideTags_Tags, v.Tags)
+	}
 }
 func (v *AssetBundleImportJobAnalysisOverrideTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobAnalysisOverrideTags, func(s *smithy.Schema) error {
@@ -4244,7 +4690,9 @@ func (v *AssetBundleImportJobDashboardOverridePermissions) Serialize(s smithy.Sh
 }
 
 func (v *AssetBundleImportJobDashboardOverridePermissions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDashboardOverridePermissions_DashboardIds, v.DashboardIds)
+	if v.DashboardIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDashboardOverridePermissions_DashboardIds, v.DashboardIds)
+	}
 	if v.LinkSharingConfiguration != nil {
 		s.WriteStruct(schemas.AssetBundleImportJobDashboardOverridePermissions_LinkSharingConfiguration)
 		v.LinkSharingConfiguration.SerializeMembers(s)
@@ -4297,8 +4745,12 @@ func (v *AssetBundleImportJobDashboardOverrideTags) Serialize(s smithy.ShapeSeri
 }
 
 func (v *AssetBundleImportJobDashboardOverrideTags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDashboardOverrideTags_DashboardIds, v.DashboardIds)
-	serializeTagList(s, schemas.AssetBundleImportJobDashboardOverrideTags_Tags, v.Tags)
+	if v.DashboardIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDashboardOverrideTags_DashboardIds, v.DashboardIds)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AssetBundleImportJobDashboardOverrideTags_Tags, v.Tags)
+	}
 }
 func (v *AssetBundleImportJobDashboardOverrideTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobDashboardOverrideTags, func(s *smithy.Schema) error {
@@ -4390,7 +4842,9 @@ func (v *AssetBundleImportJobDataSetOverridePermissions) Serialize(s smithy.Shap
 }
 
 func (v *AssetBundleImportJobDataSetOverridePermissions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDataSetOverridePermissions_DataSetIds, v.DataSetIds)
+	if v.DataSetIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDataSetOverridePermissions_DataSetIds, v.DataSetIds)
+	}
 	if v.Permissions != nil {
 		s.WriteStruct(schemas.AssetBundleImportJobDataSetOverridePermissions_Permissions)
 		v.Permissions.SerializeMembers(s)
@@ -4434,8 +4888,12 @@ func (v *AssetBundleImportJobDataSetOverrideTags) Serialize(s smithy.ShapeSerial
 }
 
 func (v *AssetBundleImportJobDataSetOverrideTags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDataSetOverrideTags_DataSetIds, v.DataSetIds)
-	serializeTagList(s, schemas.AssetBundleImportJobDataSetOverrideTags_Tags, v.Tags)
+	if v.DataSetIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDataSetOverrideTags_DataSetIds, v.DataSetIds)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AssetBundleImportJobDataSetOverrideTags_Tags, v.Tags)
+	}
 }
 func (v *AssetBundleImportJobDataSetOverrideTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobDataSetOverrideTags, func(s *smithy.Schema) error {
@@ -4584,7 +5042,9 @@ func (v *AssetBundleImportJobDataSourceOverrideParameters) SerializeMembers(s sm
 	if v.DataSourceId != nil {
 		s.WriteString(schemas.AssetBundleImportJobDataSourceOverrideParameters_DataSourceId, *v.DataSourceId)
 	}
-	serializeDataSourceParameters(s, schemas.AssetBundleImportJobDataSourceOverrideParameters_DataSourceParameters, v.DataSourceParameters)
+	if v.DataSourceParameters != nil {
+		serializeDataSourceParameters(s, schemas.AssetBundleImportJobDataSourceOverrideParameters_DataSourceParameters, v.DataSourceParameters)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.AssetBundleImportJobDataSourceOverrideParameters_Name, *v.Name)
 	}
@@ -4649,7 +5109,9 @@ func (v *AssetBundleImportJobDataSourceOverridePermissions) Serialize(s smithy.S
 }
 
 func (v *AssetBundleImportJobDataSourceOverridePermissions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDataSourceOverridePermissions_DataSourceIds, v.DataSourceIds)
+	if v.DataSourceIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDataSourceOverridePermissions_DataSourceIds, v.DataSourceIds)
+	}
 	if v.Permissions != nil {
 		s.WriteStruct(schemas.AssetBundleImportJobDataSourceOverridePermissions_Permissions)
 		v.Permissions.SerializeMembers(s)
@@ -4694,8 +5156,12 @@ func (v *AssetBundleImportJobDataSourceOverrideTags) Serialize(s smithy.ShapeSer
 }
 
 func (v *AssetBundleImportJobDataSourceOverrideTags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDataSourceOverrideTags_DataSourceIds, v.DataSourceIds)
-	serializeTagList(s, schemas.AssetBundleImportJobDataSourceOverrideTags_Tags, v.Tags)
+	if v.DataSourceIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobDataSourceOverrideTags_DataSourceIds, v.DataSourceIds)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AssetBundleImportJobDataSourceOverrideTags_Tags, v.Tags)
+	}
 }
 func (v *AssetBundleImportJobDataSourceOverrideTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobDataSourceOverrideTags, func(s *smithy.Schema) error {
@@ -4834,7 +5300,9 @@ func (v *AssetBundleImportJobFolderOverridePermissions) Serialize(s smithy.Shape
 }
 
 func (v *AssetBundleImportJobFolderOverridePermissions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobFolderOverridePermissions_FolderIds, v.FolderIds)
+	if v.FolderIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobFolderOverridePermissions_FolderIds, v.FolderIds)
+	}
 	if v.Permissions != nil {
 		s.WriteStruct(schemas.AssetBundleImportJobFolderOverridePermissions_Permissions)
 		v.Permissions.SerializeMembers(s)
@@ -4878,8 +5346,12 @@ func (v *AssetBundleImportJobFolderOverrideTags) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *AssetBundleImportJobFolderOverrideTags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobFolderOverrideTags_FolderIds, v.FolderIds)
-	serializeTagList(s, schemas.AssetBundleImportJobFolderOverrideTags_Tags, v.Tags)
+	if v.FolderIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobFolderOverrideTags_FolderIds, v.FolderIds)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AssetBundleImportJobFolderOverrideTags_Tags, v.Tags)
+	}
 }
 func (v *AssetBundleImportJobFolderOverrideTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobFolderOverrideTags, func(s *smithy.Schema) error {
@@ -4947,20 +5419,38 @@ func (v *AssetBundleImportJobOverrideParameters) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *AssetBundleImportJobOverrideParameters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleImportJobAnalysisOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_Analyses, v.Analyses)
-	serializeAssetBundleImportJobDashboardOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_Dashboards, v.Dashboards)
-	serializeAssetBundleImportJobDataSetOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_DataSets, v.DataSets)
-	serializeAssetBundleImportJobDataSourceOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_DataSources, v.DataSources)
-	serializeAssetBundleImportJobFolderOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_Folders, v.Folders)
-	serializeAssetBundleImportJobRefreshScheduleOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_RefreshSchedules, v.RefreshSchedules)
+	if v.Analyses != nil {
+		serializeAssetBundleImportJobAnalysisOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_Analyses, v.Analyses)
+	}
+	if v.Dashboards != nil {
+		serializeAssetBundleImportJobDashboardOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_Dashboards, v.Dashboards)
+	}
+	if v.DataSets != nil {
+		serializeAssetBundleImportJobDataSetOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_DataSets, v.DataSets)
+	}
+	if v.DataSources != nil {
+		serializeAssetBundleImportJobDataSourceOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_DataSources, v.DataSources)
+	}
+	if v.Folders != nil {
+		serializeAssetBundleImportJobFolderOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_Folders, v.Folders)
+	}
+	if v.RefreshSchedules != nil {
+		serializeAssetBundleImportJobRefreshScheduleOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_RefreshSchedules, v.RefreshSchedules)
+	}
 	if v.ResourceIdOverrideConfiguration != nil {
 		s.WriteStruct(schemas.AssetBundleImportJobOverrideParameters_ResourceIdOverrideConfiguration)
 		v.ResourceIdOverrideConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAssetBundleImportJobThemeOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_Themes, v.Themes)
-	serializeAssetBundleImportJobTopicV2OverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_TopicsV2, v.TopicsV2)
-	serializeAssetBundleImportJobVPCConnectionOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_VPCConnections, v.VPCConnections)
+	if v.Themes != nil {
+		serializeAssetBundleImportJobThemeOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_Themes, v.Themes)
+	}
+	if v.TopicsV2 != nil {
+		serializeAssetBundleImportJobTopicV2OverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_TopicsV2, v.TopicsV2)
+	}
+	if v.VPCConnections != nil {
+		serializeAssetBundleImportJobVPCConnectionOverrideParametersList(s, schemas.AssetBundleImportJobOverrideParameters_VPCConnections, v.VPCConnections)
+	}
 }
 func (v *AssetBundleImportJobOverrideParameters) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobOverrideParameters, func(s *smithy.Schema) error {
@@ -5031,13 +5521,27 @@ func (v *AssetBundleImportJobOverridePermissions) Serialize(s smithy.ShapeSerial
 }
 
 func (v *AssetBundleImportJobOverridePermissions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleImportJobAnalysisOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_Analyses, v.Analyses)
-	serializeAssetBundleImportJobDashboardOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_Dashboards, v.Dashboards)
-	serializeAssetBundleImportJobDataSetOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_DataSets, v.DataSets)
-	serializeAssetBundleImportJobDataSourceOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_DataSources, v.DataSources)
-	serializeAssetBundleImportJobFolderOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_Folders, v.Folders)
-	serializeAssetBundleImportJobThemeOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_Themes, v.Themes)
-	serializeAssetBundleImportJobTopicV2OverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_TopicsV2, v.TopicsV2)
+	if v.Analyses != nil {
+		serializeAssetBundleImportJobAnalysisOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_Analyses, v.Analyses)
+	}
+	if v.Dashboards != nil {
+		serializeAssetBundleImportJobDashboardOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_Dashboards, v.Dashboards)
+	}
+	if v.DataSets != nil {
+		serializeAssetBundleImportJobDataSetOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_DataSets, v.DataSets)
+	}
+	if v.DataSources != nil {
+		serializeAssetBundleImportJobDataSourceOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_DataSources, v.DataSources)
+	}
+	if v.Folders != nil {
+		serializeAssetBundleImportJobFolderOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_Folders, v.Folders)
+	}
+	if v.Themes != nil {
+		serializeAssetBundleImportJobThemeOverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_Themes, v.Themes)
+	}
+	if v.TopicsV2 != nil {
+		serializeAssetBundleImportJobTopicV2OverridePermissionsList(s, schemas.AssetBundleImportJobOverridePermissions_TopicsV2, v.TopicsV2)
+	}
 }
 func (v *AssetBundleImportJobOverridePermissions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobOverridePermissions, func(s *smithy.Schema) error {
@@ -5107,14 +5611,30 @@ func (v *AssetBundleImportJobOverrideTags) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AssetBundleImportJobOverrideTags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetBundleImportJobAnalysisOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_Analyses, v.Analyses)
-	serializeAssetBundleImportJobDashboardOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_Dashboards, v.Dashboards)
-	serializeAssetBundleImportJobDataSetOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_DataSets, v.DataSets)
-	serializeAssetBundleImportJobDataSourceOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_DataSources, v.DataSources)
-	serializeAssetBundleImportJobFolderOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_Folders, v.Folders)
-	serializeAssetBundleImportJobThemeOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_Themes, v.Themes)
-	serializeAssetBundleImportJobTopicV2OverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_TopicsV2, v.TopicsV2)
-	serializeAssetBundleImportJobVPCConnectionOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_VPCConnections, v.VPCConnections)
+	if v.Analyses != nil {
+		serializeAssetBundleImportJobAnalysisOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_Analyses, v.Analyses)
+	}
+	if v.Dashboards != nil {
+		serializeAssetBundleImportJobDashboardOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_Dashboards, v.Dashboards)
+	}
+	if v.DataSets != nil {
+		serializeAssetBundleImportJobDataSetOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_DataSets, v.DataSets)
+	}
+	if v.DataSources != nil {
+		serializeAssetBundleImportJobDataSourceOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_DataSources, v.DataSources)
+	}
+	if v.Folders != nil {
+		serializeAssetBundleImportJobFolderOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_Folders, v.Folders)
+	}
+	if v.Themes != nil {
+		serializeAssetBundleImportJobThemeOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_Themes, v.Themes)
+	}
+	if v.TopicsV2 != nil {
+		serializeAssetBundleImportJobTopicV2OverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_TopicsV2, v.TopicsV2)
+	}
+	if v.VPCConnections != nil {
+		serializeAssetBundleImportJobVPCConnectionOverrideTagsList(s, schemas.AssetBundleImportJobOverrideTags_VPCConnections, v.VPCConnections)
+	}
 }
 func (v *AssetBundleImportJobOverrideTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobOverrideTags, func(s *smithy.Schema) error {
@@ -5411,7 +5931,9 @@ func (v *AssetBundleImportJobThemeOverridePermissions) SerializeMembers(s smithy
 		v.Permissions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobThemeOverridePermissions_ThemeIds, v.ThemeIds)
+	if v.ThemeIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobThemeOverridePermissions_ThemeIds, v.ThemeIds)
+	}
 }
 func (v *AssetBundleImportJobThemeOverridePermissions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobThemeOverridePermissions, func(s *smithy.Schema) error {
@@ -5450,8 +5972,12 @@ func (v *AssetBundleImportJobThemeOverrideTags) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *AssetBundleImportJobThemeOverrideTags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTagList(s, schemas.AssetBundleImportJobThemeOverrideTags_Tags, v.Tags)
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobThemeOverrideTags_ThemeIds, v.ThemeIds)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AssetBundleImportJobThemeOverrideTags_Tags, v.Tags)
+	}
+	if v.ThemeIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobThemeOverrideTags_ThemeIds, v.ThemeIds)
+	}
 }
 func (v *AssetBundleImportJobThemeOverrideTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobThemeOverrideTags, func(s *smithy.Schema) error {
@@ -5546,7 +6072,9 @@ func (v *AssetBundleImportJobTopicV2OverridePermissions) SerializeMembers(s smit
 		v.Permissions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobTopicV2OverridePermissions_TopicIds, v.TopicIds)
+	if v.TopicIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobTopicV2OverridePermissions_TopicIds, v.TopicIds)
+	}
 }
 func (v *AssetBundleImportJobTopicV2OverridePermissions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobTopicV2OverridePermissions, func(s *smithy.Schema) error {
@@ -5585,8 +6113,12 @@ func (v *AssetBundleImportJobTopicV2OverrideTags) Serialize(s smithy.ShapeSerial
 }
 
 func (v *AssetBundleImportJobTopicV2OverrideTags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTagList(s, schemas.AssetBundleImportJobTopicV2OverrideTags_Tags, v.Tags)
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobTopicV2OverrideTags_TopicIds, v.TopicIds)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AssetBundleImportJobTopicV2OverrideTags_Tags, v.Tags)
+	}
+	if v.TopicIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobTopicV2OverrideTags_TopicIds, v.TopicIds)
+	}
 }
 func (v *AssetBundleImportJobTopicV2OverrideTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobTopicV2OverrideTags, func(s *smithy.Schema) error {
@@ -5637,15 +6169,21 @@ func (v *AssetBundleImportJobVPCConnectionOverrideParameters) Serialize(s smithy
 }
 
 func (v *AssetBundleImportJobVPCConnectionOverrideParameters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDnsResolverList(s, schemas.AssetBundleImportJobVPCConnectionOverrideParameters_DnsResolvers, v.DnsResolvers)
+	if v.DnsResolvers != nil {
+		serializeDnsResolverList(s, schemas.AssetBundleImportJobVPCConnectionOverrideParameters_DnsResolvers, v.DnsResolvers)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.AssetBundleImportJobVPCConnectionOverrideParameters_Name, *v.Name)
 	}
 	if v.RoleArn != nil {
 		s.WriteString(schemas.AssetBundleImportJobVPCConnectionOverrideParameters_RoleArn, *v.RoleArn)
 	}
-	serializeSecurityGroupIdList(s, schemas.AssetBundleImportJobVPCConnectionOverrideParameters_SecurityGroupIds, v.SecurityGroupIds)
-	serializeSubnetIdList(s, schemas.AssetBundleImportJobVPCConnectionOverrideParameters_SubnetIds, v.SubnetIds)
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.AssetBundleImportJobVPCConnectionOverrideParameters_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdList(s, schemas.AssetBundleImportJobVPCConnectionOverrideParameters_SubnetIds, v.SubnetIds)
+	}
 	if v.VPCConnectionId != nil {
 		s.WriteString(schemas.AssetBundleImportJobVPCConnectionOverrideParameters_VPCConnectionId, *v.VPCConnectionId)
 	}
@@ -5698,8 +6236,12 @@ func (v *AssetBundleImportJobVPCConnectionOverrideTags) Serialize(s smithy.Shape
 }
 
 func (v *AssetBundleImportJobVPCConnectionOverrideTags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTagList(s, schemas.AssetBundleImportJobVPCConnectionOverrideTags_Tags, v.Tags)
-	serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobVPCConnectionOverrideTags_VPCConnectionIds, v.VPCConnectionIds)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AssetBundleImportJobVPCConnectionOverrideTags_Tags, v.Tags)
+	}
+	if v.VPCConnectionIds != nil {
+		serializeAssetBundleRestrictiveResourceIdList(s, schemas.AssetBundleImportJobVPCConnectionOverrideTags_VPCConnectionIds, v.VPCConnectionIds)
+	}
 }
 func (v *AssetBundleImportJobVPCConnectionOverrideTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleImportJobVPCConnectionOverrideTags, func(s *smithy.Schema) error {
@@ -5907,8 +6449,12 @@ func (v *AssetBundleResourcePermissions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AssetBundleResourcePermissions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeActionList(s, schemas.AssetBundleResourcePermissions_Actions, v.Actions)
-	serializeAssetBundlePrincipalList(s, schemas.AssetBundleResourcePermissions_Principals, v.Principals)
+	if v.Actions != nil {
+		serializeActionList(s, schemas.AssetBundleResourcePermissions_Actions, v.Actions)
+	}
+	if v.Principals != nil {
+		serializeAssetBundlePrincipalList(s, schemas.AssetBundleResourcePermissions_Principals, v.Principals)
+	}
 }
 func (v *AssetBundleResourcePermissions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssetBundleResourcePermissions, func(s *smithy.Schema) error {
@@ -5960,7 +6506,9 @@ func (v *AssetOptions) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CustomActionDefaults.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDataSetArnsList(s, schemas.AssetOptions_ExcludedDataSetArns, v.ExcludedDataSetArns)
+	if v.ExcludedDataSetArns != nil {
+		serializeDataSetArnsList(s, schemas.AssetOptions_ExcludedDataSetArns, v.ExcludedDataSetArns)
+	}
 	if v.QBusinessInsightsStatus != "" {
 		s.WriteString(schemas.AssetOptions_QBusinessInsightsStatus, string(v.QBusinessInsightsStatus))
 	}
@@ -6302,7 +6850,9 @@ func (v *AuthConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AuthConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAuthenticationMetadata(s, schemas.AuthConfig_AuthenticationMetadata, v.AuthenticationMetadata)
+	if v.AuthenticationMetadata != nil {
+		serializeAuthenticationMetadata(s, schemas.AuthConfig_AuthenticationMetadata, v.AuthenticationMetadata)
+	}
 	if v.AuthenticationType != "" {
 		s.WriteString(schemas.AuthConfig_AuthenticationType, string(v.AuthenticationType))
 	}
@@ -6563,7 +7113,9 @@ func (v *AuthorizationCodeGrantMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AuthorizationCodeGrantMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAuthorizationCodeGrantCredentialsDetails(s, schemas.AuthorizationCodeGrantMetadata_AuthorizationCodeGrantCredentialsDetails, v.AuthorizationCodeGrantCredentialsDetails)
+	if v.AuthorizationCodeGrantCredentialsDetails != nil {
+		serializeAuthorizationCodeGrantCredentialsDetails(s, schemas.AuthorizationCodeGrantMetadata_AuthorizationCodeGrantCredentialsDetails, v.AuthorizationCodeGrantCredentialsDetails)
+	}
 	if v.AuthorizationCodeGrantCredentialsSource != "" {
 		s.WriteString(schemas.AuthorizationCodeGrantMetadata_AuthorizationCodeGrantCredentialsSource, string(v.AuthorizationCodeGrantCredentialsSource))
 	}
@@ -6617,7 +7169,9 @@ func (v *AuthorizedTargetsByService) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AuthorizedTargetsByService) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAuthorizedTargetsList(s, schemas.AuthorizedTargetsByService_AuthorizedTargets, v.AuthorizedTargets)
+	if v.AuthorizedTargets != nil {
+		serializeAuthorizedTargetsList(s, schemas.AuthorizedTargetsByService_AuthorizedTargets, v.AuthorizedTargets)
+	}
 	if v.Service != "" {
 		s.WriteString(schemas.AuthorizedTargetsByService_Service, string(v.Service))
 	}
@@ -7206,10 +7760,18 @@ func (v *BarChartAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BarChartAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionFieldList(s, schemas.BarChartAggregatedFieldWells_Category, v.Category)
-	serializeDimensionFieldList(s, schemas.BarChartAggregatedFieldWells_Colors, v.Colors)
-	serializeSmallMultiplesDimensionFieldList(s, schemas.BarChartAggregatedFieldWells_SmallMultiples, v.SmallMultiples)
-	serializeMeasureFieldList(s, schemas.BarChartAggregatedFieldWells_Values, v.Values)
+	if v.Category != nil {
+		serializeDimensionFieldList(s, schemas.BarChartAggregatedFieldWells_Category, v.Category)
+	}
+	if v.Colors != nil {
+		serializeDimensionFieldList(s, schemas.BarChartAggregatedFieldWells_Colors, v.Colors)
+	}
+	if v.SmallMultiples != nil {
+		serializeSmallMultiplesDimensionFieldList(s, schemas.BarChartAggregatedFieldWells_SmallMultiples, v.SmallMultiples)
+	}
+	if v.Values != nil {
+		serializeMeasureFieldList(s, schemas.BarChartAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *BarChartAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BarChartAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -7331,7 +7893,9 @@ func (v *BarChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ColorLabelOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeContributionAnalysisDefaultList(s, schemas.BarChartConfiguration_ContributionAnalysisDefaults, v.ContributionAnalysisDefaults)
+	if v.ContributionAnalysisDefaults != nil {
+		serializeContributionAnalysisDefaultList(s, schemas.BarChartConfiguration_ContributionAnalysisDefaults, v.ContributionAnalysisDefaults)
+	}
 	if v.DataLabels != nil {
 		s.WriteStruct(schemas.BarChartConfiguration_DataLabels)
 		v.DataLabels.SerializeMembers(s)
@@ -7360,8 +7924,12 @@ func (v *BarChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Orientation != "" {
 		s.WriteString(schemas.BarChartConfiguration_Orientation, string(v.Orientation))
 	}
-	serializeReferenceLineList(s, schemas.BarChartConfiguration_ReferenceLines, v.ReferenceLines)
-	serializeBarSeriesItemList(s, schemas.BarChartConfiguration_Series, v.Series)
+	if v.ReferenceLines != nil {
+		serializeReferenceLineList(s, schemas.BarChartConfiguration_ReferenceLines, v.ReferenceLines)
+	}
+	if v.Series != nil {
+		serializeBarSeriesItemList(s, schemas.BarChartConfiguration_Series, v.Series)
+	}
 	if v.SmallMultiplesOptions != nil {
 		s.WriteStruct(schemas.BarChartConfiguration_SmallMultiplesOptions)
 		v.SmallMultiplesOptions.SerializeMembers(s)
@@ -7624,19 +8192,25 @@ func (v *BarChartSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CategoryItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.BarChartSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.BarChartSortConfiguration_CategorySort, v.CategorySort)
+	}
 	if v.ColorItemsLimit != nil {
 		s.WriteStruct(schemas.BarChartSortConfiguration_ColorItemsLimit)
 		v.ColorItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.BarChartSortConfiguration_ColorSort, v.ColorSort)
+	if v.ColorSort != nil {
+		serializeFieldSortOptionsList(s, schemas.BarChartSortConfiguration_ColorSort, v.ColorSort)
+	}
 	if v.SmallMultiplesLimitConfiguration != nil {
 		s.WriteStruct(schemas.BarChartSortConfiguration_SmallMultiplesLimitConfiguration)
 		v.SmallMultiplesLimitConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.BarChartSortConfiguration_SmallMultiplesSort, v.SmallMultiplesSort)
+	if v.SmallMultiplesSort != nil {
+		serializeFieldSortOptionsList(s, schemas.BarChartSortConfiguration_SmallMultiplesSort, v.SmallMultiplesSort)
+	}
 }
 func (v *BarChartSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BarChartSortConfiguration, func(s *smithy.Schema) error {
@@ -7718,13 +8292,17 @@ func (v *BarChartVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BarChartVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.BarChartVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.BarChartVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.BarChartVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.BarChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.BarChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.BarChartVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -7972,6 +8550,108 @@ func (v *BatchDeleteKnowledgeBaseSuccess) Deserialize(d smithy.ShapeDeserializer
 	})
 }
 
+// A principal that a BatchDeletePolicyAssignmentByPolicy request couldn't remove
+// the policy from.
+type BatchDeletePolicyAssignmentError struct {
+
+	// The reason the entry failed. Possible values:
+	//
+	//   - ValidationException – The entry is not valid.
+	//
+	//   - ResourceNotFoundException – The principal doesn't exist.
+	//
+	//   - ConflictException – The principal has a different policy of the same type,
+	//   or the assignment changed while this request was being processed.
+	//
+	//   - ThrottlingException – The entry was throttled. You can retry this entry.
+	//
+	//   - InternalFailureException – An internal error occurred.
+	//
+	// This member is required.
+	ErrorCode *string
+
+	// A description of the error.
+	//
+	// This member is required.
+	ErrorMessage *string
+
+	// The ARN of the principal.
+	//
+	// This member is required.
+	PrincipalArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchDeletePolicyAssignmentError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDeletePolicyAssignmentError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDeletePolicyAssignmentError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.BatchDeletePolicyAssignmentError_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.BatchDeletePolicyAssignmentError_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.PrincipalArn != nil {
+		s.WriteString(schemas.BatchDeletePolicyAssignmentError_PrincipalArn, *v.PrincipalArn)
+	}
+}
+func (v *BatchDeletePolicyAssignmentError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchDeletePolicyAssignmentError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchDeletePolicyAssignmentError_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.BatchDeletePolicyAssignmentError_ErrorCode, v.ErrorCode)
+		case schemas.BatchDeletePolicyAssignmentError_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.BatchDeletePolicyAssignmentError_ErrorMessage, v.ErrorMessage)
+		case schemas.BatchDeletePolicyAssignmentError_PrincipalArn:
+			v.PrincipalArn = new(string)
+			return d.ReadString(schemas.BatchDeletePolicyAssignmentError_PrincipalArn, v.PrincipalArn)
+		}
+		return nil
+	})
+}
+
+// A principal that no longer has the policy after a
+// BatchDeletePolicyAssignmentByPolicy request, including a principal that didn't
+// have the policy.
+type BatchDeletePolicyAssignmentSuccess struct {
+
+	// The ARN of the principal.
+	//
+	// This member is required.
+	PrincipalArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchDeletePolicyAssignmentSuccess) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchDeletePolicyAssignmentSuccess)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchDeletePolicyAssignmentSuccess) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PrincipalArn != nil {
+		s.WriteString(schemas.BatchDeletePolicyAssignmentSuccess_PrincipalArn, *v.PrincipalArn)
+	}
+}
+func (v *BatchDeletePolicyAssignmentSuccess) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchDeletePolicyAssignmentSuccess, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchDeletePolicyAssignmentSuccess_PrincipalArn:
+			v.PrincipalArn = new(string)
+			return d.ReadString(schemas.BatchDeletePolicyAssignmentSuccess_PrincipalArn, v.PrincipalArn)
+		}
+		return nil
+	})
+}
+
 // Information about a user whose limits could not be described in a batch
 // operation.
 type BatchDescribeUserLimitsError struct {
@@ -8039,6 +8719,129 @@ func (v *BatchDescribeUserLimitsError) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.BatchDescribeUserLimitsError_userName:
 			v.UserName = new(string)
 			return d.ReadString(schemas.BatchDescribeUserLimitsError_userName, v.UserName)
+		}
+		return nil
+	})
+}
+
+// A principal that a BatchPutPolicyAssignmentByPolicy request couldn't assign the
+// policy to.
+type BatchPutPolicyAssignmentError struct {
+
+	// The reason the entry failed. Possible values:
+	//
+	//   - ValidationException – The entry is not valid.
+	//
+	//   - ResourceNotFoundException – The principal doesn't exist, or the policy was
+	//   deleted while the request was being processed.
+	//
+	//   - ConflictException – The principal doesn't have the existing policy that you
+	//   specified, or the assignment changed since the revision that you specified.
+	//
+	//   - ThrottlingException – The entry was throttled. You can retry this entry.
+	//
+	//   - InternalFailureException – An internal error occurred.
+	//
+	// This member is required.
+	ErrorCode *string
+
+	// A description of the error.
+	//
+	// This member is required.
+	ErrorMessage *string
+
+	// The ARN of the principal.
+	//
+	// This member is required.
+	PrincipalArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchPutPolicyAssignmentError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchPutPolicyAssignmentError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchPutPolicyAssignmentError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.BatchPutPolicyAssignmentError_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.BatchPutPolicyAssignmentError_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.PrincipalArn != nil {
+		s.WriteString(schemas.BatchPutPolicyAssignmentError_PrincipalArn, *v.PrincipalArn)
+	}
+}
+func (v *BatchPutPolicyAssignmentError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchPutPolicyAssignmentError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchPutPolicyAssignmentError_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.BatchPutPolicyAssignmentError_ErrorCode, v.ErrorCode)
+		case schemas.BatchPutPolicyAssignmentError_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.BatchPutPolicyAssignmentError_ErrorMessage, v.ErrorMessage)
+		case schemas.BatchPutPolicyAssignmentError_PrincipalArn:
+			v.PrincipalArn = new(string)
+			return d.ReadString(schemas.BatchPutPolicyAssignmentError_PrincipalArn, v.PrincipalArn)
+		}
+		return nil
+	})
+}
+
+// A principal that a BatchPutPolicyAssignmentByPolicy request assigned the policy
+// to.
+type BatchPutPolicyAssignmentSuccess struct {
+
+	// The ARN of the principal.
+	//
+	// This member is required.
+	PrincipalArn *string
+
+	// The revision of the assignment after this request.
+	//
+	// This member is required.
+	Revision *int64
+
+	// The ARN of the policy that this assignment replaced. This value is absent if
+	// the principal had no policy of this type before the request.
+	ReplacedPolicyArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchPutPolicyAssignmentSuccess) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchPutPolicyAssignmentSuccess)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchPutPolicyAssignmentSuccess) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PrincipalArn != nil {
+		s.WriteString(schemas.BatchPutPolicyAssignmentSuccess_PrincipalArn, *v.PrincipalArn)
+	}
+	if v.ReplacedPolicyArn != nil {
+		s.WriteString(schemas.BatchPutPolicyAssignmentSuccess_ReplacedPolicyArn, *v.ReplacedPolicyArn)
+	}
+	if v.Revision != nil {
+		s.WriteInt64(schemas.BatchPutPolicyAssignmentSuccess_Revision, *v.Revision)
+	}
+}
+func (v *BatchPutPolicyAssignmentSuccess) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchPutPolicyAssignmentSuccess, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchPutPolicyAssignmentSuccess_PrincipalArn:
+			v.PrincipalArn = new(string)
+			return d.ReadString(schemas.BatchPutPolicyAssignmentSuccess_PrincipalArn, v.PrincipalArn)
+		case schemas.BatchPutPolicyAssignmentSuccess_ReplacedPolicyArn:
+			v.ReplacedPolicyArn = new(string)
+			return d.ReadString(schemas.BatchPutPolicyAssignmentSuccess_ReplacedPolicyArn, v.ReplacedPolicyArn)
+		case schemas.BatchPutPolicyAssignmentSuccess_Revision:
+			v.Revision = new(int64)
+			return d.ReadInt64(schemas.BatchPutPolicyAssignmentSuccess_Revision, v.Revision)
 		}
 		return nil
 	})
@@ -8303,7 +9106,9 @@ func (v *BodySectionDynamicCategoryDimensionConfiguration) SerializeMembers(s sm
 	if v.Limit != nil {
 		s.WriteInt32(schemas.BodySectionDynamicCategoryDimensionConfiguration_Limit, *v.Limit)
 	}
-	serializeBodySectionDynamicDimensionSortConfigurationList(s, schemas.BodySectionDynamicCategoryDimensionConfiguration_SortByMetrics, v.SortByMetrics)
+	if v.SortByMetrics != nil {
+		serializeBodySectionDynamicDimensionSortConfigurationList(s, schemas.BodySectionDynamicCategoryDimensionConfiguration_SortByMetrics, v.SortByMetrics)
+	}
 }
 func (v *BodySectionDynamicCategoryDimensionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BodySectionDynamicCategoryDimensionConfiguration, func(s *smithy.Schema) error {
@@ -8354,7 +9159,9 @@ func (v *BodySectionDynamicNumericDimensionConfiguration) SerializeMembers(s smi
 	if v.Limit != nil {
 		s.WriteInt32(schemas.BodySectionDynamicNumericDimensionConfiguration_Limit, *v.Limit)
 	}
-	serializeBodySectionDynamicDimensionSortConfigurationList(s, schemas.BodySectionDynamicNumericDimensionConfiguration_SortByMetrics, v.SortByMetrics)
+	if v.SortByMetrics != nil {
+		serializeBodySectionDynamicDimensionSortConfigurationList(s, schemas.BodySectionDynamicNumericDimensionConfiguration_SortByMetrics, v.SortByMetrics)
+	}
 }
 func (v *BodySectionDynamicNumericDimensionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BodySectionDynamicNumericDimensionConfiguration, func(s *smithy.Schema) error {
@@ -8399,8 +9206,12 @@ func (v *BodySectionRepeatConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BodySectionRepeatConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBodySectionRepeatDimensionConfigurationList(s, schemas.BodySectionRepeatConfiguration_DimensionConfigurations, v.DimensionConfigurations)
-	serializeNonRepeatingVisualsList(s, schemas.BodySectionRepeatConfiguration_NonRepeatingVisuals, v.NonRepeatingVisuals)
+	if v.DimensionConfigurations != nil {
+		serializeBodySectionRepeatDimensionConfigurationList(s, schemas.BodySectionRepeatConfiguration_DimensionConfigurations, v.DimensionConfigurations)
+	}
+	if v.NonRepeatingVisuals != nil {
+		serializeNonRepeatingVisualsList(s, schemas.BodySectionRepeatConfiguration_NonRepeatingVisuals, v.NonRepeatingVisuals)
+	}
 	if v.PageBreakConfiguration != nil {
 		s.WriteStruct(schemas.BodySectionRepeatConfiguration_PageBreakConfiguration)
 		v.PageBreakConfiguration.SerializeMembers(s)
@@ -8658,8 +9469,12 @@ func (v *BoxPlotAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BoxPlotAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBoxPlotDimensionFieldList(s, schemas.BoxPlotAggregatedFieldWells_GroupBy, v.GroupBy)
-	serializeBoxPlotMeasureFieldList(s, schemas.BoxPlotAggregatedFieldWells_Values, v.Values)
+	if v.GroupBy != nil {
+		serializeBoxPlotDimensionFieldList(s, schemas.BoxPlotAggregatedFieldWells_GroupBy, v.GroupBy)
+	}
+	if v.Values != nil {
+		serializeBoxPlotMeasureFieldList(s, schemas.BoxPlotAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *BoxPlotAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BoxPlotAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -8766,7 +9581,9 @@ func (v *BoxPlotChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PrimaryYAxisLabelOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeReferenceLineList(s, schemas.BoxPlotChartConfiguration_ReferenceLines, v.ReferenceLines)
+	if v.ReferenceLines != nil {
+		serializeReferenceLineList(s, schemas.BoxPlotChartConfiguration_ReferenceLines, v.ReferenceLines)
+	}
 	if v.SortConfiguration != nil {
 		s.WriteStruct(schemas.BoxPlotChartConfiguration_SortConfiguration)
 		v.SortConfiguration.SerializeMembers(s)
@@ -8940,7 +9757,9 @@ func (v *BoxPlotSortConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BoxPlotSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFieldSortOptionsList(s, schemas.BoxPlotSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.BoxPlotSortConfiguration_CategorySort, v.CategorySort)
+	}
 	if v.PaginationConfiguration != nil {
 		s.WriteStruct(schemas.BoxPlotSortConfiguration_PaginationConfiguration)
 		v.PaginationConfiguration.SerializeMembers(s)
@@ -9037,13 +9856,17 @@ func (v *BoxPlotVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BoxPlotVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.BoxPlotVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.BoxPlotVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.BoxPlotVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.BoxPlotVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.BoxPlotVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.BoxPlotVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -9327,7 +10150,9 @@ func (v *BrandDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedTime != nil {
 		s.WriteTime(schemas.BrandDetail_CreatedTime, *v.CreatedTime)
 	}
-	serializeErrorList(s, schemas.BrandDetail_Errors, v.Errors)
+	if v.Errors != nil {
+		serializeErrorList(s, schemas.BrandDetail_Errors, v.Errors)
+	}
 	if v.LastUpdatedTime != nil {
 		s.WriteTime(schemas.BrandDetail_LastUpdatedTime, *v.LastUpdatedTime)
 	}
@@ -9673,6 +10498,12 @@ func (v *CalculatedMeasureField) Deserialize(d smithy.ShapeDeserializer) error {
 // A set of actions that correspond to Amazon Quick Sight permissions.
 type Capabilities struct {
 
+	// The ability to use coding agents.
+	ACPAgents CapabilityState
+
+	// The ability to perform actions using AWS Events Central connectors.
+	AWSEventsCentralAction CapabilityState
+
 	// The ability to access the native data store for new and existing apps.
 	AccessAppsNativeDataStore CapabilityState
 
@@ -9685,6 +10516,9 @@ type Capabilities struct {
 
 	// The ability to perform actions using Adobe Marketing Agent connectors.
 	AdobeAction CapabilityState
+
+	// The ability to create, update, and share Adobe Analytics data sources.
+	AdobeAnalyticsDataSource CapabilityState
 
 	// The ability to perform actions using Airtable connectors.
 	AirtableAction CapabilityState
@@ -9701,6 +10535,12 @@ type Capabilities struct {
 	// The ability to perform actions using Amazon S3 connectors.
 	AmazonSThreeAction CapabilityState
 
+	// The ability to perform actions using Amazon Selling Partner connectors.
+	AmazonSellingPartnerAction CapabilityState
+
+	// The ability to perform actions using Amplitude connectors.
+	AmplitudeAction CapabilityState
+
 	// The ability to perform analysis-related actions.
 	Analysis CapabilityState
 
@@ -9712,6 +10552,12 @@ type Capabilities struct {
 
 	// The ability to perform actions using Asana connectors.
 	AsanaAction CapabilityState
+
+	// The ability to create, update, and share Amazon Athena data sources.
+	AthenaDataSource CapabilityState
+
+	// The ability to create, update, and share Amazon Aurora data sources.
+	AuroraDataSource CapabilityState
 
 	// The ability to perform automate-related actions.
 	Automate CapabilityState
@@ -9749,6 +10595,12 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	BoxKnowledgeBase CapabilityState
 
+	// The ability to use briefings.
+	Briefing CapabilityState
+
+	// The ability to automate browser actions.
+	BrowserAutomation CapabilityState
+
 	// The ability to Build Calculation with AI
 	BuildCalculatedFieldWithQ CapabilityState
 
@@ -9758,12 +10610,21 @@ type Capabilities struct {
 	// The ability to perform chat-related actions.
 	ChatAgent CapabilityState
 
+	// The ability to receive chat notifications.
+	ChatNotifications CapabilityState
+
 	// The ability to perform actions using Cisco Webex Meetings connectors.
 	CiscoWebexMeetingsAction CapabilityState
 
 	// The ability to perform actions using Cisco Webex Video Messaging Agent
 	// connectors.
 	CiscoWebexVidcastAction CapabilityState
+
+	// The ability to perform actions using Clio connectors.
+	ClioAction CapabilityState
+
+	// The ability to execute code locally.
+	CodeExecution CapabilityState
 
 	// The ability to perform actions using Comprehend connectors.
 	ComprehendAction CapabilityState
@@ -9786,6 +10647,12 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	ConfluenceKnowledgeBase CapabilityState
 
+	// The ability to create Adobe Analytics data sources.
+	CreateAdobeAnalyticsDataSource CapabilityState
+
+	// The ability to create and update AWS Events Central actions.
+	CreateAndUpdateAWSEventsCentralAction CapabilityState
+
 	// The ability to create and update Adobe Marketing Agent actions.
 	CreateAndUpdateAdobeAction CapabilityState
 
@@ -9803,6 +10670,12 @@ type Capabilities struct {
 
 	// The ability to create and update Amazon S3 actions.
 	CreateAndUpdateAmazonSThreeAction CapabilityState
+
+	// The ability to create and update Amazon Selling Partner actions.
+	CreateAndUpdateAmazonSellingPartnerAction CapabilityState
+
+	// The ability to create and update Amplitude actions.
+	CreateAndUpdateAmplitudeAction CapabilityState
 
 	// The ability to create or update apps.
 	CreateAndUpdateApps CapabilityState
@@ -9843,6 +10716,9 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	CreateAndUpdateBoxKnowledgeBase CapabilityState
 
+	// The ability to create and update brand kits.
+	CreateAndUpdateBrandKit CapabilityState
+
 	// The ability to create and update Canva Agent actions.
 	CreateAndUpdateCanvaAgentAction CapabilityState
 
@@ -9851,6 +10727,9 @@ type Capabilities struct {
 
 	// The ability to create and update Cisco Webex Video Messaging Agent actions.
 	CreateAndUpdateCiscoWebexVidcastAction CapabilityState
+
+	// The ability to create and update Clio actions.
+	CreateAndUpdateClioAction CapabilityState
 
 	// The ability to create and update Comprehend actions.
 	CreateAndUpdateComprehendAction CapabilityState
@@ -9882,11 +10761,17 @@ type Capabilities struct {
 	// The ability to create and update datasets.
 	CreateAndUpdateDatasets CapabilityState
 
+	// The ability to create and update Docusign actions.
+	CreateAndUpdateDocusignAction CapabilityState
+
 	// The ability to create and update Dropbox actions.
 	CreateAndUpdateDropboxAction CapabilityState
 
 	// The ability to create and update Dun and Bradstreet actions.
 	CreateAndUpdateDunAndBradstreetAction CapabilityState
+
+	// The ability to create and update Epiq AI actions.
+	CreateAndUpdateEpiqAIAction CapabilityState
 
 	// The ability to create and update FactSet actions.
 	CreateAndUpdateFactSetAction CapabilityState
@@ -9902,6 +10787,9 @@ type Capabilities struct {
 
 	// The ability to create and update Gmail actions.
 	CreateAndUpdateGmailAction CapabilityState
+
+	// The ability to create and update Gong actions.
+	CreateAndUpdateGongAction CapabilityState
 
 	// The ability to create and update Google Analytics actions.
 	CreateAndUpdateGoogleAnalyticsAction CapabilityState
@@ -9942,6 +10830,9 @@ type Capabilities struct {
 	// The ability to create and update HG Insights Agent actions.
 	CreateAndUpdateHGInsightsAction CapabilityState
 
+	// The ability to create and update Harvey Legal AI actions.
+	CreateAndUpdateHarveyLegalAIAction CapabilityState
+
 	// The ability to create and update Hubspot actions.
 	CreateAndUpdateHubspotAction CapabilityState
 
@@ -9959,6 +10850,12 @@ type Capabilities struct {
 	//   . In a governed category, this value overrides the category-level
 	//   deny-by-default behavior for that capability only.
 	CreateAndUpdateIDCKnowledgeBase CapabilityState
+
+	// The ability to create and update Informatica Catalog Discovery actions.
+	CreateAndUpdateInformaticaCatalogDiscoveryAction CapabilityState
+
+	// The ability to create and update Informatica Data Exploration Agent actions.
+	CreateAndUpdateInformaticaDataExplorerAction CapabilityState
 
 	// The ability to create and update Intercom actions.
 	CreateAndUpdateIntercomAction CapabilityState
@@ -9978,8 +10875,16 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	CreateAndUpdateKnowledgeBases CapabilityState
 
+	// The ability to create and update Legora actions.
+	CreateAndUpdateLegoraAction CapabilityState
+
 	// The ability to create and update Linear actions.
 	CreateAndUpdateLinearAction CapabilityState
+
+	// The ability to create and update local Model Context Protocol (MCP) server
+	// configurations. Denying this capability does not by itself deny use of
+	// previously configured local MCP servers.
+	CreateAndUpdateLocalMCPAction CapabilityState
 
 	// The ability to create and update Model Context Protocol actions.
 	CreateAndUpdateMCPAction CapabilityState
@@ -9990,11 +10895,17 @@ type Capabilities struct {
 	// The ability to create and update Microsoft Teams actions.
 	CreateAndUpdateMSTeamsAction CapabilityState
 
+	// The ability to create and update Meta Ads actions.
+	CreateAndUpdateMetaAdsAction CapabilityState
+
 	// The ability to create and update Monday actions.
 	CreateAndUpdateMondayAction CapabilityState
 
 	// The ability to create and update Moody's GenAI Ready Data actions.
 	CreateAndUpdateMoodysAction CapabilityState
+
+	// The ability to create and update NetDocuments actions.
+	CreateAndUpdateNetDocumentsAction CapabilityState
 
 	// The ability to create and update New Relic actions.
 	CreateAndUpdateNewRelicAction CapabilityState
@@ -10110,6 +11021,9 @@ type Capabilities struct {
 	// The ability to create and update Snowflake Cortex Agent actions.
 	CreateAndUpdateSnowFlakeAction CapabilityState
 
+	// The ability to create and update Tableau actions.
+	CreateAndUpdateTableauAction CapabilityState
+
 	// The ability to create and update Textract actions.
 	CreateAndUpdateTextractAction CapabilityState
 
@@ -10118,6 +11032,9 @@ type Capabilities struct {
 
 	// The ability to create and update threshold alerts.
 	CreateAndUpdateThresholdAlerts CapabilityState
+
+	// The ability to create and update Verisk Underwriting Intelligence actions.
+	CreateAndUpdateVeriskAction CapabilityState
 
 	// The ability to create and update Visier Agent actions.
 	CreateAndUpdateVisierAgentAction CapabilityState
@@ -10149,23 +11066,173 @@ type Capabilities struct {
 	// The ability to create and update ZoomInfo Agent actions.
 	CreateAndUpdateZoomInfoAction CapabilityState
 
+	// The ability to create Amazon Athena data sources.
+	CreateAthenaDataSource CapabilityState
+
+	// The ability to create Amazon Aurora data sources.
+	CreateAuroraDataSource CapabilityState
+
 	// The ability to create chat agents.
 	CreateChatAgents CapabilityState
 
 	// The ability to Create Executive Summary
 	CreateDashboardExecutiveSummaryWithQ CapabilityState
 
+	// The ability to create Databricks data sources.
+	CreateDatabricksDataSource CapabilityState
+
+	// The ability to create Db2 data sources.
+	CreateDb2DataSource CapabilityState
+
+	// The ability to create Denodo data sources.
+	CreateDenodoDataSource CapabilityState
+
+	// The ability to create Amazon DocumentDB data sources.
+	CreateDocumentDbDataSource CapabilityState
+
+	// The ability to create Dremio data sources.
+	CreateDremioDataSource CapabilityState
+
+	// The ability to create Amazon DynamoDB data sources.
+	CreateDynamoDbDataSource CapabilityState
+
+	// The ability to create Exasol data sources.
+	CreateExasolDataSource CapabilityState
+
+	// The ability to create file data sources.
+	CreateFileDataSource CapabilityState
+
+	// The ability to create GitHub data sources.
+	CreateGitHubDataSource CapabilityState
+
+	// The ability to create Google Analytics data sources.
+	CreateGoogleAnalyticsDataSource CapabilityState
+
+	// The ability to create Google BigQuery data sources.
+	CreateGoogleBigQueryDataSource CapabilityState
+
+	// The ability to create Google Sheets data sources.
+	CreateGoogleSheetsDataSource CapabilityState
+
+	// The ability to create Impala data sources.
+	CreateImpalaDataSource CapabilityState
+
+	// The ability to create Jira data sources.
+	CreateJiraDataSource CapabilityState
+
+	// The ability to create MariaDB data sources.
+	CreateMariaDbDataSource CapabilityState
+
+	// The ability to create MongoDB Atlas data sources.
+	CreateMongoAtlasDataSource CapabilityState
+
+	// The ability to create MongoDB data sources.
+	CreateMongoDbDataSource CapabilityState
+
+	// The ability to create MySQL data sources.
+	CreateMySqlDataSource CapabilityState
+
+	// The ability to create Amazon OpenSearch Service data sources.
+	CreateOpenSearchDataSource CapabilityState
+
+	// The ability to create Oracle data sources.
+	CreateOracleDataSource CapabilityState
+
+	// The ability to create PayPal data sources.
+	CreatePayPalDataSource CapabilityState
+
+	// The ability to create PostgreSQL data sources.
+	CreatePostgreSqlDataSource CapabilityState
+
+	// The ability to create Presto data sources.
+	CreatePrestoDataSource CapabilityState
+
+	// The ability to create Amazon QuickSight data sources.
+	CreateRadiantDataSource CapabilityState
+
+	// The ability to create auto-discovered Amazon RDS data sources.
+	CreateRdsDataSource CapabilityState
+
+	// The ability to create auto-discovered Amazon Redshift data sources.
+	CreateRedshiftAutoDiscoveredDataSource CapabilityState
+
+	// The ability to create manually configured Amazon Redshift data sources.
+	CreateRedshiftManualDataSource CapabilityState
+
+	// The ability to create Amazon S3 Analytics data sources.
+	CreateS3AnalyticsDataSource CapabilityState
+
+	// The ability to create Amazon S3 data sources.
+	CreateS3DataSource CapabilityState
+
+	// The ability to create Amazon S3 Tables data sources.
+	CreateS3TablesDataSource CapabilityState
+
 	// The ability to create a SPICE dataset.
 	CreateSPICEDataset CapabilityState
+
+	// The ability to create Salesforce data sources.
+	CreateSalesforceDataSource CapabilityState
+
+	// The ability to create SAP HANA data sources.
+	CreateSapHanaDataSource CapabilityState
+
+	// The ability to create ServiceNow data sources.
+	CreateServiceNowDataSource CapabilityState
 
 	// The ability to create shared folders.
 	CreateSharedFolders CapabilityState
 
+	// The ability to create Snowflake data sources.
+	CreateSnowflakeDataSource CapabilityState
+
 	// The ability to create spaces.
 	CreateSpaces CapabilityState
 
+	// The ability to create Spark data sources.
+	CreateSparkDataSource CapabilityState
+
+	// The ability to create SQL Server data sources.
+	CreateSqlServerDataSource CapabilityState
+
+	// The ability to create Square data sources.
+	CreateSquareDataSource CapabilityState
+
+	// The ability to create Starburst data sources.
+	CreateStarburstDataSource CapabilityState
+
+	// The ability to create Teradata data sources.
+	CreateTeradataDataSource CapabilityState
+
+	// The ability to create Amazon Timestream data sources.
+	CreateTimestreamDataSource CapabilityState
+
+	// The ability to create Trino data sources.
+	CreateTrinoDataSource CapabilityState
+
+	// The ability to create Twitter data sources.
+	CreateTwitterDataSource CapabilityState
+
 	// The ability to perform dashboard-related actions.
 	Dashboard CapabilityState
+
+	// The ability to create, update, and share Databricks data sources.
+	DatabricksDataSource CapabilityState
+
+	// The ability to create, update, and share Db2 data sources.
+	Db2DataSource CapabilityState
+
+	// The ability to create, update, and share Denodo data sources.
+	DenodoDataSource CapabilityState
+
+	// The ability to create, update, and share Amazon DocumentDB data sources.
+	DocumentDbDataSource CapabilityState
+
+	// The ability to perform actions using Docusign connectors.
+	DocusignAction CapabilityState
+
+	// The ability to create, update, and share Dremio data sources.
+	DremioDataSource CapabilityState
 
 	// The ability to perform actions using Dropbox connectors.
 	DropboxAction CapabilityState
@@ -10173,8 +11240,20 @@ type Capabilities struct {
 	// The ability to perform actions using Dun and Bradstreet connectors.
 	DunAndBradstreetAction CapabilityState
 
+	// The ability to create, update, and share Amazon DynamoDB data sources.
+	DynamoDbDataSource CapabilityState
+
 	// The ability to Edit Visual with AI
 	EditVisualWithQ CapabilityState
+
+	// The ability to build and manage engrams.
+	EngramBuilder CapabilityState
+
+	// The ability to perform actions using Epiq AI connectors.
+	EpiqAIAction CapabilityState
+
+	// The ability to create, update, and share Exasol data sources.
+	ExasolDataSource CapabilityState
 
 	// The ability to export to CSV files from the UI.
 	ExportToCsv CapabilityState
@@ -10203,6 +11282,9 @@ type Capabilities struct {
 	// The ability to perform actions using Figma connectors.
 	FigmaAction CapabilityState
 
+	// The ability to create, update, and share file data sources.
+	FileDataSource CapabilityState
+
 	// The ability to perform flow-related actions.
 	Flow CapabilityState
 
@@ -10212,14 +11294,26 @@ type Capabilities struct {
 	// The ability to perform actions using REST API connection connectors.
 	GenericHTTPAction CapabilityState
 
+	// The ability to create, update, and share GitHub data sources.
+	GitHubDataSource CapabilityState
+
 	// The ability to perform actions using GitHub connectors.
 	GithubAction CapabilityState
 
 	// The ability to perform actions using Gmail connectors.
 	GmailAction CapabilityState
 
+	// The ability to perform actions using Gong connectors.
+	GongAction CapabilityState
+
 	// The ability to perform actions using Google Analytics connectors.
 	GoogleAnalyticsAction CapabilityState
+
+	// The ability to create, update, and share Google Analytics data sources.
+	GoogleAnalyticsDataSource CapabilityState
+
+	// The ability to create, update, and share Google BigQuery data sources.
+	GoogleBigQueryDataSource CapabilityState
 
 	// The ability to perform actions using Google Calendar connectors.
 	GoogleCalendarAction CapabilityState
@@ -10251,11 +11345,17 @@ type Capabilities struct {
 	// The ability to perform actions using Google Sheets connectors.
 	GoogleSheetsAction CapabilityState
 
+	// The ability to create, update, and share Google Sheets data sources.
+	GoogleSheetsDataSource CapabilityState
+
 	// The ability to perform actions using Google Slides connectors.
 	GoogleSlidesAction CapabilityState
 
 	// The ability to perform actions using HG Insights Agent connectors.
 	HGInsightsAction CapabilityState
+
+	// The ability to perform actions using Harvey Legal AI connectors.
+	HarveyLegalAIAction CapabilityState
 
 	// The ability to perform actions using Hubspot connectors.
 	HubspotAction CapabilityState
@@ -10275,12 +11375,25 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	IDCKnowledgeBase CapabilityState
 
+	// The ability to generate images.
+	ImageGeneration CapabilityState
+
+	// The ability to create, update, and share Impala data sources.
+	ImpalaDataSource CapabilityState
+
 	// The ability to create, view, edit, delete, and run inbound email triggers for
 	// flows and automations.
 	InboundEmailTrigger CapabilityState
 
 	// The ability to include content in scheduled email reports.
 	IncludeContentInScheduledReportsEmail CapabilityState
+
+	// The ability to perform actions using Informatica Catalog Discovery connectors.
+	InformaticaCatalogDiscoveryAction CapabilityState
+
+	// The ability to perform actions using Informatica Data Exploration Agent
+	// connectors.
+	InformaticaDataExplorerAction CapabilityState
 
 	// The ability to perform actions using Intercom connectors.
 	IntercomAction CapabilityState
@@ -10291,12 +11404,26 @@ type Capabilities struct {
 	// The ability to perform actions using Jira connectors.
 	JiraAction CapabilityState
 
+	// The ability to create, update, and share Jira data sources.
+	JiraDataSource CapabilityState
+
 	// The ability to use knowledge bases to specify content from external
 	// applications.
 	KnowledgeBase CapabilityState
 
+	// The ability to create and access knowledge memory.
+	KnowledgeMemory CapabilityState
+
+	// The ability to perform actions using Legora connectors.
+	LegoraAction CapabilityState
+
 	// The ability to perform actions using Linear connectors.
 	LinearAction CapabilityState
+
+	// The ability to create, update, and use local Model Context Protocol (MCP)
+	// actions. This capability includes CreateAndUpdateLocalMCPAction and
+	// UseLocalMCPAction .
+	LocalMCPAction CapabilityState
 
 	// The ability to perform actions using Model Context Protocol connectors.
 	MCPAction CapabilityState
@@ -10315,11 +11442,32 @@ type Capabilities struct {
 	// them through folder membership.
 	ManageSharedFolders CapabilityState
 
+	// The ability to manage triggers.
+	ManageTriggers CapabilityState
+
+	// The ability to create, update, and share MariaDB data sources.
+	MariaDbDataSource CapabilityState
+
+	// The ability to perform actions using Meta Ads connectors.
+	MetaAdsAction CapabilityState
+
 	// The ability to perform actions using Monday connectors.
 	MondayAction CapabilityState
 
+	// The ability to create, update, and share MongoDB Atlas data sources.
+	MongoAtlasDataSource CapabilityState
+
+	// The ability to create, update, and share MongoDB data sources.
+	MongoDbDataSource CapabilityState
+
 	// The ability to perform actions using Moody's GenAI Ready Data connectors.
 	MoodysAction CapabilityState
+
+	// The ability to create, update, and share MySQL data sources.
+	MySqlDataSource CapabilityState
+
+	// The ability to perform actions using NetDocuments connectors.
+	NetDocumentsAction CapabilityState
 
 	// The ability to perform actions using New Relic connectors.
 	NewRelicAction CapabilityState
@@ -10348,14 +11496,32 @@ type Capabilities struct {
 	// The ability to perform actions using OpenAPI Specification connectors.
 	OpenAPIAction CapabilityState
 
+	// The ability to create, update, and share Amazon OpenSearch Service data sources.
+	OpenSearchDataSource CapabilityState
+
+	// The ability to create, update, and share Oracle data sources.
+	OracleDataSource CapabilityState
+
 	// The ability to perform actions using PagerDuty Advance connectors.
 	PagerDutyAction CapabilityState
 
 	// The ability to perform actions using PagerDuty Agent connectors.
 	PagerDutyAgentAction CapabilityState
 
+	// The ability to create, update, and share PayPal data sources.
+	PayPalDataSource CapabilityState
+
 	// The ability to use UI Agent step to perform tasks on public websites.
 	PerformFlowUiTask CapabilityState
+
+	// The ability to use plugins.
+	Plugin CapabilityState
+
+	// The ability to create, update, and share PostgreSQL data sources.
+	PostgreSqlDataSource CapabilityState
+
+	// The ability to create, update, and share Presto data sources.
+	PrestoDataSource CapabilityState
 
 	// The ability to print reports.
 	PrintReports CapabilityState
@@ -10378,15 +11544,42 @@ type Capabilities struct {
 	// The ability to perform actions using QuickBooks connectors.
 	QuickBooksAction CapabilityState
 
+	// The ability to use desktop features.
+	QuickDesktop CapabilityState
+
 	// The ability to create, view, edit, delete, and run Quick event triggers for
 	// flows and automations.
 	QuickEventTrigger CapabilityState
+
+	// The ability to create, update, and share Amazon QuickSight data sources.
+	RadiantDataSource CapabilityState
+
+	// The ability to create, update, and share auto-discovered Amazon RDS data
+	// sources.
+	RdsDataSource CapabilityState
+
+	// The ability to create, update, and share auto-discovered Amazon Redshift data
+	// sources.
+	RedshiftAutoDiscoveredDataSource CapabilityState
+
+	// The ability to create, update, and share manually configured Amazon Redshift
+	// data sources.
+	RedshiftManualDataSource CapabilityState
+
+	// The ability to automate remote managed browser actions.
+	RemoteManagedBrowserAutomation CapabilityState
 
 	// The ability to rename shared folders.
 	RenameSharedFolders CapabilityState
 
 	// The ability to perform research-related actions.
 	Research CapabilityState
+
+	// The ability to create, update, and share Amazon S3 Analytics data sources.
+	S3AnalyticsDataSource CapabilityState
+
+	// The ability to create, update, and share Amazon S3 data sources.
+	S3DataSource CapabilityState
 
 	// The permission state of a capability in a custom permissions profile. Valid
 	// values:
@@ -10399,6 +11592,9 @@ type Capabilities struct {
 	//   . In a governed category, this value overrides the category-level
 	//   deny-by-default behavior for that capability only.
 	S3KnowledgeBase CapabilityState
+
+	// The ability to create, update, and share Amazon S3 Tables data sources.
+	S3TablesDataSource CapabilityState
 
 	// The ability to perform actions using SAP Bill of Materials connectors.
 	SAPBillOfMaterialAction CapabilityState
@@ -10418,11 +11614,17 @@ type Capabilities struct {
 	// The ability to perform actions using Salesforce connectors.
 	SalesforceAction CapabilityState
 
+	// The ability to create, update, and share Salesforce data sources.
+	SalesforceDataSource CapabilityState
+
 	// The ability to perform actions using S&P Global Market Intelligence connectors.
 	SandPGMIAction CapabilityState
 
 	// The ability to perform actions using S&P Global Energy connectors.
 	SandPGlobalEnergyAction CapabilityState
+
+	// The ability to create, update, and share SAP HANA data sources.
+	SapHanaDataSource CapabilityState
 
 	// The ability to perform Scenario-related actions.
 	Scenario CapabilityState
@@ -10437,8 +11639,28 @@ type Capabilities struct {
 	// The ability to perform actions using ServiceNow connectors.
 	ServiceNowAction CapabilityState
 
+	// The ability to create, update, and share ServiceNow data sources.
+	ServiceNowDataSource CapabilityState
+
+	// The ability to publish chat agents that are installed by default for other
+	// users.
+	SetChatAgentDefaultInstall CapabilityState
+
+	// The ability to publish skills that are installed by default for other users.
+	SetSkillDefaultInstall CapabilityState
+
+	// The ability to publish skills that are installed by default for all users in
+	// the namespace.
+	SetSkillDefaultInstallForNamespace CapabilityState
+
+	// The ability to share AWS Events Central actions.
+	ShareAWSEventsCentralAction CapabilityState
+
 	// The ability to share Adobe Marketing Agent actions.
 	ShareAdobeAction CapabilityState
+
+	// The ability to share Adobe Analytics data sources.
+	ShareAdobeAnalyticsDataSource CapabilityState
 
 	// The ability to share Airtable actions.
 	ShareAirtableAction CapabilityState
@@ -10455,6 +11677,12 @@ type Capabilities struct {
 	// The ability to share Amazon S3 actions.
 	ShareAmazonSThreeAction CapabilityState
 
+	// The ability to share Amazon Selling Partner actions.
+	ShareAmazonSellingPartnerAction CapabilityState
+
+	// The ability to share Amplitude actions.
+	ShareAmplitudeAction CapabilityState
+
 	// The ability to share analyses.
 	ShareAnalyses CapabilityState
 
@@ -10463,6 +11691,12 @@ type Capabilities struct {
 
 	// The ability to share Asana actions.
 	ShareAsanaAction CapabilityState
+
+	// The ability to share Amazon Athena data sources.
+	ShareAthenaDataSource CapabilityState
+
+	// The ability to share Amazon Aurora data sources.
+	ShareAuroraDataSource CapabilityState
 
 	// The ability to share BambooHR actions.
 	ShareBambooHRAction CapabilityState
@@ -10509,6 +11743,9 @@ type Capabilities struct {
 	// The ability to share Cisco Webex Video Messaging Agent actions.
 	ShareCiscoWebexVidcastAction CapabilityState
 
+	// The ability to share Clio actions.
+	ShareClioAction CapabilityState
+
 	// The ability to share Comprehend actions.
 	ShareComprehendAction CapabilityState
 
@@ -10536,8 +11773,26 @@ type Capabilities struct {
 	// The ability to share data sources.
 	ShareDataSources CapabilityState
 
+	// The ability to share Databricks data sources.
+	ShareDatabricksDataSource CapabilityState
+
 	// The ability to share datasets.
 	ShareDatasets CapabilityState
+
+	// The ability to share Db2 data sources.
+	ShareDb2DataSource CapabilityState
+
+	// The ability to share Denodo data sources.
+	ShareDenodoDataSource CapabilityState
+
+	// The ability to share Amazon DocumentDB data sources.
+	ShareDocumentDbDataSource CapabilityState
+
+	// The ability to share Docusign actions.
+	ShareDocusignAction CapabilityState
+
+	// The ability to share Dremio data sources.
+	ShareDremioDataSource CapabilityState
 
 	// The ability to share Dropbox actions.
 	ShareDropboxAction CapabilityState
@@ -10545,14 +11800,35 @@ type Capabilities struct {
 	// The ability to share Dun and Bradstreet actions.
 	ShareDunAndBradstreetAction CapabilityState
 
+	// The ability to share Amazon DynamoDB data sources.
+	ShareDynamoDbDataSource CapabilityState
+
+	// The ability to share Epiq AI actions.
+	ShareEpiqAIAction CapabilityState
+
+	// The ability to share Exasol data sources.
+	ShareExasolDataSource CapabilityState
+
 	// The ability to share FactSet actions.
 	ShareFactSetAction CapabilityState
 
 	// The ability to share Figma actions.
 	ShareFigmaAction CapabilityState
 
+	// The ability to share file data sources.
+	ShareFileDataSource CapabilityState
+
+	// The ability to share flows.
+	ShareFlows CapabilityState
+
+	// The ability to share flows with all users in the namespace.
+	ShareFlowsWithNamespace CapabilityState
+
 	// The ability to share REST API connection actions.
 	ShareGenericHTTPAction CapabilityState
+
+	// The ability to share GitHub data sources.
+	ShareGitHubDataSource CapabilityState
 
 	// The ability to share GitHub actions.
 	ShareGithubAction CapabilityState
@@ -10560,8 +11836,17 @@ type Capabilities struct {
 	// The ability to share Gmail actions.
 	ShareGmailAction CapabilityState
 
+	// The ability to share Gong actions.
+	ShareGongAction CapabilityState
+
 	// The ability to share Google Analytics actions.
 	ShareGoogleAnalyticsAction CapabilityState
+
+	// The ability to share Google Analytics data sources.
+	ShareGoogleAnalyticsDataSource CapabilityState
+
+	// The ability to share Google BigQuery data sources.
+	ShareGoogleBigQueryDataSource CapabilityState
 
 	// The ability to share Google Calendar actions.
 	ShareGoogleCalendarAction CapabilityState
@@ -10593,11 +11878,17 @@ type Capabilities struct {
 	// The ability to share Google Sheets actions.
 	ShareGoogleSheetsAction CapabilityState
 
+	// The ability to share Google Sheets data sources.
+	ShareGoogleSheetsDataSource CapabilityState
+
 	// The ability to share Google Slides actions.
 	ShareGoogleSlidesAction CapabilityState
 
 	// The ability to share HG Insights Agent actions.
 	ShareHGInsightsAction CapabilityState
+
+	// The ability to share Harvey Legal AI actions.
+	ShareHarveyLegalAIAction CapabilityState
 
 	// The ability to share Hubspot actions.
 	ShareHubspotAction CapabilityState
@@ -10617,11 +11908,23 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	ShareIDCKnowledgeBase CapabilityState
 
+	// The ability to share Impala data sources.
+	ShareImpalaDataSource CapabilityState
+
+	// The ability to share Informatica Catalog Discovery actions.
+	ShareInformaticaCatalogDiscoveryAction CapabilityState
+
+	// The ability to share Informatica Data Exploration Agent actions.
+	ShareInformaticaDataExplorerAction CapabilityState
+
 	// The ability to share Intercom actions.
 	ShareIntercomAction CapabilityState
 
 	// The ability to share Jira actions.
 	ShareJiraAction CapabilityState
+
+	// The ability to share Jira data sources.
+	ShareJiraDataSource CapabilityState
 
 	// The permission state of a capability in a custom permissions profile. Valid
 	// values:
@@ -10635,6 +11938,9 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	ShareKnowledgeBases CapabilityState
 
+	// The ability to share Legora actions.
+	ShareLegoraAction CapabilityState
+
 	// The ability to share Linear actions.
 	ShareLinearAction CapabilityState
 
@@ -10647,11 +11953,29 @@ type Capabilities struct {
 	// The ability to share Microsoft Teams actions.
 	ShareMSTeamsAction CapabilityState
 
+	// The ability to share MariaDB data sources.
+	ShareMariaDbDataSource CapabilityState
+
+	// The ability to share Meta Ads actions.
+	ShareMetaAdsAction CapabilityState
+
 	// The ability to share Monday actions.
 	ShareMondayAction CapabilityState
 
+	// The ability to share MongoDB Atlas data sources.
+	ShareMongoAtlasDataSource CapabilityState
+
+	// The ability to share MongoDB data sources.
+	ShareMongoDbDataSource CapabilityState
+
 	// The ability to share Moody's GenAI Ready Data actions.
 	ShareMoodysAction CapabilityState
+
+	// The ability to share MySQL data sources.
+	ShareMySqlDataSource CapabilityState
+
+	// The ability to share NetDocuments actions.
+	ShareNetDocumentsAction CapabilityState
 
 	// The ability to share New Relic actions.
 	ShareNewRelicAction CapabilityState
@@ -10680,11 +12004,23 @@ type Capabilities struct {
 	// The ability to share OpenAPI Specification actions.
 	ShareOpenAPIAction CapabilityState
 
+	// The ability to share Amazon OpenSearch Service data sources.
+	ShareOpenSearchDataSource CapabilityState
+
+	// The ability to share Oracle data sources.
+	ShareOracleDataSource CapabilityState
+
 	// The ability to share PagerDuty Advance actions.
 	SharePagerDutyAction CapabilityState
 
 	// The ability to share PagerDuty Agent actions.
 	SharePagerDutyAgentAction CapabilityState
+
+	// The ability to share PayPal data sources.
+	SharePayPalDataSource CapabilityState
+
+	// The ability to share plugins.
+	SharePlugin CapabilityState
 
 	// The ability to perform actions using Microsoft SharePoint Online connectors.
 	SharePointAction CapabilityState
@@ -10701,6 +12037,12 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	SharePointKnowledgeBase CapabilityState
 
+	// The ability to share PostgreSQL data sources.
+	SharePostgreSqlDataSource CapabilityState
+
+	// The ability to share Presto data sources.
+	SharePrestoDataSource CapabilityState
+
 	// The permission state of a capability in a custom permissions profile. Valid
 	// values:
 	//
@@ -10716,6 +12058,24 @@ type Capabilities struct {
 	// The ability to share QuickBooks actions.
 	ShareQuickBooksAction CapabilityState
 
+	// The ability to share Amazon QuickSight data sources.
+	ShareRadiantDataSource CapabilityState
+
+	// The ability to share auto-discovered Amazon RDS data sources.
+	ShareRdsDataSource CapabilityState
+
+	// The ability to share auto-discovered Amazon Redshift data sources.
+	ShareRedshiftAutoDiscoveredDataSource CapabilityState
+
+	// The ability to share manually configured Amazon Redshift data sources.
+	ShareRedshiftManualDataSource CapabilityState
+
+	// The ability to share Amazon S3 Analytics data sources.
+	ShareS3AnalyticsDataSource CapabilityState
+
+	// The ability to share Amazon S3 data sources.
+	ShareS3DataSource CapabilityState
+
 	// The permission state of a capability in a custom permissions profile. Valid
 	// values:
 	//
@@ -10727,6 +12087,9 @@ type Capabilities struct {
 	//   . In a governed category, this value overrides the category-level
 	//   deny-by-default behavior for that capability only.
 	ShareS3KnowledgeBase CapabilityState
+
+	// The ability to share Amazon S3 Tables data sources.
+	ShareS3TablesDataSource CapabilityState
 
 	// The ability to share SAP Bill of Materials actions.
 	ShareSAPBillOfMaterialAction CapabilityState
@@ -10746,14 +12109,23 @@ type Capabilities struct {
 	// The ability to share Salesforce actions.
 	ShareSalesforceAction CapabilityState
 
+	// The ability to share Salesforce data sources.
+	ShareSalesforceDataSource CapabilityState
+
 	// The ability to share S&P Global Market Intelligence actions.
 	ShareSandPGMIAction CapabilityState
 
 	// The ability to share S&P Global Energy actions.
 	ShareSandPGlobalEnergyAction CapabilityState
 
+	// The ability to share SAP HANA data sources.
+	ShareSapHanaDataSource CapabilityState
+
 	// The ability to share ServiceNow actions.
 	ShareServiceNowAction CapabilityState
+
+	// The ability to share ServiceNow data sources.
+	ShareServiceNowDataSource CapabilityState
 
 	// The ability to share Microsoft SharePoint Online actions.
 	ShareSharePointAction CapabilityState
@@ -10773,6 +12145,12 @@ type Capabilities struct {
 	// The ability to share Shopify actions.
 	ShareShopifyAction CapabilityState
 
+	// The ability to share skills.
+	ShareSkill CapabilityState
+
+	// The ability to share skills with all users in the namespace.
+	ShareSkillWithNamespace CapabilityState
+
 	// The ability to share Slack actions.
 	ShareSlackAction CapabilityState
 
@@ -10782,11 +12160,44 @@ type Capabilities struct {
 	// The ability to share Snowflake Cortex Agent actions.
 	ShareSnowFlakeAction CapabilityState
 
+	// The ability to share Snowflake data sources.
+	ShareSnowflakeDataSource CapabilityState
+
 	// The ability to share spaces with other users and groups.
 	ShareSpaces CapabilityState
 
+	// The ability to share Spark data sources.
+	ShareSparkDataSource CapabilityState
+
+	// The ability to share SQL Server data sources.
+	ShareSqlServerDataSource CapabilityState
+
+	// The ability to share Square data sources.
+	ShareSquareDataSource CapabilityState
+
+	// The ability to share Starburst data sources.
+	ShareStarburstDataSource CapabilityState
+
+	// The ability to share Tableau actions.
+	ShareTableauAction CapabilityState
+
+	// The ability to share Teradata data sources.
+	ShareTeradataDataSource CapabilityState
+
 	// The ability to share Textract actions.
 	ShareTextractAction CapabilityState
+
+	// The ability to share Amazon Timestream data sources.
+	ShareTimestreamDataSource CapabilityState
+
+	// The ability to share Trino data sources.
+	ShareTrinoDataSource CapabilityState
+
+	// The ability to share Twitter data sources.
+	ShareTwitterDataSource CapabilityState
+
+	// The ability to share Verisk Underwriting Intelligence actions.
+	ShareVeriskAction CapabilityState
 
 	// The ability to share Visier Agent actions.
 	ShareVisierAgentAction CapabilityState
@@ -10821,6 +12232,9 @@ type Capabilities struct {
 	// The ability to perform actions using Shopify connectors.
 	ShopifyAction CapabilityState
 
+	// The ability to use skills.
+	Skill CapabilityState
+
 	// The ability to perform actions using Slack connectors.
 	SlackAction CapabilityState
 
@@ -10830,8 +12244,23 @@ type Capabilities struct {
 	// The ability to perform actions using Snowflake Cortex Agent connectors.
 	SnowFlakeAction CapabilityState
 
+	// The ability to create, update, and share Snowflake data sources.
+	SnowflakeDataSource CapabilityState
+
 	// The ability to perform space-related actions.
 	Space CapabilityState
+
+	// The ability to create, update, and share Spark data sources.
+	SparkDataSource CapabilityState
+
+	// The ability to create, update, and share SQL Server data sources.
+	SqlServerDataSource CapabilityState
+
+	// The ability to create, update, and share Square data sources.
+	SquareDataSource CapabilityState
+
+	// The ability to create, update, and share Starburst data sources.
+	StarburstDataSource CapabilityState
 
 	// The ability to perform Story-related actions.
 	Story CapabilityState
@@ -10839,14 +12268,170 @@ type Capabilities struct {
 	// The ability to subscribe to email reports.
 	SubscribeDashboardEmailReports CapabilityState
 
+	// The ability to perform actions using Tableau connectors.
+	TableauAction CapabilityState
+
+	// The ability to manage tasks.
+	TaskManagement CapabilityState
+
+	// The ability to create, update, and share Teradata data sources.
+	TeradataDataSource CapabilityState
+
 	// The ability to perform actions using Textract connectors.
 	TextractAction CapabilityState
+
+	// The ability to create, update, and share Amazon Timestream data sources.
+	TimestreamDataSource CapabilityState
 
 	// The ability to perform Topic-related actions.
 	Topic CapabilityState
 
 	// The ability to manage trigger-related settings for flows and automations.
 	Trigger CapabilityState
+
+	// The ability to create, update, and share Trino data sources.
+	TrinoDataSource CapabilityState
+
+	// The ability to create, update, and share Twitter data sources.
+	TwitterDataSource CapabilityState
+
+	// The ability to update Adobe Analytics data sources.
+	UpdateAdobeAnalyticsDataSource CapabilityState
+
+	// The ability to update Amazon Athena data sources.
+	UpdateAthenaDataSource CapabilityState
+
+	// The ability to update Amazon Aurora data sources.
+	UpdateAuroraDataSource CapabilityState
+
+	// The ability to update Databricks data sources.
+	UpdateDatabricksDataSource CapabilityState
+
+	// The ability to update Db2 data sources.
+	UpdateDb2DataSource CapabilityState
+
+	// The ability to update Denodo data sources.
+	UpdateDenodoDataSource CapabilityState
+
+	// The ability to update Amazon DocumentDB data sources.
+	UpdateDocumentDbDataSource CapabilityState
+
+	// The ability to update Dremio data sources.
+	UpdateDremioDataSource CapabilityState
+
+	// The ability to update Amazon DynamoDB data sources.
+	UpdateDynamoDbDataSource CapabilityState
+
+	// The ability to update Exasol data sources.
+	UpdateExasolDataSource CapabilityState
+
+	// The ability to update file data sources.
+	UpdateFileDataSource CapabilityState
+
+	// The ability to update GitHub data sources.
+	UpdateGitHubDataSource CapabilityState
+
+	// The ability to update Google Analytics data sources.
+	UpdateGoogleAnalyticsDataSource CapabilityState
+
+	// The ability to update Google BigQuery data sources.
+	UpdateGoogleBigQueryDataSource CapabilityState
+
+	// The ability to update Google Sheets data sources.
+	UpdateGoogleSheetsDataSource CapabilityState
+
+	// The ability to update Impala data sources.
+	UpdateImpalaDataSource CapabilityState
+
+	// The ability to update Jira data sources.
+	UpdateJiraDataSource CapabilityState
+
+	// The ability to update MariaDB data sources.
+	UpdateMariaDbDataSource CapabilityState
+
+	// The ability to update MongoDB Atlas data sources.
+	UpdateMongoAtlasDataSource CapabilityState
+
+	// The ability to update MongoDB data sources.
+	UpdateMongoDbDataSource CapabilityState
+
+	// The ability to update MySQL data sources.
+	UpdateMySqlDataSource CapabilityState
+
+	// The ability to update Amazon OpenSearch Service data sources.
+	UpdateOpenSearchDataSource CapabilityState
+
+	// The ability to update Oracle data sources.
+	UpdateOracleDataSource CapabilityState
+
+	// The ability to update PayPal data sources.
+	UpdatePayPalDataSource CapabilityState
+
+	// The ability to update PostgreSQL data sources.
+	UpdatePostgreSqlDataSource CapabilityState
+
+	// The ability to update Presto data sources.
+	UpdatePrestoDataSource CapabilityState
+
+	// The ability to update Amazon QuickSight data sources.
+	UpdateRadiantDataSource CapabilityState
+
+	// The ability to update auto-discovered Amazon RDS data sources.
+	UpdateRdsDataSource CapabilityState
+
+	// The ability to update auto-discovered Amazon Redshift data sources.
+	UpdateRedshiftAutoDiscoveredDataSource CapabilityState
+
+	// The ability to update manually configured Amazon Redshift data sources.
+	UpdateRedshiftManualDataSource CapabilityState
+
+	// The ability to update Amazon S3 Analytics data sources.
+	UpdateS3AnalyticsDataSource CapabilityState
+
+	// The ability to update Amazon S3 data sources.
+	UpdateS3DataSource CapabilityState
+
+	// The ability to update Amazon S3 Tables data sources.
+	UpdateS3TablesDataSource CapabilityState
+
+	// The ability to update Salesforce data sources.
+	UpdateSalesforceDataSource CapabilityState
+
+	// The ability to update SAP HANA data sources.
+	UpdateSapHanaDataSource CapabilityState
+
+	// The ability to update ServiceNow data sources.
+	UpdateServiceNowDataSource CapabilityState
+
+	// The ability to update Snowflake data sources.
+	UpdateSnowflakeDataSource CapabilityState
+
+	// The ability to update Spark data sources.
+	UpdateSparkDataSource CapabilityState
+
+	// The ability to update SQL Server data sources.
+	UpdateSqlServerDataSource CapabilityState
+
+	// The ability to update Square data sources.
+	UpdateSquareDataSource CapabilityState
+
+	// The ability to update Starburst data sources.
+	UpdateStarburstDataSource CapabilityState
+
+	// The ability to update Teradata data sources.
+	UpdateTeradataDataSource CapabilityState
+
+	// The ability to update Amazon Timestream data sources.
+	UpdateTimestreamDataSource CapabilityState
+
+	// The ability to update Trino data sources.
+	UpdateTrinoDataSource CapabilityState
+
+	// The ability to update Twitter data sources.
+	UpdateTwitterDataSource CapabilityState
+
+	// The ability to use AWS Events Central actions.
+	UseAWSEventsCentralAction CapabilityState
 
 	// The ability to use Adobe Marketing Agent actions.
 	UseAdobeAction CapabilityState
@@ -10870,6 +12455,12 @@ type Capabilities struct {
 
 	// The ability to use Amazon S3 actions.
 	UseAmazonSThreeAction CapabilityState
+
+	// The ability to use Amazon Selling Partner actions.
+	UseAmazonSellingPartnerAction CapabilityState
+
+	// The ability to use Amplitude actions.
+	UseAmplitudeAction CapabilityState
 
 	// The ability to use Asana actions.
 	UseAsanaAction CapabilityState
@@ -10923,6 +12514,9 @@ type Capabilities struct {
 	// The ability to use Cisco Webex Video Messaging Agent actions.
 	UseCiscoWebexVidcastAction CapabilityState
 
+	// The ability to use Clio actions.
+	UseClioAction CapabilityState
+
 	// The ability to use Comprehend actions.
 	UseComprehendAction CapabilityState
 
@@ -10944,11 +12538,17 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	UseConfluenceKnowledgeBase CapabilityState
 
+	// The ability to use Docusign actions.
+	UseDocusignAction CapabilityState
+
 	// The ability to use Dropbox actions.
 	UseDropboxAction CapabilityState
 
 	// The ability to use Dun and Bradstreet actions.
 	UseDunAndBradstreetAction CapabilityState
+
+	// The ability to use Epiq AI actions.
+	UseEpiqAIAction CapabilityState
 
 	// The ability to use Amazon Quick through the Microsoft Excel add-in.
 	UseExcelAddInExtension CapabilityState
@@ -10967,6 +12567,9 @@ type Capabilities struct {
 
 	// The ability to use Gmail actions.
 	UseGmailAction CapabilityState
+
+	// The ability to use Gong actions.
+	UseGongAction CapabilityState
 
 	// The ability to use Google Analytics actions.
 	UseGoogleAnalyticsAction CapabilityState
@@ -11007,6 +12610,9 @@ type Capabilities struct {
 	// The ability to use HG Insights Agent actions.
 	UseHGInsightsAction CapabilityState
 
+	// The ability to use Harvey Legal AI actions.
+	UseHarveyLegalAIAction CapabilityState
+
 	// The ability to use Hubspot actions.
 	UseHubspotAction CapabilityState
 
@@ -11025,14 +12631,27 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	UseIDCKnowledgeBase CapabilityState
 
+	// The ability to use Informatica Catalog Discovery actions.
+	UseInformaticaCatalogDiscoveryAction CapabilityState
+
+	// The ability to use Informatica Data Exploration Agent actions.
+	UseInformaticaDataExplorerAction CapabilityState
+
 	// The ability to use Intercom actions.
 	UseIntercomAction CapabilityState
 
 	// The ability to use Jira actions.
 	UseJiraAction CapabilityState
 
+	// The ability to use Legora actions.
+	UseLegoraAction CapabilityState
+
 	// The ability to use Linear actions.
 	UseLinearAction CapabilityState
+
+	// The ability to start local Model Context Protocol (MCP) servers and use their
+	// actions, including actions from previously configured local MCP servers.
+	UseLocalMCPAction CapabilityState
 
 	// The ability to use Model Context Protocol actions.
 	UseMCPAction CapabilityState
@@ -11043,11 +12662,17 @@ type Capabilities struct {
 	// The ability to use Microsoft Teams actions.
 	UseMSTeamsAction CapabilityState
 
+	// The ability to use Meta Ads actions.
+	UseMetaAdsAction CapabilityState
+
 	// The ability to use Monday actions.
 	UseMondayAction CapabilityState
 
 	// The ability to use Moody's GenAI Ready Data actions.
 	UseMoodysAction CapabilityState
+
+	// The ability to use NetDocuments actions.
+	UseNetDocumentsAction CapabilityState
 
 	// The ability to use New Relic actions.
 	UseNewRelicAction CapabilityState
@@ -11163,17 +12788,29 @@ type Capabilities struct {
 	// The ability to use Slack actions.
 	UseSlackAction CapabilityState
 
+	// The ability to use smart approvals.
+	UseSmartApprovals CapabilityState
+
 	// The ability to use Smartsheet actions.
 	UseSmartsheetAction CapabilityState
 
 	// The ability to use Snowflake Cortex Agent actions.
 	UseSnowFlakeAction CapabilityState
 
+	// The ability to use Tableau actions.
+	UseTableauAction CapabilityState
+
 	// The ability to use Textract actions.
 	UseTextractAction CapabilityState
 
+	// The ability to use Verisk Underwriting Intelligence actions.
+	UseVeriskAction CapabilityState
+
 	// The ability to use Visier Agent actions.
 	UseVisierAgentAction CapabilityState
+
+	// The ability to use voice mode.
+	UseVoiceMode CapabilityState
 
 	// The permission state of a capability in a custom permissions profile. Valid
 	// values:
@@ -11204,6 +12841,10 @@ type Capabilities struct {
 
 	// The ability to use ZoomInfo Agent actions.
 	UseZoomInfoAction CapabilityState
+
+	// The ability to perform actions using Verisk Underwriting Intelligence
+	// connectors.
+	VeriskAction CapabilityState
 
 	// The ability to view account SPICE capacity.
 	ViewAccountSPICECapacity CapabilityState
@@ -11248,6 +12889,12 @@ func (v *Capabilities) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ACPAgents != "" {
+		s.WriteString(schemas.Capabilities_ACPAgents, string(v.ACPAgents))
+	}
+	if v.AWSEventsCentralAction != "" {
+		s.WriteString(schemas.Capabilities_AWSEventsCentralAction, string(v.AWSEventsCentralAction))
+	}
 	if v.AccessAppsNativeDataStore != "" {
 		s.WriteString(schemas.Capabilities_AccessAppsNativeDataStore, string(v.AccessAppsNativeDataStore))
 	}
@@ -11259,6 +12906,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.AdobeAction != "" {
 		s.WriteString(schemas.Capabilities_AdobeAction, string(v.AdobeAction))
+	}
+	if v.AdobeAnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_AdobeAnalyticsDataSource, string(v.AdobeAnalyticsDataSource))
 	}
 	if v.AirtableAction != "" {
 		s.WriteString(schemas.Capabilities_AirtableAction, string(v.AirtableAction))
@@ -11275,6 +12925,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AmazonSThreeAction != "" {
 		s.WriteString(schemas.Capabilities_AmazonSThreeAction, string(v.AmazonSThreeAction))
 	}
+	if v.AmazonSellingPartnerAction != "" {
+		s.WriteString(schemas.Capabilities_AmazonSellingPartnerAction, string(v.AmazonSellingPartnerAction))
+	}
+	if v.AmplitudeAction != "" {
+		s.WriteString(schemas.Capabilities_AmplitudeAction, string(v.AmplitudeAction))
+	}
 	if v.Analysis != "" {
 		s.WriteString(schemas.Capabilities_Analysis, string(v.Analysis))
 	}
@@ -11286,6 +12942,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.AsanaAction != "" {
 		s.WriteString(schemas.Capabilities_AsanaAction, string(v.AsanaAction))
+	}
+	if v.AthenaDataSource != "" {
+		s.WriteString(schemas.Capabilities_AthenaDataSource, string(v.AthenaDataSource))
+	}
+	if v.AuroraDataSource != "" {
+		s.WriteString(schemas.Capabilities_AuroraDataSource, string(v.AuroraDataSource))
 	}
 	if v.Automate != "" {
 		s.WriteString(schemas.Capabilities_Automate, string(v.Automate))
@@ -11305,6 +12967,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BoxKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_BoxKnowledgeBase, string(v.BoxKnowledgeBase))
 	}
+	if v.Briefing != "" {
+		s.WriteString(schemas.Capabilities_Briefing, string(v.Briefing))
+	}
+	if v.BrowserAutomation != "" {
+		s.WriteString(schemas.Capabilities_BrowserAutomation, string(v.BrowserAutomation))
+	}
 	if v.BuildCalculatedFieldWithQ != "" {
 		s.WriteString(schemas.Capabilities_BuildCalculatedFieldWithQ, string(v.BuildCalculatedFieldWithQ))
 	}
@@ -11314,11 +12982,20 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ChatAgent != "" {
 		s.WriteString(schemas.Capabilities_ChatAgent, string(v.ChatAgent))
 	}
+	if v.ChatNotifications != "" {
+		s.WriteString(schemas.Capabilities_ChatNotifications, string(v.ChatNotifications))
+	}
 	if v.CiscoWebexMeetingsAction != "" {
 		s.WriteString(schemas.Capabilities_CiscoWebexMeetingsAction, string(v.CiscoWebexMeetingsAction))
 	}
 	if v.CiscoWebexVidcastAction != "" {
 		s.WriteString(schemas.Capabilities_CiscoWebexVidcastAction, string(v.CiscoWebexVidcastAction))
+	}
+	if v.ClioAction != "" {
+		s.WriteString(schemas.Capabilities_ClioAction, string(v.ClioAction))
+	}
+	if v.CodeExecution != "" {
+		s.WriteString(schemas.Capabilities_CodeExecution, string(v.CodeExecution))
 	}
 	if v.ComprehendAction != "" {
 		s.WriteString(schemas.Capabilities_ComprehendAction, string(v.ComprehendAction))
@@ -11331,6 +13008,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ConfluenceKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_ConfluenceKnowledgeBase, string(v.ConfluenceKnowledgeBase))
+	}
+	if v.CreateAdobeAnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateAdobeAnalyticsDataSource, string(v.CreateAdobeAnalyticsDataSource))
+	}
+	if v.CreateAndUpdateAWSEventsCentralAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateAWSEventsCentralAction, string(v.CreateAndUpdateAWSEventsCentralAction))
 	}
 	if v.CreateAndUpdateAdobeAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateAdobeAction, string(v.CreateAndUpdateAdobeAction))
@@ -11349,6 +13032,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAndUpdateAmazonSThreeAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateAmazonSThreeAction, string(v.CreateAndUpdateAmazonSThreeAction))
+	}
+	if v.CreateAndUpdateAmazonSellingPartnerAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateAmazonSellingPartnerAction, string(v.CreateAndUpdateAmazonSellingPartnerAction))
+	}
+	if v.CreateAndUpdateAmplitudeAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateAmplitudeAction, string(v.CreateAndUpdateAmplitudeAction))
 	}
 	if v.CreateAndUpdateApps != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateApps, string(v.CreateAndUpdateApps))
@@ -11371,6 +13060,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateBoxKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateBoxKnowledgeBase, string(v.CreateAndUpdateBoxKnowledgeBase))
 	}
+	if v.CreateAndUpdateBrandKit != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateBrandKit, string(v.CreateAndUpdateBrandKit))
+	}
 	if v.CreateAndUpdateCanvaAgentAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateCanvaAgentAction, string(v.CreateAndUpdateCanvaAgentAction))
 	}
@@ -11379,6 +13071,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAndUpdateCiscoWebexVidcastAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateCiscoWebexVidcastAction, string(v.CreateAndUpdateCiscoWebexVidcastAction))
+	}
+	if v.CreateAndUpdateClioAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateClioAction, string(v.CreateAndUpdateClioAction))
 	}
 	if v.CreateAndUpdateComprehendAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateComprehendAction, string(v.CreateAndUpdateComprehendAction))
@@ -11401,11 +13096,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateDatasets != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateDatasets, string(v.CreateAndUpdateDatasets))
 	}
+	if v.CreateAndUpdateDocusignAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateDocusignAction, string(v.CreateAndUpdateDocusignAction))
+	}
 	if v.CreateAndUpdateDropboxAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateDropboxAction, string(v.CreateAndUpdateDropboxAction))
 	}
 	if v.CreateAndUpdateDunAndBradstreetAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateDunAndBradstreetAction, string(v.CreateAndUpdateDunAndBradstreetAction))
+	}
+	if v.CreateAndUpdateEpiqAIAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateEpiqAIAction, string(v.CreateAndUpdateEpiqAIAction))
 	}
 	if v.CreateAndUpdateFactSetAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateFactSetAction, string(v.CreateAndUpdateFactSetAction))
@@ -11421,6 +13122,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAndUpdateGmailAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateGmailAction, string(v.CreateAndUpdateGmailAction))
+	}
+	if v.CreateAndUpdateGongAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateGongAction, string(v.CreateAndUpdateGongAction))
 	}
 	if v.CreateAndUpdateGoogleAnalyticsAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateGoogleAnalyticsAction, string(v.CreateAndUpdateGoogleAnalyticsAction))
@@ -11452,6 +13156,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateHGInsightsAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateHGInsightsAction, string(v.CreateAndUpdateHGInsightsAction))
 	}
+	if v.CreateAndUpdateHarveyLegalAIAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateHarveyLegalAIAction, string(v.CreateAndUpdateHarveyLegalAIAction))
+	}
 	if v.CreateAndUpdateHubspotAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateHubspotAction, string(v.CreateAndUpdateHubspotAction))
 	}
@@ -11460,6 +13167,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAndUpdateIDCKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateIDCKnowledgeBase, string(v.CreateAndUpdateIDCKnowledgeBase))
+	}
+	if v.CreateAndUpdateInformaticaCatalogDiscoveryAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction, string(v.CreateAndUpdateInformaticaCatalogDiscoveryAction))
+	}
+	if v.CreateAndUpdateInformaticaDataExplorerAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateInformaticaDataExplorerAction, string(v.CreateAndUpdateInformaticaDataExplorerAction))
 	}
 	if v.CreateAndUpdateIntercomAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateIntercomAction, string(v.CreateAndUpdateIntercomAction))
@@ -11470,8 +13183,14 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateKnowledgeBases != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateKnowledgeBases, string(v.CreateAndUpdateKnowledgeBases))
 	}
+	if v.CreateAndUpdateLegoraAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateLegoraAction, string(v.CreateAndUpdateLegoraAction))
+	}
 	if v.CreateAndUpdateLinearAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateLinearAction, string(v.CreateAndUpdateLinearAction))
+	}
+	if v.CreateAndUpdateLocalMCPAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateLocalMCPAction, string(v.CreateAndUpdateLocalMCPAction))
 	}
 	if v.CreateAndUpdateMCPAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateMCPAction, string(v.CreateAndUpdateMCPAction))
@@ -11482,11 +13201,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateMSTeamsAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateMSTeamsAction, string(v.CreateAndUpdateMSTeamsAction))
 	}
+	if v.CreateAndUpdateMetaAdsAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateMetaAdsAction, string(v.CreateAndUpdateMetaAdsAction))
+	}
 	if v.CreateAndUpdateMondayAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateMondayAction, string(v.CreateAndUpdateMondayAction))
 	}
 	if v.CreateAndUpdateMoodysAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateMoodysAction, string(v.CreateAndUpdateMoodysAction))
+	}
+	if v.CreateAndUpdateNetDocumentsAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateNetDocumentsAction, string(v.CreateAndUpdateNetDocumentsAction))
 	}
 	if v.CreateAndUpdateNewRelicAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateNewRelicAction, string(v.CreateAndUpdateNewRelicAction))
@@ -11566,6 +13291,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateSnowFlakeAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateSnowFlakeAction, string(v.CreateAndUpdateSnowFlakeAction))
 	}
+	if v.CreateAndUpdateTableauAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateTableauAction, string(v.CreateAndUpdateTableauAction))
+	}
 	if v.CreateAndUpdateTextractAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateTextractAction, string(v.CreateAndUpdateTextractAction))
 	}
@@ -11574,6 +13302,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAndUpdateThresholdAlerts != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateThresholdAlerts, string(v.CreateAndUpdateThresholdAlerts))
+	}
+	if v.CreateAndUpdateVeriskAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateVeriskAction, string(v.CreateAndUpdateVeriskAction))
 	}
 	if v.CreateAndUpdateVisierAgentAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateVisierAgentAction, string(v.CreateAndUpdateVisierAgentAction))
@@ -11596,23 +13327,173 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateZoomInfoAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateZoomInfoAction, string(v.CreateAndUpdateZoomInfoAction))
 	}
+	if v.CreateAthenaDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateAthenaDataSource, string(v.CreateAthenaDataSource))
+	}
+	if v.CreateAuroraDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateAuroraDataSource, string(v.CreateAuroraDataSource))
+	}
 	if v.CreateChatAgents != "" {
 		s.WriteString(schemas.Capabilities_CreateChatAgents, string(v.CreateChatAgents))
 	}
 	if v.CreateDashboardExecutiveSummaryWithQ != "" {
 		s.WriteString(schemas.Capabilities_CreateDashboardExecutiveSummaryWithQ, string(v.CreateDashboardExecutiveSummaryWithQ))
 	}
+	if v.CreateDatabricksDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateDatabricksDataSource, string(v.CreateDatabricksDataSource))
+	}
+	if v.CreateDb2DataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateDb2DataSource, string(v.CreateDb2DataSource))
+	}
+	if v.CreateDenodoDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateDenodoDataSource, string(v.CreateDenodoDataSource))
+	}
+	if v.CreateDocumentDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateDocumentDbDataSource, string(v.CreateDocumentDbDataSource))
+	}
+	if v.CreateDremioDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateDremioDataSource, string(v.CreateDremioDataSource))
+	}
+	if v.CreateDynamoDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateDynamoDbDataSource, string(v.CreateDynamoDbDataSource))
+	}
+	if v.CreateExasolDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateExasolDataSource, string(v.CreateExasolDataSource))
+	}
+	if v.CreateFileDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateFileDataSource, string(v.CreateFileDataSource))
+	}
+	if v.CreateGitHubDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateGitHubDataSource, string(v.CreateGitHubDataSource))
+	}
+	if v.CreateGoogleAnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateGoogleAnalyticsDataSource, string(v.CreateGoogleAnalyticsDataSource))
+	}
+	if v.CreateGoogleBigQueryDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateGoogleBigQueryDataSource, string(v.CreateGoogleBigQueryDataSource))
+	}
+	if v.CreateGoogleSheetsDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateGoogleSheetsDataSource, string(v.CreateGoogleSheetsDataSource))
+	}
+	if v.CreateImpalaDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateImpalaDataSource, string(v.CreateImpalaDataSource))
+	}
+	if v.CreateJiraDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateJiraDataSource, string(v.CreateJiraDataSource))
+	}
+	if v.CreateMariaDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateMariaDbDataSource, string(v.CreateMariaDbDataSource))
+	}
+	if v.CreateMongoAtlasDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateMongoAtlasDataSource, string(v.CreateMongoAtlasDataSource))
+	}
+	if v.CreateMongoDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateMongoDbDataSource, string(v.CreateMongoDbDataSource))
+	}
+	if v.CreateMySqlDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateMySqlDataSource, string(v.CreateMySqlDataSource))
+	}
+	if v.CreateOpenSearchDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateOpenSearchDataSource, string(v.CreateOpenSearchDataSource))
+	}
+	if v.CreateOracleDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateOracleDataSource, string(v.CreateOracleDataSource))
+	}
+	if v.CreatePayPalDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreatePayPalDataSource, string(v.CreatePayPalDataSource))
+	}
+	if v.CreatePostgreSqlDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreatePostgreSqlDataSource, string(v.CreatePostgreSqlDataSource))
+	}
+	if v.CreatePrestoDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreatePrestoDataSource, string(v.CreatePrestoDataSource))
+	}
+	if v.CreateRadiantDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateRadiantDataSource, string(v.CreateRadiantDataSource))
+	}
+	if v.CreateRdsDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateRdsDataSource, string(v.CreateRdsDataSource))
+	}
+	if v.CreateRedshiftAutoDiscoveredDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateRedshiftAutoDiscoveredDataSource, string(v.CreateRedshiftAutoDiscoveredDataSource))
+	}
+	if v.CreateRedshiftManualDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateRedshiftManualDataSource, string(v.CreateRedshiftManualDataSource))
+	}
+	if v.CreateS3AnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateS3AnalyticsDataSource, string(v.CreateS3AnalyticsDataSource))
+	}
+	if v.CreateS3DataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateS3DataSource, string(v.CreateS3DataSource))
+	}
+	if v.CreateS3TablesDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateS3TablesDataSource, string(v.CreateS3TablesDataSource))
+	}
 	if v.CreateSPICEDataset != "" {
 		s.WriteString(schemas.Capabilities_CreateSPICEDataset, string(v.CreateSPICEDataset))
+	}
+	if v.CreateSalesforceDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateSalesforceDataSource, string(v.CreateSalesforceDataSource))
+	}
+	if v.CreateSapHanaDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateSapHanaDataSource, string(v.CreateSapHanaDataSource))
+	}
+	if v.CreateServiceNowDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateServiceNowDataSource, string(v.CreateServiceNowDataSource))
 	}
 	if v.CreateSharedFolders != "" {
 		s.WriteString(schemas.Capabilities_CreateSharedFolders, string(v.CreateSharedFolders))
 	}
+	if v.CreateSnowflakeDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateSnowflakeDataSource, string(v.CreateSnowflakeDataSource))
+	}
 	if v.CreateSpaces != "" {
 		s.WriteString(schemas.Capabilities_CreateSpaces, string(v.CreateSpaces))
 	}
+	if v.CreateSparkDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateSparkDataSource, string(v.CreateSparkDataSource))
+	}
+	if v.CreateSqlServerDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateSqlServerDataSource, string(v.CreateSqlServerDataSource))
+	}
+	if v.CreateSquareDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateSquareDataSource, string(v.CreateSquareDataSource))
+	}
+	if v.CreateStarburstDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateStarburstDataSource, string(v.CreateStarburstDataSource))
+	}
+	if v.CreateTeradataDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateTeradataDataSource, string(v.CreateTeradataDataSource))
+	}
+	if v.CreateTimestreamDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateTimestreamDataSource, string(v.CreateTimestreamDataSource))
+	}
+	if v.CreateTrinoDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateTrinoDataSource, string(v.CreateTrinoDataSource))
+	}
+	if v.CreateTwitterDataSource != "" {
+		s.WriteString(schemas.Capabilities_CreateTwitterDataSource, string(v.CreateTwitterDataSource))
+	}
 	if v.Dashboard != "" {
 		s.WriteString(schemas.Capabilities_Dashboard, string(v.Dashboard))
+	}
+	if v.DatabricksDataSource != "" {
+		s.WriteString(schemas.Capabilities_DatabricksDataSource, string(v.DatabricksDataSource))
+	}
+	if v.Db2DataSource != "" {
+		s.WriteString(schemas.Capabilities_Db2DataSource, string(v.Db2DataSource))
+	}
+	if v.DenodoDataSource != "" {
+		s.WriteString(schemas.Capabilities_DenodoDataSource, string(v.DenodoDataSource))
+	}
+	if v.DocumentDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_DocumentDbDataSource, string(v.DocumentDbDataSource))
+	}
+	if v.DocusignAction != "" {
+		s.WriteString(schemas.Capabilities_DocusignAction, string(v.DocusignAction))
+	}
+	if v.DremioDataSource != "" {
+		s.WriteString(schemas.Capabilities_DremioDataSource, string(v.DremioDataSource))
 	}
 	if v.DropboxAction != "" {
 		s.WriteString(schemas.Capabilities_DropboxAction, string(v.DropboxAction))
@@ -11620,8 +13501,20 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DunAndBradstreetAction != "" {
 		s.WriteString(schemas.Capabilities_DunAndBradstreetAction, string(v.DunAndBradstreetAction))
 	}
+	if v.DynamoDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_DynamoDbDataSource, string(v.DynamoDbDataSource))
+	}
 	if v.EditVisualWithQ != "" {
 		s.WriteString(schemas.Capabilities_EditVisualWithQ, string(v.EditVisualWithQ))
+	}
+	if v.EngramBuilder != "" {
+		s.WriteString(schemas.Capabilities_EngramBuilder, string(v.EngramBuilder))
+	}
+	if v.EpiqAIAction != "" {
+		s.WriteString(schemas.Capabilities_EpiqAIAction, string(v.EpiqAIAction))
+	}
+	if v.ExasolDataSource != "" {
+		s.WriteString(schemas.Capabilities_ExasolDataSource, string(v.ExasolDataSource))
 	}
 	if v.ExportToCsv != "" {
 		s.WriteString(schemas.Capabilities_ExportToCsv, string(v.ExportToCsv))
@@ -11650,6 +13543,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FigmaAction != "" {
 		s.WriteString(schemas.Capabilities_FigmaAction, string(v.FigmaAction))
 	}
+	if v.FileDataSource != "" {
+		s.WriteString(schemas.Capabilities_FileDataSource, string(v.FileDataSource))
+	}
 	if v.Flow != "" {
 		s.WriteString(schemas.Capabilities_Flow, string(v.Flow))
 	}
@@ -11659,14 +13555,26 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GenericHTTPAction != "" {
 		s.WriteString(schemas.Capabilities_GenericHTTPAction, string(v.GenericHTTPAction))
 	}
+	if v.GitHubDataSource != "" {
+		s.WriteString(schemas.Capabilities_GitHubDataSource, string(v.GitHubDataSource))
+	}
 	if v.GithubAction != "" {
 		s.WriteString(schemas.Capabilities_GithubAction, string(v.GithubAction))
 	}
 	if v.GmailAction != "" {
 		s.WriteString(schemas.Capabilities_GmailAction, string(v.GmailAction))
 	}
+	if v.GongAction != "" {
+		s.WriteString(schemas.Capabilities_GongAction, string(v.GongAction))
+	}
 	if v.GoogleAnalyticsAction != "" {
 		s.WriteString(schemas.Capabilities_GoogleAnalyticsAction, string(v.GoogleAnalyticsAction))
+	}
+	if v.GoogleAnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_GoogleAnalyticsDataSource, string(v.GoogleAnalyticsDataSource))
+	}
+	if v.GoogleBigQueryDataSource != "" {
+		s.WriteString(schemas.Capabilities_GoogleBigQueryDataSource, string(v.GoogleBigQueryDataSource))
 	}
 	if v.GoogleCalendarAction != "" {
 		s.WriteString(schemas.Capabilities_GoogleCalendarAction, string(v.GoogleCalendarAction))
@@ -11689,11 +13597,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GoogleSheetsAction != "" {
 		s.WriteString(schemas.Capabilities_GoogleSheetsAction, string(v.GoogleSheetsAction))
 	}
+	if v.GoogleSheetsDataSource != "" {
+		s.WriteString(schemas.Capabilities_GoogleSheetsDataSource, string(v.GoogleSheetsDataSource))
+	}
 	if v.GoogleSlidesAction != "" {
 		s.WriteString(schemas.Capabilities_GoogleSlidesAction, string(v.GoogleSlidesAction))
 	}
 	if v.HGInsightsAction != "" {
 		s.WriteString(schemas.Capabilities_HGInsightsAction, string(v.HGInsightsAction))
+	}
+	if v.HarveyLegalAIAction != "" {
+		s.WriteString(schemas.Capabilities_HarveyLegalAIAction, string(v.HarveyLegalAIAction))
 	}
 	if v.HubspotAction != "" {
 		s.WriteString(schemas.Capabilities_HubspotAction, string(v.HubspotAction))
@@ -11704,11 +13618,23 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IDCKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_IDCKnowledgeBase, string(v.IDCKnowledgeBase))
 	}
+	if v.ImageGeneration != "" {
+		s.WriteString(schemas.Capabilities_ImageGeneration, string(v.ImageGeneration))
+	}
+	if v.ImpalaDataSource != "" {
+		s.WriteString(schemas.Capabilities_ImpalaDataSource, string(v.ImpalaDataSource))
+	}
 	if v.InboundEmailTrigger != "" {
 		s.WriteString(schemas.Capabilities_InboundEmailTrigger, string(v.InboundEmailTrigger))
 	}
 	if v.IncludeContentInScheduledReportsEmail != "" {
 		s.WriteString(schemas.Capabilities_IncludeContentInScheduledReportsEmail, string(v.IncludeContentInScheduledReportsEmail))
+	}
+	if v.InformaticaCatalogDiscoveryAction != "" {
+		s.WriteString(schemas.Capabilities_InformaticaCatalogDiscoveryAction, string(v.InformaticaCatalogDiscoveryAction))
+	}
+	if v.InformaticaDataExplorerAction != "" {
+		s.WriteString(schemas.Capabilities_InformaticaDataExplorerAction, string(v.InformaticaDataExplorerAction))
 	}
 	if v.IntercomAction != "" {
 		s.WriteString(schemas.Capabilities_IntercomAction, string(v.IntercomAction))
@@ -11719,11 +13645,23 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.JiraAction != "" {
 		s.WriteString(schemas.Capabilities_JiraAction, string(v.JiraAction))
 	}
+	if v.JiraDataSource != "" {
+		s.WriteString(schemas.Capabilities_JiraDataSource, string(v.JiraDataSource))
+	}
 	if v.KnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_KnowledgeBase, string(v.KnowledgeBase))
 	}
+	if v.KnowledgeMemory != "" {
+		s.WriteString(schemas.Capabilities_KnowledgeMemory, string(v.KnowledgeMemory))
+	}
+	if v.LegoraAction != "" {
+		s.WriteString(schemas.Capabilities_LegoraAction, string(v.LegoraAction))
+	}
 	if v.LinearAction != "" {
 		s.WriteString(schemas.Capabilities_LinearAction, string(v.LinearAction))
+	}
+	if v.LocalMCPAction != "" {
+		s.WriteString(schemas.Capabilities_LocalMCPAction, string(v.LocalMCPAction))
 	}
 	if v.MCPAction != "" {
 		s.WriteString(schemas.Capabilities_MCPAction, string(v.MCPAction))
@@ -11737,11 +13675,32 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ManageSharedFolders != "" {
 		s.WriteString(schemas.Capabilities_ManageSharedFolders, string(v.ManageSharedFolders))
 	}
+	if v.ManageTriggers != "" {
+		s.WriteString(schemas.Capabilities_ManageTriggers, string(v.ManageTriggers))
+	}
+	if v.MariaDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_MariaDbDataSource, string(v.MariaDbDataSource))
+	}
+	if v.MetaAdsAction != "" {
+		s.WriteString(schemas.Capabilities_MetaAdsAction, string(v.MetaAdsAction))
+	}
 	if v.MondayAction != "" {
 		s.WriteString(schemas.Capabilities_MondayAction, string(v.MondayAction))
 	}
+	if v.MongoAtlasDataSource != "" {
+		s.WriteString(schemas.Capabilities_MongoAtlasDataSource, string(v.MongoAtlasDataSource))
+	}
+	if v.MongoDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_MongoDbDataSource, string(v.MongoDbDataSource))
+	}
 	if v.MoodysAction != "" {
 		s.WriteString(schemas.Capabilities_MoodysAction, string(v.MoodysAction))
+	}
+	if v.MySqlDataSource != "" {
+		s.WriteString(schemas.Capabilities_MySqlDataSource, string(v.MySqlDataSource))
+	}
+	if v.NetDocumentsAction != "" {
+		s.WriteString(schemas.Capabilities_NetDocumentsAction, string(v.NetDocumentsAction))
 	}
 	if v.NewRelicAction != "" {
 		s.WriteString(schemas.Capabilities_NewRelicAction, string(v.NewRelicAction))
@@ -11761,14 +13720,32 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.OpenAPIAction != "" {
 		s.WriteString(schemas.Capabilities_OpenAPIAction, string(v.OpenAPIAction))
 	}
+	if v.OpenSearchDataSource != "" {
+		s.WriteString(schemas.Capabilities_OpenSearchDataSource, string(v.OpenSearchDataSource))
+	}
+	if v.OracleDataSource != "" {
+		s.WriteString(schemas.Capabilities_OracleDataSource, string(v.OracleDataSource))
+	}
 	if v.PagerDutyAction != "" {
 		s.WriteString(schemas.Capabilities_PagerDutyAction, string(v.PagerDutyAction))
 	}
 	if v.PagerDutyAgentAction != "" {
 		s.WriteString(schemas.Capabilities_PagerDutyAgentAction, string(v.PagerDutyAgentAction))
 	}
+	if v.PayPalDataSource != "" {
+		s.WriteString(schemas.Capabilities_PayPalDataSource, string(v.PayPalDataSource))
+	}
 	if v.PerformFlowUiTask != "" {
 		s.WriteString(schemas.Capabilities_PerformFlowUiTask, string(v.PerformFlowUiTask))
+	}
+	if v.Plugin != "" {
+		s.WriteString(schemas.Capabilities_Plugin, string(v.Plugin))
+	}
+	if v.PostgreSqlDataSource != "" {
+		s.WriteString(schemas.Capabilities_PostgreSqlDataSource, string(v.PostgreSqlDataSource))
+	}
+	if v.PrestoDataSource != "" {
+		s.WriteString(schemas.Capabilities_PrestoDataSource, string(v.PrestoDataSource))
 	}
 	if v.PrintReports != "" {
 		s.WriteString(schemas.Capabilities_PrintReports, string(v.PrintReports))
@@ -11782,8 +13759,26 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.QuickBooksAction != "" {
 		s.WriteString(schemas.Capabilities_QuickBooksAction, string(v.QuickBooksAction))
 	}
+	if v.QuickDesktop != "" {
+		s.WriteString(schemas.Capabilities_QuickDesktop, string(v.QuickDesktop))
+	}
 	if v.QuickEventTrigger != "" {
 		s.WriteString(schemas.Capabilities_QuickEventTrigger, string(v.QuickEventTrigger))
+	}
+	if v.RadiantDataSource != "" {
+		s.WriteString(schemas.Capabilities_RadiantDataSource, string(v.RadiantDataSource))
+	}
+	if v.RdsDataSource != "" {
+		s.WriteString(schemas.Capabilities_RdsDataSource, string(v.RdsDataSource))
+	}
+	if v.RedshiftAutoDiscoveredDataSource != "" {
+		s.WriteString(schemas.Capabilities_RedshiftAutoDiscoveredDataSource, string(v.RedshiftAutoDiscoveredDataSource))
+	}
+	if v.RedshiftManualDataSource != "" {
+		s.WriteString(schemas.Capabilities_RedshiftManualDataSource, string(v.RedshiftManualDataSource))
+	}
+	if v.RemoteManagedBrowserAutomation != "" {
+		s.WriteString(schemas.Capabilities_RemoteManagedBrowserAutomation, string(v.RemoteManagedBrowserAutomation))
 	}
 	if v.RenameSharedFolders != "" {
 		s.WriteString(schemas.Capabilities_RenameSharedFolders, string(v.RenameSharedFolders))
@@ -11791,8 +13786,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Research != "" {
 		s.WriteString(schemas.Capabilities_Research, string(v.Research))
 	}
+	if v.S3AnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_S3AnalyticsDataSource, string(v.S3AnalyticsDataSource))
+	}
+	if v.S3DataSource != "" {
+		s.WriteString(schemas.Capabilities_S3DataSource, string(v.S3DataSource))
+	}
 	if v.S3KnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_S3KnowledgeBase, string(v.S3KnowledgeBase))
+	}
+	if v.S3TablesDataSource != "" {
+		s.WriteString(schemas.Capabilities_S3TablesDataSource, string(v.S3TablesDataSource))
 	}
 	if v.SAPBillOfMaterialAction != "" {
 		s.WriteString(schemas.Capabilities_SAPBillOfMaterialAction, string(v.SAPBillOfMaterialAction))
@@ -11812,11 +13816,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SalesforceAction != "" {
 		s.WriteString(schemas.Capabilities_SalesforceAction, string(v.SalesforceAction))
 	}
+	if v.SalesforceDataSource != "" {
+		s.WriteString(schemas.Capabilities_SalesforceDataSource, string(v.SalesforceDataSource))
+	}
 	if v.SandPGMIAction != "" {
 		s.WriteString(schemas.Capabilities_SandPGMIAction, string(v.SandPGMIAction))
 	}
 	if v.SandPGlobalEnergyAction != "" {
 		s.WriteString(schemas.Capabilities_SandPGlobalEnergyAction, string(v.SandPGlobalEnergyAction))
+	}
+	if v.SapHanaDataSource != "" {
+		s.WriteString(schemas.Capabilities_SapHanaDataSource, string(v.SapHanaDataSource))
 	}
 	if v.Scenario != "" {
 		s.WriteString(schemas.Capabilities_Scenario, string(v.Scenario))
@@ -11830,8 +13840,26 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ServiceNowAction != "" {
 		s.WriteString(schemas.Capabilities_ServiceNowAction, string(v.ServiceNowAction))
 	}
+	if v.ServiceNowDataSource != "" {
+		s.WriteString(schemas.Capabilities_ServiceNowDataSource, string(v.ServiceNowDataSource))
+	}
+	if v.SetChatAgentDefaultInstall != "" {
+		s.WriteString(schemas.Capabilities_SetChatAgentDefaultInstall, string(v.SetChatAgentDefaultInstall))
+	}
+	if v.SetSkillDefaultInstall != "" {
+		s.WriteString(schemas.Capabilities_SetSkillDefaultInstall, string(v.SetSkillDefaultInstall))
+	}
+	if v.SetSkillDefaultInstallForNamespace != "" {
+		s.WriteString(schemas.Capabilities_SetSkillDefaultInstallForNamespace, string(v.SetSkillDefaultInstallForNamespace))
+	}
+	if v.ShareAWSEventsCentralAction != "" {
+		s.WriteString(schemas.Capabilities_ShareAWSEventsCentralAction, string(v.ShareAWSEventsCentralAction))
+	}
 	if v.ShareAdobeAction != "" {
 		s.WriteString(schemas.Capabilities_ShareAdobeAction, string(v.ShareAdobeAction))
+	}
+	if v.ShareAdobeAnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareAdobeAnalyticsDataSource, string(v.ShareAdobeAnalyticsDataSource))
 	}
 	if v.ShareAirtableAction != "" {
 		s.WriteString(schemas.Capabilities_ShareAirtableAction, string(v.ShareAirtableAction))
@@ -11848,6 +13876,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareAmazonSThreeAction != "" {
 		s.WriteString(schemas.Capabilities_ShareAmazonSThreeAction, string(v.ShareAmazonSThreeAction))
 	}
+	if v.ShareAmazonSellingPartnerAction != "" {
+		s.WriteString(schemas.Capabilities_ShareAmazonSellingPartnerAction, string(v.ShareAmazonSellingPartnerAction))
+	}
+	if v.ShareAmplitudeAction != "" {
+		s.WriteString(schemas.Capabilities_ShareAmplitudeAction, string(v.ShareAmplitudeAction))
+	}
 	if v.ShareAnalyses != "" {
 		s.WriteString(schemas.Capabilities_ShareAnalyses, string(v.ShareAnalyses))
 	}
@@ -11856,6 +13890,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ShareAsanaAction != "" {
 		s.WriteString(schemas.Capabilities_ShareAsanaAction, string(v.ShareAsanaAction))
+	}
+	if v.ShareAthenaDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareAthenaDataSource, string(v.ShareAthenaDataSource))
+	}
+	if v.ShareAuroraDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareAuroraDataSource, string(v.ShareAuroraDataSource))
 	}
 	if v.ShareBambooHRAction != "" {
 		s.WriteString(schemas.Capabilities_ShareBambooHRAction, string(v.ShareBambooHRAction))
@@ -11884,6 +13924,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareCiscoWebexVidcastAction != "" {
 		s.WriteString(schemas.Capabilities_ShareCiscoWebexVidcastAction, string(v.ShareCiscoWebexVidcastAction))
 	}
+	if v.ShareClioAction != "" {
+		s.WriteString(schemas.Capabilities_ShareClioAction, string(v.ShareClioAction))
+	}
 	if v.ShareComprehendAction != "" {
 		s.WriteString(schemas.Capabilities_ShareComprehendAction, string(v.ShareComprehendAction))
 	}
@@ -11902,8 +13945,26 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareDataSources != "" {
 		s.WriteString(schemas.Capabilities_ShareDataSources, string(v.ShareDataSources))
 	}
+	if v.ShareDatabricksDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareDatabricksDataSource, string(v.ShareDatabricksDataSource))
+	}
 	if v.ShareDatasets != "" {
 		s.WriteString(schemas.Capabilities_ShareDatasets, string(v.ShareDatasets))
+	}
+	if v.ShareDb2DataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareDb2DataSource, string(v.ShareDb2DataSource))
+	}
+	if v.ShareDenodoDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareDenodoDataSource, string(v.ShareDenodoDataSource))
+	}
+	if v.ShareDocumentDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareDocumentDbDataSource, string(v.ShareDocumentDbDataSource))
+	}
+	if v.ShareDocusignAction != "" {
+		s.WriteString(schemas.Capabilities_ShareDocusignAction, string(v.ShareDocusignAction))
+	}
+	if v.ShareDremioDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareDremioDataSource, string(v.ShareDremioDataSource))
 	}
 	if v.ShareDropboxAction != "" {
 		s.WriteString(schemas.Capabilities_ShareDropboxAction, string(v.ShareDropboxAction))
@@ -11911,14 +13972,35 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareDunAndBradstreetAction != "" {
 		s.WriteString(schemas.Capabilities_ShareDunAndBradstreetAction, string(v.ShareDunAndBradstreetAction))
 	}
+	if v.ShareDynamoDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareDynamoDbDataSource, string(v.ShareDynamoDbDataSource))
+	}
+	if v.ShareEpiqAIAction != "" {
+		s.WriteString(schemas.Capabilities_ShareEpiqAIAction, string(v.ShareEpiqAIAction))
+	}
+	if v.ShareExasolDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareExasolDataSource, string(v.ShareExasolDataSource))
+	}
 	if v.ShareFactSetAction != "" {
 		s.WriteString(schemas.Capabilities_ShareFactSetAction, string(v.ShareFactSetAction))
 	}
 	if v.ShareFigmaAction != "" {
 		s.WriteString(schemas.Capabilities_ShareFigmaAction, string(v.ShareFigmaAction))
 	}
+	if v.ShareFileDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareFileDataSource, string(v.ShareFileDataSource))
+	}
+	if v.ShareFlows != "" {
+		s.WriteString(schemas.Capabilities_ShareFlows, string(v.ShareFlows))
+	}
+	if v.ShareFlowsWithNamespace != "" {
+		s.WriteString(schemas.Capabilities_ShareFlowsWithNamespace, string(v.ShareFlowsWithNamespace))
+	}
 	if v.ShareGenericHTTPAction != "" {
 		s.WriteString(schemas.Capabilities_ShareGenericHTTPAction, string(v.ShareGenericHTTPAction))
+	}
+	if v.ShareGitHubDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareGitHubDataSource, string(v.ShareGitHubDataSource))
 	}
 	if v.ShareGithubAction != "" {
 		s.WriteString(schemas.Capabilities_ShareGithubAction, string(v.ShareGithubAction))
@@ -11926,8 +14008,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareGmailAction != "" {
 		s.WriteString(schemas.Capabilities_ShareGmailAction, string(v.ShareGmailAction))
 	}
+	if v.ShareGongAction != "" {
+		s.WriteString(schemas.Capabilities_ShareGongAction, string(v.ShareGongAction))
+	}
 	if v.ShareGoogleAnalyticsAction != "" {
 		s.WriteString(schemas.Capabilities_ShareGoogleAnalyticsAction, string(v.ShareGoogleAnalyticsAction))
+	}
+	if v.ShareGoogleAnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareGoogleAnalyticsDataSource, string(v.ShareGoogleAnalyticsDataSource))
+	}
+	if v.ShareGoogleBigQueryDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareGoogleBigQueryDataSource, string(v.ShareGoogleBigQueryDataSource))
 	}
 	if v.ShareGoogleCalendarAction != "" {
 		s.WriteString(schemas.Capabilities_ShareGoogleCalendarAction, string(v.ShareGoogleCalendarAction))
@@ -11950,11 +14041,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareGoogleSheetsAction != "" {
 		s.WriteString(schemas.Capabilities_ShareGoogleSheetsAction, string(v.ShareGoogleSheetsAction))
 	}
+	if v.ShareGoogleSheetsDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareGoogleSheetsDataSource, string(v.ShareGoogleSheetsDataSource))
+	}
 	if v.ShareGoogleSlidesAction != "" {
 		s.WriteString(schemas.Capabilities_ShareGoogleSlidesAction, string(v.ShareGoogleSlidesAction))
 	}
 	if v.ShareHGInsightsAction != "" {
 		s.WriteString(schemas.Capabilities_ShareHGInsightsAction, string(v.ShareHGInsightsAction))
+	}
+	if v.ShareHarveyLegalAIAction != "" {
+		s.WriteString(schemas.Capabilities_ShareHarveyLegalAIAction, string(v.ShareHarveyLegalAIAction))
 	}
 	if v.ShareHubspotAction != "" {
 		s.WriteString(schemas.Capabilities_ShareHubspotAction, string(v.ShareHubspotAction))
@@ -11965,14 +14062,29 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareIDCKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_ShareIDCKnowledgeBase, string(v.ShareIDCKnowledgeBase))
 	}
+	if v.ShareImpalaDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareImpalaDataSource, string(v.ShareImpalaDataSource))
+	}
+	if v.ShareInformaticaCatalogDiscoveryAction != "" {
+		s.WriteString(schemas.Capabilities_ShareInformaticaCatalogDiscoveryAction, string(v.ShareInformaticaCatalogDiscoveryAction))
+	}
+	if v.ShareInformaticaDataExplorerAction != "" {
+		s.WriteString(schemas.Capabilities_ShareInformaticaDataExplorerAction, string(v.ShareInformaticaDataExplorerAction))
+	}
 	if v.ShareIntercomAction != "" {
 		s.WriteString(schemas.Capabilities_ShareIntercomAction, string(v.ShareIntercomAction))
 	}
 	if v.ShareJiraAction != "" {
 		s.WriteString(schemas.Capabilities_ShareJiraAction, string(v.ShareJiraAction))
 	}
+	if v.ShareJiraDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareJiraDataSource, string(v.ShareJiraDataSource))
+	}
 	if v.ShareKnowledgeBases != "" {
 		s.WriteString(schemas.Capabilities_ShareKnowledgeBases, string(v.ShareKnowledgeBases))
+	}
+	if v.ShareLegoraAction != "" {
+		s.WriteString(schemas.Capabilities_ShareLegoraAction, string(v.ShareLegoraAction))
 	}
 	if v.ShareLinearAction != "" {
 		s.WriteString(schemas.Capabilities_ShareLinearAction, string(v.ShareLinearAction))
@@ -11986,11 +14098,29 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareMSTeamsAction != "" {
 		s.WriteString(schemas.Capabilities_ShareMSTeamsAction, string(v.ShareMSTeamsAction))
 	}
+	if v.ShareMariaDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareMariaDbDataSource, string(v.ShareMariaDbDataSource))
+	}
+	if v.ShareMetaAdsAction != "" {
+		s.WriteString(schemas.Capabilities_ShareMetaAdsAction, string(v.ShareMetaAdsAction))
+	}
 	if v.ShareMondayAction != "" {
 		s.WriteString(schemas.Capabilities_ShareMondayAction, string(v.ShareMondayAction))
 	}
+	if v.ShareMongoAtlasDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareMongoAtlasDataSource, string(v.ShareMongoAtlasDataSource))
+	}
+	if v.ShareMongoDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareMongoDbDataSource, string(v.ShareMongoDbDataSource))
+	}
 	if v.ShareMoodysAction != "" {
 		s.WriteString(schemas.Capabilities_ShareMoodysAction, string(v.ShareMoodysAction))
+	}
+	if v.ShareMySqlDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareMySqlDataSource, string(v.ShareMySqlDataSource))
+	}
+	if v.ShareNetDocumentsAction != "" {
+		s.WriteString(schemas.Capabilities_ShareNetDocumentsAction, string(v.ShareNetDocumentsAction))
 	}
 	if v.ShareNewRelicAction != "" {
 		s.WriteString(schemas.Capabilities_ShareNewRelicAction, string(v.ShareNewRelicAction))
@@ -12010,11 +14140,23 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareOpenAPIAction != "" {
 		s.WriteString(schemas.Capabilities_ShareOpenAPIAction, string(v.ShareOpenAPIAction))
 	}
+	if v.ShareOpenSearchDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareOpenSearchDataSource, string(v.ShareOpenSearchDataSource))
+	}
+	if v.ShareOracleDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareOracleDataSource, string(v.ShareOracleDataSource))
+	}
 	if v.SharePagerDutyAction != "" {
 		s.WriteString(schemas.Capabilities_SharePagerDutyAction, string(v.SharePagerDutyAction))
 	}
 	if v.SharePagerDutyAgentAction != "" {
 		s.WriteString(schemas.Capabilities_SharePagerDutyAgentAction, string(v.SharePagerDutyAgentAction))
+	}
+	if v.SharePayPalDataSource != "" {
+		s.WriteString(schemas.Capabilities_SharePayPalDataSource, string(v.SharePayPalDataSource))
+	}
+	if v.SharePlugin != "" {
+		s.WriteString(schemas.Capabilities_SharePlugin, string(v.SharePlugin))
 	}
 	if v.SharePointAction != "" {
 		s.WriteString(schemas.Capabilities_SharePointAction, string(v.SharePointAction))
@@ -12022,14 +14164,41 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SharePointKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_SharePointKnowledgeBase, string(v.SharePointKnowledgeBase))
 	}
+	if v.SharePostgreSqlDataSource != "" {
+		s.WriteString(schemas.Capabilities_SharePostgreSqlDataSource, string(v.SharePostgreSqlDataSource))
+	}
+	if v.SharePrestoDataSource != "" {
+		s.WriteString(schemas.Capabilities_SharePrestoDataSource, string(v.SharePrestoDataSource))
+	}
 	if v.ShareQBusinessKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_ShareQBusinessKnowledgeBase, string(v.ShareQBusinessKnowledgeBase))
 	}
 	if v.ShareQuickBooksAction != "" {
 		s.WriteString(schemas.Capabilities_ShareQuickBooksAction, string(v.ShareQuickBooksAction))
 	}
+	if v.ShareRadiantDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareRadiantDataSource, string(v.ShareRadiantDataSource))
+	}
+	if v.ShareRdsDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareRdsDataSource, string(v.ShareRdsDataSource))
+	}
+	if v.ShareRedshiftAutoDiscoveredDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareRedshiftAutoDiscoveredDataSource, string(v.ShareRedshiftAutoDiscoveredDataSource))
+	}
+	if v.ShareRedshiftManualDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareRedshiftManualDataSource, string(v.ShareRedshiftManualDataSource))
+	}
+	if v.ShareS3AnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareS3AnalyticsDataSource, string(v.ShareS3AnalyticsDataSource))
+	}
+	if v.ShareS3DataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareS3DataSource, string(v.ShareS3DataSource))
+	}
 	if v.ShareS3KnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_ShareS3KnowledgeBase, string(v.ShareS3KnowledgeBase))
+	}
+	if v.ShareS3TablesDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareS3TablesDataSource, string(v.ShareS3TablesDataSource))
 	}
 	if v.ShareSAPBillOfMaterialAction != "" {
 		s.WriteString(schemas.Capabilities_ShareSAPBillOfMaterialAction, string(v.ShareSAPBillOfMaterialAction))
@@ -12049,14 +14218,23 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareSalesforceAction != "" {
 		s.WriteString(schemas.Capabilities_ShareSalesforceAction, string(v.ShareSalesforceAction))
 	}
+	if v.ShareSalesforceDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareSalesforceDataSource, string(v.ShareSalesforceDataSource))
+	}
 	if v.ShareSandPGMIAction != "" {
 		s.WriteString(schemas.Capabilities_ShareSandPGMIAction, string(v.ShareSandPGMIAction))
 	}
 	if v.ShareSandPGlobalEnergyAction != "" {
 		s.WriteString(schemas.Capabilities_ShareSandPGlobalEnergyAction, string(v.ShareSandPGlobalEnergyAction))
 	}
+	if v.ShareSapHanaDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareSapHanaDataSource, string(v.ShareSapHanaDataSource))
+	}
 	if v.ShareServiceNowAction != "" {
 		s.WriteString(schemas.Capabilities_ShareServiceNowAction, string(v.ShareServiceNowAction))
+	}
+	if v.ShareServiceNowDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareServiceNowDataSource, string(v.ShareServiceNowDataSource))
 	}
 	if v.ShareSharePointAction != "" {
 		s.WriteString(schemas.Capabilities_ShareSharePointAction, string(v.ShareSharePointAction))
@@ -12067,6 +14245,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareShopifyAction != "" {
 		s.WriteString(schemas.Capabilities_ShareShopifyAction, string(v.ShareShopifyAction))
 	}
+	if v.ShareSkill != "" {
+		s.WriteString(schemas.Capabilities_ShareSkill, string(v.ShareSkill))
+	}
+	if v.ShareSkillWithNamespace != "" {
+		s.WriteString(schemas.Capabilities_ShareSkillWithNamespace, string(v.ShareSkillWithNamespace))
+	}
 	if v.ShareSlackAction != "" {
 		s.WriteString(schemas.Capabilities_ShareSlackAction, string(v.ShareSlackAction))
 	}
@@ -12076,11 +14260,44 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareSnowFlakeAction != "" {
 		s.WriteString(schemas.Capabilities_ShareSnowFlakeAction, string(v.ShareSnowFlakeAction))
 	}
+	if v.ShareSnowflakeDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareSnowflakeDataSource, string(v.ShareSnowflakeDataSource))
+	}
 	if v.ShareSpaces != "" {
 		s.WriteString(schemas.Capabilities_ShareSpaces, string(v.ShareSpaces))
 	}
+	if v.ShareSparkDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareSparkDataSource, string(v.ShareSparkDataSource))
+	}
+	if v.ShareSqlServerDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareSqlServerDataSource, string(v.ShareSqlServerDataSource))
+	}
+	if v.ShareSquareDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareSquareDataSource, string(v.ShareSquareDataSource))
+	}
+	if v.ShareStarburstDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareStarburstDataSource, string(v.ShareStarburstDataSource))
+	}
+	if v.ShareTableauAction != "" {
+		s.WriteString(schemas.Capabilities_ShareTableauAction, string(v.ShareTableauAction))
+	}
+	if v.ShareTeradataDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareTeradataDataSource, string(v.ShareTeradataDataSource))
+	}
 	if v.ShareTextractAction != "" {
 		s.WriteString(schemas.Capabilities_ShareTextractAction, string(v.ShareTextractAction))
+	}
+	if v.ShareTimestreamDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareTimestreamDataSource, string(v.ShareTimestreamDataSource))
+	}
+	if v.ShareTrinoDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareTrinoDataSource, string(v.ShareTrinoDataSource))
+	}
+	if v.ShareTwitterDataSource != "" {
+		s.WriteString(schemas.Capabilities_ShareTwitterDataSource, string(v.ShareTwitterDataSource))
+	}
+	if v.ShareVeriskAction != "" {
+		s.WriteString(schemas.Capabilities_ShareVeriskAction, string(v.ShareVeriskAction))
 	}
 	if v.ShareVisierAgentAction != "" {
 		s.WriteString(schemas.Capabilities_ShareVisierAgentAction, string(v.ShareVisierAgentAction))
@@ -12106,6 +14323,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShopifyAction != "" {
 		s.WriteString(schemas.Capabilities_ShopifyAction, string(v.ShopifyAction))
 	}
+	if v.Skill != "" {
+		s.WriteString(schemas.Capabilities_Skill, string(v.Skill))
+	}
 	if v.SlackAction != "" {
 		s.WriteString(schemas.Capabilities_SlackAction, string(v.SlackAction))
 	}
@@ -12115,8 +14335,23 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SnowFlakeAction != "" {
 		s.WriteString(schemas.Capabilities_SnowFlakeAction, string(v.SnowFlakeAction))
 	}
+	if v.SnowflakeDataSource != "" {
+		s.WriteString(schemas.Capabilities_SnowflakeDataSource, string(v.SnowflakeDataSource))
+	}
 	if v.Space != "" {
 		s.WriteString(schemas.Capabilities_Space, string(v.Space))
+	}
+	if v.SparkDataSource != "" {
+		s.WriteString(schemas.Capabilities_SparkDataSource, string(v.SparkDataSource))
+	}
+	if v.SqlServerDataSource != "" {
+		s.WriteString(schemas.Capabilities_SqlServerDataSource, string(v.SqlServerDataSource))
+	}
+	if v.SquareDataSource != "" {
+		s.WriteString(schemas.Capabilities_SquareDataSource, string(v.SquareDataSource))
+	}
+	if v.StarburstDataSource != "" {
+		s.WriteString(schemas.Capabilities_StarburstDataSource, string(v.StarburstDataSource))
 	}
 	if v.Story != "" {
 		s.WriteString(schemas.Capabilities_Story, string(v.Story))
@@ -12124,14 +14359,170 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SubscribeDashboardEmailReports != "" {
 		s.WriteString(schemas.Capabilities_SubscribeDashboardEmailReports, string(v.SubscribeDashboardEmailReports))
 	}
+	if v.TableauAction != "" {
+		s.WriteString(schemas.Capabilities_TableauAction, string(v.TableauAction))
+	}
+	if v.TaskManagement != "" {
+		s.WriteString(schemas.Capabilities_TaskManagement, string(v.TaskManagement))
+	}
+	if v.TeradataDataSource != "" {
+		s.WriteString(schemas.Capabilities_TeradataDataSource, string(v.TeradataDataSource))
+	}
 	if v.TextractAction != "" {
 		s.WriteString(schemas.Capabilities_TextractAction, string(v.TextractAction))
+	}
+	if v.TimestreamDataSource != "" {
+		s.WriteString(schemas.Capabilities_TimestreamDataSource, string(v.TimestreamDataSource))
 	}
 	if v.Topic != "" {
 		s.WriteString(schemas.Capabilities_Topic, string(v.Topic))
 	}
 	if v.Trigger != "" {
 		s.WriteString(schemas.Capabilities_Trigger, string(v.Trigger))
+	}
+	if v.TrinoDataSource != "" {
+		s.WriteString(schemas.Capabilities_TrinoDataSource, string(v.TrinoDataSource))
+	}
+	if v.TwitterDataSource != "" {
+		s.WriteString(schemas.Capabilities_TwitterDataSource, string(v.TwitterDataSource))
+	}
+	if v.UpdateAdobeAnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateAdobeAnalyticsDataSource, string(v.UpdateAdobeAnalyticsDataSource))
+	}
+	if v.UpdateAthenaDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateAthenaDataSource, string(v.UpdateAthenaDataSource))
+	}
+	if v.UpdateAuroraDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateAuroraDataSource, string(v.UpdateAuroraDataSource))
+	}
+	if v.UpdateDatabricksDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateDatabricksDataSource, string(v.UpdateDatabricksDataSource))
+	}
+	if v.UpdateDb2DataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateDb2DataSource, string(v.UpdateDb2DataSource))
+	}
+	if v.UpdateDenodoDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateDenodoDataSource, string(v.UpdateDenodoDataSource))
+	}
+	if v.UpdateDocumentDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateDocumentDbDataSource, string(v.UpdateDocumentDbDataSource))
+	}
+	if v.UpdateDremioDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateDremioDataSource, string(v.UpdateDremioDataSource))
+	}
+	if v.UpdateDynamoDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateDynamoDbDataSource, string(v.UpdateDynamoDbDataSource))
+	}
+	if v.UpdateExasolDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateExasolDataSource, string(v.UpdateExasolDataSource))
+	}
+	if v.UpdateFileDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateFileDataSource, string(v.UpdateFileDataSource))
+	}
+	if v.UpdateGitHubDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateGitHubDataSource, string(v.UpdateGitHubDataSource))
+	}
+	if v.UpdateGoogleAnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateGoogleAnalyticsDataSource, string(v.UpdateGoogleAnalyticsDataSource))
+	}
+	if v.UpdateGoogleBigQueryDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateGoogleBigQueryDataSource, string(v.UpdateGoogleBigQueryDataSource))
+	}
+	if v.UpdateGoogleSheetsDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateGoogleSheetsDataSource, string(v.UpdateGoogleSheetsDataSource))
+	}
+	if v.UpdateImpalaDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateImpalaDataSource, string(v.UpdateImpalaDataSource))
+	}
+	if v.UpdateJiraDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateJiraDataSource, string(v.UpdateJiraDataSource))
+	}
+	if v.UpdateMariaDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateMariaDbDataSource, string(v.UpdateMariaDbDataSource))
+	}
+	if v.UpdateMongoAtlasDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateMongoAtlasDataSource, string(v.UpdateMongoAtlasDataSource))
+	}
+	if v.UpdateMongoDbDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateMongoDbDataSource, string(v.UpdateMongoDbDataSource))
+	}
+	if v.UpdateMySqlDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateMySqlDataSource, string(v.UpdateMySqlDataSource))
+	}
+	if v.UpdateOpenSearchDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateOpenSearchDataSource, string(v.UpdateOpenSearchDataSource))
+	}
+	if v.UpdateOracleDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateOracleDataSource, string(v.UpdateOracleDataSource))
+	}
+	if v.UpdatePayPalDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdatePayPalDataSource, string(v.UpdatePayPalDataSource))
+	}
+	if v.UpdatePostgreSqlDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdatePostgreSqlDataSource, string(v.UpdatePostgreSqlDataSource))
+	}
+	if v.UpdatePrestoDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdatePrestoDataSource, string(v.UpdatePrestoDataSource))
+	}
+	if v.UpdateRadiantDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateRadiantDataSource, string(v.UpdateRadiantDataSource))
+	}
+	if v.UpdateRdsDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateRdsDataSource, string(v.UpdateRdsDataSource))
+	}
+	if v.UpdateRedshiftAutoDiscoveredDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateRedshiftAutoDiscoveredDataSource, string(v.UpdateRedshiftAutoDiscoveredDataSource))
+	}
+	if v.UpdateRedshiftManualDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateRedshiftManualDataSource, string(v.UpdateRedshiftManualDataSource))
+	}
+	if v.UpdateS3AnalyticsDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateS3AnalyticsDataSource, string(v.UpdateS3AnalyticsDataSource))
+	}
+	if v.UpdateS3DataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateS3DataSource, string(v.UpdateS3DataSource))
+	}
+	if v.UpdateS3TablesDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateS3TablesDataSource, string(v.UpdateS3TablesDataSource))
+	}
+	if v.UpdateSalesforceDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateSalesforceDataSource, string(v.UpdateSalesforceDataSource))
+	}
+	if v.UpdateSapHanaDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateSapHanaDataSource, string(v.UpdateSapHanaDataSource))
+	}
+	if v.UpdateServiceNowDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateServiceNowDataSource, string(v.UpdateServiceNowDataSource))
+	}
+	if v.UpdateSnowflakeDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateSnowflakeDataSource, string(v.UpdateSnowflakeDataSource))
+	}
+	if v.UpdateSparkDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateSparkDataSource, string(v.UpdateSparkDataSource))
+	}
+	if v.UpdateSqlServerDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateSqlServerDataSource, string(v.UpdateSqlServerDataSource))
+	}
+	if v.UpdateSquareDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateSquareDataSource, string(v.UpdateSquareDataSource))
+	}
+	if v.UpdateStarburstDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateStarburstDataSource, string(v.UpdateStarburstDataSource))
+	}
+	if v.UpdateTeradataDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateTeradataDataSource, string(v.UpdateTeradataDataSource))
+	}
+	if v.UpdateTimestreamDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateTimestreamDataSource, string(v.UpdateTimestreamDataSource))
+	}
+	if v.UpdateTrinoDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateTrinoDataSource, string(v.UpdateTrinoDataSource))
+	}
+	if v.UpdateTwitterDataSource != "" {
+		s.WriteString(schemas.Capabilities_UpdateTwitterDataSource, string(v.UpdateTwitterDataSource))
+	}
+	if v.UseAWSEventsCentralAction != "" {
+		s.WriteString(schemas.Capabilities_UseAWSEventsCentralAction, string(v.UseAWSEventsCentralAction))
 	}
 	if v.UseAdobeAction != "" {
 		s.WriteString(schemas.Capabilities_UseAdobeAction, string(v.UseAdobeAction))
@@ -12153,6 +14544,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.UseAmazonSThreeAction != "" {
 		s.WriteString(schemas.Capabilities_UseAmazonSThreeAction, string(v.UseAmazonSThreeAction))
+	}
+	if v.UseAmazonSellingPartnerAction != "" {
+		s.WriteString(schemas.Capabilities_UseAmazonSellingPartnerAction, string(v.UseAmazonSellingPartnerAction))
+	}
+	if v.UseAmplitudeAction != "" {
+		s.WriteString(schemas.Capabilities_UseAmplitudeAction, string(v.UseAmplitudeAction))
 	}
 	if v.UseAsanaAction != "" {
 		s.WriteString(schemas.Capabilities_UseAsanaAction, string(v.UseAsanaAction))
@@ -12187,6 +14584,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseCiscoWebexVidcastAction != "" {
 		s.WriteString(schemas.Capabilities_UseCiscoWebexVidcastAction, string(v.UseCiscoWebexVidcastAction))
 	}
+	if v.UseClioAction != "" {
+		s.WriteString(schemas.Capabilities_UseClioAction, string(v.UseClioAction))
+	}
 	if v.UseComprehendAction != "" {
 		s.WriteString(schemas.Capabilities_UseComprehendAction, string(v.UseComprehendAction))
 	}
@@ -12199,11 +14599,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseConfluenceKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_UseConfluenceKnowledgeBase, string(v.UseConfluenceKnowledgeBase))
 	}
+	if v.UseDocusignAction != "" {
+		s.WriteString(schemas.Capabilities_UseDocusignAction, string(v.UseDocusignAction))
+	}
 	if v.UseDropboxAction != "" {
 		s.WriteString(schemas.Capabilities_UseDropboxAction, string(v.UseDropboxAction))
 	}
 	if v.UseDunAndBradstreetAction != "" {
 		s.WriteString(schemas.Capabilities_UseDunAndBradstreetAction, string(v.UseDunAndBradstreetAction))
+	}
+	if v.UseEpiqAIAction != "" {
+		s.WriteString(schemas.Capabilities_UseEpiqAIAction, string(v.UseEpiqAIAction))
 	}
 	if v.UseExcelAddInExtension != "" {
 		s.WriteString(schemas.Capabilities_UseExcelAddInExtension, string(v.UseExcelAddInExtension))
@@ -12222,6 +14628,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.UseGmailAction != "" {
 		s.WriteString(schemas.Capabilities_UseGmailAction, string(v.UseGmailAction))
+	}
+	if v.UseGongAction != "" {
+		s.WriteString(schemas.Capabilities_UseGongAction, string(v.UseGongAction))
 	}
 	if v.UseGoogleAnalyticsAction != "" {
 		s.WriteString(schemas.Capabilities_UseGoogleAnalyticsAction, string(v.UseGoogleAnalyticsAction))
@@ -12253,6 +14662,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseHGInsightsAction != "" {
 		s.WriteString(schemas.Capabilities_UseHGInsightsAction, string(v.UseHGInsightsAction))
 	}
+	if v.UseHarveyLegalAIAction != "" {
+		s.WriteString(schemas.Capabilities_UseHarveyLegalAIAction, string(v.UseHarveyLegalAIAction))
+	}
 	if v.UseHubspotAction != "" {
 		s.WriteString(schemas.Capabilities_UseHubspotAction, string(v.UseHubspotAction))
 	}
@@ -12262,14 +14674,26 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseIDCKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_UseIDCKnowledgeBase, string(v.UseIDCKnowledgeBase))
 	}
+	if v.UseInformaticaCatalogDiscoveryAction != "" {
+		s.WriteString(schemas.Capabilities_UseInformaticaCatalogDiscoveryAction, string(v.UseInformaticaCatalogDiscoveryAction))
+	}
+	if v.UseInformaticaDataExplorerAction != "" {
+		s.WriteString(schemas.Capabilities_UseInformaticaDataExplorerAction, string(v.UseInformaticaDataExplorerAction))
+	}
 	if v.UseIntercomAction != "" {
 		s.WriteString(schemas.Capabilities_UseIntercomAction, string(v.UseIntercomAction))
 	}
 	if v.UseJiraAction != "" {
 		s.WriteString(schemas.Capabilities_UseJiraAction, string(v.UseJiraAction))
 	}
+	if v.UseLegoraAction != "" {
+		s.WriteString(schemas.Capabilities_UseLegoraAction, string(v.UseLegoraAction))
+	}
 	if v.UseLinearAction != "" {
 		s.WriteString(schemas.Capabilities_UseLinearAction, string(v.UseLinearAction))
+	}
+	if v.UseLocalMCPAction != "" {
+		s.WriteString(schemas.Capabilities_UseLocalMCPAction, string(v.UseLocalMCPAction))
 	}
 	if v.UseMCPAction != "" {
 		s.WriteString(schemas.Capabilities_UseMCPAction, string(v.UseMCPAction))
@@ -12280,11 +14704,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseMSTeamsAction != "" {
 		s.WriteString(schemas.Capabilities_UseMSTeamsAction, string(v.UseMSTeamsAction))
 	}
+	if v.UseMetaAdsAction != "" {
+		s.WriteString(schemas.Capabilities_UseMetaAdsAction, string(v.UseMetaAdsAction))
+	}
 	if v.UseMondayAction != "" {
 		s.WriteString(schemas.Capabilities_UseMondayAction, string(v.UseMondayAction))
 	}
 	if v.UseMoodysAction != "" {
 		s.WriteString(schemas.Capabilities_UseMoodysAction, string(v.UseMoodysAction))
+	}
+	if v.UseNetDocumentsAction != "" {
+		s.WriteString(schemas.Capabilities_UseNetDocumentsAction, string(v.UseNetDocumentsAction))
 	}
 	if v.UseNewRelicAction != "" {
 		s.WriteString(schemas.Capabilities_UseNewRelicAction, string(v.UseNewRelicAction))
@@ -12364,17 +14794,29 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseSlackAction != "" {
 		s.WriteString(schemas.Capabilities_UseSlackAction, string(v.UseSlackAction))
 	}
+	if v.UseSmartApprovals != "" {
+		s.WriteString(schemas.Capabilities_UseSmartApprovals, string(v.UseSmartApprovals))
+	}
 	if v.UseSmartsheetAction != "" {
 		s.WriteString(schemas.Capabilities_UseSmartsheetAction, string(v.UseSmartsheetAction))
 	}
 	if v.UseSnowFlakeAction != "" {
 		s.WriteString(schemas.Capabilities_UseSnowFlakeAction, string(v.UseSnowFlakeAction))
 	}
+	if v.UseTableauAction != "" {
+		s.WriteString(schemas.Capabilities_UseTableauAction, string(v.UseTableauAction))
+	}
 	if v.UseTextractAction != "" {
 		s.WriteString(schemas.Capabilities_UseTextractAction, string(v.UseTextractAction))
 	}
+	if v.UseVeriskAction != "" {
+		s.WriteString(schemas.Capabilities_UseVeriskAction, string(v.UseVeriskAction))
+	}
 	if v.UseVisierAgentAction != "" {
 		s.WriteString(schemas.Capabilities_UseVisierAgentAction, string(v.UseVisierAgentAction))
+	}
+	if v.UseVoiceMode != "" {
+		s.WriteString(schemas.Capabilities_UseVoiceMode, string(v.UseVoiceMode))
 	}
 	if v.UseWebCrawlerKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_UseWebCrawlerKnowledgeBase, string(v.UseWebCrawlerKnowledgeBase))
@@ -12396,6 +14838,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.UseZoomInfoAction != "" {
 		s.WriteString(schemas.Capabilities_UseZoomInfoAction, string(v.UseZoomInfoAction))
+	}
+	if v.VeriskAction != "" {
+		s.WriteString(schemas.Capabilities_VeriskAction, string(v.VeriskAction))
 	}
 	if v.ViewAccountSPICECapacity != "" {
 		s.WriteString(schemas.Capabilities_ViewAccountSPICECapacity, string(v.ViewAccountSPICECapacity))
@@ -12425,6 +14870,20 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Capabilities, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.Capabilities_ACPAgents:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ACPAgents, &ev); err != nil {
+				return err
+			}
+			v.ACPAgents = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_AWSEventsCentralAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_AWSEventsCentralAction, &ev); err != nil {
+				return err
+			}
+			v.AWSEventsCentralAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_AccessAppsNativeDataStore:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_AccessAppsNativeDataStore, &ev); err != nil {
@@ -12452,6 +14911,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.AdobeAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_AdobeAnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_AdobeAnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.AdobeAnalyticsDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_AirtableAction:
 			var ev string
@@ -12488,6 +14954,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.AmazonSThreeAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_AmazonSellingPartnerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_AmazonSellingPartnerAction, &ev); err != nil {
+				return err
+			}
+			v.AmazonSellingPartnerAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_AmplitudeAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_AmplitudeAction, &ev); err != nil {
+				return err
+			}
+			v.AmplitudeAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_Analysis:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_Analysis, &ev); err != nil {
@@ -12515,6 +14995,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.AsanaAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_AthenaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_AthenaDataSource, &ev); err != nil {
+				return err
+			}
+			v.AthenaDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_AuroraDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_AuroraDataSource, &ev); err != nil {
+				return err
+			}
+			v.AuroraDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_Automate:
 			var ev string
@@ -12558,6 +15052,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.BoxKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_Briefing:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_Briefing, &ev); err != nil {
+				return err
+			}
+			v.Briefing = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_BrowserAutomation:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_BrowserAutomation, &ev); err != nil {
+				return err
+			}
+			v.BrowserAutomation = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_BuildCalculatedFieldWithQ:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_BuildCalculatedFieldWithQ, &ev); err != nil {
@@ -12579,6 +15087,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ChatAgent = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ChatNotifications:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ChatNotifications, &ev); err != nil {
+				return err
+			}
+			v.ChatNotifications = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CiscoWebexMeetingsAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CiscoWebexMeetingsAction, &ev); err != nil {
@@ -12592,6 +15107,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CiscoWebexVidcastAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ClioAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ClioAction, &ev); err != nil {
+				return err
+			}
+			v.ClioAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CodeExecution:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CodeExecution, &ev); err != nil {
+				return err
+			}
+			v.CodeExecution = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ComprehendAction:
 			var ev string
@@ -12620,6 +15149,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ConfluenceKnowledgeBase = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAdobeAnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAdobeAnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateAdobeAnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateAWSEventsCentralAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateAWSEventsCentralAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateAWSEventsCentralAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateAdobeAction:
 			var ev string
@@ -12662,6 +15205,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateAmazonSThreeAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateAmazonSellingPartnerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateAmazonSellingPartnerAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateAmazonSellingPartnerAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateAmplitudeAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateAmplitudeAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateAmplitudeAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateApps:
 			var ev string
@@ -12712,6 +15269,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateBoxKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateBrandKit:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateBrandKit, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateBrandKit = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateCanvaAgentAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateCanvaAgentAction, &ev); err != nil {
@@ -12732,6 +15296,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateCiscoWebexVidcastAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateClioAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateClioAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateClioAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateComprehendAction:
 			var ev string
@@ -12782,6 +15353,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateDatasets = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateDocusignAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateDocusignAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateDocusignAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateDropboxAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateDropboxAction, &ev); err != nil {
@@ -12795,6 +15373,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateDunAndBradstreetAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateEpiqAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateEpiqAIAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateEpiqAIAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateFactSetAction:
 			var ev string
@@ -12830,6 +15415,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateGmailAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateGongAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateGongAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateGongAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateGoogleAnalyticsAction:
 			var ev string
@@ -12901,6 +15493,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateHGInsightsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateHarveyLegalAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateHarveyLegalAIAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateHarveyLegalAIAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateHubspotAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateHubspotAction, &ev); err != nil {
@@ -12921,6 +15520,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateIDCKnowledgeBase = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateInformaticaCatalogDiscoveryAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateInformaticaDataExplorerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateInformaticaDataExplorerAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateInformaticaDataExplorerAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateIntercomAction:
 			var ev string
@@ -12943,12 +15556,26 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateKnowledgeBases = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateLegoraAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateLegoraAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateLegoraAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateLinearAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateLinearAction, &ev); err != nil {
 				return err
 			}
 			v.CreateAndUpdateLinearAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateLocalMCPAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateLocalMCPAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateLocalMCPAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateMCPAction:
 			var ev string
@@ -12971,6 +15598,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateMSTeamsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateMetaAdsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateMetaAdsAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateMetaAdsAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateMondayAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateMondayAction, &ev); err != nil {
@@ -12984,6 +15618,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateMoodysAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateNetDocumentsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateNetDocumentsAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateNetDocumentsAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateNewRelicAction:
 			var ev string
@@ -13167,6 +15808,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateSnowFlakeAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateTableauAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateTableauAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateTableauAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateTextractAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateTextractAction, &ev); err != nil {
@@ -13187,6 +15835,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateThresholdAlerts = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateVeriskAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateVeriskAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateVeriskAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateVisierAgentAction:
 			var ev string
@@ -13237,6 +15892,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateZoomInfoAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAthenaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAthenaDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateAthenaDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAuroraDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAuroraDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateAuroraDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateChatAgents:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateChatAgents, &ev); err != nil {
@@ -13251,12 +15920,243 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateDashboardExecutiveSummaryWithQ = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateDatabricksDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateDatabricksDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateDatabricksDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateDb2DataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateDb2DataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateDb2DataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateDenodoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateDenodoDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateDenodoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateDocumentDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateDocumentDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateDocumentDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateDremioDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateDremioDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateDremioDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateDynamoDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateDynamoDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateDynamoDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateExasolDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateExasolDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateExasolDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateFileDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateFileDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateFileDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateGitHubDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateGitHubDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateGitHubDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateGoogleAnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateGoogleAnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateGoogleAnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateGoogleBigQueryDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateGoogleBigQueryDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateGoogleBigQueryDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateGoogleSheetsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateGoogleSheetsDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateGoogleSheetsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateImpalaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateImpalaDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateImpalaDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateJiraDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateJiraDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateJiraDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateMariaDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateMariaDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateMariaDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateMongoAtlasDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateMongoAtlasDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateMongoAtlasDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateMongoDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateMongoDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateMongoDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateMySqlDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateMySqlDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateMySqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateOpenSearchDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateOpenSearchDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateOpenSearchDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateOracleDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateOracleDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateOracleDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreatePayPalDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreatePayPalDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreatePayPalDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreatePostgreSqlDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreatePostgreSqlDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreatePostgreSqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreatePrestoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreatePrestoDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreatePrestoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateRadiantDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateRadiantDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateRadiantDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateRdsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateRdsDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateRdsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateRedshiftAutoDiscoveredDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateRedshiftAutoDiscoveredDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateRedshiftAutoDiscoveredDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateRedshiftManualDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateRedshiftManualDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateRedshiftManualDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateS3AnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateS3AnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateS3AnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateS3DataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateS3DataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateS3DataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateS3TablesDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateS3TablesDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateS3TablesDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateSPICEDataset:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateSPICEDataset, &ev); err != nil {
 				return err
 			}
 			v.CreateSPICEDataset = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateSalesforceDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateSalesforceDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateSalesforceDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateSapHanaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateSapHanaDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateSapHanaDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateServiceNowDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateServiceNowDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateServiceNowDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateSharedFolders:
 			var ev string
@@ -13265,6 +16165,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateSharedFolders = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateSnowflakeDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateSnowflakeDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateSnowflakeDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateSpaces:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateSpaces, &ev); err != nil {
@@ -13272,12 +16179,110 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateSpaces = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateSparkDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateSparkDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateSparkDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateSqlServerDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateSqlServerDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateSqlServerDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateSquareDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateSquareDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateSquareDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateStarburstDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateStarburstDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateStarburstDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateTeradataDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateTeradataDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateTeradataDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateTimestreamDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateTimestreamDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateTimestreamDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateTrinoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateTrinoDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateTrinoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateTwitterDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateTwitterDataSource, &ev); err != nil {
+				return err
+			}
+			v.CreateTwitterDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_Dashboard:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_Dashboard, &ev); err != nil {
 				return err
 			}
 			v.Dashboard = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_DatabricksDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_DatabricksDataSource, &ev); err != nil {
+				return err
+			}
+			v.DatabricksDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_Db2DataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_Db2DataSource, &ev); err != nil {
+				return err
+			}
+			v.Db2DataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_DenodoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_DenodoDataSource, &ev); err != nil {
+				return err
+			}
+			v.DenodoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_DocumentDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_DocumentDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.DocumentDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_DocusignAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_DocusignAction, &ev); err != nil {
+				return err
+			}
+			v.DocusignAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_DremioDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_DremioDataSource, &ev); err != nil {
+				return err
+			}
+			v.DremioDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_DropboxAction:
 			var ev string
@@ -13293,12 +16298,40 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.DunAndBradstreetAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_DynamoDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_DynamoDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.DynamoDbDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_EditVisualWithQ:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_EditVisualWithQ, &ev); err != nil {
 				return err
 			}
 			v.EditVisualWithQ = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_EngramBuilder:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_EngramBuilder, &ev); err != nil {
+				return err
+			}
+			v.EngramBuilder = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_EpiqAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_EpiqAIAction, &ev); err != nil {
+				return err
+			}
+			v.EpiqAIAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ExasolDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ExasolDataSource, &ev); err != nil {
+				return err
+			}
+			v.ExasolDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ExportToCsv:
 			var ev string
@@ -13363,6 +16396,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.FigmaAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_FileDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_FileDataSource, &ev); err != nil {
+				return err
+			}
+			v.FileDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_Flow:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_Flow, &ev); err != nil {
@@ -13384,6 +16424,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.GenericHTTPAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_GitHubDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_GitHubDataSource, &ev); err != nil {
+				return err
+			}
+			v.GitHubDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_GithubAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_GithubAction, &ev); err != nil {
@@ -13398,12 +16445,33 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.GmailAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_GongAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_GongAction, &ev); err != nil {
+				return err
+			}
+			v.GongAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_GoogleAnalyticsAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_GoogleAnalyticsAction, &ev); err != nil {
 				return err
 			}
 			v.GoogleAnalyticsAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_GoogleAnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_GoogleAnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.GoogleAnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_GoogleBigQueryDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_GoogleBigQueryDataSource, &ev); err != nil {
+				return err
+			}
+			v.GoogleBigQueryDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_GoogleCalendarAction:
 			var ev string
@@ -13454,6 +16522,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.GoogleSheetsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_GoogleSheetsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_GoogleSheetsDataSource, &ev); err != nil {
+				return err
+			}
+			v.GoogleSheetsDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_GoogleSlidesAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_GoogleSlidesAction, &ev); err != nil {
@@ -13467,6 +16542,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.HGInsightsAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_HarveyLegalAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_HarveyLegalAIAction, &ev); err != nil {
+				return err
+			}
+			v.HarveyLegalAIAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_HubspotAction:
 			var ev string
@@ -13489,6 +16571,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.IDCKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ImageGeneration:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ImageGeneration, &ev); err != nil {
+				return err
+			}
+			v.ImageGeneration = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ImpalaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ImpalaDataSource, &ev); err != nil {
+				return err
+			}
+			v.ImpalaDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_InboundEmailTrigger:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_InboundEmailTrigger, &ev); err != nil {
@@ -13502,6 +16598,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.IncludeContentInScheduledReportsEmail = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_InformaticaCatalogDiscoveryAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_InformaticaCatalogDiscoveryAction, &ev); err != nil {
+				return err
+			}
+			v.InformaticaCatalogDiscoveryAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_InformaticaDataExplorerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_InformaticaDataExplorerAction, &ev); err != nil {
+				return err
+			}
+			v.InformaticaDataExplorerAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_IntercomAction:
 			var ev string
@@ -13524,6 +16634,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.JiraAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_JiraDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_JiraDataSource, &ev); err != nil {
+				return err
+			}
+			v.JiraDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_KnowledgeBase:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_KnowledgeBase, &ev); err != nil {
@@ -13531,12 +16648,33 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.KnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_KnowledgeMemory:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_KnowledgeMemory, &ev); err != nil {
+				return err
+			}
+			v.KnowledgeMemory = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_LegoraAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_LegoraAction, &ev); err != nil {
+				return err
+			}
+			v.LegoraAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_LinearAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_LinearAction, &ev); err != nil {
 				return err
 			}
 			v.LinearAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_LocalMCPAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_LocalMCPAction, &ev); err != nil {
+				return err
+			}
+			v.LocalMCPAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_MCPAction:
 			var ev string
@@ -13566,6 +16704,27 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ManageSharedFolders = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ManageTriggers:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ManageTriggers, &ev); err != nil {
+				return err
+			}
+			v.ManageTriggers = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_MariaDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_MariaDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.MariaDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_MetaAdsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_MetaAdsAction, &ev); err != nil {
+				return err
+			}
+			v.MetaAdsAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_MondayAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_MondayAction, &ev); err != nil {
@@ -13573,12 +16732,40 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.MondayAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_MongoAtlasDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_MongoAtlasDataSource, &ev); err != nil {
+				return err
+			}
+			v.MongoAtlasDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_MongoDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_MongoDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.MongoDbDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_MoodysAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_MoodysAction, &ev); err != nil {
 				return err
 			}
 			v.MoodysAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_MySqlDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_MySqlDataSource, &ev); err != nil {
+				return err
+			}
+			v.MySqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_NetDocumentsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_NetDocumentsAction, &ev); err != nil {
+				return err
+			}
+			v.NetDocumentsAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_NewRelicAction:
 			var ev string
@@ -13622,6 +16809,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.OpenAPIAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_OpenSearchDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_OpenSearchDataSource, &ev); err != nil {
+				return err
+			}
+			v.OpenSearchDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_OracleDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_OracleDataSource, &ev); err != nil {
+				return err
+			}
+			v.OracleDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_PagerDutyAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_PagerDutyAction, &ev); err != nil {
@@ -13636,12 +16837,40 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.PagerDutyAgentAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_PayPalDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_PayPalDataSource, &ev); err != nil {
+				return err
+			}
+			v.PayPalDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_PerformFlowUiTask:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_PerformFlowUiTask, &ev); err != nil {
 				return err
 			}
 			v.PerformFlowUiTask = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_Plugin:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_Plugin, &ev); err != nil {
+				return err
+			}
+			v.Plugin = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_PostgreSqlDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_PostgreSqlDataSource, &ev); err != nil {
+				return err
+			}
+			v.PostgreSqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_PrestoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_PrestoDataSource, &ev); err != nil {
+				return err
+			}
+			v.PrestoDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_PrintReports:
 			var ev string
@@ -13671,12 +16900,54 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.QuickBooksAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_QuickDesktop:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_QuickDesktop, &ev); err != nil {
+				return err
+			}
+			v.QuickDesktop = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_QuickEventTrigger:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_QuickEventTrigger, &ev); err != nil {
 				return err
 			}
 			v.QuickEventTrigger = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_RadiantDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_RadiantDataSource, &ev); err != nil {
+				return err
+			}
+			v.RadiantDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_RdsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_RdsDataSource, &ev); err != nil {
+				return err
+			}
+			v.RdsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_RedshiftAutoDiscoveredDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_RedshiftAutoDiscoveredDataSource, &ev); err != nil {
+				return err
+			}
+			v.RedshiftAutoDiscoveredDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_RedshiftManualDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_RedshiftManualDataSource, &ev); err != nil {
+				return err
+			}
+			v.RedshiftManualDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_RemoteManagedBrowserAutomation:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_RemoteManagedBrowserAutomation, &ev); err != nil {
+				return err
+			}
+			v.RemoteManagedBrowserAutomation = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_RenameSharedFolders:
 			var ev string
@@ -13692,12 +16963,33 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Research = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_S3AnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_S3AnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.S3AnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_S3DataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_S3DataSource, &ev); err != nil {
+				return err
+			}
+			v.S3DataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_S3KnowledgeBase:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_S3KnowledgeBase, &ev); err != nil {
 				return err
 			}
 			v.S3KnowledgeBase = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_S3TablesDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_S3TablesDataSource, &ev); err != nil {
+				return err
+			}
+			v.S3TablesDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_SAPBillOfMaterialAction:
 			var ev string
@@ -13741,6 +17033,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.SalesforceAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_SalesforceDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SalesforceDataSource, &ev); err != nil {
+				return err
+			}
+			v.SalesforceDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_SandPGMIAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_SandPGMIAction, &ev); err != nil {
@@ -13754,6 +17053,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.SandPGlobalEnergyAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SapHanaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SapHanaDataSource, &ev); err != nil {
+				return err
+			}
+			v.SapHanaDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_Scenario:
 			var ev string
@@ -13783,12 +17089,54 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ServiceNowAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ServiceNowDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ServiceNowDataSource, &ev); err != nil {
+				return err
+			}
+			v.ServiceNowDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SetChatAgentDefaultInstall:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SetChatAgentDefaultInstall, &ev); err != nil {
+				return err
+			}
+			v.SetChatAgentDefaultInstall = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SetSkillDefaultInstall:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SetSkillDefaultInstall, &ev); err != nil {
+				return err
+			}
+			v.SetSkillDefaultInstall = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SetSkillDefaultInstallForNamespace:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SetSkillDefaultInstallForNamespace, &ev); err != nil {
+				return err
+			}
+			v.SetSkillDefaultInstallForNamespace = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareAWSEventsCentralAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareAWSEventsCentralAction, &ev); err != nil {
+				return err
+			}
+			v.ShareAWSEventsCentralAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareAdobeAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareAdobeAction, &ev); err != nil {
 				return err
 			}
 			v.ShareAdobeAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareAdobeAnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareAdobeAnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareAdobeAnalyticsDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareAirtableAction:
 			var ev string
@@ -13825,6 +17173,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareAmazonSThreeAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareAmazonSellingPartnerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareAmazonSellingPartnerAction, &ev); err != nil {
+				return err
+			}
+			v.ShareAmazonSellingPartnerAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareAmplitudeAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareAmplitudeAction, &ev); err != nil {
+				return err
+			}
+			v.ShareAmplitudeAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareAnalyses:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareAnalyses, &ev); err != nil {
@@ -13845,6 +17207,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ShareAsanaAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareAthenaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareAthenaDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareAthenaDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareAuroraDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareAuroraDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareAuroraDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareBambooHRAction:
 			var ev string
@@ -13909,6 +17285,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareCiscoWebexVidcastAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareClioAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareClioAction, &ev); err != nil {
+				return err
+			}
+			v.ShareClioAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareComprehendAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareComprehendAction, &ev); err != nil {
@@ -13951,12 +17334,54 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareDataSources = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareDatabricksDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareDatabricksDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareDatabricksDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareDatasets:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareDatasets, &ev); err != nil {
 				return err
 			}
 			v.ShareDatasets = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareDb2DataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareDb2DataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareDb2DataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareDenodoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareDenodoDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareDenodoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareDocumentDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareDocumentDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareDocumentDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareDocusignAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareDocusignAction, &ev); err != nil {
+				return err
+			}
+			v.ShareDocusignAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareDremioDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareDremioDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareDremioDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareDropboxAction:
 			var ev string
@@ -13972,6 +17397,27 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareDunAndBradstreetAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareDynamoDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareDynamoDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareDynamoDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareEpiqAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareEpiqAIAction, &ev); err != nil {
+				return err
+			}
+			v.ShareEpiqAIAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareExasolDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareExasolDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareExasolDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareFactSetAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareFactSetAction, &ev); err != nil {
@@ -13986,12 +17432,40 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareFigmaAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareFileDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareFileDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareFileDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareFlows:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareFlows, &ev); err != nil {
+				return err
+			}
+			v.ShareFlows = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareFlowsWithNamespace:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareFlowsWithNamespace, &ev); err != nil {
+				return err
+			}
+			v.ShareFlowsWithNamespace = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareGenericHTTPAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareGenericHTTPAction, &ev); err != nil {
 				return err
 			}
 			v.ShareGenericHTTPAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareGitHubDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareGitHubDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareGitHubDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareGithubAction:
 			var ev string
@@ -14007,12 +17481,33 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareGmailAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareGongAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareGongAction, &ev); err != nil {
+				return err
+			}
+			v.ShareGongAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareGoogleAnalyticsAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareGoogleAnalyticsAction, &ev); err != nil {
 				return err
 			}
 			v.ShareGoogleAnalyticsAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareGoogleAnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareGoogleAnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareGoogleAnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareGoogleBigQueryDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareGoogleBigQueryDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareGoogleBigQueryDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareGoogleCalendarAction:
 			var ev string
@@ -14063,6 +17558,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareGoogleSheetsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareGoogleSheetsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareGoogleSheetsDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareGoogleSheetsDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareGoogleSlidesAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareGoogleSlidesAction, &ev); err != nil {
@@ -14076,6 +17578,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ShareHGInsightsAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareHarveyLegalAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareHarveyLegalAIAction, &ev); err != nil {
+				return err
+			}
+			v.ShareHarveyLegalAIAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareHubspotAction:
 			var ev string
@@ -14098,6 +17607,27 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareIDCKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareImpalaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareImpalaDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareImpalaDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareInformaticaCatalogDiscoveryAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareInformaticaCatalogDiscoveryAction, &ev); err != nil {
+				return err
+			}
+			v.ShareInformaticaCatalogDiscoveryAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareInformaticaDataExplorerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareInformaticaDataExplorerAction, &ev); err != nil {
+				return err
+			}
+			v.ShareInformaticaDataExplorerAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareIntercomAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareIntercomAction, &ev); err != nil {
@@ -14112,12 +17642,26 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareJiraAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareJiraDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareJiraDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareJiraDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareKnowledgeBases:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareKnowledgeBases, &ev); err != nil {
 				return err
 			}
 			v.ShareKnowledgeBases = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareLegoraAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareLegoraAction, &ev); err != nil {
+				return err
+			}
+			v.ShareLegoraAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareLinearAction:
 			var ev string
@@ -14147,6 +17691,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareMSTeamsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareMariaDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareMariaDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareMariaDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareMetaAdsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareMetaAdsAction, &ev); err != nil {
+				return err
+			}
+			v.ShareMetaAdsAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareMondayAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareMondayAction, &ev); err != nil {
@@ -14154,12 +17712,40 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareMondayAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareMongoAtlasDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareMongoAtlasDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareMongoAtlasDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareMongoDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareMongoDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareMongoDbDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareMoodysAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareMoodysAction, &ev); err != nil {
 				return err
 			}
 			v.ShareMoodysAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareMySqlDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareMySqlDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareMySqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareNetDocumentsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareNetDocumentsAction, &ev); err != nil {
+				return err
+			}
+			v.ShareNetDocumentsAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareNewRelicAction:
 			var ev string
@@ -14203,6 +17789,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareOpenAPIAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareOpenSearchDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareOpenSearchDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareOpenSearchDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareOracleDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareOracleDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareOracleDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_SharePagerDutyAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_SharePagerDutyAction, &ev); err != nil {
@@ -14216,6 +17816,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.SharePagerDutyAgentAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SharePayPalDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SharePayPalDataSource, &ev); err != nil {
+				return err
+			}
+			v.SharePayPalDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SharePlugin:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SharePlugin, &ev); err != nil {
+				return err
+			}
+			v.SharePlugin = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_SharePointAction:
 			var ev string
@@ -14231,6 +17845,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.SharePointKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_SharePostgreSqlDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SharePostgreSqlDataSource, &ev); err != nil {
+				return err
+			}
+			v.SharePostgreSqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SharePrestoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SharePrestoDataSource, &ev); err != nil {
+				return err
+			}
+			v.SharePrestoDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareQBusinessKnowledgeBase:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareQBusinessKnowledgeBase, &ev); err != nil {
@@ -14245,12 +17873,61 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareQuickBooksAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareRadiantDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareRadiantDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareRadiantDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareRdsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareRdsDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareRdsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareRedshiftAutoDiscoveredDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareRedshiftAutoDiscoveredDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareRedshiftAutoDiscoveredDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareRedshiftManualDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareRedshiftManualDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareRedshiftManualDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareS3AnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareS3AnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareS3AnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareS3DataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareS3DataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareS3DataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareS3KnowledgeBase:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareS3KnowledgeBase, &ev); err != nil {
 				return err
 			}
 			v.ShareS3KnowledgeBase = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareS3TablesDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareS3TablesDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareS3TablesDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareSAPBillOfMaterialAction:
 			var ev string
@@ -14294,6 +17971,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareSalesforceAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareSalesforceDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSalesforceDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareSalesforceDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareSandPGMIAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareSandPGMIAction, &ev); err != nil {
@@ -14308,12 +17992,26 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareSandPGlobalEnergyAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareSapHanaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSapHanaDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareSapHanaDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareServiceNowAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareServiceNowAction, &ev); err != nil {
 				return err
 			}
 			v.ShareServiceNowAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareServiceNowDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareServiceNowDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareServiceNowDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareSharePointAction:
 			var ev string
@@ -14336,6 +18034,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareShopifyAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareSkill:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSkill, &ev); err != nil {
+				return err
+			}
+			v.ShareSkill = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareSkillWithNamespace:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSkillWithNamespace, &ev); err != nil {
+				return err
+			}
+			v.ShareSkillWithNamespace = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareSlackAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareSlackAction, &ev); err != nil {
@@ -14357,6 +18069,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareSnowFlakeAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareSnowflakeDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSnowflakeDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareSnowflakeDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareSpaces:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareSpaces, &ev); err != nil {
@@ -14364,12 +18083,82 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareSpaces = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareSparkDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSparkDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareSparkDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareSqlServerDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSqlServerDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareSqlServerDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareSquareDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSquareDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareSquareDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareStarburstDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareStarburstDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareStarburstDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareTableauAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareTableauAction, &ev); err != nil {
+				return err
+			}
+			v.ShareTableauAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareTeradataDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareTeradataDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareTeradataDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareTextractAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareTextractAction, &ev); err != nil {
 				return err
 			}
 			v.ShareTextractAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareTimestreamDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareTimestreamDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareTimestreamDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareTrinoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareTrinoDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareTrinoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareTwitterDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareTwitterDataSource, &ev); err != nil {
+				return err
+			}
+			v.ShareTwitterDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareVeriskAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareVeriskAction, &ev); err != nil {
+				return err
+			}
+			v.ShareVeriskAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareVisierAgentAction:
 			var ev string
@@ -14427,6 +18216,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShopifyAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_Skill:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_Skill, &ev); err != nil {
+				return err
+			}
+			v.Skill = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_SlackAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_SlackAction, &ev); err != nil {
@@ -14448,12 +18244,47 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.SnowFlakeAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_SnowflakeDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SnowflakeDataSource, &ev); err != nil {
+				return err
+			}
+			v.SnowflakeDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_Space:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_Space, &ev); err != nil {
 				return err
 			}
 			v.Space = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SparkDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SparkDataSource, &ev); err != nil {
+				return err
+			}
+			v.SparkDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SqlServerDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SqlServerDataSource, &ev); err != nil {
+				return err
+			}
+			v.SqlServerDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SquareDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SquareDataSource, &ev); err != nil {
+				return err
+			}
+			v.SquareDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_StarburstDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_StarburstDataSource, &ev); err != nil {
+				return err
+			}
+			v.StarburstDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_Story:
 			var ev string
@@ -14469,12 +18300,40 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.SubscribeDashboardEmailReports = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_TableauAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_TableauAction, &ev); err != nil {
+				return err
+			}
+			v.TableauAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_TaskManagement:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_TaskManagement, &ev); err != nil {
+				return err
+			}
+			v.TaskManagement = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_TeradataDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_TeradataDataSource, &ev); err != nil {
+				return err
+			}
+			v.TeradataDataSource = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_TextractAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_TextractAction, &ev); err != nil {
 				return err
 			}
 			v.TextractAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_TimestreamDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_TimestreamDataSource, &ev); err != nil {
+				return err
+			}
+			v.TimestreamDataSource = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_Topic:
 			var ev string
@@ -14489,6 +18348,342 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.Trigger = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_TrinoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_TrinoDataSource, &ev); err != nil {
+				return err
+			}
+			v.TrinoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_TwitterDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_TwitterDataSource, &ev); err != nil {
+				return err
+			}
+			v.TwitterDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateAdobeAnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateAdobeAnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateAdobeAnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateAthenaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateAthenaDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateAthenaDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateAuroraDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateAuroraDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateAuroraDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateDatabricksDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateDatabricksDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateDatabricksDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateDb2DataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateDb2DataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateDb2DataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateDenodoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateDenodoDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateDenodoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateDocumentDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateDocumentDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateDocumentDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateDremioDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateDremioDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateDremioDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateDynamoDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateDynamoDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateDynamoDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateExasolDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateExasolDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateExasolDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateFileDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateFileDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateFileDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateGitHubDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateGitHubDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateGitHubDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateGoogleAnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateGoogleAnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateGoogleAnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateGoogleBigQueryDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateGoogleBigQueryDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateGoogleBigQueryDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateGoogleSheetsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateGoogleSheetsDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateGoogleSheetsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateImpalaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateImpalaDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateImpalaDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateJiraDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateJiraDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateJiraDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateMariaDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateMariaDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateMariaDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateMongoAtlasDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateMongoAtlasDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateMongoAtlasDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateMongoDbDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateMongoDbDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateMongoDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateMySqlDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateMySqlDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateMySqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateOpenSearchDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateOpenSearchDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateOpenSearchDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateOracleDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateOracleDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateOracleDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdatePayPalDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdatePayPalDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdatePayPalDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdatePostgreSqlDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdatePostgreSqlDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdatePostgreSqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdatePrestoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdatePrestoDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdatePrestoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateRadiantDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateRadiantDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateRadiantDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateRdsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateRdsDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateRdsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateRedshiftAutoDiscoveredDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateRedshiftAutoDiscoveredDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateRedshiftAutoDiscoveredDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateRedshiftManualDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateRedshiftManualDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateRedshiftManualDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateS3AnalyticsDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateS3AnalyticsDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateS3AnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateS3DataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateS3DataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateS3DataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateS3TablesDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateS3TablesDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateS3TablesDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateSalesforceDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateSalesforceDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateSalesforceDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateSapHanaDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateSapHanaDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateSapHanaDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateServiceNowDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateServiceNowDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateServiceNowDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateSnowflakeDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateSnowflakeDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateSnowflakeDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateSparkDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateSparkDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateSparkDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateSqlServerDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateSqlServerDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateSqlServerDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateSquareDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateSquareDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateSquareDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateStarburstDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateStarburstDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateStarburstDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateTeradataDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateTeradataDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateTeradataDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateTimestreamDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateTimestreamDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateTimestreamDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateTrinoDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateTrinoDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateTrinoDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UpdateTwitterDataSource:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UpdateTwitterDataSource, &ev); err != nil {
+				return err
+			}
+			v.UpdateTwitterDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseAWSEventsCentralAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseAWSEventsCentralAction, &ev); err != nil {
+				return err
+			}
+			v.UseAWSEventsCentralAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseAdobeAction:
 			var ev string
@@ -14538,6 +18733,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseAmazonSThreeAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseAmazonSellingPartnerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseAmazonSellingPartnerAction, &ev); err != nil {
+				return err
+			}
+			v.UseAmazonSellingPartnerAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseAmplitudeAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseAmplitudeAction, &ev); err != nil {
+				return err
+			}
+			v.UseAmplitudeAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseAsanaAction:
 			var ev string
@@ -14616,6 +18825,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseCiscoWebexVidcastAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseClioAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseClioAction, &ev); err != nil {
+				return err
+			}
+			v.UseClioAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseComprehendAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseComprehendAction, &ev); err != nil {
@@ -14644,6 +18860,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseConfluenceKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseDocusignAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseDocusignAction, &ev); err != nil {
+				return err
+			}
+			v.UseDocusignAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseDropboxAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseDropboxAction, &ev); err != nil {
@@ -14657,6 +18880,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseDunAndBradstreetAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseEpiqAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseEpiqAIAction, &ev); err != nil {
+				return err
+			}
+			v.UseEpiqAIAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseExcelAddInExtension:
 			var ev string
@@ -14699,6 +18929,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseGmailAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseGongAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseGongAction, &ev); err != nil {
+				return err
+			}
+			v.UseGongAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseGoogleAnalyticsAction:
 			var ev string
@@ -14770,6 +19007,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseHGInsightsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseHarveyLegalAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseHarveyLegalAIAction, &ev); err != nil {
+				return err
+			}
+			v.UseHarveyLegalAIAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseHubspotAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseHubspotAction, &ev); err != nil {
@@ -14791,6 +19035,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseIDCKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseInformaticaCatalogDiscoveryAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseInformaticaCatalogDiscoveryAction, &ev); err != nil {
+				return err
+			}
+			v.UseInformaticaCatalogDiscoveryAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseInformaticaDataExplorerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseInformaticaDataExplorerAction, &ev); err != nil {
+				return err
+			}
+			v.UseInformaticaDataExplorerAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseIntercomAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseIntercomAction, &ev); err != nil {
@@ -14805,12 +19063,26 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseJiraAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseLegoraAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseLegoraAction, &ev); err != nil {
+				return err
+			}
+			v.UseLegoraAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseLinearAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseLinearAction, &ev); err != nil {
 				return err
 			}
 			v.UseLinearAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseLocalMCPAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseLocalMCPAction, &ev); err != nil {
+				return err
+			}
+			v.UseLocalMCPAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseMCPAction:
 			var ev string
@@ -14833,6 +19105,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseMSTeamsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseMetaAdsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseMetaAdsAction, &ev); err != nil {
+				return err
+			}
+			v.UseMetaAdsAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseMondayAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseMondayAction, &ev); err != nil {
@@ -14846,6 +19125,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseMoodysAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseNetDocumentsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseNetDocumentsAction, &ev); err != nil {
+				return err
+			}
+			v.UseNetDocumentsAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseNewRelicAction:
 			var ev string
@@ -15029,6 +19315,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseSlackAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseSmartApprovals:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseSmartApprovals, &ev); err != nil {
+				return err
+			}
+			v.UseSmartApprovals = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseSmartsheetAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseSmartsheetAction, &ev); err != nil {
@@ -15043,6 +19336,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseSnowFlakeAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseTableauAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseTableauAction, &ev); err != nil {
+				return err
+			}
+			v.UseTableauAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseTextractAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseTextractAction, &ev); err != nil {
@@ -15050,12 +19350,26 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseTextractAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseVeriskAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseVeriskAction, &ev); err != nil {
+				return err
+			}
+			v.UseVeriskAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseVisierAgentAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseVisierAgentAction, &ev); err != nil {
 				return err
 			}
 			v.UseVisierAgentAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseVoiceMode:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseVoiceMode, &ev); err != nil {
+				return err
+			}
+			v.UseVoiceMode = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseWebCrawlerKnowledgeBase:
 			var ev string
@@ -15105,6 +19419,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseZoomInfoAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_VeriskAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_VeriskAction, &ev); err != nil {
+				return err
+			}
+			v.VeriskAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ViewAccountSPICECapacity:
 			var ev string
@@ -15227,7 +19548,9 @@ func (v *CascadingControlConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CascadingControlConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCascadingControlSourceList(s, schemas.CascadingControlConfiguration_SourceControls, v.SourceControls)
+	if v.SourceControls != nil {
+		serializeCascadingControlSourceList(s, schemas.CascadingControlConfiguration_SourceControls, v.SourceControls)
+	}
 }
 func (v *CascadingControlConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CascadingControlConfiguration, func(s *smithy.Schema) error {
@@ -15386,7 +19709,9 @@ func (v *CastColumnTypesOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Alias != nil {
 		s.WriteString(schemas.CastColumnTypesOperation_Alias, *v.Alias)
 	}
-	serializeCastColumnTypeOperationList(s, schemas.CastColumnTypesOperation_CastColumnTypeOperations, v.CastColumnTypeOperations)
+	if v.CastColumnTypeOperations != nil {
+		serializeCastColumnTypeOperationList(s, schemas.CastColumnTypesOperation_CastColumnTypeOperations, v.CastColumnTypeOperations)
+	}
 	if v.Source != nil {
 		s.WriteStruct(schemas.CastColumnTypesOperation_Source)
 		v.Source.SerializeMembers(s)
@@ -15569,7 +19894,9 @@ func (v *CategoryDrillDownFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CategoryDrillDownFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCategoryValueList(s, schemas.CategoryDrillDownFilter_CategoryValues, v.CategoryValues)
+	if v.CategoryValues != nil {
+		serializeCategoryValueList(s, schemas.CategoryDrillDownFilter_CategoryValues, v.CategoryValues)
+	}
 	if v.Column != nil {
 		s.WriteStruct(schemas.CategoryDrillDownFilter_Column)
 		v.Column.SerializeMembers(s)
@@ -15810,7 +20137,9 @@ func (v *CellValueSynonym) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CellValue != nil {
 		s.WriteString(schemas.CellValueSynonym_CellValue, *v.CellValue)
 	}
-	serializeSensitiveStringList(s, schemas.CellValueSynonym_Synonyms, v.Synonyms)
+	if v.Synonyms != nil {
+		serializeSensitiveStringList(s, schemas.CellValueSynonym_Synonyms, v.Synonyms)
+	}
 }
 func (v *CellValueSynonym) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CellValueSynonym, func(s *smithy.Schema) error {
@@ -15851,7 +20180,9 @@ func (v *ChartAxisLabelOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ChartAxisLabelOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAxisLabelOptionsList(s, schemas.ChartAxisLabelOptions_AxisLabelOptions, v.AxisLabelOptions)
+	if v.AxisLabelOptions != nil {
+		serializeAxisLabelOptionsList(s, schemas.ChartAxisLabelOptions_AxisLabelOptions, v.AxisLabelOptions)
+	}
 	if v.SortIconVisibility != "" {
 		s.WriteString(schemas.ChartAxisLabelOptions_SortIconVisibility, string(v.SortIconVisibility))
 	}
@@ -15997,7 +20328,9 @@ func (v *ClientCredentialsGrantMetadata) SerializeMembers(s smithy.ShapeSerializ
 	if v.BaseEndpoint != nil {
 		s.WriteString(schemas.ClientCredentialsGrantMetadata_BaseEndpoint, *v.BaseEndpoint)
 	}
-	serializeClientCredentialsDetails(s, schemas.ClientCredentialsGrantMetadata_ClientCredentialsDetails, v.ClientCredentialsDetails)
+	if v.ClientCredentialsDetails != nil {
+		serializeClientCredentialsDetails(s, schemas.ClientCredentialsGrantMetadata_ClientCredentialsDetails, v.ClientCredentialsDetails)
+	}
 	if v.ClientCredentialsSource != "" {
 		s.WriteString(schemas.ClientCredentialsGrantMetadata_ClientCredentialsSource, string(v.ClientCredentialsSource))
 	}
@@ -16020,6 +20353,81 @@ func (v *ClientCredentialsGrantMetadata) Deserialize(d smithy.ShapeDeserializer)
 		}
 		return nil
 	})
+}
+
+// The configuration of a new client secret that your IdP provides.
+type ClientSecretConfiguration struct {
+
+	// The source of the client secret. The only valid value is IDP_PROVIDED : your IdP
+	// issued the secret value.
+	//
+	// This member is required.
+	ClientSecretSourceType ClientSecretSourceType
+
+	// The details of the client secret. This is required when the
+	// ClientSecretSourceType is IDP_PROVIDED .
+	ClientSecretConfigurationDetail ClientSecretConfigurationDetail
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClientSecretConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClientSecretConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClientSecretConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientSecretConfigurationDetail != nil {
+		serializeClientSecretConfigurationDetail(s, schemas.ClientSecretConfiguration_ClientSecretConfigurationDetail, v.ClientSecretConfigurationDetail)
+	}
+	if v.ClientSecretSourceType != "" {
+		s.WriteString(schemas.ClientSecretConfiguration_ClientSecretSourceType, string(v.ClientSecretSourceType))
+	}
+}
+func (v *ClientSecretConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClientSecretConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClientSecretConfiguration_ClientSecretConfigurationDetail:
+			return deserializeClientSecretConfigurationDetail(d, schemas.ClientSecretConfiguration_ClientSecretConfigurationDetail, &v.ClientSecretConfigurationDetail)
+		case schemas.ClientSecretConfiguration_ClientSecretSourceType:
+			var ev string
+			if err := d.ReadString(schemas.ClientSecretConfiguration_ClientSecretSourceType, &ev); err != nil {
+				return err
+			}
+			v.ClientSecretSourceType = ClientSecretSourceType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The details of an IdP-provided client secret. Required when
+// ClientSecretSourceType is IDP_PROVIDED .
+//
+// The following types satisfy this interface:
+//
+//	ClientSecretConfigurationDetailMemberIdp
+type ClientSecretConfigurationDetail interface {
+	isClientSecretConfigurationDetail()
+}
+
+// An IdP-provided client secret, with the Amazon Web Services Secrets Manager
+// secret ARN for each Region.
+type ClientSecretConfigurationDetailMemberIdp struct {
+	Value IdpClientSecretInput
+
+	noSmithyDocumentSerde
+}
+
+func (*ClientSecretConfigurationDetailMemberIdp) isClientSecretConfigurationDetail() {}
+func (v *ClientSecretConfigurationDetailMemberIdp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClientSecretConfigurationDetail_Idp)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ClientSecretConfigurationDetailMemberIdp) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The cluster marker that is a part of the cluster marker configuration.
@@ -16104,7 +20512,9 @@ func (v *CollectiveConstant) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CollectiveConstant) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.CollectiveConstant_ValueList, v.ValueList)
+	if v.ValueList != nil {
+		serializeStringList(s, schemas.CollectiveConstant_ValueList, v.ValueList)
+	}
 }
 func (v *CollectiveConstant) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CollectiveConstant, func(s *smithy.Schema) error {
@@ -16189,7 +20599,9 @@ func (v *ColorScale) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ColorFillType != "" {
 		s.WriteString(schemas.ColorScale_ColorFillType, string(v.ColorFillType))
 	}
-	serializeColorScaleColorList(s, schemas.ColorScale_Colors, v.Colors)
+	if v.Colors != nil {
+		serializeColorScaleColorList(s, schemas.ColorScale_Colors, v.Colors)
+	}
 	if v.NullValueColor != nil {
 		s.WriteStruct(schemas.ColorScale_NullValueColor)
 		v.NullValueColor.SerializeMembers(s)
@@ -16232,7 +20644,9 @@ func (v *ColorsConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ColorsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCustomColorsList(s, schemas.ColorsConfiguration_CustomColors, v.CustomColors)
+	if v.CustomColors != nil {
+		serializeCustomColorsList(s, schemas.ColorsConfiguration_CustomColors, v.CustomColors)
+	}
 }
 func (v *ColorsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ColorsConfiguration, func(s *smithy.Schema) error {
@@ -16441,7 +20855,9 @@ func (v *ColumnGroupSchema) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ColumnGroupSchema) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeColumnGroupColumnSchemaList(s, schemas.ColumnGroupSchema_ColumnGroupColumnSchemaList, v.ColumnGroupColumnSchemaList)
+	if v.ColumnGroupColumnSchemaList != nil {
+		serializeColumnGroupColumnSchemaList(s, schemas.ColumnGroupSchema_ColumnGroupColumnSchemaList, v.ColumnGroupColumnSchemaList)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.ColumnGroupSchema_Name, *v.Name)
 	}
@@ -16591,8 +21007,12 @@ func (v *ColumnLevelPermissionRule) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ColumnLevelPermissionRule) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeColumnLevelPermissionRuleColumnNameList(s, schemas.ColumnLevelPermissionRule_ColumnNames, v.ColumnNames)
-	serializePrincipalList(s, schemas.ColumnLevelPermissionRule_Principals, v.Principals)
+	if v.ColumnNames != nil {
+		serializeColumnLevelPermissionRuleColumnNameList(s, schemas.ColumnLevelPermissionRule_ColumnNames, v.ColumnNames)
+	}
+	if v.Principals != nil {
+		serializePrincipalList(s, schemas.ColumnLevelPermissionRule_Principals, v.Principals)
+	}
 }
 func (v *ColumnLevelPermissionRule) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ColumnLevelPermissionRule, func(s *smithy.Schema) error {
@@ -17004,10 +21424,18 @@ func (v *ComboChartAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ComboChartAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMeasureFieldList(s, schemas.ComboChartAggregatedFieldWells_BarValues, v.BarValues)
-	serializeDimensionFieldList(s, schemas.ComboChartAggregatedFieldWells_Category, v.Category)
-	serializeDimensionFieldList(s, schemas.ComboChartAggregatedFieldWells_Colors, v.Colors)
-	serializeMeasureFieldList(s, schemas.ComboChartAggregatedFieldWells_LineValues, v.LineValues)
+	if v.BarValues != nil {
+		serializeMeasureFieldList(s, schemas.ComboChartAggregatedFieldWells_BarValues, v.BarValues)
+	}
+	if v.Category != nil {
+		serializeDimensionFieldList(s, schemas.ComboChartAggregatedFieldWells_Category, v.Category)
+	}
+	if v.Colors != nil {
+		serializeDimensionFieldList(s, schemas.ComboChartAggregatedFieldWells_Colors, v.Colors)
+	}
+	if v.LineValues != nil {
+		serializeMeasureFieldList(s, schemas.ComboChartAggregatedFieldWells_LineValues, v.LineValues)
+	}
 }
 func (v *ComboChartAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ComboChartAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -17175,7 +21603,9 @@ func (v *ComboChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PrimaryYAxisLabelOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeReferenceLineList(s, schemas.ComboChartConfiguration_ReferenceLines, v.ReferenceLines)
+	if v.ReferenceLines != nil {
+		serializeReferenceLineList(s, schemas.ComboChartConfiguration_ReferenceLines, v.ReferenceLines)
+	}
 	if v.SecondaryYAxisDisplayOptions != nil {
 		s.WriteStruct(schemas.ComboChartConfiguration_SecondaryYAxisDisplayOptions)
 		v.SecondaryYAxisDisplayOptions.SerializeMembers(s)
@@ -17186,7 +21616,9 @@ func (v *ComboChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SecondaryYAxisLabelOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeComboSeriesItemList(s, schemas.ComboChartConfiguration_Series, v.Series)
+	if v.Series != nil {
+		serializeComboSeriesItemList(s, schemas.ComboChartConfiguration_Series, v.Series)
+	}
 	if v.SingleAxisOptions != nil {
 		s.WriteStruct(schemas.ComboChartConfiguration_SingleAxisOptions)
 		v.SingleAxisOptions.SerializeMembers(s)
@@ -17478,13 +21910,17 @@ func (v *ComboChartSortConfiguration) SerializeMembers(s smithy.ShapeSerializer)
 		v.CategoryItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.ComboChartSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.ComboChartSortConfiguration_CategorySort, v.CategorySort)
+	}
 	if v.ColorItemsLimit != nil {
 		s.WriteStruct(schemas.ComboChartSortConfiguration_ColorItemsLimit)
 		v.ColorItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.ComboChartSortConfiguration_ColorSort, v.ColorSort)
+	if v.ColorSort != nil {
+		serializeFieldSortOptionsList(s, schemas.ComboChartSortConfiguration_ColorSort, v.ColorSort)
+	}
 }
 func (v *ComboChartSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ComboChartSortConfiguration, func(s *smithy.Schema) error {
@@ -17549,13 +21985,17 @@ func (v *ComboChartVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ComboChartVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.ComboChartVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.ComboChartVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.ComboChartVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.ComboChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.ComboChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.ComboChartVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -17671,7 +22111,9 @@ func (v *ComparativeOrder) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ComparativeOrder) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.ComparativeOrder_SpecifedOrder, v.SpecifedOrder)
+	if v.SpecifedOrder != nil {
+		serializeStringList(s, schemas.ComparativeOrder_SpecifedOrder, v.SpecifedOrder)
+	}
 	if v.TreatUndefinedSpecifiedValues != "" {
 		s.WriteString(schemas.ComparativeOrder_TreatUndefinedSpecifiedValues, string(v.TreatUndefinedSpecifiedValues))
 	}
@@ -18464,7 +22906,9 @@ func (v *ContributionAnalysisDefault) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ContributionAnalysisDefault) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeContributorDimensionList(s, schemas.ContributionAnalysisDefault_ContributorDimensions, v.ContributorDimensions)
+	if v.ContributorDimensions != nil {
+		serializeContributorDimensionList(s, schemas.ContributionAnalysisDefault_ContributorDimensions, v.ContributorDimensions)
+	}
 	if v.MeasureFieldId != nil {
 		s.WriteString(schemas.ContributionAnalysisDefault_MeasureFieldId, *v.MeasureFieldId)
 	}
@@ -18765,7 +23209,9 @@ func (v *CreateColumnsOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Alias != nil {
 		s.WriteString(schemas.CreateColumnsOperation_Alias, *v.Alias)
 	}
-	serializeCalculatedColumnList(s, schemas.CreateColumnsOperation_Columns, v.Columns)
+	if v.Columns != nil {
+		serializeCalculatedColumnList(s, schemas.CreateColumnsOperation_Columns, v.Columns)
+	}
 	if v.Source != nil {
 		s.WriteStruct(schemas.CreateColumnsOperation_Source)
 		v.Source.SerializeMembers(s)
@@ -18910,7 +23356,9 @@ func (v *CredentialPair) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CredentialPair) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDataSourceParametersList(s, schemas.CredentialPair_AlternateDataSourceParameters, v.AlternateDataSourceParameters)
+	if v.AlternateDataSourceParameters != nil {
+		serializeDataSourceParametersList(s, schemas.CredentialPair_AlternateDataSourceParameters, v.AlternateDataSourceParameters)
+	}
 	if v.Password != nil {
 		s.WriteString(schemas.CredentialPair_Password, *v.Password)
 	}
@@ -19144,7 +23592,9 @@ func (v *CustomActionSetParametersOperation) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *CustomActionSetParametersOperation) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSetParameterValueConfigurationList(s, schemas.CustomActionSetParametersOperation_ParameterValueConfigurations, v.ParameterValueConfigurations)
+	if v.ParameterValueConfigurations != nil {
+		serializeSetParameterValueConfigurationList(s, schemas.CustomActionSetParametersOperation_ParameterValueConfigurations, v.ParameterValueConfigurations)
+	}
 }
 func (v *CustomActionSetParametersOperation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CustomActionSetParametersOperation, func(s *smithy.Schema) error {
@@ -19416,7 +23866,9 @@ func (v *CustomContentVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CustomContentVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.CustomContentVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.CustomContentVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.CustomContentVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
@@ -19609,7 +24061,9 @@ func (v *CustomFilterListConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CustomFilterListConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCategoryValueList(s, schemas.CustomFilterListConfiguration_CategoryValues, v.CategoryValues)
+	if v.CategoryValues != nil {
+		serializeCategoryValueList(s, schemas.CustomFilterListConfiguration_CategoryValues, v.CategoryValues)
+	}
 	if v.MatchOperator != "" {
 		s.WriteString(schemas.CustomFilterListConfiguration_MatchOperator, string(v.MatchOperator))
 	}
@@ -19782,10 +24236,18 @@ func (v *CustomParameterValues) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CustomParameterValues) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDateTimeDefaultValueList(s, schemas.CustomParameterValues_DateTimeValues, v.DateTimeValues)
-	serializeDecimalDefaultValueList(s, schemas.CustomParameterValues_DecimalValues, v.DecimalValues)
-	serializeIntegerDefaultValueList(s, schemas.CustomParameterValues_IntegerValues, v.IntegerValues)
-	serializeStringDefaultValueList(s, schemas.CustomParameterValues_StringValues, v.StringValues)
+	if v.DateTimeValues != nil {
+		serializeDateTimeDefaultValueList(s, schemas.CustomParameterValues_DateTimeValues, v.DateTimeValues)
+	}
+	if v.DecimalValues != nil {
+		serializeDecimalDefaultValueList(s, schemas.CustomParameterValues_DecimalValues, v.DecimalValues)
+	}
+	if v.IntegerValues != nil {
+		serializeIntegerDefaultValueList(s, schemas.CustomParameterValues_IntegerValues, v.IntegerValues)
+	}
+	if v.StringValues != nil {
+		serializeStringDefaultValueList(s, schemas.CustomParameterValues_StringValues, v.StringValues)
+	}
 }
 func (v *CustomParameterValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CustomParameterValues, func(s *smithy.Schema) error {
@@ -20176,7 +24638,9 @@ func (v *CustomSql) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CustomSql) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeInputColumnList(s, schemas.CustomSql_Columns, v.Columns)
+	if v.Columns != nil {
+		serializeInputColumnList(s, schemas.CustomSql_Columns, v.Columns)
+	}
 	if v.DataSourceArn != nil {
 		s.WriteString(schemas.CustomSql_DataSourceArn, *v.DataSourceArn)
 	}
@@ -20306,7 +24770,9 @@ func (v *Dashboard) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedTime != nil {
 		s.WriteTime(schemas.Dashboard_LastUpdatedTime, *v.LastUpdatedTime)
 	}
-	serializeLinkEntityArnList(s, schemas.Dashboard_LinkEntities, v.LinkEntities)
+	if v.LinkEntities != nil {
+		serializeLinkEntityArnList(s, schemas.Dashboard_LinkEntities, v.LinkEntities)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.Dashboard_Name, *v.Name)
 	}
@@ -20442,7 +24908,9 @@ func (v *DashboardError) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Type != "" {
 		s.WriteString(schemas.DashboardError_Type, string(v.Type))
 	}
-	serializeEntityList(s, schemas.DashboardError_ViolatedEntities, v.ViolatedEntities)
+	if v.ViolatedEntities != nil {
+		serializeEntityList(s, schemas.DashboardError_ViolatedEntities, v.ViolatedEntities)
+	}
 }
 func (v *DashboardError) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DashboardError, func(s *smithy.Schema) error {
@@ -20819,8 +25287,12 @@ func (v *DashboardSourceTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.DashboardSourceTemplate_Arn, *v.Arn)
 	}
-	serializeDataSetReferenceList(s, schemas.DashboardSourceTemplate_DataSetReferences, v.DataSetReferences)
-	serializeTopicReferenceList(s, schemas.DashboardSourceTemplate_TopicReferences, v.TopicReferences)
+	if v.DataSetReferences != nil {
+		serializeDataSetReferenceList(s, schemas.DashboardSourceTemplate_DataSetReferences, v.DataSetReferences)
+	}
+	if v.TopicReferences != nil {
+		serializeTopicReferenceList(s, schemas.DashboardSourceTemplate_TopicReferences, v.TopicReferences)
+	}
 }
 func (v *DashboardSourceTemplate) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DashboardSourceTemplate, func(s *smithy.Schema) error {
@@ -20977,12 +25449,18 @@ func (v *DashboardVersion) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedTime != nil {
 		s.WriteTime(schemas.DashboardVersion_CreatedTime, *v.CreatedTime)
 	}
-	serializeDataSetArnsList(s, schemas.DashboardVersion_DataSetArns, v.DataSetArns)
+	if v.DataSetArns != nil {
+		serializeDataSetArnsList(s, schemas.DashboardVersion_DataSetArns, v.DataSetArns)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.DashboardVersion_Description, *v.Description)
 	}
-	serializeDashboardErrorList(s, schemas.DashboardVersion_Errors, v.Errors)
-	serializeSheetList(s, schemas.DashboardVersion_Sheets, v.Sheets)
+	if v.Errors != nil {
+		serializeDashboardErrorList(s, schemas.DashboardVersion_Errors, v.Errors)
+	}
+	if v.Sheets != nil {
+		serializeSheetList(s, schemas.DashboardVersion_Sheets, v.Sheets)
+	}
 	if v.SourceEntityArn != nil {
 		s.WriteString(schemas.DashboardVersion_SourceEntityArn, *v.SourceEntityArn)
 	}
@@ -20992,7 +25470,9 @@ func (v *DashboardVersion) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ThemeArn != nil {
 		s.WriteString(schemas.DashboardVersion_ThemeArn, *v.ThemeArn)
 	}
-	serializeTopicArnsList(s, schemas.DashboardVersion_TopicArns, v.TopicArns)
+	if v.TopicArns != nil {
+		serializeTopicArnsList(s, schemas.DashboardVersion_TopicArns, v.TopicArns)
+	}
 	if v.VersionNumber != nil {
 		s.WriteInt64(schemas.DashboardVersion_VersionNumber, *v.VersionNumber)
 	}
@@ -21106,20 +25586,38 @@ func (v *DashboardVersionDefinition) SerializeMembers(s smithy.ShapeSerializer) 
 		v.AnalysisDefaults.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeCalculatedFields(s, schemas.DashboardVersionDefinition_CalculatedFields, v.CalculatedFields)
-	serializeColumnConfigurationList(s, schemas.DashboardVersionDefinition_ColumnConfigurations, v.ColumnConfigurations)
-	serializeDataSetIdentifierDeclarationList(s, schemas.DashboardVersionDefinition_DataSetIdentifierDeclarations, v.DataSetIdentifierDeclarations)
-	serializeFilterGroupList(s, schemas.DashboardVersionDefinition_FilterGroups, v.FilterGroups)
+	if v.CalculatedFields != nil {
+		serializeCalculatedFields(s, schemas.DashboardVersionDefinition_CalculatedFields, v.CalculatedFields)
+	}
+	if v.ColumnConfigurations != nil {
+		serializeColumnConfigurationList(s, schemas.DashboardVersionDefinition_ColumnConfigurations, v.ColumnConfigurations)
+	}
+	if v.DataSetIdentifierDeclarations != nil {
+		serializeDataSetIdentifierDeclarationList(s, schemas.DashboardVersionDefinition_DataSetIdentifierDeclarations, v.DataSetIdentifierDeclarations)
+	}
+	if v.FilterGroups != nil {
+		serializeFilterGroupList(s, schemas.DashboardVersionDefinition_FilterGroups, v.FilterGroups)
+	}
 	if v.Options != nil {
 		s.WriteStruct(schemas.DashboardVersionDefinition_Options)
 		v.Options.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeParameterDeclarationList(s, schemas.DashboardVersionDefinition_ParameterDeclarations, v.ParameterDeclarations)
-	serializeSheetDefinitionList(s, schemas.DashboardVersionDefinition_Sheets, v.Sheets)
-	serializeStaticFileList(s, schemas.DashboardVersionDefinition_StaticFiles, v.StaticFiles)
-	serializeTooltipSheetDefinitionList(s, schemas.DashboardVersionDefinition_TooltipSheets, v.TooltipSheets)
-	serializeTopicIdentifierDeclarationList(s, schemas.DashboardVersionDefinition_TopicIdentifierDeclarations, v.TopicIdentifierDeclarations)
+	if v.ParameterDeclarations != nil {
+		serializeParameterDeclarationList(s, schemas.DashboardVersionDefinition_ParameterDeclarations, v.ParameterDeclarations)
+	}
+	if v.Sheets != nil {
+		serializeSheetDefinitionList(s, schemas.DashboardVersionDefinition_Sheets, v.Sheets)
+	}
+	if v.StaticFiles != nil {
+		serializeStaticFileList(s, schemas.DashboardVersionDefinition_StaticFiles, v.StaticFiles)
+	}
+	if v.TooltipSheets != nil {
+		serializeTooltipSheetDefinitionList(s, schemas.DashboardVersionDefinition_TooltipSheets, v.TooltipSheets)
+	}
+	if v.TopicIdentifierDeclarations != nil {
+		serializeTopicIdentifierDeclarationList(s, schemas.DashboardVersionDefinition_TopicIdentifierDeclarations, v.TopicIdentifierDeclarations)
+	}
 }
 func (v *DashboardVersionDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DashboardVersionDefinition, func(s *smithy.Schema) error {
@@ -21546,6 +26044,14 @@ type DatabricksParameters struct {
 	// This member is required.
 	SqlEndpointPath *string
 
+	// The authentication type that you want to use for your connection. This
+	// parameter accepts OAuth and non-OAuth authentication types.
+	AuthenticationType AuthenticationType
+
+	// An object that contains information needed to create a data source connection
+	// between an Quick Sight account and Databricks.
+	OAuthParameters *OAuthParameters
+
 	noSmithyDocumentSerde
 }
 
@@ -21556,8 +26062,16 @@ func (v *DatabricksParameters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DatabricksParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthenticationType != "" {
+		s.WriteString(schemas.DatabricksParameters_AuthenticationType, string(v.AuthenticationType))
+	}
 	if v.Host != nil {
 		s.WriteString(schemas.DatabricksParameters_Host, *v.Host)
+	}
+	if v.OAuthParameters != nil {
+		s.WriteStruct(schemas.DatabricksParameters_OAuthParameters)
+		v.OAuthParameters.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Port != nil {
 		s.WriteInt32(schemas.DatabricksParameters_Port, *v.Port)
@@ -21569,9 +26083,19 @@ func (v *DatabricksParameters) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *DatabricksParameters) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DatabricksParameters, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.DatabricksParameters_AuthenticationType:
+			var ev string
+			if err := d.ReadString(schemas.DatabricksParameters_AuthenticationType, &ev); err != nil {
+				return err
+			}
+			v.AuthenticationType = AuthenticationType(ev)
+			return nil
 		case schemas.DatabricksParameters_Host:
 			v.Host = new(string)
 			return d.ReadString(schemas.DatabricksParameters_Host, v.Host)
+		case schemas.DatabricksParameters_OAuthParameters:
+			v.OAuthParameters = &OAuthParameters{}
+			return v.OAuthParameters.Deserialize(d)
 		case schemas.DatabricksParameters_Port:
 			v.Port = new(int32)
 			return d.ReadInt32(schemas.DatabricksParameters_Port, v.Port)
@@ -21648,11 +26172,15 @@ func (v *DataColorPalette) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataColorPalette) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeColorList(s, schemas.DataColorPalette_Colors, v.Colors)
+	if v.Colors != nil {
+		serializeColorList(s, schemas.DataColorPalette_Colors, v.Colors)
+	}
 	if v.EmptyFillColor != nil {
 		s.WriteString(schemas.DataColorPalette_EmptyFillColor, *v.EmptyFillColor)
 	}
-	serializeColorList(s, schemas.DataColorPalette_MinMaxGradient, v.MinMaxGradient)
+	if v.MinMaxGradient != nil {
+		serializeColorList(s, schemas.DataColorPalette_MinMaxGradient, v.MinMaxGradient)
+	}
 }
 func (v *DataColorPalette) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DataColorPalette, func(s *smithy.Schema) error {
@@ -21890,7 +26418,9 @@ func (v *DataLabelOptions) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CategoryLabelVisibility != "" {
 		s.WriteString(schemas.DataLabelOptions_CategoryLabelVisibility, string(v.CategoryLabelVisibility))
 	}
-	serializeDataLabelTypes(s, schemas.DataLabelOptions_DataLabelTypes, v.DataLabelTypes)
+	if v.DataLabelTypes != nil {
+		serializeDataLabelTypes(s, schemas.DataLabelOptions_DataLabelTypes, v.DataLabelTypes)
+	}
 	if v.LabelColor != nil {
 		s.WriteString(schemas.DataLabelOptions_LabelColor, *v.LabelColor)
 	}
@@ -22201,7 +26731,9 @@ func (v *DataPathSort) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Direction != "" {
 		s.WriteString(schemas.DataPathSort_Direction, string(v.Direction))
 	}
-	serializeDataPathValueList(s, schemas.DataPathSort_SortPaths, v.SortPaths)
+	if v.SortPaths != nil {
+		serializeDataPathValueList(s, schemas.DataPathSort_SortPaths, v.SortPaths)
+	}
 }
 func (v *DataPathSort) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DataPathSort, func(s *smithy.Schema) error {
@@ -22501,9 +27033,15 @@ func (v *DataPrepConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataPrepConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDestinationTableMap(s, schemas.DataPrepConfiguration_DestinationTableMap, v.DestinationTableMap)
-	serializeSourceTableMap(s, schemas.DataPrepConfiguration_SourceTableMap, v.SourceTableMap)
-	serializeTransformStepMap(s, schemas.DataPrepConfiguration_TransformStepMap, v.TransformStepMap)
+	if v.DestinationTableMap != nil {
+		serializeDestinationTableMap(s, schemas.DataPrepConfiguration_DestinationTableMap, v.DestinationTableMap)
+	}
+	if v.SourceTableMap != nil {
+		serializeSourceTableMap(s, schemas.DataPrepConfiguration_SourceTableMap, v.SourceTableMap)
+	}
+	if v.TransformStepMap != nil {
+		serializeTransformStepMap(s, schemas.DataPrepConfiguration_TransformStepMap, v.TransformStepMap)
+	}
 }
 func (v *DataPrepConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DataPrepConfiguration, func(s *smithy.Schema) error {
@@ -22757,6 +27295,10 @@ type DataSet struct {
 	// The semantic model configuration associated with this dataset.
 	SemanticModelConfiguration *SemanticModelConfiguration
 
+	// The unmaterialized calculated columns associated with this dataset. You can
+	// only use this with the new data preparation experience.
+	UnmaterializedCalculatedColumns []UnmaterializedCalculatedColumn
+
 	// The usage of the dataset.
 	UseAs DataSetUseAs
 
@@ -22773,8 +27315,12 @@ func (v *DataSet) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.DataSet_Arn, *v.Arn)
 	}
-	serializeColumnGroupList(s, schemas.DataSet_ColumnGroups, v.ColumnGroups)
-	serializeColumnLevelPermissionRuleList(s, schemas.DataSet_ColumnLevelPermissionRules, v.ColumnLevelPermissionRules)
+	if v.ColumnGroups != nil {
+		serializeColumnGroupList(s, schemas.DataSet_ColumnGroups, v.ColumnGroups)
+	}
+	if v.ColumnLevelPermissionRules != nil {
+		serializeColumnLevelPermissionRuleList(s, schemas.DataSet_ColumnLevelPermissionRules, v.ColumnLevelPermissionRules)
+	}
 	if v.ConsumedSpiceCapacityInBytes != 0 {
 		s.WriteInt64(schemas.DataSet_ConsumedSpiceCapacityInBytes, v.ConsumedSpiceCapacityInBytes)
 	}
@@ -22794,25 +27340,35 @@ func (v *DataSet) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DataSetUsageConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDatasetParameterList(s, schemas.DataSet_DatasetParameters, v.DatasetParameters)
-	serializeFieldFolderMap(s, schemas.DataSet_FieldFolders, v.FieldFolders)
+	if v.DatasetParameters != nil {
+		serializeDatasetParameterList(s, schemas.DataSet_DatasetParameters, v.DatasetParameters)
+	}
+	if v.FieldFolders != nil {
+		serializeFieldFolderMap(s, schemas.DataSet_FieldFolders, v.FieldFolders)
+	}
 	if v.ImportMode != "" {
 		s.WriteString(schemas.DataSet_ImportMode, string(v.ImportMode))
 	}
 	if v.LastUpdatedTime != nil {
 		s.WriteTime(schemas.DataSet_LastUpdatedTime, *v.LastUpdatedTime)
 	}
-	serializeLogicalTableMap(s, schemas.DataSet_LogicalTableMap, v.LogicalTableMap)
+	if v.LogicalTableMap != nil {
+		serializeLogicalTableMap(s, schemas.DataSet_LogicalTableMap, v.LogicalTableMap)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.DataSet_Name, *v.Name)
 	}
-	serializeOutputColumnList(s, schemas.DataSet_OutputColumns, v.OutputColumns)
+	if v.OutputColumns != nil {
+		serializeOutputColumnList(s, schemas.DataSet_OutputColumns, v.OutputColumns)
+	}
 	if v.PerformanceConfiguration != nil {
 		s.WriteStruct(schemas.DataSet_PerformanceConfiguration)
 		v.PerformanceConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializePhysicalTableMap(s, schemas.DataSet_PhysicalTableMap, v.PhysicalTableMap)
+	if v.PhysicalTableMap != nil {
+		serializePhysicalTableMap(s, schemas.DataSet_PhysicalTableMap, v.PhysicalTableMap)
+	}
 	if v.RowLevelPermissionDataSet != nil {
 		s.WriteStruct(schemas.DataSet_RowLevelPermissionDataSet)
 		v.RowLevelPermissionDataSet.SerializeMembers(s)
@@ -22827,6 +27383,9 @@ func (v *DataSet) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.DataSet_SemanticModelConfiguration)
 		v.SemanticModelConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.UnmaterializedCalculatedColumns != nil {
+		serializeUnmaterializedCalculatedColumnList(s, schemas.DataSet_UnmaterializedCalculatedColumns, v.UnmaterializedCalculatedColumns)
 	}
 	if v.UseAs != "" {
 		s.WriteString(schemas.DataSet_UseAs, string(v.UseAs))
@@ -22891,6 +27450,8 @@ func (v *DataSet) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DataSet_SemanticModelConfiguration:
 			v.SemanticModelConfiguration = &SemanticModelConfiguration{}
 			return v.SemanticModelConfiguration.Deserialize(d)
+		case schemas.DataSet_UnmaterializedCalculatedColumns:
+			return deserializeUnmaterializedCalculatedColumnList(d, schemas.DataSet_UnmaterializedCalculatedColumns, &v.UnmaterializedCalculatedColumns)
 		case schemas.DataSet_UseAs:
 			var ev string
 			if err := d.ReadString(schemas.DataSet_UseAs, &ev); err != nil {
@@ -22970,7 +27531,9 @@ func (v *DataSetConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataSetConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeColumnGroupSchemaList(s, schemas.DataSetConfiguration_ColumnGroupSchemaList, v.ColumnGroupSchemaList)
+	if v.ColumnGroupSchemaList != nil {
+		serializeColumnGroupSchemaList(s, schemas.DataSetConfiguration_ColumnGroupSchemaList, v.ColumnGroupSchemaList)
+	}
 	if v.DataSetSchema != nil {
 		s.WriteStruct(schemas.DataSetConfiguration_DataSetSchema)
 		v.DataSetSchema.SerializeMembers(s)
@@ -23277,8 +27840,12 @@ func (v *DatasetMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DatasetMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTopicCalculatedFields(s, schemas.DatasetMetadata_CalculatedFields, v.CalculatedFields)
-	serializeTopicColumns(s, schemas.DatasetMetadata_Columns, v.Columns)
+	if v.CalculatedFields != nil {
+		serializeTopicCalculatedFields(s, schemas.DatasetMetadata_CalculatedFields, v.CalculatedFields)
+	}
+	if v.Columns != nil {
+		serializeTopicColumns(s, schemas.DatasetMetadata_Columns, v.Columns)
+	}
 	if v.DataAggregation != nil {
 		s.WriteStruct(schemas.DatasetMetadata_DataAggregation)
 		v.DataAggregation.SerializeMembers(s)
@@ -23293,8 +27860,12 @@ func (v *DatasetMetadata) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DatasetName != nil {
 		s.WriteString(schemas.DatasetMetadata_DatasetName, *v.DatasetName)
 	}
-	serializeTopicFilters(s, schemas.DatasetMetadata_Filters, v.Filters)
-	serializeTopicNamedEntities(s, schemas.DatasetMetadata_NamedEntities, v.NamedEntities)
+	if v.Filters != nil {
+		serializeTopicFilters(s, schemas.DatasetMetadata_Filters, v.Filters)
+	}
+	if v.NamedEntities != nil {
+		serializeTopicNamedEntities(s, schemas.DatasetMetadata_NamedEntities, v.NamedEntities)
+	}
 }
 func (v *DatasetMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DatasetMetadata, func(s *smithy.Schema) error {
@@ -23693,7 +28264,9 @@ func (v *DataSetSchema) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataSetSchema) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeColumnSchemaList(s, schemas.DataSetSchema_ColumnSchemaList, v.ColumnSchemaList)
+	if v.ColumnSchemaList != nil {
+		serializeColumnSchemaList(s, schemas.DataSetSchema_ColumnSchemaList, v.ColumnSchemaList)
+	}
 }
 func (v *DataSetSchema) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DataSetSchema, func(s *smithy.Schema) error {
@@ -23861,7 +28434,9 @@ func (v *DataSetSemanticMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataSetSemanticMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCustomInstructionList(s, schemas.DataSetSemanticMetadata_CustomInstructions, v.CustomInstructions)
+	if v.CustomInstructions != nil {
+		serializeCustomInstructionList(s, schemas.DataSetSemanticMetadata_CustomInstructions, v.CustomInstructions)
+	}
 	if v.Description != nil {
 		s.WriteStruct(schemas.DataSetSemanticMetadata_Description)
 		v.Description.SerializeMembers(s)
@@ -24083,7 +28658,9 @@ func (v *DataSetStringListFilterValue) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataSetStringListFilterValue) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDataSetStringFilterStaticValueList(s, schemas.DataSetStringListFilterValue_StaticValues, v.StaticValues)
+	if v.StaticValues != nil {
+		serializeDataSetStringFilterStaticValueList(s, schemas.DataSetStringListFilterValue_StaticValues, v.StaticValues)
+	}
 }
 func (v *DataSetStringListFilterValue) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DataSetStringListFilterValue, func(s *smithy.Schema) error {
@@ -24169,7 +28746,9 @@ func (v *DataSetSummary) SerializeMembers(s smithy.ShapeSerializer) {
 		v.RowLevelPermissionDataSet.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeRowLevelPermissionDataSetMap(s, schemas.DataSetSummary_RowLevelPermissionDataSetMap, v.RowLevelPermissionDataSetMap)
+	if v.RowLevelPermissionDataSetMap != nil {
+		serializeRowLevelPermissionDataSetMap(s, schemas.DataSetSummary_RowLevelPermissionDataSetMap, v.RowLevelPermissionDataSetMap)
+	}
 	if v.RowLevelPermissionTagConfigurationApplied != false {
 		s.WriteBool(schemas.DataSetSummary_RowLevelPermissionTagConfigurationApplied, v.RowLevelPermissionTagConfigurationApplied)
 	}
@@ -24344,7 +28923,9 @@ func (v *DataSource) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataSource) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDataSourceParametersList(s, schemas.DataSource_AlternateDataSourceParameters, v.AlternateDataSourceParameters)
+	if v.AlternateDataSourceParameters != nil {
+		serializeDataSourceParametersList(s, schemas.DataSource_AlternateDataSourceParameters, v.AlternateDataSourceParameters)
+	}
 	if v.Arn != nil {
 		s.WriteString(schemas.DataSource_Arn, *v.Arn)
 	}
@@ -24357,7 +28938,9 @@ func (v *DataSource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataSourceId != nil {
 		s.WriteString(schemas.DataSource_DataSourceId, *v.DataSourceId)
 	}
-	serializeDataSourceParameters(s, schemas.DataSource_DataSourceParameters, v.DataSourceParameters)
+	if v.DataSourceParameters != nil {
+		serializeDataSourceParameters(s, schemas.DataSource_DataSourceParameters, v.DataSourceParameters)
+	}
 	if v.ErrorInfo != nil {
 		s.WriteStruct(schemas.DataSource_ErrorInfo)
 		v.ErrorInfo.SerializeMembers(s)
@@ -24479,9 +29062,21 @@ type DataSourceCredentials struct {
 	// [OAuthClientCredentials]: https://docs.aws.amazon.com/quicksight/latest/APIReference/API_OAuthClientCredentials.html
 	OAuthClientCredentials *OAuthClientCredentials
 
+	// The client credentials for connecting to a Microsoft OneDrive data source using
+	// two-legged OAuth (2LO) certificate-based authentication.
+	OneDriveClientCredentials *OneDriveClientCredentials
+
 	// The Amazon Resource Name (ARN) of the secret associated with the data source in
 	// Amazon Secrets Manager.
 	SecretArn *string
+
+	// The service account credentials for connecting to a data source that uses
+	// Google Workspace domain-wide delegation.
+	ServiceAccountCredentials *ServiceAccountCredentials
+
+	// The client credentials for connecting to a Microsoft SharePoint data source
+	// using two-legged OAuth (2LO) certificate-based authentication.
+	SharePointClientCredentials *SharePointClientCredentials
 
 	// The credentials for connecting through a web proxy server.
 	WebProxyCredentials *WebProxyCredentials
@@ -24514,8 +29109,23 @@ func (v *DataSourceCredentials) SerializeMembers(s smithy.ShapeSerializer) {
 		v.OAuthClientCredentials.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.OneDriveClientCredentials != nil {
+		s.WriteStruct(schemas.DataSourceCredentials_OneDriveClientCredentials)
+		v.OneDriveClientCredentials.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SecretArn != nil {
 		s.WriteString(schemas.DataSourceCredentials_SecretArn, *v.SecretArn)
+	}
+	if v.ServiceAccountCredentials != nil {
+		s.WriteStruct(schemas.DataSourceCredentials_ServiceAccountCredentials)
+		v.ServiceAccountCredentials.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SharePointClientCredentials != nil {
+		s.WriteStruct(schemas.DataSourceCredentials_SharePointClientCredentials)
+		v.SharePointClientCredentials.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.WebProxyCredentials != nil {
 		s.WriteStruct(schemas.DataSourceCredentials_WebProxyCredentials)
@@ -24538,9 +29148,18 @@ func (v *DataSourceCredentials) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DataSourceCredentials_OAuthClientCredentials:
 			v.OAuthClientCredentials = &OAuthClientCredentials{}
 			return v.OAuthClientCredentials.Deserialize(d)
+		case schemas.DataSourceCredentials_OneDriveClientCredentials:
+			v.OneDriveClientCredentials = &OneDriveClientCredentials{}
+			return v.OneDriveClientCredentials.Deserialize(d)
 		case schemas.DataSourceCredentials_SecretArn:
 			v.SecretArn = new(string)
 			return d.ReadString(schemas.DataSourceCredentials_SecretArn, v.SecretArn)
+		case schemas.DataSourceCredentials_ServiceAccountCredentials:
+			v.ServiceAccountCredentials = &ServiceAccountCredentials{}
+			return v.ServiceAccountCredentials.Deserialize(d)
+		case schemas.DataSourceCredentials_SharePointClientCredentials:
+			v.SharePointClientCredentials = &SharePointClientCredentials{}
+			return v.SharePointClientCredentials.Deserialize(d)
 		case schemas.DataSourceCredentials_WebProxyCredentials:
 			v.WebProxyCredentials = &WebProxyCredentials{}
 			return v.WebProxyCredentials.Deserialize(d)
@@ -25816,7 +30435,9 @@ func (v *DateTimeDatasetParameterDefaultValues) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *DateTimeDatasetParameterDefaultValues) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDateTimeDatasetParameterValueList(s, schemas.DateTimeDatasetParameterDefaultValues_StaticValues, v.StaticValues)
+	if v.StaticValues != nil {
+		serializeDateTimeDatasetParameterValueList(s, schemas.DateTimeDatasetParameterDefaultValues_StaticValues, v.StaticValues)
+	}
 }
 func (v *DateTimeDatasetParameterDefaultValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DateTimeDatasetParameterDefaultValues, func(s *smithy.Schema) error {
@@ -25862,7 +30483,9 @@ func (v *DateTimeDefaultValues) SerializeMembers(s smithy.ShapeSerializer) {
 		v.RollingDate.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDateTimeDefaultValueList(s, schemas.DateTimeDefaultValues_StaticValues, v.StaticValues)
+	if v.StaticValues != nil {
+		serializeDateTimeDefaultValueList(s, schemas.DateTimeDefaultValues_StaticValues, v.StaticValues)
+	}
 }
 func (v *DateTimeDefaultValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DateTimeDefaultValues, func(s *smithy.Schema) error {
@@ -25954,7 +30577,9 @@ func (v *DateTimeHierarchy) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DateTimeHierarchy) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDrillDownFilterList(s, schemas.DateTimeHierarchy_DrillDownFilters, v.DrillDownFilters)
+	if v.DrillDownFilters != nil {
+		serializeDrillDownFilterList(s, schemas.DateTimeHierarchy_DrillDownFilters, v.DrillDownFilters)
+	}
 	if v.HierarchyId != nil {
 		s.WriteString(schemas.DateTimeHierarchy_HierarchyId, *v.HierarchyId)
 	}
@@ -25998,7 +30623,9 @@ func (v *DateTimeParameter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.DateTimeParameter_Name, *v.Name)
 	}
-	serializeSensitiveTimestampList(s, schemas.DateTimeParameter_Values, v.Values)
+	if v.Values != nil {
+		serializeSensitiveTimestampList(s, schemas.DateTimeParameter_Values, v.Values)
+	}
 }
 func (v *DateTimeParameter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DateTimeParameter, func(s *smithy.Schema) error {
@@ -26050,7 +30677,9 @@ func (v *DateTimeParameterDeclaration) SerializeMembers(s smithy.ShapeSerializer
 		v.DefaultValues.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMappedDataSetParameters(s, schemas.DateTimeParameterDeclaration_MappedDataSetParameters, v.MappedDataSetParameters)
+	if v.MappedDataSetParameters != nil {
+		serializeMappedDataSetParameters(s, schemas.DateTimeParameterDeclaration_MappedDataSetParameters, v.MappedDataSetParameters)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.DateTimeParameterDeclaration_Name, *v.Name)
 	}
@@ -26364,7 +30993,9 @@ func (v *DecalSettingsConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DecalSettingsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDecalSettingsList(s, schemas.DecalSettingsConfiguration_CustomDecalSettings, v.CustomDecalSettings)
+	if v.CustomDecalSettings != nil {
+		serializeDecalSettingsList(s, schemas.DecalSettingsConfiguration_CustomDecalSettings, v.CustomDecalSettings)
+	}
 }
 func (v *DecalSettingsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DecalSettingsConfiguration, func(s *smithy.Schema) error {
@@ -26464,7 +31095,9 @@ func (v *DecimalDatasetParameterDefaultValues) Serialize(s smithy.ShapeSerialize
 }
 
 func (v *DecimalDatasetParameterDefaultValues) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDecimalDatasetParameterValueList(s, schemas.DecimalDatasetParameterDefaultValues_StaticValues, v.StaticValues)
+	if v.StaticValues != nil {
+		serializeDecimalDatasetParameterValueList(s, schemas.DecimalDatasetParameterDefaultValues_StaticValues, v.StaticValues)
+	}
 }
 func (v *DecimalDatasetParameterDefaultValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DecimalDatasetParameterDefaultValues, func(s *smithy.Schema) error {
@@ -26501,7 +31134,9 @@ func (v *DecimalDefaultValues) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DynamicValue.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDecimalDefaultValueList(s, schemas.DecimalDefaultValues_StaticValues, v.StaticValues)
+	if v.StaticValues != nil {
+		serializeDecimalDefaultValueList(s, schemas.DecimalDefaultValues_StaticValues, v.StaticValues)
+	}
 }
 func (v *DecimalDefaultValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DecimalDefaultValues, func(s *smithy.Schema) error {
@@ -26542,7 +31177,9 @@ func (v *DecimalParameter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.DecimalParameter_Name, *v.Name)
 	}
-	serializeSensitiveDoubleList(s, schemas.DecimalParameter_Values, v.Values)
+	if v.Values != nil {
+		serializeSensitiveDoubleList(s, schemas.DecimalParameter_Values, v.Values)
+	}
 }
 func (v *DecimalParameter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DecimalParameter, func(s *smithy.Schema) error {
@@ -26597,7 +31234,9 @@ func (v *DecimalParameterDeclaration) SerializeMembers(s smithy.ShapeSerializer)
 		v.DefaultValues.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMappedDataSetParameters(s, schemas.DecimalParameterDeclaration_MappedDataSetParameters, v.MappedDataSetParameters)
+	if v.MappedDataSetParameters != nil {
+		serializeMappedDataSetParameters(s, schemas.DecimalParameterDeclaration_MappedDataSetParameters, v.MappedDataSetParameters)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.DecimalParameterDeclaration_Name, *v.Name)
 	}
@@ -26849,6 +31488,13 @@ type DefaultFilterControlOptions struct {
 	// The default options that correspond to the Dropdown filter control type.
 	DefaultDropdownOptions *DefaultFilterDropDownControlOptions
 
+	// The default options that correspond to the HierarchyDropdown filter control
+	// type.
+	DefaultHierarchyDropdown *DefaultHierarchyFilterDropDownControlOptions
+
+	// The default options that correspond to the HierarchyList filter control type.
+	DefaultHierarchyList *DefaultHierarchyFilterListControlOptions
+
 	// The default options that correspond to the List filter control type.
 	DefaultListOptions *DefaultFilterListControlOptions
 
@@ -26882,6 +31528,16 @@ func (v *DefaultFilterControlOptions) SerializeMembers(s smithy.ShapeSerializer)
 	if v.DefaultDropdownOptions != nil {
 		s.WriteStruct(schemas.DefaultFilterControlOptions_DefaultDropdownOptions)
 		v.DefaultDropdownOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DefaultHierarchyDropdown != nil {
+		s.WriteStruct(schemas.DefaultFilterControlOptions_DefaultHierarchyDropdown)
+		v.DefaultHierarchyDropdown.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DefaultHierarchyList != nil {
+		s.WriteStruct(schemas.DefaultFilterControlOptions_DefaultHierarchyList)
+		v.DefaultHierarchyList.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.DefaultListOptions != nil {
@@ -26919,6 +31575,12 @@ func (v *DefaultFilterControlOptions) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.DefaultFilterControlOptions_DefaultDropdownOptions:
 			v.DefaultDropdownOptions = &DefaultFilterDropDownControlOptions{}
 			return v.DefaultDropdownOptions.Deserialize(d)
+		case schemas.DefaultFilterControlOptions_DefaultHierarchyDropdown:
+			v.DefaultHierarchyDropdown = &DefaultHierarchyFilterDropDownControlOptions{}
+			return v.DefaultHierarchyDropdown.Deserialize(d)
+		case schemas.DefaultFilterControlOptions_DefaultHierarchyList:
+			v.DefaultHierarchyList = &DefaultHierarchyFilterListControlOptions{}
+			return v.DefaultHierarchyList.Deserialize(d)
 		case schemas.DefaultFilterControlOptions_DefaultListOptions:
 			v.DefaultListOptions = &DefaultFilterListControlOptions{}
 			return v.DefaultListOptions.Deserialize(d)
@@ -26975,7 +31637,9 @@ func (v *DefaultFilterDropDownControlOptions) SerializeMembers(s smithy.ShapeSer
 	if v.CommitMode != "" {
 		s.WriteString(schemas.DefaultFilterDropDownControlOptions_CommitMode, string(v.CommitMode))
 	}
-	serializeControlSortConfigurationList(s, schemas.DefaultFilterDropDownControlOptions_ControlSortConfigurations, v.ControlSortConfigurations)
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.DefaultFilterDropDownControlOptions_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
 	if v.DisplayOptions != nil {
 		s.WriteStruct(schemas.DefaultFilterDropDownControlOptions_DisplayOptions)
 		v.DisplayOptions.SerializeMembers(s)
@@ -27051,7 +31715,9 @@ func (v *DefaultFilterListControlOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DefaultFilterListControlOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeControlSortConfigurationList(s, schemas.DefaultFilterListControlOptions_ControlSortConfigurations, v.ControlSortConfigurations)
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.DefaultFilterListControlOptions_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
 	if v.DisplayOptions != nil {
 		s.WriteStruct(schemas.DefaultFilterListControlOptions_DisplayOptions)
 		v.DisplayOptions.SerializeMembers(s)
@@ -27202,6 +31868,177 @@ func (v *DefaultGridLayoutConfiguration) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.DefaultGridLayoutConfiguration_CanvasSizeOptions:
 			v.CanvasSizeOptions = &GridLayoutCanvasSizeOptions{}
 			return v.CanvasSizeOptions.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The default options that correspond to the HierarchyDropdown filter control
+// type.
+type DefaultHierarchyFilterDropDownControlOptions struct {
+
+	// The visibility configuration of the Apply button on a
+	// HierarchyFilterDropDownControl .
+	CommitMode CommitMode
+
+	// The sort configuration for the values displayed in the control. Only one sort
+	// configuration can be applied per control.
+	ControlSortConfigurations []ControlSortConfiguration
+
+	// The title text format configuration for the control.
+	ControlTitleFormatText *ControlTitleFormatText
+
+	// The display options of a control.
+	DisplayOptions *HierarchyFilterDropDownControlDisplayOptions
+
+	// The type of the DefaultHierarchyFilterDropDownControlOptions . Choose one of the
+	// following options:
+	//
+	//   - MULTI_SELECT : The user can select multiple entries from a dropdown menu.
+	//
+	//   - SINGLE_SELECT : The user can select a single entry from a dropdown menu.
+	Type SheetControlListType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DefaultHierarchyFilterDropDownControlOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DefaultHierarchyFilterDropDownControlOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DefaultHierarchyFilterDropDownControlOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommitMode != "" {
+		s.WriteString(schemas.DefaultHierarchyFilterDropDownControlOptions_CommitMode, string(v.CommitMode))
+	}
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.DefaultHierarchyFilterDropDownControlOptions_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
+	if v.ControlTitleFormatText != nil {
+		s.WriteStruct(schemas.DefaultHierarchyFilterDropDownControlOptions_ControlTitleFormatText)
+		v.ControlTitleFormatText.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DisplayOptions != nil {
+		s.WriteStruct(schemas.DefaultHierarchyFilterDropDownControlOptions_DisplayOptions)
+		v.DisplayOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.DefaultHierarchyFilterDropDownControlOptions_Type, string(v.Type))
+	}
+}
+func (v *DefaultHierarchyFilterDropDownControlOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DefaultHierarchyFilterDropDownControlOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DefaultHierarchyFilterDropDownControlOptions_CommitMode:
+			var ev string
+			if err := d.ReadString(schemas.DefaultHierarchyFilterDropDownControlOptions_CommitMode, &ev); err != nil {
+				return err
+			}
+			v.CommitMode = CommitMode(ev)
+			return nil
+		case schemas.DefaultHierarchyFilterDropDownControlOptions_ControlSortConfigurations:
+			return deserializeControlSortConfigurationList(d, schemas.DefaultHierarchyFilterDropDownControlOptions_ControlSortConfigurations, &v.ControlSortConfigurations)
+		case schemas.DefaultHierarchyFilterDropDownControlOptions_ControlTitleFormatText:
+			v.ControlTitleFormatText = &ControlTitleFormatText{}
+			return v.ControlTitleFormatText.Deserialize(d)
+		case schemas.DefaultHierarchyFilterDropDownControlOptions_DisplayOptions:
+			v.DisplayOptions = &HierarchyFilterDropDownControlDisplayOptions{}
+			return v.DisplayOptions.Deserialize(d)
+		case schemas.DefaultHierarchyFilterDropDownControlOptions_Type:
+			var ev string
+			if err := d.ReadString(schemas.DefaultHierarchyFilterDropDownControlOptions_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = SheetControlListType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The default options that correspond to the HierarchyList filter control type.
+type DefaultHierarchyFilterListControlOptions struct {
+
+	// The visibility configuration of the Apply button on a HierarchyFilterListControl
+	// .
+	CommitMode CommitMode
+
+	// The sort configuration for the values displayed in the control. Only one sort
+	// configuration can be applied per control.
+	ControlSortConfigurations []ControlSortConfiguration
+
+	// The title text format configuration for the control.
+	ControlTitleFormatText *ControlTitleFormatText
+
+	// The display options of a control.
+	DisplayOptions *HierarchyFilterListControlDisplayOptions
+
+	// The type of the DefaultHierarchyFilterListControlOptions . Choose one of the
+	// following options:
+	//
+	//   - MULTI_SELECT : The user can select multiple entries from the list.
+	//
+	//   - SINGLE_SELECT : The user can select a single entry from the list.
+	Type SheetControlListType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DefaultHierarchyFilterListControlOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DefaultHierarchyFilterListControlOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DefaultHierarchyFilterListControlOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommitMode != "" {
+		s.WriteString(schemas.DefaultHierarchyFilterListControlOptions_CommitMode, string(v.CommitMode))
+	}
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.DefaultHierarchyFilterListControlOptions_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
+	if v.ControlTitleFormatText != nil {
+		s.WriteStruct(schemas.DefaultHierarchyFilterListControlOptions_ControlTitleFormatText)
+		v.ControlTitleFormatText.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DisplayOptions != nil {
+		s.WriteStruct(schemas.DefaultHierarchyFilterListControlOptions_DisplayOptions)
+		v.DisplayOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.DefaultHierarchyFilterListControlOptions_Type, string(v.Type))
+	}
+}
+func (v *DefaultHierarchyFilterListControlOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DefaultHierarchyFilterListControlOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DefaultHierarchyFilterListControlOptions_CommitMode:
+			var ev string
+			if err := d.ReadString(schemas.DefaultHierarchyFilterListControlOptions_CommitMode, &ev); err != nil {
+				return err
+			}
+			v.CommitMode = CommitMode(ev)
+			return nil
+		case schemas.DefaultHierarchyFilterListControlOptions_ControlSortConfigurations:
+			return deserializeControlSortConfigurationList(d, schemas.DefaultHierarchyFilterListControlOptions_ControlSortConfigurations, &v.ControlSortConfigurations)
+		case schemas.DefaultHierarchyFilterListControlOptions_ControlTitleFormatText:
+			v.ControlTitleFormatText = &ControlTitleFormatText{}
+			return v.ControlTitleFormatText.Deserialize(d)
+		case schemas.DefaultHierarchyFilterListControlOptions_DisplayOptions:
+			v.DisplayOptions = &HierarchyFilterListControlDisplayOptions{}
+			return v.DisplayOptions.Deserialize(d)
+		case schemas.DefaultHierarchyFilterListControlOptions_Type:
+			var ev string
+			if err := d.ReadString(schemas.DefaultHierarchyFilterListControlOptions_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = SheetControlListType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -28006,7 +32843,9 @@ func (v *DlpSettingDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.DlpSettingDetails_Name, *v.Name)
 	}
-	serializeProviderConfig(s, schemas.DlpSettingDetails_ProviderConfig, v.ProviderConfig)
+	if v.ProviderConfig != nil {
+		serializeProviderConfig(s, schemas.DlpSettingDetails_ProviderConfig, v.ProviderConfig)
+	}
 	if v.ProviderOutageAction != "" {
 		s.WriteString(schemas.DlpSettingDetails_ProviderOutageAction, string(v.ProviderOutageAction))
 	}
@@ -28572,7 +33411,9 @@ func (v *EmptyVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EmptyVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.EmptyVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.EmptyVisual_Actions, v.Actions)
+	}
 	if v.DataSetIdentifier != nil {
 		s.WriteString(schemas.EmptyVisual_DataSetIdentifier, *v.DataSetIdentifier)
 	}
@@ -28879,8 +33720,12 @@ func (v *ExplicitHierarchy) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ExplicitHierarchy) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeExplicitHierarchyColumnList(s, schemas.ExplicitHierarchy_Columns, v.Columns)
-	serializeDrillDownFilterList(s, schemas.ExplicitHierarchy_DrillDownFilters, v.DrillDownFilters)
+	if v.Columns != nil {
+		serializeExplicitHierarchyColumnList(s, schemas.ExplicitHierarchy_Columns, v.Columns)
+	}
+	if v.DrillDownFilters != nil {
+		serializeDrillDownFilterList(s, schemas.ExplicitHierarchy_DrillDownFilters, v.DrillDownFilters)
+	}
 	if v.HierarchyId != nil {
 		s.WriteString(schemas.ExplicitHierarchy_HierarchyId, *v.HierarchyId)
 	}
@@ -29005,6 +33850,328 @@ func (v *ExportWithHiddenFieldsOption) Deserialize(d smithy.ShapeDeserializer) e
 	})
 }
 
+// The configuration for an external OpenID Connect IdP that uses the
+// authorization code flow with a confidential client. Client secret values are
+// never included.
+type ExternalIdpConfidentialAuthCodeAuthorizingConfig struct {
+
+	// The OAuth 2.0 client ID.
+	//
+	// This member is required.
+	ClientId *string
+
+	// The issuer URL of the external OpenID Connect IdP.
+	//
+	// This member is required.
+	IssuerUrl *string
+
+	// The client secrets of the confidential client, with the Amazon Web Services
+	// Secrets Manager ARN for each Region. Secret values are never included.
+	ClientSecrets []ExternalIdpConfidentialClientSecret
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig_ClientId, *v.ClientId)
+	}
+	if v.ClientSecrets != nil {
+		serializeExternalIdpConfidentialClientSecretList(s, schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig_ClientSecrets, v.ClientSecrets)
+	}
+	if v.IssuerUrl != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig_IssuerUrl, *v.IssuerUrl)
+	}
+}
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig_ClientId, v.ClientId)
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig_ClientSecrets:
+			return deserializeExternalIdpConfidentialClientSecretList(d, schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig_ClientSecrets, &v.ClientSecrets)
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig_IssuerUrl:
+			v.IssuerUrl = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfig_IssuerUrl, v.IssuerUrl)
+		}
+		return nil
+	})
+}
+
+// The configuration for an external OpenID Connect IdP that uses a confidential
+// client. Provide the first client secret here. To add or remove client secrets
+// later, use CreateAccessControlApplicationSecret and
+// DeleteAccessControlApplicationSecret .
+type ExternalIdpConfidentialAuthCodeAuthorizingConfigInput struct {
+
+	// The OAuth 2.0 client ID.
+	//
+	// This member is required.
+	ClientId *string
+
+	// The first client secret of the confidential client.
+	//
+	// This member is required.
+	ClientSecret *IdpClientSecretInput
+
+	// The issuer URL of the external OpenID Connect IdP.
+	//
+	// This member is required.
+	IssuerUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput_ClientId, *v.ClientId)
+	}
+	if v.ClientSecret != nil {
+		s.WriteStruct(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput_ClientSecret)
+		v.ClientSecret.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IssuerUrl != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput_IssuerUrl, *v.IssuerUrl)
+	}
+}
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfigInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput_ClientId, v.ClientId)
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput_ClientSecret:
+			v.ClientSecret = &IdpClientSecretInput{}
+			return v.ClientSecret.Deserialize(d)
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput_IssuerUrl:
+			v.IssuerUrl = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigInput_IssuerUrl, v.IssuerUrl)
+		}
+		return nil
+	})
+}
+
+// A summary of the configuration for an external OpenID Connect IdP that uses a
+// confidential client.
+type ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary struct {
+
+	// The OAuth 2.0 client ID.
+	//
+	// This member is required.
+	ClientId *string
+
+	// The issuer URL of the external OpenID Connect IdP.
+	//
+	// This member is required.
+	IssuerUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary_ClientId, *v.ClientId)
+	}
+	if v.IssuerUrl != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary_IssuerUrl, *v.IssuerUrl)
+	}
+}
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary_ClientId, v.ClientId)
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary_IssuerUrl:
+			v.IssuerUrl = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary_IssuerUrl, v.IssuerUrl)
+		}
+		return nil
+	})
+}
+
+// The external IdP settings to update for a confidential client.
+type ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput struct {
+
+	// The OAuth 2.0 client ID.
+	//
+	// This member is required.
+	ClientId *string
+
+	// The issuer URL of the external OpenID Connect IdP.
+	//
+	// This member is required.
+	IssuerUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput_ClientId, *v.ClientId)
+	}
+	if v.IssuerUrl != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput_IssuerUrl, *v.IssuerUrl)
+	}
+}
+func (v *ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput_ClientId, v.ClientId)
+		case schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput_IssuerUrl:
+			v.IssuerUrl = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput_IssuerUrl, v.IssuerUrl)
+		}
+		return nil
+	})
+}
+
+// A client secret of a confidential external IdP client. Secret values are never
+// included.
+type ExternalIdpConfidentialClientSecret struct {
+
+	// The ID of the client secret.
+	//
+	// This member is required.
+	ClientSecretId *string
+
+	// The time when the client secret was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The description of the client secret.
+	Description *string
+
+	// The ARN of the Amazon Web Services Secrets Manager secret that holds the client
+	// secret, for each Region.
+	RegionalSecretManagerArns map[string]string
+
+	// The time when the secret's Region ARNs were last updated. This value is present
+	// only after you call UpdateAccessControlApplicationSecret .
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExternalIdpConfidentialClientSecret) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExternalIdpConfidentialClientSecret)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExternalIdpConfidentialClientSecret) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientSecretId != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialClientSecret_ClientSecretId, *v.ClientSecretId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ExternalIdpConfidentialClientSecret_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ExternalIdpConfidentialClientSecret_Description, *v.Description)
+	}
+	if v.RegionalSecretManagerArns != nil {
+		serializeRegionalSecretManagerArnMap(s, schemas.ExternalIdpConfidentialClientSecret_RegionalSecretManagerArns, v.RegionalSecretManagerArns)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ExternalIdpConfidentialClientSecret_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ExternalIdpConfidentialClientSecret) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExternalIdpConfidentialClientSecret, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExternalIdpConfidentialClientSecret_ClientSecretId:
+			v.ClientSecretId = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialClientSecret_ClientSecretId, v.ClientSecretId)
+		case schemas.ExternalIdpConfidentialClientSecret_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ExternalIdpConfidentialClientSecret_CreatedAt, v.CreatedAt)
+		case schemas.ExternalIdpConfidentialClientSecret_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ExternalIdpConfidentialClientSecret_Description, v.Description)
+		case schemas.ExternalIdpConfidentialClientSecret_RegionalSecretManagerArns:
+			return deserializeRegionalSecretManagerArnMap(d, schemas.ExternalIdpConfidentialClientSecret_RegionalSecretManagerArns, &v.RegionalSecretManagerArns)
+		case schemas.ExternalIdpConfidentialClientSecret_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ExternalIdpConfidentialClientSecret_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// The configuration for an external OpenID Connect IdP that uses the
+// authorization code flow with PKCE and a public client.
+type ExternalIdpPublicAuthCodeAuthorizingConfig struct {
+
+	// The OAuth 2.0 client ID.
+	//
+	// This member is required.
+	ClientId *string
+
+	// The issuer URL of the external OpenID Connect IdP.
+	//
+	// This member is required.
+	IssuerUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExternalIdpPublicAuthCodeAuthorizingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExternalIdpPublicAuthCodeAuthorizingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExternalIdpPublicAuthCodeAuthorizingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.ExternalIdpPublicAuthCodeAuthorizingConfig_ClientId, *v.ClientId)
+	}
+	if v.IssuerUrl != nil {
+		s.WriteString(schemas.ExternalIdpPublicAuthCodeAuthorizingConfig_IssuerUrl, *v.IssuerUrl)
+	}
+}
+func (v *ExternalIdpPublicAuthCodeAuthorizingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExternalIdpPublicAuthCodeAuthorizingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExternalIdpPublicAuthCodeAuthorizingConfig_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.ExternalIdpPublicAuthCodeAuthorizingConfig_ClientId, v.ClientId)
+		case schemas.ExternalIdpPublicAuthCodeAuthorizingConfig_IssuerUrl:
+			v.IssuerUrl = new(string)
+			return d.ReadString(schemas.ExternalIdpPublicAuthCodeAuthorizingConfig_IssuerUrl, v.IssuerUrl)
+		}
+		return nil
+	})
+}
+
 // An entry that appears when a KeyRegistration update to Quick Sight fails.
 type FailedKeyRegistrationEntry struct {
 
@@ -29097,7 +34264,9 @@ func (v *FailedSpaceResourceOperation) SerializeMembers(s smithy.ShapeSerializer
 	if v.ErrorMessage != nil {
 		s.WriteString(schemas.FailedSpaceResourceOperation_ErrorMessage, *v.ErrorMessage)
 	}
-	serializeSpaceQuickSightResourceDetails(s, schemas.FailedSpaceResourceOperation_ResourceDetails, v.ResourceDetails)
+	if v.ResourceDetails != nil {
+		serializeSpaceQuickSightResourceDetails(s, schemas.FailedSpaceResourceOperation_ResourceDetails, v.ResourceDetails)
+	}
 	if v.ResourceType != "" {
 		s.WriteString(schemas.FailedSpaceResourceOperation_ResourceType, string(v.ResourceType))
 	}
@@ -29244,7 +34413,9 @@ func (v *FieldBasedTooltip) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AggregationVisibility != "" {
 		s.WriteString(schemas.FieldBasedTooltip_AggregationVisibility, string(v.AggregationVisibility))
 	}
-	serializeTooltipItemList(s, schemas.FieldBasedTooltip_TooltipFields, v.TooltipFields)
+	if v.TooltipFields != nil {
+		serializeTooltipItemList(s, schemas.FieldBasedTooltip_TooltipFields, v.TooltipFields)
+	}
 	if v.TooltipTitleType != "" {
 		s.WriteString(schemas.FieldBasedTooltip_TooltipTitleType, string(v.TooltipTitleType))
 	}
@@ -29336,7 +34507,9 @@ func (v *FieldFolder) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FieldFolder) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFolderColumnList(s, schemas.FieldFolder_columns, v.Columns)
+	if v.Columns != nil {
+		serializeFolderColumnList(s, schemas.FieldFolder_columns, v.Columns)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.FieldFolder_description, *v.Description)
 	}
@@ -29659,7 +34832,9 @@ func (v *FileSource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataSourceArn != nil {
 		s.WriteString(schemas.FileSource_DataSourceArn, *v.DataSourceArn)
 	}
-	serializeInputColumnList(s, schemas.FileSource_InputColumns, v.InputColumns)
+	if v.InputColumns != nil {
+		serializeInputColumnList(s, schemas.FileSource_InputColumns, v.InputColumns)
+	}
 	s.WriteInt32(schemas.FileSource_SheetIndex, v.SheetIndex)
 	if v.UploadSettings != nil {
 		s.WriteStruct(schemas.FileSource_UploadSettings)
@@ -29706,8 +34881,12 @@ func (v *FilledMapAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FilledMapAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFilledMapDimensionFieldList(s, schemas.FilledMapAggregatedFieldWells_Geospatial, v.Geospatial)
-	serializeFilledMapMeasureFieldList(s, schemas.FilledMapAggregatedFieldWells_Values, v.Values)
+	if v.Geospatial != nil {
+		serializeFilledMapDimensionFieldList(s, schemas.FilledMapAggregatedFieldWells_Geospatial, v.Geospatial)
+	}
+	if v.Values != nil {
+		serializeFilledMapMeasureFieldList(s, schemas.FilledMapAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *FilledMapAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FilledMapAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -29739,7 +34918,9 @@ func (v *FilledMapConditionalFormatting) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FilledMapConditionalFormatting) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFilledMapConditionalFormattingOptionList(s, schemas.FilledMapConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	if v.ConditionalFormattingOptions != nil {
+		serializeFilledMapConditionalFormattingOptionList(s, schemas.FilledMapConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	}
 }
 func (v *FilledMapConditionalFormatting) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FilledMapConditionalFormatting, func(s *smithy.Schema) error {
@@ -29982,7 +35163,9 @@ func (v *FilledMapSortConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FilledMapSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFieldSortOptionsList(s, schemas.FilledMapSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.FilledMapSortConfiguration_CategorySort, v.CategorySort)
+	}
 }
 func (v *FilledMapSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FilledMapSortConfiguration, func(s *smithy.Schema) error {
@@ -30042,19 +35225,25 @@ func (v *FilledMapVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FilledMapVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.FilledMapVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.FilledMapVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.FilledMapVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.FilledMapVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.FilledMapVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.ConditionalFormatting != nil {
 		s.WriteStruct(schemas.FilledMapVisual_ConditionalFormatting)
 		v.ConditionalFormatting.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeGeocodePreferenceList(s, schemas.FilledMapVisual_GeocodingPreferences, v.GeocodingPreferences)
+	if v.GeocodingPreferences != nil {
+		serializeGeocodePreferenceList(s, schemas.FilledMapVisual_GeocodingPreferences, v.GeocodingPreferences)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.FilledMapVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -30117,6 +35306,11 @@ type Filter struct {
 	// [Adding text filters]: https://docs.aws.amazon.com/quicksight/latest/user/add-a-text-filter-data-prep.html
 	CategoryFilter *CategoryFilter
 
+	// A HierarchyFilter filters data by drilling down through an ordered list of
+	// columns. Each level in the list narrows the data by one column, and the selected
+	// values at each level determine which values are available at the next.
+	HierarchyFilter *HierarchyFilter
+
 	// A NestedFilter filters data with a subset of data that is defined by the nested
 	// inner filter.
 	NestedFilter *NestedFilter
@@ -30156,6 +35350,11 @@ func (v *Filter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CategoryFilter != nil {
 		s.WriteStruct(schemas.Filter_CategoryFilter)
 		v.CategoryFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HierarchyFilter != nil {
+		s.WriteStruct(schemas.Filter_HierarchyFilter)
+		v.HierarchyFilter.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.NestedFilter != nil {
@@ -30200,6 +35399,9 @@ func (v *Filter) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Filter_CategoryFilter:
 			v.CategoryFilter = &CategoryFilter{}
 			return v.CategoryFilter.Deserialize(d)
+		case schemas.Filter_HierarchyFilter:
+			v.HierarchyFilter = &HierarchyFilter{}
+			return v.HierarchyFilter.Deserialize(d)
 		case schemas.Filter_NestedFilter:
 			v.NestedFilter = &NestedFilter{}
 			return v.NestedFilter.Deserialize(d)
@@ -30303,6 +35505,16 @@ type FilterControl struct {
 	// single value.
 	Dropdown *FilterDropDownControl
 
+	// A control from a hierarchy filter that displays the hierarchy as a dropdown
+	// list. You can expand a value to see and select the values beneath it, and select
+	// either a single value or multiple values.
+	HierarchyDropdown *HierarchyFilterDropDownControl
+
+	// A control from a hierarchy filter that displays the hierarchy as a list. You
+	// can expand a value to see and select the values beneath it, and select either a
+	// single value or multiple values.
+	HierarchyList *HierarchyFilterListControl
+
 	// A control to display a list of buttons or boxes. This is used to select either
 	// a single value or multiple values.
 	List *FilterListControl
@@ -30345,6 +35557,16 @@ func (v *FilterControl) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Dropdown.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.HierarchyDropdown != nil {
+		s.WriteStruct(schemas.FilterControl_HierarchyDropdown)
+		v.HierarchyDropdown.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HierarchyList != nil {
+		s.WriteStruct(schemas.FilterControl_HierarchyList)
+		v.HierarchyList.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.List != nil {
 		s.WriteStruct(schemas.FilterControl_List)
 		v.List.SerializeMembers(s)
@@ -30383,6 +35605,12 @@ func (v *FilterControl) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FilterControl_Dropdown:
 			v.Dropdown = &FilterDropDownControl{}
 			return v.Dropdown.Deserialize(d)
+		case schemas.FilterControl_HierarchyDropdown:
+			v.HierarchyDropdown = &HierarchyFilterDropDownControl{}
+			return v.HierarchyDropdown.Deserialize(d)
+		case schemas.FilterControl_HierarchyList:
+			v.HierarchyList = &HierarchyFilterListControl{}
+			return v.HierarchyList.Deserialize(d)
 		case schemas.FilterControl_List:
 			v.List = &FilterListControl{}
 			return v.List.Deserialize(d)
@@ -30627,7 +35855,9 @@ func (v *FilterDropDownControl) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CommitMode != "" {
 		s.WriteString(schemas.FilterDropDownControl_CommitMode, string(v.CommitMode))
 	}
-	serializeControlSortConfigurationList(s, schemas.FilterDropDownControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.FilterDropDownControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
 	if v.ControlTitleFormatText != nil {
 		s.WriteStruct(schemas.FilterDropDownControl_ControlTitleFormatText)
 		v.ControlTitleFormatText.SerializeMembers(s)
@@ -30757,7 +35987,9 @@ func (v *FilterGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FilterGroupId != nil {
 		s.WriteString(schemas.FilterGroup_FilterGroupId, *v.FilterGroupId)
 	}
-	serializeFilterList(s, schemas.FilterGroup_Filters, v.Filters)
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.FilterGroup_Filters, v.Filters)
+	}
 	if v.ScopeConfiguration != nil {
 		s.WriteStruct(schemas.FilterGroup_ScopeConfiguration)
 		v.ScopeConfiguration.SerializeMembers(s)
@@ -30832,7 +36064,9 @@ func (v *FilterListConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FilterListConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCategoryValueList(s, schemas.FilterListConfiguration_CategoryValues, v.CategoryValues)
+	if v.CategoryValues != nil {
+		serializeCategoryValueList(s, schemas.FilterListConfiguration_CategoryValues, v.CategoryValues)
+	}
 	if v.MatchOperator != "" {
 		s.WriteString(schemas.FilterListConfiguration_MatchOperator, string(v.MatchOperator))
 	}
@@ -30930,7 +36164,9 @@ func (v *FilterListControl) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CascadingControlConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeControlSortConfigurationList(s, schemas.FilterListControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.FilterListControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
 	if v.ControlTitleFormatText != nil {
 		s.WriteStruct(schemas.FilterListControl_ControlTitleFormatText)
 		v.ControlTitleFormatText.SerializeMembers(s)
@@ -31092,11 +36328,15 @@ func (v *FilterOperationSelectedFieldsConfiguration) Serialize(s smithy.ShapeSer
 }
 
 func (v *FilterOperationSelectedFieldsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCustomActionColumnList(s, schemas.FilterOperationSelectedFieldsConfiguration_SelectedColumns, v.SelectedColumns)
+	if v.SelectedColumns != nil {
+		serializeCustomActionColumnList(s, schemas.FilterOperationSelectedFieldsConfiguration_SelectedColumns, v.SelectedColumns)
+	}
 	if v.SelectedFieldOptions != "" {
 		s.WriteString(schemas.FilterOperationSelectedFieldsConfiguration_SelectedFieldOptions, string(v.SelectedFieldOptions))
 	}
-	serializeSelectedFieldList(s, schemas.FilterOperationSelectedFieldsConfiguration_SelectedFields, v.SelectedFields)
+	if v.SelectedFields != nil {
+		serializeSelectedFieldList(s, schemas.FilterOperationSelectedFieldsConfiguration_SelectedFields, v.SelectedFields)
+	}
 }
 func (v *FilterOperationSelectedFieldsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FilterOperationSelectedFieldsConfiguration, func(s *smithy.Schema) error {
@@ -31308,7 +36548,9 @@ func (v *FilterSelectableValues) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FilterSelectableValues) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeParameterSelectableValueList(s, schemas.FilterSelectableValues_Values, v.Values)
+	if v.Values != nil {
+		serializeParameterSelectableValueList(s, schemas.FilterSelectableValues_Values, v.Values)
+	}
 }
 func (v *FilterSelectableValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FilterSelectableValues, func(s *smithy.Schema) error {
@@ -31468,7 +36710,9 @@ func (v *FiltersOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Alias != nil {
 		s.WriteString(schemas.FiltersOperation_Alias, *v.Alias)
 	}
-	serializeFilterOperationList(s, schemas.FiltersOperation_FilterOperations, v.FilterOperations)
+	if v.FilterOperations != nil {
+		serializeFilterOperationList(s, schemas.FiltersOperation_FilterOperations, v.FilterOperations)
+	}
 	if v.Source != nil {
 		s.WriteStruct(schemas.FiltersOperation_Source)
 		v.Source.SerializeMembers(s)
@@ -31741,7 +36985,9 @@ func (v *FlowDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PublishState != "" {
 		s.WriteString(schemas.FlowDetail_PublishState, string(v.PublishState))
 	}
-	serializeStepAliasList(s, schemas.FlowDetail_StepAliases, v.StepAliases)
+	if v.StepAliases != nil {
+		serializeStepAliasList(s, schemas.FlowDetail_StepAliases, v.StepAliases)
+	}
 }
 func (v *FlowDetail) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FlowDetail, func(s *smithy.Schema) error {
@@ -31969,7 +37215,9 @@ func (v *FMKBParameters) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.KnowledgeBaseArn != nil {
 		s.WriteString(schemas.FMKBParameters_KnowledgeBaseArn, *v.KnowledgeBaseArn)
 	}
-	serializeLinkedDataSourceIds(s, schemas.FMKBParameters_LinkedDataSourceIds, v.LinkedDataSourceIds)
+	if v.LinkedDataSourceIds != nil {
+		serializeLinkedDataSourceIds(s, schemas.FMKBParameters_LinkedDataSourceIds, v.LinkedDataSourceIds)
+	}
 }
 func (v *FMKBParameters) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FMKBParameters, func(s *smithy.Schema) error {
@@ -32030,7 +37278,9 @@ func (v *Folder) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FolderId != nil {
 		s.WriteString(schemas.Folder_FolderId, *v.FolderId)
 	}
-	serializePath(s, schemas.Folder_FolderPath, v.FolderPath)
+	if v.FolderPath != nil {
+		serializePath(s, schemas.Folder_FolderPath, v.FolderPath)
+	}
 	if v.FolderType != "" {
 		s.WriteString(schemas.Folder_FolderType, string(v.FolderType))
 	}
@@ -32860,8 +38110,12 @@ func (v *FreeFormLayoutConfiguration) SerializeMembers(s smithy.ShapeSerializer)
 		v.CanvasSizeOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFreeFromLayoutElementList(s, schemas.FreeFormLayoutConfiguration_Elements, v.Elements)
-	serializeSheetLayoutGroupList(s, schemas.FreeFormLayoutConfiguration_Groups, v.Groups)
+	if v.Elements != nil {
+		serializeFreeFromLayoutElementList(s, schemas.FreeFormLayoutConfiguration_Elements, v.Elements)
+	}
+	if v.Groups != nil {
+		serializeSheetLayoutGroupList(s, schemas.FreeFormLayoutConfiguration_Groups, v.Groups)
+	}
 }
 func (v *FreeFormLayoutConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FreeFormLayoutConfiguration, func(s *smithy.Schema) error {
@@ -32977,7 +38231,9 @@ func (v *FreeFormLayoutElement) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Padding != nil {
 		s.WriteString(schemas.FreeFormLayoutElement_Padding, *v.Padding)
 	}
-	serializeSheetElementRenderingRuleList(s, schemas.FreeFormLayoutElement_RenderingRules, v.RenderingRules)
+	if v.RenderingRules != nil {
+		serializeSheetElementRenderingRuleList(s, schemas.FreeFormLayoutElement_RenderingRules, v.RenderingRules)
+	}
 	if v.SelectedBorderStyle != nil {
 		s.WriteStruct(schemas.FreeFormLayoutElement_SelectedBorderStyle)
 		v.SelectedBorderStyle.SerializeMembers(s)
@@ -33201,7 +38457,9 @@ func (v *FreeFormSectionLayoutConfiguration) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *FreeFormSectionLayoutConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFreeFromLayoutElementList(s, schemas.FreeFormSectionLayoutConfiguration_Elements, v.Elements)
+	if v.Elements != nil {
+		serializeFreeFromLayoutElementList(s, schemas.FreeFormSectionLayoutConfiguration_Elements, v.Elements)
+	}
 }
 func (v *FreeFormSectionLayoutConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FreeFormSectionLayoutConfiguration, func(s *smithy.Schema) error {
@@ -33234,8 +38492,12 @@ func (v *FunnelChartAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FunnelChartAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFunnelChartDimensionFieldList(s, schemas.FunnelChartAggregatedFieldWells_Category, v.Category)
-	serializeFunnelChartMeasureFieldList(s, schemas.FunnelChartAggregatedFieldWells_Values, v.Values)
+	if v.Category != nil {
+		serializeFunnelChartDimensionFieldList(s, schemas.FunnelChartAggregatedFieldWells_Category, v.Category)
+	}
+	if v.Values != nil {
+		serializeFunnelChartMeasureFieldList(s, schemas.FunnelChartAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *FunnelChartAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FunnelChartAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -33529,7 +38791,9 @@ func (v *FunnelChartSortConfiguration) SerializeMembers(s smithy.ShapeSerializer
 		v.CategoryItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.FunnelChartSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.FunnelChartSortConfiguration_CategorySort, v.CategorySort)
+	}
 }
 func (v *FunnelChartSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FunnelChartSortConfiguration, func(s *smithy.Schema) error {
@@ -33586,13 +38850,17 @@ func (v *FunnelChartVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FunnelChartVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.FunnelChartVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.FunnelChartVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.FunnelChartVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.FunnelChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.FunnelChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.FunnelChartVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -33726,7 +38994,9 @@ func (v *GaugeChartConditionalFormatting) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GaugeChartConditionalFormatting) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGaugeChartConditionalFormattingOptionList(s, schemas.GaugeChartConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	if v.ConditionalFormattingOptions != nil {
+		serializeGaugeChartConditionalFormattingOptionList(s, schemas.GaugeChartConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	}
 }
 func (v *GaugeChartConditionalFormatting) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GaugeChartConditionalFormatting, func(s *smithy.Schema) error {
@@ -33900,8 +39170,12 @@ func (v *GaugeChartFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GaugeChartFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMeasureFieldList(s, schemas.GaugeChartFieldWells_TargetValues, v.TargetValues)
-	serializeMeasureFieldList(s, schemas.GaugeChartFieldWells_Values, v.Values)
+	if v.TargetValues != nil {
+		serializeMeasureFieldList(s, schemas.GaugeChartFieldWells_TargetValues, v.TargetValues)
+	}
+	if v.Values != nil {
+		serializeMeasureFieldList(s, schemas.GaugeChartFieldWells_Values, v.Values)
+	}
 }
 func (v *GaugeChartFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GaugeChartFieldWells, func(s *smithy.Schema) error {
@@ -34080,7 +39354,9 @@ func (v *GaugeChartVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GaugeChartVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.GaugeChartVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.GaugeChartVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.GaugeChartVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
@@ -34287,7 +39563,9 @@ func (v *GeocodePreference) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GeocodePreference) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGeocodePreferenceValue(s, schemas.GeocodePreference_Preference, v.Preference)
+	if v.Preference != nil {
+		serializeGeocodePreferenceValue(s, schemas.GeocodePreference_Preference, v.Preference)
+	}
 	if v.RequestKey != nil {
 		s.WriteStruct(schemas.GeocodePreference_RequestKey)
 		v.RequestKey.SerializeMembers(s)
@@ -34445,7 +39723,9 @@ func (v *GeospatialCategoricalColor) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GeospatialCategoricalColor) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGeospatialCategoricalDataColorList(s, schemas.GeospatialCategoricalColor_CategoryDataColors, v.CategoryDataColors)
+	if v.CategoryDataColors != nil {
+		serializeGeospatialCategoricalDataColorList(s, schemas.GeospatialCategoricalColor_CategoryDataColors, v.CategoryDataColors)
+	}
 	if v.DefaultOpacity != nil {
 		s.WriteFloat64(schemas.GeospatialCategoricalColor_DefaultOpacity, *v.DefaultOpacity)
 	}
@@ -34703,7 +39983,9 @@ func (v *GeoSpatialColumnGroup) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GeoSpatialColumnGroup) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeColumnList(s, schemas.GeoSpatialColumnGroup_Columns, v.Columns)
+	if v.Columns != nil {
+		serializeColumnList(s, schemas.GeoSpatialColumnGroup_Columns, v.Columns)
+	}
 	if v.CountryCode != "" {
 		s.WriteString(schemas.GeoSpatialColumnGroup_CountryCode, string(v.CountryCode))
 	}
@@ -34868,7 +40150,9 @@ func (v *GeospatialGradientColor) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NullDataVisibility != "" {
 		s.WriteString(schemas.GeospatialGradientColor_NullDataVisibility, string(v.NullDataVisibility))
 	}
-	serializeGeospatialGradientStepColorList(s, schemas.GeospatialGradientColor_StepColors, v.StepColors)
+	if v.StepColors != nil {
+		serializeGeospatialGradientStepColorList(s, schemas.GeospatialGradientColor_StepColors, v.StepColors)
+	}
 }
 func (v *GeospatialGradientColor) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GeospatialGradientColor, func(s *smithy.Schema) error {
@@ -34950,7 +40234,9 @@ func (v *GeospatialHeatmapColorScale) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GeospatialHeatmapColorScale) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGeospatialHeatmapDataColorList(s, schemas.GeospatialHeatmapColorScale_Colors, v.Colors)
+	if v.Colors != nil {
+		serializeGeospatialHeatmapDataColorList(s, schemas.GeospatialHeatmapColorScale_Colors, v.Colors)
+	}
 }
 func (v *GeospatialHeatmapColorScale) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GeospatialHeatmapColorScale, func(s *smithy.Schema) error {
@@ -35047,8 +40333,12 @@ func (v *GeospatialLayerColorField) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GeospatialLayerColorField) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGeospatialLayerDimensionFieldList(s, schemas.GeospatialLayerColorField_ColorDimensionsFields, v.ColorDimensionsFields)
-	serializeGeospatialLayerMeasureFieldList(s, schemas.GeospatialLayerColorField_ColorValuesFields, v.ColorValuesFields)
+	if v.ColorDimensionsFields != nil {
+		serializeGeospatialLayerDimensionFieldList(s, schemas.GeospatialLayerColorField_ColorDimensionsFields, v.ColorDimensionsFields)
+	}
+	if v.ColorValuesFields != nil {
+		serializeGeospatialLayerMeasureFieldList(s, schemas.GeospatialLayerColorField_ColorValuesFields, v.ColorValuesFields)
+	}
 }
 func (v *GeospatialLayerColorField) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GeospatialLayerColorField, func(s *smithy.Schema) error {
@@ -35159,7 +40449,9 @@ func (v *GeospatialLayerItem) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GeospatialLayerItem) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLayerCustomActionList(s, schemas.GeospatialLayerItem_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeLayerCustomActionList(s, schemas.GeospatialLayerItem_Actions, v.Actions)
+	}
 	if v.DataSource != nil {
 		s.WriteStruct(schemas.GeospatialLayerItem_DataSource)
 		v.DataSource.SerializeMembers(s)
@@ -35326,7 +40618,9 @@ func (v *GeospatialLayerMapConfiguration) SerializeMembers(s smithy.ShapeSeriali
 		v.Legend.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeGeospatialMapLayerList(s, schemas.GeospatialLayerMapConfiguration_MapLayers, v.MapLayers)
+	if v.MapLayers != nil {
+		serializeGeospatialMapLayerList(s, schemas.GeospatialLayerMapConfiguration_MapLayers, v.MapLayers)
+	}
 	if v.MapState != nil {
 		s.WriteStruct(schemas.GeospatialLayerMapConfiguration_MapState)
 		v.MapState.SerializeMembers(s)
@@ -35527,9 +40821,15 @@ func (v *GeospatialMapAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *GeospatialMapAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionFieldList(s, schemas.GeospatialMapAggregatedFieldWells_Colors, v.Colors)
-	serializeDimensionFieldList(s, schemas.GeospatialMapAggregatedFieldWells_Geospatial, v.Geospatial)
-	serializeMeasureFieldList(s, schemas.GeospatialMapAggregatedFieldWells_Values, v.Values)
+	if v.Colors != nil {
+		serializeDimensionFieldList(s, schemas.GeospatialMapAggregatedFieldWells_Colors, v.Colors)
+	}
+	if v.Geospatial != nil {
+		serializeDimensionFieldList(s, schemas.GeospatialMapAggregatedFieldWells_Geospatial, v.Geospatial)
+	}
+	if v.Values != nil {
+		serializeMeasureFieldList(s, schemas.GeospatialMapAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *GeospatialMapAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GeospatialMapAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -35874,14 +41174,20 @@ func (v *GeospatialMapVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GeospatialMapVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.GeospatialMapVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.GeospatialMapVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.GeospatialMapVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.GeospatialMapVisual_ColumnHierarchies, v.ColumnHierarchies)
-	serializeGeocodePreferenceList(s, schemas.GeospatialMapVisual_GeocodingPreferences, v.GeocodingPreferences)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.GeospatialMapVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
+	if v.GeocodingPreferences != nil {
+		serializeGeocodePreferenceList(s, schemas.GeospatialMapVisual_GeocodingPreferences, v.GeocodingPreferences)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.GeospatialMapVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -36491,7 +41797,9 @@ func (v *Governance) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Governance) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDefaultCategoryEffectsMap(s, schemas.Governance_DefaultCategoryEffects, v.DefaultCategoryEffects)
+	if v.DefaultCategoryEffects != nil {
+		serializeDefaultCategoryEffectsMap(s, schemas.Governance_DefaultCategoryEffects, v.DefaultCategoryEffects)
+	}
 }
 func (v *Governance) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Governance, func(s *smithy.Schema) error {
@@ -36519,7 +41827,9 @@ func (v *GradientColor) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GradientColor) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGradientStopList(s, schemas.GradientColor_Stops, v.Stops)
+	if v.Stops != nil {
+		serializeGradientStopList(s, schemas.GradientColor_Stops, v.Stops)
+	}
 }
 func (v *GradientColor) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GradientColor, func(s *smithy.Schema) error {
@@ -36641,7 +41951,9 @@ func (v *GridLayoutConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CanvasSizeOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeGridLayoutElementList(s, schemas.GridLayoutConfiguration_Elements, v.Elements)
+	if v.Elements != nil {
+		serializeGridLayoutElementList(s, schemas.GridLayoutConfiguration_Elements, v.Elements)
+	}
 }
 func (v *GridLayoutConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GridLayoutConfiguration, func(s *smithy.Schema) error {
@@ -37306,9 +42618,15 @@ func (v *HeatMapAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *HeatMapAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeHeatMapDimensionFieldList(s, schemas.HeatMapAggregatedFieldWells_Columns, v.Columns)
-	serializeHeatMapDimensionFieldList(s, schemas.HeatMapAggregatedFieldWells_Rows, v.Rows)
-	serializeHeatMapMeasureFieldList(s, schemas.HeatMapAggregatedFieldWells_Values, v.Values)
+	if v.Columns != nil {
+		serializeHeatMapDimensionFieldList(s, schemas.HeatMapAggregatedFieldWells_Columns, v.Columns)
+	}
+	if v.Rows != nil {
+		serializeHeatMapDimensionFieldList(s, schemas.HeatMapAggregatedFieldWells_Rows, v.Rows)
+	}
+	if v.Values != nil {
+		serializeHeatMapMeasureFieldList(s, schemas.HeatMapAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *HeatMapAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.HeatMapAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -37534,13 +42852,17 @@ func (v *HeatMapSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.HeatMapColumnItemsLimitConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.HeatMapSortConfiguration_HeatMapColumnSort, v.HeatMapColumnSort)
+	if v.HeatMapColumnSort != nil {
+		serializeFieldSortOptionsList(s, schemas.HeatMapSortConfiguration_HeatMapColumnSort, v.HeatMapColumnSort)
+	}
 	if v.HeatMapRowItemsLimitConfiguration != nil {
 		s.WriteStruct(schemas.HeatMapSortConfiguration_HeatMapRowItemsLimitConfiguration)
 		v.HeatMapRowItemsLimitConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.HeatMapSortConfiguration_HeatMapRowSort, v.HeatMapRowSort)
+	if v.HeatMapRowSort != nil {
+		serializeFieldSortOptionsList(s, schemas.HeatMapSortConfiguration_HeatMapRowSort, v.HeatMapRowSort)
+	}
 }
 func (v *HeatMapSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.HeatMapSortConfiguration, func(s *smithy.Schema) error {
@@ -37602,13 +42924,17 @@ func (v *HeatMapVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *HeatMapVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.HeatMapVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.HeatMapVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.HeatMapVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.HeatMapVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.HeatMapVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.HeatMapVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -37653,6 +42979,617 @@ func (v *HeatMapVisual) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A HierarchyFilter filters data by drilling down through an ordered list of
+// columns. Each level in the list narrows the data by one column, and the selected
+// values at each level determine which values are available at the next.
+type HierarchyFilter struct {
+
+	// The column that anchors the filter. This column determines the dataset that the
+	// whole filter applies to, so every column in HierarchyLevels and in HierarchyTree
+	// must belong to the same dataset.
+	//
+	// This member is required.
+	Column *ColumnIdentifier
+
+	// An identifier that uniquely identifies a filter within a dashboard, analysis,
+	// or template.
+	//
+	// This member is required.
+	FilterId *string
+
+	// The ordered list of columns that defines the drill-down path of the filter. The
+	// first level is the top of the hierarchy. You can specify a maximum of 5 levels.
+	//
+	// This member is required.
+	HierarchyLevels []HierarchyFilterLevel
+
+	// Determines whether the values selected in HierarchyTree are kept or removed.
+	// Choose one of the following options:
+	//
+	//   - INCLUDE : Keep only the selected values.
+	//
+	//   - EXCLUDE : Remove the selected values.
+	//
+	// This member is required.
+	MatchOperator HierarchyFilterMatchOperator
+
+	// This option determines how null values should be treated when filtering data.
+	//
+	//   - ALL_VALUES : Include null values in filtered results.
+	//
+	//   - NULLS_ONLY : Only include null values in filtered results.
+	//
+	//   - NON_NULLS_ONLY : Exclude null values from filtered results.
+	//
+	// This member is required.
+	NullOption FilterNullOption
+
+	// The default configurations for the associated controls. This applies only for
+	// filters that are scoped to multiple sheets.
+	DefaultFilterControlConfiguration *DefaultFilterControlConfiguration
+
+	// The tree of selected values for the filter. Each node records the values that
+	// are selected at one level of the hierarchy, and its children record the
+	// selections beneath those values. Omit this attribute to define the drill-down
+	// path without restricting any values.
+	HierarchyTree *HierarchyFilterNode
+
+	noSmithyDocumentSerde
+}
+
+func (v *HierarchyFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HierarchyFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HierarchyFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Column != nil {
+		s.WriteStruct(schemas.HierarchyFilter_Column)
+		v.Column.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DefaultFilterControlConfiguration != nil {
+		s.WriteStruct(schemas.HierarchyFilter_DefaultFilterControlConfiguration)
+		v.DefaultFilterControlConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FilterId != nil {
+		s.WriteString(schemas.HierarchyFilter_FilterId, *v.FilterId)
+	}
+	if v.HierarchyLevels != nil {
+		serializeHierarchyFilterLevelList(s, schemas.HierarchyFilter_HierarchyLevels, v.HierarchyLevels)
+	}
+	if v.HierarchyTree != nil {
+		s.WriteStruct(schemas.HierarchyFilter_HierarchyTree)
+		v.HierarchyTree.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MatchOperator != "" {
+		s.WriteString(schemas.HierarchyFilter_MatchOperator, string(v.MatchOperator))
+	}
+	if v.NullOption != "" {
+		s.WriteString(schemas.HierarchyFilter_NullOption, string(v.NullOption))
+	}
+}
+func (v *HierarchyFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HierarchyFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HierarchyFilter_Column:
+			v.Column = &ColumnIdentifier{}
+			return v.Column.Deserialize(d)
+		case schemas.HierarchyFilter_DefaultFilterControlConfiguration:
+			v.DefaultFilterControlConfiguration = &DefaultFilterControlConfiguration{}
+			return v.DefaultFilterControlConfiguration.Deserialize(d)
+		case schemas.HierarchyFilter_FilterId:
+			v.FilterId = new(string)
+			return d.ReadString(schemas.HierarchyFilter_FilterId, v.FilterId)
+		case schemas.HierarchyFilter_HierarchyLevels:
+			return deserializeHierarchyFilterLevelList(d, schemas.HierarchyFilter_HierarchyLevels, &v.HierarchyLevels)
+		case schemas.HierarchyFilter_HierarchyTree:
+			v.HierarchyTree = &HierarchyFilterNode{}
+			return v.HierarchyTree.Deserialize(d)
+		case schemas.HierarchyFilter_MatchOperator:
+			var ev string
+			if err := d.ReadString(schemas.HierarchyFilter_MatchOperator, &ev); err != nil {
+				return err
+			}
+			v.MatchOperator = HierarchyFilterMatchOperator(ev)
+			return nil
+		case schemas.HierarchyFilter_NullOption:
+			var ev string
+			if err := d.ReadString(schemas.HierarchyFilter_NullOption, &ev); err != nil {
+				return err
+			}
+			v.NullOption = FilterNullOption(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A control from a hierarchy filter that displays the hierarchy as a dropdown
+// list. You can expand a value to see and select the values beneath it, and select
+// either a single value or multiple values.
+type HierarchyFilterDropDownControl struct {
+
+	// The ID of the HierarchyFilterDropDownControl .
+	//
+	// This member is required.
+	FilterControlId *string
+
+	// The source filter ID of the HierarchyFilterDropDownControl . This must be the
+	// FilterId of a HierarchyFilter .
+	//
+	// This member is required.
+	SourceFilterId *string
+
+	// The visibility configuration of the Apply button on a
+	// HierarchyFilterDropDownControl .
+	CommitMode CommitMode
+
+	// The sort configuration for the values displayed in the control. Only one sort
+	// configuration can be applied per control.
+	ControlSortConfigurations []ControlSortConfiguration
+
+	// The title text format configuration for the control.
+	ControlTitleFormatText *ControlTitleFormatText
+
+	// The display options of a control.
+	DisplayOptions *HierarchyFilterDropDownControlDisplayOptions
+
+	// The title of the HierarchyFilterDropDownControl .
+	Title *string
+
+	// The type of the HierarchyFilterDropDownControl . Choose one of the following
+	// options:
+	//
+	//   - MULTI_SELECT : The user can select multiple entries from a dropdown menu.
+	//
+	//   - SINGLE_SELECT : The user can select a single entry from a dropdown menu.
+	Type SheetControlListType
+
+	noSmithyDocumentSerde
+}
+
+func (v *HierarchyFilterDropDownControl) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HierarchyFilterDropDownControl)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HierarchyFilterDropDownControl) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommitMode != "" {
+		s.WriteString(schemas.HierarchyFilterDropDownControl_CommitMode, string(v.CommitMode))
+	}
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.HierarchyFilterDropDownControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
+	if v.ControlTitleFormatText != nil {
+		s.WriteStruct(schemas.HierarchyFilterDropDownControl_ControlTitleFormatText)
+		v.ControlTitleFormatText.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DisplayOptions != nil {
+		s.WriteStruct(schemas.HierarchyFilterDropDownControl_DisplayOptions)
+		v.DisplayOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FilterControlId != nil {
+		s.WriteString(schemas.HierarchyFilterDropDownControl_FilterControlId, *v.FilterControlId)
+	}
+	if v.SourceFilterId != nil {
+		s.WriteString(schemas.HierarchyFilterDropDownControl_SourceFilterId, *v.SourceFilterId)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.HierarchyFilterDropDownControl_Title, *v.Title)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.HierarchyFilterDropDownControl_Type, string(v.Type))
+	}
+}
+func (v *HierarchyFilterDropDownControl) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HierarchyFilterDropDownControl, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HierarchyFilterDropDownControl_CommitMode:
+			var ev string
+			if err := d.ReadString(schemas.HierarchyFilterDropDownControl_CommitMode, &ev); err != nil {
+				return err
+			}
+			v.CommitMode = CommitMode(ev)
+			return nil
+		case schemas.HierarchyFilterDropDownControl_ControlSortConfigurations:
+			return deserializeControlSortConfigurationList(d, schemas.HierarchyFilterDropDownControl_ControlSortConfigurations, &v.ControlSortConfigurations)
+		case schemas.HierarchyFilterDropDownControl_ControlTitleFormatText:
+			v.ControlTitleFormatText = &ControlTitleFormatText{}
+			return v.ControlTitleFormatText.Deserialize(d)
+		case schemas.HierarchyFilterDropDownControl_DisplayOptions:
+			v.DisplayOptions = &HierarchyFilterDropDownControlDisplayOptions{}
+			return v.DisplayOptions.Deserialize(d)
+		case schemas.HierarchyFilterDropDownControl_FilterControlId:
+			v.FilterControlId = new(string)
+			return d.ReadString(schemas.HierarchyFilterDropDownControl_FilterControlId, v.FilterControlId)
+		case schemas.HierarchyFilterDropDownControl_SourceFilterId:
+			v.SourceFilterId = new(string)
+			return d.ReadString(schemas.HierarchyFilterDropDownControl_SourceFilterId, v.SourceFilterId)
+		case schemas.HierarchyFilterDropDownControl_Title:
+			v.Title = new(string)
+			return d.ReadString(schemas.HierarchyFilterDropDownControl_Title, v.Title)
+		case schemas.HierarchyFilterDropDownControl_Type:
+			var ev string
+			if err := d.ReadString(schemas.HierarchyFilterDropDownControl_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = SheetControlListType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The display options of a control.
+type HierarchyFilterDropDownControlDisplayOptions struct {
+
+	// The configuration of info icon label options.
+	InfoIconLabelOptions *SheetControlInfoIconLabelOptions
+
+	// The options to configure the title visibility, name, and font size.
+	TitleOptions *LabelOptions
+
+	noSmithyDocumentSerde
+}
+
+func (v *HierarchyFilterDropDownControlDisplayOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HierarchyFilterDropDownControlDisplayOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HierarchyFilterDropDownControlDisplayOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InfoIconLabelOptions != nil {
+		s.WriteStruct(schemas.HierarchyFilterDropDownControlDisplayOptions_InfoIconLabelOptions)
+		v.InfoIconLabelOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TitleOptions != nil {
+		s.WriteStruct(schemas.HierarchyFilterDropDownControlDisplayOptions_TitleOptions)
+		v.TitleOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *HierarchyFilterDropDownControlDisplayOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HierarchyFilterDropDownControlDisplayOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HierarchyFilterDropDownControlDisplayOptions_InfoIconLabelOptions:
+			v.InfoIconLabelOptions = &SheetControlInfoIconLabelOptions{}
+			return v.InfoIconLabelOptions.Deserialize(d)
+		case schemas.HierarchyFilterDropDownControlDisplayOptions_TitleOptions:
+			v.TitleOptions = &LabelOptions{}
+			return v.TitleOptions.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// One level of the drill-down path of a HierarchyFilter .
+type HierarchyFilterLevel struct {
+
+	// The column that this level of the hierarchy drills down by. This column must
+	// belong to the same dataset as HierarchyFilter$Column .
+	//
+	// This member is required.
+	Column *ColumnIdentifier
+
+	noSmithyDocumentSerde
+}
+
+func (v *HierarchyFilterLevel) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HierarchyFilterLevel)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HierarchyFilterLevel) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Column != nil {
+		s.WriteStruct(schemas.HierarchyFilterLevel_Column)
+		v.Column.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *HierarchyFilterLevel) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HierarchyFilterLevel, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HierarchyFilterLevel_Column:
+			v.Column = &ColumnIdentifier{}
+			return v.Column.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A control from a hierarchy filter that displays the hierarchy as a list. You
+// can expand a value to see and select the values beneath it, and select either a
+// single value or multiple values.
+type HierarchyFilterListControl struct {
+
+	// The ID of the HierarchyFilterListControl .
+	//
+	// This member is required.
+	FilterControlId *string
+
+	// The source filter ID of the HierarchyFilterListControl . This must be the
+	// FilterId of a HierarchyFilter .
+	//
+	// This member is required.
+	SourceFilterId *string
+
+	// The visibility configuration of the Apply button on a HierarchyFilterListControl
+	// .
+	CommitMode CommitMode
+
+	// The sort configuration for the values displayed in the control. Only one sort
+	// configuration can be applied per control.
+	ControlSortConfigurations []ControlSortConfiguration
+
+	// The title text format configuration for the control.
+	ControlTitleFormatText *ControlTitleFormatText
+
+	// The display options of a control.
+	DisplayOptions *HierarchyFilterListControlDisplayOptions
+
+	// The title of the HierarchyFilterListControl .
+	Title *string
+
+	// The type of the HierarchyFilterListControl . Choose one of the following options:
+	//
+	//   - MULTI_SELECT : The user can select multiple entries from the list.
+	//
+	//   - SINGLE_SELECT : The user can select a single entry from the list.
+	Type SheetControlListType
+
+	noSmithyDocumentSerde
+}
+
+func (v *HierarchyFilterListControl) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HierarchyFilterListControl)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HierarchyFilterListControl) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommitMode != "" {
+		s.WriteString(schemas.HierarchyFilterListControl_CommitMode, string(v.CommitMode))
+	}
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.HierarchyFilterListControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
+	if v.ControlTitleFormatText != nil {
+		s.WriteStruct(schemas.HierarchyFilterListControl_ControlTitleFormatText)
+		v.ControlTitleFormatText.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DisplayOptions != nil {
+		s.WriteStruct(schemas.HierarchyFilterListControl_DisplayOptions)
+		v.DisplayOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FilterControlId != nil {
+		s.WriteString(schemas.HierarchyFilterListControl_FilterControlId, *v.FilterControlId)
+	}
+	if v.SourceFilterId != nil {
+		s.WriteString(schemas.HierarchyFilterListControl_SourceFilterId, *v.SourceFilterId)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.HierarchyFilterListControl_Title, *v.Title)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.HierarchyFilterListControl_Type, string(v.Type))
+	}
+}
+func (v *HierarchyFilterListControl) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HierarchyFilterListControl, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HierarchyFilterListControl_CommitMode:
+			var ev string
+			if err := d.ReadString(schemas.HierarchyFilterListControl_CommitMode, &ev); err != nil {
+				return err
+			}
+			v.CommitMode = CommitMode(ev)
+			return nil
+		case schemas.HierarchyFilterListControl_ControlSortConfigurations:
+			return deserializeControlSortConfigurationList(d, schemas.HierarchyFilterListControl_ControlSortConfigurations, &v.ControlSortConfigurations)
+		case schemas.HierarchyFilterListControl_ControlTitleFormatText:
+			v.ControlTitleFormatText = &ControlTitleFormatText{}
+			return v.ControlTitleFormatText.Deserialize(d)
+		case schemas.HierarchyFilterListControl_DisplayOptions:
+			v.DisplayOptions = &HierarchyFilterListControlDisplayOptions{}
+			return v.DisplayOptions.Deserialize(d)
+		case schemas.HierarchyFilterListControl_FilterControlId:
+			v.FilterControlId = new(string)
+			return d.ReadString(schemas.HierarchyFilterListControl_FilterControlId, v.FilterControlId)
+		case schemas.HierarchyFilterListControl_SourceFilterId:
+			v.SourceFilterId = new(string)
+			return d.ReadString(schemas.HierarchyFilterListControl_SourceFilterId, v.SourceFilterId)
+		case schemas.HierarchyFilterListControl_Title:
+			v.Title = new(string)
+			return d.ReadString(schemas.HierarchyFilterListControl_Title, v.Title)
+		case schemas.HierarchyFilterListControl_Type:
+			var ev string
+			if err := d.ReadString(schemas.HierarchyFilterListControl_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = SheetControlListType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The display options of a control.
+type HierarchyFilterListControlDisplayOptions struct {
+
+	// The configuration of info icon label options.
+	InfoIconLabelOptions *SheetControlInfoIconLabelOptions
+
+	// The configuration of the search options in a hierarchy list control.
+	SearchOptions *HierarchyFilterListControlSearchOptions
+
+	// The options to configure the title visibility, name, and font size.
+	TitleOptions *LabelOptions
+
+	noSmithyDocumentSerde
+}
+
+func (v *HierarchyFilterListControlDisplayOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HierarchyFilterListControlDisplayOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HierarchyFilterListControlDisplayOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InfoIconLabelOptions != nil {
+		s.WriteStruct(schemas.HierarchyFilterListControlDisplayOptions_InfoIconLabelOptions)
+		v.InfoIconLabelOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SearchOptions != nil {
+		s.WriteStruct(schemas.HierarchyFilterListControlDisplayOptions_SearchOptions)
+		v.SearchOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TitleOptions != nil {
+		s.WriteStruct(schemas.HierarchyFilterListControlDisplayOptions_TitleOptions)
+		v.TitleOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *HierarchyFilterListControlDisplayOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HierarchyFilterListControlDisplayOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HierarchyFilterListControlDisplayOptions_InfoIconLabelOptions:
+			v.InfoIconLabelOptions = &SheetControlInfoIconLabelOptions{}
+			return v.InfoIconLabelOptions.Deserialize(d)
+		case schemas.HierarchyFilterListControlDisplayOptions_SearchOptions:
+			v.SearchOptions = &HierarchyFilterListControlSearchOptions{}
+			return v.SearchOptions.Deserialize(d)
+		case schemas.HierarchyFilterListControlDisplayOptions_TitleOptions:
+			v.TitleOptions = &LabelOptions{}
+			return v.TitleOptions.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration of the search options in a hierarchy list control.
+type HierarchyFilterListControlSearchOptions struct {
+
+	// The visibility configuration of the search options in a hierarchy list control.
+	Visibility Visibility
+
+	noSmithyDocumentSerde
+}
+
+func (v *HierarchyFilterListControlSearchOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HierarchyFilterListControlSearchOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HierarchyFilterListControlSearchOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Visibility != "" {
+		s.WriteString(schemas.HierarchyFilterListControlSearchOptions_Visibility, string(v.Visibility))
+	}
+}
+func (v *HierarchyFilterListControlSearchOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HierarchyFilterListControlSearchOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HierarchyFilterListControlSearchOptions_Visibility:
+			var ev string
+			if err := d.ReadString(schemas.HierarchyFilterListControlSearchOptions_Visibility, &ev); err != nil {
+				return err
+			}
+			v.Visibility = Visibility(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A node in the selection tree of a HierarchyFilter . Each node records the values
+// that are selected at one level of the hierarchy. Nodes nest through Children to
+// record selections at deeper levels.
+//
+// The tree cannot be deeper than the number of levels declared in HierarchyLevels
+// . A tree can be a maximum of 5 levels deep, and a node can have a maximum of
+// 1,000 children.
+type HierarchyFilterNode struct {
+
+	// The column that this node selects values from. This column must match the
+	// column of the corresponding level in HierarchyFilter$HierarchyLevels . The node
+	// at depth 1 must match the first level, the node at depth 2 must match the second
+	// level, and so on.
+	//
+	// This member is required.
+	Column *ColumnIdentifier
+
+	// The nodes that record the selections at the next level of the hierarchy. You
+	// can specify a maximum of 1,000 children per node.
+	Children []HierarchyFilterNode
+
+	// The values that are selected at this level of the hierarchy. You can specify a
+	// maximum of 2,000 values per node.
+	HierarchyValues []string
+
+	// The value in the parent node's HierarchyValues that this node belongs to. When
+	// a parent selects several values, each of its children repeats one of them here
+	// to identify which branch of the hierarchy that child describes.
+	//
+	// Omit this attribute on the root node of HierarchyTree , which has no parent.
+	ParentValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HierarchyFilterNode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HierarchyFilterNode)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HierarchyFilterNode) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Children != nil {
+		serializeHierarchyFilterNodeList(s, schemas.HierarchyFilterNode_Children, v.Children)
+	}
+	if v.Column != nil {
+		s.WriteStruct(schemas.HierarchyFilterNode_Column)
+		v.Column.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HierarchyValues != nil {
+		serializeHierarchyValuesList(s, schemas.HierarchyFilterNode_HierarchyValues, v.HierarchyValues)
+	}
+	if v.ParentValue != nil {
+		s.WriteString(schemas.HierarchyFilterNode_ParentValue, *v.ParentValue)
+	}
+}
+func (v *HierarchyFilterNode) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HierarchyFilterNode, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HierarchyFilterNode_Children:
+			return deserializeHierarchyFilterNodeList(d, schemas.HierarchyFilterNode_Children, &v.Children)
+		case schemas.HierarchyFilterNode_Column:
+			v.Column = &ColumnIdentifier{}
+			return v.Column.Deserialize(d)
+		case schemas.HierarchyFilterNode_HierarchyValues:
+			return deserializeHierarchyValuesList(d, schemas.HierarchyFilterNode_HierarchyValues, &v.HierarchyValues)
+		case schemas.HierarchyFilterNode_ParentValue:
+			v.ParentValue = new(string)
+			return d.ReadString(schemas.HierarchyFilterNode_ParentValue, v.ParentValue)
+		}
+		return nil
+	})
+}
+
 // The field well configuration of a histogram.
 type HistogramAggregatedFieldWells struct {
 
@@ -37670,7 +43607,9 @@ func (v *HistogramAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *HistogramAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeHistogramMeasureFieldList(s, schemas.HistogramAggregatedFieldWells_Values, v.Values)
+	if v.Values != nil {
+		serializeHistogramMeasureFieldList(s, schemas.HistogramAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *HistogramAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.HistogramAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -37941,7 +43880,9 @@ func (v *HistogramVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *HistogramVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.HistogramVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.HistogramVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.HistogramVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
@@ -38068,7 +44009,9 @@ func (v *IAMPolicyAssignment) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AwsAccountId != nil {
 		s.WriteString(schemas.IAMPolicyAssignment_AwsAccountId, *v.AwsAccountId)
 	}
-	serializeIdentityMap(s, schemas.IAMPolicyAssignment_Identities, v.Identities)
+	if v.Identities != nil {
+		serializeIdentityMap(s, schemas.IAMPolicyAssignment_Identities, v.Identities)
+	}
 	if v.PolicyArn != nil {
 		s.WriteString(schemas.IAMPolicyAssignment_PolicyArn, *v.PolicyArn)
 	}
@@ -38146,6 +44089,41 @@ func (v *IAMPolicyAssignmentSummary) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// A trusted token issuer configuration. When you provide it, Quick Sight
+// authenticates the user with the external IdP and then exchanges the token with
+// IAM Identity Center through the specified trusted token issuer.
+type IdcTrustedTokenIssuerConfig struct {
+
+	// The ARN of the trusted token issuer in IAM Identity Center.
+	//
+	// This member is required.
+	IdcTrustedTokenIssuerArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdcTrustedTokenIssuerConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdcTrustedTokenIssuerConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdcTrustedTokenIssuerConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdcTrustedTokenIssuerArn != nil {
+		s.WriteString(schemas.IdcTrustedTokenIssuerConfig_IdcTrustedTokenIssuerArn, *v.IdcTrustedTokenIssuerArn)
+	}
+}
+func (v *IdcTrustedTokenIssuerConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdcTrustedTokenIssuerConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdcTrustedTokenIssuerConfig_IdcTrustedTokenIssuerArn:
+			v.IdcTrustedTokenIssuerArn = new(string)
+			return d.ReadString(schemas.IdcTrustedTokenIssuerConfig_IdcTrustedTokenIssuerArn, v.IdcTrustedTokenIssuerArn)
+		}
+		return nil
+	})
+}
+
 // The definition for the identifier.
 type Identifier struct {
 
@@ -38211,6 +44189,473 @@ func (v *IdentityCenterConfiguration) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
+// The identity provider configuration of an access control application.
+type IdpAuthorizingConfig struct {
+
+	// How users of the access control application are authenticated.
+	//
+	// This member is required.
+	IdpAuthorizingType IdpAuthorizingType
+
+	// A trusted token issuer configuration. When you provide it, Quick Sight
+	// authenticates the user with the external IdP and then exchanges the token with
+	// IAM Identity Center through the specified trusted token issuer. You can't change
+	// it after the application is created.
+	IdcTrustedTokenIssuerConfiguration *IdcTrustedTokenIssuerConfig
+
+	// The details of the external IdP configuration. This is present when the
+	// IdpAuthorizingType is EXTERNAL_IDP_PUBLIC_AUTH_CODE or
+	// EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE .
+	IdpAuthorizingConfigurationDetail IdpAuthorizingConfigurationDetail
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdpAuthorizingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdpAuthorizingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdcTrustedTokenIssuerConfiguration != nil {
+		s.WriteStruct(schemas.IdpAuthorizingConfig_IdcTrustedTokenIssuerConfiguration)
+		v.IdcTrustedTokenIssuerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IdpAuthorizingConfigurationDetail != nil {
+		serializeIdpAuthorizingConfigurationDetail(s, schemas.IdpAuthorizingConfig_IdpAuthorizingConfigurationDetail, v.IdpAuthorizingConfigurationDetail)
+	}
+	if v.IdpAuthorizingType != "" {
+		s.WriteString(schemas.IdpAuthorizingConfig_IdpAuthorizingType, string(v.IdpAuthorizingType))
+	}
+}
+func (v *IdpAuthorizingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdpAuthorizingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdpAuthorizingConfig_IdcTrustedTokenIssuerConfiguration:
+			v.IdcTrustedTokenIssuerConfiguration = &IdcTrustedTokenIssuerConfig{}
+			return v.IdcTrustedTokenIssuerConfiguration.Deserialize(d)
+		case schemas.IdpAuthorizingConfig_IdpAuthorizingConfigurationDetail:
+			return deserializeIdpAuthorizingConfigurationDetail(d, schemas.IdpAuthorizingConfig_IdpAuthorizingConfigurationDetail, &v.IdpAuthorizingConfigurationDetail)
+		case schemas.IdpAuthorizingConfig_IdpAuthorizingType:
+			var ev string
+			if err := d.ReadString(schemas.IdpAuthorizingConfig_IdpAuthorizingType, &ev); err != nil {
+				return err
+			}
+			v.IdpAuthorizingType = IdpAuthorizingType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The identity provider configuration for a new access control application.
+type IdpAuthorizingConfigInput struct {
+
+	// How users of the access control application are authenticated.
+	//
+	// This member is required.
+	IdpAuthorizingType IdpAuthorizingType
+
+	// A trusted token issuer configuration. When you provide it, Quick Sight
+	// authenticates the user with the external IdP and then exchanges the token with
+	// IAM Identity Center through the specified trusted token issuer. You can't change
+	// it after the application is created.
+	//
+	// This is required when the application uses an external IdP and its namespace
+	// uses IAM Identity Center.
+	IdcTrustedTokenIssuerConfiguration *IdcTrustedTokenIssuerConfig
+
+	// The details of the external IdP configuration. This is present when the
+	// IdpAuthorizingType is EXTERNAL_IDP_PUBLIC_AUTH_CODE or
+	// EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE .
+	IdpAuthorizingConfigurationDetailInput IdpAuthorizingConfigurationDetailInput
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdpAuthorizingConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdpAuthorizingConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdcTrustedTokenIssuerConfiguration != nil {
+		s.WriteStruct(schemas.IdpAuthorizingConfigInput_IdcTrustedTokenIssuerConfiguration)
+		v.IdcTrustedTokenIssuerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IdpAuthorizingConfigurationDetailInput != nil {
+		serializeIdpAuthorizingConfigurationDetailInput(s, schemas.IdpAuthorizingConfigInput_IdpAuthorizingConfigurationDetailInput, v.IdpAuthorizingConfigurationDetailInput)
+	}
+	if v.IdpAuthorizingType != "" {
+		s.WriteString(schemas.IdpAuthorizingConfigInput_IdpAuthorizingType, string(v.IdpAuthorizingType))
+	}
+}
+func (v *IdpAuthorizingConfigInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdpAuthorizingConfigInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdpAuthorizingConfigInput_IdcTrustedTokenIssuerConfiguration:
+			v.IdcTrustedTokenIssuerConfiguration = &IdcTrustedTokenIssuerConfig{}
+			return v.IdcTrustedTokenIssuerConfiguration.Deserialize(d)
+		case schemas.IdpAuthorizingConfigInput_IdpAuthorizingConfigurationDetailInput:
+			return deserializeIdpAuthorizingConfigurationDetailInput(d, schemas.IdpAuthorizingConfigInput_IdpAuthorizingConfigurationDetailInput, &v.IdpAuthorizingConfigurationDetailInput)
+		case schemas.IdpAuthorizingConfigInput_IdpAuthorizingType:
+			var ev string
+			if err := d.ReadString(schemas.IdpAuthorizingConfigInput_IdpAuthorizingType, &ev); err != nil {
+				return err
+			}
+			v.IdpAuthorizingType = IdpAuthorizingType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A summary of the identity provider configuration of an access control
+// application.
+type IdpAuthorizingConfigSummary struct {
+
+	// How users of the access control application are authenticated.
+	//
+	// This member is required.
+	IdpAuthorizingType IdpAuthorizingType
+
+	// A trusted token issuer configuration. When you provide it, Quick Sight
+	// authenticates the user with the external IdP and then exchanges the token with
+	// IAM Identity Center through the specified trusted token issuer. You can't change
+	// it after the application is created.
+	IdcTrustedTokenIssuerConfiguration *IdcTrustedTokenIssuerConfig
+
+	// The details of the external IdP configuration. This is present when the
+	// IdpAuthorizingType is EXTERNAL_IDP_PUBLIC_AUTH_CODE or
+	// EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE .
+	IdpAuthorizingConfigurationSummaryDetail IdpAuthorizingConfigurationSummaryDetail
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdpAuthorizingConfigSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdpAuthorizingConfigSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdcTrustedTokenIssuerConfiguration != nil {
+		s.WriteStruct(schemas.IdpAuthorizingConfigSummary_IdcTrustedTokenIssuerConfiguration)
+		v.IdcTrustedTokenIssuerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IdpAuthorizingConfigurationSummaryDetail != nil {
+		serializeIdpAuthorizingConfigurationSummaryDetail(s, schemas.IdpAuthorizingConfigSummary_IdpAuthorizingConfigurationSummaryDetail, v.IdpAuthorizingConfigurationSummaryDetail)
+	}
+	if v.IdpAuthorizingType != "" {
+		s.WriteString(schemas.IdpAuthorizingConfigSummary_IdpAuthorizingType, string(v.IdpAuthorizingType))
+	}
+}
+func (v *IdpAuthorizingConfigSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdpAuthorizingConfigSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdpAuthorizingConfigSummary_IdcTrustedTokenIssuerConfiguration:
+			v.IdcTrustedTokenIssuerConfiguration = &IdcTrustedTokenIssuerConfig{}
+			return v.IdcTrustedTokenIssuerConfiguration.Deserialize(d)
+		case schemas.IdpAuthorizingConfigSummary_IdpAuthorizingConfigurationSummaryDetail:
+			return deserializeIdpAuthorizingConfigurationSummaryDetail(d, schemas.IdpAuthorizingConfigSummary_IdpAuthorizingConfigurationSummaryDetail, &v.IdpAuthorizingConfigurationSummaryDetail)
+		case schemas.IdpAuthorizingConfigSummary_IdpAuthorizingType:
+			var ev string
+			if err := d.ReadString(schemas.IdpAuthorizingConfigSummary_IdpAuthorizingType, &ev); err != nil {
+				return err
+			}
+			v.IdpAuthorizingType = IdpAuthorizingType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The identity provider settings to update. To manage client secrets, use the
+// client secret operations instead.
+type IdpAuthorizingConfigUpdateInput struct {
+
+	// How users of the access control application are authenticated.
+	//
+	// This member is required.
+	IdpAuthorizingType IdpAuthorizingType
+
+	// A trusted token issuer configuration. When you provide it, Quick Sight
+	// authenticates the user with the external IdP and then exchanges the token with
+	// IAM Identity Center through the specified trusted token issuer. You can't change
+	// it after the application is created.
+	IdcTrustedTokenIssuerConfiguration *IdcTrustedTokenIssuerConfig
+
+	// The details of the external IdP configuration. This is present when the
+	// IdpAuthorizingType is EXTERNAL_IDP_PUBLIC_AUTH_CODE or
+	// EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE .
+	IdpAuthorizingConfigurationDetailInput IdpAuthorizingConfigurationDetailUpdateInput
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdpAuthorizingConfigUpdateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigUpdateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdpAuthorizingConfigUpdateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdcTrustedTokenIssuerConfiguration != nil {
+		s.WriteStruct(schemas.IdpAuthorizingConfigUpdateInput_IdcTrustedTokenIssuerConfiguration)
+		v.IdcTrustedTokenIssuerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IdpAuthorizingConfigurationDetailInput != nil {
+		serializeIdpAuthorizingConfigurationDetailUpdateInput(s, schemas.IdpAuthorizingConfigUpdateInput_IdpAuthorizingConfigurationDetailInput, v.IdpAuthorizingConfigurationDetailInput)
+	}
+	if v.IdpAuthorizingType != "" {
+		s.WriteString(schemas.IdpAuthorizingConfigUpdateInput_IdpAuthorizingType, string(v.IdpAuthorizingType))
+	}
+}
+func (v *IdpAuthorizingConfigUpdateInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdpAuthorizingConfigUpdateInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdpAuthorizingConfigUpdateInput_IdcTrustedTokenIssuerConfiguration:
+			v.IdcTrustedTokenIssuerConfiguration = &IdcTrustedTokenIssuerConfig{}
+			return v.IdcTrustedTokenIssuerConfiguration.Deserialize(d)
+		case schemas.IdpAuthorizingConfigUpdateInput_IdpAuthorizingConfigurationDetailInput:
+			return deserializeIdpAuthorizingConfigurationDetailUpdateInput(d, schemas.IdpAuthorizingConfigUpdateInput_IdpAuthorizingConfigurationDetailInput, &v.IdpAuthorizingConfigurationDetailInput)
+		case schemas.IdpAuthorizingConfigUpdateInput_IdpAuthorizingType:
+			var ev string
+			if err := d.ReadString(schemas.IdpAuthorizingConfigUpdateInput_IdpAuthorizingType, &ev); err != nil {
+				return err
+			}
+			v.IdpAuthorizingType = IdpAuthorizingType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The details of the identity provider configuration.
+//
+// The following types satisfy this interface:
+//
+//	IdpAuthorizingConfigurationDetailMemberExternalIdpConfidentialAuthCode
+//	IdpAuthorizingConfigurationDetailMemberExternalIdpPublicAuthCode
+type IdpAuthorizingConfigurationDetail interface {
+	isIdpAuthorizingConfigurationDetail()
+}
+
+// The configuration for an external IdP with a confidential client.
+type IdpAuthorizingConfigurationDetailMemberExternalIdpConfidentialAuthCode struct {
+	Value ExternalIdpConfidentialAuthCodeAuthorizingConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*IdpAuthorizingConfigurationDetailMemberExternalIdpConfidentialAuthCode) isIdpAuthorizingConfigurationDetail() {
+}
+func (v *IdpAuthorizingConfigurationDetailMemberExternalIdpConfidentialAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigurationDetail_ExternalIdpConfidentialAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IdpAuthorizingConfigurationDetailMemberExternalIdpConfidentialAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for an external IdP with a public client.
+type IdpAuthorizingConfigurationDetailMemberExternalIdpPublicAuthCode struct {
+	Value ExternalIdpPublicAuthCodeAuthorizingConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*IdpAuthorizingConfigurationDetailMemberExternalIdpPublicAuthCode) isIdpAuthorizingConfigurationDetail() {
+}
+func (v *IdpAuthorizingConfigurationDetailMemberExternalIdpPublicAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigurationDetail_ExternalIdpPublicAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IdpAuthorizingConfigurationDetailMemberExternalIdpPublicAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The details of the identity provider configuration.
+//
+// The following types satisfy this interface:
+//
+//	IdpAuthorizingConfigurationDetailInputMemberExternalIdpConfidentialAuthCode
+//	IdpAuthorizingConfigurationDetailInputMemberExternalIdpPublicAuthCode
+type IdpAuthorizingConfigurationDetailInput interface {
+	isIdpAuthorizingConfigurationDetailInput()
+}
+
+// The configuration for an external IdP with a confidential client.
+type IdpAuthorizingConfigurationDetailInputMemberExternalIdpConfidentialAuthCode struct {
+	Value ExternalIdpConfidentialAuthCodeAuthorizingConfigInput
+
+	noSmithyDocumentSerde
+}
+
+func (*IdpAuthorizingConfigurationDetailInputMemberExternalIdpConfidentialAuthCode) isIdpAuthorizingConfigurationDetailInput() {
+}
+func (v *IdpAuthorizingConfigurationDetailInputMemberExternalIdpConfidentialAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigurationDetailInput_ExternalIdpConfidentialAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IdpAuthorizingConfigurationDetailInputMemberExternalIdpConfidentialAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for an external IdP with a public client.
+type IdpAuthorizingConfigurationDetailInputMemberExternalIdpPublicAuthCode struct {
+	Value ExternalIdpPublicAuthCodeAuthorizingConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*IdpAuthorizingConfigurationDetailInputMemberExternalIdpPublicAuthCode) isIdpAuthorizingConfigurationDetailInput() {
+}
+func (v *IdpAuthorizingConfigurationDetailInputMemberExternalIdpPublicAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigurationDetailInput_ExternalIdpPublicAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IdpAuthorizingConfigurationDetailInputMemberExternalIdpPublicAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The identity provider details to update.
+//
+// The following types satisfy this interface:
+//
+//	IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpConfidentialAuthCode
+//	IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpPublicAuthCode
+type IdpAuthorizingConfigurationDetailUpdateInput interface {
+	isIdpAuthorizingConfigurationDetailUpdateInput()
+}
+
+// The configuration for an external IdP with a confidential client.
+type IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpConfidentialAuthCode struct {
+	Value ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput
+
+	noSmithyDocumentSerde
+}
+
+func (*IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpConfidentialAuthCode) isIdpAuthorizingConfigurationDetailUpdateInput() {
+}
+func (v *IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpConfidentialAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigurationDetailUpdateInput_ExternalIdpConfidentialAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpConfidentialAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for an external IdP with a public client.
+type IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpPublicAuthCode struct {
+	Value ExternalIdpPublicAuthCodeAuthorizingConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpPublicAuthCode) isIdpAuthorizingConfigurationDetailUpdateInput() {
+}
+func (v *IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpPublicAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigurationDetailUpdateInput_ExternalIdpPublicAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpPublicAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A summary of the identity provider configuration details.
+//
+// The following types satisfy this interface:
+//
+//	IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpConfidentialAuthCode
+//	IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpPublicAuthCode
+type IdpAuthorizingConfigurationSummaryDetail interface {
+	isIdpAuthorizingConfigurationSummaryDetail()
+}
+
+// The configuration for an external IdP with a confidential client.
+type IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpConfidentialAuthCode struct {
+	Value ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary
+
+	noSmithyDocumentSerde
+}
+
+func (*IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpConfidentialAuthCode) isIdpAuthorizingConfigurationSummaryDetail() {
+}
+func (v *IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpConfidentialAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigurationSummaryDetail_ExternalIdpConfidentialAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpConfidentialAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for an external IdP with a public client.
+type IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpPublicAuthCode struct {
+	Value ExternalIdpPublicAuthCodeAuthorizingConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpPublicAuthCode) isIdpAuthorizingConfigurationSummaryDetail() {
+}
+func (v *IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpPublicAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpAuthorizingConfigurationSummaryDetail_ExternalIdpPublicAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IdpAuthorizingConfigurationSummaryDetailMemberExternalIdpPublicAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An IdP-provided client secret that you store in Amazon Web Services Secrets
+// Manager.
+type IdpClientSecretInput struct {
+
+	// The ARN of the Amazon Web Services Secrets Manager secret that holds the client
+	// secret, for each Region.
+	//
+	// This member is required.
+	RegionalSecretManagerArns map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdpClientSecretInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpClientSecretInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdpClientSecretInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RegionalSecretManagerArns != nil {
+		serializeRegionalSecretManagerArnMap(s, schemas.IdpClientSecretInput_RegionalSecretManagerArns, v.RegionalSecretManagerArns)
+	}
+}
+func (v *IdpClientSecretInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdpClientSecretInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdpClientSecretInput_RegionalSecretManagerArns:
+			return deserializeRegionalSecretManagerArnMap(d, schemas.IdpClientSecretInput_RegionalSecretManagerArns, &v.RegionalSecretManagerArns)
+		}
+		return nil
+	})
+}
+
 // The logo image.
 type Image struct {
 
@@ -38233,7 +44678,9 @@ func (v *Image) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GeneratedImageUrl != nil {
 		s.WriteString(schemas.Image_GeneratedImageUrl, *v.GeneratedImageUrl)
 	}
-	serializeImageSource(s, schemas.Image_Source, v.Source)
+	if v.Source != nil {
+		serializeImageSource(s, schemas.Image_Source, v.Source)
+	}
 }
 func (v *Image) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Image, func(s *smithy.Schema) error {
@@ -38264,7 +44711,9 @@ func (v *ImageConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ImageConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeImageSource(s, schemas.ImageConfiguration_Source, v.Source)
+	if v.Source != nil {
+		serializeImageSource(s, schemas.ImageConfiguration_Source, v.Source)
+	}
 }
 func (v *ImageConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ImageConfiguration, func(s *smithy.Schema) error {
@@ -38321,7 +44770,9 @@ func (v *ImageCustomAction) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ImageCustomAction) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeImageCustomActionOperationList(s, schemas.ImageCustomAction_ActionOperations, v.ActionOperations)
+	if v.ActionOperations != nil {
+		serializeImageCustomActionOperationList(s, schemas.ImageCustomAction_ActionOperations, v.ActionOperations)
+	}
 	if v.CustomActionId != nil {
 		s.WriteString(schemas.ImageCustomAction_CustomActionId, *v.CustomActionId)
 	}
@@ -38842,7 +45293,9 @@ func (v *ImportTableOperationSource) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ImportTableOperationSource) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDataSetColumnIdMappingList(s, schemas.ImportTableOperationSource_ColumnIdMappings, v.ColumnIdMappings)
+	if v.ColumnIdMappings != nil {
+		serializeDataSetColumnIdMappingList(s, schemas.ImportTableOperationSource_ColumnIdMappings, v.ColumnIdMappings)
+	}
 	if v.SourceTableId != nil {
 		s.WriteString(schemas.ImportTableOperationSource_SourceTableId, *v.SourceTableId)
 	}
@@ -38855,6 +45308,344 @@ func (v *ImportTableOperationSource) Deserialize(d smithy.ShapeDeserializer) err
 		case schemas.ImportTableOperationSource_SourceTableId:
 			v.SourceTableId = new(string)
 			return d.ReadString(schemas.ImportTableOperationSource_SourceTableId, v.SourceTableId)
+		}
+		return nil
+	})
+}
+
+// An inbound connector. To read or change the access control applications that
+// are associated with the connector, use
+// ListInboundConnectorApplicationAssociations and
+// UpdateInboundConnectorApplicationAssociations .
+type InboundConnector struct {
+
+	// The ARN of the inbound connector.
+	//
+	// This member is required.
+	Arn *string
+
+	// The time when the inbound connector was created.
+	//
+	// This member is required.
+	CreatedTime *time.Time
+
+	// The configuration of the inbound connector.
+	//
+	// This member is required.
+	InboundConnectorConfiguration *InboundConnectorConfig
+
+	// The ID of the inbound connector.
+	//
+	// This member is required.
+	InboundConnectorId *string
+
+	// The time when the inbound connector was last updated.
+	//
+	// This member is required.
+	LastUpdatedTime *time.Time
+
+	// The name of the inbound connector.
+	//
+	// This member is required.
+	Name *string
+
+	// The status of the inbound connector.
+	//
+	// This member is required.
+	Status InboundConnectorStatus
+
+	// The endpoint URL that clients use to reach Quick Sight through the inbound
+	// connector.
+	//
+	// This member is required.
+	TenantUrl *string
+
+	// The description of the inbound connector.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InboundConnector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InboundConnector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InboundConnector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.InboundConnector_Arn, *v.Arn)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.InboundConnector_CreatedTime, *v.CreatedTime)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.InboundConnector_Description, *v.Description)
+	}
+	if v.InboundConnectorConfiguration != nil {
+		s.WriteStruct(schemas.InboundConnector_InboundConnectorConfiguration)
+		v.InboundConnectorConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.InboundConnectorId != nil {
+		s.WriteString(schemas.InboundConnector_InboundConnectorId, *v.InboundConnectorId)
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.InboundConnector_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.InboundConnector_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.InboundConnector_Status, string(v.Status))
+	}
+	if v.TenantUrl != nil {
+		s.WriteString(schemas.InboundConnector_TenantUrl, *v.TenantUrl)
+	}
+}
+func (v *InboundConnector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InboundConnector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InboundConnector_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.InboundConnector_Arn, v.Arn)
+		case schemas.InboundConnector_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.InboundConnector_CreatedTime, v.CreatedTime)
+		case schemas.InboundConnector_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.InboundConnector_Description, v.Description)
+		case schemas.InboundConnector_InboundConnectorConfiguration:
+			v.InboundConnectorConfiguration = &InboundConnectorConfig{}
+			return v.InboundConnectorConfiguration.Deserialize(d)
+		case schemas.InboundConnector_InboundConnectorId:
+			v.InboundConnectorId = new(string)
+			return d.ReadString(schemas.InboundConnector_InboundConnectorId, v.InboundConnectorId)
+		case schemas.InboundConnector_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.InboundConnector_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.InboundConnector_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.InboundConnector_Name, v.Name)
+		case schemas.InboundConnector_Status:
+			var ev string
+			if err := d.ReadString(schemas.InboundConnector_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = InboundConnectorStatus(ev)
+			return nil
+		case schemas.InboundConnector_TenantUrl:
+			v.TenantUrl = new(string)
+			return d.ReadString(schemas.InboundConnector_TenantUrl, v.TenantUrl)
+		}
+		return nil
+	})
+}
+
+// An association between an inbound connector and an access control application.
+type InboundConnectorApplicationAssociationSummary struct {
+
+	// The ARN of the associated access control application.
+	//
+	// This member is required.
+	AccessControlApplicationArn *string
+
+	// The time when the association was created.
+	//
+	// This member is required.
+	CreatedTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *InboundConnectorApplicationAssociationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InboundConnectorApplicationAssociationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InboundConnectorApplicationAssociationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessControlApplicationArn != nil {
+		s.WriteString(schemas.InboundConnectorApplicationAssociationSummary_AccessControlApplicationArn, *v.AccessControlApplicationArn)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.InboundConnectorApplicationAssociationSummary_CreatedTime, *v.CreatedTime)
+	}
+}
+func (v *InboundConnectorApplicationAssociationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InboundConnectorApplicationAssociationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InboundConnectorApplicationAssociationSummary_AccessControlApplicationArn:
+			v.AccessControlApplicationArn = new(string)
+			return d.ReadString(schemas.InboundConnectorApplicationAssociationSummary_AccessControlApplicationArn, v.AccessControlApplicationArn)
+		case schemas.InboundConnectorApplicationAssociationSummary_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.InboundConnectorApplicationAssociationSummary_CreatedTime, v.CreatedTime)
+		}
+		return nil
+	})
+}
+
+// The configuration of an inbound connector, including its type.
+type InboundConnectorConfig struct {
+
+	// The type of the inbound connector. You can't change the type after the
+	// connector is created.
+	//
+	// This member is required.
+	InboundConnectorType InboundConnectorType
+
+	noSmithyDocumentSerde
+}
+
+func (v *InboundConnectorConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InboundConnectorConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InboundConnectorConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InboundConnectorType != "" {
+		s.WriteString(schemas.InboundConnectorConfig_InboundConnectorType, string(v.InboundConnectorType))
+	}
+}
+func (v *InboundConnectorConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InboundConnectorConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InboundConnectorConfig_InboundConnectorType:
+			var ev string
+			if err := d.ReadString(schemas.InboundConnectorConfig_InboundConnectorType, &ev); err != nil {
+				return err
+			}
+			v.InboundConnectorType = InboundConnectorType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A summary of an inbound connector, including its ID, ARN, name, status, tenant
+// URL, configuration, and timestamps.
+type InboundConnectorSummary struct {
+
+	// The ARN of the inbound connector.
+	//
+	// This member is required.
+	Arn *string
+
+	// The time when the inbound connector was created.
+	//
+	// This member is required.
+	CreatedTime *time.Time
+
+	// The configuration of the inbound connector.
+	//
+	// This member is required.
+	InboundConnectorConfiguration *InboundConnectorConfig
+
+	// The ID of the inbound connector.
+	//
+	// This member is required.
+	InboundConnectorId *string
+
+	// The time when the inbound connector was last updated.
+	//
+	// This member is required.
+	LastUpdatedTime *time.Time
+
+	// The name of the inbound connector.
+	//
+	// This member is required.
+	Name *string
+
+	// The status of the inbound connector.
+	//
+	// This member is required.
+	Status InboundConnectorStatus
+
+	// The endpoint URL that clients use to reach Quick Sight through the inbound
+	// connector.
+	//
+	// This member is required.
+	TenantUrl *string
+
+	// The description of the inbound connector.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InboundConnectorSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InboundConnectorSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InboundConnectorSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.InboundConnectorSummary_Arn, *v.Arn)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.InboundConnectorSummary_CreatedTime, *v.CreatedTime)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.InboundConnectorSummary_Description, *v.Description)
+	}
+	if v.InboundConnectorConfiguration != nil {
+		s.WriteStruct(schemas.InboundConnectorSummary_InboundConnectorConfiguration)
+		v.InboundConnectorConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.InboundConnectorId != nil {
+		s.WriteString(schemas.InboundConnectorSummary_InboundConnectorId, *v.InboundConnectorId)
+	}
+	if v.LastUpdatedTime != nil {
+		s.WriteTime(schemas.InboundConnectorSummary_LastUpdatedTime, *v.LastUpdatedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.InboundConnectorSummary_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.InboundConnectorSummary_Status, string(v.Status))
+	}
+	if v.TenantUrl != nil {
+		s.WriteString(schemas.InboundConnectorSummary_TenantUrl, *v.TenantUrl)
+	}
+}
+func (v *InboundConnectorSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InboundConnectorSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InboundConnectorSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.InboundConnectorSummary_Arn, v.Arn)
+		case schemas.InboundConnectorSummary_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.InboundConnectorSummary_CreatedTime, v.CreatedTime)
+		case schemas.InboundConnectorSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.InboundConnectorSummary_Description, v.Description)
+		case schemas.InboundConnectorSummary_InboundConnectorConfiguration:
+			v.InboundConnectorConfiguration = &InboundConnectorConfig{}
+			return v.InboundConnectorConfiguration.Deserialize(d)
+		case schemas.InboundConnectorSummary_InboundConnectorId:
+			v.InboundConnectorId = new(string)
+			return d.ReadString(schemas.InboundConnectorSummary_InboundConnectorId, v.InboundConnectorId)
+		case schemas.InboundConnectorSummary_LastUpdatedTime:
+			v.LastUpdatedTime = new(time.Time)
+			return d.ReadTime(schemas.InboundConnectorSummary_LastUpdatedTime, v.LastUpdatedTime)
+		case schemas.InboundConnectorSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.InboundConnectorSummary_Name, v.Name)
+		case schemas.InboundConnectorSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.InboundConnectorSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = InboundConnectorStatus(ev)
+			return nil
+		case schemas.InboundConnectorSummary_TenantUrl:
+			v.TenantUrl = new(string)
+			return d.ReadString(schemas.InboundConnectorSummary_TenantUrl, v.TenantUrl)
 		}
 		return nil
 	})
@@ -39214,7 +46005,9 @@ func (v *InsightConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *InsightConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeComputationList(s, schemas.InsightConfiguration_Computations, v.Computations)
+	if v.Computations != nil {
+		serializeComputationList(s, schemas.InsightConfiguration_Computations, v.Computations)
+	}
 	if v.CustomNarrative != nil {
 		s.WriteStruct(schemas.InsightConfiguration_CustomNarrative)
 		v.CustomNarrative.SerializeMembers(s)
@@ -39287,7 +46080,9 @@ func (v *InsightVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *InsightVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.InsightVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.InsightVisual_Actions, v.Actions)
+	}
 	if v.DataSetIdentifier != nil {
 		s.WriteString(schemas.InsightVisual_DataSetIdentifier, *v.DataSetIdentifier)
 	}
@@ -39435,7 +46230,9 @@ func (v *IntegerDatasetParameterDefaultValues) Serialize(s smithy.ShapeSerialize
 }
 
 func (v *IntegerDatasetParameterDefaultValues) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeIntegerDatasetParameterValueList(s, schemas.IntegerDatasetParameterDefaultValues_StaticValues, v.StaticValues)
+	if v.StaticValues != nil {
+		serializeIntegerDatasetParameterValueList(s, schemas.IntegerDatasetParameterDefaultValues_StaticValues, v.StaticValues)
+	}
 }
 func (v *IntegerDatasetParameterDefaultValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IntegerDatasetParameterDefaultValues, func(s *smithy.Schema) error {
@@ -39472,7 +46269,9 @@ func (v *IntegerDefaultValues) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DynamicValue.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeIntegerDefaultValueList(s, schemas.IntegerDefaultValues_StaticValues, v.StaticValues)
+	if v.StaticValues != nil {
+		serializeIntegerDefaultValueList(s, schemas.IntegerDefaultValues_StaticValues, v.StaticValues)
+	}
 }
 func (v *IntegerDefaultValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IntegerDefaultValues, func(s *smithy.Schema) error {
@@ -39513,7 +46312,9 @@ func (v *IntegerParameter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.IntegerParameter_Name, *v.Name)
 	}
-	serializeSensitiveLongList(s, schemas.IntegerParameter_Values, v.Values)
+	if v.Values != nil {
+		serializeSensitiveLongList(s, schemas.IntegerParameter_Values, v.Values)
+	}
 }
 func (v *IntegerParameter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IntegerParameter, func(s *smithy.Schema) error {
@@ -39567,7 +46368,9 @@ func (v *IntegerParameterDeclaration) SerializeMembers(s smithy.ShapeSerializer)
 		v.DefaultValues.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMappedDataSetParameters(s, schemas.IntegerParameterDeclaration_MappedDataSetParameters, v.MappedDataSetParameters)
+	if v.MappedDataSetParameters != nil {
+		serializeMappedDataSetParameters(s, schemas.IntegerParameterDeclaration_MappedDataSetParameters, v.MappedDataSetParameters)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.IntegerParameterDeclaration_Name, *v.Name)
 	}
@@ -39927,7 +46730,9 @@ func (v *JoinOperandProperties) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *JoinOperandProperties) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeOutputColumnNameOverrideList(s, schemas.JoinOperandProperties_OutputColumnNameOverrides, v.OutputColumnNameOverrides)
+	if v.OutputColumnNameOverrides != nil {
+		serializeOutputColumnNameOverrideList(s, schemas.JoinOperandProperties_OutputColumnNameOverrides, v.OutputColumnNameOverrides)
+	}
 }
 func (v *JoinOperandProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.JoinOperandProperties, func(s *smithy.Schema) error {
@@ -40578,6 +47383,200 @@ func (v *KnowledgeBaseIngestionSummary) Deserialize(d smithy.ShapeDeserializer) 
 	})
 }
 
+// Specifies how often a knowledge base refresh schedule runs and, for weekly or
+// monthly schedules, which day the refresh runs.
+type KnowledgeBaseRefreshFrequency struct {
+
+	// The interval at which the schedule refreshes the knowledge base. Valid values
+	// include:
+	//
+	//   - DAILY – The schedule refreshes the knowledge base once each day.
+	//
+	//   - WEEKLY – The schedule refreshes the knowledge base once each week, on the
+	//   day that you specify in RefreshOnDay.DayOfWeek .
+	//
+	//   - MONTHLY – The schedule refreshes the knowledge base once each month, on the
+	//   day that you specify in RefreshOnDay.DayOfMonth .
+	//
+	//   - HOURLY – The schedule refreshes the knowledge base once each hour. Available
+	//   only if your account is enabled for hourly refresh. Otherwise, the request fails
+	//   with an InvalidParameterValueException .
+	//
+	// For DAILY , WEEKLY , and MONTHLY intervals, the service chooses the time of day
+	// at which the refresh runs. You can't specify the time of day.
+	//
+	// This member is required.
+	Interval KbRefreshInterval
+
+	// The day on which the refresh runs. This parameter is required for a WEEKLY or
+	// MONTHLY interval: specify the day of the week for WEEKLY or the day of the
+	// month for MONTHLY . If you don't specify it for one of these intervals, the
+	// request fails. This parameter isn't used for a DAILY or HOURLY interval.
+	RefreshOnDay *KnowledgeBaseScheduleRefreshOnEntity
+
+	noSmithyDocumentSerde
+}
+
+func (v *KnowledgeBaseRefreshFrequency) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KnowledgeBaseRefreshFrequency)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KnowledgeBaseRefreshFrequency) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Interval != "" {
+		s.WriteString(schemas.KnowledgeBaseRefreshFrequency_Interval, string(v.Interval))
+	}
+	if v.RefreshOnDay != nil {
+		s.WriteStruct(schemas.KnowledgeBaseRefreshFrequency_RefreshOnDay)
+		v.RefreshOnDay.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *KnowledgeBaseRefreshFrequency) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KnowledgeBaseRefreshFrequency, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KnowledgeBaseRefreshFrequency_Interval:
+			var ev string
+			if err := d.ReadString(schemas.KnowledgeBaseRefreshFrequency_Interval, &ev); err != nil {
+				return err
+			}
+			v.Interval = KbRefreshInterval(ev)
+			return nil
+		case schemas.KnowledgeBaseRefreshFrequency_RefreshOnDay:
+			v.RefreshOnDay = &KnowledgeBaseScheduleRefreshOnEntity{}
+			return v.RefreshOnDay.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A summary of a knowledge base refresh schedule, including its identifier,
+// frequency, start time, and state. The DescribeKnowledgeBaseRefreshSchedule and
+// ListKnowledgeBaseRefreshSchedules operations return this summary.
+type KnowledgeBaseRefreshScheduleSummary struct {
+
+	// The frequency configuration for the refresh schedule. The frequency
+	// configuration specifies how often the schedule runs and, for weekly or monthly
+	// schedules, the day on which it runs.
+	//
+	// This member is required.
+	ScheduleFrequency *KnowledgeBaseRefreshFrequency
+
+	// The unique identifier for the refresh schedule.
+	//
+	// This member is required.
+	ScheduleId *string
+
+	// The date and time, in ISO 8601 format, after which the schedule can start
+	// refreshing the knowledge base.
+	StartTime *time.Time
+
+	// The current state of the refresh schedule. A schedule that isn't ENABLED
+	// doesn't run refreshes.
+	State ScheduleState
+
+	noSmithyDocumentSerde
+}
+
+func (v *KnowledgeBaseRefreshScheduleSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KnowledgeBaseRefreshScheduleSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KnowledgeBaseRefreshScheduleSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScheduleFrequency != nil {
+		s.WriteStruct(schemas.KnowledgeBaseRefreshScheduleSummary_ScheduleFrequency)
+		v.ScheduleFrequency.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ScheduleId != nil {
+		s.WriteString(schemas.KnowledgeBaseRefreshScheduleSummary_ScheduleId, *v.ScheduleId)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.KnowledgeBaseRefreshScheduleSummary_StartTime, *v.StartTime)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.KnowledgeBaseRefreshScheduleSummary_State, string(v.State))
+	}
+}
+func (v *KnowledgeBaseRefreshScheduleSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KnowledgeBaseRefreshScheduleSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KnowledgeBaseRefreshScheduleSummary_ScheduleFrequency:
+			v.ScheduleFrequency = &KnowledgeBaseRefreshFrequency{}
+			return v.ScheduleFrequency.Deserialize(d)
+		case schemas.KnowledgeBaseRefreshScheduleSummary_ScheduleId:
+			v.ScheduleId = new(string)
+			return d.ReadString(schemas.KnowledgeBaseRefreshScheduleSummary_ScheduleId, v.ScheduleId)
+		case schemas.KnowledgeBaseRefreshScheduleSummary_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.KnowledgeBaseRefreshScheduleSummary_StartTime, v.StartTime)
+		case schemas.KnowledgeBaseRefreshScheduleSummary_State:
+			var ev string
+			if err := d.ReadString(schemas.KnowledgeBaseRefreshScheduleSummary_State, &ev); err != nil {
+				return err
+			}
+			v.State = ScheduleState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The day on which the refresh runs. Specify one of the following:
+//
+//   - DayOfWeek – For a weekly schedule.
+//
+//   - DayOfMonth – For a monthly schedule.
+type KnowledgeBaseScheduleRefreshOnEntity struct {
+
+	// The day of the month on which a monthly refresh runs. Valid values include:
+	//
+	//   - 1 through 28 – The refresh runs on that day of each month.
+	//
+	//   - LAST_DAY_OF_MONTH – The refresh runs on the last day of each month.
+	DayOfMonth *string
+
+	// The day of the week on which a weekly refresh runs.
+	DayOfWeek KbDayOfWeek
+
+	noSmithyDocumentSerde
+}
+
+func (v *KnowledgeBaseScheduleRefreshOnEntity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KnowledgeBaseScheduleRefreshOnEntity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KnowledgeBaseScheduleRefreshOnEntity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DayOfMonth != nil {
+		s.WriteString(schemas.KnowledgeBaseScheduleRefreshOnEntity_DayOfMonth, *v.DayOfMonth)
+	}
+	if v.DayOfWeek != "" {
+		s.WriteString(schemas.KnowledgeBaseScheduleRefreshOnEntity_DayOfWeek, string(v.DayOfWeek))
+	}
+}
+func (v *KnowledgeBaseScheduleRefreshOnEntity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KnowledgeBaseScheduleRefreshOnEntity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KnowledgeBaseScheduleRefreshOnEntity_DayOfMonth:
+			v.DayOfMonth = new(string)
+			return d.ReadString(schemas.KnowledgeBaseScheduleRefreshOnEntity_DayOfMonth, v.DayOfMonth)
+		case schemas.KnowledgeBaseScheduleRefreshOnEntity_DayOfWeek:
+			var ev string
+			if err := d.ReadString(schemas.KnowledgeBaseScheduleRefreshOnEntity_DayOfWeek, &ev); err != nil {
+				return err
+			}
+			v.DayOfWeek = KbDayOfWeek(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A filter to apply when searching knowledge bases.
 type KnowledgeBaseSearchFilter struct {
 
@@ -40942,7 +47941,9 @@ func (v *KPIConditionalFormatting) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *KPIConditionalFormatting) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeKPIConditionalFormattingOptionList(s, schemas.KPIConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	if v.ConditionalFormattingOptions != nil {
+		serializeKPIConditionalFormattingOptionList(s, schemas.KPIConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	}
 }
 func (v *KPIConditionalFormatting) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.KPIConditionalFormatting, func(s *smithy.Schema) error {
@@ -41108,9 +48109,15 @@ func (v *KPIFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *KPIFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMeasureFieldList(s, schemas.KPIFieldWells_TargetValues, v.TargetValues)
-	serializeDimensionFieldList(s, schemas.KPIFieldWells_TrendGroups, v.TrendGroups)
-	serializeMeasureFieldList(s, schemas.KPIFieldWells_Values, v.Values)
+	if v.TargetValues != nil {
+		serializeMeasureFieldList(s, schemas.KPIFieldWells_TargetValues, v.TargetValues)
+	}
+	if v.TrendGroups != nil {
+		serializeDimensionFieldList(s, schemas.KPIFieldWells_TrendGroups, v.TrendGroups)
+	}
+	if v.Values != nil {
+		serializeMeasureFieldList(s, schemas.KPIFieldWells_Values, v.Values)
+	}
 }
 func (v *KPIFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.KPIFieldWells, func(s *smithy.Schema) error {
@@ -41344,7 +48351,9 @@ func (v *KPISortConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *KPISortConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFieldSortOptionsList(s, schemas.KPISortConfiguration_TrendGroupSort, v.TrendGroupSort)
+	if v.TrendGroupSort != nil {
+		serializeFieldSortOptionsList(s, schemas.KPISortConfiguration_TrendGroupSort, v.TrendGroupSort)
+	}
 }
 func (v *KPISortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.KPISortConfiguration, func(s *smithy.Schema) error {
@@ -41474,13 +48483,17 @@ func (v *KPIVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *KPIVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.KPIVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.KPIVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.KPIVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.KPIVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.KPIVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.ConditionalFormatting != nil {
 		s.WriteStruct(schemas.KPIVisual_ConditionalFormatting)
 		v.ConditionalFormatting.SerializeMembers(s)
@@ -41765,7 +48778,9 @@ func (v *LayerCustomAction) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LayerCustomAction) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLayerCustomActionOperationList(s, schemas.LayerCustomAction_ActionOperations, v.ActionOperations)
+	if v.ActionOperations != nil {
+		serializeLayerCustomActionOperationList(s, schemas.LayerCustomAction_ActionOperations, v.ActionOperations)
+	}
 	if v.CustomActionId != nil {
 		s.WriteString(schemas.LayerCustomAction_CustomActionId, *v.CustomActionId)
 	}
@@ -42254,7 +49269,9 @@ func (v *LimitsProfile) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProfileName != nil {
 		s.WriteString(schemas.LimitsProfile_profileName, *v.ProfileName)
 	}
-	serializeResourceLimitsMap(s, schemas.LimitsProfile_resourceLimits, v.ResourceLimits)
+	if v.ResourceLimits != nil {
+		serializeResourceLimitsMap(s, schemas.LimitsProfile_resourceLimits, v.ResourceLimits)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.LimitsProfile_updatedAt, *v.UpdatedAt)
 	}
@@ -42316,10 +49333,18 @@ func (v *LineChartAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LineChartAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionFieldList(s, schemas.LineChartAggregatedFieldWells_Category, v.Category)
-	serializeDimensionFieldList(s, schemas.LineChartAggregatedFieldWells_Colors, v.Colors)
-	serializeSmallMultiplesDimensionFieldList(s, schemas.LineChartAggregatedFieldWells_SmallMultiples, v.SmallMultiples)
-	serializeMeasureFieldList(s, schemas.LineChartAggregatedFieldWells_Values, v.Values)
+	if v.Category != nil {
+		serializeDimensionFieldList(s, schemas.LineChartAggregatedFieldWells_Category, v.Category)
+	}
+	if v.Colors != nil {
+		serializeDimensionFieldList(s, schemas.LineChartAggregatedFieldWells_Colors, v.Colors)
+	}
+	if v.SmallMultiples != nil {
+		serializeSmallMultiplesDimensionFieldList(s, schemas.LineChartAggregatedFieldWells_SmallMultiples, v.SmallMultiples)
+	}
+	if v.Values != nil {
+		serializeMeasureFieldList(s, schemas.LineChartAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *LineChartAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LineChartAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -42414,7 +49439,9 @@ func (v *LineChartConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LineChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeContributionAnalysisDefaultList(s, schemas.LineChartConfiguration_ContributionAnalysisDefaults, v.ContributionAnalysisDefaults)
+	if v.ContributionAnalysisDefaults != nil {
+		serializeContributionAnalysisDefaultList(s, schemas.LineChartConfiguration_ContributionAnalysisDefaults, v.ContributionAnalysisDefaults)
+	}
 	if v.DataLabels != nil {
 		s.WriteStruct(schemas.LineChartConfiguration_DataLabels)
 		v.DataLabels.SerializeMembers(s)
@@ -42430,7 +49457,9 @@ func (v *LineChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.FieldWells.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeForecastConfigurationList(s, schemas.LineChartConfiguration_ForecastConfigurations, v.ForecastConfigurations)
+	if v.ForecastConfigurations != nil {
+		serializeForecastConfigurationList(s, schemas.LineChartConfiguration_ForecastConfigurations, v.ForecastConfigurations)
+	}
 	if v.Interactions != nil {
 		s.WriteStruct(schemas.LineChartConfiguration_Interactions)
 		v.Interactions.SerializeMembers(s)
@@ -42451,7 +49480,9 @@ func (v *LineChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PrimaryYAxisLabelOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeReferenceLineList(s, schemas.LineChartConfiguration_ReferenceLines, v.ReferenceLines)
+	if v.ReferenceLines != nil {
+		serializeReferenceLineList(s, schemas.LineChartConfiguration_ReferenceLines, v.ReferenceLines)
+	}
 	if v.SecondaryYAxisDisplayOptions != nil {
 		s.WriteStruct(schemas.LineChartConfiguration_SecondaryYAxisDisplayOptions)
 		v.SecondaryYAxisDisplayOptions.SerializeMembers(s)
@@ -42462,7 +49493,9 @@ func (v *LineChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SecondaryYAxisLabelOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSeriesItemList(s, schemas.LineChartConfiguration_Series, v.Series)
+	if v.Series != nil {
+		serializeSeriesItemList(s, schemas.LineChartConfiguration_Series, v.Series)
+	}
 	if v.SingleAxisOptions != nil {
 		s.WriteStruct(schemas.LineChartConfiguration_SingleAxisOptions)
 		v.SingleAxisOptions.SerializeMembers(s)
@@ -42921,7 +49954,9 @@ func (v *LineChartSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) 
 		v.CategoryItemsLimitConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.LineChartSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.LineChartSortConfiguration_CategorySort, v.CategorySort)
+	}
 	if v.ColorItemsLimitConfiguration != nil {
 		s.WriteStruct(schemas.LineChartSortConfiguration_ColorItemsLimitConfiguration)
 		v.ColorItemsLimitConfiguration.SerializeMembers(s)
@@ -42932,7 +49967,9 @@ func (v *LineChartSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) 
 		v.SmallMultiplesLimitConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.LineChartSortConfiguration_SmallMultiplesSort, v.SmallMultiplesSort)
+	if v.SmallMultiplesSort != nil {
+		serializeFieldSortOptionsList(s, schemas.LineChartSortConfiguration_SmallMultiplesSort, v.SmallMultiplesSort)
+	}
 }
 func (v *LineChartSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LineChartSortConfiguration, func(s *smithy.Schema) error {
@@ -42997,13 +50034,17 @@ func (v *LineChartVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LineChartVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.LineChartVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.LineChartVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.LineChartVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.LineChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.LineChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.LineChartVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -43073,7 +50114,9 @@ func (v *LineSeriesAxisDisplayOptions) SerializeMembers(s smithy.ShapeSerializer
 		v.AxisOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMissingDataConfigurationList(s, schemas.LineSeriesAxisDisplayOptions_MissingDataConfigurations, v.MissingDataConfigurations)
+	if v.MissingDataConfigurations != nil {
+		serializeMissingDataConfigurationList(s, schemas.LineSeriesAxisDisplayOptions_MissingDataConfigurations, v.MissingDataConfigurations)
+	}
 }
 func (v *LineSeriesAxisDisplayOptions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LineSeriesAxisDisplayOptions, func(s *smithy.Schema) error {
@@ -43105,7 +50148,9 @@ func (v *LinkSharingConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LinkSharingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeResourcePermissionList(s, schemas.LinkSharingConfiguration_Permissions, v.Permissions)
+	if v.Permissions != nil {
+		serializeResourcePermissionList(s, schemas.LinkSharingConfiguration_Permissions, v.Permissions)
+	}
 }
 func (v *LinkSharingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LinkSharingConfiguration, func(s *smithy.Schema) error {
@@ -43354,7 +50399,9 @@ func (v *LogicalTable) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Alias != nil {
 		s.WriteString(schemas.LogicalTable_Alias, *v.Alias)
 	}
-	serializeTransformOperationList(s, schemas.LogicalTable_DataTransforms, v.DataTransforms)
+	if v.DataTransforms != nil {
+		serializeTransformOperationList(s, schemas.LogicalTable_DataTransforms, v.DataTransforms)
+	}
 	if v.Source != nil {
 		s.WriteStruct(schemas.LogicalTable_Source)
 		v.Source.SerializeMembers(s)
@@ -44317,7 +51364,9 @@ func (v *MicrosoftPurviewProviderConfig) SerializeMembers(s smithy.ShapeSerializ
 		v.Credentials.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLabelActionMappingList(s, schemas.MicrosoftPurviewProviderConfig_LabelActionMappings, v.LabelActionMappings)
+	if v.LabelActionMappings != nil {
+		serializeLabelActionMappingList(s, schemas.MicrosoftPurviewProviderConfig_LabelActionMappings, v.LabelActionMappings)
+	}
 	if v.UnmappedAction != "" {
 		s.WriteString(schemas.MicrosoftPurviewProviderConfig_UnmappedAction, string(v.UnmappedAction))
 	}
@@ -44605,7 +51654,9 @@ func (v *NamedEntityDefinitionMetric) SerializeMembers(s smithy.ShapeSerializer)
 	if v.Aggregation != "" {
 		s.WriteString(schemas.NamedEntityDefinitionMetric_Aggregation, string(v.Aggregation))
 	}
-	serializeAggregationFunctionParameters(s, schemas.NamedEntityDefinitionMetric_AggregationFunctionParameters, v.AggregationFunctionParameters)
+	if v.AggregationFunctionParameters != nil {
+		serializeAggregationFunctionParameters(s, schemas.NamedEntityDefinitionMetric_AggregationFunctionParameters, v.AggregationFunctionParameters)
+	}
 }
 func (v *NamedEntityDefinitionMetric) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NamedEntityDefinitionMetric, func(s *smithy.Schema) error {
@@ -45139,10 +52190,18 @@ func (v *NewDefaultValues) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NewDefaultValues) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDateTimeDatasetParameterValueList(s, schemas.NewDefaultValues_DateTimeStaticValues, v.DateTimeStaticValues)
-	serializeDecimalDatasetParameterValueList(s, schemas.NewDefaultValues_DecimalStaticValues, v.DecimalStaticValues)
-	serializeIntegerDatasetParameterValueList(s, schemas.NewDefaultValues_IntegerStaticValues, v.IntegerStaticValues)
-	serializeStringDatasetParameterValueList(s, schemas.NewDefaultValues_StringStaticValues, v.StringStaticValues)
+	if v.DateTimeStaticValues != nil {
+		serializeDateTimeDatasetParameterValueList(s, schemas.NewDefaultValues_DateTimeStaticValues, v.DateTimeStaticValues)
+	}
+	if v.DecimalStaticValues != nil {
+		serializeDecimalDatasetParameterValueList(s, schemas.NewDefaultValues_DecimalStaticValues, v.DecimalStaticValues)
+	}
+	if v.IntegerStaticValues != nil {
+		serializeIntegerDatasetParameterValueList(s, schemas.NewDefaultValues_IntegerStaticValues, v.IntegerStaticValues)
+	}
+	if v.StringStaticValues != nil {
+		serializeStringDatasetParameterValueList(s, schemas.NewDefaultValues_StringStaticValues, v.StringStaticValues)
+	}
 }
 func (v *NewDefaultValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NewDefaultValues, func(s *smithy.Schema) error {
@@ -46380,7 +53439,7 @@ func (v *OAuthClientCredentials) Deserialize(d smithy.ShapeDeserializer) error {
 
 // An object that contains information needed to create a data source connection
 // that uses OAuth client credentials. This option is available for data source
-// connections that are made with Snowflake and Starburst.
+// connections that are made with Snowflake, Starburst, and Databricks.
 type OAuthParameters struct {
 
 	// The token endpoint URL of the identity provider.
@@ -46449,6 +53508,55 @@ func (v *OAuthParameters) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.OAuthParameters_TokenProviderUrl:
 			v.TokenProviderUrl = new(string)
 			return d.ReadString(schemas.OAuthParameters_TokenProviderUrl, v.TokenProviderUrl)
+		}
+		return nil
+	})
+}
+
+// The client credentials for connecting to a Microsoft OneDrive data source using
+// two-legged OAuth (2LO) certificate-based authentication. OneDrive connections
+// access files stored in your OneDrive storage. The tenant ID and client ID are
+// supplied through OneDriveParameters .
+type OneDriveClientCredentials struct {
+
+	// The thumbprint of the certificate used for two-legged OAuth (2LO)
+	// authentication to OneDrive. This field is required.
+	//
+	// This member is required.
+	CertThumbprint *string
+
+	// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used to
+	// encrypt the OneDrive certificate credentials. This field is required.
+	//
+	// This member is required.
+	KmsKeyArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OneDriveClientCredentials) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OneDriveClientCredentials)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OneDriveClientCredentials) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertThumbprint != nil {
+		s.WriteString(schemas.OneDriveClientCredentials_CertThumbprint, *v.CertThumbprint)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.OneDriveClientCredentials_KmsKeyArn, *v.KmsKeyArn)
+	}
+}
+func (v *OneDriveClientCredentials) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OneDriveClientCredentials, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OneDriveClientCredentials_CertThumbprint:
+			v.CertThumbprint = new(string)
+			return d.ReadString(schemas.OneDriveClientCredentials_CertThumbprint, v.CertThumbprint)
+		case schemas.OneDriveClientCredentials_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.OneDriveClientCredentials_KmsKeyArn, v.KmsKeyArn)
 		}
 		return nil
 	})
@@ -47318,7 +54426,9 @@ func (v *ParameterDropDownControl) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CommitMode != "" {
 		s.WriteString(schemas.ParameterDropDownControl_CommitMode, string(v.CommitMode))
 	}
-	serializeControlSortConfigurationList(s, schemas.ParameterDropDownControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.ParameterDropDownControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
 	if v.ControlTitleFormatText != nil {
 		s.WriteStruct(schemas.ParameterDropDownControl_ControlTitleFormatText)
 		v.ControlTitleFormatText.SerializeMembers(s)
@@ -47444,7 +54554,9 @@ func (v *ParameterListControl) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CascadingControlConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeControlSortConfigurationList(s, schemas.ParameterListControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	if v.ControlSortConfigurations != nil {
+		serializeControlSortConfigurationList(s, schemas.ParameterListControl_ControlSortConfigurations, v.ControlSortConfigurations)
+	}
 	if v.ControlTitleFormatText != nil {
 		s.WriteStruct(schemas.ParameterListControl_ControlTitleFormatText)
 		v.ControlTitleFormatText.SerializeMembers(s)
@@ -47536,10 +54648,18 @@ func (v *Parameters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Parameters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDateTimeParameterList(s, schemas.Parameters_DateTimeParameters, v.DateTimeParameters)
-	serializeDecimalParameterList(s, schemas.Parameters_DecimalParameters, v.DecimalParameters)
-	serializeIntegerParameterList(s, schemas.Parameters_IntegerParameters, v.IntegerParameters)
-	serializeStringParameterList(s, schemas.Parameters_StringParameters, v.StringParameters)
+	if v.DateTimeParameters != nil {
+		serializeDateTimeParameterList(s, schemas.Parameters_DateTimeParameters, v.DateTimeParameters)
+	}
+	if v.DecimalParameters != nil {
+		serializeDecimalParameterList(s, schemas.Parameters_DecimalParameters, v.DecimalParameters)
+	}
+	if v.IntegerParameters != nil {
+		serializeIntegerParameterList(s, schemas.Parameters_IntegerParameters, v.IntegerParameters)
+	}
+	if v.StringParameters != nil {
+		serializeStringParameterList(s, schemas.Parameters_StringParameters, v.StringParameters)
+	}
 }
 func (v *Parameters) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Parameters, func(s *smithy.Schema) error {
@@ -47581,7 +54701,9 @@ func (v *ParameterSelectableValues) SerializeMembers(s smithy.ShapeSerializer) {
 		v.LinkToDataSetColumn.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeParameterSelectableValueList(s, schemas.ParameterSelectableValues_Values, v.Values)
+	if v.Values != nil {
+		serializeParameterSelectableValueList(s, schemas.ParameterSelectableValues_Values, v.Values)
+	}
 }
 func (v *ParameterSelectableValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ParameterSelectableValues, func(s *smithy.Schema) error {
@@ -47882,7 +55004,9 @@ func (v *ParentDataSet) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataSetArn != nil {
 		s.WriteString(schemas.ParentDataSet_DataSetArn, *v.DataSetArn)
 	}
-	serializeInputColumnList(s, schemas.ParentDataSet_InputColumns, v.InputColumns)
+	if v.InputColumns != nil {
+		serializeInputColumnList(s, schemas.ParentDataSet_InputColumns, v.InputColumns)
+	}
 }
 func (v *ParentDataSet) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ParentDataSet, func(s *smithy.Schema) error {
@@ -48070,7 +55194,9 @@ func (v *PerformanceConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PerformanceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeUniqueKeyList(s, schemas.PerformanceConfiguration_UniqueKeys, v.UniqueKeys)
+	if v.UniqueKeys != nil {
+		serializeUniqueKeyList(s, schemas.PerformanceConfiguration_UniqueKeys, v.UniqueKeys)
+	}
 }
 func (v *PerformanceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PerformanceConfiguration, func(s *smithy.Schema) error {
@@ -48281,10 +55407,9 @@ type Permission struct {
 	// This member is required.
 	Actions []string
 
-	// The Amazon Resource Name (ARN) of the principal. This can be an Amazon Quick
-	// user, group or namespace associated with the flow. Namespace principal can only
-	// be set as a viewer and will grant everyone in the same namespace viewer
-	// permissions.
+	// The Amazon Resource Name (ARN) of the principal. This can be an Quick user,
+	// group or namespace associated with the flow. Namespace principal can only be set
+	// as a viewer and will grant everyone in the same namespace viewer permissions.
 	//
 	// This member is required.
 	Principal *string
@@ -48299,7 +55424,9 @@ func (v *Permission) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Permission) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeActionsList(s, schemas.Permission_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeActionsList(s, schemas.Permission_Actions, v.Actions)
+	}
 	if v.Principal != nil {
 		s.WriteString(schemas.Permission_Principal, *v.Principal)
 	}
@@ -48439,9 +55566,15 @@ func (v *PieChartAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PieChartAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionFieldList(s, schemas.PieChartAggregatedFieldWells_Category, v.Category)
-	serializeSmallMultiplesDimensionFieldList(s, schemas.PieChartAggregatedFieldWells_SmallMultiples, v.SmallMultiples)
-	serializeMeasureFieldList(s, schemas.PieChartAggregatedFieldWells_Values, v.Values)
+	if v.Category != nil {
+		serializeDimensionFieldList(s, schemas.PieChartAggregatedFieldWells_Category, v.Category)
+	}
+	if v.SmallMultiples != nil {
+		serializeSmallMultiplesDimensionFieldList(s, schemas.PieChartAggregatedFieldWells_SmallMultiples, v.SmallMultiples)
+	}
+	if v.Values != nil {
+		serializeMeasureFieldList(s, schemas.PieChartAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *PieChartAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PieChartAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -48512,7 +55645,9 @@ func (v *PieChartConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CategoryLabelOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeContributionAnalysisDefaultList(s, schemas.PieChartConfiguration_ContributionAnalysisDefaults, v.ContributionAnalysisDefaults)
+	if v.ContributionAnalysisDefaults != nil {
+		serializeContributionAnalysisDefaultList(s, schemas.PieChartConfiguration_ContributionAnalysisDefaults, v.ContributionAnalysisDefaults)
+	}
 	if v.DataLabels != nil {
 		s.WriteStruct(schemas.PieChartConfiguration_DataLabels)
 		v.DataLabels.SerializeMembers(s)
@@ -48673,13 +55808,17 @@ func (v *PieChartSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CategoryItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.PieChartSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.PieChartSortConfiguration_CategorySort, v.CategorySort)
+	}
 	if v.SmallMultiplesLimitConfiguration != nil {
 		s.WriteStruct(schemas.PieChartSortConfiguration_SmallMultiplesLimitConfiguration)
 		v.SmallMultiplesLimitConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.PieChartSortConfiguration_SmallMultiplesSort, v.SmallMultiplesSort)
+	if v.SmallMultiplesSort != nil {
+		serializeFieldSortOptionsList(s, schemas.PieChartSortConfiguration_SmallMultiplesSort, v.SmallMultiplesSort)
+	}
 }
 func (v *PieChartSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PieChartSortConfiguration, func(s *smithy.Schema) error {
@@ -48753,13 +55892,17 @@ func (v *PieChartVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PieChartVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.PieChartVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.PieChartVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.PieChartVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.PieChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.PieChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.PieChartVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -48830,7 +55973,9 @@ func (v *PivotConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LabelColumnName != nil {
 		s.WriteString(schemas.PivotConfiguration_LabelColumnName, *v.LabelColumnName)
 	}
-	serializePivotedLabelList(s, schemas.PivotConfiguration_PivotedLabels, v.PivotedLabels)
+	if v.PivotedLabels != nil {
+		serializePivotedLabelList(s, schemas.PivotConfiguration_PivotedLabels, v.PivotedLabels)
+	}
 }
 func (v *PivotConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PivotConfiguration, func(s *smithy.Schema) error {
@@ -48988,7 +56133,9 @@ func (v *PivotOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Alias != nil {
 		s.WriteString(schemas.PivotOperation_Alias, *v.Alias)
 	}
-	serializePivotGroupByColumnNameList(s, schemas.PivotOperation_GroupByColumnNames, v.GroupByColumnNames)
+	if v.GroupByColumnNames != nil {
+		serializePivotGroupByColumnNameList(s, schemas.PivotOperation_GroupByColumnNames, v.GroupByColumnNames)
+	}
 	if v.PivotConfiguration != nil {
 		s.WriteStruct(schemas.PivotOperation_PivotConfiguration)
 		v.PivotConfiguration.SerializeMembers(s)
@@ -49050,9 +56197,15 @@ func (v *PivotTableAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PivotTableAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePivotTableDimensionList(s, schemas.PivotTableAggregatedFieldWells_Columns, v.Columns)
-	serializePivotTableDimensionList(s, schemas.PivotTableAggregatedFieldWells_Rows, v.Rows)
-	serializePivotMeasureFieldList(s, schemas.PivotTableAggregatedFieldWells_Values, v.Values)
+	if v.Columns != nil {
+		serializePivotTableDimensionList(s, schemas.PivotTableAggregatedFieldWells_Columns, v.Columns)
+	}
+	if v.Rows != nil {
+		serializePivotTableDimensionList(s, schemas.PivotTableAggregatedFieldWells_Rows, v.Rows)
+	}
+	if v.Values != nil {
+		serializePivotMeasureFieldList(s, schemas.PivotTableAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *PivotTableAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PivotTableAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -49103,7 +56256,9 @@ func (v *PivotTableCellConditionalFormatting) SerializeMembers(s smithy.ShapeSer
 		v.Scope.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializePivotTableConditionalFormattingScopeList(s, schemas.PivotTableCellConditionalFormatting_Scopes, v.Scopes)
+	if v.Scopes != nil {
+		serializePivotTableConditionalFormattingScopeList(s, schemas.PivotTableCellConditionalFormatting_Scopes, v.Scopes)
+	}
 	if v.TextFormat != nil {
 		s.WriteStruct(schemas.PivotTableCellConditionalFormatting_TextFormat)
 		v.TextFormat.SerializeMembers(s)
@@ -49145,7 +56300,9 @@ func (v *PivotTableConditionalFormatting) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PivotTableConditionalFormatting) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePivotTableConditionalFormattingOptionList(s, schemas.PivotTableConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	if v.ConditionalFormattingOptions != nil {
+		serializePivotTableConditionalFormattingOptionList(s, schemas.PivotTableConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	}
 }
 func (v *PivotTableConditionalFormatting) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PivotTableConditionalFormatting, func(s *smithy.Schema) error {
@@ -49369,7 +56526,9 @@ func (v *PivotTableDataPathOption) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PivotTableDataPathOption) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDataPathValueList(s, schemas.PivotTableDataPathOption_DataPathList, v.DataPathList)
+	if v.DataPathList != nil {
+		serializeDataPathValueList(s, schemas.PivotTableDataPathOption_DataPathList, v.DataPathList)
+	}
 	if v.Width != nil {
 		s.WriteString(schemas.PivotTableDataPathOption_Width, *v.Width)
 	}
@@ -49459,7 +56618,9 @@ func (v *PivotTableFieldCollapseStateTarget) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *PivotTableFieldCollapseStateTarget) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDataPathValueList(s, schemas.PivotTableFieldCollapseStateTarget_FieldDataPathValues, v.FieldDataPathValues)
+	if v.FieldDataPathValues != nil {
+		serializeDataPathValueList(s, schemas.PivotTableFieldCollapseStateTarget_FieldDataPathValues, v.FieldDataPathValues)
+	}
 	if v.FieldId != nil {
 		s.WriteString(schemas.PivotTableFieldCollapseStateTarget_FieldId, *v.FieldId)
 	}
@@ -49554,9 +56715,15 @@ func (v *PivotTableFieldOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PivotTableFieldOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePivotTableFieldCollapseStateOptionList(s, schemas.PivotTableFieldOptions_CollapseStateOptions, v.CollapseStateOptions)
-	serializePivotTableDataPathOptionList(s, schemas.PivotTableFieldOptions_DataPathOptions, v.DataPathOptions)
-	serializePivotTableFieldOptionList(s, schemas.PivotTableFieldOptions_SelectedFieldOptions, v.SelectedFieldOptions)
+	if v.CollapseStateOptions != nil {
+		serializePivotTableFieldCollapseStateOptionList(s, schemas.PivotTableFieldOptions_CollapseStateOptions, v.CollapseStateOptions)
+	}
+	if v.DataPathOptions != nil {
+		serializePivotTableDataPathOptionList(s, schemas.PivotTableFieldOptions_DataPathOptions, v.DataPathOptions)
+	}
+	if v.SelectedFieldOptions != nil {
+		serializePivotTableFieldOptionList(s, schemas.PivotTableFieldOptions_SelectedFieldOptions, v.SelectedFieldOptions)
+	}
 }
 func (v *PivotTableFieldOptions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PivotTableFieldOptions, func(s *smithy.Schema) error {
@@ -49988,7 +57155,9 @@ func (v *PivotTableSortConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PivotTableSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePivotFieldSortOptionsList(s, schemas.PivotTableSortConfiguration_FieldSortOptions, v.FieldSortOptions)
+	if v.FieldSortOptions != nil {
+		serializePivotFieldSortOptionsList(s, schemas.PivotTableSortConfiguration_FieldSortOptions, v.FieldSortOptions)
+	}
 }
 func (v *PivotTableSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PivotTableSortConfiguration, func(s *smithy.Schema) error {
@@ -50108,7 +57277,9 @@ func (v *PivotTableVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PivotTableVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.PivotTableVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.PivotTableVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.PivotTableVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
@@ -50215,7 +57386,9 @@ func (v *PivotTotalOptions) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScrollStatus != "" {
 		s.WriteString(schemas.PivotTotalOptions_ScrollStatus, string(v.ScrollStatus))
 	}
-	serializeTotalAggregationOptionList(s, schemas.PivotTotalOptions_TotalAggregationOptions, v.TotalAggregationOptions)
+	if v.TotalAggregationOptions != nil {
+		serializeTotalAggregationOptionList(s, schemas.PivotTotalOptions_TotalAggregationOptions, v.TotalAggregationOptions)
+	}
 	if v.TotalCellStyle != nil {
 		s.WriteStruct(schemas.PivotTotalOptions_TotalCellStyle)
 		v.TotalCellStyle.SerializeMembers(s)
@@ -50312,7 +57485,9 @@ func (v *PluginVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PluginVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.PluginVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.PluginVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.PluginVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
@@ -50389,7 +57564,9 @@ func (v *PluginVisualConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PluginVisualConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePluginVisualFieldWells(s, schemas.PluginVisualConfiguration_FieldWells, v.FieldWells)
+	if v.FieldWells != nil {
+		serializePluginVisualFieldWells(s, schemas.PluginVisualConfiguration_FieldWells, v.FieldWells)
+	}
 	if v.SortConfiguration != nil {
 		s.WriteStruct(schemas.PluginVisualConfiguration_SortConfiguration)
 		v.SortConfiguration.SerializeMembers(s)
@@ -50445,9 +57622,15 @@ func (v *PluginVisualFieldWell) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AxisName != "" {
 		s.WriteString(schemas.PluginVisualFieldWell_AxisName, string(v.AxisName))
 	}
-	serializeDimensionFieldList(s, schemas.PluginVisualFieldWell_Dimensions, v.Dimensions)
-	serializeMeasureFieldList(s, schemas.PluginVisualFieldWell_Measures, v.Measures)
-	serializeUnaggregatedFieldList(s, schemas.PluginVisualFieldWell_Unaggregated, v.Unaggregated)
+	if v.Dimensions != nil {
+		serializeDimensionFieldList(s, schemas.PluginVisualFieldWell_Dimensions, v.Dimensions)
+	}
+	if v.Measures != nil {
+		serializeMeasureFieldList(s, schemas.PluginVisualFieldWell_Measures, v.Measures)
+	}
+	if v.Unaggregated != nil {
+		serializeUnaggregatedFieldList(s, schemas.PluginVisualFieldWell_Unaggregated, v.Unaggregated)
+	}
 }
 func (v *PluginVisualFieldWell) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PluginVisualFieldWell, func(s *smithy.Schema) error {
@@ -50517,7 +57700,9 @@ func (v *PluginVisualOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PluginVisualOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePluginVisualPropertiesList(s, schemas.PluginVisualOptions_VisualProperties, v.VisualProperties)
+	if v.VisualProperties != nil {
+		serializePluginVisualPropertiesList(s, schemas.PluginVisualOptions_VisualProperties, v.VisualProperties)
+	}
 }
 func (v *PluginVisualOptions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PluginVisualOptions, func(s *smithy.Schema) error {
@@ -50626,7 +57811,9 @@ func (v *PluginVisualTableQuerySort) SerializeMembers(s smithy.ShapeSerializer) 
 		v.ItemsLimitConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeRowSortList(s, schemas.PluginVisualTableQuerySort_RowSort, v.RowSort)
+	if v.RowSort != nil {
+		serializeRowSortList(s, schemas.PluginVisualTableQuerySort_RowSort, v.RowSort)
+	}
 }
 func (v *PluginVisualTableQuerySort) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PluginVisualTableQuerySort, func(s *smithy.Schema) error {
@@ -50636,6 +57823,70 @@ func (v *PluginVisualTableQuerySort) Deserialize(d smithy.ShapeDeserializer) err
 			return v.ItemsLimitConfiguration.Deserialize(d)
 		case schemas.PluginVisualTableQuerySort_RowSort:
 			return deserializeRowSortList(d, schemas.PluginVisualTableQuerySort_RowSort, &v.RowSort)
+		}
+		return nil
+	})
+}
+
+// A principal that a governance policy is assigned to.
+type PolicyPrincipal struct {
+
+	// The ARN of the user, group, or account.
+	//
+	// This member is required.
+	PrincipalArn *string
+
+	// The type of the principal.
+	PrincipalType PrincipalType
+
+	// The current revision of the assignment.
+	Revision *int64
+
+	// The date and time that the assignment was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyPrincipal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyPrincipal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyPrincipal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PrincipalArn != nil {
+		s.WriteString(schemas.PolicyPrincipal_PrincipalArn, *v.PrincipalArn)
+	}
+	if v.PrincipalType != "" {
+		s.WriteString(schemas.PolicyPrincipal_PrincipalType, string(v.PrincipalType))
+	}
+	if v.Revision != nil {
+		s.WriteInt64(schemas.PolicyPrincipal_Revision, *v.Revision)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PolicyPrincipal_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PolicyPrincipal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyPrincipal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyPrincipal_PrincipalArn:
+			v.PrincipalArn = new(string)
+			return d.ReadString(schemas.PolicyPrincipal_PrincipalArn, v.PrincipalArn)
+		case schemas.PolicyPrincipal_PrincipalType:
+			var ev string
+			if err := d.ReadString(schemas.PolicyPrincipal_PrincipalType, &ev); err != nil {
+				return err
+			}
+			v.PrincipalType = PrincipalType(ev)
+			return nil
+		case schemas.PolicyPrincipal_Revision:
+			v.Revision = new(int64)
+			return d.ReadInt64(schemas.PolicyPrincipal_Revision, v.Revision)
+		case schemas.PolicyPrincipal_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PolicyPrincipal_UpdatedAt, v.UpdatedAt)
 		}
 		return nil
 	})
@@ -50724,8 +57975,12 @@ func (v *PredefinedHierarchy) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PredefinedHierarchy) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePredefinedHierarchyColumnList(s, schemas.PredefinedHierarchy_Columns, v.Columns)
-	serializeDrillDownFilterList(s, schemas.PredefinedHierarchy_DrillDownFilters, v.DrillDownFilters)
+	if v.Columns != nil {
+		serializePredefinedHierarchyColumnList(s, schemas.PredefinedHierarchy_Columns, v.Columns)
+	}
+	if v.DrillDownFilters != nil {
+		serializeDrillDownFilterList(s, schemas.PredefinedHierarchy_DrillDownFilters, v.DrillDownFilters)
+	}
 	if v.HierarchyId != nil {
 		s.WriteString(schemas.PredefinedHierarchy_HierarchyId, *v.HierarchyId)
 	}
@@ -50912,7 +58167,9 @@ func (v *ProjectOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Alias != nil {
 		s.WriteString(schemas.ProjectOperation_Alias, *v.Alias)
 	}
-	serializeProjectedColumnNameList(s, schemas.ProjectOperation_ProjectedColumns, v.ProjectedColumns)
+	if v.ProjectedColumns != nil {
+		serializeProjectedColumnNameList(s, schemas.ProjectOperation_ProjectedColumns, v.ProjectedColumns)
+	}
 	if v.Source != nil {
 		s.WriteStruct(schemas.ProjectOperation_Source)
 		v.Source.SerializeMembers(s)
@@ -50961,6 +58218,62 @@ func (v *ProviderConfigMemberMicrosoftPurview) Serialize(s smithy.ShapeSerialize
 }
 func (v *ProviderConfigMemberMicrosoftPurview) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
+}
+
+// A principal to assign a policy to in a BatchPutPolicyAssignmentByPolicy request.
+type PutAssignmentEntry struct {
+
+	// The ARN of the user, group, or account to assign the policy to.
+	//
+	// This member is required.
+	PrincipalArn *string
+
+	// The ARN of the policy that you expect the principal to have before this
+	// request. If the principal has a different policy of the same type, or no policy
+	// of that type, this entry fails with a ConflictException error code and makes no
+	// change.
+	ExistingPolicyArn *string
+
+	// The revision of the assignment from your most recent read. If the assignment
+	// has changed since that revision, this entry fails with a ConflictException
+	// error code.
+	Revision *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *PutAssignmentEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutAssignmentEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutAssignmentEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExistingPolicyArn != nil {
+		s.WriteString(schemas.PutAssignmentEntry_ExistingPolicyArn, *v.ExistingPolicyArn)
+	}
+	if v.PrincipalArn != nil {
+		s.WriteString(schemas.PutAssignmentEntry_PrincipalArn, *v.PrincipalArn)
+	}
+	if v.Revision != nil {
+		s.WriteInt64(schemas.PutAssignmentEntry_Revision, *v.Revision)
+	}
+}
+func (v *PutAssignmentEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PutAssignmentEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PutAssignmentEntry_ExistingPolicyArn:
+			v.ExistingPolicyArn = new(string)
+			return d.ReadString(schemas.PutAssignmentEntry_ExistingPolicyArn, v.ExistingPolicyArn)
+		case schemas.PutAssignmentEntry_PrincipalArn:
+			v.PrincipalArn = new(string)
+			return d.ReadString(schemas.PutAssignmentEntry_PrincipalArn, v.PrincipalArn)
+		case schemas.PutAssignmentEntry_Revision:
+			v.Revision = new(int64)
+			return d.ReadInt64(schemas.PutAssignmentEntry_Revision, v.Revision)
+		}
+		return nil
+	})
 }
 
 // The QA result that is made from the DashboardVisual or GeneratedAnswer .
@@ -51178,6 +58491,301 @@ func (v *QueueInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The Quick Sight authentication configuration of an access control application.
+type QuickAuthenticationConfig struct {
+
+	// How the external client authenticates to Quick Sight.
+	//
+	// This member is required.
+	QuickAuthenticationType QuickAuthenticationType
+
+	// The details of the Quick Sight authentication configuration.
+	QuickAuthenticationConfigurationDetail QuickAuthenticationConfigurationDetail
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuickAuthenticationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuickAuthenticationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuickAuthenticationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QuickAuthenticationConfigurationDetail != nil {
+		serializeQuickAuthenticationConfigurationDetail(s, schemas.QuickAuthenticationConfig_QuickAuthenticationConfigurationDetail, v.QuickAuthenticationConfigurationDetail)
+	}
+	if v.QuickAuthenticationType != "" {
+		s.WriteString(schemas.QuickAuthenticationConfig_QuickAuthenticationType, string(v.QuickAuthenticationType))
+	}
+}
+func (v *QuickAuthenticationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuickAuthenticationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuickAuthenticationConfig_QuickAuthenticationConfigurationDetail:
+			return deserializeQuickAuthenticationConfigurationDetail(d, schemas.QuickAuthenticationConfig_QuickAuthenticationConfigurationDetail, &v.QuickAuthenticationConfigurationDetail)
+		case schemas.QuickAuthenticationConfig_QuickAuthenticationType:
+			var ev string
+			if err := d.ReadString(schemas.QuickAuthenticationConfig_QuickAuthenticationType, &ev); err != nil {
+				return err
+			}
+			v.QuickAuthenticationType = QuickAuthenticationType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The Quick Sight authentication configuration that is returned when an access
+// control application is created.
+type QuickAuthenticationConfigCreateOutput struct {
+
+	// How the external client authenticates to Quick Sight.
+	//
+	// This member is required.
+	QuickAuthenticationType QuickAuthenticationType
+
+	// The details of the Quick Sight authentication configuration.
+	QuickAuthenticationConfigurationDetailCreateOutput QuickAuthenticationConfigurationDetailCreateOutput
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuickAuthenticationConfigCreateOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuickAuthenticationConfigCreateOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuickAuthenticationConfigCreateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QuickAuthenticationConfigurationDetailCreateOutput != nil {
+		serializeQuickAuthenticationConfigurationDetailCreateOutput(s, schemas.QuickAuthenticationConfigCreateOutput_QuickAuthenticationConfigurationDetailCreateOutput, v.QuickAuthenticationConfigurationDetailCreateOutput)
+	}
+	if v.QuickAuthenticationType != "" {
+		s.WriteString(schemas.QuickAuthenticationConfigCreateOutput_QuickAuthenticationType, string(v.QuickAuthenticationType))
+	}
+}
+func (v *QuickAuthenticationConfigCreateOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuickAuthenticationConfigCreateOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuickAuthenticationConfigCreateOutput_QuickAuthenticationConfigurationDetailCreateOutput:
+			return deserializeQuickAuthenticationConfigurationDetailCreateOutput(d, schemas.QuickAuthenticationConfigCreateOutput_QuickAuthenticationConfigurationDetailCreateOutput, &v.QuickAuthenticationConfigurationDetailCreateOutput)
+		case schemas.QuickAuthenticationConfigCreateOutput_QuickAuthenticationType:
+			var ev string
+			if err := d.ReadString(schemas.QuickAuthenticationConfigCreateOutput_QuickAuthenticationType, &ev); err != nil {
+				return err
+			}
+			v.QuickAuthenticationType = QuickAuthenticationType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The Quick Sight authentication configuration for an access control application.
+type QuickAuthenticationConfigInput struct {
+
+	// How the external client authenticates to Quick Sight.
+	//
+	// This member is required.
+	QuickAuthenticationType QuickAuthenticationType
+
+	// The details of the Quick Sight authentication configuration.
+	QuickAuthenticationConfigurationDetailInput QuickAuthenticationConfigurationDetailInput
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuickAuthenticationConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuickAuthenticationConfigInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuickAuthenticationConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QuickAuthenticationConfigurationDetailInput != nil {
+		serializeQuickAuthenticationConfigurationDetailInput(s, schemas.QuickAuthenticationConfigInput_QuickAuthenticationConfigurationDetailInput, v.QuickAuthenticationConfigurationDetailInput)
+	}
+	if v.QuickAuthenticationType != "" {
+		s.WriteString(schemas.QuickAuthenticationConfigInput_QuickAuthenticationType, string(v.QuickAuthenticationType))
+	}
+}
+func (v *QuickAuthenticationConfigInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuickAuthenticationConfigInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuickAuthenticationConfigInput_QuickAuthenticationConfigurationDetailInput:
+			return deserializeQuickAuthenticationConfigurationDetailInput(d, schemas.QuickAuthenticationConfigInput_QuickAuthenticationConfigurationDetailInput, &v.QuickAuthenticationConfigurationDetailInput)
+		case schemas.QuickAuthenticationConfigInput_QuickAuthenticationType:
+			var ev string
+			if err := d.ReadString(schemas.QuickAuthenticationConfigInput_QuickAuthenticationType, &ev); err != nil {
+				return err
+			}
+			v.QuickAuthenticationType = QuickAuthenticationType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The details of the Quick Sight authentication configuration.
+//
+// The following types satisfy this interface:
+//
+//	QuickAuthenticationConfigurationDetailMemberQuickManagedPublicAuthCode
+type QuickAuthenticationConfigurationDetail interface {
+	isQuickAuthenticationConfigurationDetail()
+}
+
+// The configuration of a Quick Sight-managed public client.
+type QuickAuthenticationConfigurationDetailMemberQuickManagedPublicAuthCode struct {
+	Value QuickManagedPublicAuthCodeQuickAuthenticationConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*QuickAuthenticationConfigurationDetailMemberQuickManagedPublicAuthCode) isQuickAuthenticationConfigurationDetail() {
+}
+func (v *QuickAuthenticationConfigurationDetailMemberQuickManagedPublicAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuickAuthenticationConfigurationDetail_QuickManagedPublicAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *QuickAuthenticationConfigurationDetailMemberQuickManagedPublicAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The details of the Quick Sight authentication configuration that is returned
+// when an access control application is created.
+//
+// The following types satisfy this interface:
+//
+//	QuickAuthenticationConfigurationDetailCreateOutputMemberQuickManagedPublicAuthCode
+type QuickAuthenticationConfigurationDetailCreateOutput interface {
+	isQuickAuthenticationConfigurationDetailCreateOutput()
+}
+
+// The configuration of a Quick Sight-managed public client.
+type QuickAuthenticationConfigurationDetailCreateOutputMemberQuickManagedPublicAuthCode struct {
+	Value QuickManagedPublicAuthCodeQuickAuthenticationConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*QuickAuthenticationConfigurationDetailCreateOutputMemberQuickManagedPublicAuthCode) isQuickAuthenticationConfigurationDetailCreateOutput() {
+}
+func (v *QuickAuthenticationConfigurationDetailCreateOutputMemberQuickManagedPublicAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuickAuthenticationConfigurationDetailCreateOutput_QuickManagedPublicAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *QuickAuthenticationConfigurationDetailCreateOutputMemberQuickManagedPublicAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The details of the Quick Sight authentication configuration. Provide redirect
+// URIs.
+//
+// The following types satisfy this interface:
+//
+//	QuickAuthenticationConfigurationDetailInputMemberQuickManagedPublicAuthCode
+type QuickAuthenticationConfigurationDetailInput interface {
+	isQuickAuthenticationConfigurationDetailInput()
+}
+
+// The configuration of a Quick Sight-managed public client.
+type QuickAuthenticationConfigurationDetailInputMemberQuickManagedPublicAuthCode struct {
+	Value QuickManagedAuthCodeQuickAuthenticationConfigInput
+
+	noSmithyDocumentSerde
+}
+
+func (*QuickAuthenticationConfigurationDetailInputMemberQuickManagedPublicAuthCode) isQuickAuthenticationConfigurationDetailInput() {
+}
+func (v *QuickAuthenticationConfigurationDetailInputMemberQuickManagedPublicAuthCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuickAuthenticationConfigurationDetailInput_QuickManagedPublicAuthCode)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *QuickAuthenticationConfigurationDetailInputMemberQuickManagedPublicAuthCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for a Quick Sight-managed client. You provide the redirect
+// URIs, and Quick Sight generates the client ID.
+type QuickManagedAuthCodeQuickAuthenticationConfigInput struct {
+
+	// The OAuth 2.0 redirect URIs of the client.
+	//
+	// This member is required.
+	RedirectUris []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuickManagedAuthCodeQuickAuthenticationConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuickManagedAuthCodeQuickAuthenticationConfigInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuickManagedAuthCodeQuickAuthenticationConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RedirectUris != nil {
+		serializeRedirectUriList(s, schemas.QuickManagedAuthCodeQuickAuthenticationConfigInput_RedirectUris, v.RedirectUris)
+	}
+}
+func (v *QuickManagedAuthCodeQuickAuthenticationConfigInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuickManagedAuthCodeQuickAuthenticationConfigInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuickManagedAuthCodeQuickAuthenticationConfigInput_RedirectUris:
+			return deserializeRedirectUriList(d, schemas.QuickManagedAuthCodeQuickAuthenticationConfigInput_RedirectUris, &v.RedirectUris)
+		}
+		return nil
+	})
+}
+
+// The configuration of a Quick Sight-managed public client that uses PKCE.
+type QuickManagedPublicAuthCodeQuickAuthenticationConfig struct {
+
+	// The OAuth 2.0 client ID.
+	//
+	// This member is required.
+	ClientId *string
+
+	// The OAuth 2.0 redirect URIs of the client.
+	//
+	// This member is required.
+	RedirectUris []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuickManagedPublicAuthCodeQuickAuthenticationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuickManagedPublicAuthCodeQuickAuthenticationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuickManagedPublicAuthCodeQuickAuthenticationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.QuickManagedPublicAuthCodeQuickAuthenticationConfig_ClientId, *v.ClientId)
+	}
+	if v.RedirectUris != nil {
+		serializeRedirectUriList(s, schemas.QuickManagedPublicAuthCodeQuickAuthenticationConfig_RedirectUris, v.RedirectUris)
+	}
+}
+func (v *QuickManagedPublicAuthCodeQuickAuthenticationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuickManagedPublicAuthCodeQuickAuthenticationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuickManagedPublicAuthCodeQuickAuthenticationConfig_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.QuickManagedPublicAuthCodeQuickAuthenticationConfig_ClientId, v.ClientId)
+		case schemas.QuickManagedPublicAuthCodeQuickAuthenticationConfig_RedirectUris:
+			return deserializeRedirectUriList(d, schemas.QuickManagedPublicAuthCodeQuickAuthenticationConfig_RedirectUris, &v.RedirectUris)
+		}
+		return nil
+	})
+}
+
 // Determines if Actions in Amazon Quick Suite are enabled in a dashboard..
 type QuickSuiteActionsOption struct {
 
@@ -51235,9 +58843,15 @@ func (v *RadarChartAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RadarChartAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRadarChartCategoryFieldList(s, schemas.RadarChartAggregatedFieldWells_Category, v.Category)
-	serializeRadarChartColorFieldList(s, schemas.RadarChartAggregatedFieldWells_Color, v.Color)
-	serializeRadarChartValuesFieldList(s, schemas.RadarChartAggregatedFieldWells_Values, v.Values)
+	if v.Category != nil {
+		serializeRadarChartCategoryFieldList(s, schemas.RadarChartAggregatedFieldWells_Category, v.Category)
+	}
+	if v.Color != nil {
+		serializeRadarChartColorFieldList(s, schemas.RadarChartAggregatedFieldWells_Color, v.Color)
+	}
+	if v.Values != nil {
+		serializeRadarChartValuesFieldList(s, schemas.RadarChartAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *RadarChartAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RadarChartAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -51582,13 +59196,17 @@ func (v *RadarChartSortConfiguration) SerializeMembers(s smithy.ShapeSerializer)
 		v.CategoryItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.RadarChartSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.RadarChartSortConfiguration_CategorySort, v.CategorySort)
+	}
 	if v.ColorItemsLimit != nil {
 		s.WriteStruct(schemas.RadarChartSortConfiguration_ColorItemsLimit)
 		v.ColorItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.RadarChartSortConfiguration_ColorSort, v.ColorSort)
+	if v.ColorSort != nil {
+		serializeFieldSortOptionsList(s, schemas.RadarChartSortConfiguration_ColorSort, v.ColorSort)
+	}
 }
 func (v *RadarChartSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RadarChartSortConfiguration, func(s *smithy.Schema) error {
@@ -51646,13 +59264,17 @@ func (v *RadarChartVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RadarChartVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.RadarChartVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.RadarChartVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.RadarChartVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.RadarChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.RadarChartVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.RadarChartVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -51885,7 +59507,9 @@ func (v *ReadAuthConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ReadAuthConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeReadAuthenticationMetadata(s, schemas.ReadAuthConfig_AuthenticationMetadata, v.AuthenticationMetadata)
+	if v.AuthenticationMetadata != nil {
+		serializeReadAuthenticationMetadata(s, schemas.ReadAuthConfig_AuthenticationMetadata, v.AuthenticationMetadata)
+	}
 	if v.AuthenticationType != "" {
 		s.WriteString(schemas.ReadAuthConfig_AuthenticationType, string(v.AuthenticationType))
 	}
@@ -52149,7 +59773,9 @@ func (v *ReadAuthorizationCodeGrantMetadata) SerializeMembers(s smithy.ShapeSeri
 	if v.BaseEndpoint != nil {
 		s.WriteString(schemas.ReadAuthorizationCodeGrantMetadata_BaseEndpoint, *v.BaseEndpoint)
 	}
-	serializeReadAuthorizationCodeGrantCredentialsDetails(s, schemas.ReadAuthorizationCodeGrantMetadata_ReadAuthorizationCodeGrantCredentialsDetails, v.ReadAuthorizationCodeGrantCredentialsDetails)
+	if v.ReadAuthorizationCodeGrantCredentialsDetails != nil {
+		serializeReadAuthorizationCodeGrantCredentialsDetails(s, schemas.ReadAuthorizationCodeGrantMetadata_ReadAuthorizationCodeGrantCredentialsDetails, v.ReadAuthorizationCodeGrantCredentialsDetails)
+	}
 	if v.RedirectUrl != nil {
 		s.WriteString(schemas.ReadAuthorizationCodeGrantMetadata_RedirectUrl, *v.RedirectUrl)
 	}
@@ -52327,7 +59953,9 @@ func (v *ReadClientCredentialsGrantMetadata) SerializeMembers(s smithy.ShapeSeri
 	if v.ClientCredentialsSource != "" {
 		s.WriteString(schemas.ReadClientCredentialsGrantMetadata_ClientCredentialsSource, string(v.ClientCredentialsSource))
 	}
-	serializeReadClientCredentialsDetails(s, schemas.ReadClientCredentialsGrantMetadata_ReadClientCredentialsDetails, v.ReadClientCredentialsDetails)
+	if v.ReadClientCredentialsDetails != nil {
+		serializeReadClientCredentialsDetails(s, schemas.ReadClientCredentialsGrantMetadata_ReadClientCredentialsDetails, v.ReadClientCredentialsDetails)
+	}
 }
 func (v *ReadClientCredentialsGrantMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ReadClientCredentialsGrantMetadata, func(s *smithy.Schema) error {
@@ -52506,7 +60134,9 @@ func (v *RedshiftIAMParameters) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AutoCreateDatabaseUser != false {
 		s.WriteBool(schemas.RedshiftIAMParameters_AutoCreateDatabaseUser, v.AutoCreateDatabaseUser)
 	}
-	serializeDatabaseGroupList(s, schemas.RedshiftIAMParameters_DatabaseGroups, v.DatabaseGroups)
+	if v.DatabaseGroups != nil {
+		serializeDatabaseGroupList(s, schemas.RedshiftIAMParameters_DatabaseGroups, v.DatabaseGroups)
+	}
 	if v.DatabaseUser != nil {
 		s.WriteString(schemas.RedshiftIAMParameters_DatabaseUser, *v.DatabaseUser)
 	}
@@ -52545,6 +60175,15 @@ type RedshiftParameters struct {
 	// Cluster ID. This field can be blank if the Host and Port are provided.
 	ClusterId *string
 
+	// The federated database to use for table and schema discovery. Specify the exact
+	// database name returned by SHOW DATABASES , such as
+	// producer_database@catalog_name . This value must differ from Database , which
+	// specifies the database used for the connection.
+	//
+	// For UpdateDataSource , omit this parameter to keep the current catalog, or
+	// specify an empty string to clear the configured catalog.
+	FederatedCatalog *string
+
 	// Host. This field can be blank if ClusterId is provided.
 	Host *string
 
@@ -52580,6 +60219,9 @@ func (v *RedshiftParameters) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Database != nil {
 		s.WriteString(schemas.RedshiftParameters_Database, *v.Database)
 	}
+	if v.FederatedCatalog != nil {
+		s.WriteString(schemas.RedshiftParameters_FederatedCatalog, *v.FederatedCatalog)
+	}
 	if v.Host != nil {
 		s.WriteString(schemas.RedshiftParameters_Host, *v.Host)
 	}
@@ -52606,6 +60248,9 @@ func (v *RedshiftParameters) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.RedshiftParameters_Database:
 			v.Database = new(string)
 			return d.ReadString(schemas.RedshiftParameters_Database, v.Database)
+		case schemas.RedshiftParameters_FederatedCatalog:
+			v.FederatedCatalog = new(string)
+			return d.ReadString(schemas.RedshiftParameters_FederatedCatalog, v.FederatedCatalog)
 		case schemas.RedshiftParameters_Host:
 			v.Host = new(string)
 			return d.ReadString(schemas.RedshiftParameters_Host, v.Host)
@@ -53764,8 +61409,7 @@ type RegisteredUserEmbeddingExperienceConfiguration struct {
 
 	// The configuration details for providing each Amazon Quick Sight console
 	// embedding experience. This can be used along with custom permissions to restrict
-	// access to certain features. For more information, see [Customizing Access to the Amazon Quick Sight Console]in the Amazon Quick User
-	// Guide.
+	// access to certain features. For more information, see [Customizing Access to the Amazon Quick Sight Console]in the Quick User Guide.
 	//
 	// Use [GenerateEmbedUrlForRegisteredUser] where you want to provide an authoring portal that allows users to create
 	// data sources, datasets, analyses, and dashboards. The users who accesses an
@@ -53773,20 +61417,20 @@ type RegisteredUserEmbeddingExperienceConfiguration struct {
 	// security cohort. If you want to restrict permissions to some of these features,
 	// add a custom permissions profile to the user with the [UpdateUser]API operation. Use the [RegisterUser]
 	// API operation to add a new user with a custom permission profile attached. For
-	// more information, see the following sections in the Amazon Quick User Guide:
+	// more information, see the following sections in the Quick User Guide:
 	//
 	// [Embedding the Full Functionality of the Amazon Quick Sight Console for Authenticated Users]
 	//
-	// [Customizing Access to the Amazon Quick Console]
+	// [Customizing Access to the Quick Console]
 	//
 	// For more information about the high-level steps for embedding and for an
-	// interactive demo of the ways you can customize embedding, visit the [Amazon Quick Developer Portal].
+	// interactive demo of the ways you can customize embedding, visit the [Quick Developer Portal].
 	//
-	// [Amazon Quick Developer Portal]: https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html
+	// [Customizing Access to the Quick Console]: https://docs.aws.amazon.com/quicksight/latest/user/customizing-permissions-to-the-quicksight-console.html
 	// [Customizing Access to the Amazon Quick Sight Console]: https://docs.aws.amazon.com/quicksight/latest/user/customizing-permissions-to-the-quicksight-console.html
 	// [Embedding the Full Functionality of the Amazon Quick Sight Console for Authenticated Users]: https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics-full-console-for-authenticated-users.html
+	// [Quick Developer Portal]: https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html
 	// [UpdateUser]: https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateUser.html
-	// [Customizing Access to the Amazon Quick Console]: https://docs.aws.amazon.com/quicksight/latest/user/customizing-permissions-to-the-quicksight-console.html
 	// [GenerateEmbedUrlForRegisteredUser]: https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GenerateEmbedUrlForRegisteredUser.html
 	// [RegisterUser]: https://docs.aws.amazon.com/quicksight/latest/APIReference/API_RegisterUser.html
 	QuickSightConsole *RegisteredUserQuickSightConsoleEmbeddingConfiguration
@@ -54041,7 +61685,9 @@ func (v *RegisteredUserSnapshotJobResult) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RegisteredUserSnapshotJobResult) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSnapshotJobResultFileGroupList(s, schemas.RegisteredUserSnapshotJobResult_FileGroups, v.FileGroups)
+	if v.FileGroups != nil {
+		serializeSnapshotJobResultFileGroupList(s, schemas.RegisteredUserSnapshotJobResult_FileGroups, v.FileGroups)
+	}
 }
 func (v *RegisteredUserSnapshotJobResult) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RegisteredUserSnapshotJobResult, func(s *smithy.Schema) error {
@@ -54093,7 +61739,9 @@ func (v *RelationalTable) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataSourceArn != nil {
 		s.WriteString(schemas.RelationalTable_DataSourceArn, *v.DataSourceArn)
 	}
-	serializeInputColumnList(s, schemas.RelationalTable_InputColumns, v.InputColumns)
+	if v.InputColumns != nil {
+		serializeInputColumnList(s, schemas.RelationalTable_InputColumns, v.InputColumns)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.RelationalTable_Name, *v.Name)
 	}
@@ -54427,7 +62075,9 @@ func (v *RenameColumnsOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Alias != nil {
 		s.WriteString(schemas.RenameColumnsOperation_Alias, *v.Alias)
 	}
-	serializeRenameColumnOperationList(s, schemas.RenameColumnsOperation_RenameColumnOperations, v.RenameColumnOperations)
+	if v.RenameColumnOperations != nil {
+		serializeRenameColumnOperationList(s, schemas.RenameColumnsOperation_RenameColumnOperations, v.RenameColumnOperations)
+	}
 	if v.Source != nil {
 		s.WriteStruct(schemas.RenameColumnsOperation_Source)
 		v.Source.SerializeMembers(s)
@@ -54486,7 +62136,9 @@ func (v *ResourcePermission) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ResourcePermission) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeActionList(s, schemas.ResourcePermission_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeActionList(s, schemas.ResourcePermission_Actions, v.Actions)
+	}
 	if v.Principal != nil {
 		s.WriteString(schemas.ResourcePermission_Principal, *v.Principal)
 	}
@@ -54568,7 +62220,9 @@ func (v *RowAlternateColorOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RowAlternateColorOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRowAlternateColorList(s, schemas.RowAlternateColorOptions_RowAlternateColors, v.RowAlternateColors)
+	if v.RowAlternateColors != nil {
+		serializeRowAlternateColorList(s, schemas.RowAlternateColorOptions_RowAlternateColors, v.RowAlternateColors)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.RowAlternateColorOptions_Status, string(v.Status))
 	}
@@ -54829,8 +62483,12 @@ func (v *RowLevelPermissionTagConfiguration) SerializeMembers(s smithy.ShapeSeri
 	if v.Status != "" {
 		s.WriteString(schemas.RowLevelPermissionTagConfiguration_Status, string(v.Status))
 	}
-	serializeRowLevelPermissionTagRuleConfigurationList(s, schemas.RowLevelPermissionTagConfiguration_TagRuleConfigurations, v.TagRuleConfigurations)
-	serializeRowLevelPermissionTagRuleList(s, schemas.RowLevelPermissionTagConfiguration_TagRules, v.TagRules)
+	if v.TagRuleConfigurations != nil {
+		serializeRowLevelPermissionTagRuleConfigurationList(s, schemas.RowLevelPermissionTagConfiguration_TagRuleConfigurations, v.TagRuleConfigurations)
+	}
+	if v.TagRules != nil {
+		serializeRowLevelPermissionTagRuleList(s, schemas.RowLevelPermissionTagConfiguration_TagRules, v.TagRules)
+	}
 }
 func (v *RowLevelPermissionTagConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RowLevelPermissionTagConfiguration, func(s *smithy.Schema) error {
@@ -55148,7 +62806,9 @@ func (v *S3Source) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataSourceArn != nil {
 		s.WriteString(schemas.S3Source_DataSourceArn, *v.DataSourceArn)
 	}
-	serializeInputColumnList(s, schemas.S3Source_InputColumns, v.InputColumns)
+	if v.InputColumns != nil {
+		serializeInputColumnList(s, schemas.S3Source_InputColumns, v.InputColumns)
+	}
 	if v.UploadSettings != nil {
 		s.WriteStruct(schemas.S3Source_UploadSettings)
 		v.UploadSettings.SerializeMembers(s)
@@ -55234,8 +62894,12 @@ func (v *SaaSTable) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataSourceArn != nil {
 		s.WriteString(schemas.SaaSTable_DataSourceArn, *v.DataSourceArn)
 	}
-	serializeInputColumnList(s, schemas.SaaSTable_InputColumns, v.InputColumns)
-	serializeTablePathElementList(s, schemas.SaaSTable_TablePath, v.TablePath)
+	if v.InputColumns != nil {
+		serializeInputColumnList(s, schemas.SaaSTable_InputColumns, v.InputColumns)
+	}
+	if v.TablePath != nil {
+		serializeTablePathElementList(s, schemas.SaaSTable_TablePath, v.TablePath)
+	}
 }
 func (v *SaaSTable) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SaaSTable, func(s *smithy.Schema) error {
@@ -55282,7 +62946,9 @@ func (v *SameSheetTargetVisualConfiguration) SerializeMembers(s smithy.ShapeSeri
 	if v.TargetVisualOptions != "" {
 		s.WriteString(schemas.SameSheetTargetVisualConfiguration_TargetVisualOptions, string(v.TargetVisualOptions))
 	}
-	serializeTargetVisualList(s, schemas.SameSheetTargetVisualConfiguration_TargetVisuals, v.TargetVisuals)
+	if v.TargetVisuals != nil {
+		serializeTargetVisualList(s, schemas.SameSheetTargetVisualConfiguration_TargetVisuals, v.TargetVisuals)
+	}
 }
 func (v *SameSheetTargetVisualConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SameSheetTargetVisualConfiguration, func(s *smithy.Schema) error {
@@ -55323,9 +62989,15 @@ func (v *SankeyDiagramAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *SankeyDiagramAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionFieldList(s, schemas.SankeyDiagramAggregatedFieldWells_Destination, v.Destination)
-	serializeDimensionFieldList(s, schemas.SankeyDiagramAggregatedFieldWells_Source, v.Source)
-	serializeMeasureFieldList(s, schemas.SankeyDiagramAggregatedFieldWells_Weight, v.Weight)
+	if v.Destination != nil {
+		serializeDimensionFieldList(s, schemas.SankeyDiagramAggregatedFieldWells_Destination, v.Destination)
+	}
+	if v.Source != nil {
+		serializeDimensionFieldList(s, schemas.SankeyDiagramAggregatedFieldWells_Source, v.Source)
+	}
+	if v.Weight != nil {
+		serializeMeasureFieldList(s, schemas.SankeyDiagramAggregatedFieldWells_Weight, v.Weight)
+	}
 }
 func (v *SankeyDiagramAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SankeyDiagramAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -55473,7 +63145,9 @@ func (v *SankeyDiagramSortConfiguration) SerializeMembers(s smithy.ShapeSerializ
 		v.SourceItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.SankeyDiagramSortConfiguration_WeightSort, v.WeightSort)
+	if v.WeightSort != nil {
+		serializeFieldSortOptionsList(s, schemas.SankeyDiagramSortConfiguration_WeightSort, v.WeightSort)
+	}
 }
 func (v *SankeyDiagramSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SankeyDiagramSortConfiguration, func(s *smithy.Schema) error {
@@ -55530,7 +63204,9 @@ func (v *SankeyDiagramVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SankeyDiagramVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.SankeyDiagramVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.SankeyDiagramVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.SankeyDiagramVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
@@ -55610,11 +63286,21 @@ func (v *ScatterPlotCategoricallyAggregatedFieldWells) Serialize(s smithy.ShapeS
 }
 
 func (v *ScatterPlotCategoricallyAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_Category, v.Category)
-	serializeDimensionFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_Label, v.Label)
-	serializeMeasureFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_Size, v.Size)
-	serializeMeasureFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_XAxis, v.XAxis)
-	serializeMeasureFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_YAxis, v.YAxis)
+	if v.Category != nil {
+		serializeDimensionFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_Category, v.Category)
+	}
+	if v.Label != nil {
+		serializeDimensionFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_Label, v.Label)
+	}
+	if v.Size != nil {
+		serializeMeasureFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_Size, v.Size)
+	}
+	if v.XAxis != nil {
+		serializeMeasureFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_XAxis, v.XAxis)
+	}
+	if v.YAxis != nil {
+		serializeMeasureFieldList(s, schemas.ScatterPlotCategoricallyAggregatedFieldWells_YAxis, v.YAxis)
+	}
 }
 func (v *ScatterPlotCategoricallyAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ScatterPlotCategoricallyAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -55895,11 +63581,21 @@ func (v *ScatterPlotUnaggregatedFieldWells) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *ScatterPlotUnaggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_Category, v.Category)
-	serializeDimensionFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_Label, v.Label)
-	serializeMeasureFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_Size, v.Size)
-	serializeDimensionFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_XAxis, v.XAxis)
-	serializeDimensionFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_YAxis, v.YAxis)
+	if v.Category != nil {
+		serializeDimensionFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_Category, v.Category)
+	}
+	if v.Label != nil {
+		serializeDimensionFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_Label, v.Label)
+	}
+	if v.Size != nil {
+		serializeMeasureFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_Size, v.Size)
+	}
+	if v.XAxis != nil {
+		serializeDimensionFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_XAxis, v.XAxis)
+	}
+	if v.YAxis != nil {
+		serializeDimensionFieldList(s, schemas.ScatterPlotUnaggregatedFieldWells_YAxis, v.YAxis)
+	}
 }
 func (v *ScatterPlotUnaggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ScatterPlotUnaggregatedFieldWells, func(s *smithy.Schema) error {
@@ -55961,13 +63657,17 @@ func (v *ScatterPlotVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ScatterPlotVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.ScatterPlotVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.ScatterPlotVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.ScatterPlotVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.ScatterPlotVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.ScatterPlotVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.ScatterPlotVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -56420,14 +64120,20 @@ func (v *SectionBasedLayoutConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SectionBasedLayoutConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBodySectionConfigurationList(s, schemas.SectionBasedLayoutConfiguration_BodySections, v.BodySections)
+	if v.BodySections != nil {
+		serializeBodySectionConfigurationList(s, schemas.SectionBasedLayoutConfiguration_BodySections, v.BodySections)
+	}
 	if v.CanvasSizeOptions != nil {
 		s.WriteStruct(schemas.SectionBasedLayoutConfiguration_CanvasSizeOptions)
 		v.CanvasSizeOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeHeaderFooterSectionConfigurationList(s, schemas.SectionBasedLayoutConfiguration_FooterSections, v.FooterSections)
-	serializeHeaderFooterSectionConfigurationList(s, schemas.SectionBasedLayoutConfiguration_HeaderSections, v.HeaderSections)
+	if v.FooterSections != nil {
+		serializeHeaderFooterSectionConfigurationList(s, schemas.SectionBasedLayoutConfiguration_FooterSections, v.FooterSections)
+	}
+	if v.HeaderSections != nil {
+		serializeHeaderFooterSectionConfigurationList(s, schemas.SectionBasedLayoutConfiguration_HeaderSections, v.HeaderSections)
+	}
 }
 func (v *SectionBasedLayoutConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SectionBasedLayoutConfiguration, func(s *smithy.Schema) error {
@@ -56692,7 +64398,9 @@ func (v *SelectedSheetsFilterScopeConfiguration) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *SelectedSheetsFilterScopeConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSheetVisualScopingConfigurations(s, schemas.SelectedSheetsFilterScopeConfiguration_SheetVisualScopingConfigurations, v.SheetVisualScopingConfigurations)
+	if v.SheetVisualScopingConfigurations != nil {
+		serializeSheetVisualScopingConfigurations(s, schemas.SelectedSheetsFilterScopeConfiguration_SheetVisualScopingConfigurations, v.SheetVisualScopingConfigurations)
+	}
 }
 func (v *SelectedSheetsFilterScopeConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SelectedSheetsFilterScopeConfiguration, func(s *smithy.Schema) error {
@@ -56885,7 +64593,9 @@ func (v *SemanticEntityType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TypeName != nil {
 		s.WriteString(schemas.SemanticEntityType_TypeName, *v.TypeName)
 	}
-	serializeTypeParameters(s, schemas.SemanticEntityType_TypeParameters, v.TypeParameters)
+	if v.TypeParameters != nil {
+		serializeTypeParameters(s, schemas.SemanticEntityType_TypeParameters, v.TypeParameters)
+	}
 }
 func (v *SemanticEntityType) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SemanticEntityType, func(s *smithy.Schema) error {
@@ -56924,8 +64634,12 @@ func (v *SemanticModelConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SemanticModelConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDataSetSemanticMetadataList(s, schemas.SemanticModelConfiguration_SemanticMetadata, v.SemanticMetadata)
-	serializeSemanticTableMap(s, schemas.SemanticModelConfiguration_TableMap, v.TableMap)
+	if v.SemanticMetadata != nil {
+		serializeDataSetSemanticMetadataList(s, schemas.SemanticModelConfiguration_SemanticMetadata, v.SemanticMetadata)
+	}
+	if v.TableMap != nil {
+		serializeSemanticTableMap(s, schemas.SemanticModelConfiguration_TableMap, v.TableMap)
+	}
 }
 func (v *SemanticModelConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SemanticModelConfiguration, func(s *smithy.Schema) error {
@@ -57044,18 +64758,24 @@ func (v *SemanticType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FalseyCellValue != nil {
 		s.WriteString(schemas.SemanticType_FalseyCellValue, *v.FalseyCellValue)
 	}
-	serializeSensitiveStringList(s, schemas.SemanticType_FalseyCellValueSynonyms, v.FalseyCellValueSynonyms)
+	if v.FalseyCellValueSynonyms != nil {
+		serializeSensitiveStringList(s, schemas.SemanticType_FalseyCellValueSynonyms, v.FalseyCellValueSynonyms)
+	}
 	if v.SubTypeName != nil {
 		s.WriteString(schemas.SemanticType_SubTypeName, *v.SubTypeName)
 	}
 	if v.TruthyCellValue != nil {
 		s.WriteString(schemas.SemanticType_TruthyCellValue, *v.TruthyCellValue)
 	}
-	serializeSensitiveStringList(s, schemas.SemanticType_TruthyCellValueSynonyms, v.TruthyCellValueSynonyms)
+	if v.TruthyCellValueSynonyms != nil {
+		serializeSensitiveStringList(s, schemas.SemanticType_TruthyCellValueSynonyms, v.TruthyCellValueSynonyms)
+	}
 	if v.TypeName != nil {
 		s.WriteString(schemas.SemanticType_TypeName, *v.TypeName)
 	}
-	serializeTypeParameters(s, schemas.SemanticType_TypeParameters, v.TypeParameters)
+	if v.TypeParameters != nil {
+		serializeTypeParameters(s, schemas.SemanticType_TypeParameters, v.TypeParameters)
+	}
 }
 func (v *SemanticType) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SemanticType, func(s *smithy.Schema) error {
@@ -57125,6 +64845,67 @@ func (v *SeriesItem) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SeriesItem_FieldSeriesItem:
 			v.FieldSeriesItem = &FieldSeriesItem{}
 			return v.FieldSeriesItem.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The service account credentials used for Google Workspace domain-wide
+// delegation. Use this structure when you authenticate a data source connection
+// using domain-wide delegation across your Google Workspace domain.
+type ServiceAccountCredentials struct {
+
+	// The email address of the Google Workspace administrator account that the
+	// service account impersonates through domain-wide delegation. This field is
+	// required.
+	//
+	// This member is required.
+	AdminAccountEmail *string
+
+	// The client email address of the Google service account used for domain-wide
+	// delegation. This field is required.
+	//
+	// This member is required.
+	ClientEmail *string
+
+	// The private key of the Google service account used for domain-wide delegation.
+	// This field is required.
+	//
+	// This member is required.
+	ServiceAccountPrivateKey *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ServiceAccountCredentials) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceAccountCredentials)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceAccountCredentials) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdminAccountEmail != nil {
+		s.WriteString(schemas.ServiceAccountCredentials_AdminAccountEmail, *v.AdminAccountEmail)
+	}
+	if v.ClientEmail != nil {
+		s.WriteString(schemas.ServiceAccountCredentials_ClientEmail, *v.ClientEmail)
+	}
+	if v.ServiceAccountPrivateKey != nil {
+		s.WriteString(schemas.ServiceAccountCredentials_ServiceAccountPrivateKey, *v.ServiceAccountPrivateKey)
+	}
+}
+func (v *ServiceAccountCredentials) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceAccountCredentials, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceAccountCredentials_AdminAccountEmail:
+			v.AdminAccountEmail = new(string)
+			return d.ReadString(schemas.ServiceAccountCredentials_AdminAccountEmail, v.AdminAccountEmail)
+		case schemas.ServiceAccountCredentials_ClientEmail:
+			v.ClientEmail = new(string)
+			return d.ReadString(schemas.ServiceAccountCredentials_ClientEmail, v.ClientEmail)
+		case schemas.ServiceAccountCredentials_ServiceAccountPrivateKey:
+			v.ServiceAccountPrivateKey = new(string)
+			return d.ReadString(schemas.ServiceAccountCredentials_ServiceAccountPrivateKey, v.ServiceAccountPrivateKey)
 		}
 		return nil
 	})
@@ -57313,8 +65094,12 @@ func (v *SharedColumnSemanticMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SharedColumnSemanticMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeColumnNameList(s, schemas.SharedColumnSemanticMetadata_ColumnNames, v.ColumnNames)
-	serializeColumnSemanticPropertyList(s, schemas.SharedColumnSemanticMetadata_ColumnProperties, v.ColumnProperties)
+	if v.ColumnNames != nil {
+		serializeColumnNameList(s, schemas.SharedColumnSemanticMetadata_ColumnNames, v.ColumnNames)
+	}
+	if v.ColumnProperties != nil {
+		serializeColumnSemanticPropertyList(s, schemas.SharedColumnSemanticMetadata_ColumnProperties, v.ColumnProperties)
+	}
 }
 func (v *SharedColumnSemanticMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SharedColumnSemanticMetadata, func(s *smithy.Schema) error {
@@ -57353,6 +65138,55 @@ func (v *SharedViewConfigurations) Deserialize(d smithy.ShapeDeserializer) error
 		switch s {
 		case schemas.SharedViewConfigurations_Enabled:
 			return d.ReadBool(schemas.SharedViewConfigurations_Enabled, &v.Enabled)
+		}
+		return nil
+	})
+}
+
+// The client credentials for connecting to a Microsoft SharePoint data source
+// using two-legged OAuth (2LO) certificate-based authentication. SharePoint
+// connections access documents stored in SharePoint sites and libraries. The
+// tenant ID and client ID are supplied through SharePointParameters .
+type SharePointClientCredentials struct {
+
+	// The thumbprint of the certificate used for two-legged OAuth (2LO)
+	// authentication to SharePoint. This field is required.
+	//
+	// This member is required.
+	CertThumbprint *string
+
+	// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used to
+	// encrypt the SharePoint certificate credentials. This field is required.
+	//
+	// This member is required.
+	KmsKeyArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SharePointClientCredentials) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SharePointClientCredentials)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SharePointClientCredentials) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertThumbprint != nil {
+		s.WriteString(schemas.SharePointClientCredentials_CertThumbprint, *v.CertThumbprint)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.SharePointClientCredentials_KmsKeyArn, *v.KmsKeyArn)
+	}
+}
+func (v *SharePointClientCredentials) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SharePointClientCredentials, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SharePointClientCredentials_CertThumbprint:
+			v.CertThumbprint = new(string)
+			return d.ReadString(schemas.SharePointClientCredentials_CertThumbprint, v.CertThumbprint)
+		case schemas.SharePointClientCredentials_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.SharePointClientCredentials_KmsKeyArn, v.KmsKeyArn)
 		}
 		return nil
 	})
@@ -57456,7 +65290,9 @@ func (v *Sheet) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Sheet) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSheetImageList(s, schemas.Sheet_Images, v.Images)
+	if v.Images != nil {
+		serializeSheetImageList(s, schemas.Sheet_Images, v.Images)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.Sheet_Name, *v.Name)
 	}
@@ -57755,22 +65591,36 @@ func (v *SheetDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.SheetDefinition_Description, *v.Description)
 	}
-	serializeFilterControlList(s, schemas.SheetDefinition_FilterControls, v.FilterControls)
-	serializeSheetImageList(s, schemas.SheetDefinition_Images, v.Images)
-	serializeLayoutList(s, schemas.SheetDefinition_Layouts, v.Layouts)
+	if v.FilterControls != nil {
+		serializeFilterControlList(s, schemas.SheetDefinition_FilterControls, v.FilterControls)
+	}
+	if v.Images != nil {
+		serializeSheetImageList(s, schemas.SheetDefinition_Images, v.Images)
+	}
+	if v.Layouts != nil {
+		serializeLayoutList(s, schemas.SheetDefinition_Layouts, v.Layouts)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.SheetDefinition_Name, *v.Name)
 	}
-	serializeParameterControlList(s, schemas.SheetDefinition_ParameterControls, v.ParameterControls)
-	serializeSheetControlLayoutList(s, schemas.SheetDefinition_SheetControlLayouts, v.SheetControlLayouts)
+	if v.ParameterControls != nil {
+		serializeParameterControlList(s, schemas.SheetDefinition_ParameterControls, v.ParameterControls)
+	}
+	if v.SheetControlLayouts != nil {
+		serializeSheetControlLayoutList(s, schemas.SheetDefinition_SheetControlLayouts, v.SheetControlLayouts)
+	}
 	if v.SheetId != nil {
 		s.WriteString(schemas.SheetDefinition_SheetId, *v.SheetId)
 	}
-	serializeSheetTextBoxList(s, schemas.SheetDefinition_TextBoxes, v.TextBoxes)
+	if v.TextBoxes != nil {
+		serializeSheetTextBoxList(s, schemas.SheetDefinition_TextBoxes, v.TextBoxes)
+	}
 	if v.Title != nil {
 		s.WriteString(schemas.SheetDefinition_Title, *v.Title)
 	}
-	serializeVisualList(s, schemas.SheetDefinition_Visuals, v.Visuals)
+	if v.Visuals != nil {
+		serializeVisualList(s, schemas.SheetDefinition_Visuals, v.Visuals)
+	}
 }
 func (v *SheetDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SheetDefinition, func(s *smithy.Schema) error {
@@ -57940,7 +65790,9 @@ func (v *SheetImage) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SheetImage) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeImageCustomActionList(s, schemas.SheetImage_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeImageCustomActionList(s, schemas.SheetImage_Actions, v.Actions)
+	}
 	if v.ImageContentAltText != nil {
 		s.WriteString(schemas.SheetImage_ImageContentAltText, *v.ImageContentAltText)
 	}
@@ -58249,7 +66101,9 @@ func (v *SheetLayoutGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Id != nil {
 		s.WriteString(schemas.SheetLayoutGroup_Id, *v.Id)
 	}
-	serializeSheetLayoutGroupMemberList(s, schemas.SheetLayoutGroup_Members, v.Members)
+	if v.Members != nil {
+		serializeSheetLayoutGroupMemberList(s, schemas.SheetLayoutGroup_Members, v.Members)
+	}
 }
 func (v *SheetLayoutGroup) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SheetLayoutGroup, func(s *smithy.Schema) error {
@@ -58489,7 +66343,9 @@ func (v *SheetVisualScopingConfiguration) SerializeMembers(s smithy.ShapeSeriali
 	if v.SheetId != nil {
 		s.WriteString(schemas.SheetVisualScopingConfiguration_SheetId, *v.SheetId)
 	}
-	serializeFilteredVisualsList(s, schemas.SheetVisualScopingConfiguration_VisualIds, v.VisualIds)
+	if v.VisualIds != nil {
+		serializeFilteredVisualsList(s, schemas.SheetVisualScopingConfiguration_VisualIds, v.VisualIds)
+	}
 }
 func (v *SheetVisualScopingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SheetVisualScopingConfiguration, func(s *smithy.Schema) error {
@@ -58905,7 +66761,7 @@ type SnapshotAnonymousUser struct {
 	//
 	// These are not the tags that are used for Amazon Web Services resource tagging.
 	// For more information on row level security in Amazon Quick Sight, see [Using Row-Level Security (RLS) with Tags]in the
-	// Amazon Quick User Guide.
+	// Quick User Guide.
 	//
 	// [Using Row-Level Security (RLS) with Tags]: https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-rls-tags.html
 	RowLevelPermissionTags []SessionTag
@@ -58920,7 +66776,9 @@ func (v *SnapshotAnonymousUser) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SnapshotAnonymousUser) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSessionTagList(s, schemas.SnapshotAnonymousUser_RowLevelPermissionTags, v.RowLevelPermissionTags)
+	if v.RowLevelPermissionTags != nil {
+		serializeSessionTagList(s, schemas.SnapshotAnonymousUser_RowLevelPermissionTags, v.RowLevelPermissionTags)
+	}
 }
 func (v *SnapshotAnonymousUser) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotAnonymousUser, func(s *smithy.Schema) error {
@@ -58949,7 +66807,9 @@ func (v *SnapshotAnonymousUserRedacted) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SnapshotAnonymousUserRedacted) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSessionTagKeyList(s, schemas.SnapshotAnonymousUserRedacted_RowLevelPermissionTagKeys, v.RowLevelPermissionTagKeys)
+	if v.RowLevelPermissionTagKeys != nil {
+		serializeSessionTagKeyList(s, schemas.SnapshotAnonymousUserRedacted_RowLevelPermissionTagKeys, v.RowLevelPermissionTagKeys)
+	}
 }
 func (v *SnapshotAnonymousUserRedacted) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotAnonymousUserRedacted, func(s *smithy.Schema) error {
@@ -58993,7 +66853,9 @@ func (v *SnapshotConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DestinationConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSnapshotFileGroupList(s, schemas.SnapshotConfiguration_FileGroups, v.FileGroups)
+	if v.FileGroups != nil {
+		serializeSnapshotFileGroupList(s, schemas.SnapshotConfiguration_FileGroups, v.FileGroups)
+	}
 	if v.Parameters != nil {
 		s.WriteStruct(schemas.SnapshotConfiguration_Parameters)
 		v.Parameters.SerializeMembers(s)
@@ -59035,7 +66897,9 @@ func (v *SnapshotDestinationConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SnapshotDestinationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSnapshotS3DestinationConfigurationList(s, schemas.SnapshotDestinationConfiguration_S3Destinations, v.S3Destinations)
+	if v.S3Destinations != nil {
+		serializeSnapshotS3DestinationConfigurationList(s, schemas.SnapshotDestinationConfiguration_S3Destinations, v.S3Destinations)
+	}
 }
 func (v *SnapshotDestinationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotDestinationConfiguration, func(s *smithy.Schema) error {
@@ -59079,7 +66943,9 @@ func (v *SnapshotFile) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FormatType != "" {
 		s.WriteString(schemas.SnapshotFile_FormatType, string(v.FormatType))
 	}
-	serializeSnapshotFileSheetSelectionList(s, schemas.SnapshotFile_SheetSelections, v.SheetSelections)
+	if v.SheetSelections != nil {
+		serializeSnapshotFileSheetSelectionList(s, schemas.SnapshotFile_SheetSelections, v.SheetSelections)
+	}
 }
 func (v *SnapshotFile) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotFile, func(s *smithy.Schema) error {
@@ -59116,7 +66982,9 @@ func (v *SnapshotFileGroup) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SnapshotFileGroup) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSnapshotFileList(s, schemas.SnapshotFileGroup_Files, v.Files)
+	if v.Files != nil {
+		serializeSnapshotFileList(s, schemas.SnapshotFileGroup_Files, v.Files)
+	}
 }
 func (v *SnapshotFileGroup) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotFileGroup, func(s *smithy.Schema) error {
@@ -59174,7 +67042,9 @@ func (v *SnapshotFileSheetSelection) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.SheetId != nil {
 		s.WriteString(schemas.SnapshotFileSheetSelection_SheetId, *v.SheetId)
 	}
-	serializeSnapshotFileSheetSelectionVisualIdList(s, schemas.SnapshotFileSheetSelection_VisualIds, v.VisualIds)
+	if v.VisualIds != nil {
+		serializeSnapshotFileSheetSelectionVisualIdList(s, schemas.SnapshotFileSheetSelection_VisualIds, v.VisualIds)
+	}
 }
 func (v *SnapshotFileSheetSelection) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotFileSheetSelection, func(s *smithy.Schema) error {
@@ -59266,8 +67136,12 @@ func (v *SnapshotJobResult) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SnapshotJobResult) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAnonymousUserSnapshotJobResultList(s, schemas.SnapshotJobResult_AnonymousUsers, v.AnonymousUsers)
-	serializeRegisteredUserSnapshotJobResultList(s, schemas.SnapshotJobResult_RegisteredUsers, v.RegisteredUsers)
+	if v.AnonymousUsers != nil {
+		serializeAnonymousUserSnapshotJobResultList(s, schemas.SnapshotJobResult_AnonymousUsers, v.AnonymousUsers)
+	}
+	if v.RegisteredUsers != nil {
+		serializeRegisteredUserSnapshotJobResultList(s, schemas.SnapshotJobResult_RegisteredUsers, v.RegisteredUsers)
+	}
 }
 func (v *SnapshotJobResult) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotJobResult, func(s *smithy.Schema) error {
@@ -59340,8 +67214,12 @@ func (v *SnapshotJobResultFileGroup) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SnapshotJobResultFileGroup) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSnapshotFileList(s, schemas.SnapshotJobResultFileGroup_Files, v.Files)
-	serializeSnapshotJobS3ResultList(s, schemas.SnapshotJobResultFileGroup_S3Results, v.S3Results)
+	if v.Files != nil {
+		serializeSnapshotFileList(s, schemas.SnapshotJobResultFileGroup_Files, v.Files)
+	}
+	if v.S3Results != nil {
+		serializeSnapshotJobS3ResultList(s, schemas.SnapshotJobResultFileGroup_S3Results, v.S3Results)
+	}
 }
 func (v *SnapshotJobResultFileGroup) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotJobResultFileGroup, func(s *smithy.Schema) error {
@@ -59381,7 +67259,9 @@ func (v *SnapshotJobS3Result) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SnapshotJobS3Result) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSnapshotJobResultErrorInfoList(s, schemas.SnapshotJobS3Result_ErrorInfo, v.ErrorInfo)
+	if v.ErrorInfo != nil {
+		serializeSnapshotJobResultErrorInfoList(s, schemas.SnapshotJobS3Result_ErrorInfo, v.ErrorInfo)
+	}
 	if v.S3DestinationConfiguration != nil {
 		s.WriteStruct(schemas.SnapshotJobS3Result_S3DestinationConfiguration)
 		v.S3DestinationConfiguration.SerializeMembers(s)
@@ -59465,7 +67345,9 @@ func (v *SnapshotUserConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SnapshotUserConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSnapshotAnonymousUserList(s, schemas.SnapshotUserConfiguration_AnonymousUsers, v.AnonymousUsers)
+	if v.AnonymousUsers != nil {
+		serializeSnapshotAnonymousUserList(s, schemas.SnapshotUserConfiguration_AnonymousUsers, v.AnonymousUsers)
+	}
 }
 func (v *SnapshotUserConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotUserConfiguration, func(s *smithy.Schema) error {
@@ -59495,7 +67377,9 @@ func (v *SnapshotUserConfigurationRedacted) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *SnapshotUserConfigurationRedacted) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSnapshotAnonymousUserRedactedList(s, schemas.SnapshotUserConfigurationRedacted_AnonymousUsers, v.AnonymousUsers)
+	if v.AnonymousUsers != nil {
+		serializeSnapshotAnonymousUserRedactedList(s, schemas.SnapshotUserConfigurationRedacted_AnonymousUsers, v.AnonymousUsers)
+	}
 }
 func (v *SnapshotUserConfigurationRedacted) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SnapshotUserConfigurationRedacted, func(s *smithy.Schema) error {
@@ -59752,7 +67636,9 @@ func (v *SpaceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.SpaceDetails_name, *v.Name)
 	}
-	serializeSpaceQuickSightResources(s, schemas.SpaceDetails_resources, v.Resources)
+	if v.Resources != nil {
+		serializeSpaceQuickSightResources(s, schemas.SpaceDetails_resources, v.Resources)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.SpaceDetails_updatedAt, *v.UpdatedAt)
 	}
@@ -59814,7 +67700,9 @@ func (v *SpaceQuickSightResource) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SpaceQuickSightResource) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSpaceQuickSightResourceDetails(s, schemas.SpaceQuickSightResource_resourceDetails, v.ResourceDetails)
+	if v.ResourceDetails != nil {
+		serializeSpaceQuickSightResourceDetails(s, schemas.SpaceQuickSightResource_resourceDetails, v.ResourceDetails)
+	}
 	if v.ResourceType != "" {
 		s.WriteString(schemas.SpaceQuickSightResource_resourceType, string(v.ResourceType))
 	}
@@ -59946,7 +67834,9 @@ func (v *SpaceResourceOperation) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SpaceResourceOperation) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSpaceQuickSightResourceDetails(s, schemas.SpaceResourceOperation_ResourceDetails, v.ResourceDetails)
+	if v.ResourceDetails != nil {
+		serializeSpaceQuickSightResourceDetails(s, schemas.SpaceResourceOperation_ResourceDetails, v.ResourceDetails)
+	}
 	if v.ResourceType != "" {
 		s.WriteString(schemas.SpaceResourceOperation_ResourceType, string(v.ResourceType))
 	}
@@ -59997,7 +67887,9 @@ func (v *SpaceResourceSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SpaceResourceSummary) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSpaceQuickSightResourceDetails(s, schemas.SpaceResourceSummary_ResourceDetails, v.ResourceDetails)
+	if v.ResourceDetails != nil {
+		serializeSpaceQuickSightResourceDetails(s, schemas.SpaceResourceSummary_ResourceDetails, v.ResourceDetails)
+	}
 	if v.ResourceName != nil {
 		s.WriteString(schemas.SpaceResourceSummary_ResourceName, *v.ResourceName)
 	}
@@ -60958,7 +68850,9 @@ func (v *StringDatasetParameterDefaultValues) Serialize(s smithy.ShapeSerializer
 }
 
 func (v *StringDatasetParameterDefaultValues) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringDatasetParameterValueList(s, schemas.StringDatasetParameterDefaultValues_StaticValues, v.StaticValues)
+	if v.StaticValues != nil {
+		serializeStringDatasetParameterValueList(s, schemas.StringDatasetParameterDefaultValues_StaticValues, v.StaticValues)
+	}
 }
 func (v *StringDatasetParameterDefaultValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StringDatasetParameterDefaultValues, func(s *smithy.Schema) error {
@@ -60995,7 +68889,9 @@ func (v *StringDefaultValues) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DynamicValue.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringDefaultValueList(s, schemas.StringDefaultValues_StaticValues, v.StaticValues)
+	if v.StaticValues != nil {
+		serializeStringDefaultValueList(s, schemas.StringDefaultValues_StaticValues, v.StaticValues)
+	}
 }
 func (v *StringDefaultValues) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StringDefaultValues, func(s *smithy.Schema) error {
@@ -61080,7 +68976,9 @@ func (v *StringParameter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.StringParameter_Name, *v.Name)
 	}
-	serializeSensitiveStringList(s, schemas.StringParameter_Values, v.Values)
+	if v.Values != nil {
+		serializeSensitiveStringList(s, schemas.StringParameter_Values, v.Values)
+	}
 }
 func (v *StringParameter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StringParameter, func(s *smithy.Schema) error {
@@ -61135,7 +69033,9 @@ func (v *StringParameterDeclaration) SerializeMembers(s smithy.ShapeSerializer) 
 		v.DefaultValues.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMappedDataSetParameters(s, schemas.StringParameterDeclaration_MappedDataSetParameters, v.MappedDataSetParameters)
+	if v.MappedDataSetParameters != nil {
+		serializeMappedDataSetParameters(s, schemas.StringParameterDeclaration_MappedDataSetParameters, v.MappedDataSetParameters)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.StringParameterDeclaration_Name, *v.Name)
 	}
@@ -61266,13 +69166,17 @@ func (v *SubtotalOptions) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FieldLevel != "" {
 		s.WriteString(schemas.SubtotalOptions_FieldLevel, string(v.FieldLevel))
 	}
-	serializePivotTableFieldSubtotalOptionsList(s, schemas.SubtotalOptions_FieldLevelOptions, v.FieldLevelOptions)
+	if v.FieldLevelOptions != nil {
+		serializePivotTableFieldSubtotalOptionsList(s, schemas.SubtotalOptions_FieldLevelOptions, v.FieldLevelOptions)
+	}
 	if v.MetricHeaderCellStyle != nil {
 		s.WriteStruct(schemas.SubtotalOptions_MetricHeaderCellStyle)
 		v.MetricHeaderCellStyle.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTableStyleTargetList(s, schemas.SubtotalOptions_StyleTargets, v.StyleTargets)
+	if v.StyleTargets != nil {
+		serializeTableStyleTargetList(s, schemas.SubtotalOptions_StyleTargets, v.StyleTargets)
+	}
 	if v.TotalCellStyle != nil {
 		s.WriteStruct(schemas.SubtotalOptions_TotalCellStyle)
 		v.TotalCellStyle.SerializeMembers(s)
@@ -61420,8 +69324,12 @@ func (v *TableAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TableAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionFieldList(s, schemas.TableAggregatedFieldWells_GroupBy, v.GroupBy)
-	serializeMeasureFieldList(s, schemas.TableAggregatedFieldWells_Values, v.Values)
+	if v.GroupBy != nil {
+		serializeDimensionFieldList(s, schemas.TableAggregatedFieldWells_GroupBy, v.GroupBy)
+	}
+	if v.Values != nil {
+		serializeMeasureFieldList(s, schemas.TableAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *TableAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TableAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -61698,7 +69606,9 @@ func (v *TableConditionalFormatting) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TableConditionalFormatting) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTableConditionalFormattingOptionList(s, schemas.TableConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	if v.ConditionalFormattingOptions != nil {
+		serializeTableConditionalFormattingOptionList(s, schemas.TableConditionalFormatting_ConditionalFormattingOptions, v.ConditionalFormattingOptions)
+	}
 }
 func (v *TableConditionalFormatting) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TableConditionalFormatting, func(s *smithy.Schema) error {
@@ -61828,7 +69738,9 @@ func (v *TableConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SortConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTableInlineVisualizationList(s, schemas.TableConfiguration_TableInlineVisualizations, v.TableInlineVisualizations)
+	if v.TableInlineVisualizations != nil {
+		serializeTableInlineVisualizationList(s, schemas.TableConfiguration_TableInlineVisualizations, v.TableInlineVisualizations)
+	}
 	if v.TableOptions != nil {
 		s.WriteStruct(schemas.TableConfiguration_TableOptions)
 		v.TableOptions.SerializeMembers(s)
@@ -62192,14 +70104,20 @@ func (v *TableFieldOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TableFieldOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFieldOrderList(s, schemas.TableFieldOptions_Order, v.Order)
+	if v.Order != nil {
+		serializeFieldOrderList(s, schemas.TableFieldOptions_Order, v.Order)
+	}
 	if v.PinnedFieldOptions != nil {
 		s.WriteStruct(schemas.TableFieldOptions_PinnedFieldOptions)
 		v.PinnedFieldOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTableFieldOptionList(s, schemas.TableFieldOptions_SelectedFieldOptions, v.SelectedFieldOptions)
-	serializeTransposedTableOptionList(s, schemas.TableFieldOptions_TransposedTableOptions, v.TransposedTableOptions)
+	if v.SelectedFieldOptions != nil {
+		serializeTableFieldOptionList(s, schemas.TableFieldOptions_SelectedFieldOptions, v.SelectedFieldOptions)
+	}
+	if v.TransposedTableOptions != nil {
+		serializeTransposedTableOptionList(s, schemas.TableFieldOptions_TransposedTableOptions, v.TransposedTableOptions)
+	}
 }
 func (v *TableFieldOptions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TableFieldOptions, func(s *smithy.Schema) error {
@@ -62527,7 +70445,9 @@ func (v *TablePinnedFieldOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TablePinnedFieldOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTableFieldOrderList(s, schemas.TablePinnedFieldOptions_PinnedLeftFields, v.PinnedLeftFields)
+	if v.PinnedLeftFields != nil {
+		serializeTableFieldOrderList(s, schemas.TablePinnedFieldOptions_PinnedLeftFields, v.PinnedLeftFields)
+	}
 }
 func (v *TablePinnedFieldOptions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TablePinnedFieldOptions, func(s *smithy.Schema) error {
@@ -62600,7 +70520,9 @@ func (v *TableSemanticMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TableSemanticMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSharedColumnSemanticMetadataList(s, schemas.TableSemanticMetadata_ColumnMetadata, v.ColumnMetadata)
+	if v.ColumnMetadata != nil {
+		serializeSharedColumnSemanticMetadataList(s, schemas.TableSemanticMetadata_ColumnMetadata, v.ColumnMetadata)
+	}
 }
 func (v *TableSemanticMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TableSemanticMetadata, func(s *smithy.Schema) error {
@@ -62724,7 +70646,9 @@ func (v *TableSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PaginationConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeRowSortList(s, schemas.TableSortConfiguration_RowSort, v.RowSort)
+	if v.RowSort != nil {
+		serializeRowSortList(s, schemas.TableSortConfiguration_RowSort, v.RowSort)
+	}
 }
 func (v *TableSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TableSortConfiguration, func(s *smithy.Schema) error {
@@ -62793,7 +70717,9 @@ func (v *TableUnaggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TableUnaggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTableUnaggregatedFieldList(s, schemas.TableUnaggregatedFieldWells_Values, v.Values)
+	if v.Values != nil {
+		serializeTableUnaggregatedFieldList(s, schemas.TableUnaggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *TableUnaggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TableUnaggregatedFieldWells, func(s *smithy.Schema) error {
@@ -62847,7 +70773,9 @@ func (v *TableVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TableVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.TableVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.TableVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.TableVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
@@ -62976,7 +70904,9 @@ func (v *TagColumnOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ColumnName != nil {
 		s.WriteString(schemas.TagColumnOperation_ColumnName, *v.ColumnName)
 	}
-	serializeColumnTagList(s, schemas.TagColumnOperation_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeColumnTagList(s, schemas.TagColumnOperation_Tags, v.Tags)
+	}
 }
 func (v *TagColumnOperation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TagColumnOperation, func(s *smithy.Schema) error {
@@ -63156,7 +71086,9 @@ func (v *TemplateError) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Type != "" {
 		s.WriteString(schemas.TemplateError_Type, string(v.Type))
 	}
-	serializeEntityList(s, schemas.TemplateError_ViolatedEntities, v.ViolatedEntities)
+	if v.ViolatedEntities != nil {
+		serializeEntityList(s, schemas.TemplateError_ViolatedEntities, v.ViolatedEntities)
+	}
 }
 func (v *TemplateError) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TemplateError, func(s *smithy.Schema) error {
@@ -63209,8 +71141,12 @@ func (v *TemplateSourceAnalysis) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.TemplateSourceAnalysis_Arn, *v.Arn)
 	}
-	serializeDataSetReferenceList(s, schemas.TemplateSourceAnalysis_DataSetReferences, v.DataSetReferences)
-	serializeTopicReferenceList(s, schemas.TemplateSourceAnalysis_TopicReferences, v.TopicReferences)
+	if v.DataSetReferences != nil {
+		serializeDataSetReferenceList(s, schemas.TemplateSourceAnalysis_DataSetReferences, v.DataSetReferences)
+	}
+	if v.TopicReferences != nil {
+		serializeTopicReferenceList(s, schemas.TemplateSourceAnalysis_TopicReferences, v.TopicReferences)
+	}
 }
 func (v *TemplateSourceAnalysis) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TemplateSourceAnalysis, func(s *smithy.Schema) error {
@@ -63447,12 +71383,18 @@ func (v *TemplateVersion) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedTime != nil {
 		s.WriteTime(schemas.TemplateVersion_CreatedTime, *v.CreatedTime)
 	}
-	serializeDataSetConfigurationList(s, schemas.TemplateVersion_DataSetConfigurations, v.DataSetConfigurations)
+	if v.DataSetConfigurations != nil {
+		serializeDataSetConfigurationList(s, schemas.TemplateVersion_DataSetConfigurations, v.DataSetConfigurations)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TemplateVersion_Description, *v.Description)
 	}
-	serializeTemplateErrorList(s, schemas.TemplateVersion_Errors, v.Errors)
-	serializeSheetList(s, schemas.TemplateVersion_Sheets, v.Sheets)
+	if v.Errors != nil {
+		serializeTemplateErrorList(s, schemas.TemplateVersion_Errors, v.Errors)
+	}
+	if v.Sheets != nil {
+		serializeSheetList(s, schemas.TemplateVersion_Sheets, v.Sheets)
+	}
 	if v.SourceEntityArn != nil {
 		s.WriteString(schemas.TemplateVersion_SourceEntityArn, *v.SourceEntityArn)
 	}
@@ -63462,7 +71404,9 @@ func (v *TemplateVersion) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ThemeArn != nil {
 		s.WriteString(schemas.TemplateVersion_ThemeArn, *v.ThemeArn)
 	}
-	serializeTopicConfigurationList(s, schemas.TemplateVersion_TopicConfigurations, v.TopicConfigurations)
+	if v.TopicConfigurations != nil {
+		serializeTopicConfigurationList(s, schemas.TemplateVersion_TopicConfigurations, v.TopicConfigurations)
+	}
 	if v.VersionNumber != nil {
 		s.WriteInt64(schemas.TemplateVersion_VersionNumber, *v.VersionNumber)
 	}
@@ -63575,25 +71519,43 @@ func (v *TemplateVersionDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AnalysisDefaults.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeCalculatedFields(s, schemas.TemplateVersionDefinition_CalculatedFields, v.CalculatedFields)
-	serializeColumnConfigurationList(s, schemas.TemplateVersionDefinition_ColumnConfigurations, v.ColumnConfigurations)
-	serializeDataSetConfigurationList(s, schemas.TemplateVersionDefinition_DataSetConfigurations, v.DataSetConfigurations)
-	serializeFilterGroupList(s, schemas.TemplateVersionDefinition_FilterGroups, v.FilterGroups)
+	if v.CalculatedFields != nil {
+		serializeCalculatedFields(s, schemas.TemplateVersionDefinition_CalculatedFields, v.CalculatedFields)
+	}
+	if v.ColumnConfigurations != nil {
+		serializeColumnConfigurationList(s, schemas.TemplateVersionDefinition_ColumnConfigurations, v.ColumnConfigurations)
+	}
+	if v.DataSetConfigurations != nil {
+		serializeDataSetConfigurationList(s, schemas.TemplateVersionDefinition_DataSetConfigurations, v.DataSetConfigurations)
+	}
+	if v.FilterGroups != nil {
+		serializeFilterGroupList(s, schemas.TemplateVersionDefinition_FilterGroups, v.FilterGroups)
+	}
 	if v.Options != nil {
 		s.WriteStruct(schemas.TemplateVersionDefinition_Options)
 		v.Options.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeParameterDeclarationList(s, schemas.TemplateVersionDefinition_ParameterDeclarations, v.ParameterDeclarations)
+	if v.ParameterDeclarations != nil {
+		serializeParameterDeclarationList(s, schemas.TemplateVersionDefinition_ParameterDeclarations, v.ParameterDeclarations)
+	}
 	if v.QueryExecutionOptions != nil {
 		s.WriteStruct(schemas.TemplateVersionDefinition_QueryExecutionOptions)
 		v.QueryExecutionOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSheetDefinitionList(s, schemas.TemplateVersionDefinition_Sheets, v.Sheets)
-	serializeStaticFileList(s, schemas.TemplateVersionDefinition_StaticFiles, v.StaticFiles)
-	serializeTooltipSheetDefinitionList(s, schemas.TemplateVersionDefinition_TooltipSheets, v.TooltipSheets)
-	serializeTopicConfigurationList(s, schemas.TemplateVersionDefinition_TopicConfigurations, v.TopicConfigurations)
+	if v.Sheets != nil {
+		serializeSheetDefinitionList(s, schemas.TemplateVersionDefinition_Sheets, v.Sheets)
+	}
+	if v.StaticFiles != nil {
+		serializeStaticFileList(s, schemas.TemplateVersionDefinition_StaticFiles, v.StaticFiles)
+	}
+	if v.TooltipSheets != nil {
+		serializeTooltipSheetDefinitionList(s, schemas.TemplateVersionDefinition_TooltipSheets, v.TooltipSheets)
+	}
+	if v.TopicConfigurations != nil {
+		serializeTopicConfigurationList(s, schemas.TemplateVersionDefinition_TopicConfigurations, v.TopicConfigurations)
+	}
 }
 func (v *TemplateVersionDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TemplateVersionDefinition, func(s *smithy.Schema) error {
@@ -64410,7 +72372,9 @@ func (v *ThemeVersion) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.ThemeVersion_Description, *v.Description)
 	}
-	serializeThemeErrorList(s, schemas.ThemeVersion_Errors, v.Errors)
+	if v.Errors != nil {
+		serializeThemeErrorList(s, schemas.ThemeVersion_Errors, v.Errors)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.ThemeVersion_Status, string(v.Status))
 	}
@@ -65344,16 +73308,24 @@ func (v *TooltipSheetDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TooltipSheetDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTooltipSheetImageList(s, schemas.TooltipSheetDefinition_Images, v.Images)
-	serializeLayoutList(s, schemas.TooltipSheetDefinition_Layouts, v.Layouts)
+	if v.Images != nil {
+		serializeTooltipSheetImageList(s, schemas.TooltipSheetDefinition_Images, v.Images)
+	}
+	if v.Layouts != nil {
+		serializeLayoutList(s, schemas.TooltipSheetDefinition_Layouts, v.Layouts)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.TooltipSheetDefinition_Name, *v.Name)
 	}
 	if v.SheetId != nil {
 		s.WriteString(schemas.TooltipSheetDefinition_SheetId, *v.SheetId)
 	}
-	serializeTooltipSheetTextBoxList(s, schemas.TooltipSheetDefinition_TextBoxes, v.TextBoxes)
-	serializeTooltipSheetVisualList(s, schemas.TooltipSheetDefinition_Visuals, v.Visuals)
+	if v.TextBoxes != nil {
+		serializeTooltipSheetTextBoxList(s, schemas.TooltipSheetDefinition_TextBoxes, v.TextBoxes)
+	}
+	if v.Visuals != nil {
+		serializeTooltipSheetVisualList(s, schemas.TooltipSheetDefinition_Visuals, v.Visuals)
+	}
 }
 func (v *TooltipSheetDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TooltipSheetDefinition, func(s *smithy.Schema) error {
@@ -65419,7 +73391,9 @@ func (v *TopBottomFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TopBottomFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAggregationSortConfigurationList(s, schemas.TopBottomFilter_AggregationSortConfigurations, v.AggregationSortConfigurations)
+	if v.AggregationSortConfigurations != nil {
+		serializeAggregationSortConfigurationList(s, schemas.TopBottomFilter_AggregationSortConfigurations, v.AggregationSortConfigurations)
+	}
 	if v.Column != nil {
 		s.WriteStruct(schemas.TopBottomFilter_Column)
 		v.Column.SerializeMembers(s)
@@ -65763,15 +73737,21 @@ func (v *TopicCalculatedField) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Aggregation != "" {
 		s.WriteString(schemas.TopicCalculatedField_Aggregation, string(v.Aggregation))
 	}
-	serializeAuthorSpecifiedAggregations(s, schemas.TopicCalculatedField_AllowedAggregations, v.AllowedAggregations)
+	if v.AllowedAggregations != nil {
+		serializeAuthorSpecifiedAggregations(s, schemas.TopicCalculatedField_AllowedAggregations, v.AllowedAggregations)
+	}
 	if v.CalculatedFieldDescription != nil {
 		s.WriteString(schemas.TopicCalculatedField_CalculatedFieldDescription, *v.CalculatedFieldDescription)
 	}
 	if v.CalculatedFieldName != nil {
 		s.WriteString(schemas.TopicCalculatedField_CalculatedFieldName, *v.CalculatedFieldName)
 	}
-	serializeSynonyms(s, schemas.TopicCalculatedField_CalculatedFieldSynonyms, v.CalculatedFieldSynonyms)
-	serializeCellValueSynonyms(s, schemas.TopicCalculatedField_CellValueSynonyms, v.CellValueSynonyms)
+	if v.CalculatedFieldSynonyms != nil {
+		serializeSynonyms(s, schemas.TopicCalculatedField_CalculatedFieldSynonyms, v.CalculatedFieldSynonyms)
+	}
+	if v.CellValueSynonyms != nil {
+		serializeCellValueSynonyms(s, schemas.TopicCalculatedField_CellValueSynonyms, v.CellValueSynonyms)
+	}
 	if v.ColumnDataRole != "" {
 		s.WriteString(schemas.TopicCalculatedField_ColumnDataRole, string(v.ColumnDataRole))
 	}
@@ -65800,7 +73780,9 @@ func (v *TopicCalculatedField) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NonAdditive != nil {
 		s.WriteBool(schemas.TopicCalculatedField_NonAdditive, *v.NonAdditive)
 	}
-	serializeAuthorSpecifiedAggregations(s, schemas.TopicCalculatedField_NotAllowedAggregations, v.NotAllowedAggregations)
+	if v.NotAllowedAggregations != nil {
+		serializeAuthorSpecifiedAggregations(s, schemas.TopicCalculatedField_NotAllowedAggregations, v.NotAllowedAggregations)
+	}
 	if v.SemanticType != nil {
 		s.WriteStruct(schemas.TopicCalculatedField_SemanticType)
 		v.SemanticType.SerializeMembers(s)
@@ -66092,8 +74074,12 @@ func (v *TopicColumn) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Aggregation != "" {
 		s.WriteString(schemas.TopicColumn_Aggregation, string(v.Aggregation))
 	}
-	serializeAuthorSpecifiedAggregations(s, schemas.TopicColumn_AllowedAggregations, v.AllowedAggregations)
-	serializeCellValueSynonyms(s, schemas.TopicColumn_CellValueSynonyms, v.CellValueSynonyms)
+	if v.AllowedAggregations != nil {
+		serializeAuthorSpecifiedAggregations(s, schemas.TopicColumn_AllowedAggregations, v.AllowedAggregations)
+	}
+	if v.CellValueSynonyms != nil {
+		serializeCellValueSynonyms(s, schemas.TopicColumn_CellValueSynonyms, v.CellValueSynonyms)
+	}
 	if v.ColumnDataRole != "" {
 		s.WriteString(schemas.TopicColumn_ColumnDataRole, string(v.ColumnDataRole))
 	}
@@ -66106,7 +74092,9 @@ func (v *TopicColumn) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ColumnName != nil {
 		s.WriteString(schemas.TopicColumn_ColumnName, *v.ColumnName)
 	}
-	serializeSynonyms(s, schemas.TopicColumn_ColumnSynonyms, v.ColumnSynonyms)
+	if v.ColumnSynonyms != nil {
+		serializeSynonyms(s, schemas.TopicColumn_ColumnSynonyms, v.ColumnSynonyms)
+	}
 	if v.ComparativeOrder != nil {
 		s.WriteStruct(schemas.TopicColumn_ComparativeOrder)
 		v.ComparativeOrder.SerializeMembers(s)
@@ -66129,7 +74117,9 @@ func (v *TopicColumn) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NonAdditive != nil {
 		s.WriteBool(schemas.TopicColumn_NonAdditive, *v.NonAdditive)
 	}
-	serializeAuthorSpecifiedAggregations(s, schemas.TopicColumn_NotAllowedAggregations, v.NotAllowedAggregations)
+	if v.NotAllowedAggregations != nil {
+		serializeAuthorSpecifiedAggregations(s, schemas.TopicColumn_NotAllowedAggregations, v.NotAllowedAggregations)
+	}
 	if v.SemanticType != nil {
 		s.WriteStruct(schemas.TopicColumn_SemanticType)
 		v.SemanticType.SerializeMembers(s)
@@ -66257,7 +74247,9 @@ func (v *TopicConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TopicConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeColumnGroupSchemaList(s, schemas.TopicConfiguration_ColumnGroupSchemaList, v.ColumnGroupSchemaList)
+	if v.ColumnGroupSchemaList != nil {
+		serializeColumnGroupSchemaList(s, schemas.TopicConfiguration_ColumnGroupSchemaList, v.ColumnGroupSchemaList)
+	}
 	if v.DataSetSchema != nil {
 		s.WriteStruct(schemas.TopicConfiguration_DataSetSchema)
 		v.DataSetSchema.SerializeMembers(s)
@@ -66323,7 +74315,9 @@ func (v *TopicConstantValue) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Value != nil {
 		s.WriteString(schemas.TopicConstantValue_Value, *v.Value)
 	}
-	serializeCollectiveConstantEntryList(s, schemas.TopicConstantValue_ValueList, v.ValueList)
+	if v.ValueList != nil {
+		serializeCollectiveConstantEntryList(s, schemas.TopicConstantValue_ValueList, v.ValueList)
+	}
 }
 func (v *TopicConstantValue) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TopicConstantValue, func(s *smithy.Schema) error {
@@ -66441,7 +74435,9 @@ func (v *TopicDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ConfigOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDatasets(s, schemas.TopicDetails_DataSets, v.DataSets)
+	if v.DataSets != nil {
+		serializeDatasets(s, schemas.TopicDetails_DataSets, v.DataSets)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TopicDetails_Description, *v.Description)
 	}
@@ -66553,7 +74549,9 @@ func (v *TopicFilter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FilterName != nil {
 		s.WriteString(schemas.TopicFilter_FilterName, *v.FilterName)
 	}
-	serializeSynonyms(s, schemas.TopicFilter_FilterSynonyms, v.FilterSynonyms)
+	if v.FilterSynonyms != nil {
+		serializeSynonyms(s, schemas.TopicFilter_FilterSynonyms, v.FilterSynonyms)
+	}
 	if v.FilterType != "" {
 		s.WriteString(schemas.TopicFilter_FilterType, string(v.FilterType))
 	}
@@ -66712,9 +74710,15 @@ func (v *TopicIR) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ContributionAnalysis.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTopicIRFilterList(s, schemas.TopicIR_Filters, v.Filters)
-	serializeTopicIRGroupByList(s, schemas.TopicIR_GroupByList, v.GroupByList)
-	serializeTopicIRMetricList(s, schemas.TopicIR_Metrics, v.Metrics)
+	if v.Filters != nil {
+		serializeTopicIRFilterList(s, schemas.TopicIR_Filters, v.Filters)
+	}
+	if v.GroupByList != nil {
+		serializeTopicIRGroupByList(s, schemas.TopicIR_GroupByList, v.GroupByList)
+	}
+	if v.Metrics != nil {
+		serializeTopicIRMetricList(s, schemas.TopicIR_Metrics, v.Metrics)
+	}
 	if v.Sort != nil {
 		s.WriteStruct(schemas.TopicIR_Sort)
 		v.Sort.SerializeMembers(s)
@@ -66833,7 +74837,9 @@ func (v *TopicIRContributionAnalysis) SerializeMembers(s smithy.ShapeSerializer)
 	if v.Direction != "" {
 		s.WriteString(schemas.TopicIRContributionAnalysis_Direction, string(v.Direction))
 	}
-	serializeContributionAnalysisFactorsList(s, schemas.TopicIRContributionAnalysis_Factors, v.Factors)
+	if v.Factors != nil {
+		serializeContributionAnalysisFactorsList(s, schemas.TopicIRContributionAnalysis_Factors, v.Factors)
+	}
 	if v.SortType != "" {
 		s.WriteString(schemas.TopicIRContributionAnalysis_SortType, string(v.SortType))
 	}
@@ -66937,12 +74943,18 @@ func (v *TopicIRFilterOption) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TopicIRFilterOption) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFilterAggMetricsList(s, schemas.TopicIRFilterOption_AggMetrics, v.AggMetrics)
+	if v.AggMetrics != nil {
+		serializeFilterAggMetricsList(s, schemas.TopicIRFilterOption_AggMetrics, v.AggMetrics)
+	}
 	if v.Aggregation != "" {
 		s.WriteString(schemas.TopicIRFilterOption_Aggregation, string(v.Aggregation))
 	}
-	serializeAggFunctionParamMap(s, schemas.TopicIRFilterOption_AggregationFunctionParameters, v.AggregationFunctionParameters)
-	serializeAggregationPartitionByList(s, schemas.TopicIRFilterOption_AggregationPartitionBy, v.AggregationPartitionBy)
+	if v.AggregationFunctionParameters != nil {
+		serializeAggFunctionParamMap(s, schemas.TopicIRFilterOption_AggregationFunctionParameters, v.AggregationFunctionParameters)
+	}
+	if v.AggregationPartitionBy != nil {
+		serializeAggregationPartitionByList(s, schemas.TopicIRFilterOption_AggregationPartitionBy, v.AggregationPartitionBy)
+	}
 	if v.Anchor != nil {
 		s.WriteStruct(schemas.TopicIRFilterOption_Anchor)
 		v.Anchor.SerializeMembers(s)
@@ -67215,7 +75227,9 @@ func (v *TopicIRMetric) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TopicIRMetric) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCalculatedFieldReferenceList(s, schemas.TopicIRMetric_CalculatedFieldReferences, v.CalculatedFieldReferences)
+	if v.CalculatedFieldReferences != nil {
+		serializeCalculatedFieldReferenceList(s, schemas.TopicIRMetric_CalculatedFieldReferences, v.CalculatedFieldReferences)
+	}
 	if v.ComparisonMethod != nil {
 		s.WriteStruct(schemas.TopicIRMetric_ComparisonMethod)
 		v.ComparisonMethod.SerializeMembers(s)
@@ -67247,7 +75261,9 @@ func (v *TopicIRMetric) SerializeMembers(s smithy.ShapeSerializer) {
 		v.NamedEntity.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeOperandList(s, schemas.TopicIRMetric_Operands, v.Operands)
+	if v.Operands != nil {
+		serializeOperandList(s, schemas.TopicIRMetric_Operands, v.Operands)
+	}
 }
 func (v *TopicIRMetric) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TopicIRMetric, func(s *smithy.Schema) error {
@@ -67325,14 +75341,18 @@ func (v *TopicNamedEntity) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TopicNamedEntity) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNamedEntityDefinitions(s, schemas.TopicNamedEntity_Definition, v.Definition)
+	if v.Definition != nil {
+		serializeNamedEntityDefinitions(s, schemas.TopicNamedEntity_Definition, v.Definition)
+	}
 	if v.EntityDescription != nil {
 		s.WriteString(schemas.TopicNamedEntity_EntityDescription, *v.EntityDescription)
 	}
 	if v.EntityName != nil {
 		s.WriteString(schemas.TopicNamedEntity_EntityName, *v.EntityName)
 	}
-	serializeSynonyms(s, schemas.TopicNamedEntity_EntitySynonyms, v.EntitySynonyms)
+	if v.EntitySynonyms != nil {
+		serializeSynonyms(s, schemas.TopicNamedEntity_EntitySynonyms, v.EntitySynonyms)
+	}
 	if v.PresentationOrder != nil {
 		s.WriteInt32(schemas.TopicNamedEntity_PresentationOrder, *v.PresentationOrder)
 	}
@@ -67344,7 +75364,9 @@ func (v *TopicNamedEntity) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SemanticEntityType.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeNamedEntitySortList(s, schemas.TopicNamedEntity_Sort, v.Sort)
+	if v.Sort != nil {
+		serializeNamedEntitySortList(s, schemas.TopicNamedEntity_Sort, v.Sort)
+	}
 }
 func (v *TopicNamedEntity) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TopicNamedEntity, func(s *smithy.Schema) error {
@@ -68284,7 +76306,9 @@ func (v *TopicTemplate) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TopicTemplate) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSlots(s, schemas.TopicTemplate_Slots, v.Slots)
+	if v.Slots != nil {
+		serializeSlots(s, schemas.TopicTemplate_Slots, v.Slots)
+	}
 	if v.TemplateType != nil {
 		s.WriteString(schemas.TopicTemplate_TemplateType, *v.TemplateType)
 	}
@@ -68415,7 +76439,9 @@ func (v *TopicV2DataSetRelationEndpoint) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TopicV2DataSetRelationEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTopicV2DataSetRelationColumnNames(s, schemas.TopicV2DataSetRelationEndpoint_ColumnNames, v.ColumnNames)
+	if v.ColumnNames != nil {
+		serializeTopicV2DataSetRelationColumnNames(s, schemas.TopicV2DataSetRelationEndpoint_ColumnNames, v.ColumnNames)
+	}
 	if v.DataSetArn != nil {
 		s.WriteString(schemas.TopicV2DataSetRelationEndpoint_DataSetArn, *v.DataSetArn)
 	}
@@ -68460,8 +76486,12 @@ func (v *TopicV2Details) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TopicV2Details) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTopicV2DataSetRelationList(s, schemas.TopicV2Details_DataSetRelations, v.DataSetRelations)
-	serializeTopicV2DataSetReferences(s, schemas.TopicV2Details_DataSets, v.DataSets)
+	if v.DataSetRelations != nil {
+		serializeTopicV2DataSetRelationList(s, schemas.TopicV2Details_DataSetRelations, v.DataSetRelations)
+	}
+	if v.DataSets != nil {
+		serializeTopicV2DataSetReferences(s, schemas.TopicV2Details_DataSets, v.DataSets)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TopicV2Details_Description, *v.Description)
 	}
@@ -68570,7 +76600,9 @@ func (v *TopicVisual) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Role != "" {
 		s.WriteString(schemas.TopicVisual_Role, string(v.Role))
 	}
-	serializeTopicVisuals(s, schemas.TopicVisual_SupportingVisuals, v.SupportingVisuals)
+	if v.SupportingVisuals != nil {
+		serializeTopicVisuals(s, schemas.TopicVisual_SupportingVisuals, v.SupportingVisuals)
+	}
 	if v.VisualId != nil {
 		s.WriteString(schemas.TopicVisual_VisualId, *v.VisualId)
 	}
@@ -68772,7 +76804,9 @@ func (v *TotalOptions) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScrollStatus != "" {
 		s.WriteString(schemas.TotalOptions_ScrollStatus, string(v.ScrollStatus))
 	}
-	serializeTotalAggregationOptionList(s, schemas.TotalOptions_TotalAggregationOptions, v.TotalAggregationOptions)
+	if v.TotalAggregationOptions != nil {
+		serializeTotalAggregationOptionList(s, schemas.TotalOptions_TotalAggregationOptions, v.TotalAggregationOptions)
+	}
 	if v.TotalCellStyle != nil {
 		s.WriteStruct(schemas.TotalOptions_TotalCellStyle)
 		v.TotalCellStyle.SerializeMembers(s)
@@ -68998,7 +77032,9 @@ func (v *TransformOperationSource) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TransformOperationSource) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDataSetColumnIdMappingList(s, schemas.TransformOperationSource_ColumnIdMappings, v.ColumnIdMappings)
+	if v.ColumnIdMappings != nil {
+		serializeDataSetColumnIdMappingList(s, schemas.TransformOperationSource_ColumnIdMappings, v.ColumnIdMappings)
+	}
 	if v.TransformOperationId != nil {
 		s.WriteString(schemas.TransformOperationSource_TransformOperationId, *v.TransformOperationId)
 	}
@@ -69252,9 +77288,15 @@ func (v *TreeMapAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TreeMapAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTreeMapMeasureFieldList(s, schemas.TreeMapAggregatedFieldWells_Colors, v.Colors)
-	serializeTreeMapDimensionFieldList(s, schemas.TreeMapAggregatedFieldWells_Groups, v.Groups)
-	serializeTreeMapMeasureFieldList(s, schemas.TreeMapAggregatedFieldWells_Sizes, v.Sizes)
+	if v.Colors != nil {
+		serializeTreeMapMeasureFieldList(s, schemas.TreeMapAggregatedFieldWells_Colors, v.Colors)
+	}
+	if v.Groups != nil {
+		serializeTreeMapDimensionFieldList(s, schemas.TreeMapAggregatedFieldWells_Groups, v.Groups)
+	}
+	if v.Sizes != nil {
+		serializeTreeMapMeasureFieldList(s, schemas.TreeMapAggregatedFieldWells_Sizes, v.Sizes)
+	}
 }
 func (v *TreeMapAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TreeMapAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -69465,7 +77507,9 @@ func (v *TreeMapSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.TreeMapGroupItemsLimitConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.TreeMapSortConfiguration_TreeMapSort, v.TreeMapSort)
+	if v.TreeMapSort != nil {
+		serializeFieldSortOptionsList(s, schemas.TreeMapSortConfiguration_TreeMapSort, v.TreeMapSort)
+	}
 }
 func (v *TreeMapSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TreeMapSortConfiguration, func(s *smithy.Schema) error {
@@ -69522,13 +77566,17 @@ func (v *TreeMapVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TreeMapVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.TreeMapVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.TreeMapVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.TreeMapVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.TreeMapVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.TreeMapVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.TreeMapVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -69767,7 +77815,9 @@ func (v *Typography) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DataLabelFontConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFontList(s, schemas.Typography_FontFamilies, v.FontFamilies)
+	if v.FontFamilies != nil {
+		serializeFontList(s, schemas.Typography_FontFamilies, v.FontFamilies)
+	}
 	if v.LegendTitleFontConfiguration != nil {
 		s.WriteStruct(schemas.Typography_LegendTitleFontConfiguration)
 		v.LegendTitleFontConfiguration.SerializeMembers(s)
@@ -70079,7 +78129,9 @@ func (v *UniqueKey) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UniqueKey) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeUniqueKeyColumnNameList(s, schemas.UniqueKey_ColumnNames, v.ColumnNames)
+	if v.ColumnNames != nil {
+		serializeUniqueKeyColumnNameList(s, schemas.UniqueKey_ColumnNames, v.ColumnNames)
+	}
 }
 func (v *UniqueKey) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UniqueKey, func(s *smithy.Schema) error {
@@ -70144,6 +78196,88 @@ func (v *UniqueValuesComputation) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// A calculated column that is not materialized in the prepared data. The column
+// is computed at analysis time and can use aggregate expressions.
+type UnmaterializedCalculatedColumn struct {
+
+	// A unique ID to identify the unmaterialized calculated column.
+	//
+	// This member is required.
+	ColumnId *string
+
+	// The name of the unmaterialized calculated column.
+	//
+	// This member is required.
+	ColumnName *string
+
+	// An expression that defines the unmaterialized calculated column.
+	//
+	// This member is required.
+	Expression *string
+
+	// The sub data type of the unmaterialized calculated column.
+	SubType ColumnDataSubType
+
+	// The data type of the unmaterialized calculated column.
+	Type ColumnDataType
+
+	noSmithyDocumentSerde
+}
+
+func (v *UnmaterializedCalculatedColumn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UnmaterializedCalculatedColumn)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UnmaterializedCalculatedColumn) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ColumnId != nil {
+		s.WriteString(schemas.UnmaterializedCalculatedColumn_ColumnId, *v.ColumnId)
+	}
+	if v.ColumnName != nil {
+		s.WriteString(schemas.UnmaterializedCalculatedColumn_ColumnName, *v.ColumnName)
+	}
+	if v.Expression != nil {
+		s.WriteString(schemas.UnmaterializedCalculatedColumn_Expression, *v.Expression)
+	}
+	if v.SubType != "" {
+		s.WriteString(schemas.UnmaterializedCalculatedColumn_SubType, string(v.SubType))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.UnmaterializedCalculatedColumn_Type, string(v.Type))
+	}
+}
+func (v *UnmaterializedCalculatedColumn) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UnmaterializedCalculatedColumn, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UnmaterializedCalculatedColumn_ColumnId:
+			v.ColumnId = new(string)
+			return d.ReadString(schemas.UnmaterializedCalculatedColumn_ColumnId, v.ColumnId)
+		case schemas.UnmaterializedCalculatedColumn_ColumnName:
+			v.ColumnName = new(string)
+			return d.ReadString(schemas.UnmaterializedCalculatedColumn_ColumnName, v.ColumnName)
+		case schemas.UnmaterializedCalculatedColumn_Expression:
+			v.Expression = new(string)
+			return d.ReadString(schemas.UnmaterializedCalculatedColumn_Expression, v.Expression)
+		case schemas.UnmaterializedCalculatedColumn_SubType:
+			var ev string
+			if err := d.ReadString(schemas.UnmaterializedCalculatedColumn_SubType, &ev); err != nil {
+				return err
+			}
+			v.SubType = ColumnDataSubType(ev)
+			return nil
+		case schemas.UnmaterializedCalculatedColumn_Type:
+			var ev string
+			if err := d.ReadString(schemas.UnmaterializedCalculatedColumn_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ColumnDataType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A transform operation that converts columns into rows, normalizing the data
 // structure.
 type UnpivotOperation struct {
@@ -70197,7 +78331,9 @@ func (v *UnpivotOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Alias != nil {
 		s.WriteString(schemas.UnpivotOperation_Alias, *v.Alias)
 	}
-	serializeColumnToUnpivotList(s, schemas.UnpivotOperation_ColumnsToUnpivot, v.ColumnsToUnpivot)
+	if v.ColumnsToUnpivot != nil {
+		serializeColumnToUnpivotList(s, schemas.UnpivotOperation_ColumnsToUnpivot, v.ColumnsToUnpivot)
+	}
 	if v.Source != nil {
 		s.WriteStruct(schemas.UnpivotOperation_Source)
 		v.Source.SerializeMembers(s)
@@ -70270,7 +78406,9 @@ func (v *UntagColumnOperation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ColumnName != nil {
 		s.WriteString(schemas.UntagColumnOperation_ColumnName, *v.ColumnName)
 	}
-	serializeColumnTagNames(s, schemas.UntagColumnOperation_TagNames, v.TagNames)
+	if v.TagNames != nil {
+		serializeColumnTagNames(s, schemas.UntagColumnOperation_TagNames, v.TagNames)
+	}
 }
 func (v *UntagColumnOperation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UntagColumnOperation, func(s *smithy.Schema) error {
@@ -70797,7 +78935,9 @@ func (v *UserLimits) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UserLimits) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEffectiveLimitList(s, schemas.UserLimits_effectiveLimits, v.EffectiveLimits)
+	if v.EffectiveLimits != nil {
+		serializeEffectiveLimitList(s, schemas.UserLimits_effectiveLimits, v.EffectiveLimits)
+	}
 	if v.Namespace != nil {
 		s.WriteString(schemas.UserLimits_namespace, *v.Namespace)
 	}
@@ -70893,6 +79033,50 @@ func (v *UserNameOrEmailFilter) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UserNameOrEmailFilter_prefix:
 			v.Prefix = new(string)
 			return d.ReadString(schemas.UserNameOrEmailFilter_prefix, v.Prefix)
+		}
+		return nil
+	})
+}
+
+// A request field that failed validation.
+type ValidationExceptionField struct {
+
+	// A message that describes why the field failed validation.
+	//
+	// This member is required.
+	Message *string
+
+	// The name of the field that failed validation.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ValidationExceptionField) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationExceptionField)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationExceptionField) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationExceptionField_Message, *v.Message)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ValidationExceptionField_Name, *v.Name)
+	}
+}
+func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationExceptionField, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationExceptionField_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_Message, v.Message)
+		case schemas.ValidationExceptionField_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ValidationExceptionField_Name, v.Name)
 		}
 		return nil
 	})
@@ -71527,7 +79711,9 @@ func (v *VisualCustomAction) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *VisualCustomAction) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionOperationList(s, schemas.VisualCustomAction_ActionOperations, v.ActionOperations)
+	if v.ActionOperations != nil {
+		serializeVisualCustomActionOperationList(s, schemas.VisualCustomAction_ActionOperations, v.ActionOperations)
+	}
 	if v.CustomActionId != nil {
 		s.WriteString(schemas.VisualCustomAction_CustomActionId, *v.CustomActionId)
 	}
@@ -71697,7 +79883,9 @@ func (v *VisualCustomizationFieldsConfiguration) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *VisualCustomizationFieldsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomizationAdditionalFieldsList(s, schemas.VisualCustomizationFieldsConfiguration_AdditionalFields, v.AdditionalFields)
+	if v.AdditionalFields != nil {
+		serializeVisualCustomizationAdditionalFieldsList(s, schemas.VisualCustomizationFieldsConfiguration_AdditionalFields, v.AdditionalFields)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.VisualCustomizationFieldsConfiguration_Status, string(v.Status))
 	}
@@ -72033,7 +80221,9 @@ func (v *VisualPalette) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ChartColor != nil {
 		s.WriteString(schemas.VisualPalette_ChartColor, *v.ChartColor)
 	}
-	serializeDataPathColorList(s, schemas.VisualPalette_ColorMap, v.ColorMap)
+	if v.ColorMap != nil {
+		serializeDataPathColorList(s, schemas.VisualPalette_ColorMap, v.ColorMap)
+	}
 }
 func (v *VisualPalette) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VisualPalette, func(s *smithy.Schema) error {
@@ -72318,18 +80508,24 @@ func (v *VPCConnection) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedTime != nil {
 		s.WriteTime(schemas.VPCConnection_CreatedTime, *v.CreatedTime)
 	}
-	serializeStringList(s, schemas.VPCConnection_DnsResolvers, v.DnsResolvers)
+	if v.DnsResolvers != nil {
+		serializeStringList(s, schemas.VPCConnection_DnsResolvers, v.DnsResolvers)
+	}
 	if v.LastUpdatedTime != nil {
 		s.WriteTime(schemas.VPCConnection_LastUpdatedTime, *v.LastUpdatedTime)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.VPCConnection_Name, *v.Name)
 	}
-	serializeNetworkInterfaceList(s, schemas.VPCConnection_NetworkInterfaces, v.NetworkInterfaces)
+	if v.NetworkInterfaces != nil {
+		serializeNetworkInterfaceList(s, schemas.VPCConnection_NetworkInterfaces, v.NetworkInterfaces)
+	}
 	if v.RoleArn != nil {
 		s.WriteString(schemas.VPCConnection_RoleArn, *v.RoleArn)
 	}
-	serializeSecurityGroupIdList(s, schemas.VPCConnection_SecurityGroupIds, v.SecurityGroupIds)
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.VPCConnection_SecurityGroupIds, v.SecurityGroupIds)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.VPCConnection_Status, string(v.Status))
 	}
@@ -72482,18 +80678,24 @@ func (v *VPCConnectionSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedTime != nil {
 		s.WriteTime(schemas.VPCConnectionSummary_CreatedTime, *v.CreatedTime)
 	}
-	serializeStringList(s, schemas.VPCConnectionSummary_DnsResolvers, v.DnsResolvers)
+	if v.DnsResolvers != nil {
+		serializeStringList(s, schemas.VPCConnectionSummary_DnsResolvers, v.DnsResolvers)
+	}
 	if v.LastUpdatedTime != nil {
 		s.WriteTime(schemas.VPCConnectionSummary_LastUpdatedTime, *v.LastUpdatedTime)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.VPCConnectionSummary_Name, *v.Name)
 	}
-	serializeNetworkInterfaceList(s, schemas.VPCConnectionSummary_NetworkInterfaces, v.NetworkInterfaces)
+	if v.NetworkInterfaces != nil {
+		serializeNetworkInterfaceList(s, schemas.VPCConnectionSummary_NetworkInterfaces, v.NetworkInterfaces)
+	}
 	if v.RoleArn != nil {
 		s.WriteString(schemas.VPCConnectionSummary_RoleArn, *v.RoleArn)
 	}
-	serializeSecurityGroupIdList(s, schemas.VPCConnectionSummary_SecurityGroupIds, v.SecurityGroupIds)
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.VPCConnectionSummary_SecurityGroupIds, v.SecurityGroupIds)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.VPCConnectionSummary_Status, string(v.Status))
 	}
@@ -72575,9 +80777,15 @@ func (v *WaterfallChartAggregatedFieldWells) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *WaterfallChartAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionFieldList(s, schemas.WaterfallChartAggregatedFieldWells_Breakdowns, v.Breakdowns)
-	serializeDimensionFieldList(s, schemas.WaterfallChartAggregatedFieldWells_Categories, v.Categories)
-	serializeMeasureFieldList(s, schemas.WaterfallChartAggregatedFieldWells_Values, v.Values)
+	if v.Breakdowns != nil {
+		serializeDimensionFieldList(s, schemas.WaterfallChartAggregatedFieldWells_Breakdowns, v.Breakdowns)
+	}
+	if v.Categories != nil {
+		serializeDimensionFieldList(s, schemas.WaterfallChartAggregatedFieldWells_Categories, v.Categories)
+	}
+	if v.Values != nil {
+		serializeMeasureFieldList(s, schemas.WaterfallChartAggregatedFieldWells_Values, v.Values)
+	}
 }
 func (v *WaterfallChartAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WaterfallChartAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -72917,7 +81125,9 @@ func (v *WaterfallChartSortConfiguration) SerializeMembers(s smithy.ShapeSeriali
 		v.BreakdownItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.WaterfallChartSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.WaterfallChartSortConfiguration_CategorySort, v.CategorySort)
+	}
 }
 func (v *WaterfallChartSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WaterfallChartSortConfiguration, func(s *smithy.Schema) error {
@@ -72974,13 +81184,17 @@ func (v *WaterfallVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *WaterfallVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.WaterfallVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.WaterfallVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.WaterfallVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.WaterfallVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.WaterfallVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.WaterfallVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -73290,8 +81504,12 @@ func (v *WordCloudAggregatedFieldWells) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *WordCloudAggregatedFieldWells) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeWordCloudDimensionFieldList(s, schemas.WordCloudAggregatedFieldWells_GroupBy, v.GroupBy)
-	serializeWordCloudMeasureFieldList(s, schemas.WordCloudAggregatedFieldWells_Size, v.Size)
+	if v.GroupBy != nil {
+		serializeWordCloudDimensionFieldList(s, schemas.WordCloudAggregatedFieldWells_GroupBy, v.GroupBy)
+	}
+	if v.Size != nil {
+		serializeWordCloudMeasureFieldList(s, schemas.WordCloudAggregatedFieldWells_Size, v.Size)
+	}
 }
 func (v *WordCloudAggregatedFieldWells) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WordCloudAggregatedFieldWells, func(s *smithy.Schema) error {
@@ -73542,7 +81760,9 @@ func (v *WordCloudSortConfiguration) SerializeMembers(s smithy.ShapeSerializer) 
 		v.CategoryItemsLimit.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldSortOptionsList(s, schemas.WordCloudSortConfiguration_CategorySort, v.CategorySort)
+	if v.CategorySort != nil {
+		serializeFieldSortOptionsList(s, schemas.WordCloudSortConfiguration_CategorySort, v.CategorySort)
+	}
 }
 func (v *WordCloudSortConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WordCloudSortConfiguration, func(s *smithy.Schema) error {
@@ -73599,13 +81819,17 @@ func (v *WordCloudVisual) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *WordCloudVisual) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVisualCustomActionList(s, schemas.WordCloudVisual_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeVisualCustomActionList(s, schemas.WordCloudVisual_Actions, v.Actions)
+	}
 	if v.ChartConfiguration != nil {
 		s.WriteStruct(schemas.WordCloudVisual_ChartConfiguration)
 		v.ChartConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeColumnHierarchyList(s, schemas.WordCloudVisual_ColumnHierarchies, v.ColumnHierarchies)
+	if v.ColumnHierarchies != nil {
+		serializeColumnHierarchyList(s, schemas.WordCloudVisual_ColumnHierarchies, v.ColumnHierarchies)
+	}
 	if v.Subtitle != nil {
 		s.WriteStruct(schemas.WordCloudVisual_Subtitle)
 		v.Subtitle.SerializeMembers(s)
@@ -73701,19 +81925,27 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isAuthenticationMetadata()                       {}
-func (*UnknownUnionMember) isAuthorizationCodeGrantCredentialsDetails()     {}
-func (*UnknownUnionMember) isClientCredentialsDetails()                     {}
-func (*UnknownUnionMember) isCustomPromptInput()                            {}
-func (*UnknownUnionMember) isDataSourceParameters()                         {}
-func (*UnknownUnionMember) isGeocodePreferenceValue()                       {}
-func (*UnknownUnionMember) isImageSource()                                  {}
-func (*UnknownUnionMember) isPhysicalTable()                                {}
-func (*UnknownUnionMember) isProviderConfig()                               {}
-func (*UnknownUnionMember) isReadAuthenticationMetadata()                   {}
-func (*UnknownUnionMember) isReadAuthorizationCodeGrantCredentialsDetails() {}
-func (*UnknownUnionMember) isReadClientCredentialsDetails()                 {}
-func (*UnknownUnionMember) isSpaceQuickSightResourceDetails()               {}
-func (*UnknownUnionMember) isTransformOperation()                           {}
-func (*UnknownUnionMember) isUserIdentifier()                               {}
-func (*UnknownUnionMember) isUserIndexCapacityFilter()                      {}
+func (*UnknownUnionMember) isAuthenticationMetadata()                             {}
+func (*UnknownUnionMember) isAuthorizationCodeGrantCredentialsDetails()           {}
+func (*UnknownUnionMember) isClientCredentialsDetails()                           {}
+func (*UnknownUnionMember) isClientSecretConfigurationDetail()                    {}
+func (*UnknownUnionMember) isCustomPromptInput()                                  {}
+func (*UnknownUnionMember) isDataSourceParameters()                               {}
+func (*UnknownUnionMember) isGeocodePreferenceValue()                             {}
+func (*UnknownUnionMember) isIdpAuthorizingConfigurationDetail()                  {}
+func (*UnknownUnionMember) isIdpAuthorizingConfigurationDetailInput()             {}
+func (*UnknownUnionMember) isIdpAuthorizingConfigurationDetailUpdateInput()       {}
+func (*UnknownUnionMember) isIdpAuthorizingConfigurationSummaryDetail()           {}
+func (*UnknownUnionMember) isImageSource()                                        {}
+func (*UnknownUnionMember) isPhysicalTable()                                      {}
+func (*UnknownUnionMember) isProviderConfig()                                     {}
+func (*UnknownUnionMember) isQuickAuthenticationConfigurationDetail()             {}
+func (*UnknownUnionMember) isQuickAuthenticationConfigurationDetailCreateOutput() {}
+func (*UnknownUnionMember) isQuickAuthenticationConfigurationDetailInput()        {}
+func (*UnknownUnionMember) isReadAuthenticationMetadata()                         {}
+func (*UnknownUnionMember) isReadAuthorizationCodeGrantCredentialsDetails()       {}
+func (*UnknownUnionMember) isReadClientCredentialsDetails()                       {}
+func (*UnknownUnionMember) isSpaceQuickSightResourceDetails()                     {}
+func (*UnknownUnionMember) isTransformOperation()                                 {}
+func (*UnknownUnionMember) isUserIdentifier()                                     {}
+func (*UnknownUnionMember) isUserIndexCapacityFilter()                            {}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetVpnConnectionDeviceTypesResponse><nextToken>__NextToken__</nextToken><vpnConnectionDeviceTypeSet><item><platform>__Platform__</platform><software>__Software__</software><vendor>__Vendor__</vendor><vpnConnectionDeviceTypeId>__VpnConnectionDeviceTypeId__</vpnConnectionDeviceTypeId></item><item><platform>__Platform__</platform><software>__Software__</software><vendor>__Vendor__</vendor><vpnConnectionDeviceTypeId>__VpnConnectionDeviceTypeId__</vpnConnectionDeviceTypeId></item></vpnConnectionDeviceTypeSet></GetVpnConnectionDeviceTypesResponse>

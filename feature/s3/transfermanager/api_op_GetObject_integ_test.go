@@ -4,9 +4,12 @@ package transfermanager
 
 import (
 	"bytes"
+	"context"
+	"io"
 	"strings"
 	"testing"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager/types"
 )
 
@@ -95,6 +98,56 @@ func TestInteg_GetObject_UnequalSize(t *testing.T) {
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
 			testGetObjectWithChangingPartSize(t, setupMetadata.Buckets.Source.Name, c)
+		})
+	}
+}
+
+// TestInteg_GetObject_RandomizedReassembly is the property-based durability
+// test for https://github.com/aws/aws-sdk-go-v2/issues/3526, driving the GetObject (streaming reader) path.
+// It uploads randomized multipart layouts and asserts the streamed bytes equal
+// the uploaded bytes byte for byte. See runRandomizedReassembly in
+// setup_integ_test.go. Reproduce a failure with TM_REASSEMBLY_SEED.
+func TestInteg_GetObject_RandomizedReassembly(t *testing.T) {
+	runRandomizedReassembly(t, "GetObject", func(t *testing.T, ctx context.Context, bucket, key string, c reassemblyCase) []byte {
+		out, err := s3TransferManagerClient.GetObject(ctx, &GetObjectInput{
+			Bucket: aws.String(bucket),
+			Key:    aws.String(key),
+			Range:  c.rangePtr(),
+		}, c.optFns()...)
+		if err != nil {
+			t.Fatalf("GetObject: %v", err)
+		}
+		got, err := io.ReadAll(out.Body)
+		if err != nil {
+			t.Fatalf("read GetObject body: %v", err)
+		}
+		return got
+	})
+}
+
+// TestInteg_GetObject_ZeroLengthRead uploads a 40 MiB (5-part) multipart object
+// and verifies that a zero-length Read on the GetObject body returns (0, nil)
+// without deadlocking, and that a subsequent io.ReadAll still streams the whole
+// object back byte for byte (GH #3641). Both GetObject branches are covered
+// since each has its own dispatch path.
+func TestInteg_GetObject_ZeroLengthRead(t *testing.T) {
+	// largeObjectBuf is 20 MiB; doubled it is 40 MiB, which is 5 parts at the
+	// 8 MiB default part size and matches the object shape from the issue.
+	body := append(append([]byte(nil), largeObjectBuf...), largeObjectBuf...)
+
+	cases := map[string]getObjectTestData{
+		"parts": {Body: bytes.NewReader(body)},
+		"ranges": {
+			Body: bytes.NewReader(body),
+			OptFns: []func(*Options){
+				func(o *Options) { o.GetObjectType = types.GetObjectRanges },
+			},
+		},
+	}
+
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			testGetObjectZeroLengthRead(t, setupMetadata.Buckets.Source.Name, c)
 		})
 	}
 }

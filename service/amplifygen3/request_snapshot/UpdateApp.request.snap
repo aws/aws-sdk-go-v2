@@ -1,0 +1,5 @@
+PATCH /apps/__AppName__
+
+Content-Type: application/json
+
+{"Backend":{"MigrationsDirectory":"__MigrationsDirectory__"},"SourceConfig":{"GitHubSource":{"RepositoryUrl":"__RepositoryUrl__"}},"Web":{"BuildConfig":{"BuildCommand":"__BuildCommand__","InstallCommand":"__InstallCommand__","OutputDirectory":"__OutputDirectory__","RootDirectory":"__RootDirectory__"}}}

@@ -498,9 +498,10 @@ func TestCheckRequestSnapshot_GetJobRun(t *testing.T) {
 
 func TestCheckRequestSnapshot_GetResourceDashboard(t *testing.T) {
 	input := &GetResourceDashboardInput{
-		ApplicationId: ptr.String("__ApplicationId__"),
-		ResourceId:    ptr.String("__ResourceId__"),
-		ResourceType:  types.ResourceType("SESSION"),
+		ApplicationId:           ptr.String("__ApplicationId__"),
+		ResourceId:              ptr.String("__ResourceId__"),
+		ResourceType:            types.ResourceType("SESSION"),
+		AccessSystemProfileLogs: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -854,6 +855,9 @@ func TestCheckRequestSnapshot_StartJobRun(t *testing.T) {
 		RetryPolicy: &types.RetryPolicy{
 			MaxAttempts:              ptr.Int32(1),
 			MaxFailedAttemptsPerHour: ptr.Int32(1),
+		},
+		FlexExecution: &types.FlexExecution{
+			Enabled: ptr.Bool(true),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -1488,9 +1492,10 @@ func TestUpdateRequestSnapshot_GetJobRun(t *testing.T) {
 
 func TestUpdateRequestSnapshot_GetResourceDashboard(t *testing.T) {
 	input := &GetResourceDashboardInput{
-		ApplicationId: ptr.String("__ApplicationId__"),
-		ResourceId:    ptr.String("__ResourceId__"),
-		ResourceType:  types.ResourceType("SESSION"),
+		ApplicationId:           ptr.String("__ApplicationId__"),
+		ResourceId:              ptr.String("__ResourceId__"),
+		ResourceType:            types.ResourceType("SESSION"),
+		AccessSystemProfileLogs: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1844,6 +1849,9 @@ func TestUpdateRequestSnapshot_StartJobRun(t *testing.T) {
 		RetryPolicy: &types.RetryPolicy{
 			MaxAttempts:              ptr.Int32(1),
 			MaxFailedAttemptsPerHour: ptr.Int32(1),
+		},
+		FlexExecution: &types.FlexExecution{
+			Enabled: ptr.Bool(true),
 		},
 	}
 	body := &bytes.Buffer{}

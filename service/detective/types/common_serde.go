@@ -7,9 +7,6 @@ import (
 )
 
 func serializeAccountIdExtendedList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -18,9 +15,6 @@ func serializeAccountIdExtendedList(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeAccountIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -29,9 +23,6 @@ func serializeAccountIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeAccountList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Account) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -42,9 +33,6 @@ func serializeAccountList(s smithy.ShapeSerializer, schema *smithy.Schema, v []A
 }
 
 func serializeAdministratorList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Administrator) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -55,9 +43,6 @@ func serializeAdministratorList(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeDatasourcePackageList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DatasourcePackage) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -66,9 +51,6 @@ func serializeDatasourcePackageList(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeGraphArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -77,9 +59,6 @@ func serializeGraphArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeGraphList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Graph) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -90,9 +69,6 @@ func serializeGraphList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Gra
 }
 
 func serializeIndicators(s smithy.ShapeSerializer, schema *smithy.Schema, v []Indicator) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -103,9 +79,6 @@ func serializeIndicators(s smithy.ShapeSerializer, schema *smithy.Schema, v []In
 }
 
 func serializeInvestigationDetails(s smithy.ShapeSerializer, schema *smithy.Schema, v []InvestigationDetail) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -116,9 +89,6 @@ func serializeInvestigationDetails(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeMemberDetailList(s smithy.ShapeSerializer, schema *smithy.Schema, v []MemberDetail) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -129,9 +99,6 @@ func serializeMemberDetailList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeMembershipDatasourcesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []MembershipDatasources) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -142,9 +109,6 @@ func serializeMembershipDatasourcesList(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializeResourceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -153,9 +117,6 @@ func serializeResourceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -164,9 +125,6 @@ func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []st
 }
 
 func serializeUnprocessedAccountList(s smithy.ShapeSerializer, schema *smithy.Schema, v []UnprocessedAccount) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -177,9 +135,6 @@ func serializeUnprocessedAccountList(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeUnprocessedGraphList(s smithy.ShapeSerializer, schema *smithy.Schema, v []UnprocessedGraph) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -193,6 +148,13 @@ func deserializeAccountIdExtendedList(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -207,6 +169,13 @@ func deserializeAccountIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -221,6 +190,14 @@ func deserializeAccountList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]A
 	*v = make([]Account, 0)
 	var vv Account
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Account
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Account{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -235,6 +212,14 @@ func deserializeAdministratorList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]Administrator, 0)
 	var vv Administrator
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Administrator
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Administrator{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -249,6 +234,13 @@ func deserializeDatasourcePackageList(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]DatasourcePackage, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DatasourcePackage
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -263,6 +255,13 @@ func deserializeGraphArnList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -277,6 +276,14 @@ func deserializeGraphList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Gra
 	*v = make([]Graph, 0)
 	var vv Graph
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Graph
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Graph{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -291,6 +298,14 @@ func deserializeIndicators(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]In
 	*v = make([]Indicator, 0)
 	var vv Indicator
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Indicator
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Indicator{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -305,6 +320,14 @@ func deserializeInvestigationDetails(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]InvestigationDetail, 0)
 	var vv InvestigationDetail
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero InvestigationDetail
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = InvestigationDetail{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -319,6 +342,14 @@ func deserializeMemberDetailList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]MemberDetail, 0)
 	var vv MemberDetail
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MemberDetail
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = MemberDetail{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -333,6 +364,14 @@ func deserializeMembershipDatasourcesList(d smithy.ShapeDeserializer, s *smithy.
 	*v = make([]MembershipDatasources, 0)
 	var vv MembershipDatasources
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MembershipDatasources
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = MembershipDatasources{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -347,6 +386,13 @@ func deserializeResourceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -361,6 +407,13 @@ func deserializeTagKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]st
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -375,6 +428,14 @@ func deserializeUnprocessedAccountList(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]UnprocessedAccount, 0)
 	var vv UnprocessedAccount
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero UnprocessedAccount
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = UnprocessedAccount{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -389,6 +450,14 @@ func deserializeUnprocessedGraphList(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]UnprocessedGraph, 0)
 	var vv UnprocessedGraph
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero UnprocessedGraph
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = UnprocessedGraph{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -400,9 +469,6 @@ func deserializeUnprocessedGraphList(d smithy.ShapeDeserializer, s *smithy.Schem
 }
 
 func serializeDatasourcePackageIngestDetails(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]DatasourcePackageIngestDetail) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -414,9 +480,6 @@ func serializeDatasourcePackageIngestDetails(s smithy.ShapeSerializer, schema *s
 }
 
 func serializeDatasourcePackageIngestHistory(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]map[string]TimestampForCollection) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -426,9 +489,6 @@ func serializeDatasourcePackageIngestHistory(s smithy.ShapeSerializer, schema *s
 }
 
 func serializeDatasourcePackageIngestStates(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]DatasourcePackageIngestState) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -438,9 +498,6 @@ func serializeDatasourcePackageIngestStates(s smithy.ShapeSerializer, schema *sm
 }
 
 func serializeLastIngestStateChangeDates(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]TimestampForCollection) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -452,9 +509,6 @@ func serializeLastIngestStateChangeDates(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializeTagMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -464,9 +518,6 @@ func serializeTagMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[stri
 }
 
 func serializeVolumeUsageByDatasourcePackage(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]DatasourcePackageUsageInfo) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -481,6 +532,14 @@ func deserializeDatasourcePackageIngestDetails(d smithy.ShapeDeserializer, s *sm
 	*v = make(map[string]DatasourcePackageIngestDetail)
 	var vv DatasourcePackageIngestDetail
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero DatasourcePackageIngestDetail
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = DatasourcePackageIngestDetail{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -495,6 +554,14 @@ func deserializeDatasourcePackageIngestHistory(d smithy.ShapeDeserializer, s *sm
 	*v = make(map[string]map[string]TimestampForCollection)
 	var vv map[string]TimestampForCollection
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero map[string]TimestampForCollection
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = nil
 		if err := deserializeLastIngestStateChangeDates(d, s.MapValue(), &vv); err != nil {
 			return err
@@ -509,6 +576,13 @@ func deserializeDatasourcePackageIngestStates(d smithy.ShapeDeserializer, s *smi
 	*v = make(map[string]DatasourcePackageIngestState)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero DatasourcePackageIngestState
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -523,6 +597,14 @@ func deserializeLastIngestStateChangeDates(d smithy.ShapeDeserializer, s *smithy
 	*v = make(map[string]TimestampForCollection)
 	var vv TimestampForCollection
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero TimestampForCollection
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = TimestampForCollection{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -537,6 +619,13 @@ func deserializeTagMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[stri
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -551,6 +640,14 @@ func deserializeVolumeUsageByDatasourcePackage(d smithy.ShapeDeserializer, s *sm
 	*v = make(map[string]DatasourcePackageUsageInfo)
 	var vv DatasourcePackageUsageInfo
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero DatasourcePackageUsageInfo
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = DatasourcePackageUsageInfo{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
