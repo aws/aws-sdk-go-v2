@@ -33,6 +33,10 @@ func (e *AttachmentIdNotFound) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *AttachmentIdNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentIdNotFound) SmithySchema() *smithy.Schema { return schemas.AttachmentIdNotFound }
+
 func (v *AttachmentIdNotFound) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.AttachmentIdNotFound)
 	v.SerializeMembers(s)
@@ -81,6 +85,12 @@ func (e *AttachmentLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *AttachmentLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentLimitExceeded) SmithySchema() *smithy.Schema {
+	return schemas.AttachmentLimitExceeded
+}
+
 func (v *AttachmentLimitExceeded) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.AttachmentLimitExceeded)
 	v.SerializeMembers(s)
@@ -129,6 +139,10 @@ func (e *AttachmentSetExpired) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *AttachmentSetExpired) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentSetExpired) SmithySchema() *smithy.Schema { return schemas.AttachmentSetExpired }
+
 func (v *AttachmentSetExpired) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.AttachmentSetExpired)
 	v.SerializeMembers(s)
@@ -176,6 +190,12 @@ func (e *AttachmentSetIdNotFound) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *AttachmentSetIdNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentSetIdNotFound) SmithySchema() *smithy.Schema {
+	return schemas.AttachmentSetIdNotFound
+}
+
 func (v *AttachmentSetIdNotFound) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.AttachmentSetIdNotFound)
 	v.SerializeMembers(s)
@@ -224,6 +244,12 @@ func (e *AttachmentSetSizeLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *AttachmentSetSizeLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentSetSizeLimitExceeded) SmithySchema() *smithy.Schema {
+	return schemas.AttachmentSetSizeLimitExceeded
+}
+
 func (v *AttachmentSetSizeLimitExceeded) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.AttachmentSetSizeLimitExceeded)
 	v.SerializeMembers(s)
@@ -271,6 +297,12 @@ func (e *CaseCreationLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CaseCreationLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CaseCreationLimitExceeded) SmithySchema() *smithy.Schema {
+	return schemas.CaseCreationLimitExceeded
+}
+
 func (v *CaseCreationLimitExceeded) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CaseCreationLimitExceeded)
 	v.SerializeMembers(s)
@@ -318,6 +350,10 @@ func (e *CaseIdNotFound) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CaseIdNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CaseIdNotFound) SmithySchema() *smithy.Schema { return schemas.CaseIdNotFound }
+
 func (v *CaseIdNotFound) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CaseIdNotFound)
 	v.SerializeMembers(s)
@@ -366,6 +402,12 @@ func (e *DescribeAttachmentLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DescribeAttachmentLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeAttachmentLimitExceeded) SmithySchema() *smithy.Schema {
+	return schemas.DescribeAttachmentLimitExceeded
+}
+
 func (v *DescribeAttachmentLimitExceeded) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DescribeAttachmentLimitExceeded)
 	v.SerializeMembers(s)
@@ -414,6 +456,12 @@ func (e *DryRunOperationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DryRunOperationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DryRunOperationException) SmithySchema() *smithy.Schema {
+	return schemas.DryRunOperationException
+}
+
 func (v *DryRunOperationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DryRunOperationException)
 	v.SerializeMembers(s)
@@ -461,6 +509,10 @@ func (e *InternalServerError) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InternalServerError) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InternalServerError) SmithySchema() *smithy.Schema { return schemas.InternalServerError }
+
 func (v *InternalServerError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InternalServerError)
 	v.SerializeMembers(s)
@@ -512,6 +564,10 @@ func (e *ThrottlingException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ThrottlingException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ThrottlingException) SmithySchema() *smithy.Schema { return schemas.ThrottlingException }
+
 func (v *ThrottlingException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ThrottlingException)
 	v.SerializeMembers(s)
@@ -564,6 +620,10 @@ func (e *UploadIdNotFound) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *UploadIdNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UploadIdNotFound) SmithySchema() *smithy.Schema { return schemas.UploadIdNotFound }
+
 func (v *UploadIdNotFound) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UploadIdNotFound)
 	v.SerializeMembers(s)

@@ -33,6 +33,12 @@ func (e *ChannelInsufficientPermission) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ChannelInsufficientPermission) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ChannelInsufficientPermission) SmithySchema() *smithy.Schema {
+	return schemas.ChannelInsufficientPermission
+}
+
 func (v *ChannelInsufficientPermission) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ChannelInsufficientPermission)
 	v.SerializeMembers(s)
@@ -80,6 +86,10 @@ func (e *ChannelNotFound) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ChannelNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ChannelNotFound) SmithySchema() *smithy.Schema { return schemas.ChannelNotFound }
+
 func (v *ChannelNotFound) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ChannelNotFound)
 	v.SerializeMembers(s)
@@ -127,6 +137,12 @@ func (e *ChannelUnsupportedSchema) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ChannelUnsupportedSchema) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ChannelUnsupportedSchema) SmithySchema() *smithy.Schema {
+	return schemas.ChannelUnsupportedSchema
+}
+
 func (v *ChannelUnsupportedSchema) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ChannelUnsupportedSchema)
 	v.SerializeMembers(s)
@@ -174,6 +190,10 @@ func (e *DuplicatedAuditEventId) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DuplicatedAuditEventId) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DuplicatedAuditEventId) SmithySchema() *smithy.Schema { return schemas.DuplicatedAuditEventId }
+
 func (v *DuplicatedAuditEventId) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DuplicatedAuditEventId)
 	v.SerializeMembers(s)
@@ -221,6 +241,10 @@ func (e *InvalidChannelARN) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidChannelARN) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidChannelARN) SmithySchema() *smithy.Schema { return schemas.InvalidChannelARN }
+
 func (v *InvalidChannelARN) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidChannelARN)
 	v.SerializeMembers(s)
@@ -268,6 +292,12 @@ func (e *UnsupportedOperationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *UnsupportedOperationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UnsupportedOperationException) SmithySchema() *smithy.Schema {
+	return schemas.UnsupportedOperationException
+}
+
 func (v *UnsupportedOperationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UnsupportedOperationException)
 	v.SerializeMembers(s)

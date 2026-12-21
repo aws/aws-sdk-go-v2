@@ -33,6 +33,12 @@ func (e *ContainerNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ContainerNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ContainerNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ContainerNotFoundException
+}
+
 func (v *ContainerNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ContainerNotFoundException)
 	v.SerializeMembers(s)
@@ -80,6 +86,10 @@ func (e *InternalServerError) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InternalServerError) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InternalServerError) SmithySchema() *smithy.Schema { return schemas.InternalServerError }
+
 func (v *InternalServerError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InternalServerError)
 	v.SerializeMembers(s)
@@ -127,6 +137,12 @@ func (e *ObjectNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ObjectNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ObjectNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ObjectNotFoundException
+}
+
 func (v *ObjectNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ObjectNotFoundException)
 	v.SerializeMembers(s)
@@ -176,6 +192,12 @@ func (e *RequestedRangeNotSatisfiableException) ErrorCode() string {
 func (e *RequestedRangeNotSatisfiableException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *RequestedRangeNotSatisfiableException) SmithySchema() *smithy.Schema {
+	return schemas.RequestedRangeNotSatisfiableException
+}
+
 func (v *RequestedRangeNotSatisfiableException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.RequestedRangeNotSatisfiableException)
 	v.SerializeMembers(s)

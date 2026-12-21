@@ -1455,7 +1455,8 @@ var pPrimitiveBoolean = p("PrimitiveBoolean")
 var pDouble = p("Double")
 
 var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}, &smithytraits.Retryable{Throttling: false}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}, &smithytraits.Retryable{Throttling: true}}}
 
 var mrhKV = l(&sxSnA, &sSATV)
 var m5hKu = l(&sdyzc, &s9Yks)
@@ -2952,7 +2953,7 @@ var sSpp7 = f("MinLength", &pInteger, nil, nil, ki, &eSpp7)
 var s2AUy = f("MaxLength", &pInteger, nil, nil, ki, &e2AUy)
 var s2TWo = f("Pattern", &pString, nil, nil, ks, &e2TWo)
 var sivkq = s(&iivkq, nil, nil, ks, &eivkq)
-var sOkKV = s(&iOkKV, &mOkKV, &t1, kT, &eOkKV)
+var sOkKV = s(&iOkKV, &mOkKV, &t3, kT, &eOkKV)
 var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
 var sibp4 = s(&iibp4, nil, nil, ks, &eibp4)
 var s1yfl = s(&i1yfl, nil, nil, ki, &e1yfl)

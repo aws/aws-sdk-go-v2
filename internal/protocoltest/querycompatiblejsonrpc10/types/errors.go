@@ -32,6 +32,10 @@ func (e *CustomCodeError) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CustomCodeError) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CustomCodeError) SmithySchema() *smithy.Schema { return schemas.CustomCodeError }
+
 func (v *CustomCodeError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CustomCodeError)
 	v.SerializeMembers(s)
@@ -78,6 +82,10 @@ func (e *NoCustomCodeError) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoCustomCodeError) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *NoCustomCodeError) SmithySchema() *smithy.Schema { return schemas.NoCustomCodeError }
+
 func (v *NoCustomCodeError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.NoCustomCodeError)
 	v.SerializeMembers(s)

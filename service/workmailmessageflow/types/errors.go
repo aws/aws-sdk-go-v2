@@ -43,6 +43,10 @@ func (e *InvalidContentLocation) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidContentLocation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidContentLocation) SmithySchema() *smithy.Schema { return schemas.InvalidContentLocation }
+
 func (v *InvalidContentLocation) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidContentLocation)
 	v.SerializeMembers(s)
@@ -91,6 +95,10 @@ func (e *MessageFrozen) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *MessageFrozen) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *MessageFrozen) SmithySchema() *smithy.Schema { return schemas.MessageFrozen }
+
 func (v *MessageFrozen) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.MessageFrozen)
 	v.SerializeMembers(s)
@@ -139,6 +147,10 @@ func (e *MessageRejected) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *MessageRejected) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *MessageRejected) SmithySchema() *smithy.Schema { return schemas.MessageRejected }
+
 func (v *MessageRejected) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.MessageRejected)
 	v.SerializeMembers(s)
@@ -186,6 +198,12 @@ func (e *ResourceNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ResourceNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ResourceNotFoundException
+}
+
 func (v *ResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ResourceNotFoundException)
 	v.SerializeMembers(s)

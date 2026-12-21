@@ -33,6 +33,10 @@ func (e *ConflictException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ConflictException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ConflictException) SmithySchema() *smithy.Schema { return schemas.ConflictException }
+
 func (v *ConflictException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ConflictException)
 	v.SerializeMembers(s)
@@ -83,6 +87,12 @@ func (e *CreateChimeWebhookConfigurationException) ErrorCode() string {
 func (e *CreateChimeWebhookConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CreateChimeWebhookConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.CreateChimeWebhookConfigurationException
+}
+
 func (v *CreateChimeWebhookConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CreateChimeWebhookConfigurationException)
 	v.SerializeMembers(s)
@@ -133,6 +143,12 @@ func (e *CreateSlackChannelConfigurationException) ErrorCode() string {
 func (e *CreateSlackChannelConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CreateSlackChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.CreateSlackChannelConfigurationException
+}
+
 func (v *CreateSlackChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CreateSlackChannelConfigurationException)
 	v.SerializeMembers(s)
@@ -183,6 +199,12 @@ func (e *CreateTeamsChannelConfigurationException) ErrorCode() string {
 func (e *CreateTeamsChannelConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CreateTeamsChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.CreateTeamsChannelConfigurationException
+}
+
 func (v *CreateTeamsChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CreateTeamsChannelConfigurationException)
 	v.SerializeMembers(s)
@@ -233,6 +255,12 @@ func (e *DeleteChimeWebhookConfigurationException) ErrorCode() string {
 func (e *DeleteChimeWebhookConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteChimeWebhookConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteChimeWebhookConfigurationException
+}
+
 func (v *DeleteChimeWebhookConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DeleteChimeWebhookConfigurationException)
 	v.SerializeMembers(s)
@@ -283,6 +311,12 @@ func (e *DeleteMicrosoftTeamsUserIdentityException) ErrorCode() string {
 func (e *DeleteMicrosoftTeamsUserIdentityException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteMicrosoftTeamsUserIdentityException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteMicrosoftTeamsUserIdentityException
+}
+
 func (v *DeleteMicrosoftTeamsUserIdentityException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DeleteMicrosoftTeamsUserIdentityException)
 	v.SerializeMembers(s)
@@ -333,6 +367,12 @@ func (e *DeleteSlackChannelConfigurationException) ErrorCode() string {
 func (e *DeleteSlackChannelConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteSlackChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteSlackChannelConfigurationException
+}
+
 func (v *DeleteSlackChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DeleteSlackChannelConfigurationException)
 	v.SerializeMembers(s)
@@ -381,6 +421,12 @@ func (e *DeleteSlackUserIdentityException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DeleteSlackUserIdentityException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteSlackUserIdentityException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteSlackUserIdentityException
+}
+
 func (v *DeleteSlackUserIdentityException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DeleteSlackUserIdentityException)
 	v.SerializeMembers(s)
@@ -430,6 +476,12 @@ func (e *DeleteSlackWorkspaceAuthorizationFault) ErrorCode() string {
 func (e *DeleteSlackWorkspaceAuthorizationFault) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteSlackWorkspaceAuthorizationFault) SmithySchema() *smithy.Schema {
+	return schemas.DeleteSlackWorkspaceAuthorizationFault
+}
+
 func (v *DeleteSlackWorkspaceAuthorizationFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DeleteSlackWorkspaceAuthorizationFault)
 	v.SerializeMembers(s)
@@ -480,6 +532,12 @@ func (e *DeleteTeamsChannelConfigurationException) ErrorCode() string {
 func (e *DeleteTeamsChannelConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteTeamsChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteTeamsChannelConfigurationException
+}
+
 func (v *DeleteTeamsChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DeleteTeamsChannelConfigurationException)
 	v.SerializeMembers(s)
@@ -530,6 +588,12 @@ func (e *DeleteTeamsConfiguredTeamException) ErrorCode() string {
 func (e *DeleteTeamsConfiguredTeamException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteTeamsConfiguredTeamException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteTeamsConfiguredTeamException
+}
+
 func (v *DeleteTeamsConfiguredTeamException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DeleteTeamsConfiguredTeamException)
 	v.SerializeMembers(s)
@@ -580,6 +644,12 @@ func (e *DescribeChimeWebhookConfigurationsException) ErrorCode() string {
 func (e *DescribeChimeWebhookConfigurationsException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeChimeWebhookConfigurationsException) SmithySchema() *smithy.Schema {
+	return schemas.DescribeChimeWebhookConfigurationsException
+}
+
 func (v *DescribeChimeWebhookConfigurationsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DescribeChimeWebhookConfigurationsException)
 	v.SerializeMembers(s)
@@ -630,6 +700,12 @@ func (e *DescribeSlackChannelConfigurationsException) ErrorCode() string {
 func (e *DescribeSlackChannelConfigurationsException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeSlackChannelConfigurationsException) SmithySchema() *smithy.Schema {
+	return schemas.DescribeSlackChannelConfigurationsException
+}
+
 func (v *DescribeSlackChannelConfigurationsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DescribeSlackChannelConfigurationsException)
 	v.SerializeMembers(s)
@@ -680,6 +756,12 @@ func (e *DescribeSlackUserIdentitiesException) ErrorCode() string {
 func (e *DescribeSlackUserIdentitiesException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeSlackUserIdentitiesException) SmithySchema() *smithy.Schema {
+	return schemas.DescribeSlackUserIdentitiesException
+}
+
 func (v *DescribeSlackUserIdentitiesException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DescribeSlackUserIdentitiesException)
 	v.SerializeMembers(s)
@@ -728,6 +810,12 @@ func (e *DescribeSlackWorkspacesException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DescribeSlackWorkspacesException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeSlackWorkspacesException) SmithySchema() *smithy.Schema {
+	return schemas.DescribeSlackWorkspacesException
+}
+
 func (v *DescribeSlackWorkspacesException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DescribeSlackWorkspacesException)
 	v.SerializeMembers(s)
@@ -776,6 +864,12 @@ func (e *GetAccountPreferencesException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *GetAccountPreferencesException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *GetAccountPreferencesException) SmithySchema() *smithy.Schema {
+	return schemas.GetAccountPreferencesException
+}
+
 func (v *GetAccountPreferencesException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.GetAccountPreferencesException)
 	v.SerializeMembers(s)
@@ -826,6 +920,12 @@ func (e *GetTeamsChannelConfigurationException) ErrorCode() string {
 func (e *GetTeamsChannelConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *GetTeamsChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.GetTeamsChannelConfigurationException
+}
+
 func (v *GetTeamsChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.GetTeamsChannelConfigurationException)
 	v.SerializeMembers(s)
@@ -873,6 +973,10 @@ func (e *InternalServiceError) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InternalServiceError) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InternalServiceError) SmithySchema() *smithy.Schema { return schemas.InternalServiceError }
+
 func (v *InternalServiceError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InternalServiceError)
 	v.SerializeMembers(s)
@@ -920,6 +1024,12 @@ func (e *InvalidParameterException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidParameterException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidParameterException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidParameterException
+}
+
 func (v *InvalidParameterException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidParameterException)
 	v.SerializeMembers(s)
@@ -967,6 +1077,12 @@ func (e *InvalidRequestException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidRequestException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidRequestException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidRequestException
+}
+
 func (v *InvalidRequestException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidRequestException)
 	v.SerializeMembers(s)
@@ -1014,6 +1130,10 @@ func (e *LimitExceededException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *LimitExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *LimitExceededException) SmithySchema() *smithy.Schema { return schemas.LimitExceededException }
+
 func (v *LimitExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.LimitExceededException)
 	v.SerializeMembers(s)
@@ -1064,6 +1184,12 @@ func (e *ListMicrosoftTeamsConfiguredTeamsException) ErrorCode() string {
 func (e *ListMicrosoftTeamsConfiguredTeamsException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ListMicrosoftTeamsConfiguredTeamsException) SmithySchema() *smithy.Schema {
+	return schemas.ListMicrosoftTeamsConfiguredTeamsException
+}
+
 func (v *ListMicrosoftTeamsConfiguredTeamsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ListMicrosoftTeamsConfiguredTeamsException)
 	v.SerializeMembers(s)
@@ -1114,6 +1240,12 @@ func (e *ListMicrosoftTeamsUserIdentitiesException) ErrorCode() string {
 func (e *ListMicrosoftTeamsUserIdentitiesException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ListMicrosoftTeamsUserIdentitiesException) SmithySchema() *smithy.Schema {
+	return schemas.ListMicrosoftTeamsUserIdentitiesException
+}
+
 func (v *ListMicrosoftTeamsUserIdentitiesException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ListMicrosoftTeamsUserIdentitiesException)
 	v.SerializeMembers(s)
@@ -1164,6 +1296,12 @@ func (e *ListTeamsChannelConfigurationsException) ErrorCode() string {
 func (e *ListTeamsChannelConfigurationsException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ListTeamsChannelConfigurationsException) SmithySchema() *smithy.Schema {
+	return schemas.ListTeamsChannelConfigurationsException
+}
+
 func (v *ListTeamsChannelConfigurationsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ListTeamsChannelConfigurationsException)
 	v.SerializeMembers(s)
@@ -1211,6 +1349,12 @@ func (e *ResourceNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ResourceNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ResourceNotFoundException
+}
+
 func (v *ResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ResourceNotFoundException)
 	v.SerializeMembers(s)
@@ -1259,6 +1403,12 @@ func (e *ServiceUnavailableException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ServiceUnavailableException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ServiceUnavailableException) SmithySchema() *smithy.Schema {
+	return schemas.ServiceUnavailableException
+}
+
 func (v *ServiceUnavailableException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ServiceUnavailableException)
 	v.SerializeMembers(s)
@@ -1306,6 +1456,10 @@ func (e *TooManyTagsException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyTagsException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *TooManyTagsException) SmithySchema() *smithy.Schema { return schemas.TooManyTagsException }
+
 func (v *TooManyTagsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TooManyTagsException)
 	v.SerializeMembers(s)
@@ -1354,6 +1508,10 @@ func (e *UnauthorizedException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *UnauthorizedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UnauthorizedException) SmithySchema() *smithy.Schema { return schemas.UnauthorizedException }
+
 func (v *UnauthorizedException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UnauthorizedException)
 	v.SerializeMembers(s)
@@ -1402,6 +1560,12 @@ func (e *UpdateAccountPreferencesException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *UpdateAccountPreferencesException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UpdateAccountPreferencesException) SmithySchema() *smithy.Schema {
+	return schemas.UpdateAccountPreferencesException
+}
+
 func (v *UpdateAccountPreferencesException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UpdateAccountPreferencesException)
 	v.SerializeMembers(s)
@@ -1452,6 +1616,12 @@ func (e *UpdateChimeWebhookConfigurationException) ErrorCode() string {
 func (e *UpdateChimeWebhookConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UpdateChimeWebhookConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.UpdateChimeWebhookConfigurationException
+}
+
 func (v *UpdateChimeWebhookConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UpdateChimeWebhookConfigurationException)
 	v.SerializeMembers(s)
@@ -1502,6 +1672,12 @@ func (e *UpdateSlackChannelConfigurationException) ErrorCode() string {
 func (e *UpdateSlackChannelConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UpdateSlackChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.UpdateSlackChannelConfigurationException
+}
+
 func (v *UpdateSlackChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UpdateSlackChannelConfigurationException)
 	v.SerializeMembers(s)
@@ -1552,6 +1728,12 @@ func (e *UpdateTeamsChannelConfigurationException) ErrorCode() string {
 func (e *UpdateTeamsChannelConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UpdateTeamsChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.UpdateTeamsChannelConfigurationException
+}
+
 func (v *UpdateTeamsChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UpdateTeamsChannelConfigurationException)
 	v.SerializeMembers(s)

@@ -35,6 +35,12 @@ func (e *DocumentServiceException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DocumentServiceException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DocumentServiceException) SmithySchema() *smithy.Schema {
+	return schemas.DocumentServiceException
+}
+
 func (v *DocumentServiceException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DocumentServiceException)
 	v.SerializeMembers(s)
@@ -88,6 +94,10 @@ func (e *SearchException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *SearchException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *SearchException) SmithySchema() *smithy.Schema { return schemas.SearchException }
+
 func (v *SearchException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.SearchException)
 	v.SerializeMembers(s)
