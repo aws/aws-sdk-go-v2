@@ -2139,6 +2139,7 @@ func TestCheckResponseSnapshot_GetRun(t *testing.T) {
 		OutputUriPrefixMode:  types.RunOutputUriPrefixMode("SERVICE_DEFINED"),
 		RequesterPaysEnabled: ptr.Bool(true),
 		ParametersUri:        ptr.String("__ParametersUri__"),
+		ResourceDigestsUri:   ptr.String("__ResourceDigestsUri__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetRun.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4500,6 +4501,7 @@ func TestCheckResponseSnapshot_StartRunBatch(t *testing.T) {
 						"key0": "__Value__",
 					},
 					EngineSettings: document.NewLazyDocument("__Document__"),
+					ParametersUri:  ptr.String("__ParametersUri__"),
 				},
 				{
 					RunSettingId:        ptr.String("__RunSettingId__"),
@@ -4512,6 +4514,7 @@ func TestCheckResponseSnapshot_StartRunBatch(t *testing.T) {
 						"key0": "__Value__",
 					},
 					EngineSettings: document.NewLazyDocument("__Document__"),
+					ParametersUri:  ptr.String("__ParametersUri__"),
 				},
 			},
 		},

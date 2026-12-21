@@ -2294,6 +2294,111 @@ func TestUpdateResponseSnapshot_CreateMembers(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateProviderDeployment(t *testing.T) {
+	want := &CreateProviderDeploymentOutput{
+		DeploymentId:      ptr.String("__DeploymentId__"),
+		DeploymentArn:     ptr.String("__DeploymentArn__"),
+		TenantId:          ptr.String("__TenantId__"),
+		ProductId:         ptr.String("__ProductId__"),
+		CapabilityId:      ptr.String("__CapabilityId__"),
+		CapabilityVersion: ptr.String("__CapabilityVersion__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+		DeploymentResourceArn:  ptr.String("__DeploymentResourceArn__"),
+		DeploymentRequestToken: ptr.String("__DeploymentRequestToken__"),
+		StartedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateProviderDeployment, schemas.CreateProviderDeploymentResponse, schemas.CreateProviderDeploymentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateProviderDeployment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateProviderTenant(t *testing.T) {
+	want := &CreateProviderTenantOutput{
+		TenantId:  ptr.String("__TenantId__"),
+		TenantArn: ptr.String("__TenantArn__"),
+		ProductId: ptr.String("__ProductId__"),
+		TenantData: []types.TenantDataItem{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		EncryptionKeyType:   types.EncryptionKeyType("CUSTOMER_MANAGED_KEY"),
+		KmsEncryptionKeyArn: ptr.String("__KmsEncryptionKeyArn__"),
+		TenantStatus:        types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+		TenantStatusReason:  ptr.String("__TenantStatusReason__"),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateProviderTenant, schemas.CreateProviderTenantResponse, schemas.CreateProviderTenantResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateProviderTenant.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateTicketV2(t *testing.T) {
 	want := &CreateTicketV2Output{
 		TicketId:     ptr.String("__TicketId__"),
@@ -2598,6 +2703,60 @@ func TestUpdateResponseSnapshot_DeleteMembers(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteMembers.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteProviderDeployment(t *testing.T) {
+	want := &DeleteProviderDeploymentOutput{
+		DeploymentId:           ptr.String("__DeploymentId__"),
+		DeploymentArn:          ptr.String("__DeploymentArn__"),
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteProviderDeployment, schemas.DeleteProviderDeploymentResponse, schemas.DeleteProviderDeploymentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteProviderDeployment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteProviderTenant(t *testing.T) {
+	want := &DeleteProviderTenantOutput{
+		TenantId:           ptr.String("__TenantId__"),
+		TenantArn:          ptr.String("__TenantArn__"),
+		TenantStatus:       types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+		TenantStatusReason: ptr.String("__TenantStatusReason__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteProviderTenant, schemas.DeleteProviderTenantResponse, schemas.DeleteProviderTenantResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteProviderTenant.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -8969,6 +9128,111 @@ func TestUpdateResponseSnapshot_GetMembers(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetProviderDeployment(t *testing.T) {
+	want := &GetProviderDeploymentOutput{
+		DeploymentId:      ptr.String("__DeploymentId__"),
+		DeploymentArn:     ptr.String("__DeploymentArn__"),
+		TenantId:          ptr.String("__TenantId__"),
+		ProductId:         ptr.String("__ProductId__"),
+		CapabilityId:      ptr.String("__CapabilityId__"),
+		CapabilityVersion: ptr.String("__CapabilityVersion__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+		DeploymentResourceArn:  ptr.String("__DeploymentResourceArn__"),
+		DeploymentRequestToken: ptr.String("__DeploymentRequestToken__"),
+		StartedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.GetProviderDeployment, schemas.GetProviderDeploymentResponse, schemas.GetProviderDeploymentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetProviderDeployment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetProviderTenant(t *testing.T) {
+	want := &GetProviderTenantOutput{
+		TenantId:  ptr.String("__TenantId__"),
+		TenantArn: ptr.String("__TenantArn__"),
+		ProductId: ptr.String("__ProductId__"),
+		TenantData: []types.TenantDataItem{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		EncryptionKeyType:   types.EncryptionKeyType("CUSTOMER_MANAGED_KEY"),
+		KmsEncryptionKeyArn: ptr.String("__KmsEncryptionKeyArn__"),
+		TenantStatus:        types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+		TenantStatusReason:  ptr.String("__TenantStatusReason__"),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.GetProviderTenant, schemas.GetProviderTenantResponse, schemas.GetProviderTenantResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetProviderTenant.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetRecommendedPolicyV2(t *testing.T) {
 	want := &GetRecommendedPolicyV2Output{
 		NextToken:          ptr.String("__NextToken__"),
@@ -10585,6 +10849,102 @@ func TestUpdateResponseSnapshot_ListOrganizationAdminAccounts(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListProviderDeployments(t *testing.T) {
+	want := &ListProviderDeploymentsOutput{
+		ProviderDeployments: []types.ProviderDeploymentSummary{
+			{
+				DeploymentId:       ptr.String("__DeploymentId__"),
+				DeploymentArn:      ptr.String("__DeploymentArn__"),
+				TenantId:           ptr.String("__TenantId__"),
+				ProductId:          ptr.String("__ProductId__"),
+				CapabilityId:       ptr.String("__CapabilityId__"),
+				CapabilityVersion:  ptr.String("__CapabilityVersion__"),
+				DeploymentStatus:   types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+				AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StartedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				DeploymentId:       ptr.String("__DeploymentId__"),
+				DeploymentArn:      ptr.String("__DeploymentArn__"),
+				TenantId:           ptr.String("__TenantId__"),
+				ProductId:          ptr.String("__ProductId__"),
+				CapabilityId:       ptr.String("__CapabilityId__"),
+				CapabilityVersion:  ptr.String("__CapabilityVersion__"),
+				DeploymentStatus:   types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+				AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StartedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.ListProviderDeployments, schemas.ListProviderDeploymentsResponse, schemas.ListProviderDeploymentsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListProviderDeployments.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListProviderTenants(t *testing.T) {
+	want := &ListProviderTenantsOutput{
+		ProviderTenants: []types.ProviderTenantSummary{
+			{
+				TenantId:           ptr.String("__TenantId__"),
+				TenantArn:          ptr.String("__TenantArn__"),
+				ProductId:          ptr.String("__ProductId__"),
+				TenantStatus:       types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+				TenantStatusReason: ptr.String("__TenantStatusReason__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				TenantId:           ptr.String("__TenantId__"),
+				TenantArn:          ptr.String("__TenantArn__"),
+				ProductId:          ptr.String("__ProductId__"),
+				TenantStatus:       types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+				TenantStatusReason: ptr.String("__TenantStatusReason__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.ListProviderTenants, schemas.ListProviderTenantsResponse, schemas.ListProviderTenantsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListProviderTenants.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListSecurityControlDefinitions(t *testing.T) {
 	want := &ListSecurityControlDefinitionsOutput{
 		SecurityControlDefinitions: []types.SecurityControlDefinition{
@@ -10741,6 +11101,31 @@ func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_PutProviderParameters(t *testing.T) {
+	want := &PutProviderParametersOutput{
+		MessageId: ptr.String("__MessageId__"),
+		Error:     ptr.String("__Error__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.PutProviderParameters, schemas.PutProviderParametersResponse, schemas.PutProviderParametersResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutProviderParameters.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_RegisterConnectorV2(t *testing.T) {
 	want := &RegisterConnectorV2Output{
 		ConnectorArn: ptr.String("__ConnectorArn__"),
@@ -10838,6 +11223,69 @@ func TestUpdateResponseSnapshot_StartExportJobV2(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("StartExportJobV2.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StartProviderDeployment(t *testing.T) {
+	want := &StartProviderDeploymentOutput{
+		DeploymentId:      ptr.String("__DeploymentId__"),
+		DeploymentArn:     ptr.String("__DeploymentArn__"),
+		TenantId:          ptr.String("__TenantId__"),
+		ProductId:         ptr.String("__ProductId__"),
+		CapabilityId:      ptr.String("__CapabilityId__"),
+		CapabilityVersion: ptr.String("__CapabilityVersion__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+		DeploymentResourceArn:  ptr.String("__DeploymentResourceArn__"),
+		DeploymentRequestToken: ptr.String("__DeploymentRequestToken__"),
+		StartedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.StartProviderDeployment, schemas.StartProviderDeploymentResponse, schemas.StartProviderDeploymentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartProviderDeployment.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -11174,6 +11622,111 @@ func TestUpdateResponseSnapshot_UpdateOrganizationConfiguration(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateOrganizationConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateProviderDeployment(t *testing.T) {
+	want := &UpdateProviderDeploymentOutput{
+		DeploymentId:      ptr.String("__DeploymentId__"),
+		DeploymentArn:     ptr.String("__DeploymentArn__"),
+		TenantId:          ptr.String("__TenantId__"),
+		ProductId:         ptr.String("__ProductId__"),
+		CapabilityId:      ptr.String("__CapabilityId__"),
+		CapabilityVersion: ptr.String("__CapabilityVersion__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+		DeploymentResourceArn:  ptr.String("__DeploymentResourceArn__"),
+		DeploymentRequestToken: ptr.String("__DeploymentRequestToken__"),
+		StartedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateProviderDeployment, schemas.UpdateProviderDeploymentResponse, schemas.UpdateProviderDeploymentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateProviderDeployment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateProviderTenant(t *testing.T) {
+	want := &UpdateProviderTenantOutput{
+		TenantId:  ptr.String("__TenantId__"),
+		TenantArn: ptr.String("__TenantArn__"),
+		ProductId: ptr.String("__ProductId__"),
+		TenantData: []types.TenantDataItem{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		EncryptionKeyType:   types.EncryptionKeyType("CUSTOMER_MANAGED_KEY"),
+		KmsEncryptionKeyArn: ptr.String("__KmsEncryptionKeyArn__"),
+		TenantStatus:        types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+		TenantStatusReason:  ptr.String("__TenantStatusReason__"),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateProviderTenant, schemas.UpdateProviderTenantResponse, schemas.UpdateProviderTenantResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateProviderTenant.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

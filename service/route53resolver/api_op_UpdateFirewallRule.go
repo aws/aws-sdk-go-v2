@@ -139,8 +139,7 @@ type UpdateFirewallRuleInput struct {
 	//   Amazon Web Services Marketplace. The selected partner must be an active
 	//   subscription on the calling account.
 	//
-	// To enumerate the values supported in your account, call ListFirewallRuleTypes. It doesn't return
-	// AutoAllowlist .
+	// To enumerate the values supported in your account, call ListFirewallRuleTypes.
 	//
 	// You can't specify FirewallRuleType when you update an AutoAllowlist rule, even
 	// with its current values. InitialDataTimeframeHours and

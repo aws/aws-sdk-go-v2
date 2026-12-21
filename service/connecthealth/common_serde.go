@@ -8,6 +8,21 @@ import (
 	smithy "github.com/aws/smithy-go"
 )
 
+func serializeBaseSectionSelection(s smithy.ShapeSerializer, schema *smithy.Schema, v types.BaseSectionSelection) {
+	switch vv := v.(type) {
+	case *types.BaseSectionSelectionMemberAllSections:
+		s.WriteUnion(schema, schemas.BaseSectionSelection_allSections)
+		s.WriteStruct(schemas.BaseSectionSelection_allSections)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.BaseSectionSelectionMemberSectionNames:
+		s.WriteUnion(schema, schemas.BaseSectionSelection_sectionNames)
+		serializeSectionNameList(s, schemas.BaseSectionSelection_sectionNames, vv.Value)
+		s.CloseUnion()
+	}
+}
+
 func serializeDatasetArtifacts(s smithy.ShapeSerializer, schema *smithy.Schema, v types.DatasetArtifacts) {
 	switch vv := v.(type) {
 	case *types.DatasetArtifactsMemberMedicalCoding:
@@ -62,6 +77,22 @@ func serializeNoteTemplateSettingsResponse(s smithy.ShapeSerializer, schema *smi
 		s.CloseStruct()
 		s.CloseUnion()
 	}
+}
+
+func deserializeBaseSectionSelection(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.BaseSectionSelection) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.BaseSectionSelection_allSections:
+			vv := &types.BaseSectionSelectionMemberAllSections{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.BaseSectionSelection_sectionNames:
+			vv := &types.BaseSectionSelectionMemberSectionNames{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 func deserializeDatasetArtifacts(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.DatasetArtifacts) error {
@@ -214,6 +245,14 @@ func serializeS3Sources(s smithy.ShapeSerializer, schema *smithy.Schema, v []typ
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeSectionNameList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BaseSectionName) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -461,6 +500,27 @@ func deserializeS3Sources(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]typ
 		}
 
 		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeSectionNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.BaseSectionName) error {
+	*v = make([]types.BaseSectionName, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.BaseSectionName
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.BaseSectionName(vv))
 		return nil
 	})
 }

@@ -1,0 +1,5 @@
+POST /providerparameters/__MessageId__
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__","CustomerAccountId":"__CustomerAccountId__","FailedReason":"__FailedReason__","ProviderParameters":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"ProvisioningStatus":"ACKNOWLEDGED"}

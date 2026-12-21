@@ -46,11 +46,16 @@ type ListFirewallRuleDomainsInput struct {
 	FirewallRuleGroupId *string
 
 	// The ID of the AutoAllowlist rule's managed domain list. Provide this to list
-	// the domains that the rule currently allows.
+	// the domains that the rule currently allows. Only the AutoAllowlist rule's
+	// managed domain list is accepted. In this mode, each returned domain includes
+	// only DomainName , which ends with a trailing period (for example, example.com.
+	// ), and you can't specify QueryOptions . Specify either
+	// FirewallThreatProtectionId or FirewallDomainListId , but not both.
 	FirewallDomainListId *string
 
 	// The threat protection ID that identifies an AutoAllowlist rule. Provide this to
-	// list an AutoAllowlist rule's domains.
+	// list an AutoAllowlist rule's domains. Specify either FirewallThreatProtectionId
+	// or FirewallDomainListId , but not both.
 	FirewallThreatProtectionId *string
 
 	// The maximum number of domains that you want to return in a single call. If more
@@ -65,7 +70,7 @@ type ListFirewallRuleDomainsInput struct {
 
 	// Optional filters and sort order for the returned domains. If you don't specify
 	// this, the operation returns the OBSERVED domains sorted by TIME_ADDED in
-	// descending order. See ListFirewallRuleDomainsQueryOptions.
+	// descending order. Valid only with FirewallThreatProtectionId . See ListFirewallRuleDomainsQueryOptions.
 	QueryOptions *types.ListFirewallRuleDomainsQueryOptions
 
 	noSmithyDocumentSerde

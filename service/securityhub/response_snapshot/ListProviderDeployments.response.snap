@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NextToken":"__NextToken__","ProviderDeployments":[{"AutoDeploymentMode":"ENABLED","CapabilityId":"__CapabilityId__","CapabilityVersion":"__CapabilityVersion__","CreatedAt":"2000-01-01T00:00:00Z","DeploymentArn":"__DeploymentArn__","DeploymentId":"__DeploymentId__","DeploymentStatus":"CAPABILITY_PROVISIONING_IN_PROGRESS","ProductId":"__ProductId__","StartedAt":"2000-01-01T00:00:00Z","TenantId":"__TenantId__","UpdatedAt":"2000-01-01T00:00:00Z"},{"AutoDeploymentMode":"ENABLED","CapabilityId":"__CapabilityId__","CapabilityVersion":"__CapabilityVersion__","CreatedAt":"2000-01-01T00:00:00Z","DeploymentArn":"__DeploymentArn__","DeploymentId":"__DeploymentId__","DeploymentStatus":"CAPABILITY_PROVISIONING_IN_PROGRESS","ProductId":"__ProductId__","StartedAt":"2000-01-01T00:00:00Z","TenantId":"__TenantId__","UpdatedAt":"2000-01-01T00:00:00Z"}]}

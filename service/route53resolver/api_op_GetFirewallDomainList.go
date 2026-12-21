@@ -58,10 +58,9 @@ type GetFirewallDomainListOutput struct {
 	// ManagedListType is AUTOALLOWLIST .
 	FirewallRuleGroupId *string
 
-	// For an AutoAllowlist domain list, the threat protection ID of the
-	// auto-allowlist rule that owns this domain list. Provide it to ListFirewallRuleDomainsto review the
-	// observed, allowed, and denied domains. Present only when ManagedListType is
-	// AUTOALLOWLIST .
+	// For an AutoAllowlist domain list, the threat protection ID of the AutoAllowlist
+	// rule that owns this domain list. Provide it to ListFirewallRuleDomainsto review the observed, allowed,
+	// and denied domains. Present only when ManagedListType is AUTOALLOWLIST .
 	FirewallThreatProtectionId *string
 
 	// Metadata pertaining to the operation's result.

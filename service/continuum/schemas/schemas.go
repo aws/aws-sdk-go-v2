@@ -158,6 +158,9 @@ var eVuzu,
 	ebyuK, eBLei, e1wmq, eNirm, eaQIO, eQUmk, ehos6, ehdv5,
 	e3D1G, eLAQo,
 	eCIC2, eOumP, eey1c, e6ZKQ, e2mur, eNI2S, eYG8A, ezlBS,
+	ed3QH, eDRRz, ebr6m, e8Oya, ezzGJ, etFRG, e8LFj,
+	eeJxI,
+	eyd0p, eqIhJ, e0kkV, exftg,
 	evPM3,
 	e3mZM,
 	eie8z, e8MsK,
@@ -252,7 +255,7 @@ var eVuzu,
 	eAqDN, eMCt5, eAKwt, eyoXg, eHjJU, eY6eh,
 	e4jvp,
 	enz0a, e6Rgu,
-	emmrx, eHcxI, eKcxf, eCQ0i, eiPqi, eCTG7, ek5R0, esvg8, e0pDP, eqrob, eVUQt, eBlSi, e2vcO, eM4FK, eNU20, elgxO, elng4, eYpIg, eAnki, eJDQv, eKQId, e8nRp, eduvT,
+	emmrx, eHcxI, eKcxf, eCQ0i, eiPqi, eCTG7, ek5R0, esvg8, e0pDP, eqrob, eVUQt, eBlSi, e2vcO, eM4FK, eNU20, elgxO, elng4, etmkd, eYpIg, eAnki, eJDQv, eKQId, e8nRp, eduvT,
 	e781V,
 	ed2yu, ecYrv, eUCuK,
 	ebJll, eMsp0, ed9Ff, eBwJY, ewJZm, elQPi, ewp9Q, evRUn, e0DLF,
@@ -263,8 +266,9 @@ var eVuzu,
 	e5M2N, eaBKX,
 	ev8Tq, eXkBK, ejzG9, eUdD5,
 	eSZq0, euWCA, eZnYA,
+	e6hXP,
 	e31Su, eirBm, ey8V6, e3nSQ,
-	eWY0h, efrIJ, eQzLi,
+	eWY0h, efrIJ, eQzLi, e5R62,
 	eju74, e6y2f,
 	eH6FM,
 	eYdvc, e81K1, ee8Td, ehE3y, ewMTe,
@@ -317,7 +321,7 @@ var eVuzu,
 	ewX9C, eTYiN, esNqK, eMQXX, eYC5U,
 	eBv1b,
 	etgjT, eHJfO, ehue7,
-	enwxr, ev7u7, euBkO, edId4, eN09N, edSLG, eW25r, e3hyY, eVVeq, eYtwm, eV5Vs, ev9mf, eWvAh,
+	enwxr, eevHM, ev7u7, euBkO, edId4, eN09N, edSLG, eW25r, e3hyY, eVVeq, eYtwm, eV5Vs, ev9mf, eWvAh,
 	eUAM2,
 	e9EPr,
 	eKbe2,
@@ -715,11 +719,11 @@ var eVuzu,
 	eUUTM, eZNR3,
 	ePqlJ, eNevj, eun4f,
 	ezbCQ, enaSW, eN1k9,
-	eFbEo, eyE18, eqWWd, ePENh, eCQv5, eKnL4, ekgOB, e0FPn, ek3WL, eqUTS, eIJzq, eq7WJ, ebzeE, eoC79, eSBJN, eTR92, ecnzU, eYzrX, eWnIA, eq56g, e1rPs, eGnU2, ewFSB, eY2va, epPEp, e7SBF, e2UmM, eWys3, e2cJ1, eEsNY, e8xO4, eoPhB, ePzvh, eT2jV, eXA3p, eikBP, eSffQ, eVTi0, etZm6, ezTgM, ebGir, eRcYW, eqeov, eikun, e0UNf, eiHDp, enRDP, exPG9, el26W, eW3I9, eYWX5, eyyJV,
+	eFbEo, eyE18, eqWWd, ePENh, eCQv5, eKnL4, ekgOB, e0FPn, ek3WL, eqUTS, eIJzq, eq7WJ, ebzeE, eoC79, eSBJN, eTR92, ecnzU, eYzrX, eWnIA, eq56g, e1rPs, eGnU2, ewFSB, eY2va, epPEp, e7SBF, e2UmM, eWys3, e2cJ1, eEsNY, e8xO4, eoPhB, ePzvh, eT2jV, eXA3p, eikBP, eSffQ, eVTi0, etZm6, ezTgM, ebGir, eRcYW, eqeov, eikun, e0UNf, eiHDp, enRDP, exPG9, el26W, eW3I9, eYWX5, ePcTr, eyyJV,
 	edT5c, eT35H, etvXX, e4C8K,
 	evCgs, es6I0, eQ0q4, eBtXm, ejVq6, emoTg, enAG9, eBAFw,
 	epgF8, e38VE, ewGMu,
-	eUnSX, eFq7T, eV4Zz, eTSeP, eDhjS, elymD, eMgNu, eMhWy, eYClI, er2LH, eS9DO, eKvRp, eAYuZ, eP7N6, elLq8, ehLXD, edQQk, eKeBr, ez799,
+	eUnSX, ezHbW, eFq7T, eV4Zz, eTSeP, eDhjS, elymD, eMgNu, eMhWy, eYClI, er2LH, eS9DO, eKvRp, eAYuZ, eP7N6, elLq8, ehLXD, edQQk, eKeBr, ez799,
 	eoUCN, epuJA, e2OZ1,
 	eon0r, es5IP,
 	euLAA, eMO8d, eiqTF, eypLp,
@@ -945,6 +949,9 @@ var izvEk = n("CodeIssueSummaries")
 var ibyuK = n("CodeScanData")
 var i3D1G = n("CodeScanSummaries")
 var iCIC2 = n("CodeScanSummary")
+var id3QH = n("CodeSourceRepository")
+var ieJxI = n("CodeSourceRepositoryName")
+var iyd0p = n("CodeSourceRepositoryProvider")
 var ivPM3 = n("CollectorArn")
 var i3mZM = n("CollectorClientToken")
 var iie8z = n("CollectorDetails")
@@ -1050,6 +1057,7 @@ var iCTCo = n("FlowVerdict")
 var i5M2N = n("FlowVerdicts")
 var iv8Tq = n("FlowVerdictValue")
 var iSZq0 = n("FocusMode")
+var i6hXP = n("GitHubAccessToken")
 var i31Su = n("GitHubAuthorizationConfiguration")
 var iWY0h = n("GitHubConfiguration")
 var iju74 = n("GitHubDetails")
@@ -1931,6 +1939,8 @@ var mzvEk = l(&sRzWZ)
 var mbyuK = l(&sBLei, &s1wmq, &sNirm, &saQIO, &sQUmk, &shos6, &shdv5)
 var m3D1G = l(&sLAQo)
 var mCIC2 = l(&sOumP, &sey1c, &s6ZKQ, &s2mur, &sNI2S, &sYG8A, &szlBS)
+var md3QH = l(&sDRRz, &sbr6m, &s8Oya, &szzGJ, &stFRG, &s8LFj)
+var myd0p = l(&sqIhJ, &s0kkV, &sxftg)
 var mie8z = l(&s8MsK)
 var mBsGC = l(&s5tBi, &sCjZF)
 var myTIy = l(&s7RTz)
@@ -1989,7 +1999,7 @@ var mHFzG = l(&sLnJL, &sovm2, &smzSQ, &s7hj2, &sCaj1, &sqm2W)
 var mzd9L = l(&syLDJ, &s9yAU, &sTh2W, &sgUlP, &seKak, &sT8Rg, &sPzaI, &sBb25)
 var mAqDN = l(&sMCt5, &sAKwt, &syoXg, &sHjJU, &sY6eh)
 var mnz0a = l(&s6Rgu)
-var mmmrx = lh(&hmmrx, &sHcxI, &sKcxf, &sCQ0i, &siPqi, &sCTG7, &sk5R0, &ssvg8, &s0pDP, &sqrob, &sVUQt, &sBlSi, &s2vcO, &sM4FK, &sNU20, &slgxO, &slng4, &sYpIg, &sAnki, &sJDQv, &sKQId, &s8nRp, &sduvT)
+var mmmrx = lh(&hmmrx, &sHcxI, &sKcxf, &sCQ0i, &siPqi, &sCTG7, &sk5R0, &ssvg8, &s0pDP, &sqrob, &sVUQt, &sBlSi, &s2vcO, &sM4FK, &sNU20, &slgxO, &slng4, &stmkd, &sYpIg, &sAnki, &sJDQv, &sKQId, &s8nRp, &sduvT)
 var md2yu = l(&scYrv, &sUCuK)
 var mbJll = l(&sMsp0, &sd9Ff, &sBwJY, &swJZm, &slQPi, &swp9Q, &svRUn, &s0DLF)
 var mMSC2 = l(&sOILZ, &seiLy, &s5NgO, &sA1T3)
@@ -2000,7 +2010,7 @@ var m5M2N = l(&saBKX)
 var mv8Tq = l(&sXkBK, &sjzG9, &sUdD5)
 var mSZq0 = l(&suWCA, &sZnYA)
 var m31Su = l(&sirBm, &sy8V6, &s3nSQ)
-var mWY0h = l(&sfrIJ, &sQzLi)
+var mWY0h = l(&sfrIJ, &sQzLi, &s5R62)
 var mju74 = l(&s6y2f)
 var mYdvc = l(&s81K1, &se8Td, &shE3y, &swMTe)
 var muoAB = l(&sVNFF, &sOAtz, &sIRuV, &sf90s)
@@ -2029,7 +2039,7 @@ var mxaMP = l(&ss9uf, &suvbW, &swWqF)
 var mLboT = l(&sc0nj, &sYa27, &shr3s, &sFhUx)
 var mwX9C = l(&sTYiN, &ssNqK, &sMQXX, &sYC5U)
 var mtgjT = l(&sHJfO, &shue7)
-var mnwxr = lh(&hnwxr, &sv7u7, &suBkO, &sdId4, &sN09N, &sdSLG, &sW25r, &s3hyY, &sVVeq, &sYtwm, &sV5Vs, &sv9mf, &sWvAh)
+var mnwxr = lh(&hnwxr, &sevHM, &sv7u7, &suBkO, &sdId4, &sN09N, &sdSLG, &sW25r, &s3hyY, &sVVeq, &sYtwm, &sV5Vs, &sv9mf, &sWvAh)
 var mR0EU = l(&s6dRt, &s4mvw)
 var mQzmp = l(&s0NwZ, &s1yP1)
 var mtHv5 = l(&sbPLD, &suvgR, &sX0Cx, &sDzO4, &sQoRZ)
@@ -2321,11 +2331,11 @@ var mpdXx = l(&ssiZi)
 var mUUTM = l(&sZNR3)
 var mPqlJ = l(&sNevj, &sun4f)
 var mzbCQ = l(&snaSW, &sN1k9)
-var mFbEo = lh(&hFbEo, &syE18, &sqWWd, &sPENh, &sCQv5, &sKnL4, &skgOB, &s0FPn, &sk3WL, &sqUTS, &sIJzq, &sq7WJ, &sbzeE, &soC79, &sSBJN, &sTR92, &scnzU, &sYzrX, &sWnIA, &sq56g, &s1rPs, &sGnU2, &swFSB, &sY2va, &spPEp, &s7SBF, &s2UmM, &sWys3, &s2cJ1, &sEsNY, &s8xO4, &soPhB, &sPzvh, &sT2jV, &sXA3p, &sikBP, &sSffQ, &sVTi0, &stZm6, &szTgM, &sbGir, &sRcYW, &sqeov, &sikun, &s0UNf, &siHDp, &snRDP, &sxPG9, &sl26W, &sW3I9, &sYWX5, &syyJV)
+var mFbEo = lh(&hFbEo, &syE18, &sqWWd, &sPENh, &sCQv5, &sKnL4, &skgOB, &s0FPn, &sk3WL, &sqUTS, &sIJzq, &sq7WJ, &sbzeE, &soC79, &sSBJN, &sTR92, &scnzU, &sYzrX, &sWnIA, &sq56g, &s1rPs, &sGnU2, &swFSB, &sY2va, &spPEp, &s7SBF, &s2UmM, &sWys3, &s2cJ1, &sEsNY, &s8xO4, &soPhB, &sPzvh, &sT2jV, &sXA3p, &sikBP, &sSffQ, &sVTi0, &stZm6, &szTgM, &sbGir, &sRcYW, &sqeov, &sikun, &s0UNf, &siHDp, &snRDP, &sxPG9, &sl26W, &sW3I9, &sYWX5, &sPcTr, &syyJV)
 var mdT5c = l(&sT35H, &stvXX, &s4C8K)
 var mvCgs = l(&ss6I0, &sQ0q4, &sBtXm, &sjVq6, &smoTg, &snAG9, &sBAFw)
 var mpgF8 = l(&s38VE, &swGMu)
-var mUnSX = lh(&hUnSX, &sFq7T, &sV4Zz, &sTSeP, &sDhjS, &slymD, &sMgNu, &sMhWy, &sYClI, &sr2LH, &sS9DO, &sKvRp, &sAYuZ, &sP7N6, &slLq8, &shLXD, &sdQQk, &sKeBr, &sz799)
+var mUnSX = lh(&hUnSX, &szHbW, &sFq7T, &sV4Zz, &sTSeP, &sDhjS, &slymD, &sMgNu, &sMhWy, &sYClI, &sr2LH, &sS9DO, &sKvRp, &sAYuZ, &sP7N6, &slLq8, &shLXD, &sdQQk, &sKeBr, &sz799)
 var moUCN = l(&spuJA, &s2OZ1)
 var mon0r = l(&ss5IP)
 var muLAA = l(&sMO8d, &siqTF, &sypLp)
@@ -2459,17 +2469,17 @@ var hyUSH = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	8, 0, 0, 0, 0, 1, 0, 0,
 }}
 var hmmrx = smithy.MemberHash{Seed: 27, Slots: []uint16{
-	0, 0, 0, 0, 0, 5, 19, 0, 17, 14, 0, 0, 0, 6, 0, 0, 0, 0, 10, 0, 11, 0, 0, 13,
-	0, 0, 0, 3, 0, 0, 0, 20, 22, 9, 16, 0, 0, 0, 0, 0, 0, 4, 18, 0, 0, 1, 0, 0,
-	0, 15, 0, 0, 0, 0, 0, 0, 2, 12, 8, 0, 21, 0, 7, 0,
+	0, 0, 0, 0, 0, 5, 20, 0, 18, 14, 17, 0, 0, 6, 0, 0, 0, 0, 10, 0, 11, 0, 0, 13,
+	0, 0, 0, 3, 0, 0, 0, 21, 23, 9, 16, 0, 0, 0, 0, 0, 0, 4, 19, 0, 0, 1, 0, 0,
+	0, 15, 0, 0, 0, 0, 0, 0, 2, 12, 8, 0, 22, 0, 7, 0,
 }}
 var hGYRt = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	8, 0, 0, 0, 11, 0, 10, 7, 15, 2, 0, 6, 1, 0, 0, 5, 4, 0, 9, 14, 0, 13, 0, 0,
 	0, 0, 0, 0, 12, 0, 3, 0,
 }}
 var hnwxr = smithy.MemberHash{Seed: 6, Slots: []uint16{
-	0, 0, 3, 1, 0, 0, 0, 6, 9, 0, 0, 11, 0, 5, 12, 2, 0, 0, 4, 0, 10, 0, 0, 0,
-	8, 0, 7, 0, 0, 0, 0, 0,
+	0, 0, 4, 2, 0, 0, 1, 7, 10, 0, 0, 12, 0, 6, 13, 3, 0, 0, 5, 0, 11, 0, 0, 0,
+	9, 0, 8, 0, 0, 0, 0, 0,
 }}
 var hJesF = smithy.MemberHash{Seed: 434, Slots: []uint16{
 	0, 0, 0, 15, 0, 0, 0, 0, 4, 6, 13, 0, 0, 14, 0, 5, 12, 0, 0, 0, 2, 8, 10, 0,
@@ -2531,18 +2541,23 @@ var hV7Ry = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	7, 0, 0, 3, 8, 5, 0, 0, 9, 4, 11, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 6, 0,
 	0, 2, 0, 0, 0, 0, 0, 0,
 }}
-var hFbEo = smithy.MemberHash{Seed: 29039, Slots: []uint16{
-	0, 23, 0, 0, 0, 0, 0, 0, 5, 29, 0, 0, 0, 0, 14, 0, 0, 0, 0, 43, 51, 0, 32, 41,
-	46, 0, 0, 0, 0, 21, 27, 0, 0, 20, 10, 6, 17, 34, 0, 0, 44, 0, 0, 36, 0, 26, 0, 0,
-	0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 4, 50, 40, 42, 0, 15, 0, 35, 0, 0, 1, 12, 0, 0,
-	45, 0, 49, 33, 0, 0, 0, 0, 30, 0, 0, 38, 0, 0, 0, 0, 2, 0, 16, 0, 0, 22, 0, 0,
-	0, 0, 18, 3, 0, 0, 31, 37, 0, 19, 0, 7, 0, 0, 13, 28, 0, 48, 47, 39, 0, 0, 24, 0,
-	8, 0, 0, 11, 0, 25, 0, 0,
+var hFbEo = smithy.MemberHash{Seed: 89, Slots: []uint16{
+	32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 51, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 17, 0, 26, 0, 0, 0, 46, 3, 0, 0, 0, 52, 0, 0,
+	0, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 40, 12, 0, 0,
+	0, 0, 0, 0, 18, 45, 0, 0, 41, 0, 43, 36, 0, 0, 0, 0, 0, 0, 0, 35, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 31, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7,
+	0, 0, 2, 21, 0, 0, 24, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0,
+	0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 29, 0, 0, 4, 0, 0,
+	5, 0, 0, 38, 0, 0, 0, 20, 0, 37, 0, 6, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 19, 0, 0, 13, 0, 15, 0, 47, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 1, 0, 0, 11, 0, 0, 44, 0, 0, 0, 0, 16, 0, 0, 0, 10, 0, 0, 0, 0, 0,
+	42, 0, 0, 0, 9, 0, 48, 0, 34, 0, 0, 0, 39, 0, 0, 0,
 }}
 var hUnSX = smithy.MemberHash{Seed: 6, Slots: []uint16{
-	0, 0, 3, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 9, 0, 2, 0, 0, 0, 0, 14, 17, 0, 0,
-	12, 0, 11, 0, 0, 0, 0, 0, 0, 7, 0, 1, 0, 0, 0, 10, 13, 0, 0, 15, 0, 6, 16, 0,
-	0, 0, 5, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 0,
+	0, 0, 4, 0, 0, 0, 1, 0, 0, 5, 0, 0, 0, 10, 0, 3, 0, 0, 0, 0, 15, 18, 0, 0,
+	13, 0, 12, 0, 0, 0, 0, 0, 0, 8, 0, 2, 0, 0, 0, 11, 14, 0, 0, 16, 0, 7, 17, 0,
+	0, 0, 6, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0,
 }}
 var hfMW7 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	9, 0, 0, 2, 0, 0, 3, 4, 0, 0, 0, 7, 0, 0, 8, 0, 0, 0, 0, 0, 0, 5, 0, 0,
@@ -2738,6 +2753,18 @@ var s2mur = f("createdAt", &pTimestamp, nil, &t85, kt, &e2mur)
 var sNI2S = f("completedAt", &pTimestamp, nil, &t85, kt, &eNI2S)
 var sYG8A = f("failureMessage", &ijasx, nil, nil, ks, &eYG8A)
 var szlBS = f("failureStage", &iXHD4, &mXHD4, nil, ke, &ezlBS)
+var sd3QH = s(&id3QH, &md3QH, nil, kT, &ed3QH)
+var sDRRz = f("integrationId", &iDPdd, nil, nil, ks, &eDRRz)
+var sbr6m = f("provider", &iyd0p, &myd0p, nil, ke, &ebr6m)
+var s8Oya = f("repository", &ieJxI, nil, nil, ks, &e8Oya)
+var szzGJ = f("workspaceName", &isIwh, nil, nil, ks, &ezzGJ)
+var stFRG = f("commitSha", &ieFKW, nil, nil, ks, &etFRG)
+var s8LFj = f("branch", &ie4xM, nil, nil, ks, &e8LFj)
+var seJxI = s(&ieJxI, nil, nil, ks, &eeJxI)
+var syd0p = s(&iyd0p, &myd0p, nil, ke, &eyd0p)
+var sqIhJ = f("GITHUB", &pUnit, nil, nil, kT, &eqIhJ)
+var s0kkV = f("GITLAB", &pUnit, nil, nil, kT, &e0kkV)
+var sxftg = f("S3", &pUnit, nil, nil, kT, &exftg)
 var svPM3 = s(&ivPM3, nil, nil, ks, &evPM3)
 var s3mZM = s(&i3mZM, nil, nil, ks, &e3mZM)
 var sie8z = s(&iie8z, &mie8z, nil, kT, &eie8z)
@@ -3107,6 +3134,7 @@ var sM4FK = f("discardReasoning", &i4jvp, nil, nil, ks, &eM4FK)
 var sNU20 = f("duplicateOfIssueId", &iDvEl, nil, nil, ks, &eNU20)
 var slgxO = f("createdIssueId", &iDvEl, nil, nil, ks, &elgxO)
 var slng4 = f("completedAt", &pTimestamp, nil, &t85, kt, &elng4)
+var stmkd = f("sourceRepository", &id3QH, &md3QH, nil, kT, &etmkd)
 var sYpIg = f("type", &id2yu, &md2yu, nil, ke, &eYpIg)
 var sAnki = f("title", &i781V, nil, nil, ks, &eAnki)
 var sJDQv = f("severity", &izd9L, &mzd9L, nil, ke, &eJDQv)
@@ -3163,6 +3191,7 @@ var sUdD5 = f("INCONCLUSIVE", &pUnit, nil, nil, kT, &eUdD5)
 var sSZq0 = s(&iSZq0, &mSZq0, nil, ke, &eSZq0)
 var suWCA = f("COMPREHENSIVE", &pUnit, nil, nil, kT, &euWCA)
 var sZnYA = f("FOCUSED", &pUnit, nil, nil, kT, &eZnYA)
+var s6hXP = s(&i6hXP, nil, &t86, ks, &e6hXP)
 var s31Su = s(&i31Su, &m31Su, nil, kT, &e31Su)
 var sirBm = f("authorizationCode", &i0Iw5, nil, &t88, ks, &eirBm)
 var sy8V6 = f("state", &iGW7L, nil, &t88, ks, &ey8V6)
@@ -3170,6 +3199,7 @@ var s3nSQ = f("redirectUrl", &iISqb, nil, &t88, ks, &e3nSQ)
 var sWY0h = s(&iWY0h, &mWY0h, nil, kT, &eWY0h)
 var sfrIJ = f("authorization", &i31Su, &m31Su, nil, kT, &efrIJ)
 var sQzLi = f("organizationName", &iH6FM, nil, nil, ks, &eQzLi)
+var s5R62 = f("accessToken", &i6hXP, nil, &t88, ks, &e5R62)
 var sju74 = s(&iju74, &mju74, nil, kT, &eju74)
 var s6y2f = f("organizationName", &iH6FM, nil, nil, ks, &e6y2f)
 var sH6FM = s(&iH6FM, nil, nil, ks, &eH6FM)
@@ -3311,6 +3341,7 @@ var stgjT = s(&itgjT, &mtgjT, nil, ke, &etgjT)
 var sHJfO = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eHJfO)
 var shue7 = f("REMEDIATION_FAILED", &pUnit, nil, nil, kT, &ehue7)
 var snwxr = s(&inwxr, &mnwxr, nil, kT, &enwxr)
+var sevHM = f("sourceRepository", &id3QH, &md3QH, nil, kT, &eevHM)
 var sv7u7 = f("issueId", &iDvEl, nil, nil, ks, &ev7u7)
 var suBkO = f("issueArn", &ie111, nil, nil, ks, &euBkO)
 var sdId4 = f("name", &iFUv6, nil, nil, ks, &edId4)
@@ -4734,6 +4765,7 @@ var sxPG9 = f("discardReasoning", &i4jvp, nil, nil, ks, &exPG9)
 var sl26W = f("duplicateOfIssueId", &iDvEl, nil, nil, ks, &el26W)
 var sW3I9 = f("createdIssueId", &iDvEl, nil, nil, ks, &eW3I9)
 var sYWX5 = f("completedAt", &pTimestamp, nil, &t85, kt, &eYWX5)
+var sPcTr = f("sourceRepository", &id3QH, &md3QH, nil, kT, &ePcTr)
 var syyJV = f("notPursuedReason", &iqLg8, &mqLg8, nil, ke, &eyyJV)
 var sdT5c = s(&idT5c, &mdT5c, nil, kT, &edT5c)
 var sT35H = f("environmentId", &iRgdw, nil, &t94, ks, &eT35H)
@@ -4751,6 +4783,7 @@ var spgF8 = s(&ipgF8, &mpgF8, nil, kT, &epgF8)
 var s38VE = f("environmentId", &iRgdw, nil, &t94, ks, &e38VE)
 var swGMu = f("issueId", &iDvEl, nil, &t94, ks, &ewGMu)
 var sUnSX = s(&iUnSX, &mUnSX, nil, kT, &eUnSX)
+var szHbW = f("sourceRepository", &id3QH, &md3QH, nil, kT, &ezHbW)
 var sFq7T = f("issueId", &iDvEl, nil, nil, ks, &eFq7T)
 var sV4Zz = f("issueArn", &ie111, nil, nil, ks, &eV4Zz)
 var sTSeP = f("name", &iFUv6, nil, nil, ks, &eTSeP)
@@ -5513,6 +5546,21 @@ var CodeScanSummary_completedAt = &sNI2S
 var CodeScanSummary_failureMessage = &sYG8A
 var CodeScanSummary_failureStage = &szlBS
 
+var CodeSourceRepository = &sd3QH
+var CodeSourceRepository_integrationId = &sDRRz
+var CodeSourceRepository_provider = &sbr6m
+var CodeSourceRepository_repository = &s8Oya
+var CodeSourceRepository_workspaceName = &szzGJ
+var CodeSourceRepository_commitSha = &stFRG
+var CodeSourceRepository_branch = &s8LFj
+
+var _CodeSourceRepositoryName = &seJxI
+
+var CodeSourceRepositoryProvider = &syd0p
+var CodeSourceRepositoryProvider_GITHUB = &sqIhJ
+var CodeSourceRepositoryProvider_GITLAB = &s0kkV
+var CodeSourceRepositoryProvider_S3 = &sxftg
+
 var _CollectorArn = &svPM3
 
 var _CollectorClientToken = &s3mZM
@@ -5976,6 +6024,7 @@ var FindingSummary_discardReasoning = &sM4FK
 var FindingSummary_duplicateOfIssueId = &sNU20
 var FindingSummary_createdIssueId = &slgxO
 var FindingSummary_completedAt = &slng4
+var FindingSummary_sourceRepository = &stmkd
 var FindingSummary_type = &sYpIg
 var FindingSummary_title = &sAnki
 var FindingSummary_severity = &sJDQv
@@ -6043,6 +6092,8 @@ var FocusMode = &sSZq0
 var FocusMode_COMPREHENSIVE = &suWCA
 var FocusMode_FOCUSED = &sZnYA
 
+var _GitHubAccessToken = &s6hXP
+
 var GitHubAuthorizationConfiguration = &s31Su
 var GitHubAuthorizationConfiguration_authorizationCode = &sirBm
 var GitHubAuthorizationConfiguration_state = &sy8V6
@@ -6051,6 +6102,7 @@ var GitHubAuthorizationConfiguration_redirectUrl = &s3nSQ
 var GitHubConfiguration = &sWY0h
 var GitHubConfiguration_authorization = &sfrIJ
 var GitHubConfiguration_organizationName = &sQzLi
+var GitHubConfiguration_accessToken = &s5R62
 
 var GitHubDetails = &sju74
 var GitHubDetails_organizationName = &s6y2f
@@ -6245,6 +6297,7 @@ var IssueStatusReason_INTERNAL_ERROR = &sHJfO
 var IssueStatusReason_REMEDIATION_FAILED = &shue7
 
 var IssueSummary = &snwxr
+var IssueSummary_sourceRepository = &sevHM
 var IssueSummary_issueId = &sv7u7
 var IssueSummary_issueArn = &suBkO
 var IssueSummary_name = &sdId4
@@ -8066,6 +8119,7 @@ var GetCodeFindingOutput_discardReasoning = &sxPG9
 var GetCodeFindingOutput_duplicateOfIssueId = &sl26W
 var GetCodeFindingOutput_createdIssueId = &sW3I9
 var GetCodeFindingOutput_completedAt = &sYWX5
+var GetCodeFindingOutput_sourceRepository = &sPcTr
 var GetCodeFindingOutput_notPursuedReason = &syyJV
 
 var GetCodeIssueArtifactInput = &sdT5c
@@ -8087,6 +8141,7 @@ var GetCodeIssueInput_environmentId = &s38VE
 var GetCodeIssueInput_issueId = &swGMu
 
 var GetCodeIssueOutput = &sUnSX
+var GetCodeIssueOutput_sourceRepository = &szHbW
 var GetCodeIssueOutput_issueId = &sFq7T
 var GetCodeIssueOutput_issueArn = &sV4Zz
 var GetCodeIssueOutput_name = &sTSeP

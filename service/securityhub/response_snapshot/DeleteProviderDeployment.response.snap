@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"DeploymentArn":"__DeploymentArn__","DeploymentId":"__DeploymentId__","DeploymentStatus":"CAPABILITY_PROVISIONING_IN_PROGRESS","DeploymentStatusReason":"__DeploymentStatusReason__"}

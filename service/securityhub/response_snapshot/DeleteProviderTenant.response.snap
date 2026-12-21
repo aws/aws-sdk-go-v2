@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"TenantArn":"__TenantArn__","TenantId":"__TenantId__","TenantStatus":"PROVIDER_PROVISIONING_IN_PROGRESS","TenantStatusReason":"__TenantStatusReason__"}

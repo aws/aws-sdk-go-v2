@@ -1610,6 +1610,27 @@ func (SessionConnectionState) Values() []SessionConnectionState {
 	}
 }
 
+type SnapshotPropertyName string
+
+// Enum values for SnapshotPropertyName
+const (
+	SnapshotPropertyNameInstalledApplications SnapshotPropertyName = "INSTALLED_APPLICATIONS"
+	SnapshotPropertyNameProtocolCompatibility SnapshotPropertyName = "PROTOCOL_COMPATIBILITY"
+	SnapshotPropertyNameFirmwareCompatibility SnapshotPropertyName = "FIRMWARE_COMPATIBILITY"
+)
+
+// Values returns all known values for SnapshotPropertyName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SnapshotPropertyName) Values() []SnapshotPropertyName {
+	return []SnapshotPropertyName{
+		"INSTALLED_APPLICATIONS",
+		"PROTOCOL_COMPATIBILITY",
+		"FIRMWARE_COMPATIBILITY",
+	}
+}
+
 type StandbyWorkspaceRelationshipType string
 
 // Enum values for StandbyWorkspaceRelationshipType

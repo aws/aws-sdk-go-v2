@@ -1,0 +1,3 @@
+DELETE /providerdeployments/__DeploymentId__?ClientToken=__ClientToken__
+
+

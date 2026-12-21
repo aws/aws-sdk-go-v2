@@ -1,0 +1,8 @@
+{
+    "id": "54d254e2-e4a8-4d18-8575-bdaec8e015ca",
+    "type": "feature",
+    "description": "Update public SDK docs to remove internal comments.",
+    "modules": [
+        "service/securityir"
+    ]
+}

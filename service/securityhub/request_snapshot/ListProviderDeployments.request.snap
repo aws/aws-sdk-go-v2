@@ -1,0 +1,3 @@
+GET /providerdeployments?MaxResults=1&NextToken=__NextToken__&TenantId=__TenantId__
+
+

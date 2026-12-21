@@ -1,0 +1,8 @@
+{
+    "id": "fdef4e6d-5a77-4614-9011-4ddae103ef0f",
+    "type": "feature",
+    "description": "Adds SelectedSnapshotTimestamp to RestoreWorkspace and RebuildWorkspaces, so customers can restore or rebuild a WorkSpace from a specific snapshot. DescribeWorkspaceSnapshots now returns when each snapshot expires and how it differs from the current WorkSpace.",
+    "modules": [
+        "service/workspaces"
+    ]
+}

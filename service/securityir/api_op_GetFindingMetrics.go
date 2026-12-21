@@ -139,24 +139,14 @@ type GetFindingMetricsOutput struct {
 	FindingsTruePositive *int64
 
 	// The number of findings whose triage was in progress during the requested date
-	// range. These are findings that have been triaged but do not yet have a triage
-	// outcome: they have not been sent to investigation, classified as posture, or
-	// closed as a triage false positive. Optional (additive): older producers deployed
-	// before the Clio service change will omit it.
+	// range.
 	FindingsTriagedInProgress *int64
 
 	// The number of findings triaged as posture or low-fidelity during the requested
-	// date range. These are findings that were triaged out as posture/low-fidelity
-	// (triage result "Other") rather than progressing to an investigation. Optional
-	// (additive): older producers deployed before the Clio service change will omit
-	// it.
+	// date range.
 	PostureFindings *int64
 
-	// The total number of findings attached to an investigation during the requested
-	// date range, before deduplicating to origin findings. This is the wide end of the
-	// investigation flow; findingsInvestigated is the deduplicated (origin-finding)
-	// subset. Optional (additive): older producers deployed before the Clio service
-	// change will omit it.
+	// The total number of findings investigated during the requested date range.
 	TotalFindingsInvestigated *int64
 
 	// Metadata pertaining to the operation's result.

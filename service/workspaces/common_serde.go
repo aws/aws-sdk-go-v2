@@ -833,6 +833,16 @@ func serializeSnapshotList(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 	s.CloseList()
 }
 
+func serializeSnapshotPropertyDifferenceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SnapshotPropertyDifference) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeStandbyWorkspacesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.StandbyWorkspace) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -974,6 +984,16 @@ func serializeWorkSpaceApplicationIdList(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializeWorkSpaceApplicationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.WorkSpaceApplication) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeWorkSpaceApplicationSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.WorkSpaceApplicationSummary) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -3025,6 +3045,28 @@ func deserializeSnapshotList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	})
 }
 
+func deserializeSnapshotPropertyDifferenceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.SnapshotPropertyDifference) error {
+	*v = make([]types.SnapshotPropertyDifference, 0)
+	var vv types.SnapshotPropertyDifference
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SnapshotPropertyDifference
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.SnapshotPropertyDifference{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeStandbyWorkspacesList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.StandbyWorkspace) error {
 	*v = make([]types.StandbyWorkspace, 0)
 	var vv types.StandbyWorkspace
@@ -3363,6 +3405,28 @@ func deserializeWorkSpaceApplicationList(d smithy.ShapeDeserializer, s *smithy.S
 		}
 
 		vv = types.WorkSpaceApplication{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeWorkSpaceApplicationSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.WorkSpaceApplicationSummary) error {
+	*v = make([]types.WorkSpaceApplicationSummary, 0)
+	var vv types.WorkSpaceApplicationSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.WorkSpaceApplicationSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.WorkSpaceApplicationSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

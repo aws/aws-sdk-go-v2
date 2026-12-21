@@ -362,6 +362,30 @@ func TestCheckSnapshot_CreateMembers(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateProviderDeployment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateProviderTenant(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateProviderTenant(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateProviderTenant")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateTicketV2(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateTicketV2(context.Background(), nil, func(o *Options) {
@@ -499,6 +523,30 @@ func TestCheckSnapshot_DeleteMembers(t *testing.T) {
 	_, err := svc.DeleteMembers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteMembers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteProviderDeployment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteProviderTenant(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteProviderTenant(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteProviderTenant")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1010,6 +1058,30 @@ func TestCheckSnapshot_GetMembers(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetProviderDeployment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetProviderTenant(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetProviderTenant(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetProviderTenant")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetRecommendedPolicyV2(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetRecommendedPolicyV2(context.Background(), nil, func(o *Options) {
@@ -1310,6 +1382,30 @@ func TestCheckSnapshot_ListOrganizationAdminAccounts(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListProviderDeployments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListProviderDeployments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListProviderDeployments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListProviderTenants(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListProviderTenants(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListProviderTenants")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListSecurityControlDefinitions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListSecurityControlDefinitions(context.Background(), nil, func(o *Options) {
@@ -1339,6 +1435,18 @@ func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutProviderParameters(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutProviderParameters(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutProviderParameters")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1387,6 +1495,18 @@ func TestCheckSnapshot_StartExportJobV2(t *testing.T) {
 	_, err := svc.StartExportJobV2(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "StartExportJobV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartProviderDeployment")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1531,6 +1651,30 @@ func TestCheckSnapshot_UpdateOrganizationConfiguration(t *testing.T) {
 	_, err := svc.UpdateOrganizationConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateOrganizationConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateProviderDeployment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateProviderTenant(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateProviderTenant(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateProviderTenant")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1885,6 +2029,30 @@ func TestUpdateSnapshot_CreateMembers(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateProviderDeployment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateProviderTenant(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateProviderTenant(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateProviderTenant")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateTicketV2(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateTicketV2(context.Background(), nil, func(o *Options) {
@@ -2022,6 +2190,30 @@ func TestUpdateSnapshot_DeleteMembers(t *testing.T) {
 	_, err := svc.DeleteMembers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteMembers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteProviderDeployment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteProviderTenant(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteProviderTenant(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteProviderTenant")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2533,6 +2725,30 @@ func TestUpdateSnapshot_GetMembers(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetProviderDeployment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetProviderTenant(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetProviderTenant(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetProviderTenant")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetRecommendedPolicyV2(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetRecommendedPolicyV2(context.Background(), nil, func(o *Options) {
@@ -2833,6 +3049,30 @@ func TestUpdateSnapshot_ListOrganizationAdminAccounts(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListProviderDeployments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListProviderDeployments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListProviderDeployments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListProviderTenants(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListProviderTenants(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListProviderTenants")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListSecurityControlDefinitions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListSecurityControlDefinitions(context.Background(), nil, func(o *Options) {
@@ -2862,6 +3102,18 @@ func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutProviderParameters(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutProviderParameters(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutProviderParameters")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2910,6 +3162,18 @@ func TestUpdateSnapshot_StartExportJobV2(t *testing.T) {
 	_, err := svc.StartExportJobV2(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "StartExportJobV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartProviderDeployment")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3054,6 +3318,30 @@ func TestUpdateSnapshot_UpdateOrganizationConfiguration(t *testing.T) {
 	_, err := svc.UpdateOrganizationConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateOrganizationConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateProviderDeployment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateProviderDeployment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateProviderDeployment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateProviderTenant(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateProviderTenant(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateProviderTenant")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

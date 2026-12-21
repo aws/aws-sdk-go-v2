@@ -2062,6 +2062,7 @@ func TestCheckResponseSnapshot_CreateIntegration(t *testing.T) {
 					RedirectUrl:       ptr.String("__RedirectUrl__"),
 				},
 				OrganizationName: ptr.String("__OrganizationName__"),
+				AccessToken:      ptr.String("__AccessToken__"),
 			},
 		},
 		KmsKeyId: ptr.String("__KmsKeyId__"),
@@ -3074,7 +3075,15 @@ func TestCheckResponseSnapshot_GetCodeFinding(t *testing.T) {
 		DuplicateOfIssueId: ptr.String("__DuplicateOfIssueId__"),
 		CreatedIssueId:     ptr.String("__CreatedIssueId__"),
 		CompletedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		NotPursuedReason:   types.NotPursuedReason("FOCUS_MODE"),
+		SourceRepository: &types.CodeSourceRepository{
+			IntegrationId: ptr.String("__IntegrationId__"),
+			Provider:      types.CodeSourceRepositoryProvider("GITHUB"),
+			Repository:    ptr.String("__Repository__"),
+			WorkspaceName: ptr.String("__WorkspaceName__"),
+			CommitSha:     ptr.String("__CommitSha__"),
+			Branch:        ptr.String("__Branch__"),
+		},
+		NotPursuedReason: types.NotPursuedReason("FOCUS_MODE"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetCodeFinding.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3098,6 +3107,14 @@ func TestCheckResponseSnapshot_GetCodeFinding(t *testing.T) {
 
 func TestCheckResponseSnapshot_GetCodeIssue(t *testing.T) {
 	want := &GetCodeIssueOutput{
+		SourceRepository: &types.CodeSourceRepository{
+			IntegrationId: ptr.String("__IntegrationId__"),
+			Provider:      types.CodeSourceRepositoryProvider("GITHUB"),
+			Repository:    ptr.String("__Repository__"),
+			WorkspaceName: ptr.String("__WorkspaceName__"),
+			CommitSha:     ptr.String("__CommitSha__"),
+			Branch:        ptr.String("__Branch__"),
+		},
 		IssueId:           ptr.String("__IssueId__"),
 		IssueArn:          ptr.String("__IssueArn__"),
 		Name:              ptr.String("__Name__"),
@@ -4087,12 +4104,20 @@ func TestCheckResponseSnapshot_ListCodeFindings(t *testing.T) {
 				DuplicateOfIssueId: ptr.String("__DuplicateOfIssueId__"),
 				CreatedIssueId:     ptr.String("__CreatedIssueId__"),
 				CompletedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				Type:               types.FindingType("CONTINUUM_CODE_VULN"),
-				Title:              ptr.String("__Title__"),
-				Severity:           types.FindingSeverityId("UNKNOWN"),
-				Category:           ptr.String("__Category__"),
-				FilePath:           ptr.String("__FilePath__"),
-				NotPursuedReason:   types.NotPursuedReason("FOCUS_MODE"),
+				SourceRepository: &types.CodeSourceRepository{
+					IntegrationId: ptr.String("__IntegrationId__"),
+					Provider:      types.CodeSourceRepositoryProvider("GITHUB"),
+					Repository:    ptr.String("__Repository__"),
+					WorkspaceName: ptr.String("__WorkspaceName__"),
+					CommitSha:     ptr.String("__CommitSha__"),
+					Branch:        ptr.String("__Branch__"),
+				},
+				Type:             types.FindingType("CONTINUUM_CODE_VULN"),
+				Title:            ptr.String("__Title__"),
+				Severity:         types.FindingSeverityId("UNKNOWN"),
+				Category:         ptr.String("__Category__"),
+				FilePath:         ptr.String("__FilePath__"),
+				NotPursuedReason: types.NotPursuedReason("FOCUS_MODE"),
 			},
 			{
 				FindingId:          ptr.String("__FindingId__"),
@@ -4111,12 +4136,20 @@ func TestCheckResponseSnapshot_ListCodeFindings(t *testing.T) {
 				DuplicateOfIssueId: ptr.String("__DuplicateOfIssueId__"),
 				CreatedIssueId:     ptr.String("__CreatedIssueId__"),
 				CompletedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				Type:               types.FindingType("CONTINUUM_CODE_VULN"),
-				Title:              ptr.String("__Title__"),
-				Severity:           types.FindingSeverityId("UNKNOWN"),
-				Category:           ptr.String("__Category__"),
-				FilePath:           ptr.String("__FilePath__"),
-				NotPursuedReason:   types.NotPursuedReason("FOCUS_MODE"),
+				SourceRepository: &types.CodeSourceRepository{
+					IntegrationId: ptr.String("__IntegrationId__"),
+					Provider:      types.CodeSourceRepositoryProvider("GITHUB"),
+					Repository:    ptr.String("__Repository__"),
+					WorkspaceName: ptr.String("__WorkspaceName__"),
+					CommitSha:     ptr.String("__CommitSha__"),
+					Branch:        ptr.String("__Branch__"),
+				},
+				Type:             types.FindingType("CONTINUUM_CODE_VULN"),
+				Title:            ptr.String("__Title__"),
+				Severity:         types.FindingSeverityId("UNKNOWN"),
+				Category:         ptr.String("__Category__"),
+				FilePath:         ptr.String("__FilePath__"),
+				NotPursuedReason: types.NotPursuedReason("FOCUS_MODE"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -4195,6 +4228,14 @@ func TestCheckResponseSnapshot_ListCodeIssues(t *testing.T) {
 	want := &ListCodeIssuesOutput{
 		Items: []types.IssueSummary{
 			{
+				SourceRepository: &types.CodeSourceRepository{
+					IntegrationId: ptr.String("__IntegrationId__"),
+					Provider:      types.CodeSourceRepositoryProvider("GITHUB"),
+					Repository:    ptr.String("__Repository__"),
+					WorkspaceName: ptr.String("__WorkspaceName__"),
+					CommitSha:     ptr.String("__CommitSha__"),
+					Branch:        ptr.String("__Branch__"),
+				},
 				IssueId:         ptr.String("__IssueId__"),
 				IssueArn:        ptr.String("__IssueArn__"),
 				Name:            ptr.String("__Name__"),
@@ -4209,6 +4250,14 @@ func TestCheckResponseSnapshot_ListCodeIssues(t *testing.T) {
 				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
+				SourceRepository: &types.CodeSourceRepository{
+					IntegrationId: ptr.String("__IntegrationId__"),
+					Provider:      types.CodeSourceRepositoryProvider("GITHUB"),
+					Repository:    ptr.String("__Repository__"),
+					WorkspaceName: ptr.String("__WorkspaceName__"),
+					CommitSha:     ptr.String("__CommitSha__"),
+					Branch:        ptr.String("__Branch__"),
+				},
 				IssueId:         ptr.String("__IssueId__"),
 				IssueArn:        ptr.String("__IssueArn__"),
 				Name:            ptr.String("__Name__"),

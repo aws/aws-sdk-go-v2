@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AutoDeploymentMode":"ENABLED","CapabilityId":"__CapabilityId__","CapabilityVersion":"__CapabilityVersion__","CreatedAt":"2000-01-01T00:00:00Z","CrossAccountRoleArns":["__Member__","__Member__"],"DeploymentArn":"__DeploymentArn__","DeploymentId":"__DeploymentId__","DeploymentParameters":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"DeploymentRequestToken":"__DeploymentRequestToken__","DeploymentResourceArn":"__DeploymentResourceArn__","DeploymentStatus":"CAPABILITY_PROVISIONING_IN_PROGRESS","DeploymentStatusReason":"__DeploymentStatusReason__","DeploymentTargets":{"OrganizationalUnitIds":["__Member__","__Member__"],"TargetType":"ALL_ACCOUNTS"},"InvokerRoleArn":"__InvokerRoleArn__","ProductId":"__ProductId__","StartedAt":"2000-01-01T00:00:00Z","TargetRegions":["__Member__","__Member__"],"TenantId":"__TenantId__","UpdatedAt":"2000-01-01T00:00:00Z"}

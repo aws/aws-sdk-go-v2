@@ -1,0 +1,8 @@
+{
+    "id": "575f3781-9468-4e09-b070-93525a0acbd4",
+    "type": "documentation",
+    "description": "Documentation updates for Route 53 Resolver on Outposts and DNS Firewall AutoAllowlist.",
+    "modules": [
+        "service/route53resolver"
+    ]
+}

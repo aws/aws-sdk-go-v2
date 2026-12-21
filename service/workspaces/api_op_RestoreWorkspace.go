@@ -7,6 +7,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/workspaces/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
+	"time"
 )
 
 // Restores the specified WorkSpace to its last known healthy state.
@@ -43,6 +44,12 @@ type RestoreWorkspaceInput struct {
 	// This member is required.
 	WorkspaceId *string
 
+	// The time of the snapshot to restore the WorkSpace from. Use a SnapshotTime
+	// value from RestoreSnapshots in the DescribeWorkspaceSnapshots response. If you
+	// don't specify a time, WorkSpaces restores the WorkSpace to its last known
+	// healthy state.
+	SelectedSnapshotTimestamp *time.Time
+
 	noSmithyDocumentSerde
 }
 
@@ -53,6 +60,9 @@ func (v *RestoreWorkspaceInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RestoreWorkspaceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SelectedSnapshotTimestamp != nil {
+		s.WriteTime(schemas.RestoreWorkspaceRequest_SelectedSnapshotTimestamp, *v.SelectedSnapshotTimestamp)
+	}
 	if v.WorkspaceId != nil {
 		s.WriteString(schemas.RestoreWorkspaceRequest_WorkspaceId, *v.WorkspaceId)
 	}

@@ -59,6 +59,7 @@ const (
 	AwsRegionMeSouth1     AwsRegion = "me-south-1"
 	AwsRegionMxCentral1   AwsRegion = "mx-central-1"
 	AwsRegionSaEast1      AwsRegion = "sa-east-1"
+	AwsRegionSaWest1      AwsRegion = "sa-west-1"
 	AwsRegionUsEast1      AwsRegion = "us-east-1"
 	AwsRegionUsEast2      AwsRegion = "us-east-2"
 	AwsRegionUsWest1      AwsRegion = "us-west-1"
@@ -103,6 +104,7 @@ func (AwsRegion) Values() []AwsRegion {
 		"me-south-1",
 		"mx-central-1",
 		"sa-east-1",
+		"sa-west-1",
 		"us-east-1",
 		"us-east-2",
 		"us-west-1",

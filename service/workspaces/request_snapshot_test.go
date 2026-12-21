@@ -23,6 +23,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
 const serdeSSPrefix = "request_snapshot"
@@ -3863,10 +3864,12 @@ func TestCheckRequestSnapshot_RebuildWorkspaces(t *testing.T) {
 	input := &RebuildWorkspacesInput{
 		RebuildWorkspaceRequests: []types.RebuildRequest{
 			{
-				WorkspaceId: ptr.String("__WorkspaceId__"),
+				WorkspaceId:               ptr.String("__WorkspaceId__"),
+				SelectedSnapshotTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
-				WorkspaceId: ptr.String("__WorkspaceId__"),
+				WorkspaceId:               ptr.String("__WorkspaceId__"),
+				SelectedSnapshotTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 	}
@@ -3980,7 +3983,8 @@ func TestCheckRequestSnapshot_RejectAccountLinkInvitation(t *testing.T) {
 
 func TestCheckRequestSnapshot_RestoreWorkspace(t *testing.T) {
 	input := &RestoreWorkspaceInput{
-		WorkspaceId: ptr.String("__WorkspaceId__"),
+		WorkspaceId:               ptr.String("__WorkspaceId__"),
+		SelectedSnapshotTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8169,10 +8173,12 @@ func TestUpdateRequestSnapshot_RebuildWorkspaces(t *testing.T) {
 	input := &RebuildWorkspacesInput{
 		RebuildWorkspaceRequests: []types.RebuildRequest{
 			{
-				WorkspaceId: ptr.String("__WorkspaceId__"),
+				WorkspaceId:               ptr.String("__WorkspaceId__"),
+				SelectedSnapshotTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
-				WorkspaceId: ptr.String("__WorkspaceId__"),
+				WorkspaceId:               ptr.String("__WorkspaceId__"),
+				SelectedSnapshotTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 	}
@@ -8286,7 +8292,8 @@ func TestUpdateRequestSnapshot_RejectAccountLinkInvitation(t *testing.T) {
 
 func TestUpdateRequestSnapshot_RestoreWorkspace(t *testing.T) {
 	input := &RestoreWorkspaceInput{
-		WorkspaceId: ptr.String("__WorkspaceId__"),
+		WorkspaceId:               ptr.String("__WorkspaceId__"),
+		SelectedSnapshotTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	body := &bytes.Buffer{}
 	method := ""

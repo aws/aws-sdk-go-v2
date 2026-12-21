@@ -67,10 +67,13 @@ var e6LLv,
 	edZFM,
 	e5K8e,
 	erhKV, eeVOu,
+	eb2oD,
 	eoKX1, eB1HF, etC3i, eb9Lc,
 	e0Pg6,
 	eNcvf,
 	eAHqj,
+	ewZrP, e6oT2, eAwg6, el9MT, eUTYV, eErdF, e0mBq, e0siE, eBxsK, eHVZF, ehKgM, e8Dyt, eM4kc, eNE9S, e8aRc, ehy12, eyFhf, eHJWy, eGYfq, e8Vzr,
+	eER35, elDyt, elKEB,
 	eAeTA,
 	eUMXD, eBZuk, eHd8u,
 	eyMgg,
@@ -84,7 +87,7 @@ var e6LLv,
 	eHgdr, eeSjL,
 	erXRE, eXdI4,
 	ersiA, eumv1, eNxON, eZZTa,
-	eTS8t, ejAV2, eQqbG,
+	eTS8t, ejAV2, eQqbG, eyWFg,
 	eON6Z, ejSN1, eKTXS, e1lLQ, emics, e21oG, ewfiD,
 	eeBKT, eOY94,
 	eyabk,
@@ -186,6 +189,7 @@ var e6LLv,
 	eK47H, eUhj1,
 	eo8vO,
 	er5yQ,
+	ex7FT, eWi7A,
 	eawg1,
 	ejOCT,
 	e2oqC,
@@ -281,10 +285,13 @@ var iTF9d = n("TagResource")
 var idZFM = n("UntagResource")
 var i5K8e = n("ConnectHealth")
 var irhKV = n("AccessDeniedException")
+var ib2oD = n("AllBaseSections")
 var ioKX1 = n("ArtifactDetails")
 var i0Pg6 = n("ArtifactSourceId")
 var iNcvf = n("AudioChunk")
 var iAHqj = n("AudioOffset")
+var iwZrP = n("BaseSectionName")
+var iER35 = n("BaseSectionSelection")
 var iAeTA = n("BoundedSafeString")
 var iUMXD = n("Checklist")
 var iyMgg = n("ChecklistId")
@@ -400,6 +407,7 @@ var iToTZ = n("S3Source")
 var iK47H = n("S3Sources")
 var io8vO = n("S3Uri")
 var ir5yQ = n("ScribeSessionId")
+var ix7FT = n("SectionNameList")
 var iawg1 = n("SensitiveIsoDateString")
 var ijOCT = n("SensitiveMarkdownString")
 var i2oqC = n("SensitiveNonEmptyString")
@@ -576,6 +584,8 @@ var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytra
 
 var mrhKV = l(&seVOu)
 var moKX1 = l(&sB1HF, &stC3i, &sb9Lc)
+var mwZrP = lh(&hwZrP, &s6oT2, &sAwg6, &sl9MT, &sUTYV, &sErdF, &s0mBq, &s0siE, &sBxsK, &sHVZF, &shKgM, &s8Dyt, &sM4kc, &sNE9S, &s8aRc, &shy12, &syFhf, &sHJWy, &sGYfq, &s8Vzr)
+var mER35 = l(&slDyt, &slKEB)
 var mUMXD = l(&sBZuk, &sHd8u)
 var msAuO = l(&sKISf, &sIhYL)
 var mwnyW = l(&sNZO3)
@@ -586,7 +596,7 @@ var mjcVN = l(&sb5G4)
 var mHgdr = l(&seSjL)
 var mrXRE = l(&sXdI4)
 var mrsiA = l(&sumv1, &sNxON, &sZZTa)
-var mTS8t = l(&sjAV2, &sQqbG)
+var mTS8t = l(&sjAV2, &sQqbG, &syWFg)
 var mON6Z = l(&sjSN1, &sKTXS, &s1lLQ, &smics, &s21oG, &swfiD)
 var meBKT = l(&sOY94)
 var mlG1J = l(&srXJS)
@@ -665,6 +675,7 @@ var mYrnD = l(&sz08n)
 var mvunP = l(&szfzD)
 var mToTZ = l(&suIcM)
 var mK47H = l(&sUhj1)
+var mx7FT = l(&sWi7A)
 var m0a0b = l(&sqpX5)
 var mtzmi = l(&sJM5w, &sUCau, &sdq5N, &sHdz6)
 var mJrZy = l(&sY2mV)
@@ -723,6 +734,11 @@ var m9WMO = l(&srzHL, &sAldG, &s1lfX, &swT2N, &sCz53, &sYkgr, &sHPYT, &skhfB)
 var mC116 = l(&ssAPj, &sYvO8)
 var msgWv = l(&sra5Z, &stH3x)
 
+var hwZrP = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 12, 8, 0, 0, 14, 0, 3, 0, 4, 1, 0, 0, 0, 0, 0, 13, 0, 10, 0, 0,
+	0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 2, 0, 0, 0, 18, 0, 0, 0, 7, 16, 0,
+	6, 19, 0, 9, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 17, 0,
+}}
 var hoyzm = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	14, 3, 0, 8, 10, 7, 0, 0, 0, 12, 0, 0, 9, 11, 13, 0, 0, 0, 0, 0, 2, 0, 0, 5,
 	1, 0, 6, 0, 0, 4, 0, 0,
@@ -774,6 +790,7 @@ var sdZFM = s(&idZFM, nil, &t23, kO, &edZFM)
 var s5K8e = s(&i5K8e, nil, nil, kV, &e5K8e)
 var srhKV = s(&irhKV, &mrhKV, &t24, kT, &erhKV)
 var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sb2oD = s(&ib2oD, nil, nil, kT, &eb2oD)
 var soKX1 = s(&ioKX1, &moKX1, nil, kT, &eoKX1)
 var sB1HF = f("outputLocation", &i2NH3, nil, nil, ks, &eB1HF)
 var stC3i = f("status", &i6Q55, &m6Q55, nil, ke, &etC3i)
@@ -781,6 +798,29 @@ var sb9Lc = f("failureReason", &iuPT3, nil, nil, ks, &eb9Lc)
 var s0Pg6 = s(&i0Pg6, nil, nil, ks, &e0Pg6)
 var sNcvf = s(&iNcvf, nil, nil, kb, &eNcvf)
 var sAHqj = s(&iAHqj, nil, nil, kx, &eAHqj)
+var swZrP = s(&iwZrP, &mwZrP, nil, ke, &ewZrP)
+var s6oT2 = f("CHIEF_COMPLAINT", &pUnit, nil, nil, kT, &e6oT2)
+var sAwg6 = f("HISTORY_OF_PRESENT_ILLNESS", &pUnit, nil, nil, kT, &eAwg6)
+var sl9MT = f("REVIEW_OF_SYSTEMS", &pUnit, nil, nil, kT, &el9MT)
+var sUTYV = f("PAST_MEDICAL_HISTORY", &pUnit, nil, nil, kT, &eUTYV)
+var sErdF = f("PAST_FAMILY_HISTORY", &pUnit, nil, nil, kT, &eErdF)
+var s0mBq = f("PAST_SOCIAL_HISTORY", &pUnit, nil, nil, kT, &e0mBq)
+var s0siE = f("PHYSICAL_EXAMINATION", &pUnit, nil, nil, kT, &e0siE)
+var sBxsK = f("DIAGNOSTIC_TESTING", &pUnit, nil, nil, kT, &eBxsK)
+var sHVZF = f("ASSESSMENT", &pUnit, nil, nil, kT, &eHVZF)
+var shKgM = f("PLAN", &pUnit, nil, nil, kT, &ehKgM)
+var s8Dyt = f("DATA", &pUnit, nil, nil, kT, &e8Dyt)
+var sM4kc = f("GOAL", &pUnit, nil, nil, kT, &eM4kc)
+var sNE9S = f("PROGRESS", &pUnit, nil, nil, kT, &eNE9S)
+var s8aRc = f("INTERVENTION", &pUnit, nil, nil, kT, &e8aRc)
+var shy12 = f("RESPONSE", &pUnit, nil, nil, kT, &ehy12)
+var syFhf = f("SITUATION", &pUnit, nil, nil, kT, &eyFhf)
+var sHJWy = f("BEHAVIOR", &pUnit, nil, nil, kT, &eHJWy)
+var sGYfq = f("SUBJECTIVE", &pUnit, nil, nil, kT, &eGYfq)
+var s8Vzr = f("OBJECTIVE", &pUnit, nil, nil, kT, &e8Vzr)
+var sER35 = s(&iER35, &mER35, nil, kU, &eER35)
+var slDyt = f("allSections", &ib2oD, nil, nil, kT, &elDyt)
+var slKEB = f("sectionNames", &ix7FT, &mx7FT, nil, kL, &elKEB)
 var sAeTA = s(&iAeTA, nil, nil, ks, &eAeTA)
 var sUMXD = s(&iUMXD, &mUMXD, nil, kT, &eUMXD)
 var sBZuk = f("checklistId", &iyMgg, nil, nil, ks, &eBZuk)
@@ -815,6 +855,7 @@ var sZZTa = f("idcRegion", &pString, nil, nil, ks, &eZZTa)
 var sTS8t = s(&iTS8t, &mTS8t, nil, kT, &eTS8t)
 var sjAV2 = f("templateType", &iON6Z, &mON6Z, nil, ke, &ejAV2)
 var sQqbG = f("templateInstructions", &iY7OE, &mY7OE, nil, kL, &eQqbG)
+var syWFg = f("baseSectionsToInclude", &iER35, &mER35, nil, kU, &eyWFg)
 var sON6Z = s(&iON6Z, &mON6Z, nil, ke, &eON6Z)
 var sjSN1 = f("HISTORY_AND_PHYSICAL", &pUnit, nil, nil, kT, &ejSN1)
 var sKTXS = f("GIRPP", &pUnit, nil, nil, kT, &eKTXS)
@@ -1123,6 +1164,8 @@ var sK47H = s(&iK47H, &mK47H, nil, kL, &eK47H)
 var sUhj1 = f("member", &iToTZ, &mToTZ, nil, kT, &eUhj1)
 var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
 var sr5yQ = s(&ir5yQ, nil, nil, ks, &er5yQ)
+var sx7FT = s(&ix7FT, &mx7FT, nil, kL, &ex7FT)
+var sWi7A = f("member", &iwZrP, &mwZrP, nil, ke, &eWi7A)
 var sawg1 = s(&iawg1, nil, &t26, ks, &eawg1)
 var sjOCT = s(&ijOCT, nil, &t26, ks, &ejOCT)
 var s2oqC = s(&i2oqC, nil, &t26, ks, &e2oqC)
@@ -1447,6 +1490,8 @@ var _ConnectHealth = &s5K8e
 var AccessDeniedException = &srhKV
 var AccessDeniedException_message = &seVOu
 
+var AllBaseSections = &sb2oD
+
 var ArtifactDetails = &soKX1
 var ArtifactDetails_outputLocation = &sB1HF
 var ArtifactDetails_status = &stC3i
@@ -1457,6 +1502,31 @@ var _ArtifactSourceId = &s0Pg6
 var _AudioChunk = &sNcvf
 
 var _AudioOffset = &sAHqj
+
+var BaseSectionName = &swZrP
+var BaseSectionName_CHIEF_COMPLAINT = &s6oT2
+var BaseSectionName_HISTORY_OF_PRESENT_ILLNESS = &sAwg6
+var BaseSectionName_REVIEW_OF_SYSTEMS = &sl9MT
+var BaseSectionName_PAST_MEDICAL_HISTORY = &sUTYV
+var BaseSectionName_PAST_FAMILY_HISTORY = &sErdF
+var BaseSectionName_PAST_SOCIAL_HISTORY = &s0mBq
+var BaseSectionName_PHYSICAL_EXAMINATION = &s0siE
+var BaseSectionName_DIAGNOSTIC_TESTING = &sBxsK
+var BaseSectionName_ASSESSMENT = &sHVZF
+var BaseSectionName_PLAN = &shKgM
+var BaseSectionName_DATA = &s8Dyt
+var BaseSectionName_GOAL = &sM4kc
+var BaseSectionName_PROGRESS = &sNE9S
+var BaseSectionName_INTERVENTION = &s8aRc
+var BaseSectionName_RESPONSE = &shy12
+var BaseSectionName_SITUATION = &syFhf
+var BaseSectionName_BEHAVIOR = &sHJWy
+var BaseSectionName_SUBJECTIVE = &sGYfq
+var BaseSectionName_OBJECTIVE = &s8Vzr
+
+var BaseSectionSelection = &sER35
+var BaseSectionSelection_allSections = &slDyt
+var BaseSectionSelection_sectionNames = &slKEB
 
 var _BoundedSafeString = &sAeTA
 
@@ -1505,6 +1575,7 @@ var CreateWebAppConfiguration_idcRegion = &sZZTa
 var CustomTemplate = &sTS8t
 var CustomTemplate_templateType = &sjAV2
 var CustomTemplate_templateInstructions = &sQqbG
+var CustomTemplate_baseSectionsToInclude = &syWFg
 
 var CustomTemplateBase = &sON6Z
 var CustomTemplateBase_HISTORY_AND_PHYSICAL = &sjSN1
@@ -1914,6 +1985,9 @@ var _S3Sources_member = &sUhj1
 var _S3Uri = &so8vO
 
 var _ScribeSessionId = &sr5yQ
+
+var _SectionNameList = &sx7FT
+var _SectionNameList_member = &sWi7A
 
 var _SensitiveIsoDateString = &sawg1
 
