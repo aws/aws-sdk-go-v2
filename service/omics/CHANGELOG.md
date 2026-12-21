@@ -1,3 +1,7 @@
+# v1.64.0 (2026-12-21)
+
+* **Feature**: Adds the resourceDigestsUri field to GetRun, a presigned URL to a file that lists the digest of every input of a run started with parametersUri. Adds the parametersUri field to the per-run settings of StartRunBatch, so each run in a batch can read its parameters from a file in Amazon S3.
+
 # v1.63.2 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

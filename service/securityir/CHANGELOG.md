@@ -1,3 +1,7 @@
+# v1.23.0 (2026-12-21)
+
+* **Feature**: Update public SDK docs to remove internal comments.
+
 # v1.22.2 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

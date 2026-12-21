@@ -1,3 +1,7 @@
+# v1.3.3 (2026-12-21)
+
+* No change notes available for this release.
+
 # v1.3.2 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

@@ -1,8 +1,0 @@
-{
-    "id": "7594826a-4c28-4414-b36b-6d08a6508696",
-    "type": "documentation",
-    "description": "Update the developer guide link in the `feature/rds/auth` package documentation.",
-    "modules": [
-        "feature/rds/auth"
-    ]
-}

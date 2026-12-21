@@ -1,3 +1,7 @@
+# v1.7.20 (2026-12-21)
+
+* **Documentation**: Update the developer guide link in the `feature/rds/auth` package documentation.
+
 # v1.7.19 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

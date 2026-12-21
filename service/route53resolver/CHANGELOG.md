@@ -1,3 +1,7 @@
+# v1.57.3 (2026-12-21)
+
+* **Documentation**: Documentation updates for Route 53 Resolver on Outposts and DNS Firewall AutoAllowlist.
+
 # v1.57.2 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

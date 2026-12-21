@@ -1,3 +1,7 @@
+# v1.19.0 (2026-12-21)
+
+* **Feature**: Amazon Connect Health adds baseSectionsToInclude to CustomTemplate. A custom note template can now keep some or all standard sections of its base template and only give instructions for sections it rewrites or adds.
+
 # v1.18.2 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

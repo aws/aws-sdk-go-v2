@@ -1,3 +1,23 @@
+# Release (2026-12-21)
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/feature/rds/auth`: [v1.7.20](feature/rds/auth/CHANGELOG.md#v1720-2026-12-21)
+  * **Documentation**: Update the developer guide link in the `feature/rds/auth` package documentation.
+* `github.com/aws/aws-sdk-go-v2/service/connecthealth`: [v1.19.0](service/connecthealth/CHANGELOG.md#v1190-2026-12-21)
+  * **Feature**: Amazon Connect Health adds baseSectionsToInclude to CustomTemplate. A custom note template can now keep some or all standard sections of its base template and only give instructions for sections it rewrites or adds.
+* `github.com/aws/aws-sdk-go-v2/service/continuum`: [v1.5.0](service/continuum/CHANGELOG.md#v150-2026-12-21)
+  * **Feature**: Adds optional accessToken to GitHubConfiguration in CreateIntegration for GitHub fine-grained access tokens. Adds optional sourceRepository to GetCodeFinding, ListCodeFindings, GetCodeIssue and ListCodeIssues. Enables tagging for Continuum environments and collectors.
+* `github.com/aws/aws-sdk-go-v2/service/omics`: [v1.64.0](service/omics/CHANGELOG.md#v1640-2026-12-21)
+  * **Feature**: Adds the resourceDigestsUri field to GetRun, a presigned URL to a file that lists the digest of every input of a run started with parametersUri. Adds the parametersUri field to the per-run settings of StartRunBatch, so each run in a batch can read its parameters from a file in Amazon S3.
+* `github.com/aws/aws-sdk-go-v2/service/route53resolver`: [v1.57.3](service/route53resolver/CHANGELOG.md#v1573-2026-12-21)
+  * **Documentation**: Documentation updates for Route 53 Resolver on Outposts and DNS Firewall AutoAllowlist.
+* `github.com/aws/aws-sdk-go-v2/service/securityhub`: [v1.92.0](service/securityhub/CHANGELOG.md#v1920-2026-12-21)
+  * **Feature**: Introducing AWS Security Hub Extended Auto Deployment, which lets you set up an Extended plan partner product and deploy its security capabilities to the accounts in your organization from Security Hub, with deployment status in one place.
+* `github.com/aws/aws-sdk-go-v2/service/securityir`: [v1.23.0](service/securityir/CHANGELOG.md#v1230-2026-12-21)
+  * **Feature**: Update public SDK docs to remove internal comments.
+* `github.com/aws/aws-sdk-go-v2/service/workspaces`: [v1.91.0](service/workspaces/CHANGELOG.md#v1910-2026-12-21)
+  * **Feature**: Adds SelectedSnapshotTimestamp to RestoreWorkspace and RebuildWorkspaces, so customers can restore or rebuild a WorkSpace from a specific snapshot. DescribeWorkspaceSnapshots now returns when each snapshot expires and how it differs from the current WorkSpace.
+
 # Release (2026-12-18)
 
 ## Module Highlights

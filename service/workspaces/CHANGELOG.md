@@ -1,3 +1,7 @@
+# v1.91.0 (2026-12-21)
+
+* **Feature**: Adds SelectedSnapshotTimestamp to RestoreWorkspace and RebuildWorkspaces, so customers can restore or rebuild a WorkSpace from a specific snapshot. DescribeWorkspaceSnapshots now returns when each snapshot expires and how it differs from the current WorkSpace.
+
 # v1.90.2 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.
