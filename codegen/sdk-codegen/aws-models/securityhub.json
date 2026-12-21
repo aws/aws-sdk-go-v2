@@ -931,6 +931,104 @@
                 }
             }
         },
+        "com.amazonaws.securityhub#AutoDeploymentMode": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies whether a provider deployment starts automatically. Valid values are as follows:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ENABLED</code> – Security Hub starts the deployment after the provider completes the provisioning.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DISABLED</code> – You start the deployment with <code>StartProviderDeployment</code>.</p>\n            </li>\n         </ul>"
+            }
+        },
+        "com.amazonaws.securityhub#AutoDeploymentOrganizationalUnitId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The ID of an organizational unit (OU) (<code>ou-*</code>) or of an organization root (<code>r-*</code>).</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 68
+                },
+                "smithy.api#pattern": "^(ou-[a-z0-9]{4,32}-[a-z0-9]{8,32}|r-[a-z0-9]{4,32})$"
+            }
+        },
+        "com.amazonaws.securityhub#AutoDeploymentOrganizationalUnitIdList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityhub#AutoDeploymentOrganizationalUnitId"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of 1–50 organizational unit (OU) IDs or organization root IDs.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.securityhub#AutoDeploymentRegion": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The code of an Amazon Web Services Region.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
+        "com.amazonaws.securityhub#AutoDeploymentRegionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityhub#AutoDeploymentRegion"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of 1–50 Region codes.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.securityhub#AutoDeploymentResourceArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The ARN of a provider tenant or a provider deployment.</p>",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                }
+            }
+        },
+        "com.amazonaws.securityhub#AutoDeploymentResourceId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The unique identifier of a provider tenant or a provider deployment. Security Hub generates this value.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-z0-9]{1,64}$"
+            }
+        },
+        "com.amazonaws.securityhub#AutoDeploymentStatusReason": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The cause of the current status of a provider tenant or a provider deployment. The value can be up to 1,024 characters.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1024
+                }
+            }
+        },
         "com.amazonaws.securityhub#AutoEnableStandards": {
             "type": "enum",
             "members": {
@@ -22925,6 +23023,27 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.securityhub#CapabilityId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The identifier of a capability of an Extended plan product. The value can be 1–64 characters. It starts with an uppercase letter and contains only uppercase letters, numbers, and underscores.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[A-Z][A-Z0-9_]*$"
+            }
+        },
+        "com.amazonaws.securityhub#CapabilityVersion": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The version of a capability template.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
         "com.amazonaws.securityhub#CategoryList": {
             "type": "list",
             "member": {
@@ -25128,6 +25247,578 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.securityhub#CreateProviderDeployment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#CreateProviderDeploymentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#CreateProviderDeploymentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a provider deployment. A provider deployment is a configuration that you can deploy to the accounts in your organization. It deploys one capability of an Extended plan product.</p>\n         <p>Only the Security Hub delegated administrator account can call this operation. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html\">Deploying Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To create a provider deployment",
+                        "documentation": "The following example creates a provider deployment for one capability. The deployment targets one organizational unit (OU) in one Region and uses a management account role.",
+                        "input": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "CapabilityId": "BASE_NATIVE",
+                            "DeploymentTargets": {
+                                "TargetType": "ORGANIZATIONAL_UNITS",
+                                "OrganizationalUnitIds": [
+                                    "ou-abcd-11111111"
+                                ]
+                            },
+                            "TargetRegions": [
+                                "aa-example-1"
+                            ],
+                            "DeploymentParameters": [
+                                {
+                                    "Key": "ScanFrequency",
+                                    "Value": "DAILY"
+                                }
+                            ],
+                            "AutoDeploymentMode": "DISABLED",
+                            "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+                            "CrossAccountRoleArns": [
+                                "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+                            ],
+                            "ClientToken": "create-deployment-example-1"
+                        },
+                        "output": {
+                            "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "ProductId": "prod-1234567890abc",
+                            "CapabilityId": "BASE_NATIVE",
+                            "CapabilityVersion": "1.0",
+                            "DeploymentTargets": {
+                                "TargetType": "ORGANIZATIONAL_UNITS",
+                                "OrganizationalUnitIds": [
+                                    "ou-abcd-11111111"
+                                ]
+                            },
+                            "TargetRegions": [
+                                "aa-example-1"
+                            ],
+                            "DeploymentParameters": [
+                                {
+                                    "Key": "ScanFrequency",
+                                    "Value": "DAILY"
+                                }
+                            ],
+                            "AutoDeploymentMode": "DISABLED",
+                            "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+                            "CrossAccountRoleArns": [
+                                "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+                            ],
+                            "DeploymentStatus": "CAPABILITY_PROVISIONING_IN_PROGRESS",
+                            "CreatedAt": "2026-12-14T18:10:00Z",
+                            "UpdatedAt": "2026-12-14T18:10:00Z"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/providerdeployments",
+                    "code": 201
+                }
+            }
+        },
+        "com.amazonaws.securityhub#CreateProviderDeploymentRequest": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the provider tenant to create the deployment for. The tenant must be in your account.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityId": {
+                    "target": "com.amazonaws.securityhub#CapabilityId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the capability to include in the provider deployment. The capability must belong to the product of the tenant that you specify in <code>TenantId</code>. For the capabilities of each product, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products\">Supported products</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentTargets": {
+                    "target": "com.amazonaws.securityhub#DeploymentTargets",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The organizational units (OUs) or the organization root to deploy to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TargetRegions": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentRegionList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Web Services Regions to deploy to. If the capability supports multiple Regions, specify 1–50 unique Regions. Otherwise, specify only the Region of the endpoint that you call.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentParameters": {
+                    "target": "com.amazonaws.securityhub#DeploymentParameterList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Values for the parameters of the capability template, as key-value pairs. You can specify up to 100 parameters. Security Hub validates the parameters against the capability template. For the parameters of each capability, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys\">Tenant data and deployment parameters</a> in the <i>Security Hub User Guide</i>.</p>"
+                    }
+                },
+                "AutoDeploymentMode": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether Security Hub starts the deployment automatically. If the value is <code>ENABLED</code>, Security Hub starts the deployment after the provider completes the provisioning. If the value is <code>DISABLED</code>, you start the deployment with <code>StartProviderDeployment</code>.</p>"
+                    }
+                },
+                "InvokerRoleArn": {
+                    "target": "com.amazonaws.securityhub#IamRoleArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ARN of the deployment invoker role. The principal that calls this operation must have <code>iam:PassRole</code> permission on this role. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html\">Prerequisites for auto deployment of Extended plan products</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CrossAccountRoleArns": {
+                    "target": "com.amazonaws.securityhub#CrossAccountRoleArnList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of a role in the management account of your organization. Security Hub assumes this role by chaining from the deployment invoker role. If the capability deploys from the management account, you must specify this parameter. Otherwise, don't specify it. For the account that each capability deploys from, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products\">Supported products</a> in the <i>Security Hub User Guide</i>.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.securityhub#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.securityhub#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to add to the provider deployment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#CreateProviderDeploymentResponse": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the provider tenant that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityId": {
+                    "target": "com.amazonaws.securityhub#CapabilityId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the capability that the deployment deploys.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityVersion": {
+                    "target": "com.amazonaws.securityhub#CapabilityVersion",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The version of the capability template that the deployment uses.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentTargets": {
+                    "target": "com.amazonaws.securityhub#DeploymentTargets",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The organizational units (OUs) or the organization root that the deployment targets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TargetRegions": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentRegionList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Web Services Regions that the deployment targets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentParameters": {
+                    "target": "com.amazonaws.securityhub#DeploymentParameterList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The values that you specified for the parameters of the capability template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AutoDeploymentMode": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentMode",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "InvokerRoleArn": {
+                    "target": "com.amazonaws.securityhub#IamRoleArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ARN of the deployment invoker role.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CrossAccountRoleArns": {
+                    "target": "com.amazonaws.securityhub#CrossAccountRoleArnList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the management account role. This parameter is present only if the deployment uses a management account role.</p>"
+                    }
+                },
+                "DeploymentStatus": {
+                    "target": "com.amazonaws.securityhub#DeploymentStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the deployment. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status\">Deployment statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Describes why the deployment is in a failed status. This parameter is present when <code>DeploymentStatus</code> is <code>CAPABILITY_PROVISIONING_FAILED</code>, <code>DEPLOY_FAILED</code>, or <code>DELETE_FAILED</code>.</p>"
+                    }
+                },
+                "DeploymentResourceArn": {
+                    "target": "com.amazonaws.securityhub#DeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the CloudFormation stack that the deployment creates. This parameter is present only after the deployment starts for the first time.</p>"
+                    }
+                },
+                "DeploymentRequestToken": {
+                    "target": "com.amazonaws.securityhub#NonEmptyString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The <code>ClientRequestToken</code> that Security Hub passed to CloudFormation when it last started the deployment. Use this token to find the matching CloudFormation stack operation.</p>"
+                    }
+                },
+                "StartedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the most recent deployment started.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was created.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was last updated.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityhub#CreateProviderTenant": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#CreateProviderTenantRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#CreateProviderTenantResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a provider tenant for an Extended plan product. A provider tenant registers your organization with the provider of the product. Security Hub sends the tenant data to the provider, and the provider provisions your tenant.</p>\n         <p>Only the Security Hub delegated administrator account can call this operation. Your organization can have only one tenant for each product. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html\">Deploying Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To create a provider tenant that uses a customer managed key",
+                        "documentation": "The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with the specified customer managed key.",
+                        "input": {
+                            "ProductId": "prod-1234567890abc",
+                            "TenantData": [
+                                {
+                                    "Key": "CompanyName",
+                                    "Value": "AnyCompany"
+                                },
+                                {
+                                    "Key": "AdminEmail",
+                                    "Value": "mary_major@example.com"
+                                }
+                            ],
+                            "KmsEncryptionKeyId": "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+                            "EncryptionKeyType": "CUSTOMER_MANAGED_KEY",
+                            "ClientToken": "create-tenant-example-2"
+                        },
+                        "output": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "ProductId": "prod-1234567890abc",
+                            "TenantData": [
+                                {
+                                    "Key": "CompanyName",
+                                    "Value": "AnyCompany"
+                                },
+                                {
+                                    "Key": "AdminEmail",
+                                    "Value": "mary_major@example.com"
+                                }
+                            ],
+                            "EncryptionKeyType": "CUSTOMER_MANAGED_KEY",
+                            "KmsEncryptionKeyArn": "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+                            "TenantStatus": "PROVIDER_PROVISIONING_IN_PROGRESS",
+                            "CreatedAt": "2026-12-14T18:04:11Z",
+                            "UpdatedAt": "2026-12-14T18:04:11Z"
+                        }
+                    },
+                    {
+                        "title": "To create a provider tenant that uses an AWS owned key",
+                        "documentation": "The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with an AWS owned key.",
+                        "input": {
+                            "ProductId": "prod-1234567890abc",
+                            "TenantData": [
+                                {
+                                    "Key": "CompanyName",
+                                    "Value": "AnyCompany"
+                                },
+                                {
+                                    "Key": "AdminEmail",
+                                    "Value": "mary_major@example.com"
+                                }
+                            ],
+                            "ClientToken": "create-tenant-example-1"
+                        },
+                        "output": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "ProductId": "prod-1234567890abc",
+                            "TenantData": [
+                                {
+                                    "Key": "CompanyName",
+                                    "Value": "AnyCompany"
+                                },
+                                {
+                                    "Key": "AdminEmail",
+                                    "Value": "mary_major@example.com"
+                                }
+                            ],
+                            "EncryptionKeyType": "AWS_OWNED_KEY",
+                            "TenantStatus": "PROVIDER_PROVISIONING_IN_PROGRESS",
+                            "CreatedAt": "2026-12-14T18:04:11Z",
+                            "UpdatedAt": "2026-12-14T18:04:11Z"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/providertenants",
+                    "code": 201
+                }
+            }
+        },
+        "com.amazonaws.securityhub#CreateProviderTenantRequest": {
+            "type": "structure",
+            "members": {
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product. Your account must be subscribed to the product.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantData": {
+                    "target": "com.amazonaws.securityhub#TenantDataList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The provider sign-up information, as a list of key-value pairs. The product sets the keys that it requires and the format of each value. You can specify up to 20 items. You can't change the tenant data after you create the tenant. For the keys that each product requires, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys\">Tenant data and deployment parameters</a> in the <i>Security Hub User Guide</i>.</p>"
+                    }
+                },
+                "KmsEncryptionKeyId": {
+                    "target": "com.amazonaws.securityhub#KmsEncryptionKeyId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The customer managed key in Key Management Service (KMS) that Security Hub uses to encrypt the tenant data. Specify one of the following:</p>\n         <ul>\n            <li>\n               <p>The key ID, for example <code>1234abcd-12ab-34cd-56ef-1234567890ab</code>\n               </p>\n            </li>\n            <li>\n               <p>The key ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>\n               </p>\n            </li>\n            <li>\n               <p>The alias name, for example <code>alias/ExampleAlias</code>\n               </p>\n            </li>\n            <li>\n               <p>The alias ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias</code>\n               </p>\n            </li>\n         </ul>\n         <p>The key must be in the same Amazon Web Services Region where you call the operation. It must be an enabled symmetric encryption key (<code>SYMMETRIC_DEFAULT</code>) with the key usage <code>ENCRYPT_DECRYPT</code>. If you specify this parameter, you must also specify <code>TenantData</code>. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-requirements\">Key requirements</a> in the <i>Security Hub User Guide</i>.</p>"
+                    }
+                },
+                "EncryptionKeyType": {
+                    "target": "com.amazonaws.securityhub#EncryptionKeyType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of key that Security Hub uses to encrypt the tenant data. If you specify <code>CUSTOMER_MANAGED_KEY</code>, you must also specify <code>KmsEncryptionKeyId</code>. If you specify <code>AWS_OWNED_KEY</code>, don't specify <code>KmsEncryptionKeyId</code>.</p>\n         <p>If you don't specify this parameter and you specify <code>KmsEncryptionKeyId</code>, Security Hub uses <code>CUSTOMER_MANAGED_KEY</code>. If you specify neither parameter, Security Hub uses <code>AWS_OWNED_KEY</code>.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.securityhub#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.securityhub#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to add to the provider tenant.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#CreateProviderTenantResponse": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product that the tenant is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantData": {
+                    "target": "com.amazonaws.securityhub#TenantDataList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The tenant data, as a list of key-value pairs. The provider uses this information to provision your tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EncryptionKeyType": {
+                    "target": "com.amazonaws.securityhub#EncryptionKeyType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type of key that Security Hub uses to encrypt the tenant data.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KmsEncryptionKeyArn": {
+                    "target": "com.amazonaws.securityhub#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the customer managed key that encrypts your tenant data. The response includes this parameter only if <code>EncryptionKeyType</code> is <code>CUSTOMER_MANAGED_KEY</code>.</p>"
+                    }
+                },
+                "TenantStatus": {
+                    "target": "com.amazonaws.securityhub#TenantStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the tenant. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status\">Tenant statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Describes why the tenant is in a failed status. This parameter is present when <code>TenantStatus</code> is <code>PROVIDER_PROVISIONING_FAILED</code>.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the tenant was created.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the tenant was last updated.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.securityhub#CreateTicketV2": {
             "type": "operation",
             "input": {
@@ -25321,6 +26012,19 @@
                 "smithy.api#range": {
                     "min": 1,
                     "max": 50
+                }
+            }
+        },
+        "com.amazonaws.securityhub#CrossAccountRoleArnList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityhub#IamRoleArn"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list that contains the ARN of the management account role. The list can contain one ARN.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1
                 }
             }
         },
@@ -25648,6 +26352,17 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Contains an instance of sensitive data that was detected by a customer-defined identifier.</p>"
+            }
+        },
+        "com.amazonaws.securityhub#CustomerAccountId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A 12-digit Amazon Web Services account ID.</p>",
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 12
+                },
+                "smithy.api#pattern": "^[0-9]{12}$"
             }
         },
         "com.amazonaws.securityhub#CustomizableProperties": {
@@ -26600,6 +27315,393 @@
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityhub#DeleteProviderDeployment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#DeleteProviderDeploymentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#DeleteProviderDeploymentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes a provider deployment and the resources that it deployed to the accounts in your organization. The deletion runs asynchronously. To check the progress, call <code>GetProviderDeployment</code>.</p>\n         <p>Only the Security Hub delegated administrator account can call this operation. You can't delete a deployment if its status is <code>DEPLOYING</code> or <code>DELETING</code>. If you started the deployment before, you also can't delete it if its status is <code>CAPABILITY_PROVISIONING_IN_PROGRESS</code>. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-deployment\">Deleting a deployment</a> in the <i>Security Hub User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To delete a provider deployment",
+                        "documentation": "The following example deletes a provider deployment. Security Hub deletes the CloudFormation stack of the deployment, and the status changes to DELETING.",
+                        "input": {
+                            "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "ClientToken": "delete-deployment-example-1"
+                        },
+                        "output": {
+                            "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "DeploymentStatus": "DELETING"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/providerdeployments/{DeploymentId}",
+                    "code": 202
+                }
+            }
+        },
+        "com.amazonaws.securityhub#DeleteProviderDeploymentRequest": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the provider deployment to delete.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.securityhub#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>",
+                        "smithy.api#httpQuery": "ClientToken",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#DeleteProviderDeploymentResponse": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentStatus": {
+                    "target": "com.amazonaws.securityhub#DeploymentStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the deployment after the delete request. For a new request, the value is <code>DELETING</code> if you started the deployment before, or <code>DELETED</code> if you didn't. For a repeated request with the same <code>ClientToken</code>, the value is the current status.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Describes why the deletion failed. This parameter is present when <code>DeploymentStatus</code> is <code>DELETE_FAILED</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityhub#DeleteProviderTenant": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#DeleteProviderTenantRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#DeleteProviderTenantResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes a provider tenant. Security Hub tells the provider to remove your sign-up. Delete all provider deployments of the tenant before you delete the tenant.</p>\n         <p>Only the Security Hub delegated administrator account can call this operation. You can't delete a tenant if its status is <code>PROVIDER_PROVISIONING_IN_PROGRESS</code>. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-tenant\">Deleting a tenant</a> in the <i>Security Hub User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To delete a provider tenant",
+                        "documentation": "The following example deletes a provider tenant that has no provider deployments.",
+                        "input": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "ClientToken": "delete-tenant-example-1"
+                        },
+                        "output": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "TenantStatus": "DELETED"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/providertenants/{TenantId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.securityhub#DeleteProviderTenantRequest": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the provider tenant to delete.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.securityhub#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>",
+                        "smithy.api#httpQuery": "ClientToken",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#DeleteProviderTenantResponse": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantStatus": {
+                    "target": "com.amazonaws.securityhub#TenantStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the tenant after the delete request. The value is <code>DELETED</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The cause of the current status, if one is available.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityhub#DeploymentParameter": {
+            "type": "structure",
+            "members": {
+                "Key": {
+                    "target": "com.amazonaws.securityhub#KeyValuePairKey",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the parameter. The capability template declares the parameter names. For the parameters of each capability, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys\">Tenant data and deployment parameters</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.securityhub#KeyValuePairValue",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The value of the parameter.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A key-value pair for a parameter of a capability template.</p>"
+            }
+        },
+        "com.amazonaws.securityhub#DeploymentParameterList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityhub#DeploymentParameter"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of up to 100 deployment parameters.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.securityhub#DeploymentResourceArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The ARN of the CloudFormation stack of a provider deployment.</p>",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                }
+            }
+        },
+        "com.amazonaws.securityhub#DeploymentStatus": {
+            "type": "enum",
+            "members": {
+                "CAPABILITY_PROVISIONING_IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CAPABILITY_PROVISIONING_IN_PROGRESS"
+                    }
+                },
+                "CAPABILITY_PROVISIONING_COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CAPABILITY_PROVISIONING_COMPLETED"
+                    }
+                },
+                "CAPABILITY_PROVISIONING_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CAPABILITY_PROVISIONING_FAILED"
+                    }
+                },
+                "PENDING_DEPLOYMENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING_DEPLOYMENT"
+                    }
+                },
+                "DEPLOYING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DEPLOYING"
+                    }
+                },
+                "DEPLOY_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DEPLOY_FAILED"
+                    }
+                },
+                "DEPLOYED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DEPLOYED"
+                    }
+                },
+                "DELETING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETING"
+                    }
+                },
+                "DELETE_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETE_FAILED"
+                    }
+                },
+                "DELETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of a provider deployment. Valid values are as follows:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>CAPABILITY_PROVISIONING_IN_PROGRESS</code> – The provider is provisioning the capability.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CAPABILITY_PROVISIONING_COMPLETED</code> – The provider completed the provisioning of the capability. Security Hub waits until the tenant is ready and the provider sends the required provider parameters. You can't start the deployment in this status.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CAPABILITY_PROVISIONING_FAILED</code> – The provisioning of the capability failed. <code>DeploymentStatusReason</code> describes the cause.</p>\n            </li>\n            <li>\n               <p>\n                  <code>PENDING_DEPLOYMENT</code> – The tenant is ready and the provider sent the required provider parameters. You can start the deployment. If <code>AutoDeploymentMode</code> is <code>ENABLED</code>, Security Hub starts it for you.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DEPLOYING</code> – CloudFormation creates or updates the stack and the stack set.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DEPLOYED</code> – CloudFormation completed the stack, and no stack instance failed or was cancelled in the stack operations of the latest deployment attempt. A stack instance that a later operation repaired doesn't count as failed.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DEPLOY_FAILED</code> – The stack operation failed, or at least one stack instance failed or was cancelled. <code>DeploymentStatusReason</code> describes the cause, for example, <code>UPDATE_STACK SUCCEEDED, but 2 FAILED of 10 stack instances in StackSet</code> followed by the stack set name.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETING</code> – CloudFormation deletes the stack and the stack set.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETE_FAILED</code> – The deletion failed. You can delete the deployment again.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETED</code> – Security Hub deleted the deployment.</p>\n            </li>\n         </ul>"
+            }
+        },
+        "com.amazonaws.securityhub#DeploymentTargetType": {
+            "type": "enum",
+            "members": {
+                "ALL_ACCOUNTS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ALL_ACCOUNTS"
+                    }
+                },
+                "ORGANIZATIONAL_UNITS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ORGANIZATIONAL_UNITS"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of target of a provider deployment. Valid values are as follows:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ALL_ACCOUNTS</code> – The deployment targets all accounts in the organization.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ORGANIZATIONAL_UNITS</code> – The deployment targets the accounts in the specified organizational units (OUs).</p>\n            </li>\n         </ul>"
+            }
+        },
+        "com.amazonaws.securityhub#DeploymentTargets": {
+            "type": "structure",
+            "members": {
+                "TargetType": {
+                    "target": "com.amazonaws.securityhub#DeploymentTargetType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type of target. If the value is <code>ALL_ACCOUNTS</code>, the deployment targets all accounts in the organization. If the value is <code>ORGANIZATIONAL_UNITS</code>, the deployment targets the accounts in the OUs that you specify.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "OrganizationalUnitIds": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentOrganizationalUnitIdList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The IDs of the target OUs, or the ID of the organization root. If <code>TargetType</code> is <code>ALL_ACCOUNTS</code>, specify only the ID of the organization root (<code>r-*</code>). If <code>TargetType</code> is <code>ORGANIZATIONAL_UNITS</code>, specify 1–50 OU IDs.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The organizational units (OUs) or the organization root that a provider deployment targets.</p>"
             }
         },
         "com.amazonaws.securityhub#DescribeActionTargets": {
@@ -28443,6 +29545,26 @@
                 }
             }
         },
+        "com.amazonaws.securityhub#EncryptionKeyType": {
+            "type": "enum",
+            "members": {
+                "CUSTOMER_MANAGED_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CUSTOMER_MANAGED_KEY"
+                    }
+                },
+                "AWS_OWNED_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS_OWNED_KEY"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of key that Security Hub uses to encrypt the tenant data. Valid values are as follows:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>AWS_OWNED_KEY</code> – Security Hub uses an Amazon Web Services owned key. This is the default value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CUSTOMER_MANAGED_KEY</code> – Security Hub uses the customer managed key in Key Management Service (KMS) that you specify in <code>KmsEncryptionKeyId</code>.</p>\n            </li>\n         </ul>"
+            }
+        },
         "com.amazonaws.securityhub#EnumConfigurationOptions": {
             "type": "structure",
             "members": {
@@ -28870,6 +29992,16 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Defines the settings and parameters required for integrating external security tools and services.</p>"
+            }
+        },
+        "com.amazonaws.securityhub#FailedReason": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The reason that a provisioning failed. The value can be up to 1,024 characters.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1024
+                }
             }
         },
         "com.amazonaws.securityhub#FeatureDetail": {
@@ -32883,6 +34015,416 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.securityhub#GetProviderDeployment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#GetProviderDeploymentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#GetProviderDeploymentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the details of a provider deployment, including its status. Only the Security Hub delegated administrator account that owns the deployment can call this operation. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status\">Deployment statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To get the details of a provider deployment",
+                        "documentation": "The following example retrieves a provider deployment that CloudFormation deployed to the target accounts.",
+                        "input": {
+                            "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0"
+                        },
+                        "output": {
+                            "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "ProductId": "prod-1234567890abc",
+                            "CapabilityId": "BASE_NATIVE",
+                            "CapabilityVersion": "1.0",
+                            "DeploymentTargets": {
+                                "TargetType": "ORGANIZATIONAL_UNITS",
+                                "OrganizationalUnitIds": [
+                                    "ou-abcd-11111111"
+                                ]
+                            },
+                            "TargetRegions": [
+                                "aa-example-1"
+                            ],
+                            "DeploymentParameters": [
+                                {
+                                    "Key": "ScanFrequency",
+                                    "Value": "DAILY"
+                                }
+                            ],
+                            "AutoDeploymentMode": "DISABLED",
+                            "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+                            "CrossAccountRoleArns": [
+                                "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+                            ],
+                            "DeploymentStatus": "DEPLOYED",
+                            "DeploymentResourceArn": "arn:aws:cloudformation:aa-example-1:444455556666:stack/SecurityHub-Deployment-exampleprovider-0f1e2d3c4b5a69788796a5b4c3d2e1f0/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+                            "DeploymentRequestToken": "start-deployment-example-1",
+                            "StartedAt": "2026-12-14T18:20:00Z",
+                            "CreatedAt": "2026-12-14T18:10:00Z",
+                            "UpdatedAt": "2026-12-14T18:32:45Z"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/providerdeployments/{DeploymentId}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.securityhub#GetProviderDeploymentRequest": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the provider deployment to retrieve.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#GetProviderDeploymentResponse": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the provider tenant that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityId": {
+                    "target": "com.amazonaws.securityhub#CapabilityId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the capability that the deployment deploys.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityVersion": {
+                    "target": "com.amazonaws.securityhub#CapabilityVersion",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The version of the capability template that the deployment uses.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentTargets": {
+                    "target": "com.amazonaws.securityhub#DeploymentTargets",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The organizational units (OUs) or the organization root that the deployment targets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TargetRegions": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentRegionList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Web Services Regions that the deployment targets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentParameters": {
+                    "target": "com.amazonaws.securityhub#DeploymentParameterList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The values that you specified for the parameters of the capability template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AutoDeploymentMode": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentMode",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "InvokerRoleArn": {
+                    "target": "com.amazonaws.securityhub#IamRoleArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ARN of the deployment invoker role.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CrossAccountRoleArns": {
+                    "target": "com.amazonaws.securityhub#CrossAccountRoleArnList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the management account role. This parameter is present only if the deployment uses a management account role.</p>"
+                    }
+                },
+                "DeploymentStatus": {
+                    "target": "com.amazonaws.securityhub#DeploymentStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the deployment. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status\">Deployment statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Describes why the deployment is in a failed status. This parameter is present when <code>DeploymentStatus</code> is <code>CAPABILITY_PROVISIONING_FAILED</code>, <code>DEPLOY_FAILED</code>, or <code>DELETE_FAILED</code>.</p>"
+                    }
+                },
+                "DeploymentResourceArn": {
+                    "target": "com.amazonaws.securityhub#DeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the CloudFormation stack that the deployment creates. This parameter is present only after the deployment starts for the first time.</p>"
+                    }
+                },
+                "DeploymentRequestToken": {
+                    "target": "com.amazonaws.securityhub#NonEmptyString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The <code>ClientRequestToken</code> that Security Hub passed to CloudFormation when it last started the deployment. Use this token to find the matching CloudFormation stack operation.</p>"
+                    }
+                },
+                "StartedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the most recent deployment started.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was created.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was last updated.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityhub#GetProviderTenant": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#GetProviderTenantRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#GetProviderTenantResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the details of a provider tenant, including the tenant data.</p>\n         <p>The Security Hub delegated administrator account that owns the tenant can call this operation. The provider of the product can also call it through the tenant access role. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html\">Prerequisites for auto deployment of Extended plan products</a> in the <i>Security Hub User Guide</i>.</p>\n         <p>If the customer managed key that encrypts the tenant data is disabled, scheduled for deletion, or deleted, this operation returns a <code>ConflictException</code>. For how to restore access, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability\">Key availability</a> in the <i>Security Hub User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To get the details of a provider tenant",
+                        "documentation": "The following example retrieves a provider tenant that the provider has provisioned.",
+                        "input": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+                        },
+                        "output": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "ProductId": "prod-1234567890abc",
+                            "TenantData": [
+                                {
+                                    "Key": "CompanyName",
+                                    "Value": "AnyCompany"
+                                },
+                                {
+                                    "Key": "AdminEmail",
+                                    "Value": "mary_major@example.com"
+                                }
+                            ],
+                            "EncryptionKeyType": "AWS_OWNED_KEY",
+                            "TenantStatus": "PROVIDER_PROVISIONING_COMPLETED",
+                            "CreatedAt": "2026-12-14T18:04:11Z",
+                            "UpdatedAt": "2026-12-14T18:06:30Z"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/providertenants/{TenantId}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.securityhub#GetProviderTenantRequest": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the provider tenant to retrieve.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#GetProviderTenantResponse": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product that the tenant is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantData": {
+                    "target": "com.amazonaws.securityhub#TenantDataList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The tenant data, as a list of key-value pairs. The provider uses this information to provision your tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EncryptionKeyType": {
+                    "target": "com.amazonaws.securityhub#EncryptionKeyType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type of key that Security Hub uses to encrypt the tenant data.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KmsEncryptionKeyArn": {
+                    "target": "com.amazonaws.securityhub#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the customer managed key that encrypts your tenant data. The response includes this parameter only if <code>EncryptionKeyType</code> is <code>CUSTOMER_MANAGED_KEY</code> and you call the operation from the delegated administrator account. The response to the provider doesn't include this parameter.</p>"
+                    }
+                },
+                "TenantStatus": {
+                    "target": "com.amazonaws.securityhub#TenantStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the tenant. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status\">Tenant statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Describes why the tenant is in a failed status. This parameter is present when <code>TenantStatus</code> is <code>PROVIDER_PROVISIONING_FAILED</code>.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the tenant was created.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the tenant was last updated.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.securityhub#GetRecommendedPolicyV2": {
             "type": "operation",
             "input": {
@@ -34341,6 +35883,16 @@
                 "target": "com.amazonaws.securityhub#HealthIssue"
             }
         },
+        "com.amazonaws.securityhub#IamRoleArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The ARN of an Identity and Access Management (IAM) role.</p>",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                }
+            }
+        },
         "com.amazonaws.securityhub#IcmpTypeCode": {
             "type": "structure",
             "members": {
@@ -35052,6 +36604,26 @@
                 }
             }
         },
+        "com.amazonaws.securityhub#KeyValuePairKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The key of a key-value pair. The value can be 1–128 characters.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.securityhub#KeyValuePairValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The value of a key-value pair. The value can be 1–256 characters.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
         "com.amazonaws.securityhub#KeywordFilter": {
             "type": "structure",
             "members": {
@@ -35070,6 +36642,27 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.securityhub#KeywordFilter"
+            }
+        },
+        "com.amazonaws.securityhub#KmsEncryptionKeyId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A customer managed key in Key Management Service (KMS). Specify one of the following:</p>\n         <ul>\n            <li>\n               <p>The key ID, for example <code>1234abcd-12ab-34cd-56ef-1234567890ab</code>\n               </p>\n            </li>\n            <li>\n               <p>The key ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>\n               </p>\n            </li>\n            <li>\n               <p>The alias name, for example <code>alias/ExampleAlias</code>\n               </p>\n            </li>\n            <li>\n               <p>The alias ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias</code>\n               </p>\n            </li>\n         </ul>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9:/_-]+$"
+            }
+        },
+        "com.amazonaws.securityhub#KmsKeyArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The ARN of an Key Management Service (KMS) key.</p>",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                }
             }
         },
         "com.amazonaws.securityhub#LimitExceededException": {
@@ -36611,6 +38204,233 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.securityhub#ListProviderDeployments": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#ListProviderDeploymentsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#ListProviderDeploymentsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns a list of the provider deployments in your account. The results don't include deleted deployments. Only the Security Hub delegated administrator account can call this operation.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To list the provider deployments of a provider tenant",
+                        "documentation": "The following example lists the provider deployments of one provider tenant.",
+                        "input": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "MaxResults": 10
+                        },
+                        "output": {
+                            "ProviderDeployments": [
+                                {
+                                    "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                                    "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                                    "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                                    "ProductId": "prod-1234567890abc",
+                                    "CapabilityId": "BASE_NATIVE",
+                                    "CapabilityVersion": "1.0",
+                                    "DeploymentStatus": "DEPLOYED",
+                                    "AutoDeploymentMode": "DISABLED",
+                                    "CreatedAt": "2026-12-14T18:10:00Z",
+                                    "UpdatedAt": "2026-12-14T18:32:45Z",
+                                    "StartedAt": "2026-12-14T18:20:00Z"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/providerdeployments",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "ProviderDeployments",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.securityhub#ListProviderDeploymentsRequest": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters the results to deployments for the specified provider tenant.</p>",
+                        "smithy.api#httpQuery": "TenantId"
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.securityhub#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return in a single call. Valid range is 1–100. The default value is 25.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.securityhub#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token required for pagination.\n         On your first call, set the value of this parameter to <code>NULL</code>.\n         For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. If you don't specify this parameter, the operation returns the first page of results.</p>",
+                        "smithy.api#httpQuery": "NextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#ListProviderDeploymentsResponse": {
+            "type": "structure",
+            "members": {
+                "ProviderDeployments": {
+                    "target": "com.amazonaws.securityhub#ProviderDeploymentSummaryList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The provider deployments in your account, as <code>ProviderDeploymentSummary</code> objects.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.securityhub#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The pagination token to use to request the next page of results. Otherwise, this parameter is null.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityhub#ListProviderTenants": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#ListProviderTenantsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#ListProviderTenantsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns a list of the provider tenants in your account. The results don't include deleted tenants. Only the Security Hub delegated administrator account can call this operation.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To list the provider tenants for a product",
+                        "documentation": "The following example lists the provider tenants in the account for one product.",
+                        "input": {
+                            "ProductId": "prod-1234567890abc",
+                            "MaxResults": 10
+                        },
+                        "output": {
+                            "ProviderTenants": [
+                                {
+                                    "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                                    "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                                    "ProductId": "prod-1234567890abc",
+                                    "TenantStatus": "PROVIDER_PROVISIONING_COMPLETED",
+                                    "CreatedAt": "2026-12-14T18:04:11Z",
+                                    "UpdatedAt": "2026-12-14T18:06:30Z"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/providertenants",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "ProviderTenants",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.securityhub#ListProviderTenantsRequest": {
+            "type": "structure",
+            "members": {
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters the results to tenants for the specified product.</p>",
+                        "smithy.api#httpQuery": "ProductId"
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.securityhub#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return in a single call. Valid range is 1–100. The default value is 25.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.securityhub#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token required for pagination.\n         On your first call, set the value of this parameter to <code>NULL</code>.\n         For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. If you don't specify this parameter, the operation returns the first page of results.</p>",
+                        "smithy.api#httpQuery": "NextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#ListProviderTenantsResponse": {
+            "type": "structure",
+            "members": {
+                "ProviderTenants": {
+                    "target": "com.amazonaws.securityhub#ProviderTenantSummaryList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The provider tenants in your account, as <code>ProviderTenantSummary</code> objects.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.securityhub#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The pagination token to use to request the next page of results. Otherwise, this parameter is null.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.securityhub#ListSecurityControlDefinitions": {
             "type": "operation",
             "input": {
@@ -37345,6 +39165,17 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.securityhub#Member"
+            }
+        },
+        "com.amazonaws.securityhub#MessageId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The identifier of a provisioning request that Security Hub sends to a provider. The value is a universally unique identifier (UUID) in lowercase.</p>",
+                "smithy.api#length": {
+                    "min": 36,
+                    "max": 36
+                },
+                "smithy.api#pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             }
         },
         "com.amazonaws.securityhub#MetadataUidList": {
@@ -39370,6 +41201,17 @@
                 "smithy.api#documentation": "<p>Contains details about a product.</p>"
             }
         },
+        "com.amazonaws.securityhub#ProductId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Web Services Marketplace product ID of an Extended plan product.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[\\w\\-]+$"
+            }
+        },
         "com.amazonaws.securityhub#ProductSubscriptionArnList": {
             "type": "list",
             "member": {
@@ -39496,6 +41338,109 @@
                 "smithy.api#documentation": "<p>The initial configuration settings required to establish an integration between Security Hub and third-party provider.</p>"
             }
         },
+        "com.amazonaws.securityhub#ProviderDeploymentSummary": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the provider tenant that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityId": {
+                    "target": "com.amazonaws.securityhub#CapabilityId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the capability that the deployment deploys.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityVersion": {
+                    "target": "com.amazonaws.securityhub#CapabilityVersion",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The version of the capability template that the deployment uses.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentStatus": {
+                    "target": "com.amazonaws.securityhub#DeploymentStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the deployment. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status\">Deployment statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AutoDeploymentMode": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentMode",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was created.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was last updated.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "StartedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the most recent deployment started.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A summary of a provider deployment, as returned by <code>ListProviderDeployments</code>.</p>"
+            }
+        },
+        "com.amazonaws.securityhub#ProviderDeploymentSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityhub#ProviderDeploymentSummary"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of provider deployment summaries.</p>"
+            }
+        },
         "com.amazonaws.securityhub#ProviderDetail": {
             "type": "union",
             "members": {
@@ -39528,6 +41473,43 @@
                 "smithy.api#documentation": "<p>The third-party provider detail for a service configuration.</p>"
             }
         },
+        "com.amazonaws.securityhub#ProviderParameter": {
+            "type": "structure",
+            "members": {
+                "Key": {
+                    "target": "com.amazonaws.securityhub#KeyValuePairKey",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the provider parameter. The capability template declares the parameter names.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.securityhub#SensitiveKeyValuePairValue",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The value of the provider parameter.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A key-value pair for a provider parameter that the provider sends with <code>PutProviderParameters</code>.</p>"
+            }
+        },
+        "com.amazonaws.securityhub#ProviderParameterList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityhub#ProviderParameter"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of up to 100 provider parameters.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
         "com.amazonaws.securityhub#ProviderSummary": {
             "type": "structure",
             "members": {
@@ -39549,6 +41531,77 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The connectorV2 third-party provider configuration summary.</p>"
+            }
+        },
+        "com.amazonaws.securityhub#ProviderTenantSummary": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product that the tenant is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantStatus": {
+                    "target": "com.amazonaws.securityhub#TenantStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the tenant. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status\">Tenant statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Describes why the tenant is in a failed status. This parameter is present when <code>TenantStatus</code> is <code>PROVIDER_PROVISIONING_FAILED</code>.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the tenant was created.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the tenant was last updated.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A summary of a provider tenant, as returned by <code>ListProviderTenants</code>. The summary doesn't include the tenant data or the encryption settings.</p>"
+            }
+        },
+        "com.amazonaws.securityhub#ProviderTenantSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityhub#ProviderTenantSummary"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of provider tenant summaries.</p>"
             }
         },
         "com.amazonaws.securityhub#ProviderUpdateConfiguration": {
@@ -39581,6 +41634,166 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The parameters required to update the configuration of an integration provider.</p>"
+            }
+        },
+        "com.amazonaws.securityhub#ProvisioningStatus": {
+            "type": "enum",
+            "members": {
+                "ACKNOWLEDGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACKNOWLEDGED"
+                    }
+                },
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_PROGRESS"
+                    }
+                },
+                "COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COMPLETED"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The provisioning status that a provider sends. Valid values are as follows:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ACKNOWLEDGED</code> – The provider received the provisioning request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>IN_PROGRESS</code> – The provider provisions the tenant or the capability. The provider can send this status more than one time to update the provider parameters.</p>\n            </li>\n            <li>\n               <p>\n                  <code>COMPLETED</code> – The provider completed the provisioning.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code> – The provisioning failed. <code>FailedReason</code> describes the cause.</p>\n            </li>\n         </ul>"
+            }
+        },
+        "com.amazonaws.securityhub#PutProviderParameters": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#PutProviderParametersRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#PutProviderParametersResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Reports the status of a provisioning request to Security Hub, and sends the provider parameters. Security Hub sends a provisioning request to the provider for a provider tenant or a provider deployment. Call this operation to respond to it.</p>\n         <p>Only the provider of an Extended plan product can call this operation, from its registered Amazon Web Services account.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To report a completed provisioning",
+                        "documentation": "The following example is a call from a provider. It reports that the provisioning is complete and sends one provider parameter.",
+                        "input": {
+                            "MessageId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+                            "CustomerAccountId": "111122223333",
+                            "ProvisioningStatus": "COMPLETED",
+                            "ProviderParameters": [
+                                {
+                                    "Key": "ProviderEndpoint",
+                                    "Value": "https://api.example.com"
+                                }
+                            ],
+                            "ClientToken": "put-parameters-example-1"
+                        },
+                        "output": {
+                            "MessageId": "a1b2c3d4-5678-90ab-cdef-111122223333"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/providerparameters/{MessageId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.securityhub#PutProviderParametersRequest": {
+            "type": "structure",
+            "members": {
+                "MessageId": {
+                    "target": "com.amazonaws.securityhub#MessageId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the provisioning request that Security Hub sent to the provider. Use the value from the provisioning request.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "CustomerAccountId": {
+                    "target": "com.amazonaws.securityhub#CustomerAccountId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID of the customer that the provisioning request is for. The value must match the account in the provisioning request.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProvisioningStatus": {
+                    "target": "com.amazonaws.securityhub#ProvisioningStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the provisioning.</p>\n         <p>Send <code>ACKNOWLEDGED</code> first, then <code>IN_PROGRESS</code> zero or more times, and then <code>COMPLETED</code> or <code>FAILED</code>. <code>COMPLETED</code> and <code>FAILED</code> are final, and you can't change one to the other. If you send any other status that doesn't follow the current status, Security Hub ignores the request and returns a successful response.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FailedReason": {
+                    "target": "com.amazonaws.securityhub#FailedReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason that the provisioning failed. Specify this parameter only if <code>ProvisioningStatus</code> is <code>FAILED</code>. Your customer can see this value. The value can be up to 1,024 characters. It can't contain control characters, for example, tabs or line breaks.</p>"
+                    }
+                },
+                "ProviderParameters": {
+                    "target": "com.amazonaws.securityhub#ProviderParameterList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The values of the provider parameters that the capability template declares, as key-value pairs. You can specify up to 100 parameters. Security Hub doesn't store a key that the template doesn't declare. If you specify such a key, the response includes <code>Error</code>, which names the key.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.securityhub#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#PutProviderParametersResponse": {
+            "type": "structure",
+            "members": {
+                "MessageId": {
+                    "target": "com.amazonaws.securityhub#MessageId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the provisioning request.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Error": {
+                    "target": "com.amazonaws.securityhub#NonEmptyString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message that names the keys in <code>ProviderParameters</code> that the capability template doesn't declare. Security Hub doesn't store these keys, and stores the other provider parameters. The response includes this parameter only if the request contains a key that the template doesn't declare. If Security Hub ignores the request, or if the request repeats the <code>ClientToken</code> of a previous request, the response doesn't include this parameter.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.securityhub#Range": {
@@ -43942,6 +46155,12 @@
                     "target": "com.amazonaws.securityhub#CreateMembers"
                 },
                 {
+                    "target": "com.amazonaws.securityhub#CreateProviderDeployment"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#CreateProviderTenant"
+                },
+                {
                     "target": "com.amazonaws.securityhub#CreateTicketV2"
                 },
                 {
@@ -43976,6 +46195,12 @@
                 },
                 {
                     "target": "com.amazonaws.securityhub#DeleteMembers"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#DeleteProviderDeployment"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#DeleteProviderTenant"
                 },
                 {
                     "target": "com.amazonaws.securityhub#DescribeActionTargets"
@@ -44104,6 +46329,12 @@
                     "target": "com.amazonaws.securityhub#GetMembers"
                 },
                 {
+                    "target": "com.amazonaws.securityhub#GetProviderDeployment"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#GetProviderTenant"
+                },
+                {
                     "target": "com.amazonaws.securityhub#GetRecommendedPolicyV2"
                 },
                 {
@@ -44179,6 +46410,12 @@
                     "target": "com.amazonaws.securityhub#ListOrganizationAdminAccounts"
                 },
                 {
+                    "target": "com.amazonaws.securityhub#ListProviderDeployments"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ListProviderTenants"
+                },
+                {
                     "target": "com.amazonaws.securityhub#ListSecurityControlDefinitions"
                 },
                 {
@@ -44186,6 +46423,9 @@
                 },
                 {
                     "target": "com.amazonaws.securityhub#ListTagsForResource"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#PutProviderParameters"
                 },
                 {
                     "target": "com.amazonaws.securityhub#RegisterConnectorV2"
@@ -44198,6 +46438,9 @@
                 },
                 {
                     "target": "com.amazonaws.securityhub#StartExportJobV2"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#StartProviderDeployment"
                 },
                 {
                     "target": "com.amazonaws.securityhub#TagResource"
@@ -44234,6 +46477,12 @@
                 },
                 {
                     "target": "com.amazonaws.securityhub#UpdateOrganizationConfiguration"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#UpdateProviderDeployment"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#UpdateProviderTenant"
                 },
                 {
                     "target": "com.amazonaws.securityhub#UpdateSecurityControl"
@@ -45512,6 +47761,17 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.securityhub#SensitiveDataResult"
+            }
+        },
+        "com.amazonaws.securityhub#SensitiveKeyValuePairValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The value of a key-value pair that can contain sensitive information. The value can be 1–256 characters.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.securityhub#Sequence": {
@@ -47494,6 +49754,260 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.securityhub#StartProviderDeployment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#StartProviderDeploymentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#StartProviderDeploymentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Starts a provider deployment. Security Hub assumes the deployment invoker role, and then creates or updates an CloudFormation stack from the template of the provider. The deployment runs asynchronously. Use <code>GetProviderDeployment</code> to monitor the status.</p>\n         <p>Only the Security Hub delegated administrator account can call this operation. You can start a deployment if its status is <code>PENDING_DEPLOYMENT</code>, <code>DEPLOYED</code>, or <code>DEPLOY_FAILED</code>. Start a deployment that is <code>DEPLOYED</code> to run it again with the current provider parameters. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html\">Deploying Extended plan products with auto deployment</a> in the <i>Security Hub User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To start a provider deployment",
+                        "documentation": "The following example starts a provider deployment that is ready to deploy. The deployment runs asynchronously.",
+                        "input": {
+                            "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "ClientToken": "start-deployment-example-1"
+                        },
+                        "output": {
+                            "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "ProductId": "prod-1234567890abc",
+                            "CapabilityId": "BASE_NATIVE",
+                            "CapabilityVersion": "1.0",
+                            "DeploymentTargets": {
+                                "TargetType": "ORGANIZATIONAL_UNITS",
+                                "OrganizationalUnitIds": [
+                                    "ou-abcd-11111111"
+                                ]
+                            },
+                            "TargetRegions": [
+                                "aa-example-1"
+                            ],
+                            "DeploymentParameters": [
+                                {
+                                    "Key": "ScanFrequency",
+                                    "Value": "DAILY"
+                                }
+                            ],
+                            "AutoDeploymentMode": "DISABLED",
+                            "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+                            "CrossAccountRoleArns": [
+                                "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+                            ],
+                            "DeploymentStatus": "DEPLOYING",
+                            "DeploymentResourceArn": "arn:aws:cloudformation:aa-example-1:444455556666:stack/SecurityHub-Deployment-exampleprovider-0f1e2d3c4b5a69788796a5b4c3d2e1f0/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+                            "DeploymentRequestToken": "start-deployment-example-1",
+                            "StartedAt": "2026-12-14T18:20:00Z",
+                            "CreatedAt": "2026-12-14T18:10:00Z",
+                            "UpdatedAt": "2026-12-14T18:20:02Z"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/providerdeployments/{DeploymentId}/start",
+                    "code": 202
+                }
+            }
+        },
+        "com.amazonaws.securityhub#StartProviderDeploymentRequest": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the provider deployment to start.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.securityhub#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#StartProviderDeploymentResponse": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the provider tenant that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityId": {
+                    "target": "com.amazonaws.securityhub#CapabilityId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the capability that the deployment deploys.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityVersion": {
+                    "target": "com.amazonaws.securityhub#CapabilityVersion",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The version of the capability template that the deployment uses.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentTargets": {
+                    "target": "com.amazonaws.securityhub#DeploymentTargets",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The organizational units (OUs) or the organization root that the deployment targets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TargetRegions": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentRegionList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Web Services Regions that the deployment targets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentParameters": {
+                    "target": "com.amazonaws.securityhub#DeploymentParameterList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The values that you specified for the parameters of the capability template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AutoDeploymentMode": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentMode",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "InvokerRoleArn": {
+                    "target": "com.amazonaws.securityhub#IamRoleArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ARN of the deployment invoker role.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CrossAccountRoleArns": {
+                    "target": "com.amazonaws.securityhub#CrossAccountRoleArnList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the management account role. This parameter is present only if the deployment uses a management account role.</p>"
+                    }
+                },
+                "DeploymentStatus": {
+                    "target": "com.amazonaws.securityhub#DeploymentStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the deployment. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status\">Deployment statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Describes why the deployment is in a failed status. This parameter is present when <code>DeploymentStatus</code> is <code>CAPABILITY_PROVISIONING_FAILED</code>, <code>DEPLOY_FAILED</code>, or <code>DELETE_FAILED</code>.</p>"
+                    }
+                },
+                "DeploymentResourceArn": {
+                    "target": "com.amazonaws.securityhub#DeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the CloudFormation stack that the deployment creates. This parameter is present only after the deployment starts for the first time.</p>"
+                    }
+                },
+                "DeploymentRequestToken": {
+                    "target": "com.amazonaws.securityhub#NonEmptyString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The <code>ClientRequestToken</code> that Security Hub passed to CloudFormation when it last started the deployment. Use this token to find the matching CloudFormation stack operation.</p>"
+                    }
+                },
+                "StartedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the most recent deployment started.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was created.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was last updated.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.securityhub#StatelessCustomActionDefinition": {
             "type": "structure",
             "members": {
@@ -47901,6 +50415,75 @@
                         "smithy.api#enumValue": "ROOT"
                     }
                 }
+            }
+        },
+        "com.amazonaws.securityhub#TenantDataItem": {
+            "type": "structure",
+            "members": {
+                "Key": {
+                    "target": "com.amazonaws.securityhub#KeyValuePairKey",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The key of the tenant data item. The product sets the keys that it requires. For the keys that each product requires, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys\">Tenant data and deployment parameters</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.securityhub#SensitiveKeyValuePairValue",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The value of the tenant data item. The product can set a format for the value.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A key-value pair of tenant data.</p>"
+            }
+        },
+        "com.amazonaws.securityhub#TenantDataList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityhub#TenantDataItem"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of up to 20 tenant data items.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.securityhub#TenantStatus": {
+            "type": "enum",
+            "members": {
+                "PROVIDER_PROVISIONING_IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PROVIDER_PROVISIONING_IN_PROGRESS"
+                    }
+                },
+                "PROVIDER_PROVISIONING_COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PROVIDER_PROVISIONING_COMPLETED"
+                    }
+                },
+                "PROVIDER_PROVISIONING_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PROVIDER_PROVISIONING_FAILED"
+                    }
+                },
+                "DELETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of a provider tenant. Valid values are as follows:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>PROVIDER_PROVISIONING_IN_PROGRESS</code> – The provider is provisioning your tenant.</p>\n            </li>\n            <li>\n               <p>\n                  <code>PROVIDER_PROVISIONING_COMPLETED</code> – The provider completed the provisioning of your tenant.</p>\n            </li>\n            <li>\n               <p>\n                  <code>PROVIDER_PROVISIONING_FAILED</code> – The provisioning of your tenant failed. <code>TenantStatusReason</code> describes the cause.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETED</code> – You deleted the tenant.</p>\n            </li>\n         </ul>\n         <p>For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status\">Tenant statuses</a> in the <i>Security Hub User Guide</i>.</p>"
             }
         },
         "com.amazonaws.securityhub#Threat": {
@@ -49638,6 +52221,490 @@
         "com.amazonaws.securityhub#UpdateOrganizationConfigurationResponse": {
             "type": "structure",
             "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityhub#UpdateProviderDeployment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#UpdateProviderDeploymentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#UpdateProviderDeploymentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Updates a provider deployment. Specify only the parameters that you want to change. The update doesn't change the resources in your accounts. The changes apply the next time the deployment starts, when you call <code>StartProviderDeployment</code> or when Security Hub starts it automatically.</p>\n         <p>Only the Security Hub delegated administrator account can call this operation. You can't update a deployment if its status is <code>CAPABILITY_PROVISIONING_IN_PROGRESS</code>, <code>DEPLOYING</code>, <code>DELETING</code>, or <code>DELETE_FAILED</code>. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-update.html#securityhub-v2-extended-plan-deployment-setup-update\">Updating a deployment</a> in the <i>Security Hub User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To change the target of a provider deployment",
+                        "documentation": "The following example changes a deployed provider deployment to target all accounts in the organization. Security Hub sends a new provisioning request to the provider, and the status changes to CAPABILITY_PROVISIONING_IN_PROGRESS.",
+                        "input": {
+                            "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "DeploymentTargets": {
+                                "TargetType": "ALL_ACCOUNTS",
+                                "OrganizationalUnitIds": [
+                                    "r-abcd"
+                                ]
+                            },
+                            "ClientToken": "update-deployment-example-1"
+                        },
+                        "output": {
+                            "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "ProductId": "prod-1234567890abc",
+                            "CapabilityId": "BASE_NATIVE",
+                            "CapabilityVersion": "1.0",
+                            "DeploymentTargets": {
+                                "TargetType": "ALL_ACCOUNTS",
+                                "OrganizationalUnitIds": [
+                                    "r-abcd"
+                                ]
+                            },
+                            "TargetRegions": [
+                                "aa-example-1"
+                            ],
+                            "DeploymentParameters": [
+                                {
+                                    "Key": "ScanFrequency",
+                                    "Value": "DAILY"
+                                }
+                            ],
+                            "AutoDeploymentMode": "DISABLED",
+                            "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+                            "CrossAccountRoleArns": [
+                                "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+                            ],
+                            "DeploymentStatus": "CAPABILITY_PROVISIONING_IN_PROGRESS",
+                            "DeploymentResourceArn": "arn:aws:cloudformation:aa-example-1:444455556666:stack/SecurityHub-Deployment-exampleprovider-0f1e2d3c4b5a69788796a5b4c3d2e1f0/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+                            "DeploymentRequestToken": "start-deployment-example-1",
+                            "StartedAt": "2026-12-14T18:20:00Z",
+                            "CreatedAt": "2026-12-14T18:10:00Z",
+                            "UpdatedAt": "2026-12-16T10:00:00Z"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/providerdeployments/{DeploymentId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.securityhub#UpdateProviderDeploymentRequest": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the provider deployment to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentTargets": {
+                    "target": "com.amazonaws.securityhub#DeploymentTargets",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The organizational units (OUs) or the organization root to deploy to. This value replaces the current targets. If you don't specify this parameter, the current targets don't change.</p>"
+                    }
+                },
+                "TargetRegions": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentRegionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Regions to deploy to. If the capability supports multiple Regions, specify 1–50 unique Regions. Otherwise, specify only the Region of the endpoint that you call. This list replaces the current Regions. If you don't specify this parameter, the current Regions don't change.</p>"
+                    }
+                },
+                "DeploymentParameters": {
+                    "target": "com.amazonaws.securityhub#DeploymentParameterList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Values for the parameters of the capability template, as key-value pairs. You can specify up to 100 parameters. Security Hub validates the parameters against the capability template version of the deployment. This list replaces all current deployment parameters. Include each parameter that you want to keep. If you don't specify this parameter, the current deployment parameters don't change. For the parameters of each capability, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys\">Tenant data and deployment parameters</a> in the <i>Security Hub User Guide</i>.</p>"
+                    }
+                },
+                "AutoDeploymentMode": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether Security Hub starts the deployment automatically after the provider completes the provisioning. If you don't specify this parameter, the current mode doesn't change.</p>"
+                    }
+                },
+                "InvokerRoleArn": {
+                    "target": "com.amazonaws.securityhub#IamRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the deployment invoker role. The principal that calls this operation must have <code>iam:PassRole</code> permission on this role. If you don't specify this parameter, the current role doesn't change. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html\">Prerequisites for auto deployment of Extended plan products</a> in the <i>Security Hub User Guide</i>.</p>"
+                    }
+                },
+                "CrossAccountRoleArns": {
+                    "target": "com.amazonaws.securityhub#CrossAccountRoleArnList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of a role in the management account of your organization. Security Hub assumes this role by chaining from the deployment invoker role. If you don't specify this parameter, the current role doesn't change. If you specify it and the capability deploys from the management account, the list must contain one ARN in the management account of your organization. If the capability doesn't deploy from the management account, don't specify an ARN. For the account that each capability deploys from, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products\">Supported products</a> in the <i>Security Hub User Guide</i>.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.securityhub#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#UpdateProviderDeploymentResponse": {
+            "type": "structure",
+            "members": {
+                "DeploymentId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the provider tenant that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product that the deployment is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityId": {
+                    "target": "com.amazonaws.securityhub#CapabilityId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the capability that the deployment deploys.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityVersion": {
+                    "target": "com.amazonaws.securityhub#CapabilityVersion",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The version of the capability template that the deployment uses.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentTargets": {
+                    "target": "com.amazonaws.securityhub#DeploymentTargets",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The organizational units (OUs) or the organization root that the deployment targets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TargetRegions": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentRegionList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Web Services Regions that the deployment targets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentParameters": {
+                    "target": "com.amazonaws.securityhub#DeploymentParameterList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The values that you specified for the parameters of the capability template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AutoDeploymentMode": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentMode",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "InvokerRoleArn": {
+                    "target": "com.amazonaws.securityhub#IamRoleArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ARN of the deployment invoker role.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CrossAccountRoleArns": {
+                    "target": "com.amazonaws.securityhub#CrossAccountRoleArnList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the management account role. This parameter is present only if the deployment uses a management account role.</p>"
+                    }
+                },
+                "DeploymentStatus": {
+                    "target": "com.amazonaws.securityhub#DeploymentStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the deployment. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status\">Deployment statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeploymentStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Describes why the deployment is in a failed status. This parameter is present when <code>DeploymentStatus</code> is <code>CAPABILITY_PROVISIONING_FAILED</code>, <code>DEPLOY_FAILED</code>, or <code>DELETE_FAILED</code>.</p>"
+                    }
+                },
+                "DeploymentResourceArn": {
+                    "target": "com.amazonaws.securityhub#DeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the CloudFormation stack that the deployment creates. This parameter is present only after the deployment starts for the first time.</p>"
+                    }
+                },
+                "DeploymentRequestToken": {
+                    "target": "com.amazonaws.securityhub#NonEmptyString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The <code>ClientRequestToken</code> that Security Hub passed to CloudFormation when it last started the deployment. Use this token to find the matching CloudFormation stack operation.</p>"
+                    }
+                },
+                "StartedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the most recent deployment started.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was created.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the deployment was last updated.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityhub#UpdateProviderTenant": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityhub#UpdateProviderTenantRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.securityhub#UpdateProviderTenantResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityhub#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityhub#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Updates a provider tenant. Use this operation to change the key that Security Hub uses to encrypt your tenant data, or to try again after the tenant status is <code>PROVIDER_PROVISIONING_FAILED</code>. You can't change the tenant data.</p>\n         <p>Only the Security Hub delegated administrator account can call this operation. You can update a tenant only if its status is <code>PROVIDER_PROVISIONING_COMPLETED</code> or <code>PROVIDER_PROVISIONING_FAILED</code>. For more information, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html\">Encryption at rest for Extended plan tenant data</a> in the <i>Security Hub User Guide</i>.</p>\n         <p>If the customer managed key that currently encrypts the tenant data is disabled, scheduled for deletion, or deleted, this operation returns a <code>ConflictException</code>. For how to restore access, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability\">Key availability</a> in the <i>Security Hub User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To change a provider tenant to a customer managed key",
+                        "documentation": "The following example changes the encryption key of a provider tenant from an AWS owned key to a customer managed key. Security Hub sends the provisioning request to the provider again.",
+                        "input": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "KmsEncryptionKeyId": "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+                            "EncryptionKeyType": "CUSTOMER_MANAGED_KEY",
+                            "ClientToken": "update-tenant-example-1"
+                        },
+                        "output": {
+                            "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                            "ProductId": "prod-1234567890abc",
+                            "TenantData": [
+                                {
+                                    "Key": "CompanyName",
+                                    "Value": "AnyCompany"
+                                },
+                                {
+                                    "Key": "AdminEmail",
+                                    "Value": "mary_major@example.com"
+                                }
+                            ],
+                            "EncryptionKeyType": "CUSTOMER_MANAGED_KEY",
+                            "KmsEncryptionKeyArn": "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+                            "TenantStatus": "PROVIDER_PROVISIONING_IN_PROGRESS",
+                            "CreatedAt": "2026-12-14T18:04:11Z",
+                            "UpdatedAt": "2026-12-15T09:30:00Z"
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/providertenants/{TenantId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.securityhub#UpdateProviderTenantRequest": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the provider tenant to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "KmsEncryptionKeyId": {
+                    "target": "com.amazonaws.securityhub#KmsEncryptionKeyId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The customer managed key in Key Management Service (KMS) that Security Hub uses to encrypt the tenant data. Specify one of the following:</p>\n         <ul>\n            <li>\n               <p>The key ID, for example <code>1234abcd-12ab-34cd-56ef-1234567890ab</code>\n               </p>\n            </li>\n            <li>\n               <p>The key ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>\n               </p>\n            </li>\n            <li>\n               <p>The alias name, for example <code>alias/ExampleAlias</code>\n               </p>\n            </li>\n            <li>\n               <p>The alias ARN, for example <code>arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias</code>\n               </p>\n            </li>\n         </ul>\n         <p>The key must be in the same Amazon Web Services Region where you call the operation. It must be an enabled symmetric encryption key (<code>SYMMETRIC_DEFAULT</code>) with the key usage <code>ENCRYPT_DECRYPT</code>. To change from an Amazon Web Services owned key to a customer managed key, you must also set <code>EncryptionKeyType</code> to <code>CUSTOMER_MANAGED_KEY</code>. If you specify neither this parameter nor <code>EncryptionKeyType</code>, the encryption settings don't change.</p>"
+                    }
+                },
+                "EncryptionKeyType": {
+                    "target": "com.amazonaws.securityhub#EncryptionKeyType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of key that Security Hub uses to encrypt the tenant data. To change to an Amazon Web Services owned key, specify <code>AWS_OWNED_KEY</code> and don't specify <code>KmsEncryptionKeyId</code>. To change to a customer managed key, specify <code>CUSTOMER_MANAGED_KEY</code> and <code>KmsEncryptionKeyId</code>. If you specify neither this parameter nor <code>KmsEncryptionKeyId</code>, the encryption settings don't change.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.securityhub#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityhub#UpdateProviderTenantResponse": {
+            "type": "structure",
+            "members": {
+                "TenantId": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The unique identifier of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantArn": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentResourceArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the provider tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProductId": {
+                    "target": "com.amazonaws.securityhub#ProductId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The identifier of the Extended plan product that the tenant is for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantData": {
+                    "target": "com.amazonaws.securityhub#TenantDataList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The tenant data, as a list of key-value pairs. The provider uses this information to provision your tenant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EncryptionKeyType": {
+                    "target": "com.amazonaws.securityhub#EncryptionKeyType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type of key that Security Hub uses to encrypt the tenant data.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KmsEncryptionKeyArn": {
+                    "target": "com.amazonaws.securityhub#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the customer managed key that encrypts your tenant data. The response includes this parameter only if <code>EncryptionKeyType</code> is <code>CUSTOMER_MANAGED_KEY</code>.</p>"
+                    }
+                },
+                "TenantStatus": {
+                    "target": "com.amazonaws.securityhub#TenantStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the tenant. For the meaning of each status, see <a href=\"https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status\">Tenant statuses</a> in the <i>Security Hub User Guide</i>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TenantStatusReason": {
+                    "target": "com.amazonaws.securityhub#AutoDeploymentStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Describes why the tenant is in a failed status. This parameter is present when <code>TenantStatus</code> is <code>PROVIDER_PROVISIONING_FAILED</code>.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the tenant was created.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.securityhub#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time when the tenant was last updated.</p>\n         <p>For more information about the validation and formatting of timestamp fields in Security Hub, see <a href=\"https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps\">Timestamps</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
             "traits": {
                 "smithy.api#output": {}
             }

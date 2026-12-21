@@ -274,6 +274,12 @@
                         "smithy.api#enumValue": "sa-east-1"
                     }
                 },
+                "SA_WEST_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sa-west-1"
+                    }
+                },
                 "US_EAST_1": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -2334,7 +2340,7 @@
                 "totalFindingsInvestigated": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The total number of findings attached to an investigation during the requested date range,\nbefore deduplicating to origin findings. This is the wide end of the investigation flow;\n`findingsInvestigated` is the deduplicated (origin-finding) subset.\nOptional (additive): older producers deployed before the Clio service change will omit it."
+                        "smithy.api#documentation": "The total number of findings investigated during the requested date range."
                     }
                 },
                 "findingsInvestigated": {
@@ -2375,7 +2381,7 @@
                 "findingsTriagedInProgress": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings whose triage was in progress during the requested date range.\nThese are findings that have been triaged but do not yet have a triage outcome: they have\nnot been sent to investigation, classified as posture, or closed as a triage false positive.\nOptional (additive): older producers deployed before the Clio service change will omit it."
+                        "smithy.api#documentation": "The number of findings whose triage was in progress during the requested date range."
                     }
                 },
                 "findingsInvestigatedInProgress": {
@@ -2395,7 +2401,7 @@
                 "postureFindings": {
                     "target": "smithy.api#Long",
                     "traits": {
-                        "smithy.api#documentation": "The number of findings triaged as posture or low-fidelity during the requested date range.\nThese are findings that were triaged out as posture/low-fidelity (triage result \"Other\")\nrather than progressing to an investigation.\nOptional (additive): older producers deployed before the Clio service change will omit it."
+                        "smithy.api#documentation": "The number of findings triaged as posture or low-fidelity during the requested date range."
                     }
                 }
             },
