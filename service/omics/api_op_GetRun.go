@@ -160,7 +160,50 @@ type GetRunOutput struct {
 	RequesterPaysEnabled *bool
 
 	// The run's resource digests.
+	//
+	// For a run that you started with parametersUri , GetRun returns either
+	// resourceDigests or resourceDigestsUri , never both. If the digest file of the
+	// run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read
+	// it, GetRun returns all of its digests in resourceDigests . If the file is
+	// larger, or Amazon Web Services HealthOmics can't read it, GetRun returns
+	// resourceDigestsUri and omits resourceDigests .
+	//
+	// While Amazon Web Services HealthOmics validates the parameters, or if Amazon
+	// Web Services HealthOmics has no digest file for the run, resourceDigests
+	// contains only the digests of container images and of the engineConfig file. For
+	// more information, see resourceDigestsUri .
 	ResourceDigests map[string]string
+
+	// For a run that you started with parametersUri , a presigned HTTPS URL for a JSON
+	// file that contains the digest of every input URI of the run. The file is one
+	// JSON object that maps each input URI to its digest, in the same form as
+	// resourceDigests . The digest of an S3 object starts with etag: , the digest of a
+	// container image starts with sha256: , and the value for an omics:// URI is
+	// ACTIVE .
+	//
+	// When GetRun returns this field, it omits resourceDigests . GetRun omits this
+	// field when any of the following is true:
+	//
+	//   - You did not start the run with parametersUri .
+	//
+	//   - The digest file is 1,000,000 bytes or smaller and Amazon Web Services
+	//   HealthOmics can read it. In this case, GetRun returns all of its digests in
+	//   resourceDigests .
+	//
+	//   - Amazon Web Services HealthOmics is still validating the parameters, or
+	//   validation failed.
+	//
+	//   - The run started before this field was available.
+	//
+	//   - Amazon Web Services HealthOmics could not record the file or create the URL.
+	//
+	// In the last three cases, resourceDigests contains only the digests of container
+	// images and of the engineConfig file.
+	//
+	// The presigned URL expires after a limited time. Call GetRun again to get a new
+	// URL. Treat the URL as a credential. You must not share or log it, because anyone
+	// who has it can read the file.
+	ResourceDigestsUri *string
 
 	// The run's retention mode.
 	RetentionMode types.RunRetentionMode
@@ -320,6 +363,9 @@ func (v *GetRunOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ResourceDigests != nil {
 		serializeRunResourceDigests(s, schemas.GetRunResponse_resourceDigests, v.ResourceDigests)
+	}
+	if v.ResourceDigestsUri != nil {
+		s.WriteString(schemas.GetRunResponse_resourceDigestsUri, *v.ResourceDigestsUri)
 	}
 	if v.RetentionMode != "" {
 		s.WriteString(schemas.GetRunResponse_retentionMode, string(v.RetentionMode))
@@ -496,6 +542,9 @@ func (v *GetRunOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadBool(schemas.GetRunResponse_requesterPaysEnabled, v.RequesterPaysEnabled)
 		case schemas.GetRunResponse_resourceDigests:
 			return deserializeRunResourceDigests(d, schemas.GetRunResponse_resourceDigests, &v.ResourceDigests)
+		case schemas.GetRunResponse_resourceDigestsUri:
+			v.ResourceDigestsUri = new(string)
+			return d.ReadString(schemas.GetRunResponse_resourceDigestsUri, v.ResourceDigestsUri)
 		case schemas.GetRunResponse_retentionMode:
 			var ev string
 			if err := d.ReadString(schemas.GetRunResponse_retentionMode, &ev); err != nil {

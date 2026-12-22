@@ -398,7 +398,7 @@ var em8Cv,
 	eDlTp, egt4M,
 	ecCC5, e9u1o, eyY75, eFFl8, eoeJx,
 	e5wRM, eV3Vc, ewh1N, eMTTe,
-	eoNT7, eRVG1, eVKZL, e0vF7, eMQlI, eQmR4,
+	eoNT7, eRVG1, eVKZL, e0vF7, eMQlI, eQmR4, e0cBT,
 	eU6Kk,
 	eaDgs, ebVRj,
 	eMIdT, eHzFE, eOcSl, ezssx, eghGv,
@@ -1159,11 +1159,11 @@ var em8Cv,
 	e3Rra, eEpJ1,
 	ejkWA, eSHr6, eNMzI, edVYA, eTfM9, epm9m, e1uh6, e59IE, e1w5G, eUO77, eZteH, ecYmd, e1DOR, eX3Tn, e57vF, e5GKO, eal2D, e6Omj, eh2ib, eCiwi, e0tYF, edyxz, eA6jO, emuc3, efxJo, eAbpz, ejb25, ePdbI, eAGsz, eG2AV, ebogi, ehawL, eQAao, e68aN, eZWO0, eJ3gv, e1CXS, eoWXJ, enSJe, eKC2h, efPIa, eb54e, ePwHS,
 	euaZw, eXXmO,
-	eXuUr, eGiIG, eaJqY, eMRzl, e4zot, ehgSB, e3tn6, epggB, eNAyn, e0bFS, eCloG, ehiPf, eNksF, eStIa, eh0Mr, eq9j9, ejAIY, ehGAp, eHVSw, eNrzg, eOIhC, ecymF, e2wmA, eVpfC, eW7pV, eOcxC, ehL5j, eOkuk, ezxd1, eKicz, eOd7t, enpNU, eQzZC, eGOry, eiwt1, eSbbY, eWZAL, e0uM8, eNBhq, eV4Vg, eUQO2, e2mQu, eYJLw, eYqvq, ecDjo, e5bzB, euahI, eIpGN, emIXE, eDgns,
+	eXuUr, eGiIG, eaJqY, eMRzl, e4zot, ehgSB, e3tn6, epggB, eNAyn, e0bFS, eCloG, ehiPf, eNksF, eStIa, eh0Mr, eq9j9, ejAIY, ehGAp, eHVSw, eNrzg, eOIhC, ecymF, e2wmA, eVpfC, eW7pV, eOcxC, ehL5j, eOkuk, ezxd1, eKicz, eOd7t, enpNU, eQzZC, eGOry, eiwt1, eSbbY, eWZAL, e0uM8, eNBhq, eV4Vg, eUQO2, e2mQu, eYJLw, eYqvq, ecDjo, e5bzB, euahI, eIpGN, evI6e, emIXE, eDgns,
 	eZrVx, eI9Od,
 	eii4e, eX40u, eFzVl, eAUsz, eMVst, e1UGT, eZYsM, eDFA9, etrsF, eINwD, eKruS, eLM2t, ezgcn, e6vkJ, eZCek, eZ1sw, eCskQ, ej32B, ecjSR, ezGFS, e64J4, esnsg, eRGLj, ePPP6, e43GD, e3CJz, eXUUg, e2AXB, ehkg7, eEdRi, eo23K, eYyw2, ejJVm, ebnrf, eTrWQ, ewV23, e78N5, eCUYd, eMn1E, eEJsU, edtFy, eefYd, eiRyH, erKqI, eNOcr, eKaRr, eSpCO, eC9g3, ebAKT, eprwN, eRmqc, eQHhS, eY8rG, ewi6y, eTRUP, eGS9S,
 	esgla, eIyTy,
-	e2JiZ, eA6sJ, enhYv, eVHbp, ehRZp, eJWpE, ec2av, eqMjv, ersa5, ecLDW, e2aSb, eV29u, eyw9M, ervFS, eOAgD, eATKB, eVxxU, exvK4, eYweY, eycam, eMKak, eT7Is, eD0bU, e3H7O, eOYD7, eFNi9, evPLu, ejcPe, eN3cW, e4HR9, eU6rZ, eeNuJ, eZtNF, esbE9, eOdS2, eVvdD, e4Kmg, e0mG5, eFzvr, ejR6m, eRTmk, egbsI, eutSJ, e2Q16, ecNYh, eABoT, ez0Xp, e1Atu, ebUVb, eCgV0, eLqh4, ezMLf, eaMcX, epQ2q,
+	e2JiZ, eA6sJ, enhYv, eVHbp, ehRZp, eJWpE, ec2av, eqMjv, ersa5, ecLDW, e2aSb, eV29u, eyw9M, ervFS, eOAgD, eATKB, eVxxU, exvK4, eYweY, eycam, eMKak, eT7Is, eD0bU, e3H7O, eOYD7, eFNi9, evPLu, ejcPe, eN3cW, e4HR9, eU6rZ, eeNuJ, eZtNF, esbE9, eOdS2, eVvdD, e4Kmg, e0mG5, eFzvr, ejR6m, eRTmk, egbsI, eutSJ, e2Q16, ecNYh, eABoT, ez0Xp, e1Atu, ebUVb, eCgV0, eLqh4, ezMLf, eOuBb, eaMcX, epQ2q,
 	eQSwp, eJjZV,
 	eeTev, enuQD, eYMdj, ed2z3,
 	erejN, eHEes, eMs4W, errin, eqi0x, eMsp3,
@@ -2926,7 +2926,7 @@ var mIKsC = l(&sQR0A)
 var mDlTp = l(&sgt4M)
 var mcCC5 = l(&s9u1o, &syY75, &sFFl8, &soeJx)
 var m5wRM = l(&sV3Vc, &swh1N, &sMTTe)
-var moNT7 = l(&sRVG1, &sVKZL, &s0vF7, &sMQlI, &sQmR4)
+var moNT7 = l(&sRVG1, &sVKZL, &s0vF7, &sMQlI, &sQmR4, &s0cBT)
 var maDgs = l(&sbVRj)
 var mMIdT = l(&sHzFE, &sOcSl, &szssx, &sghGv)
 var mJX3t = l(&sJdQC)
@@ -3639,11 +3639,11 @@ var muAIL = lh(&huAIL, &sehhT, &skHwZ, &saWCO, &sMNn3, &sJa81, &suX6H, &sAUMv, &
 var m3Rra = l(&sEpJ1)
 var mjkWA = lh(&hjkWA, &sSHr6, &sNMzI, &sdVYA, &sTfM9, &spm9m, &s1uh6, &s59IE, &s1w5G, &sUO77, &sZteH, &scYmd, &s1DOR, &sX3Tn, &s57vF, &s5GKO, &sal2D, &s6Omj, &sh2ib, &sCiwi, &s0tYF, &sdyxz, &sA6jO, &smuc3, &sfxJo, &sAbpz, &sjb25, &sPdbI, &sAGsz, &sG2AV, &sbogi, &shawL, &sQAao, &s68aN, &sZWO0, &sJ3gv, &s1CXS, &soWXJ, &snSJe, &sKC2h, &sfPIa, &sb54e, &sPwHS)
 var muaZw = l(&sXXmO)
-var mXuUr = lh(&hXuUr, &sGiIG, &saJqY, &sMRzl, &s4zot, &shgSB, &s3tn6, &spggB, &sNAyn, &s0bFS, &sCloG, &shiPf, &sNksF, &sStIa, &sh0Mr, &sq9j9, &sjAIY, &shGAp, &sHVSw, &sNrzg, &sOIhC, &scymF, &s2wmA, &sVpfC, &sW7pV, &sOcxC, &shL5j, &sOkuk, &szxd1, &sKicz, &sOd7t, &snpNU, &sQzZC, &sGOry, &siwt1, &sSbbY, &sWZAL, &s0uM8, &sNBhq, &sV4Vg, &sUQO2, &s2mQu, &sYJLw, &sYqvq, &scDjo, &s5bzB, &suahI, &sIpGN, &smIXE, &sDgns)
+var mXuUr = lh(&hXuUr, &sGiIG, &saJqY, &sMRzl, &s4zot, &shgSB, &s3tn6, &spggB, &sNAyn, &s0bFS, &sCloG, &shiPf, &sNksF, &sStIa, &sh0Mr, &sq9j9, &sjAIY, &shGAp, &sHVSw, &sNrzg, &sOIhC, &scymF, &s2wmA, &sVpfC, &sW7pV, &sOcxC, &shL5j, &sOkuk, &szxd1, &sKicz, &sOd7t, &snpNU, &sQzZC, &sGOry, &siwt1, &sSbbY, &sWZAL, &s0uM8, &sNBhq, &sV4Vg, &sUQO2, &s2mQu, &sYJLw, &sYqvq, &scDjo, &s5bzB, &suahI, &sIpGN, &svI6e, &smIXE, &sDgns)
 var mZrVx = l(&sI9Od)
 var mii4e = lh(&hii4e, &sX40u, &sFzVl, &sAUsz, &sMVst, &s1UGT, &sZYsM, &sDFA9, &strsF, &sINwD, &sKruS, &sLM2t, &szgcn, &s6vkJ, &sZCek, &sZ1sw, &sCskQ, &sj32B, &scjSR, &szGFS, &s64J4, &ssnsg, &sRGLj, &sPPP6, &s43GD, &s3CJz, &sXUUg, &s2AXB, &shkg7, &sEdRi, &so23K, &sYyw2, &sjJVm, &sbnrf, &sTrWQ, &swV23, &s78N5, &sCUYd, &sMn1E, &sEJsU, &sdtFy, &sefYd, &siRyH, &srKqI, &sNOcr, &sKaRr, &sSpCO, &sC9g3, &sbAKT, &sprwN, &sRmqc, &sQHhS, &sY8rG, &swi6y, &sTRUP, &sGS9S)
 var msgla = l(&sIyTy)
-var m2JiZ = lh(&h2JiZ, &sA6sJ, &snhYv, &sVHbp, &shRZp, &sJWpE, &sc2av, &sqMjv, &srsa5, &scLDW, &s2aSb, &sV29u, &syw9M, &srvFS, &sOAgD, &sATKB, &sVxxU, &sxvK4, &sYweY, &sycam, &sMKak, &sT7Is, &sD0bU, &s3H7O, &sOYD7, &sFNi9, &svPLu, &sjcPe, &sN3cW, &s4HR9, &sU6rZ, &seNuJ, &sZtNF, &ssbE9, &sOdS2, &sVvdD, &s4Kmg, &s0mG5, &sFzvr, &sjR6m, &sRTmk, &sgbsI, &sutSJ, &s2Q16, &scNYh, &sABoT, &sz0Xp, &s1Atu, &sbUVb, &sCgV0, &sLqh4, &szMLf, &saMcX, &spQ2q)
+var m2JiZ = lh(&h2JiZ, &sA6sJ, &snhYv, &sVHbp, &shRZp, &sJWpE, &sc2av, &sqMjv, &srsa5, &scLDW, &s2aSb, &sV29u, &syw9M, &srvFS, &sOAgD, &sATKB, &sVxxU, &sxvK4, &sYweY, &sycam, &sMKak, &sT7Is, &sD0bU, &s3H7O, &sOYD7, &sFNi9, &svPLu, &sjcPe, &sN3cW, &s4HR9, &sU6rZ, &seNuJ, &sZtNF, &ssbE9, &sOdS2, &sVvdD, &s4Kmg, &s0mG5, &sFzvr, &sjR6m, &sRTmk, &sgbsI, &sutSJ, &s2Q16, &scNYh, &sABoT, &sz0Xp, &s1Atu, &sbUVb, &sCgV0, &sLqh4, &szMLf, &sOuBb, &saMcX, &spQ2q)
 var mQSwp = l(&sJjZV)
 var meTev = l(&snuQD, &sYMdj, &sd2z3)
 var mrejN = l(&sHEes, &sMs4W, &srrin, &sqi0x, &sMsp3)
@@ -4084,9 +4084,9 @@ var hjkWA = smithy.MemberHash{Seed: 2450, Slots: []uint16{
 }}
 var hXuUr = smithy.MemberHash{Seed: 48395, Slots: []uint16{
 	12, 33, 0, 0, 0, 40, 6, 38, 0, 47, 8, 2, 0, 27, 0, 0, 0, 0, 34, 31, 0, 0, 35, 0,
-	0, 0, 36, 16, 0, 32, 0, 0, 10, 41, 45, 28, 0, 19, 18, 21, 0, 0, 0, 0, 3, 0, 0, 26,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 11, 0, 0, 0, 4, 0, 0, 0, 48,
-	42, 0, 0, 49, 7, 0, 14, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 5, 25, 0, 0, 0, 17, 0,
+	0, 0, 36, 16, 0, 32, 0, 0, 10, 41, 45, 28, 0, 19, 18, 21, 0, 48, 0, 0, 3, 0, 0, 26,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 11, 0, 0, 0, 4, 0, 0, 0, 49,
+	42, 0, 0, 50, 7, 0, 14, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 5, 25, 0, 0, 0, 17, 0,
 	0, 20, 0, 43, 0, 9, 46, 0, 44, 0, 13, 0, 0, 23, 0, 0, 22, 39, 0, 0, 0, 0, 29, 0,
 	24, 0, 0, 15, 0, 0, 0, 1,
 }}
@@ -4110,10 +4110,10 @@ var h2JiZ = smithy.MemberHash{Seed: 221, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 45, 0, 0, 0, 0, 11, 16, 43, 0, 0, 0, 28, 0, 0,
 	0, 0, 0, 0, 33, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 36, 0, 0,
 	0, 0, 0, 0, 0, 23, 0, 12, 0, 0, 22, 0, 0, 0, 0, 26, 0, 0, 0, 19, 0, 0, 51, 0,
-	0, 0, 0, 0, 52, 0, 0, 0, 0, 18, 0, 0, 44, 31, 48, 0, 0, 49, 0, 0, 0, 38, 0, 0,
+	0, 0, 0, 0, 53, 0, 0, 0, 0, 18, 0, 0, 44, 31, 48, 0, 0, 49, 0, 0, 0, 38, 0, 0,
 	0, 25, 0, 0, 0, 6, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 13, 0, 27, 0, 0, 34, 0, 0, 0, 53, 9, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0,
-	0, 0, 0, 0, 40, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 2, 0,
+	0, 0, 0, 13, 0, 27, 0, 0, 34, 0, 0, 0, 54, 9, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0,
+	0, 0, 0, 0, 40, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 52, 0, 0, 0, 0, 2, 0,
 	0, 0, 24, 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17,
 }}
 
@@ -4971,6 +4971,7 @@ var sVKZL = f("AVAILABLE", &pUnit, nil, nil, kT, &eVKZL)
 var s0vF7 = f("DELETING", &pUnit, nil, nil, kT, &e0vF7)
 var sMQlI = f("MODIFYING", &pUnit, nil, nil, kT, &eMQlI)
 var sQmR4 = f("INCOMPATIBLE_RESTORE", &pUnit, nil, nil, kT, &eQmR4)
+var s0cBT = f("UPGRADING", &pUnit, nil, nil, kT, &e0cBT)
 var sU6Kk = s(&iU6Kk, nil, nil, ks, &eU6Kk)
 var saDgs = s(&iaDgs, &maDgs, nil, kL, &eaDgs)
 var sbVRj = f("member", &iWTGX, &mWTGX, &t64, kT, &ebVRj)
@@ -8388,6 +8389,7 @@ var scDjo = f("CACertificateIdentifier", &iLdlk, nil, nil, ks, &ecDjo)
 var s5bzB = f("EngineLifecycleSupport", &iLdlk, nil, nil, ks, &e5bzB)
 var suahI = f("AdditionalStorageVolumes", &iBHca, &mBHca, nil, kL, &euahI)
 var sIpGN = f("TagSpecifications", &iT7Jw, &mT7Jw, nil, kL, &eIpGN)
+var svI6e = f("KmsKeyId", &iLdlk, nil, nil, ks, &evI6e)
 var smIXE = f("ManageMasterUserPassword", &inNXF, nil, nil, kz, &emIXE)
 var sDgns = f("MasterUserSecretKmsKeyId", &iLdlk, nil, nil, ks, &eDgns)
 var sZrVx = s(&iZrVx, &mZrVx, nil, kT, &eZrVx)
@@ -8502,6 +8504,7 @@ var sbUVb = f("CACertificateIdentifier", &iLdlk, nil, nil, ks, &ebUVb)
 var sCgV0 = f("EngineLifecycleSupport", &iLdlk, nil, nil, ks, &eCgV0)
 var sLqh4 = f("AdditionalStorageVolumes", &iBHca, &mBHca, nil, kL, &eLqh4)
 var szMLf = f("TagSpecifications", &iT7Jw, &mT7Jw, nil, kL, &ezMLf)
+var sOuBb = f("KmsKeyId", &iLdlk, nil, nil, ks, &eOuBb)
 var saMcX = f("ManageMasterUserPassword", &inNXF, nil, nil, kz, &eaMcX)
 var spQ2q = f("MasterUserSecretKmsKeyId", &iLdlk, nil, nil, ks, &epQ2q)
 var sQSwp = s(&iQSwp, &mQSwp, nil, kT, &eQSwp)
@@ -9804,6 +9807,7 @@ var DBClusterGroupStatus_AVAILABLE = &sVKZL
 var DBClusterGroupStatus_DELETING = &s0vF7
 var DBClusterGroupStatus_MODIFYING = &sMQlI
 var DBClusterGroupStatus_INCOMPATIBLE_RESTORE = &sQmR4
+var DBClusterGroupStatus_UPGRADING = &s0cBT
 
 var _DBClusterIdentifier = &sU6Kk
 
@@ -13982,6 +13986,7 @@ var RestoreDBInstanceFromDBSnapshotMessage_CACertificateIdentifier = &scDjo
 var RestoreDBInstanceFromDBSnapshotMessage_EngineLifecycleSupport = &s5bzB
 var RestoreDBInstanceFromDBSnapshotMessage_AdditionalStorageVolumes = &suahI
 var RestoreDBInstanceFromDBSnapshotMessage_TagSpecifications = &sIpGN
+var RestoreDBInstanceFromDBSnapshotMessage_KmsKeyId = &svI6e
 var RestoreDBInstanceFromDBSnapshotMessage_ManageMasterUserPassword = &smIXE
 var RestoreDBInstanceFromDBSnapshotMessage_MasterUserSecretKmsKeyId = &sDgns
 
@@ -14100,6 +14105,7 @@ var RestoreDBInstanceToPointInTimeMessage_CACertificateIdentifier = &sbUVb
 var RestoreDBInstanceToPointInTimeMessage_EngineLifecycleSupport = &sCgV0
 var RestoreDBInstanceToPointInTimeMessage_AdditionalStorageVolumes = &sLqh4
 var RestoreDBInstanceToPointInTimeMessage_TagSpecifications = &szMLf
+var RestoreDBInstanceToPointInTimeMessage_KmsKeyId = &sOuBb
 var RestoreDBInstanceToPointInTimeMessage_ManageMasterUserPassword = &saMcX
 var RestoreDBInstanceToPointInTimeMessage_MasterUserSecretKmsKeyId = &spQ2q
 

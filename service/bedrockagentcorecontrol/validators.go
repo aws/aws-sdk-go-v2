@@ -5279,6 +5279,11 @@ func validateCustomOauth2ProviderConfigInput(v *types.CustomOauth2ProviderConfig
 			invalidParams.AddNested("OnBehalfOfTokenExchangeConfig", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.TokenRefreshConfig != nil {
+		if err := validateTokenRefreshConfigType(v.TokenRefreshConfig); err != nil {
+			invalidParams.AddNested("TokenRefreshConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.PrivateKeyJwtConfig != nil {
 		if err := validatePrivateKeyJwtConfig(v.PrivateKeyJwtConfig); err != nil {
 			invalidParams.AddNested("PrivateKeyJwtConfig", err.(smithy.InvalidParamsError))
@@ -9681,6 +9686,21 @@ func validateTokenExchangeGrantTypeConfigType(v *types.TokenExchangeGrantTypeCon
 	invalidParams := smithy.InvalidParamsError{Context: "TokenExchangeGrantTypeConfigType"}
 	if len(v.ActorTokenContent) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("ActorTokenContent"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTokenRefreshConfigType(v *types.TokenRefreshConfigType) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TokenRefreshConfigType"}
+	if v.RefreshBeforeExpirySeconds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RefreshBeforeExpirySeconds"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

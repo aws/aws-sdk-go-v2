@@ -171,6 +171,32 @@ func TestCheckResponseSnapshot_AddPermission(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CancelDurableExecutionJob(t *testing.T) {
+	want := &CancelDurableExecutionJobOutput{
+		JobId:     ptr.String("__JobId__"),
+		JobStatus: types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:   types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CancelDurableExecutionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CancelDurableExecutionJob(context.Background(), &CancelDurableExecutionJobInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		JobId:        ptr.String("__JobId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CancelDurableExecutionJob.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CheckpointDurableExecution(t *testing.T) {
 	want := &CheckpointDurableExecutionOutput{
 		CheckpointToken: ptr.String("__CheckpointToken__"),
@@ -359,9 +385,10 @@ func TestCheckResponseSnapshot_CheckpointDurableExecution(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -395,9 +422,10 @@ func TestCheckResponseSnapshot_CheckpointDurableExecution(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -2636,6 +2664,47 @@ func TestCheckResponseSnapshot_GetDurableExecutionHistory(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetDurableExecutionJob(t *testing.T) {
+	want := &GetDurableExecutionJobOutput{
+		JobId:          ptr.String("__JobId__"),
+		JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		FailureReason:  ptr.String("__FailureReason__"),
+		StopDurableExecutionsByFunctionDetails: &types.StopDurableExecutionsByFunctionDetails{
+			Qualifier: ptr.String("__Qualifier__"),
+			ExecutionStatuses: []types.StopDurableExecutionsByFunctionStatusFilter{
+				types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+				types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+			},
+			StartedBefore:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DryRun:                           true,
+			ApproximateExecutionsToStopCount: 1,
+			StoppedExecutionCount:            1,
+			StopReason:                       ptr.String("__StopReason__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDurableExecutionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDurableExecutionJob(context.Background(), &GetDurableExecutionJobInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		JobId:        ptr.String("__JobId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDurableExecutionJob.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetDurableExecutionState(t *testing.T) {
 	want := &GetDurableExecutionStateOutput{
 		Operations: []types.Operation{
@@ -4086,6 +4155,58 @@ func TestCheckResponseSnapshot_ListCodeSigningConfigs(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListCodeSigningConfigs.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListDurableExecutionJobs(t *testing.T) {
+	want := &ListDurableExecutionJobsOutput{
+		Jobs: []types.DurableExecutionJob{
+			{
+				JobId:          ptr.String("__JobId__"),
+				JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+				JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+				StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Qualifier:      ptr.String("__Qualifier__"),
+				DryRun:         true,
+			},
+			{
+				JobId:          ptr.String("__JobId__"),
+				JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+				JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+				StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Qualifier:      ptr.String("__Qualifier__"),
+				DryRun:         true,
+			},
+		},
+		NextMarker: ptr.String("__NextMarker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDurableExecutionJobs.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDurableExecutionJobs(context.Background(), &ListDurableExecutionJobsInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		Qualifier:    ptr.String("__Qualifier__"),
+		JobStatuses: []types.DurableExecutionJobStatus{
+			types.DurableExecutionJobStatus("IN_PROGRESS"),
+			types.DurableExecutionJobStatus("IN_PROGRESS"),
+		},
+		JobType:  types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		DryRun:   ptr.Bool(true),
+		Marker:   ptr.String("__Marker__"),
+		MaxItems: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDurableExecutionJobs.response", err)
 	}
 }
 
@@ -6173,6 +6294,40 @@ func TestCheckResponseSnapshot_StopDurableExecution(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "StopDurableExecution.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StopDurableExecutionsByFunction(t *testing.T) {
+	want := &StopDurableExecutionsByFunctionOutput{
+		JobId:          ptr.String("__JobId__"),
+		JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StopDurableExecutionsByFunction.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StopDurableExecutionsByFunction(context.Background(), &StopDurableExecutionsByFunctionInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		ExecutionStatuses: []types.StopDurableExecutionsByFunctionStatusFilter{
+			types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+			types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+		},
+		Qualifier:     ptr.String("__Qualifier__"),
+		StartedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StopReason:    ptr.String("__StopReason__"),
+		DryRun:        true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StopDurableExecutionsByFunction.response", err)
 	}
 }
 
@@ -8871,9 +9026,10 @@ func TestCheckResponseSnapshot_Error_KMSAccessDeniedException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -8907,9 +9063,10 @@ func TestCheckResponseSnapshot_Error_KMSAccessDeniedException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -8975,9 +9132,10 @@ func TestCheckResponseSnapshot_Error_KMSDisabledException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -9011,9 +9169,10 @@ func TestCheckResponseSnapshot_Error_KMSDisabledException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -9079,9 +9238,10 @@ func TestCheckResponseSnapshot_Error_KMSInvalidStateException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -9115,9 +9275,10 @@ func TestCheckResponseSnapshot_Error_KMSInvalidStateException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -9183,9 +9344,10 @@ func TestCheckResponseSnapshot_Error_KMSNotFoundException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -9219,9 +9381,10 @@ func TestCheckResponseSnapshot_Error_KMSNotFoundException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
-					XAmznTraceId: ptr.String("__XAmznTraceId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},

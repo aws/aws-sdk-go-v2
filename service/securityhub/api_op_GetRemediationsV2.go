@@ -15,6 +15,12 @@ import (
 // the caller is the delegated administrator. Results are sorted by priority,
 // highest first, and are paginated. Use TargetUid or MetadataUid to scope the
 // request to a single target or finding.
+//
+// If the Security Hub Essentials plan isn't enabled for your account, this
+// operation returns an AccessDeniedException . It also returns an
+// AccessDeniedException if you specify a TargetUid that belongs to an account
+// without the Essentials plan. If you're the delegated administrator, the results
+// don't include member accounts that don't have the Essentials plan enabled.
 func (c *Client) GetRemediationsV2(ctx context.Context, params *GetRemediationsV2Input, optFns ...func(*Options)) (*GetRemediationsV2Output, error) {
 	if params == nil {
 		params = &GetRemediationsV2Input{}

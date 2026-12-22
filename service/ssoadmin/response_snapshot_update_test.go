@@ -888,6 +888,10 @@ func TestUpdateResponseSnapshot_DescribeInstance(t *testing.T) {
 			},
 		},
 		PermissionSetsEnabled: ptr.Bool(true),
+		DelegatedAdministrators: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	proto := awsjson.New11(schemas.SWBExternalService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeInstance, schemas.DescribeInstanceResponse, schemas.DescribeInstanceResponse)

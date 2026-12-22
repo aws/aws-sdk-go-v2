@@ -29,7 +29,11 @@ func (c *Client) GetApplication(ctx context.Context, params *GetApplicationInput
 
 type GetApplicationInput struct {
 
-	// The Amazon Resource Name (ARN) of the application registry.
+	// The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry
+	// application. This member is deprecated. Use ApplicationId or ApplicationArn
+	// instead.
+	//
+	// Deprecated: Use ApplicationId or ApplicationArn instead.
 	AppRegistryArn *string
 
 	// The Amazon Resource Name (ARN) of the application.

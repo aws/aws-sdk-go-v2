@@ -171,6 +171,7 @@ var eFb97,
 	e2tLs, eq9yj, e3H6z,
 	ejhMl, eyIvf,
 	eLagr,
+	eiOe4, eqf3I,
 	eaKgY,
 	eb4wU, e0RQV, eWRE0, eDfHV,
 	e56P8,
@@ -345,7 +346,7 @@ var eFb97,
 	ehO32, efEM9,
 	efBrN, ek0h8, eInbR, evW4b,
 	egIni, eXssW,
-	etBik, e5tr2, eCJIX, e6yn4, eMZeF, eLygg, eUlDI, euWw5, elC9H, eC38l, eA0oh, et0E3, eIU4d, ewoK6,
+	etBik, e5tr2, eCJIX, e6yn4, eMZeF, eLygg, eUlDI, euWw5, elC9H, eC38l, eA0oh, et0E3, eIU4d, ewoK6, eVaMf,
 	eI0j1, eeg1g, eONZv,
 	eapKE, eEFfy,
 	eUFVK, eTdoM, eXqDk,
@@ -575,6 +576,7 @@ var iYStg = n("ConflictExceptionMessage")
 var i2tLs = n("CustomerManagedPolicyReference")
 var ijhMl = n("CustomerManagedPolicyReferenceList")
 var iLagr = n("Date")
+var iiOe4 = n("DelegatedAdministratorList")
 var iaKgY = n("Description")
 var ib4wU = n("DisplayData")
 var i56P8 = n("Duration")
@@ -895,6 +897,7 @@ var mpuTJ = l(&suhVt)
 var mrXRE = l(&sNc7w)
 var m2tLs = l(&sq9yj, &s3H6z)
 var mjhMl = l(&syIvf)
+var miOe4 = l(&sqf3I)
 var mb4wU = l(&s0RQV, &sWRE0, &sDfHV)
 var mNS4F = l(&swHQk, &syxzu)
 var mrDMX = l(&sGV7M, &sctLK, &sKz0W, &saQyH)
@@ -1008,7 +1011,7 @@ var m7LjC = l(&s7K3s, &stFCq, &sFfPf, &sfL4H)
 var mhO32 = l(&sfEM9)
 var mfBrN = l(&sk0h8, &sInbR, &svW4b)
 var mgIni = l(&sXssW)
-var mtBik = lh(&htBik, &s5tr2, &sCJIX, &s6yn4, &sMZeF, &sLygg, &sUlDI, &suWw5, &slC9H, &sC38l, &sA0oh, &st0E3, &sIU4d, &swoK6)
+var mtBik = lh(&htBik, &s5tr2, &sCJIX, &s6yn4, &sMZeF, &sLygg, &sUlDI, &suWw5, &slC9H, &sC38l, &sA0oh, &st0E3, &sIU4d, &swoK6, &sVaMf)
 var mI0j1 = l(&seg1g, &sONZv)
 var mapKE = l(&sEFfy)
 var mUFVK = l(&sTdoM, &sXqDk)
@@ -1110,9 +1113,9 @@ var hrBka = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	9, 10, 0, 0, 0, 0, 1, 3, 0, 4, 0, 0, 0, 0, 6, 0, 0, 7, 0, 0, 0, 2, 0, 0,
 	5, 0, 0, 11, 0, 0, 0, 8,
 }}
-var htBik = smithy.MemberHash{Seed: 18, Slots: []uint16{
-	0, 0, 0, 0, 5, 11, 7, 3, 0, 9, 0, 0, 0, 13, 6, 0, 0, 0, 8, 0, 1, 0, 12, 0,
-	10, 0, 0, 4, 0, 0, 2, 0,
+var htBik = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	0, 14, 4, 8, 0, 0, 0, 9, 0, 10, 0, 0, 0, 0, 0, 6, 5, 0, 0, 12, 11, 0, 0, 3,
+	0, 0, 13, 2, 0, 0, 1, 7,
 }}
 
 var sFb97 = s(&iFb97, nil, nil, kO, &eFb97)
@@ -1324,6 +1327,8 @@ var s3H6z = f("Path", &iJJ6T, nil, nil, ks, &e3H6z)
 var sjhMl = s(&ijhMl, &mjhMl, nil, kL, &ejhMl)
 var syIvf = f("member", &i2tLs, &m2tLs, nil, kT, &eyIvf)
 var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var siOe4 = s(&iiOe4, &miOe4, nil, kL, &eiOe4)
+var sqf3I = f("member", &iB6R6, nil, nil, ks, &eqf3I)
 var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
 var sb4wU = s(&ib4wU, &mb4wU, nil, kT, &eb4wU)
 var s0RQV = f("DisplayName", &iLDAO, nil, nil, ks, &e0RQV)
@@ -1772,6 +1777,7 @@ var sA0oh = f("Regions", &iUuoB, &mUuoB, nil, kL, &eA0oh)
 var st0E3 = f("EncryptionConfigurationDetails", &irDMX, &mrDMX, nil, kT, &et0E3)
 var sIU4d = f("NetworkConfigurationDetails", &ilhqr, &mlhqr, nil, kT, &eIU4d)
 var swoK6 = f("PermissionSetsEnabled", &pBoolean, nil, nil, kz, &ewoK6)
+var sVaMf = f("DelegatedAdministrators", &iiOe4, &miOe4, nil, kL, &eVaMf)
 var sI0j1 = s(&iI0j1, &mI0j1, nil, kT, &eI0j1)
 var seg1g = f("InstanceArn", &ijuBD, nil, nil, ks, &eeg1g)
 var sONZv = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eONZv)
@@ -2426,6 +2432,9 @@ var _CustomerManagedPolicyReferenceList_member = &syIvf
 
 var _Date = &sLagr
 
+var _DelegatedAdministratorList = &siOe4
+var _DelegatedAdministratorList_member = &sqf3I
+
 var _Description = &saKgY
 
 var DisplayData = &sb4wU
@@ -3048,6 +3057,7 @@ var DescribeInstanceResponse_Regions = &sA0oh
 var DescribeInstanceResponse_EncryptionConfigurationDetails = &st0E3
 var DescribeInstanceResponse_NetworkConfigurationDetails = &sIU4d
 var DescribeInstanceResponse_PermissionSetsEnabled = &swoK6
+var DescribeInstanceResponse_DelegatedAdministrators = &sVaMf
 
 var DescribePermissionSetRequest = &sI0j1
 var DescribePermissionSetRequest_InstanceArn = &seg1g

@@ -1,3 +1,15 @@
+# v1.224.1 (2026-12-17)
+
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.224.0 (2026-12-15)
+
+* **Feature**: This release adds ChannelsConfig to UpdateTrafficDistribution and GetTrafficDistribution, and CaseReferenceId, a unique identifier for a case, to the CaseEntry object in the Cases field of the Contact object returned by DescribeContact.
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.223.0 (2026-12-14)
 
 * **Feature**: Add new cred caching refresh/invalidate behavior for in scope credential providers

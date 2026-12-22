@@ -5361,6 +5361,54 @@
                     "traits": {
                         "smithy.api#enumValue": "Tina"
                     }
+                },
+                "Gergely": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Gergely"
+                    }
+                },
+                "Kieran": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Kieran"
+                    }
+                },
+                "Lubomir": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Lubomir"
+                    }
+                },
+                "Maitane": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Maitane"
+                    }
+                },
+                "Nick": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Nick"
+                    }
+                },
+                "Sadie": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Sadie"
+                    }
+                },
+                "Spencer": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Spencer"
+                    }
+                },
+                "Tereixa": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Tereixa"
+                    }
                 }
             }
         },

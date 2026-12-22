@@ -8858,6 +8858,7 @@ func TestUpdateResponseSnapshot_CreateSecurityGroup(t *testing.T) {
 			},
 		},
 		SecurityGroupArn: ptr.String("__SecurityGroupArn__"),
+		MaxRules:         ptr.Int32(1),
 	}
 	proto := restxml.New(schemas.AmazonEC2)
 	opSchema := serdeRespQueryOpSchema(schemas.CreateSecurityGroup, schemas.CreateSecurityGroupResult, schemas.CreateSecurityGroupResult)
@@ -46410,9 +46411,15 @@ func TestUpdateResponseSnapshot_DescribeSecurityGroups(t *testing.T) {
 				},
 				VpcId:            ptr.String("__VpcId__"),
 				SecurityGroupArn: ptr.String("__SecurityGroupArn__"),
-				OwnerId:          ptr.String("__OwnerId__"),
-				GroupName:        ptr.String("__GroupName__"),
-				Description:      ptr.String("__Description__"),
+				MaxRules:         ptr.Int32(1),
+				MaxRulesUpdate: &types.MaxRulesUpdate{
+					Value:   ptr.Int32(1),
+					Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+					Message: ptr.String("__Message__"),
+				},
+				OwnerId:     ptr.String("__OwnerId__"),
+				GroupName:   ptr.String("__GroupName__"),
+				Description: ptr.String("__Description__"),
 				IpPermissions: []types.IpPermission{
 					{
 						IpProtocol: ptr.String("__IpProtocol__"),
@@ -46652,9 +46659,15 @@ func TestUpdateResponseSnapshot_DescribeSecurityGroups(t *testing.T) {
 				},
 				VpcId:            ptr.String("__VpcId__"),
 				SecurityGroupArn: ptr.String("__SecurityGroupArn__"),
-				OwnerId:          ptr.String("__OwnerId__"),
-				GroupName:        ptr.String("__GroupName__"),
-				Description:      ptr.String("__Description__"),
+				MaxRules:         ptr.Int32(1),
+				MaxRulesUpdate: &types.MaxRulesUpdate{
+					Value:   ptr.Int32(1),
+					Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+					Message: ptr.String("__Message__"),
+				},
+				OwnerId:     ptr.String("__OwnerId__"),
+				GroupName:   ptr.String("__GroupName__"),
+				Description: ptr.String("__Description__"),
 				IpPermissions: []types.IpPermission{
 					{
 						IpProtocol: ptr.String("__IpProtocol__"),
@@ -68307,6 +68320,7 @@ func TestUpdateResponseSnapshot_GetSecurityGroupsForVpc(t *testing.T) {
 					},
 				},
 				PrimaryVpcId: ptr.String("__PrimaryVpcId__"),
+				MaxRules:     ptr.Int32(1),
 			},
 			{
 				Description: ptr.String("__Description__"),
@@ -68324,6 +68338,7 @@ func TestUpdateResponseSnapshot_GetSecurityGroupsForVpc(t *testing.T) {
 					},
 				},
 				PrimaryVpcId: ptr.String("__PrimaryVpcId__"),
+				MaxRules:     ptr.Int32(1),
 			},
 		},
 	}
@@ -71587,6 +71602,36 @@ func TestUpdateResponseSnapshot_ModifyRouteServer(t *testing.T) {
 	}
 	body = serdeRespEC2Envelope(body, "ModifyRouteServer")
 	if err := serdeRespWriteSnapshot("ModifyRouteServer.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ModifySecurityGroupAttribute(t *testing.T) {
+	want := &ModifySecurityGroupAttributeOutput{
+		GroupId: ptr.String("__GroupId__"),
+		MaxRulesUpdate: &types.MaxRulesUpdate{
+			Value:   ptr.Int32(1),
+			Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+			Message: ptr.String("__Message__"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonEC2)
+	opSchema := serdeRespQueryOpSchema(schemas.ModifySecurityGroupAttribute, schemas.ModifySecurityGroupAttributeResult, schemas.ModifySecurityGroupAttributeResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespEC2Envelope(body, "ModifySecurityGroupAttribute")
+	if err := serdeRespWriteSnapshot("ModifySecurityGroupAttribute.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -77426,6 +77471,36 @@ func TestUpdateResponseSnapshot_ResetNetworkInterfaceAttribute(t *testing.T) {
 	}
 	body = serdeRespEC2Envelope(body, "ResetNetworkInterfaceAttribute")
 	if err := serdeRespWriteSnapshot("ResetNetworkInterfaceAttribute.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ResetSecurityGroupAttribute(t *testing.T) {
+	want := &ResetSecurityGroupAttributeOutput{
+		GroupId: ptr.String("__GroupId__"),
+		MaxRulesUpdate: &types.MaxRulesUpdate{
+			Value:   ptr.Int32(1),
+			Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+			Message: ptr.String("__Message__"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonEC2)
+	opSchema := serdeRespQueryOpSchema(schemas.ResetSecurityGroupAttribute, schemas.ResetSecurityGroupAttributeResult, schemas.ResetSecurityGroupAttributeResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespEC2Envelope(body, "ResetSecurityGroupAttribute")
+	if err := serdeRespWriteSnapshot("ResetSecurityGroupAttribute.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

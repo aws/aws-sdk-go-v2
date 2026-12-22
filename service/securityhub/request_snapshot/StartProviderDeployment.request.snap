@@ -1,0 +1,5 @@
+POST /providerdeployments/__DeploymentId__/start
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__"}

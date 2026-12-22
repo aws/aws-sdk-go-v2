@@ -252,6 +252,23 @@ func TestCheckRequestSnapshot_AssociateService(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2020,6 +2037,23 @@ func TestCheckRequestSnapshot_UpdateAssociation(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2322,6 +2356,23 @@ func TestUpdateRequestSnapshot_AssociateService(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -4090,6 +4141,23 @@ func TestUpdateRequestSnapshot_UpdateAssociation(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},

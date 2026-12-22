@@ -31,6 +31,12 @@ import (
 //     the Agent, create a mechanism to retrieve and refresh auth tokens for computes
 //     that are running game server processes.
 //
+//   - For managed container fleets, if you're using the Amazon GameLift Servers
+//     Agent, auth token retrieval and refresh is handled automatically for any
+//     container or Anywhere compute where the Agent is running. If you're not using
+//     the Agent, use the alternative authentication method instead of using this
+//     operation.
+//
 // # Learn more
 //
 // [Create an Anywhere fleet]

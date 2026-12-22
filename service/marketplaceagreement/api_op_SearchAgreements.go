@@ -38,11 +38,13 @@ type SearchAgreementsInput struct {
 	//
 	// The following filters are supported:
 	//
-	//   - ResourceIdentifier – The unique identifier of the resource.
+	//   - ResourceIdentifier – The unique identifier of the resource. This filter is
+	//   supported for a PurchaseAgreement , not for a PrincipalPurchaseAgreement .
 	//
 	//   - ResourceType – Type of the resource, which is the product ( AmiProduct ,
 	//   ContainerProduct , SaaSProduct , ProfessionalServicesProduct , or
-	//   MachineLearningProduct ).
+	//   MachineLearningProduct ). This filter is supported for a PurchaseAgreement ,
+	//   not for a PrincipalPurchaseAgreement .
 	//
 	//   - PartyType – The party type of the caller. Use Proposer or Acceptor .
 	//
@@ -73,8 +75,8 @@ type SearchAgreementsInput struct {
 	//   - AfterLastUpdateTime – A date used to filter agreements with a date after the
 	//   lastUpdateTime of an agreement.
 	//
-	//   - AgreementType – The type of agreement. Supported value includes
-	//   PurchaseAgreement .
+	//   - AgreementType – The type of agreement. Supported values include
+	//   PurchaseAgreement and PrincipalPurchaseAgreement .
 	//
 	//   - OfferSetId – A unique identifier for the offer set containing this offer.
 	//   All agreements created from offers in this set include this identifier as
@@ -97,10 +99,14 @@ type SearchAgreementsInput struct {
 	//   - IncludesContactOfType – The type of contact information on file for the
 	//   agreement. Supported value includes ACCEPTOR .
 	//
-	// A proposer can use any combination of the preceding filters along with
-	// AgreementType , which is required.
+	// The PartyType filter is required. If you omit AgreementType , the search returns
+	// PurchaseAgreement agreements.
 	//
-	// The following filter combinations are supported when the PartyType is Acceptor :
+	// When the PartyType is Proposer , you can use any combination of the preceding
+	// filters that the requested agreement type supports.
+	//
+	// The following filter combinations are supported when the PartyType is Acceptor
+	// and the AgreementType is PurchaseAgreement :
 	//
 	//   - AgreementType
 	//
@@ -137,6 +143,17 @@ type SearchAgreementsInput struct {
 	//   - AgreementType + OfferSetId + Status
 	//
 	//   - AgreementType + OfferSetId + Status + EndTime
+	//
+	// The following filter combinations are supported when the PartyType is Acceptor
+	// and the AgreementType is PrincipalPurchaseAgreement :
+	//
+	//   - AgreementType
+	//
+	//   - AgreementType + Status
+	//
+	//   - AgreementType + EndTime
+	//
+	//   - AgreementType + Status + EndTime
 	//
 	// To filter by EndTime , you can use BeforeEndTime , AfterEndTime , or both.
 	Filters []types.Filter

@@ -329,7 +329,7 @@ var ePurT,
 	e3j1L,
 	eGD0l, e9pcy,
 	ecAPn, e6Vck,
-	eHCMR, enuy4,
+	eHCMR, enuy4, eygGN,
 	eII3n,
 	ehG1p,
 	elTFK, emj1T, eeWWp,
@@ -1179,7 +1179,7 @@ var mKc4p = l(&sbevF)
 var m4PZh = l(&syGrU, &sGTTh)
 var mGD0l = l(&s9pcy)
 var mcAPn = l(&s6Vck)
-var mHCMR = l(&snuy4)
+var mHCMR = l(&snuy4, &sygGN)
 var mlTFK = l(&smj1T, &seWWp)
 var mroZU = l(&stuSR, &sQO5J)
 var m4Gre = l(&shYGk, &sVNUy, &sakLb, &sYMt7, &skFUc, &sAQT9, &sIMui)
@@ -2456,6 +2456,7 @@ var scAPn = s(&icAPn, &mcAPn, nil, kU, &ecAPn)
 var s6Vck = f("DnsPrevalidation", &iHHkp, &mHHkp, nil, kT, &e6Vck)
 var sHCMR = s(&iHCMR, &mHCMR, nil, ke, &eHCMR)
 var snuy4 = f("DNS_PREVALIDATION", &pUnit, nil, nil, kT, &enuy4)
+var sygGN = f("DNS", &pUnit, nil, nil, kT, &eygGN)
 var sII3n = s(&iII3n, nil, nil, kz, &eII3n)
 var shG1p = s(&ihG1p, nil, nil, ks, &ehG1p)
 var slTFK = s(&ilTFK, &mlTFK, nil, kT, &elTFK)
@@ -4342,6 +4343,7 @@ var PrevalidationOptions_DnsPrevalidation = &s6Vck
 
 var PrevalidationType = &sHCMR
 var PrevalidationType_DNS_PREVALIDATION = &snuy4
+var PrevalidationType_DNS = &sygGN
 
 var _PrivateCaBoolean = &sII3n
 

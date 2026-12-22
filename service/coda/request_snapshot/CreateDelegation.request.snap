@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.CreateDelegation
+
+{"CapabilityParameters":[{"CapabilityArn":"__CapabilityArn__","Parameters":[{"Name":"__Name__","Value":"__Value__"},{"Name":"__Name__","Value":"__Value__"}],"RoleName":"__RoleName__"},{"CapabilityArn":"__CapabilityArn__","Parameters":[{"Name":"__Name__","Value":"__Value__"},{"Name":"__Name__","Value":"__Value__"}],"RoleName":"__RoleName__"}],"ClientToken":"__ClientToken__","DefaultAccessGroupArn":"__DefaultAccessGroupArn__","Description":"__Description__","ExpiresAt":946684800,"PackageArn":"__PackageArn__","RoleTags":{"key0":"__Value__"},"Tags":{"key0":"__Value__"},"Target":{"Account":"__DelegationTargetMemberAccount__"},"TargetName":"__TargetName__"}

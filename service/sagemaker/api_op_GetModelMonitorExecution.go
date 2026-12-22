@@ -14,9 +14,6 @@ import (
 // Returns information about one execution of a model monitor configuration. You
 // identify the execution by the name or Amazon Resource Name (ARN) of the
 // configuration and the time that the execution was scheduled to run.
-//
-// This operation is in public preview release for Amazon SageMaker AI and is
-// subject to change. This feature is not recommended for production environments.
 func (c *Client) GetModelMonitorExecution(ctx context.Context, params *GetModelMonitorExecutionInput, optFns ...func(*Options)) (*GetModelMonitorExecutionOutput, error) {
 	if params == nil {
 		params = &GetModelMonitorExecutionInput{}

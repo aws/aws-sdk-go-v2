@@ -138,7 +138,7 @@ var ethJY,
 	e0ZMF, erUXv, eRUf8, eg3fG,
 	e0sh6, eyeyz, e6Vd9, ehWSZ,
 	e8JA1,
-	eNTQp, eG1oa,
+	eNTQp, eG1oa, edh6Q,
 	ee1Ho, etLWE,
 	ejSKf,
 	eO4aI, emOTN, edz5L, eLdxb, e6yMz, eYyq9,
@@ -191,10 +191,10 @@ var ethJY,
 	e2czs, ehF7R, edUk9, e2yMA, eWf2z, eWKFb, eNR3T,
 	epjXG, eIsPX, elN67,
 	eyfTH,
-	e03ex, ePR60,
+	e03ex, ePR60, ei19Q,
 	e9q8N, e8DJz,
 	e16Xl, ezF2F, e2h6S,
-	eF548, eIGuO,
+	eF548, eIGuO, eyOCT,
 	e2bHu, eCK4G,
 	esd5f,
 	egpUR,
@@ -210,7 +210,7 @@ var ethJY,
 	e8SgZ, e7k8i, eNNiw, ezerP, ekifI, eC0sl, eUE6o,
 	edvuS, ewBEB,
 	eif2j,
-	ecIdh, eMFzG, eC2J1,
+	ecIdh, eMFzG, eC2J1, eqDNj,
 	eloox, eNgym, erIUg,
 	eMTk6, eqhaG,
 	eYWvp, erivl,
@@ -222,10 +222,11 @@ var ethJY,
 	eUQLR, e6bjN, e9N1I, eRyNN, ekgp8, eO4Gm, exk8L, eNtXN, eNjZG, eYKqa, eoU5n, e2nCC,
 	e6mOO, eClAS, ec6Qc,
 	ecfEL,
+	eEMJz,
 	ew1MU, eFXmQ, eYgVK,
 	eveR3,
 	eedaE,
-	eyHkj, eYBwP,
+	eyHkj, eYBwP, eKtfo,
 	eutSa, epNX7,
 	eIQwW,
 	edRfG,
@@ -257,7 +258,7 @@ var ethJY,
 	euJfk, eYZgC, ekWfS, ex6NC, edlo3, ez4PR, ewWni,
 	eHpdK, eJEKp, emAtS, eck2R,
 	eK1Gk, egIrO, e7g57,
-	eD15r, e6pBv,
+	eD15r, e6pBv, ea2t8,
 	ejLgR, eB8vA,
 	evunP, ezfzD, eZmpz, eG52Y,
 	e031Y,
@@ -279,7 +280,7 @@ var ethJY,
 	evmPO, eoOx1,
 	eHtjp, eGWD0,
 	efOZC, exK3b, eHVep,
-	eKAr0, e7wfh, ekEjM, exrZl, ewCwV, eXpC1,
+	eKAr0, e7wfh, ekEjM, exrZl, eJOaM, ewCwV, eXpC1,
 	ef1Hv, e59y0,
 	egWcF,
 	eGMm3,
@@ -327,7 +328,7 @@ var ethJY,
 	eWOVu, ePko9,
 	e6t4T, efILH, etmRM, e6QIN, eRIKs, eoBPU, eAONo, e6zHD, e5vTv,
 	eYOYT, eGNkY, eKG2m,
-	eq32Z, epMKp, eXr29, esEVk, eKu7S, eQqAU, elTLH,
+	eq32Z, epMKp, eXr29, esEVk, eKu7S, eQqAU, elTLH, eXMb7, enTHq, exWo9, e0lLG,
 	ebkv7, e7Aqc, eJID4,
 	eNmxt, e0z3P, e3Djm, eQeco, ej5M0,
 	eZcVj, ecCR2, eMwei,
@@ -337,37 +338,37 @@ var ethJY,
 	eF7hf, eIVEC, eBSoj,
 	etWya, eLtud, etI6d, eYQsU,
 	etSbx, e2wdc, eHlr5,
-	eFdLZ, ejMcz, eLFVy, ehuR9, e3y3h, emzBr,
+	eFdLZ, ejMcz, eLFVy, ehuR9, e3y3h, emzBr, euENg,
 	eAWUk, e0Wj1, egYQz,
 	eoLeK, eooiP, eo055, eEsxG, esWVT, eoluF, egOcq, eBhxp, euLA9,
 	edbOF, e2GLW, ejo5v,
-	eqUVW, eZwg1, eY44q,
+	eqUVW, eZwg1, eY44q, eKUjh,
 	eE9r5,
-	ew6ri, eiVWv, ecRgb,
+	ew6ri, eiVWv, ecRgb, eeKbk,
 	evSTI,
 	ekbba, eWU6U,
 	eM4bT,
-	eJ4yn, e59Pq, eCTgO,
+	eJ4yn, e59Pq, eCTgO, esQuZ,
 	euQxY,
-	ewbmo, eRIGp, e5oJd,
+	ewbmo, eRIGp, e5oJd, ebyYh,
 	esVLc,
-	eEuy4, eHmWV, e7ybF, e5y7x,
+	eEuy4, eHmWV, e7ybF, e5y7x, e6Pjl,
 	eBjCV,
-	e1A9Y, ewdeV, emwsv,
+	e1A9Y, ewdeV, emwsv, eTwdh,
 	ezBiN,
 	eNlPV, emerV, ebtN0, eGJre, eGZgB,
 	eeoK5, ekztp, eoUGZ,
 	e9Fne, eBD3s,
 	eUVsm, ejsvC,
-	eV4g9, ekhDC, eMnm3, e7II1, esdFW,
+	eV4g9, ekhDC, eMnm3, e7II1, esdFW, evM56,
 	eoL8L, eRwRe, eCybW, e0MP7, eF1fL,
 	ea0O4, enuYk,
 	ezDOn, eHNKO, e6lUW, emlet, eEDG1, e7BAi, eGIj6,
-	ezRdv, eeQyn, en1Py,
+	ezRdv, eeQyn, en1Py, e59EB,
 	ekZtg, ei4qU, eIaLS, eDDAq, e7RoP, erYzZ, eipNW, exZKh, e0HEL,
 	edQqU, eeqe2, eHJGq,
 	e5kjO, ebnta, eeD5D, e9YKr,
-	elvmb, eqI9e, eXCsH,
+	elvmb, eqI9e, eXCsH, eVb38,
 	eCmlB, efBCx, eAo9S, eG9Fq, er40D, esM7N, ePkYe, eNKeR, eDq4C, eqcuE, eeScC, eaESS, eL4qc, eKr0X,
 	ehSds, elVw5, eCTbZ, ePBOw,
 	euiDm, eMbm8, epJf8,
@@ -391,23 +392,23 @@ var ethJY,
 	eY30p, e3C4N, enTcS,
 	eeAMR, esBbN, eSpbV, euIY1, eEt3T, e1khI, erKmg, eyd1p,
 	e997N, e8p1T, evb72, e8EiB,
-	elYkS, ecvA4, eP4Zk, ephzw, eexKY, eiX6Q,
+	elYkS, ecvA4, eP4Zk, ephzw, eexKY, eiX6Q, epWTt,
 	e9UbB, e2gne, eSieo,
 	e93md, e953b, ePnkL, eLqeU, eq65L, eNgee, eJktM,
 	eoK50,
 	eHpCO, elf6x, eTwZT,
 	eHL0K, eAU1C, e38Ee,
-	eM6k9, e8Fre, ec421, eZjYt, eZkqy,
+	eM6k9, e8Fre, ec421, eZjYt, eZkqy, exY0t, eTtqO, empjz, emhVo,
 	edb2Y,
-	eNdPu, ePPIz, e1RI6, eX9gH, ejjzf, exxuu,
+	eNdPu, ePPIz, e1RI6, eX9gH, ejjzf, exxuu, eM0IM,
 	eK2Jv,
-	esJie, eKfN1, e9wp4, etBZ0, e7zTj, ebAdU,
+	esJie, eKfN1, e9wp4, etBZ0, e7zTj, ebAdU, eC6fP,
 	eLJ4R,
-	e7JpG, eUPxt, eCiZS, egcpA, eQUm6,
+	e7JpG, eUPxt, eCiZS, egcpA, eQUm6, eegAz,
 	emL8c,
-	eb63Q, ejw4A, e4yaX, egDX6, eYjGF, eFrU7,
+	eb63Q, ejw4A, e4yaX, egDX6, eYjGF, eFrU7, ejjYz,
 	eleFH, e1o6O, eZebA, ekSde, eYv9W, eawFi, eRAX8, eHqws, e0KY7,
-	egJlJ, e1Hb0, eoU8G, er9F6, eSQKu, e6aaW, ejkC9, eYRPX, ekG4N, eSRip,
+	egJlJ, e1Hb0, eoU8G, er9F6, eSQKu, e6aaW, ejkC9, eYRPX, ekG4N, eSRip, eR5ng,
 	eK3Yb smithy.SchemaExtensions
 
 var ithJY = n("BatchCreateRelatedItem")
@@ -592,6 +593,7 @@ var iMpdw = n("GetCaseRuleResponse")
 var iUQLR = n("GetFieldResponse")
 var i6mOO = n("HiddenCaseRule")
 var icfEL = n("IamPrincipalArn")
+var iEMJz = n("IdentifierType")
 var iw1MU = n("InternalServerException")
 var iveR3 = n("LastModifiedTime")
 var iedaE = n("LayoutArn")
@@ -938,11 +940,12 @@ var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, 
 var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "values"}}, DirectMask: 0x10}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "identifierType"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "values"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
 var mrhKV = l(&seVOu)
 var mGio0 = l(&sgXaa, &s8rok, &sYOuh, &shPMP, &sQQr0, &sQZ1A, &sNeql)
@@ -982,7 +985,7 @@ var moQtT = l(&shdDh, &sf6F3)
 var mtERA = l(&sWbtp)
 var m0ZMF = l(&srUXv, &sRUf8, &sg3fG)
 var m0sh6 = l(&syeyz, &s6Vd9, &shWSZ)
-var mNTQp = l(&sG1oa)
+var mNTQp = l(&sG1oa, &sdh6Q)
 var me1Ho = l(&stLWE)
 var mO4aI = l(&smOTN, &sdz5L, &sLdxb, &s6yMz, &sYyq9)
 var m9k19 = l(&s28JW)
@@ -1013,10 +1016,10 @@ var mPXvn = l(&s02Yx)
 var mZ5F9 = l(&sttda, &sv4e6, &soKD0)
 var m2czs = l(&shF7R, &sdUk9, &s2yMA, &sWf2z, &sWKFb, &sNR3T)
 var mpjXG = l(&sIsPX, &slN67)
-var m03ex = l(&sPR60)
+var m03ex = l(&sPR60, &si19Q)
 var m9q8N = l(&s8DJz)
 var m16Xl = l(&szF2F, &s2h6S)
-var mF548 = l(&sIGuO)
+var mF548 = l(&sIGuO, &syOCT)
 var m2bHu = l(&sCK4G)
 var m44EU = l(&sdUQt, &szNIu, &s9ulj)
 var mYbHa = l(&sDMqH, &smGFE, &sSgiY)
@@ -1027,7 +1030,7 @@ var mIABV = l(&sqsFP, &sqFsp)
 var mC41o = l(&sFE5Y)
 var m8SgZ = l(&s7k8i, &sNNiw, &szerP, &skifI, &sC0sl, &sUE6o)
 var mdvuS = l(&swBEB)
-var mcIdh = l(&sMFzG, &sC2J1)
+var mcIdh = l(&sMFzG, &sC2J1, &sqDNj)
 var mloox = l(&sNgym, &srIUg)
 var mMTk6 = l(&sqhaG)
 var mYWvp = l(&srivl)
@@ -1038,7 +1041,7 @@ var mMpdw = lh(&hMpdw, &sOJaF, &sXwt1, &sKTte, &sj71b, &sfF55, &sTdCy, &saulD, &
 var mUQLR = lh(&hUQLR, &s6bjN, &s9N1I, &sRyNN, &skgp8, &sO4Gm, &sxk8L, &sNtXN, &sNjZG, &sYKqa, &soU5n, &s2nCC)
 var m6mOO = l(&sClAS, &sc6Qc)
 var mw1MU = l(&sFXmQ, &sYgVK)
-var myHkj = l(&sYBwP)
+var myHkj = l(&sYBwP, &sKtfo)
 var mutSa = l(&spNX7)
 var msnNe = l(&s274N)
 var mo3d9 = l(&sSOHg, &scLvB, &s6P2S)
@@ -1057,7 +1060,7 @@ var muVF7 = l(&sRRhq, &snebg, &sG5o7, &sP0LO)
 var muJfk = l(&sYZgC, &skWfS, &sx6NC, &sdlo3, &sz4PR, &swWni)
 var mHpdK = l(&sJEKp, &smAtS, &sck2R)
 var mK1Gk = l(&sgIrO, &s7g57)
-var mD15r = l(&s6pBv)
+var mD15r = l(&s6pBv, &sa2t8)
 var mjLgR = l(&sB8vA)
 var mvunP = l(&szfzD, &sZmpz, &sG52Y)
 var mX3vg = l(&sYYRb, &s5OW0, &so85R, &sx4DU, &sPV7L, &sWc8m, &sCIbo)
@@ -1075,7 +1078,7 @@ var mjBtB = l(&s2JFk, &srNgn, &slr5r, &se1ZX, &s6XvJ, &sDu9W, &suBtt)
 var mvmPO = l(&soOx1)
 var mHtjp = l(&sGWD0)
 var mfOZC = l(&sxK3b, &sHVep)
-var mKAr0 = l(&s7wfh, &skEjM, &sxrZl, &swCwV, &sXpC1)
+var mKAr0 = l(&s7wfh, &skEjM, &sxrZl, &sJOaM, &swCwV, &sXpC1)
 var mf1Hv = l(&s59y0)
 var mouda = l(&s8uRG)
 var mOTng = l(&sJzFZ)
@@ -1107,7 +1110,7 @@ var mBDZP = l(&sV79x, &sLJMS, &sZjFg)
 var mWOVu = l(&sPko9)
 var m6t4T = l(&sfILH, &stmRM, &s6QIN, &sRIKs, &soBPU, &sAONo, &s6zHD, &s5vTv)
 var mYOYT = l(&sGNkY, &sKG2m)
-var mq32Z = l(&spMKp, &sXr29, &ssEVk, &sKu7S, &sQqAU, &slTLH)
+var mq32Z = lh(&hq32Z, &spMKp, &sXr29, &ssEVk, &sKu7S, &sQqAU, &slTLH, &sXMb7, &snTHq, &sxWo9, &s0lLG)
 var mbkv7 = l(&s7Aqc, &sJID4)
 var mNmxt = l(&s0z3P, &s3Djm, &sQeco, &sj5M0)
 var mZcVj = l(&scCR2, &sMwei)
@@ -1117,30 +1120,30 @@ var mKmV6 = l(&swOqb, &sbVcC, &sKpNR, &sArWG, &sziBn)
 var mF7hf = l(&sIVEC, &sBSoj)
 var mtWya = l(&sLtud, &stI6d, &sYQsU)
 var mtSbx = l(&s2wdc, &sHlr5)
-var mFdLZ = l(&sjMcz, &sLFVy, &shuR9, &s3y3h, &smzBr)
+var mFdLZ = l(&sjMcz, &sLFVy, &shuR9, &s3y3h, &smzBr, &suENg)
 var mAWUk = l(&s0Wj1, &sgYQz)
 var moLeK = l(&sooiP, &so055, &sEsxG, &ssWVT, &soluF, &sgOcq, &sBhxp, &suLA9)
 var mdbOF = l(&s2GLW, &sjo5v)
-var mqUVW = l(&sZwg1, &sY44q)
-var mw6ri = l(&siVWv, &scRgb)
+var mqUVW = l(&sZwg1, &sY44q, &sKUjh)
+var mw6ri = l(&siVWv, &scRgb, &seKbk)
 var mkbba = l(&sWU6U)
-var mJ4yn = l(&s59Pq, &sCTgO)
-var mwbmo = l(&sRIGp, &s5oJd)
-var mEuy4 = l(&sHmWV, &s7ybF, &s5y7x)
-var m1A9Y = l(&swdeV, &smwsv)
+var mJ4yn = l(&s59Pq, &sCTgO, &ssQuZ)
+var mwbmo = l(&sRIGp, &s5oJd, &sbyYh)
+var mEuy4 = l(&sHmWV, &s7ybF, &s5y7x, &s6Pjl)
+var m1A9Y = l(&swdeV, &smwsv, &sTwdh)
 var mNlPV = l(&smerV, &sbtN0, &sGJre, &sGZgB)
 var meoK5 = l(&skztp, &soUGZ)
 var m9Fne = l(&sBD3s)
 var mUVsm = l(&sjsvC)
-var mV4g9 = l(&skhDC, &sMnm3, &s7II1, &ssdFW)
+var mV4g9 = l(&skhDC, &sMnm3, &s7II1, &ssdFW, &svM56)
 var moL8L = l(&sRwRe, &sCybW, &s0MP7, &sF1fL)
 var ma0O4 = l(&snuYk)
 var mzDOn = l(&sHNKO, &s6lUW, &smlet, &sEDG1, &s7BAi, &sGIj6)
-var mzRdv = l(&seQyn, &sn1Py)
+var mzRdv = l(&seQyn, &sn1Py, &s59EB)
 var mkZtg = l(&si4qU, &sIaLS, &sDDAq, &s7RoP, &srYzZ, &sipNW, &sxZKh, &s0HEL)
 var mdQqU = l(&seqe2, &sHJGq)
 var m5kjO = l(&sbnta, &seD5D, &s9YKr)
-var mlvmb = l(&sqI9e, &sXCsH)
+var mlvmb = l(&sqI9e, &sXCsH, &sVb38)
 var mCmlB = lh(&hCmlB, &sfBCx, &sAo9S, &sG9Fq, &sr40D, &ssM7N, &sPkYe, &sNKeR, &sDq4C, &sqcuE, &seScC, &saESS, &sL4qc, &sKr0X)
 var mhSds = l(&slVw5, &sCTbZ, &sPBOw)
 var muiDm = l(&sMbm8, &spJf8)
@@ -1163,18 +1166,18 @@ var mljp5 = l(&sfioN, &stz2y, &sGE8p, &sT8Cs, &shWm5)
 var mY30p = l(&s3C4N, &snTcS)
 var meAMR = l(&ssBbN, &sSpbV, &suIY1, &sEt3T, &s1khI, &srKmg, &syd1p)
 var m997N = l(&s8p1T, &svb72, &s8EiB)
-var mlYkS = l(&scvA4, &sP4Zk, &sphzw, &sexKY, &siX6Q)
+var mlYkS = l(&scvA4, &sP4Zk, &sphzw, &sexKY, &siX6Q, &spWTt)
 var m9UbB = l(&s2gne, &sSieo)
 var m93md = l(&s953b, &sPnkL, &sLqeU, &sq65L, &sNgee, &sJktM)
 var mHpCO = l(&slf6x, &sTwZT)
 var mHL0K = l(&sAU1C, &s38Ee)
-var mM6k9 = l(&s8Fre, &sc421, &sZjYt, &sZkqy)
-var mNdPu = l(&sPPIz, &s1RI6, &sX9gH, &sjjzf, &sxxuu)
-var msJie = l(&sKfN1, &s9wp4, &stBZ0, &s7zTj, &sbAdU)
-var m7JpG = l(&sUPxt, &sCiZS, &sgcpA, &sQUm6)
-var mb63Q = l(&sjw4A, &s4yaX, &sgDX6, &sYjGF, &sFrU7)
+var mM6k9 = l(&s8Fre, &sc421, &sZjYt, &sZkqy, &sxY0t, &sTtqO, &smpjz, &smhVo)
+var mNdPu = l(&sPPIz, &s1RI6, &sX9gH, &sjjzf, &sxxuu, &sM0IM)
+var msJie = l(&sKfN1, &s9wp4, &stBZ0, &s7zTj, &sbAdU, &sC6fP)
+var m7JpG = l(&sUPxt, &sCiZS, &sgcpA, &sQUm6, &segAz)
+var mb63Q = l(&sjw4A, &s4yaX, &sgDX6, &sYjGF, &sFrU7, &sjjYz)
 var mleFH = l(&s1o6O, &sZebA, &skSde, &sYv9W, &sawFi, &sRAX8, &sHqws, &s0KY7)
-var mgJlJ = lh(&hgJlJ, &s1Hb0, &soU8G, &sr9F6, &sSQKu, &s6aaW, &sjkC9, &sYRPX, &skG4N, &sSRip)
+var mgJlJ = lh(&hgJlJ, &s1Hb0, &soU8G, &sr9F6, &sSQKu, &s6aaW, &sjkC9, &sYRPX, &skG4N, &sSRip, &sR5ng)
 
 var hMpdw = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 2, 0, 6, 0, 0, 1, 0, 0, 0, 5, 0, 8, 9, 4, 0, 7, 0, 0, 0, 0, 0, 0, 3,
@@ -1184,12 +1187,16 @@ var hUQLR = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 7, 1, 2, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 8, 3, 0,
 	4, 9, 5, 10, 0, 0, 0, 0,
 }}
+var hq32Z = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	4, 0, 0, 0, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 7, 0, 0, 0, 1, 9, 0,
+	0, 8, 0, 2, 0, 5, 0, 0,
+}}
 var hCmlB = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 11, 0, 0, 8, 2, 12, 0, 0, 1, 6, 0, 5, 0, 0, 13, 0, 0,
 	0, 3, 9, 7, 10, 0, 0, 0,
 }}
 var hgJlJ = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 9, 8, 0, 0, 5,
+	0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 9, 8, 0, 10, 5,
 	0, 6, 0, 0, 0, 0, 7, 1,
 }}
 
@@ -1370,6 +1377,7 @@ var shWSZ = f("message", &pString, nil, nil, ks, &ehWSZ)
 var s8JA1 = s(&i8JA1, nil, nil, ks, &e8JA1)
 var sNTQp = s(&iNTQp, &mNTQp, nil, kT, &eNTQp)
 var sG1oa = f("id", &i8JA1, nil, nil, ks, &eG1oa)
+var sdh6Q = f("name", &ijSKf, nil, nil, ks, &edh6Q)
 var se1Ho = s(&ie1Ho, &me1Ho, nil, kL, &ee1Ho)
 var stLWE = f("member", &iNTQp, &mNTQp, nil, kT, &etLWE)
 var sjSKf = s(&ijSKf, nil, nil, ks, &ejSKf)
@@ -1479,6 +1487,7 @@ var slN67 = f("fields", &i2bHu, &m2bHu, nil, kL, &elN67)
 var syfTH = s(&iyfTH, nil, nil, ks, &eyfTH)
 var s03ex = s(&i03ex, &m03ex, nil, kT, &e03ex)
 var sPR60 = f("id", &iyfTH, nil, nil, ks, &ePR60)
+var si19Q = f("name", &isd5f, nil, nil, ks, &ei19Q)
 var s9q8N = s(&i9q8N, &m9q8N, nil, kL, &e9q8N)
 var s8DJz = f("member", &i03ex, &m03ex, nil, kT, &e8DJz)
 var s16Xl = s(&i16Xl, &m16Xl, nil, kU, &e16Xl)
@@ -1486,6 +1495,7 @@ var szF2F = f("id", &iyfTH, nil, nil, ks, &ezF2F)
 var s2h6S = f("name", &isd5f, nil, nil, ks, &e2h6S)
 var sF548 = s(&iF548, &mF548, nil, kT, &eF548)
 var sIGuO = f("id", &iyfTH, nil, nil, ks, &eIGuO)
+var syOCT = f("name", &isd5f, nil, nil, ks, &eyOCT)
 var s2bHu = s(&i2bHu, &m2bHu, nil, kL, &e2bHu)
 var sCK4G = f("member", &iF548, &mF548, nil, kT, &eCK4G)
 var ssd5f = s(&isd5f, nil, nil, ks, &esd5f)
@@ -1526,6 +1536,7 @@ var sif2j = s(&iif2j, nil, nil, ks, &eif2j)
 var scIdh = s(&icIdh, &mcIdh, nil, kT, &ecIdh)
 var sMFzG = f("id", &iyfTH, nil, nil, ks, &eMFzG)
 var sC2J1 = f("value", &iA3nn, &mA3nn, nil, kU, &eC2J1)
+var sqDNj = f("name", &isd5f, nil, nil, ks, &eqDNj)
 var sloox = s(&iloox, &mloox, nil, kT, &eloox)
 var sNgym = f("fieldIdentifier", &i16Xl, &m16Xl, nil, kU, &eNgym)
 var srIUg = f("value", &iA3nn, &mA3nn, nil, kU, &erIUg)
@@ -1570,6 +1581,7 @@ var s6mOO = s(&i6mOO, &m6mOO, nil, kT, &e6mOO)
 var sClAS = f("defaultValue", &pBoolean, nil, nil, kz, &eClAS)
 var sc6Qc = f("conditions", &iSWRJ, &mSWRJ, nil, kL, &ec6Qc)
 var scfEL = s(&icfEL, nil, nil, ks, &ecfEL)
+var sEMJz = s(&iEMJz, nil, nil, ks, &eEMJz)
 var sw1MU = s(&iw1MU, &mw1MU, &t53, kT, &ew1MU)
 var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
 var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t54, ki, &eYgVK)
@@ -1577,6 +1589,7 @@ var sveR3 = s(&iveR3, nil, &t49, kt, &eveR3)
 var sedaE = s(&iedaE, nil, nil, ks, &eedaE)
 var syHkj = s(&iyHkj, &myHkj, nil, kT, &eyHkj)
 var sYBwP = f("defaultLayout", &iIQwW, nil, nil, ks, &eYBwP)
+var sKtfo = f("defaultLayoutName", &idRfG, nil, nil, ks, &eKtfo)
 var sutSa = s(&iutSa, &mutSa, nil, kU, &eutSa)
 var spNX7 = f("basic", &iUimF, &mUimF, nil, kT, &epNX7)
 var sIQwW = s(&iIQwW, nil, nil, ks, &eIQwW)
@@ -1656,6 +1669,7 @@ var sgIrO = f("defaultValue", &pBoolean, nil, nil, kz, &egIrO)
 var s7g57 = f("conditions", &iSWRJ, &mSWRJ, nil, kL, &e7g57)
 var sD15r = s(&iD15r, &mD15r, nil, kT, &eD15r)
 var s6pBv = f("fieldId", &iyfTH, nil, nil, ks, &e6pBv)
+var sa2t8 = f("name", &isd5f, nil, nil, ks, &ea2t8)
 var sjLgR = s(&ijLgR, &mjLgR, nil, kL, &ejLgR)
 var sB8vA = f("member", &iD15r, &mD15r, nil, kT, &eB8vA)
 var svunP = s(&ivunP, &mvunP, &t55, kT, &evunP)
@@ -1722,6 +1736,7 @@ var sKAr0 = s(&iKAr0, &mKAr0, nil, kT, &eKAr0)
 var s7wfh = f("name", &igWcF, nil, &t57, ks, &e7wfh)
 var skEjM = f("type", &iytbb, nil, nil, ks, &ekEjM)
 var sxrZl = f("fieldId", &iyfTH, nil, nil, ks, &exrZl)
+var sJOaM = f("fieldName", &isd5f, nil, nil, ks, &eJOaM)
 var swCwV = f("targetFieldValues", &iHtjp, &mHtjp, nil, kL, &ewCwV)
 var sXpC1 = f("targetSlaMinutes", &i01gv, nil, nil, kl, &eXpC1)
 var sf1Hv = s(&if1Hv, &mf1Hv, nil, kU, &ef1Hv)
@@ -1839,6 +1854,10 @@ var ssEVk = f("fields", &iYWvp, &mYWvp, nil, kL, &esEVk)
 var sKu7S = f("clientToken", &pString, nil, nil, ks, &eKu7S)
 var sQqAU = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eQqAU)
 var slTLH = f("tags", &il7I2, &ml7I2, nil, kM, &elTLH)
+var sXMb7 = f("customerId", &iBddw, nil, nil, ks, &eXMb7)
+var snTHq = f("title", &iiKQW, nil, &t57, ks, &enTHq)
+var sxWo9 = f("status", &iPpp1, nil, nil, ks, &exWo9)
+var s0lLG = f("templateName", &ikExS, nil, nil, ks, &e0lLG)
 var sbkv7 = s(&ibkv7, &mbkv7, nil, kT, &ebkv7)
 var s7Aqc = f("caseId", &it89U, nil, nil, ks, &e7Aqc)
 var sJID4 = f("caseArn", &iXV18, nil, nil, ks, &eJID4)
@@ -1878,6 +1897,7 @@ var sLFVy = f("caseId", &it89U, nil, &t60, ks, &eLFVy)
 var shuR9 = f("type", &iScTK, nil, nil, ks, &ehuR9)
 var s3y3h = f("content", &isznD, &msznD, nil, kU, &e3y3h)
 var smzBr = f("performedBy", &iW6rI, &mW6rI, nil, kU, &emzBr)
+var suENg = f("identifierType", &iEMJz, nil, &t61, ks, &euENg)
 var sAWUk = s(&iAWUk, &mAWUk, nil, kT, &eAWUk)
 var s0Wj1 = f("relatedItemId", &iuR80, nil, nil, ks, &e0Wj1)
 var sgYQz = f("relatedItemArn", &inS7Y, nil, nil, ks, &egYQz)
@@ -1896,10 +1916,12 @@ var sjo5v = f("templateArn", &iLgdn, nil, nil, ks, &ejo5v)
 var sqUVW = s(&iqUVW, &mqUVW, nil, kT, &eqUVW)
 var sZwg1 = f("domainId", &i3z67, nil, &t60, ks, &eZwg1)
 var sY44q = f("caseId", &it89U, nil, &t60, ks, &eY44q)
+var sKUjh = f("identifierType", &iEMJz, nil, &t61, ks, &eKUjh)
 var sE9r5 = s(&iE9r5, nil, nil, kT, &eE9r5)
 var sw6ri = s(&iw6ri, &mw6ri, nil, kT, &ew6ri)
 var siVWv = f("domainId", &i3z67, nil, &t60, ks, &eiVWv)
 var scRgb = f("caseRuleId", &i8JA1, nil, &t60, ks, &ecRgb)
+var seKbk = f("identifierType", &iEMJz, nil, &t61, ks, &eeKbk)
 var svSTI = s(&ivSTI, nil, nil, kT, &evSTI)
 var skbba = s(&ikbba, &mkbba, nil, kT, &ekbba)
 var sWU6U = f("domainId", &i3z67, nil, &t60, ks, &eWU6U)
@@ -1907,19 +1929,23 @@ var sM4bT = s(&iM4bT, nil, nil, kT, &eM4bT)
 var sJ4yn = s(&iJ4yn, &mJ4yn, nil, kT, &eJ4yn)
 var s59Pq = f("domainId", &i3z67, nil, &t60, ks, &e59Pq)
 var sCTgO = f("fieldId", &iyfTH, nil, &t60, ks, &eCTgO)
+var ssQuZ = f("identifierType", &iEMJz, nil, &t61, ks, &esQuZ)
 var suQxY = s(&iuQxY, nil, nil, kT, &euQxY)
 var swbmo = s(&iwbmo, &mwbmo, nil, kT, &ewbmo)
 var sRIGp = f("domainId", &i3z67, nil, &t60, ks, &eRIGp)
 var s5oJd = f("layoutId", &iIQwW, nil, &t60, ks, &e5oJd)
+var sbyYh = f("identifierType", &iEMJz, nil, &t61, ks, &ebyYh)
 var ssVLc = s(&isVLc, nil, nil, kT, &esVLc)
 var sEuy4 = s(&iEuy4, &mEuy4, nil, kT, &eEuy4)
 var sHmWV = f("domainId", &i3z67, nil, &t60, ks, &eHmWV)
 var s7ybF = f("caseId", &it89U, nil, &t60, ks, &e7ybF)
 var s5y7x = f("relatedItemId", &iuR80, nil, &t60, ks, &e5y7x)
+var s6Pjl = f("identifierType", &iEMJz, nil, &t61, ks, &e6Pjl)
 var sBjCV = s(&iBjCV, nil, nil, kT, &eBjCV)
 var s1A9Y = s(&i1A9Y, &m1A9Y, nil, kT, &e1A9Y)
 var swdeV = f("domainId", &i3z67, nil, &t60, ks, &ewdeV)
 var smwsv = f("templateId", &iMpzX, nil, &t60, ks, &emwsv)
+var sTwdh = f("identifierType", &iEMJz, nil, &t61, ks, &eTwdh)
 var szBiN = s(&izBiN, nil, nil, kT, &ezBiN)
 var sNlPV = s(&iNlPV, &mNlPV, nil, kT, &eNlPV)
 var smerV = f("caseId", &it89U, nil, &t60, ks, &emerV)
@@ -1938,6 +1964,7 @@ var skhDC = f("caseId", &it89U, nil, &t60, ks, &ekhDC)
 var sMnm3 = f("domainId", &i3z67, nil, &t60, ks, &eMnm3)
 var s7II1 = f("fields", &i9q8N, &m9q8N, nil, kL, &e7II1)
 var ssdFW = f("nextToken", &iEW8R, nil, nil, ks, &esdFW)
+var svM56 = f("identifierType", &iEMJz, nil, &t61, ks, &evM56)
 var soL8L = s(&ioL8L, &moL8L, nil, kT, &eoL8L)
 var sRwRe = f("fields", &iYWvp, &mYWvp, nil, kL, &eRwRe)
 var sCybW = f("templateId", &iMpzX, nil, nil, ks, &eCybW)
@@ -1955,6 +1982,7 @@ var sGIj6 = f("tags", &ioKcR, &moKcR, nil, kM, &eGIj6)
 var szRdv = s(&izRdv, &mzRdv, nil, kT, &ezRdv)
 var seQyn = f("domainId", &i3z67, nil, &t60, ks, &eeQyn)
 var sn1Py = f("layoutId", &iIQwW, nil, &t60, ks, &en1Py)
+var s59EB = f("identifierType", &iEMJz, nil, &t61, ks, &e59EB)
 var skZtg = s(&ikZtg, &mkZtg, nil, kT, &ekZtg)
 var si4qU = f("layoutId", &iIQwW, nil, nil, ks, &ei4qU)
 var sIaLS = f("layoutArn", &iedaE, nil, nil, ks, &eIaLS)
@@ -1974,6 +2002,7 @@ var s9YKr = f("secondaryCaseIds", &itERA, &mtERA, nil, kL, &e9YKr)
 var slvmb = s(&ilvmb, &mlvmb, nil, kT, &elvmb)
 var sqI9e = f("domainId", &i3z67, nil, &t60, ks, &eqI9e)
 var sXCsH = f("templateId", &iMpzX, nil, &t60, ks, &eXCsH)
+var sVb38 = f("identifierType", &iEMJz, nil, &t61, ks, &eVb38)
 var sCmlB = s(&iCmlB, &mCmlB, nil, kT, &eCmlB)
 var sfBCx = f("templateId", &iMpzX, nil, nil, ks, &efBCx)
 var sAo9S = f("templateArn", &iLgdn, nil, nil, ks, &eAo9S)
@@ -1990,8 +2019,8 @@ var sL4qc = f("rules", &iXopT, &mXopT, nil, kL, &eL4qc)
 var sKr0X = f("tagPropagationConfigurations", &isfU6, &msfU6, nil, kL, &eKr0X)
 var shSds = s(&ihSds, &mhSds, nil, kT, &ehSds)
 var slVw5 = f("domainId", &i3z67, nil, &t60, ks, &elVw5)
-var sCTbZ = f("maxResults", &iXYwW, nil, &t61, ki, &eCTbZ)
-var sPBOw = f("nextToken", &iEW8R, nil, &t62, ks, &ePBOw)
+var sCTbZ = f("maxResults", &iXYwW, nil, &t62, ki, &eCTbZ)
+var sPBOw = f("nextToken", &iEW8R, nil, &t63, ks, &ePBOw)
 var suiDm = s(&iuiDm, &muiDm, nil, kT, &euiDm)
 var sMbm8 = f("caseRules", &i9k19, &m9k19, nil, kL, &eMbm8)
 var spJf8 = f("nextToken", &iEW8R, nil, nil, ks, &epJf8)
@@ -2004,31 +2033,31 @@ var sF7c6 = s(&iF7c6, &mF7c6, nil, kT, &eF7c6)
 var s9toz = f("cases", &i83rh, &m83rh, nil, kL, &e9toz)
 var swLMB = f("nextToken", &iEW8R, nil, nil, ks, &ewLMB)
 var sigLE = s(&iigLE, &migLE, nil, kT, &eigLE)
-var sUzVT = f("maxResults", &iXYwW, nil, &t61, ki, &eUzVT)
-var sAWZj = f("nextToken", &iEW8R, nil, &t62, ks, &eAWZj)
+var sUzVT = f("maxResults", &iXYwW, nil, &t62, ki, &eUzVT)
+var sAWZj = f("nextToken", &iEW8R, nil, &t63, ks, &eAWZj)
 var sVsng = s(&iVsng, &mVsng, nil, kT, &eVsng)
 var saVoT = f("domains", &ivdM4, &mvdM4, nil, kL, &eaVoT)
 var slzsa = f("nextToken", &iEW8R, nil, nil, ks, &elzsa)
 var sj0PL = s(&ij0PL, &mj0PL, nil, kT, &ej0PL)
 var s3Ib8 = f("domainId", &i3z67, nil, &t60, ks, &e3Ib8)
 var siy09 = f("fieldId", &iyfTH, nil, &t60, ks, &eiy09)
-var s0vX7 = f("maxResults", &iXYwW, nil, &t61, ki, &e0vX7)
-var sGwYj = f("nextToken", &iEW8R, nil, &t62, ks, &eGwYj)
-var s1sq6 = f("values", &itv9n, &mtv9n, &t63, kL, &e1sq6)
+var s0vX7 = f("maxResults", &iXYwW, nil, &t62, ki, &e0vX7)
+var sGwYj = f("nextToken", &iEW8R, nil, &t63, ks, &eGwYj)
+var s1sq6 = f("values", &itv9n, &mtv9n, &t64, kL, &e1sq6)
 var siDCP = s(&iiDCP, &miDCP, nil, kT, &eiDCP)
 var sFFO6 = f("options", &iCCFv, &mCCFv, nil, kL, &eFFO6)
 var sz0F7 = f("nextToken", &iEW8R, nil, nil, ks, &ez0F7)
 var ssO1k = s(&isO1k, &msO1k, nil, kT, &esO1k)
 var sGREX = f("domainId", &i3z67, nil, &t60, ks, &eGREX)
-var slmc1 = f("maxResults", &iXYwW, nil, &t61, ki, &elmc1)
-var se0YN = f("nextToken", &iEW8R, nil, &t62, ks, &ee0YN)
+var slmc1 = f("maxResults", &iXYwW, nil, &t62, ki, &elmc1)
+var se0YN = f("nextToken", &iEW8R, nil, &t63, ks, &ee0YN)
 var sjbtM = s(&ijbtM, &mjbtM, nil, kT, &ejbtM)
 var sSgGH = f("fields", &idvuS, &mdvuS, nil, kL, &eSgGH)
 var slK31 = f("nextToken", &iEW8R, nil, nil, ks, &elK31)
 var s9NCv = s(&i9NCv, &m9NCv, nil, kT, &e9NCv)
 var siqj8 = f("domainId", &i3z67, nil, &t60, ks, &eiqj8)
-var s5mXA = f("maxResults", &iXYwW, nil, &t61, ki, &e5mXA)
-var sUwur = f("nextToken", &iEW8R, nil, &t62, ks, &eUwur)
+var s5mXA = f("maxResults", &iXYwW, nil, &t62, ki, &e5mXA)
+var sUwur = f("nextToken", &iEW8R, nil, &t63, ks, &eUwur)
 var sb0bn = s(&ib0bn, &mb0bn, nil, kT, &eb0bn)
 var sp9qU = f("layouts", &iuFiV, &muFiV, nil, kL, &ep9qU)
 var sUdGS = f("nextToken", &iEW8R, nil, nil, ks, &eUdGS)
@@ -2038,9 +2067,9 @@ var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
 var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
 var sex4v = s(&iex4v, &mex4v, nil, kT, &eex4v)
 var sIiEW = f("domainId", &i3z67, nil, &t60, ks, &eIiEW)
-var sQCuX = f("maxResults", &iXYwW, nil, &t61, ki, &eQCuX)
-var sLaFH = f("nextToken", &iEW8R, nil, &t62, ks, &eLaFH)
-var sSeZj = f("status", &iNyNa, &mNyNa, &t64, kL, &eSeZj)
+var sQCuX = f("maxResults", &iXYwW, nil, &t62, ki, &eQCuX)
+var sLaFH = f("nextToken", &iEW8R, nil, &t63, ks, &eLaFH)
+var sSeZj = f("status", &iNyNa, &mNyNa, &t65, kL, &eSeZj)
 var saDkT = s(&iaDkT, &maDkT, nil, kT, &eaDkT)
 var sdO9H = f("templates", &ifOWT, &mfOWT, nil, kL, &edO9H)
 var satiN = f("nextToken", &iEW8R, nil, nil, ks, &eatiN)
@@ -2075,6 +2104,7 @@ var sP4Zk = f("caseId", &it89U, nil, &t60, ks, &eP4Zk)
 var sphzw = f("maxResults", &pInteger, nil, nil, ki, &ephzw)
 var sexKY = f("nextToken", &iEW8R, nil, nil, ks, &eexKY)
 var siX6Q = f("filters", &ikQZk, &mkQZk, nil, kL, &eiX6Q)
+var spWTt = f("identifierType", &iEMJz, nil, &t61, ks, &epWTt)
 var s9UbB = s(&i9UbB, &m9UbB, nil, kT, &e9UbB)
 var s2gne = f("nextToken", &iEW8R, nil, nil, ks, &e2gne)
 var sSieo = f("relatedItems", &iBVTB, &mBVTB, nil, kL, &eSieo)
@@ -2091,12 +2121,16 @@ var slf6x = f("arn", &ic9eP, nil, &t60, ks, &elf6x)
 var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
 var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
 var sAU1C = f("arn", &ic9eP, nil, &t60, ks, &eAU1C)
-var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t65, kL, &e38Ee)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t66, kL, &e38Ee)
 var sM6k9 = s(&iM6k9, &mM6k9, nil, kT, &eM6k9)
 var s8Fre = f("domainId", &i3z67, nil, &t60, ks, &e8Fre)
 var sc421 = f("caseId", &it89U, nil, &t60, ks, &ec421)
 var sZjYt = f("fields", &iYWvp, &mYWvp, nil, kL, &eZjYt)
 var sZkqy = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eZkqy)
+var sxY0t = f("customerId", &iBddw, nil, nil, ks, &exY0t)
+var sTtqO = f("title", &iiKQW, nil, &t57, ks, &eTtqO)
+var smpjz = f("status", &iPpp1, nil, nil, ks, &empjz)
+var smhVo = f("identifierType", &iEMJz, nil, &t61, ks, &emhVo)
 var sdb2Y = s(&idb2Y, nil, nil, kT, &edb2Y)
 var sNdPu = s(&iNdPu, &mNdPu, nil, kT, &eNdPu)
 var sPPIz = f("domainId", &i3z67, nil, &t60, ks, &ePPIz)
@@ -2104,6 +2138,7 @@ var s1RI6 = f("caseRuleId", &i8JA1, nil, &t60, ks, &e1RI6)
 var sX9gH = f("name", &ijSKf, nil, nil, ks, &eX9gH)
 var sjjzf = f("description", &iRYME, nil, nil, ks, &ejjzf)
 var sxxuu = f("rule", &i0ZMF, &m0ZMF, nil, kU, &exxuu)
+var sM0IM = f("identifierType", &iEMJz, nil, &t61, ks, &eM0IM)
 var sK2Jv = s(&iK2Jv, nil, nil, kT, &eK2Jv)
 var ssJie = s(&isJie, &msJie, nil, kT, &esJie)
 var sKfN1 = f("domainId", &i3z67, nil, &t60, ks, &eKfN1)
@@ -2111,12 +2146,14 @@ var s9wp4 = f("fieldId", &iyfTH, nil, &t60, ks, &e9wp4)
 var stBZ0 = f("name", &isd5f, nil, nil, ks, &etBZ0)
 var s7zTj = f("description", &iZna7, nil, nil, ks, &e7zTj)
 var sbAdU = f("attributes", &iPXvn, &mPXvn, nil, kU, &ebAdU)
+var sC6fP = f("identifierType", &iEMJz, nil, &t61, ks, &eC6fP)
 var sLJ4R = s(&iLJ4R, nil, nil, kT, &eLJ4R)
 var s7JpG = s(&i7JpG, &m7JpG, nil, kT, &e7JpG)
 var sUPxt = f("domainId", &i3z67, nil, &t60, ks, &eUPxt)
 var sCiZS = f("layoutId", &iIQwW, nil, &t60, ks, &eCiZS)
 var sgcpA = f("name", &idRfG, nil, nil, ks, &egcpA)
 var sQUm6 = f("content", &iutSa, &mutSa, nil, kU, &eQUm6)
+var segAz = f("identifierType", &iEMJz, nil, &t61, ks, &eegAz)
 var smL8c = s(&imL8c, nil, nil, kT, &emL8c)
 var sb63Q = s(&ib63Q, &mb63Q, nil, kT, &eb63Q)
 var sjw4A = f("domainId", &i3z67, nil, &t60, ks, &ejw4A)
@@ -2124,6 +2161,7 @@ var s4yaX = f("caseId", &it89U, nil, &t60, ks, &e4yaX)
 var sgDX6 = f("relatedItemId", &iuR80, nil, &t60, ks, &egDX6)
 var sYjGF = f("content", &iHpdK, &mHpdK, nil, kU, &eYjGF)
 var sFrU7 = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eFrU7)
+var sjjYz = f("identifierType", &iEMJz, nil, &t61, ks, &ejjYz)
 var sleFH = s(&ileFH, &mleFH, nil, kT, &eleFH)
 var s1o6O = f("relatedItemId", &iuR80, nil, nil, ks, &e1o6O)
 var sZebA = f("relatedItemArn", &inS7Y, nil, nil, ks, &eZebA)
@@ -2143,6 +2181,7 @@ var sjkC9 = f("requiredFields", &ijLgR, &mjLgR, nil, kL, &ejkC9)
 var sYRPX = f("status", &iZ8k5, nil, nil, ks, &eYRPX)
 var skG4N = f("rules", &iXopT, &mXopT, nil, kL, &ekG4N)
 var sSRip = f("tagPropagationConfigurations", &isfU6, &msfU6, nil, kL, &eSRip)
+var sR5ng = f("identifierType", &iEMJz, nil, &t61, ks, &eR5ng)
 var sK3Yb = s(&iK3Yb, nil, nil, kT, &eK3Yb)
 
 // Members of recursive shapes would make the variables' initializers refer to
@@ -2430,6 +2469,7 @@ var _CaseRuleId = &s8JA1
 
 var CaseRuleIdentifier = &sNTQp
 var CaseRuleIdentifier_id = &sG1oa
+var CaseRuleIdentifier_name = &sdh6Q
 
 var _CaseRuleIdentifierList = &se1Ho
 var _CaseRuleIdentifierList_member = &stLWE
@@ -2592,6 +2632,7 @@ var _FieldId = &syfTH
 
 var FieldIdentifier = &s03ex
 var FieldIdentifier_id = &sPR60
+var FieldIdentifier_name = &si19Q
 
 var _FieldIdentifierList = &s9q8N
 var _FieldIdentifierList_member = &s8DJz
@@ -2602,6 +2643,7 @@ var FieldIdentifierUnion_name = &s2h6S
 
 var FieldItem = &sF548
 var FieldItem_id = &sIGuO
+var FieldItem_name = &syOCT
 
 var _FieldList = &s2bHu
 var _FieldList_member = &sCK4G
@@ -2658,6 +2700,7 @@ var _FieldType = &sif2j
 var FieldValue = &scIdh
 var FieldValue_id = &sMFzG
 var FieldValue_value = &sC2J1
+var FieldValue_name = &sqDNj
 
 var FieldValueInput = &sloox
 var FieldValueInput_fieldIdentifier = &sNgym
@@ -2714,6 +2757,8 @@ var HiddenCaseRule_conditions = &sc6Qc
 
 var _IamPrincipalArn = &scfEL
 
+var _IdentifierType = &sEMJz
+
 var InternalServerException = &sw1MU
 var InternalServerException_message = &sFXmQ
 var InternalServerException_retryAfterSeconds = &sYgVK
@@ -2724,6 +2769,7 @@ var _LayoutArn = &sedaE
 
 var LayoutConfiguration = &syHkj
 var LayoutConfiguration_defaultLayout = &sYBwP
+var LayoutConfiguration_defaultLayoutName = &sKtfo
 
 var LayoutContent = &sutSa
 var LayoutContent_basic = &spNX7
@@ -2835,6 +2881,7 @@ var RequiredCaseRule_conditions = &s7g57
 
 var RequiredField = &sD15r
 var RequiredField_fieldId = &s6pBv
+var RequiredField_name = &sa2t8
 
 var _RequiredFieldList = &sjLgR
 var _RequiredFieldList_member = &sB8vA
@@ -2923,6 +2970,7 @@ var SlaInputConfiguration = &sKAr0
 var SlaInputConfiguration_name = &s7wfh
 var SlaInputConfiguration_type = &skEjM
 var SlaInputConfiguration_fieldId = &sxrZl
+var SlaInputConfiguration_fieldName = &sJOaM
 var SlaInputConfiguration_targetFieldValues = &swCwV
 var SlaInputConfiguration_targetSlaMinutes = &sXpC1
 
@@ -3088,6 +3136,10 @@ var CreateCaseRequest_fields = &ssEVk
 var CreateCaseRequest_clientToken = &sKu7S
 var CreateCaseRequest_performedBy = &sQqAU
 var CreateCaseRequest_tags = &slTLH
+var CreateCaseRequest_customerId = &sXMb7
+var CreateCaseRequest_title = &snTHq
+var CreateCaseRequest_status = &sxWo9
+var CreateCaseRequest_templateName = &s0lLG
 
 var CreateCaseResponse = &sbkv7
 var CreateCaseResponse_caseId = &s7Aqc
@@ -3137,6 +3189,7 @@ var CreateRelatedItemRequest_caseId = &sLFVy
 var CreateRelatedItemRequest_type = &shuR9
 var CreateRelatedItemRequest_content = &s3y3h
 var CreateRelatedItemRequest_performedBy = &smzBr
+var CreateRelatedItemRequest_identifierType = &suENg
 
 var CreateRelatedItemResponse = &sAWUk
 var CreateRelatedItemResponse_relatedItemId = &s0Wj1
@@ -3159,12 +3212,14 @@ var CreateTemplateResponse_templateArn = &sjo5v
 var DeleteCaseRequest = &sqUVW
 var DeleteCaseRequest_domainId = &sZwg1
 var DeleteCaseRequest_caseId = &sY44q
+var DeleteCaseRequest_identifierType = &sKUjh
 
 var DeleteCaseResponse = &sE9r5
 
 var DeleteCaseRuleRequest = &sw6ri
 var DeleteCaseRuleRequest_domainId = &siVWv
 var DeleteCaseRuleRequest_caseRuleId = &scRgb
+var DeleteCaseRuleRequest_identifierType = &seKbk
 
 var DeleteCaseRuleResponse = &svSTI
 
@@ -3176,12 +3231,14 @@ var DeleteDomainResponse = &sM4bT
 var DeleteFieldRequest = &sJ4yn
 var DeleteFieldRequest_domainId = &s59Pq
 var DeleteFieldRequest_fieldId = &sCTgO
+var DeleteFieldRequest_identifierType = &ssQuZ
 
 var DeleteFieldResponse = &suQxY
 
 var DeleteLayoutRequest = &swbmo
 var DeleteLayoutRequest_domainId = &sRIGp
 var DeleteLayoutRequest_layoutId = &s5oJd
+var DeleteLayoutRequest_identifierType = &sbyYh
 
 var DeleteLayoutResponse = &ssVLc
 
@@ -3189,12 +3246,14 @@ var DeleteRelatedItemRequest = &sEuy4
 var DeleteRelatedItemRequest_domainId = &sHmWV
 var DeleteRelatedItemRequest_caseId = &s7ybF
 var DeleteRelatedItemRequest_relatedItemId = &s5y7x
+var DeleteRelatedItemRequest_identifierType = &s6Pjl
 
 var DeleteRelatedItemResponse = &sBjCV
 
 var DeleteTemplateRequest = &s1A9Y
 var DeleteTemplateRequest_domainId = &swdeV
 var DeleteTemplateRequest_templateId = &smwsv
+var DeleteTemplateRequest_identifierType = &sTwdh
 
 var DeleteTemplateResponse = &szBiN
 
@@ -3219,6 +3278,7 @@ var GetCaseRequest_caseId = &skhDC
 var GetCaseRequest_domainId = &sMnm3
 var GetCaseRequest_fields = &s7II1
 var GetCaseRequest_nextToken = &ssdFW
+var GetCaseRequest_identifierType = &svM56
 
 var GetCaseResponse = &soL8L
 var GetCaseResponse_fields = &sRwRe
@@ -3240,6 +3300,7 @@ var GetDomainResponse_tags = &sGIj6
 var GetLayoutRequest = &szRdv
 var GetLayoutRequest_domainId = &seQyn
 var GetLayoutRequest_layoutId = &sn1Py
+var GetLayoutRequest_identifierType = &s59EB
 
 var GetLayoutResponse = &skZtg
 var GetLayoutResponse_layoutId = &si4qU
@@ -3263,6 +3324,7 @@ var GetMergeCasesStatusResponse_secondaryCaseIds = &s9YKr
 var GetTemplateRequest = &slvmb
 var GetTemplateRequest_domainId = &sqI9e
 var GetTemplateRequest_templateId = &sXCsH
+var GetTemplateRequest_identifierType = &sVb38
 
 var GetTemplateResponse = &sCmlB
 var GetTemplateResponse_templateId = &sfBCx
@@ -3388,6 +3450,7 @@ var SearchRelatedItemsRequest_caseId = &sP4Zk
 var SearchRelatedItemsRequest_maxResults = &sphzw
 var SearchRelatedItemsRequest_nextToken = &sexKY
 var SearchRelatedItemsRequest_filters = &siX6Q
+var SearchRelatedItemsRequest_identifierType = &spWTt
 
 var SearchRelatedItemsResponse = &s9UbB
 var SearchRelatedItemsResponse_nextToken = &s2gne
@@ -3416,6 +3479,10 @@ var UpdateCaseRequest_domainId = &s8Fre
 var UpdateCaseRequest_caseId = &sc421
 var UpdateCaseRequest_fields = &sZjYt
 var UpdateCaseRequest_performedBy = &sZkqy
+var UpdateCaseRequest_customerId = &sxY0t
+var UpdateCaseRequest_title = &sTtqO
+var UpdateCaseRequest_status = &smpjz
+var UpdateCaseRequest_identifierType = &smhVo
 
 var UpdateCaseResponse = &sdb2Y
 
@@ -3425,6 +3492,7 @@ var UpdateCaseRuleRequest_caseRuleId = &s1RI6
 var UpdateCaseRuleRequest_name = &sX9gH
 var UpdateCaseRuleRequest_description = &sjjzf
 var UpdateCaseRuleRequest_rule = &sxxuu
+var UpdateCaseRuleRequest_identifierType = &sM0IM
 
 var UpdateCaseRuleResponse = &sK2Jv
 
@@ -3434,6 +3502,7 @@ var UpdateFieldRequest_fieldId = &s9wp4
 var UpdateFieldRequest_name = &stBZ0
 var UpdateFieldRequest_description = &s7zTj
 var UpdateFieldRequest_attributes = &sbAdU
+var UpdateFieldRequest_identifierType = &sC6fP
 
 var UpdateFieldResponse = &sLJ4R
 
@@ -3442,6 +3511,7 @@ var UpdateLayoutRequest_domainId = &sUPxt
 var UpdateLayoutRequest_layoutId = &sCiZS
 var UpdateLayoutRequest_name = &sgcpA
 var UpdateLayoutRequest_content = &sQUm6
+var UpdateLayoutRequest_identifierType = &segAz
 
 var UpdateLayoutResponse = &smL8c
 
@@ -3451,6 +3521,7 @@ var UpdateRelatedItemRequest_caseId = &s4yaX
 var UpdateRelatedItemRequest_relatedItemId = &sgDX6
 var UpdateRelatedItemRequest_content = &sYjGF
 var UpdateRelatedItemRequest_performedBy = &sFrU7
+var UpdateRelatedItemRequest_identifierType = &sjjYz
 
 var UpdateRelatedItemResponse = &sleFH
 var UpdateRelatedItemResponse_relatedItemId = &s1o6O
@@ -3472,6 +3543,7 @@ var UpdateTemplateRequest_requiredFields = &sjkC9
 var UpdateTemplateRequest_status = &sYRPX
 var UpdateTemplateRequest_rules = &skG4N
 var UpdateTemplateRequest_tagPropagationConfigurations = &sSRip
+var UpdateTemplateRequest_identifierType = &sR5ng
 
 var UpdateTemplateResponse = &sK3Yb
 

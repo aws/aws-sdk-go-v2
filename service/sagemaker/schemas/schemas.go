@@ -568,16 +568,25 @@ var eNPrG,
 	ezHCs, ekIgX,
 	ed753, eahwP,
 	eRHhJ, edM6C,
-	eBQdI, eYyBw, eOnyN, e7La5, e2KrX, edrCi, eGJPK, eev6f,
+	eBQdI, eYyBw, eOnyN, e7La5, e2KrX, edrCi, eGJPK, eev6f, eU2Pn, e929u,
+	ewY1h, e6oct, eylZC,
+	epPLQ, eepPk,
 	etv77, eTf5m, evx5c,
 	eSkQ4,
-	evmgH, eBTip, eppaQ,
-	eZYyw, eZJJ7,
+	ej75r,
+	ekyFT, esskG, e3dt4, eXY11, eyNsx, eKoiX,
+	eyXIF, eFMPi,
+	evmgH, eBTip, eppaQ, e3bJW, eoSl6,
+	eZYyw, eZJJ7, eqqlH, eyRjU,
 	eBbjc, egNsO,
 	ebIeO,
-	eZGTV, ewgMR, eh12I, eT3tK, eZzME, eF5So, eLFcn, eXGat,
+	eqvyL,
+	eLwpd, efu7T,
+	eZGTV, ewgMR, eh12I, eT3tK, eZzME, eF5So, eLFcn, eXGat, efdaJ,
 	e3ACD, eDMJa, eorur,
 	eUGva, ex1ZN,
+	e2eQJ, eGC1d, eMDKA, eRmFh, epAP8,
+	eWW0A,
 	e78bx, eYeRN, eUDXs,
 	eSC7G, eqFOX,
 	eYBvt,
@@ -590,9 +599,15 @@ var eNPrG,
 	ehp5L, enBCO, eQMdk, el99I, e24uL, evuTb,
 	eMC36, eQahm,
 	eLGCQ, e0ata,
-	eOhRp, eKRvd, eV0Z6, eMiAC,
+	ej2Gg,
+	eOhRp, eKRvd, eV0Z6, eMiAC, eFRsu, eTEol, elrQP,
 	eVbsS,
 	er4dJ, ek3iT, emxdz, ewbmX,
+	ewMHx,
+	eB2ju,
+	ekLD7, eGwQ1, exuwl,
+	eNuPY, eFAXC,
+	eCUbl, ele8R,
 	eAxCA, eCa8z, eyjry,
 	enO7f, eAnoe, e86uJ,
 	eQZLS, egIfe,
@@ -601,6 +616,23 @@ var eNPrG,
 	eIItB, eaa6K, eYK5O, eqx7p,
 	eZmjQ, ePjRv, eSlkf, euMjb, erhOC,
 	erGDA, ebFhk,
+	eXBGQ, eVaEn, evngV,
+	ey9cU,
+	etbtb, eUOBL,
+	e5TsX,
+	eOJU5,
+	erdiG, e1XJc, eNzfk,
+	enr2U,
+	eDXGp,
+	esygs, eTToG,
+	ehiJL, eg5Yv,
+	eWt6s, euqIU, exuwh,
+	eCOMr, eGEpP, ejBKP, e4vjs, ecsXP, efEXi, eg2WJ, eorNC,
+	ecNRi, eic89, e4cu1, erT02, exNO8, emaOf,
+	eheME, e3ohk,
+	eVGKd, eoMXV, eIfSi, eOFqh, extqp, eeIRS, ep095, eLjBG,
+	ePZMM, eKCe2, eNZZd,
+	eg5GY,
 	efa7v,
 	esxuc,
 	e9ths, evo01,
@@ -1365,6 +1397,7 @@ var eNPrG,
 	epG99, eMZQj, e3b4w,
 	eMslO, esqCU, ehGnI, efO7t,
 	exNUL,
+	e0pdO,
 	efPtJ, ecHW5,
 	eHUnT,
 	eAKW3, eHtv1, eS09W, eaJ1H, eQZ0b, eKucu, edD9f,
@@ -2333,7 +2366,8 @@ var eNPrG,
 	egjcM, eXN26, eDdO5,
 	eUJwt,
 	e7HKT, erZeH, evNwg,
-	eVNxq, eU4N7, ep5IE, eJpQh, e0FMx,
+	eVNxq, eU4N7, ep5IE, eJpQh, e0FMx, ejj4s,
+	e7co3, e4SMt,
 	e16kf, ewSnB,
 	eAfVQ,
 	eZAZC, eornG, e71rh, eUkra, epK7z, ecPBD, eeZGF, eodBd,
@@ -4450,15 +4484,24 @@ var izHCs = n("AIMlReservationArnList")
 var id753 = n("AIModelSource")
 var iRHhJ = n("AIModelSourceS3")
 var iBQdI = n("AIRecommendation")
+var iwY1h = n("AIRecommendationAcceleratorLimit")
+var ipPLQ = n("AIRecommendationAcceleratorLimitList")
 var itv77 = n("AIRecommendationAdapterDetails")
 var iSkQ4 = n("AIRecommendationAllowOptimization")
+var ij75r = n("AIRecommendationClusterArn")
+var ikyFT = n("AIRecommendationClusterConfig")
+var iyXIF = n("AIRecommendationComputeAllowance")
 var ivmgH = n("AIRecommendationComputeSpec")
 var iZYyw = n("AIRecommendationConstraint")
 var iBbjc = n("AIRecommendationConstraintList")
 var ibIeO = n("AIRecommendationCopyCountPerInstance")
+var iqvyL = n("AIRecommendationCostValue")
+var iLwpd = n("AIRecommendationCurrency")
 var iZGTV = n("AIRecommendationDeploymentConfiguration")
 var i3ACD = n("AIRecommendationDeploymentS3Channel")
 var iUGva = n("AIRecommendationDeploymentS3ChannelList")
+var i2eQJ = n("AIRecommendationEstimatedCost")
+var iWW0A = n("AIRecommendationGpuCount")
 var i78bx = n("AIRecommendationInferenceFramework")
 var iSC7G = n("AIRecommendationInferenceSpecification")
 var iYBvt = n("AIRecommendationInstanceCount")
@@ -4471,9 +4514,15 @@ var iQPAb = n("AIRecommendationJobStatus")
 var ihp5L = n("AIRecommendationJobSummary")
 var iMC36 = n("AIRecommendationJobSummaryList")
 var iLGCQ = n("AIRecommendationList")
+var ij2Gg = n("AIRecommendationMeasuredValue")
 var iOhRp = n("AIRecommendationMetric")
 var iVbsS = n("AIRecommendationMinCpuMemoryRequiredInMb")
 var ir4dJ = n("AIRecommendationModelDetails")
+var iwMHx = n("AIRecommendationNamespace")
+var iB2ju = n("AIRecommendationNodeCount")
+var ikLD7 = n("AIRecommendationNodeLimit")
+var iNuPY = n("AIRecommendationNodeLimitList")
+var iCUbl = n("AIRecommendationNodeSelector")
 var iAxCA = n("AIRecommendationOptimizationConfigMap")
 var inO7f = n("AIRecommendationOptimizationDetail")
 var iQZLS = n("AIRecommendationOptimizationDetailList")
@@ -4482,6 +4531,23 @@ var iBbaS = n("AIRecommendationOutputConfig")
 var iIItB = n("AIRecommendationOutputResult")
 var iZmjQ = n("AIRecommendationPerformanceMetric")
 var irGDA = n("AIRecommendationPerformanceTarget")
+var iXBGQ = n("AIRecommendationPriceFilter")
+var iy9cU = n("AIRecommendationPriceFilterField")
+var itbtb = n("AIRecommendationPriceFilterList")
+var i5TsX = n("AIRecommendationPriceFilterValue")
+var iOJU5 = n("AIRecommendationPriceServiceCode")
+var irdiG = n("AIRecommendationPriceSource")
+var inr2U = n("AIRecommendationPriorityName")
+var iDXGp = n("AIRecommendationQueueName")
+var isygs = n("AIRecommendationResourceLimits")
+var ihiJL = n("AIRecommendationRoutingConfig")
+var iWt6s = n("AIRecommendationRoutingStrategy")
+var iCOMr = n("AIRecommendationStat")
+var icNRi = n("AIRecommendationTargetEvaluation")
+var iheME = n("AIRecommendationTargetEvaluationList")
+var iVGKd = n("AIRecommendationTargetEvaluationMetric")
+var iPZMM = n("AIRecommendationTargetResult")
+var ig5GY = n("AIRecommendationTargetValue")
 var ifa7v = n("AIResourceIdentifier")
 var isxuc = n("AIWorkloadConfigArn")
 var i9ths = n("AIWorkloadConfigs")
@@ -5246,6 +5312,7 @@ var iN5dA = n("EvalCriteriaConfigList")
 var ipG99 = n("EvaluationConfig")
 var iMslO = n("EvaluationType")
 var ixNUL = n("EvaluatorArn")
+var i0pdO = n("EventBusName")
 var ifPtJ = n("EventDetails")
 var iHUnT = n("EventId")
 var iAKW3 = n("EventMetadata")
@@ -6215,6 +6282,7 @@ var igjcM = n("PartnerAppArguments")
 var iUJwt = n("PartnerAppArn")
 var i7HKT = n("PartnerAppAuthType")
 var iVNxq = n("PartnerAppConfig")
+var i7co3 = n("PartnerAppEventBridgeConfiguration")
 var i16kf = n("PartnerAppMaintenanceConfig")
 var iAfVQ = n("PartnerAppName")
 var iZAZC = n("PartnerAppStatus")
@@ -7867,14 +7935,20 @@ var m5Zft = l(&sr0PC, &sbYDQ, &sRiIP)
 var mzHCs = l(&skIgX)
 var md753 = l(&sahwP)
 var mRHhJ = l(&sdM6C)
-var mBQdI = l(&sYyBw, &sOnyN, &s7La5, &s2KrX, &sdrCi, &sGJPK, &sev6f)
+var mBQdI = lh(&hBQdI, &sYyBw, &sOnyN, &s7La5, &s2KrX, &sdrCi, &sGJPK, &sev6f, &sU2Pn, &s929u)
+var mwY1h = l(&s6oct, &sylZC)
+var mpPLQ = l(&sepPk)
 var mtv77 = l(&sTf5m, &svx5c)
-var mvmgH = l(&sBTip, &sppaQ)
-var mZYyw = l(&sZJJ7)
+var mkyFT = l(&ssskG, &s3dt4, &sXY11, &syNsx, &sKoiX)
+var myXIF = l(&sFMPi)
+var mvmgH = l(&sBTip, &sppaQ, &s3bJW, &soSl6)
+var mZYyw = l(&sZJJ7, &sqqlH, &syRjU)
 var mBbjc = l(&sgNsO)
-var mZGTV = l(&swgMR, &sh12I, &sT3tK, &sZzME, &sF5So, &sLFcn, &sXGat)
+var mLwpd = l(&sfu7T)
+var mZGTV = l(&swgMR, &sh12I, &sT3tK, &sZzME, &sF5So, &sLFcn, &sXGat, &sfdaJ)
 var m3ACD = l(&sDMJa, &sorur)
 var mUGva = l(&sx1ZN)
+var m2eQJ = l(&sGC1d, &sMDKA, &sRmFh, &spAP8)
 var m78bx = l(&sYeRN, &sUDXs)
 var mSC7G = l(&sqFOX)
 var mwLJz = l(&shvzu, &sAKr1, &s6D6l)
@@ -7885,8 +7959,11 @@ var mQPAb = l(&swMVX, &sreNk, &sXPCC, &sXyCu, &sVuNd)
 var mhp5L = l(&snBCO, &sQMdk, &sl99I, &s24uL, &svuTb)
 var mMC36 = l(&sQahm)
 var mLGCQ = l(&s0ata)
-var mOhRp = l(&sKRvd, &sV0Z6, &sMiAC)
+var mOhRp = l(&sKRvd, &sV0Z6, &sMiAC, &sFRsu, &sTEol, &slrQP)
 var mr4dJ = l(&sk3iT, &smxdz, &swbmX)
+var mkLD7 = l(&sGwQ1, &sxuwl)
+var mNuPY = l(&sFAXC)
+var mCUbl = l(&sle8R)
 var mAxCA = l(&sCa8z, &syjry)
 var mnO7f = l(&sAnoe, &s86uJ)
 var mQZLS = l(&sgIfe)
@@ -7895,6 +7972,17 @@ var mBbaS = l(&ss9Qa, &s8jeC, &sgkSU)
 var mIItB = l(&saa6K, &sYK5O, &sqx7p)
 var mZmjQ = l(&sPjRv, &sSlkf, &suMjb, &srhOC)
 var mrGDA = l(&sbFhk)
+var mXBGQ = l(&sVaEn, &svngV)
+var mtbtb = l(&sUOBL)
+var mrdiG = l(&s1XJc, &sNzfk)
+var msygs = l(&sTToG)
+var mhiJL = l(&sg5Yv)
+var mWt6s = l(&suqIU, &sxuwh)
+var mCOMr = l(&sGEpP, &sjBKP, &s4vjs, &scsXP, &sfEXi, &sg2WJ, &sorNC)
+var mcNRi = l(&sic89, &s4cu1, &srT02, &sxNO8, &smaOf)
+var mheME = l(&s3ohk)
+var mVGKd = l(&soMXV, &sIfSi, &sOFqh, &sxtqp, &seIRS, &sp095, &sLjBG)
+var mPZMM = l(&sKCe2, &sNZZd)
 var m9ths = l(&svo01)
 var mYW53 = l(&s9cBj, &sz4Rl, &s79dQ)
 var m8RRX = l(&sLWqf)
@@ -9061,7 +9149,8 @@ var mSdRd = l(&spEnI)
 var mqiO3 = l(&sBrBj)
 var mgjcM = l(&sXN26, &sDdO5)
 var m7HKT = l(&srZeH, &svNwg)
-var mVNxq = l(&sU4N7, &sp5IE, &sJpQh, &s0FMx)
+var mVNxq = l(&sU4N7, &sp5IE, &sJpQh, &s0FMx, &sjj4s)
+var m7co3 = l(&s4SMt)
 var m16kf = l(&swSnB)
 var mZAZC = l(&sornG, &s71rh, &sUkra, &spK7z, &scPBD, &seZGF, &sodBd)
 var mgI86 = l(&s5R9f)
@@ -10371,6 +10460,10 @@ var mTRvv = l(&sb3y4)
 var mZfUT = l(&skWjD, &sjKWX, &sfKZc, &srPNs, &sZfQZ)
 var mXaNj = l(&saE9P)
 
+var hBQdI = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 0, 0, 0, 0, 9,
+	7, 5, 4, 6, 0, 0, 0, 0,
+}}
 var hWBoe = smithy.MemberHash{Seed: 4505, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 4, 0, 40, 0, 36, 0, 0, 0, 0, 0, 35, 0, 22, 0, 0, 2, 0,
 	0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 32, 24, 31, 30, 28, 3, 0, 44, 0, 0, 0, 0, 0,
@@ -12848,18 +12941,41 @@ var s2KrX = f("DeploymentConfiguration", &iZGTV, &mZGTV, nil, kT, &e2KrX)
 var sdrCi = f("AIBenchmarkJobArn", &isvGC, nil, nil, ks, &edrCi)
 var sGJPK = f("ExpectedPerformance", &ign3y, &mgn3y, nil, kL, &eGJPK)
 var sev6f = f("AdapterDetails", &itv77, &mtv77, nil, kT, &eev6f)
+var sU2Pn = f("TargetEvaluations", &iheME, &mheME, nil, kL, &eU2Pn)
+var s929u = f("EstimatedCost", &i2eQJ, &m2eQJ, nil, kT, &e929u)
+var swY1h = s(&iwY1h, &mwY1h, nil, kT, &ewY1h)
+var s6oct = f("Selector", &iCUbl, &mCUbl, nil, kT, &e6oct)
+var sylZC = f("MaxAcceleratorDevices", &iWW0A, nil, nil, ki, &eylZC)
+var spPLQ = s(&ipPLQ, &mpPLQ, nil, kL, &epPLQ)
+var sepPk = f("member", &iwY1h, &mwY1h, nil, kT, &eepPk)
 var stv77 = s(&itv77, &mtv77, nil, kT, &etv77)
 var sTf5m = f("ModelPackageArns", &iLd4J, &mLd4J, nil, kL, &eTf5m)
 var svx5c = f("S3Uris", &i4Tkf, &m4Tkf, nil, kL, &evx5c)
 var sSkQ4 = s(&iSkQ4, nil, nil, kz, &eSkQ4)
+var sj75r = s(&ij75r, nil, nil, ks, &ej75r)
+var skyFT = s(&ikyFT, &mkyFT, nil, kT, &ekyFT)
+var ssskG = f("ClusterArn", &ij75r, nil, nil, ks, &esskG)
+var s3dt4 = f("Namespace", &iwMHx, nil, nil, ks, &e3dt4)
+var sXY11 = f("QueueName", &iDXGp, nil, nil, ks, &eXY11)
+var syNsx = f("PriorityClassName", &inr2U, nil, nil, ks, &eyNsx)
+var sKoiX = f("ComputeAllowance", &iyXIF, &myXIF, nil, kT, &eKoiX)
+var syXIF = s(&iyXIF, &myXIF, nil, kT, &eyXIF)
+var sFMPi = f("NodeLimits", &iNuPY, &mNuPY, nil, kL, &eFMPi)
 var svmgH = s(&ivmgH, &mvmgH, nil, kT, &evmgH)
 var sBTip = f("InstanceTypes", &ip2mz, &mp2mz, nil, kL, &eBTip)
 var sppaQ = f("CapacityReservationConfig", &iSmzA, &mSmzA, nil, kT, &eppaQ)
+var s3bJW = f("ClusterConfig", &ikyFT, &mkyFT, nil, kT, &e3bJW)
+var soSl6 = f("ResourceLimits", &isygs, &msygs, nil, kT, &eoSl6)
 var sZYyw = s(&iZYyw, &mZYyw, nil, kT, &eZYyw)
 var sZJJ7 = f("Metric", &iOhRp, &mOhRp, nil, ke, &eZJJ7)
+var sqqlH = f("Stat", &iCOMr, &mCOMr, nil, ke, &eqqlH)
+var syRjU = f("Target", &ig5GY, nil, nil, kf, &eyRjU)
 var sBbjc = s(&iBbjc, &mBbjc, nil, kL, &eBbjc)
 var sgNsO = f("member", &iZYyw, &mZYyw, nil, kT, &egNsO)
 var sbIeO = s(&ibIeO, nil, nil, ki, &ebIeO)
+var sqvyL = s(&iqvyL, nil, nil, kx, &eqvyL)
+var sLwpd = s(&iLwpd, &mLwpd, nil, ke, &eLwpd)
+var sfu7T = f("USD", &pUnit, nil, nil, kT, &efu7T)
 var sZGTV = s(&iZGTV, &mZGTV, nil, kT, &eZGTV)
 var swgMR = f("S3", &iUGva, &mUGva, nil, kL, &ewgMR)
 var sh12I = f("ImageUri", &iLdlk, nil, nil, ks, &eh12I)
@@ -12868,11 +12984,18 @@ var sZzME = f("InstanceCount", &iYBvt, nil, nil, ki, &eZzME)
 var sF5So = f("CopyCountPerInstance", &ibIeO, nil, nil, ki, &eF5So)
 var sLFcn = f("EnvironmentVariables", &it7k7, &mt7k7, nil, kM, &eLFcn)
 var sXGat = f("MinCpuMemoryRequiredInMb", &iVbsS, nil, nil, ki, &eXGat)
+var sfdaJ = f("RoutingConfig", &ihiJL, &mhiJL, nil, kT, &efdaJ)
 var s3ACD = s(&i3ACD, &m3ACD, nil, kT, &e3ACD)
 var sDMJa = f("ChannelName", &iZGRr, nil, nil, ks, &eDMJa)
 var sorur = f("Uri", &io8vO, nil, nil, ks, &eorur)
 var sUGva = s(&iUGva, &mUGva, nil, kL, &eUGva)
 var sx1ZN = f("member", &i3ACD, &m3ACD, nil, kT, &ex1ZN)
+var s2eQJ = s(&i2eQJ, &m2eQJ, nil, kT, &e2eQJ)
+var sGC1d = f("HourlyPrice", &iqvyL, nil, nil, kx, &eGC1d)
+var sMDKA = f("CostPerMillionTokens", &iqvyL, nil, nil, kx, &eMDKA)
+var sRmFh = f("Currency", &iLwpd, &mLwpd, nil, ke, &eRmFh)
+var spAP8 = f("PriceSource", &irdiG, &mrdiG, nil, kT, &epAP8)
+var sWW0A = s(&iWW0A, nil, nil, ki, &eWW0A)
 var s78bx = s(&i78bx, &m78bx, nil, ke, &e78bx)
 var sYeRN = f("LMI", &pUnit, nil, nil, kT, &eYeRN)
 var sUDXs = f("VLLM", &pUnit, nil, nil, kT, &eUDXs)
@@ -12951,15 +13074,28 @@ var sMC36 = s(&iMC36, &mMC36, nil, kL, &eMC36)
 var sQahm = f("member", &ihp5L, &mhp5L, nil, kT, &eQahm)
 var sLGCQ = s(&iLGCQ, &mLGCQ, nil, kL, &eLGCQ)
 var s0ata = f("member", &iBQdI, &mBQdI, nil, kT, &e0ata)
+var sj2Gg = s(&ij2Gg, nil, nil, kx, &ej2Gg)
 var sOhRp = s(&iOhRp, &mOhRp, nil, ke, &eOhRp)
 var sKRvd = f("TTFT_MS", &pUnit, nil, nil, kT, &eKRvd)
 var sV0Z6 = f("THROUGHPUT", &pUnit, nil, nil, kT, &eV0Z6)
 var sMiAC = f("COST", &pUnit, nil, nil, kT, &eMiAC)
+var sFRsu = f("REQUEST_LATENCY_MS", &pUnit, nil, nil, kT, &eFRsu)
+var sTEol = f("REQUESTS_PER_SECOND", &pUnit, nil, nil, kT, &eTEol)
+var slrQP = f("COST_PER_MILLION_TOKENS", &pUnit, nil, nil, kT, &elrQP)
 var sVbsS = s(&iVbsS, nil, nil, ki, &eVbsS)
 var sr4dJ = s(&ir4dJ, &mr4dJ, nil, kT, &er4dJ)
 var sk3iT = f("ModelPackageArn", &iqSzX, nil, nil, ks, &ek3iT)
 var smxdz = f("InferenceSpecificationName", &issdi, nil, nil, ks, &emxdz)
 var swbmX = f("InstanceDetails", &iUtHK, &mUtHK, nil, kL, &ewbmX)
+var swMHx = s(&iwMHx, nil, nil, ks, &ewMHx)
+var sB2ju = s(&iB2ju, nil, nil, ki, &eB2ju)
+var skLD7 = s(&ikLD7, &mkLD7, nil, kT, &ekLD7)
+var sGwQ1 = f("Selector", &iCUbl, &mCUbl, nil, kT, &eGwQ1)
+var sxuwl = f("MaxNodes", &iB2ju, nil, nil, ki, &exuwl)
+var sNuPY = s(&iNuPY, &mNuPY, nil, kL, &eNuPY)
+var sFAXC = f("member", &ikLD7, &mkLD7, nil, kT, &eFAXC)
+var sCUbl = s(&iCUbl, &mCUbl, nil, kT, &eCUbl)
+var sle8R = f("InstanceType", &iWBoe, &mWBoe, nil, ke, &ele8R)
 var sAxCA = s(&iAxCA, &mAxCA, nil, kM, &eAxCA)
 var sCa8z = f("key", &iLdlk, nil, nil, ks, &eCa8z)
 var syjry = f("value", &iLdlk, nil, nil, ks, &eyjry)
@@ -12986,6 +13122,54 @@ var suMjb = f("Value", &iLdlk, nil, nil, ks, &euMjb)
 var srhOC = f("Unit", &iLdlk, nil, nil, ks, &erhOC)
 var srGDA = s(&irGDA, &mrGDA, nil, kT, &erGDA)
 var sbFhk = f("Constraints", &iBbjc, &mBbjc, nil, kL, &ebFhk)
+var sXBGQ = s(&iXBGQ, &mXBGQ, nil, kT, &eXBGQ)
+var sVaEn = f("Field", &iy9cU, nil, nil, ks, &eVaEn)
+var svngV = f("Value", &i5TsX, nil, nil, ks, &evngV)
+var sy9cU = s(&iy9cU, nil, nil, ks, &ey9cU)
+var stbtb = s(&itbtb, &mtbtb, nil, kL, &etbtb)
+var sUOBL = f("member", &iXBGQ, &mXBGQ, nil, kT, &eUOBL)
+var s5TsX = s(&i5TsX, nil, nil, ks, &e5TsX)
+var sOJU5 = s(&iOJU5, nil, nil, ks, &eOJU5)
+var srdiG = s(&irdiG, &mrdiG, nil, kT, &erdiG)
+var s1XJc = f("ServiceCode", &iOJU5, nil, nil, ks, &e1XJc)
+var sNzfk = f("Filters", &itbtb, &mtbtb, nil, kL, &eNzfk)
+var snr2U = s(&inr2U, nil, nil, ks, &enr2U)
+var sDXGp = s(&iDXGp, nil, nil, ks, &eDXGp)
+var ssygs = s(&isygs, &msygs, nil, kT, &esygs)
+var sTToG = f("AcceleratorLimits", &ipPLQ, &mpPLQ, nil, kL, &eTToG)
+var shiJL = s(&ihiJL, &mhiJL, nil, kT, &ehiJL)
+var sg5Yv = f("RoutingStrategy", &iWt6s, &mWt6s, nil, ke, &eg5Yv)
+var sWt6s = s(&iWt6s, &mWt6s, nil, ke, &eWt6s)
+var suqIU = f("LEAST_OUTSTANDING_REQUESTS", &pUnit, nil, nil, kT, &euqIU)
+var sxuwh = f("RANDOM", &pUnit, nil, nil, kT, &exuwh)
+var sCOMr = s(&iCOMr, &mCOMr, nil, ke, &eCOMr)
+var sGEpP = f("AVERAGE", &pUnit, nil, nil, kT, &eGEpP)
+var sjBKP = f("P50", &pUnit, nil, nil, kT, &ejBKP)
+var s4vjs = f("P90", &pUnit, nil, nil, kT, &e4vjs)
+var scsXP = f("P95", &pUnit, nil, nil, kT, &ecsXP)
+var sfEXi = f("P99", &pUnit, nil, nil, kT, &efEXi)
+var sg2WJ = f("MAX", &pUnit, nil, nil, kT, &eg2WJ)
+var sorNC = f("MIN", &pUnit, nil, nil, kT, &eorNC)
+var scNRi = s(&icNRi, &mcNRi, nil, kT, &ecNRi)
+var sic89 = f("Metric", &iVGKd, &mVGKd, nil, ke, &eic89)
+var s4cu1 = f("Stat", &iCOMr, &mCOMr, nil, ke, &e4cu1)
+var srT02 = f("Target", &ig5GY, nil, nil, kf, &erT02)
+var sxNO8 = f("Value", &ij2Gg, nil, nil, kx, &exNO8)
+var smaOf = f("Result", &iPZMM, &mPZMM, nil, ke, &emaOf)
+var sheME = s(&iheME, &mheME, nil, kL, &eheME)
+var s3ohk = f("member", &icNRi, &mcNRi, nil, kT, &e3ohk)
+var sVGKd = s(&iVGKd, &mVGKd, nil, ke, &eVGKd)
+var soMXV = f("TTFT_MS", &pUnit, nil, nil, kT, &eoMXV)
+var sIfSi = f("THROUGHPUT", &pUnit, nil, nil, kT, &eIfSi)
+var sOFqh = f("COST", &pUnit, nil, nil, kT, &eOFqh)
+var sxtqp = f("REQUEST_LATENCY_MS", &pUnit, nil, nil, kT, &extqp)
+var seIRS = f("REQUESTS_PER_SECOND", &pUnit, nil, nil, kT, &eeIRS)
+var sp095 = f("COST_PER_MILLION_TOKENS", &pUnit, nil, nil, kT, &ep095)
+var sLjBG = f("CONCURRENCY", &pUnit, nil, nil, kT, &eLjBG)
+var sPZMM = s(&iPZMM, &mPZMM, nil, ke, &ePZMM)
+var sKCe2 = f("MET", &pUnit, nil, nil, kT, &eKCe2)
+var sNZZd = f("NOT_MET", &pUnit, nil, nil, kT, &eNZZd)
+var sg5GY = s(&ig5GY, nil, nil, kf, &eg5GY)
 var sfa7v = s(&ifa7v, nil, nil, ks, &efa7v)
 var ssxuc = s(&isxuc, nil, nil, ks, &esxuc)
 var s9ths = s(&i9ths, &m9ths, nil, kT, &e9ths)
@@ -15789,6 +15973,7 @@ var ssqCU = f("LLMAJ_EVALUATION", &pUnit, nil, nil, kT, &esqCU)
 var shGnI = f("CUSTOM_SCORER_EVALUATION", &pUnit, nil, nil, kT, &ehGnI)
 var sfO7t = f("BENCHMARK_EVALUATION", &pUnit, nil, nil, kT, &efO7t)
 var sxNUL = s(&ixNUL, nil, nil, ks, &exNUL)
+var s0pdO = s(&i0pdO, nil, nil, ks, &e0pdO)
 var sfPtJ = s(&ifPtJ, &mfPtJ, nil, kT, &efPtJ)
 var scHW5 = f("EventMetadata", &iAKW3, &mAKW3, nil, kU, &ecHW5)
 var sHUnT = s(&iHUnT, nil, nil, ks, &eHUnT)
@@ -18955,6 +19140,9 @@ var sU4N7 = f("AdminUsers", &iqiO3, &mqiO3, nil, kL, &eU4N7)
 var sp5IE = f("Arguments", &igjcM, &mgjcM, nil, kM, &ep5IE)
 var sJpQh = f("AssignedGroupPatterns", &iGSgD, &mGSgD, nil, kL, &eJpQh)
 var s0FMx = f("RoleGroupAssignments", &i33F5, &m33F5, nil, kL, &e0FMx)
+var sjj4s = f("EventBridgeConfiguration", &i7co3, &m7co3, nil, kT, &ejj4s)
+var s7co3 = s(&i7co3, &m7co3, nil, kT, &e7co3)
+var s4SMt = f("EventBusName", &i0pdO, nil, nil, ks, &e4SMt)
 var s16kf = s(&i16kf, &m16kf, nil, kT, &e16kf)
 var swSnB = f("MaintenanceWindowStart", &iRH7x, nil, nil, ks, &ewSnB)
 var sAfVQ = s(&iAfVQ, nil, nil, ks, &eAfVQ)
@@ -27897,6 +28085,15 @@ var AIRecommendation_DeploymentConfiguration = &s2KrX
 var AIRecommendation_AIBenchmarkJobArn = &sdrCi
 var AIRecommendation_ExpectedPerformance = &sGJPK
 var AIRecommendation_AdapterDetails = &sev6f
+var AIRecommendation_TargetEvaluations = &sU2Pn
+var AIRecommendation_EstimatedCost = &s929u
+
+var AIRecommendationAcceleratorLimit = &swY1h
+var AIRecommendationAcceleratorLimit_Selector = &s6oct
+var AIRecommendationAcceleratorLimit_MaxAcceleratorDevices = &sylZC
+
+var _AIRecommendationAcceleratorLimitList = &spPLQ
+var _AIRecommendationAcceleratorLimitList_member = &sepPk
 
 var AIRecommendationAdapterDetails = &stv77
 var AIRecommendationAdapterDetails_ModelPackageArns = &sTf5m
@@ -27904,17 +28101,38 @@ var AIRecommendationAdapterDetails_S3Uris = &svx5c
 
 var _AIRecommendationAllowOptimization = &sSkQ4
 
+var _AIRecommendationClusterArn = &sj75r
+
+var AIRecommendationClusterConfig = &skyFT
+var AIRecommendationClusterConfig_ClusterArn = &ssskG
+var AIRecommendationClusterConfig_Namespace = &s3dt4
+var AIRecommendationClusterConfig_QueueName = &sXY11
+var AIRecommendationClusterConfig_PriorityClassName = &syNsx
+var AIRecommendationClusterConfig_ComputeAllowance = &sKoiX
+
+var AIRecommendationComputeAllowance = &syXIF
+var AIRecommendationComputeAllowance_NodeLimits = &sFMPi
+
 var AIRecommendationComputeSpec = &svmgH
 var AIRecommendationComputeSpec_InstanceTypes = &sBTip
 var AIRecommendationComputeSpec_CapacityReservationConfig = &sppaQ
+var AIRecommendationComputeSpec_ClusterConfig = &s3bJW
+var AIRecommendationComputeSpec_ResourceLimits = &soSl6
 
 var AIRecommendationConstraint = &sZYyw
 var AIRecommendationConstraint_Metric = &sZJJ7
+var AIRecommendationConstraint_Stat = &sqqlH
+var AIRecommendationConstraint_Target = &syRjU
 
 var _AIRecommendationConstraintList = &sBbjc
 var _AIRecommendationConstraintList_member = &sgNsO
 
 var _AIRecommendationCopyCountPerInstance = &sbIeO
+
+var _AIRecommendationCostValue = &sqvyL
+
+var AIRecommendationCurrency = &sLwpd
+var AIRecommendationCurrency_USD = &sfu7T
 
 var AIRecommendationDeploymentConfiguration = &sZGTV
 var AIRecommendationDeploymentConfiguration_S3 = &swgMR
@@ -27924,6 +28142,7 @@ var AIRecommendationDeploymentConfiguration_InstanceCount = &sZzME
 var AIRecommendationDeploymentConfiguration_CopyCountPerInstance = &sF5So
 var AIRecommendationDeploymentConfiguration_EnvironmentVariables = &sLFcn
 var AIRecommendationDeploymentConfiguration_MinCpuMemoryRequiredInMb = &sXGat
+var AIRecommendationDeploymentConfiguration_RoutingConfig = &sfdaJ
 
 var AIRecommendationDeploymentS3Channel = &s3ACD
 var AIRecommendationDeploymentS3Channel_ChannelName = &sDMJa
@@ -27931,6 +28150,14 @@ var AIRecommendationDeploymentS3Channel_Uri = &sorur
 
 var _AIRecommendationDeploymentS3ChannelList = &sUGva
 var _AIRecommendationDeploymentS3ChannelList_member = &sx1ZN
+
+var AIRecommendationEstimatedCost = &s2eQJ
+var AIRecommendationEstimatedCost_HourlyPrice = &sGC1d
+var AIRecommendationEstimatedCost_CostPerMillionTokens = &sMDKA
+var AIRecommendationEstimatedCost_Currency = &sRmFh
+var AIRecommendationEstimatedCost_PriceSource = &spAP8
+
+var _AIRecommendationGpuCount = &sWW0A
 
 var AIRecommendationInferenceFramework = &s78bx
 var AIRecommendationInferenceFramework_LMI = &sYeRN
@@ -28022,10 +28249,15 @@ var _AIRecommendationJobSummaryList_member = &sQahm
 var _AIRecommendationList = &sLGCQ
 var _AIRecommendationList_member = &s0ata
 
+var _AIRecommendationMeasuredValue = &sj2Gg
+
 var AIRecommendationMetric = &sOhRp
 var AIRecommendationMetric_TTFT_MS = &sKRvd
 var AIRecommendationMetric_THROUGHPUT = &sV0Z6
 var AIRecommendationMetric_COST = &sMiAC
+var AIRecommendationMetric_REQUEST_LATENCY_MS = &sFRsu
+var AIRecommendationMetric_REQUESTS_PER_SECOND = &sTEol
+var AIRecommendationMetric_COST_PER_MILLION_TOKENS = &slrQP
 
 var _AIRecommendationMinCpuMemoryRequiredInMb = &sVbsS
 
@@ -28033,6 +28265,20 @@ var AIRecommendationModelDetails = &sr4dJ
 var AIRecommendationModelDetails_ModelPackageArn = &sk3iT
 var AIRecommendationModelDetails_InferenceSpecificationName = &smxdz
 var AIRecommendationModelDetails_InstanceDetails = &swbmX
+
+var _AIRecommendationNamespace = &swMHx
+
+var _AIRecommendationNodeCount = &sB2ju
+
+var AIRecommendationNodeLimit = &skLD7
+var AIRecommendationNodeLimit_Selector = &sGwQ1
+var AIRecommendationNodeLimit_MaxNodes = &sxuwl
+
+var _AIRecommendationNodeLimitList = &sNuPY
+var _AIRecommendationNodeLimitList_member = &sFAXC
+
+var AIRecommendationNodeSelector = &sCUbl
+var AIRecommendationNodeSelector_InstanceType = &sle8R
 
 var _AIRecommendationOptimizationConfigMap = &sAxCA
 var _AIRecommendationOptimizationConfigMap_key = &sCa8z
@@ -28067,6 +28313,71 @@ var AIRecommendationPerformanceMetric_Unit = &srhOC
 
 var AIRecommendationPerformanceTarget = &srGDA
 var AIRecommendationPerformanceTarget_Constraints = &sbFhk
+
+var AIRecommendationPriceFilter = &sXBGQ
+var AIRecommendationPriceFilter_Field = &sVaEn
+var AIRecommendationPriceFilter_Value = &svngV
+
+var _AIRecommendationPriceFilterField = &sy9cU
+
+var _AIRecommendationPriceFilterList = &stbtb
+var _AIRecommendationPriceFilterList_member = &sUOBL
+
+var _AIRecommendationPriceFilterValue = &s5TsX
+
+var _AIRecommendationPriceServiceCode = &sOJU5
+
+var AIRecommendationPriceSource = &srdiG
+var AIRecommendationPriceSource_ServiceCode = &s1XJc
+var AIRecommendationPriceSource_Filters = &sNzfk
+
+var _AIRecommendationPriorityName = &snr2U
+
+var _AIRecommendationQueueName = &sDXGp
+
+var AIRecommendationResourceLimits = &ssygs
+var AIRecommendationResourceLimits_AcceleratorLimits = &sTToG
+
+var AIRecommendationRoutingConfig = &shiJL
+var AIRecommendationRoutingConfig_RoutingStrategy = &sg5Yv
+
+var AIRecommendationRoutingStrategy = &sWt6s
+var AIRecommendationRoutingStrategy_LEAST_OUTSTANDING_REQUESTS = &suqIU
+var AIRecommendationRoutingStrategy_RANDOM = &sxuwh
+
+var AIRecommendationStat = &sCOMr
+var AIRecommendationStat_AVERAGE = &sGEpP
+var AIRecommendationStat_P50 = &sjBKP
+var AIRecommendationStat_P90 = &s4vjs
+var AIRecommendationStat_P95 = &scsXP
+var AIRecommendationStat_P99 = &sfEXi
+var AIRecommendationStat_MAX = &sg2WJ
+var AIRecommendationStat_MIN = &sorNC
+
+var AIRecommendationTargetEvaluation = &scNRi
+var AIRecommendationTargetEvaluation_Metric = &sic89
+var AIRecommendationTargetEvaluation_Stat = &s4cu1
+var AIRecommendationTargetEvaluation_Target = &srT02
+var AIRecommendationTargetEvaluation_Value = &sxNO8
+var AIRecommendationTargetEvaluation_Result = &smaOf
+
+var _AIRecommendationTargetEvaluationList = &sheME
+var _AIRecommendationTargetEvaluationList_member = &s3ohk
+
+var AIRecommendationTargetEvaluationMetric = &sVGKd
+var AIRecommendationTargetEvaluationMetric_TTFT_MS = &soMXV
+var AIRecommendationTargetEvaluationMetric_THROUGHPUT = &sIfSi
+var AIRecommendationTargetEvaluationMetric_COST = &sOFqh
+var AIRecommendationTargetEvaluationMetric_REQUEST_LATENCY_MS = &sxtqp
+var AIRecommendationTargetEvaluationMetric_REQUESTS_PER_SECOND = &seIRS
+var AIRecommendationTargetEvaluationMetric_COST_PER_MILLION_TOKENS = &sp095
+var AIRecommendationTargetEvaluationMetric_CONCURRENCY = &sLjBG
+
+var AIRecommendationTargetResult = &sPZMM
+var AIRecommendationTargetResult_MET = &sKCe2
+var AIRecommendationTargetResult_NOT_MET = &sNZZd
+
+var _AIRecommendationTargetValue = &sg5GY
 
 var _AIResourceIdentifier = &sfa7v
 
@@ -31634,6 +31945,8 @@ var EvaluationType_CUSTOM_SCORER_EVALUATION = &shGnI
 var EvaluationType_BENCHMARK_EVALUATION = &sfO7t
 
 var _EvaluatorArn = &sxNUL
+
+var _EventBusName = &s0pdO
 
 var EventDetails = &sfPtJ
 var EventDetails_EventMetadata = &scHW5
@@ -35769,6 +36082,10 @@ var PartnerAppConfig_AdminUsers = &sU4N7
 var PartnerAppConfig_Arguments = &sp5IE
 var PartnerAppConfig_AssignedGroupPatterns = &sJpQh
 var PartnerAppConfig_RoleGroupAssignments = &s0FMx
+var PartnerAppConfig_EventBridgeConfiguration = &sjj4s
+
+var PartnerAppEventBridgeConfiguration = &s7co3
+var PartnerAppEventBridgeConfiguration_EventBusName = &s4SMt
 
 var PartnerAppMaintenanceConfig = &s16kf
 var PartnerAppMaintenanceConfig_MaintenanceWindowStart = &swSnB

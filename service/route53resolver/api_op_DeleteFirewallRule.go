@@ -17,6 +17,10 @@ import (
 //
 // DeleteFirewallRule is the only operation that succeeds against a rule whose
 // Status is CREATION_FAILED .
+//
+// To delete an AutoAllowlist rule, identify it by FirewallThreatProtectionId .
+// Deleting an AutoAllowlist rule also deletes its managed domain list and the
+// domains that you allowed.
 func (c *Client) DeleteFirewallRule(ctx context.Context, params *DeleteFirewallRuleInput, optFns ...func(*Options)) (*DeleteFirewallRuleOutput, error) {
 	if params == nil {
 		params = &DeleteFirewallRuleInput{}
@@ -43,7 +47,8 @@ type DeleteFirewallRuleInput struct {
 	// The ID of the domain list that's used in the rule.
 	FirewallDomainListId *string
 
-	//  The ID that is created for a DNS Firewall Advanced rule.
+	//  The ID that is created for a DNS Firewall Advanced rule. For an AutoAllowlist
+	// rule, use this ID to delete the rule.
 	FirewallThreatProtectionId *string
 
 	//  The DNS query type that the rule you are deleting evaluates. Allowed values

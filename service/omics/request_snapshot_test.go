@@ -3407,6 +3407,7 @@ func TestCheckRequestSnapshot_StartRunBatch(t *testing.T) {
 						"key0": "__Value__",
 					},
 					EngineSettings: document.NewLazyDocument("__Document__"),
+					ParametersUri:  ptr.String("__ParametersUri__"),
 				},
 				{
 					RunSettingId:        ptr.String("__RunSettingId__"),
@@ -3419,6 +3420,7 @@ func TestCheckRequestSnapshot_StartRunBatch(t *testing.T) {
 						"key0": "__Value__",
 					},
 					EngineSettings: document.NewLazyDocument("__Document__"),
+					ParametersUri:  ptr.String("__ParametersUri__"),
 				},
 			},
 		},
@@ -7026,6 +7028,7 @@ func TestUpdateRequestSnapshot_StartRunBatch(t *testing.T) {
 						"key0": "__Value__",
 					},
 					EngineSettings: document.NewLazyDocument("__Document__"),
+					ParametersUri:  ptr.String("__ParametersUri__"),
 				},
 				{
 					RunSettingId:        ptr.String("__RunSettingId__"),
@@ -7038,6 +7041,7 @@ func TestUpdateRequestSnapshot_StartRunBatch(t *testing.T) {
 						"key0": "__Value__",
 					},
 					EngineSettings: document.NewLazyDocument("__Document__"),
+					ParametersUri:  ptr.String("__ParametersUri__"),
 				},
 			},
 		},

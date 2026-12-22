@@ -419,6 +419,7 @@ const (
 	DBClusterGroupStatusDeleting            DBClusterGroupStatus = "deleting"
 	DBClusterGroupStatusModifying           DBClusterGroupStatus = "modifying"
 	DBClusterGroupStatusIncompatibleRestore DBClusterGroupStatus = "incompatible-restore"
+	DBClusterGroupStatusUpgrading           DBClusterGroupStatus = "upgrading"
 )
 
 // Values returns all known values for DBClusterGroupStatus. Note that this can be
@@ -432,6 +433,7 @@ func (DBClusterGroupStatus) Values() []DBClusterGroupStatus {
 		"deleting",
 		"modifying",
 		"incompatible-restore",
+		"upgrading",
 	}
 }
 

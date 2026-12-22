@@ -332,7 +332,7 @@ var eTZpj,
 	enGvN, enQOq,
 	erqVT, e9tSA, e8mgi,
 	eDVC0, eQId8,
-	eaB7o, eAmvq, eRKmN, e6Snm,
+	eaB7o, eAmvq, eRKmN, edn1B, eqP5G, e6Snm,
 	eN68f, eaoNp,
 	e1DPe, e0Phq, ebq1Y,
 	ezanG, ecHpG, elyEF,
@@ -625,6 +625,7 @@ var eTZpj,
 	eYJYX, eRvD7,
 	ekWow, eEZWz,
 	e6UZD, en2yj, eZxuv,
+	eOLju, eKGV3, efKiv, ewjDq, ePCfa, eZxYg, eWWQP, eCgws,
 	ehvZz, eE9We, eTn73, ezAk9, eo5Pb, eIDZc, eQ6Ey, etk63,
 	eUdn1, e4S9G,
 	eEafk, eCQiN, evwR4, elOmF, ecAah, elY4F, eFYov, ewwFi, eZpS1,
@@ -1621,6 +1622,7 @@ var icpK0 = n("StagingDistributionDnsNames")
 var iYJYX = n("StagingDistributionInUse")
 var ikWow = n("StatusCodeList")
 var i6UZD = n("StatusCodes")
+var iOLju = n("StatusReasonCode")
 var ihvZz = n("StreamingDistribution")
 var iUdn1 = n("StreamingDistributionAlreadyExists")
 var iEafk = n("StreamingDistributionConfig")
@@ -2769,7 +2771,7 @@ var m9XcF = l(&sXp2S, &s0m3W, &sl5Bv, &sPRzb)
 var mnGvN = l(&snQOq)
 var mrqVT = l(&s9tSA, &s8mgi)
 var mDVC0 = l(&sQId8)
-var maB7o = l(&sAmvq, &sRKmN, &s6Snm)
+var maB7o = l(&sAmvq, &sRKmN, &sdn1B, &sqP5G, &s6Snm)
 var mN68f = l(&saoNp)
 var m1DPe = l(&s0Phq, &sbq1Y)
 var mzanG = l(&scHpG, &slyEF)
@@ -3042,6 +3044,7 @@ var mcpK0 = l(&srppT, &sat8H)
 var mYJYX = l(&sRvD7)
 var mkWow = l(&sEZWz)
 var m6UZD = l(&sn2yj, &sZxuv)
+var mOLju = l(&sKGV3, &sfKiv, &swjDq, &sPCfa, &sZxYg, &sWWQP, &sCgws)
 var mhvZz = l(&sE9We, &sTn73, &szAk9, &so5Pb, &sIDZc, &sQ6Ey, &stk63)
 var mUdn1 = l(&s4S9G)
 var mEafk = l(&sCQiN, &svwR4, &slOmF, &scAah, &slY4F, &sFYov, &swwFi, &sZpS1)
@@ -4228,6 +4231,8 @@ var sQId8 = f("member", &irqVT, &mrqVT, nil, kT, &eQId8)
 var saB7o = s(&iaB7o, &maB7o, nil, kT, &eaB7o)
 var sAmvq = f("Domain", &i3cUl, nil, nil, ks, &eAmvq)
 var sRKmN = f("Status", &i1DPe, &m1DPe, nil, ke, &eRKmN)
+var sdn1B = f("StatusReasonCode", &iOLju, &mOLju, nil, ke, &edn1B)
+var sqP5G = f("StatusReason", &i3cUl, nil, nil, ks, &eqP5G)
 var s6Snm = f("ServeOn", &iDasz, &mDasz, nil, ke, &e6Snm)
 var sN68f = s(&iN68f, &mN68f, nil, kL, &eN68f)
 var saoNp = f("member", &iaB7o, &maB7o, nil, kT, &eaoNp)
@@ -5112,6 +5117,14 @@ var sEZWz = f("member", &iEd6S, nil, &t233, ki, &eEZWz)
 var s6UZD = s(&i6UZD, &m6UZD, nil, kT, &e6UZD)
 var sn2yj = f("Quantity", &iEd6S, nil, nil, ki, &en2yj)
 var sZxuv = f("Items", &ikWow, &mkWow, nil, kL, &eZxuv)
+var sOLju = s(&iOLju, &mOLju, nil, ke, &eOLju)
+var sKGV3 = f("DomainControlNotEstablished", &pUnit, nil, nil, kT, &eKGV3)
+var sfKiv = f("HttpOnlyNoCoveringCertificate", &pUnit, nil, nil, kT, &efKiv)
+var swjDq = f("HttpOnlyExpiredTenantCertificate", &pUnit, nil, nil, kT, &ewjDq)
+var sPCfa = f("HttpOnlyExpiredDistributionCertificate", &pUnit, nil, nil, kT, &ePCfa)
+var sZxYg = f("HttpsDistributionCertificate", &pUnit, nil, nil, kT, &eZxYg)
+var sWWQP = f("HttpsTenantCertificate", &pUnit, nil, nil, kT, &eWWQP)
+var sCgws = f("NotEvaluated", &pUnit, nil, nil, kT, &eCgws)
 var shvZz = s(&ihvZz, &mhvZz, nil, kT, &ehvZz)
 var sE9We = f("Id", &i3cUl, nil, nil, ks, &eE9We)
 var sTn73 = f("ARN", &i3cUl, nil, nil, ks, &eTn73)
@@ -7362,6 +7375,8 @@ var _DomainList_member = &sQId8
 var DomainResult = &saB7o
 var DomainResult_Domain = &sAmvq
 var DomainResult_Status = &sRKmN
+var DomainResult_StatusReasonCode = &sdn1B
+var DomainResult_StatusReason = &sqP5G
 var DomainResult_ServeOn = &s6Snm
 
 var _DomainResultList = &sN68f
@@ -8538,6 +8553,15 @@ var _StatusCodeList_member = &sEZWz
 var StatusCodes = &s6UZD
 var StatusCodes_Quantity = &sn2yj
 var StatusCodes_Items = &sZxuv
+
+var StatusReasonCode = &sOLju
+var StatusReasonCode_DomainControlNotEstablished = &sKGV3
+var StatusReasonCode_HttpOnlyNoCoveringCertificate = &sfKiv
+var StatusReasonCode_HttpOnlyExpiredTenantCertificate = &swjDq
+var StatusReasonCode_HttpOnlyExpiredDistributionCertificate = &sPCfa
+var StatusReasonCode_HttpsDistributionCertificate = &sZxYg
+var StatusReasonCode_HttpsTenantCertificate = &sWWQP
+var StatusReasonCode_NotEvaluated = &sCgws
 
 var StreamingDistribution = &shvZz
 var StreamingDistribution_Id = &sE9We

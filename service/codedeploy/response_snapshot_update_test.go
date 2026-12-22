@@ -570,6 +570,9 @@ func TestUpdateResponseSnapshot_BatchGetDeploymentGroups(t *testing.T) {
 						types.AutoScalingGroupProcess("Terminate"),
 					},
 				},
+				DeploymentQueue: &types.DeploymentQueue{
+					Status: types.DeploymentQueueStatus("ENABLED"),
+				},
 				TerminationHookEnabled: true,
 			},
 			{
@@ -839,6 +842,9 @@ func TestUpdateResponseSnapshot_BatchGetDeploymentGroups(t *testing.T) {
 						types.AutoScalingGroupProcess("Terminate"),
 						types.AutoScalingGroupProcess("Terminate"),
 					},
+				},
+				DeploymentQueue: &types.DeploymentQueue{
+					Status: types.DeploymentQueueStatus("ENABLED"),
 				},
 				TerminationHookEnabled: true,
 			},
@@ -1568,6 +1574,11 @@ func TestUpdateResponseSnapshot_BatchGetDeployments(t *testing.T) {
 						types.AutoScalingGroupProcess("Terminate"),
 					},
 				},
+				WaitInfo: &types.DeploymentWaitInfo{
+					Reason:                    types.DeploymentWaitReason("TARGET_BUSY"),
+					WaitingBehindDeploymentId: ptr.String("__WaitingBehindDeploymentId__"),
+				},
+				Priority: types.DeploymentPriority("NORMAL"),
 			},
 			{
 				ApplicationName:      ptr.String("__ApplicationName__"),
@@ -1812,6 +1823,11 @@ func TestUpdateResponseSnapshot_BatchGetDeployments(t *testing.T) {
 						types.AutoScalingGroupProcess("Terminate"),
 					},
 				},
+				WaitInfo: &types.DeploymentWaitInfo{
+					Reason:                    types.DeploymentWaitReason("TARGET_BUSY"),
+					WaitingBehindDeploymentId: ptr.String("__WaitingBehindDeploymentId__"),
+				},
+				Priority: types.DeploymentPriority("NORMAL"),
 			},
 		},
 	}
@@ -2493,6 +2509,11 @@ func TestUpdateResponseSnapshot_GetDeployment(t *testing.T) {
 					types.AutoScalingGroupProcess("Terminate"),
 				},
 			},
+			WaitInfo: &types.DeploymentWaitInfo{
+				Reason:                    types.DeploymentWaitReason("TARGET_BUSY"),
+				WaitingBehindDeploymentId: ptr.String("__WaitingBehindDeploymentId__"),
+			},
+			Priority: types.DeploymentPriority("NORMAL"),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.CodeDeploy_20141006)
@@ -2836,6 +2857,9 @@ func TestUpdateResponseSnapshot_GetDeploymentGroup(t *testing.T) {
 					types.AutoScalingGroupProcess("Terminate"),
 					types.AutoScalingGroupProcess("Terminate"),
 				},
+			},
+			DeploymentQueue: &types.DeploymentQueue{
+				Status: types.DeploymentQueueStatus("ENABLED"),
 			},
 			TerminationHookEnabled: true,
 		},

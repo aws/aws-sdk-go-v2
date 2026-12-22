@@ -1674,6 +1674,18 @@
         "com.amazonaws.ssoadmin#Date": {
             "type": "timestamp"
         },
+        "com.amazonaws.ssoadmin#DelegatedAdministratorList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.ssoadmin#AccountId"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1
+                }
+            }
+        },
         "com.amazonaws.ssoadmin#DeleteAccountAssignment": {
             "type": "operation",
             "input": {
@@ -2999,6 +3011,12 @@
                     "target": "smithy.api#Boolean",
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates whether permission sets are enabled for this Identity Center instance.</p>"
+                    }
+                },
+                "DelegatedAdministrators": {
+                    "target": "com.amazonaws.ssoadmin#DelegatedAdministratorList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID of the member account that is registered as the delegated administrator for the IAM Identity Center instance. Identity Center supports one delegated administrator at a time. This field is returned only for an organization instance that has a registered delegated administrator, and only when the caller is the management account or the delegated administrator account.</p>"
                     }
                 }
             },

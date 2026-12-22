@@ -388,8 +388,20 @@ func (d *Decoder) decodeBinary(b []byte, v reflect.Value) error {
 
 	switch v.Type().Elem().Kind() {
 	case reflect.Uint8:
+		if v.Kind() == reflect.Array {
+			// Arrays have a fixed length: copy what fits and zero the
+			// rest, as encoding/json does.
+			for i := 0; i < v.Len(); i++ {
+				var x uint64
+				if i < len(b) {
+					x = uint64(b[i])
+				}
+				v.Index(i).SetUint(x)
+			}
+			break
+		}
 		// Fallback to reflection copy for type aliased of []byte type
-		if v.Kind() != reflect.Array && (v.IsNil() || v.Cap() < len(b)) {
+		if v.IsNil() || v.Cap() < len(b) {
 			v.Set(reflect.MakeSlice(v.Type(), len(b), len(b)))
 		} else if v.Len() != len(b) {
 			v.SetLen(len(b))
@@ -398,10 +410,6 @@ func (d *Decoder) decodeBinary(b []byte, v reflect.Value) error {
 			v.Index(i).SetUint(uint64(b[i]))
 		}
 	default:
-		if v.Kind() == reflect.Array && v.Type().Elem().Kind() == reflect.Uint8 {
-			reflect.Copy(v, reflect.ValueOf(b))
-			break
-		}
 		return &UnmarshalTypeError{Value: "binary", Type: v.Type()}
 	}
 

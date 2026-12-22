@@ -1,3 +1,166 @@
+# Release (2026-12-21)
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/feature/rds/auth`: [v1.7.20](feature/rds/auth/CHANGELOG.md#v1720-2026-12-21)
+  * **Documentation**: Update the developer guide link in the `feature/rds/auth` package documentation.
+* `github.com/aws/aws-sdk-go-v2/service/connecthealth`: [v1.19.0](service/connecthealth/CHANGELOG.md#v1190-2026-12-21)
+  * **Feature**: Amazon Connect Health adds baseSectionsToInclude to CustomTemplate. A custom note template can now keep some or all standard sections of its base template and only give instructions for sections it rewrites or adds.
+* `github.com/aws/aws-sdk-go-v2/service/continuum`: [v1.5.0](service/continuum/CHANGELOG.md#v150-2026-12-21)
+  * **Feature**: Adds optional accessToken to GitHubConfiguration in CreateIntegration for GitHub fine-grained access tokens. Adds optional sourceRepository to GetCodeFinding, ListCodeFindings, GetCodeIssue and ListCodeIssues. Enables tagging for Continuum environments and collectors.
+* `github.com/aws/aws-sdk-go-v2/service/omics`: [v1.64.0](service/omics/CHANGELOG.md#v1640-2026-12-21)
+  * **Feature**: Adds the resourceDigestsUri field to GetRun, a presigned URL to a file that lists the digest of every input of a run started with parametersUri. Adds the parametersUri field to the per-run settings of StartRunBatch, so each run in a batch can read its parameters from a file in Amazon S3.
+* `github.com/aws/aws-sdk-go-v2/service/route53resolver`: [v1.57.3](service/route53resolver/CHANGELOG.md#v1573-2026-12-21)
+  * **Documentation**: Documentation updates for Route 53 Resolver on Outposts and DNS Firewall AutoAllowlist.
+* `github.com/aws/aws-sdk-go-v2/service/securityhub`: [v1.92.0](service/securityhub/CHANGELOG.md#v1920-2026-12-21)
+  * **Feature**: Introducing AWS Security Hub Extended Auto Deployment, which lets you set up an Extended plan partner product and deploy its security capabilities to the accounts in your organization from Security Hub, with deployment status in one place.
+* `github.com/aws/aws-sdk-go-v2/service/securityir`: [v1.23.0](service/securityir/CHANGELOG.md#v1230-2026-12-21)
+  * **Feature**: Update public SDK docs to remove internal comments.
+* `github.com/aws/aws-sdk-go-v2/service/workspaces`: [v1.91.0](service/workspaces/CHANGELOG.md#v1910-2026-12-21)
+  * **Feature**: Adds SelectedSnapshotTimestamp to RestoreWorkspace and RebuildWorkspaces, so customers can restore or rebuild a WorkSpace from a specific snapshot. DescribeWorkspaceSnapshots now returns when each snapshot expires and how it differs from the current WorkSpace.
+
+# Release (2026-12-18)
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/cloudformation`: [v1.90.0](service/cloudformation/CHANGELOG.md#v1900-2026-12-18)
+  * **Feature**: AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results.
+* `github.com/aws/aws-sdk-go-v2/service/coda`: [v1.1.0](service/coda/CHANGELOG.md#v110-2026-12-18)
+  * **Feature**: This release removes the optional Message and StatusReason members from AWS IAM CODA delegation operations and responses. It also removes ExpiresAt from capability grant responses. Use the delegation's ExpiresAt instead.
+* `github.com/aws/aws-sdk-go-v2/service/polly`: [v1.72.0](service/polly/CHANGELOG.md#v1720-2026-12-18)
+  * **Feature**: Added support for the new voices - Gergely (hu-HU), Kieran (en-GB), Lubomir (sk-SK), Maitane (eu-ES), Nick (en-GB), Sadie (en-GB), Spencer (en-GB) and Tereixa (gl-ES). They are available as a Generative voices only.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.301.0](service/sagemaker/CHANGELOG.md#v13010-2026-12-18)
+  * **Feature**: Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster.
+
+# Release (2026-12-17)
+
+## General Highlights
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue`: [v1.21.32](feature/dynamodb/attributevalue/CHANGELOG.md#v12132-2026-12-17)
+  * **Bug Fix**: Fix a panic in `Marshal` when encoding a slice or array whose element type is a named byte type, such as `type myByte byte`.
+  * **Bug Fix**: Fix a panic when unmarshaling a binary attribute into a fixed-size byte array whose length differs from the value's. The bytes that fit are now copied and the rest of the array is zeroed.
+* `github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue`: [v1.20.32](feature/dynamodbstreams/attributevalue/CHANGELOG.md#v12032-2026-12-17)
+  * **Bug Fix**: Fix a panic in `Marshal` when encoding a slice or array whose element type is a named byte type, such as `type myByte byte`.
+  * **Bug Fix**: Fix a panic when unmarshaling a binary attribute into a fixed-size byte array whose length differs from the value's. The bytes that fit are now copied and the rest of the array is zeroed.
+* `github.com/aws/aws-sdk-go-v2/service/cloudfront`: [v1.81.0](service/cloudfront/CHANGELOG.md#v1810-2026-12-17)
+  * **Feature**: CloudFront now returns StatusReasonCode and StatusReason on the domains of a distribution tenant, which explain why a domain is active or inactive and which certificate, if any, CloudFront uses to serve it over HTTPS.
+* `github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs`: [v1.96.0](service/cloudwatchlogs/CHANGELOG.md#v1960-2026-12-17)
+  * **Feature**: Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints.
+* `github.com/aws/aws-sdk-go-v2/service/codedeploy`: [v1.50.0](service/codedeploy/CHANGELOG.md#v1500-2026-12-17)
+  * **Feature**: Adds support for queuing CodeDeploy deployments when a deployment group already has a deployment in progress.
+* `github.com/aws/aws-sdk-go-v2/service/connectcases`: [v1.57.0](service/connectcases/CHANGELOG.md#v1570-2026-12-17)
+  * **Feature**: This release lets you use names in place of IDs for fields, templates, layouts, and case rules, and reference IDs in place of case IDs. CreateCase and UpdateCase now accept top-level title, status, and customerId, GetCase can return all fields, and SLAs can have up to 50 target values.
+* `github.com/aws/aws-sdk-go-v2/service/continuum`: [v1.4.0](service/continuum/CHANGELOG.md#v140-2026-12-17)
+  * **Feature**: Minor model reformatting, no functional change
+* `github.com/aws/aws-sdk-go-v2/service/devopsagent`: [v1.30.0](service/devopsagent/CHANGELOG.md#v1300-2026-12-17)
+  * **Feature**: AWS DevOps Agent is now AWS Ops Agent. This release updates the service name in the SDK and API documentation. Service identifiers, endpoints, and SDK client names are unchanged.
+* `github.com/aws/aws-sdk-go-v2/service/dsql`: [v1.27.0](service/dsql/CHANGELOG.md#v1270-2026-12-17)
+  * **Feature**: Added support for Amazon Aurora DSQL multi-Region clusters across three Regions, with no witness Region. Adds the multiRegionEnabled parameter to multiRegionProperties in CreateCluster and UpdateCluster.
+* `github.com/aws/aws-sdk-go-v2/service/gamelift`: [v1.71.2](service/gamelift/CHANGELOG.md#v1712-2026-12-17)
+  * **Documentation**: Amazon GameLift Servers now adds support for server SDK 5 and managed container fleets in the Amazon Web Services China Regions.
+* `github.com/aws/aws-sdk-go-v2/service/iam`: [v1.72.2](service/iam/CHANGELOG.md#v1722-2026-12-17)
+  * **Documentation**: Documentation update - AcquireRole returns an existing role created from the same template, or creates one if none exists.
+* `github.com/aws/aws-sdk-go-v2/service/iamtoolbox`: [v1.8.0](service/iamtoolbox/CHANGELOG.md#v180-2026-12-17)
+  * **Feature**: AWS IAM adds the TestRequestAuthorizationPolicies operation to test the effect of IAM policy updates in Access Troubleshooter.
+* `github.com/aws/aws-sdk-go-v2/service/invoicing`: [v1.29.0](service/invoicing/CHANGELOG.md#v1290-2026-12-17)
+  * **Feature**: Add Jaggaer as an AWS-supported 3rd party procurement portal.
+* `github.com/aws/aws-sdk-go-v2/service/ssoadmin`: [v1.56.0](service/ssoadmin/CHANGELOG.md#v1560-2026-12-17)
+  * **Feature**: AWS IAM Identity Center now returns DelegatedAdministrator information in the DescribeInstance response, providing the account ID of the delegated administrator registered for an organization instance.
+
+# Release (2026-12-16)
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/acm`: [v1.56.0](service/acm/CHANGELOG.md#v1560-2026-12-16)
+  * **Feature**: AWS Certificate Manager now supports the Automatic Certificate Management Environment (ACME) protocol in the AWS China (Beijing) and AWS China (Ningxia) Regions.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol`: [v1.90.0](service/bedrockagentcorecontrol/CHANGELOG.md#v1900-2026-12-16)
+  * **Feature**: You can now configure when AgentCore Identity refreshes access tokens for custom OAuth2 credential providers based on the configured refreshBeforeExpirySeconds value.
+* `github.com/aws/aws-sdk-go-v2/service/billing`: [v1.27.0](service/billing/CHANGELOG.md#v1270-2026-12-16)
+  * **Feature**: Adds ServiceQuotaExceededException to TagResource, returned when a resource has too many tags. Updates the ListBillingViewSegments documentation to list the supported billing view types.
+* `github.com/aws/aws-sdk-go-v2/service/cleanrooms`: [v1.64.0](service/cleanrooms/CHANGELOG.md#v1640-2026-12-16)
+  * **Feature**: This release adds support for the CR.8X worker type for PySpark jobs (32 vCPU).
+* `github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs`: [v1.95.0](service/cloudwatchlogs/CHANGELOG.md#v1950-2026-12-16)
+  * **Feature**: Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints
+* `github.com/aws/aws-sdk-go-v2/service/codebuild`: [v1.82.0](service/codebuild/CHANGELOG.md#v1820-2026-12-16)
+  * **Feature**: Adding Lambda MicroVM as a new compute Option in AWS CodeBuild
+* `github.com/aws/aws-sdk-go-v2/service/deadline`: [v1.48.0](service/deadline/CHANGELOG.md#v1480-2026-12-16)
+  * **Feature**: AWS Deadline Cloud now tracks worker compute costs that accrue outside of job sessions, including worker startup, shutdown, and idle time between sessions. Customer can see idle worker costs shown separately from in-session costs in Usage Explorer.
+* `github.com/aws/aws-sdk-go-v2/service/ec2`: [v1.356.0](service/ec2/CHANGELOG.md#v13560-2026-12-16)
+  * **Feature**: Amazon EC2 adds support for setting the maximum number of inbound or outbound rules for each security group, overriding the account-level quota. Set the MaxRules parameter with CreateSecurityGroup or the new ModifySecurityGroupAttribute API, and use ResetSecurityGroupAttribute to remove it.
+* `github.com/aws/aws-sdk-go-v2/service/ecs`: [v1.109.0](service/ecs/CHANGELOG.md#v11090-2026-12-16)
+  * **Feature**: Managed Instances now lets you configure the volume type, IOPS, and throughput of the Amazon EBS data volume on each instance. Match storage performance to your containerized workloads, speeding up I-O-intensive apps while avoiding paying for performance you don't need.
+* `github.com/aws/aws-sdk-go-v2/service/lambda`: [v1.122.0](service/lambda/CHANGELOG.md#v11220-2026-12-16)
+  * **Feature**: AWS Lambda durable functions now supports stopping durable executions in bulk. The new StopDurableExecutionsByFunction API starts a background job that you can track with GetDurableExecutionJob and ListDurableExecutionJobs and cancel with CancelDurableExecutionJob.
+* `github.com/aws/aws-sdk-go-v2/service/paymentcryptographydata`: [v1.40.0](service/paymentcryptographydata/CHANGELOG.md#v1400-2026-12-16)
+  * **Feature**: Adds a stored PIN block comparison method to VerifyPinData, which verifies a PIN by comparing the incoming encrypted PIN block with a stored encrypted PIN block. Supports ISO Format 0, 3, and 4 PIN blocks, including mixed formats.
+* `github.com/aws/aws-sdk-go-v2/service/route53`: [v1.76.0](service/route53/CHANGELOG.md#v1760-2026-12-16)
+  * **Feature**: Amazon Route 53 now supports the South America (Chile) Region (sa-west-1) for latency records, geoproximity records, and private DNS for Amazon VPCs in that region.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.300.0](service/sagemaker/CHANGELOG.md#v13000-2026-12-16)
+  * **Feature**: Adds numeric performance targets to SageMaker AI recommendation jobs. In CreateAIRecommendationJob, set a target for latency, throughput or cost per million tokens and cap accelerators per instance type. Each recommendation reports whether it meets the target, its estimated cost and routing.
+* `github.com/aws/aws-sdk-go-v2/service/sesv2`: [v1.83.0](service/sesv2/CHANGELOG.md#v1830-2026-12-16)
+  * **Feature**: Adds the GetHealth, GetRecommendation, UpdateRecommendation, ListRecommendationEvents and CreateDnsSetupUrl APIs, adds contact attribute schemas to the CreateContactList and UpdateContactList APIs, and adds contact attribute filters to the ListContacts API.
+
+# Release (2026-12-15)
+
+## General Highlights
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2`: v1.51.0
+  * **Feature**: Deprecate the `aws/protocol/ec2query`, `aws/protocol/xml`, `aws/protocol/restjson`, `aws/protocol/eventstream` and `aws/protocol/eventstream/eventstreamapi` packages and the S3 XML error helpers in `service/internal/s3shared`. Generated clients no longer use them.
+  * **Bug Fix**: Remove the S3 Express session token, SSE-C customer key, and SSO bearer token headers, in addition to X-Amz-Security-Token, when a 307 or 308 redirect leaves the original host, and keep them removed on later redirects in the chain.
+  * **Bug Fix**: Serialize the `ttl` in the `amz-sdk-request` header as UTC. Previously it was formatted in the context deadline's location (typically local time) while carrying a `Z` suffix.
+* `github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream`: [v1.8.0](aws/protocol/eventstream/CHANGELOG.md#v180-2026-12-15)
+  * **Feature**: Deprecate the `aws/protocol/ec2query`, `aws/protocol/xml`, `aws/protocol/restjson`, `aws/protocol/eventstream` and `aws/protocol/eventstream/eventstreamapi` packages and the S3 XML error helpers in `service/internal/s3shared`. Generated clients no longer use them.
+* `github.com/aws/aws-sdk-go-v2/config`: [v1.34.1](config/CHANGELOG.md#v1341-2026-12-15)
+  * **Bug Fix**: Treat a shared config or credentials file path that is a directory as a missing file, instead of failing `LoadDefaultConfig` with a `read all` error.
+* `github.com/aws/aws-sdk-go-v2/service/appstream`: [v1.79.0](service/appstream/CHANGELOG.md#v1790-2026-12-15)
+  * **Feature**: Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcore`: [v1.65.0](service/bedrockagentcore/CHANGELOG.md#v1650-2026-12-15)
+  * **Feature**: Adds enableScopeDiscovery to the shared OAuth credential provider configuration. Scope discovery isn't supported for outbound authentication from a harness to a gateway.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol`: [v1.89.0](service/bedrockagentcorecontrol/CHANGELOG.md#v1890-2026-12-15)
+  * **Feature**: Adds listingFailureMode to gateway MCP configurations to skip targets that fail during list operations. Adds enableScopeDiscovery to discover the OAuth scopes that an MCP server target requires.
+* `github.com/aws/aws-sdk-go-v2/service/coda`: [v1.0.0](service/coda/CHANGELOG.md#v100-2026-12-15)
+  * **Release**: New AWS service client module
+  * **Feature**: Introducing AWS IAM CODA, a multi-account access service that lets service providers operate across customer accounts and AWS Organizations through customer-approved delegations.
+* `github.com/aws/aws-sdk-go-v2/service/codaaccess`: [v1.0.0](service/codaaccess/CHANGELOG.md#v100-2026-12-15)
+  * **Release**: New AWS service client module
+  * **Feature**: Introducing AWS IAM CODA Access, which gives service providers scoped, short-term access to the customer accounts delegated to them, with CloudTrail audit visibility.
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.224.0](service/connect/CHANGELOG.md#v12240-2026-12-15)
+  * **Feature**: This release adds ChannelsConfig to UpdateTrafficDistribution and GetTrafficDistribution, and CaseReferenceId, a unique identifier for a case, to the CaseEntry object in the Cases field of the Contact object returned by DescribeContact.
+* `github.com/aws/aws-sdk-go-v2/service/devopsagent`: [v1.29.0](service/devopsagent/CHANGELOG.md#v1290-2026-12-15)
+  * **Feature**: Adds notification policies. Set notificationPolicy on AssociateService or UpdateAssociation to turn off an integration's notifications or filter them by priority, triage outcome and source.
+* `github.com/aws/aws-sdk-go-v2/service/glue`: [v1.181.0](service/glue/CHANGELOG.md#v11810-2026-12-15)
+  * **Feature**: Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution.
+* `github.com/aws/aws-sdk-go-v2/service/internal/s3shared`: [v1.21.0](service/internal/s3shared/CHANGELOG.md#v1210-2026-12-15)
+  * **Feature**: Deprecate the `aws/protocol/ec2query`, `aws/protocol/xml`, `aws/protocol/restjson`, `aws/protocol/eventstream` and `aws/protocol/eventstream/eventstreamapi` packages and the S3 XML error helpers in `service/internal/s3shared`. Generated clients no longer use them.
+* `github.com/aws/aws-sdk-go-v2/service/marketplaceagreement`: [v1.37.0](service/marketplaceagreement/CHANGELOG.md#v1370-2026-12-15)
+  * **Feature**: Support for PrincipalPurchaseAgreement type and Commitment term
+* `github.com/aws/aws-sdk-go-v2/service/marketplacecatalog`: [v1.59.0](service/marketplacecatalog/CHANGELOG.md#v1590-2026-12-15)
+  * **Feature**: This release enhances the ListEntities API to support  EntityId, Name, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, LastModifiedDate, TargetAgreementId, TargetAgreementIntent, AcceptanceStrategy  filters for the Principal Offer entity type.
+* `github.com/aws/aws-sdk-go-v2/service/marketplacediscovery`: [v1.18.0](service/marketplacediscovery/CHANGELOG.md#v1180-2026-12-15)
+  * **Feature**: Added GetPrincipalOffer and GetPrincipalOfferTerms APIs to retrieve principal offers and their terms, and BatchGetProduct and BatchGetOffer APIs for batch retrieval.ListPurchaseOptions now returns principal offers, GetOfferTerms added commitment terms, and ListFulfillmentOptions added access models.
+* `github.com/aws/aws-sdk-go-v2/service/observabilityadmin`: [v1.38.0](service/observabilityadmin/CHANGELOG.md#v1380-2026-12-15)
+  * **Feature**: Enablement for AWS Config Configuration Recorder via Observability Admin Telemetry Rule for account and organization level.
+* `github.com/aws/aws-sdk-go-v2/service/pinpointsmsvoicev2`: [v1.45.0](service/pinpointsmsvoicev2/CHANGELOG.md#v1450-2026-12-15)
+  * **Feature**: Added the PartiallyApproved value to RegistrationVersionStatus, which indicates that some, but not all, carriers approved the registration. Added the Archived value to RegistrationStatus, which is used to mark a registration which has not had any activity for a long period of time.
+* `github.com/aws/aws-sdk-go-v2/service/rds`: [v1.139.0](service/rds/CHANGELOG.md#v11390-2026-12-15)
+  * **Feature**: Adds the KmsKeyId parameter to RestoreDbInstanceFromDbSnapshot and RestoreDbInstanceToPointInTime RDS APIs. This will allow for applicable source snapshot resources to specify a different encryption context onto the restoring target instance, independent of the original encryption context and key.
+* `github.com/aws/aws-sdk-go-v2/service/s3`: [v1.119.1](service/s3/CHANGELOG.md#v11191-2026-12-15)
+  * **Bug Fix**: Fix deserialization of flattened lists and maps dropping earlier elements when other members are interleaved between them in the response, such as `ListObjectVersions` dropping `Version` elements that precede a `DeleteMarker`.
+* `github.com/aws/aws-sdk-go-v2/service/s3control`: [v1.84.1](service/s3control/CHANGELOG.md#v1841-2026-12-15)
+  * **Bug Fix**: Fix deserialization of flattened lists and maps dropping earlier elements when other members are interleaved between them in the response, such as `ListObjectVersions` dropping `Version` elements that precede a `DeleteMarker`.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.299.0](service/sagemaker/CHANGELOG.md#v12990-2026-12-15)
+  * **Feature**: Adds EventBridgeConfiguration to the ApplicationConfig of SageMaker Partner AI Apps, so customers can choose the Amazon EventBridge event bus that a Comet app publishes alert events to.
+* `github.com/aws/aws-sdk-go-v2/service/securityhub`: [v1.91.0](service/securityhub/CHANGELOG.md#v1910-2026-12-15)
+  * **Feature**: This release adds the UpdateSecurityHubV2 operation to change a  Security Hub plan, and adds the SecurityHubPlan parameter to the EnableSecurityHubV2 and DescribeSecurityHubV2 operations.
+* `github.com/aws/aws-sdk-go-v2/service/sqs`: [v1.55.1](service/sqs/CHANGELOG.md#v1551-2026-12-15)
+  * **Bug Fix**: Fix deserialization of flattened lists and maps dropping earlier elements when other members are interleaved between them in the response, such as `ListObjectVersions` dropping `Version` elements that precede a `DeleteMarker`.
+* `github.com/aws/aws-sdk-go-v2/service/ssmsap`: [v1.38.0](service/ssmsap/CHANGELOG.md#v1380-2026-12-15)
+  * **Feature**: Deprecated the AppRegistryArn field in the GetApplication request and in the Application object. Use ApplicationId or ApplicationArn in requests, and Id or Arn in responses.
+
 # Release (2026-12-14)
 
 ## General Highlights

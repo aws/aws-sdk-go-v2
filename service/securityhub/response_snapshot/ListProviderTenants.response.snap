@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NextToken":"__NextToken__","ProviderTenants":[{"CreatedAt":"2000-01-01T00:00:00Z","ProductId":"__ProductId__","TenantArn":"__TenantArn__","TenantId":"__TenantId__","TenantStatus":"PROVIDER_PROVISIONING_IN_PROGRESS","TenantStatusReason":"__TenantStatusReason__","UpdatedAt":"2000-01-01T00:00:00Z"},{"CreatedAt":"2000-01-01T00:00:00Z","ProductId":"__ProductId__","TenantArn":"__TenantArn__","TenantId":"__TenantId__","TenantStatus":"PROVIDER_PROVISIONING_IN_PROGRESS","TenantStatusReason":"__TenantStatusReason__","UpdatedAt":"2000-01-01T00:00:00Z"}]}

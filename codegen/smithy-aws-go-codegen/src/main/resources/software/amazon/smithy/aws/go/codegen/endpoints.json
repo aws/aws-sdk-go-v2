@@ -10967,6 +10967,7 @@
           "eu-north-1" : { },
           "eu-south-2" : { },
           "eu-west-1" : { },
+          "eu-west-2" : { },
           "us-east-1" : { },
           "us-east-2" : { },
           "us-west-2" : { }
@@ -17880,6 +17881,7 @@
             },
             "hostname" : "oidc.sa-east-1.amazonaws.com"
           },
+          "sa-west-1" : { },
           "us-east-1" : {
             "credentialScope" : {
               "region" : "us-east-1"
@@ -18958,6 +18960,7 @@
             },
             "hostname" : "portal.sso.sa-east-1.amazonaws.com"
           },
+          "sa-west-1" : { },
           "us-east-1" : {
             "credentialScope" : {
               "region" : "us-east-1"
@@ -25869,6 +25872,7 @@
           "me-south-1" : { },
           "mx-central-1" : { },
           "sa-east-1" : { },
+          "sa-west-1" : { },
           "us-east-1" : { },
           "us-east-2" : { },
           "us-west-1" : { },
@@ -31055,6 +31059,12 @@
           }
         }
       },
+      "airflow" : {
+        "endpoints" : {
+          "us-gov-east-1" : { },
+          "us-gov-west-1" : { }
+        }
+      },
       "aoss" : {
         "endpoints" : {
           "us-gov-east-1" : { },
@@ -35853,6 +35863,12 @@
           }
         }
       },
+      "ssm-quicksetup" : {
+        "endpoints" : {
+          "us-gov-east-1" : { },
+          "us-gov-west-1" : { }
+        }
+      },
       "sso" : {
         "endpoints" : {
           "us-gov-east-1" : {
@@ -38310,7 +38326,8 @@
       },
       "guardduty" : {
         "endpoints" : {
-          "us-isob-east-1" : { }
+          "us-isob-east-1" : { },
+          "us-isob-west-1" : { }
         }
       },
       "health" : {
@@ -40479,6 +40496,11 @@
         }
       },
       "codepipeline" : {
+        "endpoints" : {
+          "eusc-de-east-1" : { }
+        }
+      },
+      "codestar-connections" : {
         "endpoints" : {
           "eusc-de-east-1" : { }
         }

@@ -21,9 +21,9 @@ import (
 // configuration, and self-managed opt-out configuration. Deletion protection isn't
 // inherited from the origination identity and defaults to false.
 //
-// If the origination identity is a phone number and is already associated with
-// another pool, an error is returned. A sender ID can be associated with multiple
-// pools.
+// A phone number or an Amazon Web Services RCS Agent can belong to only one pool.
+// If the origination identity you specify already belongs to another pool, this
+// operation returns an error. A sender ID can belong to multiple pools.
 func (c *Client) CreatePool(ctx context.Context, params *CreatePoolInput, optFns ...func(*Options)) (*CreatePoolOutput, error) {
 	if params == nil {
 		params = &CreatePoolInput{}

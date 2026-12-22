@@ -1187,13 +1187,15 @@ func (v *CaseRuleError) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Object containing case rule identifier information.
+// Object containing case rule identifier information. Identify the case rule by id
+// or name .
 type CaseRuleIdentifier struct {
 
-	// Unique identifier of a case rule.
-	//
-	// This member is required.
+	// Unique identifier of a case rule. Provide id or name , not both.
 	Id *string
+
+	// The name of the case rule. You can provide name instead of id .
+	Name *string
 
 	noSmithyDocumentSerde
 }
@@ -1208,6 +1210,9 @@ func (v *CaseRuleIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Id != nil {
 		s.WriteString(schemas.CaseRuleIdentifier_id, *v.Id)
 	}
+	if v.Name != nil {
+		s.WriteString(schemas.CaseRuleIdentifier_name, *v.Name)
+	}
 }
 func (v *CaseRuleIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CaseRuleIdentifier, func(s *smithy.Schema) error {
@@ -1215,6 +1220,9 @@ func (v *CaseRuleIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CaseRuleIdentifier_id:
 			v.Id = new(string)
 			return d.ReadString(schemas.CaseRuleIdentifier_id, v.Id)
+		case schemas.CaseRuleIdentifier_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CaseRuleIdentifier_name, v.Name)
 		}
 		return nil
 	})
@@ -2361,13 +2369,15 @@ func (v *FieldGroup) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Object for unique identifier of a field.
+// Object for unique identifier of a field. Identify the field by id or name .
 type FieldIdentifier struct {
 
-	// Unique identifier of a field.
-	//
-	// This member is required.
+	// Unique identifier of a field. Provide id or name , not both.
 	Id *string
+
+	// The name of the field. You can provide name instead of id .
+	// PutCaseEventConfiguration and StartMergeCases don't support name .
+	Name *string
 
 	noSmithyDocumentSerde
 }
@@ -2382,6 +2392,9 @@ func (v *FieldIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Id != nil {
 		s.WriteString(schemas.FieldIdentifier_id, *v.Id)
 	}
+	if v.Name != nil {
+		s.WriteString(schemas.FieldIdentifier_name, *v.Name)
+	}
 }
 func (v *FieldIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FieldIdentifier, func(s *smithy.Schema) error {
@@ -2389,13 +2402,15 @@ func (v *FieldIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FieldIdentifier_id:
 			v.Id = new(string)
 			return d.ReadString(schemas.FieldIdentifier_id, v.Id)
+		case schemas.FieldIdentifier_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FieldIdentifier_name, v.Name)
 		}
 		return nil
 	})
 }
 
 // Identifies a field by its ID or by its name. Specify only one member.
-// Identifying a field by name is supported only in BatchUpdateCase .
 //
 // The following types satisfy this interface:
 //
@@ -2435,13 +2450,15 @@ func (v *FieldIdentifierUnionMemberName) Deserialize(d smithy.ShapeDeserializer)
 	return d.ReadString(schemas.FieldIdentifierUnion_name, &v.Value)
 }
 
-// Object for field related information.
+// Object for field related information. In a request, identify the field by id or
+// name .
 type FieldItem struct {
 
-	// Unique identifier of a field.
-	//
-	// This member is required.
+	// Unique identifier of a field. In a request, provide id or name , not both.
 	Id *string
+
+	// The name of the field. In a request, you can provide name instead of id .
+	Name *string
 
 	noSmithyDocumentSerde
 }
@@ -2456,6 +2473,9 @@ func (v *FieldItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Id != nil {
 		s.WriteString(schemas.FieldItem_id, *v.Id)
 	}
+	if v.Name != nil {
+		s.WriteString(schemas.FieldItem_name, *v.Name)
+	}
 }
 func (v *FieldItem) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FieldItem, func(s *smithy.Schema) error {
@@ -2463,6 +2483,9 @@ func (v *FieldItem) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FieldItem_id:
 			v.Id = new(string)
 			return d.ReadString(schemas.FieldItem_id, v.Id)
+		case schemas.FieldItem_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FieldItem_name, v.Name)
 		}
 		return nil
 	})
@@ -2770,18 +2793,20 @@ func (v *FieldSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Object for case field values.
+// Object for case field values. In a request, identify the field by id or name .
 type FieldValue struct {
-
-	// Unique identifier of a field.
-	//
-	// This member is required.
-	Id *string
 
 	// Union of potential field value types.
 	//
 	// This member is required.
 	Value FieldValueUnion
+
+	// Unique identifier of a field. In a request, provide id or name , not both.
+	Id *string
+
+	// The name of the field. In a request, you can provide name instead of id . In
+	// GetCase and SearchCases responses, this is the name of the field.
+	Name *string
 
 	noSmithyDocumentSerde
 }
@@ -2796,6 +2821,9 @@ func (v *FieldValue) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Id != nil {
 		s.WriteString(schemas.FieldValue_id, *v.Id)
 	}
+	if v.Name != nil {
+		s.WriteString(schemas.FieldValue_name, *v.Name)
+	}
 	if v.Value != nil {
 		serializeFieldValueUnion(s, schemas.FieldValue_value, v.Value)
 	}
@@ -2806,6 +2834,9 @@ func (v *FieldValue) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FieldValue_id:
 			v.Id = new(string)
 			return d.ReadString(schemas.FieldValue_id, v.Id)
+		case schemas.FieldValue_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FieldValue_name, v.Name)
 		case schemas.FieldValue_value:
 			return deserializeFieldValueUnion(d, schemas.FieldValue_value, &v.Value)
 		}
@@ -3312,8 +3343,13 @@ func (v *HiddenCaseRule) Deserialize(d smithy.ShapeDeserializer) error {
 // Object to store configuration of layouts associated to the template.
 type LayoutConfiguration struct {
 
-	//  Unique identifier of a layout.
+	//  Unique identifier of a layout. In a request, provide defaultLayout or
+	// defaultLayoutName , not both.
 	DefaultLayout *string
+
+	// The name of the default layout. In a request, you can provide defaultLayoutName
+	// instead of defaultLayout .
+	DefaultLayoutName *string
 
 	noSmithyDocumentSerde
 }
@@ -3328,6 +3364,9 @@ func (v *LayoutConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DefaultLayout != nil {
 		s.WriteString(schemas.LayoutConfiguration_defaultLayout, *v.DefaultLayout)
 	}
+	if v.DefaultLayoutName != nil {
+		s.WriteString(schemas.LayoutConfiguration_defaultLayoutName, *v.DefaultLayoutName)
+	}
 }
 func (v *LayoutConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LayoutConfiguration, func(s *smithy.Schema) error {
@@ -3335,6 +3374,9 @@ func (v *LayoutConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.LayoutConfiguration_defaultLayout:
 			v.DefaultLayout = new(string)
 			return d.ReadString(schemas.LayoutConfiguration_defaultLayout, v.DefaultLayout)
+		case schemas.LayoutConfiguration_defaultLayoutName:
+			v.DefaultLayoutName = new(string)
+			return d.ReadString(schemas.LayoutConfiguration_defaultLayoutName, v.DefaultLayoutName)
 		}
 		return nil
 	})
@@ -4155,13 +4197,15 @@ func (v *RequiredCaseRule) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// List of fields that must have a value provided to create a case.
+// List of fields that must have a value provided to create a case. In a request,
+// identify the field by fieldId or name .
 type RequiredField struct {
 
-	// Unique identifier of a field.
-	//
-	// This member is required.
+	// Unique identifier of a field. In a request, provide fieldId or name , not both.
 	FieldId *string
+
+	// The name of the field. In a request, you can provide name instead of fieldId .
+	Name *string
 
 	noSmithyDocumentSerde
 }
@@ -4176,6 +4220,9 @@ func (v *RequiredField) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FieldId != nil {
 		s.WriteString(schemas.RequiredField_fieldId, *v.FieldId)
 	}
+	if v.Name != nil {
+		s.WriteString(schemas.RequiredField_name, *v.Name)
+	}
 }
 func (v *RequiredField) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RequiredField, func(s *smithy.Schema) error {
@@ -4183,6 +4230,9 @@ func (v *RequiredField) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.RequiredField_fieldId:
 			v.FieldId = new(string)
 			return d.ReadString(schemas.RequiredField_fieldId, v.FieldId)
+		case schemas.RequiredField_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RequiredField_name, v.Name)
 		}
 		return nil
 	})
@@ -4544,8 +4594,8 @@ type SlaConfiguration struct {
 	// Unique identifier of a field.
 	FieldId *string
 
-	// Represents a list of target field values for the fieldId specified in
-	// SlaConfiguration.
+	// The target field values of the SLA, in the order they were provided. The SLA is
+	// met when the field reaches any one of these values.
 	TargetFieldValues []FieldValueUnion
 
 	noSmithyDocumentSerde
@@ -4718,9 +4768,14 @@ type SlaInputConfiguration struct {
 	// field.
 	FieldId *string
 
+	// The name of the field that the SLA tracks. You can provide fieldName instead of
+	// fieldId , but not both.
+	FieldName *string
+
 	// Represents a list of target field values for the fieldId specified in
 	// SlaInputConfiguration. The SLA is considered met if any one of these target
-	// field values matches the actual field value.
+	// field values matches the actual field value. You can specify up to 50 values.
+	// Each value must be an option of the field.
 	TargetFieldValues []FieldValueUnion
 
 	noSmithyDocumentSerde
@@ -4735,6 +4790,9 @@ func (v *SlaInputConfiguration) Serialize(s smithy.ShapeSerializer) {
 func (v *SlaInputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FieldId != nil {
 		s.WriteString(schemas.SlaInputConfiguration_fieldId, *v.FieldId)
+	}
+	if v.FieldName != nil {
+		s.WriteString(schemas.SlaInputConfiguration_fieldName, *v.FieldName)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.SlaInputConfiguration_name, *v.Name)
@@ -4755,6 +4813,9 @@ func (v *SlaInputConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SlaInputConfiguration_fieldId:
 			v.FieldId = new(string)
 			return d.ReadString(schemas.SlaInputConfiguration_fieldId, v.FieldId)
+		case schemas.SlaInputConfiguration_fieldName:
+			v.FieldName = new(string)
+			return d.ReadString(schemas.SlaInputConfiguration_fieldName, v.FieldName)
 		case schemas.SlaInputConfiguration_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.SlaInputConfiguration_name, v.Name)
@@ -4835,7 +4896,8 @@ func (v *SlaUpdateConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Represents the updated content of an SLA related item.
+// Contains the updated configuration, such as the new target duration, for an SLA
+// related item on a case.
 //
 // The following types satisfy this interface:
 //

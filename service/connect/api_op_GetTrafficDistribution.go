@@ -60,6 +60,10 @@ type GetTrafficDistributionOutput struct {
 	// The Amazon Resource Name (ARN) of the traffic distribution group.
 	Arn *string
 
+	// The Amazon Web Services Regions that are enabled for all channels, including
+	// queued callbacks.
+	ChannelsConfig *types.ChannelsConfig
+
 	// The identifier of the traffic distribution group. This can be the ID or the ARN
 	// if the API is being called in the Region where the traffic distribution group
 	// was created. The ARN must be provided if the call is from the replicated Region.
@@ -98,6 +102,11 @@ func (v *GetTrafficDistributionOutput) SerializeMembers(s smithy.ShapeSerializer
 	if v.Arn != nil {
 		s.WriteString(schemas.GetTrafficDistributionResponse_Arn, *v.Arn)
 	}
+	if v.ChannelsConfig != nil {
+		s.WriteStruct(schemas.GetTrafficDistributionResponse_ChannelsConfig)
+		v.ChannelsConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Id != nil {
 		s.WriteString(schemas.GetTrafficDistributionResponse_Id, *v.Id)
 	}
@@ -124,6 +133,9 @@ func (v *GetTrafficDistributionOutput) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.GetTrafficDistributionResponse_Arn:
 			v.Arn = new(string)
 			return d.ReadString(schemas.GetTrafficDistributionResponse_Arn, v.Arn)
+		case schemas.GetTrafficDistributionResponse_ChannelsConfig:
+			v.ChannelsConfig = &types.ChannelsConfig{}
+			return v.ChannelsConfig.Deserialize(d)
 		case schemas.GetTrafficDistributionResponse_Id:
 			v.Id = new(string)
 			return d.ReadString(schemas.GetTrafficDistributionResponse_Id, v.Id)

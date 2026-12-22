@@ -86,6 +86,18 @@ func TestCheckSnapshot_AddPermission(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CancelDurableExecutionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelDurableExecutionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CancelDurableExecutionJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CheckpointDurableExecution(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CheckpointDurableExecution(context.Background(), nil, func(o *Options) {
@@ -422,6 +434,18 @@ func TestCheckSnapshot_GetDurableExecutionHistory(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetDurableExecutionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDurableExecutionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDurableExecutionJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetDurableExecutionState(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDurableExecutionState(context.Background(), nil, func(o *Options) {
@@ -703,6 +727,18 @@ func TestCheckSnapshot_ListCodeSigningConfigs(t *testing.T) {
 	_, err := svc.ListCodeSigningConfigs(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListCodeSigningConfigs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListDurableExecutionJobs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDurableExecutionJobs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListDurableExecutionJobs")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1070,6 +1106,18 @@ func TestCheckSnapshot_StopDurableExecution(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StopDurableExecutionsByFunction(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopDurableExecutionsByFunction(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StopDurableExecutionsByFunction")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_TagResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
@@ -1218,6 +1266,18 @@ func TestUpdateSnapshot_AddPermission(t *testing.T) {
 	_, err := svc.AddPermission(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AddPermission")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CancelDurableExecutionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelDurableExecutionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CancelDurableExecutionJob")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1561,6 +1621,18 @@ func TestUpdateSnapshot_GetDurableExecutionHistory(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetDurableExecutionJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDurableExecutionJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDurableExecutionJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetDurableExecutionState(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDurableExecutionState(context.Background(), nil, func(o *Options) {
@@ -1842,6 +1914,18 @@ func TestUpdateSnapshot_ListCodeSigningConfigs(t *testing.T) {
 	_, err := svc.ListCodeSigningConfigs(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListCodeSigningConfigs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListDurableExecutionJobs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDurableExecutionJobs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListDurableExecutionJobs")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2202,6 +2286,18 @@ func TestUpdateSnapshot_StopDurableExecution(t *testing.T) {
 	_, err := svc.StopDurableExecution(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "StopDurableExecution")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StopDurableExecutionsByFunction(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopDurableExecutionsByFunction(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StopDurableExecutionsByFunction")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

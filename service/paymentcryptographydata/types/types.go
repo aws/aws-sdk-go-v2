@@ -3322,6 +3322,7 @@ func (v *PinGenerationAttributesMemberVisaPinVerificationValue) Deserialize(d sm
 // The following types satisfy this interface:
 //
 //	PinVerificationAttributesMemberIbm3624Pin
+//	PinVerificationAttributesMemberStoredPinBlock
 //	PinVerificationAttributesMemberVisaPin
 type PinVerificationAttributes interface {
 	isPinVerificationAttributes()
@@ -3341,6 +3342,25 @@ func (v *PinVerificationAttributesMemberIbm3624Pin) Serialize(s smithy.ShapeSeri
 	s.CloseStruct()
 }
 func (v *PinVerificationAttributesMemberIbm3624Pin) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Parameters that are required to verify a PIN by comparing two encrypted PIN
+// blocks. To use this method, you must also specify a PrimaryAccountNumber of 12
+// to 19 digits.
+type PinVerificationAttributesMemberStoredPinBlock struct {
+	Value StoredPinBlockVerification
+
+	noSmithyDocumentSerde
+}
+
+func (*PinVerificationAttributesMemberStoredPinBlock) isPinVerificationAttributes() {}
+func (v *PinVerificationAttributesMemberStoredPinBlock) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PinVerificationAttributes_StoredPinBlock)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PinVerificationAttributesMemberStoredPinBlock) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -3927,6 +3947,79 @@ func (v *SessionKeyVisa) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SessionKeyVisa_PrimaryAccountNumber:
 			v.PrimaryAccountNumber = new(string)
 			return d.ReadString(schemas.SessionKeyVisa_PrimaryAccountNumber, v.PrimaryAccountNumber)
+		}
+		return nil
+	})
+}
+
+// Parameters that are required for verifying a PIN by comparing two encrypted PIN
+// blocks. Both the VerificationKeyIdentifier and EncryptionKeyIdentifier must be
+// PIN Encryption Keys (PEKs). Each PEK must match the format of the PIN block it
+// encrypts: a TDES PEK for an ISO_FORMAT_0 or ISO_FORMAT_3 PIN block, and an AES
+// PEK for an ISO_FORMAT_4 PIN block. The incoming PIN block is in the request's
+// PinBlockFormat , encrypted under the EncryptionKeyIdentifier key or, if you
+// specify EncryptionWrappedKey , under the key that it provides. The stored PIN
+// block is in the PinBlockFormat of this structure, encrypted under the
+// VerificationKeyIdentifier key. You must also specify a PrimaryAccountNumber of
+// 12 to 19 digits. You can't use DUKPT with this method.
+type StoredPinBlockVerification struct {
+
+	// The encrypted PIN block to compare against, encrypted under the key identified
+	// by VerificationKeyIdentifier .
+	//
+	// This member is required.
+	EncryptedPinBlock *string
+
+	// The PIN block format of the stored encrypted PIN block. Must be ISO_FORMAT_0 ,
+	// ISO_FORMAT_3 , or ISO_FORMAT_4 . It can differ from the PinBlockFormat value
+	// specified in the VerifyPinData request.
+	//
+	// If the PAN is 12 digits and you compare an ISO_FORMAT_4 PIN block with an
+	// ISO_FORMAT_0 or ISO_FORMAT_3 PIN block, Amazon Web Services Payment
+	// Cryptography derives the ISO_FORMAT_0 or ISO_FORMAT_3 PAN digits from the full
+	// PAN as specified in ISO 9564-1. For this comparison, specify the 12-digit PAN,
+	// and build the ISO_FORMAT_0 or ISO_FORMAT_3 PIN block with a 0 followed by the
+	// first 11 digits of the PAN as its PAN field. To build it with GeneratePinData ,
+	// specify that 12-digit value as the PrimaryAccountNumber . If the ISO_FORMAT_0
+	// or ISO_FORMAT_3 PIN block was built from the 12-digit PAN as provided, the
+	// result is not reliable: the comparison usually fails with a PIN verification
+	// failure ( VerificationFailedException ), and for some PANs a PIN other than the
+	// one in the PIN block can verify. Do not compare such PIN blocks. This issue
+	// doesn't affect PANs of 13 to 19 digits.
+	//
+	// This member is required.
+	PinBlockFormat PinBlockFormatForPinData
+
+	noSmithyDocumentSerde
+}
+
+func (v *StoredPinBlockVerification) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StoredPinBlockVerification)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StoredPinBlockVerification) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptedPinBlock != nil {
+		s.WriteString(schemas.StoredPinBlockVerification_EncryptedPinBlock, *v.EncryptedPinBlock)
+	}
+	if v.PinBlockFormat != "" {
+		s.WriteString(schemas.StoredPinBlockVerification_PinBlockFormat, string(v.PinBlockFormat))
+	}
+}
+func (v *StoredPinBlockVerification) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StoredPinBlockVerification, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StoredPinBlockVerification_EncryptedPinBlock:
+			v.EncryptedPinBlock = new(string)
+			return d.ReadString(schemas.StoredPinBlockVerification_EncryptedPinBlock, v.EncryptedPinBlock)
+		case schemas.StoredPinBlockVerification_PinBlockFormat:
+			var ev string
+			if err := d.ReadString(schemas.StoredPinBlockVerification_PinBlockFormat, &ev); err != nil {
+				return err
+			}
+			v.PinBlockFormat = PinBlockFormatForPinData(ev)
+			return nil
 		}
 		return nil
 	})

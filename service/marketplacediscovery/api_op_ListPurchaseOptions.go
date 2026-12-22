@@ -11,10 +11,10 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Retrieves the purchase options (offers and offer sets) available to you. You
-// can filter results by product, seller, purchase option type, visibility scope,
-// and availability status. The operation returns results in pages. Use nextToken
-// to retrieve the next page.
+// Retrieves the purchase options (offers, offer sets, and principal offers)
+// available to you. You can filter results by product, seller, purchase option
+// type, visibility scope, and availability status. The operation returns results
+// in pages. Use nextToken to retrieve the next page.
 //
 // You must include at least one of the following filters in the request: a
 // PRODUCT_ID filter to specify the product for which to retrieve purchase options,
@@ -90,8 +90,9 @@ type ListPurchaseOptionsOutput struct {
 	// token returns a ValidationException .
 	NextToken *string
 
-	// The purchase options available to you. Each option is either an offer for a
-	// single product or an offer set spanning multiple products.
+	// The purchase options available to you. Each option is an offer for a single
+	// product, an offer set spanning multiple products, or a principal offer whose
+	// terms apply across multiple products.
 	PurchaseOptions []types.PurchaseOptionSummary
 
 	// Metadata pertaining to the operation's result.

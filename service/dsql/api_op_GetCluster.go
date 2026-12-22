@@ -110,8 +110,8 @@ type GetClusterOutput struct {
 	// you haven't enabled any metric groups, the list is empty.
 	MetricGroups []types.MetricGroupResponse
 
-	// Returns the current multi-Region cluster configuration, including witness
-	// region and linked cluster information.
+	// The current multi-Region cluster configuration, which includes the linked
+	// clusters and, for a cluster that has a witness Region, the witness Region.
 	MultiRegionProperties *types.MultiRegionProperties
 
 	// The point-in-time recovery settings and recovery window of the cluster.

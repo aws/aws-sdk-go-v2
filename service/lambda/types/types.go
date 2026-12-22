@@ -10,12 +10,14 @@ import (
 )
 
 // The accelerator resource settings for a Lambda execution environment, including
-// the amount of accelerator memory to allocate.
+// the amount of accelerator memory to allocate. To use an accelerator, the
+// function must also have a capacity provider configuration (
+// CapacityProviderConfig ) for Lambda Managed Instances.
 type AcceleratorConfig struct {
 
 	// The minimum amount of memory (in GB) of each accelerator device exposed to the
 	// execution environment. Lambda might allocate more, depending on the accelerator
-	// instance types available.
+	// instance types available. Valid values: 3, 6, 12, 16, 24, 48.
 	//
 	// This member is required.
 	AcceleratorMemorySize AcceleratorMemoryGB
@@ -1086,6 +1088,10 @@ type ChainedInvokeOptions struct {
 	// This member is required.
 	FunctionName *string
 
+	// Up to 3,583 bytes of base64-encoded data about the invoking durable function to
+	// pass to the invoked function in the context object.
+	ClientContext *string
+
 	// The tenant identifier for the chained invocation.
 	TenantId *string
 
@@ -1109,6 +1115,9 @@ func (v *ChainedInvokeOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ChainedInvokeOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientContext != nil {
+		s.WriteString(schemas.ChainedInvokeOptions_ClientContext, *v.ClientContext)
+	}
 	if v.FunctionName != nil {
 		s.WriteString(schemas.ChainedInvokeOptions_FunctionName, *v.FunctionName)
 	}
@@ -1122,6 +1131,9 @@ func (v *ChainedInvokeOptions) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *ChainedInvokeOptions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ChainedInvokeOptions, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ChainedInvokeOptions_ClientContext:
+			v.ClientContext = new(string)
+			return d.ReadString(schemas.ChainedInvokeOptions_ClientContext, v.ClientContext)
 		case schemas.ChainedInvokeOptions_FunctionName:
 			v.FunctionName = new(string)
 			return d.ReadString(schemas.ChainedInvokeOptions_FunctionName, v.FunctionName)
@@ -1980,6 +1992,127 @@ func (v *DurableConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DurableConfig_RetentionPeriodInDays:
 			v.RetentionPeriodInDays = new(int32)
 			return d.ReadInt32(schemas.DurableConfig_RetentionPeriodInDays, v.RetentionPeriodInDays)
+		}
+		return nil
+	})
+}
+
+// A summary of a job, including its ID, status, type, start and end times,
+// function version, and whether it's a dry run. To get the job's details, call
+// GetDurableExecutionJob .
+type DurableExecutionJob struct {
+
+	// The ID of the job.
+	//
+	// This member is required.
+	JobId *string
+
+	// The job has one of the following statuses:
+	//
+	//   - IN_PROGRESS – The job is running. A job is active while its status is
+	//   IN_PROGRESS or CANCELLING .
+	//
+	//   - CANCELLING – A CancelDurableExecutionJob request is cancelling the job. The
+	//   job then changes to CANCELLED , or to COMPLETED , FAILED , or TIMED_OUT if it
+	//   finishes before Lambda processes the cancellation.
+	//
+	//   - CANCELLED – A CancelDurableExecutionJob request cancelled the job.
+	//
+	//   - COMPLETED – The job processed every matching execution that it found.
+	//
+	//   - FAILED – The job failed. For details, see FailureReason in the
+	//   GetDurableExecutionJob response.
+	//
+	//   - TIMED_OUT – The job didn't finish within 12 hours.
+	//
+	// This member is required.
+	JobStatus DurableExecutionJobStatus
+
+	// The type of job.
+	//
+	// This member is required.
+	JobType DurableExecutionJobType
+
+	// The date and time when the job started, in Unix timestamp format.
+	//
+	// This member is required.
+	StartTimestamp *time.Time
+
+	// Specifies whether the job is a dry run, which counts the matching executions
+	// without stopping them.
+	DryRun bool
+
+	// The date and time when the job finished, in Unix timestamp format. This field
+	// isn't present until the job reaches a final status.
+	EndTimestamp *time.Time
+
+	// The function version that you started the job for. This field isn't present for
+	// a job that covers all versions.
+	Qualifier *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DurableExecutionJob) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DurableExecutionJob)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DurableExecutionJob) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != false {
+		s.WriteBool(schemas.DurableExecutionJob_DryRun, v.DryRun)
+	}
+	if v.EndTimestamp != nil {
+		s.WriteTime(schemas.DurableExecutionJob_EndTimestamp, *v.EndTimestamp)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.DurableExecutionJob_JobId, *v.JobId)
+	}
+	if v.JobStatus != "" {
+		s.WriteString(schemas.DurableExecutionJob_JobStatus, string(v.JobStatus))
+	}
+	if v.JobType != "" {
+		s.WriteString(schemas.DurableExecutionJob_JobType, string(v.JobType))
+	}
+	if v.Qualifier != nil {
+		s.WriteString(schemas.DurableExecutionJob_Qualifier, *v.Qualifier)
+	}
+	if v.StartTimestamp != nil {
+		s.WriteTime(schemas.DurableExecutionJob_StartTimestamp, *v.StartTimestamp)
+	}
+}
+func (v *DurableExecutionJob) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DurableExecutionJob, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DurableExecutionJob_DryRun:
+			return d.ReadBool(schemas.DurableExecutionJob_DryRun, &v.DryRun)
+		case schemas.DurableExecutionJob_EndTimestamp:
+			v.EndTimestamp = new(time.Time)
+			return d.ReadTime(schemas.DurableExecutionJob_EndTimestamp, v.EndTimestamp)
+		case schemas.DurableExecutionJob_JobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.DurableExecutionJob_JobId, v.JobId)
+		case schemas.DurableExecutionJob_JobStatus:
+			var ev string
+			if err := d.ReadString(schemas.DurableExecutionJob_JobStatus, &ev); err != nil {
+				return err
+			}
+			v.JobStatus = DurableExecutionJobStatus(ev)
+			return nil
+		case schemas.DurableExecutionJob_JobType:
+			var ev string
+			if err := d.ReadString(schemas.DurableExecutionJob_JobType, &ev); err != nil {
+				return err
+			}
+			v.JobType = DurableExecutionJobType(ev)
+			return nil
+		case schemas.DurableExecutionJob_Qualifier:
+			v.Qualifier = new(string)
+			return d.ReadString(schemas.DurableExecutionJob_Qualifier, v.Qualifier)
+		case schemas.DurableExecutionJob_StartTimestamp:
+			v.StartTimestamp = new(time.Time)
+			return d.ReadTime(schemas.DurableExecutionJob_StartTimestamp, v.StartTimestamp)
 		}
 		return nil
 	})
@@ -2883,6 +3016,9 @@ type EventSourceMappingConfiguration struct {
 	// Related setting: For streams and Amazon SQS event sources, when you set
 	// BatchSize to a value greater than 10, you must set
 	// MaximumBatchingWindowInSeconds to at least 1.
+	//
+	// For Amazon SQS FIFO queues, you can set a batching window greater than 0
+	// seconds only if the event source mapping uses provisioned mode.
 	MaximumBatchingWindowInSeconds *int32
 
 	// (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard
@@ -4148,7 +4284,10 @@ func (v *FunctionCodeLocationError) Deserialize(d smithy.ShapeDeserializer) erro
 // Details about a function's configuration.
 type FunctionConfiguration struct {
 
-	// The accelerator resource settings for a Lambda execution environment.
+	// The accelerator resource settings for a Lambda execution environment, including
+	// the amount of accelerator memory to allocate. To use an accelerator, the
+	// function must also have a capacity provider configuration (
+	// CapacityProviderConfig ) for Lambda Managed Instances.
 	AcceleratorConfig *AcceleratorConfig
 
 	// The instruction set architecture that the function supports. Architecture is a
@@ -5142,8 +5281,9 @@ func (v *ImageConfigResponse) Deserialize(d smithy.ShapeDeserializer) error {
 // instances used by the capacity provider.
 type InstanceRequirements struct {
 
-	// A list of EC2 instance types that the capacity provider is allowed to use. If
-	// not specified, all compatible instance types are allowed.
+	// A list of EC2 instance types that the capacity provider is allowed to use. You
+	// can use wildcards to specify an instance family, for example g6.* . If not
+	// specified, all compatible instance types are allowed.
 	AllowedInstanceTypes []string
 
 	// A list of supported CPU architectures for compute instances. Valid values
@@ -5151,7 +5291,8 @@ type InstanceRequirements struct {
 	Architectures []Architecture
 
 	// A list of EC2 instance types that the capacity provider should not use, even if
-	// they meet other requirements.
+	// they meet other requirements. You can use wildcards to specify an instance
+	// family, for example g6.* .
 	ExcludedInstanceTypes []string
 
 	noSmithyDocumentSerde
@@ -7585,6 +7726,101 @@ func (v *StepSucceededDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The filters and progress of a job that StopDurableExecutionsByFunction started.
+// For more information, see [Stop job progress].
+//
+// [Stop job progress]: https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-progress
+type StopDurableExecutionsByFunctionDetails struct {
+
+	// The approximate number of executions that matched the filters when the job
+	// counted them, before it started stopping executions. While the job is counting,
+	// this value increases. Because executions can start, finish, or change status
+	// while the job runs, the number of executions that the job stops can differ from
+	// this count.
+	ApproximateExecutionsToStopCount int64
+
+	// Specifies whether the job is a dry run, which counts the matching executions
+	// without stopping them.
+	DryRun bool
+
+	// The statuses of the executions that the job stops.
+	ExecutionStatuses []StopDurableExecutionsByFunctionStatusFilter
+
+	// The function version whose executions the job stops. This field isn't present
+	// for a job that covers all versions.
+	Qualifier *string
+
+	// The job stops only executions that started before this time. If you didn't
+	// specify StartedBefore in the request, this is the time when Lambda received the
+	// request.
+	StartedBefore *time.Time
+
+	// The reason that you specified when you started the job.
+	StopReason *string
+
+	// The number of executions that the job has stopped. This count also includes
+	// executions that had already finished when the job reached them, so it can be
+	// higher than the number of executions that the job changed to STOPPED . For a dry
+	// run, this value is 0.
+	StoppedExecutionCount int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *StopDurableExecutionsByFunctionDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StopDurableExecutionsByFunctionDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StopDurableExecutionsByFunctionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApproximateExecutionsToStopCount != 0 {
+		s.WriteInt64(schemas.StopDurableExecutionsByFunctionDetails_ApproximateExecutionsToStopCount, v.ApproximateExecutionsToStopCount)
+	}
+	if v.DryRun != false {
+		s.WriteBool(schemas.StopDurableExecutionsByFunctionDetails_DryRun, v.DryRun)
+	}
+	if v.ExecutionStatuses != nil {
+		serializeStopDurableExecutionsByFunctionStatusFilterList(s, schemas.StopDurableExecutionsByFunctionDetails_ExecutionStatuses, v.ExecutionStatuses)
+	}
+	if v.Qualifier != nil {
+		s.WriteString(schemas.StopDurableExecutionsByFunctionDetails_Qualifier, *v.Qualifier)
+	}
+	if v.StartedBefore != nil {
+		s.WriteTime(schemas.StopDurableExecutionsByFunctionDetails_StartedBefore, *v.StartedBefore)
+	}
+	if v.StopReason != nil {
+		s.WriteString(schemas.StopDurableExecutionsByFunctionDetails_StopReason, *v.StopReason)
+	}
+	if v.StoppedExecutionCount != 0 {
+		s.WriteInt64(schemas.StopDurableExecutionsByFunctionDetails_StoppedExecutionCount, v.StoppedExecutionCount)
+	}
+}
+func (v *StopDurableExecutionsByFunctionDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StopDurableExecutionsByFunctionDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StopDurableExecutionsByFunctionDetails_ApproximateExecutionsToStopCount:
+			return d.ReadInt64(schemas.StopDurableExecutionsByFunctionDetails_ApproximateExecutionsToStopCount, &v.ApproximateExecutionsToStopCount)
+		case schemas.StopDurableExecutionsByFunctionDetails_DryRun:
+			return d.ReadBool(schemas.StopDurableExecutionsByFunctionDetails_DryRun, &v.DryRun)
+		case schemas.StopDurableExecutionsByFunctionDetails_ExecutionStatuses:
+			return deserializeStopDurableExecutionsByFunctionStatusFilterList(d, schemas.StopDurableExecutionsByFunctionDetails_ExecutionStatuses, &v.ExecutionStatuses)
+		case schemas.StopDurableExecutionsByFunctionDetails_Qualifier:
+			v.Qualifier = new(string)
+			return d.ReadString(schemas.StopDurableExecutionsByFunctionDetails_Qualifier, v.Qualifier)
+		case schemas.StopDurableExecutionsByFunctionDetails_StartedBefore:
+			v.StartedBefore = new(time.Time)
+			return d.ReadTime(schemas.StopDurableExecutionsByFunctionDetails_StartedBefore, v.StartedBefore)
+		case schemas.StopDurableExecutionsByFunctionDetails_StopReason:
+			v.StopReason = new(string)
+			return d.ReadString(schemas.StopDurableExecutionsByFunctionDetails_StopReason, v.StopReason)
+		case schemas.StopDurableExecutionsByFunctionDetails_StoppedExecutionCount:
+			return d.ReadInt64(schemas.StopDurableExecutionsByFunctionDetails_StoppedExecutionCount, &v.StoppedExecutionCount)
+		}
+		return nil
+	})
+}
+
 // An object that contains details about an error related to retrieving tags.
 type TagsError struct {
 
@@ -7633,7 +7869,10 @@ func (v *TagsError) Deserialize(d smithy.ShapeDeserializer) error {
 // to maintain a target value for a specific metric.
 type TargetTrackingScalingPolicy struct {
 
-	// The predefined metric type to track for scaling decisions.
+	// The predefined metric type to track for scaling decisions. Use
+	// LambdaCapacityProviderAverageCPUUtilization to scale on the average CPU
+	// utilization of compute instances, or LambdaCapacityProviderAverageGPUUtilization
+	// to scale on the average GPU utilization of GPU instances.
 	//
 	// This member is required.
 	PredefinedMetricType CapacityProviderPredefinedMetricType

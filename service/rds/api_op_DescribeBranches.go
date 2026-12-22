@@ -4,11 +4,16 @@ package rds
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
+	smithytime "github.com/aws/smithy-go/time"
+	smithywaiter "github.com/aws/smithy-go/waiter"
+	"strconv"
+	"time"
 )
 
 // Describes branches. You can describe one branch, the branches of a DB cluster,
@@ -193,6 +198,463 @@ func (c *Client) addOperationDescribeBranchesMiddlewares(stack *middleware.Stack
 		return err
 	}
 	return nil
+}
+
+// BranchAvailableWaiterOptions are waiter options for BranchAvailableWaiter
+type BranchAvailableWaiterOptions struct {
+
+	// Set of options to modify how an operation is invoked. These apply to all
+	// operations invoked for this client. Use functional options on operation call to
+	// modify this list for per operation behavior.
+	//
+	// Passing options here is functionally equivalent to passing values to this
+	// config's ClientOptions field that extend the inner client's APIOptions directly.
+	APIOptions []func(*middleware.Stack) error
+
+	// Functional options to be passed to all operations invoked by this client.
+	//
+	// Function values that modify the inner APIOptions are applied after the waiter
+	// config's own APIOptions modifiers.
+	ClientOptions []func(*Options)
+
+	// MinDelay is the minimum amount of time to delay between retries. If unset,
+	// BranchAvailableWaiter will use default minimum delay of 1 seconds. Note that
+	// MinDelay must resolve to a value lesser than or equal to the MaxDelay.
+	MinDelay time.Duration
+
+	// MaxDelay is the maximum amount of time to delay between retries. If unset or
+	// set to zero, BranchAvailableWaiter will use default max delay of 60 seconds.
+	// Note that MaxDelay must resolve to value greater than or equal to the MinDelay.
+	MaxDelay time.Duration
+
+	// LogWaitAttempts is used to enable logging for waiter retry attempts
+	LogWaitAttempts bool
+
+	// Retryable is function that can be used to override the service defined
+	// waiter-behavior based on operation output, or returned error. This function is
+	// used by the waiter to decide if a state is retryable or a terminal state.
+	//
+	// By default service-modeled logic will populate this option. This option can
+	// thus be used to define a custom waiter state with fall-back to service-modeled
+	// waiter state mutators.The function returns an error in case of a failure state.
+	// In case of retry state, this function returns a bool value of true and nil
+	// error, while in case of success it returns a bool value of false and nil error.
+	Retryable func(context.Context, *DescribeBranchesInput, *DescribeBranchesOutput, error) (bool, error)
+}
+
+// BranchAvailableWaiter defines the waiters for BranchAvailable
+type BranchAvailableWaiter struct {
+	client DescribeBranchesAPIClient
+
+	options BranchAvailableWaiterOptions
+}
+
+// NewBranchAvailableWaiter constructs a BranchAvailableWaiter.
+func NewBranchAvailableWaiter(client DescribeBranchesAPIClient, optFns ...func(*BranchAvailableWaiterOptions)) *BranchAvailableWaiter {
+	options := BranchAvailableWaiterOptions{}
+	options.MinDelay = 1 * time.Second
+	options.MaxDelay = 60 * time.Second
+	options.Retryable = branchAvailableStateRetryable
+
+	for _, fn := range optFns {
+		fn(&options)
+	}
+	return &BranchAvailableWaiter{
+		client:  client,
+		options: options,
+	}
+}
+
+// Wait calls the waiter function for BranchAvailable waiter. The maxWaitDur is
+// the maximum wait duration the waiter will wait. The maxWaitDur is required and
+// must be greater than zero.
+func (w *BranchAvailableWaiter) Wait(ctx context.Context, params *DescribeBranchesInput, maxWaitDur time.Duration, optFns ...func(*BranchAvailableWaiterOptions)) error {
+	_, err := w.WaitForOutput(ctx, params, maxWaitDur, optFns...)
+	return err
+}
+
+// WaitForOutput calls the waiter function for BranchAvailable waiter and returns
+// the output of the successful operation. The maxWaitDur is the maximum wait
+// duration the waiter will wait. The maxWaitDur is required and must be greater
+// than zero.
+func (w *BranchAvailableWaiter) WaitForOutput(ctx context.Context, params *DescribeBranchesInput, maxWaitDur time.Duration, optFns ...func(*BranchAvailableWaiterOptions)) (*DescribeBranchesOutput, error) {
+	if maxWaitDur <= 0 {
+		return nil, fmt.Errorf("maximum wait time for waiter must be greater than zero")
+	}
+
+	options := w.options
+	for _, fn := range optFns {
+		fn(&options)
+	}
+
+	if options.MaxDelay <= 0 {
+		options.MaxDelay = 60 * time.Second
+	}
+
+	if options.MinDelay > options.MaxDelay {
+		return nil, fmt.Errorf("minimum waiter delay %v must be lesser than or equal to maximum waiter delay of %v.", options.MinDelay, options.MaxDelay)
+	}
+
+	ctx, cancelFn := context.WithTimeout(ctx, maxWaitDur)
+	defer cancelFn()
+
+	logger := smithywaiter.Logger{}
+	remainingTime := maxWaitDur
+
+	var attempt int64
+	for {
+
+		attempt++
+		apiOptions := options.APIOptions
+		start := time.Now()
+
+		if options.LogWaitAttempts {
+			logger.Attempt = attempt
+			apiOptions = append([]func(*middleware.Stack) error{}, options.APIOptions...)
+			apiOptions = append(apiOptions, logger.AddLogger)
+		}
+
+		out, err := w.client.DescribeBranches(ctx, params, func(o *Options) {
+			baseOpts := []func(*Options){
+				addIsWaiterUserAgent,
+			}
+			o.APIOptions = append(o.APIOptions, apiOptions...)
+			for _, opt := range baseOpts {
+				opt(o)
+			}
+			for _, opt := range options.ClientOptions {
+				opt(o)
+			}
+		})
+
+		retryable, err := options.Retryable(ctx, params, out, err)
+		if err != nil {
+			return nil, err
+		}
+		if !retryable {
+			return out, nil
+		}
+
+		remainingTime -= time.Since(start)
+		if remainingTime < options.MinDelay || remainingTime <= 0 {
+			break
+		}
+
+		// compute exponential backoff between waiter retries
+		delay, err := smithywaiter.ComputeDelay(
+			attempt, options.MinDelay, options.MaxDelay, remainingTime,
+		)
+		if err != nil {
+			return nil, fmt.Errorf("error computing waiter delay, %w", err)
+		}
+
+		remainingTime -= delay
+		// sleep for the delay amount before invoking a request
+		if err := smithytime.SleepWithContext(ctx, delay); err != nil {
+			return nil, fmt.Errorf("request cancelled while waiting, %w", err)
+		}
+	}
+	return nil, fmt.Errorf("exceeded max wait time for BranchAvailable waiter")
+}
+
+func branchAvailableStateRetryable(ctx context.Context, input *DescribeBranchesInput, output *DescribeBranchesOutput, err error) (bool, error) {
+
+	if err == nil {
+		v1 := output.Branches
+		var v2 []types.BranchStatus
+		for _, v := range v1 {
+			v3 := v.Status
+			v2 = append(v2, v3)
+		}
+		expectedValue := "available"
+		match := len(v2) > 0
+		for _, v := range v2 {
+			if string(v) != expectedValue {
+				match = false
+				break
+			}
+		}
+
+		if match {
+			return false, nil
+		}
+	}
+
+	if err == nil {
+		v1 := output.Branches
+		var v2 []types.BranchStatus
+		for _, v := range v1 {
+			v3 := v.Status
+			v2 = append(v2, v3)
+		}
+		expectedValue := "deleting"
+		var match bool
+		for _, v := range v2 {
+			if string(v) == expectedValue {
+				match = true
+				break
+			}
+		}
+
+		if match {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
+
+	if err == nil {
+		v1 := output.Branches
+		var v2 []types.BranchStatus
+		for _, v := range v1 {
+			v3 := v.Status
+			v2 = append(v2, v3)
+		}
+		expectedValue := "failed"
+		var match bool
+		for _, v := range v2 {
+			if string(v) == expectedValue {
+				match = true
+				break
+			}
+		}
+
+		if match {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
+
+	if err == nil {
+		v1 := output.Branches
+		var v2 []types.BranchStatus
+		for _, v := range v1 {
+			v3 := v.Status
+			v2 = append(v2, v3)
+		}
+		expectedValue := "insufficient-capacity"
+		var match bool
+		for _, v := range v2 {
+			if string(v) == expectedValue {
+				match = true
+				break
+			}
+		}
+
+		if match {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
+
+	if err == nil {
+		v1 := output.Branches
+		var v2 []types.BranchStatus
+		for _, v := range v1 {
+			v3 := v.Status
+			v2 = append(v2, v3)
+		}
+		expectedValue := "incompatible-network"
+		var match bool
+		for _, v := range v2 {
+			if string(v) == expectedValue {
+				match = true
+				break
+			}
+		}
+
+		if match {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
+
+	if err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
+// BranchDeletedWaiterOptions are waiter options for BranchDeletedWaiter
+type BranchDeletedWaiterOptions struct {
+
+	// Set of options to modify how an operation is invoked. These apply to all
+	// operations invoked for this client. Use functional options on operation call to
+	// modify this list for per operation behavior.
+	//
+	// Passing options here is functionally equivalent to passing values to this
+	// config's ClientOptions field that extend the inner client's APIOptions directly.
+	APIOptions []func(*middleware.Stack) error
+
+	// Functional options to be passed to all operations invoked by this client.
+	//
+	// Function values that modify the inner APIOptions are applied after the waiter
+	// config's own APIOptions modifiers.
+	ClientOptions []func(*Options)
+
+	// MinDelay is the minimum amount of time to delay between retries. If unset,
+	// BranchDeletedWaiter will use default minimum delay of 1 seconds. Note that
+	// MinDelay must resolve to a value lesser than or equal to the MaxDelay.
+	MinDelay time.Duration
+
+	// MaxDelay is the maximum amount of time to delay between retries. If unset or
+	// set to zero, BranchDeletedWaiter will use default max delay of 60 seconds. Note
+	// that MaxDelay must resolve to value greater than or equal to the MinDelay.
+	MaxDelay time.Duration
+
+	// LogWaitAttempts is used to enable logging for waiter retry attempts
+	LogWaitAttempts bool
+
+	// Retryable is function that can be used to override the service defined
+	// waiter-behavior based on operation output, or returned error. This function is
+	// used by the waiter to decide if a state is retryable or a terminal state.
+	//
+	// By default service-modeled logic will populate this option. This option can
+	// thus be used to define a custom waiter state with fall-back to service-modeled
+	// waiter state mutators.The function returns an error in case of a failure state.
+	// In case of retry state, this function returns a bool value of true and nil
+	// error, while in case of success it returns a bool value of false and nil error.
+	Retryable func(context.Context, *DescribeBranchesInput, *DescribeBranchesOutput, error) (bool, error)
+}
+
+// BranchDeletedWaiter defines the waiters for BranchDeleted
+type BranchDeletedWaiter struct {
+	client DescribeBranchesAPIClient
+
+	options BranchDeletedWaiterOptions
+}
+
+// NewBranchDeletedWaiter constructs a BranchDeletedWaiter.
+func NewBranchDeletedWaiter(client DescribeBranchesAPIClient, optFns ...func(*BranchDeletedWaiterOptions)) *BranchDeletedWaiter {
+	options := BranchDeletedWaiterOptions{}
+	options.MinDelay = 1 * time.Second
+	options.MaxDelay = 60 * time.Second
+	options.Retryable = branchDeletedStateRetryable
+
+	for _, fn := range optFns {
+		fn(&options)
+	}
+	return &BranchDeletedWaiter{
+		client:  client,
+		options: options,
+	}
+}
+
+// Wait calls the waiter function for BranchDeleted waiter. The maxWaitDur is the
+// maximum wait duration the waiter will wait. The maxWaitDur is required and must
+// be greater than zero.
+func (w *BranchDeletedWaiter) Wait(ctx context.Context, params *DescribeBranchesInput, maxWaitDur time.Duration, optFns ...func(*BranchDeletedWaiterOptions)) error {
+	_, err := w.WaitForOutput(ctx, params, maxWaitDur, optFns...)
+	return err
+}
+
+// WaitForOutput calls the waiter function for BranchDeleted waiter and returns
+// the output of the successful operation. The maxWaitDur is the maximum wait
+// duration the waiter will wait. The maxWaitDur is required and must be greater
+// than zero.
+func (w *BranchDeletedWaiter) WaitForOutput(ctx context.Context, params *DescribeBranchesInput, maxWaitDur time.Duration, optFns ...func(*BranchDeletedWaiterOptions)) (*DescribeBranchesOutput, error) {
+	if maxWaitDur <= 0 {
+		return nil, fmt.Errorf("maximum wait time for waiter must be greater than zero")
+	}
+
+	options := w.options
+	for _, fn := range optFns {
+		fn(&options)
+	}
+
+	if options.MaxDelay <= 0 {
+		options.MaxDelay = 60 * time.Second
+	}
+
+	if options.MinDelay > options.MaxDelay {
+		return nil, fmt.Errorf("minimum waiter delay %v must be lesser than or equal to maximum waiter delay of %v.", options.MinDelay, options.MaxDelay)
+	}
+
+	ctx, cancelFn := context.WithTimeout(ctx, maxWaitDur)
+	defer cancelFn()
+
+	logger := smithywaiter.Logger{}
+	remainingTime := maxWaitDur
+
+	var attempt int64
+	for {
+
+		attempt++
+		apiOptions := options.APIOptions
+		start := time.Now()
+
+		if options.LogWaitAttempts {
+			logger.Attempt = attempt
+			apiOptions = append([]func(*middleware.Stack) error{}, options.APIOptions...)
+			apiOptions = append(apiOptions, logger.AddLogger)
+		}
+
+		out, err := w.client.DescribeBranches(ctx, params, func(o *Options) {
+			baseOpts := []func(*Options){
+				addIsWaiterUserAgent,
+			}
+			o.APIOptions = append(o.APIOptions, apiOptions...)
+			for _, opt := range baseOpts {
+				opt(o)
+			}
+			for _, opt := range options.ClientOptions {
+				opt(o)
+			}
+		})
+
+		retryable, err := options.Retryable(ctx, params, out, err)
+		if err != nil {
+			return nil, err
+		}
+		if !retryable {
+			return out, nil
+		}
+
+		remainingTime -= time.Since(start)
+		if remainingTime < options.MinDelay || remainingTime <= 0 {
+			break
+		}
+
+		// compute exponential backoff between waiter retries
+		delay, err := smithywaiter.ComputeDelay(
+			attempt, options.MinDelay, options.MaxDelay, remainingTime,
+		)
+		if err != nil {
+			return nil, fmt.Errorf("error computing waiter delay, %w", err)
+		}
+
+		remainingTime -= delay
+		// sleep for the delay amount before invoking a request
+		if err := smithytime.SleepWithContext(ctx, delay); err != nil {
+			return nil, fmt.Errorf("request cancelled while waiting, %w", err)
+		}
+	}
+	return nil, fmt.Errorf("exceeded max wait time for BranchDeleted waiter")
+}
+
+func branchDeletedStateRetryable(ctx context.Context, input *DescribeBranchesInput, output *DescribeBranchesOutput, err error) (bool, error) {
+
+	if err == nil {
+		v1 := output.Branches
+		v2 := len(v1)
+		v3 := 0
+		v4 := int64(v2) == int64(v3)
+		expectedValue := "true"
+		bv, err := strconv.ParseBool(expectedValue)
+		if err != nil {
+			return false, fmt.Errorf("error parsing boolean from string %w", err)
+		}
+		if v4 == bv {
+			return false, nil
+		}
+	}
+
+	if err != nil {
+		var errorType *types.BranchNotFoundFault
+		if errors.As(err, &errorType) {
+			return false, nil
+		}
+	}
+
+	if err != nil {
+		return false, err
+	}
+	return true, nil
 }
 
 // DescribeBranchesPaginatorOptions is the paginator options for DescribeBranches

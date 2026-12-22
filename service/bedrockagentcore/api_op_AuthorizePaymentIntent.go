@@ -11,21 +11,14 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Authorize a payment intent with its stored payment connector.
+// Authorizes a payment intent with its payment connector. For the FUTURE capture
+// strategy, the funds are held and the payment intent moves to AUTHORIZED . For
+// the INSTANT capture strategy, the funds are captured and the payment intent
+// moves to CAPTURED .
 //
-// Completes provider authorization and transitions the intent to AUTHORIZED
-// (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT —
-// funds captured). For Stripe this is a server-side verify of the
-// browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server
-// call that produces the authorization/charge-permission.
-//
-// The partnerCallbackResult varies by partner:
-//
-//   - Stripe: not required (confirmed client-side)
-//   - PayPal: not required
-//   - Amazon Pay: amazonCheckoutSessionId (required)
-//
-// Authentication: IAM or OAuth
+// For Stripe, this operation verifies the authorization that the buyer confirmed
+// in the browser. For PayPal and Amazon Pay, this operation creates the
+// authorization with the payment provider.
 func (c *Client) AuthorizePaymentIntent(ctx context.Context, params *AuthorizePaymentIntentInput, optFns ...func(*Options)) (*AuthorizePaymentIntentOutput, error) {
 	if params == nil {
 		params = &AuthorizePaymentIntentInput{}
@@ -41,10 +34,11 @@ func (c *Client) AuthorizePaymentIntent(ctx context.Context, params *AuthorizePa
 	return out, nil
 }
 
-// Request structure for authorizing a payment intent
+// Request structure for authorizing a payment intent.
 type AuthorizePaymentIntentInput struct {
 
-	// The ID of the payment intent to authorize (must be in INITIATED status).
+	// The ID of the payment intent to authorize. The payment intent must be in the
+	// INITIATED status.
 	//
 	// This member is required.
 	PaymentIntentId *string
@@ -57,12 +51,18 @@ type AuthorizePaymentIntentInput struct {
 	// The agent name associated with this request, used for observability.
 	AgentName *string
 
-	// Idempotency token to ensure request uniqueness.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request.
 	ClientToken *string
 
-	// Optional callback result returned by the payment partner after browser
-	// interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay
-	// uses it.
+	// The result that the payment provider returns after the buyer completes the
+	// provider's checkout. The content depends on the payment provider:
+	//
+	//   - Amazon Pay - Required. The Amazon Pay checkout session ID.
+	//
+	//   - PayPal - Not required.
+	//
+	//   - Stripe - Not required. The buyer confirms the payment in the browser.
 	PartnerCallbackResult *string
 
 	// The user ID associated with this payment intent.
@@ -98,20 +98,22 @@ func (v *AuthorizePaymentIntentInput) SerializeMembers(s smithy.ShapeSerializer)
 	}
 }
 
-// Response structure for authorizing a payment intent
+// Response structure for authorizing a payment intent.
 type AuthorizePaymentIntentOutput struct {
 
-	// The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for
-	// INSTANT). For INSTANT, if the provider accepted the capture but has not settled
-	// it (capture status CAPTURE_PENDING), the intent stays INITIATED; call
-	// AuthorizePaymentIntent again to refresh it. Its partnerAuthorizationReference
-	// carries the provider authorization reference.
+	// The updated payment intent. Its status is AUTHORIZED for the FUTURE capture
+	// strategy and CAPTURED for the INSTANT capture strategy. Its
+	// partnerAuthorizationReference contains the payment provider's authorization
+	// reference.
+	//
+	// For the INSTANT capture strategy, if the payment provider accepted the capture
+	// but hasn't settled it (capture status CAPTURE_PENDING ), the payment intent
+	// stays INITIATED . Call AuthorizePaymentIntent again to refresh it.
 	//
 	// This member is required.
 	PaymentIntent *types.PaymentIntent
 
-	// The capture created when captureStrategy=INSTANT (funds captured at
-	// authorization).
+	// The capture created at authorization, for the INSTANT capture strategy.
 	Capture *types.Capture
 
 	// Metadata pertaining to the operation's result.

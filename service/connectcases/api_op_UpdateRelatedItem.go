@@ -21,9 +21,10 @@ import (
 //     fields allowed in a Custom type related item. See [Connect Customer Cases quotas].
 //
 //   - Sla - Update the target duration ( targetSlaMinutes ) of an SLA. The new
-//     deadline is counted from when the SLA was created. The SLA status is
-//     recalculated against the new deadline: an open SLA becomes Active or Overdue,
-//     and a completed SLA becomes Met or NotMet.
+//     deadline counts from the SLA's creation time, not from when you make the update.
+//     When you update the SLA, Cases recalculates its status against the new deadline:
+//     an open SLA becomes Active or Overdue, and a completed SLA becomes Met or
+//     NotMet.
 //
 // Important things to know
 //
@@ -85,6 +86,10 @@ type UpdateRelatedItemInput struct {
 	// This member is required.
 	RelatedItemId *string
 
+	// Specifies how to read caseId . To identify the case by its reference ID, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	// Represents the user who performed the update of the related item.
 	PerformedBy types.UserUnion
 
@@ -106,6 +111,9 @@ func (v *UpdateRelatedItemInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.UpdateRelatedItemRequest_domainId, *v.DomainId)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.UpdateRelatedItemRequest_identifierType, string(v.IdentifierType))
 	}
 	if v.PerformedBy != nil {
 		serializeUserUnion(s, schemas.UpdateRelatedItemRequest_performedBy, v.PerformedBy)

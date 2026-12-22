@@ -52,6 +52,10 @@ type GetTemplateInput struct {
 	// This member is required.
 	TemplateId *string
 
+	// Specifies how to read templateId . To identify the template by its name, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -65,6 +69,9 @@ func (v *GetTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.GetTemplateRequest_domainId, *v.DomainId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.GetTemplateRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.TemplateId != nil {
 		s.WriteString(schemas.GetTemplateRequest_templateId, *v.TemplateId)
 	}
@@ -75,6 +82,13 @@ func (v *GetTemplateInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetTemplateRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.GetTemplateRequest_domainId, v.DomainId)
+		case schemas.GetTemplateRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.GetTemplateRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.GetTemplateRequest_templateId:
 			v.TemplateId = new(string)
 			return d.ReadString(schemas.GetTemplateRequest_templateId, v.TemplateId)

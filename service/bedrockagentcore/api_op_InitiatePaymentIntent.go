@@ -13,13 +13,11 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Initiate the approved payment intent with its stored payment connector.
-//
-// Creates a partner-side payment session only after Buyer Approval is confirmed
-// for the current PaymentIntent version. The connector is selected at
-// CreatePaymentIntent and loaded by the service.
-//
-// Authentication: IAM or OAuth
+// Initiates a payment intent with its payment connector after the buyer approves
+// it. This operation creates a payment session with the payment provider, and it
+// succeeds only after buyer approval is confirmed for the current version of the
+// payment intent. The payment connector is the one that you specified when you
+// created the payment intent.
 func (c *Client) InitiatePaymentIntent(ctx context.Context, params *InitiatePaymentIntentInput, optFns ...func(*Options)) (*InitiatePaymentIntentOutput, error) {
 	if params == nil {
 		params = &InitiatePaymentIntentInput{}
@@ -35,7 +33,7 @@ func (c *Client) InitiatePaymentIntent(ctx context.Context, params *InitiatePaym
 	return out, nil
 }
 
-// Request structure for initiating a payment intent with a connector
+// Request structure for initiating a payment intent.
 type InitiatePaymentIntentInput struct {
 
 	// The ID of the payment intent to initiate.
@@ -51,7 +49,8 @@ type InitiatePaymentIntentInput struct {
 	// The agent name associated with this request, used for observability.
 	AgentName *string
 
-	// Idempotency token to ensure request uniqueness.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request.
 	ClientToken *string
 
 	// The user ID associated with this payment intent.
@@ -84,24 +83,27 @@ func (v *InitiatePaymentIntentInput) SerializeMembers(s smithy.ShapeSerializer) 
 	}
 }
 
-// Response structure for initiating a payment intent
+// Response structure for initiating a payment intent.
 type InitiatePaymentIntentOutput struct {
 
-	// Partner intent data needed for frontend rendering (stringified JSON or
-	// encrypted string). For the SETUP capture strategy (save-and-reuse), this carries
-	// the Stripe-hosted Checkout Session URL the buyer opens to save a payment method
-	// with no charge — the setup Checkout Session is created here, during
-	// InitiatePaymentIntent, not at CreatePaymentIntent.
+	// The data that your checkout page needs to show the payment provider's payment
+	// experience.
+	//
+	// For the SETUP capture strategy, this contains the URL of the Stripe-hosted
+	// Checkout Session where the buyer saves a payment method without being charged.
+	// InitiatePaymentIntent creates this Checkout Session; CreatePaymentIntent
+	// doesn't.
 	//
 	// This member is required.
 	PartnerIntentData document.Interface
 
-	// The partner reference identifier needed for frontend rendering.
+	// The payment provider's reference for the payment session, which your checkout
+	// page uses to show the provider's payment experience.
 	//
 	// This member is required.
 	PartnerIntentReference *string
 
-	// The ID of the payment connector that was initiated.
+	// The ID of the payment connector that the payment intent was initiated with.
 	//
 	// This member is required.
 	PaymentConnectorId *string

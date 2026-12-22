@@ -186,10 +186,12 @@ var emhVS,
 	eRQz7, ecp2N, eU4or, etmvg, elXCc, eg1bj, eesxq,
 	eGqkD,
 	essh7,
+	e9jpB, eg8bA, e594m,
 	e9mlN,
 	ec9eP,
 	eC7ak,
 	e3IHq,
+	e1qTc, edE5r,
 	eLW1Y,
 	eQ92R,
 	eSyyX,
@@ -341,6 +343,14 @@ var emhVS,
 	e8F4K, eyXu0,
 	eMm4l,
 	eJOit, emWzF, eItxf,
+	ev0Jk, eXZ4T, ey843, eXHk6,
+	ewX10, eaJaj, eBmS8,
+	elDwY,
+	ePAwx,
+	ei0Lw,
+	ezJG8, eRH0d, erbX3,
+	e1ue9,
+	eKhow,
 	e4LPq, eQQtq, en1vS, ervlw, eNe4j, eW4Kd, e8uC2, ej2pj, ekbeu, eRKj9,
 	esTOo, ejoSN, ewYZ5, e24A4,
 	ekwKO, es1hH,
@@ -481,6 +491,7 @@ var emhVS,
 	e4rYR,
 	eAYc7, ewD55,
 	eCQHc, eu49D, e0Ier,
+	eTolo, ezceS, e9Lji, eXz0R, eDvbL, eCvj7, eroUp,
 	efU9f, eDVEv, edi31, euied, eBxQW, eEUQQ,
 	eJJuO, eezbm,
 	eDJBZ, eRAE3, elVgv, eRd9g,
@@ -582,6 +593,7 @@ var emhVS,
 	eJYTT, eCdEn,
 	eomkE, e7Bbt, etDyG,
 	eqmkC, elDVa,
+	eyanT,
 	epcZO,
 	erb0I,
 	eOT2R,
@@ -606,7 +618,7 @@ var emhVS,
 	ewokd, e05Ww, ejsiD,
 	eOP2c,
 	eLdlk,
-	esgU1, eUTmi, eHW2b, ezC6f, eiFpN, eilgu, ea7xA, eyYU3, eFR6n, eoXmT, ev2XQ,
+	esgU1, eUTmi, eHW2b, ezC6f, eiFpN, eilgu, ea7xA, eyYU3, eFR6n, eoXmT, ev2XQ, eNafE,
 	e3iRm, eqENx,
 	emW6S, eY5Ml,
 	eMTOB, erAJw,
@@ -842,7 +854,7 @@ var emhVS,
 	exiQJ, ei3lF, eN6sp,
 	eY100, eHB3b,
 	exqiH, elhts, eH72Z,
-	eOQke, eHfmG, erd46, eoKxv, eYFg3, ei8fq, edR2g, e1GZu, e85Hh, eSaGs,
+	eOQke, eHfmG, erd46, eoKxv, eYFg3, ei8fq, edR2g, e1GZu, e85Hh, eSaGs, evnHc,
 	e8YWd, ecbRS, e0GuM,
 	ebaXF, el5a3, eXYQh,
 	eWnOG, eSB8S, eRuKg, eZnlW, e8jyx,
@@ -1013,10 +1025,12 @@ var iiP2t = n("AnomalyDetectors")
 var iRQz7 = n("AnomalyDetectorStatus")
 var iGqkD = n("AnomalyId")
 var issh7 = n("AnomalyVisibilityTime")
+var i9jpB = n("ApiKeyAuthentication")
 var i9mlN = n("ApplyOnTransformedLogs")
 var ic9eP = n("Arn")
 var iC7ak = n("Baseline")
 var i3IHq = n("BatchId")
+var i1qTc = n("BearerTokenAuthentication")
 var iLW1Y = n("BearerTokenAuthenticationEnabled")
 var iQ92R = n("Boolean")
 var iSyyX = n("BytesScannedValue")
@@ -1168,6 +1182,14 @@ var izP5R = n("GroupingIdentifierKey")
 var i8F4K = n("GroupingIdentifiers")
 var iMm4l = n("GroupingIdentifierValue")
 var iJOit = n("Histogram")
+var iv0Jk = n("HttpAuthentication")
+var iwX10 = n("HttpBasicAuthentication")
+var ilDwY = n("HttpBasicUsername")
+var iPAwx = n("HttpEndpointUrl")
+var ii0Lw = n("HttpHeaderName")
+var izJG8 = n("HttpHeaders")
+var i1ue9 = n("HttpHeaderValue")
+var iKhow = n("HttpMaxPayloadSizeInBytes")
 var i4LPq = n("Import")
 var isTOo = n("ImportBatch")
 var ikwKO = n("ImportBatchList")
@@ -1308,6 +1330,7 @@ var iL4Wk = n("OpenSearchWorkspace")
 var i4rYR = n("OpenSearchWorkspaceId")
 var iAYc7 = n("OperationAbortedException")
 var iCQHc = n("OrderBy")
+var iTolo = n("OtlpDestinationConfiguration")
 var ifU9f = n("OutputFormat")
 var iJJuO = n("OutputFormats")
 var iDJBZ = n("OutputLogEvent")
@@ -1409,6 +1432,7 @@ var i52WE = n("ScheduleType")
 var iJYTT = n("Scope")
 var iomkE = n("SearchedLogStream")
 var iqmkC = n("SearchedLogStreams")
+var iyanT = n("SecretArn")
 var ipcZO = n("SelectionCriteria")
 var irb0I = n("SequenceToken")
 var iOT2R = n("Service")
@@ -1721,6 +1745,8 @@ var m62k8 = lh(&h62k8, &s0CaL, &srKrE, &sSVnz, &sRO3X, &seQMk, &s11hp, &s2RpP, &
 var mC4Vj = lh(&hC4Vj, &sfQcP, &sZqhf, &soBgI, &s2JGR, &s8Nsa, &sWPzw, &sHUzS, &s7NSJ, &sSEfO, &s4JsN)
 var miP2t = l(&s59MM)
 var mRQz7 = l(&scp2N, &sU4or, &stmvg, &slXCc, &sg1bj, &sesxq)
+var m9jpB = l(&sg8bA, &s594m)
+var m1qTc = l(&sdE5r)
 var mC8zN = l(&sghL5)
 var mGbRa = lh(&hGbRa, &skkc5, &sdzwu, &s8FAd, &sSzpF, &sqpA4, &sTo0T, &s69Qg, &sgO9c, &sV1Sn, &sQwoq, &sEycI, &sFbB2)
 var msGgY = l(&sVINM, &sTP1T, &so6Po)
@@ -1795,6 +1821,9 @@ var mAOP9 = l(&sP648, &s48RJ)
 var mLCjz = l(&s5F55, &sPfZS)
 var m8F4K = l(&syXu0)
 var mJOit = l(&smWzF, &sItxf)
+var mv0Jk = l(&sXZ4T, &sy843, &sXHk6)
+var mwX10 = l(&saJaj, &sBmS8)
+var mzJG8 = l(&sRH0d, &srbX3)
 var m4LPq = lh(&h4LPq, &sQQtq, &sn1vS, &srvlw, &sNe4j, &sW4Kd, &s8uC2, &sj2pj, &skbeu, &sRKj9)
 var msTOo = l(&sjoSN, &swYZ5, &s24A4)
 var mkwKO = l(&ss1hH)
@@ -1884,6 +1913,7 @@ var muOQ7 = l(&suljm, &sS3xC, &sPzqA)
 var mL4Wk = l(&sBgUl, &sMNoM)
 var mAYc7 = l(&swD55)
 var mCQHc = l(&su49D, &s0Ier)
+var mTolo = l(&szceS, &s9Lji, &sXz0R, &sDvbL, &sCvj7, &sroUp)
 var mfU9f = l(&sDVEv, &sdi31, &suied, &sBxQW, &sEUQQ)
 var mJJuO = l(&sezbm)
 var mDJBZ = l(&sRAE3, &slVgv, &sRd9g)
@@ -1960,7 +1990,7 @@ var mxXsW = l(&sHIAA)
 var mQbKq = l(&st2Jj, &sqE1Y, &sEGjc, &sKLLv)
 var minni = l(&sG0yd, &snskp, &shdvH)
 var mwokd = l(&s05Ww, &sjsiD)
-var msgU1 = lh(&hsgU1, &sUTmi, &sHW2b, &szC6f, &siFpN, &silgu, &sa7xA, &syYU3, &sFR6n, &soXmT, &sv2XQ)
+var msgU1 = lh(&hsgU1, &sUTmi, &sHW2b, &szC6f, &siFpN, &silgu, &sa7xA, &syYU3, &sFR6n, &soXmT, &sv2XQ, &sNafE)
 var m3iRm = l(&sqENx)
 var mmW6S = l(&sY5Ml)
 var mMTOB = l(&srAJw)
@@ -2168,7 +2198,7 @@ var mV188 = l(&sYPnP, &sdJRG)
 var mxiQJ = l(&si3lF, &sN6sp)
 var mY100 = l(&sHB3b)
 var mxqiH = l(&slhts, &sH72Z)
-var mOQke = lh(&hOQke, &sHfmG, &srd46, &soKxv, &sYFg3, &si8fq, &sdR2g, &s1GZu, &s85Hh, &sSaGs)
+var mOQke = lh(&hOQke, &sHfmG, &srd46, &soKxv, &sYFg3, &si8fq, &sdR2g, &s1GZu, &s85Hh, &sSaGs, &svnHc)
 var m8YWd = l(&scbRS, &s0GuM)
 var mbaXF = l(&sl5a3, &sXYQh)
 var mWnOG = l(&sSB8S, &sRuKg, &sZnlW, &s8jyx)
@@ -2245,7 +2275,7 @@ var hkBsB = smithy.MemberHash{Seed: 1345, Slots: []uint16{
 	0, 0, 0, 0, 21, 16, 0, 23, 25, 0, 0, 0, 15, 7, 0, 0,
 }}
 var hsgU1 = smithy.MemberHash{Seed: 7, Slots: []uint16{
-	0, 1, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 4, 5, 8, 0, 0, 0, 6, 3, 2,
+	0, 1, 0, 11, 10, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 4, 5, 8, 0, 0, 0, 6, 3, 2,
 	9, 0, 0, 0, 0, 0, 0, 0,
 }}
 var hD6XZ = smithy.MemberHash{Seed: 59, Slots: []uint16{
@@ -2273,9 +2303,9 @@ var hMSRU = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 0, 9, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 0, 4, 0, 0, 8, 0, 0,
 	5, 0, 0, 2, 0, 6, 0, 0,
 }}
-var hOQke = smithy.MemberHash{Seed: 6, Slots: []uint16{
-	0, 0, 0, 0, 4, 0, 0, 2, 0, 0, 0, 0, 5, 6, 0, 9, 0, 7, 0, 0, 1, 0, 0, 0,
-	0, 0, 0, 0, 0, 8, 3, 0,
+var hOQke = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 2, 0, 10, 9, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 4, 5, 0, 0, 0, 0, 6, 3, 1,
+	8, 0, 0, 0, 0, 0, 0, 0,
 }}
 var h5jaI = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 0, 0, 9, 0, 0, 3, 0, 12, 0, 6, 2, 0, 0, 0, 7, 0, 0, 0, 11, 5, 8, 13, 0,
@@ -2493,10 +2523,15 @@ var sg1bj = f("DELETED", &pUnit, nil, nil, kT, &eg1bj)
 var sesxq = f("PAUSED", &pUnit, nil, nil, kT, &eesxq)
 var sGqkD = s(&iGqkD, nil, nil, ks, &eGqkD)
 var sssh7 = s(&issh7, nil, nil, kl, &essh7)
+var s9jpB = s(&i9jpB, &m9jpB, nil, kT, &e9jpB)
+var sg8bA = f("headerName", &ii0Lw, nil, nil, ks, &eg8bA)
+var s594m = f("secretArn", &iyanT, nil, nil, ks, &e594m)
 var s9mlN = s(&i9mlN, nil, nil, kz, &e9mlN)
 var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
 var sC7ak = s(&iC7ak, nil, nil, kz, &eC7ak)
 var s3IHq = s(&i3IHq, nil, nil, ks, &e3IHq)
+var s1qTc = s(&i1qTc, &m1qTc, nil, kT, &e1qTc)
+var sdE5r = f("secretArn", &iyanT, nil, nil, ks, &edE5r)
 var sLW1Y = s(&iLW1Y, nil, nil, kz, &eLW1Y)
 var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
 var sSyyX = s(&iSyyX, nil, nil, kx, &eSyyX)
@@ -2856,6 +2891,21 @@ var sMm4l = s(&iMm4l, nil, nil, ks, &eMm4l)
 var sJOit = s(&iJOit, &mJOit, nil, kM, &eJOit)
 var smWzF = f("key", &ilmv1, nil, nil, ks, &emWzF)
 var sItxf = f("value", &iLJM3, nil, nil, kl, &eItxf)
+var sv0Jk = s(&iv0Jk, &mv0Jk, nil, kU, &ev0Jk)
+var sXZ4T = f("apiKey", &i9jpB, &m9jpB, nil, kT, &eXZ4T)
+var sy843 = f("bearerToken", &i1qTc, &m1qTc, nil, kT, &ey843)
+var sXHk6 = f("httpBasic", &iwX10, &mwX10, nil, kT, &eXHk6)
+var swX10 = s(&iwX10, &mwX10, nil, kT, &ewX10)
+var saJaj = f("username", &ilDwY, nil, nil, ks, &eaJaj)
+var sBmS8 = f("secretArn", &iyanT, nil, nil, ks, &eBmS8)
+var slDwY = s(&ilDwY, nil, nil, ks, &elDwY)
+var sPAwx = s(&iPAwx, nil, nil, ks, &ePAwx)
+var si0Lw = s(&ii0Lw, nil, nil, ks, &ei0Lw)
+var szJG8 = s(&izJG8, &mzJG8, nil, kM, &ezJG8)
+var sRH0d = f("key", &ii0Lw, nil, nil, ks, &eRH0d)
+var srbX3 = f("value", &i1ue9, nil, nil, ks, &erbX3)
+var s1ue9 = s(&i1ue9, nil, nil, ks, &e1ue9)
+var sKhow = s(&iKhow, nil, nil, ki, &eKhow)
 var s4LPq = s(&i4LPq, &m4LPq, nil, kT, &e4LPq)
 var sQQtq = f("importId", &iW5cq, nil, nil, ks, &eQQtq)
 var sn1vS = f("importSourceArn", &ic9eP, nil, nil, ks, &en1vS)
@@ -3219,6 +3269,13 @@ var swD55 = f("message", &iJJJN, nil, nil, ks, &ewD55)
 var sCQHc = s(&iCQHc, &mCQHc, nil, ke, &eCQHc)
 var su49D = f("LogStreamName", &pUnit, nil, nil, kT, &eu49D)
 var s0Ier = f("LastEventTime", &pUnit, nil, nil, kT, &e0Ier)
+var sTolo = s(&iTolo, &mTolo, nil, kT, &eTolo)
+var szceS = f("endpoint", &iPAwx, nil, nil, ks, &ezceS)
+var s9Lji = f("logsEndpoint", &iPAwx, nil, nil, ks, &e9Lji)
+var sXz0R = f("tracesEndpoint", &iPAwx, nil, nil, ks, &eXz0R)
+var sDvbL = f("maxPayloadSizeInBytes", &iKhow, nil, nil, ki, &eDvbL)
+var sCvj7 = f("headers", &izJG8, &mzJG8, nil, kM, &eCvj7)
+var sroUp = f("authentication", &iv0Jk, &mv0Jk, nil, kU, &eroUp)
 var sfU9f = s(&ifU9f, &mfU9f, nil, ke, &efU9f)
 var sDVEv = f("JSON", &pUnit, nil, nil, kT, &eDVEv)
 var sdi31 = f("PLAIN", &pUnit, nil, nil, kT, &edi31)
@@ -3506,6 +3563,7 @@ var s7Bbt = f("logStreamName", &isFAF, nil, nil, ks, &e7Bbt)
 var stDyG = f("searchedCompletely", &iTMKU, nil, nil, kz, &etDyG)
 var sqmkC = s(&iqmkC, &mqmkC, nil, kL, &eqmkC)
 var slDVa = f("member", &iomkE, &momkE, nil, kT, &elDVa)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
 var spcZO = s(&ipcZO, nil, nil, ks, &epcZO)
 var srb0I = s(&irb0I, nil, nil, ks, &erb0I)
 var sOT2R = s(&iOT2R, nil, nil, ks, &eOT2R)
@@ -3586,6 +3644,7 @@ var syYU3 = f("applyOnTransformedLogs", &i9mlN, nil, nil, kz, &eyYU3)
 var sFR6n = f("creationTime", &inIVj, nil, nil, kl, &eFR6n)
 var soXmT = f("fieldSelectionCriteria", &iXMFa, nil, nil, ks, &eoXmT)
 var sv2XQ = f("emitSystemFields", &i0hrt, &m0hrt, nil, kL, &ev2XQ)
+var sNafE = f("otlpDestination", &iTolo, &mTolo, nil, kT, &eNafE)
 var s3iRm = s(&i3iRm, &m3iRm, nil, kL, &e3iRm)
 var sqENx = f("member", &isgU1, &msgU1, nil, kT, &eqENx)
 var smW6S = s(&imW6S, &mmW6S, nil, kT, &emW6S)
@@ -4387,6 +4446,7 @@ var sdR2g = f("distribution", &i8b2R, &m8b2R, nil, ke, &edR2g)
 var s1GZu = f("applyOnTransformedLogs", &i9mlN, nil, nil, kz, &e1GZu)
 var s85Hh = f("fieldSelectionCriteria", &iXMFa, nil, nil, ks, &e85Hh)
 var sSaGs = f("emitSystemFields", &i0hrt, &m0hrt, nil, kL, &eSaGs)
+var svnHc = f("otlpDestination", &iTolo, &mTolo, nil, kT, &evnHc)
 var s8YWd = s(&i8YWd, &m8YWd, nil, kT, &e8YWd)
 var scbRS = f("logGroupIdentifier", &i6FH5, nil, nil, ks, &ecbRS)
 var s0GuM = f("vpcEndpointId", &iFV0Q, nil, nil, ks, &e0GuM)
@@ -4860,6 +4920,10 @@ var _AnomalyId = &sGqkD
 
 var _AnomalyVisibilityTime = &sssh7
 
+var ApiKeyAuthentication = &s9jpB
+var ApiKeyAuthentication_headerName = &sg8bA
+var ApiKeyAuthentication_secretArn = &s594m
+
 var _ApplyOnTransformedLogs = &s9mlN
 
 var _Arn = &sc9eP
@@ -4867,6 +4931,9 @@ var _Arn = &sc9eP
 var _Baseline = &sC7ak
 
 var _BatchId = &s3IHq
+
+var BearerTokenAuthentication = &s1qTc
+var BearerTokenAuthentication_secretArn = &sdE5r
 
 var _BearerTokenAuthenticationEnabled = &sLW1Y
 
@@ -5378,6 +5445,29 @@ var _Histogram = &sJOit
 var _Histogram_key = &smWzF
 var _Histogram_value = &sItxf
 
+var HttpAuthentication = &sv0Jk
+var HttpAuthentication_apiKey = &sXZ4T
+var HttpAuthentication_bearerToken = &sy843
+var HttpAuthentication_httpBasic = &sXHk6
+
+var HttpBasicAuthentication = &swX10
+var HttpBasicAuthentication_username = &saJaj
+var HttpBasicAuthentication_secretArn = &sBmS8
+
+var _HttpBasicUsername = &slDwY
+
+var _HttpEndpointUrl = &sPAwx
+
+var _HttpHeaderName = &si0Lw
+
+var _HttpHeaders = &szJG8
+var _HttpHeaders_key = &sRH0d
+var _HttpHeaders_value = &srbX3
+
+var _HttpHeaderValue = &s1ue9
+
+var _HttpMaxPayloadSizeInBytes = &sKhow
+
 var Import = &s4LPq
 var Import_importId = &sQQtq
 var Import_importSourceArn = &sn1vS
@@ -5881,6 +5971,14 @@ var OrderBy = &sCQHc
 var OrderBy_LogStreamName = &su49D
 var OrderBy_LastEventTime = &s0Ier
 
+var OtlpDestinationConfiguration = &sTolo
+var OtlpDestinationConfiguration_endpoint = &szceS
+var OtlpDestinationConfiguration_logsEndpoint = &s9Lji
+var OtlpDestinationConfiguration_tracesEndpoint = &sXz0R
+var OtlpDestinationConfiguration_maxPayloadSizeInBytes = &sDvbL
+var OtlpDestinationConfiguration_headers = &sCvj7
+var OtlpDestinationConfiguration_authentication = &sroUp
+
 var OutputFormat = &sfU9f
 var OutputFormat_JSON = &sDVEv
 var OutputFormat_PLAIN = &sdi31
@@ -6269,6 +6367,8 @@ var SearchedLogStream_searchedCompletely = &stDyG
 var _SearchedLogStreams = &sqmkC
 var _SearchedLogStreams_member = &slDVa
 
+var _SecretArn = &syanT
+
 var _SelectionCriteria = &spcZO
 
 var _SequenceToken = &srb0I
@@ -6373,6 +6473,7 @@ var SubscriptionFilter_applyOnTransformedLogs = &syYU3
 var SubscriptionFilter_creationTime = &sFR6n
 var SubscriptionFilter_fieldSelectionCriteria = &soXmT
 var SubscriptionFilter_emitSystemFields = &sv2XQ
+var SubscriptionFilter_otlpDestination = &sNafE
 
 var _SubscriptionFilters = &s3iRm
 var _SubscriptionFilters_member = &sqENx
@@ -7410,6 +7511,7 @@ var PutSubscriptionFilterRequest_distribution = &sdR2g
 var PutSubscriptionFilterRequest_applyOnTransformedLogs = &s1GZu
 var PutSubscriptionFilterRequest_fieldSelectionCriteria = &s85Hh
 var PutSubscriptionFilterRequest_emitSystemFields = &sSaGs
+var PutSubscriptionFilterRequest_otlpDestination = &svnHc
 
 var PutSyslogConfigurationRequest = &s8YWd
 var PutSyslogConfigurationRequest_logGroupIdentifier = &scbRS

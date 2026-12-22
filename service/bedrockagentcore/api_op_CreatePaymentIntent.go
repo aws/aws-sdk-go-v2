@@ -11,14 +11,14 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Create a new payment intent.
+// Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and
+// manage payment intents, which represent a buyer's intention to pay a merchant.
+// CreatePaymentIntent creates a payment intent that records the checkout details,
+// such as the line items, the total amount, and the return URL, and the payment
+// connector that processes the payment.
 //
-// A payment intent represents a customer's intention to make a payment. It
-// captures the checkout details (line items, total amount, return URL) and serves
-// as the entry point for the traditional payment flow before a specific connector
-// is selected.
-//
-// Authentication: IAM or OAuth
+// Before the payment can proceed, the buyer approves the payment intent through
+// the URL that CreateBuyerApprovalUrl returns.
 func (c *Client) CreatePaymentIntent(ctx context.Context, params *CreatePaymentIntentInput, optFns ...func(*Options)) (*CreatePaymentIntentOutput, error) {
 	if params == nil {
 		params = &CreatePaymentIntentInput{}
@@ -34,21 +34,32 @@ func (c *Client) CreatePaymentIntent(ctx context.Context, params *CreatePaymentI
 	return out, nil
 }
 
-// Request structure for creating a payment intent
+// Request structure for creating a payment intent.
 type CreatePaymentIntentInput struct {
 
-	// The capture timing strategy (INSTANT | FUTURE).
+	// When the funds are captured. Valid values:
+	//
+	//   - INSTANT - Captures the funds when the payment intent is authorized.
+	//
+	//   - FUTURE - Holds the funds when the payment intent is authorized, so that you
+	//   can capture them later with CapturePaymentIntent .
+	//
+	//   - SETUP - Saves a payment method without charging it. The service starts a
+	//   Stripe-hosted Checkout Session in setup mode. Later CapturePaymentIntent calls
+	//   charge the saved payment method off-session, one or more times, until the
+	//   charges reach the total amount. Use it with the UPTO amount mode. Supported
+	//   for Stripe payment connectors only.
 	//
 	// This member is required.
 	CaptureStrategy types.CaptureStrategy
 
-	// The checkout details for this payment intent including line items and total
-	// amount.
+	// The checkout details for this payment intent, including the line items and the
+	// total amount.
 	//
 	// This member is required.
 	CheckoutDetails *types.PaymentIntentCheckoutDetails
 
-	// The connector used for this payment intent.
+	// The ID of the payment connector that processes this payment intent.
 	//
 	// This member is required.
 	PaymentConnectorId *string
@@ -61,7 +72,8 @@ type CreatePaymentIntentInput struct {
 	// The agent name associated with this request, used for observability.
 	AgentName *string
 
-	// Idempotency token to ensure request uniqueness.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request.
 	ClientToken *string
 
 	// The user ID associated with this payment intent.
@@ -102,7 +114,7 @@ func (v *CreatePaymentIntentInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// Response structure for creating a payment intent
+// Response structure for creating a payment intent.
 type CreatePaymentIntentOutput struct {
 
 	// The payment intent that you created.

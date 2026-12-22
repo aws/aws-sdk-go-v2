@@ -3532,6 +3532,12 @@
                         "smithy.api#documentation": "<p>An object that contains summary information about the offer.</p>"
                     }
                 },
+                "PrincipalOfferSummary": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An object that contains summary information about the principal offer.</p>"
+                    }
+                },
                 "ResaleAuthorizationSummary": {
                     "target": "com.amazonaws.marketplacecatalog#ResaleAuthorizationSummary",
                     "traits": {
@@ -3607,6 +3613,12 @@
                         "smithy.api#documentation": "<p>A filter for offers.</p>"
                     }
                 },
+                "PrincipalOfferFilters": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferFilters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter for principal offers.</p>"
+                    }
+                },
                 "ContainerProductFilters": {
                     "target": "com.amazonaws.marketplacecatalog#ContainerProductFilters",
                     "traits": {
@@ -3670,6 +3682,12 @@
                     "target": "com.amazonaws.marketplacecatalog#OfferSort",
                     "traits": {
                         "smithy.api#documentation": "<p>A sort for offers.</p>"
+                    }
+                },
+                "PrincipalOfferSort": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferSort",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A sort for principal offers.</p>"
                     }
                 },
                 "ContainerProductSort": {
@@ -6724,6 +6742,594 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "SHARED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferAcceptanceStrategyFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferAcceptanceStrategyFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>AcceptanceStrategy</code> of a principal offer with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>AcceptanceStrategy</code> of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferAcceptanceStrategyFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#PrincipalOfferAcceptanceStrategyString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferAcceptanceStrategyString": {
+            "type": "enum",
+            "members": {
+                "AutoAcceptance": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AutoAcceptance"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferAvailabilityEndDateFilter": {
+            "type": "structure",
+            "members": {
+                "DateRange": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferAvailabilityEndDateFilterDateRange",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer with date range as input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferAvailabilityEndDateFilterDateRange": {
+            "type": "structure",
+            "members": {
+                "AfterValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer after a date.</p>"
+                    }
+                },
+                "BeforeValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer before a date.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer with date range as input.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferBuyerAccountsFilter": {
+            "type": "structure",
+            "members": {
+                "WildCardValue": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferBuyerAccountsFilterWildcard",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>BuyerAccounts</code> of a principal offer with wild card input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>BuyerAccounts</code> of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferBuyerAccountsFilterWildcard": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferBuyerAccountsList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#PrincipalOfferBuyerAccountsString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 26
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferBuyerAccountsString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 12
+                },
+                "smithy.api#pattern": "^\\d{12}$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferEntityIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferEntityIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on entity id of a principal offer with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the entity id of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferEntityIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#PrincipalOfferEntityIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferEntityIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9][.a-zA-Z0-9/-]+[a-zA-Z0-9]$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferFilters": {
+            "type": "structure",
+            "members": {
+                "EntityId": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferEntityIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on <code>EntityId</code> of a principal offer.</p>"
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferNameFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>Name</code> of a principal offer.</p>"
+                    }
+                },
+                "ReleaseDate": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferReleaseDateFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>ReleaseDate</code> of a principal offer.</p>"
+                    }
+                },
+                "AvailabilityEndDate": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferAvailabilityEndDateFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer.</p>"
+                    }
+                },
+                "BuyerAccounts": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferBuyerAccountsFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>BuyerAccounts</code> of a principal offer.</p>"
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferStateFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>State</code> of a principal offer.</p>"
+                    }
+                },
+                "LastModifiedDate": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferLastModifiedDateFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer.</p>"
+                    }
+                },
+                "TargetAgreementId": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIdFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementId</code> of a principal offer.</p>"
+                    }
+                },
+                "TargetAgreementIntent": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIntentFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementIntent</code> of a principal offer.</p>"
+                    }
+                },
+                "AcceptanceStrategy": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferAcceptanceStrategyFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>AcceptanceStrategy</code> of a principal offer.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Object containing all the filter fields for principal offers entity. Client can add only one wildcard filter and a maximum of 8 filters in a single <code>ListEntities</code> request.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferLastModifiedDateFilter": {
+            "type": "structure",
+            "members": {
+                "DateRange": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferLastModifiedDateFilterDateRange",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer with date range as input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferLastModifiedDateFilterDateRange": {
+            "type": "structure",
+            "members": {
+                "AfterValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer after a date.</p>"
+                    }
+                },
+                "BeforeValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer before a date.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer with date range as input.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferNameFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferNameFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>Name</code> of a principal offer with list input.</p>"
+                    }
+                },
+                "WildCardValue": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferNameString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>Name</code> of a principal offer with wild card input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>Name</code> of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferNameFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#PrincipalOfferNameString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferNameString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 150
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferReleaseDateFilter": {
+            "type": "structure",
+            "members": {
+                "DateRange": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferReleaseDateFilterDateRange",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>ReleaseDate</code> of a principal offer with date range as input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>ReleaseDate</code> of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferReleaseDateFilterDateRange": {
+            "type": "structure",
+            "members": {
+                "AfterValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>ReleaseDate</code> of principal offers after a date.</p>"
+                    }
+                },
+                "BeforeValue": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>ReleaseDate</code> of principal offers before a date.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>ReleaseDate</code> of a principal offer with date range as input.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferSort": {
+            "type": "structure",
+            "members": {
+                "SortBy": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferSortBy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows to sort principal offers.</p>"
+                    }
+                },
+                "SortOrder": {
+                    "target": "com.amazonaws.marketplacecatalog#SortOrder",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows to sort principal offers.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows to sort principal offers.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferSortBy": {
+            "type": "enum",
+            "members": {
+                "EntityId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EntityId"
+                    }
+                },
+                "Name": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Name"
+                    }
+                },
+                "ReleaseDate": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ReleaseDate"
+                    }
+                },
+                "AvailabilityEndDate": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AvailabilityEndDate"
+                    }
+                },
+                "BuyerAccounts": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BuyerAccounts"
+                    }
+                },
+                "State": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "State"
+                    }
+                },
+                "LastModifiedDate": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LastModifiedDate"
+                    }
+                },
+                "TargetAgreementId": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TargetAgreementId"
+                    }
+                },
+                "TargetAgreementIntent": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TargetAgreementIntent"
+                    }
+                },
+                "AcceptanceStrategy": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AcceptanceStrategy"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferStateFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferStateFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>State</code> of a principal offer with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>State</code> of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferStateFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#PrincipalOfferStateString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferStateString": {
+            "type": "enum",
+            "members": {
+                "Draft": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Draft"
+                    }
+                },
+                "Released": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Released"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferSummary": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferNameString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the principal offer.</p>"
+                    }
+                },
+                "ReleaseDate": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The release date of the principal offer.</p>"
+                    }
+                },
+                "AvailabilityEndDate": {
+                    "target": "com.amazonaws.marketplacecatalog#DateTimeISO8601",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The availability end date of the principal offer.</p>"
+                    }
+                },
+                "BuyerAccounts": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferBuyerAccountsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The buyer accounts in the principal offer.</p>"
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferStateString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the principal offer.</p>"
+                    }
+                },
+                "TargetAgreementId": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIdString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The target agreement ID of the principal offer.</p>"
+                    }
+                },
+                "TargetAgreementIntent": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIntentString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The target agreement intent of the principal offer.</p>"
+                    }
+                },
+                "AcceptanceStrategy": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferAcceptanceStrategyString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The acceptance strategy of the principal offer.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Summarized information about a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIdFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIdFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementId</code> of a principal offer with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementId</code> of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIdFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIdString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIdString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIntentFilter": {
+            "type": "structure",
+            "members": {
+                "ValueList": {
+                    "target": "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIntentFilterValueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementIntent</code> of a principal offer with list input.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Allows filtering on the <code>TargetAgreementIntent</code> of a principal offer.</p>"
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIntentFilterValueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIntentString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1
+                }
+            }
+        },
+        "com.amazonaws.marketplacecatalog#PrincipalOfferTargetAgreementIntentString": {
+            "type": "enum",
+            "members": {
+                "Amend": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Amend"
                     }
                 }
             }

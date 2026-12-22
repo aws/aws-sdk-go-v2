@@ -9938,7 +9938,8 @@ func TestCheckRequestSnapshot_CreateSecurityGroup(t *testing.T) {
 				},
 			},
 		},
-		DryRun: ptr.Bool(true),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -35465,6 +35466,35 @@ func TestCheckRequestSnapshot_ModifyRouteServer(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ModifySecurityGroupAttribute(t *testing.T) {
+	input := &ModifySecurityGroupAttributeInput{
+		GroupId:  ptr.String("__GroupId__"),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifySecurityGroupAttribute(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifySecurityGroupAttribute"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ModifySecurityGroupRules(t *testing.T) {
 	input := &ModifySecurityGroupRulesInput{
 		GroupId: ptr.String("__GroupId__"),
@@ -40966,6 +40996,35 @@ func TestCheckRequestSnapshot_ResetNetworkInterfaceAttribute(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResetNetworkInterfaceAttribute"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ResetSecurityGroupAttribute(t *testing.T) {
+	input := &ResetSecurityGroupAttributeInput{
+		GroupId:   ptr.String("__GroupId__"),
+		Attribute: types.SecurityGroupAttributeName("maxRules"),
+		DryRun:    ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResetSecurityGroupAttribute(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResetSecurityGroupAttribute"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -53007,7 +53066,8 @@ func TestUpdateRequestSnapshot_CreateSecurityGroup(t *testing.T) {
 				},
 			},
 		},
-		DryRun: ptr.Bool(true),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -78534,6 +78594,35 @@ func TestUpdateRequestSnapshot_ModifyRouteServer(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ModifySecurityGroupAttribute(t *testing.T) {
+	input := &ModifySecurityGroupAttributeInput{
+		GroupId:  ptr.String("__GroupId__"),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifySecurityGroupAttribute(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifySecurityGroupAttribute"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ModifySecurityGroupRules(t *testing.T) {
 	input := &ModifySecurityGroupRulesInput{
 		GroupId: ptr.String("__GroupId__"),
@@ -84035,6 +84124,35 @@ func TestUpdateRequestSnapshot_ResetNetworkInterfaceAttribute(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResetNetworkInterfaceAttribute"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ResetSecurityGroupAttribute(t *testing.T) {
+	input := &ResetSecurityGroupAttributeInput{
+		GroupId:   ptr.String("__GroupId__"),
+		Attribute: types.SecurityGroupAttributeName("maxRules"),
+		DryRun:    ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResetSecurityGroupAttribute(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResetSecurityGroupAttribute"); err != nil {
 		t.Fatal(err)
 	}
 }

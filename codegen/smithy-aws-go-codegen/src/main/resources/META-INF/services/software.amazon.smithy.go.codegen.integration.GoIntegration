@@ -42,7 +42,6 @@ software.amazon.smithy.aws.go.codegen.AwsHttpPresignURLClientGenerator
 software.amazon.smithy.aws.go.codegen.ResolveClientConfigFromSources
 software.amazon.smithy.aws.go.codegen.customization.service.s3.S3GetBucketLocation
 software.amazon.smithy.aws.go.codegen.RequestResponseLogging
-software.amazon.smithy.aws.go.codegen.customization.service.s3.S3AddPutObjectUnseekableBodyDoc
 software.amazon.smithy.aws.go.codegen.customization.service.ec2.BackfillEc2UnboxedToBoxedShapes
 software.amazon.smithy.aws.go.codegen.customization.AdjustAwsRestJsonContentType
 software.amazon.smithy.aws.go.codegen.customization.service.sqs.SQSValidateMessageChecksum

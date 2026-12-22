@@ -101,8 +101,13 @@ type AmountMode string
 
 // Enum values for AmountMode
 const (
+	// Charges exactly the total amount. This is the default, for a purchase that the
+	// buyer completes now.
 	AmountModeExact AmountMode = "EXACT"
-	AmountModeUpto  AmountMode = "UPTO"
+	// Treats the total amount as a maximum. Off-session charges can add up to this
+	// amount, and the service rejects any charge that would take the total above it.
+	// Use it with the SETUP capture strategy.
+	AmountModeUpto AmountMode = "UPTO"
 )
 
 // Values returns all known values for AmountMode. Note that this can be expanded
@@ -257,11 +262,16 @@ type BuyerApprovalStatus string
 
 // Enum values for BuyerApprovalStatus
 const (
-	BuyerApprovalStatusBuyerApprovalRequired   BuyerApprovalStatus = "BUYER_APPROVAL_REQUIRED"
+	// The buyer hasn't started approving the current version of the payment intent.
+	BuyerApprovalStatusBuyerApprovalRequired BuyerApprovalStatus = "BUYER_APPROVAL_REQUIRED"
+	// The buyer opened the buyer approval URL and hasn't decided yet.
 	BuyerApprovalStatusBuyerApprovalInProgress BuyerApprovalStatus = "BUYER_APPROVAL_IN_PROGRESS"
-	BuyerApprovalStatusBuyerApprovalConfirmed  BuyerApprovalStatus = "BUYER_APPROVAL_CONFIRMED"
-	BuyerApprovalStatusBuyerApprovalRejected   BuyerApprovalStatus = "BUYER_APPROVAL_REJECTED"
-	BuyerApprovalStatusBuyerApprovalExpired    BuyerApprovalStatus = "BUYER_APPROVAL_EXPIRED"
+	// The buyer approved the current version of the payment intent.
+	BuyerApprovalStatusBuyerApprovalConfirmed BuyerApprovalStatus = "BUYER_APPROVAL_CONFIRMED"
+	// The buyer declined the current version of the payment intent.
+	BuyerApprovalStatusBuyerApprovalRejected BuyerApprovalStatus = "BUYER_APPROVAL_REJECTED"
+	// The buyer approval expired before the buyer decided.
+	BuyerApprovalStatusBuyerApprovalExpired BuyerApprovalStatus = "BUYER_APPROVAL_EXPIRED"
 )
 
 // Values returns all known values for BuyerApprovalStatus. Note that this can be
@@ -310,13 +320,14 @@ type CaptureStatus string
 
 // Enum values for CaptureStatus
 const (
-	// Capture acknowledged by the provider but not yet confirmed (PayPal "PENDING",
-	// Amazon Pay "Pending"). Not counted in the intent's capturedAmount until it
-	// settles.
+	// The payment provider accepted the capture but hasn't confirmed it yet, for
+	// example a PayPal capture with the status PENDING or an Amazon Pay capture with
+	// the status Pending . A pending capture isn't counted in the payment intent's
+	// capturedAmount until it settles.
 	CaptureStatusCapturePending CaptureStatus = "CAPTURE_PENDING"
-	// Funds captured.
+	// The funds were captured.
 	CaptureStatusCaptured CaptureStatus = "CAPTURED"
-	// Capture failed.
+	// The capture failed.
 	CaptureStatusFailed CaptureStatus = "FAILED"
 )
 
@@ -336,9 +347,17 @@ type CaptureStrategy string
 
 // Enum values for CaptureStrategy
 const (
+	// Captures the funds when the payment intent is authorized.
 	CaptureStrategyInstant CaptureStrategy = "INSTANT"
-	CaptureStrategyFuture  CaptureStrategy = "FUTURE"
-	CaptureStrategySetup   CaptureStrategy = "SETUP"
+	// Holds the funds when the payment intent is authorized, so that you can capture
+	// them later with CapturePaymentIntent .
+	CaptureStrategyFuture CaptureStrategy = "FUTURE"
+	// Saves a payment method without charging it. The service starts a Stripe-hosted
+	// Checkout Session in setup mode. Later CapturePaymentIntent calls charge the
+	// saved payment method off-session, one or more times, until the charges reach the
+	// total amount. Use it with the UPTO amount mode. Supported for Stripe payment
+	// connectors only.
+	CaptureStrategySetup CaptureStrategy = "SETUP"
 )
 
 // Values returns all known values for CaptureStrategy. Note that this can be
@@ -1262,7 +1281,9 @@ type PaymentIntentCurrency string
 
 // Enum values for PaymentIntentCurrency
 const (
+	// US dollar.
 	PaymentIntentCurrencyUsd PaymentIntentCurrency = "USD"
+	// Euro.
 	PaymentIntentCurrencyEur PaymentIntentCurrency = "EUR"
 )
 
@@ -1281,39 +1302,41 @@ type PaymentIntentStatus string
 
 // Enum values for PaymentIntentStatus
 const (
-	// Payment intent has been created.
+	// The payment intent was created.
 	PaymentIntentStatusCreated PaymentIntentStatus = "CREATED"
-	// Payment intent has been initiated with a partner.
+	// The payment intent was initiated with the payment provider.
 	PaymentIntentStatusInitiated PaymentIntentStatus = "INITIATED"
-	// Funds have been authorized (held) but not yet captured (FUTURE capture
-	// strategy).
+	// The funds are authorized (held) but not yet captured. Applies to the FUTURE
+	// capture strategy.
 	PaymentIntentStatusAuthorized PaymentIntentStatus = "AUTHORIZED"
-	// Part of the authorized funds has been captured; further captures may follow.
-	// For SETUP (save-and-reuse), part of the UPTO ceiling has been charged
-	// off-session; further charges may follow until the ceiling is reached.
+	// Part of the authorized funds was captured, and more captures can follow. For
+	// the SETUP capture strategy, part of the total amount was charged off-session,
+	// and more charges can follow until the total amount is reached.
 	PaymentIntentStatusPartiallyCaptured PaymentIntentStatus = "PARTIALLY_CAPTURED"
-	// Funds have been captured.
+	// The funds were captured.
 	PaymentIntentStatusCaptured PaymentIntentStatus = "CAPTURED"
-	// The payment failed (decline, authorization expiry, or terminal error).
+	// The payment failed, for example because it was declined, the authorization
+	// expired, or a terminal error occurred.
 	PaymentIntentStatusFailed PaymentIntentStatus = "FAILED"
-	// Payment intent has been cancelled (abandoned before authorization, or
-	// authorization voided).
+	// The payment intent was cancelled before authorization, or its authorization was
+	// voided.
 	PaymentIntentStatusCancelled PaymentIntentStatus = "CANCELLED"
-	// SETUP (save-and-reuse): the Stripe-hosted setup Checkout Session was created at
-	// InitiatePaymentIntent and is waiting for the buyer to save a payment method.
+	// For the SETUP capture strategy, the Stripe-hosted setup Checkout Session was
+	// created and is waiting for the buyer to save a payment method.
 	PaymentIntentStatusSavePending PaymentIntentStatus = "SAVE_PENDING"
-	// SETUP (save-and-reuse): a payment method was saved and can be charged
-	// off-session later.
+	// For the SETUP capture strategy, a payment method was saved and can be charged
+	// off-session.
 	PaymentIntentStatusSaved PaymentIntentStatus = "SAVED"
-	// SETUP (save-and-reuse): the buyer abandoned or failed the hosted save. Terminal.
+	// For the SETUP capture strategy, the buyer abandoned or failed to save a payment
+	// method. This status is terminal.
 	PaymentIntentStatusSaveFailed PaymentIntentStatus = "SAVE_FAILED"
-	// SETUP (save-and-reuse): the first off-session charge needs the buyer to
-	// authenticate again. Terminal. A later charge that needs authentication fails
-	// without changing a PARTIALLY_CAPTURED intent.
+	// For the SETUP capture strategy, the first off-session charge requires the buyer
+	// to authenticate again. This status is terminal. A later charge that requires
+	// authentication fails without changing a PARTIALLY_CAPTURED payment intent.
 	PaymentIntentStatusReauthRequired PaymentIntentStatus = "REAUTH_REQUIRED"
-	// SETUP (save-and-reuse): the first off-session charge against the saved method
-	// was declined. Terminal. A later declined charge fails without changing a
-	// PARTIALLY_CAPTURED intent.
+	// For the SETUP capture strategy, the first off-session charge against the saved
+	// payment method was declined. This status is terminal. A later declined charge
+	// fails without changing a PARTIALLY_CAPTURED payment intent.
 	PaymentIntentStatusPaymentDeclined PaymentIntentStatus = "PAYMENT_DECLINED"
 )
 

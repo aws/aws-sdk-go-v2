@@ -37,6 +37,21 @@ type UpdateConfigurationSetInput struct {
 	// This member is required.
 	ConfigurationSetName *string
 
+	// An object that contains the contact list, and optionally the topic, that Amazon
+	// SES applies to emails that you send using the configuration set. If you specify
+	// this value, it replaces the stored value. To stop applying a contact list or
+	// topic, specify NoContactListOptions .
+	//
+	// If the contact list or the topic that you specify doesn't exist, the request
+	// fails with a NotFoundException .
+	//
+	// When you specify a contact list, Amazon SES API v2 authorizes the request
+	// against both the configuration set and the contact list. Your IAM policy must
+	// allow ses:UpdateConfigurationSet on the contact list's ARN as well as on the
+	// configuration set's ARN. Otherwise, the request fails with an
+	// AccessDeniedException .
+	ContactListOptions types.ContactListOptions
+
 	// The security options that apply to the MIME message itself for messages sent
 	// with the configuration set.
 	MessageSecurityOptions *types.MessageSecurityOptions
@@ -61,6 +76,9 @@ func (v *UpdateConfigurationSetInput) Serialize(s smithy.ShapeSerializer) {
 func (v *UpdateConfigurationSetInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConfigurationSetName != nil {
 		s.WriteString(schemas.UpdateConfigurationSetRequest_ConfigurationSetName, *v.ConfigurationSetName)
+	}
+	if v.ContactListOptions != nil {
+		serializeContactListOptions(s, schemas.UpdateConfigurationSetRequest_ContactListOptions, v.ContactListOptions)
 	}
 	if v.MessageSecurityOptions != nil {
 		s.WriteStruct(schemas.UpdateConfigurationSetRequest_MessageSecurityOptions)

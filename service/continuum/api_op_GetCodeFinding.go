@@ -103,9 +103,9 @@ type GetCodeFindingOutput struct {
 	SourceFindingId *string
 
 	// The lifecycle status of a finding as it moves through Continuum's processing
-	// pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is
-	// promoted into a separate Issue (not yet implemented), which owns the subsequent
-	// remediation lifecycle; the finding's own status does not change after that.
+	// pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED
+	// finding is associated with an issue, which owns the subsequent remediation
+	// lifecycle. The finding's own status doesn't change after that.
 	//
 	// This member is required.
 	Status types.FindingStatus
@@ -218,6 +218,13 @@ type GetCodeFindingOutput struct {
 
 	// The identifier of the scan Run.
 	ScanRunId *string
+
+	// The historical repository or archive this item came from. Absent when source
+	// lineage is not yet pinned, or when older records cannot be resolved. Absence
+	// means unknown, not the currently configured repository. An issue carries its
+	// primary finding's source; all sourced members must have compatible repository
+	// provenance.
+	SourceRepository *types.CodeSourceRepository
 
 	// The source Status.
 	SourceStatus *string
@@ -374,6 +381,11 @@ func (v *GetCodeFindingOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.SourceFindingId != nil {
 		s.WriteString(schemas.GetCodeFindingOutput_sourceFindingId, *v.SourceFindingId)
+	}
+	if v.SourceRepository != nil {
+		s.WriteStruct(schemas.GetCodeFindingOutput_sourceRepository)
+		v.SourceRepository.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.SourceStatus != nil {
 		s.WriteString(schemas.GetCodeFindingOutput_sourceStatus, *v.SourceStatus)
@@ -543,6 +555,9 @@ func (v *GetCodeFindingOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetCodeFindingOutput_sourceFindingId:
 			v.SourceFindingId = new(string)
 			return d.ReadString(schemas.GetCodeFindingOutput_sourceFindingId, v.SourceFindingId)
+		case schemas.GetCodeFindingOutput_sourceRepository:
+			v.SourceRepository = &types.CodeSourceRepository{}
+			return v.SourceRepository.Deserialize(d)
 		case schemas.GetCodeFindingOutput_sourceStatus:
 			v.SourceStatus = new(string)
 			return d.ReadString(schemas.GetCodeFindingOutput_sourceStatus, v.SourceStatus)

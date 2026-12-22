@@ -478,6 +478,70 @@ func (NewRelicRegion) Values() []NewRelicRegion {
 	}
 }
 
+type NotificationDeliveryStatus string
+
+// Enum values for NotificationDeliveryStatus
+const (
+	NotificationDeliveryStatusEnabled  NotificationDeliveryStatus = "ENABLED"
+	NotificationDeliveryStatusDisabled NotificationDeliveryStatus = "DISABLED"
+)
+
+// Values returns all known values for NotificationDeliveryStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NotificationDeliveryStatus) Values() []NotificationDeliveryStatus {
+	return []NotificationDeliveryStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type NotificationFilterPriority string
+
+// Enum values for NotificationFilterPriority
+const (
+	NotificationFilterPriorityCritical NotificationFilterPriority = "CRITICAL"
+	NotificationFilterPriorityHigh     NotificationFilterPriority = "HIGH"
+	NotificationFilterPriorityMedium   NotificationFilterPriority = "MEDIUM"
+	NotificationFilterPriorityLow      NotificationFilterPriority = "LOW"
+	NotificationFilterPriorityMinimal  NotificationFilterPriority = "MINIMAL"
+)
+
+// Values returns all known values for NotificationFilterPriority. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NotificationFilterPriority) Values() []NotificationFilterPriority {
+	return []NotificationFilterPriority{
+		"CRITICAL",
+		"HIGH",
+		"MEDIUM",
+		"LOW",
+		"MINIMAL",
+	}
+}
+
+type NotificationFilterTriageOutcome string
+
+// Enum values for NotificationFilterTriageOutcome
+const (
+	NotificationFilterTriageOutcomeLinked  NotificationFilterTriageOutcome = "LINKED"
+	NotificationFilterTriageOutcomeSkipped NotificationFilterTriageOutcome = "SKIPPED"
+)
+
+// Values returns all known values for NotificationFilterTriageOutcome. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NotificationFilterTriageOutcome) Values() []NotificationFilterTriageOutcome {
+	return []NotificationFilterTriageOutcome{
+		"LINKED",
+		"SKIPPED",
+	}
+}
+
 type OrderType string
 
 // Enum values for OrderType

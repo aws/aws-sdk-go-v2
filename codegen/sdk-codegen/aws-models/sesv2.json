@@ -381,7 +381,14 @@
             }
         },
         "com.amazonaws.sesv2#AttributesData": {
-            "type": "string"
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1000
+                },
+                "smithy.api#sensitive": {}
+            }
         },
         "com.amazonaws.sesv2#BadRequestException": {
             "type": "structure",
@@ -1071,6 +1078,27 @@
                 }
             }
         },
+        "com.amazonaws.sesv2#ConfigurationSetListManagementOptions": {
+            "type": "structure",
+            "members": {
+                "ContactListName": {
+                    "target": "com.amazonaws.sesv2#ContactListName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the contact list.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TopicName": {
+                    "target": "com.amazonaws.sesv2#TopicName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the topic.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An object that contains the contact list, and optionally the topic, that Amazon SES applies\n            to emails that you send using a configuration set. It has the same members as the\n            <code>ListManagementOptions</code> of a send request.</p>"
+            }
+        },
         "com.amazonaws.sesv2#ConfigurationSetName": {
             "type": "string",
             "traits": {
@@ -1108,13 +1136,13 @@
                 "TopicPreferences": {
                     "target": "com.amazonaws.sesv2#TopicPreferenceList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The contact's preference for being opted-in to or opted-out of a topic.</p>"
+                        "smithy.api#documentation": "<p>The contact's preference for being opted-in to or opted-out of a topic. This list\n            doesn't include topics whose <code>SubscriptionManagement</code> is\n            <code>DISABLED</code>.</p>"
                     }
                 },
                 "TopicDefaultPreferences": {
                     "target": "com.amazonaws.sesv2#TopicPreferenceList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The default topic preferences applied to the contact.</p>"
+                        "smithy.api#documentation": "<p>The default topic preferences applied to the contact. This list doesn't include\n            topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>"
                     }
                 },
                 "UnsubscribeAll": {
@@ -1124,15 +1152,614 @@
                         "smithy.api#documentation": "<p>A boolean value status noting if the contact is unsubscribed from all contact list\n            topics.</p>"
                     }
                 },
+                "AttributesData": {
+                    "target": "com.amazonaws.sesv2#AttributesData",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The attribute data attached to the contact. In a <code>ListContacts</code> response,\n            this value contains only the attributes that the request names in\n            <code>AttributesToGet</code>. Without <code>AttributesToGet</code>,\n            <code>ListContacts</code> doesn't return attribute data, even if the request contains\n            an <code>AttributeFilter</code>.</p>"
+                    }
+                },
                 "LastUpdatedTimestamp": {
                     "target": "com.amazonaws.sesv2#Timestamp",
                     "traits": {
                         "smithy.api#documentation": "<p>A timestamp noting the last time the contact's information was updated.</p>"
                     }
+                },
+                "ContactExpiryTime": {
+                    "target": "com.amazonaws.sesv2#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time at or after which Amazon SES deletes the contact, unless the contact opts in to a\n            topic or you set <code>DefaultSubscriptionStatus</code> to <code>INHERIT</code>.\n            <code>ListContacts</code> can omit this value, so a missing value doesn't mean that\n            Amazon SES keeps the contact. To check, call <code>GetContact</code>.</p>"
+                    }
+                },
+                "DefaultSubscriptionStatus": {
+                    "target": "com.amazonaws.sesv2#DefaultContactSubscriptionStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default subscription status of the contact. <code>ListContacts</code> can omit\n            this value. A missing value means that the value isn't known. It doesn't mean\n            <code>INHERIT</code>.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>A contact is the end-user who is receiving the email.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeBooleanExpression": {
+            "type": "structure",
+            "members": {
+                "AttributeName": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the attribute.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Operator": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeBooleanOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator to apply. <code>IS_TRUE</code> matches contacts whose attribute is true.\n            <code>IS_FALSE</code> matches contacts that have the attribute and whose attribute is\n            false.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An expression that tests the value of a boolean attribute.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeBooleanOperator": {
+            "type": "enum",
+            "members": {
+                "IS_TRUE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IS_TRUE"
+                    }
+                },
+                "IS_FALSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IS_FALSE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The operator to apply to a boolean attribute: <code>IS_TRUE</code> or\n            <code>IS_FALSE</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeDateExpression": {
+            "type": "structure",
+            "members": {
+                "AttributeName": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the attribute.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Operator": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeDateOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator to apply. <code>BEFORE</code> matches contacts whose attribute is before\n            <code>Value</code>. <code>AFTER</code> matches contacts whose attribute is after\n            <code>Value</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeDateValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp to compare the attribute with.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An expression that compares a date attribute with a timestamp.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeDateOperator": {
+            "type": "enum",
+            "members": {
+                "BEFORE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BEFORE"
+                    }
+                },
+                "AFTER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AFTER"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The operator to apply to a date attribute: <code>BEFORE</code> or\n            <code>AFTER</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeDateValue": {
+            "type": "timestamp",
+            "traits": {
+                "smithy.api#documentation": "<p>A timestamp to compare a date attribute with.</p>",
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeExistenceExpression": {
+            "type": "structure",
+            "members": {
+                "AttributeName": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the attribute.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Operator": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeExistenceOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator to apply. <code>EXISTS</code> matches contacts that have the attribute.\n            <code>NOT_EXISTS</code> matches contacts that don't have the attribute.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An expression that tests whether a contact has an attribute.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeExistenceOperator": {
+            "type": "enum",
+            "members": {
+                "EXISTS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXISTS"
+                    }
+                },
+                "NOT_EXISTS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_EXISTS"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The operator that tests whether a contact has an attribute: <code>EXISTS</code> or\n            <code>NOT_EXISTS</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeExpression": {
+            "type": "union",
+            "members": {
+                "StringExpression": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeStringExpression",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An expression on an attribute of type <code>STRING</code>.</p>"
+                    }
+                },
+                "NumberExpression": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeNumberExpression",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An expression on an attribute of type <code>NUMBER</code>.</p>"
+                    }
+                },
+                "BooleanExpression": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeBooleanExpression",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An expression on an attribute of type <code>BOOLEAN</code>.</p>"
+                    }
+                },
+                "DateExpression": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeDateExpression",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An expression on an attribute of type <code>DATE</code>.</p>"
+                    }
+                },
+                "ExistenceExpression": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeExistenceExpression",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An expression that tests whether a contact has an attribute, for an attribute of any\n            type.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An expression on one contact attribute. This is a union type, so you specify exactly\n            one of its members.</p>\n         <p>Every <code>Operator</code> value except <code>NOT_EXISTS</code> matches only\n            contacts that have the attribute. This includes <code>NOT_EQUALS</code>,\n            <code>NOT_CONTAINS</code>, and <code>IS_FALSE</code>. To also match contacts that don't\n            have the attribute, add an <code>ExistenceExpression</code> whose <code>Operator</code>\n            is <code>NOT_EXISTS</code> to the same filter group, and set the\n            <code>LogicalOperator</code> of the filter group to <code>OR</code>.</p>\n         <p>Amazon SES API v2 rejects the request with a <code>BadRequestException</code>, and returns no\n            contacts, if an expression names one of the following attributes:</p>\n         <ul>\n            <li>\n               <p>An attribute that isn't in the contact attributes schema of the contact list.\n                    If the contact list has no schema, this applies to every attribute.</p>\n            </li>\n            <li>\n               <p>An attribute whose status is <code>PENDING</code>.</p>\n            </li>\n            <li>\n               <p>An attribute whose type in the schema doesn't match the type of the\n                    expression. An <code>ExistenceExpression</code> accepts an attribute of any\n                    type.</p>\n            </li>\n         </ul>\n         <p>An attribute name that starts with <code>ses:</code> is an Amazon SES attribute, and the\n            preceding schema rules don't apply to it. The name must be a supported Amazon SES attribute,\n            the expression must match the type of that attribute unless it is an\n            <code>ExistenceExpression</code>, and the attribute must support the\n            <code>Operator</code> value. Otherwise, Amazon SES API v2 rejects the request with a\n            <code>BadRequestException</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeExpressions": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#ContactAttributeExpression"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of 1 to 30 expressions on contact attributes. A filter can have at most 30\n            expressions across all of its filter groups.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 30
+                }
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeFilter": {
+            "type": "structure",
+            "members": {
+                "LogicalOperator": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeLogicalOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator that combines the filter groups. If the value is <code>AND</code>, a\n            contact must match every filter group. If the value is <code>OR</code>, a contact must\n            match at least one filter group.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FilterGroups": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeFilterGroups",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter groups of the filter. You can specify from 1 to 5 filter groups.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A filter that selects contacts by the values of their contact attributes. The filter\n            contains from 1 to 5 filter groups, and each filter group contains from 1 to 30\n            expressions. If the filter contains more than 30 expressions in total across all of its\n            filter groups, or more than 30 <code>CONTAINS</code> values in total, Amazon SES API v2 rejects\n            the request with a <code>BadRequestException</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeFilterGroup": {
+            "type": "structure",
+            "members": {
+                "LogicalOperator": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeLogicalOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator that combines the expressions of the filter group. If the value is\n            <code>AND</code>, a contact must match every expression. If the value is\n            <code>OR</code>, a contact must match at least one expression.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Expressions": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeExpressions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The expressions of the filter group. You can specify from 1 to 30 expressions. The\n            filter can have at most 30 expressions across all of its filter groups.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A group of expressions on contact attributes.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeFilterGroups": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#ContactAttributeFilterGroup"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of 1 to 5 filter groups.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                }
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeLogicalOperator": {
+            "type": "enum",
+            "members": {
+                "AND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AND"
+                    }
+                },
+                "OR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "OR"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The operator that combines filter groups or expressions: <code>AND</code> or\n            <code>OR</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The name of a contact attribute. The name can have from 1 to 64 characters. It can't\n            contain spaces or other separator characters, control or format characters, private-use\n            or unassigned characters, or a dollar sign ($).</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^\\A[^\\p{C}\\p{Z}$]+\\z$"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeNumberExpression": {
+            "type": "structure",
+            "members": {
+                "AttributeName": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the attribute.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Operator": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeNumberOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator to apply. The following are the possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>EQUALS</code> – The attribute equals at least one of the\n                    <code>Values</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_EQUALS</code> – The contact has the attribute, and the\n                    attribute equals none of the <code>Values</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>GREATER_THAN</code>, <code>GREATER_THAN_OR_EQUAL</code>,\n                    <code>LESS_THAN</code>, and <code>LESS_THAN_OR_EQUAL</code> – The\n                    attribute is greater than, greater than or equal to, less than, or less than or\n                    equal to <code>Value</code>, respectively.</p>\n            </li>\n         </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Values": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeNumberValues",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The values to compare the attribute with, for the <code>EQUALS</code> and\n            <code>NOT_EQUALS</code> operators. You can specify from 1 to 10 values.</p>"
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeNumberValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The value to compare the attribute with, for the <code>GREATER_THAN</code>,\n            <code>GREATER_THAN_OR_EQUAL</code>, <code>LESS_THAN</code>, and\n            <code>LESS_THAN_OR_EQUAL</code> operators.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An expression that compares a number attribute with one or more values.</p>\n         <p>For the <code>EQUALS</code> and <code>NOT_EQUALS</code> operators, specify\n            <code>Values</code> and not <code>Value</code>. For the other operators, specify\n            <code>Value</code> and not <code>Values</code>. Amazon SES API v2 rejects any other combination\n            with a <code>BadRequestException</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeNumberOperator": {
+            "type": "enum",
+            "members": {
+                "EQUALS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EQUALS"
+                    }
+                },
+                "NOT_EQUALS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_EQUALS"
+                    }
+                },
+                "GREATER_THAN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GREATER_THAN"
+                    }
+                },
+                "GREATER_THAN_OR_EQUAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GREATER_THAN_OR_EQUAL"
+                    }
+                },
+                "LESS_THAN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LESS_THAN"
+                    }
+                },
+                "LESS_THAN_OR_EQUAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LESS_THAN_OR_EQUAL"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The operator to apply to a number attribute: <code>EQUALS</code>,\n            <code>NOT_EQUALS</code>, <code>GREATER_THAN</code>, <code>GREATER_THAN_OR_EQUAL</code>,\n            <code>LESS_THAN</code>, or <code>LESS_THAN_OR_EQUAL</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeNumberValue": {
+            "type": "double",
+            "traits": {
+                "smithy.api#documentation": "<p>A number value to compare a contact attribute with.</p>",
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeNumberValues": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#ContactAttributeNumberValue"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of 1 to 10 number values to compare a contact attribute with.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeStringExpression": {
+            "type": "structure",
+            "members": {
+                "AttributeName": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the attribute.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Operator": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeStringOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator to apply. The following are the possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>EQUALS</code> – The attribute equals at least one of the\n                    values.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_EQUALS</code> – The contact has the attribute, and the\n                    attribute equals none of the values.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CONTAINS</code> – The attribute contains at least one of the\n                    values. Each value must have at least 3 characters, or Amazon SES API v2 rejects the\n                    request with a <code>BadRequestException</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_CONTAINS</code> – The contact has the attribute, and the\n                    attribute contains none of the values.</p>\n            </li>\n         </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Values": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeStringValues",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The values to compare the attribute with. You can specify from 1 to 10 values, and\n            each value can have from 1 to 256 characters.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An expression that compares a string attribute with one or more values.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeStringOperator": {
+            "type": "enum",
+            "members": {
+                "EQUALS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EQUALS"
+                    }
+                },
+                "NOT_EQUALS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_EQUALS"
+                    }
+                },
+                "CONTAINS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CONTAINS"
+                    }
+                },
+                "NOT_CONTAINS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_CONTAINS"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The operator to apply to a string attribute: <code>EQUALS</code>,\n            <code>NOT_EQUALS</code>, <code>CONTAINS</code>, or <code>NOT_CONTAINS</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeStringValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A string value to compare a contact attribute with. The value can have from 1 to 256\n            characters.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeStringValues": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#ContactAttributeStringValue"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of 1 to 10 string values to compare a contact attribute with.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributeType": {
+            "type": "enum",
+            "members": {
+                "STRING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STRING"
+                    }
+                },
+                "NUMBER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NUMBER"
+                    }
+                },
+                "BOOLEAN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BOOLEAN"
+                    }
+                },
+                "DATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DATE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of a contact attribute: <code>STRING</code>, <code>NUMBER</code>,\n            <code>BOOLEAN</code>, or <code>DATE</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributesSchema": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.sesv2#ContactAttributeName"
+            },
+            "value": {
+                "target": "com.amazonaws.sesv2#ContactAttributeType"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The contact attributes schema of a contact list. The schema maps each attribute name\n            to its type: <code>STRING</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, or\n            <code>DATE</code>.</p>\n         <p>If a contact list has a schema, Amazon SES API v2 validates and indexes the attributes of its\n            contacts, and you can filter contacts by these attributes with <code>ListContacts</code>.\n            <code>CreateContact</code>, <code>UpdateContact</code>, and contact list import jobs reject a\n            contact whose attribute data isn't a single JSON object, has a key at any nesting level\n            that isn't in the schema, has a schema attribute whose value isn't of its declared type,\n            or has a nested attribute sent as one dotted key. Attribute values can't be arrays. To\n            store several values, use separate attributes. If a contact list has no schema,\n            Amazon SES API v2 stores the attribute data as you provide it, and doesn't validate or index it.</p>\n         <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to\n            64 characters. It can't contain spaces or other separator characters, control or format\n            characters, private-use or unassigned characters, or a dollar sign ($). It can't start\n            with <code>ses:</code>. An attribute can't be named <code>*</code>, because\n            <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each\n            type must be <code>STRING</code>,\n            <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a\n            schema that doesn't meet these requirements with a\n            <code>BadRequestException</code>.</p>\n         <p>In an attribute name, a period (.) separates nesting levels. For example,\n            <code>address.city</code> names the <code>city</code> value inside <code>address</code>,\n            written as <code>{\"address\": {\"city\": ...}}</code>. A name can have at most 5 levels, a\n            level can't be empty or contain <code>[</code>, <code>]</code>, or <code>\\</code>, and a\n            level can't have whitespace at its start or end. In a schema, a name can't also be the\n            parent of another name, such as <code>address</code> together with\n            <code>address.city</code>.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributesSchemaDetail": {
+            "type": "structure",
+            "members": {
+                "Type": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the attribute: <code>STRING</code>, <code>NUMBER</code>,\n            <code>BOOLEAN</code>, or <code>DATE</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sesv2#ContactAttributesSchemaStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the attribute. The following are the possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>PENDING</code> – Amazon SES API v2 is indexing the existing contacts of the\n                    contact list for this attribute. You can't filter contacts by the attribute\n                    yet.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ACTIVE</code> – You can filter contacts by the attribute.</p>\n            </li>\n         </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The details of an attribute in the contact attributes schema of a contact list.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributesSchemaDetailsMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.sesv2#ContactAttributeName"
+            },
+            "value": {
+                "target": "com.amazonaws.sesv2#ContactAttributesSchemaDetail"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A map of the attributes in the contact attributes schema of a contact list to their\n            details, keyed by attribute name.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributesSchemaStatus": {
+            "type": "enum",
+            "members": {
+                "PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING"
+                    }
+                },
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTIVE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of an attribute in the contact attributes schema of a contact list:\n            <code>PENDING</code> or <code>ACTIVE</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#ContactAttributesToGet": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#ContactAttributeName"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of up to 20 contact attribute names for <code>ListContacts</code> to return,\n            or the reserved name <code>*</code> alone.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
             }
         },
         "com.amazonaws.sesv2#ContactLanguage": {
@@ -1188,6 +1815,12 @@
                         "smithy.api#documentation": "<p>>The type of action to perform on the addresses. The following are the possible\n            values:</p>\n         <ul>\n            <li>\n               <p>PUT: add the addresses to the contact list. If the record already exists, it\n                    will override it with the new value.</p>\n            </li>\n            <li>\n               <p>DELETE: remove the addresses from the contact list.</p>\n            </li>\n         </ul>",
                         "smithy.api#required": {}
                     }
+                },
+                "EmailAddressValidation": {
+                    "target": "com.amazonaws.sesv2#EmailAddressValidation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The email address validation options for the import job. Use these options to import\n            only the contacts whose email addresses meet a confidence threshold. You can specify\n            these options only when <code>ContactListImportAction</code> is <code>PUT</code>.\n            Otherwise, Amazon SES API v2 rejects the request with a <code>BadRequestException</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1213,6 +1846,26 @@
         },
         "com.amazonaws.sesv2#ContactListName": {
             "type": "string"
+        },
+        "com.amazonaws.sesv2#ContactListOptions": {
+            "type": "union",
+            "members": {
+                "NoContactListOptions": {
+                    "target": "com.amazonaws.sesv2#NoContactListOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies that Amazon SES applies no contact list or topic to emails that you send using\n            the configuration set.</p>"
+                    }
+                },
+                "ListManagementOptions": {
+                    "target": "com.amazonaws.sesv2#ConfigurationSetListManagementOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The contact list, and optionally the topic, to apply to emails that you send using the\n            configuration set.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies the contact list, and optionally the topic, that Amazon SES applies to emails\n            that you send using a configuration set. This is a union type, so you specify exactly\n            one of its members.</p>\n         <p>For each email that you send, the <code>SubscriptionManagement</code> setting of the\n            topic determines whether Amazon SES manages subscriptions for the email.</p>\n         <p>While a configuration set uses a contact list, a <code>DeleteContactList</code>\n            request for that list fails with a <code>BadRequestException</code>. While a\n            configuration set uses a topic, an <code>UpdateContactList</code> request that removes\n            that topic fails with a <code>BadRequestException</code>. To release the list, set each\n            configuration set that uses it to <code>NoContactListOptions</code>, or delete the\n            configuration set. To release the topic, set each configuration set that uses it to\n            <code>NoContactListOptions</code> or to a different topic, or delete the configuration\n            set.</p>"
+            }
         },
         "com.amazonaws.sesv2#Content": {
             "type": "structure",
@@ -1414,6 +2067,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The message security options to apply to the configuration set, such as the signing\n            scheme used for messages that you send with the configuration set.</p>"
                     }
+                },
+                "ContactListOptions": {
+                    "target": "com.amazonaws.sesv2#ContactListOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An object that contains the contact list, and optionally the topic, that Amazon SES applies\n            to emails that you send using the configuration set.</p>\n         <p>If the contact list or the topic that you specify doesn't exist, the request fails\n            with a <code>NotFoundException</code>.</p>\n         <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the\n            configuration set and the contact list. Your IAM policy must allow\n            <code>ses:CreateConfigurationSet</code> on the contact list's ARN as well as on the\n            configuration set's ARN. Otherwise, the request fails with an\n            <code>AccessDeniedException</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1518,6 +2177,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The tags associated with a contact list.</p>"
                     }
+                },
+                "AttributesSchema": {
+                    "target": "com.amazonaws.sesv2#ContactAttributesSchema",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The contact attributes schema of the contact list. The schema maps each attribute name\n            to its type. If you don't specify a schema, or you specify an empty map, the contact\n            list has no schema. Each attribute that you declare is <code>ACTIVE</code> as soon as\n            the contact list is created.</p>\n         <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to\n            64 characters. It can't contain spaces or other separator characters, control or format\n            characters, private-use or unassigned characters, or a dollar sign ($). It can't start\n            with <code>ses:</code>. An attribute can't be named <code>*</code>, because\n            <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each\n            type must be <code>STRING</code>,\n            <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a\n            schema that doesn't meet these requirements with a\n            <code>BadRequestException</code>.</p>\n         <p>In an attribute name, a period (.) separates nesting levels. For example,\n            <code>address.city</code> names the <code>city</code> value inside <code>address</code>,\n            written as <code>{\"address\": {\"city\": ...}}</code>. A name can have at most 5 levels, a\n            level can't be empty or contain <code>[</code>, <code>]</code>, or <code>\\</code>, and a\n            level can't have whitespace at its start or end. In a schema, a name can't also be the\n            parent of another name, such as <code>address</code> together with\n            <code>address.city</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1565,7 +2230,13 @@
                 "AttributesData": {
                     "target": "com.amazonaws.sesv2#AttributesData",
                     "traits": {
-                        "smithy.api#documentation": "<p>The attribute data attached to a contact.</p>"
+                        "smithy.api#documentation": "<p>The attribute data attached to a contact. The value can have a maximum of 1,000\n            characters.</p>\n         <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the\n            request with a <code>BadRequestException</code> and doesn't create the contact in any of\n            the following cases:</p>\n         <ul>\n            <li>\n               <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate\n                    keys.</p>\n            </li>\n            <li>\n               <p>The attribute data has a key, at any nesting level, that isn't in the\n                    schema.</p>\n            </li>\n            <li>\n               <p>A schema attribute's value isn't of its declared type. Attribute values can't be\n                    arrays. To store several values, use separate attributes.</p>\n            </li>\n            <li>\n               <p>A nested schema attribute is sent as one dotted key, such as\n                    <code>{\"address.city\": \"Seattle\"}</code> instead of\n                    <code>{\"address\": {\"city\": \"Seattle\"}}</code>.</p>\n            </li>\n         </ul>\n         <p>Schema attributes are optional, and a null value counts as an absent\n            attribute.</p>"
+                    }
+                },
+                "DefaultSubscriptionStatus": {
+                    "target": "com.amazonaws.sesv2#DefaultContactSubscriptionStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default subscription status of the contact. If you don't specify a value, the\n            contact uses <code>INHERIT</code>.</p>"
                     }
                 }
             },
@@ -1850,6 +2521,115 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Information about the predictive inbox placement test that you created.</p>",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.sesv2#CreateDnsSetupUrl": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sesv2#CreateDnsSetupUrlRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sesv2#CreateDnsSetupUrlResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sesv2#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#DnsSetupNotSupportedException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#InternalServiceErrorException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#NotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns a DNS setup URL that you open at the DNS provider of a domain identity to\n            review and approve the DNS records that Amazon SES recommends. Amazon SES doesn't write\n            any DNS records itself. Your DNS provider publishes them only after you approve them\n            there.</p>\n         <p>To choose which record sets to request, supply the matching block in the request. You\n            can request the following record sets:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>Dkim</code> – Easy DKIM.</p>\n            </li>\n            <li>\n               <p>\n                  <code>MailFrom</code> – A custom MAIL FROM domain.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Dmarc</code> – Domain-based Message Authentication,\n                Reporting, and Conformance (DMARC).</p>\n            </li>\n            <li>\n               <p>\n                  <code>Tracking</code> – Open and click tracking.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Bimi</code> – Brand Indicators for Message Identification\n                (BIMI).</p>\n            </li>\n         </ul>\n         <p>You must supply at least one of these blocks. If you don't, the request returns a\n            <code>BadRequestException</code>.</p>\n         <p>For each record set that you request, the <code>SetupRecords</code> field in the\n            response reports whether that set was <code>INCLUDED</code> in the URL or\n            <code>SKIPPED</code>. When a set is skipped, the field also reports the reason.</p>\n         <p>Amazon SES skips a record set for one of the following reasons:</p>\n         <ul>\n            <li>\n               <p>The records already exist, and Amazon SES keeps them.</p>\n            </li>\n            <li>\n               <p>The records would conflict with records that Amazon SES manages, or\n                Amazon SES can't resolve the DNS name.</p>\n            </li>\n            <li>\n               <p>The identity has nothing to publish for the set.</p>\n            </li>\n            <li>\n               <p>The identity doesn't use Easy DKIM for signing.</p>\n            </li>\n         </ul>\n         <p>The response includes <code>SetupUrl</code> only when at least one requested record set\n            is <code>INCLUDED</code>. When no record set is included, the response\n            omits <code>SetupUrl</code> and reports the outcome for each requested set. For manual\n            setup, get the DKIM tokens and MAIL FROM domain from <code>GetEmailIdentity</code>.</p>\n         <p>The <code>EmailIdentity</code> that you specify must be a domain identity in your\n            account. If you specify an email address identity, the request returns a\n            <code>BadRequestException</code>. If the domain identity doesn't exist in your account,\n            the request returns a <code>NotFoundException</code>.</p>\n         <p>If the domain's DNS provider doesn't support automatic setup, the request returns a\n            <code>DnsSetupNotSupportedException</code>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/v2/email/identities/{EmailIdentity}/dns-setup-url",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.sesv2#CreateDnsSetupUrlRequest": {
+            "type": "structure",
+            "members": {
+                "EmailIdentity": {
+                    "target": "com.amazonaws.sesv2#Identity",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The domain identity that the DNS records apply to. This must be a domain identity in\n            your account.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Dkim": {
+                    "target": "com.amazonaws.sesv2#DnsSetupDkim",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Include this block to request the Easy DKIM CNAME records for the identity.</p>"
+                    }
+                },
+                "MailFrom": {
+                    "target": "com.amazonaws.sesv2#DnsSetupMailFrom",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Include this block to request the MX and Sender Policy Framework (SPF) records for the\n            identity's custom MAIL FROM domain.</p>"
+                    }
+                },
+                "Dmarc": {
+                    "target": "com.amazonaws.sesv2#DnsSetupDmarc",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Include this block to request a Domain-based Message Authentication, Reporting, and\n            Conformance (DMARC) record for the identity. Amazon SES leaves this record out when\n            a DMARC record already exists at the identity, or at a parent domain whose DMARC policy\n            a receiver would apply.</p>"
+                    }
+                },
+                "Tracking": {
+                    "target": "com.amazonaws.sesv2#DnsSetupTracking",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Include this block to request the open and click tracking CNAME record for the\n            identity, at the subdomain that you specify.</p>"
+                    }
+                },
+                "Bimi": {
+                    "target": "com.amazonaws.sesv2#DnsSetupBimi",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Include this block to request a Brand Indicators for Message Identification (BIMI)\n            record for the identity, at <code>default._bimi</code> below the domain identity. Amazon SES\n            leaves this record out when a BIMI record already exists there, or is inherited from the\n            identity's organizational domain.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A request to create a DNS setup URL for a domain identity. Supply one block for\n            each Domain Name System (DNS) record set that you want to request. You must supply at\n            least one of <code>Dkim</code>, <code>MailFrom</code>, <code>Dmarc</code>,\n            <code>Tracking</code>, or <code>Bimi</code>. If you don't, the request returns a\n            <code>BadRequestException</code>. Every record uses a name at or below the domain\n            identity.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sesv2#CreateDnsSetupUrlResponse": {
+            "type": "structure",
+            "members": {
+                "SetupUrl": {
+                    "target": "com.amazonaws.sesv2#DnsSetupUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The setup URL to open at the DNS provider to approve the record updates.\n            This field is present only when at least one requested record set is\n            <code>INCLUDED</code>.</p>"
+                    }
+                },
+                "SetupRecords": {
+                    "target": "com.amazonaws.sesv2#DnsSetupRecords",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The outcome for each requested record set. There is one entry for each block that you\n            supplied in the request.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DnsProvider": {
+                    "target": "com.amazonaws.sesv2#DnsSetupProvider",
+                    "traits": {
+                        "smithy.api#documentation": "<p>This field contains the name of the DNS provider that Amazon SES identified for the domain.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The result of a <code>CreateDnsSetupUrl</code> request. The <code>SetupRecords</code>\n            field reports the outcome for each requested record set. The <code>SetupUrl</code> field\n            is present only when at least one record set is <code>INCLUDED</code>.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -2746,6 +3526,26 @@
                 "smithy.api#documentation": "<p>Contains information about a dedicated IP pool.</p>"
             }
         },
+        "com.amazonaws.sesv2#DefaultContactSubscriptionStatus": {
+            "type": "enum",
+            "members": {
+                "INHERIT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INHERIT"
+                    }
+                },
+                "OPT_OUT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "OPT_OUT"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The default subscription status of a contact. It determines the subscription status of\n            the contact for a topic whose <code>SubscriptionManagement</code> is\n            <code>ENABLED</code> and for which the contact has no explicit preference. It also\n            determines whether an email whose <code>ListManagementOptions</code> names the contact\n            list and no topic reaches the contact.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>INHERIT</code> – The <code>DefaultSubscriptionStatus</code> of\n                    the topic applies, and an email that names no topic reaches the\n                    contact.</p>\n            </li>\n            <li>\n               <p>\n                  <code>OPT_OUT</code> – Only explicit opt-ins count. A topic for which\n                    the contact has no explicit preference is treated as <code>OPT_OUT</code>, an\n                    email that names no topic doesn't reach the contact, and\n                    <code>TopicDefaultPreferences</code> is empty.</p>\n            </li>\n         </ul>\n         <p>\n            <code>UnsubscribeAll</code> and explicit topic preferences apply with either value.\n            For emails on a topic whose <code>SubscriptionManagement</code> is\n            <code>DISABLED</code>, Amazon SES doesn't check this value. Sending an email never changes\n            this value. The <code>TopicFilter</code> of <code>ListContacts</code> doesn't use this\n            value.</p>\n         <p>A contact that Amazon SES adds to a contact list from an email on a topic whose\n            <code>SubscriptionManagement</code> is <code>DISABLED</code> has the value\n            <code>OPT_OUT</code>. Amazon SES deletes that contact at its\n            <code>ContactExpiryTime</code>, unless you set the value to <code>INHERIT</code> or the\n            contact opts in to a topic.</p>"
+            }
+        },
         "com.amazonaws.sesv2#DefaultDimensionValue": {
             "type": "string",
             "traits": {
@@ -2927,7 +3727,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes a contact list and all of the contacts on that list.</p>",
+                "smithy.api#documentation": "<p>Deletes a contact list and all of the contacts on that list.</p>\n         <p>While a configuration set uses the contact list in its\n            <code>ContactListOptions</code>, the request fails.</p>",
                 "smithy.api#http": {
                     "method": "DELETE",
                     "uri": "/v2/email/contact-lists/{ContactListName}",
@@ -3691,7 +4491,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Used to associate a configuration set with a dedicated IP pool.</p>"
+                "smithy.api#documentation": "<p>The delivery options that apply to email that you send with a configuration set.\n            They include the dedicated IP pool, the TLS policy, the maximum delivery time, and the\n            shared pool delivery mode.</p>"
             }
         },
         "com.amazonaws.sesv2#Description": {
@@ -4184,6 +4984,225 @@
                 "smithy.api#documentation": "<p>The DKIM authentication status of the identity. The status can be one of the\n            following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>PENDING</code> – The verification process was initiated, but Amazon SES\n                    hasn't yet detected the DKIM records in the DNS configuration for the\n                    domain.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SUCCESS</code> – The verification process completed\n                    successfully.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code> – The verification process failed. This typically\n                    occurs when Amazon SES fails to find the DKIM records in the DNS configuration of the\n                    domain.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TEMPORARY_FAILURE</code> – A temporary issue is preventing Amazon SES\n                    from determining the DKIM authentication status of the domain.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_STARTED</code> – The DKIM verification process hasn't been\n                    initiated for the domain.</p>\n            </li>\n         </ul>"
             }
         },
+        "com.amazonaws.sesv2#DnsSetupBimi": {
+            "type": "structure",
+            "members": {
+                "LogoUrl": {
+                    "target": "com.amazonaws.sesv2#DnsSetupBimiUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The HTTPS URL of the brand logo to reference in the BIMI record. This value is\n            required when you request a BIMI record.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CertificateUrl": {
+                    "target": "com.amazonaws.sesv2#DnsSetupBimiUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The HTTPS URL of the Verified Mark Certificate (VMC) to reference in the BIMI record.\n            This value is optional.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Requests a BIMI record for the identity, that Amazon SES recommends at\n            <code>default._bimi</code> below the domain identity.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupBimiUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>An HTTPS URL.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 512
+                }
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupDkim": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "<p>Requests the Easy DKIM CNAME records for the identity. To request these records,\n            include this empty structure in the request.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupDmarc": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "<p>Requests a DMARC record for the identity. To request this record, include this empty\n            structure in the request.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupMailFrom": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "<p>Requests the MX and SPF records for the identity's custom MAIL FROM domain. To request\n            these records, include this empty structure in the request.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupNotSupportedException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.sesv2#ErrorMessage"
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The DNS provider of the domain doesn't support automatic setup. This can happen because\n            Amazon SES couldn't identify a provider that offers automatic setup for the domain, or the\n            provider it found isn't one Amazon SES supports.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupProvider": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The name of the DNS provider that Amazon SES identified for the domain.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupRecords": {
+            "type": "structure",
+            "members": {
+                "Dkim": {
+                    "target": "com.amazonaws.sesv2#DnsSetupRecordsResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The outcome for the Easy DKIM record set. This entry is present only when you request\n            DKIM. The value can be one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>INCLUDED</code> – The identity uses Easy DKIM.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>EXTERNAL_KEY</code> –\n                The identity doesn't use Easy DKIM for signing.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>NOT_CONFIGURED</code>\n                – The identity has no DKIM configured.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "MailFrom": {
+                    "target": "com.amazonaws.sesv2#DnsSetupRecordsResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The outcome for the custom MAIL FROM record set. This entry is present only when you\n            request MAIL FROM. The value can be one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>INCLUDED</code> – The identity has a custom MAIL FROM domain\n                below the identity.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>NOT_CONFIGURED</code>\n                – The identity has no custom MAIL FROM domain.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>CONFLICT</code> – The\n                custom MAIL FROM domain isn't below the identity.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "Dmarc": {
+                    "target": "com.amazonaws.sesv2#DnsSetupRecordsResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The outcome for the DMARC record set. This entry is present only when you request\n            DMARC. The value can be one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>INCLUDED</code> – No DMARC record exists at the identity, or\n                at a parent domain whose DMARC policy a receiver would apply.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>EXISTING_RECORD</code>\n                – A DMARC record already exists there.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>CONFLICT</code> –\n                Amazon SES can't resolve the DNS name.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "Tracking": {
+                    "target": "com.amazonaws.sesv2#DnsSetupRecordsResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The outcome for the open and click tracking record set. This entry is present only\n            when you request tracking. The value can be one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>INCLUDED</code> – The tracking subdomain holds no\n                record.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>EXISTING_RECORD</code>\n                – The tracking subdomain already holds a record.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>CONFLICT</code> – The\n                tracking subdomain is the same as the custom MAIL FROM domain, or Amazon SES can't\n                resolve the DNS name.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "Bimi": {
+                    "target": "com.amazonaws.sesv2#DnsSetupRecordsResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The outcome for the BIMI record set. This entry is present only when you request BIMI.\n            The value can be one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>INCLUDED</code> – No BIMI record exists at\n                <code>default._bimi</code> below the identity or inherited from its organizational\n                domain.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>EXISTING_RECORD</code>\n                – A BIMI record already exists there.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> with the reason <code>CONFLICT</code> –\n                Amazon SES can't resolve the DNS name.</p>\n            </li>\n         </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The outcome for each requested record set. There is one entry for each block supplied\n            in the request.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupRecordsOutcome": {
+            "type": "enum",
+            "members": {
+                "INCLUDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INCLUDED"
+                    }
+                },
+                "SKIPPED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SKIPPED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies whether the records for a requested set are included in the URL. The value\n            can be one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>INCLUDED</code> – The records for this set are included in\n                the URL.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SKIPPED</code> – The records for this set aren't included in\n                the URL. The <code>Reason</code> field explains why.</p>\n            </li>\n         </ul>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupRecordsResult": {
+            "type": "structure",
+            "members": {
+                "Outcome": {
+                    "target": "com.amazonaws.sesv2#DnsSetupRecordsOutcome",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the records for this set are included in the URL.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Reason": {
+                    "target": "com.amazonaws.sesv2#DnsSetupSkipReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason the record set was skipped. This field is present only when\n            <code>Outcome</code> is <code>SKIPPED</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The outcome for a single requested record set. The <code>Reason</code> field is\n            present only when <code>Outcome</code> is <code>SKIPPED</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupSkipReason": {
+            "type": "enum",
+            "members": {
+                "EXISTING_RECORD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXISTING_RECORD"
+                    }
+                },
+                "CONFLICT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CONFLICT"
+                    }
+                },
+                "NOT_CONFIGURED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_CONFIGURED"
+                    }
+                },
+                "EXTERNAL_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXTERNAL_KEY"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The reason a requested record set was skipped. The value can be one of the\n            following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>EXISTING_RECORD</code> – The name already holds a record,\n                which Amazon SES keeps.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CONFLICT</code> – Amazon SES can't include this record set.\n                Check the conditions documented for the requested record set. Correct the\n                conflicting configuration or resolve the DNS lookup problem, then try again.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_CONFIGURED</code> – The identity has nothing to publish\n                for this set, for example when it has no custom MAIL FROM domain.</p>\n            </li>\n            <li>\n               <p>\n                  <code>EXTERNAL_KEY</code> – The identity doesn't use Easy DKIM\n                for signing, and you manage its DKIM records yourself.</p>\n            </li>\n         </ul>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupSubdomainPrefix": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The subdomain where the open and click tracking record is published, given as one or\n            more DNS labels, such as <code>click</code> or <code>click.mail</code>. Each label is\n            made up of letters, digits, and inner hyphens.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 253
+                },
+                "smithy.api#pattern": "^\\A[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\\z$"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupTracking": {
+            "type": "structure",
+            "members": {
+                "SubdomainPrefix": {
+                    "target": "com.amazonaws.sesv2#DnsSetupSubdomainPrefix",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The subdomain where the open and click tracking record is published, below the domain\n            identity.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Requests the open and click tracking CNAME record for the identity. Amazon SES recommends\n            this record at <code>SubdomainPrefix</code> below the domain identity.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#DnsSetupUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The setup URL to open at the DNS provider.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 8000
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
         "com.amazonaws.sesv2#DnsToken": {
             "type": "string"
         },
@@ -4479,6 +5498,53 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.sesv2#EmailAddress"
+            }
+        },
+        "com.amazonaws.sesv2#EmailAddressValidation": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.sesv2#FeatureStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether Amazon SES validates the email addresses of the import job. If the value\n            is <code>ENABLED</code>, Amazon SES validates each email address before it imports the\n            contact. If the value is <code>DISABLED</code>, Amazon SES imports the contacts without\n            validation and ignores <code>ConfidenceVerdictThreshold</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ConfidenceVerdictThreshold": {
+                    "target": "com.amazonaws.sesv2#EmailAddressValidationConfidenceVerdictThreshold",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The lowest email address validation confidence for which Amazon SES imports a contact.\n            If you don't specify a value, Amazon SES uses <code>MANAGED</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An object that defines the email address validation options for a contact list import\n            job.</p>\n         <p>When validation is enabled, Amazon SES doesn't import a contact whose email address is on\n            the account-level suppression list, or whose email address validation confidence is below\n            <code>ConfidenceVerdictThreshold</code>. Each contact that isn't imported is counted in\n            <code>FailedRecordsCount</code> and listed, with the reason, in the failed records file\n            of the import job.</p>\n         <p>To create an import job with validation enabled, you need permission for\n            <code>ses:GetEmailAddressInsights</code> and <code>ses:GetSuppressedDestination</code>,\n            in addition to <code>ses:CreateImportJob</code>.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#EmailAddressValidationConfidenceVerdictThreshold": {
+            "type": "enum",
+            "members": {
+                "MEDIUM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MEDIUM"
+                    }
+                },
+                "HIGH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HIGH"
+                    }
+                },
+                "MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MANAGED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The lowest email address validation confidence for which Amazon SES imports a\n            contact:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>MEDIUM</code> – Imports contacts whose addresses have medium or\n                    high delivery likelihood.</p>\n            </li>\n            <li>\n               <p>\n                  <code>HIGH</code> – Imports only contacts whose addresses have high\n                    delivery likelihood.</p>\n            </li>\n            <li>\n               <p>\n                  <code>MANAGED</code> – Amazon SES manages the threshold. Amazon SES imports\n                    contacts whose addresses have medium or high delivery likelihood, the same as\n                    <code>MEDIUM</code>.</p>\n            </li>\n         </ul>"
             }
         },
         "com.amazonaws.sesv2#EmailContent": {
@@ -5508,6 +6574,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The message security options that are applied to the configuration set, such as the\n            signing scheme used for messages that you send with the configuration set.</p>"
                     }
+                },
+                "ContactListOptions": {
+                    "target": "com.amazonaws.sesv2#ContactListOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An object that contains the contact list, and optionally the topic, that Amazon SES applies\n            to emails that you send using the configuration set.</p>"
+                    }
                 }
             },
             "traits": {
@@ -5625,6 +6697,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The tags associated with a contact list.</p>"
                     }
+                },
+                "AttributesSchemaDetails": {
+                    "target": "com.amazonaws.sesv2#ContactAttributesSchemaDetailsMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The contact attributes schema of the contact list. The map contains the type and the\n            status of each attribute, keyed by attribute name.</p>"
+                    }
                 }
             },
             "traits": {
@@ -5673,13 +6751,13 @@
                 "TopicPreferences": {
                     "target": "com.amazonaws.sesv2#TopicPreferenceList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The contact's preference for being opted-in to or opted-out of a topic.></p>"
+                        "smithy.api#documentation": "<p>The contact's preference for being opted-in to or opted-out of a topic. This list\n            doesn't include topics whose <code>SubscriptionManagement</code> is\n            <code>DISABLED</code>.</p>"
                     }
                 },
                 "TopicDefaultPreferences": {
                     "target": "com.amazonaws.sesv2#TopicPreferenceList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The default topic preferences applied to the contact.</p>"
+                        "smithy.api#documentation": "<p>The default topic preferences applied to the contact. This list doesn't include\n            topics whose <code>SubscriptionManagement</code> is <code>DISABLED</code>.</p>"
                     }
                 },
                 "UnsubscribeAll": {
@@ -5705,6 +6783,18 @@
                     "target": "com.amazonaws.sesv2#Timestamp",
                     "traits": {
                         "smithy.api#documentation": "<p>A timestamp noting the last time the contact's information was updated.</p>"
+                    }
+                },
+                "ContactExpiryTime": {
+                    "target": "com.amazonaws.sesv2#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time at or after which Amazon SES deletes the contact, unless the contact opts in to a\n            topic or you set <code>DefaultSubscriptionStatus</code> to <code>INHERIT</code>. If this\n            value is absent, Amazon SES doesn't delete the contact.</p>"
+                    }
+                },
+                "DefaultSubscriptionStatus": {
+                    "target": "com.amazonaws.sesv2#DefaultContactSubscriptionStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default subscription status of the contact.</p>"
                     }
                 }
             },
@@ -6771,6 +7861,80 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sesv2#GetHealth": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sesv2#GetHealthRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sesv2#GetHealthResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sesv2#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#InternalServiceErrorException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#NotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Retrieves the health of your Amazon SES account in the current Amazon Web Services Region: a score out of 100, its\n            status, and the state of each vital. For each vital, the response lists the issues that lower its score\n            and the recommendations that fix them.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/v2/email/vdm/health",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.sesv2#GetHealthRequest": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "<p>A request to retrieve the health of your account in the current Amazon Web Services Region.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sesv2#GetHealthResponse": {
+            "type": "structure",
+            "members": {
+                "Score": {
+                    "target": "com.amazonaws.sesv2#HealthScore",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The health score, out of 100. It is the sum of the vitals' scores, and the vitals'\n            <code>MaxScore</code> values add up to 100 when fully scored. Absent when Amazon SES has no account health\n            score to report.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sesv2#HealthStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The account health status. Amazon SES returns <code>HEALTHY</code>, <code>INFO</code>,\n            <code>WARNING</code>, or <code>INSUFFICIENT_DATA</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LastUpdatedTimestamp": {
+                    "target": "com.amazonaws.sesv2#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time when Amazon SES last updated the health of the account.</p>"
+                    }
+                },
+                "Vitals": {
+                    "target": "com.amazonaws.sesv2#HealthVitalList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The deliverability categories that make up your account health score.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The health of your account.</p>",
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sesv2#GetImportJob": {
             "type": "operation",
             "input": {
@@ -7053,6 +8217,70 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sesv2#GetRecommendation": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sesv2#GetRecommendationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sesv2#GetRecommendationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sesv2#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#InternalServiceErrorException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#NotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/v2/email/vdm/recommendations/{RecommendationId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.sesv2#GetRecommendationRequest": {
+            "type": "structure",
+            "members": {
+                "RecommendationId": {
+                    "target": "com.amazonaws.sesv2#RecommendationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the recommendation to retrieve.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A request to retrieve a recommendation.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sesv2#GetRecommendationResponse": {
+            "type": "structure",
+            "members": {
+                "Recommendation": {
+                    "target": "com.amazonaws.sesv2#RecommendationDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details of the requested recommendation.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The recommendation that you requested.</p>",
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sesv2#GetReputationEntity": {
             "type": "operation",
             "input": {
@@ -7256,6 +8484,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies the status of your VDM optimized shared delivery. Can be one of the\n            following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ENABLED</code> – Amazon SES enables optimized shared delivery for your\n                    account.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DISABLED</code> – Amazon SES disables optimized shared delivery for\n                    your account.</p>\n            </li>\n         </ul>"
                     }
+                },
+                "ActionMode": {
+                    "target": "com.amazonaws.sesv2#RecommendationActionMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Eligible accounts can set the action mode for recommendations.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>MANUAL</code> – Every change waits for you to accept it.</p>\n            </li>\n            <li>\n               <p>\n                  <code>AUTO</code> – Amazon SES applies eligible changes itself.</p>\n            </li>\n         </ul>\n         <p>The default for eligible accounts is <code>MANUAL</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -7274,6 +8508,214 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>An object containing additional settings for your VDM configuration as applicable to\n            the Guardian.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#HealthIssue": {
+            "type": "structure",
+            "members": {
+                "Title": {
+                    "target": "com.amazonaws.sesv2#RecommendationTitle",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The problem, in one line.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Points": {
+                    "target": "com.amazonaws.sesv2#HealthScore",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of points this issue deducts from the vital's score.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RecommendationIds": {
+                    "target": "com.amazonaws.sesv2#RecommendationIdList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Up to 100 IDs of the recommendations that address this problem, one for each affected resource.\n            <code>ListRecommendations</code> with the <code>VITAL</code> and <code>STATUS</code> filters returns\n            all matching recommendations for the vital, including recommendations for other issues.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>One problem that lowers a vital.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#HealthIssueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#HealthIssue"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.sesv2#HealthScore": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sesv2#HealthStatus": {
+            "type": "enum",
+            "members": {
+                "HEALTHY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HEALTHY"
+                    }
+                },
+                "INFO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INFO"
+                    }
+                },
+                "WARNING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "WARNING"
+                    }
+                },
+                "INSUFFICIENT_DATA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INSUFFICIENT_DATA"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of the account or of a vital. <code>HEALTHY</code> means that there is nothing to fix.\n            <code>INFO</code> means that there are some opportunities to improve. <code>WARNING</code> means that\n            the account needs attention. <code>INSUFFICIENT_DATA</code> means that Amazon SES has insufficient information\n            to assess health.\n            <code>DISABLED</code> is reserved.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#HealthStatusReason": {
+            "type": "enum",
+            "members": {
+                "PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING"
+                    }
+                },
+                "STALE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STALE"
+                    }
+                },
+                "NOT_APPLICABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_APPLICABLE"
+                    }
+                },
+                "PROBATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PROBATION"
+                    }
+                },
+                "SHUTDOWN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SHUTDOWN"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Why a vital has the status <code>INSUFFICIENT_DATA</code>.\n            <code>PENDING</code> means that Amazon SES has not evaluated the account yet. <code>STALE</code> means that\n            Amazon SES has no current evaluation of the vital that it can report. <code>NOT_APPLICABLE</code> means that\n            no recommendation type applies to the account for the vital. <code>PROBATION</code> and\n            <code>SHUTDOWN</code> are reserved.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#HealthVital": {
+            "type": "structure",
+            "members": {
+                "VitalName": {
+                    "target": "com.amazonaws.sesv2#HealthVitalName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the vital: <code>READINESS</code>, <code>DELIVERY</code>, or\n            <code>ENGAGEMENT</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sesv2#HealthStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the vital. Amazon SES returns <code>HEALTHY</code>, <code>WARNING</code>, or\n            <code>INSUFFICIENT_DATA</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Reason": {
+                    "target": "com.amazonaws.sesv2#HealthStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When present, explains why the vital has the status <code>INSUFFICIENT_DATA</code>.</p>"
+                    }
+                },
+                "Score": {
+                    "target": "com.amazonaws.sesv2#HealthScore",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current score for this vital. Absent when <code>Status</code> is\n            <code>INSUFFICIENT_DATA</code>.</p>"
+                    }
+                },
+                "MaxScore": {
+                    "target": "com.amazonaws.sesv2#HealthScore",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum possible score for this vital. For a scored vital, the difference between\n            <code>MaxScore</code> and <code>Score</code> is the total points deducted by its issues.</p>"
+                    }
+                },
+                "Issues": {
+                    "target": "com.amazonaws.sesv2#HealthIssueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issues that lower the vital, one entry for each problem.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An assessment of one aspect of email deliverability. <code>READINESS</code> covers your sending\n            setup, <code>DELIVERY</code> covers whether messages reach recipients' mail servers, and\n            <code>ENGAGEMENT</code> covers how recipients respond to your messages.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#HealthVitalList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#HealthVital"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 3
+                }
+            }
+        },
+        "com.amazonaws.sesv2#HealthVitalName": {
+            "type": "enum",
+            "members": {
+                "READINESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "READINESS"
+                    }
+                },
+                "DELIVERY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELIVERY"
+                    }
+                },
+                "ENGAGEMENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENGAGEMENT"
+                    }
+                }
             }
         },
         "com.amazonaws.sesv2#HostedZone": {
@@ -8069,6 +9511,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Used for filtering by a specific topic preference.</p>"
                     }
+                },
+                "AttributeFilter": {
+                    "target": "com.amazonaws.sesv2#ContactAttributeFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter that selects contacts by the values of their contact attributes. You\n            can't use this filter together with <code>FilteredStatus</code> or\n            <code>TopicFilter</code>. If you do, Amazon SES API v2 rejects the request with a\n            <code>BadRequestException</code>.</p>\n         <p>This filter selects contacts by their attribute values, so the contacts that it\n            returns reveal those values. A <code>ListContacts</code> request that contains this\n            filter therefore also requires permission for <code>ses:GetContact</code> on the\n            contact list, in addition to <code>ses:ListContacts</code>. Without that permission,\n            the request fails with an <code>AccessDeniedException</code>.</p>\n         <p>This filter doesn't return attribute data. To return attributes, use\n            <code>AttributesToGet</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -8102,6 +9550,12 @@
                     "target": "com.amazonaws.sesv2#NextToken",
                     "traits": {
                         "smithy.api#documentation": "<p>A string token indicating that there might be additional contacts available to be\n            listed. Use the token provided in the Response to use in the subsequent call to\n            ListContacts with the same parameters to retrieve the next page of contacts.</p>"
+                    }
+                },
+                "AttributesToGet": {
+                    "target": "com.amazonaws.sesv2#ContactAttributesToGet",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The names of the contact attributes to return in the <code>AttributesData</code> of\n            each contact. You can specify up to 20 names. You can use this parameter with any\n            filter, or with no filter. If you don't specify this parameter, or if you specify an\n            empty list, <code>ListContacts</code> doesn't return attribute data.</p>\n         <p>To return every attribute in the contact attributes schema of the contact list,\n            specify <code>*</code> as the only name in the list. If the list contains\n            <code>*</code> and any other name, Amazon SES API v2 rejects the request with a\n            <code>BadRequestException</code>.</p>\n         <p>If the contact list has a contact attributes schema, each name other than\n            <code>*</code> must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the\n            request with a <code>BadRequestException</code>.</p>\n         <p>If the contact list has no schema, each name other than <code>*</code> must still be a\n            valid attribute path, or Amazon SES API v2 rejects the request with a\n            <code>BadRequestException</code>. A period (.) separates nesting levels, so\n            <code>address.city</code> names the <code>city</code> value inside <code>address</code>,\n            never a key that contains a period. A name can have at most 5 levels, and a level can't\n            be empty, contain <code>[</code>, <code>]</code>, or <code>\\</code>, or have whitespace\n            at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way\n            in <code>AttributesData</code>, and <code>*</code> returns every top-level key of each\n            contact. A stored key that itself contains a period can be returned only with\n            <code>*</code>.</p>\n         <p>A request that specifies one or more names also requires permission for\n            <code>ses:GetContact</code> on the contact list, in addition to\n            <code>ses:ListContacts</code>. Without that permission, the request fails with an\n            <code>AccessDeniedException</code>.</p>"
                     }
                 }
             },
@@ -8971,6 +10425,106 @@
                 "smithy.api#documentation": "<p>A list of dedicated IP pools that are associated with your Amazon Web Services account.</p>"
             }
         },
+        "com.amazonaws.sesv2#ListRecommendationEvents": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sesv2#ListRecommendationEventsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sesv2#ListRecommendationEventsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sesv2#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#InternalServiceErrorException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#NotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what Amazon SES\n            observed, each decision and change, and what Amazon SES observed after a change.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/v2/email/vdm/recommendations/{RecommendationId}/events/list",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "Events",
+                    "pageSize": "PageSize"
+                }
+            }
+        },
+        "com.amazonaws.sesv2#ListRecommendationEventsRequest": {
+            "type": "structure",
+            "members": {
+                "RecommendationId": {
+                    "target": "com.amazonaws.sesv2#RecommendationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the recommendation whose history you want to list.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Type": {
+                    "target": "com.amazonaws.sesv2#RecommendationEventType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Lists only the events of this type. Without it, the list has every type.</p>"
+                    }
+                },
+                "SortOrder": {
+                    "target": "com.amazonaws.sesv2#SortOrder",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The order of the events by <code>Timestamp</code>. The default is <code>DESCENDING</code>, which\n            lists the newest event first.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sesv2#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A token returned from a previous call to <code>ListRecommendationEvents</code> to indicate the\n            position in the list of events.</p>"
+                    }
+                },
+                "PageSize": {
+                    "target": "com.amazonaws.sesv2#MaxItems",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of events to return in one call. Specify a value between 1 and 100. If the response\n            includes a <code>NextToken</code>, use it to continue listing events.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A request to list the history of a recommendation.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sesv2#ListRecommendationEventsResponse": {
+            "type": "structure",
+            "members": {
+                "Events": {
+                    "target": "com.amazonaws.sesv2#RecommendationEventList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The events on this page. An empty page can still include a <code>NextToken</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sesv2#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A token that indicates that there are additional events to list. To view additional events, issue\n            another request to <code>ListRecommendationEvents</code>, and pass this token in the\n            <code>NextToken</code> parameter. A page can contain fewer events than the page size, or none, and still\n            include a token. The last page has no token.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A page of events from the history of a recommendation.</p>",
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sesv2#ListRecommendationFilterValue": {
             "type": "string",
             "traits": {
@@ -9055,10 +10609,16 @@
                     "traits": {
                         "smithy.api#enumValue": "RESOURCE_ARN"
                     }
+                },
+                "VITAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "VITAL"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The <code>ListRecommendations</code> filter type. This can be one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>TYPE</code> – The recommendation type, with values like <code>DKIM</code>,\n                    <code>SPF</code>, <code>DMARC</code>, <code>BIMI</code>, or <code>COMPLAINT</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>IMPACT</code> – The recommendation impact, with values like\n                    <code>HIGH</code> or <code>LOW</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>STATUS</code> – The recommendation status, with values like\n                    <code>OPEN</code> or <code>FIXED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>RESOURCE_ARN</code> – The resource affected by the recommendation,\n                    with values like <code>arn:aws:ses:us-east-1:123456789012:identity/example.com</code>.</p>\n            </li>\n         </ul>"
+                "smithy.api#documentation": "<p>The <code>ListRecommendations</code> filter type. This can be one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>TYPE</code> – The recommendation type, with values like <code>DKIM</code>,\n                    <code>SPF</code>, <code>DMARC</code>, <code>BIMI</code>, or <code>COMPLAINT</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>IMPACT</code> – The impact of the recommendation on your sending,\n                    such as <code>HIGH</code> or <code>LOW</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>STATUS</code> – The status of the recommendation, such as\n                    <code>OPEN</code> or <code>FIXED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>RESOURCE_ARN</code> – The resource affected by the recommendation,\n                    with values like <code>arn:aws:ses:us-east-1:123456789012:identity/example.com</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>VITAL</code> – The deliverability category that the recommendation concerns.\n                    The categories are <code>READINESS</code>, <code>DELIVERY</code>, and\n                    <code>ENGAGEMENT</code>.</p>\n            </li>\n         </ul>"
             }
         },
         "com.amazonaws.sesv2#ListRecommendationsRequest": {
@@ -9067,7 +10627,7 @@
                 "Filter": {
                     "target": "com.amazonaws.sesv2#ListRecommendationsFilter",
                     "traits": {
-                        "smithy.api#documentation": "<p>Filters applied when retrieving recommendations. Can eiter be an individual filter, or\n              combinations of <code>STATUS</code> and <code>IMPACT</code> or\n              <code>STATUS</code> and <code>TYPE</code>\n         </p>"
+                        "smithy.api#documentation": "<p>Use a single filter, or combine <code>STATUS</code> with <code>IMPACT</code> or\n            <code>TYPE</code>. See <code>ListRecommendationsFilterKey</code> for the filter keys and their\n            values.</p>\n         <p>Eligible accounts can combine the listed filter keys and use comma-separated <code>STATUS</code>\n            values to match any of the specified statuses. The filter\n            <code>{\"VITAL\":\"DELIVERY\",\"STATUS\":\"OPEN,PENDING_REVIEW\"}</code> matches delivery recommendations\n            with either status.</p>"
                     }
                 },
                 "NextToken": {
@@ -10447,6 +12007,13 @@
                 "smithy.api#pattern": "^^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
             }
         },
+        "com.amazonaws.sesv2#NoContactListOptions": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies that Amazon SES applies no contact list or topic to emails that you send using a\n            configuration set.</p>"
+            }
+        },
         "com.amazonaws.sesv2#NotFoundException": {
             "type": "structure",
             "members": {
@@ -11140,7 +12707,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools\n            to create groups of dedicated IP addresses for sending specific types of email.</p>",
+                "smithy.api#documentation": "<p>Specify the delivery options for a configuration set. You can associate the\n            configuration set with a dedicated IP pool, and set its TLS policy, maximum delivery\n            time, and shared pool delivery mode.</p>",
                 "smithy.api#http": {
                     "method": "PUT",
                     "uri": "/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options",
@@ -11154,7 +12721,7 @@
                 "ConfigurationSetName": {
                     "target": "com.amazonaws.sesv2#ConfigurationSetName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the configuration set to associate with a dedicated IP pool.</p>",
+                        "smithy.api#documentation": "<p>The name of the configuration set to change the delivery options for.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
@@ -11185,7 +12752,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>A request to associate a configuration set with a dedicated IP pool.</p>",
+                "smithy.api#documentation": "<p>A request to change the delivery options for a configuration set.</p>",
                 "smithy.api#input": {}
             }
         },
@@ -12292,7 +13859,7 @@
                 "ResourceArn": {
                     "target": "com.amazonaws.sesv2#AmazonResourceName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The resource affected by the recommendation,\n            with values like <code>arn:aws:ses:us-east-1:123456789012:identity/example.com</code>.</p>"
+                        "smithy.api#documentation": "<p>The optional <code>ARN</code> of the resource affected by the recommendation, for example\n            <code>arn:aws:ses:us-east-1:123456789012:identity/example.com</code>.</p>"
                     }
                 },
                 "Type": {
@@ -12304,13 +13871,13 @@
                 "Description": {
                     "target": "com.amazonaws.sesv2#RecommendationDescription",
                     "traits": {
-                        "smithy.api#documentation": "<p>The recommendation description / disambiguator - e.g. <code>DKIM1</code> and <code>DKIM2</code>\n              are different recommendations about your DKIM setup.</p>"
+                        "smithy.api#documentation": "<p>A description of the problem or a code identifying the specific issue, such as <code>DKIM1</code>\n            or <code>DKIM2</code>.</p>"
                     }
                 },
                 "Status": {
                     "target": "com.amazonaws.sesv2#RecommendationStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The recommendation status, with values like\n            <code>OPEN</code> or <code>FIXED</code>.</p>"
+                        "smithy.api#documentation": "<p>The status of the recommendation. See <code>RecommendationStatus</code> for possible values.</p>"
                     }
                 },
                 "CreatedTimestamp": {
@@ -12328,16 +13895,400 @@
                 "Impact": {
                     "target": "com.amazonaws.sesv2#RecommendationImpact",
                     "traits": {
-                        "smithy.api#documentation": "<p>The recommendation impact, with values like\n            <code>HIGH</code> or <code>LOW</code>.</p>"
+                        "smithy.api#documentation": "<p>How much the recommendation affects your sending. Possible values are <code>NONE</code>,\n            <code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>, and <code>CRITICAL</code>.</p>"
+                    }
+                },
+                "RecommendationId": {
+                    "target": "com.amazonaws.sesv2#RecommendationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the recommendation, when available. Use an ID returned by Amazon SES to call\n            <code>GetRecommendation</code>, <code>UpdateRecommendation</code>, and\n            <code>ListRecommendationEvents</code>. <code>GetHealth</code> also returns IDs for recommendations\n            associated with a health issue. The recommendation ID is the only identifier these operations accept.</p>"
+                    }
+                },
+                "Title": {
+                    "target": "com.amazonaws.sesv2#RecommendationTitle",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A one-line summary of the recommendation.</p>"
+                    }
+                },
+                "Vital": {
+                    "target": "com.amazonaws.sesv2#HealthVitalName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The aspect of email deliverability that the recommendation concerns: <code>READINESS</code>,\n            <code>DELIVERY</code>, or <code>ENGAGEMENT</code>.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>A recommendation generated for your account.</p>"
+                "smithy.api#documentation": "<p>A recommendation generated for your account.</p>\n         <p>\n            <code>RecommendationId</code>, <code>Title</code>, and <code>Vital</code> are optional fields.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationAction": {
+            "type": "structure",
+            "members": {
+                "Description": {
+                    "target": "com.amazonaws.sesv2#RecommendationActionDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the proposed change.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ActionType": {
+                    "target": "com.amazonaws.sesv2#RecommendationActionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Amazon SES returns <code>SES_MANAGED</code> for changes it can make.\n            <code>CUSTOMER_MANAGED</code> is reserved.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sesv2#RecommendationActionStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The execution status of the action. Amazon SES returns <code>PENDING</code>, <code>IN_PROGRESS</code>,\n            or <code>SUCCESS</code>. <code>FAILED</code> is reserved. <code>SUCCESS</code> means the action\n            completed. The recommendation becomes <code>FIXED</code> when its success condition is met.\n            The recommendation's status reflects its lifecycle, including any decision you record.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Reversibility": {
+                    "target": "com.amazonaws.sesv2#RecommendationActionReversibility",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the change itself is reversible. Undo through <code>UpdateRecommendation</code> is\n            unavailable, including for actions marked <code>REVERSIBLE</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The change that Amazon SES proposes to fix a recommendation.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationActionDescription": {
+            "type": "string"
+        },
+        "com.amazonaws.sesv2#RecommendationActionMode": {
+            "type": "enum",
+            "members": {
+                "MANUAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MANUAL"
+                    }
+                },
+                "AUTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationActionReversibility": {
+            "type": "enum",
+            "members": {
+                "REVERSIBLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REVERSIBLE"
+                    }
+                },
+                "NOT_REVERSIBLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_REVERSIBLE"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationActionStatus": {
+            "type": "enum",
+            "members": {
+                "PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING"
+                    }
+                },
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_PROGRESS"
+                    }
+                },
+                "SUCCESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUCCESS"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationActionType": {
+            "type": "enum",
+            "members": {
+                "SES_MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SES_MANAGED"
+                    }
+                },
+                "CUSTOMER_MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CUSTOMER_MANAGED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationDecision": {
+            "type": "enum",
+            "members": {
+                "ACCEPTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCEPTED"
+                    }
+                },
+                "REJECTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REJECTED"
+                    }
+                },
+                "REVERTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REVERTED"
+                    }
+                }
             }
         },
         "com.amazonaws.sesv2#RecommendationDescription": {
             "type": "string"
+        },
+        "com.amazonaws.sesv2#RecommendationDetails": {
+            "type": "structure",
+            "members": {
+                "RecommendationId": {
+                    "target": "com.amazonaws.sesv2#RecommendationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the recommendation.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Title": {
+                    "target": "com.amazonaws.sesv2#RecommendationTitle",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A one-line summary of the recommendation.</p>"
+                    }
+                },
+                "ResourceArn": {
+                    "target": "com.amazonaws.sesv2#AmazonResourceName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The optional <code>ARN</code> of the resource affected by the recommendation.</p>"
+                    }
+                },
+                "Type": {
+                    "target": "com.amazonaws.sesv2#RecommendationType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendation type.</p>"
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.sesv2#RecommendationDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the problem and how to address it.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sesv2#RecommendationStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the recommendation.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Impact": {
+                    "target": "com.amazonaws.sesv2#RecommendationImpact",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How much the problem affects your sending: <code>NONE</code>, <code>LOW</code>, <code>MEDIUM</code>,\n            <code>HIGH</code>, or <code>CRITICAL</code>.</p>"
+                    }
+                },
+                "Vital": {
+                    "target": "com.amazonaws.sesv2#HealthVitalName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The aspect of email deliverability that the recommendation concerns: <code>READINESS</code>,\n            <code>DELIVERY</code>, or <code>ENGAGEMENT</code>.</p>"
+                    }
+                },
+                "SuccessCondition": {
+                    "target": "com.amazonaws.sesv2#RecommendationSuccessCondition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The condition that must be met for Amazon SES to mark the recommendation <code>FIXED</code>.</p>"
+                    }
+                },
+                "CreatedTimestamp": {
+                    "target": "com.amazonaws.sesv2#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time when Amazon SES first found the problem.</p>"
+                    }
+                },
+                "LastUpdatedTimestamp": {
+                    "target": "com.amazonaws.sesv2#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time when the recommendation last changed.</p>"
+                    }
+                },
+                "Action": {
+                    "target": "com.amazonaws.sesv2#RecommendationAction",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The optional change that Amazon SES proposes to fix the recommendation.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Details about a recommendation, including its deliverability category, success condition, and\n            proposed action.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationEvent": {
+            "type": "structure",
+            "members": {
+                "EventId": {
+                    "target": "com.amazonaws.sesv2#RecommendationEventId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the event.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Type": {
+                    "target": "com.amazonaws.sesv2#RecommendationEventType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the event: <code>EVIDENCE</code>, <code>ACTION</code>, or <code>OUTCOME</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Timestamp": {
+                    "target": "com.amazonaws.sesv2#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time when the event occurred.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.sesv2#RecommendationEventDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A sentence that describes the event.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Metadata": {
+                    "target": "com.amazonaws.sesv2#RecommendationEventMetadata",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Data about the event that depends on the recommendation type, such as the email addresses or message\n            IDs in the evidence. Each name has one or more values.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An event in the history of a recommendation.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationEventDescription": {
+            "type": "string"
+        },
+        "com.amazonaws.sesv2#RecommendationEventId": {
+            "type": "string"
+        },
+        "com.amazonaws.sesv2#RecommendationEventList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#RecommendationEvent"
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationEventMetadata": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.sesv2#RecommendationEventMetadataName"
+            },
+            "value": {
+                "target": "com.amazonaws.sesv2#RecommendationEventMetadataValues"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationEventMetadataName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationEventMetadataValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationEventMetadataValues": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#RecommendationEventMetadataValue"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationEventType": {
+            "type": "enum",
+            "members": {
+                "EVIDENCE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EVIDENCE"
+                    }
+                },
+                "ACTION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTION"
+                    }
+                },
+                "OUTCOME": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "OUTCOME"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of a recommendation event. <code>EVIDENCE</code> records what Amazon SES observed.\n            <code>ACTION</code> records a decision or a change. <code>OUTCOME</code> records what Amazon SES observed\n            after a change.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationIdList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sesv2#RecommendationId"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
         },
         "com.amazonaws.sesv2#RecommendationImpact": {
             "type": "enum",
@@ -12352,6 +14303,24 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "HIGH"
+                    }
+                },
+                "NONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NONE"
+                    }
+                },
+                "MEDIUM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MEDIUM"
+                    }
+                },
+                "CRITICAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CRITICAL"
                     }
                 }
             }
@@ -12370,6 +14339,51 @@
                     "traits": {
                         "smithy.api#enumValue": "FIXED"
                     }
+                },
+                "PENDING_REVIEW": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING_REVIEW"
+                    }
+                },
+                "ACCEPTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCEPTED"
+                    }
+                },
+                "REJECTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REJECTED"
+                    }
+                },
+                "MONITORING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MONITORING"
+                    }
+                },
+                "REVERTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REVERTED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of a recommendation. <code>OPEN</code> means the issue is outstanding.\n            <code>PENDING_REVIEW</code> means a proposed action awaits your decision.\n            <code>ACCEPTED</code> and <code>REJECTED</code> record your decision.\n            <code>MONITORING</code> means that Amazon SES is checking whether the change resolves the issue.\n            <code>FIXED</code> means the issue is resolved. <code>REVERTED</code> is reserved.</p>"
+            }
+        },
+        "com.amazonaws.sesv2#RecommendationSuccessCondition": {
+            "type": "string"
+        },
+        "com.amazonaws.sesv2#RecommendationTitle": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
                 }
             }
         },
@@ -13240,7 +15254,7 @@
                 "ListManagementOptions": {
                     "target": "com.amazonaws.sesv2#ListManagementOptions",
                     "traits": {
-                        "smithy.api#documentation": "<p>An object used to specify a list or topic to which an email belongs, which will be\n            used when a contact chooses to unsubscribe.</p>"
+                        "smithy.api#documentation": "<p>An object used to specify a list or topic to which an email belongs, which will be\n            used when a contact chooses to unsubscribe. If the configuration set that the email uses\n            specifies <code>ContactListOptions</code>, this value overrides it for this\n            email.</p>"
                     }
                 },
                 "ConfigurationOverrides": {
@@ -13466,6 +15480,9 @@
                     "target": "com.amazonaws.sesv2#CreateDeliverabilityTestReport"
                 },
                 {
+                    "target": "com.amazonaws.sesv2#CreateDnsSetupUrl"
+                },
+                {
                     "target": "com.amazonaws.sesv2#CreateEmailIdentity"
                 },
                 {
@@ -13589,6 +15606,9 @@
                     "target": "com.amazonaws.sesv2#GetExportJob"
                 },
                 {
+                    "target": "com.amazonaws.sesv2#GetHealth"
+                },
+                {
                     "target": "com.amazonaws.sesv2#GetImportJob"
                 },
                 {
@@ -13596,6 +15616,9 @@
                 },
                 {
                     "target": "com.amazonaws.sesv2#GetMultiRegionEndpoint"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#GetRecommendation"
                 },
                 {
                     "target": "com.amazonaws.sesv2#GetReputationEntity"
@@ -13644,6 +15667,9 @@
                 },
                 {
                     "target": "com.amazonaws.sesv2#ListMultiRegionEndpoints"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#ListRecommendationEvents"
                 },
                 {
                     "target": "com.amazonaws.sesv2#ListRecommendations"
@@ -13779,6 +15805,9 @@
                 },
                 {
                     "target": "com.amazonaws.sesv2#UpdateEmailTemplate"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#UpdateRecommendation"
                 },
                 {
                     "target": "com.amazonaws.sesv2#UpdateReputationEntityCustomerManagedStatus"
@@ -15736,6 +17765,23 @@
                 "smithy.api#documentation": "<p>An object that defines an Amazon SNS destination for email events. You can use Amazon SNS to\n            send notifications when certain email events occur.</p>"
             }
         },
+        "com.amazonaws.sesv2#SortOrder": {
+            "type": "enum",
+            "members": {
+                "ASCENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ASCENDING"
+                    }
+                },
+                "DESCENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DESCENDING"
+                    }
+                }
+            }
+        },
         "com.amazonaws.sesv2#Status": {
             "type": "enum",
             "members": {
@@ -16598,6 +18644,12 @@
                         "smithy.api#documentation": "<p>The default subscription status to be applied to a contact if the contact has not\n            noted their preference for subscribing to a topic.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "SubscriptionManagement": {
+                    "target": "com.amazonaws.sesv2#FeatureStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether Amazon SES manages subscriptions for the topic. If the value is\n            <code>DISABLED</code>, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for\n            the topic to your emails, and doesn't check subscriptions to the topic before it sends.\n            If you don't specify a value, the topic uses <code>ENABLED</code>.</p>\n         <p>You set this value when you create the topic. An <code>UpdateContactList</code>\n            request that specifies a different value for an existing topic fails. If you don't\n            specify a value, or you specify the stored value, the stored value doesn't\n            change.</p>\n         <p>A topic whose value is <code>DISABLED</code> isn't in\n            <code>TopicDefaultPreferences</code>, and isn't in the <code>TopicPreferences</code> of a\n            <code>GetContact</code> or <code>ListContacts</code> response, even when the contact has\n            an explicit preference for it. Amazon SES still stores that preference.</p>"
+                    }
                 }
             },
             "traits": {
@@ -16895,6 +18947,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The tracking options to update for the configuration set. Use the\n            <code>MessageThreading</code> member to change the message threading options. You can\n            specify only the message threading members that you want to change. Amazon SES API v2 does not\n            change the members that you omit.</p>\n         <p>To change the custom tracking domain, use\n            <code>PutConfigurationSetTrackingOptions</code>.</p>"
                     }
+                },
+                "ContactListOptions": {
+                    "target": "com.amazonaws.sesv2#ContactListOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An object that contains the contact list, and optionally the topic, that Amazon SES applies\n            to emails that you send using the configuration set. If you specify this value, it\n            replaces the stored value. To stop applying a contact list or topic, specify\n            <code>NoContactListOptions</code>.</p>\n         <p>If the contact list or the topic that you specify doesn't exist, the request fails\n            with a <code>NotFoundException</code>.</p>\n         <p>When you specify a contact list, Amazon SES API v2 authorizes the request against both the\n            configuration set and the contact list. Your IAM policy must allow\n            <code>ses:UpdateConfigurationSet</code> on the contact list's ARN as well as on the\n            configuration set's ARN. Otherwise, the request fails with an\n            <code>AccessDeniedException</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -16964,7 +19022,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates contact list metadata. This operation does a complete replacement.</p>",
+                "smithy.api#documentation": "<p>Updates contact list metadata. The request replaces the description and the topics of\n            the contact list. If you don't specify <code>Description</code> or <code>Topics</code>,\n            Amazon SES API v2 removes it from the contact list. The contact attributes schema changes only if\n            you specify <code>AttributesSchema</code>.</p>\n         <p>The request fails if it removes a topic that a configuration set uses in its\n            <code>ContactListOptions</code>, or if it specifies a different\n            <code>SubscriptionManagement</code> value for an existing topic.</p>",
                 "smithy.api#http": {
                     "method": "PUT",
                     "uri": "/v2/email/contact-lists/{ContactListName}",
@@ -16993,6 +19051,12 @@
                     "target": "com.amazonaws.sesv2#Description",
                     "traits": {
                         "smithy.api#documentation": "<p>A description of what the contact list is about.</p>"
+                    }
+                },
+                "AttributesSchema": {
+                    "target": "com.amazonaws.sesv2#ContactAttributesSchema",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The contact attributes schema of the contact list. The schema maps each attribute name\n            to its type.</p>\n         <ul>\n            <li>\n               <p>If you don't specify this value, Amazon SES API v2 doesn't change the schema.</p>\n            </li>\n            <li>\n               <p>If you specify a map, it replaces the schema of the contact list. A map with\n                    the same names and types as the current schema doesn't change the schema.</p>\n            </li>\n            <li>\n               <p>If you specify an empty map, Amazon SES API v2 removes the schema from the contact\n                    list.</p>\n            </li>\n         </ul>\n         <p>An attribute that you add, or whose type you change, is <code>PENDING</code> until\n            Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a\n            <code>PENDING</code> attribute in a <code>ListContacts</code> filter. While any\n            attribute is <code>PENDING</code>, a request that changes the schema fails with a\n            <code>ConcurrentModificationException</code>.</p>\n         <p>Adding a schema to a contact list that already has contacts doesn't change those\n            contacts.</p>\n         <p>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to\n            64 characters. It can't contain spaces or other separator characters, control or format\n            characters, private-use or unassigned characters, or a dollar sign ($). It can't start\n            with <code>ses:</code>. An attribute can't be named <code>*</code>, because\n            <code>ListContacts</code> reserves that name in <code>AttributesToGet</code>. Each\n            type must be <code>STRING</code>,\n            <code>NUMBER</code>, <code>BOOLEAN</code>, or <code>DATE</code>. Amazon SES API v2 rejects a\n            schema that doesn't meet these requirements with a\n            <code>BadRequestException</code>.</p>\n         <p>In an attribute name, a period (.) separates nesting levels. For example,\n            <code>address.city</code> names the <code>city</code> value inside <code>address</code>,\n            written as <code>{\"address\": {\"city\": ...}}</code>. A name can have at most 5 levels, a\n            level can't be empty or contain <code>[</code>, <code>]</code>, or <code>\\</code>, and a\n            level can't have whitespace at its start or end. In a schema, a name can't also be the\n            parent of another name, such as <code>address</code> together with\n            <code>address.city</code>.</p>"
                     }
                 }
             },
@@ -17042,7 +19106,13 @@
                 "AttributesData": {
                     "target": "com.amazonaws.sesv2#AttributesData",
                     "traits": {
-                        "smithy.api#documentation": "<p>The attribute data attached to a contact.</p>"
+                        "smithy.api#documentation": "<p>The attribute data attached to a contact. The value can have a maximum of 1,000\n            characters.</p>\n         <p>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the\n            request with a <code>BadRequestException</code> and doesn't change the contact in any of\n            the following cases:</p>\n         <ul>\n            <li>\n               <p>The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate\n                    keys.</p>\n            </li>\n            <li>\n               <p>The attribute data has a key, at any nesting level, that isn't in the\n                    schema.</p>\n            </li>\n            <li>\n               <p>A schema attribute's value isn't of its declared type. Attribute values can't be\n                    arrays. To store several values, use separate attributes.</p>\n            </li>\n            <li>\n               <p>A nested schema attribute is sent as one dotted key, such as\n                    <code>{\"address.city\": \"Seattle\"}</code> instead of\n                    <code>{\"address\": {\"city\": \"Seattle\"}}</code>.</p>\n            </li>\n         </ul>\n         <p>Schema attributes are optional, and a null value counts as an absent\n            attribute.</p>"
+                    }
+                },
+                "DefaultSubscriptionStatus": {
+                    "target": "com.amazonaws.sesv2#DefaultContactSubscriptionStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default subscription status of the contact. If you don't specify a value, the\n            stored value doesn't change.</p>"
                     }
                 }
             },
@@ -17270,6 +19340,71 @@
             "members": {},
             "traits": {
                 "smithy.api#documentation": "<p>If the action is successful, the service sends back an HTTP 200 response with an empty\n            HTTP body.</p>",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.sesv2#UpdateRecommendation": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sesv2#UpdateRecommendationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sesv2#UpdateRecommendationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sesv2#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#InternalServiceErrorException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#NotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.sesv2#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Records your decision on a recommendation in your Amazon SES account in the current Amazon Web Services Region.\n            <code>ACCEPTED</code> lets Amazon SES make the change that the recommendation's action describes.\n            <code>REJECTED</code> declines the change.</p>\n         <p>A successful response confirms that your decision is recorded. Action execution is asynchronous.\n            Use <code>GetRecommendation</code> to check progress. An action status of <code>SUCCESS</code>\n            means the action completed. A recommendation status of <code>FIXED</code> means the success\n            condition has been met.</p>\n         <p>Retry a failed request with the same decision. Repeating a recorded decision preserves it.\n            Retrying <code>ACCEPTED</code> can resume action execution.</p>\n         <p>\n            <code>ConflictException</code> indicates that the decision conflicts with the recommendation's\n            current state. <code>BadRequestException</code> indicates a request with no decision to record,\n            because it omits the optional <code>Status</code>.\n            <code>NotFoundException</code> indicates that the recommendation or action is unavailable.</p>",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/v2/email/vdm/recommendations/{RecommendationId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.sesv2#UpdateRecommendationRequest": {
+            "type": "structure",
+            "members": {
+                "RecommendationId": {
+                    "target": "com.amazonaws.sesv2#RecommendationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the recommendation that you decide on.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sesv2#RecommendationDecision",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Your decision. Specify <code>ACCEPTED</code> or <code>REJECTED</code>. Omitting\n            <code>Status</code> returns <code>BadRequestException</code>.</p>\n         <p>\n            <code>REVERTED</code> is reserved. Sending it for an existing action returns\n            <code>ConflictException</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A request to record your decision on a recommendation. You must specify <code>Status</code>.\n            Omitting it returns <code>BadRequestException</code>.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sesv2#UpdateRecommendationResponse": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "<p>An HTTP 200 response confirms that your decision is recorded. Action execution is asynchronous.</p>",
                 "smithy.api#output": {}
             }
         },

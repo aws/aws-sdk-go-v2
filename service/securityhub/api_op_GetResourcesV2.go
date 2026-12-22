@@ -32,6 +32,9 @@ import (
 //
 // If you filter by ResourceSubCategory , you must also include a ResourceCategory
 // string filter with comparison set to EQUALS and value AI/ML in the same request.
+//
+// If the Security Hub Essentials plan isn't enabled for your account, this
+// operation returns an AccessDeniedException .
 func (c *Client) GetResourcesV2(ctx context.Context, params *GetResourcesV2Input, optFns ...func(*Options)) (*GetResourcesV2Output, error) {
 	if params == nil {
 		params = &GetResourcesV2Input{}

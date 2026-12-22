@@ -70,6 +70,16 @@ func serializePolicyInfoList(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 	s.CloseList()
 }
 
+func serializePolicyOverrideList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PolicyOverride) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializePolicyTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PolicyType) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -201,6 +211,28 @@ func deserializePolicyInfoList(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 		}
 
 		vv = types.PolicyInfo{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePolicyOverrideList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PolicyOverride) error {
+	*v = make([]types.PolicyOverride, 0)
+	var vv types.PolicyOverride
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PolicyOverride
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.PolicyOverride{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

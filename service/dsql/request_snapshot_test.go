@@ -220,6 +220,7 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
 		Policy:               ptr.String("__Policy__"),
 		RecoveryPeriodInDays: ptr.Int32(1),
@@ -688,6 +689,7 @@ func TestCheckRequestSnapshot_UpdateCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
 		RecoveryPeriodInDays: ptr.Int32(1),
 		MetricGroups: []types.MetricGroupRequest{
@@ -735,6 +737,7 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
 		Policy:               ptr.String("__Policy__"),
 		RecoveryPeriodInDays: ptr.Int32(1),
@@ -1203,6 +1206,7 @@ func TestUpdateRequestSnapshot_UpdateCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
 		RecoveryPeriodInDays: ptr.Int32(1),
 		MetricGroups: []types.MetricGroupRequest{

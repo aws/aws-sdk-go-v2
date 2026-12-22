@@ -1,0 +1,5 @@
+POST /providertenants
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__","EncryptionKeyType":"CUSTOMER_MANAGED_KEY","KmsEncryptionKeyId":"__KmsEncryptionKeyId__","ProductId":"__ProductId__","Tags":{"key0":"__Value__"},"TenantData":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}]}

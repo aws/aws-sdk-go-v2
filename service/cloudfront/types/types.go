@@ -3759,26 +3759,15 @@ type CustomOriginConfig struct {
 	// optimize reliability.
 	IpAddressType IpAddressType
 
-	// The HTTP version that CloudFront uses for requests to your custom origin. Valid
-	// values are http1.1 and http2 . If you don't specify a value, CloudFront uses
-	// HTTP/1.1.
-	//
-	// When you specify http2 , CloudFront offers HTTP/2 to the origin by using ALPN.
-	// If the origin doesn't negotiate HTTP/2, CloudFront uses HTTP/1.1. CloudFront
-	// uses HTTP/2 only over Transport Layer Security (TLS) 1.2 or later. Otherwise, it
-	// uses HTTP/1.1.
-	//
-	// If you use a version of an AWS SDK or the AWS CLI that doesn't support this
-	// field, an update that sends back a configuration you got from CloudFront removes
-	// the value, and CloudFront then uses HTTP/1.1.
-	//
-	// For more information, see [Origin HTTP version] in the Amazon CloudFront Developer Guide.
-	//
-	// [Origin HTTP version]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion
+	// The HTTP version that CloudFront uses for connections to your custom origin.
+	// Valid values are http1.1 and http2 . With http2 , CloudFront negotiates HTTP/2
+	// with the origin and falls back to HTTP/1.1 if the origin doesn't support HTTP/2.
+	// CloudFront uses HTTP/2 only over TLS 1.2 or later. If you don't specify a value,
+	// CloudFront uses HTTP/1.1.
 	OriginHttpVersion OriginHttpVersion
 
 	// Specifies how long, in seconds, CloudFront persists its connection to the
-	// origin. The minimum timeout is 1 second, the maximum is 120 seconds, and the
+	// origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the
 	// default (if you don't specify otherwise) is 5 seconds.
 	//
 	// For more information, see [Keep-alive timeout (custom origins only)] in the Amazon CloudFront Developer Guide.
@@ -6263,6 +6252,47 @@ type DomainResult struct {
 	// Whether the domain is active or inactive.
 	Status DomainStatus
 
+	// Explains the reason for the domain's status.
+	StatusReason *string
+
+	// The reason for the domain's status. CloudFront evaluates the reason when the
+	// distribution tenant is created or updated. Valid values are:
+	//
+	//   - https-tenant-certificate – The domain is active, and a valid certificate on
+	//   the distribution tenant covers it. CloudFront uses that certificate for HTTPS
+	//   requests for the domain.
+	//
+	//   - https-distribution-certificate – The domain is active, and a valid
+	//   certificate on the multi-tenant distribution covers it. The distribution tenant
+	//   doesn't have a valid certificate that covers the domain. CloudFront uses the
+	//   multi-tenant distribution's certificate for HTTPS requests for the domain.
+	//
+	//   - http-only-expired-tenant-certificate – The domain is active, but the
+	//   certificate on the distribution tenant that covers it has expired, and no valid
+	//   certificate on the multi-tenant distribution covers it. CloudFront serves the
+	//   domain only over HTTP, and only if the cache behaviors of the multi-tenant
+	//   distribution allow HTTP.
+	//
+	//   - http-only-expired-distribution-certificate – The domain is active, but the
+	//   certificate on the multi-tenant distribution that covers it has expired, and no
+	//   certificate on the distribution tenant covers it. CloudFront serves the domain
+	//   only over HTTP, and only if the cache behaviors of the multi-tenant distribution
+	//   allow HTTP.
+	//
+	//   - http-only-no-covering-certificate – The domain is active, but no certificate
+	//   on the distribution tenant or the multi-tenant distribution covers it.
+	//   CloudFront serves the domain only over HTTP, and only if the cache behaviors of
+	//   the multi-tenant distribution allow HTTP.
+	//
+	//   - domain-control-not-established – The domain is inactive because CloudFront
+	//   couldn't validate that you control it. CloudFront doesn't respond to viewer
+	//   requests for the domain.
+	//
+	//   - not-evaluated – CloudFront hasn't evaluated a reason for the domain's
+	//   status. For example, the distribution tenant hasn't been updated since
+	//   CloudFront started to report status reasons.
+	StatusReasonCode StatusReasonCode
+
 	noSmithyDocumentSerde
 }
 
@@ -6281,6 +6311,12 @@ func (v *DomainResult) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.DomainResult_Status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.DomainResult_StatusReason, *v.StatusReason)
+	}
+	if v.StatusReasonCode != "" {
+		s.WriteString(schemas.DomainResult_StatusReasonCode, string(v.StatusReasonCode))
 	}
 }
 func (v *DomainResult) Deserialize(d smithy.ShapeDeserializer) error {
@@ -6302,6 +6338,16 @@ func (v *DomainResult) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.Status = DomainStatus(ev)
+			return nil
+		case schemas.DomainResult_StatusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.DomainResult_StatusReason, v.StatusReason)
+		case schemas.DomainResult_StatusReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.DomainResult_StatusReasonCode, &ev); err != nil {
+				return err
+			}
+			v.StatusReasonCode = StatusReasonCode(ev)
 			return nil
 		}
 		return nil
@@ -7317,7 +7363,8 @@ func (v *FunctionAssociations) Deserialize(d smithy.ShapeDeserializer) error {
 // Contains configuration information about a CloudFront function.
 type FunctionConfig struct {
 
-	// A comment to describe the function.
+	// A comment to describe the function. The comment cannot be longer than 128
+	// characters.
 	//
 	// This member is required.
 	Comment *string
@@ -7941,7 +7988,8 @@ type InvalidationBatch struct {
 	CallerReference *string
 
 	// A complex type that contains information about the objects that you want to
-	// invalidate. For more information, see [Specifying the Objects to Invalidate]in the Amazon CloudFront Developer Guide.
+	// invalidate using paths and tags. For more information, see [Specifying the Objects to Invalidate]in the Amazon
+	// CloudFront Developer Guide.
 	//
 	// [Specifying the Objects to Invalidate]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects
 	//
@@ -11075,7 +11123,8 @@ func (v *ParametersInCacheKeyAndForwardedToOrigin) Deserialize(d smithy.ShapeDes
 }
 
 // A complex type that contains information about the objects that you want to
-// invalidate. For more information, see [Specifying the Objects to Invalidate]in the Amazon CloudFront Developer Guide.
+// invalidate using paths and tags. For more information, see [Specifying the Objects to Invalidate]in the Amazon
+// CloudFront Developer Guide.
 //
 // [Specifying the Objects to Invalidate]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects
 type Paths struct {
@@ -11086,7 +11135,8 @@ type Paths struct {
 	// This member is required.
 	Quantity *int32
 
-	// A complex type that contains a list of the paths that you want to invalidate.
+	// A complex type that contains a list of the paths and tags that you want to
+	// invalidate.
 	Items []string
 
 	noSmithyDocumentSerde
@@ -14701,8 +14751,8 @@ type TrustStore struct {
 	// The trust store's status.
 	Status TrustStoreStatus
 
-	// A Boolean that determines whether the trust store uses the CA certificate's
-	// OCSP endpoint to check certificate revocation status.
+	// A boolean. When true, performs real-time certificate revocation checks by
+	// querying the OCSP endpoint specified within the client certificate.
 	UseClientCertificateOCSPEndpoint *bool
 
 	noSmithyDocumentSerde
@@ -15138,14 +15188,14 @@ type ViewerCertificate struct {
 	//
 	//   - static-ip - Do not specify this value unless your distribution has been
 	//   enabled for this feature by the CloudFront team. If you have a use case that
-	//   requires static IP addresses for a distribution, contact CloudFront through the [Amazon Web ServicesSupport Center]
+	//   requires static IP addresses for a distribution, contact CloudFront through the [Amazon Web Services Support Center]
 	//   .
 	//
 	// If the distribution uses the CloudFront domain name such as
 	// d111111abcdef8.cloudfront.net , don't set a value for this field.
 	//
-	// [Amazon Web ServicesSupport Center]: https://console.aws.amazon.com/support/home
 	// [server name indication (SNI)]: https://en.wikipedia.org/wiki/Server_Name_Indication
+	// [Amazon Web Services Support Center]: https://console.aws.amazon.com/support/home
 	SSLSupportMethod SSLSupportMethod
 
 	noSmithyDocumentSerde
@@ -15408,26 +15458,15 @@ type VpcOriginConfig struct {
 	// This member is required.
 	VpcOriginId *string
 
-	// The HTTP version that CloudFront uses for requests to the VPC origin for this
-	// distribution. Valid values are http1.1 and http2 . If you don't specify a value,
+	// The HTTP version that CloudFront uses for connections to your VPC origin. Valid
+	// values are http1.1 and http2 . With http2 , CloudFront negotiates HTTP/2 with
+	// the origin and falls back to HTTP/1.1 if the origin doesn't support HTTP/2.
+	// CloudFront uses HTTP/2 only over TLS 1.2 or later. If you don't specify a value,
 	// CloudFront uses HTTP/1.1.
-	//
-	// When you specify http2 , CloudFront offers HTTP/2 to the origin by using ALPN.
-	// If the origin doesn't negotiate HTTP/2, CloudFront uses HTTP/1.1. CloudFront
-	// uses HTTP/2 only over Transport Layer Security (TLS) 1.2 or later. Otherwise, it
-	// uses HTTP/1.1.
-	//
-	// If you use a version of an AWS SDK or the AWS CLI that doesn't support this
-	// field, an update that sends back a configuration you got from CloudFront removes
-	// the value, and CloudFront then uses HTTP/1.1.
-	//
-	// For more information, see [Origin HTTP version] in the Amazon CloudFront Developer Guide.
-	//
-	// [Origin HTTP version]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion
 	OriginHttpVersion OriginHttpVersion
 
 	// Specifies how long, in seconds, CloudFront persists its connection to the
-	// origin. The minimum timeout is 1 second, the maximum is 120 seconds, and the
+	// origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the
 	// default (if you don't specify otherwise) is 5 seconds.
 	//
 	// For more information, see [Keep-alive timeout (custom origins only)] in the Amazon CloudFront Developer Guide.

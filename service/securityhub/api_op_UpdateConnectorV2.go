@@ -11,6 +11,9 @@ import (
 )
 
 // Grants permission to update a connectorV2 based on its id and input parameters.
+//
+// To update an Azure connector, the Security Hub Essentials plan must be enabled
+// for your account. Otherwise, this operation returns an AccessDeniedException .
 func (c *Client) UpdateConnectorV2(ctx context.Context, params *UpdateConnectorV2Input, optFns ...func(*Options)) (*UpdateConnectorV2Output, error) {
 	if params == nil {
 		params = &UpdateConnectorV2Input{}

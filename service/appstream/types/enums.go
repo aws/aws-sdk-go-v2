@@ -365,6 +365,8 @@ const (
 	FleetErrorCodeSecurityGroupsNotFound                            FleetErrorCode = "SECURITY_GROUPS_NOT_FOUND"
 	FleetErrorCodeIgwNotAttached                                    FleetErrorCode = "IGW_NOT_ATTACHED"
 	FleetErrorCodeIamServiceRoleMissingDescribeSecurityGroupsAction FleetErrorCode = "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION"
+	FleetErrorCodeInsufficientCapacityErrorFleetAz                  FleetErrorCode = "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ"
+	FleetErrorCodeOnDemandFleetSessionReservationError              FleetErrorCode = "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR"
 	FleetErrorCodeFleetStopped                                      FleetErrorCode = "FLEET_STOPPED"
 	FleetErrorCodeFleetInstanceProvisioningFailure                  FleetErrorCode = "FLEET_INSTANCE_PROVISIONING_FAILURE"
 	FleetErrorCodeDomainJoinErrorFileNotFound                       FleetErrorCode = "DOMAIN_JOIN_ERROR_FILE_NOT_FOUND"
@@ -404,6 +406,8 @@ func (FleetErrorCode) Values() []FleetErrorCode {
 		"SECURITY_GROUPS_NOT_FOUND",
 		"IGW_NOT_ATTACHED",
 		"IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION",
+		"INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ",
+		"ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR",
 		"FLEET_STOPPED",
 		"FLEET_INSTANCE_PROVISIONING_FAILURE",
 		"DOMAIN_JOIN_ERROR_FILE_NOT_FOUND",
@@ -701,6 +705,25 @@ func (MessageAction) Values() []MessageAction {
 	}
 }
 
+type NetworkOptimizerStatus string
+
+// Enum values for NetworkOptimizerStatus
+const (
+	NetworkOptimizerStatusEnabled  NetworkOptimizerStatus = "ENABLED"
+	NetworkOptimizerStatusDisabled NetworkOptimizerStatus = "DISABLED"
+)
+
+// Values returns all known values for NetworkOptimizerStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkOptimizerStatus) Values() []NetworkOptimizerStatus {
+	return []NetworkOptimizerStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type PackagingType string
 
 // Enum values for PackagingType
@@ -917,8 +940,9 @@ const (
 	StackAttributeContentRedirection             StackAttribute = "CONTENT_REDIRECTION"
 	StackAttributeWebAuthnRedirection            StackAttribute = "WEB_AUTHN_REDIRECTION"
 	StackAttributeAgentAccessConfig              StackAttribute = "AGENT_ACCESS_CONFIG"
-	StackAttributeStorageConnectorAuthentication StackAttribute = "STORAGE_CONNECTOR_AUTHENTICATION"
 	StackAttributeAgentAccessConfigKmsKeyArn     StackAttribute = "AGENT_ACCESS_CONFIG_KMS_KEY_ARN"
+	StackAttributeStorageConnectorAuthentication StackAttribute = "STORAGE_CONNECTOR_AUTHENTICATION"
+	StackAttributeNetworkOptimizerConfiguration  StackAttribute = "NETWORK_OPTIMIZER_CONFIGURATION"
 )
 
 // Values returns all known values for StackAttribute. Note that this can be
@@ -942,8 +966,9 @@ func (StackAttribute) Values() []StackAttribute {
 		"CONTENT_REDIRECTION",
 		"WEB_AUTHN_REDIRECTION",
 		"AGENT_ACCESS_CONFIG",
-		"STORAGE_CONNECTOR_AUTHENTICATION",
 		"AGENT_ACCESS_CONFIG_KMS_KEY_ARN",
+		"STORAGE_CONNECTOR_AUTHENTICATION",
+		"NETWORK_OPTIMIZER_CONFIGURATION",
 	}
 }
 

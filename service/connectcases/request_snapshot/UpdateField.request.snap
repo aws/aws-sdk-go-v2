@@ -1,4 +1,4 @@
-PUT /domains/__DomainId__/fields/__FieldId__
+PUT /domains/__DomainId__/fields/__FieldId__?identifierType=ID
 
 Content-Type: application/json
 

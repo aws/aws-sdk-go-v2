@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"LastUpdatedTimestamp":946684800,"Score":1,"Status":"HEALTHY","Vitals":[{"Issues":[{"Points":1,"RecommendationIds":["__Member__","__Member__"],"Title":"__Title__"},{"Points":1,"RecommendationIds":["__Member__","__Member__"],"Title":"__Title__"}],"MaxScore":1,"Reason":"PENDING","Score":1,"Status":"HEALTHY","VitalName":"READINESS"},{"Issues":[{"Points":1,"RecommendationIds":["__Member__","__Member__"],"Title":"__Title__"},{"Points":1,"RecommendationIds":["__Member__","__Member__"],"Title":"__Title__"}],"MaxScore":1,"Reason":"PENDING","Score":1,"Status":"HEALTHY","VitalName":"READINESS"}]}

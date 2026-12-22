@@ -9890,6 +9890,26 @@ func (m *validateOpModifyRouteServer) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpModifySecurityGroupAttribute struct {
+}
+
+func (*validateOpModifySecurityGroupAttribute) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpModifySecurityGroupAttribute) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ModifySecurityGroupAttributeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpModifySecurityGroupAttributeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpModifySecurityGroupRules struct {
 }
 
@@ -11565,6 +11585,26 @@ func (m *validateOpResetNetworkInterfaceAttribute) HandleInitialize(ctx context.
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpResetNetworkInterfaceAttributeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpResetSecurityGroupAttribute struct {
+}
+
+func (*validateOpResetSecurityGroupAttribute) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpResetSecurityGroupAttribute) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ResetSecurityGroupAttributeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpResetSecurityGroupAttributeInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -14186,6 +14226,10 @@ func addOpModifyRouteServerValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpModifyRouteServer{}, middleware.After)
 }
 
+func addOpModifySecurityGroupAttributeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpModifySecurityGroupAttribute{}, middleware.After)
+}
+
 func addOpModifySecurityGroupRulesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpModifySecurityGroupRules{}, middleware.After)
 }
@@ -14520,6 +14564,10 @@ func addOpResetInstanceAttributeValidationMiddleware(stack *middleware.Stack) er
 
 func addOpResetNetworkInterfaceAttributeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpResetNetworkInterfaceAttribute{}, middleware.After)
+}
+
+func addOpResetSecurityGroupAttributeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpResetSecurityGroupAttribute{}, middleware.After)
 }
 
 func addOpResetSnapshotAttributeValidationMiddleware(stack *middleware.Stack) error {
@@ -24254,6 +24302,21 @@ func validateOpModifyRouteServerInput(v *ModifyRouteServerInput) error {
 	}
 }
 
+func validateOpModifySecurityGroupAttributeInput(v *ModifySecurityGroupAttributeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModifySecurityGroupAttributeInput"}
+	if v.GroupId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GroupId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpModifySecurityGroupRulesInput(v *ModifySecurityGroupRulesInput) error {
 	if v == nil {
 		return nil
@@ -25666,6 +25729,24 @@ func validateOpResetNetworkInterfaceAttributeInput(v *ResetNetworkInterfaceAttri
 	invalidParams := smithy.InvalidParamsError{Context: "ResetNetworkInterfaceAttributeInput"}
 	if v.NetworkInterfaceId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("NetworkInterfaceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpResetSecurityGroupAttributeInput(v *ResetSecurityGroupAttributeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ResetSecurityGroupAttributeInput"}
+	if v.GroupId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GroupId"))
+	}
+	if len(v.Attribute) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Attribute"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

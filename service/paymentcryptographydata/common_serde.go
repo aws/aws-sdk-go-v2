@@ -356,6 +356,12 @@ func serializePinVerificationAttributes(s smithy.ShapeSerializer, schema *smithy
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *types.PinVerificationAttributesMemberStoredPinBlock:
+		s.WriteUnion(schema, schemas.PinVerificationAttributes_StoredPinBlock)
+		s.WriteStruct(schemas.PinVerificationAttributes_StoredPinBlock)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *types.PinVerificationAttributesMemberVisaPin:
 		s.WriteUnion(schema, schemas.PinVerificationAttributes_VisaPin)
 		s.WriteStruct(schemas.PinVerificationAttributes_VisaPin)
@@ -785,6 +791,10 @@ func deserializePinVerificationAttributes(d smithy.ShapeDeserializer, s *smithy.
 		switch ms {
 		case schemas.PinVerificationAttributes_Ibm3624Pin:
 			vv := &types.PinVerificationAttributesMemberIbm3624Pin{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PinVerificationAttributes_StoredPinBlock:
+			vv := &types.PinVerificationAttributesMemberStoredPinBlock{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.PinVerificationAttributes_VisaPin:

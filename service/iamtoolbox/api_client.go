@@ -180,8 +180,7 @@ func operationTracer(p tracing.TracerProvider) tracing.Tracer {
 	return p.Tracer("github.com/aws/aws-sdk-go-v2/service/iamtoolbox")
 }
 
-// Client provides the API client to make operations call for IAM Toolbox
-// (Preview).
+// Client provides the API client to make operations call for IAM Toolbox.
 type Client struct {
 	options Options
 

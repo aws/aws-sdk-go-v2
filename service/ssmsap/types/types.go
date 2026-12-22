@@ -12,7 +12,10 @@ import (
 // An SAP application registered with AWS Systems Manager for SAP.
 type Application struct {
 
-	// The Amazon Resource Name (ARN) of the Application Registry.
+	// The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry
+	// application. This member is deprecated. Use Id or Arn instead.
+	//
+	// Deprecated: Use Id or Arn instead.
 	AppRegistryArn *string
 
 	// The Amazon Resource Name (ARN) of the application.

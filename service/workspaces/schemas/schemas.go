@@ -432,6 +432,7 @@ var egjl3,
 	eEf7U, eQ2oU, ekYgx,
 	evuRC,
 	eWS8Q,
+	eal2H, epU2R,
 	ew1MU, eFXmQ,
 	eSBw0, eqolS,
 	e4I4X, erNYE,
@@ -506,7 +507,7 @@ var egjl3,
 	ezNo6, emUiU,
 	eHmEi, e4KgK,
 	eLnq6, ek01Y,
-	eiptO, eTniI,
+	eiptO, eTniI, ebOR4,
 	ei2tl, e2Jj6,
 	eF26z, e9l5o, eQSii,
 	esvEb,
@@ -537,8 +538,13 @@ var egjl3,
 	eUIeY, eaMPF, eqpnM,
 	en2Om,
 	eSfPY,
-	ea3JT, e9jwL,
+	ea3JT, e9jwL, evruT, ebmiJ,
 	eV247, eDeF7,
+	eNLwm, eCSWW,
+	e8s3e, eUHx3, eKZsB,
+	eUjSy, eg2vn,
+	e5IA7, eu6j7,
+	embDP, eD1tP, eYFv1, eJk1N,
 	euUbA, eDuES, eOjp7, etMv6, eCaFP, eZb5U,
 	eLTQC, etqia, eXXUO,
 	e6P3p, ezxvW,
@@ -601,6 +607,9 @@ var egjl3,
 	exaVG, eI1O6,
 	ew7H5,
 	edx5h, eM1uy, eXqrL, emfZl, ePDTz,
+	egsGm, e7GoX, eusIz,
+	ebpsg,
+	e8FdB, erFmS,
 	e3p1w, e9MuF,
 	e4ogF, eeRF0,
 	eAqch, eW5Qb, eDLeq, e5jW4, eMtL0, eXaf3, eOuqH, ee3PI, eXbxR, e9DsM, esHqM, eUsIC, ePnOf,
@@ -892,7 +901,7 @@ var egjl3,
 	eWMxG, eBrHP, eE0ii,
 	e4sDl, eNUUf, eXGfu,
 	e4kNw, eFsOw,
-	eQWUs, eVEFz,
+	eQWUs, eVEFz, eaici,
 	eK8cd,
 	eQ3BJ, ezrHR, eWpXz,
 	e1ZfG,
@@ -1319,6 +1328,7 @@ var iAYzV = n("ImageType")
 var iEf7U = n("ImageValidationMode")
 var ivuRC = n("IncompatibleApplicationsException")
 var iWS8Q = n("InfrastructureConfigurationArn")
+var ial2H = n("InstalledApplicationsDifference")
 var iw1MU = n("InternalServerException")
 var iSBw0 = n("InternetFallbackProtocol")
 var i4I4X = n("InternetFallbackProtocolList")
@@ -1426,6 +1436,11 @@ var in2Om = n("SessionInstanceId")
 var iSfPY = n("SettingsGroup")
 var ia3JT = n("Snapshot")
 var iV247 = n("SnapshotList")
+var iNLwm = n("SnapshotProperties")
+var i8s3e = n("SnapshotPropertyDifference")
+var iUjSy = n("SnapshotPropertyDifferenceDetails")
+var i5IA7 = n("SnapshotPropertyDifferenceList")
+var imbDP = n("SnapshotPropertyName")
 var iuUbA = n("StandbyWorkspace")
 var iLTQC = n("StandbyWorkspaceRelationshipType")
 var i6P3p = n("StandbyWorkspacesList")
@@ -1488,6 +1503,9 @@ var ivUUJ = n("WorkSpaceApplicationLicenseType")
 var ixaVG = n("WorkSpaceApplicationList")
 var iw7H5 = n("WorkSpaceApplicationOwner")
 var idx5h = n("WorkSpaceApplicationState")
+var igsGm = n("WorkSpaceApplicationSummary")
+var ibpsg = n("WorkSpaceApplicationSummaryDisplayName")
+var i8FdB = n("WorkSpaceApplicationSummaryList")
 var i3p1w = n("WorkSpaceAssociatedResourceType")
 var i4ogF = n("WorkSpaceAssociatedResourceTypeList")
 var iAqch = n("WorkspaceBundle")
@@ -2004,6 +2022,7 @@ var mntOD = l(&sux8E)
 var mnd9P = l(&scaQo, &swcon, &sYGvp)
 var mAYzV = l(&sm5PS, &sGSoZ)
 var mEf7U = l(&sQ2oU, &skYgx)
+var mal2H = l(&spU2R)
 var mw1MU = l(&sFXmQ)
 var mSBw0 = l(&sqolS)
 var m4I4X = l(&srNYE)
@@ -2050,7 +2069,7 @@ var mfxsP = l(&sWaVa, &s7oGq)
 var mzNo6 = l(&smUiU)
 var mHmEi = l(&s4KgK)
 var mLnq6 = l(&sk01Y)
-var miptO = l(&sTniI)
+var miptO = l(&sTniI, &sbOR4)
 var mi2tl = l(&s2Jj6)
 var mF26z = l(&s9l5o, &sQSii)
 var m0Q05 = l(&sYaXe, &sG4jM, &sdKFA, &sILtg)
@@ -2071,8 +2090,13 @@ var miiSQ = l(&sHDsV, &sMTe4, &szQ5i)
 var mOQ96 = l(&shCOL, &sAM9G, &sozYC, &sEYUV, &sVQCe, &s3av8, &s3u6h)
 var m0a0b = l(&sqpX5, &sqrVz, &sMaID, &sXda2, &se66I)
 var mUIeY = l(&saMPF, &sqpnM)
-var ma3JT = l(&s9jwL)
+var ma3JT = l(&s9jwL, &svruT, &sbmiJ)
 var mV247 = l(&sDeF7)
+var mNLwm = l(&sCSWW)
+var m8s3e = l(&sUHx3, &sKZsB)
+var mUjSy = l(&sg2vn)
+var m5IA7 = l(&su6j7)
+var mmbDP = l(&sD1tP, &sYFv1, &sJk1N)
 var muUbA = l(&sDuES, &sOjp7, &stMv6, &sCaFP, &sZb5U)
 var mLTQC = l(&stqia, &sXXUO)
 var m6P3p = l(&szxvW)
@@ -2123,6 +2147,8 @@ var m5oeq = l(&sY4i2)
 var mvUUJ = l(&sRn5E, &sfBff)
 var mxaVG = l(&sI1O6)
 var mdx5h = l(&sM1uy, &sXqrL, &smfZl, &sPDTz)
+var mgsGm = l(&s7GoX, &susIz)
+var m8FdB = l(&srFmS)
 var m3p1w = l(&s9MuF)
 var m4ogF = l(&seRF0)
 var mAqch = lh(&hAqch, &sW5Qb, &sDLeq, &s5jW4, &sMtL0, &sXaf3, &sOuqH, &se3PI, &sXbxR, &s9DsM, &ssHqM, &sUsIC, &sPnOf)
@@ -2360,7 +2386,7 @@ var muyfz = lh(&huyfz, &s34Z6, &s3kqi, &sGg1w, &seRBE, &sCaPE, &sPXfr, &svKuR, &
 var mWMxG = l(&sBrHP, &sE0ii)
 var m4sDl = l(&sNUUf, &sXGfu)
 var m4kNw = l(&sFsOw)
-var mQWUs = l(&sVEFz)
+var mQWUs = l(&sVEFz, &saici)
 var mQ3BJ = l(&szrHR, &sWpXz)
 var m2iRO = l(&scydO)
 var meqrL = l(&sA2aF)
@@ -3397,6 +3423,8 @@ var sQ2oU = f("CUSTOMER_MANAGED", &pUnit, nil, nil, kT, &eQ2oU)
 var skYgx = f("SERVICE_MANAGED", &pUnit, nil, nil, kT, &ekYgx)
 var svuRC = s(&ivuRC, nil, &t2, kT, &evuRC)
 var sWS8Q = s(&iWS8Q, nil, nil, ks, &eWS8Q)
+var sal2H = s(&ial2H, &mal2H, nil, kT, &eal2H)
+var spU2R = f("RemovedApplications", &i8FdB, &m8FdB, nil, kL, &epU2R)
 var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
 var sFXmQ = f("message", &i9iqi, nil, nil, ks, &eFXmQ)
 var sSBw0 = s(&iSBw0, &mSBw0, nil, ke, &eSBw0)
@@ -3574,6 +3602,7 @@ var sLnq6 = s(&iLnq6, &mLnq6, nil, kL, &eLnq6)
 var sk01Y = f("member", &iHmEi, &mHmEi, nil, kT, &ek01Y)
 var siptO = s(&iiptO, &miptO, nil, kT, &eiptO)
 var sTniI = f("WorkspaceId", &iL8d3, nil, nil, ks, &eTniI)
+var sbOR4 = f("SelectedSnapshotTimestamp", &inIVj, nil, nil, kt, &ebOR4)
 var si2tl = s(&ii2tl, &mi2tl, nil, kL, &ei2tl)
 var s2Jj6 = f("member", &iiptO, &miptO, nil, kT, &e2Jj6)
 var sF26z = s(&iF26z, &mF26z, nil, ke, &eF26z)
@@ -3652,8 +3681,23 @@ var sn2Om = s(&in2Om, nil, nil, ks, &en2Om)
 var sSfPY = s(&iSfPY, nil, nil, ks, &eSfPY)
 var sa3JT = s(&ia3JT, &ma3JT, nil, kT, &ea3JT)
 var s9jwL = f("SnapshotTime", &inIVj, nil, nil, kt, &e9jwL)
+var svruT = f("ExpirationTime", &inIVj, nil, nil, kt, &evruT)
+var sbmiJ = f("SnapshotProperties", &iNLwm, &mNLwm, nil, kT, &ebmiJ)
 var sV247 = s(&iV247, &mV247, nil, kL, &eV247)
 var sDeF7 = f("member", &ia3JT, &ma3JT, nil, kT, &eDeF7)
+var sNLwm = s(&iNLwm, &mNLwm, nil, kT, &eNLwm)
+var sCSWW = f("PropertyDifferences", &i5IA7, &m5IA7, nil, kL, &eCSWW)
+var s8s3e = s(&i8s3e, &m8s3e, nil, kT, &e8s3e)
+var sUHx3 = f("PropertyName", &imbDP, &mmbDP, nil, ke, &eUHx3)
+var sKZsB = f("Details", &iUjSy, &mUjSy, nil, kT, &eKZsB)
+var sUjSy = s(&iUjSy, &mUjSy, nil, kT, &eUjSy)
+var sg2vn = f("InstalledApplications", &ial2H, &mal2H, nil, kT, &eg2vn)
+var s5IA7 = s(&i5IA7, &m5IA7, nil, kL, &e5IA7)
+var su6j7 = f("member", &i8s3e, &m8s3e, nil, kT, &eu6j7)
+var smbDP = s(&imbDP, &mmbDP, nil, ke, &embDP)
+var sD1tP = f("INSTALLED_APPLICATIONS", &pUnit, nil, nil, kT, &eD1tP)
+var sYFv1 = f("PROTOCOL_COMPATIBILITY", &pUnit, nil, nil, kT, &eYFv1)
+var sJk1N = f("FIRMWARE_COMPATIBILITY", &pUnit, nil, nil, kT, &eJk1N)
 var suUbA = s(&iuUbA, &muUbA, nil, kT, &euUbA)
 var sDuES = f("PrimaryWorkspaceId", &iL8d3, nil, nil, ks, &eDuES)
 var sOjp7 = f("VolumeEncryptionKey", &isY5Z, nil, nil, ks, &eOjp7)
@@ -3839,6 +3883,12 @@ var sM1uy = f("PENDING", &pUnit, nil, nil, kT, &eM1uy)
 var sXqrL = f("ERROR", &pUnit, nil, nil, kT, &eXqrL)
 var smfZl = f("AVAILABLE", &pUnit, nil, nil, kT, &emfZl)
 var sPDTz = f("UNINSTALL_ONLY", &pUnit, nil, nil, kT, &ePDTz)
+var sgsGm = s(&igsGm, &mgsGm, nil, kT, &egsGm)
+var s7GoX = f("ApplicationId", &iOEYX, nil, nil, ks, &e7GoX)
+var susIz = f("DisplayName", &ibpsg, nil, nil, ks, &eusIz)
+var sbpsg = s(&ibpsg, nil, nil, ks, &ebpsg)
+var s8FdB = s(&i8FdB, &m8FdB, nil, kL, &e8FdB)
+var srFmS = f("member", &igsGm, &mgsGm, nil, kT, &erFmS)
 var s3p1w = s(&i3p1w, &m3p1w, nil, ke, &e3p1w)
 var s9MuF = f("APPLICATION", &pUnit, nil, nil, kT, &e9MuF)
 var s4ogF = s(&i4ogF, &m4ogF, nil, kL, &e4ogF)
@@ -4874,6 +4924,7 @@ var s4kNw = s(&i4kNw, &m4kNw, nil, kT, &e4kNw)
 var sFsOw = f("AccountLink", &iXJRF, &mXJRF, nil, kT, &eFsOw)
 var sQWUs = s(&iQWUs, &mQWUs, nil, kT, &eQWUs)
 var sVEFz = f("WorkspaceId", &iL8d3, nil, nil, ks, &eVEFz)
+var saici = f("SelectedSnapshotTimestamp", &inIVj, nil, nil, kt, &eaici)
 var sK8cd = s(&iK8cd, nil, nil, kT, &eK8cd)
 var sQ3BJ = s(&iQ3BJ, &mQ3BJ, nil, kT, &eQ3BJ)
 var szrHR = f("GroupId", &itdHd, nil, nil, ks, &ezrHR)
@@ -6233,6 +6284,9 @@ var IncompatibleApplicationsException = &svuRC
 
 var _InfrastructureConfigurationArn = &sWS8Q
 
+var InstalledApplicationsDifference = &sal2H
+var InstalledApplicationsDifference_RemovedApplications = &spU2R
+
 var InternalServerException = &sw1MU
 var InternalServerException_message = &sFXmQ
 
@@ -6484,6 +6538,7 @@ var _RebootWorkspaceRequests_member = &sk01Y
 
 var RebuildRequest = &siptO
 var RebuildRequest_WorkspaceId = &sTniI
+var RebuildRequest_SelectedSnapshotTimestamp = &sbOR4
 
 var _RebuildWorkspaceRequests = &si2tl
 var _RebuildWorkspaceRequests_member = &s2Jj6
@@ -6593,9 +6648,29 @@ var _SettingsGroup = &sSfPY
 
 var Snapshot = &sa3JT
 var Snapshot_SnapshotTime = &s9jwL
+var Snapshot_ExpirationTime = &svruT
+var Snapshot_SnapshotProperties = &sbmiJ
 
 var _SnapshotList = &sV247
 var _SnapshotList_member = &sDeF7
+
+var SnapshotProperties = &sNLwm
+var SnapshotProperties_PropertyDifferences = &sCSWW
+
+var SnapshotPropertyDifference = &s8s3e
+var SnapshotPropertyDifference_PropertyName = &sUHx3
+var SnapshotPropertyDifference_Details = &sKZsB
+
+var SnapshotPropertyDifferenceDetails = &sUjSy
+var SnapshotPropertyDifferenceDetails_InstalledApplications = &sg2vn
+
+var _SnapshotPropertyDifferenceList = &s5IA7
+var _SnapshotPropertyDifferenceList_member = &su6j7
+
+var SnapshotPropertyName = &smbDP
+var SnapshotPropertyName_INSTALLED_APPLICATIONS = &sD1tP
+var SnapshotPropertyName_PROTOCOL_COMPATIBILITY = &sYFv1
+var SnapshotPropertyName_FIRMWARE_COMPATIBILITY = &sJk1N
 
 var StandbyWorkspace = &suUbA
 var StandbyWorkspace_PrimaryWorkspaceId = &sDuES
@@ -6843,6 +6918,15 @@ var WorkSpaceApplicationState_PENDING = &sM1uy
 var WorkSpaceApplicationState_ERROR = &sXqrL
 var WorkSpaceApplicationState_AVAILABLE = &smfZl
 var WorkSpaceApplicationState_UNINSTALL_ONLY = &sPDTz
+
+var WorkSpaceApplicationSummary = &sgsGm
+var WorkSpaceApplicationSummary_ApplicationId = &s7GoX
+var WorkSpaceApplicationSummary_DisplayName = &susIz
+
+var _WorkSpaceApplicationSummaryDisplayName = &sbpsg
+
+var _WorkSpaceApplicationSummaryList = &s8FdB
+var _WorkSpaceApplicationSummaryList_member = &srFmS
 
 var WorkSpaceAssociatedResourceType = &s3p1w
 var WorkSpaceAssociatedResourceType_APPLICATION = &s9MuF
@@ -8170,6 +8254,7 @@ var RejectAccountLinkInvitationResult_AccountLink = &sFsOw
 
 var RestoreWorkspaceRequest = &sQWUs
 var RestoreWorkspaceRequest_WorkspaceId = &sVEFz
+var RestoreWorkspaceRequest_SelectedSnapshotTimestamp = &saici
 
 var RestoreWorkspaceResult = &sK8cd
 

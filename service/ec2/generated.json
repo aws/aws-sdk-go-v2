@@ -754,6 +754,7 @@
         "api_op_ModifyPublicIpDnsNameOptions.go",
         "api_op_ModifyReservedInstances.go",
         "api_op_ModifyRouteServer.go",
+        "api_op_ModifySecurityGroupAttribute.go",
         "api_op_ModifySecurityGroupRules.go",
         "api_op_ModifySnapshotAttribute.go",
         "api_op_ModifySnapshotTier.go",
@@ -842,6 +843,7 @@
         "api_op_ResetImageAttribute.go",
         "api_op_ResetInstanceAttribute.go",
         "api_op_ResetNetworkInterfaceAttribute.go",
+        "api_op_ResetSecurityGroupAttribute.go",
         "api_op_ResetSnapshotAttribute.go",
         "api_op_RestoreAddressToClassic.go",
         "api_op_RestoreImageFromRecycleBin.go",
@@ -900,7 +902,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/ec2",
     "unstable": false
 }

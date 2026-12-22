@@ -14,6 +14,9 @@ import (
 
 // Returns resource trend data based on the specified criteria. This operation
 // helps you analyze patterns and changes in resource compliance over time.
+//
+// If the Security Hub Essentials plan isn't enabled for your account, this
+// operation returns an AccessDeniedException .
 func (c *Client) GetResourcesTrendsV2(ctx context.Context, params *GetResourcesTrendsV2Input, optFns ...func(*Options)) (*GetResourcesTrendsV2Output, error) {
 	if params == nil {
 		params = &GetResourcesTrendsV2Input{}

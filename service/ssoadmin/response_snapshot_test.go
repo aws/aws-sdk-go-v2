@@ -949,6 +949,10 @@ func TestCheckResponseSnapshot_DescribeInstance(t *testing.T) {
 			},
 		},
 		PermissionSetsEnabled: ptr.Bool(true),
+		DelegatedAdministrators: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeInstance.response")
 	if errors.Is(err, fs.ErrNotExist) {

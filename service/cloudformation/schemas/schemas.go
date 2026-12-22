@@ -577,7 +577,7 @@ var eEi6i,
 	e0boB, euZdK,
 	ePDdz,
 	eo9Ce, eAwKI,
-	epIkO, eBzjJ, e5tLZ, e4RfS, eBRCk, e9Wec, ejlpA, eUfYu, etEEe, eRKIk, ef2Af, eX1aI, eRSTN,
+	epIkO, eBzjJ, e5tLZ, e4RfS, eBRCk, e9Wec, ejlpA, eUfYu, etEEe, eRKIk, ef2Af, eX1aI, eRSTN, e2R9f,
 	eV4MR, eadiY,
 	eG5Ww,
 	eIRMy, ehAyb, eM9xH,
@@ -1968,7 +1968,7 @@ var mMPnS = lh(&hMPnS, &sslSq, &sPMp6, &sinZA, &sXsfd, &sD4uW, &sB1ZR, &sFvXu, &
 var mV7V9 = lh(&hV7V9, &shtvT, &sMoKs, &sCG4g, &sqXae, &sLrXb, &sdumc, &s5VXl, &sNYey, &s2ZNm, &sxNQ3, &s2hHa, &sfmqK, &sv9BH, &sfXfw, &sBfsL, &s1B7a, &sgmyh, &sXezH, &swBJC, &s69Wp, &syfzI, &shBVJ, &sKvKx)
 var m0boB = l(&suZdK)
 var mo9Ce = l(&sAwKI)
-var mpIkO = lh(&hpIkO, &sBzjJ, &s5tLZ, &s4RfS, &sBRCk, &s9Wec, &sjlpA, &sUfYu, &stEEe, &sRKIk, &sf2Af, &sX1aI, &sRSTN)
+var mpIkO = lh(&hpIkO, &sBzjJ, &s5tLZ, &s4RfS, &sBRCk, &s9Wec, &sjlpA, &sUfYu, &stEEe, &sRKIk, &sf2Af, &sX1aI, &sRSTN, &s2R9f)
 var mV4MR = l(&sadiY)
 var mIRMy = l(&shAyb, &sM9xH)
 var mpDoH = l(&sox0w, &s30Cs, &sZMkO, &s5YbS, &sTx6f, &s0oo1, &spVeG)
@@ -2271,9 +2271,9 @@ var hV7V9 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 21, 0, 0, 0, 19, 13, 0, 0, 0, 0, 23, 0, 3, 0, 0, 0, 0, 0, 0, 15, 0, 0, 6,
 	0, 0, 0, 0, 22, 5, 20, 0, 9, 0, 18, 0, 0, 0, 0, 14,
 }}
-var hpIkO = smithy.MemberHash{Seed: 1, Slots: []uint16{
-	0, 12, 0, 10, 2, 9, 0, 0, 0, 0, 0, 0, 7, 0, 4, 1, 0, 0, 0, 0, 8, 3, 0, 11,
-	0, 0, 6, 0, 0, 0, 5, 0,
+var hpIkO = smithy.MemberHash{Seed: 25, Slots: []uint16{
+	0, 0, 3, 0, 6, 4, 10, 0, 11, 0, 2, 0, 0, 0, 0, 9, 0, 0, 1, 0, 5, 12, 0, 0,
+	0, 13, 0, 0, 0, 0, 7, 8,
 }}
 var hqSlc = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	4, 1, 9, 6, 12, 7, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 11, 3, 0, 8, 0, 10, 2,
@@ -3775,6 +3775,7 @@ var sRKIk = f("ParentId", &iq8yF, nil, nil, ks, &eRKIk)
 var sf2Af = f("RootId", &iq8yF, nil, nil, ks, &ef2Af)
 var sX1aI = f("DriftInformation", &iz4cA, &mz4cA, nil, kT, &eX1aI)
 var sRSTN = f("LastOperations", &iGGXi, &mGGXi, nil, kL, &eRSTN)
+var s2R9f = f("AliasName", &ikKGj, nil, nil, ks, &e2R9f)
 var sV4MR = s(&iV4MR, &mV4MR, nil, kL, &eV4MR)
 var sadiY = f("member", &iExF8, &mExF8, nil, ke, &eadiY)
 var sG5Ww = s(&iG5Ww, nil, nil, kx, &eG5Ww)
@@ -6778,6 +6779,7 @@ var StackSummary_ParentId = &sRKIk
 var StackSummary_RootId = &sf2Af
 var StackSummary_DriftInformation = &sX1aI
 var StackSummary_LastOperations = &sRSTN
+var StackSummary_AliasName = &s2R9f
 
 var _StageList = &sV4MR
 var _StageList_member = &sadiY

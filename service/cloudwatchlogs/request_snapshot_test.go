@@ -3349,6 +3349,21 @@ func TestCheckRequestSnapshot_PutSubscriptionFilter(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		OtlpDestination: &types.OtlpDestinationConfiguration{
+			Endpoint:              ptr.String("__Endpoint__"),
+			LogsEndpoint:          ptr.String("__LogsEndpoint__"),
+			TracesEndpoint:        ptr.String("__TracesEndpoint__"),
+			MaxPayloadSizeInBytes: ptr.Int32(1),
+			Headers: map[string]string{
+				"key0": "__Value__",
+			},
+			Authentication: &types.HttpAuthenticationMemberApiKey{
+				Value: types.ApiKeyAuthentication{
+					HeaderName: ptr.String("__HeaderName__"),
+					SecretArn:  ptr.String("__SecretArn__"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7768,6 +7783,21 @@ func TestUpdateRequestSnapshot_PutSubscriptionFilter(t *testing.T) {
 		EmitSystemFields: []string{
 			"__Member__",
 			"__Member__",
+		},
+		OtlpDestination: &types.OtlpDestinationConfiguration{
+			Endpoint:              ptr.String("__Endpoint__"),
+			LogsEndpoint:          ptr.String("__LogsEndpoint__"),
+			TracesEndpoint:        ptr.String("__TracesEndpoint__"),
+			MaxPayloadSizeInBytes: ptr.Int32(1),
+			Headers: map[string]string{
+				"key0": "__Value__",
+			},
+			Authentication: &types.HttpAuthenticationMemberApiKey{
+				Value: types.ApiKeyAuthentication{
+					HeaderName: ptr.String("__HeaderName__"),
+					SecretArn:  ptr.String("__SecretArn__"),
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}

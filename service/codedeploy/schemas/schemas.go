@@ -142,7 +142,7 @@ var eh0mY,
 	eu1zR, e0YpS,
 	eTHSF, eXaQi,
 	e29x9,
-	eNagc, es04O, ejto2, eFdlm, e35G7, efIzI, e3BGx, eiUVf, eZfvg, ekRiZ, e9qeY, ep1M0, eq6FR, eqd5p, eHi84, eUhBD, eZyrU, eKup5, ebjQy, e7ESk, egjCH, e2Z5j, eeLO0, e7VAS, eJEku,
+	eNagc, es04O, ejto2, eFdlm, e35G7, efIzI, e3BGx, eiUVf, eZfvg, ekRiZ, e9qeY, ep1M0, eq6FR, eqd5p, eHi84, eUhBD, eZyrU, eKup5, ebjQy, e7ESk, egjCH, e2Z5j, eeLO0, e7VAS, eGVOb, eJEku,
 	eoUwC, eT916,
 	erZyL, eiHV6,
 	eUleE,
@@ -150,13 +150,16 @@ var eh0mY,
 	e6pEo, eirDO,
 	e0tVl,
 	e6Waq, ewIx7,
-	eUtlW, etNBq, euPLS, eAMzm, eRJrR, e7BEQ, ekXzI, e69xb, esgzY, eGgYB, eAfbx, eRJ1y, emVCa, eoNty, eNEfT, e6ED4, eFMFX, eU9re, eioZQ, eZkSR, eUCTU, eHekl, eKxV2, ehXGi, ew1uA, erENx, eJ3j7, elVSl, ei585, edyPa, eyAe9, en8dt, es3KQ,
+	eUtlW, etNBq, euPLS, eAMzm, eRJrR, e7BEQ, ekXzI, e69xb, esgzY, eGgYB, eAfbx, eRJ1y, emVCa, eoNty, eNEfT, e6ED4, eFMFX, eU9re, eioZQ, eZkSR, eUCTU, eHekl, eKxV2, ehXGi, ew1uA, erENx, eJ3j7, elVSl, ei585, edyPa, eyAe9, en8dt, es3KQ, eVnHe, euvzr,
 	eeY58, eKxT5,
 	eevbG, enW1Z,
 	ebwHp, eUCYy, eRvqv,
 	ervYU, ekE5c,
 	eRwcm, eQPyq, eqQsi,
 	ezgbp, etrYi, e6Ai1, e5sPq, eYoVA, eYfAo, eWNRP,
+	e3Ulx, etXY2, eOnIt,
+	evswu, e55Jt,
+	eEYpc, eTn2l, eFpRZ,
 	e00Fi, eH3uK, ePjm5,
 	em0pe, ewMRC, eCYYY,
 	ex9Vf, eNAfm,
@@ -172,6 +175,8 @@ var eh0mY,
 	egFkq, ecVIg,
 	eWGv7, e4utG, exgWi, ebEoD, eMA90,
 	e1MY9, et3yu, emAKx,
+	e55Fx, eQytM, e3Xmx,
+	eg03e, eY9Oo,
 	edN1L, eivW0, eIgIz,
 	eaKgY,
 	ega0f, erdAP,
@@ -197,7 +202,7 @@ var eh0mY,
 	ecdlO, e1gxi,
 	eUnKX, eBxYL,
 	ejXJp,
-	eqfQd, e2Rm7, ej3Xs, e6i35, egXLR, eeE2P, eUHRu, eZvPX, ejKrB, e4xes, eC2Zb, eB8fl, eF8iO, ezdNL, ej8aF, eHwUI, eGEcM, eXjfo, e7wLq, e9BZp, eNDXw, e4EkI, ev7N6, ei2OH, e0WHH, eTbGW, eKx7Y, egQiQ, elPYZ, egtyg, e2TrF, eGu1H, ehSPV, eR8qf, ekAnZ,
+	eqfQd, e2Rm7, ej3Xs, e6i35, egXLR, eeE2P, eUHRu, eZvPX, ejKrB, e4xes, eC2Zb, eB8fl, eF8iO, ezdNL, ej8aF, eHwUI, eGEcM, eXjfo, e7wLq, e9BZp, eNDXw, e4EkI, ev7N6, ei2OH, e0WHH, eTbGW, eKx7Y, egQiQ, elPYZ, egtyg, e2TrF, eGu1H, ehSPV, eR8qf, ekAnZ, eTFQf,
 	e3YRt, eWZgp, eRdRf,
 	euPT3,
 	e5YMn,
@@ -422,9 +427,9 @@ var eh0mY,
 	ea9kL, ep21Z,
 	e9hNi, e5EIs, elhiv, eIccd, enTWj, eQv9B,
 	ezPzs, ec7L2,
-	eY8QD, eUkLa, eqQBj, eNwKc, eFbjl, eXszd, ewQkT, eAQkO, egIEj, eZrYF, eRX8C, eNmPH, e1jEe, eOt7G, eBH2A, eJZff, e77Hp, eWKdu, eWU1J, eJguV, ehLoN,
+	eY8QD, eUkLa, eqQBj, eNwKc, eFbjl, eXszd, ewQkT, eAQkO, egIEj, eZrYF, eRX8C, eNmPH, e1jEe, eOt7G, eBH2A, eJZff, e77Hp, eWKdu, eWU1J, eJguV, ezYK4, ehLoN,
 	eIhpK, eLbal,
-	eRJcQ, eXWTO, etsZF, eNOhR, ejBtL, epPzJ, eOxmg, emYap, eYcNb, ex7uB, ednfT, eX53q, e8jjJ, eebFs,
+	eRJcQ, eXWTO, etsZF, eNOhR, ejBtL, epPzJ, eOxmg, emYap, eYcNb, ex7uB, ednfT, eX53q, e8jjJ, eebFs, e6D96,
 	eWtjP, ej6KQ,
 	eyeFg, eEa6T,
 	eMRus, eCjFz,
@@ -484,7 +489,7 @@ var eh0mY,
 	esgWv, esuQ9, e6zNB,
 	eXYR6,
 	e8HhM, efuGb, eCCrs,
-	eX4Dn, eEQxM, egUnP, erqso, e8E7K, esjYL, eVdA6, eb64u, eAQGU, e8Q13, eYRyp, e6VzO, ejj52, eIiOn, enuQn, e2nqV, eW5wI, eSShx, eJQGf, ejJBA, espbr,
+	eX4Dn, eEQxM, egUnP, erqso, e8E7K, esjYL, eVdA6, eb64u, eAQGU, e8Q13, eYRyp, e6VzO, ejj52, eIiOn, enuQn, e2nqV, eW5wI, eSShx, eJQGf, ejJBA, e8plc, espbr,
 	e6arY, eOtbR smithy.SchemaExtensions
 
 var ih0mY = n("AddTagsToOnPremisesInstances")
@@ -604,6 +609,9 @@ var ibwHp = n("DeploymentMode")
 var irvYU = n("DeploymentNotStartedException")
 var iRwcm = n("DeploymentOption")
 var izgbp = n("DeploymentOverview")
+var i3Ulx = n("DeploymentPriority")
+var ivswu = n("DeploymentQueue")
+var iEYpc = n("DeploymentQueueStatus")
 var i00Fi = n("DeploymentReadyAction")
 var im0pe = n("DeploymentReadyOption")
 var ix9Vf = n("DeploymentsInfoList")
@@ -619,6 +627,8 @@ var idGMu = n("DeploymentTargetList")
 var igFkq = n("DeploymentTargetListSizeExceededException")
 var iWGv7 = n("DeploymentTargetType")
 var i1MY9 = n("DeploymentType")
+var i55Fx = n("DeploymentWaitInfo")
+var ig03e = n("DeploymentWaitReason")
 var idN1L = n("DeploymentWaitType")
 var iaKgY = n("Description")
 var iga0f = n("DescriptionTooLongException")
@@ -979,19 +989,22 @@ var mMxOI = l(&smQds, &sqV64, &sUoHq, &sgzWc, &shVPY, &sGTfE, &sc8Af, &snrEp)
 var mxFOn = l(&sA0g6)
 var mu1zR = l(&s0YpS)
 var mTHSF = l(&sXaQi)
-var mNagc = lh(&hNagc, &ss04O, &sjto2, &sFdlm, &s35G7, &sfIzI, &s3BGx, &siUVf, &sZfvg, &skRiZ, &s9qeY, &sp1M0, &sq6FR, &sqd5p, &sHi84, &sUhBD, &sZyrU, &sKup5, &sbjQy, &s7ESk, &sgjCH, &s2Z5j, &seLO0, &s7VAS, &sJEku)
+var mNagc = lh(&hNagc, &ss04O, &sjto2, &sFdlm, &s35G7, &sfIzI, &s3BGx, &siUVf, &sZfvg, &skRiZ, &s9qeY, &sp1M0, &sq6FR, &sqd5p, &sHi84, &sUhBD, &sZyrU, &sKup5, &sbjQy, &s7ESk, &sgjCH, &s2Z5j, &seLO0, &s7VAS, &sGVOb, &sJEku)
 var moUwC = l(&sT916)
 var mrZyL = l(&siHV6)
 var mleuf = l(&sFCkK)
 var m6pEo = l(&sirDO)
 var m6Waq = l(&swIx7)
-var mUtlW = lh(&hUtlW, &stNBq, &suPLS, &sAMzm, &sRJrR, &s7BEQ, &skXzI, &s69xb, &ssgzY, &sGgYB, &sAfbx, &sRJ1y, &smVCa, &soNty, &sNEfT, &s6ED4, &sFMFX, &sU9re, &sioZQ, &sZkSR, &sUCTU, &sHekl, &sKxV2, &shXGi, &sw1uA, &srENx, &sJ3j7, &slVSl, &si585, &sdyPa, &syAe9, &sn8dt, &ss3KQ)
+var mUtlW = lh(&hUtlW, &stNBq, &suPLS, &sAMzm, &sRJrR, &s7BEQ, &skXzI, &s69xb, &ssgzY, &sGgYB, &sAfbx, &sRJ1y, &smVCa, &soNty, &sNEfT, &s6ED4, &sFMFX, &sU9re, &sioZQ, &sZkSR, &sUCTU, &sHekl, &sKxV2, &shXGi, &sw1uA, &srENx, &sJ3j7, &slVSl, &si585, &sdyPa, &syAe9, &sn8dt, &ss3KQ, &sVnHe, &suvzr)
 var meY58 = l(&sKxT5)
 var mevbG = l(&snW1Z)
 var mbwHp = l(&sUCYy, &sRvqv)
 var mrvYU = l(&skE5c)
 var mRwcm = l(&sQPyq, &sqQsi)
 var mzgbp = l(&strYi, &s6Ai1, &s5sPq, &sYoVA, &sYfAo, &sWNRP)
+var m3Ulx = l(&stXY2, &sOnIt)
+var mvswu = l(&s55Jt)
+var mEYpc = l(&sTn2l, &sFpRZ)
 var m00Fi = l(&sH3uK, &sPjm5)
 var mm0pe = l(&swMRC, &sCYYY)
 var mx9Vf = l(&sNAfm)
@@ -1007,6 +1020,8 @@ var mdGMu = l(&s9kcM)
 var mgFkq = l(&scVIg)
 var mWGv7 = l(&s4utG, &sxgWi, &sbEoD, &sMA90)
 var m1MY9 = l(&st3yu, &smAKx)
+var m55Fx = l(&sQytM, &s3Xmx)
+var mg03e = l(&sY9Oo)
 var mdN1L = l(&sivW0, &sIgIz)
 var mga0f = l(&srdAP)
 var mUM9M = l(&sIG1x, &seEXY, &sAgWr, &sHMzU)
@@ -1024,7 +1039,7 @@ var mQu8f = l(&shzhu, &sf67Z, &sSWg5, &swc4c, &swTMt, &sFfA1, &shhla, &sNxqS)
 var mNchA = l(&s7VZL)
 var mcdlO = l(&s1gxi)
 var mUnKX = l(&sBxYL)
-var mqfQd = lh(&hqfQd, &s2Rm7, &sj3Xs, &s6i35, &sgXLR, &seE2P, &sUHRu, &sZvPX, &sjKrB, &s4xes, &sC2Zb, &sB8fl, &sF8iO, &szdNL, &sj8aF, &sHwUI, &sGEcM, &sXjfo, &s7wLq, &s9BZp, &sNDXw, &s4EkI, &sv7N6, &si2OH, &s0WHH, &sTbGW, &sKx7Y, &sgQiQ, &slPYZ, &sgtyg, &s2TrF, &sGu1H, &shSPV, &sR8qf, &skAnZ)
+var mqfQd = lh(&hqfQd, &s2Rm7, &sj3Xs, &s6i35, &sgXLR, &seE2P, &sUHRu, &sZvPX, &sjKrB, &s4xes, &sC2Zb, &sB8fl, &sF8iO, &szdNL, &sj8aF, &sHwUI, &sGEcM, &sXjfo, &s7wLq, &s9BZp, &sNDXw, &s4EkI, &sv7N6, &si2OH, &s0WHH, &sTbGW, &sKx7Y, &sgQiQ, &slPYZ, &sgtyg, &s2TrF, &sGu1H, &shSPV, &sR8qf, &skAnZ, &sTFQf)
 var m3YRt = l(&sWZgp, &sRdRf)
 var mVOXe = l(&suaNC, &s6ear, &sghW3)
 var mPBpc = l(&s4atd)
@@ -1204,9 +1219,9 @@ var mInCT = l(&sBfWt, &s1xPh, &sNZ1s)
 var ma9kL = l(&sp21Z)
 var m9hNi = l(&s5EIs, &slhiv, &sIccd, &snTWj, &sQv9B)
 var mzPzs = l(&sc7L2)
-var mY8QD = lh(&hY8QD, &sUkLa, &sqQBj, &sNwKc, &sFbjl, &sXszd, &swQkT, &sAQkO, &sgIEj, &sZrYF, &sRX8C, &sNmPH, &s1jEe, &sOt7G, &sBH2A, &sJZff, &s77Hp, &sWKdu, &sWU1J, &sJguV, &shLoN)
+var mY8QD = lh(&hY8QD, &sUkLa, &sqQBj, &sNwKc, &sFbjl, &sXszd, &swQkT, &sAQkO, &sgIEj, &sZrYF, &sRX8C, &sNmPH, &s1jEe, &sOt7G, &sBH2A, &sJZff, &s77Hp, &sWKdu, &sWU1J, &sJguV, &szYK4, &shLoN)
 var mIhpK = l(&sLbal)
-var mRJcQ = lh(&hRJcQ, &sXWTO, &stsZF, &sNOhR, &sjBtL, &spPzJ, &sOxmg, &smYap, &sYcNb, &sx7uB, &sdnfT, &sX53q, &s8jjJ, &sebFs)
+var mRJcQ = lh(&hRJcQ, &sXWTO, &stsZF, &sNOhR, &sjBtL, &spPzJ, &sOxmg, &smYap, &sYcNb, &sx7uB, &sdnfT, &sX53q, &s8jjJ, &sebFs, &s6D96)
 var mWtjP = l(&sj6KQ)
 var myeFg = l(&sEa6T)
 var mMRus = l(&sCjFz)
@@ -1263,25 +1278,28 @@ var mCp7p = l(&sDFBZ, &soldi)
 var mC116 = l(&s1qS3, &sKSNS)
 var msgWv = l(&ssuQ9, &s6zNB)
 var m8HhM = l(&sfuGb, &sCCrs)
-var mX4Dn = lh(&hX4Dn, &sEQxM, &sgUnP, &srqso, &s8E7K, &ssjYL, &sVdA6, &sb64u, &sAQGU, &s8Q13, &sYRyp, &s6VzO, &sjj52, &sIiOn, &snuQn, &s2nqV, &sW5wI, &sSShx, &sJQGf, &sjJBA, &sspbr)
+var mX4Dn = lh(&hX4Dn, &sEQxM, &sgUnP, &srqso, &s8E7K, &ssjYL, &sVdA6, &sb64u, &sAQGU, &s8Q13, &sYRyp, &s6VzO, &sjj52, &sIiOn, &snuQn, &s2nqV, &sW5wI, &sSShx, &sJQGf, &sjJBA, &s8plc, &sspbr)
 var m6arY = l(&sOtbR)
 
 var hNagc = smithy.MemberHash{Seed: 78, Slots: []uint16{
-	2, 24, 5, 0, 0, 0, 3, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 15, 18, 0, 0, 8, 16, 4,
+	2, 25, 5, 0, 0, 0, 3, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 15, 18, 0, 24, 8, 16, 4,
 	0, 10, 0, 7, 0, 0, 17, 0, 0, 0, 0, 21, 12, 0, 22, 0, 0, 0, 0, 14, 6, 0, 11, 0,
 	9, 0, 1, 20, 23, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0,
 }}
-var hUtlW = smithy.MemberHash{Seed: 7052, Slots: []uint16{
-	0, 0, 0, 31, 0, 10, 0, 23, 0, 8, 0, 12, 13, 26, 0, 24, 0, 28, 0, 1, 0, 0, 5, 11,
-	4, 0, 3, 0, 0, 17, 18, 14, 0, 0, 0, 0, 0, 0, 2, 25, 29, 0, 7, 30, 0, 0, 22, 0,
-	15, 20, 0, 16, 9, 0, 0, 0, 0, 0, 32, 0, 21, 19, 6, 27,
+var hUtlW = smithy.MemberHash{Seed: 87, Slots: []uint16{
+	0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 22, 27,
+	0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 17, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0,
+	0, 0, 4, 0, 0, 0, 0, 18, 0, 0, 11, 0, 24, 0, 13, 0, 0, 0, 0, 9, 0, 0, 0, 0,
+	0, 12, 0, 0, 32, 14, 25, 0, 8, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+	0, 30, 0, 31, 19, 0, 34, 0, 0, 0, 29, 0, 0, 0, 0, 2, 26, 0, 0, 0, 0, 6, 10, 0,
+	0, 0, 0, 23, 0, 0, 21, 5,
 }}
 var hqfQd = smithy.MemberHash{Seed: 132, Slots: []uint16{
 	0, 0, 12, 3, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 33, 0, 0, 0, 0, 0,
 	0, 0, 30, 0, 0, 15, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 10, 0,
 	0, 0, 0, 25, 0, 0, 0, 23, 0, 14, 4, 16, 19, 0, 32, 0, 8, 9, 0, 0, 0, 0, 0, 27,
 	0, 0, 0, 0, 0, 0, 17, 13, 0, 0, 0, 0, 0, 28, 24, 31, 0, 0, 0, 0, 0, 1, 0, 0,
-	29, 22, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 11, 0, 0, 2, 0, 34, 0,
+	29, 22, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 11, 0, 0, 2, 35, 34, 0,
 	0, 0, 0, 0, 0, 26, 0, 0,
 }}
 var hcDxA = smithy.MemberHash{Seed: 55, Slots: []uint16{
@@ -1289,18 +1307,18 @@ var hcDxA = smithy.MemberHash{Seed: 55, Slots: []uint16{
 	0, 0, 0, 0, 10, 4, 0, 0,
 }}
 var hY8QD = smithy.MemberHash{Seed: 50, Slots: []uint16{
-	0, 0, 0, 0, 7, 0, 10, 11, 0, 0, 0, 2, 0, 3, 0, 0, 9, 0, 0, 17, 4, 0, 15, 0,
+	0, 0, 0, 0, 7, 0, 10, 11, 0, 0, 0, 2, 0, 3, 0, 20, 9, 0, 0, 17, 4, 0, 15, 0,
 	0, 0, 0, 0, 0, 0, 14, 0, 19, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0,
-	18, 0, 0, 0, 1, 0, 13, 12, 0, 20, 0, 16, 0, 0, 0, 8,
+	18, 0, 0, 0, 1, 0, 13, 12, 0, 21, 0, 16, 0, 0, 0, 8,
 }}
 var hRJcQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
-	12, 9, 0, 0, 3, 2, 0, 8, 0, 11, 10, 0, 0, 0, 0, 0, 0, 0, 4, 0, 13, 0, 0, 0,
+	12, 9, 0, 0, 3, 2, 0, 8, 0, 11, 10, 0, 0, 0, 0, 0, 0, 14, 4, 0, 13, 0, 0, 0,
 	5, 0, 0, 7, 0, 6, 0, 1,
 }}
 var hX4Dn = smithy.MemberHash{Seed: 53, Slots: []uint16{
 	16, 12, 0, 0, 0, 3, 0, 9, 0, 17, 0, 13, 1, 18, 0, 19, 0, 0, 11, 0, 0, 10, 0, 0,
-	0, 20, 0, 15, 0, 14, 0, 0, 2, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0,
-	0, 0, 7, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 21, 0, 15, 0, 14, 0, 0, 2, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0,
+	0, 0, 7, 20, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
 
 var sh0mY = s(&ih0mY, nil, nil, kO, &eh0mY)
@@ -1516,6 +1534,7 @@ var sgjCH = f("onPremisesTagSet", &iAMOL, &mAMOL, nil, kT, &egjCH)
 var s2Z5j = f("computePlatform", &irw3s, &mrw3s, nil, ke, &e2Z5j)
 var seLO0 = f("ecsServices", &ijAu2, &mjAu2, nil, kL, &eeLO0)
 var s7VAS = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &e7VAS)
+var sGVOb = f("deploymentQueue", &ivswu, &mvswu, nil, kT, &eGVOb)
 var sJEku = f("terminationHookEnabled", &iQ92R, nil, nil, kz, &eJEku)
 var soUwC = s(&ioUwC, &moUwC, nil, kL, &eoUwC)
 var sT916 = f("member", &iNagc, &mNagc, nil, kT, &eT916)
@@ -1562,6 +1581,8 @@ var sdyPa = f("externalId", &iAbOw, nil, nil, ks, &edyPa)
 var syAe9 = f("relatedDeployments", &iLK58, &mLK58, nil, kT, &eyAe9)
 var sn8dt = f("overrideAlarmConfiguration", &iJ33y, &mJ33y, nil, kT, &en8dt)
 var ss3KQ = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &es3KQ)
+var sVnHe = f("waitInfo", &i55Fx, &m55Fx, nil, kT, &eVnHe)
+var suvzr = f("priority", &i3Ulx, &m3Ulx, nil, ke, &euvzr)
 var seY58 = s(&ieY58, &meY58, &t2, kT, &eeY58)
 var sKxT5 = f("message", &iJJJN, nil, nil, ks, &eKxT5)
 var sevbG = s(&ievbG, &mevbG, &t2, kT, &eevbG)
@@ -1581,6 +1602,14 @@ var s5sPq = f("Succeeded", &iERT7, nil, nil, kl, &e5sPq)
 var sYoVA = f("Failed", &iERT7, nil, nil, kl, &eYoVA)
 var sYfAo = f("Skipped", &iERT7, nil, nil, kl, &eYfAo)
 var sWNRP = f("Ready", &iERT7, nil, nil, kl, &eWNRP)
+var s3Ulx = s(&i3Ulx, &m3Ulx, nil, ke, &e3Ulx)
+var stXY2 = f("NORMAL", &pUnit, nil, nil, kT, &etXY2)
+var sOnIt = f("EXPEDITED", &pUnit, nil, nil, kT, &eOnIt)
+var svswu = s(&ivswu, &mvswu, nil, kT, &evswu)
+var s55Jt = f("status", &iEYpc, &mEYpc, nil, ke, &e55Jt)
+var sEYpc = s(&iEYpc, &mEYpc, nil, ke, &eEYpc)
+var sTn2l = f("ENABLED", &pUnit, nil, nil, kT, &eTn2l)
+var sFpRZ = f("DISABLED", &pUnit, nil, nil, kT, &eFpRZ)
 var s00Fi = s(&i00Fi, &m00Fi, nil, ke, &e00Fi)
 var sH3uK = f("CONTINUE_DEPLOYMENT", &pUnit, nil, nil, kT, &eH3uK)
 var sPjm5 = f("STOP_DEPLOYMENT", &pUnit, nil, nil, kT, &ePjm5)
@@ -1629,6 +1658,11 @@ var sMA90 = f("CLOUDFORMATION_TARGET", &pUnit, nil, nil, kT, &eMA90)
 var s1MY9 = s(&i1MY9, &m1MY9, nil, ke, &e1MY9)
 var st3yu = f("IN_PLACE", &pUnit, nil, nil, kT, &et3yu)
 var smAKx = f("BLUE_GREEN", &pUnit, nil, nil, kT, &emAKx)
+var s55Fx = s(&i55Fx, &m55Fx, nil, kT, &e55Fx)
+var sQytM = f("reason", &ig03e, &mg03e, nil, ke, &eQytM)
+var s3Xmx = f("waitingBehindDeploymentId", &i0tVl, nil, nil, ks, &e3Xmx)
+var sg03e = s(&ig03e, &mg03e, nil, ke, &eg03e)
+var sY9Oo = f("TARGET_BUSY", &pUnit, nil, nil, kT, &eY9Oo)
 var sdN1L = s(&idN1L, &mdN1L, nil, ke, &edN1L)
 var sivW0 = f("READY_WAIT", &pUnit, nil, nil, kT, &eivW0)
 var sIgIz = f("TERMINATION_WAIT", &pUnit, nil, nil, kT, &eIgIz)
@@ -1728,6 +1762,7 @@ var sGu1H = f("REVISION_MISSING", &pUnit, nil, nil, kT, &eGu1H)
 var shSPV = f("THROTTLED", &pUnit, nil, nil, kT, &ehSPV)
 var sR8qf = f("TIMEOUT", &pUnit, nil, nil, kT, &eR8qf)
 var skAnZ = f("CLOUDFORMATION_STACK_FAILURE", &pUnit, nil, nil, kT, &ekAnZ)
+var sTFQf = f("DEPLOYMENT_PREEMPTED", &pUnit, nil, nil, kT, &eTFQf)
 var s3YRt = s(&i3YRt, &m3YRt, nil, kT, &e3YRt)
 var sWZgp = f("code", &iqfQd, &mqfQd, nil, ke, &eWZgp)
 var sRdRf = f("message", &iuPT3, nil, nil, ks, &eRdRf)
@@ -2294,6 +2329,7 @@ var s77Hp = f("ecsServices", &ijAu2, &mjAu2, nil, kL, &e77Hp)
 var sWKdu = f("onPremisesTagSet", &iAMOL, &mAMOL, nil, kT, &eWKdu)
 var sWU1J = f("tags", &ivT8A, &mvT8A, nil, kL, &eWU1J)
 var sJguV = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &eJguV)
+var szYK4 = f("deploymentQueue", &ivswu, &mvswu, nil, kT, &ezYK4)
 var shLoN = f("terminationHookEnabled", &iZMQT, nil, nil, kz, &ehLoN)
 var sIhpK = s(&iIhpK, &mIhpK, nil, kT, &eIhpK)
 var sLbal = f("deploymentGroupId", &i29x9, nil, nil, ks, &eLbal)
@@ -2311,6 +2347,7 @@ var sdnfT = f("fileExistsBehavior", &iVOXe, &mVOXe, nil, ke, &ednfT)
 var sX53q = f("deploymentMode", &ibwHp, &mbwHp, nil, ke, &eX53q)
 var s8jjJ = f("overrideAlarmConfiguration", &iJ33y, &mJ33y, nil, kT, &e8jjJ)
 var sebFs = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &eebFs)
+var s6D96 = f("priority", &i3Ulx, &m3Ulx, nil, ke, &e6D96)
 var sWtjP = s(&iWtjP, &mWtjP, nil, kT, &eWtjP)
 var sj6KQ = f("deploymentId", &i0tVl, nil, nil, ks, &ej6KQ)
 var syeFg = s(&iyeFg, &myeFg, nil, kT, &eyeFg)
@@ -2496,6 +2533,7 @@ var sW5wI = f("ec2TagSet", &iLs2e, &mLs2e, nil, kT, &eW5wI)
 var sSShx = f("ecsServices", &ijAu2, &mjAu2, nil, kL, &eSShx)
 var sJQGf = f("onPremisesTagSet", &iAMOL, &mAMOL, nil, kT, &eJQGf)
 var sjJBA = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &ejJBA)
+var s8plc = f("deploymentQueue", &ivswu, &mvswu, nil, kT, &e8plc)
 var sspbr = f("terminationHookEnabled", &iZMQT, nil, nil, kz, &espbr)
 var s6arY = s(&i6arY, &m6arY, nil, kT, &e6arY)
 var sOtbR = f("hooksNotCleanedUp", &iMjHR, &mMjHR, nil, kL, &eOtbR)
@@ -2815,6 +2853,7 @@ var DeploymentGroupInfo_onPremisesTagSet = &sgjCH
 var DeploymentGroupInfo_computePlatform = &s2Z5j
 var DeploymentGroupInfo_ecsServices = &seLO0
 var DeploymentGroupInfo_ec2DeploymentOptions = &s7VAS
+var DeploymentGroupInfo_deploymentQueue = &sGVOb
 var DeploymentGroupInfo_terminationHookEnabled = &sJEku
 
 var _DeploymentGroupInfoList = &soUwC
@@ -2869,6 +2908,8 @@ var DeploymentInfo_externalId = &sdyPa
 var DeploymentInfo_relatedDeployments = &syAe9
 var DeploymentInfo_overrideAlarmConfiguration = &sn8dt
 var DeploymentInfo_ec2DeploymentOptions = &ss3KQ
+var DeploymentInfo_waitInfo = &sVnHe
+var DeploymentInfo_priority = &suvzr
 
 var DeploymentIsNotInReadyStateException = &seY58
 var DeploymentIsNotInReadyStateException_message = &sKxT5
@@ -2894,6 +2935,17 @@ var DeploymentOverview_Succeeded = &s5sPq
 var DeploymentOverview_Failed = &sYoVA
 var DeploymentOverview_Skipped = &sYfAo
 var DeploymentOverview_Ready = &sWNRP
+
+var DeploymentPriority = &s3Ulx
+var DeploymentPriority_NORMAL = &stXY2
+var DeploymentPriority_EXPEDITED = &sOnIt
+
+var DeploymentQueue = &svswu
+var DeploymentQueue_status = &s55Jt
+
+var DeploymentQueueStatus = &sEYpc
+var DeploymentQueueStatus_ENABLED = &sTn2l
+var DeploymentQueueStatus_DISABLED = &sFpRZ
 
 var DeploymentReadyAction = &s00Fi
 var DeploymentReadyAction_CONTINUE_DEPLOYMENT = &sH3uK
@@ -2957,6 +3009,13 @@ var DeploymentTargetType_CLOUDFORMATION_TARGET = &sMA90
 var DeploymentType = &s1MY9
 var DeploymentType_IN_PLACE = &st3yu
 var DeploymentType_BLUE_GREEN = &smAKx
+
+var DeploymentWaitInfo = &s55Fx
+var DeploymentWaitInfo_reason = &sQytM
+var DeploymentWaitInfo_waitingBehindDeploymentId = &s3Xmx
+
+var DeploymentWaitReason = &sg03e
+var DeploymentWaitReason_TARGET_BUSY = &sY9Oo
 
 var DeploymentWaitType = &sdN1L
 var DeploymentWaitType_READY_WAIT = &sivW0
@@ -3082,6 +3141,7 @@ var ErrorCode_REVISION_MISSING = &sGu1H
 var ErrorCode_THROTTLED = &shSPV
 var ErrorCode_TIMEOUT = &sR8qf
 var ErrorCode_CLOUDFORMATION_STACK_FAILURE = &skAnZ
+var ErrorCode_DEPLOYMENT_PREEMPTED = &sTFQf
 
 var ErrorInformation = &s3YRt
 var ErrorInformation_code = &sWZgp
@@ -3873,6 +3933,7 @@ var CreateDeploymentGroupInput_ecsServices = &s77Hp
 var CreateDeploymentGroupInput_onPremisesTagSet = &sWKdu
 var CreateDeploymentGroupInput_tags = &sWU1J
 var CreateDeploymentGroupInput_ec2DeploymentOptions = &sJguV
+var CreateDeploymentGroupInput_deploymentQueue = &szYK4
 var CreateDeploymentGroupInput_terminationHookEnabled = &shLoN
 
 var CreateDeploymentGroupOutput = &sIhpK
@@ -3892,6 +3953,7 @@ var CreateDeploymentInput_fileExistsBehavior = &sdnfT
 var CreateDeploymentInput_deploymentMode = &sX53q
 var CreateDeploymentInput_overrideAlarmConfiguration = &s8jjJ
 var CreateDeploymentInput_ec2DeploymentOptions = &sebFs
+var CreateDeploymentInput_priority = &s6D96
 
 var CreateDeploymentOutput = &sWtjP
 var CreateDeploymentOutput_deploymentId = &sj6KQ
@@ -4137,6 +4199,7 @@ var UpdateDeploymentGroupInput_ec2TagSet = &sW5wI
 var UpdateDeploymentGroupInput_ecsServices = &sSShx
 var UpdateDeploymentGroupInput_onPremisesTagSet = &sJQGf
 var UpdateDeploymentGroupInput_ec2DeploymentOptions = &sjJBA
+var UpdateDeploymentGroupInput_deploymentQueue = &s8plc
 var UpdateDeploymentGroupInput_terminationHookEnabled = &sspbr
 
 var UpdateDeploymentGroupOutput = &s6arY

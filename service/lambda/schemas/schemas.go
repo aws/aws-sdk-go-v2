@@ -45,6 +45,7 @@ func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
 
 var er0BB,
 	ebvrj,
+	exDP5,
 	ekAOc,
 	evstQ,
 	ePH7p,
@@ -73,6 +74,7 @@ var er0BB,
 	e4Woy,
 	efJPq,
 	eQdQC,
+	e5jXn,
 	e6hKF,
 	ehqxO,
 	ekpaK,
@@ -97,6 +99,7 @@ var er0BB,
 	eNM4Z,
 	eX8H9,
 	eGYci,
+	e5SBf,
 	eZXPQ,
 	eIdVg,
 	eNIqV,
@@ -127,6 +130,7 @@ var er0BB,
 	eY0Cz,
 	e1YYw,
 	eDNjq,
+	eYFso,
 	eTF9d,
 	edZFM,
 	e99uP,
@@ -195,13 +199,14 @@ var er0BB,
 	e0z3T, epLdF, eGFLD,
 	eGStk, exESw, e0LTv,
 	eORID, e5Mkv,
-	el9Gv, elYrD, eZBxI, eVqXU,
+	el9Gv, elYrD, eZBxI, eN9xA, eVqXU,
 	emp1L, eFHuI, eTvvi, eQACs, ePXrc, e1Kvr,
 	eybTP, eFj3M,
 	eLEhb, e91RZ,
 	eLrvF, e3A20,
 	eyYSS,
 	ehzbu, er4Gv, eUh3Q,
+	erCgW,
 	eMQq9,
 	eQIke, eVqCX, eVcWm,
 	eokUi, eFmdA, eDdcP,
@@ -236,6 +241,12 @@ var er0BB,
 	eLTfX, exM8d, egW1h, eAiL9,
 	ex4as, ei5jq, e077j,
 	ecSaA,
+	ecdQD, ePBWx, ePR16, emja0, egnqA, eESi3, eqcxF, ecAmF,
+	e9fDN,
+	eiatz, eVzxv,
+	eVMLe, eKMo7, eiLbh, eBWwx, eCN6U, e8wXu, eThKn,
+	eDft2, e0EB9,
+	esQ1w, e7ei8,
 	euNQR,
 	eLuHh, eaLTR,
 	egRCF,
@@ -300,6 +311,7 @@ var er0BB,
 	eQZUq,
 	eBQbW,
 	eAzlu,
+	e9PO8,
 	e8QAV,
 	ex6pu, eucDa, e4Qt5, eLgxn,
 	eyGRR, eODOK,
@@ -366,6 +378,8 @@ var er0BB,
 	eKdNv, e2jYI, eeZt7, eZN4b,
 	evSqF, eDhUq, eyK9h,
 	e76Ft,
+	eve4b,
+	e7dR4,
 	eqDH9, eOVIk, eSplN,
 	ex71W, etdXa, enNs7,
 	eF8Tp, eWENm,
@@ -549,6 +563,10 @@ var er0BB,
 	ehxmD, et1zg,
 	eDXjF,
 	eMV4K, eOtvT, eyx9I,
+	e1S0x, edkT9, eG9sM, eusGK, eVd8r, eFcB5, eWDWJ, eBO5e,
+	eEY5O, erRgR, erMiC,
+	eD4sa, eXxX4,
+	e7RfM,
 	eLdlk,
 	e8AwC, eC1Gl,
 	epeDF,
@@ -567,7 +585,7 @@ var er0BB,
 	etPes, eMzqb,
 	eJ6lH,
 	eUhfB, eDR3r,
-	eun80, eSNwE, elwnZ, eoBLq, eepiS, er0e1, ef5JV,
+	eun80, eSNwE, elwnZ, eoBLq, eepiS, er0e1, ef5JV, enb73,
 	e2PGK,
 	enIVj,
 	erBxz, emgvm, ef8rB, eYs1K, egjK5,
@@ -602,6 +620,8 @@ var er0BB,
 	eoDSk, efz8Y, enCrK,
 	eTXXT, eWZam, e19UB, eoh92, evhfA, e6fq7, eTLF8, eiwoC, e2Yxy, ebK1j, eyKXk, eFTRb, e14eP,
 	eOmRT, eVElN,
+	eIwZQ, eiqep, eD0cH,
+	eidCU, e0n7i, e6Tnj, e1aRl,
 	e85OS, e7uZU, euA1G, eMwfi, edbkv,
 	eYYYa, eTo7M, es4RF,
 	egPqT, e7Bln, ev6Ny, eSn7Q, eQj8J, egOX9,
@@ -644,6 +664,8 @@ var er0BB,
 	e7DOg, ea7ee, eNDRf, eojXy, erCsY, eQ1lK,
 	eHyx6, ef00D, e7Ttq,
 	efbU4, ey84a, eKFBZ,
+	ebfdK, eeaJ5, epABM,
+	e9T86, e4nkb, entj1, e6Rms, evQvP, eb5eG, eBRYc, ecOAK,
 	eAiOF, eGsB2, ezf33, ei5Qs, eckgX, enW1p, eKAkR, egFas, ebd9Q, ekUv7, eUfpF, eI3dl, e70rK, eIu4W, edMKC, eI9CZ,
 	ear4F, eMlqs, evCQF, eiBKe, eLS5R,
 	e4sUC, eB784, eIU9X,
@@ -689,6 +711,8 @@ var er0BB,
 	eYS0G, eVKpC, epwaG,
 	eSAt5, ejWUZ, eBj4u,
 	el2PU, eLSyT, egp1u,
+	ePOV9, eRqoU, e0T2L, eij21, e5Yns, em1q3, exRSa, eLMTI,
+	eBabb, eEMEt, eH3kf,
 	eFXwG, e5Wj4, emTty, erf37, eYfdH, ekEUy, eDujW, e4JmN, eTqcG, eZEl0,
 	ecDAC, epodv, ezX2F,
 	eely8, emTkh, eTVcK, eD3SO, eWbd1,
@@ -744,6 +768,8 @@ var er0BB,
 	e64mh,
 	e2LG4, ez3Is, e8CUW,
 	ecEjW, eJLOr,
+	emIr6, e6cta, ei8li, emT2X, ecNYu, eG8OT, eZZDA,
+	eKOwJ, eZFEK, e3eL1, eQqFt, eAQUX,
 	eHpCO, etGFR, eeLaW,
 	eHL0K, eg5lT, eK3Vp,
 	eOiCX, egOyw, e0efz, eVOms, ekC9b, eqAZC, eujKO,
@@ -762,6 +788,7 @@ var er0BB,
 
 var ir0BB = n("AddLayerVersionPermission")
 var ibvrj = n("AddPermission")
+var ixDP5 = n("CancelDurableExecutionJob")
 var ikAOc = n("CheckpointDurableExecution")
 var ivstQ = n("CreateAlias")
 var iPH7p = n("CreateCapacityProvider")
@@ -790,6 +817,7 @@ var i5K4Q = n("GetCapacityProvider")
 var i4Woy = n("GetCodeSigningConfig")
 var ifJPq = n("GetDurableExecution")
 var iQdQC = n("GetDurableExecutionHistory")
+var i5jXn = n("GetDurableExecutionJob")
 var i6hKF = n("GetDurableExecutionState")
 var ihqxO = n("GetEventSourceMapping")
 var ikpaK = n("GetFunction")
@@ -814,6 +842,7 @@ var iEdh4 = n("InvokeWithResponseStream")
 var iNM4Z = n("ListAliases")
 var iX8H9 = n("ListCapacityProviders")
 var iGYci = n("ListCodeSigningConfigs")
+var i5SBf = n("ListDurableExecutionJobs")
 var iZXPQ = n("ListDurableExecutionsByFunction")
 var iIdVg = n("ListEventSourceMappings")
 var iNIqV = n("ListFunctionEventInvokeConfigs")
@@ -844,6 +873,7 @@ var ilc2v = n("SendDurableExecutionCallbackFailure")
 var iY0Cz = n("SendDurableExecutionCallbackHeartbeat")
 var i1YYw = n("SendDurableExecutionCallbackSuccess")
 var iDNjq = n("StopDurableExecution")
+var iYFso = n("StopDurableExecutionsByFunction")
 var iTF9d = n("TagResource")
 var idZFM = n("UntagResource")
 var i99uP = n("UpdateAlias")
@@ -919,6 +949,7 @@ var iLEhb = n("ChainedInvokeSucceededDetails")
 var iLrvF = n("ChainedInvokeTimedOutDetails")
 var iyYSS = n("CheckpointToken")
 var ihzbu = n("CheckpointUpdatedExecutionState")
+var irCgW = n("ClientContext")
 var iMQq9 = n("ClientToken")
 var iQIke = n("CodeArtifactUserDeletedException")
 var iokUi = n("CodeArtifactUserFailedException")
@@ -953,6 +984,12 @@ var i9iu9 = n("DocumentDBEventSourceConfig")
 var iLTfX = n("DurableConfig")
 var ix4as = n("DurableExecutionAlreadyStartedException")
 var icSaA = n("DurableExecutionArn")
+var icdQD = n("DurableExecutionJob")
+var i9fDN = n("DurableExecutionJobId")
+var iiatz = n("DurableExecutionJobList")
+var iVMLe = n("DurableExecutionJobStatus")
+var iDft2 = n("DurableExecutionJobStatusList")
+var isQ1w = n("DurableExecutionJobType")
 var iuNQR = n("DurableExecutionName")
 var iLuHh = n("DurableExecutions")
 var igRCF = n("DurationSeconds")
@@ -1017,6 +1054,7 @@ var iqKvb = n("ExecutionTimedOutDetails")
 var iQZUq = n("ExecutionTimeout")
 var iBQbW = n("ExecutionTimeoutPaused")
 var iAzlu = n("ExecutionTimestamp")
+var i9PO8 = n("FailureReason")
 var i8QAV = n("FileSystemArn")
 var ix6pu = n("FileSystemConfig")
 var iyGRR = n("FileSystemConfigList")
@@ -1083,6 +1121,8 @@ var iAyFT = n("InvokeResponseStreamUpdate")
 var iKdNv = n("InvokeWithResponseStreamCompleteEvent")
 var ivSqF = n("InvokeWithResponseStreamResponseEvent")
 var i76Ft = n("ItemCount")
+var ive4b = n("JobListMaxItems")
+var i7dR4 = n("JobTimestamp")
 var iqDH9 = n("KafkaEventSourceMappingConsumptionMode")
 var ix71W = n("KafkaSchemaRegistryAccessConfig")
 var iF8Tp = n("KafkaSchemaRegistryAccessConfigList")
@@ -1266,6 +1306,10 @@ var iLUUb = n("StepFailedDetails")
 var ihxmD = n("StepOptions")
 var iDXjF = n("StepStartedDetails")
 var iMV4K = n("StepSucceededDetails")
+var i1S0x = n("StopDurableExecutionsByFunctionDetails")
+var iEY5O = n("StopDurableExecutionsByFunctionStatusFilter")
+var iD4sa = n("StopDurableExecutionsByFunctionStatusFilterList")
+var i7RfM = n("StopReason")
 var iLdlk = n("String")
 var i8AwC = n("StringList")
 var ipeDF = n("SubnetId")
@@ -1319,6 +1363,8 @@ var i2aWX = n("AddLayerVersionPermissionRequest")
 var ioDSk = n("AddLayerVersionPermissionResponse")
 var iTXXT = n("AddPermissionRequest")
 var iOmRT = n("AddPermissionResponse")
+var iIwZQ = n("CancelDurableExecutionJobRequest")
+var iidCU = n("CancelDurableExecutionJobResponse")
 var i85OS = n("CheckpointDurableExecutionRequest")
 var iYYYa = n("CheckpointDurableExecutionResponse")
 var igPqT = n("CreateAliasRequest")
@@ -1361,6 +1407,8 @@ var iZOCS = n("GetCodeSigningConfigResponse")
 var i7DOg = n("GetDurableExecutionHistoryRequest")
 var iHyx6 = n("GetDurableExecutionHistoryResponse")
 var ifbU4 = n("GetDurableExecutionRequest")
+var ibfdK = n("GetDurableExecutionJobRequest")
+var i9T86 = n("GetDurableExecutionJobResponse")
 var iAiOF = n("GetDurableExecutionResponse")
 var iar4F = n("GetDurableExecutionStateRequest")
 var i4sUC = n("GetDurableExecutionStateResponse")
@@ -1406,6 +1454,8 @@ var iomoA = n("ListCapacityProvidersRequest")
 var iYS0G = n("ListCapacityProvidersResponse")
 var iSAt5 = n("ListCodeSigningConfigsRequest")
 var il2PU = n("ListCodeSigningConfigsResponse")
+var iPOV9 = n("ListDurableExecutionJobsRequest")
+var iBabb = n("ListDurableExecutionJobsResponse")
 var iFXwG = n("ListDurableExecutionsByFunctionRequest")
 var icDAC = n("ListDurableExecutionsByFunctionResponse")
 var iely8 = n("ListEventSourceMappingsRequest")
@@ -1461,6 +1511,8 @@ var iRpq7 = n("SendDurableExecutionCallbackSuccessRequest")
 var i64mh = n("SendDurableExecutionCallbackSuccessResponse")
 var i2LG4 = n("StopDurableExecutionRequest")
 var icEjW = n("StopDurableExecutionResponse")
+var imIr6 = n("StopDurableExecutionsByFunctionRequest")
+var iKOwJ = n("StopDurableExecutionsByFunctionResponse")
 var iHpCO = n("TagResourceRequest")
 var iHL0K = n("UntagResourceRequest")
 var iOiCX = n("UpdateAliasRequest")
@@ -1485,339 +1537,355 @@ var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method:
 	URI:  "/2015-03-31/functions/{FunctionName}/policy",
 	Code: 201}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/checkpoint",
+	URI:  "/2025-12-01/functions/{FunctionName}/durable-execution-jobs/cancel",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/checkpoint",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2015-03-31/functions/{FunctionName}/aliases",
 	Code: 201}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2025-11-30/capacity-providers",
 	Code: 202}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2020-04-22/code-signing-configs",
 	Code: 201}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2015-03-31/event-source-mappings",
 	Code: 202}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2015-03-31/functions",
-	Code: 201}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-10-31/functions/{FunctionName}/url",
+	URI:  "/2015-03-31/functions",
 	Code: 201}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-10-31/functions/{FunctionName}/url",
+	Code: 201}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2018-10-31/layers",
 	Code: 202}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2015-03-31/functions/{FunctionName}/aliases/{Name}",
 	Code: 204}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2025-11-30/capacity-providers/{CapacityProviderName}",
 	Code: 202}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}",
-	Code: 202}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2015-03-31/event-source-mappings/{UUID}",
+	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}",
 	Code: 202}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2015-03-31/event-source-mappings/{UUID}",
+	Code: 202}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2015-03-31/functions/{FunctionName}",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2020-06-30/functions/{FunctionName}/code-signing-config",
-	Code: 204}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2017-10-31/functions/{FunctionName}/concurrency",
+	URI:  "/2020-06-30/functions/{FunctionName}/code-signing-config",
 	Code: 204}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2019-09-25/functions/{FunctionName}/event-invoke-config",
+	URI:  "/2017-10-31/functions/{FunctionName}/concurrency",
 	Code: 204}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-10-31/functions/{FunctionName}/url",
+	URI:  "/2019-09-25/functions/{FunctionName}/event-invoke-config",
 	Code: 204}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-10-31/functions/{FunctionName}/url",
+	Code: 204}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2018-10-31/layers/{LayerName}",
 	Code: 202}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}",
-	Code: 204}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
+	URI:  "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}",
 	Code: 204}}, DirectMask: 0x2}
 var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
+	Code: 204}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2026-07-09/resource-policy/{ResourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2016-08-19/account-settings",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2015-03-31/functions/{FunctionName}/aliases/{Name}",
-	Code: 200}}, DirectMask: 0x2}
 var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-11-30/capacity-providers/{CapacityProviderName}",
+	URI:  "/2015-03-31/functions/{FunctionName}/aliases/{Name}",
 	Code: 200}}, DirectMask: 0x2}
 var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}",
+	URI:  "/2025-11-30/capacity-providers/{CapacityProviderName}",
 	Code: 200}}, DirectMask: 0x2}
 var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/history",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/state",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2015-03-31/event-source-mappings/{UUID}",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2015-03-31/functions/{FunctionName}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2020-06-30/functions/{FunctionName}/code-signing-config",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2019-09-30/functions/{FunctionName}/concurrency",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2015-03-31/functions/{FunctionName}/configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2019-09-25/functions/{FunctionName}/event-invoke-config",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2024-08-31/functions/{FunctionName}/recursion-config",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-11-30/functions/{FunctionName}/function-scaling-config",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-10-31/functions/{FunctionName}/url",
-	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2018-10-31/layers/{LayerName}",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}",
-	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2018-10-31/layers?find=LayerVersion",
-	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2015-03-31/functions/{FunctionName}/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2026-07-09/resource-policy/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-07-20/functions/{FunctionName}/runtime-management-config",
-	Code: 200}}, DirectMask: 0x2}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2015-03-31/functions/{FunctionName}/invocations",
-	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2014-11-13/functions/{FunctionName}/invoke-async",
-	Code: 202}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-11-15/functions/{FunctionName}/response-streaming-invocations",
-	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2015-03-31/functions/{FunctionName}/aliases",
-	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-11-30/capacity-providers",
-	Code: 200}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2020-04-22/code-signing-configs",
-	Code: 200}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-12-01/functions/{FunctionName}/durable-executions",
-	Code: 200}}, DirectMask: 0x2}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2015-03-31/event-source-mappings",
-	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2019-09-25/functions/{FunctionName}/event-invoke-config/list",
-	Code: 200}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2015-03-31/functions",
-	Code: 200}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}/functions",
-	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-10-31/functions/{FunctionName}/urls",
-	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2025-11-30/capacity-providers/{CapacityProviderName}/function-versions",
-	Code: 200}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2018-10-31/layers",
-	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2018-10-31/layers/{LayerName}/versions",
-	Code: 200}}, DirectMask: 0x2}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2019-09-30/functions/{FunctionName}/provisioned-concurrency?List=ALL",
-	Code: 200}}, DirectMask: 0x2}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2017-03-31/tags/{Resource}",
-	Code: 200}}, DirectMask: 0x2}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2015-03-31/functions/{FunctionName}/versions",
-	Code: 200}}, DirectMask: 0x2}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/pause",
-	Code: 202}}, DirectMask: 0x2}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2018-10-31/layers/{LayerName}/versions",
-	Code: 201}}, DirectMask: 0x2}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2015-03-31/functions/{FunctionName}/versions",
-	Code: 201}}, DirectMask: 0x2}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2020-06-30/functions/{FunctionName}/code-signing-config",
-	Code: 200}}, DirectMask: 0x2}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2017-10-31/functions/{FunctionName}/concurrency",
-	Code: 200}}, DirectMask: 0x2}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2019-09-25/functions/{FunctionName}/event-invoke-config",
-	Code: 200}}, DirectMask: 0x2}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2024-08-31/functions/{FunctionName}/recursion-config",
-	Code: 200}}, DirectMask: 0x2}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2025-11-30/functions/{FunctionName}/function-scaling-config",
-	Code: 202}}, DirectMask: 0x2}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-	Code: 202}}, DirectMask: 0x2}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2026-07-09/resource-policy/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2021-07-20/functions/{FunctionName}/runtime-management-config",
-	Code: 200}}, DirectMask: 0x2}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy/{StatementId}",
-	Code: 204}}, DirectMask: 0x2}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2015-03-31/functions/{FunctionName}/policy/{StatementId}",
-	Code: 204}}, DirectMask: 0x2}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/resume",
-	Code: 202}}, DirectMask: 0x2}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-12-01/durable-execution-callbacks/{CallbackId}/fail",
-	Code: 200}}, DirectMask: 0x2}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-12-01/durable-execution-callbacks/{CallbackId}/heartbeat",
-	Code: 200}}, DirectMask: 0x2}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-12-01/durable-execution-callbacks/{CallbackId}/succeed",
-	Code: 200}}, DirectMask: 0x2}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2017-03-31/tags/{Resource}",
-	Code: 204}}, DirectMask: 0x2}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2017-03-31/tags/{Resource}",
-	Code: 204}}, DirectMask: 0x2}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2015-03-31/functions/{FunctionName}/aliases/{Name}",
-	Code: 200}}, DirectMask: 0x2}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2025-11-30/capacity-providers/{CapacityProviderName}",
-	Code: 202}}, DirectMask: 0x2}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2015-03-31/event-source-mappings/{UUID}",
-	Code: 202}}, DirectMask: 0x2}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2015-03-31/functions/{FunctionName}/code",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/history",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-12-01/functions/{FunctionName}/durable-execution-jobs/job",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/state",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2015-03-31/event-source-mappings/{UUID}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2015-03-31/functions/{FunctionName}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2020-06-30/functions/{FunctionName}/code-signing-config",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2019-09-30/functions/{FunctionName}/concurrency",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2015-03-31/functions/{FunctionName}/configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2019-09-25/functions/{FunctionName}/event-invoke-config",
 	Code: 200}}, DirectMask: 0x2}
-var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2024-08-31/functions/{FunctionName}/recursion-config",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-11-30/functions/{FunctionName}/function-scaling-config",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2021-10-31/functions/{FunctionName}/url",
 	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2018-10-31/layers/{LayerName}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2018-10-31/layers?find=LayerVersion",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2015-03-31/functions/{FunctionName}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2026-07-09/resource-policy/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-07-20/functions/{FunctionName}/runtime-management-config",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2015-03-31/functions/{FunctionName}/invocations",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2014-11-13/functions/{FunctionName}/invoke-async",
+	Code: 202}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-11-15/functions/{FunctionName}/response-streaming-invocations",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2015-03-31/functions/{FunctionName}/aliases",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-11-30/capacity-providers",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2020-04-22/code-signing-configs",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-12-01/functions/{FunctionName}/durable-execution-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-12-01/functions/{FunctionName}/durable-executions",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2015-03-31/event-source-mappings",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2019-09-25/functions/{FunctionName}/event-invoke-config/list",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2015-03-31/functions",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}/functions",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-10-31/functions/{FunctionName}/urls",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2025-11-30/capacity-providers/{CapacityProviderName}/function-versions",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2018-10-31/layers",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2018-10-31/layers/{LayerName}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2019-09-30/functions/{FunctionName}/provisioned-concurrency?List=ALL",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2017-03-31/tags/{Resource}",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2015-03-31/functions/{FunctionName}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/pause",
+	Code: 202}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2018-10-31/layers/{LayerName}/versions",
+	Code: 201}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2015-03-31/functions/{FunctionName}/versions",
+	Code: 201}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2020-06-30/functions/{FunctionName}/code-signing-config",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2017-10-31/functions/{FunctionName}/concurrency",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2019-09-25/functions/{FunctionName}/event-invoke-config",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2024-08-31/functions/{FunctionName}/recursion-config",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2025-11-30/functions/{FunctionName}/function-scaling-config",
+	Code: 202}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
+	Code: 202}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2026-07-09/resource-policy/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-07-20/functions/{FunctionName}/runtime-management-config",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy/{StatementId}",
+	Code: 204}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2015-03-31/functions/{FunctionName}/policy/{StatementId}",
+	Code: 204}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/resume",
+	Code: 202}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-12-01/durable-execution-callbacks/{CallbackId}/fail",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-12-01/durable-execution-callbacks/{CallbackId}/heartbeat",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-12-01/durable-execution-callbacks/{CallbackId}/succeed",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-12-01/durable-executions/{DurableExecutionArn}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2025-12-01/functions/{FunctionName}/durable-executions/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2017-03-31/tags/{Resource}",
+	Code: 204}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2017-03-31/tags/{Resource}",
+	Code: 204}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2015-03-31/functions/{FunctionName}/aliases/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2025-11-30/capacity-providers/{CapacityProviderName}",
+	Code: 202}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2015-03-31/event-source-mappings/{UUID}",
+	Code: 202}}, DirectMask: 0x2}
 var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2015-03-31/functions/{FunctionName}/code",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2015-03-31/functions/{FunctionName}/configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2019-09-25/functions/{FunctionName}/event-invoke-config",
+	Code: 200}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-10-31/functions/{FunctionName}/url",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/2018-10-31/layers/{LayerName}",
 	Code: 202}}, DirectMask: 0x2}
-var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.EventPayload{}}, DirectMask: 0x100000}
-var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Key"}}, DirectMask: 0x8}
-var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 415}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RevisionId"}}, DirectMask: 0x10}
-var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Qualifier"}}, DirectMask: 0x10}
-var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPResponseCode{}}, DirectMask: 0x2000}
-var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IncludeExecutionData"}}, DirectMask: 0x10}
-var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxItems"}}, DirectMask: 0x10}
-var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Marker"}}, DirectMask: 0x10}
-var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ReverseOrder"}}, DirectMask: 0x10}
-var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CheckpointToken"}}, DirectMask: 0x10}
-var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Arn"}}, DirectMask: 0x10}
-var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Invocation-Type"}}, DirectMask: 0x80}
-var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Log-Type"}}, DirectMask: 0x80}
-var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Context"}}, DirectMask: 0x80}
-var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Durable-Execution-Name"}}, DirectMask: 0x80}
-var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Tenant-Id"}}, DirectMask: 0x80}
-var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Function-Error"}}, DirectMask: 0x80}
-var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Log-Result"}}, DirectMask: 0x80}
-var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Executed-Version"}}, DirectMask: 0x80}
-var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Durable-Execution-Arn"}}, DirectMask: 0x80}
-var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "FunctionVersion"}}, DirectMask: 0x10}
-var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "State"}}, DirectMask: 0x10}
-var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DurableExecutionName"}}, DirectMask: 0x10}
-var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Statuses"}}, DirectMask: 0x10}
-var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartedAfter"}}, DirectMask: 0x10}
-var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartedBefore"}}, DirectMask: 0x10}
-var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EventSourceArn"}}, DirectMask: 0x10}
-var t144 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "FunctionName"}}, DirectMask: 0x10}
-var t145 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MasterRegion"}}, DirectMask: 0x10}
-var t146 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CompatibleArchitecture"}}, DirectMask: 0x10}
-var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CompatibleRuntime"}}, DirectMask: 0x10}
-var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "States"}}, DirectMask: 0x10}
-var t149 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t150 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.EventPayload{}}, DirectMask: 0x100000}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Key"}}, DirectMask: 0x8}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 415}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RevisionId"}}, DirectMask: 0x10}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Qualifier"}}, DirectMask: 0x10}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "JobId"}}, DirectMask: 0x10}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPResponseCode{}}, DirectMask: 0x2000}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IncludeExecutionData"}}, DirectMask: 0x10}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxItems"}}, DirectMask: 0x10}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Marker"}}, DirectMask: 0x10}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ReverseOrder"}}, DirectMask: 0x10}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CheckpointToken"}}, DirectMask: 0x10}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Arn"}}, DirectMask: 0x10}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Invocation-Type"}}, DirectMask: 0x80}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Log-Type"}}, DirectMask: 0x80}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Context"}}, DirectMask: 0x80}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Durable-Execution-Name"}}, DirectMask: 0x80}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Tenant-Id"}}, DirectMask: 0x80}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Function-Error"}}, DirectMask: 0x80}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Log-Result"}}, DirectMask: 0x80}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Executed-Version"}}, DirectMask: 0x80}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Durable-Execution-Arn"}}, DirectMask: 0x80}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "FunctionVersion"}}, DirectMask: 0x10}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "State"}}, DirectMask: 0x10}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "JobStatuses"}}, DirectMask: 0x10}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "JobType"}}, DirectMask: 0x10}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DryRun"}}, DirectMask: 0x10}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DurableExecutionName"}}, DirectMask: 0x10}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Statuses"}}, DirectMask: 0x10}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartedAfter"}}, DirectMask: 0x10}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartedBefore"}}, DirectMask: 0x10}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EventSourceArn"}}, DirectMask: 0x10}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "FunctionName"}}, DirectMask: 0x10}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MasterRegion"}}, DirectMask: 0x10}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CompatibleArchitecture"}}, DirectMask: 0x10}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CompatibleRuntime"}}, DirectMask: 0x10}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "States"}}, DirectMask: 0x10}
+var t157 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t158 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
 var mxpes = l(&s2frq)
 var mEbKg = l(&sHOOj, &soUra, &sffeA, &sor6u, &sOpgX, &sfs8Y)
@@ -1859,7 +1927,7 @@ var mzNyb = l(&sHT5J)
 var m0z3T = l(&spLdF, &sGFLD)
 var mGStk = l(&sxESw, &s0LTv)
 var mORID = l(&s5Mkv)
-var ml9Gv = l(&slYrD, &sZBxI, &sVqXU)
+var ml9Gv = l(&slYrD, &sZBxI, &sN9xA, &sVqXU)
 var mmp1L = l(&sFHuI, &sTvvi, &sQACs, &sPXrc, &s1Kvr)
 var mybTP = l(&sFj3M)
 var mLEhb = l(&s91RZ)
@@ -1889,6 +1957,11 @@ var mtHlw = l(&s7Sq1, &sVAUx, &ss5dV)
 var m9iu9 = l(&suJwJ, &szJnH, &sz0hp)
 var mLTfX = l(&sxM8d, &sgW1h, &sAiL9)
 var mx4as = l(&si5jq, &s077j)
+var mcdQD = l(&sPBWx, &sPR16, &smja0, &sgnqA, &sESi3, &sqcxF, &scAmF)
+var miatz = l(&sVzxv)
+var mVMLe = l(&sKMo7, &siLbh, &sBWwx, &sCN6U, &s8wXu, &sThKn)
+var mDft2 = l(&s0EB9)
+var msQ1w = l(&s7ei8)
 var mLuHh = l(&saLTR)
 var mkqIU = l(&sMRbE, &sMepJ)
 var mduni = l(&syEWd, &syMeP)
@@ -2084,6 +2157,9 @@ var mybiP = l(&sUDTZ, &s7Iym, &sCWik, &ss1jn)
 var mLUUb = l(&sJygU, &sHhti)
 var mhxmD = l(&st1zg)
 var mMV4K = l(&sOtvT, &syx9I)
+var m1S0x = l(&sdkT9, &sG9sM, &susGK, &sVd8r, &sFcB5, &sWDWJ, &sBO5e)
+var mEY5O = l(&srRgR, &srMiC)
+var mD4sa = l(&sXxX4)
 var m8AwC = l(&sC1Gl)
 var mOzZV = l(&svkqu)
 var mfzEP = l(&sFceI, &sjMxZ)
@@ -2094,7 +2170,7 @@ var mK5D0 = l(&s0tDJ, &scngB)
 var m9GQP = l(&s0vWz, &sbrqR)
 var mtPes = l(&sMzqb)
 var mUhfB = l(&sDR3r)
-var mun80 = l(&sSNwE, &slwnZ, &soBLq, &sepiS, &sr0e1, &sf5JV)
+var mun80 = l(&sSNwE, &slwnZ, &soBLq, &sepiS, &sr0e1, &sf5JV, &snb73)
 var mrBxz = l(&smgvm, &sf8rB, &sYs1K, &sgjK5)
 var m6n5I = l(&s9Kqn)
 var mq87j = l(&sOvnn)
@@ -2114,6 +2190,8 @@ var m2aWX = l(&sgTdC, &sBquO, &sRzc8, &sbL8F, &sAMiX, &sWU2a, &sZIO6)
 var moDSk = l(&sfz8Y, &snCrK)
 var mTXXT = lh(&hTXXT, &sWZam, &s19UB, &soh92, &svhfA, &s6fq7, &sTLF8, &siwoC, &s2Yxy, &sbK1j, &syKXk, &sFTRb, &s14eP)
 var mOmRT = l(&sVElN)
+var mIwZQ = l(&siqep, &sD0cH)
+var midCU = l(&s0n7i, &s6Tnj, &s1aRl)
 var m85OS = l(&s7uZU, &suA1G, &sMwfi, &sdbkv)
 var mYYYa = l(&sTo7M, &ss4RF)
 var mgPqT = l(&s7Bln, &sv6Ny, &sSn7Q, &sQj8J, &sgOX9)
@@ -2154,6 +2232,8 @@ var mZOCS = l(&s3ACq)
 var m7DOg = l(&sa7ee, &sNDRf, &sojXy, &srCsY, &sQ1lK)
 var mHyx6 = l(&sf00D, &s7Ttq)
 var mfbU4 = l(&sy84a, &sKFBZ)
+var mbfdK = l(&seaJ5, &spABM)
+var m9T86 = l(&s4nkb, &sntj1, &s6Rms, &svQvP, &sb5eG, &sBRYc, &scOAK)
 var mAiOF = lh(&hAiOF, &sGsB2, &szf33, &si5Qs, &sckgX, &snW1p, &sKAkR, &sgFas, &sbd9Q, &skUv7, &sUfpF, &sI3dl, &s70rK, &sIu4W, &sdMKC, &sI9CZ)
 var mar4F = l(&sMlqs, &svCQF, &siBKe, &sLS5R)
 var m4sUC = l(&sB784, &sIU9X)
@@ -2199,6 +2279,8 @@ var momoA = l(&sTjtH, &sPzRL, &sG1tk)
 var mYS0G = l(&sVKpC, &spwaG)
 var mSAt5 = l(&sjWUZ, &sBj4u)
 var ml2PU = l(&sLSyT, &sgp1u)
+var mPOV9 = l(&sRqoU, &s0T2L, &sij21, &s5Yns, &sm1q3, &sxRSa, &sLMTI)
+var mBabb = l(&sEMEt, &sH3kf)
 var mFXwG = lh(&hFXwG, &s5Wj4, &smTty, &srf37, &sYfdH, &skEUy, &sDujW, &s4JmN, &sTqcG, &sZEl0)
 var mcDAC = l(&spodv, &szX2F)
 var mely8 = l(&smTkh, &sTVcK, &sD3SO, &sWbd1)
@@ -2249,6 +2331,8 @@ var mKrFf = l(&s8m71)
 var mRpq7 = l(&sacoA, &sC58T)
 var m2LG4 = l(&sz3Is, &s8CUW)
 var mcEjW = l(&sJLOr)
+var mmIr6 = l(&s6cta, &si8li, &smT2X, &scNYu, &sG8OT, &sZZDA)
+var mKOwJ = l(&sZFEK, &s3eL1, &sQqFt, &sAQUX)
 var mHpCO = l(&stGFR, &seLaW)
 var mHL0K = l(&sg5lT, &sK3Vp)
 var mOiCX = l(&sgOyw, &s0efz, &sVOms, &skC9b, &sqAZC, &sujKO)
@@ -2402,99 +2486,103 @@ var hHA4I = smithy.MemberHash{Seed: 2, Slots: []uint16{
 
 var sr0BB = s(&ir0BB, nil, &t1, kO, &er0BB)
 var sbvrj = s(&ibvrj, nil, &t2, kO, &ebvrj)
-var skAOc = s(&ikAOc, nil, &t3, kO, &ekAOc)
-var svstQ = s(&ivstQ, nil, &t4, kO, &evstQ)
-var sPH7p = s(&iPH7p, nil, &t5, kO, &ePH7p)
-var sjraq = s(&ijraq, nil, &t6, kO, &ejraq)
-var sP1pV = s(&iP1pV, nil, &t7, kO, &eP1pV)
-var s5gyW = s(&i5gyW, nil, &t8, kO, &e5gyW)
-var slhI1 = s(&ilhI1, nil, &t9, kO, &elhI1)
-var sd0uq = s(&id0uq, nil, &t10, kO, &ed0uq)
-var sqPmR = s(&iqPmR, nil, &t11, kO, &eqPmR)
-var sMBiz = s(&iMBiz, nil, &t12, kO, &eMBiz)
-var spN3x = s(&ipN3x, nil, &t13, kO, &epN3x)
-var si0b2 = s(&ii0b2, nil, &t14, kO, &ei0b2)
-var sSuQC = s(&iSuQC, nil, &t15, kO, &eSuQC)
-var s1qUr = s(&i1qUr, nil, &t16, kO, &e1qUr)
-var smAWY = s(&imAWY, nil, &t17, kO, &emAWY)
-var spgZv = s(&ipgZv, nil, &t18, kO, &epgZv)
-var sqIrq = s(&iqIrq, nil, &t19, kO, &eqIrq)
-var s7vj4 = s(&i7vj4, nil, &t20, kO, &e7vj4)
-var sVu9u = s(&iVu9u, nil, &t21, kO, &eVu9u)
-var svPoU = s(&ivPoU, nil, &t22, kO, &evPoU)
-var sOt1g = s(&iOt1g, nil, &t23, kO, &eOt1g)
-var s3kzo = s(&i3kzo, nil, &t24, kO, &e3kzo)
-var s8p2r = s(&i8p2r, nil, &t25, kO, &e8p2r)
-var su4DN = s(&iu4DN, nil, &t26, kO, &eu4DN)
-var s5K4Q = s(&i5K4Q, nil, &t27, kO, &e5K4Q)
-var s4Woy = s(&i4Woy, nil, &t28, kO, &e4Woy)
-var sfJPq = s(&ifJPq, nil, &t29, kO, &efJPq)
-var sQdQC = s(&iQdQC, nil, &t30, kO, &eQdQC)
-var s6hKF = s(&i6hKF, nil, &t31, kO, &e6hKF)
-var shqxO = s(&ihqxO, nil, &t32, kO, &ehqxO)
-var skpaK = s(&ikpaK, nil, &t33, kO, &ekpaK)
-var sGEZs = s(&iGEZs, nil, &t34, kO, &eGEZs)
-var sIsA3 = s(&iIsA3, nil, &t35, kO, &eIsA3)
-var suSAp = s(&iuSAp, nil, &t36, kO, &euSAp)
-var sJUJx = s(&iJUJx, nil, &t37, kO, &eJUJx)
-var sYxKf = s(&iYxKf, nil, &t38, kO, &eYxKf)
-var sxwuj = s(&ixwuj, nil, &t39, kO, &exwuj)
-var sxVJA = s(&ixVJA, nil, &t40, kO, &exVJA)
-var sXoGf = s(&iXoGf, nil, &t41, kO, &eXoGf)
-var sWPbE = s(&iWPbE, nil, &t42, kO, &eWPbE)
-var s6wQT = s(&i6wQT, nil, &t43, kO, &e6wQT)
-var swNdw = s(&iwNdw, nil, &t44, kO, &ewNdw)
-var sj9F0 = s(&ij9F0, nil, &t45, kO, &ej9F0)
-var sB8NR = s(&iB8NR, nil, &t46, kO, &eB8NR)
-var sbnaL = s(&ibnaL, nil, &t47, kO, &ebnaL)
-var s1Mkm = s(&i1Mkm, nil, &t48, kO, &e1Mkm)
-var sEM35 = s(&iEM35, nil, &t49, kO, &eEM35)
-var sWzxn = s(&iWzxn, nil, &t50, kO, &eWzxn)
-var sEdh4 = s(&iEdh4, nil, &t51, kO, &eEdh4)
-var sNM4Z = s(&iNM4Z, nil, &t52, kO, &eNM4Z)
-var sX8H9 = s(&iX8H9, nil, &t53, kO, &eX8H9)
-var sGYci = s(&iGYci, nil, &t54, kO, &eGYci)
-var sZXPQ = s(&iZXPQ, nil, &t55, kO, &eZXPQ)
-var sIdVg = s(&iIdVg, nil, &t56, kO, &eIdVg)
-var sNIqV = s(&iNIqV, nil, &t57, kO, &eNIqV)
-var sKd0p = s(&iKd0p, nil, &t58, kO, &eKd0p)
-var s145V = s(&i145V, nil, &t59, kO, &e145V)
-var sDan9 = s(&iDan9, nil, &t60, kO, &eDan9)
-var stUao = s(&itUao, nil, &t61, kO, &etUao)
-var si7MN = s(&ii7MN, nil, &t62, kO, &ei7MN)
-var sdKha = s(&idKha, nil, &t63, kO, &edKha)
-var suGqd = s(&iuGqd, nil, &t64, kO, &euGqd)
-var sBNHD = s(&iBNHD, nil, &t65, kO, &eBNHD)
-var spBHN = s(&ipBHN, nil, &t66, kO, &epBHN)
-var sOQ1b = s(&iOQ1b, nil, &t67, kO, &eOQ1b)
-var sczlK = s(&iczlK, nil, &t68, kO, &eczlK)
-var sx3MM = s(&ix3MM, nil, &t69, kO, &ex3MM)
-var s8UYQ = s(&i8UYQ, nil, &t70, kO, &e8UYQ)
-var s3XBw = s(&i3XBw, nil, &t71, kO, &e3XBw)
-var sYZLp = s(&iYZLp, nil, &t72, kO, &eYZLp)
-var sYOv8 = s(&iYOv8, nil, &t73, kO, &eYOv8)
-var sgD63 = s(&igD63, nil, &t74, kO, &egD63)
-var stvzN = s(&itvzN, nil, &t75, kO, &etvzN)
-var soTjO = s(&ioTjO, nil, &t76, kO, &eoTjO)
-var sxI7y = s(&ixI7y, nil, &t77, kO, &exI7y)
-var sScZP = s(&iScZP, nil, &t78, kO, &eScZP)
-var sVMAz = s(&iVMAz, nil, &t79, kO, &eVMAz)
-var shmKn = s(&ihmKn, nil, &t80, kO, &ehmKn)
-var slc2v = s(&ilc2v, nil, &t81, kO, &elc2v)
-var sY0Cz = s(&iY0Cz, nil, &t82, kO, &eY0Cz)
-var s1YYw = s(&i1YYw, nil, &t83, kO, &e1YYw)
-var sDNjq = s(&iDNjq, nil, &t84, kO, &eDNjq)
-var sTF9d = s(&iTF9d, nil, &t85, kO, &eTF9d)
-var sdZFM = s(&idZFM, nil, &t86, kO, &edZFM)
-var s99uP = s(&i99uP, nil, &t87, kO, &e99uP)
-var sLi2p = s(&iLi2p, nil, &t88, kO, &eLi2p)
-var sXTlo = s(&iXTlo, nil, &t89, kO, &eXTlo)
-var s0N2j = s(&i0N2j, nil, &t90, kO, &e0N2j)
-var sgseb = s(&igseb, nil, &t91, kO, &egseb)
-var sx7so = s(&ix7so, nil, &t92, kO, &ex7so)
-var sUhCx = s(&iUhCx, nil, &t93, kO, &eUhCx)
-var sBnhm = s(&iBnhm, nil, &t94, kO, &eBnhm)
-var sscd2 = s(&iscd2, nil, &t95, kO, &escd2)
+var sxDP5 = s(&ixDP5, nil, &t3, kO, &exDP5)
+var skAOc = s(&ikAOc, nil, &t4, kO, &ekAOc)
+var svstQ = s(&ivstQ, nil, &t5, kO, &evstQ)
+var sPH7p = s(&iPH7p, nil, &t6, kO, &ePH7p)
+var sjraq = s(&ijraq, nil, &t7, kO, &ejraq)
+var sP1pV = s(&iP1pV, nil, &t8, kO, &eP1pV)
+var s5gyW = s(&i5gyW, nil, &t9, kO, &e5gyW)
+var slhI1 = s(&ilhI1, nil, &t10, kO, &elhI1)
+var sd0uq = s(&id0uq, nil, &t11, kO, &ed0uq)
+var sqPmR = s(&iqPmR, nil, &t12, kO, &eqPmR)
+var sMBiz = s(&iMBiz, nil, &t13, kO, &eMBiz)
+var spN3x = s(&ipN3x, nil, &t14, kO, &epN3x)
+var si0b2 = s(&ii0b2, nil, &t15, kO, &ei0b2)
+var sSuQC = s(&iSuQC, nil, &t16, kO, &eSuQC)
+var s1qUr = s(&i1qUr, nil, &t17, kO, &e1qUr)
+var smAWY = s(&imAWY, nil, &t18, kO, &emAWY)
+var spgZv = s(&ipgZv, nil, &t19, kO, &epgZv)
+var sqIrq = s(&iqIrq, nil, &t20, kO, &eqIrq)
+var s7vj4 = s(&i7vj4, nil, &t21, kO, &e7vj4)
+var sVu9u = s(&iVu9u, nil, &t22, kO, &eVu9u)
+var svPoU = s(&ivPoU, nil, &t23, kO, &evPoU)
+var sOt1g = s(&iOt1g, nil, &t24, kO, &eOt1g)
+var s3kzo = s(&i3kzo, nil, &t25, kO, &e3kzo)
+var s8p2r = s(&i8p2r, nil, &t26, kO, &e8p2r)
+var su4DN = s(&iu4DN, nil, &t27, kO, &eu4DN)
+var s5K4Q = s(&i5K4Q, nil, &t28, kO, &e5K4Q)
+var s4Woy = s(&i4Woy, nil, &t29, kO, &e4Woy)
+var sfJPq = s(&ifJPq, nil, &t30, kO, &efJPq)
+var sQdQC = s(&iQdQC, nil, &t31, kO, &eQdQC)
+var s5jXn = s(&i5jXn, nil, &t32, kO, &e5jXn)
+var s6hKF = s(&i6hKF, nil, &t33, kO, &e6hKF)
+var shqxO = s(&ihqxO, nil, &t34, kO, &ehqxO)
+var skpaK = s(&ikpaK, nil, &t35, kO, &ekpaK)
+var sGEZs = s(&iGEZs, nil, &t36, kO, &eGEZs)
+var sIsA3 = s(&iIsA3, nil, &t37, kO, &eIsA3)
+var suSAp = s(&iuSAp, nil, &t38, kO, &euSAp)
+var sJUJx = s(&iJUJx, nil, &t39, kO, &eJUJx)
+var sYxKf = s(&iYxKf, nil, &t40, kO, &eYxKf)
+var sxwuj = s(&ixwuj, nil, &t41, kO, &exwuj)
+var sxVJA = s(&ixVJA, nil, &t42, kO, &exVJA)
+var sXoGf = s(&iXoGf, nil, &t43, kO, &eXoGf)
+var sWPbE = s(&iWPbE, nil, &t44, kO, &eWPbE)
+var s6wQT = s(&i6wQT, nil, &t45, kO, &e6wQT)
+var swNdw = s(&iwNdw, nil, &t46, kO, &ewNdw)
+var sj9F0 = s(&ij9F0, nil, &t47, kO, &ej9F0)
+var sB8NR = s(&iB8NR, nil, &t48, kO, &eB8NR)
+var sbnaL = s(&ibnaL, nil, &t49, kO, &ebnaL)
+var s1Mkm = s(&i1Mkm, nil, &t50, kO, &e1Mkm)
+var sEM35 = s(&iEM35, nil, &t51, kO, &eEM35)
+var sWzxn = s(&iWzxn, nil, &t52, kO, &eWzxn)
+var sEdh4 = s(&iEdh4, nil, &t53, kO, &eEdh4)
+var sNM4Z = s(&iNM4Z, nil, &t54, kO, &eNM4Z)
+var sX8H9 = s(&iX8H9, nil, &t55, kO, &eX8H9)
+var sGYci = s(&iGYci, nil, &t56, kO, &eGYci)
+var s5SBf = s(&i5SBf, nil, &t57, kO, &e5SBf)
+var sZXPQ = s(&iZXPQ, nil, &t58, kO, &eZXPQ)
+var sIdVg = s(&iIdVg, nil, &t59, kO, &eIdVg)
+var sNIqV = s(&iNIqV, nil, &t60, kO, &eNIqV)
+var sKd0p = s(&iKd0p, nil, &t61, kO, &eKd0p)
+var s145V = s(&i145V, nil, &t62, kO, &e145V)
+var sDan9 = s(&iDan9, nil, &t63, kO, &eDan9)
+var stUao = s(&itUao, nil, &t64, kO, &etUao)
+var si7MN = s(&ii7MN, nil, &t65, kO, &ei7MN)
+var sdKha = s(&idKha, nil, &t66, kO, &edKha)
+var suGqd = s(&iuGqd, nil, &t67, kO, &euGqd)
+var sBNHD = s(&iBNHD, nil, &t68, kO, &eBNHD)
+var spBHN = s(&ipBHN, nil, &t69, kO, &epBHN)
+var sOQ1b = s(&iOQ1b, nil, &t70, kO, &eOQ1b)
+var sczlK = s(&iczlK, nil, &t71, kO, &eczlK)
+var sx3MM = s(&ix3MM, nil, &t72, kO, &ex3MM)
+var s8UYQ = s(&i8UYQ, nil, &t73, kO, &e8UYQ)
+var s3XBw = s(&i3XBw, nil, &t74, kO, &e3XBw)
+var sYZLp = s(&iYZLp, nil, &t75, kO, &eYZLp)
+var sYOv8 = s(&iYOv8, nil, &t76, kO, &eYOv8)
+var sgD63 = s(&igD63, nil, &t77, kO, &egD63)
+var stvzN = s(&itvzN, nil, &t78, kO, &etvzN)
+var soTjO = s(&ioTjO, nil, &t79, kO, &eoTjO)
+var sxI7y = s(&ixI7y, nil, &t80, kO, &exI7y)
+var sScZP = s(&iScZP, nil, &t81, kO, &eScZP)
+var sVMAz = s(&iVMAz, nil, &t82, kO, &eVMAz)
+var shmKn = s(&ihmKn, nil, &t83, kO, &ehmKn)
+var slc2v = s(&ilc2v, nil, &t84, kO, &elc2v)
+var sY0Cz = s(&iY0Cz, nil, &t85, kO, &eY0Cz)
+var s1YYw = s(&i1YYw, nil, &t86, kO, &e1YYw)
+var sDNjq = s(&iDNjq, nil, &t87, kO, &eDNjq)
+var sYFso = s(&iYFso, nil, &t88, kO, &eYFso)
+var sTF9d = s(&iTF9d, nil, &t89, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t90, kO, &edZFM)
+var s99uP = s(&i99uP, nil, &t91, kO, &e99uP)
+var sLi2p = s(&iLi2p, nil, &t92, kO, &eLi2p)
+var sXTlo = s(&iXTlo, nil, &t93, kO, &eXTlo)
+var s0N2j = s(&i0N2j, nil, &t94, kO, &e0N2j)
+var sgseb = s(&igseb, nil, &t95, kO, &egseb)
+var sx7so = s(&ix7so, nil, &t96, kO, &ex7so)
+var sUhCx = s(&iUhCx, nil, &t97, kO, &eUhCx)
+var sBnhm = s(&iBnhm, nil, &t98, kO, &eBnhm)
+var sscd2 = s(&iscd2, nil, &t99, kO, &escd2)
 var smbN2 = s(&imbN2, nil, nil, kV, &embN2)
 var sxpes = s(&ixpes, &mxpes, nil, kT, &expes)
 var s2frq = f("AcceleratorMemorySize", &iEbKg, &mEbKg, nil, kn, &e2frq)
@@ -2527,7 +2615,7 @@ var sjNBp = f("FunctionVersion", &io6Dg, nil, nil, ks, &ejNBp)
 var sUZtd = f("Description", &iaKgY, nil, nil, ks, &eUZtd)
 var saZGP = f("RoutingConfig", &i8zCO, &m8zCO, nil, kT, &eaZGP)
 var sAC0n = f("RevisionId", &iLdlk, nil, nil, ks, &eAC0n)
-var sb6Lx = s(&ib6Lx, &mb6Lx, &t96, kT, &eb6Lx)
+var sb6Lx = s(&ib6Lx, &mb6Lx, &t100, kT, &eb6Lx)
 var sCziH = f("Type", &iLdlk, nil, nil, ks, &eCziH)
 var sISVQ = f("message", &iLdlk, nil, nil, ks, &eISVQ)
 var sfr3J = s(&ifr3J, &mfr3J, nil, kL, &efr3J)
@@ -2559,14 +2647,14 @@ var s6Lw7 = f("member", &iAMbd, &mAMbd, nil, ke, &e6Lw7)
 var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
 var sst3U = s(&ist3U, nil, nil, ki, &est3U)
 var sEilz = s(&iEilz, nil, nil, ki, &eEilz)
-var snldc = s(&inldc, nil, &t97, kb, &enldc)
+var snldc = s(&inldc, nil, &t101, kb, &enldc)
 var s5x83 = s(&i5x83, nil, nil, kz, &e5x83)
-var sI5ZS = s(&iI5ZS, nil, &t97, kb, &eI5ZS)
-var sHSE7 = s(&iHSE7, nil, &t98, kb, &eHSE7)
+var sI5ZS = s(&iI5ZS, nil, &t101, kb, &eI5ZS)
+var sHSE7 = s(&iHSE7, nil, &t102, kb, &eHSE7)
 var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
 var s2YMp = s(&i2YMp, &m2YMp, nil, kT, &e2YMp)
 var sUXte = f("CallbackId", &iQIJV, nil, nil, ks, &eUXte)
-var sFytQ = f("Result", &iDtEX, nil, &t99, ks, &eFytQ)
+var sFytQ = f("Result", &iDtEX, nil, &t103, ks, &eFytQ)
 var slFdu = f("Error", &ip7FI, &mp7FI, nil, kT, &elFdu)
 var sHxUw = s(&iHxUw, &mHxUw, nil, kT, &eHxUw)
 var sCtHf = f("Error", &iTttc, &mTttc, nil, kT, &eCtHf)
@@ -2582,7 +2670,7 @@ var sxfwi = s(&ixfwi, &mxfwi, nil, kT, &exfwi)
 var sIaKL = f("Result", &ifMzf, &mfMzf, nil, kT, &eIaKL)
 var sK7Rr = s(&iK7Rr, &mK7Rr, nil, kT, &eK7Rr)
 var su8et = f("Error", &iTttc, &mTttc, nil, kT, &eu8et)
-var sVv99 = s(&iVv99, &mVv99, &t96, kT, &eVv99)
+var sVv99 = s(&iVv99, &mVv99, &t100, kT, &eVv99)
 var sBlZe = f("Type", &iLdlk, nil, nil, ks, &eBlZe)
 var sJHFt = f("Message", &iLdlk, nil, nil, ks, &eJHFt)
 var s54qy = s(&i54qy, &m54qy, nil, kT, &e54qy)
@@ -2599,7 +2687,7 @@ var sWvnh = f("TelemetryConfig", &izNyb, &mzNyb, nil, kT, &eWvnh)
 var shHwQ = s(&ihHwQ, nil, nil, ks, &ehHwQ)
 var sZrUu = s(&iZrUu, &mZrUu, nil, kT, &eZrUu)
 var sVM2o = f("LambdaManagedInstancesCapacityProviderConfig", &i71K9, &m71K9, nil, kT, &eVM2o)
-var sy8Z9 = s(&iy8Z9, &my8Z9, &t96, kT, &ey8Z9)
+var sy8Z9 = s(&iy8Z9, &my8Z9, &t100, kT, &ey8Z9)
 var s5qPP = f("Type", &iLdlk, nil, nil, ks, &e5qPP)
 var suqHV = f("message", &iLdlk, nil, nil, ks, &euqHV)
 var slMLR = s(&ilMLR, &mlMLR, nil, kT, &elMLR)
@@ -2638,13 +2726,14 @@ var s0z3T = s(&i0z3T, &m0z3T, nil, kT, &e0z3T)
 var spLdF = f("SubnetIds", &i7HjW, &m7HjW, nil, kL, &epLdF)
 var sGFLD = f("SecurityGroupIds", &i9dqI, &m9dqI, nil, kL, &eGFLD)
 var sGStk = s(&iGStk, &mGStk, nil, kT, &eGStk)
-var sxESw = f("Result", &iDtEX, nil, &t99, ks, &exESw)
+var sxESw = f("Result", &iDtEX, nil, &t103, ks, &exESw)
 var s0LTv = f("Error", &ip7FI, &mp7FI, nil, kT, &e0LTv)
 var sORID = s(&iORID, &mORID, nil, kT, &eORID)
 var s5Mkv = f("Error", &iTttc, &mTttc, nil, kT, &e5Mkv)
 var sl9Gv = s(&il9Gv, &ml9Gv, nil, kT, &el9Gv)
 var slYrD = f("FunctionName", &iYRVk, nil, nil, ks, &elYrD)
 var sZBxI = f("TenantId", &iJ6lH, nil, nil, ks, &eZBxI)
+var sN9xA = f("ClientContext", &irCgW, nil, nil, ks, &eN9xA)
 var sVqXU = f("XAmznTraceId", &im3FK, nil, nil, ks, &eVqXU)
 var smp1L = s(&imp1L, &mmp1L, nil, kT, &emp1L)
 var sFHuI = f("FunctionName", &iYRVk, nil, nil, ks, &eFHuI)
@@ -2662,14 +2751,15 @@ var syYSS = s(&iyYSS, nil, nil, ks, &eyYSS)
 var shzbu = s(&ihzbu, &mhzbu, nil, kT, &ehzbu)
 var sr4Gv = f("Operations", &itIVf, &mtIVf, nil, kL, &er4Gv)
 var sUh3Q = f("NextMarker", &iLdlk, nil, nil, ks, &eUh3Q)
+var srCgW = s(&irCgW, nil, nil, ks, &erCgW)
 var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
-var sQIke = s(&iQIke, &mQIke, &t100, kT, &eQIke)
+var sQIke = s(&iQIke, &mQIke, &t104, kT, &eQIke)
 var sVqCX = f("Type", &iLdlk, nil, nil, ks, &eVqCX)
 var sVcWm = f("message", &iLdlk, nil, nil, ks, &eVcWm)
-var sokUi = s(&iokUi, &mokUi, &t100, kT, &eokUi)
+var sokUi = s(&iokUi, &mokUi, &t104, kT, &eokUi)
 var sFmdA = f("Type", &iLdlk, nil, nil, ks, &eFmdA)
 var sDdcP = f("message", &iLdlk, nil, nil, ks, &eDdcP)
-var sPjMO = s(&iPjMO, &mPjMO, &t100, kT, &ePjMO)
+var sPjMO = s(&iPjMO, &mPjMO, &t104, kT, &ePjMO)
 var s5SFP = f("Type", &iLdlk, nil, nil, ks, &e5SFP)
 var sca1X = f("message", &iLdlk, nil, nil, ks, &eca1X)
 var sfys6 = s(&ifys6, &mfys6, nil, kT, &efys6)
@@ -2683,7 +2773,7 @@ var shbMB = s(&ihbMB, nil, nil, ks, &ehbMB)
 var sdDTG = s(&idDTG, nil, nil, ks, &edDTG)
 var sX8Ih = s(&iX8Ih, &mX8Ih, nil, kL, &eX8Ih)
 var sKhSs = f("member", &ifys6, &mfys6, nil, kT, &eKhSs)
-var s7j62 = s(&i7j62, &m7j62, &t101, kT, &e7j62)
+var s7j62 = s(&i7j62, &m7j62, &t105, kT, &e7j62)
 var sFPAb = f("Type", &iLdlk, nil, nil, ks, &eFPAb)
 var sWqIP = f("Message", &iLdlk, nil, nil, ks, &eWqIP)
 var sacMx = s(&iacMx, &macMx, nil, kT, &eacMx)
@@ -2691,10 +2781,10 @@ var sks5J = f("UntrustedArtifactOnDeployment", &izJ4x, &mzJ4x, nil, ke, &eks5J)
 var szJ4x = s(&izJ4x, &mzJ4x, nil, ke, &ezJ4x)
 var sqELK = f("Warn", &pUnit, nil, nil, kT, &eqELK)
 var sCo9i = f("Enforce", &pUnit, nil, nil, kT, &eCo9i)
-var soCrd = s(&ioCrd, &moCrd, &t96, kT, &eoCrd)
+var soCrd = s(&ioCrd, &moCrd, &t100, kT, &eoCrd)
 var s0a1y = f("Type", &iLdlk, nil, nil, ks, &e0a1y)
 var sLRAD = f("message", &iLdlk, nil, nil, ks, &eLRAD)
-var s7hPk = s(&i7hPk, &m7hPk, &t96, kT, &e7hPk)
+var s7hPk = s(&i7hPk, &m7hPk, &t100, kT, &e7hPk)
 var sSALY = f("Type", &iLdlk, nil, nil, ks, &eSALY)
 var sLVko = f("Message", &iLdlk, nil, nil, ks, &eLVko)
 var sTG4h = s(&iTG4h, nil, nil, ks, &eTG4h)
@@ -2706,7 +2796,7 @@ var sAWpO = s(&iAWpO, &mAWpO, nil, kT, &eAWpO)
 var sf25v = f("ReservedConcurrentExecutions", &iglbL, nil, nil, ki, &ef25v)
 var s8vCg = s(&i8vCg, &m8vCg, nil, kT, &e8vCg)
 var suNIT = f("ReplayChildren", &ifeIm, nil, nil, kz, &euNIT)
-var saI2V = f("Result", &iDtEX, nil, &t99, ks, &eaI2V)
+var saI2V = f("Result", &iDtEX, nil, &t103, ks, &eaI2V)
 var sMf9f = f("Error", &ip7FI, &mp7FI, nil, kT, &eMf9f)
 var sc2od = s(&ic2od, &mc2od, nil, kT, &ec2od)
 var sDdZG = f("Error", &iTttc, &mTttc, nil, kT, &eDdZG)
@@ -2743,34 +2833,56 @@ var sLTfX = s(&iLTfX, &mLTfX, nil, kT, &eLTfX)
 var sxM8d = f("KMSKeyArn", &icgMA, nil, nil, ks, &exM8d)
 var sgW1h = f("RetentionPeriodInDays", &iJj7y, nil, nil, ki, &egW1h)
 var sAiL9 = f("ExecutionTimeout", &iQZUq, nil, nil, ki, &eAiL9)
-var sx4as = s(&ix4as, &mx4as, &t100, kT, &ex4as)
+var sx4as = s(&ix4as, &mx4as, &t104, kT, &ex4as)
 var si5jq = f("Type", &iLdlk, nil, nil, ks, &ei5jq)
 var s077j = f("Message", &iLdlk, nil, nil, ks, &e077j)
 var scSaA = s(&icSaA, nil, nil, ks, &ecSaA)
+var scdQD = s(&icdQD, &mcdQD, nil, kT, &ecdQD)
+var sPBWx = f("JobId", &i9fDN, nil, nil, ks, &ePBWx)
+var sPR16 = f("JobStatus", &iVMLe, &mVMLe, nil, ke, &ePR16)
+var smja0 = f("JobType", &isQ1w, &msQ1w, nil, ke, &emja0)
+var sgnqA = f("StartTimestamp", &i7dR4, nil, nil, kt, &egnqA)
+var sESi3 = f("EndTimestamp", &i7dR4, nil, nil, kt, &eESi3)
+var sqcxF = f("Qualifier", &i4V20, nil, nil, ks, &eqcxF)
+var scAmF = f("DryRun", &iQ92R, nil, nil, kz, &ecAmF)
+var s9fDN = s(&i9fDN, nil, nil, ks, &e9fDN)
+var siatz = s(&iiatz, &miatz, nil, kL, &eiatz)
+var sVzxv = f("member", &icdQD, &mcdQD, nil, kT, &eVzxv)
+var sVMLe = s(&iVMLe, &mVMLe, nil, ke, &eVMLe)
+var sKMo7 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eKMo7)
+var siLbh = f("CANCELLING", &pUnit, nil, nil, kT, &eiLbh)
+var sBWwx = f("CANCELLED", &pUnit, nil, nil, kT, &eBWwx)
+var sCN6U = f("COMPLETED", &pUnit, nil, nil, kT, &eCN6U)
+var s8wXu = f("FAILED", &pUnit, nil, nil, kT, &e8wXu)
+var sThKn = f("TIMED_OUT", &pUnit, nil, nil, kT, &eThKn)
+var sDft2 = s(&iDft2, &mDft2, nil, kL, &eDft2)
+var s0EB9 = f("member", &iVMLe, &mVMLe, nil, ke, &e0EB9)
+var ssQ1w = s(&isQ1w, &msQ1w, nil, ke, &esQ1w)
+var s7ei8 = f("STOP_DURABLE_EXECUTIONS_BY_FUNCTION", &pUnit, nil, nil, kT, &e7ei8)
 var suNQR = s(&iuNQR, nil, nil, ks, &euNQR)
 var sLuHh = s(&iLuHh, &mLuHh, nil, kL, &eLuHh)
 var saLTR = f("member", &inuHe, &mnuHe, nil, kT, &eaLTR)
 var sgRCF = s(&igRCF, nil, nil, ki, &egRCF)
-var skqIU = s(&ikqIU, &mkqIU, &t102, kT, &ekqIU)
+var skqIU = s(&ikqIU, &mkqIU, &t106, kT, &ekqIU)
 var sMRbE = f("Type", &iLdlk, nil, nil, ks, &eMRbE)
 var sMepJ = f("Message", &iLdlk, nil, nil, ks, &eMepJ)
-var sduni = s(&iduni, &mduni, &t102, kT, &eduni)
+var sduni = s(&iduni, &mduni, &t106, kT, &eduni)
 var syEWd = f("Type", &iLdlk, nil, nil, ks, &eyEWd)
 var syMeP = f("Message", &iLdlk, nil, nil, ks, &eyMeP)
-var sKHAp = s(&iKHAp, &mKHAp, &t102, kT, &eKHAp)
+var sKHAp = s(&iKHAp, &mKHAp, &t106, kT, &eKHAp)
 var s3TL8 = f("Type", &iLdlk, nil, nil, ks, &e3TL8)
 var snqd6 = f("Message", &iLdlk, nil, nil, ks, &enqd6)
 var sywBL = f("EC2ErrorCode", &iLdlk, nil, nil, ks, &eywBL)
-var supFt = s(&iupFt, &mupFt, &t103, kT, &eupFt)
+var supFt = s(&iupFt, &mupFt, &t107, kT, &eupFt)
 var ssVlS = f("Type", &iLdlk, nil, nil, ks, &esVlS)
 var s66Pa = f("Message", &iLdlk, nil, nil, ks, &e66Pa)
-var sShLM = s(&iShLM, &mShLM, &t104, kT, &eShLM)
+var sShLM = s(&iShLM, &mShLM, &t108, kT, &eShLM)
 var sKmOI = f("Type", &iLdlk, nil, nil, ks, &eKmOI)
 var sY1HW = f("Message", &iLdlk, nil, nil, ks, &eY1HW)
-var svulq = s(&ivulq, &mvulq, &t105, kT, &evulq)
+var svulq = s(&ivulq, &mvulq, &t109, kT, &evulq)
 var sBAXs = f("Type", &iLdlk, nil, nil, ks, &eBAXs)
 var sjwVR = f("Message", &iLdlk, nil, nil, ks, &ejwVR)
-var sHkX1 = s(&iHkX1, &mHkX1, &t104, kT, &eHkX1)
+var sHkX1 = s(&iHkX1, &mHkX1, &t108, kT, &eHkX1)
 var sU4LV = f("Type", &iLdlk, nil, nil, ks, &eU4LV)
 var sgVEe = f("Message", &iLdlk, nil, nil, ks, &egVEe)
 var sQWC1 = s(&iQWC1, nil, nil, kz, &eQWC1)
@@ -2782,36 +2894,36 @@ var sxAXA = f("key", &iMp3z, &mMp3z, nil, ke, &exAXA)
 var soOx8 = f("value", &iYNff, &mYNff, nil, kL, &eoOx8)
 var sMp3z = s(&iMp3z, &mMp3z, nil, ke, &eMp3z)
 var sAg8Q = f("KAFKA_BOOTSTRAP_SERVERS", &pUnit, nil, nil, kT, &eAg8Q)
-var s4XOe = s(&i4XOe, &m4XOe, &t102, kT, &e4XOe)
+var s4XOe = s(&i4XOe, &m4XOe, &t106, kT, &e4XOe)
 var slMJG = f("Type", &iLdlk, nil, nil, ks, &elMJG)
 var sUCzG = f("Message", &iLdlk, nil, nil, ks, &eUCzG)
-var snWSb = s(&inWSb, &mnWSb, &t102, kT, &enWSb)
+var snWSb = s(&inWSb, &mnWSb, &t106, kT, &enWSb)
 var siObi = f("Type", &iLdlk, nil, nil, ks, &eiObi)
 var sU8fy = f("Message", &iLdlk, nil, nil, ks, &eU8fy)
 var sPFhA = s(&iPFhA, &mPFhA, nil, kT, &ePFhA)
-var s8BfV = f("Variables", &ifwZK, &mfwZK, &t99, kM, &e8BfV)
+var s8BfV = f("Variables", &ifwZK, &mfwZK, &t103, kM, &e8BfV)
 var sxdB9 = s(&ixdB9, &mxdB9, nil, kT, &exdB9)
 var sov8N = f("ErrorCode", &iLdlk, nil, nil, ks, &eov8N)
-var sWeIA = f("Message", &ioSOf, nil, &t99, ks, &eWeIA)
+var sWeIA = f("Message", &ioSOf, nil, &t103, ks, &eWeIA)
 var s0cbB = s(&i0cbB, &m0cbB, nil, kT, &e0cbB)
-var sBKA7 = f("Variables", &ifwZK, &mfwZK, &t99, kM, &eBKA7)
+var sBKA7 = f("Variables", &ifwZK, &mfwZK, &t103, kM, &eBKA7)
 var sJuqV = f("Error", &ixdB9, &mxdB9, nil, kT, &eJuqV)
-var scGhi = s(&icGhi, nil, &t97, ks, &ecGhi)
-var sfwZK = s(&ifwZK, &mfwZK, &t97, kM, &efwZK)
-var slIut = f("key", &icGhi, nil, &t99, ks, &elIut)
-var sXpMg = f("value", &iCJrO, nil, &t99, ks, &eXpMg)
-var sCJrO = s(&iCJrO, nil, &t97, ks, &eCJrO)
+var scGhi = s(&icGhi, nil, &t101, ks, &ecGhi)
+var sfwZK = s(&ifwZK, &mfwZK, &t101, kM, &efwZK)
+var slIut = f("key", &icGhi, nil, &t103, ks, &elIut)
+var sXpMg = f("value", &iCJrO, nil, &t103, ks, &eXpMg)
+var sCJrO = s(&iCJrO, nil, &t101, ks, &eCJrO)
 var sK4ws = s(&iK4ws, &mK4ws, nil, kT, &eK4ws)
 var seiaT = f("Size", &i7gC6, nil, nil, ki, &eeiaT)
 var s7gC6 = s(&i7gC6, nil, nil, ki, &e7gC6)
-var syyWz = s(&iyyWz, nil, &t97, ks, &eyyWz)
-var suPT3 = s(&iuPT3, nil, &t97, ks, &euPT3)
+var syyWz = s(&iyyWz, nil, &t101, ks, &eyyWz)
+var suPT3 = s(&iuPT3, nil, &t101, ks, &euPT3)
 var sp7FI = s(&ip7FI, &mp7FI, nil, kT, &ep7FI)
-var sLBnU = f("ErrorMessage", &iuPT3, nil, &t99, ks, &eLBnU)
-var swQvA = f("ErrorType", &iCaIG, nil, &t99, ks, &ewQvA)
-var sXHDj = f("ErrorData", &iyyWz, nil, &t99, ks, &eXHDj)
+var sLBnU = f("ErrorMessage", &iuPT3, nil, &t103, ks, &eLBnU)
+var swQvA = f("ErrorType", &iCaIG, nil, &t103, ks, &ewQvA)
+var sXHDj = f("ErrorData", &iyyWz, nil, &t103, ks, &eXHDj)
 var sW8qN = f("StackTrace", &i16Yv, &m16Yv, nil, kL, &eW8qN)
-var sCaIG = s(&iCaIG, nil, &t97, ks, &eCaIG)
+var sCaIG = s(&iCaIG, nil, &t101, ks, &eCaIG)
 var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
 var slms5 = f("EventType", &iTc7z, &mTc7z, nil, ke, &elms5)
 var sqC7z = f("SubType", &iGEHO, nil, nil, ks, &eqC7z)
@@ -2851,16 +2963,16 @@ var so6VF = f("Payload", &ip7FI, &mp7FI, nil, kT, &eo6VF)
 var s4Smy = f("Truncated", &insqN, nil, nil, kz, &e4Smy)
 var sHUnT = s(&iHUnT, nil, nil, ki, &eHUnT)
 var sjYqz = s(&ijYqz, &mjYqz, nil, kT, &ejYqz)
-var sbprT = f("Payload", &ibuQ4, nil, &t99, ks, &ebprT)
+var sbprT = f("Payload", &ibuQ4, nil, &t103, ks, &ebprT)
 var sIYNS = f("Truncated", &insqN, nil, nil, kz, &eIYNS)
 var sgTsi = s(&igTsi, &mgTsi, nil, kT, &egTsi)
-var sKON7 = f("Payload", &iPK4R, nil, &t99, ks, &eKON7)
+var sKON7 = f("Payload", &iPK4R, nil, &t103, ks, &eKON7)
 var s08lD = f("Truncated", &insqN, nil, nil, kz, &e08lD)
 var sfMzf = s(&ifMzf, &mfMzf, nil, kT, &efMzf)
-var si2uV = f("Payload", &iDtEX, nil, &t99, ks, &ei2uV)
+var si2uV = f("Payload", &iDtEX, nil, &t103, ks, &ei2uV)
 var spiub = f("Truncated", &insqN, nil, nil, kz, &epiub)
 var sQtXV = s(&iQtXV, &mQtXV, nil, kT, &eQtXV)
-var smaNz = f("Payload", &iNV8x, nil, &t99, ks, &emaNz)
+var smaNz = f("Payload", &iNV8x, nil, &t103, ks, &emaNz)
 var s1awY = f("Truncated", &insqN, nil, nil, kz, &e1awY)
 var szw7a = s(&izw7a, &mzw7a, nil, kL, &ezw7a)
 var sw92U = f("member", &io44t, &mo44t, nil, kT, &ew92U)
@@ -2957,7 +3069,7 @@ var sLAjt = f("EndTimestamp", &iAzlu, nil, nil, kt, &eLAjt)
 var s7QTF = f("KMSKeyArn", &icgMA, nil, nil, ks, &e7QTF)
 var srrQo = s(&irrQo, nil, nil, kz, &errQo)
 var sePic = s(&iePic, &mePic, nil, kT, &eePic)
-var sBhtR = f("InputPayload", &ibuQ4, nil, &t99, ks, &eBhtR)
+var sBhtR = f("InputPayload", &ibuQ4, nil, &t103, ks, &eBhtR)
 var swt8X = s(&iwt8X, nil, nil, kx, &ewt8X)
 var sOAVl = s(&iOAVl, &mOAVl, nil, kT, &eOAVl)
 var sXCH7 = f("Error", &iTttc, &mTttc, nil, kT, &eXCH7)
@@ -2991,6 +3103,7 @@ var sfepM = f("Error", &iTttc, &mTttc, nil, kT, &efepM)
 var sQZUq = s(&iQZUq, nil, nil, ki, &eQZUq)
 var sBQbW = s(&iBQbW, nil, nil, kz, &eBQbW)
 var sAzlu = s(&iAzlu, nil, nil, kt, &eAzlu)
+var s9PO8 = s(&i9PO8, nil, nil, ks, &e9PO8)
 var s8QAV = s(&i8QAV, nil, nil, ks, &e8QAV)
 var sx6pu = s(&ix6pu, &mx6pu, nil, kT, &ex6pu)
 var sucDa = f("Arn", &i8QAV, nil, nil, ks, &eucDa)
@@ -3016,7 +3129,7 @@ var sU4ni = s(&iU4ni, nil, nil, ks, &eU4ni)
 var sfbmF = s(&ifbmF, &mfbmF, nil, kL, &efbmF)
 var syHRh = f("member", &iU4ni, nil, nil, ks, &eyHRh)
 var shfPG = s(&ihfPG, &mhfPG, nil, kT, &ehfPG)
-var s7X7w = f("ZipFile", &iI5ZS, nil, &t99, kb, &e7X7w)
+var s7X7w = f("ZipFile", &iI5ZS, nil, &t103, kb, &e7X7w)
 var sbHkD = f("S3Bucket", &iQbiU, nil, nil, ks, &ebHkD)
 var sf9vG = f("S3Key", &iy6pM, nil, nil, ks, &ef9vG)
 var sMvxs = f("S3ObjectVersion", &idngG, nil, nil, ks, &eMvxs)
@@ -3033,7 +3146,7 @@ var saD3r = f("SourceKMSKeyArn", &icgMA, nil, nil, ks, &eaD3r)
 var s8oec = f("Error", &ihNxR, &mhNxR, nil, kT, &e8oec)
 var shNxR = s(&ihNxR, &mhNxR, nil, kT, &ehNxR)
 var sH7gc = f("ErrorCode", &iLdlk, nil, nil, ks, &eH7gc)
-var sgT07 = f("Message", &ioSOf, nil, &t99, ks, &egT07)
+var sgT07 = f("Message", &ioSOf, nil, &t103, ks, &egT07)
 var sRMn8 = s(&iRMn8, &mRMn8, nil, kT, &eRMn8)
 var sZoQM = f("FunctionName", &iYRVk, nil, nil, ks, &eZoQM)
 var spY0n = f("FunctionArn", &iz192, nil, nil, ks, &epY0n)
@@ -3126,7 +3239,7 @@ var sHwz0 = f("member", &i9YmZ, &m9YmZ, nil, kT, &eHwz0)
 var s9YmZ = s(&i9YmZ, &m9YmZ, nil, kT, &e9YmZ)
 var slf8B = f("FunctionArn", &iz192, nil, nil, ks, &elf8B)
 var skD7g = f("State", &iinni, &minni, nil, ke, &ekD7g)
-var sX5FY = s(&iX5FY, &mX5FY, &t96, kT, &eX5FY)
+var sX5FY = s(&iX5FY, &mX5FY, &t100, kT, &eX5FY)
 var sOkQj = f("Type", &iLdlk, nil, nil, ks, &eOkQj)
 var skjU1 = f("message", &iLdlk, nil, nil, ks, &ekjU1)
 var sitAc = s(&iitAc, nil, nil, ks, &eitAc)
@@ -3140,12 +3253,12 @@ var s1u0w = f("Command", &i8AwC, &m8AwC, nil, kL, &e1u0w)
 var so9oK = f("WorkingDirectory", &i1giL, nil, nil, ks, &eo9oK)
 var s1drL = s(&i1drL, &m1drL, nil, kT, &e1drL)
 var sWeLJ = f("ErrorCode", &iLdlk, nil, nil, ks, &eWeLJ)
-var su09y = f("Message", &ioSOf, nil, &t99, ks, &eu09y)
+var su09y = f("Message", &ioSOf, nil, &t103, ks, &eu09y)
 var ss2xT = s(&is2xT, &ms2xT, nil, kT, &es2xT)
 var sCQyp = f("ImageConfig", &iXOTq, &mXOTq, nil, kT, &eCQyp)
 var snc7g = f("Error", &i1drL, &m1drL, nil, kT, &enc7g)
 var sTuMJ = s(&iTuMJ, nil, nil, kz, &eTuMJ)
-var sbuQ4 = s(&ibuQ4, nil, &t97, ks, &ebuQ4)
+var sbuQ4 = s(&ibuQ4, nil, &t101, ks, &ebuQ4)
 var svzWg = s(&ivzWg, &mvzWg, nil, kT, &evzWg)
 var s7W4K = f("Architectures", &ilezk, &mlezk, nil, kL, &e7W4K)
 var sMZkW = f("AllowedInstanceTypes", &iIx1B, &mIx1B, nil, kL, &eMZkW)
@@ -3154,25 +3267,25 @@ var snZp0 = s(&inZp0, nil, nil, ks, &enZp0)
 var sIx1B = s(&iIx1B, &mIx1B, nil, kL, &eIx1B)
 var sFRM8 = f("member", &inZp0, nil, nil, ks, &eFRM8)
 var saffA = s(&iaffA, nil, nil, ki, &eaffA)
-var suoSv = s(&iuoSv, &muoSv, &t96, kT, &euoSv)
+var suoSv = s(&iuoSv, &muoSv, &t100, kT, &euoSv)
 var sWpvJ = f("Type", &iLdlk, nil, nil, ks, &eWpvJ)
 var sTHb3 = f("Message", &iLdlk, nil, nil, ks, &eTHb3)
-var sKsSt = s(&iKsSt, &mKsSt, &t96, kT, &eKsSt)
+var sKsSt = s(&iKsSt, &mKsSt, &t100, kT, &eKsSt)
 var sEUYk = f("Type", &iLdlk, nil, nil, ks, &eEUYk)
 var sbwJ7 = f("message", &iLdlk, nil, nil, ks, &ebwJ7)
-var s1lJa = s(&i1lJa, &m1lJa, &t96, kT, &e1lJa)
+var s1lJa = s(&i1lJa, &m1lJa, &t100, kT, &e1lJa)
 var syG3h = f("Type", &iLdlk, nil, nil, ks, &eyG3h)
 var sAieP = f("message", &iLdlk, nil, nil, ks, &eAieP)
-var sELcd = s(&iELcd, &mELcd, &t102, kT, &eELcd)
+var sELcd = s(&iELcd, &mELcd, &t106, kT, &eELcd)
 var sAaJO = f("Type", &iLdlk, nil, nil, ks, &eAaJO)
 var s45Cw = f("Message", &iLdlk, nil, nil, ks, &e45Cw)
-var sf7Qm = s(&if7Qm, &mf7Qm, &t102, kT, &ef7Qm)
+var sf7Qm = s(&if7Qm, &mf7Qm, &t106, kT, &ef7Qm)
 var s576c = f("Type", &iLdlk, nil, nil, ks, &e576c)
 var sAorr = f("Message", &iLdlk, nil, nil, ks, &eAorr)
-var sboRj = s(&iboRj, &mboRj, &t102, kT, &eboRj)
+var sboRj = s(&iboRj, &mboRj, &t106, kT, &eboRj)
 var sTWFO = f("Type", &iLdlk, nil, nil, ks, &eTWFO)
 var s7P1O = f("Message", &iLdlk, nil, nil, ks, &e7P1O)
-var s16CR = s(&i16CR, &m16CR, &t102, kT, &e16CR)
+var s16CR = s(&i16CR, &m16CR, &t106, kT, &e16CR)
 var s5WYl = f("Type", &iLdlk, nil, nil, ks, &e5WYl)
 var svh1n = f("Message", &iLdlk, nil, nil, ks, &evh1n)
 var sEoIX = s(&iEoIX, &mEoIX, nil, kT, &eEoIX)
@@ -3189,15 +3302,17 @@ var swyPx = s(&iwyPx, &mwyPx, nil, ke, &ewyPx)
 var sFTDy = f("BUFFERED", &pUnit, nil, nil, kT, &eFTDy)
 var sz8GQ = f("RESPONSE_STREAM", &pUnit, nil, nil, kT, &ez8GQ)
 var sAyFT = s(&iAyFT, &mAyFT, nil, kT, &eAyFT)
-var s7M0F = f("Payload", &iI5ZS, nil, &t106, kb, &e7M0F)
+var s7M0F = f("Payload", &iI5ZS, nil, &t110, kb, &e7M0F)
 var sKdNv = s(&iKdNv, &mKdNv, nil, kT, &eKdNv)
 var s2jYI = f("ErrorCode", &iLdlk, nil, nil, ks, &e2jYI)
 var seZt7 = f("ErrorDetails", &iLdlk, nil, nil, ks, &eeZt7)
 var sZN4b = f("LogResult", &iLdlk, nil, nil, ks, &eZN4b)
-var svSqF = s(&ivSqF, &mvSqF, &t98, kU, &evSqF)
+var svSqF = s(&ivSqF, &mvSqF, &t102, kU, &evSqF)
 var sDhUq = f("PayloadChunk", &iAyFT, &mAyFT, nil, kT, &eDhUq)
 var syK9h = f("InvokeComplete", &iKdNv, &mKdNv, nil, kT, &eyK9h)
 var s76Ft = s(&i76Ft, nil, nil, ki, &e76Ft)
+var sve4b = s(&ive4b, nil, nil, ki, &eve4b)
+var s7dR4 = s(&i7dR4, nil, nil, kt, &e7dR4)
 var sqDH9 = s(&iqDH9, &mqDH9, nil, ke, &eqDH9)
 var sOVIk = f("Stream", &pUnit, nil, nil, kT, &eOVIk)
 var sSplN = f("Queue", &pUnit, nil, nil, kT, &eSplN)
@@ -3223,18 +3338,18 @@ var scS7W = s(&icS7W, &mcS7W, nil, kT, &ecS7W)
 var sBKwH = f("Attribute", &iBTkG, &mBTkG, nil, ke, &eBKwH)
 var sQpl4 = s(&iQpl4, &mQpl4, nil, kL, &eQpl4)
 var svIF4 = f("member", &icS7W, &mcS7W, nil, kT, &evIF4)
-var sOdpU = s(&iOdpU, &mOdpU, &t102, kT, &eOdpU)
+var sOdpU = s(&iOdpU, &mOdpU, &t106, kT, &eOdpU)
 var sjkpS = f("Type", &iLdlk, nil, nil, ks, &ejkpS)
 var sG5Yv = f("Message", &iLdlk, nil, nil, ks, &eG5Yv)
-var ssyIN = s(&isyIN, &msyIN, &t102, kT, &esyIN)
+var ssyIN = s(&isyIN, &msyIN, &t106, kT, &esyIN)
 var sWFzD = f("Type", &iLdlk, nil, nil, ks, &eWFzD)
 var sta59 = f("Message", &iLdlk, nil, nil, ks, &eta59)
-var sYKTU = s(&iYKTU, &mYKTU, &t102, kT, &eYKTU)
+var sYKTU = s(&iYKTU, &mYKTU, &t106, kT, &eYKTU)
 var synO3 = f("Type", &iLdlk, nil, nil, ks, &eynO3)
 var sqVM1 = f("Message", &iLdlk, nil, nil, ks, &eqVM1)
 var scgMA = s(&icgMA, nil, nil, ks, &ecgMA)
 var sg7jZ = s(&ig7jZ, nil, nil, ks, &eg7jZ)
-var sV9Km = s(&iV9Km, &mV9Km, &t102, kT, &eV9Km)
+var sV9Km = s(&iV9Km, &mV9Km, &t106, kT, &eV9Km)
 var sOYSr = f("Type", &iLdlk, nil, nil, ks, &eOYSr)
 var sgsHE = f("Message", &iLdlk, nil, nil, ks, &egsHE)
 var s71K9 = s(&i71K9, &m71K9, nil, kT, &e71K9)
@@ -3329,7 +3444,7 @@ var sb6l9 = f("S3Bucket", &iQbiU, nil, nil, ks, &eb6l9)
 var stTck = f("S3Key", &iy6pM, nil, nil, ks, &etTck)
 var seO7e = f("S3ObjectVersion", &idngG, nil, nil, ks, &eeO7e)
 var s19TA = f("S3ObjectStorageMode", &i9Drb, &m9Drb, nil, ke, &e19TA)
-var sxVnT = f("ZipFile", &iI5ZS, nil, &t99, kb, &exVnT)
+var sxVnT = f("ZipFile", &iI5ZS, nil, &t103, kb, &exVnT)
 var spdHr = s(&ipdHr, &mpdHr, nil, kT, &epdHr)
 var soQrV = f("Location", &itxMs, nil, nil, ks, &eoQrV)
 var s6CQt = f("CodeSha256", &iLdlk, nil, nil, ks, &e6CQt)
@@ -3382,14 +3497,14 @@ var sF0Ze = s(&iF0Ze, nil, nil, ki, &eF0Ze)
 var sHwsH = s(&iHwsH, nil, nil, ks, &eHwsH)
 var sAeSY = s(&iAeSY, nil, nil, kx, &eAeSY)
 var seMoZ = s(&ieMoZ, nil, nil, ki, &eeMoZ)
-var sKduA = s(&iKduA, &mKduA, &t96, kT, &eKduA)
+var sKduA = s(&iKduA, &mKduA, &t100, kT, &eKduA)
 var sRYBU = f("Type", &iLdlk, nil, nil, ks, &eRYBU)
 var sHASw = f("message", &iLdlk, nil, nil, ks, &eHASw)
 var sz192 = s(&iz192, nil, nil, ks, &ez192)
 var sYRVk = s(&iYRVk, nil, nil, ks, &eYRVk)
 var sNRwJ = s(&iNRwJ, nil, nil, ks, &eNRwJ)
 var s1bn6 = s(&i1bn6, nil, nil, ki, &e1bn6)
-var sLj4L = s(&iLj4L, &mLj4L, &t96, kT, &eLj4L)
+var sLj4L = s(&iLj4L, &mLj4L, &t100, kT, &eLj4L)
 var sXtOZ = f("Type", &iLdlk, nil, nil, ks, &eXtOZ)
 var szcmC = f("Message", &iLdlk, nil, nil, ks, &ezcmC)
 var sZMQT = s(&iZMQT, nil, nil, kz, &eZMQT)
@@ -3421,7 +3536,7 @@ var sZSPm = f("RETRY", &pUnit, nil, nil, kT, &eZSPm)
 var sOoCh = f("CANCEL", &pUnit, nil, nil, kT, &eOoCh)
 var sPpGq = s(&iPpGq, nil, nil, ks, &ePpGq)
 var srj76 = s(&irj76, nil, nil, ks, &erj76)
-var sDtEX = s(&iDtEX, nil, &t97, ks, &eDtEX)
+var sDtEX = s(&iDtEX, nil, &t101, ks, &eDtEX)
 var stIVf = s(&itIVf, &mtIVf, nil, kL, &etIVf)
 var sYuVv = f("member", &i9XJI, &m9XJI, nil, kT, &eYuVv)
 var sgMwI = s(&igMwI, &mgMwI, nil, ke, &egMwI)
@@ -3448,7 +3563,7 @@ var sSGMF = f("Name", &irj76, nil, nil, ks, &eSGMF)
 var sNF5W = f("Type", &i4xjI, &m4xjI, nil, ke, &eNF5W)
 var sCer5 = f("SubType", &iGEHO, nil, nil, ks, &eCer5)
 var soUrH = f("Action", &ikCuT, &mkCuT, nil, ke, &eoUrH)
-var sJICZ = f("Payload", &iDtEX, nil, &t99, ks, &eJICZ)
+var sJICZ = f("Payload", &iDtEX, nil, &t103, ks, &eJICZ)
 var sqZak = f("Error", &ip7FI, &mp7FI, nil, kT, &eqZak)
 var s8n6H = f("ContextOptions", &i9B7s, &m9B7s, nil, kT, &e8n6H)
 var s5qIB = f("StepOptions", &ihxmD, &mhxmD, nil, kT, &e5qIB)
@@ -3459,7 +3574,7 @@ var s8H4l = s(&i8H4l, &m8H4l, nil, kL, &e8H4l)
 var sre2w = f("member", &iLKdu, &mLKdu, nil, kT, &ere2w)
 var sLsDb = s(&iLsDb, nil, nil, ks, &eLsDb)
 var sR7Pd = s(&iR7Pd, nil, nil, ks, &eR7Pd)
-var sZ2Ce = s(&iZ2Ce, nil, &t97, ks, &eZ2Ce)
+var sZ2Ce = s(&iZ2Ce, nil, &t101, ks, &eZ2Ce)
 var s8lNG = s(&i8lNG, &m8lNG, nil, ke, &e8lNG)
 var sAw4N = f("Zip", &pUnit, nil, nil, kT, &eAw4N)
 var sj9RU = f("Image", &pUnit, nil, nil, kT, &ej9RU)
@@ -3467,16 +3582,16 @@ var siMyz = s(&iiMyz, nil, nil, ki, &eiMyz)
 var s8pM3 = s(&i8pM3, nil, nil, ks, &e8pM3)
 var su4Wh = s(&iu4Wh, &mu4Wh, nil, kT, &eu4Wh)
 var sPDwz = f("PauseRequestTimestamp", &iAzlu, nil, nil, kt, &ePDwz)
-var slWuA = f("Reason", &iPK4R, nil, &t99, ks, &elWuA)
+var slWuA = f("Reason", &iPK4R, nil, &t103, ks, &elWuA)
 var shwqm = f("ExecutionTimeoutPaused", &iBQbW, nil, nil, kz, &ehwqm)
-var sPK4R = s(&iPK4R, nil, &t97, ks, &ePK4R)
+var sPK4R = s(&iPK4R, nil, &t101, ks, &ePK4R)
 var s07f9 = s(&i07f9, nil, nil, ki, &e07f9)
-var s93Qe = s(&i93Qe, &m93Qe, &t96, kT, &e93Qe)
+var s93Qe = s(&i93Qe, &m93Qe, &t100, kT, &e93Qe)
 var swNJm = f("Type", &iLdlk, nil, nil, ks, &ewNJm)
 var sN4iY = f("message", &iLdlk, nil, nil, ks, &eN4iY)
 var s9OtZ = s(&i9OtZ, nil, nil, ks, &e9OtZ)
 var s3j1L = s(&i3j1L, nil, nil, ki, &e3j1L)
-var sMFwH = s(&iMFwH, &mMFwH, &t107, kT, &eMFwH)
+var sMFwH = s(&iMFwH, &mMFwH, &t111, kT, &eMFwH)
 var so2C2 = f("Type", &iLdlk, nil, nil, ks, &eo2C2)
 var snb6z = f("message", &iLdlk, nil, nil, ks, &enb6z)
 var sC9ZA = s(&iC9ZA, nil, nil, ks, &eC9ZA)
@@ -3497,7 +3612,7 @@ var sMSbH = f("AllocatedProvisionedConcurrentExecutions", &i1bn6, nil, nil, ki, 
 var sTqDj = f("Status", &iF1OA, &mF1OA, nil, ke, &eTqDj)
 var su1c7 = f("StatusReason", &iLdlk, nil, nil, ks, &eu1c7)
 var sV2Wr = f("LastModified", &inIVj, nil, nil, ks, &eV2Wr)
-var sTN7u = s(&iTN7u, &mTN7u, &t101, kT, &eTN7u)
+var sTN7u = s(&iTN7u, &mTN7u, &t105, kT, &eTN7u)
 var sMuvU = f("Type", &iLdlk, nil, nil, ks, &eMuvU)
 var skeRp = f("message", &iLdlk, nil, nil, ks, &ekeRp)
 var sF1OA = s(&iF1OA, &mF1OA, nil, ke, &eF1OA)
@@ -3509,7 +3624,7 @@ var sFldp = f("MinimumPollers", &ieMoZ, nil, nil, ki, &eFldp)
 var sy19O = f("MaximumPollers", &iKRUD, nil, nil, ki, &ey19O)
 var sJgXh = f("PollerGroupName", &iJ8hl, nil, nil, ks, &eJgXh)
 var sJ8hl = s(&iJ8hl, nil, nil, ks, &eJ8hl)
-var scVei = s(&icVei, &mcVei, &t96, kT, &ecVei)
+var scVei = s(&icVei, &mcVei, &t100, kT, &ecVei)
 var saJqT = f("Type", &iLdlk, nil, nil, ks, &eaJqT)
 var sLUlp = f("Message", &iLdlk, nil, nil, ks, &eLUlp)
 var snTDV = s(&inTDV, nil, nil, ks, &enTDV)
@@ -3517,14 +3632,14 @@ var sHlmk = s(&iHlmk, nil, nil, ks, &eHlmk)
 var svuI9 = s(&ivuI9, nil, nil, ks, &evuI9)
 var sx8F3 = s(&ix8F3, &mx8F3, nil, kL, &ex8F3)
 var sUF1U = f("member", &ivuI9, nil, nil, ks, &eUF1U)
-var spguE = s(&ipguE, &mpguE, &t96, kT, &epguE)
+var spguE = s(&ipguE, &mpguE, &t100, kT, &epguE)
 var saxVs = f("Type", &iLdlk, nil, nil, ks, &eaxVs)
 var sTx2y = f("Message", &iLdlk, nil, nil, ks, &eTx2y)
 var sUfOy = s(&iUfOy, &mUfOy, nil, ke, &eUfOy)
 var sOKYx = f("Allow", &pUnit, nil, nil, kT, &eOKYx)
 var so2Ud = f("Terminate", &pUnit, nil, nil, kT, &eo2Ud)
 var sfeIm = s(&ifeIm, nil, nil, kz, &efeIm)
-var sN3ck = s(&iN3ck, &mN3ck, &t108, kT, &eN3ck)
+var sN3ck = s(&iN3ck, &mN3ck, &t112, kT, &eN3ck)
 var s9zfO = f("Type", &iLdlk, nil, nil, ks, &e9zfO)
 var sXffv = f("message", &iLdlk, nil, nil, ks, &eXffv)
 var sglbL = s(&iglbL, nil, nil, ki, &eglbL)
@@ -3533,23 +3648,23 @@ var sqIXG = f("S3Bucket", &iQbiU, nil, nil, ks, &eqIXG)
 var schz6 = f("S3Key", &iy6pM, nil, nil, ks, &echz6)
 var shr8j = f("S3ObjectVersion", &idngG, nil, nil, ks, &ehr8j)
 var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
-var saY7k = s(&iaY7k, &maY7k, &t100, kT, &eaY7k)
+var saY7k = s(&iaY7k, &maY7k, &t104, kT, &eaY7k)
 var srYpW = f("Type", &iLdlk, nil, nil, ks, &erYpW)
 var sFElH = f("message", &iLdlk, nil, nil, ks, &eFElH)
-var sLBAp = s(&iLBAp, &mLBAp, &t96, kT, &eLBAp)
+var sLBAp = s(&iLBAp, &mLBAp, &t100, kT, &eLBAp)
 var su0rG = f("Type", &iLdlk, nil, nil, ks, &eu0rG)
 var sZKgt = f("Message", &iLdlk, nil, nil, ks, &eZKgt)
-var svunP = s(&ivunP, &mvunP, &t101, kT, &evunP)
+var svunP = s(&ivunP, &mvunP, &t105, kT, &evunP)
 var skDB3 = f("Type", &iLdlk, nil, nil, ks, &ekDB3)
 var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
-var sl4MQ = s(&il4MQ, &ml4MQ, &t102, kT, &el4MQ)
+var sl4MQ = s(&il4MQ, &ml4MQ, &t106, kT, &el4MQ)
 var sQKb2 = f("Type", &iLdlk, nil, nil, ks, &eQKb2)
 var sgOxu = f("message", &iLdlk, nil, nil, ks, &egOxu)
 var sWtiW = s(&iWtiW, nil, nil, ks, &eWtiW)
 var sDPfp = s(&iDPfp, &mDPfp, nil, ke, &eDPfp)
 var sz4JA = f("RequestResponse", &pUnit, nil, nil, kT, &ez4JA)
 var saGFe = f("DryRun", &pUnit, nil, nil, kT, &eaGFe)
-var sNV8x = s(&iNV8x, nil, &t97, ks, &eNV8x)
+var sNV8x = s(&iNV8x, nil, &t101, ks, &eNV8x)
 var sJj7y = s(&iJj7y, nil, nil, ki, &eJj7y)
 var svEpx = s(&ivEpx, &mvEpx, nil, kT, &evEpx)
 var sti1l = f("CurrentAttempt", &ist3U, nil, nil, ki, &eti1l)
@@ -3610,29 +3725,29 @@ var sOJ4B = f("java8al2023", &pUnit, nil, nil, kT, &eOJ4B)
 var sriD4 = f("java11al2023", &pUnit, nil, nil, kT, &eriD4)
 var sRE4D = f("java17al2023", &pUnit, nil, nil, kT, &eRE4D)
 var sNRXH = f("custom", &pUnit, nil, nil, kT, &eNRXH)
-var sIggl = s(&iIggl, &mIggl, &t100, kT, &eIggl)
+var sIggl = s(&iIggl, &mIggl, &t104, kT, &eIggl)
 var sGuXG = f("Type", &iLdlk, nil, nil, ks, &eGuXG)
 var sdjL1 = f("message", &iLdlk, nil, nil, ks, &edjL1)
 var s036N = s(&i036N, nil, nil, ks, &e036N)
 var srThN = s(&irThN, &mrThN, nil, kT, &erThN)
 var skL7j = f("RuntimeVersionArn", &i036N, nil, nil, ks, &ekL7j)
 var sgxV1 = f("Error", &iwBkK, &mwBkK, nil, kT, &egxV1)
-var skjUz = s(&ikjUz, &mkjUz, &t100, kT, &ekjUz)
+var skjUz = s(&ikjUz, &mkjUz, &t104, kT, &ekjUz)
 var s6Qtn = f("Type", &iLdlk, nil, nil, ks, &e6Qtn)
 var sawMq = f("message", &iLdlk, nil, nil, ks, &eawMq)
 var swBkK = s(&iwBkK, &mwBkK, nil, kT, &ewBkK)
 var sMEJ6 = f("ErrorCode", &iLdlk, nil, nil, ks, &eMEJ6)
-var sK4Fk = f("Message", &ioSOf, nil, &t99, ks, &eK4Fk)
+var sK4Fk = f("Message", &ioSOf, nil, &t103, ks, &eK4Fk)
 var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
 var sjV7O = s(&ijV7O, &mjV7O, nil, kT, &ejV7O)
 var sncmH = f("DirectS3Read", &itHlw, &mtHlw, nil, ke, &encmH)
-var s3TlY = s(&i3TlY, &m3TlY, &t104, kT, &e3TlY)
+var s3TlY = s(&i3TlY, &m3TlY, &t108, kT, &e3TlY)
 var stl45 = f("Type", &iLdlk, nil, nil, ks, &etl45)
 var sU7Xi = f("Message", &iLdlk, nil, nil, ks, &eU7Xi)
-var sySei = s(&iySei, &mySei, &t105, kT, &eySei)
+var sySei = s(&iySei, &mySei, &t109, kT, &eySei)
 var s6m6g = f("Type", &iLdlk, nil, nil, ks, &e6m6g)
 var smavE = f("Message", &iLdlk, nil, nil, ks, &emavE)
-var sezWs = s(&iezWs, &mezWs, &t104, kT, &eezWs)
+var sezWs = s(&iezWs, &mezWs, &t108, kT, &eezWs)
 var sAU3a = f("Type", &iLdlk, nil, nil, ks, &eAU3a)
 var sZT7B = f("Message", &iLdlk, nil, nil, ks, &eZT7B)
 var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
@@ -3655,15 +3770,15 @@ var sZQhx = s(&iZQhx, &mZQhx, nil, kT, &eZQhx)
 var s8M7K = f("ConsumerGroupId", &iPrAY, nil, nil, ks, &e8M7K)
 var sa6xi = f("SchemaRegistryConfig", &iRQ1R, &mRQ1R, nil, kT, &ea6xi)
 var stfnU = f("ConsumptionMode", &iqDH9, &mqDH9, nil, ke, &etfnU)
-var soSOf = s(&ioSOf, nil, &t97, ks, &eoSOf)
+var soSOf = s(&ioSOf, nil, &t101, ks, &eoSOf)
 var stxMs = s(&itxMs, nil, nil, ks, &etxMs)
-var sAQxd = s(&iAQxd, &mAQxd, &t108, kT, &eAQxd)
+var sAQxd = s(&iAQxd, &mAQxd, &t112, kT, &eAQxd)
 var s74MF = f("Type", &iLdlk, nil, nil, ks, &e74MF)
 var slTsf = f("message", &iLdlk, nil, nil, ks, &elTsf)
-var sfXoh = s(&ifXoh, &mfXoh, &t109, kT, &efXoh)
+var sfXoh = s(&ifXoh, &mfXoh, &t113, kT, &efXoh)
 var sCLFn = f("Type", &iLdlk, nil, nil, ks, &eCLFn)
 var sWK5v = f("Message", &iLdlk, nil, nil, ks, &eWK5v)
-var s0a0b = s(&i0a0b, &m0a0b, &t110, kT, &e0a0b)
+var s0a0b = s(&i0a0b, &m0a0b, &t114, kT, &e0a0b)
 var s36Xs = f("Type", &iLdlk, nil, nil, ks, &e36Xs)
 var sCqnO = f("Message", &iLdlk, nil, nil, ks, &eCqnO)
 var sL03O = s(&iL03O, &mL03O, nil, kL, &eL03O)
@@ -3673,22 +3788,22 @@ var sb3AA = f("ApplyOn", &igqWl, &mgqWl, nil, ke, &eb3AA)
 var sgqWl = s(&igqWl, &mgqWl, nil, ke, &egqWl)
 var sSxX0 = f("PublishedVersions", &pUnit, nil, nil, kT, &eSxX0)
 var sKrmZ = f("None", &pUnit, nil, nil, kT, &eKrmZ)
-var sW7rB = s(&iW7rB, &mW7rB, &t96, kT, &eW7rB)
+var sW7rB = s(&iW7rB, &mW7rB, &t100, kT, &eW7rB)
 var sz8tP = f("Type", &iLdlk, nil, nil, ks, &ez8tP)
 var sEhqs = f("Message", &iLdlk, nil, nil, ks, &eEhqs)
-var sXvkW = s(&iXvkW, &mXvkW, &t100, kT, &eXvkW)
+var sXvkW = s(&iXvkW, &mXvkW, &t104, kT, &eXvkW)
 var s7fR1 = f("Type", &iLdlk, nil, nil, ks, &e7fR1)
 var sM8RX = f("Message", &iLdlk, nil, nil, ks, &eM8RX)
 var skGxr = s(&ikGxr, &mkGxr, nil, ke, &ekGxr)
 var sRnGR = f("On", &pUnit, nil, nil, kT, &eRnGR)
 var slJ7n = f("Off", &pUnit, nil, nil, kT, &elJ7n)
-var sw1Vq = s(&iw1Vq, &mw1Vq, &t100, kT, &ew1Vq)
+var sw1Vq = s(&iw1Vq, &mw1Vq, &t104, kT, &ew1Vq)
 var s3lp1 = f("Type", &iLdlk, nil, nil, ks, &e3lp1)
 var sldXC = f("Message", &iLdlk, nil, nil, ks, &eldXC)
 var sELB1 = s(&iELB1, &mELB1, nil, kT, &eELB1)
 var surZY = f("ApplyOn", &igqWl, &mgqWl, nil, ke, &eurZY)
 var sO0Ol = f("OptimizationStatus", &ikGxr, &mkGxr, nil, ke, &eO0Ol)
-var sm1zY = s(&im1zY, &mm1zY, &t104, kT, &em1zY)
+var sm1zY = s(&im1zY, &mm1zY, &t108, kT, &em1zY)
 var sKB4R = f("Type", &iLdlk, nil, nil, ks, &eKB4R)
 var sD1Bv = f("Message", &iLdlk, nil, nil, ks, &eD1Bv)
 var sBl1d = s(&iBl1d, &mBl1d, nil, kT, &eBl1d)
@@ -3714,8 +3829,8 @@ var sQGFo = f("IAM_AUTH", &pUnit, nil, nil, kT, &eQGFo)
 var ssAsn = f("IAM_OAUTHBEARER_AUTH", &pUnit, nil, nil, kT, &esAsn)
 var symsF = s(&iymsF, nil, nil, ks, &eymsF)
 var s16Yv = s(&i16Yv, &m16Yv, nil, kL, &e16Yv)
-var swNsE = f("member", &isy0Y, nil, &t99, ks, &ewNsE)
-var ssy0Y = s(&isy0Y, nil, &t97, ks, &esy0Y)
+var swNsE = f("member", &isy0Y, nil, &t103, ks, &ewNsE)
+var ssy0Y = s(&isy0Y, nil, &t101, ks, &esy0Y)
 var sinni = s(&iinni, &minni, nil, ke, &einni)
 var sSHTY = f("Pending", &pUnit, nil, nil, kT, &eSHTY)
 var sG0yd = f("Active", &pUnit, nil, nil, kT, &eG0yd)
@@ -3772,7 +3887,7 @@ var sDnBc = f("DependencyError", &pUnit, nil, nil, kT, &eDnBc)
 var sybiP = s(&iybiP, &mybiP, nil, kT, &eybiP)
 var sUDTZ = f("Attempt", &ist3U, nil, nil, ki, &eUDTZ)
 var s7Iym = f("NextAttemptTimestamp", &iAzlu, nil, nil, kt, &e7Iym)
-var sCWik = f("Result", &iDtEX, nil, &t99, ks, &eCWik)
+var sCWik = f("Result", &iDtEX, nil, &t103, ks, &eCWik)
 var ss1jn = f("Error", &ip7FI, &mp7FI, nil, kT, &es1jn)
 var sLUUb = s(&iLUUb, &mLUUb, nil, kT, &eLUUb)
 var sJygU = f("Error", &iTttc, &mTttc, nil, kT, &eJygU)
@@ -3783,13 +3898,27 @@ var sDXjF = s(&iDXjF, nil, nil, kT, &eDXjF)
 var sMV4K = s(&iMV4K, &mMV4K, nil, kT, &eMV4K)
 var sOtvT = f("Result", &ifMzf, &mfMzf, nil, kT, &eOtvT)
 var syx9I = f("RetryDetails", &ivEpx, &mvEpx, nil, kT, &eyx9I)
+var s1S0x = s(&i1S0x, &m1S0x, nil, kT, &e1S0x)
+var sdkT9 = f("Qualifier", &i4V20, nil, nil, ks, &edkT9)
+var sG9sM = f("ExecutionStatuses", &iD4sa, &mD4sa, nil, kL, &eG9sM)
+var susGK = f("StartedBefore", &iAzlu, nil, nil, kt, &eusGK)
+var sVd8r = f("DryRun", &iQ92R, nil, nil, kz, &eVd8r)
+var sFcB5 = f("ApproximateExecutionsToStopCount", &ihAv0, nil, nil, kl, &eFcB5)
+var sWDWJ = f("StoppedExecutionCount", &ihAv0, nil, nil, kl, &eWDWJ)
+var sBO5e = f("StopReason", &i7RfM, nil, nil, ks, &eBO5e)
+var sEY5O = s(&iEY5O, &mEY5O, nil, ke, &eEY5O)
+var srRgR = f("RUNNING", &pUnit, nil, nil, kT, &erRgR)
+var srMiC = f("PAUSED", &pUnit, nil, nil, kT, &erMiC)
+var sD4sa = s(&iD4sa, &mD4sa, nil, kL, &eD4sa)
+var sXxX4 = f("member", &iEY5O, &mEY5O, nil, ke, &eXxX4)
+var s7RfM = s(&i7RfM, nil, nil, ks, &e7RfM)
 var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
 var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
 var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
 var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
 var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
 var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
-var sfzEP = s(&ifzEP, &mfzEP, &t102, kT, &efzEP)
+var sfzEP = s(&ifzEP, &mfzEP, &t106, kT, &efzEP)
 var sFceI = f("Type", &iLdlk, nil, nil, ks, &eFceI)
 var sjMxZ = f("Message", &iLdlk, nil, nil, ks, &ejMxZ)
 var sDsGj = s(&iDsGj, &mDsGj, nil, ke, &eDsGj)
@@ -3799,7 +3928,7 @@ var svVK9 = f("Warn", &pUnit, nil, nil, kT, &evVK9)
 var sJIb0 = s(&iJIb0, nil, nil, ks, &eJIb0)
 var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
 var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
-var suv5f = f("member", &inU9A, nil, &t111, ks, &euv5f)
+var suv5f = f("member", &inU9A, nil, &t115, ks, &euv5f)
 var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
 var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
 var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
@@ -3824,10 +3953,11 @@ var soBLq = f("ReservedFunctionConcurrentInvocationLimitExceeded", &pUnit, nil, 
 var sepiS = f("ReservedFunctionInvocationRateLimitExceeded", &pUnit, nil, nil, kT, &eepiS)
 var sr0e1 = f("CallerRateLimitExceeded", &pUnit, nil, nil, kT, &er0e1)
 var sf5JV = f("ConcurrentSnapshotCreateLimitExceeded", &pUnit, nil, nil, kT, &ef5JV)
+var snb73 = f("ConcurrentJobLimitExceeded", &pUnit, nil, nil, kT, &enb73)
 var s2PGK = s(&i2PGK, nil, nil, ki, &e2PGK)
 var snIVj = s(&inIVj, nil, nil, ks, &enIVj)
-var srBxz = s(&irBxz, &mrBxz, &t112, kT, &erBxz)
-var smgvm = f("retryAfterSeconds", &iLdlk, nil, &t113, ks, &emgvm)
+var srBxz = s(&irBxz, &mrBxz, &t116, kT, &erBxz)
+var smgvm = f("retryAfterSeconds", &iLdlk, nil, &t117, ks, &emgvm)
 var sf8rB = f("Type", &iLdlk, nil, nil, ks, &ef8rB)
 var sYs1K = f("message", &iLdlk, nil, nil, ks, &eYs1K)
 var sgjK5 = f("Reason", &iun80, &mun80, nil, ke, &egjK5)
@@ -3847,7 +3977,7 @@ var snsqN = s(&insqN, nil, nil, kz, &ensqN)
 var sKMaQ = s(&iKMaQ, nil, nil, ki, &eKMaQ)
 var s6mfK = s(&i6mfK, nil, nil, ks, &e6mfK)
 var sSqpC = s(&iSqpC, nil, nil, ki, &eSqpC)
-var sMLeR = s(&iMLeR, &mMLeR, &t114, kT, &eMLeR)
+var sMLeR = s(&iMLeR, &mMLeR, &t118, kT, &eMLeR)
 var sMi14 = f("Type", &iLdlk, nil, nil, ks, &eMi14)
 var sNPGF = f("message", &iLdlk, nil, nil, ks, &eNPGF)
 var sAWpg = s(&iAWpg, &mAWpg, nil, ke, &eAWpg)
@@ -3883,18 +4013,18 @@ var sdQlv = s(&idQlv, nil, nil, kx, &edQlv)
 var s1giL = s(&i1giL, nil, nil, ks, &e1giL)
 var sm3FK = s(&im3FK, nil, nil, ks, &em3FK)
 var s2aWX = s(&i2aWX, &m2aWX, nil, kT, &e2aWX)
-var sgTdC = f("LayerName", &iSNth, nil, &t115, ks, &egTdC)
-var sBquO = f("VersionNumber", &iL30z, nil, &t115, kl, &eBquO)
+var sgTdC = f("LayerName", &iSNth, nil, &t119, ks, &egTdC)
+var sBquO = f("VersionNumber", &iL30z, nil, &t119, kl, &eBquO)
 var sRzc8 = f("StatementId", &icaG8, nil, nil, ks, &eRzc8)
 var sbL8F = f("Action", &iKxcQ, nil, nil, ks, &ebL8F)
 var sAMiX = f("Principal", &ieTe0, nil, nil, ks, &eAMiX)
 var sWU2a = f("OrganizationId", &iLsDb, nil, nil, ks, &eWU2a)
-var sZIO6 = f("RevisionId", &iLdlk, nil, &t116, ks, &eZIO6)
+var sZIO6 = f("RevisionId", &iLdlk, nil, &t120, ks, &eZIO6)
 var soDSk = s(&ioDSk, &moDSk, nil, kT, &eoDSk)
 var sfz8Y = f("Statement", &iLdlk, nil, nil, ks, &efz8Y)
 var snCrK = f("RevisionId", &iLdlk, nil, nil, ks, &enCrK)
 var sTXXT = s(&iTXXT, &mTXXT, nil, kT, &eTXXT)
-var sWZam = f("FunctionName", &iYRVk, nil, &t115, ks, &eWZam)
+var sWZam = f("FunctionName", &iYRVk, nil, &t119, ks, &eWZam)
 var s19UB = f("StatementId", &icaG8, nil, nil, ks, &e19UB)
 var soh92 = f("Action", &imxr0, nil, nil, ks, &eoh92)
 var svhfA = f("Principal", &iC9ZA, nil, nil, ks, &evhfA)
@@ -3903,13 +4033,20 @@ var sTLF8 = f("FunctionUrlAuthType", &iQQqF, &mQQqF, nil, ke, &eTLF8)
 var siwoC = f("InvokedViaFunctionUrl", &icN0U, nil, nil, kz, &eiwoC)
 var s2Yxy = f("SourceAccount", &iymsF, nil, nil, ks, &e2Yxy)
 var sbK1j = f("EventSourceToken", &ikh5R, nil, nil, ks, &ebK1j)
-var syKXk = f("Qualifier", &i4V20, nil, &t117, ks, &eyKXk)
+var syKXk = f("Qualifier", &i4V20, nil, &t121, ks, &eyKXk)
 var sFTRb = f("RevisionId", &iLdlk, nil, nil, ks, &eFTRb)
 var s14eP = f("PrincipalOrgID", &itpg0, nil, nil, ks, &e14eP)
 var sOmRT = s(&iOmRT, &mOmRT, nil, kT, &eOmRT)
 var sVElN = f("Statement", &iLdlk, nil, nil, ks, &eVElN)
+var sIwZQ = s(&iIwZQ, &mIwZQ, nil, kT, &eIwZQ)
+var siqep = f("FunctionName", &iYRVk, nil, &t119, ks, &eiqep)
+var sD0cH = f("JobId", &i9fDN, nil, &t122, ks, &eD0cH)
+var sidCU = s(&iidCU, &midCU, nil, kT, &eidCU)
+var s0n7i = f("JobId", &i9fDN, nil, nil, ks, &e0n7i)
+var s6Tnj = f("JobStatus", &iVMLe, &mVMLe, nil, ke, &e6Tnj)
+var s1aRl = f("JobType", &isQ1w, &msQ1w, nil, ke, &e1aRl)
 var s85OS = s(&i85OS, &m85OS, nil, kT, &e85OS)
-var s7uZU = f("DurableExecutionArn", &icSaA, nil, &t115, ks, &e7uZU)
+var s7uZU = f("DurableExecutionArn", &icSaA, nil, &t119, ks, &e7uZU)
 var suA1G = f("CheckpointToken", &iyYSS, nil, nil, ks, &euA1G)
 var sMwfi = f("Updates", &i8H4l, &m8H4l, nil, kL, &eMwfi)
 var sdbkv = f("ClientToken", &iMQq9, nil, nil, ks, &edbkv)
@@ -3917,7 +4054,7 @@ var sYYYa = s(&iYYYa, &mYYYa, nil, kT, &eYYYa)
 var sTo7M = f("CheckpointToken", &iyYSS, nil, nil, ks, &eTo7M)
 var ss4RF = f("NewExecutionState", &ihzbu, &mhzbu, nil, kT, &es4RF)
 var sgPqT = s(&igPqT, &mgPqT, nil, kT, &egPqT)
-var s7Bln = f("FunctionName", &imp1b, nil, &t115, ks, &e7Bln)
+var s7Bln = f("FunctionName", &imp1b, nil, &t119, ks, &e7Bln)
 var sv6Ny = f("Name", &if0Oa, nil, nil, ks, &ev6Ny)
 var sSn7Q = f("FunctionVersion", &iVe9W, nil, nil, ks, &eSn7Q)
 var sQj8J = f("Description", &iaKgY, nil, nil, ks, &eQj8J)
@@ -4002,8 +4139,8 @@ var stPvP = f("DurableConfig", &iLTfX, &mLTfX, nil, kT, &etPvP)
 var sU0RC = f("RuntimeConfig", &ijoub, &mjoub, nil, kT, &eU0RC)
 var sx7jZ = f("AcceleratorConfig", &ixpes, &mxpes, nil, kT, &ex7jZ)
 var sMYkL = s(&iMYkL, &mMYkL, nil, kT, &eMYkL)
-var sYDWS = f("FunctionName", &i2d5E, nil, &t115, ks, &eYDWS)
-var sTdhZ = f("Qualifier", &iEVsi, nil, &t117, ks, &eTdhZ)
+var sYDWS = f("FunctionName", &i2d5E, nil, &t119, ks, &eYDWS)
+var sTdhZ = f("Qualifier", &iEVsi, nil, &t121, ks, &eTdhZ)
 var sfEGD = f("AuthType", &iQQqF, &mQQqF, nil, ke, &efEGD)
 var s3UJ1 = f("Cors", &ivTm9, &mvTm9, nil, kT, &e3UJ1)
 var s2Asp = f("InvokeMode", &iwyPx, &mwyPx, nil, ke, &e2Asp)
@@ -4030,38 +4167,38 @@ var siY1b = f("LastUpdateStatus", &iGPmR, &mGPmR, nil, ke, &eiY1b)
 var s8jOF = f("LastUpdateStatusReason", &ijGT4, nil, nil, ks, &e8jOF)
 var s69n3 = f("LastUpdateStatusReasonCode", &iLdgL, &mLdgL, nil, ke, &e69n3)
 var sfJne = s(&ifJne, &mfJne, nil, kT, &efJne)
-var sUty7 = f("FunctionName", &imp1b, nil, &t115, ks, &eUty7)
-var s1iIQ = f("Name", &if0Oa, nil, &t115, ks, &e1iIQ)
+var sUty7 = f("FunctionName", &imp1b, nil, &t119, ks, &eUty7)
+var s1iIQ = f("Name", &if0Oa, nil, &t119, ks, &e1iIQ)
 var sK1P8 = s(&iK1P8, &mK1P8, nil, kT, &eK1P8)
-var s9jxv = f("CapacityProviderName", &iGfJV, nil, &t115, ks, &e9jxv)
+var s9jxv = f("CapacityProviderName", &iGfJV, nil, &t119, ks, &e9jxv)
 var sG2Eu = s(&iG2Eu, &mG2Eu, nil, kT, &eG2Eu)
 var sdVgO = f("CapacityProvider", &i54qy, &m54qy, nil, kT, &edVgO)
 var sHlnG = s(&iHlnG, &mHlnG, nil, kT, &eHlnG)
-var scG8m = f("CodeSigningConfigArn", &ihbMB, nil, &t115, ks, &ecG8m)
+var scG8m = f("CodeSigningConfigArn", &ihbMB, nil, &t119, ks, &ecG8m)
 var spDAM = s(&ipDAM, nil, nil, kT, &epDAM)
 var sHPgJ = s(&iHPgJ, &mHPgJ, nil, kT, &eHPgJ)
-var sxpDk = f("DurableExecutionArn", &icSaA, nil, &t115, ks, &expDk)
+var sxpDk = f("DurableExecutionArn", &icSaA, nil, &t119, ks, &expDk)
 var sX6Nc = s(&iX6Nc, &mX6Nc, nil, kT, &eX6Nc)
 var sDDNx = f("DeletionRequestTimestamp", &iAzlu, nil, nil, kt, &eDDNx)
 var suFYa = s(&iuFYa, &muFYa, nil, kT, &euFYa)
-var sHVZ9 = f("UUID", &ihMAs, nil, &t115, ks, &eHVZ9)
+var sHVZ9 = f("UUID", &ihMAs, nil, &t119, ks, &eHVZ9)
 var sEyIa = s(&iEyIa, &mEyIa, nil, kT, &eEyIa)
-var szDl5 = f("FunctionName", &iYRVk, nil, &t115, ks, &ezDl5)
+var szDl5 = f("FunctionName", &iYRVk, nil, &t119, ks, &ezDl5)
 var sCbFu = s(&iCbFu, &mCbFu, nil, kT, &eCbFu)
-var si4pi = f("FunctionName", &imp1b, nil, &t115, ks, &ei4pi)
+var si4pi = f("FunctionName", &imp1b, nil, &t119, ks, &ei4pi)
 var snfq5 = s(&infq5, &mnfq5, nil, kT, &enfq5)
-var sjvaQ = f("FunctionName", &iYRVk, nil, &t115, ks, &ejvaQ)
-var spw1u = f("Qualifier", &i4V20, nil, &t117, ks, &epw1u)
+var sjvaQ = f("FunctionName", &iYRVk, nil, &t119, ks, &ejvaQ)
+var spw1u = f("Qualifier", &i4V20, nil, &t121, ks, &epw1u)
 var stPNj = s(&itPNj, &mtPNj, nil, kT, &etPNj)
-var sHpbH = f("FunctionName", &iYRVk, nil, &t115, ks, &eHpbH)
-var sxuZI = f("Qualifier", &i4V20, nil, &t117, ks, &exuZI)
+var sHpbH = f("FunctionName", &iYRVk, nil, &t119, ks, &eHpbH)
+var sxuZI = f("Qualifier", &i4V20, nil, &t121, ks, &exuZI)
 var sOopd = s(&iOopd, &mOopd, nil, kT, &eOopd)
-var srAy4 = f("StatusCode", &iaffA, nil, &t118, ki, &erAy4)
+var srAy4 = f("StatusCode", &iaffA, nil, &t123, ki, &erAy4)
 var sZVdK = s(&iZVdK, &mZVdK, nil, kT, &eZVdK)
-var sGrZc = f("FunctionName", &i2d5E, nil, &t115, ks, &eGrZc)
-var sDLu3 = f("Qualifier", &iEVsi, nil, &t117, ks, &eDLu3)
+var sGrZc = f("FunctionName", &i2d5E, nil, &t119, ks, &eGrZc)
+var sDLu3 = f("Qualifier", &iEVsi, nil, &t121, ks, &eDLu3)
 var sz7wA = s(&iz7wA, &mz7wA, nil, kT, &ez7wA)
-var sHNFp = f("LayerName", &iSNth, nil, &t115, ks, &eHNFp)
+var sHNFp = f("LayerName", &iSNth, nil, &t119, ks, &eHNFp)
 var sPoVD = s(&iPoVD, &mPoVD, nil, kT, &ePoVD)
 var sN8ON = f("LayerName", &iAZrC, nil, nil, ks, &eN8ON)
 var sGqws = f("LayerArn", &ijlTU, nil, nil, ks, &eGqws)
@@ -4069,47 +4206,58 @@ var s2qGs = f("Description", &iaKgY, nil, nil, ks, &e2qGs)
 var sMlaA = f("State", &ir9rh, &mr9rh, nil, ke, &eMlaA)
 var sI8jI = f("LastModified", &inIVj, nil, nil, ks, &eI8jI)
 var sJX5H = s(&iJX5H, &mJX5H, nil, kT, &eJX5H)
-var sHYE6 = f("LayerName", &iSNth, nil, &t115, ks, &eHYE6)
-var sBB20 = f("VersionNumber", &iL30z, nil, &t115, kl, &eBB20)
+var sHYE6 = f("LayerName", &iSNth, nil, &t119, ks, &eHYE6)
+var sBB20 = f("VersionNumber", &iL30z, nil, &t119, kl, &eBB20)
 var sS4BB = s(&iS4BB, &mS4BB, nil, kT, &eS4BB)
-var su6E3 = f("FunctionName", &imp1b, nil, &t115, ks, &eu6E3)
-var sllSH = f("Qualifier", &iHlmk, nil, &t117, ks, &ellSH)
+var su6E3 = f("FunctionName", &imp1b, nil, &t119, ks, &eu6E3)
+var sllSH = f("Qualifier", &iHlmk, nil, &t121, ks, &ellSH)
 var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
-var shmXI = f("ResourceArn", &i9OtZ, nil, &t115, ks, &ehmXI)
-var sBdaW = f("RevisionId", &ia6l8, nil, &t116, ks, &eBdaW)
+var shmXI = f("ResourceArn", &i9OtZ, nil, &t119, ks, &ehmXI)
+var sBdaW = f("RevisionId", &ia6l8, nil, &t120, ks, &eBdaW)
 var sYi5d = s(&iYi5d, nil, nil, kT, &eYi5d)
 var sSNyc = s(&iSNyc, &mSNyc, nil, kT, &eSNyc)
 var smSzS = f("AccountLimit", &iMhXI, &mMhXI, nil, kT, &emSzS)
 var sb2NR = f("AccountUsage", &i9kBX, &m9kBX, nil, kT, &eb2NR)
 var sBggT = s(&iBggT, &mBggT, nil, kT, &eBggT)
-var sYf4a = f("FunctionName", &imp1b, nil, &t115, ks, &eYf4a)
-var sAwpa = f("Name", &if0Oa, nil, &t115, ks, &eAwpa)
+var sYf4a = f("FunctionName", &imp1b, nil, &t119, ks, &eYf4a)
+var sAwpa = f("Name", &if0Oa, nil, &t119, ks, &eAwpa)
 var sRszR = s(&iRszR, &mRszR, nil, kT, &eRszR)
-var sX0v3 = f("CapacityProviderName", &iGfJV, nil, &t115, ks, &eX0v3)
+var sX0v3 = f("CapacityProviderName", &iGfJV, nil, &t119, ks, &eX0v3)
 var stY1E = s(&itY1E, &mtY1E, nil, kT, &etY1E)
 var siPqv = f("CapacityProvider", &i54qy, &m54qy, nil, kT, &eiPqv)
 var ssDX0 = s(&isDX0, &msDX0, nil, kT, &esDX0)
-var sCA2x = f("CodeSigningConfigArn", &ihbMB, nil, &t115, ks, &eCA2x)
+var sCA2x = f("CodeSigningConfigArn", &ihbMB, nil, &t119, ks, &eCA2x)
 var sZOCS = s(&iZOCS, &mZOCS, nil, kT, &eZOCS)
 var s3ACq = f("CodeSigningConfig", &ifys6, &mfys6, nil, kT, &e3ACq)
 var s7DOg = s(&i7DOg, &m7DOg, nil, kT, &e7DOg)
-var sa7ee = f("DurableExecutionArn", &icSaA, nil, &t115, ks, &ea7ee)
-var sNDRf = f("IncludeExecutionData", &iTuMJ, nil, &t119, kz, &eNDRf)
-var sojXy = f("MaxItems", &i76Ft, nil, &t120, ki, &eojXy)
-var srCsY = f("Marker", &iLdlk, nil, &t121, ks, &erCsY)
-var sQ1lK = f("ReverseOrder", &iXavH, nil, &t122, kz, &eQ1lK)
+var sa7ee = f("DurableExecutionArn", &icSaA, nil, &t119, ks, &ea7ee)
+var sNDRf = f("IncludeExecutionData", &iTuMJ, nil, &t124, kz, &eNDRf)
+var sojXy = f("MaxItems", &i76Ft, nil, &t125, ki, &eojXy)
+var srCsY = f("Marker", &iLdlk, nil, &t126, ks, &erCsY)
+var sQ1lK = f("ReverseOrder", &iXavH, nil, &t127, kz, &eQ1lK)
 var sHyx6 = s(&iHyx6, &mHyx6, nil, kT, &eHyx6)
 var sf00D = f("Events", &izw7a, &mzw7a, nil, kL, &ef00D)
 var s7Ttq = f("NextMarker", &iLdlk, nil, nil, ks, &e7Ttq)
 var sfbU4 = s(&ifbU4, &mfbU4, nil, kT, &efbU4)
-var sy84a = f("DurableExecutionArn", &icSaA, nil, &t115, ks, &ey84a)
-var sKFBZ = f("IncludeExecutionData", &iTuMJ, nil, &t119, kz, &eKFBZ)
+var sy84a = f("DurableExecutionArn", &icSaA, nil, &t119, ks, &ey84a)
+var sKFBZ = f("IncludeExecutionData", &iTuMJ, nil, &t124, kz, &eKFBZ)
+var sbfdK = s(&ibfdK, &mbfdK, nil, kT, &ebfdK)
+var seaJ5 = f("FunctionName", &iYRVk, nil, &t119, ks, &eeaJ5)
+var spABM = f("JobId", &i9fDN, nil, &t122, ks, &epABM)
+var s9T86 = s(&i9T86, &m9T86, nil, kT, &e9T86)
+var s4nkb = f("JobId", &i9fDN, nil, nil, ks, &e4nkb)
+var sntj1 = f("JobStatus", &iVMLe, &mVMLe, nil, ke, &entj1)
+var s6Rms = f("JobType", &isQ1w, &msQ1w, nil, ke, &e6Rms)
+var svQvP = f("StartTimestamp", &i7dR4, nil, nil, kt, &evQvP)
+var sb5eG = f("EndTimestamp", &i7dR4, nil, nil, kt, &eb5eG)
+var sBRYc = f("FailureReason", &i9PO8, nil, nil, ks, &eBRYc)
+var scOAK = f("StopDurableExecutionsByFunctionDetails", &i1S0x, &m1S0x, nil, kT, &ecOAK)
 var sAiOF = s(&iAiOF, &mAiOF, nil, kT, &eAiOF)
 var sGsB2 = f("DurableExecutionArn", &icSaA, nil, nil, ks, &eGsB2)
 var szf33 = f("DurableExecutionName", &iuNQR, nil, nil, ks, &ezf33)
 var si5Qs = f("FunctionArn", &iz192, nil, nil, ks, &ei5Qs)
-var sckgX = f("InputPayload", &ibuQ4, nil, &t99, ks, &eckgX)
-var snW1p = f("Result", &iZ2Ce, nil, &t99, ks, &enW1p)
+var sckgX = f("InputPayload", &ibuQ4, nil, &t103, ks, &eckgX)
+var snW1p = f("Result", &iZ2Ce, nil, &t103, ks, &enW1p)
 var sKAkR = f("Error", &ip7FI, &mp7FI, nil, kT, &eKAkR)
 var sgFas = f("StartTimestamp", &iAzlu, nil, nil, kt, &egFas)
 var sbd9Q = f("Status", &i8877, &m8877, nil, ke, &ebd9Q)
@@ -4121,33 +4269,33 @@ var sIu4W = f("DurableConfig", &iLTfX, &mLTfX, nil, kT, &eIu4W)
 var sdMKC = f("PauseDetails", &iu4Wh, &mu4Wh, nil, kT, &edMKC)
 var sI9CZ = f("ExpectedExecutionTimeoutTimestamp", &iAzlu, nil, nil, kt, &eI9CZ)
 var sar4F = s(&iar4F, &mar4F, nil, kT, &ear4F)
-var sMlqs = f("DurableExecutionArn", &icSaA, nil, &t115, ks, &eMlqs)
-var svCQF = f("CheckpointToken", &iyYSS, nil, &t123, ks, &evCQF)
-var siBKe = f("Marker", &iLdlk, nil, &t121, ks, &eiBKe)
-var sLS5R = f("MaxItems", &i76Ft, nil, &t120, ki, &eLS5R)
+var sMlqs = f("DurableExecutionArn", &icSaA, nil, &t119, ks, &eMlqs)
+var svCQF = f("CheckpointToken", &iyYSS, nil, &t128, ks, &evCQF)
+var siBKe = f("Marker", &iLdlk, nil, &t126, ks, &eiBKe)
+var sLS5R = f("MaxItems", &i76Ft, nil, &t125, ki, &eLS5R)
 var s4sUC = s(&i4sUC, &m4sUC, nil, kT, &e4sUC)
 var sB784 = f("Operations", &itIVf, &mtIVf, nil, kL, &eB784)
 var sIU9X = f("NextMarker", &iLdlk, nil, nil, ks, &eIU9X)
 var sK3t1 = s(&iK3t1, &mK3t1, nil, kT, &eK3t1)
-var sJwEj = f("UUID", &ihMAs, nil, &t115, ks, &eJwEj)
+var sJwEj = f("UUID", &ihMAs, nil, &t119, ks, &eJwEj)
 var s2SF0 = s(&i2SF0, &m2SF0, nil, kT, &e2SF0)
-var sHGkW = f("FunctionName", &iYRVk, nil, &t115, ks, &eHGkW)
+var sHGkW = f("FunctionName", &iYRVk, nil, &t119, ks, &eHGkW)
 var shZKB = s(&ihZKB, &mhZKB, nil, kT, &ehZKB)
 var sWjgv = f("CodeSigningConfigArn", &ihbMB, nil, nil, ks, &eWjgv)
 var sWVO1 = f("FunctionName", &imp1b, nil, nil, ks, &eWVO1)
 var sERpG = s(&iERpG, &mERpG, nil, kT, &eERpG)
-var sD4Vf = f("FunctionName", &imp1b, nil, &t115, ks, &eD4Vf)
+var sD4Vf = f("FunctionName", &imp1b, nil, &t119, ks, &eD4Vf)
 var slQM4 = s(&ilQM4, &mlQM4, nil, kT, &elQM4)
 var suB72 = f("ReservedConcurrentExecutions", &iglbL, nil, nil, ki, &euB72)
 var sJzsu = s(&iJzsu, &mJzsu, nil, kT, &eJzsu)
-var sLeoY = f("FunctionName", &iYRVk, nil, &t115, ks, &eLeoY)
-var s6QYb = f("Qualifier", &i4V20, nil, &t117, ks, &e6QYb)
+var sLeoY = f("FunctionName", &iYRVk, nil, &t119, ks, &eLeoY)
+var s6QYb = f("Qualifier", &i4V20, nil, &t121, ks, &e6QYb)
 var syV0n = s(&iyV0n, &myV0n, nil, kT, &eyV0n)
-var sInuU = f("FunctionName", &iYRVk, nil, &t115, ks, &eInuU)
-var sMOKH = f("Qualifier", &i4V20, nil, &t117, ks, &eMOKH)
+var sInuU = f("FunctionName", &iYRVk, nil, &t119, ks, &eInuU)
+var sMOKH = f("Qualifier", &i4V20, nil, &t121, ks, &eMOKH)
 var sFZyu = s(&iFZyu, &mFZyu, nil, kT, &eFZyu)
-var sNdGu = f("FunctionName", &iYRVk, nil, &t115, ks, &eNdGu)
-var sqsSl = f("Qualifier", &i4V20, nil, &t117, ks, &eqsSl)
+var sNdGu = f("FunctionName", &iYRVk, nil, &t119, ks, &eNdGu)
+var sqsSl = f("Qualifier", &i4V20, nil, &t121, ks, &eqsSl)
 var sDzQo = s(&iDzQo, &mDzQo, nil, kT, &eDzQo)
 var sLhSQ = f("Configuration", &iRMn8, &mRMn8, nil, kT, &eLhSQ)
 var s3fe4 = f("Code", &iVWZ7, &mVWZ7, nil, kT, &e3fe4)
@@ -4155,19 +4303,19 @@ var sK1P6 = f("Tags", &ioKcR, &moKcR, nil, kM, &eK1P6)
 var sqzkI = f("TagsError", &iK5D0, &mK5D0, nil, kT, &eqzkI)
 var sQ5pu = f("Concurrency", &iAWpO, &mAWpO, nil, kT, &eQ5pu)
 var s3z7l = s(&i3z7l, &m3z7l, nil, kT, &e3z7l)
-var sPdlU = f("FunctionName", &i6mfK, nil, &t115, ks, &ePdlU)
+var sPdlU = f("FunctionName", &i6mfK, nil, &t119, ks, &ePdlU)
 var sCzAo = s(&iCzAo, &mCzAo, nil, kT, &eCzAo)
 var sZmZh = f("RecursiveLoop", &iUfOy, &mUfOy, nil, ke, &eZmZh)
 var sm2Mj = s(&im2Mj, &mm2Mj, nil, kT, &em2Mj)
-var sEt2Z = f("FunctionName", &i6mfK, nil, &t115, ks, &eEt2Z)
-var s7yx0 = f("Qualifier", &inTDV, nil, &t117, ks, &e7yx0)
+var sEt2Z = f("FunctionName", &i6mfK, nil, &t119, ks, &eEt2Z)
+var s7yx0 = f("Qualifier", &inTDV, nil, &t121, ks, &e7yx0)
 var s3iBa = s(&i3iBa, &m3iBa, nil, kT, &e3iBa)
 var sdxAe = f("FunctionArn", &iU4ni, nil, nil, ks, &edxAe)
 var sd2uB = f("AppliedFunctionScalingConfig", &iivX6, &mivX6, nil, kT, &ed2uB)
 var sNSam = f("RequestedFunctionScalingConfig", &iivX6, &mivX6, nil, kT, &eNSam)
 var sJo7N = s(&iJo7N, &mJo7N, nil, kT, &eJo7N)
-var sVZNu = f("FunctionName", &i2d5E, nil, &t115, ks, &eVZNu)
-var s7kRQ = f("Qualifier", &iEVsi, nil, &t117, ks, &e7kRQ)
+var sVZNu = f("FunctionName", &i2d5E, nil, &t119, ks, &eVZNu)
+var s7kRQ = f("Qualifier", &iEVsi, nil, &t121, ks, &e7kRQ)
 var svhpz = s(&ivhpz, &mvhpz, nil, kT, &evhpz)
 var siVWX = f("FunctionUrl", &ipedh, nil, nil, ks, &eiVWX)
 var szdDT = f("FunctionArn", &iU4ni, nil, nil, ks, &ezdDT)
@@ -4177,7 +4325,7 @@ var sHz6D = f("CreationTime", &inIVj, nil, nil, ks, &eHz6D)
 var srEJl = f("LastModifiedTime", &inIVj, nil, nil, ks, &erEJl)
 var sApDb = f("InvokeMode", &iwyPx, &mwyPx, nil, ke, &eApDb)
 var sBdRn = s(&iBdRn, &mBdRn, nil, kT, &eBdRn)
-var sjFnv = f("LayerName", &iSNth, nil, &t115, ks, &ejFnv)
+var sjFnv = f("LayerName", &iSNth, nil, &t119, ks, &ejFnv)
 var sl1Bk = s(&il1Bk, &ml1Bk, nil, kT, &el1Bk)
 var si3RU = f("LayerName", &iAZrC, nil, nil, ks, &ei3RU)
 var sskyX = f("LayerArn", &ijlTU, nil, nil, ks, &eskyX)
@@ -4190,7 +4338,7 @@ var sTLiU = f("LastUpdateStatus", &iGPmR, &mGPmR, nil, ke, &eTLiU)
 var s4G3y = f("LastUpdateStatusReason", &ijGT4, nil, nil, ks, &e4G3y)
 var sMwCv = f("LastUpdateStatusReasonCode", &iLdgL, &mLdgL, nil, ke, &eMwCv)
 var sRJTS = s(&iRJTS, &mRJTS, nil, kT, &eRJTS)
-var shuOG = f("Arn", &iPMJB, nil, &t124, ks, &ehuOG)
+var shuOG = f("Arn", &iPMJB, nil, &t129, ks, &ehuOG)
 var sJoBZ = s(&iJoBZ, &mJoBZ, nil, kT, &eJoBZ)
 var sapKQ = f("Content", &ipdHr, &mpdHr, nil, kT, &eapKQ)
 var sQHfr = f("LayerArn", &ijlTU, nil, nil, ks, &eQHfr)
@@ -4202,23 +4350,23 @@ var sBX9Q = f("CompatibleArchitectures", &iF6NI, &mF6NI, nil, kL, &eBX9Q)
 var sW5SW = f("CompatibleRuntimes", &ipcKX, &mpcKX, nil, kL, &eW5SW)
 var srMQd = f("LicenseInfo", &iYnSd, nil, nil, ks, &erMQd)
 var sB00D = s(&iB00D, &mB00D, nil, kT, &eB00D)
-var sVa8m = f("LayerName", &iSNth, nil, &t115, ks, &eVa8m)
-var sw7MM = f("VersionNumber", &iL30z, nil, &t115, kl, &ew7MM)
+var sVa8m = f("LayerName", &iSNth, nil, &t119, ks, &eVa8m)
+var sw7MM = f("VersionNumber", &iL30z, nil, &t119, kl, &ew7MM)
 var sBysl = s(&iBysl, &mBysl, nil, kT, &eBysl)
-var sMxKs = f("LayerName", &iSNth, nil, &t115, ks, &eMxKs)
-var sABET = f("VersionNumber", &iL30z, nil, &t115, kl, &eABET)
+var sMxKs = f("LayerName", &iSNth, nil, &t119, ks, &eMxKs)
+var sABET = f("VersionNumber", &iL30z, nil, &t119, kl, &eABET)
 var sF2mP = s(&iF2mP, &mF2mP, nil, kT, &eF2mP)
 var sefi4 = f("Policy", &iLdlk, nil, nil, ks, &eefi4)
 var s88Ib = f("RevisionId", &iLdlk, nil, nil, ks, &e88Ib)
 var s1fJt = s(&i1fJt, &m1fJt, nil, kT, &e1fJt)
-var sTIUw = f("FunctionName", &iYRVk, nil, &t115, ks, &eTIUw)
-var sayAo = f("Qualifier", &i4V20, nil, &t117, ks, &eayAo)
+var sTIUw = f("FunctionName", &iYRVk, nil, &t119, ks, &eTIUw)
+var sayAo = f("Qualifier", &i4V20, nil, &t121, ks, &eayAo)
 var sUChj = s(&iUChj, &mUChj, nil, kT, &eUChj)
 var s4tCZ = f("Policy", &iLdlk, nil, nil, ks, &e4tCZ)
 var so63E = f("RevisionId", &iLdlk, nil, nil, ks, &eo63E)
 var seK3Q = s(&ieK3Q, &meK3Q, nil, kT, &eeK3Q)
-var srJjI = f("FunctionName", &imp1b, nil, &t115, ks, &erJjI)
-var scbMn = f("Qualifier", &iHlmk, nil, &t117, ks, &ecbMn)
+var srJjI = f("FunctionName", &imp1b, nil, &t119, ks, &erJjI)
+var scbMn = f("Qualifier", &iHlmk, nil, &t121, ks, &ecbMn)
 var sSDQ5 = s(&iSDQ5, &mSDQ5, nil, kT, &eSDQ5)
 var sbrEt = f("RequestedProvisionedConcurrentExecutions", &i3j1L, nil, nil, ki, &ebrEt)
 var s8v93 = f("AvailableProvisionedConcurrentExecutions", &i1bn6, nil, nil, ki, &e8v93)
@@ -4227,174 +4375,185 @@ var sbVgy = f("Status", &iF1OA, &mF1OA, nil, ke, &ebVgy)
 var sNtiF = f("StatusReason", &iLdlk, nil, nil, ks, &eNtiF)
 var s7JuO = f("LastModified", &inIVj, nil, nil, ks, &e7JuO)
 var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
-var sscNp = f("ResourceArn", &i9OtZ, nil, &t115, ks, &escNp)
+var sscNp = f("ResourceArn", &i9OtZ, nil, &t119, ks, &escNp)
 var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
 var stb1S = f("Policy", &iWtiW, nil, nil, ks, &etb1S)
 var swiEO = f("RevisionId", &ia6l8, nil, nil, ks, &ewiEO)
 var s4elB = s(&i4elB, &m4elB, nil, kT, &e4elB)
-var solQi = f("FunctionName", &iYRVk, nil, &t115, ks, &eolQi)
-var sTEED = f("Qualifier", &i4V20, nil, &t117, ks, &eTEED)
+var solQi = f("FunctionName", &iYRVk, nil, &t119, ks, &eolQi)
+var sTEED = f("Qualifier", &i4V20, nil, &t121, ks, &eTEED)
 var scASa = s(&icASa, &mcASa, nil, kT, &ecASa)
 var s7POD = f("UpdateRuntimeOn", &iAWpg, &mAWpg, nil, ke, &e7POD)
 var sSUjx = f("FunctionArn", &iz192, nil, nil, ks, &eSUjx)
 var sxVUW = f("RuntimeVersionArn", &i036N, nil, nil, ks, &exVUW)
 var shePo = s(&ihePo, &mhePo, nil, kT, &ehePo)
-var sNBvY = f("FunctionName", &iYRVk, nil, &t115, ks, &eNBvY)
-var sx06r = f("InvokeArgs", &iHSE7, nil, &t125, kb, &ex06r)
+var sNBvY = f("FunctionName", &iYRVk, nil, &t119, ks, &eNBvY)
+var sx06r = f("InvokeArgs", &iHSE7, nil, &t130, kb, &ex06r)
 var szcyR = s(&izcyR, &mzcyR, nil, kT, &ezcyR)
-var sUnrE = f("Status", &ilpi3, nil, &t118, ki, &eUnrE)
+var sUnrE = f("Status", &ilpi3, nil, &t123, ki, &eUnrE)
 var sGbsM = s(&iGbsM, &mGbsM, nil, kT, &eGbsM)
-var smAto = f("FunctionName", &iYRVk, nil, &t115, ks, &emAto)
-var suCWH = f("InvocationType", &iJtYz, &mJtYz, &t126, ke, &euCWH)
-var sCult = f("LogType", &iRHSF, &mRHSF, &t127, ke, &eCult)
-var sPHEb = f("ClientContext", &iLdlk, nil, &t128, ks, &ePHEb)
-var sD0q9 = f("DurableExecutionName", &iuNQR, nil, &t129, ks, &eD0q9)
-var swaGd = f("Payload", &iI5ZS, nil, &t130, kb, &ewaGd)
-var sm6D1 = f("Qualifier", &i4V20, nil, &t117, ks, &em6D1)
-var s3x6T = f("TenantId", &iJ6lH, nil, &t131, ks, &e3x6T)
+var smAto = f("FunctionName", &iYRVk, nil, &t119, ks, &emAto)
+var suCWH = f("InvocationType", &iJtYz, &mJtYz, &t131, ke, &euCWH)
+var sCult = f("LogType", &iRHSF, &mRHSF, &t132, ke, &eCult)
+var sPHEb = f("ClientContext", &iLdlk, nil, &t133, ks, &ePHEb)
+var sD0q9 = f("DurableExecutionName", &iuNQR, nil, &t134, ks, &eD0q9)
+var swaGd = f("Payload", &iI5ZS, nil, &t135, kb, &ewaGd)
+var sm6D1 = f("Qualifier", &i4V20, nil, &t121, ks, &em6D1)
+var s3x6T = f("TenantId", &iJ6lH, nil, &t136, ks, &e3x6T)
 var sPpB9 = s(&iPpB9, &mPpB9, nil, kT, &ePpB9)
-var sWYS5 = f("StatusCode", &iaffA, nil, &t118, ki, &eWYS5)
-var s6UZJ = f("FunctionError", &iLdlk, nil, &t132, ks, &e6UZJ)
-var sV0TP = f("LogResult", &iLdlk, nil, &t133, ks, &eV0TP)
-var sba5e = f("Payload", &iI5ZS, nil, &t130, kb, &eba5e)
-var sabih = f("ExecutedVersion", &io6Dg, nil, &t134, ks, &eabih)
-var sa0ZA = f("DurableExecutionArn", &icSaA, nil, &t135, ks, &ea0ZA)
+var sWYS5 = f("StatusCode", &iaffA, nil, &t123, ki, &eWYS5)
+var s6UZJ = f("FunctionError", &iLdlk, nil, &t137, ks, &e6UZJ)
+var sV0TP = f("LogResult", &iLdlk, nil, &t138, ks, &eV0TP)
+var sba5e = f("Payload", &iI5ZS, nil, &t135, kb, &eba5e)
+var sabih = f("ExecutedVersion", &io6Dg, nil, &t139, ks, &eabih)
+var sa0ZA = f("DurableExecutionArn", &icSaA, nil, &t140, ks, &ea0ZA)
 var s8Rmo = s(&i8Rmo, &m8Rmo, nil, kT, &e8Rmo)
-var sV8vP = f("FunctionName", &iYRVk, nil, &t115, ks, &eV8vP)
-var s40A1 = f("LogType", &iRHSF, &mRHSF, &t127, ke, &e40A1)
-var s1O3I = f("ClientContext", &iLdlk, nil, &t128, ks, &e1O3I)
-var s9GLa = f("Qualifier", &i4V20, nil, &t117, ks, &e9GLa)
-var slNZD = f("Payload", &iI5ZS, nil, &t130, kb, &elNZD)
-var sTpMF = f("TenantId", &iJ6lH, nil, &t131, ks, &eTpMF)
-var sRYrZ = f("InvocationType", &iDPfp, &mDPfp, &t126, ke, &eRYrZ)
+var sV8vP = f("FunctionName", &iYRVk, nil, &t119, ks, &eV8vP)
+var s40A1 = f("LogType", &iRHSF, &mRHSF, &t132, ke, &e40A1)
+var s1O3I = f("ClientContext", &iLdlk, nil, &t133, ks, &e1O3I)
+var s9GLa = f("Qualifier", &i4V20, nil, &t121, ks, &e9GLa)
+var slNZD = f("Payload", &iI5ZS, nil, &t135, kb, &elNZD)
+var sTpMF = f("TenantId", &iJ6lH, nil, &t136, ks, &eTpMF)
+var sRYrZ = f("InvocationType", &iDPfp, &mDPfp, &t131, ke, &eRYrZ)
 var szh9b = s(&izh9b, &mzh9b, nil, kT, &ezh9b)
-var sjLM3 = f("StatusCode", &iaffA, nil, &t118, ki, &ejLM3)
-var sKV8H = f("ExecutedVersion", &io6Dg, nil, &t134, ks, &eKV8H)
-var ssEU0 = f("EventStream", &ivSqF, &mvSqF, &t125, kU, &esEU0)
-var s2Tdk = f("ResponseStreamContentType", &iLdlk, nil, &t136, ks, &e2Tdk)
+var sjLM3 = f("StatusCode", &iaffA, nil, &t123, ki, &ejLM3)
+var sKV8H = f("ExecutedVersion", &io6Dg, nil, &t139, ks, &eKV8H)
+var ssEU0 = f("EventStream", &ivSqF, &mvSqF, &t130, kU, &esEU0)
+var s2Tdk = f("ResponseStreamContentType", &iLdlk, nil, &t141, ks, &e2Tdk)
 var sCC8E = s(&iCC8E, &mCC8E, nil, kT, &eCC8E)
-var sn6OI = f("FunctionName", &imp1b, nil, &t115, ks, &en6OI)
-var sTp0g = f("FunctionVersion", &iVe9W, nil, &t137, ks, &eTp0g)
-var sX87F = f("Marker", &iLdlk, nil, &t121, ks, &eX87F)
-var s7fSe = f("MaxItems", &iIABs, nil, &t120, ki, &e7fSe)
+var sn6OI = f("FunctionName", &imp1b, nil, &t119, ks, &en6OI)
+var sTp0g = f("FunctionVersion", &iVe9W, nil, &t142, ks, &eTp0g)
+var sX87F = f("Marker", &iLdlk, nil, &t126, ks, &eX87F)
+var s7fSe = f("MaxItems", &iIABs, nil, &t125, ki, &e7fSe)
 var sPOHz = s(&iPOHz, &mPOHz, nil, kT, &ePOHz)
 var so8Da = f("NextMarker", &iLdlk, nil, nil, ks, &eo8Da)
 var sElri = f("Aliases", &ifr3J, &mfr3J, nil, kL, &eElri)
 var somoA = s(&iomoA, &momoA, nil, kT, &eomoA)
-var sTjtH = f("State", &ii0yA, &mi0yA, &t138, ke, &eTjtH)
-var sPzRL = f("Marker", &iLdlk, nil, &t121, ks, &ePzRL)
-var sG1tk = f("MaxItems", &i0SDu, nil, &t120, ki, &eG1tk)
+var sTjtH = f("State", &ii0yA, &mi0yA, &t143, ke, &eTjtH)
+var sPzRL = f("Marker", &iLdlk, nil, &t126, ks, &ePzRL)
+var sG1tk = f("MaxItems", &i0SDu, nil, &t125, ki, &eG1tk)
 var sYS0G = s(&iYS0G, &mYS0G, nil, kT, &eYS0G)
 var sVKpC = f("CapacityProviders", &iipxb, &mipxb, nil, kL, &eVKpC)
 var spwaG = f("NextMarker", &iLdlk, nil, nil, ks, &epwaG)
 var sSAt5 = s(&iSAt5, &mSAt5, nil, kT, &eSAt5)
-var sjWUZ = f("Marker", &iLdlk, nil, &t121, ks, &ejWUZ)
-var sBj4u = f("MaxItems", &iIABs, nil, &t120, ki, &eBj4u)
+var sjWUZ = f("Marker", &iLdlk, nil, &t126, ks, &ejWUZ)
+var sBj4u = f("MaxItems", &iIABs, nil, &t125, ki, &eBj4u)
 var sl2PU = s(&il2PU, &ml2PU, nil, kT, &el2PU)
 var sLSyT = f("NextMarker", &iLdlk, nil, nil, ks, &eLSyT)
 var sgp1u = f("CodeSigningConfigs", &iX8Ih, &mX8Ih, nil, kL, &egp1u)
+var sPOV9 = s(&iPOV9, &mPOV9, nil, kT, &ePOV9)
+var sRqoU = f("FunctionName", &iYRVk, nil, &t119, ks, &eRqoU)
+var s0T2L = f("Qualifier", &i4V20, nil, &t121, ks, &e0T2L)
+var sij21 = f("JobStatuses", &iDft2, &mDft2, &t144, kL, &eij21)
+var s5Yns = f("JobType", &isQ1w, &msQ1w, &t145, ke, &e5Yns)
+var sm1q3 = f("DryRun", &iQ92R, nil, &t146, kz, &em1q3)
+var sxRSa = f("Marker", &iLdlk, nil, &t126, ks, &exRSa)
+var sLMTI = f("MaxItems", &ive4b, nil, &t125, ki, &eLMTI)
+var sBabb = s(&iBabb, &mBabb, nil, kT, &eBabb)
+var sEMEt = f("Jobs", &iiatz, &miatz, nil, kL, &eEMEt)
+var sH3kf = f("NextMarker", &iLdlk, nil, nil, ks, &eH3kf)
 var sFXwG = s(&iFXwG, &mFXwG, nil, kT, &eFXwG)
-var s5Wj4 = f("FunctionName", &iYRVk, nil, &t115, ks, &e5Wj4)
-var smTty = f("Qualifier", &i4V20, nil, &t117, ks, &emTty)
-var srf37 = f("DurableExecutionName", &iuNQR, nil, &t139, ks, &erf37)
-var sYfdH = f("Statuses", &iIHFF, &mIHFF, &t140, kL, &eYfdH)
-var skEUy = f("StartedAfter", &iAzlu, nil, &t141, kt, &ekEUy)
-var sDujW = f("StartedBefore", &iAzlu, nil, &t142, kt, &eDujW)
-var s4JmN = f("ReverseOrder", &iXavH, nil, &t122, kz, &e4JmN)
-var sTqcG = f("Marker", &iLdlk, nil, &t121, ks, &eTqcG)
-var sZEl0 = f("MaxItems", &i76Ft, nil, &t120, ki, &eZEl0)
+var s5Wj4 = f("FunctionName", &iYRVk, nil, &t119, ks, &e5Wj4)
+var smTty = f("Qualifier", &i4V20, nil, &t121, ks, &emTty)
+var srf37 = f("DurableExecutionName", &iuNQR, nil, &t147, ks, &erf37)
+var sYfdH = f("Statuses", &iIHFF, &mIHFF, &t148, kL, &eYfdH)
+var skEUy = f("StartedAfter", &iAzlu, nil, &t149, kt, &ekEUy)
+var sDujW = f("StartedBefore", &iAzlu, nil, &t150, kt, &eDujW)
+var s4JmN = f("ReverseOrder", &iXavH, nil, &t127, kz, &e4JmN)
+var sTqcG = f("Marker", &iLdlk, nil, &t126, ks, &eTqcG)
+var sZEl0 = f("MaxItems", &i76Ft, nil, &t125, ki, &eZEl0)
 var scDAC = s(&icDAC, &mcDAC, nil, kT, &ecDAC)
 var spodv = f("DurableExecutions", &iLuHh, &mLuHh, nil, kL, &epodv)
 var szX2F = f("NextMarker", &iLdlk, nil, nil, ks, &ezX2F)
 var sely8 = s(&iely8, &mely8, nil, kT, &eely8)
-var smTkh = f("EventSourceArn", &ic9eP, nil, &t143, ks, &emTkh)
-var sTVcK = f("FunctionName", &iYRVk, nil, &t144, ks, &eTVcK)
-var sD3SO = f("Marker", &iLdlk, nil, &t121, ks, &eD3SO)
-var sWbd1 = f("MaxItems", &iIABs, nil, &t120, ki, &eWbd1)
+var smTkh = f("EventSourceArn", &ic9eP, nil, &t151, ks, &emTkh)
+var sTVcK = f("FunctionName", &iYRVk, nil, &t152, ks, &eTVcK)
+var sD3SO = f("Marker", &iLdlk, nil, &t126, ks, &eD3SO)
+var sWbd1 = f("MaxItems", &iIABs, nil, &t125, ki, &eWbd1)
 var sDLlv = s(&iDLlv, &mDLlv, nil, kT, &eDLlv)
 var s3oM8 = f("NextMarker", &iLdlk, nil, nil, ks, &e3oM8)
 var sAOxM = f("EventSourceMappings", &iEZXb, &mEZXb, nil, kL, &eAOxM)
 var sIeVv = s(&iIeVv, &mIeVv, nil, kT, &eIeVv)
-var skHck = f("FunctionName", &iYRVk, nil, &t115, ks, &ekHck)
-var sCud5 = f("Marker", &iLdlk, nil, &t121, ks, &eCud5)
-var saMAA = f("MaxItems", &iz2j9, nil, &t120, ki, &eaMAA)
+var skHck = f("FunctionName", &iYRVk, nil, &t119, ks, &ekHck)
+var sCud5 = f("Marker", &iLdlk, nil, &t126, ks, &eCud5)
+var saMAA = f("MaxItems", &iz2j9, nil, &t125, ki, &eaMAA)
 var s19jc = s(&i19jc, &m19jc, nil, kT, &e19jc)
 var sjQZD = f("FunctionEventInvokeConfigs", &iv11X, &mv11X, nil, kL, &ejQZD)
 var sAMRk = f("NextMarker", &iLdlk, nil, nil, ks, &eAMRk)
 var sGI0g = s(&iGI0g, &mGI0g, nil, kT, &eGI0g)
-var sY6qp = f("CodeSigningConfigArn", &ihbMB, nil, &t115, ks, &eY6qp)
-var sdphm = f("Marker", &iLdlk, nil, &t121, ks, &edphm)
-var sioh7 = f("MaxItems", &iIABs, nil, &t120, ki, &eioh7)
+var sY6qp = f("CodeSigningConfigArn", &ihbMB, nil, &t119, ks, &eY6qp)
+var sdphm = f("Marker", &iLdlk, nil, &t126, ks, &edphm)
+var sioh7 = f("MaxItems", &iIABs, nil, &t125, ki, &eioh7)
 var s9akm = s(&i9akm, &m9akm, nil, kT, &e9akm)
 var s2j0X = f("NextMarker", &iLdlk, nil, nil, ks, &e2j0X)
 var slWTQ = f("FunctionArns", &ifbmF, &mfbmF, nil, kL, &elWTQ)
 var svxbd = s(&ivxbd, &mvxbd, nil, kT, &evxbd)
-var szlIC = f("MasterRegion", &i73yz, nil, &t145, ks, &ezlIC)
-var sudv9 = f("FunctionVersion", &i0sRl, &m0sRl, &t137, ke, &eudv9)
-var sdLto = f("Marker", &iLdlk, nil, &t121, ks, &edLto)
-var sn7tJ = f("MaxItems", &iIABs, nil, &t120, ki, &en7tJ)
+var szlIC = f("MasterRegion", &i73yz, nil, &t153, ks, &ezlIC)
+var sudv9 = f("FunctionVersion", &i0sRl, &m0sRl, &t142, ke, &eudv9)
+var sdLto = f("Marker", &iLdlk, nil, &t126, ks, &edLto)
+var sn7tJ = f("MaxItems", &iIABs, nil, &t125, ki, &en7tJ)
 var swQoH = s(&iwQoH, &mwQoH, nil, kT, &ewQoH)
 var ssEdI = f("NextMarker", &iLdlk, nil, nil, ks, &esEdI)
 var sRVO7 = f("Functions", &iXocz, &mXocz, nil, kL, &eRVO7)
 var sXbFp = s(&iXbFp, &mXbFp, nil, kT, &eXbFp)
-var soRi7 = f("FunctionName", &i2d5E, nil, &t115, ks, &eoRi7)
-var sBrXw = f("Marker", &iLdlk, nil, &t121, ks, &eBrXw)
-var sK5Rx = f("MaxItems", &iW6iw, nil, &t120, ki, &eK5Rx)
+var soRi7 = f("FunctionName", &i2d5E, nil, &t119, ks, &eoRi7)
+var sBrXw = f("Marker", &iLdlk, nil, &t126, ks, &eBrXw)
+var sK5Rx = f("MaxItems", &iW6iw, nil, &t125, ki, &eK5Rx)
 var sV5cw = s(&iV5cw, &mV5cw, nil, kT, &eV5cw)
 var sfcZP = f("FunctionUrlConfigs", &iWRg2, &mWRg2, nil, kL, &efcZP)
 var s6Srf = f("NextMarker", &iLdlk, nil, nil, ks, &e6Srf)
 var s8YQj = s(&i8YQj, &m8YQj, nil, kT, &e8YQj)
-var s2gdT = f("CapacityProviderName", &iGfJV, nil, &t115, ks, &e2gdT)
-var sVZw5 = f("Marker", &iLdlk, nil, &t121, ks, &eVZw5)
-var sisPG = f("MaxItems", &i0SDu, nil, &t120, ki, &eisPG)
+var s2gdT = f("CapacityProviderName", &iGfJV, nil, &t119, ks, &e2gdT)
+var sVZw5 = f("Marker", &iLdlk, nil, &t126, ks, &eVZw5)
+var sisPG = f("MaxItems", &i0SDu, nil, &t125, ki, &eisPG)
 var sGn9s = s(&iGn9s, &mGn9s, nil, kT, &eGn9s)
 var sH9bl = f("CapacityProviderArn", &ihHwQ, nil, nil, ks, &eH9bl)
 var sSULu = f("FunctionVersions", &iTFkc, &mTFkc, nil, kL, &eSULu)
 var skfZr = f("NextMarker", &iLdlk, nil, nil, ks, &ekfZr)
 var sOURj = s(&iOURj, &mOURj, nil, kT, &eOURj)
-var sDbM7 = f("CompatibleArchitecture", &iAMbd, &mAMbd, &t146, ke, &eDbM7)
-var srIzN = f("CompatibleRuntime", &iqmWL, &mqmWL, &t147, ke, &erIzN)
-var sEmPA = f("Marker", &iLdlk, nil, &t121, ks, &eEmPA)
-var sRICH = f("MaxItems", &ixSMZ, nil, &t120, ki, &eRICH)
-var s10ho = f("States", &iysIw, &mysIw, &t148, kL, &e10ho)
+var sDbM7 = f("CompatibleArchitecture", &iAMbd, &mAMbd, &t154, ke, &eDbM7)
+var srIzN = f("CompatibleRuntime", &iqmWL, &mqmWL, &t155, ke, &erIzN)
+var sEmPA = f("Marker", &iLdlk, nil, &t126, ks, &eEmPA)
+var sRICH = f("MaxItems", &ixSMZ, nil, &t125, ki, &eRICH)
+var s10ho = f("States", &iysIw, &mysIw, &t156, kL, &e10ho)
 var sn7m0 = s(&in7m0, &mn7m0, nil, kT, &en7m0)
 var sdLzX = f("NextMarker", &iLdlk, nil, nil, ks, &edLzX)
 var sb0jQ = f("Layers", &isomB, &msomB, nil, kL, &eb0jQ)
 var sQmq9 = s(&iQmq9, &mQmq9, nil, kT, &eQmq9)
-var sVtUN = f("CompatibleArchitecture", &iAMbd, &mAMbd, &t146, ke, &eVtUN)
-var sI5D8 = f("CompatibleRuntime", &iqmWL, &mqmWL, &t147, ke, &eI5D8)
-var sKyY4 = f("LayerName", &iSNth, nil, &t115, ks, &eKyY4)
-var s2DJT = f("Marker", &iLdlk, nil, &t121, ks, &e2DJT)
-var szY3u = f("MaxItems", &ixSMZ, nil, &t120, ki, &ezY3u)
+var sVtUN = f("CompatibleArchitecture", &iAMbd, &mAMbd, &t154, ke, &eVtUN)
+var sI5D8 = f("CompatibleRuntime", &iqmWL, &mqmWL, &t155, ke, &eI5D8)
+var sKyY4 = f("LayerName", &iSNth, nil, &t119, ks, &eKyY4)
+var s2DJT = f("Marker", &iLdlk, nil, &t126, ks, &e2DJT)
+var szY3u = f("MaxItems", &ixSMZ, nil, &t125, ki, &ezY3u)
 var sFgy6 = s(&iFgy6, &mFgy6, nil, kT, &eFgy6)
 var scmzh = f("NextMarker", &iLdlk, nil, nil, ks, &ecmzh)
 var soJAz = f("LayerVersions", &iCVgv, &mCVgv, nil, kL, &eoJAz)
 var sq7Q6 = s(&iq7Q6, &mq7Q6, nil, kT, &eq7Q6)
-var sYkeS = f("FunctionName", &imp1b, nil, &t115, ks, &eYkeS)
-var sTM0Z = f("Marker", &iLdlk, nil, &t121, ks, &eTM0Z)
-var sUNu4 = f("MaxItems", &iGBbb, nil, &t120, ki, &eUNu4)
+var sYkeS = f("FunctionName", &imp1b, nil, &t119, ks, &eYkeS)
+var sTM0Z = f("Marker", &iLdlk, nil, &t126, ks, &eTM0Z)
+var sUNu4 = f("MaxItems", &iGBbb, nil, &t125, ki, &eUNu4)
 var sunkc = s(&iunkc, &munkc, nil, kT, &eunkc)
 var syxko = f("ProvisionedConcurrencyConfigs", &iyh35, &myh35, nil, kL, &eyxko)
 var s3Cnb = f("NextMarker", &iLdlk, nil, nil, ks, &e3Cnb)
 var spODk = s(&ipODk, &mpODk, nil, kT, &epODk)
-var sNkSc = f("Resource", &iJIb0, nil, &t115, ks, &eNkSc)
+var sNkSc = f("Resource", &iJIb0, nil, &t119, ks, &eNkSc)
 var sxbUj = s(&ixbUj, &mxbUj, nil, kT, &exbUj)
 var sAtX6 = f("Tags", &ioKcR, &moKcR, nil, kM, &eAtX6)
 var s8ldX = s(&i8ldX, &m8ldX, nil, kT, &e8ldX)
-var sbyXM = f("FunctionName", &iYRVk, nil, &t115, ks, &ebyXM)
-var ssrYn = f("Marker", &iLdlk, nil, &t121, ks, &esrYn)
-var sZWEE = f("MaxItems", &iIABs, nil, &t120, ki, &eZWEE)
+var sbyXM = f("FunctionName", &iYRVk, nil, &t119, ks, &ebyXM)
+var ssrYn = f("Marker", &iLdlk, nil, &t126, ks, &esrYn)
+var sZWEE = f("MaxItems", &iIABs, nil, &t125, ki, &eZWEE)
 var sdiUl = s(&idiUl, &mdiUl, nil, kT, &ediUl)
 var sAS71 = f("NextMarker", &iLdlk, nil, nil, ks, &eAS71)
 var steGE = f("Versions", &iXocz, &mXocz, nil, kL, &eteGE)
 var sDGHK = s(&iDGHK, &mDGHK, nil, kT, &eDGHK)
-var sOIOL = f("DurableExecutionArn", &icSaA, nil, &t115, ks, &eOIOL)
+var sOIOL = f("DurableExecutionArn", &icSaA, nil, &t119, ks, &eOIOL)
 var soRbs = f("ClientToken", &iMQq9, nil, nil, ks, &eoRbs)
-var sQsbE = f("Reason", &iPK4R, nil, &t99, ks, &eQsbE)
+var sQsbE = f("Reason", &iPK4R, nil, &t103, ks, &eQsbE)
 var sppss = f("ExecutionTimeoutPaused", &iBQbW, nil, nil, kz, &eppss)
 var sstvN = s(&istvN, nil, nil, kT, &estvN)
 var sWT1o = s(&iWT1o, &mWT1o, nil, kT, &eWT1o)
-var s46Xq = f("LayerName", &iSNth, nil, &t115, ks, &e46Xq)
+var s46Xq = f("LayerName", &iSNth, nil, &t119, ks, &e46Xq)
 var skpUz = f("Description", &iaKgY, nil, nil, ks, &ekpUz)
 var sXed9 = f("Content", &iCsfR, &mCsfR, nil, kT, &eXed9)
 var sgTfG = f("CompatibleArchitectures", &iF6NI, &mF6NI, nil, kL, &egTfG)
@@ -4411,40 +4570,40 @@ var s9FTp = f("CompatibleArchitectures", &iF6NI, &mF6NI, nil, kL, &e9FTp)
 var s7tcz = f("CompatibleRuntimes", &ipcKX, &mpcKX, nil, kL, &e7tcz)
 var srdlN = f("LicenseInfo", &iYnSd, nil, nil, ks, &erdlN)
 var sYkJ4 = s(&iYkJ4, &mYkJ4, nil, kT, &eYkJ4)
-var sm241 = f("FunctionName", &imp1b, nil, &t115, ks, &em241)
+var sm241 = f("FunctionName", &imp1b, nil, &t119, ks, &em241)
 var sCKgN = f("CodeSha256", &iLdlk, nil, nil, ks, &eCKgN)
 var s3I1R = f("Description", &iaKgY, nil, nil, ks, &e3I1R)
 var sQxs7 = f("RevisionId", &iLdlk, nil, nil, ks, &eQxs7)
 var s74z0 = f("PublishTo", &inws0, &mnws0, nil, ke, &e74z0)
 var sVIGG = s(&iVIGG, &mVIGG, nil, kT, &eVIGG)
 var sAji5 = f("CodeSigningConfigArn", &ihbMB, nil, nil, ks, &eAji5)
-var s4JLm = f("FunctionName", &iYRVk, nil, &t115, ks, &e4JLm)
+var s4JLm = f("FunctionName", &iYRVk, nil, &t119, ks, &e4JLm)
 var so03i = s(&io03i, &mo03i, nil, kT, &eo03i)
 var sUjnO = f("CodeSigningConfigArn", &ihbMB, nil, nil, ks, &eUjnO)
 var s2fH9 = f("FunctionName", &imp1b, nil, nil, ks, &e2fH9)
 var s012w = s(&i012w, &m012w, nil, kT, &e012w)
-var s7ra5 = f("FunctionName", &imp1b, nil, &t115, ks, &e7ra5)
+var s7ra5 = f("FunctionName", &imp1b, nil, &t119, ks, &e7ra5)
 var sVB1G = f("ReservedConcurrentExecutions", &iglbL, nil, nil, ki, &eVB1G)
 var saYvA = s(&iaYvA, &maYvA, nil, kT, &eaYvA)
-var sgyYY = f("FunctionName", &iYRVk, nil, &t115, ks, &egyYY)
-var sLWDv = f("Qualifier", &i4V20, nil, &t117, ks, &eLWDv)
+var sgyYY = f("FunctionName", &iYRVk, nil, &t119, ks, &egyYY)
+var sLWDv = f("Qualifier", &i4V20, nil, &t121, ks, &eLWDv)
 var sHvUJ = f("MaximumRetryAttempts", &ijzbV, nil, nil, ki, &eHvUJ)
 var s7o1V = f("MaximumEventAgeInSeconds", &iuCCz, nil, nil, ki, &e7o1V)
 var sX9g7 = f("DestinationConfig", &iAnBx, &mAnBx, nil, kT, &eX9g7)
 var sPLZJ = s(&iPLZJ, &mPLZJ, nil, kT, &ePLZJ)
-var scgRM = f("FunctionName", &i6mfK, nil, &t115, ks, &ecgRM)
+var scgRM = f("FunctionName", &i6mfK, nil, &t119, ks, &ecgRM)
 var spn68 = f("RecursiveLoop", &iUfOy, &mUfOy, nil, ke, &epn68)
 var sg6VG = s(&ig6VG, &mg6VG, nil, kT, &eg6VG)
 var s7Pjt = f("RecursiveLoop", &iUfOy, &mUfOy, nil, ke, &e7Pjt)
 var sZrCG = s(&iZrCG, &mZrCG, nil, kT, &eZrCG)
-var sPTa5 = f("FunctionName", &i6mfK, nil, &t115, ks, &ePTa5)
-var seiJw = f("Qualifier", &inTDV, nil, &t117, ks, &eeiJw)
+var sPTa5 = f("FunctionName", &i6mfK, nil, &t119, ks, &ePTa5)
+var seiJw = f("Qualifier", &inTDV, nil, &t121, ks, &eeiJw)
 var s270L = f("FunctionScalingConfig", &iivX6, &mivX6, nil, kT, &e270L)
 var s7kF7 = s(&i7kF7, &m7kF7, nil, kT, &e7kF7)
 var snV4s = f("FunctionState", &iinni, &minni, nil, ke, &enV4s)
 var sV1gv = s(&iV1gv, &mV1gv, nil, kT, &eV1gv)
-var sMHwY = f("FunctionName", &imp1b, nil, &t115, ks, &eMHwY)
-var sSQsz = f("Qualifier", &iHlmk, nil, &t117, ks, &eSQsz)
+var sMHwY = f("FunctionName", &imp1b, nil, &t119, ks, &eMHwY)
+var sSQsz = f("Qualifier", &iHlmk, nil, &t121, ks, &eSQsz)
 var snlrl = f("ProvisionedConcurrentExecutions", &i3j1L, nil, nil, ki, &enlrl)
 var sCGYZ = s(&iCGYZ, &mCGYZ, nil, kT, &eCGYZ)
 var stosC = f("RequestedProvisionedConcurrentExecutions", &i3j1L, nil, nil, ki, &etosC)
@@ -4454,15 +4613,15 @@ var siFLJ = f("Status", &iF1OA, &mF1OA, nil, ke, &eiFLJ)
 var sol4J = f("StatusReason", &iLdlk, nil, nil, ks, &eol4J)
 var sS2ez = f("LastModified", &inIVj, nil, nil, ks, &eS2ez)
 var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
-var sInC0 = f("ResourceArn", &i9OtZ, nil, &t115, ks, &eInC0)
+var sInC0 = f("ResourceArn", &i9OtZ, nil, &t119, ks, &eInC0)
 var sIJpK = f("Policy", &iWtiW, nil, nil, ks, &eIJpK)
 var sifTA = f("RevisionId", &ia6l8, nil, nil, ks, &eifTA)
 var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
 var sQUBY = f("Policy", &iWtiW, nil, nil, ks, &eQUBY)
 var seHmV = f("RevisionId", &ia6l8, nil, nil, ks, &eeHmV)
 var s7d5A = s(&i7d5A, &m7d5A, nil, kT, &e7d5A)
-var sKuch = f("FunctionName", &iYRVk, nil, &t115, ks, &eKuch)
-var sFiNK = f("Qualifier", &i4V20, nil, &t117, ks, &eFiNK)
+var sKuch = f("FunctionName", &iYRVk, nil, &t119, ks, &eKuch)
+var sFiNK = f("Qualifier", &i4V20, nil, &t121, ks, &eFiNK)
 var sQhzq = f("UpdateRuntimeOn", &iAWpg, &mAWpg, nil, ke, &eQhzq)
 var sfYES = f("RuntimeVersionArn", &i036N, nil, nil, ks, &efYES)
 var sOzmy = s(&iOzmy, &mOzmy, nil, kT, &eOzmy)
@@ -4470,65 +4629,77 @@ var swgw0 = f("UpdateRuntimeOn", &iAWpg, &mAWpg, nil, ke, &ewgw0)
 var szzc1 = f("FunctionArn", &iU4ni, nil, nil, ks, &ezzc1)
 var sbrYX = f("RuntimeVersionArn", &i036N, nil, nil, ks, &ebrYX)
 var sBJxM = s(&iBJxM, &mBJxM, nil, kT, &eBJxM)
-var s0XfA = f("LayerName", &iSNth, nil, &t115, ks, &e0XfA)
-var s7zT9 = f("VersionNumber", &iL30z, nil, &t115, kl, &e7zT9)
-var sb8f3 = f("StatementId", &icaG8, nil, &t115, ks, &eb8f3)
-var seqEg = f("RevisionId", &iLdlk, nil, &t116, ks, &eeqEg)
+var s0XfA = f("LayerName", &iSNth, nil, &t119, ks, &e0XfA)
+var s7zT9 = f("VersionNumber", &iL30z, nil, &t119, kl, &e7zT9)
+var sb8f3 = f("StatementId", &icaG8, nil, &t119, ks, &eb8f3)
+var seqEg = f("RevisionId", &iLdlk, nil, &t120, ks, &eeqEg)
 var sq3VV = s(&iq3VV, &mq3VV, nil, kT, &eq3VV)
-var sXJ6c = f("FunctionName", &iYRVk, nil, &t115, ks, &eXJ6c)
-var sScVh = f("StatementId", &iNRwJ, nil, &t115, ks, &eScVh)
-var sXiex = f("Qualifier", &i4V20, nil, &t117, ks, &eXiex)
-var sEmux = f("RevisionId", &iLdlk, nil, &t116, ks, &eEmux)
+var sXJ6c = f("FunctionName", &iYRVk, nil, &t119, ks, &eXJ6c)
+var sScVh = f("StatementId", &iNRwJ, nil, &t119, ks, &eScVh)
+var sXiex = f("Qualifier", &i4V20, nil, &t121, ks, &eXiex)
+var sEmux = f("RevisionId", &iLdlk, nil, &t120, ks, &eEmux)
 var s0LtS = s(&i0LtS, &m0LtS, nil, kT, &e0LtS)
-var sqr8j = f("DurableExecutionArn", &icSaA, nil, &t115, ks, &eqr8j)
+var sqr8j = f("DurableExecutionArn", &icSaA, nil, &t119, ks, &eqr8j)
 var sWqy0 = f("ClientToken", &iMQq9, nil, nil, ks, &eWqy0)
-var s9aCT = f("Reason", &iNV8x, nil, &t99, ks, &e9aCT)
+var s9aCT = f("Reason", &iNV8x, nil, &t103, ks, &e9aCT)
 var sZs50 = s(&iZs50, nil, nil, kT, &eZs50)
 var sHtVc = s(&iHtVc, &mHtVc, nil, kT, &eHtVc)
-var s6Kna = f("CallbackId", &iQIJV, nil, &t115, ks, &e6Kna)
-var slphd = f("Error", &ip7FI, &mp7FI, &t149, kT, &elphd)
+var s6Kna = f("CallbackId", &iQIJV, nil, &t119, ks, &e6Kna)
+var slphd = f("Error", &ip7FI, &mp7FI, &t157, kT, &elphd)
 var sHiDF = s(&iHiDF, nil, nil, kT, &eHiDF)
 var sKrFf = s(&iKrFf, &mKrFf, nil, kT, &eKrFf)
-var s8m71 = f("CallbackId", &iQIJV, nil, &t115, ks, &e8m71)
+var s8m71 = f("CallbackId", &iQIJV, nil, &t119, ks, &e8m71)
 var sk4jU = s(&ik4jU, nil, nil, kT, &ek4jU)
 var sRpq7 = s(&iRpq7, &mRpq7, nil, kT, &eRpq7)
-var sacoA = f("CallbackId", &iQIJV, nil, &t115, ks, &eacoA)
-var sC58T = f("Result", &inldc, nil, &t130, kb, &eC58T)
+var sacoA = f("CallbackId", &iQIJV, nil, &t119, ks, &eacoA)
+var sC58T = f("Result", &inldc, nil, &t135, kb, &eC58T)
 var s64mh = s(&i64mh, nil, nil, kT, &e64mh)
 var s2LG4 = s(&i2LG4, &m2LG4, nil, kT, &e2LG4)
-var sz3Is = f("DurableExecutionArn", &icSaA, nil, &t115, ks, &ez3Is)
-var s8CUW = f("Error", &ip7FI, &mp7FI, &t149, kT, &e8CUW)
+var sz3Is = f("DurableExecutionArn", &icSaA, nil, &t119, ks, &ez3Is)
+var s8CUW = f("Error", &ip7FI, &mp7FI, &t157, kT, &e8CUW)
 var scEjW = s(&icEjW, &mcEjW, nil, kT, &ecEjW)
 var sJLOr = f("StopTimestamp", &iAzlu, nil, nil, kt, &eJLOr)
+var smIr6 = s(&imIr6, &mmIr6, nil, kT, &emIr6)
+var s6cta = f("FunctionName", &iYRVk, nil, &t119, ks, &e6cta)
+var si8li = f("ExecutionStatuses", &iD4sa, &mD4sa, nil, kL, &ei8li)
+var smT2X = f("Qualifier", &i4V20, nil, &t121, ks, &emT2X)
+var scNYu = f("StartedBefore", &iAzlu, nil, nil, kt, &ecNYu)
+var sG8OT = f("StopReason", &i7RfM, nil, nil, ks, &eG8OT)
+var sZZDA = f("DryRun", &iQ92R, nil, nil, kz, &eZZDA)
+var sKOwJ = s(&iKOwJ, &mKOwJ, nil, kT, &eKOwJ)
+var sZFEK = f("JobId", &i9fDN, nil, nil, ks, &eZFEK)
+var s3eL1 = f("JobStatus", &iVMLe, &mVMLe, nil, ke, &e3eL1)
+var sQqFt = f("JobType", &isQ1w, &msQ1w, nil, ke, &eQqFt)
+var sAQUX = f("StartTimestamp", &i7dR4, nil, nil, kt, &eAQUX)
 var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
-var stGFR = f("Resource", &iJIb0, nil, &t115, ks, &etGFR)
+var stGFR = f("Resource", &iJIb0, nil, &t119, ks, &etGFR)
 var seLaW = f("Tags", &ioKcR, &moKcR, nil, kM, &eeLaW)
 var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
-var sg5lT = f("Resource", &iJIb0, nil, &t115, ks, &eg5lT)
-var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t150, kL, &eK3Vp)
+var sg5lT = f("Resource", &iJIb0, nil, &t119, ks, &eg5lT)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t158, kL, &eK3Vp)
 var sOiCX = s(&iOiCX, &mOiCX, nil, kT, &eOiCX)
-var sgOyw = f("FunctionName", &imp1b, nil, &t115, ks, &egOyw)
-var s0efz = f("Name", &if0Oa, nil, &t115, ks, &e0efz)
+var sgOyw = f("FunctionName", &imp1b, nil, &t119, ks, &egOyw)
+var s0efz = f("Name", &if0Oa, nil, &t119, ks, &e0efz)
 var sVOms = f("FunctionVersion", &iVe9W, nil, nil, ks, &eVOms)
 var skC9b = f("Description", &iaKgY, nil, nil, ks, &ekC9b)
 var sqAZC = f("RoutingConfig", &i8zCO, &m8zCO, nil, kT, &eqAZC)
 var sujKO = f("RevisionId", &iLdlk, nil, nil, ks, &eujKO)
 var s3GUk = s(&i3GUk, &m3GUk, nil, kT, &e3GUk)
-var s8DTL = f("CapacityProviderName", &iGfJV, nil, &t115, ks, &e8DTL)
+var s8DTL = f("CapacityProviderName", &iGfJV, nil, &t119, ks, &e8DTL)
 var scSZS = f("CapacityProviderScalingConfig", &iNqEx, &mNqEx, nil, kT, &ecSZS)
 var sYtFL = f("PropagateTags", &iLMEN, &mLMEN, nil, kT, &eYtFL)
 var sBMuM = f("TelemetryConfig", &izNyb, &mzNyb, nil, kT, &eBMuM)
 var samQc = s(&iamQc, &mamQc, nil, kT, &eamQc)
 var sr47p = f("CapacityProvider", &i54qy, &m54qy, nil, kT, &er47p)
 var sMUts = s(&iMUts, &mMUts, nil, kT, &eMUts)
-var s58A2 = f("CodeSigningConfigArn", &ihbMB, nil, &t115, ks, &e58A2)
+var s58A2 = f("CodeSigningConfigArn", &ihbMB, nil, &t119, ks, &e58A2)
 var sYLXu = f("Description", &iaKgY, nil, nil, ks, &eYLXu)
 var slLPD = f("AllowedPublishers", &i75pp, &m75pp, nil, kT, &elLPD)
 var scjBh = f("CodeSigningPolicies", &iacMx, &macMx, nil, kT, &ecjBh)
 var sLEFG = s(&iLEFG, &mLEFG, nil, kT, &eLEFG)
 var sUWGx = f("CodeSigningConfig", &ifys6, &mfys6, nil, kT, &eUWGx)
 var s9zKm = s(&i9zKm, &m9zKm, nil, kT, &e9zKm)
-var siJF5 = f("UUID", &ihMAs, nil, &t115, ks, &eiJF5)
+var siJF5 = f("UUID", &ihMAs, nil, &t119, ks, &eiJF5)
 var s3xCO = f("FunctionName", &iYRVk, nil, nil, ks, &e3xCO)
 var sbYIv = f("Enabled", &iQWC1, nil, nil, kz, &ebYIv)
 var stYlc = f("BatchSize", &iEilz, nil, nil, ki, &etYlc)
@@ -4551,8 +4722,8 @@ var sJN2b = f("SelfManagedKafkaEventSourceConfig", &iZQhx, &mZQhx, nil, kT, &eJN
 var srzjd = f("DocumentDBEventSourceConfig", &i9iu9, &m9iu9, nil, kT, &erzjd)
 var sbuE1 = f("ProvisionedPollerConfig", &ivFha, &mvFha, nil, kT, &ebuE1)
 var sdFmf = s(&idFmf, &mdFmf, nil, kT, &edFmf)
-var su9at = f("FunctionName", &imp1b, nil, &t115, ks, &eu9at)
-var slgdj = f("ZipFile", &iI5ZS, nil, &t99, kb, &elgdj)
+var su9at = f("FunctionName", &imp1b, nil, &t119, ks, &eu9at)
+var slgdj = f("ZipFile", &iI5ZS, nil, &t103, kb, &elgdj)
 var sWW9c = f("S3Bucket", &iQbiU, nil, nil, ks, &eWW9c)
 var sUVM5 = f("S3Key", &iy6pM, nil, nil, ks, &eUVM5)
 var sxMcW = f("S3ObjectVersion", &idngG, nil, nil, ks, &exMcW)
@@ -4565,7 +4736,7 @@ var s3TIY = f("DryRun", &iQ92R, nil, nil, kz, &e3TIY)
 var sIJw7 = f("RevisionId", &iLdlk, nil, nil, ks, &eIJw7)
 var sUuZG = f("SourceKMSKeyArn", &icgMA, nil, nil, ks, &eUuZG)
 var stJmr = s(&itJmr, &mtJmr, nil, kT, &etJmr)
-var sAth3 = f("FunctionName", &imp1b, nil, &t115, ks, &eAth3)
+var sAth3 = f("FunctionName", &imp1b, nil, &t119, ks, &eAth3)
 var sGlwh = f("Role", &iRsV6, nil, nil, ks, &eGlwh)
 var sB4kz = f("Handler", &iitAc, nil, nil, ks, &eB4kz)
 var sj1EM = f("Description", &iaKgY, nil, nil, ks, &ej1EM)
@@ -4589,14 +4760,14 @@ var sITY9 = f("DurableConfig", &iLTfX, &mLTfX, nil, kT, &eITY9)
 var sdOXW = f("RuntimeConfig", &ijoub, &mjoub, nil, kT, &edOXW)
 var sAfi7 = f("AcceleratorConfig", &ixpes, &mxpes, nil, kT, &eAfi7)
 var stNzG = s(&itNzG, &mtNzG, nil, kT, &etNzG)
-var sPltk = f("FunctionName", &iYRVk, nil, &t115, ks, &ePltk)
-var sFXj7 = f("Qualifier", &i4V20, nil, &t117, ks, &eFXj7)
+var sPltk = f("FunctionName", &iYRVk, nil, &t119, ks, &ePltk)
+var sFXj7 = f("Qualifier", &i4V20, nil, &t121, ks, &eFXj7)
 var sG2ni = f("MaximumRetryAttempts", &ijzbV, nil, nil, ki, &eG2ni)
 var sdq72 = f("MaximumEventAgeInSeconds", &iuCCz, nil, nil, ki, &edq72)
 var spdGv = f("DestinationConfig", &iAnBx, &mAnBx, nil, kT, &epdGv)
 var sh1I2 = s(&ih1I2, &mh1I2, nil, kT, &eh1I2)
-var snQwY = f("FunctionName", &i2d5E, nil, &t115, ks, &enQwY)
-var syx0c = f("Qualifier", &iEVsi, nil, &t117, ks, &eyx0c)
+var snQwY = f("FunctionName", &i2d5E, nil, &t119, ks, &enQwY)
+var syx0c = f("Qualifier", &iEVsi, nil, &t121, ks, &eyx0c)
 var s6s0a = f("AuthType", &iQQqF, &mQQqF, nil, ke, &e6s0a)
 var sFyaM = f("Cors", &ivTm9, &mvTm9, nil, kT, &eFyaM)
 var sDweU = f("InvokeMode", &iwyPx, &mwyPx, nil, ke, &eDweU)
@@ -4609,7 +4780,7 @@ var sAG8u = f("CreationTime", &inIVj, nil, nil, ks, &eAG8u)
 var sBQBP = f("LastModifiedTime", &inIVj, nil, nil, ks, &eBQBP)
 var se2kJ = f("InvokeMode", &iwyPx, &mwyPx, nil, ke, &ee2kJ)
 var sxnKP = s(&ixnKP, &mxnKP, nil, kT, &exnKP)
-var sADFK = f("LayerName", &iSNth, nil, &t115, ks, &eADFK)
+var sADFK = f("LayerName", &iSNth, nil, &t119, ks, &eADFK)
 var sYvxI = f("Description", &iaKgY, nil, nil, ks, &eYvxI)
 var sHA4I = s(&iHA4I, &mHA4I, nil, kT, &eHA4I)
 var sCLld = f("LayerName", &iAZrC, nil, nil, ks, &eCLld)
@@ -4626,6 +4797,8 @@ var s0xIb = f("LastUpdateStatusReasonCode", &iLdgL, &mLdgL, nil, ke, &e0xIb)
 var AddLayerVersionPermission = &sr0BB
 
 var AddPermission = &sbvrj
+
+var CancelDurableExecutionJob = &sxDP5
 
 var CheckpointDurableExecution = &skAOc
 
@@ -4683,6 +4856,8 @@ var GetDurableExecution = &sfJPq
 
 var GetDurableExecutionHistory = &sQdQC
 
+var GetDurableExecutionJob = &s5jXn
+
 var GetDurableExecutionState = &s6hKF
 
 var GetEventSourceMapping = &shqxO
@@ -4730,6 +4905,8 @@ var ListAliases = &sNM4Z
 var ListCapacityProviders = &sX8H9
 
 var ListCodeSigningConfigs = &sGYci
+
+var ListDurableExecutionJobs = &s5SBf
 
 var ListDurableExecutionsByFunction = &sZXPQ
 
@@ -4790,6 +4967,8 @@ var SendDurableExecutionCallbackHeartbeat = &sY0Cz
 var SendDurableExecutionCallbackSuccess = &s1YYw
 
 var StopDurableExecution = &sDNjq
+
+var StopDurableExecutionsByFunction = &sYFso
 
 var TagResource = &sTF9d
 
@@ -5020,6 +5199,7 @@ var ChainedInvokeFailedDetails_Error = &s5Mkv
 var ChainedInvokeOptions = &sl9Gv
 var ChainedInvokeOptions_FunctionName = &slYrD
 var ChainedInvokeOptions_TenantId = &sZBxI
+var ChainedInvokeOptions_ClientContext = &sN9xA
 var ChainedInvokeOptions_XAmznTraceId = &sVqXU
 
 var ChainedInvokeStartedDetails = &smp1L
@@ -5043,6 +5223,8 @@ var _CheckpointToken = &syYSS
 var CheckpointUpdatedExecutionState = &shzbu
 var CheckpointUpdatedExecutionState_Operations = &sr4Gv
 var CheckpointUpdatedExecutionState_NextMarker = &sUh3Q
+
+var _ClientContext = &srCgW
 
 var _ClientToken = &sMQq9
 
@@ -5162,6 +5344,34 @@ var DurableExecutionAlreadyStartedException_Type = &si5jq
 var DurableExecutionAlreadyStartedException_Message = &s077j
 
 var _DurableExecutionArn = &scSaA
+
+var DurableExecutionJob = &scdQD
+var DurableExecutionJob_JobId = &sPBWx
+var DurableExecutionJob_JobStatus = &sPR16
+var DurableExecutionJob_JobType = &smja0
+var DurableExecutionJob_StartTimestamp = &sgnqA
+var DurableExecutionJob_EndTimestamp = &sESi3
+var DurableExecutionJob_Qualifier = &sqcxF
+var DurableExecutionJob_DryRun = &scAmF
+
+var _DurableExecutionJobId = &s9fDN
+
+var _DurableExecutionJobList = &siatz
+var _DurableExecutionJobList_member = &sVzxv
+
+var DurableExecutionJobStatus = &sVMLe
+var DurableExecutionJobStatus_IN_PROGRESS = &sKMo7
+var DurableExecutionJobStatus_CANCELLING = &siLbh
+var DurableExecutionJobStatus_CANCELLED = &sBWwx
+var DurableExecutionJobStatus_COMPLETED = &sCN6U
+var DurableExecutionJobStatus_FAILED = &s8wXu
+var DurableExecutionJobStatus_TIMED_OUT = &sThKn
+
+var _DurableExecutionJobStatusList = &sDft2
+var _DurableExecutionJobStatusList_member = &s0EB9
+
+var DurableExecutionJobType = &ssQ1w
+var DurableExecutionJobType_STOP_DURABLE_EXECUTIONS_BY_FUNCTION = &s7ei8
 
 var _DurableExecutionName = &suNQR
 
@@ -5471,6 +5681,8 @@ var _ExecutionTimeoutPaused = &sBQbW
 
 var _ExecutionTimestamp = &sAzlu
 
+var _FailureReason = &s9PO8
+
 var _FileSystemArn = &s8QAV
 
 var FileSystemConfig = &sx6pu
@@ -5743,6 +5955,10 @@ var InvokeWithResponseStreamResponseEvent_PayloadChunk = &sDhUq
 var InvokeWithResponseStreamResponseEvent_InvokeComplete = &syK9h
 
 var _ItemCount = &s76Ft
+
+var _JobListMaxItems = &sve4b
+
+var _JobTimestamp = &s7dR4
 
 var KafkaEventSourceMappingConsumptionMode = &sqDH9
 var KafkaEventSourceMappingConsumptionMode_Stream = &sOVIk
@@ -6512,6 +6728,24 @@ var StepSucceededDetails = &sMV4K
 var StepSucceededDetails_Result = &sOtvT
 var StepSucceededDetails_RetryDetails = &syx9I
 
+var StopDurableExecutionsByFunctionDetails = &s1S0x
+var StopDurableExecutionsByFunctionDetails_Qualifier = &sdkT9
+var StopDurableExecutionsByFunctionDetails_ExecutionStatuses = &sG9sM
+var StopDurableExecutionsByFunctionDetails_StartedBefore = &susGK
+var StopDurableExecutionsByFunctionDetails_DryRun = &sVd8r
+var StopDurableExecutionsByFunctionDetails_ApproximateExecutionsToStopCount = &sFcB5
+var StopDurableExecutionsByFunctionDetails_StoppedExecutionCount = &sWDWJ
+var StopDurableExecutionsByFunctionDetails_StopReason = &sBO5e
+
+var StopDurableExecutionsByFunctionStatusFilter = &sEY5O
+var StopDurableExecutionsByFunctionStatusFilter_RUNNING = &srRgR
+var StopDurableExecutionsByFunctionStatusFilter_PAUSED = &srMiC
+
+var _StopDurableExecutionsByFunctionStatusFilterList = &sD4sa
+var _StopDurableExecutionsByFunctionStatusFilterList_member = &sXxX4
+
+var _StopReason = &s7RfM
+
 var _String = &sLdlk
 
 var _StringList = &s8AwC
@@ -6571,6 +6805,7 @@ var ThrottleReason_ReservedFunctionConcurrentInvocationLimitExceeded = &soBLq
 var ThrottleReason_ReservedFunctionInvocationRateLimitExceeded = &sepiS
 var ThrottleReason_CallerRateLimitExceeded = &sr0e1
 var ThrottleReason_ConcurrentSnapshotCreateLimitExceeded = &sf5JV
+var ThrottleReason_ConcurrentJobLimitExceeded = &snb73
 
 var _Timeout = &s2PGK
 
@@ -6689,6 +6924,15 @@ var AddPermissionRequest_PrincipalOrgID = &s14eP
 
 var AddPermissionResponse = &sOmRT
 var AddPermissionResponse_Statement = &sVElN
+
+var CancelDurableExecutionJobRequest = &sIwZQ
+var CancelDurableExecutionJobRequest_FunctionName = &siqep
+var CancelDurableExecutionJobRequest_JobId = &sD0cH
+
+var CancelDurableExecutionJobResponse = &sidCU
+var CancelDurableExecutionJobResponse_JobId = &s0n7i
+var CancelDurableExecutionJobResponse_JobStatus = &s6Tnj
+var CancelDurableExecutionJobResponse_JobType = &s1aRl
 
 var CheckpointDurableExecutionRequest = &s85OS
 var CheckpointDurableExecutionRequest_DurableExecutionArn = &s7uZU
@@ -6928,6 +7172,19 @@ var GetDurableExecutionRequest = &sfbU4
 var GetDurableExecutionRequest_DurableExecutionArn = &sy84a
 var GetDurableExecutionRequest_IncludeExecutionData = &sKFBZ
 
+var GetDurableExecutionJobRequest = &sbfdK
+var GetDurableExecutionJobRequest_FunctionName = &seaJ5
+var GetDurableExecutionJobRequest_JobId = &spABM
+
+var GetDurableExecutionJobResponse = &s9T86
+var GetDurableExecutionJobResponse_JobId = &s4nkb
+var GetDurableExecutionJobResponse_JobStatus = &sntj1
+var GetDurableExecutionJobResponse_JobType = &s6Rms
+var GetDurableExecutionJobResponse_StartTimestamp = &svQvP
+var GetDurableExecutionJobResponse_EndTimestamp = &sb5eG
+var GetDurableExecutionJobResponse_FailureReason = &sBRYc
+var GetDurableExecutionJobResponse_StopDurableExecutionsByFunctionDetails = &scOAK
+
 var GetDurableExecutionResponse = &sAiOF
 var GetDurableExecutionResponse_DurableExecutionArn = &sGsB2
 var GetDurableExecutionResponse_DurableExecutionName = &szf33
@@ -7161,6 +7418,19 @@ var ListCodeSigningConfigsRequest_MaxItems = &sBj4u
 var ListCodeSigningConfigsResponse = &sl2PU
 var ListCodeSigningConfigsResponse_NextMarker = &sLSyT
 var ListCodeSigningConfigsResponse_CodeSigningConfigs = &sgp1u
+
+var ListDurableExecutionJobsRequest = &sPOV9
+var ListDurableExecutionJobsRequest_FunctionName = &sRqoU
+var ListDurableExecutionJobsRequest_Qualifier = &s0T2L
+var ListDurableExecutionJobsRequest_JobStatuses = &sij21
+var ListDurableExecutionJobsRequest_JobType = &s5Yns
+var ListDurableExecutionJobsRequest_DryRun = &sm1q3
+var ListDurableExecutionJobsRequest_Marker = &sxRSa
+var ListDurableExecutionJobsRequest_MaxItems = &sLMTI
+
+var ListDurableExecutionJobsResponse = &sBabb
+var ListDurableExecutionJobsResponse_Jobs = &sEMEt
+var ListDurableExecutionJobsResponse_NextMarker = &sH3kf
 
 var ListDurableExecutionsByFunctionRequest = &sFXwG
 var ListDurableExecutionsByFunctionRequest_FunctionName = &s5Wj4
@@ -7423,6 +7693,20 @@ var StopDurableExecutionRequest_Error = &s8CUW
 
 var StopDurableExecutionResponse = &scEjW
 var StopDurableExecutionResponse_StopTimestamp = &sJLOr
+
+var StopDurableExecutionsByFunctionRequest = &smIr6
+var StopDurableExecutionsByFunctionRequest_FunctionName = &s6cta
+var StopDurableExecutionsByFunctionRequest_ExecutionStatuses = &si8li
+var StopDurableExecutionsByFunctionRequest_Qualifier = &smT2X
+var StopDurableExecutionsByFunctionRequest_StartedBefore = &scNYu
+var StopDurableExecutionsByFunctionRequest_StopReason = &sG8OT
+var StopDurableExecutionsByFunctionRequest_DryRun = &sZZDA
+
+var StopDurableExecutionsByFunctionResponse = &sKOwJ
+var StopDurableExecutionsByFunctionResponse_JobId = &sZFEK
+var StopDurableExecutionsByFunctionResponse_JobStatus = &s3eL1
+var StopDurableExecutionsByFunctionResponse_JobType = &sQqFt
+var StopDurableExecutionsByFunctionResponse_StartTimestamp = &sAQUX
 
 var TagResourceRequest = &sHpCO
 var TagResourceRequest_Resource = &stGFR

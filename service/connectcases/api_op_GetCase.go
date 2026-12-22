@@ -12,6 +12,10 @@ import (
 )
 
 // Returns information about a specific case if it exists.
+//
+// To return all fields on the case, omit fields or provide an empty list. For a
+// case with many fields, the response can be large. If you need only some fields,
+// list them in fields .
 func (c *Client) GetCase(ctx context.Context, params *GetCaseInput, optFns ...func(*Options)) (*GetCaseOutput, error) {
 	if params == nil {
 		params = &GetCaseInput{}
@@ -39,10 +43,14 @@ type GetCaseInput struct {
 	// This member is required.
 	DomainId *string
 
-	// A list of unique field identifiers.
-	//
-	// This member is required.
+	// A list of unique field identifiers. To return all fields on the case, omit this
+	// list or provide an empty list. To return all fields, you must have permission to
+	// access every field on the case.
 	Fields []types.FieldIdentifier
+
+	// Specifies how to read caseId . To identify the case by its reference ID, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
 
 	// The token for the next set of results. Use the value returned in the previous
 	// response in the next request to retrieve the next set of results.
@@ -67,6 +75,9 @@ func (v *GetCaseInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Fields != nil {
 		serializeFieldIdentifierList(s, schemas.GetCaseRequest_fields, v.Fields)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.GetCaseRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.GetCaseRequest_nextToken, *v.NextToken)
 	}
@@ -82,6 +93,13 @@ func (v *GetCaseInput) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.GetCaseRequest_domainId, v.DomainId)
 		case schemas.GetCaseRequest_fields:
 			return deserializeFieldIdentifierList(d, schemas.GetCaseRequest_fields, &v.Fields)
+		case schemas.GetCaseRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.GetCaseRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.GetCaseRequest_nextToken:
 			v.NextToken = new(string)
 			return d.ReadString(schemas.GetCaseRequest_nextToken, v.NextToken)

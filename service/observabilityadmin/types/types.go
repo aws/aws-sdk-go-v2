@@ -2882,8 +2882,8 @@ func (v *LabelNameCondition) Deserialize(d smithy.ShapeDeserializer) error {
 // The configuration parameters for log delivery, including logType settings.
 // Applies to resource types that support configurable log delivery, such as Amazon
 // Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web
-// Services Network Firewall firewalls, and Elastic Load Balancing Application Load
-// Balancers.
+// Services Network Firewall firewalls, Amazon Web Services Config configuration
+// recorders, and Elastic Load Balancing Application Load Balancers.
 type LogDeliveryParameters struct {
 
 	// The types of logs to collect from the resource.
@@ -4037,8 +4037,9 @@ type TelemetryDestinationConfiguration struct {
 
 	// The configuration parameters for log delivery when the resource type supports
 	// configurable log types, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock
-	// AgentCore payment managers, Amazon Web Services Network Firewall firewalls, or
-	// Elastic Load Balancing Application Load Balancers.
+	// AgentCore payment managers, Amazon Web Services Network Firewall firewalls,
+	// Amazon Web Services Config configuration recorders, or Elastic Load Balancing
+	// Application Load Balancers.
 	LogDeliveryParameters *LogDeliveryParameters
 
 	//  Configuration parameters specific to MSK monitoring when MSK is the resource
@@ -4606,7 +4607,8 @@ type TelemetryRule struct {
 	// example, AWS::EC2::VPC , AWS::EKS::Cluster ,
 	// AWS::ElasticLoadBalancingV2::LoadBalancer , AWS::Bedrock::KnowledgeBase ,
 	// AWS::BedrockAgentCore::PaymentManager , AWS::XRay::TransactionSearchConfig ,
-	// AWS::CloudWatchOmni , or AWS::NetworkFirewall::Firewall ).
+	// AWS::CloudWatchOmni , AWS::NetworkFirewall::Firewall , or
+	// AWS::Config::ConfigurationRecorder ).
 	ResourceType ResourceType
 
 	//  The organizational scope to which the rule applies, specified using accounts

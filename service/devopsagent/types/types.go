@@ -522,11 +522,11 @@ func (v *AgentSpaceConfiguration) Deserialize(d smithy.ShapeDeserializer) error 
 }
 
 // Contains the service details for an AgentSpace integration, including the role
-// that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked
+// that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked
 // AgentSpaces.
 type AgentSpaceServiceDetails struct {
 
-	// The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as
+	// The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as
 	// this AgentSpace's identity when it calls linked AgentSpaces.
 	//
 	// This member is required.
@@ -1371,6 +1371,9 @@ type Association struct {
 	// Enabled capabilities for this association.
 	Capabilities map[string]CapabilityConfiguration
 
+	// The notification policy stored on the association, if it has one.
+	NotificationPolicy *NotificationPolicy
+
 	// Validation status
 	Status ValidationStatus
 
@@ -1399,6 +1402,11 @@ func (v *Association) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.Association_createdAt, *v.CreatedAt)
 	}
+	if v.NotificationPolicy != nil {
+		s.WriteStruct(schemas.Association_notificationPolicy)
+		v.NotificationPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ServiceId != nil {
 		s.WriteString(schemas.Association_serviceId, *v.ServiceId)
 	}
@@ -1425,6 +1433,9 @@ func (v *Association) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Association_createdAt:
 			v.CreatedAt = new(time.Time)
 			return d.ReadTime(schemas.Association_createdAt, v.CreatedAt)
+		case schemas.Association_notificationPolicy:
+			v.NotificationPolicy = &NotificationPolicy{}
+			return v.NotificationPolicy.Deserialize(d)
 		case schemas.Association_serviceId:
 			v.ServiceId = new(string)
 			return d.ReadString(schemas.Association_serviceId, v.ServiceId)
@@ -1629,7 +1640,7 @@ func (v *AzureDevOpsConfiguration) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
-// Capability configuration for the AWS DevOps Agent.
+// Capability configuration for the AWS Ops Agent.
 type CapabilityConfiguration struct {
 
 	// Whether the capability is enabled.
@@ -4491,8 +4502,8 @@ func (v *MSTeamsTransmissionTarget) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
-// Specifies how AWS DevOps Agent reaches your application using a Release
-// Management Environment
+// Specifies how AWS Ops Agent reaches your application using a Release Management
+// Environment
 //
 // The following types satisfy this interface:
 //
@@ -4654,6 +4665,113 @@ func (v *NewRelicServiceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.NewRelicServiceDetails_authorizationConfig:
 			return deserializeNewRelicServiceAuthorizationConfig(d, schemas.NewRelicServiceDetails_authorizationConfig, &v.AuthorizationConfig)
+		}
+		return nil
+	})
+}
+
+// Criteria that choose which investigations post to an integration, by priority,
+// source integration and triage outcome. A field that you omit doesn't filter.
+type NotificationFilter struct {
+
+	// The triage outcomes whose notices AWS Ops Agent leaves out. LINKED leaves out
+	// notices that triage linked an incident to another investigation, and SKIPPED
+	// leaves out notices that triage skipped one. A left-out outcome also leaves out
+	// the later notice when the incident is unlinked, unskipped or canceled.
+	ExcludedTriageOutcomes []NotificationFilterTriageOutcome
+
+	// The investigation priorities that post to the integration. AWS Ops Agent
+	// doesn't post updates about an investigation whose priority isn't in this list.
+	Priorities []NotificationFilterPriority
+
+	// The IDs of the associations, in the same agent space, whose investigations post
+	// to the integration. An investigation's source is the integration that started
+	// it. An investigation without a source always matches. Valid only on Slack and
+	// Microsoft Teams associations.
+	SourceAssociationIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *NotificationFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NotificationFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NotificationFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExcludedTriageOutcomes != nil {
+		serializeNotificationFilterTriageOutcomeList(s, schemas.NotificationFilter_excludedTriageOutcomes, v.ExcludedTriageOutcomes)
+	}
+	if v.Priorities != nil {
+		serializeNotificationFilterPriorityList(s, schemas.NotificationFilter_priorities, v.Priorities)
+	}
+	if v.SourceAssociationIds != nil {
+		serializeNotificationFilterAssociationIdList(s, schemas.NotificationFilter_sourceAssociationIds, v.SourceAssociationIds)
+	}
+}
+func (v *NotificationFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NotificationFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NotificationFilter_excludedTriageOutcomes:
+			return deserializeNotificationFilterTriageOutcomeList(d, schemas.NotificationFilter_excludedTriageOutcomes, &v.ExcludedTriageOutcomes)
+		case schemas.NotificationFilter_priorities:
+			return deserializeNotificationFilterPriorityList(d, schemas.NotificationFilter_priorities, &v.Priorities)
+		case schemas.NotificationFilter_sourceAssociationIds:
+			return deserializeNotificationFilterAssociationIdList(d, schemas.NotificationFilter_sourceAssociationIds, &v.SourceAssociationIds)
+		}
+		return nil
+	})
+}
+
+// Controls the notifications that AWS Ops Agent posts to an integration: whether
+// it posts, and which investigations it posts. An association without a
+// notification policy receives every notification.
+type NotificationPolicy struct {
+
+	// Whether AWS Ops Agent posts notifications to the integration. DISABLED stops
+	// investigation updates, mitigation updates, custom agent notifications and triage
+	// notices. If you omit this field, notifications are on.
+	Delivery NotificationDeliveryStatus
+
+	// Chooses which investigations post to the integration. A post goes to the
+	// integration only when it matches every field that you set. If you omit this
+	// field, every investigation posts. The filter doesn't apply to custom agent
+	// notifications.
+	Filter *NotificationFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *NotificationPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NotificationPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NotificationPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Delivery != "" {
+		s.WriteString(schemas.NotificationPolicy_delivery, string(v.Delivery))
+	}
+	if v.Filter != nil {
+		s.WriteStruct(schemas.NotificationPolicy_filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NotificationPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NotificationPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NotificationPolicy_delivery:
+			var ev string
+			if err := d.ReadString(schemas.NotificationPolicy_delivery, &ev); err != nil {
+				return err
+			}
+			v.Delivery = NotificationDeliveryStatus(ev)
+			return nil
+		case schemas.NotificationPolicy_filter:
+			v.Filter = &NotificationFilter{}
+			return v.Filter.Deserialize(d)
 		}
 		return nil
 	})
@@ -5249,7 +5367,7 @@ type PrivateNetworkAccess struct {
 	// This member is required.
 	PrivateConnectionName *string
 
-	// Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.
+	// Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.
 	//
 	// This member is required.
 	RuntimeRoleArn *string
@@ -5732,7 +5850,7 @@ func (v *ReferenceOutput) Deserialize(d smithy.ShapeDeserializer) error {
 // been registered.
 type RegisteredAgentSpaceServiceDetails struct {
 
-	// The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as
+	// The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as
 	// this AgentSpace's identity when it calls linked AgentSpaces.
 	//
 	// This member is required.
@@ -5811,7 +5929,7 @@ type RegisteredAzureIdentityDetails struct {
 	// This member is required.
 	TenantId *string
 
-	// The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.
+	// The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.
 	//
 	// This member is required.
 	WebIdentityRoleArn *string
@@ -6664,8 +6782,8 @@ type ReleaseManagementConfiguration struct {
 	// This member is required.
 	Name *string
 
-	// Specifies how AWS DevOps Agent reaches your application using a Release
-	// Management Environment
+	// Specifies how AWS Ops Agent reaches your application using a Release Management
+	// Environment
 	//
 	// This member is required.
 	NetworkAccess NetworkAccessConfiguration
@@ -9137,7 +9255,7 @@ func (v *ServiceNowServiceDetails) Deserialize(d smithy.ShapeDeserializer) error
 // Configuration for bidirectional Slack communication.
 type SlackBidirectionalConfiguration struct {
 
-	// IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack
+	// IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack
 	// workspace on behalf of this association.
 	//
 	// This member is required.

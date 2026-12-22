@@ -1,0 +1,5 @@
+POST /providerdeployments
+
+Content-Type: application/json
+
+{"AutoDeploymentMode":"ENABLED","CapabilityId":"__CapabilityId__","ClientToken":"__ClientToken__","CrossAccountRoleArns":["__Member__","__Member__"],"DeploymentParameters":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"DeploymentTargets":{"OrganizationalUnitIds":["__Member__","__Member__"],"TargetType":"ALL_ACCOUNTS"},"InvokerRoleArn":"__InvokerRoleArn__","Tags":{"key0":"__Value__"},"TargetRegions":["__Member__","__Member__"],"TenantId":"__TenantId__"}

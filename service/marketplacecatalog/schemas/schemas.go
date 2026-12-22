@@ -158,11 +158,11 @@ var ePztf,
 	eIpBe, eIn2t, eiNfi,
 	eWn6Y, eHmmn,
 	emVa7,
-	ekvlW, eRCJ8, eYLR5, eSQOG, eULrO, efzfD, eKflF, e1xx5, eD7lg, eEEhM, e0Utb, evazv, e6piD, e8Duy, ed2WP, eIUML, eIxbh,
+	ekvlW, eRCJ8, eYLR5, eSQOG, eULrO, efzfD, eKflF, e1xx5, eD7lg, eEEhM, e0Utb, evazv, e7f9e, e6piD, e8Duy, ed2WP, eIUML, eIxbh,
 	epYDg, ewOrR,
 	eD5uz,
-	eqtuC, e37kh, eBW7L, eog4z, eIupF, elw39, eSpyl, e0VFy, enVNO, e1nNF, eByCT,
-	eVU4B, eAwmC, eN7kx, eglPY, ecxC3, e57Cn, epovR, eQmZ8, enduG, exvx5, eQzyq,
+	eqtuC, e37kh, eBW7L, eog4z, eIupF, eW8P8, elw39, eSpyl, e0VFy, enVNO, e1nNF, eByCT,
+	eVU4B, eAwmC, eN7kx, eglPY, ecxC3, eWPyt, e57Cn, epovR, eQmZ8, enduG, exvx5, eQzyq,
 	ew8IN,
 	eeTC7,
 	eIqub, eqsWr, eA3w4,
@@ -311,6 +311,38 @@ var ePztf,
 	eVmt8, epkDj,
 	epoKG, eo2l5, emDck, eDZpK, eYAvZ,
 	egMfY, ecj3Z, eZmsy,
+	e6gxD, ecLIC,
+	eyxlN, eRqoq,
+	eyqgR, eDa9Q,
+	eQkkG, eOx8f,
+	eYGiq, eapG4, e0jb0,
+	eRyiE, eXygi,
+	ecPKO,
+	eCgh8, evjqh,
+	e5RUm,
+	eBTtQ, eQUAB,
+	eO8Vd, eq19u,
+	ema0G,
+	eZysp, eWSNv, eXGV6, eQAXJ, ev4O0, eJphe, eF2jz, eSFRm, e6vWd, e9yxC, eJcCp,
+	eLAIV, eTglo,
+	eqFmT, ejT0I, e8Sjw,
+	e88Qy, eve2U, eQx19,
+	ePVHC, eMg8g,
+	eW0lF,
+	e4sp3, e6mn6,
+	ehb8R, ecDki, exzFN,
+	e2dU8, ebAAf, emEEK,
+	e5hJ2, ei957, eUTqR, e7Zpe, eP9Bg, eOmDz, eKICg, egwCZ, eYJPU, e7FCP, e0ZKV,
+	eoI0o, eoqC7,
+	eu9yn, eh9Zz,
+	ehYUf, eXwiW, eQOJh,
+	eYj5p, eIl2p, ehifm, eMRZC, eZpxf, eRYmw, em4Yt, eXJb3, eodVM,
+	eS6Vg, e3f4X,
+	euttu, ePw3b,
+	eAOYB,
+	eUZKm, efiro,
+	eXfde, eCtSD,
+	eU1io, etW3T,
 	e47Sy, ewvH0, eisg6, eIwPG, eP0dy, e1Vem, et7A3, eBN9m, ef2RD, eiBr7,
 	eF7wC,
 	eMZ4e, ehome,
@@ -774,6 +806,38 @@ var ia8u5 = n("OfferTargetingFilterValueList")
 var iVmt8 = n("OfferTargetingList")
 var ipoKG = n("OfferTargetingString")
 var igMfY = n("OwnershipType")
+var i6gxD = n("PrincipalOfferAcceptanceStrategyFilter")
+var iyxlN = n("PrincipalOfferAcceptanceStrategyFilterValueList")
+var iyqgR = n("PrincipalOfferAcceptanceStrategyString")
+var iQkkG = n("PrincipalOfferAvailabilityEndDateFilter")
+var iYGiq = n("PrincipalOfferAvailabilityEndDateFilterDateRange")
+var iRyiE = n("PrincipalOfferBuyerAccountsFilter")
+var icPKO = n("PrincipalOfferBuyerAccountsFilterWildcard")
+var iCgh8 = n("PrincipalOfferBuyerAccountsList")
+var i5RUm = n("PrincipalOfferBuyerAccountsString")
+var iBTtQ = n("PrincipalOfferEntityIdFilter")
+var iO8Vd = n("PrincipalOfferEntityIdFilterValueList")
+var ima0G = n("PrincipalOfferEntityIdString")
+var iZysp = n("PrincipalOfferFilters")
+var iLAIV = n("PrincipalOfferLastModifiedDateFilter")
+var iqFmT = n("PrincipalOfferLastModifiedDateFilterDateRange")
+var i88Qy = n("PrincipalOfferNameFilter")
+var iPVHC = n("PrincipalOfferNameFilterValueList")
+var iW0lF = n("PrincipalOfferNameString")
+var i4sp3 = n("PrincipalOfferReleaseDateFilter")
+var ihb8R = n("PrincipalOfferReleaseDateFilterDateRange")
+var i2dU8 = n("PrincipalOfferSort")
+var i5hJ2 = n("PrincipalOfferSortBy")
+var ioI0o = n("PrincipalOfferStateFilter")
+var iu9yn = n("PrincipalOfferStateFilterValueList")
+var ihYUf = n("PrincipalOfferStateString")
+var iYj5p = n("PrincipalOfferSummary")
+var iS6Vg = n("PrincipalOfferTargetAgreementIdFilter")
+var iuttu = n("PrincipalOfferTargetAgreementIdFilterValueList")
+var iAOYB = n("PrincipalOfferTargetAgreementIdString")
+var iUZKm = n("PrincipalOfferTargetAgreementIntentFilter")
+var iXfde = n("PrincipalOfferTargetAgreementIntentFilterValueList")
+var iU1io = n("PrincipalOfferTargetAgreementIntentString")
 var i47Sy = n("ProductContentRecommendations")
 var iF7wC = n("Rationale")
 var iMZ4e = n("RecommendationCitation")
@@ -1107,10 +1171,10 @@ var m5Hyt = l(&saJXT, &sIZa8)
 var mMj6L = l(&sJ9Uq)
 var mIpBe = l(&sIn2t, &siNfi)
 var mWn6Y = l(&sHmmn)
-var mkvlW = lh(&hkvlW, &sRCJ8, &sYLR5, &sSQOG, &sULrO, &sfzfD, &sKflF, &s1xx5, &sD7lg, &sEEhM, &s0Utb, &svazv, &s6piD, &s8Duy, &sd2WP, &sIUML, &sIxbh)
+var mkvlW = lh(&hkvlW, &sRCJ8, &sYLR5, &sSQOG, &sULrO, &sfzfD, &sKflF, &s1xx5, &sD7lg, &sEEhM, &s0Utb, &svazv, &s7f9e, &s6piD, &s8Duy, &sd2WP, &sIUML, &sIxbh)
 var mpYDg = l(&swOrR)
-var mqtuC = lh(&hqtuC, &s37kh, &sBW7L, &sog4z, &sIupF, &slw39, &sSpyl, &s0VFy, &snVNO, &s1nNF, &sByCT)
-var mVU4B = lh(&hVU4B, &sAwmC, &sN7kx, &sglPY, &scxC3, &s57Cn, &spovR, &sQmZ8, &snduG, &sxvx5, &sQzyq)
+var mqtuC = lh(&hqtuC, &s37kh, &sBW7L, &sog4z, &sIupF, &sW8P8, &slw39, &sSpyl, &s0VFy, &snVNO, &s1nNF, &sByCT)
+var mVU4B = lh(&hVU4B, &sAwmC, &sN7kx, &sglPY, &scxC3, &sWPyt, &s57Cn, &spovR, &sQmZ8, &snduG, &sxvx5, &sQzyq)
 var mIqub = l(&sqsWr, &sA3w4)
 var miseZ = l(&s33cS)
 var mgvjb = l(&sImxN, &sFFNK)
@@ -1222,6 +1286,33 @@ var ma8u5 = l(&sr0vw)
 var mVmt8 = l(&spkDj)
 var mpoKG = l(&so2l5, &smDck, &sDZpK, &sYAvZ)
 var mgMfY = l(&scj3Z, &sZmsy)
+var m6gxD = l(&scLIC)
+var myxlN = l(&sRqoq)
+var myqgR = l(&sDa9Q)
+var mQkkG = l(&sOx8f)
+var mYGiq = l(&sapG4, &s0jb0)
+var mRyiE = l(&sXygi)
+var mCgh8 = l(&svjqh)
+var mBTtQ = l(&sQUAB)
+var mO8Vd = l(&sq19u)
+var mZysp = lh(&hZysp, &sWSNv, &sXGV6, &sQAXJ, &sv4O0, &sJphe, &sF2jz, &sSFRm, &s6vWd, &s9yxC, &sJcCp)
+var mLAIV = l(&sTglo)
+var mqFmT = l(&sjT0I, &s8Sjw)
+var m88Qy = l(&sve2U, &sQx19)
+var mPVHC = l(&sMg8g)
+var m4sp3 = l(&s6mn6)
+var mhb8R = l(&scDki, &sxzFN)
+var m2dU8 = l(&sbAAf, &smEEK)
+var m5hJ2 = lh(&h5hJ2, &si957, &sUTqR, &s7Zpe, &sP9Bg, &sOmDz, &sKICg, &sgwCZ, &sYJPU, &s7FCP, &s0ZKV)
+var moI0o = l(&soqC7)
+var mu9yn = l(&sh9Zz)
+var mhYUf = l(&sXwiW, &sQOJh)
+var mYj5p = l(&sIl2p, &shifm, &sMRZC, &sZpxf, &sRYmw, &sm4Yt, &sXJb3, &sodVM)
+var mS6Vg = l(&s3f4X)
+var muttu = l(&sPw3b)
+var mUZKm = l(&sfiro)
+var mXfde = l(&sCtSD)
+var mU1io = l(&stW3T)
 var m47Sy = lh(&h47Sy, &swvH0, &sisg6, &sIwPG, &sP0dy, &s1Vem, &st7A3, &sBN9m, &sf2RD, &siBr7)
 var mMZ4e = l(&shome)
 var m2EHF = l(&si91E, &s2iH8)
@@ -1358,16 +1449,17 @@ var mHpCO = l(&sRXzc, &seLaW)
 var mHL0K = l(&stqNI, &sK3Vp)
 
 var hkvlW = smithy.MemberHash{Seed: 9, Slots: []uint16{
-	1, 10, 9, 0, 0, 0, 0, 4, 0, 3, 0, 0, 14, 0, 0, 6, 0, 0, 8, 0, 5, 0, 2, 0,
-	15, 11, 16, 12, 0, 0, 7, 13,
+	1, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 15, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0,
+	16, 11, 17, 0, 0, 0, 7, 14, 0, 0, 9, 0, 0, 0, 0, 0, 0, 3, 0, 12, 0, 0, 0, 0,
+	0, 0, 8, 0, 5, 0, 2, 0, 0, 0, 0, 13, 0, 0, 0, 0,
 }}
 var hqtuC = smithy.MemberHash{Seed: 14, Slots: []uint16{
-	0, 0, 8, 0, 0, 4, 0, 9, 0, 3, 10, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	6, 0, 0, 7, 5, 1, 0, 0,
+	0, 0, 9, 0, 0, 4, 5, 10, 0, 3, 11, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	7, 0, 0, 8, 6, 1, 0, 0,
 }}
-var hVU4B = smithy.MemberHash{Seed: 1, Slots: []uint16{
-	0, 0, 0, 0, 8, 0, 0, 7, 0, 0, 3, 2, 0, 0, 4, 0, 0, 0, 0, 9, 1, 0, 0, 0,
-	0, 0, 0, 0, 6, 5, 0, 10,
+var hVU4B = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 9, 0, 0, 0, 0, 0, 10, 1, 0, 0, 0, 4, 6, 0, 0, 3, 2, 0, 5, 7, 0, 0,
+	0, 0, 0, 11, 8, 0, 0, 0,
 }}
 var h4Lq2 = smithy.MemberHash{Seed: 43, Slots: []uint16{
 	10, 0, 0, 0, 0, 0, 0, 3, 6, 4, 8, 15, 7, 9, 0, 0, 0, 0, 0, 0, 0, 12, 1, 2,
@@ -1380,6 +1472,14 @@ var hvBUq = smithy.MemberHash{Seed: 43, Slots: []uint16{
 var hvkAh = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 7, 0, 0, 0, 0, 0, 0, 0, 10, 0, 4, 0, 0, 1, 13, 0, 2, 0, 0, 5, 11, 12, 0,
 	0, 3, 0, 0, 0, 6, 8, 9,
+}}
+var hZysp = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	2, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 10, 7, 0, 0, 3, 0, 0, 0, 0, 4, 9, 0, 0,
+	0, 5, 0, 6, 0, 0, 1, 0,
+}}
+var h5hJ2 = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	2, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 10, 7, 0, 0, 3, 0, 0, 0, 0, 4, 9, 0, 0,
+	0, 5, 0, 6, 0, 0, 1, 0,
 }}
 var h47Sy = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 1, 0, 0, 0, 8, 0, 9, 5, 2, 0, 0, 0, 0, 3, 6, 0, 0, 0, 0, 0, 4, 0, 0,
@@ -1726,6 +1826,7 @@ var sD7lg = f("ContainerProductSummary", &i9s75, &m9s75, nil, kT, &eD7lg)
 var sEEhM = f("DataProductSummary", &isys4, &msys4, nil, kT, &eEEhM)
 var s0Utb = f("SaaSProductSummary", &iy12l, &my12l, nil, kT, &e0Utb)
 var svazv = f("OfferSummary", &ivkAh, &mvkAh, nil, kT, &evazv)
+var s7f9e = f("PrincipalOfferSummary", &iYj5p, &mYj5p, nil, kT, &e7f9e)
 var s6piD = f("ResaleAuthorizationSummary", &iRGmo, &mRGmo, nil, kT, &e6piD)
 var s8Duy = f("MachineLearningProductSummary", &iStR1, &mStR1, nil, kT, &e8Duy)
 var sd2WP = f("OfferSetSummary", &ibwRe, &mbwRe, nil, kT, &ed2WP)
@@ -1739,6 +1840,7 @@ var s37kh = f("DataProductFilters", &i3aQX, &m3aQX, nil, kT, &e37kh)
 var sBW7L = f("SaaSProductFilters", &i0qOk, &m0qOk, nil, kT, &eBW7L)
 var sog4z = f("AmiProductFilters", &imotj, &mmotj, nil, kT, &eog4z)
 var sIupF = f("OfferFilters", &i4Lq2, &m4Lq2, nil, kT, &eIupF)
+var sW8P8 = f("PrincipalOfferFilters", &iZysp, &mZysp, nil, kT, &eW8P8)
 var slw39 = f("ContainerProductFilters", &iiM1Z, &miM1Z, nil, kT, &elw39)
 var sSpyl = f("ResaleAuthorizationFilters", &i2RHM, &m2RHM, nil, kT, &eSpyl)
 var s0VFy = f("MachineLearningProductFilters", &iiLV2, &miLV2, nil, kT, &e0VFy)
@@ -1750,6 +1852,7 @@ var sAwmC = f("DataProductSort", &icjeO, &mcjeO, nil, kT, &eAwmC)
 var sN7kx = f("SaaSProductSort", &i971u, &m971u, nil, kT, &eN7kx)
 var sglPY = f("AmiProductSort", &ibZ3u, &mbZ3u, nil, kT, &eglPY)
 var scxC3 = f("OfferSort", &iqu2j, &mqu2j, nil, kT, &ecxC3)
+var sWPyt = f("PrincipalOfferSort", &i2dU8, &m2dU8, nil, kT, &eWPyt)
 var s57Cn = f("ContainerProductSort", &iFonc, &mFonc, nil, kT, &e57Cn)
 var spovR = f("ResaleAuthorizationSort", &iCE2u, &mCE2u, nil, kT, &epovR)
 var sQmZ8 = f("MachineLearningProductSort", &iL5Li, &mL5Li, nil, kT, &eQmZ8)
@@ -2141,6 +2244,96 @@ var sYAvZ = f("None", &pUnit, nil, nil, kT, &eYAvZ)
 var sgMfY = s(&igMfY, &mgMfY, nil, ke, &egMfY)
 var scj3Z = f("SELF", &pUnit, nil, nil, kT, &ecj3Z)
 var sZmsy = f("SHARED", &pUnit, nil, nil, kT, &eZmsy)
+var s6gxD = s(&i6gxD, &m6gxD, nil, kT, &e6gxD)
+var scLIC = f("ValueList", &iyxlN, &myxlN, nil, kL, &ecLIC)
+var syxlN = s(&iyxlN, &myxlN, nil, kL, &eyxlN)
+var sRqoq = f("member", &iyqgR, &myqgR, nil, ke, &eRqoq)
+var syqgR = s(&iyqgR, &myqgR, nil, ke, &eyqgR)
+var sDa9Q = f("AutoAcceptance", &pUnit, nil, nil, kT, &eDa9Q)
+var sQkkG = s(&iQkkG, &mQkkG, nil, kT, &eQkkG)
+var sOx8f = f("DateRange", &iYGiq, &mYGiq, nil, kT, &eOx8f)
+var sYGiq = s(&iYGiq, &mYGiq, nil, kT, &eYGiq)
+var sapG4 = f("AfterValue", &icIIn, nil, nil, ks, &eapG4)
+var s0jb0 = f("BeforeValue", &icIIn, nil, nil, ks, &e0jb0)
+var sRyiE = s(&iRyiE, &mRyiE, nil, kT, &eRyiE)
+var sXygi = f("WildCardValue", &icPKO, nil, nil, ks, &eXygi)
+var scPKO = s(&icPKO, nil, nil, ks, &ecPKO)
+var sCgh8 = s(&iCgh8, &mCgh8, nil, kL, &eCgh8)
+var svjqh = f("member", &i5RUm, nil, nil, ks, &evjqh)
+var s5RUm = s(&i5RUm, nil, nil, ks, &e5RUm)
+var sBTtQ = s(&iBTtQ, &mBTtQ, nil, kT, &eBTtQ)
+var sQUAB = f("ValueList", &iO8Vd, &mO8Vd, nil, kL, &eQUAB)
+var sO8Vd = s(&iO8Vd, &mO8Vd, nil, kL, &eO8Vd)
+var sq19u = f("member", &ima0G, nil, nil, ks, &eq19u)
+var sma0G = s(&ima0G, nil, nil, ks, &ema0G)
+var sZysp = s(&iZysp, &mZysp, nil, kT, &eZysp)
+var sWSNv = f("EntityId", &iBTtQ, &mBTtQ, nil, kT, &eWSNv)
+var sXGV6 = f("Name", &i88Qy, &m88Qy, nil, kT, &eXGV6)
+var sQAXJ = f("ReleaseDate", &i4sp3, &m4sp3, nil, kT, &eQAXJ)
+var sv4O0 = f("AvailabilityEndDate", &iQkkG, &mQkkG, nil, kT, &ev4O0)
+var sJphe = f("BuyerAccounts", &iRyiE, &mRyiE, nil, kT, &eJphe)
+var sF2jz = f("State", &ioI0o, &moI0o, nil, kT, &eF2jz)
+var sSFRm = f("LastModifiedDate", &iLAIV, &mLAIV, nil, kT, &eSFRm)
+var s6vWd = f("TargetAgreementId", &iS6Vg, &mS6Vg, nil, kT, &e6vWd)
+var s9yxC = f("TargetAgreementIntent", &iUZKm, &mUZKm, nil, kT, &e9yxC)
+var sJcCp = f("AcceptanceStrategy", &i6gxD, &m6gxD, nil, kT, &eJcCp)
+var sLAIV = s(&iLAIV, &mLAIV, nil, kT, &eLAIV)
+var sTglo = f("DateRange", &iqFmT, &mqFmT, nil, kT, &eTglo)
+var sqFmT = s(&iqFmT, &mqFmT, nil, kT, &eqFmT)
+var sjT0I = f("AfterValue", &icIIn, nil, nil, ks, &ejT0I)
+var s8Sjw = f("BeforeValue", &icIIn, nil, nil, ks, &e8Sjw)
+var s88Qy = s(&i88Qy, &m88Qy, nil, kT, &e88Qy)
+var sve2U = f("ValueList", &iPVHC, &mPVHC, nil, kL, &eve2U)
+var sQx19 = f("WildCardValue", &iW0lF, nil, nil, ks, &eQx19)
+var sPVHC = s(&iPVHC, &mPVHC, nil, kL, &ePVHC)
+var sMg8g = f("member", &iW0lF, nil, nil, ks, &eMg8g)
+var sW0lF = s(&iW0lF, nil, nil, ks, &eW0lF)
+var s4sp3 = s(&i4sp3, &m4sp3, nil, kT, &e4sp3)
+var s6mn6 = f("DateRange", &ihb8R, &mhb8R, nil, kT, &e6mn6)
+var shb8R = s(&ihb8R, &mhb8R, nil, kT, &ehb8R)
+var scDki = f("AfterValue", &icIIn, nil, nil, ks, &ecDki)
+var sxzFN = f("BeforeValue", &icIIn, nil, nil, ks, &exzFN)
+var s2dU8 = s(&i2dU8, &m2dU8, nil, kT, &e2dU8)
+var sbAAf = f("SortBy", &i5hJ2, &m5hJ2, nil, ke, &ebAAf)
+var smEEK = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &emEEK)
+var s5hJ2 = s(&i5hJ2, &m5hJ2, nil, ke, &e5hJ2)
+var si957 = f("EntityId", &pUnit, nil, nil, kT, &ei957)
+var sUTqR = f("Name", &pUnit, nil, nil, kT, &eUTqR)
+var s7Zpe = f("ReleaseDate", &pUnit, nil, nil, kT, &e7Zpe)
+var sP9Bg = f("AvailabilityEndDate", &pUnit, nil, nil, kT, &eP9Bg)
+var sOmDz = f("BuyerAccounts", &pUnit, nil, nil, kT, &eOmDz)
+var sKICg = f("State", &pUnit, nil, nil, kT, &eKICg)
+var sgwCZ = f("LastModifiedDate", &pUnit, nil, nil, kT, &egwCZ)
+var sYJPU = f("TargetAgreementId", &pUnit, nil, nil, kT, &eYJPU)
+var s7FCP = f("TargetAgreementIntent", &pUnit, nil, nil, kT, &e7FCP)
+var s0ZKV = f("AcceptanceStrategy", &pUnit, nil, nil, kT, &e0ZKV)
+var soI0o = s(&ioI0o, &moI0o, nil, kT, &eoI0o)
+var soqC7 = f("ValueList", &iu9yn, &mu9yn, nil, kL, &eoqC7)
+var su9yn = s(&iu9yn, &mu9yn, nil, kL, &eu9yn)
+var sh9Zz = f("member", &ihYUf, &mhYUf, nil, ke, &eh9Zz)
+var shYUf = s(&ihYUf, &mhYUf, nil, ke, &ehYUf)
+var sXwiW = f("Draft", &pUnit, nil, nil, kT, &eXwiW)
+var sQOJh = f("Released", &pUnit, nil, nil, kT, &eQOJh)
+var sYj5p = s(&iYj5p, &mYj5p, nil, kT, &eYj5p)
+var sIl2p = f("Name", &iW0lF, nil, nil, ks, &eIl2p)
+var shifm = f("ReleaseDate", &icIIn, nil, nil, ks, &ehifm)
+var sMRZC = f("AvailabilityEndDate", &icIIn, nil, nil, ks, &eMRZC)
+var sZpxf = f("BuyerAccounts", &iCgh8, &mCgh8, nil, kL, &eZpxf)
+var sRYmw = f("State", &ihYUf, &mhYUf, nil, ke, &eRYmw)
+var sm4Yt = f("TargetAgreementId", &iAOYB, nil, nil, ks, &em4Yt)
+var sXJb3 = f("TargetAgreementIntent", &iU1io, &mU1io, nil, ke, &eXJb3)
+var sodVM = f("AcceptanceStrategy", &iyqgR, &myqgR, nil, ke, &eodVM)
+var sS6Vg = s(&iS6Vg, &mS6Vg, nil, kT, &eS6Vg)
+var s3f4X = f("ValueList", &iuttu, &muttu, nil, kL, &e3f4X)
+var suttu = s(&iuttu, &muttu, nil, kL, &euttu)
+var sPw3b = f("member", &iAOYB, nil, nil, ks, &ePw3b)
+var sAOYB = s(&iAOYB, nil, nil, ks, &eAOYB)
+var sUZKm = s(&iUZKm, &mUZKm, nil, kT, &eUZKm)
+var sfiro = f("ValueList", &iXfde, &mXfde, nil, kL, &efiro)
+var sXfde = s(&iXfde, &mXfde, nil, kL, &eXfde)
+var sCtSD = f("member", &iU1io, &mU1io, nil, ke, &eCtSD)
+var sU1io = s(&iU1io, &mU1io, nil, ke, &eU1io)
+var stW3T = f("Amend", &pUnit, nil, nil, kT, &etW3T)
 var s47Sy = s(&i47Sy, &m47Sy, nil, kT, &e47Sy)
 var swvH0 = f("ProductTitle", &iOrTz, &mOrTz, nil, kT, &ewvH0)
 var sisg6 = f("ShortDescription", &iOrTz, &mOrTz, nil, kT, &eisg6)
@@ -3102,6 +3295,7 @@ var EntitySummary_ContainerProductSummary = &sD7lg
 var EntitySummary_DataProductSummary = &sEEhM
 var EntitySummary_SaaSProductSummary = &s0Utb
 var EntitySummary_OfferSummary = &svazv
+var EntitySummary_PrincipalOfferSummary = &s7f9e
 var EntitySummary_ResaleAuthorizationSummary = &s6piD
 var EntitySummary_MachineLearningProductSummary = &s8Duy
 var EntitySummary_OfferSetSummary = &sd2WP
@@ -3118,6 +3312,7 @@ var EntityTypeFilters_DataProductFilters = &s37kh
 var EntityTypeFilters_SaaSProductFilters = &sBW7L
 var EntityTypeFilters_AmiProductFilters = &sog4z
 var EntityTypeFilters_OfferFilters = &sIupF
+var EntityTypeFilters_PrincipalOfferFilters = &sW8P8
 var EntityTypeFilters_ContainerProductFilters = &slw39
 var EntityTypeFilters_ResaleAuthorizationFilters = &sSpyl
 var EntityTypeFilters_MachineLearningProductFilters = &s0VFy
@@ -3130,6 +3325,7 @@ var EntityTypeSort_DataProductSort = &sAwmC
 var EntityTypeSort_SaaSProductSort = &sN7kx
 var EntityTypeSort_AmiProductSort = &sglPY
 var EntityTypeSort_OfferSort = &scxC3
+var EntityTypeSort_PrincipalOfferSort = &sWPyt
 var EntityTypeSort_ContainerProductSort = &s57Cn
 var EntityTypeSort_ResaleAuthorizationSort = &spovR
 var EntityTypeSort_MachineLearningProductSort = &sQmZ8
@@ -3669,6 +3865,128 @@ var OfferTargetingString_None = &sYAvZ
 var OwnershipType = &sgMfY
 var OwnershipType_SELF = &scj3Z
 var OwnershipType_SHARED = &sZmsy
+
+var PrincipalOfferAcceptanceStrategyFilter = &s6gxD
+var PrincipalOfferAcceptanceStrategyFilter_ValueList = &scLIC
+
+var _PrincipalOfferAcceptanceStrategyFilterValueList = &syxlN
+var _PrincipalOfferAcceptanceStrategyFilterValueList_member = &sRqoq
+
+var PrincipalOfferAcceptanceStrategyString = &syqgR
+var PrincipalOfferAcceptanceStrategyString_AutoAcceptance = &sDa9Q
+
+var PrincipalOfferAvailabilityEndDateFilter = &sQkkG
+var PrincipalOfferAvailabilityEndDateFilter_DateRange = &sOx8f
+
+var PrincipalOfferAvailabilityEndDateFilterDateRange = &sYGiq
+var PrincipalOfferAvailabilityEndDateFilterDateRange_AfterValue = &sapG4
+var PrincipalOfferAvailabilityEndDateFilterDateRange_BeforeValue = &s0jb0
+
+var PrincipalOfferBuyerAccountsFilter = &sRyiE
+var PrincipalOfferBuyerAccountsFilter_WildCardValue = &sXygi
+
+var _PrincipalOfferBuyerAccountsFilterWildcard = &scPKO
+
+var _PrincipalOfferBuyerAccountsList = &sCgh8
+var _PrincipalOfferBuyerAccountsList_member = &svjqh
+
+var _PrincipalOfferBuyerAccountsString = &s5RUm
+
+var PrincipalOfferEntityIdFilter = &sBTtQ
+var PrincipalOfferEntityIdFilter_ValueList = &sQUAB
+
+var _PrincipalOfferEntityIdFilterValueList = &sO8Vd
+var _PrincipalOfferEntityIdFilterValueList_member = &sq19u
+
+var _PrincipalOfferEntityIdString = &sma0G
+
+var PrincipalOfferFilters = &sZysp
+var PrincipalOfferFilters_EntityId = &sWSNv
+var PrincipalOfferFilters_Name = &sXGV6
+var PrincipalOfferFilters_ReleaseDate = &sQAXJ
+var PrincipalOfferFilters_AvailabilityEndDate = &sv4O0
+var PrincipalOfferFilters_BuyerAccounts = &sJphe
+var PrincipalOfferFilters_State = &sF2jz
+var PrincipalOfferFilters_LastModifiedDate = &sSFRm
+var PrincipalOfferFilters_TargetAgreementId = &s6vWd
+var PrincipalOfferFilters_TargetAgreementIntent = &s9yxC
+var PrincipalOfferFilters_AcceptanceStrategy = &sJcCp
+
+var PrincipalOfferLastModifiedDateFilter = &sLAIV
+var PrincipalOfferLastModifiedDateFilter_DateRange = &sTglo
+
+var PrincipalOfferLastModifiedDateFilterDateRange = &sqFmT
+var PrincipalOfferLastModifiedDateFilterDateRange_AfterValue = &sjT0I
+var PrincipalOfferLastModifiedDateFilterDateRange_BeforeValue = &s8Sjw
+
+var PrincipalOfferNameFilter = &s88Qy
+var PrincipalOfferNameFilter_ValueList = &sve2U
+var PrincipalOfferNameFilter_WildCardValue = &sQx19
+
+var _PrincipalOfferNameFilterValueList = &sPVHC
+var _PrincipalOfferNameFilterValueList_member = &sMg8g
+
+var _PrincipalOfferNameString = &sW0lF
+
+var PrincipalOfferReleaseDateFilter = &s4sp3
+var PrincipalOfferReleaseDateFilter_DateRange = &s6mn6
+
+var PrincipalOfferReleaseDateFilterDateRange = &shb8R
+var PrincipalOfferReleaseDateFilterDateRange_AfterValue = &scDki
+var PrincipalOfferReleaseDateFilterDateRange_BeforeValue = &sxzFN
+
+var PrincipalOfferSort = &s2dU8
+var PrincipalOfferSort_SortBy = &sbAAf
+var PrincipalOfferSort_SortOrder = &smEEK
+
+var PrincipalOfferSortBy = &s5hJ2
+var PrincipalOfferSortBy_EntityId = &si957
+var PrincipalOfferSortBy_Name = &sUTqR
+var PrincipalOfferSortBy_ReleaseDate = &s7Zpe
+var PrincipalOfferSortBy_AvailabilityEndDate = &sP9Bg
+var PrincipalOfferSortBy_BuyerAccounts = &sOmDz
+var PrincipalOfferSortBy_State = &sKICg
+var PrincipalOfferSortBy_LastModifiedDate = &sgwCZ
+var PrincipalOfferSortBy_TargetAgreementId = &sYJPU
+var PrincipalOfferSortBy_TargetAgreementIntent = &s7FCP
+var PrincipalOfferSortBy_AcceptanceStrategy = &s0ZKV
+
+var PrincipalOfferStateFilter = &soI0o
+var PrincipalOfferStateFilter_ValueList = &soqC7
+
+var _PrincipalOfferStateFilterValueList = &su9yn
+var _PrincipalOfferStateFilterValueList_member = &sh9Zz
+
+var PrincipalOfferStateString = &shYUf
+var PrincipalOfferStateString_Draft = &sXwiW
+var PrincipalOfferStateString_Released = &sQOJh
+
+var PrincipalOfferSummary = &sYj5p
+var PrincipalOfferSummary_Name = &sIl2p
+var PrincipalOfferSummary_ReleaseDate = &shifm
+var PrincipalOfferSummary_AvailabilityEndDate = &sMRZC
+var PrincipalOfferSummary_BuyerAccounts = &sZpxf
+var PrincipalOfferSummary_State = &sRYmw
+var PrincipalOfferSummary_TargetAgreementId = &sm4Yt
+var PrincipalOfferSummary_TargetAgreementIntent = &sXJb3
+var PrincipalOfferSummary_AcceptanceStrategy = &sodVM
+
+var PrincipalOfferTargetAgreementIdFilter = &sS6Vg
+var PrincipalOfferTargetAgreementIdFilter_ValueList = &s3f4X
+
+var _PrincipalOfferTargetAgreementIdFilterValueList = &suttu
+var _PrincipalOfferTargetAgreementIdFilterValueList_member = &sPw3b
+
+var _PrincipalOfferTargetAgreementIdString = &sAOYB
+
+var PrincipalOfferTargetAgreementIntentFilter = &sUZKm
+var PrincipalOfferTargetAgreementIntentFilter_ValueList = &sfiro
+
+var _PrincipalOfferTargetAgreementIntentFilterValueList = &sXfde
+var _PrincipalOfferTargetAgreementIntentFilterValueList_member = &sCtSD
+
+var PrincipalOfferTargetAgreementIntentString = &sU1io
+var PrincipalOfferTargetAgreementIntentString_Amend = &stW3T
 
 var ProductContentRecommendations = &s47Sy
 var ProductContentRecommendations_ProductTitle = &swvH0

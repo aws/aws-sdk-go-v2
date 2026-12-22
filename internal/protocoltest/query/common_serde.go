@@ -149,7 +149,9 @@ func serializeTimestampList(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func deserializeListWithMemberNamespace(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -170,7 +172,9 @@ func deserializeListWithMemberNamespace(d smithy.ShapeDeserializer, s *smithy.Sc
 }
 
 func deserializeListWithNamespace(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -191,7 +195,9 @@ func deserializeListWithNamespace(d smithy.ShapeDeserializer, s *smithy.Schema, 
 }
 
 func deserializeListWithXmlName(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -212,7 +218,9 @@ func deserializeListWithXmlName(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 }
 
 func deserializeRenamedListMembers(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -446,7 +454,9 @@ func deserializeNestedStringList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 }
 
 func deserializeStringList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -627,7 +637,9 @@ func deserializeComplexMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[
 }
 
 func deserializeFlattenedXmlMapWithXmlNameOutputMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
-	*v = make(map[string]string)
+	if *v == nil {
+		*v = make(map[string]string)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -648,7 +660,9 @@ func deserializeFlattenedXmlMapWithXmlNameOutputMap(d smithy.ShapeDeserializer, 
 }
 
 func deserializeFlattenedXmlMapWithXmlNamespaceOutputMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
-	*v = make(map[string]string)
+	if *v == nil {
+		*v = make(map[string]string)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -691,7 +705,9 @@ func deserializeMapOfLists(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[
 }
 
 func deserializeMapWithXmlName(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
-	*v = make(map[string]string)
+	if *v == nil {
+		*v = make(map[string]string)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -756,7 +772,9 @@ func deserializeXmlMapsXmlNameOutputMap(d smithy.ShapeDeserializer, s *smithy.Sc
 }
 
 func deserializeFooEnumMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.FooEnum) error {
-	*v = make(map[string]types.FooEnum)
+	if *v == nil {
+		*v = make(map[string]types.FooEnum)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -798,7 +816,9 @@ func deserializeIntegerEnumMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 }
 
 func deserializeStringMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
-	*v = make(map[string]string)
+	if *v == nil {
+		*v = make(map[string]string)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {

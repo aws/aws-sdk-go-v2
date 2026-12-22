@@ -67,6 +67,10 @@ type GetConfigurationSetOutput struct {
 	// The name of the configuration set.
 	ConfigurationSetName *string
 
+	// An object that contains the contact list, and optionally the topic, that Amazon
+	// SES applies to emails that you send using the configuration set.
+	ContactListOptions types.ContactListOptions
+
 	// An object that defines the dedicated IP pool that is used to send emails that
 	// you send using the configuration set.
 	DeliveryOptions *types.DeliveryOptions
@@ -120,6 +124,9 @@ func (v *GetConfigurationSetOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConfigurationSetName != nil {
 		s.WriteString(schemas.GetConfigurationSetResponse_ConfigurationSetName, *v.ConfigurationSetName)
 	}
+	if v.ContactListOptions != nil {
+		serializeContactListOptions(s, schemas.GetConfigurationSetResponse_ContactListOptions, v.ContactListOptions)
+	}
 	if v.DeliveryOptions != nil {
 		s.WriteStruct(schemas.GetConfigurationSetResponse_DeliveryOptions)
 		v.DeliveryOptions.SerializeMembers(s)
@@ -168,6 +175,8 @@ func (v *GetConfigurationSetOutput) Deserialize(d smithy.ShapeDeserializer) erro
 		case schemas.GetConfigurationSetResponse_ConfigurationSetName:
 			v.ConfigurationSetName = new(string)
 			return d.ReadString(schemas.GetConfigurationSetResponse_ConfigurationSetName, v.ConfigurationSetName)
+		case schemas.GetConfigurationSetResponse_ContactListOptions:
+			return deserializeContactListOptions(d, schemas.GetConfigurationSetResponse_ContactListOptions, &v.ContactListOptions)
 		case schemas.GetConfigurationSetResponse_DeliveryOptions:
 			v.DeliveryOptions = &types.DeliveryOptions{}
 			return v.DeliveryOptions.Deserialize(d)

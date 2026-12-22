@@ -7,6 +7,28 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/connecthealth/types"
 )
 
+func ExampleBaseSectionSelection_outputUsage() {
+	var union types.BaseSectionSelection
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.BaseSectionSelectionMemberAllSections:
+		_ = v.Value // Value is types.AllBaseSections
+
+	case *types.BaseSectionSelectionMemberSectionNames:
+		_ = v.Value // Value is []types.BaseSectionName
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AllBaseSections
+var _ []types.BaseSectionName
+
 func ExampleDatasetArtifacts_outputUsage() {
 	var union types.DatasetArtifacts
 	// type switches can be used to check the union value

@@ -1354,6 +1354,7 @@ func TestCheckRequestSnapshot_CreateGateway(t *testing.T) {
 					EnableResponseStreaming: ptr.Bool(true),
 				},
 				DisableMcpListToolsPagination: ptr.Bool(true),
+				ListingFailureMode:            types.ListingFailureMode("FAIL_FAST"),
 			},
 		},
 		AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
@@ -1770,8 +1771,9 @@ func TestCheckRequestSnapshot_CreateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -1787,8 +1789,9 @@ func TestCheckRequestSnapshot_CreateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -2419,6 +2422,9 @@ func TestCheckRequestSnapshot_CreateOauth2CredentialProvider(t *testing.T) {
 					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{
@@ -7093,6 +7099,7 @@ func TestCheckRequestSnapshot_UpdateGateway(t *testing.T) {
 					EnableResponseStreaming: ptr.Bool(true),
 				},
 				DisableMcpListToolsPagination: ptr.Bool(true),
+				ListingFailureMode:            types.ListingFailureMode("FAIL_FAST"),
 			},
 		},
 		AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
@@ -7509,8 +7516,9 @@ func TestCheckRequestSnapshot_UpdateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -7526,8 +7534,9 @@ func TestCheckRequestSnapshot_UpdateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -8380,6 +8389,9 @@ func TestCheckRequestSnapshot_UpdateOauth2CredentialProvider(t *testing.T) {
 					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{
@@ -10320,6 +10332,7 @@ func TestUpdateRequestSnapshot_CreateGateway(t *testing.T) {
 					EnableResponseStreaming: ptr.Bool(true),
 				},
 				DisableMcpListToolsPagination: ptr.Bool(true),
+				ListingFailureMode:            types.ListingFailureMode("FAIL_FAST"),
 			},
 		},
 		AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
@@ -10736,8 +10749,9 @@ func TestUpdateRequestSnapshot_CreateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -10753,8 +10767,9 @@ func TestUpdateRequestSnapshot_CreateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -11385,6 +11400,9 @@ func TestUpdateRequestSnapshot_CreateOauth2CredentialProvider(t *testing.T) {
 					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{
@@ -16059,6 +16077,7 @@ func TestUpdateRequestSnapshot_UpdateGateway(t *testing.T) {
 					EnableResponseStreaming: ptr.Bool(true),
 				},
 				DisableMcpListToolsPagination: ptr.Bool(true),
+				ListingFailureMode:            types.ListingFailureMode("FAIL_FAST"),
 			},
 		},
 		AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
@@ -16475,8 +16494,9 @@ func TestUpdateRequestSnapshot_UpdateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -16492,8 +16512,9 @@ func TestUpdateRequestSnapshot_UpdateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -17346,6 +17367,9 @@ func TestUpdateRequestSnapshot_UpdateOauth2CredentialProvider(t *testing.T) {
 					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
 						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
 					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{

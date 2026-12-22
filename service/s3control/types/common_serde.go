@@ -1269,7 +1269,9 @@ func deserializeStorageClassList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 }
 
 func deserializeStorageLensConfigurationList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ListStorageLensConfigurationEntry) error {
-	*v = make([]ListStorageLensConfigurationEntry, 0)
+	if *v == nil {
+		*v = make([]ListStorageLensConfigurationEntry, 0)
+	}
 	var vv ListStorageLensConfigurationEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -1333,7 +1335,9 @@ func deserializeStorageLensGroupLevelInclude(d smithy.ShapeDeserializer, s *smit
 }
 
 func deserializeStorageLensGroupList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ListStorageLensGroupEntry) error {
-	*v = make([]ListStorageLensGroupEntry, 0)
+	if *v == nil {
+		*v = make([]ListStorageLensGroupEntry, 0)
+	}
 	var vv ListStorageLensGroupEntry
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {

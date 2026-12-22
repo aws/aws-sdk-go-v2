@@ -74,6 +74,9 @@ type CreateDeploymentGroupInput struct {
 	// [Working with Deployment Configurations in CodeDeploy]: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
 	DeploymentConfigName *string
 
+	// Information about deployment queuing for the deployment group.
+	DeploymentQueue *types.DeploymentQueue
+
 	// Information about the type of deployment, in-place or blue/green, that you want
 	// to run and whether to route deployment traffic behind a load balancer.
 	DeploymentStyle *types.DeploymentStyle
@@ -188,6 +191,11 @@ func (v *CreateDeploymentGroupInput) SerializeMembers(s smithy.ShapeSerializer) 
 	}
 	if v.DeploymentGroupName != nil {
 		s.WriteString(schemas.CreateDeploymentGroupInput_deploymentGroupName, *v.DeploymentGroupName)
+	}
+	if v.DeploymentQueue != nil {
+		s.WriteStruct(schemas.CreateDeploymentGroupInput_deploymentQueue)
+		v.DeploymentQueue.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DeploymentStyle != nil {
 		s.WriteStruct(schemas.CreateDeploymentGroupInput_deploymentStyle)

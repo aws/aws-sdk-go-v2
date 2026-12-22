@@ -23,6 +23,9 @@ import (
 // To retrieve the content for a policy in the policies list, call
 // GetRequestAuthorizationPolicy .
 //
+// To test how the request would evaluate with one or more replacement policy
+// documents, call TestRequestAuthorizationPolicies .
+//
 // Authorization details are available for at least 24 hours after the denial.
 //
 // To use this operation, you must have the iam:GetRequestAuthorizationDetails

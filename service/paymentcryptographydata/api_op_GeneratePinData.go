@@ -104,6 +104,11 @@ type GeneratePinDataInput struct {
 
 	// The Primary Account Number (PAN), a unique identifier for a payment credit or
 	// debit card that associates the card with a specific account holder.
+	//
+	// For the PAN field of ISO_FORMAT_0 and ISO_FORMAT_3 PIN blocks, Amazon Web
+	// Services Payment Cryptography assumes that a PAN of exactly 12 digits does not
+	// include a check digit, and uses all 12 digits. ISO_FORMAT_4 PIN blocks use the
+	// full PAN.
 	PrimaryAccountNumber *string
 
 	noSmithyDocumentSerde

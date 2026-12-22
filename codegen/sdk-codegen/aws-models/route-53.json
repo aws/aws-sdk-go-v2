@@ -4823,6 +4823,12 @@
                     "traits": {
                         "smithy.api#enumValue": "eusc-de-east-1"
                     }
+                },
+                "sa_west_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sa-west-1"
+                    }
                 }
             },
             "traits": {
@@ -14007,6 +14013,12 @@
                     "traits": {
                         "smithy.api#enumValue": "eusc-de-east-1"
                     }
+                },
+                "sa_west_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sa-west-1"
+                    }
                 }
             },
             "traits": {
@@ -15939,6 +15951,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "eusc-de-east-1"
+                    }
+                },
+                "sa_west_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "sa-west-1"
                     }
                 }
             },

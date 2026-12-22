@@ -184,6 +184,7 @@ const (
 	AgreementEntitlementStatusReasonCodeAgreementInactive        AgreementEntitlementStatusReasonCode = "AGREEMENT_INACTIVE"
 	AgreementEntitlementStatusReasonCodeAgreementActive          AgreementEntitlementStatusReasonCode = "AGREEMENT_ACTIVE"
 	AgreementEntitlementStatusReasonCodeProductRestricted        AgreementEntitlementStatusReasonCode = "PRODUCT_RESTRICTED"
+	AgreementEntitlementStatusReasonCodeDeprovisioningInProgress AgreementEntitlementStatusReasonCode = "DEPROVISIONING_IN_PROGRESS"
 )
 
 // Values returns all known values for AgreementEntitlementStatusReasonCode. Note
@@ -202,6 +203,7 @@ func (AgreementEntitlementStatusReasonCode) Values() []AgreementEntitlementStatu
 		"AGREEMENT_INACTIVE",
 		"AGREEMENT_ACTIVE",
 		"PRODUCT_RESTRICTED",
+		"DEPROVISIONING_IN_PROGRESS",
 	}
 }
 
@@ -567,6 +569,25 @@ func (PaymentRequestStatus) Values() []PaymentRequestStatus {
 		"APPROVED",
 		"REJECTED",
 		"CANCELLED",
+	}
+}
+
+type PriceProtection string
+
+// Enum values for PriceProtection
+const (
+	PriceProtectionEnabled  PriceProtection = "Enabled"
+	PriceProtectionDisabled PriceProtection = "Disabled"
+)
+
+// Values returns all known values for PriceProtection. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PriceProtection) Values() []PriceProtection {
+	return []PriceProtection{
+		"Enabled",
+		"Disabled",
 	}
 }
 

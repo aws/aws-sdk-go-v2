@@ -130,7 +130,7 @@ var ekihq,
 	env1u, exEnr, eBkxZ, eoc3I, eTY5U,
 	exWzG, eCl8P, eT6d0,
 	eQjwJ,
-	ea2xG, esN7m, eflF8, eaurJ, e0OKu,
+	ea2xG, esN7m, eflF8, eX37H, eaurJ, e0OKu,
 	eIZoM, eKdgP, egZA9, eyHLs, erPT1, euWma, eL5Qe, eLIwG, eKGQG, e6yUy, e1UEr, eO2i5, e8Vkl, e4p7t, eiXgE, esw5u, ewQ0V, eU28k, e6pzO, ecH2g, eVDJS, eMG6v, eyEqK, eBfNt, eJouJ, erWSP, eqOmB,
 	eUK93,
 	eIu8S, evrWu, egTb8,
@@ -479,7 +479,7 @@ var mQc02 = l(&sZpkx, &sWjFR)
 var mV5qD = l(&sqV8c)
 var mnv1u = l(&sxEnr, &sBkxZ, &soc3I, &sTY5U)
 var mxWzG = l(&sCl8P, &sT6d0)
-var ma2xG = l(&ssN7m, &sflF8, &saurJ, &s0OKu)
+var ma2xG = l(&ssN7m, &sflF8, &sX37H, &saurJ, &s0OKu)
 var mIZoM = lh(&hIZoM, &sKdgP, &sgZA9, &syHLs, &srPT1, &suWma, &sL5Qe, &sLIwG, &sKGQG, &s6yUy, &s1UEr, &sO2i5, &s8Vkl, &s4p7t, &siXgE, &ssw5u, &swQ0V, &sU28k, &s6pzO, &scH2g, &sVDJS, &sMG6v, &syEqK, &sBfNt, &sJouJ, &srWSP, &sqOmB)
 var mIu8S = l(&svrWu, &sgTb8)
 var mOYox = l(&sIDen, &sRSLj, &sbX8Z, &sOCR0, &sDMyN, &s2n8v, &sh5dK)
@@ -829,6 +829,7 @@ var sQjwJ = s(&iQjwJ, nil, nil, ks, &eQjwJ)
 var sa2xG = s(&ia2xG, &ma2xG, nil, ke, &ea2xG)
 var ssN7m = f("SAP_BUSINESS_NETWORK", &pUnit, nil, nil, kT, &esN7m)
 var sflF8 = f("COUPA", &pUnit, nil, nil, kT, &eflF8)
+var sX37H = f("JAGGAER", &pUnit, nil, nil, kT, &eX37H)
 var saurJ = f("ZIP", &pUnit, nil, nil, kT, &eaurJ)
 var s0OKu = f("CUSTOM", &pUnit, nil, nil, kT, &e0OKu)
 var sIZoM = s(&iIZoM, &mIZoM, nil, kT, &eIZoM)
@@ -1511,6 +1512,7 @@ var _ProcurementPortalIdString = &sQjwJ
 var ProcurementPortalName = &sa2xG
 var ProcurementPortalName_SAP_BUSINESS_NETWORK = &ssN7m
 var ProcurementPortalName_COUPA = &sflF8
+var ProcurementPortalName_JAGGAER = &sX37H
 var ProcurementPortalName_ZIP = &saurJ
 var ProcurementPortalName_CUSTOM = &s0OKu
 

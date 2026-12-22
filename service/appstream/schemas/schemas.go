@@ -146,6 +146,7 @@ var en8mf,
 	e4IJP, exdmF, etLTf,
 	egYMB,
 	eRwo9, eWGqn, ebtrg, eGO1Z, efxxa, edHe8, eAT4Z, ewn7d, eKEzb, e9zM6, elkGc, eDBeL,
+	euQw9,
 	e7037, e22dO, evIcH, eGhse, eSMD3, eNZL6, ePDVH, eKB7o, eoDbf, e6BHx, eTisl, eQbAO, e1xv2, evHou, eim3J, eMeZd,
 	e4WkJ, eRU6W, eQeeI,
 	ecJmS, eCLRH,
@@ -220,17 +221,17 @@ var en8mf,
 	e0Bz0, eCgzy,
 	eRotc,
 	eCagl, egy5m,
-	e2eG2, e5D58, eQWIN, eNiw2, ei1MO, eyJP8, eqscV, eG6V6, e4YEH, eLgFp, eGLhh, e7xNo, eZlVY, eIpZM, eCOBG, eCxkG, e9Jep, eW13C, ew0ap, ePm2L, emK6l, ebHFS, enTdv, eoOUc, eP6Cu, ekkVU, eNd5e, eDRlk,
+	e2eG2, e5D58, eQWIN, eNiw2, ei1MO, eyJP8, eqscV, eG6V6, e4YEH, eLgFp, eGLhh, e7xNo, eZlVY, eIpZM, eCOBG, eCxkG, e9Jep, eW13C, ew0ap, ePm2L, emK6l, ebHFS, enTdv, eoOUc, eP6Cu, ekkVU, eDRlk, eNd5e,
 	ehy55, eOelJ, elKpJ, eaTOd, eEuUb, eQv8f, edzW0, eAfEw, efrzL,
 	elcKs, ekNTW,
 	e3NpJ, eDL4l, ebp9l,
-	ekX9K, erZq8, e2Q9K, eCLD9, ecBmX, eA7v2, e69ck, eTYuT, e2dnN, eeslK, exIWu, ePMfr, eo0ed, eywGA, eeubY, edTyJ, eZH8n, ejAUf, eQ1OP, eUFyy, e2k7D, e2huU, eA09N, elxwk, eaGv1, efwMg, eEHwq, eaDkj, e1e4a, e5g2R, erEru, edWxW,
+	ekX9K, erZq8, e2Q9K, eCLD9, ecBmX, eA7v2, e69ck, eTYuT, e2dnN, eeslK, exIWu, ePMfr, eo0ed, eywGA, eeubY, edTyJ, eZH8n, eNHR9, eV2Wk, ejAUf, eQ1OP, eUFyy, e2k7D, e2huU, eA09N, elxwk, eaGv1, efwMg, eEHwq, eaDkj, e1e4a, e5g2R, erEru, edWxW,
 	ejBQX, eZTOj,
 	eQb3h, ex9we,
 	eVGIg, e89Bb, eVuqf, esbEr, eqIgS,
 	eUlBT, eArwP, eqK52, ewBbE,
-	eOwp4, eNpsw, evPmF, e9k2P, erwYz, eYglF, euE6S, eHW4K, eKaLI, euWVS, eLLPO, eybGH, e7UJD, ewxuK, eME4Q, eRGQI, e0vcF, ew9Wz, e6VIo, eZF05, e9rvD, ewCJY, ePUhH, eHlWU, ePDWx,
-	el3uc, eYgLu, evPmL, eG0ZI, ehnb6, e9Fdu, eUZt9, ezBNN, eZoe3, eR07t, ey7Ce, eLCgA, eNslN, ekEey, eMKh4, e3xMP, eoRag, eUdVg, e8RgX, eWFNc, esyop, eqvuX, eHPKO,
+	eOwp4, eNpsw, evPmF, e9k2P, erwYz, eYglF, euE6S, eHW4K, eKaLI, euWVS, eLLPO, eybGH, e7UJD, ewxuK, eME4Q, eRGQI, e0vcF, edHkL, ew9Wz, e6VIo, eZF05, e9rvD, ewCJY, eHlWU, ePDWx, ePUhH,
+	el3uc, eYgLu, evPmL, eG0ZI, ehnb6, e9Fdu, eUZt9, ezBNN, eZoe3, eR07t, ey7Ce, eLCgA, eNslN, ekEey, eMKh4, e3xMP, eoRag, eUdVg, e8RgX, eWFNc, eqvuX, esyop, eHPKO,
 	eJQzE, el3nd, ez2TQ, eqtP2, eVMz9, eN5ik, eaoHO,
 	ekSnl, eoIfl, eAcpD, esmZL, eju45, erypu, ef4Bn,
 	engoN, eeAlj,
@@ -268,6 +269,8 @@ var en8mf,
 	eAobr, erDg5, emqdo,
 	eLDAO,
 	ebqfF, eMLye, e9JOU, ebT2W,
+	eSId7, eetFn,
+	egA8h, eMnA5, eNwzm,
 	eaj6N,
 	eKGPL, ev2kJ,
 	e5Tp3,
@@ -310,8 +313,8 @@ var en8mf,
 	eeisg, eMT3V, eOZbt, eD3GR,
 	e1WJc, eA6tc,
 	eNi3b, ePr3V, ewYtO, eE34t, euSaC, evzB1, e1eGA, eae3U,
-	ektX8, enRBR, eLrBb, eXYzw, eosp5, ec6a4, ejm5Z, eQzAX, eYDkn, efawU, e8pQb, e3XuV, eFBbi, eoazJ, eEK3j, evEZV, eBRIk, enX9z, ePegB,
-	eYkwG, eAZ17, eVzF6, ehbHe, e1UnA, e2qIQ, eP54j, eYhhC, eveYx, ebR07, eyq9Z, e8YzG, e2DY4, eYcy3, eQfYT, eD1yf, eQ7RS, eIEVC,
+	ektX8, enRBR, eLrBb, eXYzw, eosp5, ec6a4, ejm5Z, eQzAX, eYDkn, efawU, e8pQb, e3XuV, eFBbi, eoazJ, eEK3j, evEZV, eBRIk, enX9z, ePegB, eVzDl,
+	eYkwG, eAZ17, eVzF6, ehbHe, e1UnA, e2qIQ, eP54j, eYhhC, eveYx, ebR07, eyq9Z, e8YzG, e2DY4, eYcy3, eQfYT, eD1yf, eIEVC, eQ7RS, e6XWk,
 	eiwXe, eAw6G,
 	eF4kO, eAvcw, eImpq,
 	eLqfZ, eL6AR, e2rOU,
@@ -401,15 +404,15 @@ var en8mf,
 	eCNXy, epAf9,
 	eIbKH, eECj6, e4P60, ehlhl, eNlST, erg15,
 	eklof, ee3AC,
-	enmcW, e16F0, eAhvq, ew7wV, ey0uq, e0c2k, ev8Kb, eTQwi, eQ8Jf, e5RIT, e9Yoj, e6F2V, ejEZZ, e8jgy, eeq0y, ehHVB, e5bkW, ecFsP, eYaI7, eV7Wc, e1ysy, ed9kU, eOBOS, eiYQU, eoIC6,
+	enmcW, e16F0, eAhvq, ew7wV, ey0uq, e0c2k, ev8Kb, eTQwi, eQ8Jf, e5RIT, e9Yoj, e6F2V, ejEZZ, e8jgy, eeq0y, ehHVB, e5bkW, ecFsP, eYaI7, eV7Wc, e1ysy, ed9kU, eOBOS, eoIC6, eiYQU,
 	erZ3X, eimrK,
-	eU604, eiz9Q, e0Tlj, e84jK, e8NAh, eD2ei, ek1gQ, eR30N, eApcP, e6jTO, eeEBQ, eWKMW, eoHjA, emSIo, e2xG3, ehUXp, ekCl6, eyQRL, exRBJ,
+	eU604, eiz9Q, e0Tlj, e84jK, e8NAh, eD2ei, ek1gQ, eR30N, eApcP, e6jTO, eeEBQ, eWKMW, eoHjA, emSIo, e2xG3, eyQRL, ehUXp, ekCl6, exRBJ,
 	eeVoV, eTF1Q,
 	ehPbr, ecmJK, ecYf2,
 	eapL3, eRLhC, eXIlZ,
 	eqjpW, edLQY, eZDkI, eXO8c, er7HX, e9Yyn, egnio, elgZO, e4z1T, eYQdZ, eGq9z, enSPC,
 	eRtYC, ef2Sw,
-	e2bJn, eP31B, eNG1X, eeoN9, eTPgY, evr2H, edkKO, esEsC, eoswC, eXLtA, eGfT6, eeO7Z, etsVI, ePg5Z, evxAR, euTbh, efYb3,
+	e2bJn, eP31B, eNG1X, eeoN9, eTPgY, evr2H, edkKO, esEsC, eoswC, eXLtA, eGfT6, eeO7Z, etsVI, ePg5Z, evxAR, euTbh, efYb3, e1MPm,
 	e5qnI, eXZtl,
 	ePptG, eeBSf, egExD, eWqqq, e7Ou3, eli2O, eOZ6D,
 	e4CFo, e3WVY, eaiM8,
@@ -541,13 +544,13 @@ var en8mf,
 	eRY4Q, eEPkp,
 	edfwS, eZ6Lg, eyqyA, eFFwB, eqyJb, eRxuY,
 	eq9yK, eb7jf,
-	eNpqK, eNPkJ, ehm2M, e04SQ, eVrfR, eo3E7, eVwCw, ewJcJ, e4OvQ, emYmQ, evgQR, ecUp7, ehiFC, eRsez, eZOTg, e9vjq, erkKI, eQlEO, eRTpK, ehG6U, eJYac, eY3IL, e7ES6, e4neb, eSQ1K,
+	eNpqK, eNPkJ, ehm2M, e04SQ, eVrfR, eo3E7, eVwCw, ewJcJ, e4OvQ, emYmQ, evgQR, ecUp7, ehiFC, eRsez, eZOTg, e9vjq, erkKI, eQlEO, eRTpK, ehG6U, eJYac, eY3IL, e7ES6, eSQ1K, e4neb,
 	eihVD, eoiOw,
 	e37qT, eapvd, eRx96, eM5R0, ePJvA, e2HFd,
 	ewssv, ehKql,
 	e9fla, epUIo, eaFaq, es4Qf,
 	e7jxO,
-	eYWXH, eGIeA, eSUHE, eFhVn, eG48d, enprm, egv4v, eHyzR, e4CHD, ebboF, e1E1X, e1SEH, eZKU1, eHjCx, eprbH, e2KYs, e2meG, ewAjx,
+	eYWXH, eGIeA, eSUHE, eFhVn, eG48d, enprm, egv4v, eHyzR, e4CHD, ebboF, e1E1X, e1SEH, eZKU1, eHjCx, eprbH, e2KYs, e2meG, ewAjx, eJTA5,
 	eZ5Yq, eGyaC,
 	eDgN1, efJ0R, eIOEs, ewEni, eF0CQ, e7PVn, eohCb, eXv29, emSmJ,
 	epqC9, eEd4r smithy.SchemaExtensions
@@ -659,6 +662,7 @@ var iTjQ5 = n("AgentAction")
 var i4IJP = n("AgentSoftwareVersion")
 var igYMB = n("AmiName")
 var iRwo9 = n("AppBlock")
+var iuQw9 = n("AppBlockArn")
 var i7037 = n("AppBlockBuilder")
 var i4WkJ = n("AppBlockBuilderAppBlockAssociation")
 var icJmS = n("AppBlockBuilderAppBlockAssociationsList")
@@ -781,6 +785,8 @@ var ieuwg = n("MessageAction")
 var iAobr = n("Metadata")
 var iLDAO = n("Name")
 var ibqfF = n("NetworkAccessConfiguration")
+var iSId7 = n("NetworkOptimizerConfiguration")
+var igA8h = n("NetworkOptimizerStatus")
 var iaj6N = n("NvidiaGridDriverVersion")
 var iKGPL = n("OperationNotPermittedException")
 var i5Tp3 = n("OrganizationalUnitDistinguishedName")
@@ -1141,17 +1147,17 @@ var msRXv = l(&spVIn, &sbmRv, &sW1G1, &sY78N)
 var mq2Rq = l(&sioYp, &sezw1)
 var m0Bz0 = l(&sCgzy)
 var mCagl = l(&sgy5m)
-var m2eG2 = lh(&h2eG2, &s5D58, &sQWIN, &sNiw2, &si1MO, &syJP8, &sqscV, &sG6V6, &s4YEH, &sLgFp, &sGLhh, &s7xNo, &sZlVY, &sIpZM, &sCOBG, &sCxkG, &s9Jep, &sW13C, &sw0ap, &sPm2L, &smK6l, &sbHFS, &snTdv, &soOUc, &sP6Cu, &skkVU, &sNd5e, &sDRlk)
+var m2eG2 = lh(&h2eG2, &s5D58, &sQWIN, &sNiw2, &si1MO, &syJP8, &sqscV, &sG6V6, &s4YEH, &sLgFp, &sGLhh, &s7xNo, &sZlVY, &sIpZM, &sCOBG, &sCxkG, &s9Jep, &sW13C, &sw0ap, &sPm2L, &smK6l, &sbHFS, &snTdv, &soOUc, &sP6Cu, &skkVU, &sDRlk, &sNd5e)
 var mhy55 = l(&sOelJ, &slKpJ, &saTOd, &sEuUb, &sQv8f, &sdzW0, &sAfEw, &sfrzL)
 var mlcKs = l(&skNTW)
 var m3NpJ = l(&sDL4l, &sbp9l)
-var mkX9K = lh(&hkX9K, &srZq8, &s2Q9K, &sCLD9, &scBmX, &sA7v2, &s69ck, &sTYuT, &s2dnN, &seslK, &sxIWu, &sPMfr, &so0ed, &sywGA, &seubY, &sdTyJ, &sZH8n, &sjAUf, &sQ1OP, &sUFyy, &s2k7D, &s2huU, &sA09N, &slxwk, &saGv1, &sfwMg, &sEHwq, &saDkj, &s1e4a, &s5g2R, &srEru, &sdWxW)
+var mkX9K = lh(&hkX9K, &srZq8, &s2Q9K, &sCLD9, &scBmX, &sA7v2, &s69ck, &sTYuT, &s2dnN, &seslK, &sxIWu, &sPMfr, &so0ed, &sywGA, &seubY, &sdTyJ, &sZH8n, &sNHR9, &sV2Wk, &sjAUf, &sQ1OP, &sUFyy, &s2k7D, &s2huU, &sA09N, &slxwk, &saGv1, &sfwMg, &sEHwq, &saDkj, &s1e4a, &s5g2R, &srEru, &sdWxW)
 var mjBQX = l(&sZTOj)
 var mQb3h = l(&sx9we)
 var mVGIg = l(&s89Bb, &sVuqf, &ssbEr, &sqIgS)
 var mUlBT = l(&sArwP, &sqK52, &swBbE)
-var mOwp4 = lh(&hOwp4, &sNpsw, &svPmF, &s9k2P, &srwYz, &sYglF, &suE6S, &sHW4K, &sKaLI, &suWVS, &sLLPO, &sybGH, &s7UJD, &swxuK, &sME4Q, &sRGQI, &s0vcF, &sw9Wz, &s6VIo, &sZF05, &s9rvD, &swCJY, &sPUhH, &sHlWU, &sPDWx)
-var ml3uc = lh(&hl3uc, &sYgLu, &svPmL, &sG0ZI, &shnb6, &s9Fdu, &sUZt9, &szBNN, &sZoe3, &sR07t, &sy7Ce, &sLCgA, &sNslN, &skEey, &sMKh4, &s3xMP, &soRag, &sUdVg, &s8RgX, &sWFNc, &ssyop, &sqvuX, &sHPKO)
+var mOwp4 = lh(&hOwp4, &sNpsw, &svPmF, &s9k2P, &srwYz, &sYglF, &suE6S, &sHW4K, &sKaLI, &suWVS, &sLLPO, &sybGH, &s7UJD, &swxuK, &sME4Q, &sRGQI, &s0vcF, &sdHkL, &sw9Wz, &s6VIo, &sZF05, &s9rvD, &swCJY, &sHlWU, &sPDWx, &sPUhH)
+var ml3uc = lh(&hl3uc, &sYgLu, &svPmL, &sG0ZI, &shnb6, &s9Fdu, &sUZt9, &szBNN, &sZoe3, &sR07t, &sy7Ce, &sLCgA, &sNslN, &skEey, &sMKh4, &s3xMP, &soRag, &sUdVg, &s8RgX, &sWFNc, &sqvuX, &ssyop, &sHPKO)
 var mJQzE = l(&sl3nd, &sz2TQ, &sqtP2, &sVMz9, &sN5ik, &saoHO)
 var mkSnl = l(&soIfl, &sAcpD, &ssmZL, &sju45, &srypu, &sf4Bn)
 var mngoN = l(&seAlj)
@@ -1180,6 +1186,8 @@ var meC8n = l(&sSrIW)
 var meuwg = l(&sa88g, &sd6Pu)
 var mAobr = l(&srDg5, &smqdo)
 var mbqfF = l(&sMLye, &s9JOU, &sbT2W)
+var mSId7 = l(&setFn)
+var mgA8h = l(&sMnA5, &sNwzm)
 var mKGPL = l(&sv2kJ)
 var mZwt7 = l(&sua5i)
 var mg3Qx = l(&scyQK, &sz8lQ)
@@ -1211,8 +1219,8 @@ var mO9cV = l(&s7u1E)
 var meisg = l(&sMT3V, &sOZbt, &sD3GR)
 var m1WJc = l(&sA6tc)
 var mNi3b = l(&sPr3V, &swYtO, &sE34t, &suSaC, &svzB1, &s1eGA, &sae3U)
-var mktX8 = lh(&hktX8, &snRBR, &sLrBb, &sXYzw, &sosp5, &sc6a4, &sjm5Z, &sQzAX, &sYDkn, &sfawU, &s8pQb, &s3XuV, &sFBbi, &soazJ, &sEK3j, &svEZV, &sBRIk, &snX9z, &sPegB)
-var mYkwG = lh(&hYkwG, &sAZ17, &sVzF6, &shbHe, &s1UnA, &s2qIQ, &sP54j, &sYhhC, &sveYx, &sbR07, &syq9Z, &s8YzG, &s2DY4, &sYcy3, &sQfYT, &sD1yf, &sQ7RS, &sIEVC)
+var mktX8 = lh(&hktX8, &snRBR, &sLrBb, &sXYzw, &sosp5, &sc6a4, &sjm5Z, &sQzAX, &sYDkn, &sfawU, &s8pQb, &s3XuV, &sFBbi, &soazJ, &sEK3j, &svEZV, &sBRIk, &snX9z, &sPegB, &sVzDl)
+var mYkwG = lh(&hYkwG, &sAZ17, &sVzF6, &shbHe, &s1UnA, &s2qIQ, &sP54j, &sYhhC, &sveYx, &sbR07, &syq9Z, &s8YzG, &s2DY4, &sYcy3, &sQfYT, &sD1yf, &sIEVC, &sQ7RS, &s6XWk)
 var miwXe = l(&sAw6G)
 var mF4kO = l(&sAvcw, &sImpq)
 var mLqfZ = l(&sL6AR, &s2rOU)
@@ -1283,15 +1291,15 @@ var m51jx = l(&sqUla, &sM9jf, &sgCfu, &sNiCg, &sVoNT)
 var mCNXy = l(&spAf9)
 var mIbKH = l(&sECj6, &s4P60, &shlhl, &sNlST, &srg15)
 var mklof = l(&se3AC)
-var mnmcW = lh(&hnmcW, &s16F0, &sAhvq, &sw7wV, &sy0uq, &s0c2k, &sv8Kb, &sTQwi, &sQ8Jf, &s5RIT, &s9Yoj, &s6F2V, &sjEZZ, &s8jgy, &seq0y, &shHVB, &s5bkW, &scFsP, &sYaI7, &sV7Wc, &s1ysy, &sd9kU, &sOBOS, &siYQU, &soIC6)
+var mnmcW = lh(&hnmcW, &s16F0, &sAhvq, &sw7wV, &sy0uq, &s0c2k, &sv8Kb, &sTQwi, &sQ8Jf, &s5RIT, &s9Yoj, &s6F2V, &sjEZZ, &s8jgy, &seq0y, &shHVB, &s5bkW, &scFsP, &sYaI7, &sV7Wc, &s1ysy, &sd9kU, &sOBOS, &soIC6, &siYQU)
 var mrZ3X = l(&simrK)
-var mU604 = lh(&hU604, &siz9Q, &s0Tlj, &s84jK, &s8NAh, &sD2ei, &sk1gQ, &sR30N, &sApcP, &s6jTO, &seEBQ, &sWKMW, &soHjA, &smSIo, &s2xG3, &shUXp, &skCl6, &syQRL, &sxRBJ)
+var mU604 = lh(&hU604, &siz9Q, &s0Tlj, &s84jK, &s8NAh, &sD2ei, &sk1gQ, &sR30N, &sApcP, &s6jTO, &seEBQ, &sWKMW, &soHjA, &smSIo, &s2xG3, &syQRL, &shUXp, &skCl6, &sxRBJ)
 var meVoV = l(&sTF1Q)
 var mhPbr = l(&scmJK, &scYf2)
 var mapL3 = l(&sRLhC, &sXIlZ)
 var mqjpW = lh(&hqjpW, &sdLQY, &sZDkI, &sXO8c, &sr7HX, &s9Yyn, &sgnio, &slgZO, &s4z1T, &sYQdZ, &sGq9z, &snSPC)
 var mRtYC = l(&sf2Sw)
-var m2bJn = lh(&h2bJn, &sP31B, &sNG1X, &seoN9, &sTPgY, &svr2H, &sdkKO, &ssEsC, &soswC, &sXLtA, &sGfT6, &seO7Z, &stsVI, &sPg5Z, &svxAR, &suTbh, &sfYb3)
+var m2bJn = lh(&h2bJn, &sP31B, &sNG1X, &seoN9, &sTPgY, &svr2H, &sdkKO, &ssEsC, &soswC, &sXLtA, &sGfT6, &seO7Z, &stsVI, &sPg5Z, &svxAR, &suTbh, &sfYb3, &s1MPm)
 var m5qnI = l(&sXZtl)
 var mPptG = l(&seBSf, &sgExD, &sWqqq, &s7Ou3, &sli2O, &sOZ6D)
 var m4CFo = l(&s3WVY, &saiM8)
@@ -1395,12 +1403,12 @@ var mVBH8 = l(&se2qx, &s7UQx, &stiqO, &sCrsa)
 var mRY4Q = l(&sEPkp)
 var mdfwS = l(&sZ6Lg, &syqyA, &sFFwB, &sqyJb, &sRxuY)
 var mq9yK = l(&sb7jf)
-var mNpqK = lh(&hNpqK, &sNPkJ, &shm2M, &s04SQ, &sVrfR, &so3E7, &sVwCw, &swJcJ, &s4OvQ, &smYmQ, &svgQR, &scUp7, &shiFC, &sRsez, &sZOTg, &s9vjq, &srkKI, &sQlEO, &sRTpK, &shG6U, &sJYac, &sY3IL, &s7ES6, &s4neb, &sSQ1K)
+var mNpqK = lh(&hNpqK, &sNPkJ, &shm2M, &s04SQ, &sVrfR, &so3E7, &sVwCw, &swJcJ, &s4OvQ, &smYmQ, &svgQR, &scUp7, &shiFC, &sRsez, &sZOTg, &s9vjq, &srkKI, &sQlEO, &sRTpK, &shG6U, &sJYac, &sY3IL, &s7ES6, &sSQ1K, &s4neb)
 var mihVD = l(&soiOw)
 var m37qT = l(&sapvd, &sRx96, &sM5R0, &sPJvA, &s2HFd)
 var mwssv = l(&shKql)
 var m9fla = l(&spUIo, &saFaq, &ss4Qf)
-var mYWXH = lh(&hYWXH, &sGIeA, &sSUHE, &sFhVn, &sG48d, &snprm, &sgv4v, &sHyzR, &s4CHD, &sbboF, &s1E1X, &s1SEH, &sZKU1, &sHjCx, &sprbH, &s2KYs, &s2meG, &swAjx)
+var mYWXH = lh(&hYWXH, &sGIeA, &sSUHE, &sFhVn, &sG48d, &snprm, &sgv4v, &sHyzR, &s4CHD, &sbboF, &s1E1X, &s1SEH, &sZKU1, &sHjCx, &sprbH, &s2KYs, &s2meG, &swAjx, &sJTA5)
 var mZ5Yq = l(&sGyaC)
 var mDgN1 = l(&sfJ0R, &sIOEs, &swEni, &sF0CQ, &s7PVn, &sohCb, &sXv29, &smSmJ)
 var mpqC9 = l(&sEd4r)
@@ -1431,22 +1439,25 @@ var hieKs = smithy.MemberHash{Seed: 6, Slots: []uint16{
 }}
 var h2eG2 = smithy.MemberHash{Seed: 830, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 17, 0, 12, 21, 6, 3, 0, 0, 11, 23, 0, 0,
-	27, 24, 0, 9, 0, 19, 20, 0, 0, 0, 22, 0, 0, 4, 5, 18, 0, 0, 0, 26, 0, 14, 16, 0,
+	26, 24, 0, 9, 0, 19, 20, 0, 0, 0, 22, 0, 0, 4, 5, 18, 0, 0, 0, 27, 0, 14, 16, 0,
 	8, 7, 0, 0, 0, 0, 0, 0, 0, 13, 2, 0, 0, 15, 25, 10,
 }}
-var hkX9K = smithy.MemberHash{Seed: 14964, Slots: []uint16{
-	10, 0, 29, 13, 31, 0, 14, 24, 0, 0, 30, 0, 2, 0, 16, 0, 5, 19, 12, 0, 9, 0, 0, 0,
-	17, 27, 3, 0, 0, 0, 0, 0, 0, 23, 0, 0, 15, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 26,
-	0, 1, 0, 0, 20, 21, 8, 4, 28, 6, 0, 18, 25, 0, 7, 11,
+var hkX9K = smithy.MemberHash{Seed: 49, Slots: []uint16{
+	30, 2, 0, 0, 17, 0, 8, 0, 0, 0, 0, 0, 19, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 13, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0, 16, 32, 15, 27, 0, 0,
+	0, 0, 0, 5, 0, 0, 31, 4, 0, 0, 0, 33, 0, 10, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0,
+	25, 7, 11, 14, 0, 0, 3, 29, 0, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 23, 22, 21, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0,
+	0, 12, 0, 0, 0, 18, 0, 0,
 }}
-var hOwp4 = smithy.MemberHash{Seed: 427, Slots: []uint16{
-	22, 0, 0, 7, 0, 17, 16, 20, 0, 18, 0, 3, 0, 0, 0, 0, 0, 0, 9, 0, 12, 0, 23, 0,
-	6, 0, 0, 0, 13, 0, 11, 0, 24, 0, 0, 19, 4, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
-	8, 0, 0, 0, 15, 10, 2, 0, 0, 0, 0, 21, 0, 5, 14, 0,
+var hOwp4 = smithy.MemberHash{Seed: 552, Slots: []uint16{
+	9, 15, 0, 0, 0, 25, 0, 0, 20, 5, 0, 0, 0, 4, 0, 0, 0, 7, 0, 19, 0, 0, 0, 17,
+	0, 0, 0, 0, 3, 0, 0, 10, 6, 11, 0, 2, 0, 0, 24, 13, 0, 0, 0, 0, 0, 0, 21, 14,
+	0, 0, 0, 12, 18, 16, 8, 22, 0, 23, 1, 0, 0, 0, 0, 0,
 }}
 var hl3uc = smithy.MemberHash{Seed: 36, Slots: []uint16{
-	0, 21, 0, 12, 8, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 6, 0, 0, 0,
-	0, 3, 19, 0, 0, 0, 18, 0, 5, 22, 17, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 2, 13, 7,
+	0, 20, 0, 12, 8, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 6, 0, 0, 0,
+	0, 3, 19, 0, 0, 0, 18, 0, 5, 22, 17, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 2, 13, 7,
 	1, 9, 0, 16, 0, 0, 0, 0, 0, 4, 0, 10, 0, 15, 0, 0,
 }}
 var hS4f4 = smithy.MemberHash{Seed: 52, Slots: []uint16{
@@ -1461,15 +1472,15 @@ var hWNYN = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 6, 1, 3, 0, 0, 0, 0, 0, 0, 10, 0, 7, 0, 5, 0, 0, 0, 0, 0, 0, 8, 2,
 	4, 0, 0, 12, 11, 0, 0, 9,
 }}
-var hktX8 = smithy.MemberHash{Seed: 5, Slots: []uint16{
-	9, 0, 0, 0, 2, 0, 8, 0, 0, 0, 0, 0, 0, 0, 14, 17, 0, 0, 0, 7, 4, 0, 12, 0,
-	0, 0, 0, 0, 0, 16, 0, 0, 15, 13, 0, 0, 11, 0, 0, 0, 10, 0, 0, 3, 6, 0, 0, 0,
-	0, 0, 0, 1, 0, 0, 0, 0, 0, 18, 5, 0, 0, 0, 0, 0,
+var hktX8 = smithy.MemberHash{Seed: 59, Slots: []uint16{
+	17, 0, 0, 0, 0, 0, 14, 0, 0, 5, 12, 0, 0, 0, 7, 4, 0, 0, 10, 0, 0, 0, 0, 11,
+	0, 0, 18, 0, 13, 0, 0, 0, 0, 0, 0, 1, 6, 16, 3, 0, 0, 0, 0, 9, 0, 0, 0, 8,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 15, 0, 2, 0, 0,
 }}
-var hYkwG = smithy.MemberHash{Seed: 26, Slots: []uint16{
-	0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 15, 0, 8, 0, 7, 0, 0, 0, 0, 0, 1, 0,
-	0, 0, 0, 0, 0, 5, 11, 17, 0, 12, 2, 0, 0, 4, 0, 0, 0, 0, 14, 0, 0, 10, 0, 16,
-	0, 0, 0, 0, 13, 0, 3, 9, 0, 0, 0, 0, 0, 0, 0, 0,
+var hYkwG = smithy.MemberHash{Seed: 64, Slots: []uint16{
+	0, 0, 0, 0, 9, 0, 5, 0, 0, 0, 0, 0, 17, 0, 0, 0, 2, 0, 11, 0, 0, 0, 0, 3,
+	8, 0, 0, 0, 0, 10, 0, 0, 0, 4, 0, 0, 12, 13, 0, 15, 0, 16, 18, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 1, 0, 14, 0, 6, 0, 7, 0, 0,
 }}
 var hCqpT = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	6, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 0, 0, 7, 0, 0, 0, 8, 10, 0, 0, 0, 2, 0,
@@ -1481,21 +1492,22 @@ var hxtqj = smithy.MemberHash{Seed: 1, Slots: []uint16{
 }}
 var hnmcW = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 20, 6, 0, 0, 13, 0, 0, 17, 21, 0, 0, 8, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0,
-	0, 0, 16, 0, 0, 10, 0, 0, 0, 0, 0, 1, 15, 14, 0, 12, 0, 3, 0, 0, 0, 22, 23, 7,
-	19, 0, 0, 24, 0, 0, 9, 0, 0, 0, 0, 0, 4, 5, 2, 18,
+	0, 0, 16, 0, 0, 10, 0, 0, 0, 0, 0, 1, 15, 14, 0, 12, 0, 3, 0, 0, 0, 22, 24, 7,
+	19, 0, 0, 23, 0, 0, 9, 0, 0, 0, 0, 0, 4, 5, 2, 18,
 }}
 var hU604 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	4, 0, 0, 0, 14, 0, 0, 0, 3, 0, 6, 0, 0, 0, 0, 0, 0, 9, 13, 0, 0, 2, 5, 0,
-	0, 0, 0, 16, 0, 0, 0, 0, 18, 15, 0, 10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 8, 0, 0, 11, 12,
+	0, 0, 0, 17, 0, 0, 0, 0, 18, 16, 0, 10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 8, 0, 0, 11, 12,
 }}
 var hqjpW = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 2, 0, 0, 5, 0, 0, 0, 0, 3, 0, 7, 1, 10, 11, 0, 6, 0, 0, 0, 0, 0,
 	0, 0, 9, 8, 0, 0, 0, 4,
 }}
 var h2bJn = smithy.MemberHash{Seed: 15, Slots: []uint16{
-	15, 1, 0, 0, 7, 0, 0, 0, 0, 8, 13, 4, 0, 12, 0, 0, 3, 2, 10, 0, 14, 0, 9, 0,
-	6, 5, 11, 0, 0, 0, 0, 16,
+	15, 1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 4, 0, 12, 0, 17, 3, 2, 10, 0, 0, 0, 9, 0,
+	6, 0, 11, 0, 0, 0, 0, 16, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 14, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
 }}
 var hTAYz = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 0, 0, 6, 0, 0, 0, 7, 9, 0, 0, 0, 2, 0,
@@ -1507,11 +1519,11 @@ var hS3Ed = smithy.MemberHash{Seed: 5, Slots: []uint16{
 }}
 var hNpqK = smithy.MemberHash{Seed: 59, Slots: []uint16{
 	1, 0, 5, 13, 0, 0, 6, 16, 0, 0, 0, 21, 12, 0, 0, 11, 0, 0, 9, 14, 15, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 17, 0, 0, 8, 0, 24, 2, 0, 10, 0, 22, 0, 0, 0, 0, 0, 4, 19,
-	0, 23, 20, 0, 0, 0, 18, 7, 0, 0, 0, 0, 0, 3, 0, 0,
+	0, 0, 0, 0, 0, 0, 17, 0, 0, 8, 0, 23, 2, 0, 10, 0, 22, 0, 0, 0, 0, 0, 4, 19,
+	0, 24, 20, 0, 0, 0, 18, 7, 0, 0, 0, 0, 0, 3, 0, 0,
 }}
 var hYWXH = smithy.MemberHash{Seed: 15, Slots: []uint16{
-	16, 3, 0, 0, 0, 0, 0, 0, 0, 10, 0, 4, 0, 13, 0, 0, 1, 2, 11, 0, 0, 0, 0, 0,
+	16, 3, 0, 0, 0, 0, 0, 0, 0, 10, 0, 4, 0, 13, 0, 18, 1, 2, 11, 0, 0, 0, 0, 0,
 	7, 0, 12, 8, 0, 0, 0, 17, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 14, 5, 0, 0, 0, 0,
 	0, 0, 0, 0, 15, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0,
 }}
@@ -1679,6 +1691,7 @@ var sKEzb = f("PostSetupScriptDetails", &i68Zw, &m68Zw, nil, kT, &eKEzb)
 var s9zM6 = f("PackagingType", &ig3Qx, &mg3Qx, nil, ke, &e9zM6)
 var slkGc = f("State", &i6QyU, &m6QyU, nil, ke, &elkGc)
 var sDBeL = f("AppBlockErrors", &iBayr, &mBayr, nil, kL, &eDBeL)
+var suQw9 = s(&iuQw9, nil, nil, ks, &euQw9)
 var s7037 = s(&i7037, &m7037, nil, kT, &e7037)
 var s22dO = f("Arn", &ic9eP, nil, nil, ks, &e22dO)
 var svIcH = f("Name", &iLdlk, nil, nil, ks, &evIcH)
@@ -1696,7 +1709,7 @@ var svHou = f("StateChangeReason", &iyQfn, &myQfn, nil, kT, &evHou)
 var sim3J = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &eim3J)
 var sMeZd = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eMeZd)
 var s4WkJ = s(&i4WkJ, &m4WkJ, nil, kT, &e4WkJ)
-var sRU6W = f("AppBlockArn", &ic9eP, nil, nil, ks, &eRU6W)
+var sRU6W = f("AppBlockArn", &iuQw9, nil, nil, ks, &eRU6W)
 var sQeeI = f("AppBlockBuilderName", &iLDAO, nil, nil, ks, &eQeeI)
 var scJmS = s(&icJmS, &mcJmS, nil, kL, &ecJmS)
 var sCLRH = f("member", &i4WkJ, &m4WkJ, nil, kT, &eCLRH)
@@ -1739,7 +1752,7 @@ var sAYET = f("Metadata", &iAobr, &mAobr, nil, kM, &eAYET)
 var sPqiR = f("WorkingDirectory", &iLdlk, nil, nil, ks, &ePqiR)
 var suTaF = f("Description", &iLdlk, nil, nil, ks, &euTaF)
 var sWuxr = f("Arn", &ic9eP, nil, nil, ks, &eWuxr)
-var saWBz = f("AppBlockArn", &ic9eP, nil, nil, ks, &eaWBz)
+var saWBz = f("AppBlockArn", &iuQw9, nil, nil, ks, &eaWBz)
 var sLX9G = f("IconS3Location", &iKK2D, &mKK2D, nil, kT, &eLX9G)
 var sjmXR = f("Platforms", &iWnNI, &mWnNI, nil, kL, &ejmXR)
 var sXUjZ = f("InstanceFamilies", &i8AwC, &m8AwC, nil, kL, &eXUjZ)
@@ -1926,8 +1939,8 @@ var snTdv = f("MaxConcurrentSessions", &iaffA, nil, nil, ki, &enTdv)
 var soOUc = f("UsbDeviceFilterStrings", &ikJc9, &mkJc9, nil, kL, &eoOUc)
 var sP6Cu = f("SessionScriptS3Location", &iKK2D, &mKK2D, nil, kT, &eP6Cu)
 var skkVU = f("MaxSessionsPerInstance", &iaffA, nil, nil, ki, &ekkVU)
-var sNd5e = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &eNd5e)
 var sDRlk = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eDRlk)
+var sNd5e = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &eNd5e)
 var shy55 = s(&ihy55, &mhy55, nil, ke, &ehy55)
 var sOelJ = f("VPC_CONFIGURATION", &pUnit, nil, nil, kT, &eOelJ)
 var slKpJ = f("VPC_CONFIGURATION_SECURITY_GROUP_IDS", &pUnit, nil, nil, kT, &elKpJ)
@@ -1959,6 +1972,8 @@ var sywGA = f("INVALID_SUBNET_CONFIGURATION", &pUnit, nil, nil, kT, &eywGA)
 var seubY = f("SECURITY_GROUPS_NOT_FOUND", &pUnit, nil, nil, kT, &eeubY)
 var sdTyJ = f("IGW_NOT_ATTACHED", &pUnit, nil, nil, kT, &edTyJ)
 var sZH8n = f("IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION", &pUnit, nil, nil, kT, &eZH8n)
+var sNHR9 = f("INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ", &pUnit, nil, nil, kT, &eNHR9)
+var sV2Wk = f("ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR", &pUnit, nil, nil, kT, &eV2Wk)
 var sjAUf = f("FLEET_STOPPED", &pUnit, nil, nil, kT, &ejAUf)
 var sQ1OP = f("FLEET_INSTANCE_PROVISIONING_FAILURE", &pUnit, nil, nil, kT, &eQ1OP)
 var sUFyy = f("DOMAIN_JOIN_ERROR_FILE_NOT_FOUND", &pUnit, nil, nil, kT, &eUFyy)
@@ -2004,14 +2019,15 @@ var swxuK = f("CreatedTime", &inIVj, nil, nil, kt, &ewxuK)
 var sME4Q = f("PublicBaseImageReleasedDate", &inIVj, nil, nil, kt, &eME4Q)
 var sRGQI = f("AppstreamAgentVersion", &iXxeq, nil, nil, ks, &eRGQI)
 var s0vcF = f("ImagePermissions", &i1otD, &m1otD, nil, kT, &e0vcF)
+var sdHkL = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &edHkL)
 var sw9Wz = f("ImageErrors", &inDju, &mnDju, nil, kL, &ew9Wz)
 var s6VIo = f("LatestAppstreamAgentVersion", &iZD9P, &mZD9P, nil, ke, &e6VIo)
 var sZF05 = f("SupportedInstanceFamilies", &i8AwC, &m8AwC, nil, kL, &eZF05)
 var s9rvD = f("DynamicAppProvidersEnabled", &io1tF, &mo1tF, nil, ke, &e9rvD)
 var swCJY = f("ImageSharedWithOthers", &iCK8D, &mCK8D, nil, ke, &ewCJY)
-var sPUhH = f("ManagedSoftwareIncluded", &iQ92R, nil, nil, kz, &ePUhH)
 var sHlWU = f("ImageType", &iAYzV, &mAYzV, nil, ke, &eHlWU)
 var sPDWx = f("ImageSoftwareMetadata", &ibj3X, &mbj3X, nil, kT, &ePDWx)
+var sPUhH = f("ManagedSoftwareIncluded", &iQ92R, nil, nil, kz, &ePUhH)
 var sl3uc = s(&il3uc, &ml3uc, nil, kT, &el3uc)
 var sYgLu = f("Name", &iLdlk, nil, nil, ks, &eYgLu)
 var svPmL = f("Arn", &ic9eP, nil, nil, ks, &evPmL)
@@ -2032,8 +2048,8 @@ var soRag = f("ImageBuilderErrors", &inDju, &mnDju, nil, kL, &eoRag)
 var sUdVg = f("AppstreamAgentVersion", &iXxeq, nil, nil, ks, &eUdVg)
 var s8RgX = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &e8RgX)
 var sWFNc = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &eWFNc)
-var ssyop = f("LatestAppstreamAgentVersion", &iZD9P, &mZD9P, nil, ke, &esyop)
 var sqvuX = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eqvuX)
+var ssyop = f("LatestAppstreamAgentVersion", &iZD9P, &mZD9P, nil, ke, &esyop)
 var sHPKO = f("AgentAccessConfig", &iJQzE, &mJQzE, nil, kT, &eHPKO)
 var sJQzE = s(&iJQzE, &mJQzE, nil, kT, &eJQzE)
 var sl3nd = f("Settings", &i1Ory, &m1Ory, nil, kL, &el3nd)
@@ -2149,6 +2165,11 @@ var sbqfF = s(&ibqfF, &mbqfF, nil, kT, &ebqfF)
 var sMLye = f("EniPrivateIpAddress", &iLdlk, nil, nil, ks, &eMLye)
 var s9JOU = f("EniIpv6Addresses", &i8AwC, &m8AwC, nil, kL, &e9JOU)
 var sbT2W = f("EniId", &iLdlk, nil, nil, ks, &ebT2W)
+var sSId7 = s(&iSId7, &mSId7, nil, kT, &eSId7)
+var setFn = f("Status", &igA8h, &mgA8h, nil, ke, &eetFn)
+var sgA8h = s(&igA8h, &mgA8h, nil, ke, &egA8h)
+var sMnA5 = f("ENABLED", &pUnit, nil, nil, kT, &eMnA5)
+var sNwzm = f("DISABLED", &pUnit, nil, nil, kT, &eNwzm)
 var saj6N = s(&iaj6N, nil, nil, ks, &eaj6N)
 var sKGPL = s(&iKGPL, &mKGPL, &t3, kT, &eKGPL)
 var sv2kJ = f("Message", &iuPT3, nil, nil, ks, &ev2kJ)
@@ -2284,6 +2305,7 @@ var svEZV = f("ContentRedirection", &iNg2B, &mNg2B, nil, kT, &evEZV)
 var sBRIk = f("WebAuthnRedirection", &iWsGC, &mWsGC, nil, kT, &eBRIk)
 var snX9z = f("AgentAccessConfig", &iuCnD, &muCnD, nil, kT, &enX9z)
 var sPegB = f("StorageConnectorAuthentication", &iHMU1, &mHMU1, nil, ke, &ePegB)
+var sVzDl = f("NetworkOptimizerConfiguration", &iSId7, &mSId7, nil, kT, &eVzDl)
 var sYkwG = s(&iYkwG, &mYkwG, nil, ke, &eYkwG)
 var sAZ17 = f("STORAGE_CONNECTORS", &pUnit, nil, nil, kT, &eAZ17)
 var sVzF6 = f("STORAGE_CONNECTOR_HOMEFOLDERS", &pUnit, nil, nil, kT, &eVzF6)
@@ -2300,8 +2322,9 @@ var s2DY4 = f("STREAMING_EXPERIENCE_SETTINGS", &pUnit, nil, nil, kT, &e2DY4)
 var sYcy3 = f("CONTENT_REDIRECTION", &pUnit, nil, nil, kT, &eYcy3)
 var sQfYT = f("WEB_AUTHN_REDIRECTION", &pUnit, nil, nil, kT, &eQfYT)
 var sD1yf = f("AGENT_ACCESS_CONFIG", &pUnit, nil, nil, kT, &eD1yf)
-var sQ7RS = f("STORAGE_CONNECTOR_AUTHENTICATION", &pUnit, nil, nil, kT, &eQ7RS)
 var sIEVC = f("AGENT_ACCESS_CONFIG_KMS_KEY_ARN", &pUnit, nil, nil, kT, &eIEVC)
+var sQ7RS = f("STORAGE_CONNECTOR_AUTHENTICATION", &pUnit, nil, nil, kT, &eQ7RS)
+var s6XWk = f("NETWORK_OPTIMIZER_CONFIGURATION", &pUnit, nil, nil, kT, &e6XWk)
 var siwXe = s(&iiwXe, &miwXe, nil, kL, &eiwXe)
 var sAw6G = f("member", &iYkwG, &mYkwG, nil, ke, &eAw6G)
 var sF4kO = s(&iF4kO, &mF4kO, nil, kT, &eF4kO)
@@ -2457,7 +2480,7 @@ var samzC = f("Enabled", &i3f4g, nil, nil, kz, &eamzC)
 var skVy8 = f("ProcessCompatibilityList", &iiedT, &miedT, nil, kL, &ekVy8)
 var sAIWF = s(&iAIWF, nil, nil, ks, &eAIWF)
 var sovCU = s(&iovCU, &movCU, nil, kT, &eovCU)
-var stS2C = f("AppBlockArn", &ic9eP, nil, nil, ks, &etS2C)
+var stS2C = f("AppBlockArn", &iuQw9, nil, nil, ks, &etS2C)
 var szW1a = f("AppBlockBuilderName", &iLDAO, nil, nil, ks, &ezW1a)
 var sUIGz = s(&iUIGz, &mUIGz, nil, kT, &eUIGz)
 var sQ2hi = f("AppBlockBuilderAppBlockAssociation", &i4WkJ, &m4WkJ, nil, kT, &eQ2hi)
@@ -2535,7 +2558,7 @@ var sis6V = f("WorkingDirectory", &iLdlk, nil, nil, ks, &eis6V)
 var sAX6M = f("LaunchParameters", &iLdlk, nil, nil, ks, &eAX6M)
 var snZIe = f("Platforms", &iWnNI, &mWnNI, nil, kL, &enZIe)
 var sGi6N = f("InstanceFamilies", &i8AwC, &m8AwC, nil, kL, &eGi6N)
-var sAXEV = f("AppBlockArn", &ic9eP, nil, nil, ks, &eAXEV)
+var sAXEV = f("AppBlockArn", &iuQw9, nil, nil, ks, &eAXEV)
 var sE8FS = f("Tags", &ioKcR, &moKcR, nil, kM, &eE8FS)
 var sfAHC = s(&ifAHC, &mfAHC, nil, kT, &efAHC)
 var sVVqM = f("Application", &iDHGW, &mDHGW, nil, kT, &eVVqM)
@@ -2585,8 +2608,8 @@ var sV7Wc = f("MaxConcurrentSessions", &iaffA, nil, nil, ki, &eV7Wc)
 var s1ysy = f("UsbDeviceFilterStrings", &ikJc9, &mkJc9, nil, kL, &e1ysy)
 var sd9kU = f("SessionScriptS3Location", &iKK2D, &mKK2D, nil, kT, &ed9kU)
 var sOBOS = f("MaxSessionsPerInstance", &iaffA, nil, nil, ki, &eOBOS)
-var siYQU = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &eiYQU)
 var soIC6 = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eoIC6)
+var siYQU = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &eiYQU)
 var srZ3X = s(&irZ3X, &mrZ3X, nil, kT, &erZ3X)
 var simrK = f("Fleet", &i2eG2, &m2eG2, nil, kT, &eimrK)
 var sU604 = s(&iU604, &mU604, nil, kT, &eU604)
@@ -2604,9 +2627,9 @@ var sWKMW = f("AppstreamAgentVersion", &iXxeq, nil, nil, ks, &eWKMW)
 var soHjA = f("Tags", &ioKcR, &moKcR, nil, kM, &eoHjA)
 var smSIo = f("AccessEndpoints", &iGK7l, &mGK7l, nil, kL, &emSIo)
 var s2xG3 = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &e2xG3)
+var syQRL = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eyQRL)
 var shUXp = f("SoftwaresToInstall", &i8AwC, &m8AwC, nil, kL, &ehUXp)
 var skCl6 = f("SoftwaresToUninstall", &i8AwC, &m8AwC, nil, kL, &ekCl6)
-var syQRL = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eyQRL)
 var sxRBJ = f("AgentAccessConfig", &iJQzE, &mJQzE, nil, kT, &exRBJ)
 var seVoV = s(&ieVoV, &meVoV, nil, kT, &eeVoV)
 var sTF1Q = f("ImageBuilder", &il3uc, &ml3uc, nil, kT, &eTF1Q)
@@ -2647,6 +2670,7 @@ var sPg5Z = f("ContentRedirection", &iNg2B, &mNg2B, nil, kT, &ePg5Z)
 var svxAR = f("WebAuthnRedirection", &iWsGC, &mWsGC, nil, kT, &evxAR)
 var suTbh = f("AgentAccessConfig", &iuCnD, &muCnD, nil, kT, &euTbh)
 var sfYb3 = f("StorageConnectorAuthentication", &iHMU1, &mHMU1, nil, ke, &efYb3)
+var s1MPm = f("NetworkOptimizerConfiguration", &iSId7, &mSId7, nil, kT, &e1MPm)
 var s5qnI = s(&i5qnI, &m5qnI, nil, kT, &e5qnI)
 var sXZtl = f("Stack", &iktX8, &mktX8, nil, kT, &eXZtl)
 var sPptG = s(&iPptG, &mPptG, nil, kT, &ePptG)
@@ -2733,7 +2757,7 @@ var sICw5 = f("UserName", &iDHqJ, nil, &t2, ks, &eICw5)
 var shykM = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &ehykM)
 var sS2kC = s(&iS2kC, nil, nil, kT, &eS2kC)
 var sfz81 = s(&ifz81, &mfz81, nil, kT, &efz81)
-var sLYmU = f("AppBlockArn", &ic9eP, nil, nil, ks, &eLYmU)
+var sLYmU = f("AppBlockArn", &iuQw9, nil, nil, ks, &eLYmU)
 var skijE = f("AppBlockBuilderName", &iLDAO, nil, nil, ks, &ekijE)
 var sOmJa = f("MaxResults", &iaffA, nil, nil, ki, &eOmJa)
 var sjs1S = f("NextToken", &iLdlk, nil, nil, ks, &ejs1S)
@@ -2878,7 +2902,7 @@ var scmVs = f("UserName", &iDHqJ, nil, &t2, ks, &ecmVs)
 var s6QZ8 = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &e6QZ8)
 var saYFy = s(&iaYFy, nil, nil, kT, &eaYFy)
 var ssbLy = s(&isbLy, &msbLy, nil, kT, &esbLy)
-var sw2Y2 = f("AppBlockArn", &ic9eP, nil, nil, ks, &ew2Y2)
+var sw2Y2 = f("AppBlockArn", &iuQw9, nil, nil, ks, &ew2Y2)
 var sIC84 = f("AppBlockBuilderName", &iLDAO, nil, nil, ks, &eIC84)
 var srIx2 = s(&irIx2, nil, nil, kT, &erIx2)
 var sBvNn = s(&iBvNn, &mBvNn, nil, kT, &eBvNn)
@@ -3000,7 +3024,7 @@ var s9TBN = f("IconS3Location", &iKK2D, &mKK2D, nil, kT, &e9TBN)
 var stdu1 = f("LaunchPath", &iLdlk, nil, nil, ks, &etdu1)
 var szpKJ = f("WorkingDirectory", &iLdlk, nil, nil, ks, &ezpKJ)
 var sjqMC = f("LaunchParameters", &iLdlk, nil, nil, ks, &ejqMC)
-var sSWPT = f("AppBlockArn", &ic9eP, nil, nil, ks, &eSWPT)
+var sSWPT = f("AppBlockArn", &iuQw9, nil, nil, ks, &eSWPT)
 var sq6XU = f("AttributesToDelete", &ihG8h, &mhG8h, nil, kL, &eq6XU)
 var s4iSF = s(&i4iSF, &m4iSF, nil, kT, &e4iSF)
 var svaKM = f("Application", &iDHGW, &mDHGW, nil, kT, &evaKM)
@@ -3042,8 +3066,8 @@ var shG6U = f("MaxConcurrentSessions", &iaffA, nil, nil, ki, &ehG6U)
 var sJYac = f("UsbDeviceFilterStrings", &ikJc9, &mkJc9, nil, kL, &eJYac)
 var sY3IL = f("SessionScriptS3Location", &iKK2D, &mKK2D, nil, kT, &eY3IL)
 var s7ES6 = f("MaxSessionsPerInstance", &iaffA, nil, nil, ki, &e7ES6)
-var s4neb = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &e4neb)
 var sSQ1K = f("DisableIMDSV1", &i3f4g, nil, nil, kz, &eSQ1K)
+var s4neb = f("RootVolumeConfig", &iOQNN, &mOQNN, nil, kT, &e4neb)
 var sihVD = s(&iihVD, &mihVD, nil, kT, &eihVD)
 var soiOw = f("Fleet", &i2eG2, &m2eG2, nil, kT, &eoiOw)
 var s37qT = s(&i37qT, &m37qT, nil, kT, &e37qT)
@@ -3077,6 +3101,7 @@ var sprbH = f("ContentRedirection", &iNg2B, &mNg2B, nil, kT, &eprbH)
 var s2KYs = f("WebAuthnRedirection", &iWsGC, &mWsGC, nil, kT, &e2KYs)
 var s2meG = f("AgentAccessConfig", &ij7gm, &mj7gm, nil, kT, &e2meG)
 var swAjx = f("StorageConnectorAuthentication", &iHMU1, &mHMU1, nil, ke, &ewAjx)
+var sJTA5 = f("NetworkOptimizerConfiguration", &iSId7, &mSId7, nil, kT, &eJTA5)
 var sZ5Yq = s(&iZ5Yq, &mZ5Yq, nil, kT, &eZ5Yq)
 var sGyaC = f("Stack", &iktX8, &mktX8, nil, kT, &eGyaC)
 var sDgN1 = s(&iDgN1, &mDgN1, nil, kT, &eDgN1)
@@ -3360,6 +3385,8 @@ var AppBlock_PostSetupScriptDetails = &sKEzb
 var AppBlock_PackagingType = &s9zM6
 var AppBlock_State = &slkGc
 var AppBlock_AppBlockErrors = &sDBeL
+
+var _AppBlockArn = &suQw9
 
 var AppBlockBuilder = &s7037
 var AppBlockBuilder_Arn = &s22dO
@@ -3682,8 +3709,8 @@ var Fleet_MaxConcurrentSessions = &snTdv
 var Fleet_UsbDeviceFilterStrings = &soOUc
 var Fleet_SessionScriptS3Location = &sP6Cu
 var Fleet_MaxSessionsPerInstance = &skkVU
-var Fleet_RootVolumeConfig = &sNd5e
 var Fleet_DisableIMDSV1 = &sDRlk
+var Fleet_RootVolumeConfig = &sNd5e
 
 var FleetAttribute = &shy55
 var FleetAttribute_VPC_CONFIGURATION = &sOelJ
@@ -3719,6 +3746,8 @@ var FleetErrorCode_INVALID_SUBNET_CONFIGURATION = &sywGA
 var FleetErrorCode_SECURITY_GROUPS_NOT_FOUND = &seubY
 var FleetErrorCode_IGW_NOT_ATTACHED = &sdTyJ
 var FleetErrorCode_IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION = &sZH8n
+var FleetErrorCode_INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ = &sNHR9
+var FleetErrorCode_ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR = &sV2Wk
 var FleetErrorCode_FLEET_STOPPED = &sjAUf
 var FleetErrorCode_FLEET_INSTANCE_PROVISIONING_FAILURE = &sQ1OP
 var FleetErrorCode_DOMAIN_JOIN_ERROR_FILE_NOT_FOUND = &sUFyy
@@ -3769,14 +3798,15 @@ var Image_CreatedTime = &swxuK
 var Image_PublicBaseImageReleasedDate = &sME4Q
 var Image_AppstreamAgentVersion = &sRGQI
 var Image_ImagePermissions = &s0vcF
+var Image_RootVolumeConfig = &sdHkL
 var Image_ImageErrors = &sw9Wz
 var Image_LatestAppstreamAgentVersion = &s6VIo
 var Image_SupportedInstanceFamilies = &sZF05
 var Image_DynamicAppProvidersEnabled = &s9rvD
 var Image_ImageSharedWithOthers = &swCJY
-var Image_ManagedSoftwareIncluded = &sPUhH
 var Image_ImageType = &sHlWU
 var Image_ImageSoftwareMetadata = &sPDWx
+var Image_ManagedSoftwareIncluded = &sPUhH
 
 var ImageBuilder = &sl3uc
 var ImageBuilder_Name = &sYgLu
@@ -3798,8 +3828,8 @@ var ImageBuilder_ImageBuilderErrors = &soRag
 var ImageBuilder_AppstreamAgentVersion = &sUdVg
 var ImageBuilder_AccessEndpoints = &s8RgX
 var ImageBuilder_RootVolumeConfig = &sWFNc
-var ImageBuilder_LatestAppstreamAgentVersion = &ssyop
 var ImageBuilder_DisableIMDSV1 = &sqvuX
+var ImageBuilder_LatestAppstreamAgentVersion = &ssyop
 var ImageBuilder_AgentAccessConfig = &sHPKO
 
 var ImageBuilderAgentAccessConfig = &sJQzE
@@ -3952,6 +3982,13 @@ var NetworkAccessConfiguration = &sbqfF
 var NetworkAccessConfiguration_EniPrivateIpAddress = &sMLye
 var NetworkAccessConfiguration_EniIpv6Addresses = &s9JOU
 var NetworkAccessConfiguration_EniId = &sbT2W
+
+var NetworkOptimizerConfiguration = &sSId7
+var NetworkOptimizerConfiguration_Status = &setFn
+
+var NetworkOptimizerStatus = &sgA8h
+var NetworkOptimizerStatus_ENABLED = &sMnA5
+var NetworkOptimizerStatus_DISABLED = &sNwzm
 
 var _NvidiaGridDriverVersion = &saj6N
 
@@ -4130,6 +4167,7 @@ var Stack_ContentRedirection = &svEZV
 var Stack_WebAuthnRedirection = &sBRIk
 var Stack_AgentAccessConfig = &snX9z
 var Stack_StorageConnectorAuthentication = &sPegB
+var Stack_NetworkOptimizerConfiguration = &sVzDl
 
 var StackAttribute = &sYkwG
 var StackAttribute_STORAGE_CONNECTORS = &sAZ17
@@ -4147,8 +4185,9 @@ var StackAttribute_STREAMING_EXPERIENCE_SETTINGS = &s2DY4
 var StackAttribute_CONTENT_REDIRECTION = &sYcy3
 var StackAttribute_WEB_AUTHN_REDIRECTION = &sQfYT
 var StackAttribute_AGENT_ACCESS_CONFIG = &sD1yf
-var StackAttribute_STORAGE_CONNECTOR_AUTHENTICATION = &sQ7RS
 var StackAttribute_AGENT_ACCESS_CONFIG_KMS_KEY_ARN = &sIEVC
+var StackAttribute_STORAGE_CONNECTOR_AUTHENTICATION = &sQ7RS
+var StackAttribute_NETWORK_OPTIMIZER_CONFIGURATION = &s6XWk
 
 var _StackAttributes = &siwXe
 var _StackAttributes_member = &sAw6G
@@ -4522,8 +4561,8 @@ var CreateFleetRequest_MaxConcurrentSessions = &sV7Wc
 var CreateFleetRequest_UsbDeviceFilterStrings = &s1ysy
 var CreateFleetRequest_SessionScriptS3Location = &sd9kU
 var CreateFleetRequest_MaxSessionsPerInstance = &sOBOS
-var CreateFleetRequest_RootVolumeConfig = &siYQU
 var CreateFleetRequest_DisableIMDSV1 = &soIC6
+var CreateFleetRequest_RootVolumeConfig = &siYQU
 
 var CreateFleetResult = &srZ3X
 var CreateFleetResult_Fleet = &simrK
@@ -4543,9 +4582,9 @@ var CreateImageBuilderRequest_AppstreamAgentVersion = &sWKMW
 var CreateImageBuilderRequest_Tags = &soHjA
 var CreateImageBuilderRequest_AccessEndpoints = &smSIo
 var CreateImageBuilderRequest_RootVolumeConfig = &s2xG3
+var CreateImageBuilderRequest_DisableIMDSV1 = &syQRL
 var CreateImageBuilderRequest_SoftwaresToInstall = &shUXp
 var CreateImageBuilderRequest_SoftwaresToUninstall = &skCl6
-var CreateImageBuilderRequest_DisableIMDSV1 = &syQRL
 var CreateImageBuilderRequest_AgentAccessConfig = &sxRBJ
 
 var CreateImageBuilderResult = &seVoV
@@ -4592,6 +4631,7 @@ var CreateStackRequest_ContentRedirection = &sPg5Z
 var CreateStackRequest_WebAuthnRedirection = &svxAR
 var CreateStackRequest_AgentAccessConfig = &suTbh
 var CreateStackRequest_StorageConnectorAuthentication = &sfYb3
+var CreateStackRequest_NetworkOptimizerConfiguration = &s1MPm
 
 var CreateStackResult = &s5qnI
 var CreateStackResult_Stack = &sXZtl
@@ -5119,8 +5159,8 @@ var UpdateFleetRequest_MaxConcurrentSessions = &shG6U
 var UpdateFleetRequest_UsbDeviceFilterStrings = &sJYac
 var UpdateFleetRequest_SessionScriptS3Location = &sY3IL
 var UpdateFleetRequest_MaxSessionsPerInstance = &s7ES6
-var UpdateFleetRequest_RootVolumeConfig = &s4neb
 var UpdateFleetRequest_DisableIMDSV1 = &sSQ1K
+var UpdateFleetRequest_RootVolumeConfig = &s4neb
 
 var UpdateFleetResult = &sihVD
 var UpdateFleetResult_Fleet = &soiOw
@@ -5160,6 +5200,7 @@ var UpdateStackRequest_ContentRedirection = &sprbH
 var UpdateStackRequest_WebAuthnRedirection = &s2KYs
 var UpdateStackRequest_AgentAccessConfig = &s2meG
 var UpdateStackRequest_StorageConnectorAuthentication = &swAjx
+var UpdateStackRequest_NetworkOptimizerConfiguration = &sJTA5
 
 var UpdateStackResult = &sZ5Yq
 var UpdateStackResult_Stack = &sGyaC

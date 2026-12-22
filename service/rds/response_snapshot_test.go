@@ -21490,6 +21490,7 @@ func TestCheckResponseSnapshot_RestoreDBInstanceFromDBSnapshot(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	})
@@ -22482,6 +22483,7 @@ func TestCheckResponseSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	})
@@ -33244,6 +33246,7 @@ func TestCheckResponseSnapshot_Error_PointInTimeRestoreNotEnabledFault(t *testin
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	})

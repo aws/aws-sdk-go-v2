@@ -14,8 +14,9 @@ import (
 // permissions of each version and the tags of the layer.
 //
 // The layer enters the Deleting state and might not be deleted immediately. You
-// can't recover a deleted layer. If the layer name has versions but no layer
-// resource, DeleteLayer returns ResourceNotFoundException .
+// can't recover a deleted layer. After you delete a layer, it can take several
+// minutes before you can create a layer with the same name. If the layer name has
+// versions but no layer resource, DeleteLayer returns ResourceNotFoundException .
 //
 // [Lambda layer]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
 func (c *Client) DeleteLayer(ctx context.Context, params *DeleteLayerInput, optFns ...func(*Options)) (*DeleteLayerOutput, error) {

@@ -71,7 +71,7 @@ var eJMeb,
 	eFeiY,
 	eGvNC,
 	eDxxL, eS7vD,
-	eo0Lf, eTVAu, ek1qN, eIbzs, evftI, egxDB, ezx8w, eU6PC, e0QTc, ehSKj, eJjiG, efxAd, eRTrM, e2Y8d, eK4XP, em8Nn, ehBbg, eUFI3, e0aNk, enWy1, e3h8k, eYcup, eMU7p, en11x, eho1o, eNeCl, eFbzK, e6CHd, eFMtY, e2xW6, eDG5i, ev4Qh, eHctl, ePvpF, etBEA, eRWhN, erBMa,
+	eo0Lf, eTVAu, ek1qN, eIbzs, evftI, egxDB, ezx8w, eU6PC, e0QTc, ehSKj, eJjiG, efxAd, eRTrM, e2Y8d, eK4XP, em8Nn, ehBbg, eUFI3, e0aNk, enWy1, e3h8k, eYcup, eMU7p, en11x, eho1o, eNeCl, eFbzK, e6CHd, eFMtY, e2xW6, eDG5i, ev4Qh, eHctl, ep7zv, ePvpF, etBEA, eRWhN, erBMa,
 	eCBQm,
 	eXV18,
 	erYC1, eA6rF, eXPLa, eMsWC, eSVkk, e3Uv5,
@@ -495,7 +495,7 @@ var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytra
 var mrhKV = l(&seVOu)
 var mi7lp = l(&skQOf, &syOue, &siqsu)
 var mDxxL = l(&sS7vD)
-var mo0Lf = lh(&ho0Lf, &sTVAu, &sk1qN, &sIbzs, &svftI, &sgxDB, &szx8w, &sU6PC, &s0QTc, &shSKj, &sJjiG, &sfxAd, &sRTrM, &s2Y8d, &sK4XP, &sm8Nn, &shBbg, &sUFI3, &s0aNk, &snWy1, &s3h8k, &sYcup, &sMU7p, &sn11x, &sho1o, &sNeCl, &sFbzK, &s6CHd, &sFMtY, &s2xW6, &sDG5i, &sv4Qh, &sHctl, &sPvpF, &stBEA, &sRWhN, &srBMa)
+var mo0Lf = lh(&ho0Lf, &sTVAu, &sk1qN, &sIbzs, &svftI, &sgxDB, &szx8w, &sU6PC, &s0QTc, &shSKj, &sJjiG, &sfxAd, &sRTrM, &s2Y8d, &sK4XP, &sm8Nn, &shBbg, &sUFI3, &s0aNk, &snWy1, &s3h8k, &sYcup, &sMU7p, &sn11x, &sho1o, &sNeCl, &sFbzK, &s6CHd, &sFMtY, &s2xW6, &sDG5i, &sv4Qh, &sHctl, &sp7zv, &sPvpF, &stBEA, &sRWhN, &srBMa)
 var mrYC1 = l(&sA6rF, &sXPLa, &sMsWC, &sSVkk, &s3Uv5)
 var mn9Jn = l(&spE0z)
 var mmE5p = l(&sZPiX, &s3GFQ, &ssQgL)
@@ -607,10 +607,10 @@ var m2JRj = l(&sDHxA, &ssJGt, &s6y7J)
 
 var ho0Lf = smithy.MemberHash{Seed: 49, Slots: []uint16{
 	0, 0, 0, 14, 0, 9, 0, 16, 0, 6, 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 8, 0, 22, 0, 0, 36, 0, 0, 0, 0, 24, 0, 0, 7, 0, 0, 0, 0, 0, 11, 0, 0, 0,
-	0, 0, 31, 0, 13, 0, 0, 18, 0, 0, 0, 3, 0, 5, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	28, 0, 0, 0, 0, 0, 0, 21, 0, 10, 0, 0, 0, 0, 35, 23, 0, 0, 0, 0, 25, 0, 0, 15,
-	2, 19, 0, 20, 29, 0, 4, 0, 0, 33, 0, 0, 0, 0, 0, 30, 1, 0, 0, 0, 0, 0, 0, 17,
+	0, 8, 0, 22, 0, 0, 37, 0, 0, 0, 0, 24, 0, 0, 7, 0, 0, 0, 0, 0, 11, 0, 0, 0,
+	0, 0, 31, 0, 13, 0, 0, 18, 0, 0, 0, 3, 0, 5, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	28, 0, 0, 0, 0, 0, 0, 21, 0, 10, 0, 0, 0, 0, 36, 23, 0, 0, 0, 33, 25, 0, 0, 15,
+	2, 19, 0, 20, 29, 0, 4, 0, 0, 34, 0, 0, 0, 0, 0, 30, 1, 0, 0, 0, 0, 0, 0, 17,
 	12, 27, 0, 32, 0, 0, 0, 0,
 }}
 var hUO7k = smithy.MemberHash{Seed: 81, Slots: []uint16{
@@ -714,6 +714,7 @@ var s2xW6 = f("ME_CENTRAL_1", &pUnit, nil, nil, kT, &e2xW6)
 var sDG5i = f("ME_SOUTH_1", &pUnit, nil, nil, kT, &eDG5i)
 var sv4Qh = f("MX_CENTRAL_1", &pUnit, nil, nil, kT, &ev4Qh)
 var sHctl = f("SA_EAST_1", &pUnit, nil, nil, kT, &eHctl)
+var sp7zv = f("SA_WEST_1", &pUnit, nil, nil, kT, &ep7zv)
 var sPvpF = f("US_EAST_1", &pUnit, nil, nil, kT, &ePvpF)
 var stBEA = f("US_EAST_2", &pUnit, nil, nil, kT, &etBEA)
 var sRWhN = f("US_WEST_1", &pUnit, nil, nil, kT, &eRWhN)
@@ -1301,6 +1302,7 @@ var AwsRegion_ME_CENTRAL_1 = &s2xW6
 var AwsRegion_ME_SOUTH_1 = &sDG5i
 var AwsRegion_MX_CENTRAL_1 = &sv4Qh
 var AwsRegion_SA_EAST_1 = &sHctl
+var AwsRegion_SA_WEST_1 = &sp7zv
 var AwsRegion_US_EAST_1 = &sPvpF
 var AwsRegion_US_EAST_2 = &stBEA
 var AwsRegion_US_WEST_1 = &sRWhN

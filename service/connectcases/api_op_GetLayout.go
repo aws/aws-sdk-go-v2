@@ -39,6 +39,10 @@ type GetLayoutInput struct {
 	// This member is required.
 	LayoutId *string
 
+	// Specifies how to read layoutId . To identify the layout by its name, set this to
+	// NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -52,6 +56,9 @@ func (v *GetLayoutInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.GetLayoutRequest_domainId, *v.DomainId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.GetLayoutRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.LayoutId != nil {
 		s.WriteString(schemas.GetLayoutRequest_layoutId, *v.LayoutId)
 	}
@@ -62,6 +69,13 @@ func (v *GetLayoutInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetLayoutRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.GetLayoutRequest_domainId, v.DomainId)
+		case schemas.GetLayoutRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.GetLayoutRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.GetLayoutRequest_layoutId:
 			v.LayoutId = new(string)
 			return d.ReadString(schemas.GetLayoutRequest_layoutId, v.LayoutId)

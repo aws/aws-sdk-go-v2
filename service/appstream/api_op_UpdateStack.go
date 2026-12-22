@@ -76,6 +76,12 @@ type UpdateStackInput struct {
 	// If no URL is specified, no Send Feedback link is displayed.
 	FeedbackURL *string
 
+	// The network optimization configuration for the stack. If you omit this
+	// parameter, the current configuration is unchanged. To return the stack to the
+	// AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION
+	// value.
+	NetworkOptimizerConfiguration *types.NetworkOptimizerConfiguration
+
 	// The URL that users are redirected to after their streaming session ends.
 	RedirectURL *string
 
@@ -152,6 +158,11 @@ func (v *UpdateStackInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateStackRequest_Name, *v.Name)
+	}
+	if v.NetworkOptimizerConfiguration != nil {
+		s.WriteStruct(schemas.UpdateStackRequest_NetworkOptimizerConfiguration)
+		v.NetworkOptimizerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.RedirectURL != nil {
 		s.WriteString(schemas.UpdateStackRequest_RedirectURL, *v.RedirectURL)

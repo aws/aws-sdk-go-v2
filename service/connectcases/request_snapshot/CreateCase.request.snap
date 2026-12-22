@@ -2,4 +2,4 @@ POST /domains/__DomainId__/cases
 
 Content-Type: application/json
 
-{"clientToken":"__ClientToken__","fields":[{"id":"__Id__","value":{"stringValue":"__FieldValueUnionMemberStringValue__"}},{"id":"__Id__","value":{"stringValue":"__FieldValueUnionMemberStringValue__"}}],"performedBy":{"userArn":"__UserUnionMemberUserArn__"},"tags":{"key0":"__Value__"},"templateId":"__TemplateId__"}
+{"clientToken":"__ClientToken__","customerId":"__CustomerId__","fields":[{"id":"__Id__","name":"__Name__","value":{"stringValue":"__FieldValueUnionMemberStringValue__"}},{"id":"__Id__","name":"__Name__","value":{"stringValue":"__FieldValueUnionMemberStringValue__"}}],"performedBy":{"userArn":"__UserUnionMemberUserArn__"},"status":"__Status__","tags":{"key0":"__Value__"},"templateId":"__TemplateId__","templateName":"__TemplateName__","title":"__Title__"}

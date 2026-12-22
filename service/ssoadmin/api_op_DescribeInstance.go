@@ -66,6 +66,14 @@ type DescribeInstanceOutput struct {
 	// The date the instance was created.
 	CreatedDate *time.Time
 
+	// The Amazon Web Services account ID of the member account that is registered as
+	// the delegated administrator for the IAM Identity Center instance. Identity
+	// Center supports one delegated administrator at a time. This field is returned
+	// only for an organization instance that has a registered delegated administrator,
+	// and only when the caller is the management account or the delegated
+	// administrator account.
+	DelegatedAdministrators []string
+
 	// Contains the encryption configuration for your IAM Identity Center instance,
 	// including the encryption status, KMS key type, and KMS key ARN.
 	EncryptionConfigurationDetails *types.EncryptionConfigurationDetails
@@ -134,6 +142,9 @@ func (v *DescribeInstanceOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedDate != nil {
 		s.WriteTime(schemas.DescribeInstanceResponse_CreatedDate, *v.CreatedDate)
 	}
+	if v.DelegatedAdministrators != nil {
+		serializeDelegatedAdministratorList(s, schemas.DescribeInstanceResponse_DelegatedAdministrators, v.DelegatedAdministrators)
+	}
 	if v.EncryptionConfigurationDetails != nil {
 		s.WriteStruct(schemas.DescribeInstanceResponse_EncryptionConfigurationDetails)
 		v.EncryptionConfigurationDetails.SerializeMembers(s)
@@ -181,6 +192,8 @@ func (v *DescribeInstanceOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DescribeInstanceResponse_CreatedDate:
 			v.CreatedDate = new(time.Time)
 			return d.ReadTime(schemas.DescribeInstanceResponse_CreatedDate, v.CreatedDate)
+		case schemas.DescribeInstanceResponse_DelegatedAdministrators:
+			return deserializeDelegatedAdministratorList(d, schemas.DescribeInstanceResponse_DelegatedAdministrators, &v.DelegatedAdministrators)
 		case schemas.DescribeInstanceResponse_EncryptionConfigurationDetails:
 			v.EncryptionConfigurationDetails = &types.EncryptionConfigurationDetails{}
 			return v.EncryptionConfigurationDetails.Deserialize(d)

@@ -52,6 +52,7 @@ var eyotp,
 	eQrfs,
 	eld9G,
 	efKfV,
+	ea2qt,
 	epYGp,
 	eXqLN,
 	e47cS,
@@ -93,9 +94,11 @@ var eyotp,
 	eHVYh,
 	eGBvx,
 	ew1lO,
+	ejnm7,
 	eOCfE,
 	e8Oab,
 	efQo4,
+	ejDdW,
 	e7clO,
 	eExoV,
 	e0Gx3,
@@ -112,6 +115,7 @@ var eyotp,
 	eaucO,
 	eKIKM,
 	ePSxF,
+	ekQqb,
 	eMRc5,
 	e6LBY,
 	ezBxb,
@@ -157,6 +161,7 @@ var eyotp,
 	eXvm6,
 	eAv0i,
 	ewcpU,
+	eJAe2,
 	emmWi,
 	e340d,
 	epW4k,
@@ -214,15 +219,45 @@ var eyotp,
 	e4Hhx, eId1J, eokRu,
 	e0Tmq, eevyw,
 	ecN74,
+	e5mGM, eRfq7, ePted,
 	emrqU,
 	e04S3, engUv,
 	erXRE, eXdI4,
-	ezwvF, eTehG, eMggL, eGK4f, eRhbs, edbfI,
+	ezwvF, eTehG, eMggL, eGK4f, eRhbs, eLMdY, edbfI, eSfHx, eZh8c,
+	eQ8q3, ewbWN, epZdL,
+	esIDu, eDneo, eX3Dy,
+	e5C2t, eMr2B, eS695, eKkfQ,
+	epcJp, ejH8a, eeDeA,
+	eeWe1,
+	eTaOK, eEJlZ, efh9r,
+	eRuTt, eGSRp, eHoqj,
+	eyr9v, eTGZk, eguhl, eEAor, esyky, eMhaz,
+	eocdk, evECM,
+	eMu8O, ej2tg, eHwnz,
+	e2FUW, eHK6W, ePtjy,
+	eVAY6, elvYP,
+	eS5Q7, eGo14, e3E61,
+	eoVqU,
+	ewbsL, es7mM, e2zmw, emF3D, etq9V,
+	ef2D1, eGHg1, ebHOD, eo6kL, e3TsP, eo7IO, e7ou6,
+	eDXC5,
+	egyWC, e7ooq,
+	eJFdT, eyVn4, e4Buk,
+	elB7e, eCqpE, e9siH,
+	eQVmI, eawMN, eJ7uc,
+	e5a21, eQzPg, ecQWq,
+	eJQeH, eayln,
+	e37fq, evORl, euden, eM8Zx,
+	e7FFQ, eDKhn, erZS1, eqOJN, eiQUV,
+	eTEN7,
+	e3xe8, e5QT0,
+	e89i8, eIXux, eqvBa, eCHl2, eBJgU,
 	eDV6y, eePSq, eKmYf,
 	egtIC, emUlg, efvka,
-	ehKiq, ensu7, e6TkR,
+	ehKiq, ensu7, e6TkR, eXNR5,
 	esTnp, eBq2H, eaFUM,
 	en9sy,
+	eImZA, e4B5v, eHRfJ,
 	eUEid, eGtJW, e2owq,
 	e4puG,
 	enbNo,
@@ -236,6 +271,7 @@ var eyotp,
 	eTDBr, ePZju, e0J0G, eKg8e, enco3,
 	e6noB, eKebQ,
 	ei6Sn, enKUj, eRDTM,
+	eAmRe, esYLS, e9zsz,
 	eERDm,
 	eIe67,
 	eD5eS, egs4B, ea6Wn, ezp1n,
@@ -259,6 +295,20 @@ var eyotp,
 	ew9Wf, eG4yJ, eFWYf, e0W5w, e91wG, eJoNe, epOQJ, eSL8x, eOuPS, eGpZn, ehjuu, ew7nr, eqWei, eaxvN, er8Gw, esCfQ, eJETz, eCgNB, eyD8y, ePdic, eAnY8, eisuD, eMADI, el39A, etKn0, escWr, eXDof, emRcW, e53Xv, eCP9I, elX28, e1cQa,
 	eGmls, eiEKC, eqXMA,
 	esWnP, eJyaQ, eMYt5, eRHqV, eMzkL, eNDTp,
+	e16O3, e97qy, eYnH4,
+	eo4eQ,
+	eqpMo,
+	e36qe,
+	eYYa2,
+	eQ2kc, efnGQ,
+	elOmv,
+	ei8Ie, ea1hj, eeK4i, e5rFx, eRnrz, elOQR,
+	emn7h, eOxee, eqqps,
+	eEp56, erfcB, e0pwi,
+	er0MB, eOSsE, ebK3Y, eToiy, eQKHN,
+	emioo,
+	eplSB, exu0u,
+	eo5mQ,
 	eKeZU,
 	ehTyb, eKm4H,
 	eG35W,
@@ -274,6 +324,8 @@ var eyotp,
 	eve5Y, eOdUl, esxmw, eWY1I, e3ctc, ebdfD, eh36G,
 	eKtMX, e3mb9,
 	eHxdR, egNnk,
+	eleCm, eHCon, e254f,
+	ekKFq, e6dN5, eOUWc, euzNe,
 	eoGvt, e82yX, e983X, e7wQA,
 	e6Kds, eVrVy, exy1m, eSCWY,
 	eNJnJ, eyvaN,
@@ -321,8 +373,16 @@ var eyotp,
 	eceOA, e6uvp, e8BE2,
 	eOdME,
 	eicum,
-	eKlZx, eeZ6y,
+	eKlZx, eeZ6y, ey02e,
 	ebskF, erE47,
+	eKUv0, eV2P8, e3mfZ, eBumH,
+	eoEW4, eid2P,
+	exb44,
+	eHff5, eFpdO, e5OkO, ecomQ, eD1tm, ez2wP,
+	esfVK, e9ddh, eiVFz, eeoz7, eyq2b, emh5t,
+	ehwMW, elEws, ewq35, ep27d, eNZvI, etOry, e1KVM,
+	ektZw, eBhQq,
+	etrja, egotZ, eaTff, eZ7Q5,
 	eHbGT,
 	eicqB, eNMNx, e3Vta, eWRzw,
 	ezr08,
@@ -362,14 +422,14 @@ var eyotp,
 	eoHqS, efTth,
 	ePw1g,
 	eeC8n, ejZ9s,
-	eQiyR, e8NI4, eo9fz,
+	eQiyR, e8NI4, eo9fz, entuq,
 	eu7s1, emcgc, eihux,
 	esgaY, e3I5J,
 	eiUCQ, eKnVq,
 	e56IJ, ebE4V,
 	eGvtU,
 	e6ppJ, e4URt, e8ggw,
-	etN4R, eWVHw, e5pKG, eO1GT, e2Wsl,
+	etN4R, eWVHw, e5pKG, eO1GT, e2Wsl, eBdec,
 	enpF1, el7lq, eCdsf,
 	e7RVm, eGKpP,
 	eicuT,
@@ -419,6 +479,7 @@ var eyotp,
 	e4QZo, eUwz9,
 	eEW8R,
 	e4WxV,
+	ewkXb,
 	eoXX2, eQXVR,
 	eF214,
 	edw3m, euzhp, etIv6, ejNYA,
@@ -443,11 +504,32 @@ var eyotp,
 	ep3zN, eMrmp,
 	ezTq6,
 	ewFkz,
-	eQRQl, e8icT, emgMZ, eWWFx, eqJ0u, eDCyj, ezXP3, eDvQw,
+	eQRQl, e8icT, emgMZ, eWWFx, eqJ0u, eDCyj, ezXP3, eDvQw, eL5Uq, eBRvR, emBmE,
+	eL8If, eG0gc, ewdo1, eCJjj, efj2Y,
+	eUrg3,
+	euYzB, entoJ, eBuSN,
+	egZLo, eNbeg, evls2,
+	elVF9, esvAG, eIs21, eSHH0, eInxs,
+	en13p, ecIKH, eXoKi,
+	eBr8V, eLLT2, e7GHx, eMwa5,
 	eoqVq,
-	ezp2x, eclwJ, ehiIH,
+	ea506, eDvFm, eU9HF, e1pDA, eXrNf, eIaSV, eIpqJ, eg0qh, eauTw, eNusR, eNhsW, eR3N6, eMffJ,
+	eiFIH, e5oCo, ezIu9, eGIC2, eDNVD, eYU9x,
+	eTByu,
+	eRiHp,
+	eTvTE, eAGiP,
+	e9dYE, eeIot, ee5m4,
+	eMvj6,
+	e3Z0h,
+	eOsnZ, eqxEr,
+	e7ng8, edS3U, eOIgQ, eNv8i,
+	eXqav,
+	eH5wX, etP47,
+	ezp2x, eclwJ, ehiIH, eRvHm, eMOJR, esdqk,
 	eTLV0, efApC,
-	eAfzS, eBbfz, e6eZB,
+	eAfzS, eBbfz, e6eZB, eDCjP, exNZU, eKcO7, emyuh, eaYP7,
+	em7Ai,
+	e695z,
 	egAdY, eYpLQ, e0MKg, e6ItY, eWZGa, enYXD, eAVrI, eDcVB, egWIE,
 	esvEb,
 	eDPiO, esKBJ,
@@ -491,6 +573,7 @@ var eyotp,
 	eNmDb, e3KMl,
 	ezEZe, ejTxm,
 	ezjTC, enhCi, e9T1L, eCs73,
+	eUAS0, e3j2g, eDAXC,
 	ec8Ol, eux75, eaUBd, efTdt, eMV68,
 	eFgow,
 	e9swl, ehmLF, eGuIY, eI3Dd,
@@ -533,7 +616,7 @@ var eyotp,
 	el0CP, ekBhj,
 	e43IG, emKEB, eXkir,
 	erBxz, eYs1K,
-	e7MZg, elK82, eOxmc, emn4r, e2MiE,
+	e7MZg, elK82, eOxmc, emn4r, e2MiE, eSb5B,
 	eigBv, eLnNE, eYmuD,
 	eIv3H,
 	e68u1, e0FvH, escJw,
@@ -561,10 +644,10 @@ var eyotp,
 	e1xBA,
 	esZQ9, eEra4, eVWzW, e4oX8,
 	edoXJ,
-	eQKa5, ehsEr, efbnI, ep6LX, eFUH3, em4Z1, eBlVa, evhUT, emADc, eUZAR, efl1u,
+	eQKa5, ehsEr, efbnI, ep6LX, eFUH3, em4Z1, eBlVa, evhUT, emADc, eUZAR, efl1u, eSXDL,
 	e2lKI,
-	ejNQy, eTWSJ, eMP9G, ezcVr, egWPp, e4EZf,
-	eIMhi, euuEH, eGuY6, eF5jN, eqHE9,
+	ejNQy, eTWSJ, eMP9G, ezcVr, egWPp, e4EZf, eEEeG,
+	eIMhi, euuEH, eGuY6, eF5jN, eqHE9, e5ep5,
 	e3yrc,
 	ecg0c,
 	e9KCp, eROy2, evpdl, eM6Uc, ex7sY, eYDXx, ef4UN, esRB3,
@@ -573,6 +656,8 @@ var eyotp,
 	e4yeX,
 	ewqwt, erhI7, eUV9u, esnvs, e7v8f,
 	ebO7H, e4POq, ekNde,
+	epzGq, evWPp, egCNp, eycfj, e2OWo, el0v0, eVpTt,
+	eip1O, evtdG, eqQS8, eNARd,
 	e1o92, eZTdq, eNRQe, emgXV, ettoT,
 	eppXO, ejq4z, e9foO, eEsGw,
 	eLMw1, e0nvF, eBIuY, erIb6,
@@ -624,11 +709,11 @@ var eyotp,
 	eHhay, eZdOA,
 	e7zK3, eVPhA,
 	edXlm, eGcPo,
-	e0zr6, eh4E9, egmvU, eIRYd, etz7D, ekKCj, e9n3G, eJ7qD, ewdh7, eGTaE, eKzgm,
+	e0zr6, eh4E9, egmvU, eIRYd, etz7D, ekKCj, e9n3G, eJ7qD, ewdh7, eGTaE, eKzgm, eFOoQ,
 	e6lcr, ed9TD, eMIx2,
 	eQRXR, eGbyw,
-	e1GFl, ei5ra, egf8c, eNpfp, eVQ4O, eYmcJ, eHLkJ,
-	exBDn, eD3tK, ek5iU, et4oU, eVWaD, eckQi, eeEIp, eP2jM, e0FMq,
+	e1GFl, ei5ra, egf8c, eNpfp, eVQ4O, eYmcJ, eHLkJ, e6PNz,
+	exBDn, eD3tK, ek5iU, et4oU, eVWaD, eckQi, eeEIp, eP2jM, e0FMq, e0nZ3, elNIC,
 	eVEM4, e4Ymi,
 	epB6W, eGXuM, ewMu7, ezu8Z, eJuxI, eh6My, eIoam, eM9ZA,
 	eLRSS, e8CSu,
@@ -655,12 +740,16 @@ var eyotp,
 	egGG2, eHg5k, efJKr, e1nOm,
 	eXGpM, eA40y,
 	egMGd, e4W2g, eOfgT, eYMyr, e7Xzk, eT0Wq, eOWDi, eals0, eljpu, ePIjS,
+	egTdY,
+	e09TY, eUo9l, eoeuQ, eZVo9, eAjPa,
 	eMNEz, eiyuU,
 	e36wY, eR61F, eEErG, euIlb, eryqx, eUtEQ, eJoOb, eOKap, ejSPt, e3GdW,
 	eWsop, etBmq,
 	eF2Mq, eps8N, eI2iW, eRLtF, eQ7DH, efzyj,
 	e0o2V, eDrn0,
 	eGKEz, e7jFn, epTgX, ehwbQ, eWIq2, eoZME, eEoHs,
+	e50nL, ej2v0,
+	eutPF, ejuIW,
 	eCX4m, eILPb, eYXYJ,
 	eTEun, eKV7w,
 	ePQdw, eaOYP, efyPb,
@@ -671,7 +760,7 @@ var eyotp,
 	epDXN, eGoE6, eIzPq,
 	eNm2a, elxSJ, eoyI1,
 	eNCio, eGztl, ezLBv,
-	eHT4g, eg3oj, eI4ra, eCFAB, eQiSM,
+	eHT4g, eg3oj, eI4ra, eCFAB, eQiSM, e1Toi,
 	e3NIs, eajTs, eV13G,
 	enSh8, es1sB, es1P2,
 	eo69W, eB7CV, eAZba,
@@ -693,6 +782,8 @@ var eyotp,
 	ePP86, eEG6g, eNoQU,
 	euMaC, eLWpD, eL5u2,
 	eFZa6, elbjG, eVQ6Y,
+	eeWbZ, e5ib1, eDYOq, eMUhP, e8qUV, eXBUI,
+	elpC7, e8gWP, erCx1,
 	eH7b7, eWFpf, eCS0U, eDxlK,
 	end0R, eElsL, eBMuk,
 	eAE7i, eKN8K, evnWF, eyaXi,
@@ -771,10 +862,10 @@ var eyotp,
 	eR4oi,
 	ejX4F, emBM9, ewtX4, eQd4g,
 	e6oxy,
-	eyLcO, eZywA, e47lJ, eCagn,
+	eyLcO, eZywA, e47lJ, eCagn, eTRh0,
 	eDaUZ,
-	e4U01, eFQBD, e79mo, ecEVi, ebgQr, eiw0S,
-	euFzv, ecrI9, eBG3N, ebVeI,
+	e4U01, eFQBD, e79mo, ecEVi, ebgQr, eiw0S, etaRv,
+	euFzv, ecrI9, eBG3N, ebVeI, e6H1K,
 	eEDkB,
 	e49dQ,
 	eaWa8, es7Ey, eQGKX, e3Ibt, e75Ki, ebSOQ, eazam,
@@ -783,6 +874,8 @@ var eyotp,
 	eUFRS,
 	effhe, exD2O, eEE8x,
 	esRZX,
+	eCtCB, ecTfC, eB1I0,
+	e59j9,
 	ehXkQ, e21e8, ei8ah, ewGQ8,
 	eoCBz,
 	eJh9w, e14aN, euJ76, ekp2a,
@@ -798,6 +891,7 @@ var iKghR = n("CreateContactList")
 var iQrfs = n("CreateCustomVerificationEmailTemplate")
 var ild9G = n("CreateDedicatedIpPool")
 var ifKfV = n("CreateDeliverabilityTestReport")
+var ia2qt = n("CreateDnsSetupUrl")
 var ipYGp = n("CreateEmailIdentity")
 var iXqLN = n("CreateEmailIdentityPolicy")
 var i47cS = n("CreateEmailTemplate")
@@ -839,9 +933,11 @@ var ixkzN = n("GetEmailIdentity")
 var iHVYh = n("GetEmailIdentityPolicies")
 var iGBvx = n("GetEmailTemplate")
 var iw1lO = n("GetExportJob")
+var ijnm7 = n("GetHealth")
 var iOCfE = n("GetImportJob")
 var i8Oab = n("GetMessageInsights")
 var ifQo4 = n("GetMultiRegionEndpoint")
+var ijDdW = n("GetRecommendation")
 var i7clO = n("GetReputationEntity")
 var iExoV = n("GetSuppressedDestination")
 var i0Gx3 = n("GetTenant")
@@ -858,6 +954,7 @@ var iSWi7 = n("ListEmailTemplates")
 var iaucO = n("ListExportJobs")
 var iKIKM = n("ListImportJobs")
 var iPSxF = n("ListMultiRegionEndpoints")
+var ikQqb = n("ListRecommendationEvents")
 var iMRc5 = n("ListRecommendations")
 var i6LBY = n("ListReputationEntities")
 var izBxb = n("ListResourceTenants")
@@ -903,6 +1000,7 @@ var ilw90 = n("UpdateContactList")
 var iXvm6 = n("UpdateCustomVerificationEmailTemplate")
 var iAv0i = n("UpdateEmailIdentityPolicy")
 var iwcpU = n("UpdateEmailTemplate")
+var iJAe2 = n("UpdateRecommendation")
 var immWi = n("UpdateReputationEntityCustomerManagedStatus")
 var i340d = n("UpdateReputationEntityPolicy")
 var ipW4k = n("SimpleEmailService_v2")
@@ -960,15 +1058,45 @@ var iKv2j = n("ConfigurationOverrides")
 var i4Hhx = n("ConfigurationSetFilter")
 var i0Tmq = n("ConfigurationSetFilterKey")
 var icN74 = n("ConfigurationSetFilterValue")
+var i5mGM = n("ConfigurationSetListManagementOptions")
 var imrqU = n("ConfigurationSetName")
 var i04S3 = n("ConfigurationSetNameList")
 var irXRE = n("ConflictException")
 var izwvF = n("Contact")
+var iQ8q3 = n("ContactAttributeBooleanExpression")
+var isIDu = n("ContactAttributeBooleanOperator")
+var i5C2t = n("ContactAttributeDateExpression")
+var ipcJp = n("ContactAttributeDateOperator")
+var ieWe1 = n("ContactAttributeDateValue")
+var iTaOK = n("ContactAttributeExistenceExpression")
+var iRuTt = n("ContactAttributeExistenceOperator")
+var iyr9v = n("ContactAttributeExpression")
+var iocdk = n("ContactAttributeExpressions")
+var iMu8O = n("ContactAttributeFilter")
+var i2FUW = n("ContactAttributeFilterGroup")
+var iVAY6 = n("ContactAttributeFilterGroups")
+var iS5Q7 = n("ContactAttributeLogicalOperator")
+var ioVqU = n("ContactAttributeName")
+var iwbsL = n("ContactAttributeNumberExpression")
+var if2D1 = n("ContactAttributeNumberOperator")
+var iDXC5 = n("ContactAttributeNumberValue")
+var igyWC = n("ContactAttributeNumberValues")
+var iJFdT = n("ContactAttributesSchema")
+var ilB7e = n("ContactAttributesSchemaDetail")
+var iQVmI = n("ContactAttributesSchemaDetailsMap")
+var i5a21 = n("ContactAttributesSchemaStatus")
+var iJQeH = n("ContactAttributesToGet")
+var i37fq = n("ContactAttributeStringExpression")
+var i7FFQ = n("ContactAttributeStringOperator")
+var iTEN7 = n("ContactAttributeStringValue")
+var i3xe8 = n("ContactAttributeStringValues")
+var i89i8 = n("ContactAttributeType")
 var iDV6y = n("ContactLanguage")
 var igtIC = n("ContactList")
 var ihKiq = n("ContactListDestination")
 var isTnp = n("ContactListImportAction")
 var in9sy = n("ContactListName")
+var iImZA = n("ContactListOptions")
 var iUEid = n("Content")
 var i4puG = n("Counter")
 var inbNo = n("CustomRedirectDomain")
@@ -982,6 +1110,7 @@ var iKlzg = n("DataFormat")
 var iTDBr = n("DedicatedIp")
 var i6noB = n("DedicatedIpList")
 var ii6Sn = n("DedicatedIpPool")
+var iAmRe = n("DefaultContactSubscriptionStatus")
 var iERDm = n("DefaultDimensionValue")
 var iIe67 = n("DefaultSigningScheme")
 var iD5eS = n("DeliverabilityDashboardAccountStatus")
@@ -1005,6 +1134,20 @@ var i3FES = n("DkimSigningAttributes")
 var iw9Wf = n("DkimSigningAttributesOrigin")
 var iGmls = n("DkimSigningKeyLength")
 var isWnP = n("DkimStatus")
+var i16O3 = n("DnsSetupBimi")
+var io4eQ = n("DnsSetupBimiUrl")
+var iqpMo = n("DnsSetupDkim")
+var i36qe = n("DnsSetupDmarc")
+var iYYa2 = n("DnsSetupMailFrom")
+var iQ2kc = n("DnsSetupNotSupportedException")
+var ilOmv = n("DnsSetupProvider")
+var ii8Ie = n("DnsSetupRecords")
+var imn7h = n("DnsSetupRecordsOutcome")
+var iEp56 = n("DnsSetupRecordsResult")
+var ir0MB = n("DnsSetupSkipReason")
+var imioo = n("DnsSetupSubdomainPrefix")
+var iplSB = n("DnsSetupTracking")
+var io5mQ = n("DnsSetupUrl")
 var iKeZU = n("DnsToken")
 var ihTyb = n("DnsTokenList")
 var iG35W = n("Domain")
@@ -1020,6 +1163,8 @@ var isQYd = n("EmailAddressInsightsConfidenceVerdict")
 var ive5Y = n("EmailAddressInsightsMailboxEvaluations")
 var iKtMX = n("EmailAddressInsightsVerdict")
 var iHxdR = n("EmailAddressList")
+var ileCm = n("EmailAddressValidation")
+var ikKFq = n("EmailAddressValidationConfidenceVerdictThreshold")
 var ioGvt = n("EmailContent")
 var i6Kds = n("EmailInsights")
 var iNJnJ = n("EmailInsightsList")
@@ -1069,6 +1214,14 @@ var iOdME = n("FeedbackId")
 var iicum = n("GeneralEnforcementStatus")
 var iKlZx = n("GuardianAttributes")
 var ibskF = n("GuardianOptions")
+var iKUv0 = n("HealthIssue")
+var ioEW4 = n("HealthIssueList")
+var ixb44 = n("HealthScore")
+var iHff5 = n("HealthStatus")
+var isfVK = n("HealthStatusReason")
+var ihwMW = n("HealthVital")
+var iktZw = n("HealthVitalList")
+var itrja = n("HealthVitalName")
 var iHbGT = n("HostedZone")
 var iicqB = n("HttpsPolicy")
 var izr08 = n("Identity")
@@ -1165,6 +1318,7 @@ var i3UTV = n("MultiRegionEndpoint")
 var i4QZo = n("MultiRegionEndpoints")
 var iEW8R = n("NextToken")
 var i4WxV = n("NextTokenV2")
+var iwkXb = n("NoContactListOptions")
 var ioXX2 = n("NotFoundException")
 var iF214 = n("OutboundMessageId")
 var idw3m = n("OverallVolume")
@@ -1190,10 +1344,31 @@ var ip3zN = n("RawMessage")
 var izTq6 = n("RawMessageData")
 var iwFkz = n("RblName")
 var iQRQl = n("Recommendation")
+var iL8If = n("RecommendationAction")
+var iUrg3 = n("RecommendationActionDescription")
+var iuYzB = n("RecommendationActionMode")
+var igZLo = n("RecommendationActionReversibility")
+var ilVF9 = n("RecommendationActionStatus")
+var in13p = n("RecommendationActionType")
+var iBr8V = n("RecommendationDecision")
 var ioqVq = n("RecommendationDescription")
+var ia506 = n("RecommendationDetails")
+var iiFIH = n("RecommendationEvent")
+var iTByu = n("RecommendationEventDescription")
+var iRiHp = n("RecommendationEventId")
+var iTvTE = n("RecommendationEventList")
+var i9dYE = n("RecommendationEventMetadata")
+var iMvj6 = n("RecommendationEventMetadataName")
+var i3Z0h = n("RecommendationEventMetadataValue")
+var iOsnZ = n("RecommendationEventMetadataValues")
+var i7ng8 = n("RecommendationEventType")
+var iXqav = n("RecommendationId")
+var iH5wX = n("RecommendationIdList")
 var izp2x = n("RecommendationImpact")
 var iTLV0 = n("RecommendationsList")
 var iAfzS = n("RecommendationStatus")
+var im7Ai = n("RecommendationSuccessCondition")
+var i695z = n("RecommendationTitle")
 var igAdY = n("RecommendationType")
 var isvEb = n("Region")
 var iDPiO = n("Regions")
@@ -1237,6 +1412,7 @@ var iVaXW = n("SigningScheme")
 var iNmDb = n("SmimeSigningScheme")
 var izEZe = n("SnsDestination")
 var izjTC = n("SOARecord")
+var iUAS0 = n("SortOrder")
 var ic8Ol = n("Status")
 var iFgow = n("StatusCause")
 var i9swl = n("StatusRecord")
@@ -1319,6 +1495,8 @@ var iikiO = n("CreateDedicatedIpPoolRequest")
 var i4yeX = n("CreateDedicatedIpPoolResponse")
 var iwqwt = n("CreateDeliverabilityTestReportRequest")
 var ibO7H = n("CreateDeliverabilityTestReportResponse")
+var ipzGq = n("CreateDnsSetupUrlRequest")
+var iip1O = n("CreateDnsSetupUrlResponse")
 var i1o92 = n("CreateEmailIdentityRequest")
 var ippXO = n("CreateEmailIdentityResponse")
 var iLMw1 = n("CreateEmailIdentityPolicyRequest")
@@ -1401,12 +1579,16 @@ var ix7Eg = n("GetEmailTemplateRequest")
 var igGG2 = n("GetEmailTemplateResponse")
 var iXGpM = n("GetExportJobRequest")
 var igMGd = n("GetExportJobResponse")
+var igTdY = n("GetHealthRequest")
+var i09TY = n("GetHealthResponse")
 var iMNEz = n("GetImportJobRequest")
 var i36wY = n("GetImportJobResponse")
 var iWsop = n("GetMessageInsightsRequest")
 var iF2Mq = n("GetMessageInsightsResponse")
 var i0o2V = n("GetMultiRegionEndpointRequest")
 var iGKEz = n("GetMultiRegionEndpointResponse")
+var i50nL = n("GetRecommendationRequest")
+var iutPF = n("GetRecommendationResponse")
 var iCX4m = n("GetReputationEntityRequest")
 var iTEun = n("GetReputationEntityResponse")
 var iPQdw = n("GetSuppressedDestinationRequest")
@@ -1439,6 +1621,8 @@ var i6A1f = n("ListImportJobsRequest")
 var iPP86 = n("ListImportJobsResponse")
 var iuMaC = n("ListMultiRegionEndpointsRequest")
 var iFZa6 = n("ListMultiRegionEndpointsResponse")
+var ieWbZ = n("ListRecommendationEventsRequest")
+var ilpC7 = n("ListRecommendationEventsResponse")
 var iH7b7 = n("ListRecommendationsRequest")
 var ind0R = n("ListRecommendationsResponse")
 var iAE7i = n("ListReputationEntitiesRequest")
@@ -1529,6 +1713,8 @@ var iikG6 = n("UpdateEmailIdentityPolicyRequest")
 var iUFRS = n("UpdateEmailIdentityPolicyResponse")
 var iffhe = n("UpdateEmailTemplateRequest")
 var isRZX = n("UpdateEmailTemplateResponse")
+var iCtCB = n("UpdateRecommendationRequest")
+var i59j9 = n("UpdateRecommendationResponse")
 var ihXkQ = n("UpdateReputationEntityCustomerManagedStatusRequest")
 var ioCBz = n("UpdateReputationEntityCustomerManagedStatusResponse")
 var iJh9w = n("UpdateReputationEntityPolicyRequest")
@@ -1566,345 +1752,360 @@ var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method
 	URI:  "/v2/email/deliverability-dashboard/test",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/identities",
+	URI:  "/v2/email/identities/{EmailIdentity}/dns-setup-url",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}",
+	URI:  "/v2/email/identities",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/templates",
+	URI:  "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/export-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/import-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/multi-region-endpoints",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/tenants",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/tenants/resources",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/contact-lists/{ContactListName}",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/custom-verification-email-templates/{TemplateName}",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/dedicated-ip-pools/{PoolName}",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/identities/{EmailIdentity}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/templates/{TemplateName}",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/multi-region-endpoints/{EndpointName}",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/suppression/addresses/{EmailAddress}",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/tenants/delete",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/tenants/resources/delete",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/identity/certificates/delete",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/account",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/deliverability-dashboard/blacklist-report",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/contact-lists/{ContactListName}",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/custom-verification-email-templates/{TemplateName}",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/dedicated-ips/{Ip}",
-	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/dedicated-ip-pools/{PoolName}",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/dedicated-ips",
-	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/deliverability-dashboard",
-	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/deliverability-dashboard/test-reports/{ReportId}",
-	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/deliverability-dashboard/campaigns/{CampaignId}",
-	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/deliverability-dashboard/statistics-report/{Domain}",
-	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/email-address-insights",
-	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/identities/{EmailIdentity}",
-	Code: 200}}, DirectMask: 0x2}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/identities/{EmailIdentity}/policies",
-	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/templates/{TemplateName}",
-	Code: 200}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/export-jobs/{JobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/import-jobs/{JobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/insights/{MessageId}",
-	Code: 200}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/multi-region-endpoints/{EndpointName}",
-	Code: 200}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}",
-	Code: 200}}, DirectMask: 0x2}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/suppression/addresses/{EmailAddress}",
-	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/tenants/get",
-	Code: 200}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/list-configuration-sets",
-	Code: 200}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/contact-lists",
-	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/contact-lists/{ContactListName}/contacts/list",
-	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/custom-verification-email-templates",
-	Code: 200}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/dedicated-ip-pools",
-	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/deliverability-dashboard/test-reports",
-	Code: 200}}, DirectMask: 0x2}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/deliverability-dashboard/domains/{SubscribedDomain}/campaigns",
-	Code: 200}}, DirectMask: 0x2}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/list-identities",
-	Code: 200}}, DirectMask: 0x2}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/identity/certificates/list",
-	Code: 200}}, DirectMask: 0x2}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/email/templates",
 	Code: 200}}, DirectMask: 0x2}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/list-export-jobs",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/export-jobs",
 	Code: 200}}, DirectMask: 0x2}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/import-jobs/list",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/import-jobs",
 	Code: 200}}, DirectMask: 0x2}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/email/multi-region-endpoints",
 	Code: 200}}, DirectMask: 0x2}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/vdm/recommendations",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/tenants",
 	Code: 200}}, DirectMask: 0x2}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/reputation/entities",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/tenants/resources",
 	Code: 200}}, DirectMask: 0x2}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/resources/tenants/list",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}",
 	Code: 200}}, DirectMask: 0x2}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/suppression/addresses",
-	Code: 200}}, DirectMask: 0x2}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/email/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/tenants/resources/list",
-	Code: 200}}, DirectMask: 0x2}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/tenants/list",
-	Code: 200}}, DirectMask: 0x2}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/account/dedicated-ips/warmup",
-	Code: 200}}, DirectMask: 0x2}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/account/delivery",
-	Code: 200}}, DirectMask: 0x2}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/account/details",
-	Code: 200}}, DirectMask: 0x2}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/account/pricing-attributes",
-	Code: 200}}, DirectMask: 0x2}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/account/sending",
-	Code: 200}}, DirectMask: 0x2}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/account/suppression",
-	Code: 200}}, DirectMask: 0x2}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/account/vdm",
-	Code: 200}}, DirectMask: 0x2}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/archiving-options",
-	Code: 200}}, DirectMask: 0x2}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options",
-	Code: 200}}, DirectMask: 0x2}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/reputation-options",
-	Code: 200}}, DirectMask: 0x2}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/sending",
-	Code: 200}}, DirectMask: 0x2}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/suppression-options",
-	Code: 200}}, DirectMask: 0x2}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/tracking-options",
-	Code: 200}}, DirectMask: 0x2}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/vdm-options",
-	Code: 200}}, DirectMask: 0x2}
-var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/dedicated-ips/{Ip}/pool",
-	Code: 200}}, DirectMask: 0x2}
-var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/dedicated-ip-pools/{PoolName}/scaling",
-	Code: 200}}, DirectMask: 0x2}
-var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/dedicated-ips/{Ip}/warmup",
-	Code: 200}}, DirectMask: 0x2}
-var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/deliverability-dashboard",
-	Code: 200}}, DirectMask: 0x2}
-var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/identities/{EmailIdentity}/configuration-set",
-	Code: 200}}, DirectMask: 0x2}
-var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/identities/{EmailIdentity}/dkim",
-	Code: 200}}, DirectMask: 0x2}
-var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/identities/{EmailIdentity}/dkim/signing",
-	Code: 200}}, DirectMask: 0x2}
-var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/identities/{EmailIdentity}/feedback",
-	Code: 200}}, DirectMask: 0x2}
-var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/identities/{EmailIdentity}/mail-from",
-	Code: 200}}, DirectMask: 0x2}
-var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/suppression/addresses",
-	Code: 200}}, DirectMask: 0x2}
-var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/tenant/suppression",
-	Code: 200}}, DirectMask: 0x2}
-var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/outbound-bulk-emails",
-	Code: 200}}, DirectMask: 0x2}
-var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/outbound-custom-verification-emails",
-	Code: 200}}, DirectMask: 0x2}
-var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/outbound-emails",
-	Code: 200}}, DirectMask: 0x2}
-var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/templates/{TemplateName}/render",
-	Code: 200}}, DirectMask: 0x2}
-var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/email/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/email/update-configuration-sets",
-	Code: 200}}, DirectMask: 0x2}
-var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
 	Code: 200}}, DirectMask: 0x2}
-var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}",
 	Code: 200}}, DirectMask: 0x2}
-var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v2/email/contact-lists/{ContactListName}",
 	Code: 200}}, DirectMask: 0x2}
-var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v2/email/custom-verification-email-templates/{TemplateName}",
 	Code: 200}}, DirectMask: 0x2}
-var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/email/dedicated-ip-pools/{PoolName}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/email/identities/{EmailIdentity}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}",
 	Code: 200}}, DirectMask: 0x2}
-var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v2/email/templates/{TemplateName}",
 	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/email/multi-region-endpoints/{EndpointName}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/email/suppression/addresses/{EmailAddress}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/tenants/delete",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/tenants/resources/delete",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/identity/certificates/delete",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/account",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/deliverability-dashboard/blacklist-report",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/contact-lists/{ContactListName}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/custom-verification-email-templates/{TemplateName}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/dedicated-ips/{Ip}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/dedicated-ip-pools/{PoolName}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/dedicated-ips",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/deliverability-dashboard",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/deliverability-dashboard/test-reports/{ReportId}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/deliverability-dashboard/campaigns/{CampaignId}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/deliverability-dashboard/statistics-report/{Domain}",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/email-address-insights",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/identities/{EmailIdentity}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/identities/{EmailIdentity}/policies",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/templates/{TemplateName}",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/export-jobs/{JobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/vdm/health",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/import-jobs/{JobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/insights/{MessageId}",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/multi-region-endpoints/{EndpointName}",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/vdm/recommendations/{RecommendationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/suppression/addresses/{EmailAddress}",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/tenants/get",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/list-configuration-sets",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/contact-lists",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/contact-lists/{ContactListName}/contacts/list",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/custom-verification-email-templates",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/dedicated-ip-pools",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/deliverability-dashboard/test-reports",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/deliverability-dashboard/domains/{SubscribedDomain}/campaigns",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/list-identities",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/identity/certificates/list",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/templates",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/list-export-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/import-jobs/list",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/multi-region-endpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/vdm/recommendations/{RecommendationId}/events/list",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/vdm/recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/reputation/entities",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/resources/tenants/list",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/suppression/addresses",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/email/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/tenants/resources/list",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/tenants/list",
+	Code: 200}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/account/dedicated-ips/warmup",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/account/delivery",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/account/details",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/account/pricing-attributes",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/account/sending",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/account/suppression",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/account/vdm",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/archiving-options",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/reputation-options",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/sending",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/suppression-options",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/tracking-options",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/vdm-options",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/dedicated-ips/{Ip}/pool",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/dedicated-ip-pools/{PoolName}/scaling",
+	Code: 200}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/dedicated-ips/{Ip}/warmup",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/deliverability-dashboard",
+	Code: 200}}, DirectMask: 0x2}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/identities/{EmailIdentity}/configuration-set",
+	Code: 200}}, DirectMask: 0x2}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/identities/{EmailIdentity}/dkim",
+	Code: 200}}, DirectMask: 0x2}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/identities/{EmailIdentity}/dkim/signing",
+	Code: 200}}, DirectMask: 0x2}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/identities/{EmailIdentity}/feedback",
+	Code: 200}}, DirectMask: 0x2}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/identities/{EmailIdentity}/mail-from",
+	Code: 200}}, DirectMask: 0x2}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/suppression/addresses",
+	Code: 200}}, DirectMask: 0x2}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/tenant/suppression",
+	Code: 200}}, DirectMask: 0x2}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/outbound-bulk-emails",
+	Code: 200}}, DirectMask: 0x2}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/outbound-custom-verification-emails",
+	Code: 200}}, DirectMask: 0x2}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/outbound-emails",
+	Code: 200}}, DirectMask: 0x2}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/templates/{TemplateName}/render",
+	Code: 200}}, DirectMask: 0x2}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/email/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/email/update-configuration-sets",
+	Code: 200}}, DirectMask: 0x2}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
+	Code: 200}}, DirectMask: 0x2}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}",
+	Code: 200}}, DirectMask: 0x2}
 var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/customer-managed-status",
+	URI:  "/v2/email/contact-lists/{ContactListName}",
 	Code: 200}}, DirectMask: 0x2}
 var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/custom-verification-email-templates/{TemplateName}",
+	Code: 200}}, DirectMask: 0x2}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}",
+	Code: 200}}, DirectMask: 0x2}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/templates/{TemplateName}",
+	Code: 200}}, DirectMask: 0x2}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/vdm/recommendations/{RecommendationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/customer-managed-status",
+	Code: 200}}, DirectMask: 0x2}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/policy",
 	Code: 200}}, DirectMask: 0x2}
-var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TenantName"}}, DirectMask: 0x10}
-var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "BlacklistItemNames"}}, DirectMask: 0x10}
-var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PoolName"}}, DirectMask: 0x10}
-var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PageSize"}}, DirectMask: 0x10}
-var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartDate"}}, DirectMask: 0x10}
-var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EndDate"}}, DirectMask: 0x10}
-var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Reason"}}, DirectMask: 0x10}
-var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ResourceArn"}}, DirectMask: 0x10}
-var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
-var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TenantName"}}, DirectMask: 0x10}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "BlacklistItemNames"}}, DirectMask: 0x10}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PoolName"}}, DirectMask: 0x10}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PageSize"}}, DirectMask: 0x10}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartDate"}}, DirectMask: 0x10}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EndDate"}}, DirectMask: 0x10}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Reason"}}, DirectMask: 0x10}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ResourceArn"}}, DirectMask: 0x10}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
 
 var mn46r = l(&sauPR, &seVo7, &soPPq, &sjmhm, &sJVds, &s40xh)
 var meEuG = l(&sJ4f2, &sFvNP)
@@ -1941,13 +2142,39 @@ var mXhbY = l(&sUGpQ)
 var mKv2j = l(&svykS)
 var m4Hhx = l(&sId1J, &sokRu)
 var m0Tmq = l(&sevyw)
+var m5mGM = l(&sRfq7, &sPted)
 var m04S3 = l(&sngUv)
 var mrXRE = l(&sXdI4)
-var mzwvF = l(&sTehG, &sMggL, &sGK4f, &sRhbs, &sdbfI)
+var mzwvF = l(&sTehG, &sMggL, &sGK4f, &sRhbs, &sLMdY, &sdbfI, &sSfHx, &sZh8c)
+var mQ8q3 = l(&swbWN, &spZdL)
+var msIDu = l(&sDneo, &sX3Dy)
+var m5C2t = l(&sMr2B, &sS695, &sKkfQ)
+var mpcJp = l(&sjH8a, &seDeA)
+var mTaOK = l(&sEJlZ, &sfh9r)
+var mRuTt = l(&sGSRp, &sHoqj)
+var myr9v = l(&sTGZk, &sguhl, &sEAor, &ssyky, &sMhaz)
+var mocdk = l(&svECM)
+var mMu8O = l(&sj2tg, &sHwnz)
+var m2FUW = l(&sHK6W, &sPtjy)
+var mVAY6 = l(&slvYP)
+var mS5Q7 = l(&sGo14, &s3E61)
+var mwbsL = l(&ss7mM, &s2zmw, &smF3D, &stq9V)
+var mf2D1 = l(&sGHg1, &sbHOD, &so6kL, &s3TsP, &so7IO, &s7ou6)
+var mgyWC = l(&s7ooq)
+var mJFdT = l(&syVn4, &s4Buk)
+var mlB7e = l(&sCqpE, &s9siH)
+var mQVmI = l(&sawMN, &sJ7uc)
+var m5a21 = l(&sQzPg, &scQWq)
+var mJQeH = l(&sayln)
+var m37fq = l(&svORl, &suden, &sM8Zx)
+var m7FFQ = l(&sDKhn, &srZS1, &sqOJN, &siQUV)
+var m3xe8 = l(&s5QT0)
+var m89i8 = l(&sIXux, &sqvBa, &sCHl2, &sBJgU)
 var mDV6y = l(&sePSq, &sKmYf)
 var mgtIC = l(&smUlg, &sfvka)
-var mhKiq = l(&snsu7, &s6TkR)
+var mhKiq = l(&snsu7, &s6TkR, &sXNR5)
 var msTnp = l(&sBq2H, &saFUM)
+var mImZA = l(&s4B5v, &sHRfJ)
 var mUEid = l(&sGtJW, &s2owq)
 var mUnKh = l(&saq05, &sYkvd, &sDd7m, &sOuI8, &sHvb6)
 var mrsa8 = l(&s0wnz)
@@ -1959,6 +2186,7 @@ var mKlzg = l(&sHmTn, &sbECL)
 var mTDBr = l(&sPZju, &s0J0G, &sKg8e, &snco3)
 var m6noB = l(&sKebQ)
 var mi6Sn = l(&snKUj, &sRDTM)
+var mAmRe = l(&ssYLS, &s9zsz)
 var mD5eS = l(&sgs4B, &sa6Wn, &szp1n)
 var mUS1U = l(&sUY1W, &sUgT3, &sJjfc, &sCLmY, &s6fkZ, &seMyC)
 var maCHj = l(&s0D6O)
@@ -1975,6 +2203,13 @@ var m3FES = l(&sug9p, &sBxqO, &sAn6a, &sJtlM)
 var mw9Wf = lh(&hw9Wf, &sG4yJ, &sFWYf, &s0W5w, &s91wG, &sJoNe, &spOQJ, &sSL8x, &sOuPS, &sGpZn, &shjuu, &sw7nr, &sqWei, &saxvN, &sr8Gw, &ssCfQ, &sJETz, &sCgNB, &syD8y, &sPdic, &sAnY8, &sisuD, &sMADI, &sl39A, &stKn0, &sscWr, &sXDof, &smRcW, &s53Xv, &sCP9I, &slX28, &s1cQa)
 var mGmls = l(&siEKC, &sqXMA)
 var msWnP = l(&sJyaQ, &sMYt5, &sRHqV, &sMzkL, &sNDTp)
+var m16O3 = l(&s97qy, &sYnH4)
+var mQ2kc = l(&sfnGQ)
+var mi8Ie = l(&sa1hj, &seK4i, &s5rFx, &sRnrz, &slOQR)
+var mmn7h = l(&sOxee, &sqqps)
+var mEp56 = l(&srfcB, &s0pwi)
+var mr0MB = l(&sOSsE, &sbK3Y, &sToiy, &sQKHN)
+var mplSB = l(&sxu0u)
 var mhTyb = l(&sKm4H)
 var mPxZD = lh(&hPxZD, &sO97z, &sWwD5, &s8lPY, &sinUZ, &shifj, &sy9dL, &sd0E7, &sehIt, &sa14y, &sCKMv, &sOJOO, &sy6x4, &sfnGN, &sYZ63)
 var m9eod = l(&sJGvZ)
@@ -1987,6 +2222,8 @@ var msQYd = l(&sW8Xr, &sCgzL, &sWOX3)
 var mve5Y = l(&sOdUl, &ssxmw, &sWY1I, &s3ctc, &sbdfD, &sh36G)
 var mKtMX = l(&s3mb9)
 var mHxdR = l(&sgNnk)
+var mleCm = l(&sHCon, &s254f)
+var mkKFq = l(&s6dN5, &sOUWc, &suzNe)
 var moGvt = l(&s82yX, &s983X, &s7wQA)
 var m6Kds = l(&sVrVy, &sxy1m, &sSCWY)
 var mNJnJ = l(&syvaN)
@@ -2015,8 +2252,15 @@ var mTFbi = l(&s3oTA, &sjYUY)
 var mG9Z9 = l(&sor8N, &shX49)
 var mq4bD = l(&soa4Y, &sDrot)
 var mceOA = l(&s6uvp, &s8BE2)
-var mKlZx = l(&seZ6y)
+var mKlZx = l(&seZ6y, &sy02e)
 var mbskF = l(&srE47)
+var mKUv0 = l(&sV2P8, &s3mfZ, &sBumH)
+var moEW4 = l(&sid2P)
+var mHff5 = l(&sFpdO, &s5OkO, &scomQ, &sD1tm, &sz2wP)
+var msfVK = l(&s9ddh, &siVFz, &seoz7, &syq2b, &smh5t)
+var mhwMW = l(&slEws, &swq35, &sp27d, &sNZvI, &stOry, &s1KVM)
+var mktZw = l(&sBhQq)
+var mtrja = l(&sgotZ, &saTff, &sZ7Q5)
 var micqB = l(&sNMNx, &s3Vta, &sWRzw)
 var mKbeq = l(&s8sS9, &sEjJl, &s3lxc, &srC7Y)
 var mnOmf = l(&sM7Hj)
@@ -2046,13 +2290,13 @@ var mnxab = l(&smSLD, &sKuOG)
 var mUMQZ = l(&sR4LV)
 var moHqS = l(&sfTth)
 var meC8n = l(&sjZ9s)
-var mQiyR = l(&s8NI4, &so9fz)
+var mQiyR = l(&s8NI4, &so9fz, &sntuq)
 var mu7s1 = l(&smcgc, &sihux)
 var msgaY = l(&s3I5J)
 var miUCQ = l(&sKnVq)
 var m56IJ = l(&sbE4V)
 var m6ppJ = l(&s4URt, &s8ggw)
-var mtN4R = l(&sWVHw, &s5pKG, &sO1GT, &s2Wsl)
+var mtN4R = l(&sWVHw, &s5pKG, &sO1GT, &s2Wsl, &sBdec)
 var mnpF1 = l(&sl7lq, &sCdsf)
 var m7RVm = l(&sGKpP)
 var mBRgf = l(&sI3hs, &s98Jy)
@@ -2093,10 +2337,23 @@ var mVtZG = l(&sYFGx, &sZQ83)
 var mG9vy = l(&srBf9, &s214J, &s59tm, &sCUXi)
 var mJToq = l(&sy2Hn, &sVXlM)
 var mp3zN = l(&sMrmp)
-var mQRQl = l(&s8icT, &smgMZ, &sWWFx, &sqJ0u, &sDCyj, &szXP3, &sDvQw)
-var mzp2x = l(&sclwJ, &shiIH)
+var mQRQl = lh(&hQRQl, &s8icT, &smgMZ, &sWWFx, &sqJ0u, &sDCyj, &szXP3, &sDvQw, &sL5Uq, &sBRvR, &smBmE)
+var mL8If = l(&sG0gc, &swdo1, &sCJjj, &sfj2Y)
+var muYzB = l(&sntoJ, &sBuSN)
+var mgZLo = l(&sNbeg, &svls2)
+var mlVF9 = l(&ssvAG, &sIs21, &sSHH0, &sInxs)
+var mn13p = l(&scIKH, &sXoKi)
+var mBr8V = l(&sLLT2, &s7GHx, &sMwa5)
+var ma506 = lh(&ha506, &sDvFm, &sU9HF, &s1pDA, &sXrNf, &sIaSV, &sIpqJ, &sg0qh, &sauTw, &sNusR, &sNhsW, &sR3N6, &sMffJ)
+var miFIH = l(&s5oCo, &szIu9, &sGIC2, &sDNVD, &sYU9x)
+var mTvTE = l(&sAGiP)
+var m9dYE = l(&seIot, &se5m4)
+var mOsnZ = l(&sqxEr)
+var m7ng8 = l(&sdS3U, &sOIgQ, &sNv8i)
+var mH5wX = l(&stP47)
+var mzp2x = l(&sclwJ, &shiIH, &sRvHm, &sMOJR, &ssdqk)
 var mTLV0 = l(&sfApC)
-var mAfzS = l(&sBbfz, &s6eZB)
+var mAfzS = l(&sBbfz, &s6eZB, &sDCjP, &sxNZU, &sKcO7, &smyuh, &saYP7)
 var mgAdY = l(&sYpLQ, &s0MKg, &s6ItY, &sWZGa, &snYXD, &sAVrI, &sDcVB, &sgWIE)
 var mDPiO = l(&ssKBJ)
 var mmwTD = l(&svSiM)
@@ -2127,6 +2384,7 @@ var mVaXW = l(&sUq0f, &sogjM)
 var mNmDb = l(&s3KMl)
 var mzEZe = l(&sjTxm)
 var mzjTC = l(&snhCi, &s9T1L, &sCs73)
+var mUAS0 = l(&s3j2g, &sDAXC)
 var mc8Ol = l(&sux75, &saUBd, &sfTdt, &sMV68)
 var m9swl = l(&shmLF, &sGuIY, &sI3Dd)
 var m0gBh = l(&sJpyT, &sLaFh)
@@ -2160,7 +2418,7 @@ var mdnJX = l(&sZByn, &sAEB3)
 var ml0CP = l(&skBhj)
 var m43IG = l(&smKEB, &sXkir)
 var mrBxz = l(&sYs1K)
-var m7MZg = l(&slK82, &sOxmc, &smn4r, &s2MiE)
+var m7MZg = l(&slK82, &sOxmc, &smn4r, &s2MiE, &sSb5B)
 var migBv = l(&sLnNE, &sYmuD)
 var m68u1 = l(&s0FvH, &sscJw)
 var muuIY = l(&sa7AE)
@@ -2179,13 +2437,15 @@ var mKSxo = l(&sYrlq)
 var mYTML = l(&sO3Bn, &sUFVH)
 var mcfO6 = l(&sCh5G)
 var msZQ9 = l(&sEra4, &sVWzW, &s4oX8)
-var mQKa5 = lh(&hQKa5, &shsEr, &sfbnI, &sp6LX, &sFUH3, &sm4Z1, &sBlVa, &svhUT, &smADc, &sUZAR, &sfl1u)
-var mjNQy = l(&sTWSJ, &sMP9G, &szcVr, &sgWPp, &s4EZf)
-var mIMhi = l(&suuEH, &sGuY6, &sF5jN, &sqHE9)
+var mQKa5 = lh(&hQKa5, &shsEr, &sfbnI, &sp6LX, &sFUH3, &sm4Z1, &sBlVa, &svhUT, &smADc, &sUZAR, &sfl1u, &sSXDL)
+var mjNQy = l(&sTWSJ, &sMP9G, &szcVr, &sgWPp, &s4EZf, &sEEeG)
+var mIMhi = l(&suuEH, &sGuY6, &sF5jN, &sqHE9, &s5ep5)
 var m9KCp = l(&sROy2, &svpdl, &sM6Uc, &sx7sY, &sYDXx, &sf4UN, &ssRB3)
 var mikiO = l(&shrBd, &sZJtL, &ser26)
 var mwqwt = l(&srhI7, &sUV9u, &ssnvs, &s7v8f)
 var mbO7H = l(&s4POq, &skNde)
+var mpzGq = l(&svWPp, &sgCNp, &sycfj, &s2OWo, &sl0v0, &sVpTt)
+var mip1O = l(&svtdG, &sqQS8, &sNARd)
 var m1o92 = l(&sZTdq, &sNRQe, &smgXV, &sttoT)
 var mppXO = l(&sjq4z, &s9foO, &sEsGw)
 var mLMw1 = l(&s0nvF, &sBIuY, &srIb6)
@@ -2220,11 +2480,11 @@ var mOleM = l(&sZU7v)
 var mHhay = l(&sZdOA)
 var m7zK3 = l(&sVPhA)
 var mdXlm = l(&sGcPo)
-var m0zr6 = lh(&h0zr6, &sh4E9, &sgmvU, &sIRYd, &stz7D, &skKCj, &s9n3G, &sJ7qD, &swdh7, &sGTaE, &sKzgm)
+var m0zr6 = lh(&h0zr6, &sh4E9, &sgmvU, &sIRYd, &stz7D, &skKCj, &s9n3G, &sJ7qD, &swdh7, &sGTaE, &sKzgm, &sFOoQ)
 var m6lcr = l(&sd9TD, &sMIx2)
 var mQRXR = l(&sGbyw)
-var m1GFl = l(&si5ra, &sgf8c, &sNpfp, &sVQ4O, &sYmcJ, &sHLkJ)
-var mxBDn = l(&sD3tK, &sk5iU, &st4oU, &sVWaD, &sckQi, &seEIp, &sP2jM, &s0FMq)
+var m1GFl = l(&si5ra, &sgf8c, &sNpfp, &sVQ4O, &sYmcJ, &sHLkJ, &s6PNz)
+var mxBDn = lh(&hxBDn, &sD3tK, &sk5iU, &st4oU, &sVWaD, &sckQi, &seEIp, &sP2jM, &s0FMq, &s0nZ3, &slNIC)
 var mVEM4 = l(&s4Ymi)
 var mpB6W = l(&sGXuM, &swMu7, &szu8Z, &sJuxI, &sh6My, &sIoam, &sM9ZA)
 var mLRSS = l(&s8CSu)
@@ -2250,12 +2510,15 @@ var mx7Eg = l(&s93T0)
 var mgGG2 = l(&sHg5k, &sfJKr, &s1nOm)
 var mXGpM = l(&sA40y)
 var mgMGd = lh(&hgMGd, &s4W2g, &sOfgT, &sYMyr, &s7Xzk, &sT0Wq, &sOWDi, &sals0, &sljpu, &sPIjS)
+var m09TY = l(&sUo9l, &soeuQ, &sZVo9, &sAjPa)
 var mMNEz = l(&siyuU)
 var m36wY = lh(&h36wY, &sR61F, &sEErG, &suIlb, &sryqx, &sUtEQ, &sJoOb, &sOKap, &sjSPt, &s3GdW)
 var mWsop = l(&stBmq)
 var mF2Mq = l(&sps8N, &sI2iW, &sRLtF, &sQ7DH, &sfzyj)
 var m0o2V = l(&sDrn0)
 var mGKEz = l(&s7jFn, &spTgX, &shwbQ, &sWIq2, &soZME, &sEoHs)
+var m50nL = l(&sj2v0)
+var mutPF = l(&sjuIW)
 var mCX4m = l(&sILPb, &sYXYJ)
 var mTEun = l(&sKV7w)
 var mPQdw = l(&saOYP, &sfyPb)
@@ -2266,7 +2529,7 @@ var mr0gv = l(&ssYGX, &s4dQx, &spHAe)
 var mpDXN = l(&sGoE6, &sIzPq)
 var mNm2a = l(&slxSJ, &soyI1)
 var mNCio = l(&sGztl, &szLBv)
-var mHT4g = l(&sg3oj, &sI4ra, &sCFAB, &sQiSM)
+var mHT4g = l(&sg3oj, &sI4ra, &sCFAB, &sQiSM, &s1Toi)
 var m3NIs = l(&sajTs, &sV13G)
 var mnSh8 = l(&ss1sB, &ss1P2)
 var mo69W = l(&sB7CV, &sAZba)
@@ -2288,6 +2551,8 @@ var m6A1f = l(&sl36n, &sNR5d, &sLnA2)
 var mPP86 = l(&sEG6g, &sNoQU)
 var muMaC = l(&sLWpD, &sL5u2)
 var mFZa6 = l(&slbjG, &sVQ6Y)
+var meWbZ = l(&s5ib1, &sDYOq, &sMUhP, &s8qUV, &sXBUI)
+var mlpC7 = l(&s8gWP, &srCx1)
 var mH7b7 = l(&sWFpf, &sCS0U, &sDxlK)
 var mnd0R = l(&sElsL, &sBMuk)
 var mAE7i = l(&sKN8K, &svnWF, &syaXi)
@@ -2339,12 +2604,13 @@ var mhDyk = l(&sJc3t, &sCCWD)
 var mLlui = l(&sYWzo)
 var mHL0K = l(&stqNI, &sK3Vp)
 var mjX4F = l(&smBM9, &swtX4, &sQd4g)
-var myLcO = l(&sZywA, &s47lJ, &sCagn)
-var m4U01 = l(&sFQBD, &s79mo, &scEVi, &sbgQr, &siw0S)
-var muFzv = l(&scrI9, &sBG3N, &sbVeI)
+var myLcO = l(&sZywA, &s47lJ, &sCagn, &sTRh0)
+var m4U01 = l(&sFQBD, &s79mo, &scEVi, &sbgQr, &siw0S, &staRv)
+var muFzv = l(&scrI9, &sBG3N, &sbVeI, &s6H1K)
 var maWa8 = l(&ss7Ey, &sQGKX, &s3Ibt, &s75Ki, &sbSOQ, &sazam)
 var mikG6 = l(&sGAso, &sDFia, &sptCz)
 var mffhe = l(&sxD2O, &sEE8x)
+var mCtCB = l(&scTfC, &sB1I0)
 var mhXkQ = l(&s21e8, &si8ah, &swGQ8)
 var mJh9w = l(&s14aN, &suJ76, &skp2a)
 
@@ -2369,13 +2635,21 @@ var h2AH4 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 1, 8, 10, 2, 6, 5, 3, 0,
 	0, 0, 0, 0, 4, 0, 7, 0,
 }}
+var hQRQl = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	3, 0, 0, 6, 8, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 0, 0, 4, 0, 0, 9, 5, 0, 0,
+	0, 0, 7, 0, 0, 2, 0, 0,
+}}
+var ha506 = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 4, 0, 5, 0, 0, 6, 11, 0, 0, 8, 0, 0, 0, 0, 10, 7, 3, 0, 0, 9, 0, 2, 1,
+	0, 0, 0, 0, 0, 0, 12, 0,
+}}
 var hUdx2 = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	6, 0, 0, 0, 3, 10, 8, 0, 0, 1, 0, 0, 0, 0, 5, 0, 9, 0, 2, 0, 0, 0, 0, 0,
 	0, 7, 4, 0, 0, 0, 0, 0,
 }}
 var hQKa5 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	5, 6, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 2, 7, 4, 0, 0, 0, 0, 8, 0, 0, 9, 0,
-	10, 0, 0, 0, 0, 0, 0, 0,
+	10, 0, 0, 0, 0, 11, 0, 0,
 }}
 var hSCAG = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	7, 8, 3, 0, 0, 0, 0, 0, 6, 5, 0, 0, 0, 0, 0, 0, 1, 0, 10, 0, 0, 0, 0, 9,
@@ -2383,7 +2657,11 @@ var hSCAG = smithy.MemberHash{Seed: 3, Slots: []uint16{
 }}
 var h0zr6 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	5, 6, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 2, 7, 4, 0, 0, 0, 0, 8, 0, 0, 9, 0,
-	10, 0, 0, 0, 0, 0, 0, 0,
+	10, 0, 0, 0, 0, 11, 0, 0,
+}}
+var hxBDn = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	8, 0, 0, 0, 0, 10, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 7, 3, 0, 0, 2, 0, 0,
+	0, 0, 6, 4, 0, 9, 5, 0,
 }}
 var hONif = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	2, 0, 0, 9, 0, 0, 1, 0, 0, 6, 0, 0, 0, 0, 0, 0, 7, 5, 0, 0, 0, 0, 0, 0,
@@ -2416,131 +2694,136 @@ var sKghR = s(&iKghR, nil, &t7, kO, &eKghR)
 var sQrfs = s(&iQrfs, nil, &t8, kO, &eQrfs)
 var sld9G = s(&ild9G, nil, &t9, kO, &eld9G)
 var sfKfV = s(&ifKfV, nil, &t10, kO, &efKfV)
-var spYGp = s(&ipYGp, nil, &t11, kO, &epYGp)
-var sXqLN = s(&iXqLN, nil, &t12, kO, &eXqLN)
-var s47cS = s(&i47cS, nil, &t13, kO, &e47cS)
-var sFYYQ = s(&iFYYQ, nil, &t14, kO, &eFYYQ)
-var sd3n0 = s(&id3n0, nil, &t15, kO, &ed3n0)
-var shkaK = s(&ihkaK, nil, &t16, kO, &ehkaK)
-var sNCmZ = s(&iNCmZ, nil, &t17, kO, &eNCmZ)
-var sQYeq = s(&iQYeq, nil, &t18, kO, &eQYeq)
-var sn5re = s(&in5re, nil, &t19, kO, &en5re)
-var sYNbL = s(&iYNbL, nil, &t20, kO, &eYNbL)
-var sebid = s(&iebid, nil, &t21, kO, &eebid)
-var szREa = s(&izREa, nil, &t22, kO, &ezREa)
-var s99Za = s(&i99Za, nil, &t23, kO, &e99Za)
-var sMaEu = s(&iMaEu, nil, &t24, kO, &eMaEu)
-var s5oUz = s(&i5oUz, nil, &t25, kO, &e5oUz)
-var s76Aq = s(&i76Aq, nil, &t26, kO, &e76Aq)
-var sfb7x = s(&ifb7x, nil, &t27, kO, &efb7x)
-var scAaH = s(&icAaH, nil, &t28, kO, &ecAaH)
-var sg43Y = s(&ig43Y, nil, &t29, kO, &eg43Y)
-var sNRqL = s(&iNRqL, nil, &t30, kO, &eNRqL)
-var sxqvn = s(&ixqvn, nil, &t31, kO, &exqvn)
-var saVdE = s(&iaVdE, nil, &t32, kO, &eaVdE)
-var s8vzU = s(&i8vzU, nil, &t33, kO, &e8vzU)
-var sEkuV = s(&iEkuV, nil, &t34, kO, &eEkuV)
-var s95UI = s(&i95UI, nil, &t35, kO, &e95UI)
-var srICU = s(&irICU, nil, &t36, kO, &erICU)
-var s1c4O = s(&i1c4O, nil, &t37, kO, &e1c4O)
-var s6tyl = s(&i6tyl, nil, &t38, kO, &e6tyl)
-var sETVm = s(&iETVm, nil, &t39, kO, &eETVm)
-var sPj0m = s(&iPj0m, nil, &t40, kO, &ePj0m)
-var sFNlh = s(&iFNlh, nil, &t41, kO, &eFNlh)
-var sxMrv = s(&ixMrv, nil, &t42, kO, &exMrv)
-var s9pVZ = s(&i9pVZ, nil, &t43, kO, &e9pVZ)
-var svVya = s(&ivVya, nil, &t44, kO, &evVya)
-var s7tJC = s(&i7tJC, nil, &t45, kO, &e7tJC)
-var sLUdS = s(&iLUdS, nil, &t46, kO, &eLUdS)
-var sREj9 = s(&iREj9, nil, &t47, kO, &eREj9)
-var sxkzN = s(&ixkzN, nil, &t48, kO, &exkzN)
-var sHVYh = s(&iHVYh, nil, &t49, kO, &eHVYh)
-var sGBvx = s(&iGBvx, nil, &t50, kO, &eGBvx)
-var sw1lO = s(&iw1lO, nil, &t51, kO, &ew1lO)
-var sOCfE = s(&iOCfE, nil, &t52, kO, &eOCfE)
-var s8Oab = s(&i8Oab, nil, &t53, kO, &e8Oab)
-var sfQo4 = s(&ifQo4, nil, &t54, kO, &efQo4)
-var s7clO = s(&i7clO, nil, &t55, kO, &e7clO)
-var sExoV = s(&iExoV, nil, &t56, kO, &eExoV)
-var s0Gx3 = s(&i0Gx3, nil, &t57, kO, &e0Gx3)
-var sD6Wb = s(&iD6Wb, nil, &t58, kO, &eD6Wb)
-var sXfmJ = s(&iXfmJ, nil, &t59, kO, &eXfmJ)
-var sFlbB = s(&iFlbB, nil, &t60, kO, &eFlbB)
-var sST8l = s(&iST8l, nil, &t61, kO, &eST8l)
-var s8vDy = s(&i8vDy, nil, &t62, kO, &e8vDy)
-var sIxL0 = s(&iIxL0, nil, &t63, kO, &eIxL0)
-var sL71a = s(&iL71a, nil, &t64, kO, &eL71a)
-var sdAjV = s(&idAjV, nil, &t65, kO, &edAjV)
-var sJA9N = s(&iJA9N, nil, &t66, kO, &eJA9N)
-var sSWi7 = s(&iSWi7, nil, &t67, kO, &eSWi7)
-var saucO = s(&iaucO, nil, &t68, kO, &eaucO)
-var sKIKM = s(&iKIKM, nil, &t69, kO, &eKIKM)
-var sPSxF = s(&iPSxF, nil, &t70, kO, &ePSxF)
-var sMRc5 = s(&iMRc5, nil, &t71, kO, &eMRc5)
-var s6LBY = s(&i6LBY, nil, &t72, kO, &e6LBY)
-var szBxb = s(&izBxb, nil, &t73, kO, &ezBxb)
-var srghX = s(&irghX, nil, &t74, kO, &erghX)
-var sM9Sf = s(&iM9Sf, nil, &t75, kO, &eM9Sf)
-var sozvw = s(&iozvw, nil, &t76, kO, &eozvw)
-var sio0k = s(&iio0k, nil, &t77, kO, &eio0k)
-var sApdH = s(&iApdH, nil, &t78, kO, &eApdH)
-var sfo01 = s(&ifo01, nil, &t79, kO, &efo01)
-var sEmJH = s(&iEmJH, nil, &t80, kO, &eEmJH)
-var stmKz = s(&itmKz, nil, &t81, kO, &etmKz)
-var si2ic = s(&ii2ic, nil, &t82, kO, &ei2ic)
-var s3rOu = s(&i3rOu, nil, &t83, kO, &e3rOu)
-var sSlS8 = s(&iSlS8, nil, &t84, kO, &eSlS8)
-var siCh8 = s(&iiCh8, nil, &t85, kO, &eiCh8)
-var sgqxI = s(&igqxI, nil, &t86, kO, &egqxI)
-var sXkTj = s(&iXkTj, nil, &t87, kO, &eXkTj)
-var shyQV = s(&ihyQV, nil, &t88, kO, &ehyQV)
-var swZjY = s(&iwZjY, nil, &t89, kO, &ewZjY)
-var sgYww = s(&igYww, nil, &t90, kO, &egYww)
-var sAtYZ = s(&iAtYZ, nil, &t91, kO, &eAtYZ)
-var sLHQf = s(&iLHQf, nil, &t92, kO, &eLHQf)
-var s1eOR = s(&i1eOR, nil, &t93, kO, &e1eOR)
-var s54Tr = s(&i54Tr, nil, &t94, kO, &e54Tr)
-var sCmph = s(&iCmph, nil, &t95, kO, &eCmph)
-var s5HKK = s(&i5HKK, nil, &t96, kO, &e5HKK)
-var sG9Ao = s(&iG9Ao, nil, &t97, kO, &eG9Ao)
-var sgyAW = s(&igyAW, nil, &t98, kO, &egyAW)
-var sF9Re = s(&iF9Re, nil, &t99, kO, &eF9Re)
-var sw5zu = s(&iw5zu, nil, &t100, kO, &ew5zu)
-var sGAkt = s(&iGAkt, nil, &t101, kO, &eGAkt)
-var sG5Uh = s(&iG5Uh, nil, &t102, kO, &eG5Uh)
-var sir7m = s(&iir7m, nil, &t103, kO, &eir7m)
-var sov8u = s(&iov8u, nil, &t104, kO, &eov8u)
-var sEqYX = s(&iEqYX, nil, &t105, kO, &eEqYX)
-var sTF9d = s(&iTF9d, nil, &t106, kO, &eTF9d)
-var sDTT7 = s(&iDTT7, nil, &t107, kO, &eDTT7)
-var sdZFM = s(&idZFM, nil, &t108, kO, &edZFM)
-var si3eQ = s(&ii3eQ, nil, &t109, kO, &ei3eQ)
-var s9Fv0 = s(&i9Fv0, nil, &t110, kO, &e9Fv0)
-var s9QMp = s(&i9QMp, nil, &t111, kO, &e9QMp)
-var slw90 = s(&ilw90, nil, &t112, kO, &elw90)
-var sXvm6 = s(&iXvm6, nil, &t113, kO, &eXvm6)
-var sAv0i = s(&iAv0i, nil, &t114, kO, &eAv0i)
-var swcpU = s(&iwcpU, nil, &t115, kO, &ewcpU)
-var smmWi = s(&immWi, nil, &t116, kO, &emmWi)
-var s340d = s(&i340d, nil, &t117, kO, &e340d)
+var sa2qt = s(&ia2qt, nil, &t11, kO, &ea2qt)
+var spYGp = s(&ipYGp, nil, &t12, kO, &epYGp)
+var sXqLN = s(&iXqLN, nil, &t13, kO, &eXqLN)
+var s47cS = s(&i47cS, nil, &t14, kO, &e47cS)
+var sFYYQ = s(&iFYYQ, nil, &t15, kO, &eFYYQ)
+var sd3n0 = s(&id3n0, nil, &t16, kO, &ed3n0)
+var shkaK = s(&ihkaK, nil, &t17, kO, &ehkaK)
+var sNCmZ = s(&iNCmZ, nil, &t18, kO, &eNCmZ)
+var sQYeq = s(&iQYeq, nil, &t19, kO, &eQYeq)
+var sn5re = s(&in5re, nil, &t20, kO, &en5re)
+var sYNbL = s(&iYNbL, nil, &t21, kO, &eYNbL)
+var sebid = s(&iebid, nil, &t22, kO, &eebid)
+var szREa = s(&izREa, nil, &t23, kO, &ezREa)
+var s99Za = s(&i99Za, nil, &t24, kO, &e99Za)
+var sMaEu = s(&iMaEu, nil, &t25, kO, &eMaEu)
+var s5oUz = s(&i5oUz, nil, &t26, kO, &e5oUz)
+var s76Aq = s(&i76Aq, nil, &t27, kO, &e76Aq)
+var sfb7x = s(&ifb7x, nil, &t28, kO, &efb7x)
+var scAaH = s(&icAaH, nil, &t29, kO, &ecAaH)
+var sg43Y = s(&ig43Y, nil, &t30, kO, &eg43Y)
+var sNRqL = s(&iNRqL, nil, &t31, kO, &eNRqL)
+var sxqvn = s(&ixqvn, nil, &t32, kO, &exqvn)
+var saVdE = s(&iaVdE, nil, &t33, kO, &eaVdE)
+var s8vzU = s(&i8vzU, nil, &t34, kO, &e8vzU)
+var sEkuV = s(&iEkuV, nil, &t35, kO, &eEkuV)
+var s95UI = s(&i95UI, nil, &t36, kO, &e95UI)
+var srICU = s(&irICU, nil, &t37, kO, &erICU)
+var s1c4O = s(&i1c4O, nil, &t38, kO, &e1c4O)
+var s6tyl = s(&i6tyl, nil, &t39, kO, &e6tyl)
+var sETVm = s(&iETVm, nil, &t40, kO, &eETVm)
+var sPj0m = s(&iPj0m, nil, &t41, kO, &ePj0m)
+var sFNlh = s(&iFNlh, nil, &t42, kO, &eFNlh)
+var sxMrv = s(&ixMrv, nil, &t43, kO, &exMrv)
+var s9pVZ = s(&i9pVZ, nil, &t44, kO, &e9pVZ)
+var svVya = s(&ivVya, nil, &t45, kO, &evVya)
+var s7tJC = s(&i7tJC, nil, &t46, kO, &e7tJC)
+var sLUdS = s(&iLUdS, nil, &t47, kO, &eLUdS)
+var sREj9 = s(&iREj9, nil, &t48, kO, &eREj9)
+var sxkzN = s(&ixkzN, nil, &t49, kO, &exkzN)
+var sHVYh = s(&iHVYh, nil, &t50, kO, &eHVYh)
+var sGBvx = s(&iGBvx, nil, &t51, kO, &eGBvx)
+var sw1lO = s(&iw1lO, nil, &t52, kO, &ew1lO)
+var sjnm7 = s(&ijnm7, nil, &t53, kO, &ejnm7)
+var sOCfE = s(&iOCfE, nil, &t54, kO, &eOCfE)
+var s8Oab = s(&i8Oab, nil, &t55, kO, &e8Oab)
+var sfQo4 = s(&ifQo4, nil, &t56, kO, &efQo4)
+var sjDdW = s(&ijDdW, nil, &t57, kO, &ejDdW)
+var s7clO = s(&i7clO, nil, &t58, kO, &e7clO)
+var sExoV = s(&iExoV, nil, &t59, kO, &eExoV)
+var s0Gx3 = s(&i0Gx3, nil, &t60, kO, &e0Gx3)
+var sD6Wb = s(&iD6Wb, nil, &t61, kO, &eD6Wb)
+var sXfmJ = s(&iXfmJ, nil, &t62, kO, &eXfmJ)
+var sFlbB = s(&iFlbB, nil, &t63, kO, &eFlbB)
+var sST8l = s(&iST8l, nil, &t64, kO, &eST8l)
+var s8vDy = s(&i8vDy, nil, &t65, kO, &e8vDy)
+var sIxL0 = s(&iIxL0, nil, &t66, kO, &eIxL0)
+var sL71a = s(&iL71a, nil, &t67, kO, &eL71a)
+var sdAjV = s(&idAjV, nil, &t68, kO, &edAjV)
+var sJA9N = s(&iJA9N, nil, &t69, kO, &eJA9N)
+var sSWi7 = s(&iSWi7, nil, &t70, kO, &eSWi7)
+var saucO = s(&iaucO, nil, &t71, kO, &eaucO)
+var sKIKM = s(&iKIKM, nil, &t72, kO, &eKIKM)
+var sPSxF = s(&iPSxF, nil, &t73, kO, &ePSxF)
+var skQqb = s(&ikQqb, nil, &t74, kO, &ekQqb)
+var sMRc5 = s(&iMRc5, nil, &t75, kO, &eMRc5)
+var s6LBY = s(&i6LBY, nil, &t76, kO, &e6LBY)
+var szBxb = s(&izBxb, nil, &t77, kO, &ezBxb)
+var srghX = s(&irghX, nil, &t78, kO, &erghX)
+var sM9Sf = s(&iM9Sf, nil, &t79, kO, &eM9Sf)
+var sozvw = s(&iozvw, nil, &t80, kO, &eozvw)
+var sio0k = s(&iio0k, nil, &t81, kO, &eio0k)
+var sApdH = s(&iApdH, nil, &t82, kO, &eApdH)
+var sfo01 = s(&ifo01, nil, &t83, kO, &efo01)
+var sEmJH = s(&iEmJH, nil, &t84, kO, &eEmJH)
+var stmKz = s(&itmKz, nil, &t85, kO, &etmKz)
+var si2ic = s(&ii2ic, nil, &t86, kO, &ei2ic)
+var s3rOu = s(&i3rOu, nil, &t87, kO, &e3rOu)
+var sSlS8 = s(&iSlS8, nil, &t88, kO, &eSlS8)
+var siCh8 = s(&iiCh8, nil, &t89, kO, &eiCh8)
+var sgqxI = s(&igqxI, nil, &t90, kO, &egqxI)
+var sXkTj = s(&iXkTj, nil, &t91, kO, &eXkTj)
+var shyQV = s(&ihyQV, nil, &t92, kO, &ehyQV)
+var swZjY = s(&iwZjY, nil, &t93, kO, &ewZjY)
+var sgYww = s(&igYww, nil, &t94, kO, &egYww)
+var sAtYZ = s(&iAtYZ, nil, &t95, kO, &eAtYZ)
+var sLHQf = s(&iLHQf, nil, &t96, kO, &eLHQf)
+var s1eOR = s(&i1eOR, nil, &t97, kO, &e1eOR)
+var s54Tr = s(&i54Tr, nil, &t98, kO, &e54Tr)
+var sCmph = s(&iCmph, nil, &t99, kO, &eCmph)
+var s5HKK = s(&i5HKK, nil, &t100, kO, &e5HKK)
+var sG9Ao = s(&iG9Ao, nil, &t101, kO, &eG9Ao)
+var sgyAW = s(&igyAW, nil, &t102, kO, &egyAW)
+var sF9Re = s(&iF9Re, nil, &t103, kO, &eF9Re)
+var sw5zu = s(&iw5zu, nil, &t104, kO, &ew5zu)
+var sGAkt = s(&iGAkt, nil, &t105, kO, &eGAkt)
+var sG5Uh = s(&iG5Uh, nil, &t106, kO, &eG5Uh)
+var sir7m = s(&iir7m, nil, &t107, kO, &eir7m)
+var sov8u = s(&iov8u, nil, &t108, kO, &eov8u)
+var sEqYX = s(&iEqYX, nil, &t109, kO, &eEqYX)
+var sTF9d = s(&iTF9d, nil, &t110, kO, &eTF9d)
+var sDTT7 = s(&iDTT7, nil, &t111, kO, &eDTT7)
+var sdZFM = s(&idZFM, nil, &t112, kO, &edZFM)
+var si3eQ = s(&ii3eQ, nil, &t113, kO, &ei3eQ)
+var s9Fv0 = s(&i9Fv0, nil, &t114, kO, &e9Fv0)
+var s9QMp = s(&i9QMp, nil, &t115, kO, &e9QMp)
+var slw90 = s(&ilw90, nil, &t116, kO, &elw90)
+var sXvm6 = s(&iXvm6, nil, &t117, kO, &eXvm6)
+var sAv0i = s(&iAv0i, nil, &t118, kO, &eAv0i)
+var swcpU = s(&iwcpU, nil, &t119, kO, &ewcpU)
+var sJAe2 = s(&iJAe2, nil, &t120, kO, &eJAe2)
+var smmWi = s(&immWi, nil, &t121, kO, &emmWi)
+var s340d = s(&i340d, nil, &t122, kO, &e340d)
 var spW4k = s(&ipW4k, nil, nil, kV, &epW4k)
 var sn46r = s(&in46r, &mn46r, nil, kT, &en46r)
 var sauPR = f("MailType", &iSe1n, &mSe1n, nil, ke, &eauPR)
-var seVo7 = f("WebsiteURL", &icnsE, nil, &t118, ks, &eeVo7)
+var seVo7 = f("WebsiteURL", &icnsE, nil, &t123, ks, &eeVo7)
 var soPPq = f("ContactLanguage", &iDV6y, &mDV6y, nil, ke, &eoPPq)
-var sjmhm = f("UseCaseDescription", &iYKEo, nil, &t118, ks, &ejmhm)
-var sJVds = f("AdditionalContactEmailAddresses", &iXywa, &mXywa, &t118, kL, &eJVds)
+var sjmhm = f("UseCaseDescription", &iYKEo, nil, &t123, ks, &ejmhm)
+var sJVds = f("AdditionalContactEmailAddresses", &iXywa, &mXywa, &t123, kL, &eJVds)
 var s40xh = f("ReviewDetails", &i220p, &m220p, nil, kT, &e40xh)
 var seEuG = s(&ieEuG, &meEuG, nil, ke, &eeEuG)
 var sJ4f2 = f("GLOBAL", &pUnit, nil, nil, kT, &eJ4f2)
 var sFvNP = f("REGIONAL", &pUnit, nil, nil, kT, &eFvNP)
-var s2gUR = s(&i2gUR, &m2gUR, &t119, kT, &e2gUR)
+var s2gUR = s(&i2gUR, &m2gUR, &t124, kT, &e2gUR)
 var sON58 = f("message", &iuPT3, nil, nil, ks, &eON58)
-var sjeTo = s(&ijeTo, nil, &t120, ks, &ejeTo)
-var sXywa = s(&iXywa, &mXywa, &t120, kL, &eXywa)
-var su2DX = f("member", &ijeTo, nil, &t118, ks, &eu2DX)
+var sjeTo = s(&ijeTo, nil, &t125, ks, &ejeTo)
+var sXywa = s(&iXywa, &mXywa, &t125, kL, &eXywa)
+var su2DX = f("member", &ijeTo, nil, &t123, ks, &eu2DX)
 var sawbR = s(&iawbR, nil, nil, ks, &eawbR)
-var sv1yG = s(&iv1yG, &mv1yG, &t119, kT, &ev1yG)
+var sv1yG = s(&iv1yG, &mv1yG, &t124, kT, &ev1yG)
 var sKdGq = f("message", &iuPT3, nil, nil, ks, &eKdGq)
 var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
 var sgPRl = s(&igPRl, nil, nil, ks, &egPRl)
@@ -2567,8 +2850,8 @@ var sv4x4 = s(&iv4x4, nil, nil, ks, &ev4x4)
 var szG1A = s(&izG1A, nil, nil, ks, &ezG1A)
 var syuzD = s(&iyuzD, &myuzD, nil, kL, &eyuzD)
 var s5dmY = f("member", &iZZRW, &mZZRW, nil, kT, &e5dmY)
-var s1prW = s(&i1prW, nil, nil, ks, &e1prW)
-var sfMKj = s(&ifMKj, &mfMKj, &t119, kT, &efMKj)
+var s1prW = s(&i1prW, nil, &t125, ks, &e1prW)
+var sfMKj = s(&ifMKj, &mfMKj, &t124, kT, &efMKj)
 var s1v8B = f("message", &iuPT3, nil, nil, ks, &e1v8B)
 var sVxfV = s(&iVxfV, &mVxfV, nil, kL, &eVxfV)
 var scIIV = f("member", &iz1MK, &mz1MK, nil, kT, &ecIIV)
@@ -2654,7 +2937,7 @@ var sGwZ3 = f("ComplaintSubType", &i723v, nil, nil, ks, &eGwZ3)
 var sm5ys = f("ComplaintFeedbackType", &iKwxC, nil, nil, ks, &em5ys)
 var sKwxC = s(&iKwxC, nil, nil, ks, &eKwxC)
 var s723v = s(&i723v, nil, nil, ks, &e723v)
-var sXhbY = s(&iXhbY, &mXhbY, &t121, kT, &eXhbY)
+var sXhbY = s(&iXhbY, &mXhbY, &t126, kT, &eXhbY)
 var sUGpQ = f("message", &iuPT3, nil, nil, ks, &eUGpQ)
 var sKv2j = s(&iKv2j, &mKv2j, nil, kT, &eKv2j)
 var svykS = f("Tracking", &iY55n, &mY55n, nil, kT, &evykS)
@@ -2664,17 +2947,109 @@ var sokRu = f("value", &icN74, nil, nil, ks, &eokRu)
 var s0Tmq = s(&i0Tmq, &m0Tmq, nil, ke, &e0Tmq)
 var sevyw = f("CONFIGURATION_SET_NAME_CONTAINS", &pUnit, nil, nil, kT, &eevyw)
 var scN74 = s(&icN74, nil, nil, ks, &ecN74)
+var s5mGM = s(&i5mGM, &m5mGM, nil, kT, &e5mGM)
+var sRfq7 = f("ContactListName", &in9sy, nil, nil, ks, &eRfq7)
+var sPted = f("TopicName", &iIv3H, nil, nil, ks, &ePted)
 var smrqU = s(&imrqU, nil, nil, ks, &emrqU)
 var s04S3 = s(&i04S3, &m04S3, nil, kL, &e04S3)
 var sngUv = f("member", &imrqU, nil, nil, ks, &engUv)
-var srXRE = s(&irXRE, &mrXRE, &t122, kT, &erXRE)
+var srXRE = s(&irXRE, &mrXRE, &t127, kT, &erXRE)
 var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
 var szwvF = s(&izwvF, &mzwvF, nil, kT, &ezwvF)
 var sTehG = f("EmailAddress", &ijfig, nil, nil, ks, &eTehG)
 var sMggL = f("TopicPreferences", &iuuIY, &muuIY, nil, kL, &eMggL)
 var sGK4f = f("TopicDefaultPreferences", &iuuIY, &muuIY, nil, kL, &eGK4f)
 var sRhbs = f("UnsubscribeAll", &i23Dh, nil, nil, kz, &eRhbs)
+var sLMdY = f("AttributesData", &i1prW, nil, &t123, ks, &eLMdY)
 var sdbfI = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &edbfI)
+var sSfHx = f("ContactExpiryTime", &inIVj, nil, nil, kt, &eSfHx)
+var sZh8c = f("DefaultSubscriptionStatus", &iAmRe, &mAmRe, nil, ke, &eZh8c)
+var sQ8q3 = s(&iQ8q3, &mQ8q3, nil, kT, &eQ8q3)
+var swbWN = f("AttributeName", &ioVqU, nil, nil, ks, &ewbWN)
+var spZdL = f("Operator", &isIDu, &msIDu, nil, ke, &epZdL)
+var ssIDu = s(&isIDu, &msIDu, nil, ke, &esIDu)
+var sDneo = f("IS_TRUE", &pUnit, nil, nil, kT, &eDneo)
+var sX3Dy = f("IS_FALSE", &pUnit, nil, nil, kT, &eX3Dy)
+var s5C2t = s(&i5C2t, &m5C2t, nil, kT, &e5C2t)
+var sMr2B = f("AttributeName", &ioVqU, nil, nil, ks, &eMr2B)
+var sS695 = f("Operator", &ipcJp, &mpcJp, nil, ke, &eS695)
+var sKkfQ = f("Value", &ieWe1, nil, &t123, kt, &eKkfQ)
+var spcJp = s(&ipcJp, &mpcJp, nil, ke, &epcJp)
+var sjH8a = f("BEFORE", &pUnit, nil, nil, kT, &ejH8a)
+var seDeA = f("AFTER", &pUnit, nil, nil, kT, &eeDeA)
+var seWe1 = s(&ieWe1, nil, &t125, kt, &eeWe1)
+var sTaOK = s(&iTaOK, &mTaOK, nil, kT, &eTaOK)
+var sEJlZ = f("AttributeName", &ioVqU, nil, nil, ks, &eEJlZ)
+var sfh9r = f("Operator", &iRuTt, &mRuTt, nil, ke, &efh9r)
+var sRuTt = s(&iRuTt, &mRuTt, nil, ke, &eRuTt)
+var sGSRp = f("EXISTS", &pUnit, nil, nil, kT, &eGSRp)
+var sHoqj = f("NOT_EXISTS", &pUnit, nil, nil, kT, &eHoqj)
+var syr9v = s(&iyr9v, &myr9v, nil, kU, &eyr9v)
+var sTGZk = f("StringExpression", &i37fq, &m37fq, nil, kT, &eTGZk)
+var sguhl = f("NumberExpression", &iwbsL, &mwbsL, nil, kT, &eguhl)
+var sEAor = f("BooleanExpression", &iQ8q3, &mQ8q3, nil, kT, &eEAor)
+var ssyky = f("DateExpression", &i5C2t, &m5C2t, nil, kT, &esyky)
+var sMhaz = f("ExistenceExpression", &iTaOK, &mTaOK, nil, kT, &eMhaz)
+var socdk = s(&iocdk, &mocdk, nil, kL, &eocdk)
+var svECM = f("member", &iyr9v, &myr9v, nil, kU, &evECM)
+var sMu8O = s(&iMu8O, &mMu8O, nil, kT, &eMu8O)
+var sj2tg = f("LogicalOperator", &iS5Q7, &mS5Q7, nil, ke, &ej2tg)
+var sHwnz = f("FilterGroups", &iVAY6, &mVAY6, nil, kL, &eHwnz)
+var s2FUW = s(&i2FUW, &m2FUW, nil, kT, &e2FUW)
+var sHK6W = f("LogicalOperator", &iS5Q7, &mS5Q7, nil, ke, &eHK6W)
+var sPtjy = f("Expressions", &iocdk, &mocdk, nil, kL, &ePtjy)
+var sVAY6 = s(&iVAY6, &mVAY6, nil, kL, &eVAY6)
+var slvYP = f("member", &i2FUW, &m2FUW, nil, kT, &elvYP)
+var sS5Q7 = s(&iS5Q7, &mS5Q7, nil, ke, &eS5Q7)
+var sGo14 = f("AND", &pUnit, nil, nil, kT, &eGo14)
+var s3E61 = f("OR", &pUnit, nil, nil, kT, &e3E61)
+var soVqU = s(&ioVqU, nil, nil, ks, &eoVqU)
+var swbsL = s(&iwbsL, &mwbsL, nil, kT, &ewbsL)
+var ss7mM = f("AttributeName", &ioVqU, nil, nil, ks, &es7mM)
+var s2zmw = f("Operator", &if2D1, &mf2D1, nil, ke, &e2zmw)
+var smF3D = f("Values", &igyWC, &mgyWC, nil, kL, &emF3D)
+var stq9V = f("Value", &iDXC5, nil, &t123, kx, &etq9V)
+var sf2D1 = s(&if2D1, &mf2D1, nil, ke, &ef2D1)
+var sGHg1 = f("EQUALS", &pUnit, nil, nil, kT, &eGHg1)
+var sbHOD = f("NOT_EQUALS", &pUnit, nil, nil, kT, &ebHOD)
+var so6kL = f("GREATER_THAN", &pUnit, nil, nil, kT, &eo6kL)
+var s3TsP = f("GREATER_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &e3TsP)
+var so7IO = f("LESS_THAN", &pUnit, nil, nil, kT, &eo7IO)
+var s7ou6 = f("LESS_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &e7ou6)
+var sDXC5 = s(&iDXC5, nil, &t125, kx, &eDXC5)
+var sgyWC = s(&igyWC, &mgyWC, nil, kL, &egyWC)
+var s7ooq = f("member", &iDXC5, nil, &t123, kx, &e7ooq)
+var sJFdT = s(&iJFdT, &mJFdT, nil, kM, &eJFdT)
+var syVn4 = f("key", &ioVqU, nil, nil, ks, &eyVn4)
+var s4Buk = f("value", &i89i8, &m89i8, nil, ke, &e4Buk)
+var slB7e = s(&ilB7e, &mlB7e, nil, kT, &elB7e)
+var sCqpE = f("Type", &i89i8, &m89i8, nil, ke, &eCqpE)
+var s9siH = f("Status", &i5a21, &m5a21, nil, ke, &e9siH)
+var sQVmI = s(&iQVmI, &mQVmI, nil, kM, &eQVmI)
+var sawMN = f("key", &ioVqU, nil, nil, ks, &eawMN)
+var sJ7uc = f("value", &ilB7e, &mlB7e, nil, kT, &eJ7uc)
+var s5a21 = s(&i5a21, &m5a21, nil, ke, &e5a21)
+var sQzPg = f("PENDING", &pUnit, nil, nil, kT, &eQzPg)
+var scQWq = f("ACTIVE", &pUnit, nil, nil, kT, &ecQWq)
+var sJQeH = s(&iJQeH, &mJQeH, nil, kL, &eJQeH)
+var sayln = f("member", &ioVqU, nil, nil, ks, &eayln)
+var s37fq = s(&i37fq, &m37fq, nil, kT, &e37fq)
+var svORl = f("AttributeName", &ioVqU, nil, nil, ks, &evORl)
+var suden = f("Operator", &i7FFQ, &m7FFQ, nil, ke, &euden)
+var sM8Zx = f("Values", &i3xe8, &m3xe8, nil, kL, &eM8Zx)
+var s7FFQ = s(&i7FFQ, &m7FFQ, nil, ke, &e7FFQ)
+var sDKhn = f("EQUALS", &pUnit, nil, nil, kT, &eDKhn)
+var srZS1 = f("NOT_EQUALS", &pUnit, nil, nil, kT, &erZS1)
+var sqOJN = f("CONTAINS", &pUnit, nil, nil, kT, &eqOJN)
+var siQUV = f("NOT_CONTAINS", &pUnit, nil, nil, kT, &eiQUV)
+var sTEN7 = s(&iTEN7, nil, &t125, ks, &eTEN7)
+var s3xe8 = s(&i3xe8, &m3xe8, nil, kL, &e3xe8)
+var s5QT0 = f("member", &iTEN7, nil, &t123, ks, &e5QT0)
+var s89i8 = s(&i89i8, &m89i8, nil, ke, &e89i8)
+var sIXux = f("STRING", &pUnit, nil, nil, kT, &eIXux)
+var sqvBa = f("NUMBER", &pUnit, nil, nil, kT, &eqvBa)
+var sCHl2 = f("BOOLEAN", &pUnit, nil, nil, kT, &eCHl2)
+var sBJgU = f("DATE", &pUnit, nil, nil, kT, &eBJgU)
 var sDV6y = s(&iDV6y, &mDV6y, nil, ke, &eDV6y)
 var sePSq = f("EN", &pUnit, nil, nil, kT, &eePSq)
 var sKmYf = f("JA", &pUnit, nil, nil, kT, &eKmYf)
@@ -2684,10 +3059,14 @@ var sfvka = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &efvka)
 var shKiq = s(&ihKiq, &mhKiq, nil, kT, &ehKiq)
 var snsu7 = f("ContactListName", &in9sy, nil, nil, ks, &ensu7)
 var s6TkR = f("ContactListImportAction", &isTnp, &msTnp, nil, ke, &e6TkR)
+var sXNR5 = f("EmailAddressValidation", &ileCm, &mleCm, nil, kT, &eXNR5)
 var ssTnp = s(&isTnp, &msTnp, nil, ke, &esTnp)
 var sBq2H = f("DELETE", &pUnit, nil, nil, kT, &eBq2H)
 var saFUM = f("PUT", &pUnit, nil, nil, kT, &eaFUM)
 var sn9sy = s(&in9sy, nil, nil, ks, &en9sy)
+var sImZA = s(&iImZA, &mImZA, nil, kU, &eImZA)
+var s4B5v = f("NoContactListOptions", &iwkXb, nil, nil, kT, &e4B5v)
+var sHRfJ = f("ListManagementOptions", &i5mGM, &m5mGM, nil, kT, &eHRfJ)
 var sUEid = s(&iUEid, &mUEid, nil, kT, &eUEid)
 var sGtJW = f("Data", &iGUtL, nil, nil, ks, &eGtJW)
 var s2owq = f("Charset", &iU8lV, nil, nil, ks, &e2owq)
@@ -2724,6 +3103,9 @@ var sKebQ = f("member", &iTDBr, &mTDBr, nil, kT, &eKebQ)
 var si6Sn = s(&ii6Sn, &mi6Sn, nil, kT, &ei6Sn)
 var snKUj = f("PoolName", &iENRl, nil, nil, ks, &enKUj)
 var sRDTM = f("ScalingMode", &iIW94, &mIW94, nil, ke, &eRDTM)
+var sAmRe = s(&iAmRe, &mAmRe, nil, ke, &eAmRe)
+var ssYLS = f("INHERIT", &pUnit, nil, nil, kT, &esYLS)
+var s9zsz = f("OPT_OUT", &pUnit, nil, nil, kT, &e9zsz)
 var sERDm = s(&iERDm, nil, nil, ks, &eERDm)
 var sIe67 = s(&iIe67, nil, nil, kT, &eIe67)
 var sD5eS = s(&iD5eS, &mD5eS, nil, ke, &eD5eS)
@@ -2785,7 +3167,7 @@ var s9ie3 = f("CurrentSigningKeyLength", &iGmls, &mGmls, nil, ke, &e9ie3)
 var sbS2U = f("LastKeyGenerationTimestamp", &inIVj, nil, nil, kt, &ebS2U)
 var s3FES = s(&i3FES, &m3FES, nil, kT, &e3FES)
 var sug9p = f("DomainSigningSelector", &iZPRa, nil, nil, ks, &eug9p)
-var sBxqO = f("DomainSigningPrivateKey", &isOeM, nil, &t118, ks, &eBxqO)
+var sBxqO = f("DomainSigningPrivateKey", &isOeM, nil, &t123, ks, &eBxqO)
 var sAn6a = f("NextSigningKeyLength", &iGmls, &mGmls, nil, ke, &eAn6a)
 var sJtlM = f("DomainSigningAttributesOrigin", &iw9Wf, &mw9Wf, nil, ke, &eJtlM)
 var sw9Wf = s(&iw9Wf, &mw9Wf, nil, ke, &ew9Wf)
@@ -2829,6 +3211,37 @@ var sMYt5 = f("SUCCESS", &pUnit, nil, nil, kT, &eMYt5)
 var sRHqV = f("FAILED", &pUnit, nil, nil, kT, &eRHqV)
 var sMzkL = f("TEMPORARY_FAILURE", &pUnit, nil, nil, kT, &eMzkL)
 var sNDTp = f("NOT_STARTED", &pUnit, nil, nil, kT, &eNDTp)
+var s16O3 = s(&i16O3, &m16O3, nil, kT, &e16O3)
+var s97qy = f("LogoUrl", &io4eQ, nil, nil, ks, &e97qy)
+var sYnH4 = f("CertificateUrl", &io4eQ, nil, nil, ks, &eYnH4)
+var so4eQ = s(&io4eQ, nil, nil, ks, &eo4eQ)
+var sqpMo = s(&iqpMo, nil, nil, kT, &eqpMo)
+var s36qe = s(&i36qe, nil, nil, kT, &e36qe)
+var sYYa2 = s(&iYYa2, nil, nil, kT, &eYYa2)
+var sQ2kc = s(&iQ2kc, &mQ2kc, &t124, kT, &eQ2kc)
+var sfnGQ = f("message", &iuPT3, nil, nil, ks, &efnGQ)
+var slOmv = s(&ilOmv, nil, nil, ks, &elOmv)
+var si8Ie = s(&ii8Ie, &mi8Ie, nil, kT, &ei8Ie)
+var sa1hj = f("Dkim", &iEp56, &mEp56, nil, kT, &ea1hj)
+var seK4i = f("MailFrom", &iEp56, &mEp56, nil, kT, &eeK4i)
+var s5rFx = f("Dmarc", &iEp56, &mEp56, nil, kT, &e5rFx)
+var sRnrz = f("Tracking", &iEp56, &mEp56, nil, kT, &eRnrz)
+var slOQR = f("Bimi", &iEp56, &mEp56, nil, kT, &elOQR)
+var smn7h = s(&imn7h, &mmn7h, nil, ke, &emn7h)
+var sOxee = f("INCLUDED", &pUnit, nil, nil, kT, &eOxee)
+var sqqps = f("SKIPPED", &pUnit, nil, nil, kT, &eqqps)
+var sEp56 = s(&iEp56, &mEp56, nil, kT, &eEp56)
+var srfcB = f("Outcome", &imn7h, &mmn7h, nil, ke, &erfcB)
+var s0pwi = f("Reason", &ir0MB, &mr0MB, nil, ke, &e0pwi)
+var sr0MB = s(&ir0MB, &mr0MB, nil, ke, &er0MB)
+var sOSsE = f("EXISTING_RECORD", &pUnit, nil, nil, kT, &eOSsE)
+var sbK3Y = f("CONFLICT", &pUnit, nil, nil, kT, &ebK3Y)
+var sToiy = f("NOT_CONFIGURED", &pUnit, nil, nil, kT, &eToiy)
+var sQKHN = f("EXTERNAL_KEY", &pUnit, nil, nil, kT, &eQKHN)
+var smioo = s(&imioo, nil, nil, ks, &emioo)
+var splSB = s(&iplSB, &mplSB, nil, kT, &eplSB)
+var sxu0u = f("SubdomainPrefix", &imioo, nil, nil, ks, &exu0u)
+var so5mQ = s(&io5mQ, nil, &t125, ks, &eo5mQ)
 var sKeZU = s(&iKeZU, nil, nil, ks, &eKeZU)
 var shTyb = s(&ihTyb, &mhTyb, nil, kL, &ehTyb)
 var sKm4H = f("member", &iKeZU, nil, nil, ks, &eKm4H)
@@ -2866,7 +3279,7 @@ var sW1Cp = s(&iW1Cp, &mW1Cp, nil, kL, &eW1Cp)
 var sU3eL = f("member", &iR5Bc, &mR5Bc, nil, kT, &eU3eL)
 var sjfig = s(&ijfig, nil, nil, ks, &ejfig)
 var sb3Ie = s(&ib3Ie, &mb3Ie, nil, kL, &eb3Ie)
-var sti80 = f("member", &iR3F4, nil, &t118, ks, &eti80)
+var sti80 = f("member", &iR3F4, nil, &t123, ks, &eti80)
 var ssQYd = s(&isQYd, &msQYd, nil, ke, &esQYd)
 var sW8Xr = f("LOW", &pUnit, nil, nil, kT, &eW8Xr)
 var sCgzL = f("MEDIUM", &pUnit, nil, nil, kT, &eCgzL)
@@ -2882,19 +3295,26 @@ var sKtMX = s(&iKtMX, &mKtMX, nil, kT, &eKtMX)
 var s3mb9 = f("ConfidenceVerdict", &isQYd, &msQYd, nil, ke, &e3mb9)
 var sHxdR = s(&iHxdR, &mHxdR, nil, kL, &eHxdR)
 var sgNnk = f("member", &ijfig, nil, nil, ks, &egNnk)
+var sleCm = s(&ileCm, &mleCm, nil, kT, &eleCm)
+var sHCon = f("Status", &iceOA, &mceOA, nil, ke, &eHCon)
+var s254f = f("ConfidenceVerdictThreshold", &ikKFq, &mkKFq, nil, ke, &e254f)
+var skKFq = s(&ikKFq, &mkKFq, nil, ke, &ekKFq)
+var s6dN5 = f("MEDIUM", &pUnit, nil, nil, kT, &e6dN5)
+var sOUWc = f("HIGH", &pUnit, nil, nil, kT, &eOUWc)
+var suzNe = f("MANAGED", &pUnit, nil, nil, kT, &euzNe)
 var soGvt = s(&ioGvt, &moGvt, nil, kT, &eoGvt)
 var s82yX = f("Simple", &i5Cct, &m5Cct, nil, kT, &e82yX)
 var s983X = f("Raw", &ip3zN, &mp3zN, nil, kT, &e983X)
 var s7wQA = f("Template", &iRpiC, &mRpiC, nil, kT, &e7wQA)
 var s6Kds = s(&i6Kds, &m6Kds, nil, kT, &e6Kds)
-var sVrVy = f("Destination", &iR3F4, nil, &t118, ks, &eVrVy)
+var sVrVy = f("Destination", &iR3F4, nil, &t123, ks, &eVrVy)
 var sxy1m = f("Isp", &id3yc, nil, nil, ks, &exy1m)
 var sSCWY = f("Events", &inuiQ, &mnuiQ, nil, kL, &eSCWY)
 var sNJnJ = s(&iNJnJ, &mNJnJ, nil, kL, &eNJnJ)
 var syvaN = f("member", &i6Kds, &m6Kds, nil, kT, &eyvaN)
-var sdH1K = s(&idH1K, nil, &t120, ks, &edH1K)
+var sdH1K = s(&idH1K, nil, &t125, ks, &edH1K)
 var s0U7a = s(&i0U7a, &m0U7a, nil, kL, &e0U7a)
-var se1SU = f("member", &idH1K, nil, &t118, ks, &ee1SU)
+var se1SU = f("member", &idH1K, nil, &t123, ks, &ee1SU)
 var sMmof = s(&iMmof, &mMmof, nil, kT, &eMmof)
 var svu8X = f("Subject", &iSbUA, nil, nil, ks, &evu8X)
 var sdM79 = f("Text", &iMa1z, nil, nil, ks, &edM79)
@@ -3002,8 +3422,41 @@ var sOdME = s(&iOdME, nil, nil, ks, &eOdME)
 var sicum = s(&iicum, nil, nil, ks, &eicum)
 var sKlZx = s(&iKlZx, &mKlZx, nil, kT, &eKlZx)
 var seZ6y = f("OptimizedSharedDelivery", &iceOA, &mceOA, nil, ke, &eeZ6y)
+var sy02e = f("ActionMode", &iuYzB, &muYzB, nil, ke, &ey02e)
 var sbskF = s(&ibskF, &mbskF, nil, kT, &ebskF)
 var srE47 = f("OptimizedSharedDelivery", &iceOA, &mceOA, nil, ke, &erE47)
+var sKUv0 = s(&iKUv0, &mKUv0, nil, kT, &eKUv0)
+var sV2P8 = f("Title", &i695z, nil, nil, ks, &eV2P8)
+var s3mfZ = f("Points", &ixb44, nil, nil, ki, &e3mfZ)
+var sBumH = f("RecommendationIds", &iH5wX, &mH5wX, nil, kL, &eBumH)
+var soEW4 = s(&ioEW4, &moEW4, nil, kL, &eoEW4)
+var sid2P = f("member", &iKUv0, &mKUv0, nil, kT, &eid2P)
+var sxb44 = s(&ixb44, nil, nil, ki, &exb44)
+var sHff5 = s(&iHff5, &mHff5, nil, ke, &eHff5)
+var sFpdO = f("HEALTHY", &pUnit, nil, nil, kT, &eFpdO)
+var s5OkO = f("INFO", &pUnit, nil, nil, kT, &e5OkO)
+var scomQ = f("WARNING", &pUnit, nil, nil, kT, &ecomQ)
+var sD1tm = f("INSUFFICIENT_DATA", &pUnit, nil, nil, kT, &eD1tm)
+var sz2wP = f("DISABLED", &pUnit, nil, nil, kT, &ez2wP)
+var ssfVK = s(&isfVK, &msfVK, nil, ke, &esfVK)
+var s9ddh = f("PENDING", &pUnit, nil, nil, kT, &e9ddh)
+var siVFz = f("STALE", &pUnit, nil, nil, kT, &eiVFz)
+var seoz7 = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eeoz7)
+var syq2b = f("PROBATION", &pUnit, nil, nil, kT, &eyq2b)
+var smh5t = f("SHUTDOWN", &pUnit, nil, nil, kT, &emh5t)
+var shwMW = s(&ihwMW, &mhwMW, nil, kT, &ehwMW)
+var slEws = f("VitalName", &itrja, &mtrja, nil, ke, &elEws)
+var swq35 = f("Status", &iHff5, &mHff5, nil, ke, &ewq35)
+var sp27d = f("Reason", &isfVK, &msfVK, nil, ke, &ep27d)
+var sNZvI = f("Score", &ixb44, nil, nil, ki, &eNZvI)
+var stOry = f("MaxScore", &ixb44, nil, nil, ki, &etOry)
+var s1KVM = f("Issues", &ioEW4, &moEW4, nil, kL, &e1KVM)
+var sktZw = s(&iktZw, &mktZw, nil, kL, &ektZw)
+var sBhQq = f("member", &ihwMW, &mhwMW, nil, kT, &eBhQq)
+var strja = s(&itrja, &mtrja, nil, ke, &etrja)
+var sgotZ = f("READINESS", &pUnit, nil, nil, kT, &egotZ)
+var saTff = f("DELIVERY", &pUnit, nil, nil, kT, &eaTff)
+var sZ7Q5 = f("ENGAGEMENT", &pUnit, nil, nil, kT, &eZ7Q5)
 var sHbGT = s(&iHbGT, nil, nil, ks, &eHbGT)
 var sicqB = s(&iicqB, &micqB, nil, ke, &eicqB)
 var sNMNx = f("REQUIRE", &pUnit, nil, nil, kT, &eNMNx)
@@ -3064,16 +3517,16 @@ var s20mT = f("member", &iYwKT, &mYwKT, nil, kT, &e20mT)
 var sFy8r = s(&iFy8r, &mFy8r, nil, kT, &eFy8r)
 var sFOYO = f("Global", &iQWC1, nil, nil, kz, &eFOYO)
 var so92i = f("TrackedIsps", &ih2Z9, &mh2Z9, nil, kL, &eo92i)
-var sR3F4 = s(&iR3F4, nil, &t120, ks, &eR3F4)
+var sR3F4 = s(&iR3F4, nil, &t125, ks, &eR3F4)
 var sHOzz = s(&iHOzz, &mHOzz, nil, kT, &eHOzz)
 var s8XGU = f("Timestamp", &inIVj, nil, nil, kt, &e8XGU)
 var saEBF = f("Type", &iTc7z, &mTc7z, nil, ke, &eaEBF)
 var sRJZ8 = f("Details", &ifPtJ, &mfPtJ, nil, kT, &eRJZ8)
 var snuiQ = s(&inuiQ, &mnuiQ, nil, kL, &enuiQ)
 var s8gMq = f("member", &iHOzz, &mHOzz, nil, kT, &e8gMq)
-var soRfl = s(&ioRfl, &moRfl, &t121, kT, &eoRfl)
+var soRfl = s(&ioRfl, &moRfl, &t126, kT, &eoRfl)
 var sFVzU = f("message", &iuPT3, nil, nil, ks, &eFVzU)
-var s5b4x = s(&i5b4x, &m5b4x, &t119, kT, &e5b4x)
+var s5b4x = s(&i5b4x, &m5b4x, &t124, kT, &e5b4x)
 var slbzb = f("message", &iuPT3, nil, nil, ks, &elbzb)
 var svNFS = s(&ivNFS, nil, nil, ks, &evNFS)
 var sQavK = s(&iQavK, &mQavK, nil, kL, &eQavK)
@@ -3104,11 +3557,12 @@ var sR4LV = f("member", &iLhoc, &mLhoc, nil, ke, &eR4LV)
 var soHqS = s(&ioHqS, &moHqS, nil, kL, &eoHqS)
 var sfTth = f("member", &ij6wf, &mj6wf, nil, ke, &efTth)
 var sPw1g = s(&iPw1g, nil, nil, kt, &ePw1g)
-var seC8n = s(&ieC8n, &meC8n, &t119, kT, &eeC8n)
+var seC8n = s(&ieC8n, &meC8n, &t124, kT, &eeC8n)
 var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
 var sQiyR = s(&iQiyR, &mQiyR, nil, kT, &eQiyR)
 var s8NI4 = f("FilteredStatus", &i0gBh, &m0gBh, nil, ke, &e8NI4)
 var so9fz = f("TopicFilter", &iigBv, &migBv, nil, kT, &eo9fz)
+var sntuq = f("AttributeFilter", &iMu8O, &mMu8O, nil, kT, &entuq)
 var su7s1 = s(&iu7s1, &mu7s1, nil, kT, &eu7s1)
 var smcgc = f("ContactListName", &in9sy, nil, nil, ks, &emcgc)
 var sihux = f("TopicName", &iIv3H, nil, nil, ks, &eihux)
@@ -3127,6 +3581,7 @@ var sWVHw = f("TYPE", &pUnit, nil, nil, kT, &eWVHw)
 var s5pKG = f("IMPACT", &pUnit, nil, nil, kT, &e5pKG)
 var sO1GT = f("STATUS", &pUnit, nil, nil, kT, &eO1GT)
 var s2Wsl = f("RESOURCE_ARN", &pUnit, nil, nil, kT, &e2Wsl)
+var sBdec = f("VITAL", &pUnit, nil, nil, kT, &eBdec)
 var snpF1 = s(&inpF1, &mnpF1, nil, kM, &enpF1)
 var sl7lq = f("key", &i7RVm, &m7RVm, nil, ke, &el7lq)
 var sCdsf = f("value", &iicuT, nil, nil, ks, &eCdsf)
@@ -3148,7 +3603,7 @@ var spBuX = f("MailFromDomain", &i1cPY, nil, nil, ks, &epBuX)
 var sP8ln = f("MailFromDomainStatus", &iW9fp, &mW9fp, nil, ke, &eP8ln)
 var sdEB5 = f("BehaviorOnMxFailure", &iY4TF, &mY4TF, nil, ke, &edEB5)
 var s1cPY = s(&i1cPY, nil, nil, ks, &e1cPY)
-var sSr5r = s(&iSr5r, &mSr5r, &t119, kT, &eSr5r)
+var sSr5r = s(&iSr5r, &mSr5r, &t124, kT, &eSr5r)
 var swN91 = f("message", &iuPT3, nil, nil, ks, &ewN91)
 var sW9fp = s(&iW9fp, &mW9fp, nil, ke, &eW9fp)
 var s8SED = f("PENDING", &pUnit, nil, nil, kT, &e8SED)
@@ -3192,7 +3647,7 @@ var sBLwX = f("Isp", &i3jQQ, &m3jQQ, nil, kL, &eBLwX)
 var sdRp3 = f("TenantName", &i15wG, &m15wG, nil, kL, &edRp3)
 var sJjYA = f("LastDeliveryEvent", &iUMQZ, &mUMQZ, nil, kL, &eJjYA)
 var sRVTL = f("LastEngagementEvent", &ioHqS, &moHqS, nil, kL, &eRVTL)
-var sNsuj = s(&iNsuj, &mNsuj, &t119, kT, &eNsuj)
+var sNsuj = s(&iNsuj, &mNsuj, &t124, kT, &eNsuj)
 var s5GN0 = f("message", &iuPT3, nil, nil, ks, &e5GN0)
 var s81oI = s(&i81oI, &m81oI, nil, kT, &e81oI)
 var skNLH = f("SigningScheme", &iVaXW, &mVaXW, nil, kU, &ekNLH)
@@ -3261,7 +3716,8 @@ var s4QZo = s(&i4QZo, &m4QZo, nil, kL, &e4QZo)
 var sUwz9 = f("member", &i3UTV, &m3UTV, nil, kT, &eUwz9)
 var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
 var s4WxV = s(&i4WxV, nil, nil, ks, &e4WxV)
-var soXX2 = s(&ioXX2, &moXX2, &t123, kT, &eoXX2)
+var swkXb = s(&iwkXb, nil, nil, kT, &ewkXb)
+var soXX2 = s(&ioXX2, &moXX2, &t128, kT, &eoXX2)
 var sQXVR = f("message", &iuPT3, nil, nil, ks, &eQXVR)
 var sF214 = s(&iF214, nil, nil, ks, &eF214)
 var sdw3m = s(&idw3m, &mdw3m, nil, kT, &edw3m)
@@ -3294,7 +3750,7 @@ var s214J = f("ESSENTIALS", &pUnit, nil, nil, kT, &e214J)
 var s59tm = f("PRO", &pUnit, nil, nil, kT, &e59tm)
 var sCUXi = f("ENTERPRISE", &pUnit, nil, nil, kT, &eCUXi)
 var spzSu = s(&ipzSu, nil, nil, ks, &epzSu)
-var ssOeM = s(&isOeM, nil, &t120, ks, &esOeM)
+var ssOeM = s(&isOeM, nil, &t125, ks, &esOeM)
 var sZtDF = s(&iZtDF, nil, nil, ki, &eZtDF)
 var sJToq = s(&iJToq, &mJToq, nil, ke, &eJToq)
 var sy2Hn = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &ey2Hn)
@@ -3314,15 +3770,89 @@ var sqJ0u = f("Status", &iAfzS, &mAfzS, nil, ke, &eqJ0u)
 var sDCyj = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eDCyj)
 var szXP3 = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &ezXP3)
 var sDvQw = f("Impact", &izp2x, &mzp2x, nil, ke, &eDvQw)
+var sL5Uq = f("RecommendationId", &iXqav, nil, nil, ks, &eL5Uq)
+var sBRvR = f("Title", &i695z, nil, nil, ks, &eBRvR)
+var smBmE = f("Vital", &itrja, &mtrja, nil, ke, &emBmE)
+var sL8If = s(&iL8If, &mL8If, nil, kT, &eL8If)
+var sG0gc = f("Description", &iUrg3, nil, nil, ks, &eG0gc)
+var swdo1 = f("ActionType", &in13p, &mn13p, nil, ke, &ewdo1)
+var sCJjj = f("Status", &ilVF9, &mlVF9, nil, ke, &eCJjj)
+var sfj2Y = f("Reversibility", &igZLo, &mgZLo, nil, ke, &efj2Y)
+var sUrg3 = s(&iUrg3, nil, nil, ks, &eUrg3)
+var suYzB = s(&iuYzB, &muYzB, nil, ke, &euYzB)
+var sntoJ = f("MANUAL", &pUnit, nil, nil, kT, &entoJ)
+var sBuSN = f("AUTO", &pUnit, nil, nil, kT, &eBuSN)
+var sgZLo = s(&igZLo, &mgZLo, nil, ke, &egZLo)
+var sNbeg = f("REVERSIBLE", &pUnit, nil, nil, kT, &eNbeg)
+var svls2 = f("NOT_REVERSIBLE", &pUnit, nil, nil, kT, &evls2)
+var slVF9 = s(&ilVF9, &mlVF9, nil, ke, &elVF9)
+var ssvAG = f("PENDING", &pUnit, nil, nil, kT, &esvAG)
+var sIs21 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eIs21)
+var sSHH0 = f("SUCCESS", &pUnit, nil, nil, kT, &eSHH0)
+var sInxs = f("FAILED", &pUnit, nil, nil, kT, &eInxs)
+var sn13p = s(&in13p, &mn13p, nil, ke, &en13p)
+var scIKH = f("SES_MANAGED", &pUnit, nil, nil, kT, &ecIKH)
+var sXoKi = f("CUSTOMER_MANAGED", &pUnit, nil, nil, kT, &eXoKi)
+var sBr8V = s(&iBr8V, &mBr8V, nil, ke, &eBr8V)
+var sLLT2 = f("ACCEPTED", &pUnit, nil, nil, kT, &eLLT2)
+var s7GHx = f("REJECTED", &pUnit, nil, nil, kT, &e7GHx)
+var sMwa5 = f("REVERTED", &pUnit, nil, nil, kT, &eMwa5)
 var soqVq = s(&ioqVq, nil, nil, ks, &eoqVq)
+var sa506 = s(&ia506, &ma506, nil, kT, &ea506)
+var sDvFm = f("RecommendationId", &iXqav, nil, nil, ks, &eDvFm)
+var sU9HF = f("Title", &i695z, nil, nil, ks, &eU9HF)
+var s1pDA = f("ResourceArn", &i5dau, nil, nil, ks, &e1pDA)
+var sXrNf = f("Type", &igAdY, &mgAdY, nil, ke, &eXrNf)
+var sIaSV = f("Description", &ioqVq, nil, nil, ks, &eIaSV)
+var sIpqJ = f("Status", &iAfzS, &mAfzS, nil, ke, &eIpqJ)
+var sg0qh = f("Impact", &izp2x, &mzp2x, nil, ke, &eg0qh)
+var sauTw = f("Vital", &itrja, &mtrja, nil, ke, &eauTw)
+var sNusR = f("SuccessCondition", &im7Ai, nil, nil, ks, &eNusR)
+var sNhsW = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eNhsW)
+var sR3N6 = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eR3N6)
+var sMffJ = f("Action", &iL8If, &mL8If, nil, kT, &eMffJ)
+var siFIH = s(&iiFIH, &miFIH, nil, kT, &eiFIH)
+var s5oCo = f("EventId", &iRiHp, nil, nil, ks, &e5oCo)
+var szIu9 = f("Type", &i7ng8, &m7ng8, nil, ke, &ezIu9)
+var sGIC2 = f("Timestamp", &inIVj, nil, nil, kt, &eGIC2)
+var sDNVD = f("Description", &iTByu, nil, nil, ks, &eDNVD)
+var sYU9x = f("Metadata", &i9dYE, &m9dYE, nil, kM, &eYU9x)
+var sTByu = s(&iTByu, nil, nil, ks, &eTByu)
+var sRiHp = s(&iRiHp, nil, nil, ks, &eRiHp)
+var sTvTE = s(&iTvTE, &mTvTE, nil, kL, &eTvTE)
+var sAGiP = f("member", &iiFIH, &miFIH, nil, kT, &eAGiP)
+var s9dYE = s(&i9dYE, &m9dYE, nil, kM, &e9dYE)
+var seIot = f("key", &iMvj6, nil, nil, ks, &eeIot)
+var se5m4 = f("value", &iOsnZ, &mOsnZ, nil, kL, &ee5m4)
+var sMvj6 = s(&iMvj6, nil, nil, ks, &eMvj6)
+var s3Z0h = s(&i3Z0h, nil, &t125, ks, &e3Z0h)
+var sOsnZ = s(&iOsnZ, &mOsnZ, nil, kL, &eOsnZ)
+var sqxEr = f("member", &i3Z0h, nil, &t123, ks, &eqxEr)
+var s7ng8 = s(&i7ng8, &m7ng8, nil, ke, &e7ng8)
+var sdS3U = f("EVIDENCE", &pUnit, nil, nil, kT, &edS3U)
+var sOIgQ = f("ACTION", &pUnit, nil, nil, kT, &eOIgQ)
+var sNv8i = f("OUTCOME", &pUnit, nil, nil, kT, &eNv8i)
+var sXqav = s(&iXqav, nil, nil, ks, &eXqav)
+var sH5wX = s(&iH5wX, &mH5wX, nil, kL, &eH5wX)
+var stP47 = f("member", &iXqav, nil, nil, ks, &etP47)
 var szp2x = s(&izp2x, &mzp2x, nil, ke, &ezp2x)
 var sclwJ = f("LOW", &pUnit, nil, nil, kT, &eclwJ)
 var shiIH = f("HIGH", &pUnit, nil, nil, kT, &ehiIH)
+var sRvHm = f("NONE", &pUnit, nil, nil, kT, &eRvHm)
+var sMOJR = f("MEDIUM", &pUnit, nil, nil, kT, &eMOJR)
+var ssdqk = f("CRITICAL", &pUnit, nil, nil, kT, &esdqk)
 var sTLV0 = s(&iTLV0, &mTLV0, nil, kL, &eTLV0)
 var sfApC = f("member", &iQRQl, &mQRQl, nil, kT, &efApC)
 var sAfzS = s(&iAfzS, &mAfzS, nil, ke, &eAfzS)
 var sBbfz = f("OPEN", &pUnit, nil, nil, kT, &eBbfz)
 var s6eZB = f("FIXED", &pUnit, nil, nil, kT, &e6eZB)
+var sDCjP = f("PENDING_REVIEW", &pUnit, nil, nil, kT, &eDCjP)
+var sxNZU = f("ACCEPTED", &pUnit, nil, nil, kT, &exNZU)
+var sKcO7 = f("REJECTED", &pUnit, nil, nil, kT, &eKcO7)
+var smyuh = f("MONITORING", &pUnit, nil, nil, kT, &emyuh)
+var saYP7 = f("REVERTED", &pUnit, nil, nil, kT, &eaYP7)
+var sm7Ai = s(&im7Ai, nil, nil, ks, &em7Ai)
+var s695z = s(&i695z, nil, nil, ks, &e695z)
 var sgAdY = s(&igAdY, &mgAdY, nil, ke, &egAdY)
 var sYpLQ = f("DKIM", &pUnit, nil, nil, kT, &eYpLQ)
 var s0MKg = f("DMARC", &pUnit, nil, nil, kT, &e0MKg)
@@ -3403,7 +3933,7 @@ var sHFbt = f("MANAGED", &pUnit, nil, nil, kT, &eHFbt)
 var sZPRa = s(&iZPRa, nil, nil, ks, &eZPRa)
 var sZ2Uf = s(&iZ2Uf, &mZ2Uf, nil, kT, &eZ2Uf)
 var sidub = f("SendingEnabled", &iQWC1, nil, nil, kz, &eidub)
-var sp3G4 = s(&ip3G4, &mp3G4, &t119, kT, &ep3G4)
+var sp3G4 = s(&ip3G4, &mp3G4, &t124, kT, &ep3G4)
 var swNvF = f("message", &iuPT3, nil, nil, ks, &ewNvF)
 var smxZx = s(&imxZx, nil, nil, ks, &emxZx)
 var s3OEo = s(&i3OEo, &m3OEo, nil, ke, &e3OEo)
@@ -3433,6 +3963,9 @@ var szjTC = s(&izjTC, &mzjTC, nil, kT, &ezjTC)
 var snhCi = f("PrimaryNameServer", &ipzSu, nil, nil, ks, &enhCi)
 var s9T1L = f("AdminEmail", &iawbR, nil, nil, ks, &e9T1L)
 var sCs73 = f("SerialNumber", &i8Ix6, nil, nil, kl, &eCs73)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
 var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
 var sux75 = f("CREATING", &pUnit, nil, nil, kT, &eux75)
 var saUBd = f("READY", &pUnit, nil, nil, kT, &eaUBd)
@@ -3547,13 +4080,14 @@ var skBhj = f("member", &inIVj, nil, nil, kt, &ekBhj)
 var s43IG = s(&i43IG, &m43IG, nil, ke, &e43IG)
 var smKEB = f("REQUIRE", &pUnit, nil, nil, kT, &emKEB)
 var sXkir = f("OPTIONAL", &pUnit, nil, nil, kT, &eXkir)
-var srBxz = s(&irBxz, &mrBxz, &t124, kT, &erBxz)
+var srBxz = s(&irBxz, &mrBxz, &t129, kT, &erBxz)
 var sYs1K = f("message", &iuPT3, nil, nil, ks, &eYs1K)
 var s7MZg = s(&i7MZg, &m7MZg, nil, kT, &e7MZg)
 var slK82 = f("TopicName", &iIv3H, nil, nil, ks, &elK82)
 var sOxmc = f("DisplayName", &iKtJd, nil, nil, ks, &eOxmc)
 var smn4r = f("Description", &iaKgY, nil, nil, ks, &emn4r)
 var s2MiE = f("DefaultSubscriptionStatus", &i0gBh, &m0gBh, nil, ke, &e2MiE)
+var sSb5B = f("SubscriptionManagement", &iceOA, &mceOA, nil, ke, &eSb5B)
 var sigBv = s(&iigBv, &migBv, nil, kT, &eigBv)
 var sLnNE = f("TopicName", &iIv3H, nil, nil, ks, &eLnNE)
 var sYmuD = f("UseDefaultIfPreferenceUnavailable", &iHIkJ, nil, nil, kz, &eYmuD)
@@ -3573,7 +4107,7 @@ var sPbH4 = f("CustomRedirectDomain", &inbNo, nil, nil, ks, &ePbH4)
 var sb05i = f("HttpsPolicy", &iicqB, &micqB, nil, ke, &eb05i)
 var sIBRG = f("MessageThreading", &iz0S8, &mz0S8, nil, kT, &eIBRG)
 var s23Dh = s(&i23Dh, nil, nil, kz, &e23Dh)
-var sYKEo = s(&iYKEo, nil, &t120, ks, &eYKEo)
+var sYKEo = s(&iYKEo, nil, &t125, ks, &eYKEo)
 var sHIkJ = s(&iHIkJ, nil, nil, kz, &eHIkJ)
 var sruRl = s(&iruRl, &mruRl, nil, kT, &eruRl)
 var sggKv = f("VdmEnabled", &iceOA, &mceOA, nil, ke, &eggKv)
@@ -3614,7 +4148,7 @@ var s9NQS = s(&i9NQS, &m9NQS, nil, ke, &e9NQS)
 var ssUDA = f("IN_PROGRESS", &pUnit, nil, nil, kT, &esUDA)
 var sAWgG = f("DONE", &pUnit, nil, nil, kT, &eAWgG)
 var sMOTo = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eMOTo)
-var scnsE = s(&icnsE, nil, &t120, ks, &ecnsE)
+var scnsE = s(&icnsE, nil, &t125, ks, &ecnsE)
 var sipGM = s(&iipGM, &mipGM, nil, kT, &eipGM)
 var skqxl = f("EmailIdentity", &izr08, nil, nil, ks, &ekqxl)
 var sx2BH = f("FromAddress", &ijfig, nil, nil, ks, &ex2BH)
@@ -3626,10 +4160,10 @@ var sYTML = s(&iYTML, &mYTML, nil, kT, &eYTML)
 var sO3Bn = f("Results", &iMZsi, &mMZsi, nil, kL, &eO3Bn)
 var sUFVH = f("Errors", &i3b1b, &m3b1b, nil, kL, &eUFVH)
 var scfO6 = s(&icfO6, &mcfO6, nil, kT, &ecfO6)
-var sCh5G = f("JobId", &i00Ac, nil, &t125, ks, &eCh5G)
+var sCh5G = f("JobId", &i00Ac, nil, &t130, ks, &eCh5G)
 var s1xBA = s(&i1xBA, nil, nil, kT, &e1xBA)
 var ssZQ9 = s(&isZQ9, &msZQ9, nil, kT, &esZQ9)
-var sEra4 = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &eEra4)
+var sEra4 = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &eEra4)
 var sVWzW = f("EventDestinationName", &i4TDP, nil, nil, ks, &eVWzW)
 var s4oX8 = f("EventDestination", &iqhN0, &mqhN0, nil, kT, &e4oX8)
 var sdoXJ = s(&idoXJ, nil, nil, kT, &edoXJ)
@@ -3644,18 +4178,21 @@ var svhUT = f("SuppressionOptions", &i9QoT, &m9QoT, nil, kT, &evhUT)
 var smADc = f("VdmOptions", &iRwOo, &mRwOo, nil, kT, &emADc)
 var sUZAR = f("ArchivingOptions", &i34z4, &m34z4, nil, kT, &eUZAR)
 var sfl1u = f("MessageSecurityOptions", &i81oI, &m81oI, nil, kT, &efl1u)
+var sSXDL = f("ContactListOptions", &iImZA, &mImZA, nil, kU, &eSXDL)
 var s2lKI = s(&i2lKI, nil, nil, kT, &e2lKI)
 var sjNQy = s(&ijNQy, &mjNQy, nil, kT, &ejNQy)
-var sTWSJ = f("ContactListName", &in9sy, nil, &t125, ks, &eTWSJ)
+var sTWSJ = f("ContactListName", &in9sy, nil, &t130, ks, &eTWSJ)
 var sMP9G = f("EmailAddress", &ijfig, nil, nil, ks, &eMP9G)
 var szcVr = f("TopicPreferences", &iuuIY, &muuIY, nil, kL, &ezcVr)
 var sgWPp = f("UnsubscribeAll", &i23Dh, nil, nil, kz, &egWPp)
-var s4EZf = f("AttributesData", &i1prW, nil, nil, ks, &e4EZf)
+var s4EZf = f("AttributesData", &i1prW, nil, &t123, ks, &e4EZf)
+var sEEeG = f("DefaultSubscriptionStatus", &iAmRe, &mAmRe, nil, ke, &eEEeG)
 var sIMhi = s(&iIMhi, &mIMhi, nil, kT, &eIMhi)
 var suuEH = f("ContactListName", &in9sy, nil, nil, ks, &euuEH)
 var sGuY6 = f("Topics", &i6n5I, &m6n5I, nil, kL, &eGuY6)
 var sF5jN = f("Description", &iaKgY, nil, nil, ks, &eF5jN)
 var sqHE9 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eqHE9)
+var s5ep5 = f("AttributesSchema", &iJFdT, &mJFdT, nil, kM, &e5ep5)
 var s3yrc = s(&i3yrc, nil, nil, kT, &e3yrc)
 var scg0c = s(&icg0c, nil, nil, kT, &ecg0c)
 var s9KCp = s(&i9KCp, &m9KCp, nil, kT, &e9KCp)
@@ -3680,6 +4217,17 @@ var s7v8f = f("Tags", &ivT8A, &mvT8A, nil, kL, &e7v8f)
 var sbO7H = s(&ibO7H, &mbO7H, nil, kT, &ebO7H)
 var s4POq = f("ReportId", &iO798, nil, nil, ks, &e4POq)
 var skNde = f("DeliverabilityTestStatus", &iCd4S, &mCd4S, nil, ke, &ekNde)
+var spzGq = s(&ipzGq, &mpzGq, nil, kT, &epzGq)
+var svWPp = f("EmailIdentity", &izr08, nil, &t130, ks, &evWPp)
+var sgCNp = f("Dkim", &iqpMo, nil, nil, kT, &egCNp)
+var sycfj = f("MailFrom", &iYYa2, nil, nil, kT, &eycfj)
+var s2OWo = f("Dmarc", &i36qe, nil, nil, kT, &e2OWo)
+var sl0v0 = f("Tracking", &iplSB, &mplSB, nil, kT, &el0v0)
+var sVpTt = f("Bimi", &i16O3, &m16O3, nil, kT, &eVpTt)
+var sip1O = s(&iip1O, &mip1O, nil, kT, &eip1O)
+var svtdG = f("SetupUrl", &io5mQ, nil, &t123, ks, &evtdG)
+var sqQS8 = f("SetupRecords", &ii8Ie, &mi8Ie, nil, kT, &eqQS8)
+var sNARd = f("DnsProvider", &ilOmv, nil, nil, ks, &eNARd)
 var s1o92 = s(&i1o92, &m1o92, nil, kT, &e1o92)
 var sZTdq = f("EmailIdentity", &izr08, nil, nil, ks, &eZTdq)
 var sNRQe = f("Tags", &ivT8A, &mvT8A, nil, kL, &eNRQe)
@@ -3690,8 +4238,8 @@ var sjq4z = f("IdentityType", &islOQ, &mslOQ, nil, ke, &ejq4z)
 var s9foO = f("VerifiedForSendingStatus", &iQWC1, nil, nil, kz, &e9foO)
 var sEsGw = f("DkimAttributes", &invMa, &mnvMa, nil, kT, &eEsGw)
 var sLMw1 = s(&iLMw1, &mLMw1, nil, kT, &eLMw1)
-var s0nvF = f("EmailIdentity", &izr08, nil, &t125, ks, &e0nvF)
-var sBIuY = f("PolicyName", &i6xO3, nil, &t125, ks, &eBIuY)
+var s0nvF = f("EmailIdentity", &izr08, nil, &t130, ks, &e0nvF)
+var sBIuY = f("PolicyName", &i6xO3, nil, &t130, ks, &eBIuY)
 var srIb6 = f("Policy", &iSqGL, nil, nil, ks, &erIb6)
 var sen2C = s(&ien2C, nil, nil, kT, &een2C)
 var srqa0 = s(&irqa0, &mrqa0, nil, kT, &erqa0)
@@ -3733,42 +4281,42 @@ var s4bJf = f("TenantName", &iZ64v, nil, nil, ks, &e4bJf)
 var sKwAA = f("ResourceArn", &i5dau, nil, nil, ks, &eKwAA)
 var sMoJS = s(&iMoJS, nil, nil, kT, &eMoJS)
 var s9cAc = s(&i9cAc, &m9cAc, nil, kT, &e9cAc)
-var sHBqK = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &eHBqK)
-var szkIL = f("EventDestinationName", &i4TDP, nil, &t125, ks, &ezkIL)
+var sHBqK = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &eHBqK)
+var szkIL = f("EventDestinationName", &i4TDP, nil, &t130, ks, &ezkIL)
 var sNbh6 = s(&iNbh6, nil, nil, kT, &eNbh6)
 var sjooB = s(&ijooB, &mjooB, nil, kT, &ejooB)
-var sRmcm = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &eRmcm)
+var sRmcm = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &eRmcm)
 var s89MH = s(&i89MH, nil, nil, kT, &e89MH)
 var srIDo = s(&irIDo, &mrIDo, nil, kT, &erIDo)
-var sfZ8X = f("ContactListName", &in9sy, nil, &t125, ks, &efZ8X)
-var s9wsA = f("EmailAddress", &ijfig, nil, &t125, ks, &e9wsA)
+var sfZ8X = f("ContactListName", &in9sy, nil, &t130, ks, &efZ8X)
+var s9wsA = f("EmailAddress", &ijfig, nil, &t130, ks, &e9wsA)
 var snU9N = s(&inU9N, &mnU9N, nil, kT, &enU9N)
-var sLQpp = f("ContactListName", &in9sy, nil, &t125, ks, &eLQpp)
+var sLQpp = f("ContactListName", &in9sy, nil, &t130, ks, &eLQpp)
 var sFxMk = s(&iFxMk, nil, nil, kT, &eFxMk)
 var sQBTR = s(&iQBTR, nil, nil, kT, &eQBTR)
 var sJIIX = s(&iJIIX, &mJIIX, nil, kT, &eJIIX)
-var smBoI = f("TemplateName", &iEU0w, nil, &t125, ks, &emBoI)
+var smBoI = f("TemplateName", &iEU0w, nil, &t130, ks, &emBoI)
 var suPDf = s(&iuPDf, nil, nil, kT, &euPDf)
 var sRonD = s(&iRonD, &mRonD, nil, kT, &eRonD)
-var s7jtf = f("PoolName", &iENRl, nil, &t125, ks, &e7jtf)
+var s7jtf = f("PoolName", &iENRl, nil, &t130, ks, &e7jtf)
 var sc5XK = s(&ic5XK, nil, nil, kT, &ec5XK)
 var siyZG = s(&iiyZG, &miyZG, nil, kT, &eiyZG)
-var sh4AV = f("EmailIdentity", &izr08, nil, &t125, ks, &eh4AV)
+var sh4AV = f("EmailIdentity", &izr08, nil, &t130, ks, &eh4AV)
 var s1V6r = s(&i1V6r, nil, nil, kT, &e1V6r)
 var siHOT = s(&iiHOT, &miHOT, nil, kT, &eiHOT)
-var s7fnq = f("EmailIdentity", &izr08, nil, &t125, ks, &e7fnq)
-var sTRYJ = f("PolicyName", &i6xO3, nil, &t125, ks, &eTRYJ)
+var s7fnq = f("EmailIdentity", &izr08, nil, &t130, ks, &e7fnq)
+var sTRYJ = f("PolicyName", &i6xO3, nil, &t130, ks, &eTRYJ)
 var sOLiQ = s(&iOLiQ, nil, nil, kT, &eOLiQ)
 var syYHr = s(&iyYHr, &myYHr, nil, kT, &eyYHr)
-var slcCI = f("TemplateName", &iEU0w, nil, &t125, ks, &elcCI)
+var slcCI = f("TemplateName", &iEU0w, nil, &t130, ks, &elcCI)
 var sHeAP = s(&iHeAP, nil, nil, kT, &eHeAP)
 var sgqrO = s(&igqrO, &mgqrO, nil, kT, &egqrO)
-var s0afy = f("EndpointName", &i4cgJ, nil, &t125, ks, &e0afy)
+var s0afy = f("EndpointName", &i4cgJ, nil, &t130, ks, &e0afy)
 var sbQe6 = s(&ibQe6, &mbQe6, nil, kT, &ebQe6)
 var sF2Mp = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eF2Mp)
 var sxOO8 = s(&ixOO8, &mxOO8, nil, kT, &exOO8)
-var sMi5q = f("EmailAddress", &ijfig, nil, &t125, ks, &eMi5q)
-var stBts = f("TenantName", &iZ64v, nil, &t126, ks, &etBts)
+var sMi5q = f("EmailAddress", &ijfig, nil, &t130, ks, &eMi5q)
+var stBts = f("TenantName", &iZ64v, nil, &t131, ks, &etBts)
 var sbfYT = s(&ibfYT, nil, nil, kT, &ebfYT)
 var seZrg = s(&ieZrg, &meZrg, nil, kT, &eeZrg)
 var shaRN = f("TenantName", &iZ64v, nil, nil, ks, &ehaRN)
@@ -3794,15 +4342,15 @@ var sfM5F = f("VdmAttributes", &iruRl, &mruRl, nil, kT, &efM5F)
 var sgDVH = f("PricingAttributes", &iVtZG, &mVtZG, nil, kT, &egDVH)
 var sY05A = f("DeliveryAttributes", &iyZpL, &myZpL, nil, kT, &eY05A)
 var sxYhO = s(&ixYhO, &mxYhO, nil, kT, &exYhO)
-var s3WLJ = f("BlacklistItemNames", &iNpLt, &mNpLt, &t127, kL, &e3WLJ)
+var s3WLJ = f("BlacklistItemNames", &iNpLt, &mNpLt, &t132, kL, &e3WLJ)
 var sOleM = s(&iOleM, &mOleM, nil, kT, &eOleM)
 var sZU7v = f("BlacklistReport", &itHuw, &mtHuw, nil, kM, &eZU7v)
 var sHhay = s(&iHhay, &mHhay, nil, kT, &eHhay)
-var sZdOA = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &eZdOA)
+var sZdOA = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &eZdOA)
 var s7zK3 = s(&i7zK3, &m7zK3, nil, kT, &e7zK3)
 var sVPhA = f("EventDestinations", &iOQYR, &mOQYR, nil, kL, &eVPhA)
 var sdXlm = s(&idXlm, &mdXlm, nil, kT, &edXlm)
-var sGcPo = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &eGcPo)
+var sGcPo = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &eGcPo)
 var s0zr6 = s(&i0zr6, &m0zr6, nil, kT, &e0zr6)
 var sh4E9 = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eh4E9)
 var sgmvU = f("TrackingOptions", &iP3pN, &mP3pN, nil, kT, &egmvU)
@@ -3814,11 +4362,12 @@ var sJ7qD = f("SuppressionOptions", &i9QoT, &m9QoT, nil, kT, &eJ7qD)
 var swdh7 = f("VdmOptions", &iRwOo, &mRwOo, nil, kT, &ewdh7)
 var sGTaE = f("ArchivingOptions", &i34z4, &m34z4, nil, kT, &eGTaE)
 var sKzgm = f("MessageSecurityOptions", &i81oI, &m81oI, nil, kT, &eKzgm)
+var sFOoQ = f("ContactListOptions", &iImZA, &mImZA, nil, kU, &eFOoQ)
 var s6lcr = s(&i6lcr, &m6lcr, nil, kT, &e6lcr)
-var sd9TD = f("ContactListName", &in9sy, nil, &t125, ks, &ed9TD)
-var sMIx2 = f("EmailAddress", &ijfig, nil, &t125, ks, &eMIx2)
+var sd9TD = f("ContactListName", &in9sy, nil, &t130, ks, &ed9TD)
+var sMIx2 = f("EmailAddress", &ijfig, nil, &t130, ks, &eMIx2)
 var sQRXR = s(&iQRXR, &mQRXR, nil, kT, &eQRXR)
-var sGbyw = f("ContactListName", &in9sy, nil, &t125, ks, &eGbyw)
+var sGbyw = f("ContactListName", &in9sy, nil, &t130, ks, &eGbyw)
 var s1GFl = s(&i1GFl, &m1GFl, nil, kT, &e1GFl)
 var si5ra = f("ContactListName", &in9sy, nil, nil, ks, &ei5ra)
 var sgf8c = f("Topics", &i6n5I, &m6n5I, nil, kL, &egf8c)
@@ -3826,17 +4375,20 @@ var sNpfp = f("Description", &iaKgY, nil, nil, ks, &eNpfp)
 var sVQ4O = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eVQ4O)
 var sYmcJ = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eYmcJ)
 var sHLkJ = f("Tags", &ivT8A, &mvT8A, nil, kL, &eHLkJ)
+var s6PNz = f("AttributesSchemaDetails", &iQVmI, &mQVmI, nil, kM, &e6PNz)
 var sxBDn = s(&ixBDn, &mxBDn, nil, kT, &exBDn)
 var sD3tK = f("ContactListName", &in9sy, nil, nil, ks, &eD3tK)
 var sk5iU = f("EmailAddress", &ijfig, nil, nil, ks, &ek5iU)
 var st4oU = f("TopicPreferences", &iuuIY, &muuIY, nil, kL, &et4oU)
 var sVWaD = f("TopicDefaultPreferences", &iuuIY, &muuIY, nil, kL, &eVWaD)
 var sckQi = f("UnsubscribeAll", &i23Dh, nil, nil, kz, &eckQi)
-var seEIp = f("AttributesData", &i1prW, nil, nil, ks, &eeEIp)
+var seEIp = f("AttributesData", &i1prW, nil, &t123, ks, &eeEIp)
 var sP2jM = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eP2jM)
 var s0FMq = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &e0FMq)
+var s0nZ3 = f("ContactExpiryTime", &inIVj, nil, nil, kt, &e0nZ3)
+var slNIC = f("DefaultSubscriptionStatus", &iAmRe, &mAmRe, nil, ke, &elNIC)
 var sVEM4 = s(&iVEM4, &mVEM4, nil, kT, &eVEM4)
-var s4Ymi = f("TemplateName", &iEU0w, nil, &t125, ks, &e4Ymi)
+var s4Ymi = f("TemplateName", &iEU0w, nil, &t130, ks, &e4Ymi)
 var spB6W = s(&ipB6W, &mpB6W, nil, kT, &epB6W)
 var sGXuM = f("TemplateName", &iEU0w, nil, nil, ks, &eGXuM)
 var swMu7 = f("FromEmailAddress", &ijfig, nil, nil, ks, &ewMu7)
@@ -3846,17 +4398,17 @@ var sh6My = f("Tags", &ivT8A, &mvT8A, nil, kL, &eh6My)
 var sIoam = f("SuccessRedirectionURL", &iWjhH, nil, nil, ks, &eIoam)
 var sM9ZA = f("FailureRedirectionURL", &iTf6M, nil, nil, ks, &eM9ZA)
 var sLRSS = s(&iLRSS, &mLRSS, nil, kT, &eLRSS)
-var s8CSu = f("Ip", &ivNFS, nil, &t125, ks, &e8CSu)
+var s8CSu = f("Ip", &ivNFS, nil, &t130, ks, &e8CSu)
 var scDsu = s(&icDsu, &mcDsu, nil, kT, &ecDsu)
 var sumUi = f("DedicatedIp", &iTDBr, &mTDBr, nil, kT, &eumUi)
 var seDJ2 = s(&ieDJ2, &meDJ2, nil, kT, &eeDJ2)
-var s6rNa = f("PoolName", &iENRl, nil, &t125, ks, &e6rNa)
+var s6rNa = f("PoolName", &iENRl, nil, &t130, ks, &e6rNa)
 var sb6Vt = s(&ib6Vt, &mb6Vt, nil, kT, &eb6Vt)
 var sHU5Z = f("DedicatedIpPool", &ii6Sn, &mi6Sn, nil, kT, &eHU5Z)
 var sStgc = s(&iStgc, &mStgc, nil, kT, &eStgc)
-var sf9Ed = f("PoolName", &iENRl, nil, &t128, ks, &ef9Ed)
-var sU3Bu = f("NextToken", &iEW8R, nil, &t129, ks, &eU3Bu)
-var sRjZK = f("PageSize", &iW6iw, nil, &t130, ki, &eRjZK)
+var sf9Ed = f("PoolName", &iENRl, nil, &t133, ks, &ef9Ed)
+var sU3Bu = f("NextToken", &iEW8R, nil, &t134, ks, &eU3Bu)
+var sRjZK = f("PageSize", &iW6iw, nil, &t135, ki, &eRjZK)
 var sAgKL = s(&iAgKL, &mAgKL, nil, kT, &eAgKL)
 var sYfKO = f("DedicatedIps", &i6noB, &m6noB, nil, kL, &eYfKO)
 var saA8e = f("NextToken", &iEW8R, nil, nil, ks, &eaA8e)
@@ -3868,7 +4420,7 @@ var sgwDG = f("AccountStatus", &iD5eS, &mD5eS, nil, ke, &egwDG)
 var sBHmz = f("ActiveSubscribedDomains", &ixQ1P, &mxQ1P, nil, kL, &eBHmz)
 var s0Zr8 = f("PendingExpirationSubscribedDomains", &ixQ1P, &mxQ1P, nil, kL, &e0Zr8)
 var sntzP = s(&intzP, &mntzP, nil, kT, &entzP)
-var s6xbx = f("ReportId", &iO798, nil, &t125, ks, &e6xbx)
+var s6xbx = f("ReportId", &iO798, nil, &t130, ks, &e6xbx)
 var sReKT = s(&iReKT, &mReKT, nil, kT, &eReKT)
 var sIwew = f("DeliverabilityTestReport", &iUS1U, &mUS1U, nil, kT, &eIwew)
 var sIayk = f("OverallPlacement", &iYnJ5, &mYnJ5, nil, kT, &eIayk)
@@ -3876,13 +4428,13 @@ var s5QhI = f("IspPlacements", &i2fxB, &m2fxB, nil, kL, &e5QhI)
 var s5X10 = f("Message", &i9yPr, nil, nil, ks, &e5X10)
 var sOqkr = f("Tags", &ivT8A, &mvT8A, nil, kL, &eOqkr)
 var sE7eq = s(&iE7eq, &mE7eq, nil, kT, &eE7eq)
-var syD6N = f("CampaignId", &ib1Eg, nil, &t125, ks, &eyD6N)
+var syD6N = f("CampaignId", &ib1Eg, nil, &t130, ks, &eyD6N)
 var s4sbk = s(&i4sbk, &m4sbk, nil, kT, &e4sbk)
 var shZD2 = f("DomainDeliverabilityCampaign", &iPxZD, &mPxZD, nil, kT, &ehZD2)
 var svDLu = s(&ivDLu, &mvDLu, nil, kT, &evDLu)
-var sjOXr = f("Domain", &izr08, nil, &t125, ks, &ejOXr)
-var sBi3D = f("StartDate", &inIVj, nil, &t131, kt, &eBi3D)
-var syx3F = f("EndDate", &inIVj, nil, &t132, kt, &eyx3F)
+var sjOXr = f("Domain", &izr08, nil, &t130, ks, &ejOXr)
+var sBi3D = f("StartDate", &inIVj, nil, &t136, kt, &eBi3D)
+var syx3F = f("EndDate", &inIVj, nil, &t137, kt, &eyx3F)
 var sinGz = s(&iinGz, &minGz, nil, kT, &einGz)
 var s9XTD = f("OverallVolume", &idw3m, &mdw3m, nil, kT, &e9XTD)
 var sCi5k = f("DailyVolumes", &in05Q, &mn05Q, nil, kL, &eCi5k)
@@ -3891,7 +4443,7 @@ var sRam3 = f("EmailAddress", &ijfig, nil, nil, ks, &eRam3)
 var sjndc = s(&ijndc, &mjndc, nil, kT, &ejndc)
 var sK4CQ = f("MailboxValidation", &ipfRU, &mpfRU, nil, kT, &eK4CQ)
 var sgKYP = s(&igKYP, &mgKYP, nil, kT, &egKYP)
-var sdnAy = f("EmailIdentity", &izr08, nil, &t125, ks, &ednAy)
+var sdnAy = f("EmailIdentity", &izr08, nil, &t130, ks, &ednAy)
 var sONif = s(&iONif, &mONif, nil, kT, &eONif)
 var sVvF3 = f("IdentityType", &islOQ, &mslOQ, nil, ke, &eVvF3)
 var snUEQ = f("FeedbackForwardingStatus", &iQWC1, nil, nil, kz, &enUEQ)
@@ -3904,17 +4456,17 @@ var secBq = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eecBq)
 var sFXAS = f("VerificationStatus", &icDHS, &mcDHS, nil, ke, &eFXAS)
 var ssPhB = f("VerificationInfo", &iwir6, &mwir6, nil, kT, &esPhB)
 var sFhwn = s(&iFhwn, &mFhwn, nil, kT, &eFhwn)
-var sa4EJ = f("EmailIdentity", &izr08, nil, &t125, ks, &ea4EJ)
+var sa4EJ = f("EmailIdentity", &izr08, nil, &t130, ks, &ea4EJ)
 var sjDdA = s(&ijDdA, &mjDdA, nil, kT, &ejDdA)
 var sd1so = f("Policies", &iqJ89, &mqJ89, nil, kM, &ed1so)
 var sx7Eg = s(&ix7Eg, &mx7Eg, nil, kT, &ex7Eg)
-var s93T0 = f("TemplateName", &iEU0w, nil, &t125, ks, &e93T0)
+var s93T0 = f("TemplateName", &iEU0w, nil, &t130, ks, &e93T0)
 var sgGG2 = s(&igGG2, &mgGG2, nil, kT, &egGG2)
 var sHg5k = f("TemplateName", &iEU0w, nil, nil, ks, &eHg5k)
 var sfJKr = f("TemplateContent", &iMmof, &mMmof, nil, kT, &efJKr)
 var s1nOm = f("Tags", &ivT8A, &mvT8A, nil, kL, &e1nOm)
 var sXGpM = s(&iXGpM, &mXGpM, nil, kT, &eXGpM)
-var sA40y = f("JobId", &i00Ac, nil, &t125, ks, &eA40y)
+var sA40y = f("JobId", &i00Ac, nil, &t130, ks, &eA40y)
 var sgMGd = s(&igMGd, &mgMGd, nil, kT, &egMGd)
 var s4W2g = f("JobId", &i00Ac, nil, nil, ks, &e4W2g)
 var sOfgT = f("ExportSourceType", &iTFbi, &mTFbi, nil, ke, &eOfgT)
@@ -3925,8 +4477,14 @@ var sOWDi = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eOWDi)
 var sals0 = f("CompletedTimestamp", &inIVj, nil, nil, kt, &eals0)
 var sljpu = f("FailureInfo", &iq4bD, &mq4bD, nil, kT, &eljpu)
 var sPIjS = f("Statistics", &iG9Z9, &mG9Z9, nil, kT, &ePIjS)
+var sgTdY = s(&igTdY, nil, nil, kT, &egTdY)
+var s09TY = s(&i09TY, &m09TY, nil, kT, &e09TY)
+var sUo9l = f("Score", &ixb44, nil, nil, ki, &eUo9l)
+var soeuQ = f("Status", &iHff5, &mHff5, nil, ke, &eoeuQ)
+var sZVo9 = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eZVo9)
+var sAjPa = f("Vitals", &iktZw, &mktZw, nil, kL, &eAjPa)
 var sMNEz = s(&iMNEz, &mMNEz, nil, kT, &eMNEz)
-var siyuU = f("JobId", &i00Ac, nil, &t125, ks, &eiyuU)
+var siyuU = f("JobId", &i00Ac, nil, &t130, ks, &eiyuU)
 var s36wY = s(&i36wY, &m36wY, nil, kT, &e36wY)
 var sR61F = f("JobId", &i00Ac, nil, nil, ks, &eR61F)
 var sEErG = f("ImportDestination", &iBZYG, &mBZYG, nil, kT, &eEErG)
@@ -3938,15 +4496,15 @@ var sOKap = f("CompletedTimestamp", &inIVj, nil, nil, kt, &eOKap)
 var sjSPt = f("ProcessedRecordsCount", &iZtDF, nil, nil, ki, &ejSPt)
 var s3GdW = f("FailedRecordsCount", &ilYCL, nil, nil, ki, &e3GdW)
 var sWsop = s(&iWsop, &mWsop, nil, kT, &eWsop)
-var stBmq = f("MessageId", &iF214, nil, &t125, ks, &etBmq)
+var stBmq = f("MessageId", &iF214, nil, &t130, ks, &etBmq)
 var sF2Mq = s(&iF2Mq, &mF2Mq, nil, kT, &eF2Mq)
 var sps8N = f("MessageId", &iF214, nil, nil, ks, &eps8N)
-var sI2iW = f("FromEmailAddress", &iR3F4, nil, &t118, ks, &eI2iW)
-var sRLtF = f("Subject", &idH1K, nil, &t118, ks, &eRLtF)
+var sI2iW = f("FromEmailAddress", &iR3F4, nil, &t123, ks, &eI2iW)
+var sRLtF = f("Subject", &idH1K, nil, &t123, ks, &eRLtF)
 var sQ7DH = f("EmailTags", &i5EzC, &m5EzC, nil, kL, &eQ7DH)
 var sfzyj = f("Insights", &iNJnJ, &mNJnJ, nil, kL, &efzyj)
 var s0o2V = s(&i0o2V, &m0o2V, nil, kT, &e0o2V)
-var sDrn0 = f("EndpointName", &i4cgJ, nil, &t125, ks, &eDrn0)
+var sDrn0 = f("EndpointName", &i4cgJ, nil, &t130, ks, &eDrn0)
 var sGKEz = s(&iGKEz, &mGKEz, nil, kT, &eGKEz)
 var s7jFn = f("EndpointName", &i4cgJ, nil, nil, ks, &e7jFn)
 var spTgX = f("EndpointId", &iGn3Q, nil, nil, ks, &epTgX)
@@ -3954,14 +4512,18 @@ var shwbQ = f("Routes", &idVbr, &mdVbr, nil, kL, &ehwbQ)
 var sWIq2 = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eWIq2)
 var soZME = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eoZME)
 var sEoHs = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eEoHs)
+var s50nL = s(&i50nL, &m50nL, nil, kT, &e50nL)
+var sj2v0 = f("RecommendationId", &iXqav, nil, &t130, ks, &ej2v0)
+var sutPF = s(&iutPF, &mutPF, nil, kT, &eutPF)
+var sjuIW = f("Recommendation", &ia506, &ma506, nil, kT, &ejuIW)
 var sCX4m = s(&iCX4m, &mCX4m, nil, kT, &eCX4m)
-var sILPb = f("ReputationEntityReference", &isJLg, nil, &t125, ks, &eILPb)
-var sYXYJ = f("ReputationEntityType", &i00WL, &m00WL, &t125, ke, &eYXYJ)
+var sILPb = f("ReputationEntityReference", &isJLg, nil, &t130, ks, &eILPb)
+var sYXYJ = f("ReputationEntityType", &i00WL, &m00WL, &t130, ke, &eYXYJ)
 var sTEun = s(&iTEun, &mTEun, nil, kT, &eTEun)
 var sKV7w = f("ReputationEntity", &ijmdg, &mjmdg, nil, kT, &eKV7w)
 var sPQdw = s(&iPQdw, &mPQdw, nil, kT, &ePQdw)
-var saOYP = f("EmailAddress", &ijfig, nil, &t125, ks, &eaOYP)
-var sfyPb = f("TenantName", &iZ64v, nil, &t126, ks, &efyPb)
+var saOYP = f("EmailAddress", &ijfig, nil, &t130, ks, &eaOYP)
+var sfyPb = f("TenantName", &iZ64v, nil, &t131, ks, &efyPb)
 var s4ruJ = s(&i4ruJ, &m4ruJ, nil, kT, &e4ruJ)
 var su1fd = f("SuppressedDestination", &i5tAu, &m5tAu, nil, kT, &eu1fd)
 var s2g0z = s(&i2g0z, &m2g0z, nil, kT, &e2g0z)
@@ -3976,43 +4538,44 @@ var spDXN = s(&ipDXN, &mpDXN, nil, kT, &epDXN)
 var sGoE6 = f("ConfigurationSets", &i04S3, &m04S3, nil, kL, &eGoE6)
 var sIzPq = f("NextToken", &iEW8R, nil, nil, ks, &eIzPq)
 var sNm2a = s(&iNm2a, &mNm2a, nil, kT, &eNm2a)
-var slxSJ = f("PageSize", &iW6iw, nil, &t130, ki, &elxSJ)
-var soyI1 = f("NextToken", &iEW8R, nil, &t129, ks, &eoyI1)
+var slxSJ = f("PageSize", &iW6iw, nil, &t135, ki, &elxSJ)
+var soyI1 = f("NextToken", &iEW8R, nil, &t134, ks, &eoyI1)
 var sNCio = s(&iNCio, &mNCio, nil, kT, &eNCio)
 var sGztl = f("ContactLists", &isgaY, &msgaY, nil, kL, &eGztl)
 var szLBv = f("NextToken", &iEW8R, nil, nil, ks, &ezLBv)
 var sHT4g = s(&iHT4g, &mHT4g, nil, kT, &eHT4g)
-var sg3oj = f("ContactListName", &in9sy, nil, &t125, ks, &eg3oj)
+var sg3oj = f("ContactListName", &in9sy, nil, &t130, ks, &eg3oj)
 var sI4ra = f("Filter", &iQiyR, &mQiyR, nil, kT, &eI4ra)
 var sCFAB = f("PageSize", &iW6iw, nil, nil, ki, &eCFAB)
 var sQiSM = f("NextToken", &iEW8R, nil, nil, ks, &eQiSM)
+var s1Toi = f("AttributesToGet", &iJQeH, &mJQeH, nil, kL, &e1Toi)
 var s3NIs = s(&i3NIs, &m3NIs, nil, kT, &e3NIs)
 var sajTs = f("Contacts", &iiUCQ, &miUCQ, nil, kL, &eajTs)
 var sV13G = f("NextToken", &iEW8R, nil, nil, ks, &eV13G)
 var snSh8 = s(&inSh8, &mnSh8, nil, kT, &enSh8)
-var ss1sB = f("NextToken", &iEW8R, nil, &t129, ks, &es1sB)
-var ss1P2 = f("PageSize", &iW6iw, nil, &t130, ki, &es1P2)
+var ss1sB = f("NextToken", &iEW8R, nil, &t134, ks, &es1sB)
+var ss1P2 = f("PageSize", &iW6iw, nil, &t135, ki, &es1P2)
 var so69W = s(&io69W, &mo69W, nil, kT, &eo69W)
 var sB7CV = f("CustomVerificationEmailTemplates", &irsa8, &mrsa8, nil, kL, &eB7CV)
 var sAZba = f("NextToken", &iEW8R, nil, nil, ks, &eAZba)
 var siLrh = s(&iiLrh, &miLrh, nil, kT, &eiLrh)
-var skQMA = f("NextToken", &iEW8R, nil, &t129, ks, &ekQMA)
-var slNnv = f("PageSize", &iW6iw, nil, &t130, ki, &elNnv)
+var skQMA = f("NextToken", &iEW8R, nil, &t134, ks, &ekQMA)
+var slNnv = f("PageSize", &iW6iw, nil, &t135, ki, &elNnv)
 var sNLtX = s(&iNLtX, &mNLtX, nil, kT, &eNLtX)
 var sPOC8 = f("DedicatedIpPools", &i56IJ, &m56IJ, nil, kL, &ePOC8)
 var s6vg9 = f("NextToken", &iEW8R, nil, nil, ks, &e6vg9)
 var sqJGF = s(&iqJGF, &mqJGF, nil, kT, &eqJGF)
-var sIhmI = f("NextToken", &iEW8R, nil, &t129, ks, &eIhmI)
-var sZmjG = f("PageSize", &iW6iw, nil, &t130, ki, &eZmjG)
+var sIhmI = f("NextToken", &iEW8R, nil, &t134, ks, &eIhmI)
+var sZmjG = f("PageSize", &iW6iw, nil, &t135, ki, &eZmjG)
 var sxb8j = s(&ixb8j, &mxb8j, nil, kT, &exb8j)
 var sYrEv = f("DeliverabilityTestReports", &iaCHj, &maCHj, nil, kL, &eYrEv)
 var skjut = f("NextToken", &iEW8R, nil, nil, ks, &ekjut)
 var sCRiy = s(&iCRiy, &mCRiy, nil, kT, &eCRiy)
-var sOxLm = f("StartDate", &inIVj, nil, &t131, kt, &eOxLm)
-var sQ5Os = f("EndDate", &inIVj, nil, &t132, kt, &eQ5Os)
-var sZ54e = f("SubscribedDomain", &iG35W, nil, &t125, ks, &eZ54e)
-var sOwaz = f("NextToken", &iEW8R, nil, &t129, ks, &eOwaz)
-var szYQ5 = f("PageSize", &iW6iw, nil, &t130, ki, &ezYQ5)
+var sOxLm = f("StartDate", &inIVj, nil, &t136, kt, &eOxLm)
+var sQ5Os = f("EndDate", &inIVj, nil, &t137, kt, &eQ5Os)
+var sZ54e = f("SubscribedDomain", &iG35W, nil, &t130, ks, &eZ54e)
+var sOwaz = f("NextToken", &iEW8R, nil, &t134, ks, &eOwaz)
+var szYQ5 = f("PageSize", &iW6iw, nil, &t135, ki, &ezYQ5)
 var sUUV3 = s(&iUUV3, &mUUV3, nil, kT, &eUUV3)
 var sakAW = f("DomainDeliverabilityCampaigns", &i9eod, &m9eod, nil, kL, &eakAW)
 var sA6NJ = f("NextToken", &iEW8R, nil, nil, ks, &eA6NJ)
@@ -4031,8 +4594,8 @@ var sE5so = s(&iE5so, &mE5so, nil, kT, &eE5so)
 var sip7q = f("Certificates", &inOmf, &mnOmf, nil, kL, &eip7q)
 var s4ST3 = f("NextToken", &iEW8R, nil, nil, ks, &e4ST3)
 var snRTv = s(&inRTv, &mnRTv, nil, kT, &enRTv)
-var sLwO7 = f("NextToken", &iEW8R, nil, &t129, ks, &eLwO7)
-var sVNbb = f("PageSize", &iW6iw, nil, &t130, ki, &eVNbb)
+var sLwO7 = f("NextToken", &iEW8R, nil, &t134, ks, &eLwO7)
+var sVNbb = f("PageSize", &iW6iw, nil, &t135, ki, &eVNbb)
 var sTGCF = s(&iTGCF, &mTGCF, nil, kT, &eTGCF)
 var sgIP8 = f("TemplatesMetadata", &iS4OY, &mS4OY, nil, kL, &egIP8)
 var s2RRz = f("NextToken", &iEW8R, nil, nil, ks, &e2RRz)
@@ -4052,11 +4615,20 @@ var sPP86 = s(&iPP86, &mPP86, nil, kT, &ePP86)
 var sEG6g = f("ImportJobs", &iwGNx, &mwGNx, nil, kL, &eEG6g)
 var sNoQU = f("NextToken", &iEW8R, nil, nil, ks, &eNoQU)
 var suMaC = s(&iuMaC, &muMaC, nil, kT, &euMaC)
-var sLWpD = f("NextToken", &i4WxV, nil, &t129, ks, &eLWpD)
-var sL5u2 = f("PageSize", &ip2I4, nil, &t130, ki, &eL5u2)
+var sLWpD = f("NextToken", &i4WxV, nil, &t134, ks, &eLWpD)
+var sL5u2 = f("PageSize", &ip2I4, nil, &t135, ki, &eL5u2)
 var sFZa6 = s(&iFZa6, &mFZa6, nil, kT, &eFZa6)
 var slbjG = f("MultiRegionEndpoints", &i4QZo, &m4QZo, nil, kL, &elbjG)
 var sVQ6Y = f("NextToken", &i4WxV, nil, nil, ks, &eVQ6Y)
+var seWbZ = s(&ieWbZ, &meWbZ, nil, kT, &eeWbZ)
+var s5ib1 = f("RecommendationId", &iXqav, nil, &t130, ks, &e5ib1)
+var sDYOq = f("Type", &i7ng8, &m7ng8, nil, ke, &eDYOq)
+var sMUhP = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &eMUhP)
+var s8qUV = f("NextToken", &iEW8R, nil, nil, ks, &e8qUV)
+var sXBUI = f("PageSize", &iW6iw, nil, nil, ki, &eXBUI)
+var slpC7 = s(&ilpC7, &mlpC7, nil, kT, &elpC7)
+var s8gWP = f("Events", &iTvTE, &mTvTE, nil, kL, &e8gWP)
+var srCx1 = f("NextToken", &iEW8R, nil, nil, ks, &erCx1)
 var sH7b7 = s(&iH7b7, &mH7b7, nil, kT, &eH7b7)
 var sWFpf = f("Filter", &i6ppJ, &m6ppJ, nil, kM, &eWFpf)
 var sCS0U = f("NextToken", &iEW8R, nil, nil, ks, &eCS0U)
@@ -4079,17 +4651,17 @@ var sbg4E = s(&ibg4E, &mbg4E, nil, kT, &ebg4E)
 var sSa4P = f("ResourceTenants", &i9xZm, &m9xZm, nil, kL, &eSa4P)
 var sJj9W = f("NextToken", &iEW8R, nil, nil, ks, &eJj9W)
 var smOaI = s(&imOaI, &mmOaI, nil, kT, &emOaI)
-var snDks = f("TenantName", &iZ64v, nil, &t126, ks, &enDks)
-var sqJtN = f("Reasons", &ip19e, &mp19e, &t133, kL, &eqJtN)
-var sNMNp = f("StartDate", &inIVj, nil, &t131, kt, &eNMNp)
-var sDpPC = f("EndDate", &inIVj, nil, &t132, kt, &eDpPC)
-var sMEvl = f("NextToken", &iEW8R, nil, &t129, ks, &eMEvl)
-var sEaFs = f("PageSize", &iW6iw, nil, &t130, ki, &eEaFs)
+var snDks = f("TenantName", &iZ64v, nil, &t131, ks, &enDks)
+var sqJtN = f("Reasons", &ip19e, &mp19e, &t138, kL, &eqJtN)
+var sNMNp = f("StartDate", &inIVj, nil, &t136, kt, &eNMNp)
+var sDpPC = f("EndDate", &inIVj, nil, &t137, kt, &eDpPC)
+var sMEvl = f("NextToken", &iEW8R, nil, &t134, ks, &eMEvl)
+var sEaFs = f("PageSize", &iW6iw, nil, &t135, ki, &eEaFs)
 var sorWY = s(&iorWY, &morWY, nil, kT, &eorWY)
 var s0KTf = f("SuppressedDestinationSummaries", &iSRz7, &mSRz7, nil, kL, &e0KTf)
 var sLWAX = f("NextToken", &iEW8R, nil, nil, ks, &eLWAX)
 var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
-var scWhG = f("ResourceArn", &i5dau, nil, &t134, ks, &ecWhG)
+var scWhG = f("ResourceArn", &i5dau, nil, &t139, ks, &ecWhG)
 var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
 var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
 var s35f2 = s(&i35f2, &m35f2, nil, kT, &e35f2)
@@ -4115,10 +4687,10 @@ var sQJVw = f("SharedPoolDeliveryMode", &ieEuG, &meEuG, nil, ke, &eQJVw)
 var sMaFG = s(&iMaFG, nil, nil, kT, &eMaFG)
 var s7xqW = s(&i7xqW, &m7xqW, nil, kT, &e7xqW)
 var sSms7 = f("MailType", &iSe1n, &mSe1n, nil, ke, &eSms7)
-var s3mcn = f("WebsiteURL", &icnsE, nil, &t118, ks, &e3mcn)
+var s3mcn = f("WebsiteURL", &icnsE, nil, &t123, ks, &e3mcn)
 var sgazJ = f("ContactLanguage", &iDV6y, &mDV6y, nil, ke, &egazJ)
-var sKiCV = f("UseCaseDescription", &iYKEo, nil, &t118, ks, &eKiCV)
-var smXoL = f("AdditionalContactEmailAddresses", &iXywa, &mXywa, &t118, kL, &emXoL)
+var sKiCV = f("UseCaseDescription", &iYKEo, nil, &t123, ks, &eKiCV)
+var smXoL = f("AdditionalContactEmailAddresses", &iXywa, &mXywa, &t123, kL, &emXoL)
 var skoQc = f("ProductionAccessEnabled", &ikkUk, nil, nil, kz, &ekoQc)
 var sIZaY = s(&iIZaY, nil, nil, kT, &eIZaY)
 var sHmWw = s(&iHmWw, &mHmWw, nil, kT, &eHmWw)
@@ -4135,49 +4707,49 @@ var sMcFT = s(&iMcFT, &mMcFT, nil, kT, &eMcFT)
 var s0LvA = f("VdmAttributes", &iruRl, &mruRl, nil, kT, &e0LvA)
 var s66Lu = s(&i66Lu, nil, nil, kT, &e66Lu)
 var slPuY = s(&ilPuY, &mlPuY, nil, kT, &elPuY)
-var sayy3 = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &eayy3)
+var sayy3 = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &eayy3)
 var saKU7 = f("ArchiveArn", &igPRl, nil, nil, ks, &eaKU7)
 var sbC3N = s(&ibC3N, nil, nil, kT, &ebC3N)
 var s4aJn = s(&i4aJn, &m4aJn, nil, kT, &e4aJn)
-var sTdzw = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &eTdzw)
+var sTdzw = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &eTdzw)
 var sXQaq = f("TlsPolicy", &i43IG, &m43IG, nil, ke, &eXQaq)
 var saZjp = f("SendingPoolName", &imxZx, nil, nil, ks, &eaZjp)
 var slHfp = f("MaxDeliverySeconds", &i9hy2, nil, nil, kl, &elHfp)
 var sIrmy = f("SharedPoolDeliveryMode", &idUAl, &mdUAl, nil, ke, &eIrmy)
 var saI6v = s(&iaI6v, nil, nil, kT, &eaI6v)
 var sPgTL = s(&iPgTL, &mPgTL, nil, kT, &ePgTL)
-var sjyra = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &ejyra)
+var sjyra = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &ejyra)
 var soxQO = f("ReputationMetricsEnabled", &iQWC1, nil, nil, kz, &eoxQO)
 var sTi8l = s(&iTi8l, nil, nil, kT, &eTi8l)
 var sZDNN = s(&iZDNN, &mZDNN, nil, kT, &eZDNN)
-var siWtp = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &eiWtp)
+var siWtp = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &eiWtp)
 var sQpVg = f("SendingEnabled", &iQWC1, nil, nil, kz, &eQpVg)
 var s1zup = s(&i1zup, nil, nil, kT, &e1zup)
 var sBQgF = s(&iBQgF, &mBQgF, nil, kT, &eBQgF)
-var s3qNv = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &e3qNv)
+var s3qNv = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &e3qNv)
 var spgF9 = f("SuppressionScope", &iu04g, &mu04g, nil, ke, &epgF9)
 var s3CFs = f("SuppressedReasons", &ip19e, &mp19e, nil, kL, &e3CFs)
 var sZkss = f("ValidationOptions", &iWV13, &mWV13, nil, kT, &eZkss)
 var siMLP = s(&iiMLP, nil, nil, kT, &eiMLP)
 var sUXwM = s(&iUXwM, &mUXwM, nil, kT, &eUXwM)
-var sax4O = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &eax4O)
+var sax4O = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &eax4O)
 var scIAB = f("CustomRedirectDomain", &inbNo, nil, nil, ks, &ecIAB)
 var s6n4p = f("HttpsPolicy", &iicqB, &micqB, nil, ke, &e6n4p)
 var szO3B = s(&izO3B, nil, nil, kT, &ezO3B)
 var sfDlg = s(&ifDlg, &mfDlg, nil, kT, &efDlg)
-var swTEj = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &ewTEj)
+var swTEj = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &ewTEj)
 var s7ujl = f("VdmOptions", &iRwOo, &mRwOo, nil, kT, &e7ujl)
 var sHzKG = s(&iHzKG, nil, nil, kT, &eHzKG)
 var sQyCs = s(&iQyCs, &mQyCs, nil, kT, &eQyCs)
-var slaUQ = f("Ip", &ivNFS, nil, &t125, ks, &elaUQ)
+var slaUQ = f("Ip", &ivNFS, nil, &t130, ks, &elaUQ)
 var sRMNp = f("DestinationPoolName", &iENRl, nil, nil, ks, &eRMNp)
 var sDR3v = s(&iDR3v, nil, nil, kT, &eDR3v)
 var s5cUJ = s(&i5cUJ, &m5cUJ, nil, kT, &e5cUJ)
-var sekCr = f("PoolName", &iENRl, nil, &t125, ks, &eekCr)
+var sekCr = f("PoolName", &iENRl, nil, &t130, ks, &eekCr)
 var s21Qn = f("ScalingMode", &iIW94, &mIW94, nil, ke, &e21Qn)
 var sTdvM = s(&iTdvM, nil, nil, kT, &eTdvM)
 var slsnN = s(&ilsnN, &mlsnN, nil, kT, &elsnN)
-var s2ji7 = f("Ip", &ivNFS, nil, &t125, ks, &e2ji7)
+var s2ji7 = f("Ip", &ivNFS, nil, &t130, ks, &e2ji7)
 var slMPZ = f("WarmupPercentage", &iOk2F, nil, nil, ki, &elMPZ)
 var siFiQ = s(&iiFiQ, nil, nil, kT, &eiFiQ)
 var sESj5 = s(&iESj5, &mESj5, nil, kT, &eESj5)
@@ -4185,15 +4757,15 @@ var sUGXt = f("DashboardEnabled", &iQWC1, nil, nil, kz, &eUGXt)
 var sVxqr = f("SubscribedDomains", &ixQ1P, &mxQ1P, nil, kL, &eVxqr)
 var sN5DB = s(&iN5DB, nil, nil, kT, &eN5DB)
 var sTYKZ = s(&iTYKZ, &mTYKZ, nil, kT, &eTYKZ)
-var sgVYm = f("EmailIdentity", &izr08, nil, &t125, ks, &egVYm)
+var sgVYm = f("EmailIdentity", &izr08, nil, &t130, ks, &egVYm)
 var s9fmE = f("ConfigurationSetName", &imrqU, nil, nil, ks, &e9fmE)
 var s2dlW = s(&i2dlW, nil, nil, kT, &e2dlW)
 var sLsAm = s(&iLsAm, &mLsAm, nil, kT, &eLsAm)
-var sqwGs = f("EmailIdentity", &izr08, nil, &t125, ks, &eqwGs)
+var sqwGs = f("EmailIdentity", &izr08, nil, &t130, ks, &eqwGs)
 var sZ2Ck = f("SigningEnabled", &iQWC1, nil, nil, kz, &eZ2Ck)
 var sOZF3 = s(&iOZF3, nil, nil, kT, &eOZF3)
 var sfIqF = s(&ifIqF, &mfIqF, nil, kT, &efIqF)
-var sCFdx = f("EmailIdentity", &izr08, nil, &t125, ks, &eCFdx)
+var sCFdx = f("EmailIdentity", &izr08, nil, &t130, ks, &eCFdx)
 var s0yeQ = f("SigningAttributesOrigin", &iw9Wf, &mw9Wf, nil, ke, &e0yeQ)
 var sAp7z = f("SigningAttributes", &i3FES, &m3FES, nil, kT, &eAp7z)
 var sxig5 = s(&ixig5, &mxig5, nil, kT, &exig5)
@@ -4201,11 +4773,11 @@ var srFky = f("DkimStatus", &isWnP, &msWnP, nil, ke, &erFky)
 var svP2c = f("DkimTokens", &ihTyb, &mhTyb, nil, kL, &evP2c)
 var sS3oR = f("SigningHostedZone", &iHbGT, nil, nil, ks, &eS3oR)
 var sXmlS = s(&iXmlS, &mXmlS, nil, kT, &eXmlS)
-var s3Cp4 = f("EmailIdentity", &izr08, nil, &t125, ks, &e3Cp4)
+var s3Cp4 = f("EmailIdentity", &izr08, nil, &t130, ks, &e3Cp4)
 var s1jIL = f("EmailForwardingEnabled", &iQWC1, nil, nil, kz, &e1jIL)
 var sMYA3 = s(&iMYA3, nil, nil, kT, &eMYA3)
 var sIbcQ = s(&iIbcQ, &mIbcQ, nil, kT, &eIbcQ)
-var s5p3x = f("EmailIdentity", &izr08, nil, &t125, ks, &e5p3x)
+var s5p3x = f("EmailIdentity", &izr08, nil, &t130, ks, &e5p3x)
 var sBj4v = f("MailFromDomain", &i1cPY, nil, nil, ks, &eBj4v)
 var s6yNR = f("BehaviorOnMxFailure", &iY4TF, &mY4TF, nil, ke, &e6yNR)
 var s4uPz = s(&i4uPz, nil, nil, kT, &e4uPz)
@@ -4229,7 +4801,7 @@ var sB1yA = f("DefaultEmailTags", &i5EzC, &m5EzC, nil, kL, &eB1yA)
 var ske4r = f("DefaultContent", &i5B1P, &m5B1P, nil, kT, &eke4r)
 var sG834 = f("BulkEmailEntries", &ixzyN, &mxzyN, nil, kL, &eG834)
 var smTMH = f("ConfigurationSetName", &imrqU, nil, nil, ks, &emTMH)
-var sf7gP = f("EndpointId", &iGn3Q, nil, &t135, ks, &ef7gP)
+var sf7gP = f("EndpointId", &iGn3Q, nil, &t140, ks, &ef7gP)
 var slXHy = f("TenantName", &iZ64v, nil, nil, ks, &elXHy)
 var s6UM6 = f("ConfigurationOverrides", &iKv2j, &mKv2j, nil, kT, &e6UM6)
 var sT3O5 = s(&iT3O5, &mT3O5, nil, kT, &eT3O5)
@@ -4250,7 +4822,7 @@ var s9ttj = f("FeedbackForwardingEmailAddressIdentityArn", &i5dau, nil, nil, ks,
 var so5ui = f("Content", &ioGvt, &moGvt, nil, kT, &eo5ui)
 var sxl6R = f("EmailTags", &i5EzC, &m5EzC, nil, kL, &exl6R)
 var sodlI = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eodlI)
-var skaac = f("EndpointId", &iGn3Q, nil, &t135, ks, &ekaac)
+var skaac = f("EndpointId", &iGn3Q, nil, &t140, ks, &ekaac)
 var sWTEK = f("TenantName", &iZ64v, nil, nil, ks, &eWTEK)
 var swObk = f("ListManagementOptions", &iu7s1, &mu7s1, nil, kT, &ewObk)
 var ss5Gs = f("ConfigurationOverrides", &iKv2j, &mKv2j, nil, kT, &es5Gs)
@@ -4261,38 +4833,41 @@ var sRXzc = f("ResourceArn", &i5dau, nil, nil, ks, &eRXzc)
 var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
 var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
 var shDyk = s(&ihDyk, &mhDyk, nil, kT, &ehDyk)
-var sJc3t = f("TemplateName", &iEU0w, nil, &t125, ks, &eJc3t)
+var sJc3t = f("TemplateName", &iEU0w, nil, &t130, ks, &eJc3t)
 var sCCWD = f("TemplateData", &isIs8, nil, nil, ks, &eCCWD)
 var sLlui = s(&iLlui, &mLlui, nil, kT, &eLlui)
 var sYWzo = f("RenderedTemplate", &iamja, nil, nil, ks, &eYWzo)
 var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
-var stqNI = f("ResourceArn", &i5dau, nil, &t134, ks, &etqNI)
-var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t136, kL, &eK3Vp)
+var stqNI = f("ResourceArn", &i5dau, nil, &t139, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t141, kL, &eK3Vp)
 var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
 var sjX4F = s(&ijX4F, &mjX4F, nil, kT, &ejX4F)
-var smBM9 = f("ConfigurationSetName", &imrqU, nil, &t125, ks, &emBM9)
-var swtX4 = f("EventDestinationName", &i4TDP, nil, &t125, ks, &ewtX4)
+var smBM9 = f("ConfigurationSetName", &imrqU, nil, &t130, ks, &emBM9)
+var swtX4 = f("EventDestinationName", &i4TDP, nil, &t130, ks, &ewtX4)
 var sQd4g = f("EventDestination", &iqhN0, &mqhN0, nil, kT, &eQd4g)
 var s6oxy = s(&i6oxy, nil, nil, kT, &e6oxy)
 var syLcO = s(&iyLcO, &myLcO, nil, kT, &eyLcO)
 var sZywA = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eZywA)
 var s47lJ = f("MessageSecurityOptions", &i81oI, &m81oI, nil, kT, &e47lJ)
 var sCagn = f("TrackingOptions", &iP3pN, &mP3pN, nil, kT, &eCagn)
+var sTRh0 = f("ContactListOptions", &iImZA, &mImZA, nil, kU, &eTRh0)
 var sDaUZ = s(&iDaUZ, nil, nil, kT, &eDaUZ)
 var s4U01 = s(&i4U01, &m4U01, nil, kT, &e4U01)
-var sFQBD = f("ContactListName", &in9sy, nil, &t125, ks, &eFQBD)
-var s79mo = f("EmailAddress", &ijfig, nil, &t125, ks, &e79mo)
+var sFQBD = f("ContactListName", &in9sy, nil, &t130, ks, &eFQBD)
+var s79mo = f("EmailAddress", &ijfig, nil, &t130, ks, &e79mo)
 var scEVi = f("TopicPreferences", &iuuIY, &muuIY, nil, kL, &ecEVi)
 var sbgQr = f("UnsubscribeAll", &i23Dh, nil, nil, kz, &ebgQr)
-var siw0S = f("AttributesData", &i1prW, nil, nil, ks, &eiw0S)
+var siw0S = f("AttributesData", &i1prW, nil, &t123, ks, &eiw0S)
+var staRv = f("DefaultSubscriptionStatus", &iAmRe, &mAmRe, nil, ke, &etaRv)
 var suFzv = s(&iuFzv, &muFzv, nil, kT, &euFzv)
-var scrI9 = f("ContactListName", &in9sy, nil, &t125, ks, &ecrI9)
+var scrI9 = f("ContactListName", &in9sy, nil, &t130, ks, &ecrI9)
 var sBG3N = f("Topics", &i6n5I, &m6n5I, nil, kL, &eBG3N)
 var sbVeI = f("Description", &iaKgY, nil, nil, ks, &ebVeI)
+var s6H1K = f("AttributesSchema", &iJFdT, &mJFdT, nil, kM, &e6H1K)
 var sEDkB = s(&iEDkB, nil, nil, kT, &eEDkB)
 var s49dQ = s(&i49dQ, nil, nil, kT, &e49dQ)
 var saWa8 = s(&iaWa8, &maWa8, nil, kT, &eaWa8)
-var ss7Ey = f("TemplateName", &iEU0w, nil, &t125, ks, &es7Ey)
+var ss7Ey = f("TemplateName", &iEU0w, nil, &t130, ks, &es7Ey)
 var sQGKX = f("FromEmailAddress", &ijfig, nil, nil, ks, &eQGKX)
 var s3Ibt = f("TemplateSubject", &iSbUA, nil, nil, ks, &e3Ibt)
 var s75Ki = f("TemplateContent", &iVX4w, nil, nil, ks, &e75Ki)
@@ -4300,22 +4875,26 @@ var sbSOQ = f("SuccessRedirectionURL", &iWjhH, nil, nil, ks, &ebSOQ)
 var sazam = f("FailureRedirectionURL", &iTf6M, nil, nil, ks, &eazam)
 var s4LW9 = s(&i4LW9, nil, nil, kT, &e4LW9)
 var sikG6 = s(&iikG6, &mikG6, nil, kT, &eikG6)
-var sGAso = f("EmailIdentity", &izr08, nil, &t125, ks, &eGAso)
-var sDFia = f("PolicyName", &i6xO3, nil, &t125, ks, &eDFia)
+var sGAso = f("EmailIdentity", &izr08, nil, &t130, ks, &eGAso)
+var sDFia = f("PolicyName", &i6xO3, nil, &t130, ks, &eDFia)
 var sptCz = f("Policy", &iSqGL, nil, nil, ks, &eptCz)
 var sUFRS = s(&iUFRS, nil, nil, kT, &eUFRS)
 var sffhe = s(&iffhe, &mffhe, nil, kT, &effhe)
-var sxD2O = f("TemplateName", &iEU0w, nil, &t125, ks, &exD2O)
+var sxD2O = f("TemplateName", &iEU0w, nil, &t130, ks, &exD2O)
 var sEE8x = f("TemplateContent", &iMmof, &mMmof, nil, kT, &eEE8x)
 var ssRZX = s(&isRZX, nil, nil, kT, &esRZX)
+var sCtCB = s(&iCtCB, &mCtCB, nil, kT, &eCtCB)
+var scTfC = f("RecommendationId", &iXqav, nil, &t130, ks, &ecTfC)
+var sB1I0 = f("Status", &iBr8V, &mBr8V, nil, ke, &eB1I0)
+var s59j9 = s(&i59j9, nil, nil, kT, &e59j9)
 var shXkQ = s(&ihXkQ, &mhXkQ, nil, kT, &ehXkQ)
-var s21e8 = f("ReputationEntityType", &i00WL, &m00WL, &t125, ke, &e21e8)
-var si8ah = f("ReputationEntityReference", &isJLg, nil, &t125, ks, &ei8ah)
+var s21e8 = f("ReputationEntityType", &i00WL, &m00WL, &t130, ke, &e21e8)
+var si8ah = f("ReputationEntityReference", &isJLg, nil, &t130, ks, &ei8ah)
 var swGQ8 = f("SendingStatus", &i3OEo, &m3OEo, nil, ke, &ewGQ8)
 var soCBz = s(&ioCBz, nil, nil, kT, &eoCBz)
 var sJh9w = s(&iJh9w, &mJh9w, nil, kT, &eJh9w)
-var s14aN = f("ReputationEntityType", &i00WL, &m00WL, &t125, ke, &e14aN)
-var suJ76 = f("ReputationEntityReference", &isJLg, nil, &t125, ks, &euJ76)
+var s14aN = f("ReputationEntityType", &i00WL, &m00WL, &t130, ke, &e14aN)
+var suJ76 = f("ReputationEntityReference", &isJLg, nil, &t130, ks, &euJ76)
 var skp2a = f("ReputationEntityPolicy", &i5dau, nil, nil, ks, &ekp2a)
 var sFya8 = s(&iFya8, nil, nil, kT, &eFya8)
 
@@ -4338,6 +4917,8 @@ var CreateCustomVerificationEmailTemplate = &sQrfs
 var CreateDedicatedIpPool = &sld9G
 
 var CreateDeliverabilityTestReport = &sfKfV
+
+var CreateDnsSetupUrl = &sa2qt
 
 var CreateEmailIdentity = &spYGp
 
@@ -4421,11 +5002,15 @@ var GetEmailTemplate = &sGBvx
 
 var GetExportJob = &sw1lO
 
+var GetHealth = &sjnm7
+
 var GetImportJob = &sOCfE
 
 var GetMessageInsights = &s8Oab
 
 var GetMultiRegionEndpoint = &sfQo4
+
+var GetRecommendation = &sjDdW
 
 var GetReputationEntity = &s7clO
 
@@ -4458,6 +5043,8 @@ var ListExportJobs = &saucO
 var ListImportJobs = &sKIKM
 
 var ListMultiRegionEndpoints = &sPSxF
+
+var ListRecommendationEvents = &skQqb
 
 var ListRecommendations = &sMRc5
 
@@ -4548,6 +5135,8 @@ var UpdateCustomVerificationEmailTemplate = &sXvm6
 var UpdateEmailIdentityPolicy = &sAv0i
 
 var UpdateEmailTemplate = &swcpU
+
+var UpdateRecommendation = &sJAe2
 
 var UpdateReputationEntityCustomerManagedStatus = &smmWi
 
@@ -4749,6 +5338,10 @@ var ConfigurationSetFilterKey_CONFIGURATION_SET_NAME_CONTAINS = &sevyw
 
 var _ConfigurationSetFilterValue = &scN74
 
+var ConfigurationSetListManagementOptions = &s5mGM
+var ConfigurationSetListManagementOptions_ContactListName = &sRfq7
+var ConfigurationSetListManagementOptions_TopicName = &sPted
+
 var _ConfigurationSetName = &smrqU
 
 var _ConfigurationSetNameList = &s04S3
@@ -4762,7 +5355,124 @@ var Contact_EmailAddress = &sTehG
 var Contact_TopicPreferences = &sMggL
 var Contact_TopicDefaultPreferences = &sGK4f
 var Contact_UnsubscribeAll = &sRhbs
+var Contact_AttributesData = &sLMdY
 var Contact_LastUpdatedTimestamp = &sdbfI
+var Contact_ContactExpiryTime = &sSfHx
+var Contact_DefaultSubscriptionStatus = &sZh8c
+
+var ContactAttributeBooleanExpression = &sQ8q3
+var ContactAttributeBooleanExpression_AttributeName = &swbWN
+var ContactAttributeBooleanExpression_Operator = &spZdL
+
+var ContactAttributeBooleanOperator = &ssIDu
+var ContactAttributeBooleanOperator_IS_TRUE = &sDneo
+var ContactAttributeBooleanOperator_IS_FALSE = &sX3Dy
+
+var ContactAttributeDateExpression = &s5C2t
+var ContactAttributeDateExpression_AttributeName = &sMr2B
+var ContactAttributeDateExpression_Operator = &sS695
+var ContactAttributeDateExpression_Value = &sKkfQ
+
+var ContactAttributeDateOperator = &spcJp
+var ContactAttributeDateOperator_BEFORE = &sjH8a
+var ContactAttributeDateOperator_AFTER = &seDeA
+
+var _ContactAttributeDateValue = &seWe1
+
+var ContactAttributeExistenceExpression = &sTaOK
+var ContactAttributeExistenceExpression_AttributeName = &sEJlZ
+var ContactAttributeExistenceExpression_Operator = &sfh9r
+
+var ContactAttributeExistenceOperator = &sRuTt
+var ContactAttributeExistenceOperator_EXISTS = &sGSRp
+var ContactAttributeExistenceOperator_NOT_EXISTS = &sHoqj
+
+var ContactAttributeExpression = &syr9v
+var ContactAttributeExpression_StringExpression = &sTGZk
+var ContactAttributeExpression_NumberExpression = &sguhl
+var ContactAttributeExpression_BooleanExpression = &sEAor
+var ContactAttributeExpression_DateExpression = &ssyky
+var ContactAttributeExpression_ExistenceExpression = &sMhaz
+
+var _ContactAttributeExpressions = &socdk
+var _ContactAttributeExpressions_member = &svECM
+
+var ContactAttributeFilter = &sMu8O
+var ContactAttributeFilter_LogicalOperator = &sj2tg
+var ContactAttributeFilter_FilterGroups = &sHwnz
+
+var ContactAttributeFilterGroup = &s2FUW
+var ContactAttributeFilterGroup_LogicalOperator = &sHK6W
+var ContactAttributeFilterGroup_Expressions = &sPtjy
+
+var _ContactAttributeFilterGroups = &sVAY6
+var _ContactAttributeFilterGroups_member = &slvYP
+
+var ContactAttributeLogicalOperator = &sS5Q7
+var ContactAttributeLogicalOperator_AND = &sGo14
+var ContactAttributeLogicalOperator_OR = &s3E61
+
+var _ContactAttributeName = &soVqU
+
+var ContactAttributeNumberExpression = &swbsL
+var ContactAttributeNumberExpression_AttributeName = &ss7mM
+var ContactAttributeNumberExpression_Operator = &s2zmw
+var ContactAttributeNumberExpression_Values = &smF3D
+var ContactAttributeNumberExpression_Value = &stq9V
+
+var ContactAttributeNumberOperator = &sf2D1
+var ContactAttributeNumberOperator_EQUALS = &sGHg1
+var ContactAttributeNumberOperator_NOT_EQUALS = &sbHOD
+var ContactAttributeNumberOperator_GREATER_THAN = &so6kL
+var ContactAttributeNumberOperator_GREATER_THAN_OR_EQUAL = &s3TsP
+var ContactAttributeNumberOperator_LESS_THAN = &so7IO
+var ContactAttributeNumberOperator_LESS_THAN_OR_EQUAL = &s7ou6
+
+var _ContactAttributeNumberValue = &sDXC5
+
+var _ContactAttributeNumberValues = &sgyWC
+var _ContactAttributeNumberValues_member = &s7ooq
+
+var _ContactAttributesSchema = &sJFdT
+var _ContactAttributesSchema_key = &syVn4
+var _ContactAttributesSchema_value = &s4Buk
+
+var ContactAttributesSchemaDetail = &slB7e
+var ContactAttributesSchemaDetail_Type = &sCqpE
+var ContactAttributesSchemaDetail_Status = &s9siH
+
+var _ContactAttributesSchemaDetailsMap = &sQVmI
+var _ContactAttributesSchemaDetailsMap_key = &sawMN
+var _ContactAttributesSchemaDetailsMap_value = &sJ7uc
+
+var ContactAttributesSchemaStatus = &s5a21
+var ContactAttributesSchemaStatus_PENDING = &sQzPg
+var ContactAttributesSchemaStatus_ACTIVE = &scQWq
+
+var _ContactAttributesToGet = &sJQeH
+var _ContactAttributesToGet_member = &sayln
+
+var ContactAttributeStringExpression = &s37fq
+var ContactAttributeStringExpression_AttributeName = &svORl
+var ContactAttributeStringExpression_Operator = &suden
+var ContactAttributeStringExpression_Values = &sM8Zx
+
+var ContactAttributeStringOperator = &s7FFQ
+var ContactAttributeStringOperator_EQUALS = &sDKhn
+var ContactAttributeStringOperator_NOT_EQUALS = &srZS1
+var ContactAttributeStringOperator_CONTAINS = &sqOJN
+var ContactAttributeStringOperator_NOT_CONTAINS = &siQUV
+
+var _ContactAttributeStringValue = &sTEN7
+
+var _ContactAttributeStringValues = &s3xe8
+var _ContactAttributeStringValues_member = &s5QT0
+
+var ContactAttributeType = &s89i8
+var ContactAttributeType_STRING = &sIXux
+var ContactAttributeType_NUMBER = &sqvBa
+var ContactAttributeType_BOOLEAN = &sCHl2
+var ContactAttributeType_DATE = &sBJgU
 
 var ContactLanguage = &sDV6y
 var ContactLanguage_EN = &sePSq
@@ -4775,12 +5485,17 @@ var ContactList_LastUpdatedTimestamp = &sfvka
 var ContactListDestination = &shKiq
 var ContactListDestination_ContactListName = &snsu7
 var ContactListDestination_ContactListImportAction = &s6TkR
+var ContactListDestination_EmailAddressValidation = &sXNR5
 
 var ContactListImportAction = &ssTnp
 var ContactListImportAction_DELETE = &sBq2H
 var ContactListImportAction_PUT = &saFUM
 
 var _ContactListName = &sn9sy
+
+var ContactListOptions = &sImZA
+var ContactListOptions_NoContactListOptions = &s4B5v
+var ContactListOptions_ListManagementOptions = &sHRfJ
 
 var Content = &sUEid
 var Content_Data = &sGtJW
@@ -4830,6 +5545,10 @@ var _DedicatedIpList_member = &sKebQ
 var DedicatedIpPool = &si6Sn
 var DedicatedIpPool_PoolName = &snKUj
 var DedicatedIpPool_ScalingMode = &sRDTM
+
+var DefaultContactSubscriptionStatus = &sAmRe
+var DefaultContactSubscriptionStatus_INHERIT = &ssYLS
+var DefaultContactSubscriptionStatus_OPT_OUT = &s9zsz
 
 var _DefaultDimensionValue = &sERDm
 
@@ -4959,6 +5678,51 @@ var DkimStatus_FAILED = &sRHqV
 var DkimStatus_TEMPORARY_FAILURE = &sMzkL
 var DkimStatus_NOT_STARTED = &sNDTp
 
+var DnsSetupBimi = &s16O3
+var DnsSetupBimi_LogoUrl = &s97qy
+var DnsSetupBimi_CertificateUrl = &sYnH4
+
+var _DnsSetupBimiUrl = &so4eQ
+
+var DnsSetupDkim = &sqpMo
+
+var DnsSetupDmarc = &s36qe
+
+var DnsSetupMailFrom = &sYYa2
+
+var DnsSetupNotSupportedException = &sQ2kc
+var DnsSetupNotSupportedException_message = &sfnGQ
+
+var _DnsSetupProvider = &slOmv
+
+var DnsSetupRecords = &si8Ie
+var DnsSetupRecords_Dkim = &sa1hj
+var DnsSetupRecords_MailFrom = &seK4i
+var DnsSetupRecords_Dmarc = &s5rFx
+var DnsSetupRecords_Tracking = &sRnrz
+var DnsSetupRecords_Bimi = &slOQR
+
+var DnsSetupRecordsOutcome = &smn7h
+var DnsSetupRecordsOutcome_INCLUDED = &sOxee
+var DnsSetupRecordsOutcome_SKIPPED = &sqqps
+
+var DnsSetupRecordsResult = &sEp56
+var DnsSetupRecordsResult_Outcome = &srfcB
+var DnsSetupRecordsResult_Reason = &s0pwi
+
+var DnsSetupSkipReason = &sr0MB
+var DnsSetupSkipReason_EXISTING_RECORD = &sOSsE
+var DnsSetupSkipReason_CONFLICT = &sbK3Y
+var DnsSetupSkipReason_NOT_CONFIGURED = &sToiy
+var DnsSetupSkipReason_EXTERNAL_KEY = &sQKHN
+
+var _DnsSetupSubdomainPrefix = &smioo
+
+var DnsSetupTracking = &splSB
+var DnsSetupTracking_SubdomainPrefix = &sxu0u
+
+var _DnsSetupUrl = &so5mQ
+
 var _DnsToken = &sKeZU
 
 var _DnsTokenList = &shTyb
@@ -5026,6 +5790,15 @@ var EmailAddressInsightsVerdict_ConfidenceVerdict = &s3mb9
 
 var _EmailAddressList = &sHxdR
 var _EmailAddressList_member = &sgNnk
+
+var EmailAddressValidation = &sleCm
+var EmailAddressValidation_Status = &sHCon
+var EmailAddressValidation_ConfidenceVerdictThreshold = &s254f
+
+var EmailAddressValidationConfidenceVerdictThreshold = &skKFq
+var EmailAddressValidationConfidenceVerdictThreshold_MEDIUM = &s6dN5
+var EmailAddressValidationConfidenceVerdictThreshold_HIGH = &sOUWc
+var EmailAddressValidationConfidenceVerdictThreshold_MANAGED = &suzNe
 
 var EmailContent = &soGvt
 var EmailContent_Simple = &s82yX
@@ -5194,9 +5967,50 @@ var _GeneralEnforcementStatus = &sicum
 
 var GuardianAttributes = &sKlZx
 var GuardianAttributes_OptimizedSharedDelivery = &seZ6y
+var GuardianAttributes_ActionMode = &sy02e
 
 var GuardianOptions = &sbskF
 var GuardianOptions_OptimizedSharedDelivery = &srE47
+
+var HealthIssue = &sKUv0
+var HealthIssue_Title = &sV2P8
+var HealthIssue_Points = &s3mfZ
+var HealthIssue_RecommendationIds = &sBumH
+
+var _HealthIssueList = &soEW4
+var _HealthIssueList_member = &sid2P
+
+var _HealthScore = &sxb44
+
+var HealthStatus = &sHff5
+var HealthStatus_HEALTHY = &sFpdO
+var HealthStatus_INFO = &s5OkO
+var HealthStatus_WARNING = &scomQ
+var HealthStatus_INSUFFICIENT_DATA = &sD1tm
+var HealthStatus_DISABLED = &sz2wP
+
+var HealthStatusReason = &ssfVK
+var HealthStatusReason_PENDING = &s9ddh
+var HealthStatusReason_STALE = &siVFz
+var HealthStatusReason_NOT_APPLICABLE = &seoz7
+var HealthStatusReason_PROBATION = &syq2b
+var HealthStatusReason_SHUTDOWN = &smh5t
+
+var HealthVital = &shwMW
+var HealthVital_VitalName = &slEws
+var HealthVital_Status = &swq35
+var HealthVital_Reason = &sp27d
+var HealthVital_Score = &sNZvI
+var HealthVital_MaxScore = &stOry
+var HealthVital_Issues = &s1KVM
+
+var _HealthVitalList = &sktZw
+var _HealthVitalList_member = &sBhQq
+
+var HealthVitalName = &strja
+var HealthVitalName_READINESS = &sgotZ
+var HealthVitalName_DELIVERY = &saTff
+var HealthVitalName_ENGAGEMENT = &sZ7Q5
 
 var _HostedZone = &sHbGT
 
@@ -5342,6 +6156,7 @@ var LimitExceededException_message = &sjZ9s
 var ListContactsFilter = &sQiyR
 var ListContactsFilter_FilteredStatus = &s8NI4
 var ListContactsFilter_TopicFilter = &so9fz
+var ListContactsFilter_AttributeFilter = &sntuq
 
 var ListManagementOptions = &su7s1
 var ListManagementOptions_ContactListName = &smcgc
@@ -5367,6 +6182,7 @@ var ListRecommendationsFilterKey_TYPE = &sWVHw
 var ListRecommendationsFilterKey_IMPACT = &s5pKG
 var ListRecommendationsFilterKey_STATUS = &sO1GT
 var ListRecommendationsFilterKey_RESOURCE_ARN = &s2Wsl
+var ListRecommendationsFilterKey_VITAL = &sBdec
 
 var _ListTenantResourcesFilter = &snpF1
 var _ListTenantResourcesFilter_key = &sl7lq
@@ -5551,6 +6367,8 @@ var _NextToken = &sEW8R
 
 var _NextTokenV2 = &s4WxV
 
+var NoContactListOptions = &swkXb
+
 var NotFoundException = &soXX2
 var NotFoundException_message = &sQXVR
 
@@ -5628,12 +6446,98 @@ var Recommendation_Status = &sqJ0u
 var Recommendation_CreatedTimestamp = &sDCyj
 var Recommendation_LastUpdatedTimestamp = &szXP3
 var Recommendation_Impact = &sDvQw
+var Recommendation_RecommendationId = &sL5Uq
+var Recommendation_Title = &sBRvR
+var Recommendation_Vital = &smBmE
+
+var RecommendationAction = &sL8If
+var RecommendationAction_Description = &sG0gc
+var RecommendationAction_ActionType = &swdo1
+var RecommendationAction_Status = &sCJjj
+var RecommendationAction_Reversibility = &sfj2Y
+
+var _RecommendationActionDescription = &sUrg3
+
+var RecommendationActionMode = &suYzB
+var RecommendationActionMode_MANUAL = &sntoJ
+var RecommendationActionMode_AUTO = &sBuSN
+
+var RecommendationActionReversibility = &sgZLo
+var RecommendationActionReversibility_REVERSIBLE = &sNbeg
+var RecommendationActionReversibility_NOT_REVERSIBLE = &svls2
+
+var RecommendationActionStatus = &slVF9
+var RecommendationActionStatus_PENDING = &ssvAG
+var RecommendationActionStatus_IN_PROGRESS = &sIs21
+var RecommendationActionStatus_SUCCESS = &sSHH0
+var RecommendationActionStatus_FAILED = &sInxs
+
+var RecommendationActionType = &sn13p
+var RecommendationActionType_SES_MANAGED = &scIKH
+var RecommendationActionType_CUSTOMER_MANAGED = &sXoKi
+
+var RecommendationDecision = &sBr8V
+var RecommendationDecision_ACCEPTED = &sLLT2
+var RecommendationDecision_REJECTED = &s7GHx
+var RecommendationDecision_REVERTED = &sMwa5
 
 var _RecommendationDescription = &soqVq
+
+var RecommendationDetails = &sa506
+var RecommendationDetails_RecommendationId = &sDvFm
+var RecommendationDetails_Title = &sU9HF
+var RecommendationDetails_ResourceArn = &s1pDA
+var RecommendationDetails_Type = &sXrNf
+var RecommendationDetails_Description = &sIaSV
+var RecommendationDetails_Status = &sIpqJ
+var RecommendationDetails_Impact = &sg0qh
+var RecommendationDetails_Vital = &sauTw
+var RecommendationDetails_SuccessCondition = &sNusR
+var RecommendationDetails_CreatedTimestamp = &sNhsW
+var RecommendationDetails_LastUpdatedTimestamp = &sR3N6
+var RecommendationDetails_Action = &sMffJ
+
+var RecommendationEvent = &siFIH
+var RecommendationEvent_EventId = &s5oCo
+var RecommendationEvent_Type = &szIu9
+var RecommendationEvent_Timestamp = &sGIC2
+var RecommendationEvent_Description = &sDNVD
+var RecommendationEvent_Metadata = &sYU9x
+
+var _RecommendationEventDescription = &sTByu
+
+var _RecommendationEventId = &sRiHp
+
+var _RecommendationEventList = &sTvTE
+var _RecommendationEventList_member = &sAGiP
+
+var _RecommendationEventMetadata = &s9dYE
+var _RecommendationEventMetadata_key = &seIot
+var _RecommendationEventMetadata_value = &se5m4
+
+var _RecommendationEventMetadataName = &sMvj6
+
+var _RecommendationEventMetadataValue = &s3Z0h
+
+var _RecommendationEventMetadataValues = &sOsnZ
+var _RecommendationEventMetadataValues_member = &sqxEr
+
+var RecommendationEventType = &s7ng8
+var RecommendationEventType_EVIDENCE = &sdS3U
+var RecommendationEventType_ACTION = &sOIgQ
+var RecommendationEventType_OUTCOME = &sNv8i
+
+var _RecommendationId = &sXqav
+
+var _RecommendationIdList = &sH5wX
+var _RecommendationIdList_member = &stP47
 
 var RecommendationImpact = &szp2x
 var RecommendationImpact_LOW = &sclwJ
 var RecommendationImpact_HIGH = &shiIH
+var RecommendationImpact_NONE = &sRvHm
+var RecommendationImpact_MEDIUM = &sMOJR
+var RecommendationImpact_CRITICAL = &ssdqk
 
 var _RecommendationsList = &sTLV0
 var _RecommendationsList_member = &sfApC
@@ -5641,6 +6545,15 @@ var _RecommendationsList_member = &sfApC
 var RecommendationStatus = &sAfzS
 var RecommendationStatus_OPEN = &sBbfz
 var RecommendationStatus_FIXED = &s6eZB
+var RecommendationStatus_PENDING_REVIEW = &sDCjP
+var RecommendationStatus_ACCEPTED = &sxNZU
+var RecommendationStatus_REJECTED = &sKcO7
+var RecommendationStatus_MONITORING = &smyuh
+var RecommendationStatus_REVERTED = &saYP7
+
+var _RecommendationSuccessCondition = &sm7Ai
+
+var _RecommendationTitle = &s695z
 
 var RecommendationType = &sgAdY
 var RecommendationType_DKIM = &sYpLQ
@@ -5794,6 +6707,10 @@ var SOARecord = &szjTC
 var SOARecord_PrimaryNameServer = &snhCi
 var SOARecord_AdminEmail = &s9T1L
 var SOARecord_SerialNumber = &sCs73
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
 
 var Status = &sc8Ol
 var Status_CREATING = &sux75
@@ -5958,6 +6875,7 @@ var Topic_TopicName = &slK82
 var Topic_DisplayName = &sOxmc
 var Topic_Description = &smn4r
 var Topic_DefaultSubscriptionStatus = &s2MiE
+var Topic_SubscriptionManagement = &sSb5B
 
 var TopicFilter = &sigBv
 var TopicFilter_TopicName = &sLnNE
@@ -6076,6 +6994,7 @@ var CreateConfigurationSetRequest_SuppressionOptions = &svhUT
 var CreateConfigurationSetRequest_VdmOptions = &smADc
 var CreateConfigurationSetRequest_ArchivingOptions = &sUZAR
 var CreateConfigurationSetRequest_MessageSecurityOptions = &sfl1u
+var CreateConfigurationSetRequest_ContactListOptions = &sSXDL
 
 var CreateConfigurationSetResponse = &s2lKI
 
@@ -6085,12 +7004,14 @@ var CreateContactRequest_EmailAddress = &sMP9G
 var CreateContactRequest_TopicPreferences = &szcVr
 var CreateContactRequest_UnsubscribeAll = &sgWPp
 var CreateContactRequest_AttributesData = &s4EZf
+var CreateContactRequest_DefaultSubscriptionStatus = &sEEeG
 
 var CreateContactListRequest = &sIMhi
 var CreateContactListRequest_ContactListName = &suuEH
 var CreateContactListRequest_Topics = &sGuY6
 var CreateContactListRequest_Description = &sF5jN
 var CreateContactListRequest_Tags = &sqHE9
+var CreateContactListRequest_AttributesSchema = &s5ep5
 
 var CreateContactListResponse = &s3yrc
 
@@ -6123,6 +7044,19 @@ var CreateDeliverabilityTestReportRequest_Tags = &s7v8f
 var CreateDeliverabilityTestReportResponse = &sbO7H
 var CreateDeliverabilityTestReportResponse_ReportId = &s4POq
 var CreateDeliverabilityTestReportResponse_DeliverabilityTestStatus = &skNde
+
+var CreateDnsSetupUrlRequest = &spzGq
+var CreateDnsSetupUrlRequest_EmailIdentity = &svWPp
+var CreateDnsSetupUrlRequest_Dkim = &sgCNp
+var CreateDnsSetupUrlRequest_MailFrom = &sycfj
+var CreateDnsSetupUrlRequest_Dmarc = &s2OWo
+var CreateDnsSetupUrlRequest_Tracking = &sl0v0
+var CreateDnsSetupUrlRequest_Bimi = &sVpTt
+
+var CreateDnsSetupUrlResponse = &sip1O
+var CreateDnsSetupUrlResponse_SetupUrl = &svtdG
+var CreateDnsSetupUrlResponse_SetupRecords = &sqQS8
+var CreateDnsSetupUrlResponse_DnsProvider = &sNARd
 
 var CreateEmailIdentityRequest = &s1o92
 var CreateEmailIdentityRequest_EmailIdentity = &sZTdq
@@ -6309,6 +7243,7 @@ var GetConfigurationSetResponse_SuppressionOptions = &sJ7qD
 var GetConfigurationSetResponse_VdmOptions = &swdh7
 var GetConfigurationSetResponse_ArchivingOptions = &sGTaE
 var GetConfigurationSetResponse_MessageSecurityOptions = &sKzgm
+var GetConfigurationSetResponse_ContactListOptions = &sFOoQ
 
 var GetContactRequest = &s6lcr
 var GetContactRequest_ContactListName = &sd9TD
@@ -6324,6 +7259,7 @@ var GetContactListResponse_Description = &sNpfp
 var GetContactListResponse_CreatedTimestamp = &sVQ4O
 var GetContactListResponse_LastUpdatedTimestamp = &sYmcJ
 var GetContactListResponse_Tags = &sHLkJ
+var GetContactListResponse_AttributesSchemaDetails = &s6PNz
 
 var GetContactResponse = &sxBDn
 var GetContactResponse_ContactListName = &sD3tK
@@ -6334,6 +7270,8 @@ var GetContactResponse_UnsubscribeAll = &sckQi
 var GetContactResponse_AttributesData = &seEIp
 var GetContactResponse_CreatedTimestamp = &sP2jM
 var GetContactResponse_LastUpdatedTimestamp = &s0FMq
+var GetContactResponse_ContactExpiryTime = &s0nZ3
+var GetContactResponse_DefaultSubscriptionStatus = &slNIC
 
 var GetCustomVerificationEmailTemplateRequest = &sVEM4
 var GetCustomVerificationEmailTemplateRequest_TemplateName = &s4Ymi
@@ -6451,6 +7389,14 @@ var GetExportJobResponse_CompletedTimestamp = &sals0
 var GetExportJobResponse_FailureInfo = &sljpu
 var GetExportJobResponse_Statistics = &sPIjS
 
+var GetHealthRequest = &sgTdY
+
+var GetHealthResponse = &s09TY
+var GetHealthResponse_Score = &sUo9l
+var GetHealthResponse_Status = &soeuQ
+var GetHealthResponse_LastUpdatedTimestamp = &sZVo9
+var GetHealthResponse_Vitals = &sAjPa
+
 var GetImportJobRequest = &sMNEz
 var GetImportJobRequest_JobId = &siyuU
 
@@ -6485,6 +7431,12 @@ var GetMultiRegionEndpointResponse_Routes = &shwbQ
 var GetMultiRegionEndpointResponse_Status = &sWIq2
 var GetMultiRegionEndpointResponse_CreatedTimestamp = &soZME
 var GetMultiRegionEndpointResponse_LastUpdatedTimestamp = &sEoHs
+
+var GetRecommendationRequest = &s50nL
+var GetRecommendationRequest_RecommendationId = &sj2v0
+
+var GetRecommendationResponse = &sutPF
+var GetRecommendationResponse_Recommendation = &sjuIW
 
 var GetReputationEntityRequest = &sCX4m
 var GetReputationEntityRequest_ReputationEntityReference = &sILPb
@@ -6528,6 +7480,7 @@ var ListContactsRequest_ContactListName = &sg3oj
 var ListContactsRequest_Filter = &sI4ra
 var ListContactsRequest_PageSize = &sCFAB
 var ListContactsRequest_NextToken = &sQiSM
+var ListContactsRequest_AttributesToGet = &s1Toi
 
 var ListContactsResponse = &s3NIs
 var ListContactsResponse_Contacts = &sajTs
@@ -6620,6 +7573,17 @@ var ListMultiRegionEndpointsRequest_PageSize = &sL5u2
 var ListMultiRegionEndpointsResponse = &sFZa6
 var ListMultiRegionEndpointsResponse_MultiRegionEndpoints = &slbjG
 var ListMultiRegionEndpointsResponse_NextToken = &sVQ6Y
+
+var ListRecommendationEventsRequest = &seWbZ
+var ListRecommendationEventsRequest_RecommendationId = &s5ib1
+var ListRecommendationEventsRequest_Type = &sDYOq
+var ListRecommendationEventsRequest_SortOrder = &sMUhP
+var ListRecommendationEventsRequest_NextToken = &s8qUV
+var ListRecommendationEventsRequest_PageSize = &sXBUI
+
+var ListRecommendationEventsResponse = &slpC7
+var ListRecommendationEventsResponse_Events = &s8gWP
+var ListRecommendationEventsResponse_NextToken = &srCx1
 
 var ListRecommendationsRequest = &sH7b7
 var ListRecommendationsRequest_Filter = &sWFpf
@@ -6920,6 +7884,7 @@ var UpdateConfigurationSetRequest = &syLcO
 var UpdateConfigurationSetRequest_ConfigurationSetName = &sZywA
 var UpdateConfigurationSetRequest_MessageSecurityOptions = &s47lJ
 var UpdateConfigurationSetRequest_TrackingOptions = &sCagn
+var UpdateConfigurationSetRequest_ContactListOptions = &sTRh0
 
 var UpdateConfigurationSetResponse = &sDaUZ
 
@@ -6929,11 +7894,13 @@ var UpdateContactRequest_EmailAddress = &s79mo
 var UpdateContactRequest_TopicPreferences = &scEVi
 var UpdateContactRequest_UnsubscribeAll = &sbgQr
 var UpdateContactRequest_AttributesData = &siw0S
+var UpdateContactRequest_DefaultSubscriptionStatus = &staRv
 
 var UpdateContactListRequest = &suFzv
 var UpdateContactListRequest_ContactListName = &scrI9
 var UpdateContactListRequest_Topics = &sBG3N
 var UpdateContactListRequest_Description = &sbVeI
+var UpdateContactListRequest_AttributesSchema = &s6H1K
 
 var UpdateContactListResponse = &sEDkB
 
@@ -6961,6 +7928,12 @@ var UpdateEmailTemplateRequest_TemplateName = &sxD2O
 var UpdateEmailTemplateRequest_TemplateContent = &sEE8x
 
 var UpdateEmailTemplateResponse = &ssRZX
+
+var UpdateRecommendationRequest = &sCtCB
+var UpdateRecommendationRequest_RecommendationId = &scTfC
+var UpdateRecommendationRequest_Status = &sB1I0
+
+var UpdateRecommendationResponse = &s59j9
 
 var UpdateReputationEntityCustomerManagedStatusRequest = &shXkQ
 var UpdateReputationEntityCustomerManagedStatusRequest_ReputationEntityType = &s21e8

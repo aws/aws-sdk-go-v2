@@ -112,7 +112,7 @@ type CreateUpdatedImageOutput struct {
 	// Indicates whether a new image can be created.
 	CanUpdateImage *bool
 
-	// Describes an image.
+	// Information about the image.
 	Image *types.Image
 
 	// Metadata pertaining to the operation's result.

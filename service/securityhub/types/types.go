@@ -40976,6 +40976,106 @@ func (v *DateRange) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A key-value pair for a parameter of a capability template.
+type DeploymentParameter struct {
+
+	// The name of the parameter. The capability template declares the parameter
+	// names. For the parameters of each capability, see [Tenant data and deployment parameters]in the Security Hub User
+	// Guide.
+	//
+	// [Tenant data and deployment parameters]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+	//
+	// This member is required.
+	Key *string
+
+	// The value of the parameter.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeploymentParameter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeploymentParameter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeploymentParameter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.DeploymentParameter_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.DeploymentParameter_Value, *v.Value)
+	}
+}
+func (v *DeploymentParameter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeploymentParameter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeploymentParameter_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.DeploymentParameter_Key, v.Key)
+		case schemas.DeploymentParameter_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.DeploymentParameter_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The organizational units (OUs) or the organization root that a provider
+// deployment targets.
+type DeploymentTargets struct {
+
+	// The IDs of the target OUs, or the ID of the organization root. If TargetType is
+	// ALL_ACCOUNTS , specify only the ID of the organization root ( r-* ). If
+	// TargetType is ORGANIZATIONAL_UNITS , specify 1–50 OU IDs.
+	//
+	// This member is required.
+	OrganizationalUnitIds []string
+
+	// The type of target. If the value is ALL_ACCOUNTS , the deployment targets all
+	// accounts in the organization. If the value is ORGANIZATIONAL_UNITS , the
+	// deployment targets the accounts in the OUs that you specify.
+	//
+	// This member is required.
+	TargetType DeploymentTargetType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeploymentTargets) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeploymentTargets)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeploymentTargets) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OrganizationalUnitIds != nil {
+		serializeAutoDeploymentOrganizationalUnitIdList(s, schemas.DeploymentTargets_OrganizationalUnitIds, v.OrganizationalUnitIds)
+	}
+	if v.TargetType != "" {
+		s.WriteString(schemas.DeploymentTargets_TargetType, string(v.TargetType))
+	}
+}
+func (v *DeploymentTargets) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeploymentTargets, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeploymentTargets_OrganizationalUnitIds:
+			return deserializeAutoDeploymentOrganizationalUnitIdList(d, schemas.DeploymentTargets_OrganizationalUnitIds, &v.OrganizationalUnitIds)
+		case schemas.DeploymentTargets_TargetType:
+			var ev string
+			if err := d.ReadString(schemas.DeploymentTargets_TargetType, &ev); err != nil {
+				return err
+			}
+			v.TargetType = DeploymentTargetType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	A top-level object field that provides details about an Amazon GuardDuty
 //
 // Extended Threat Detection attack sequence. GuardDuty generates an attack
@@ -46958,6 +47058,174 @@ func (v *ProviderConfigurationMemberServiceNow) Deserialize(d smithy.ShapeDeseri
 	return v.Value.Deserialize(d)
 }
 
+// A summary of a provider deployment, as returned by ListProviderDeployments .
+type ProviderDeploymentSummary struct {
+
+	// Shows whether Security Hub starts the deployment automatically after the
+	// provider completes the provisioning.
+	//
+	// This member is required.
+	AutoDeploymentMode AutoDeploymentMode
+
+	// The identifier of the capability that the deployment deploys.
+	//
+	// This member is required.
+	CapabilityId *string
+
+	// The version of the capability template that the deployment uses.
+	//
+	// This member is required.
+	CapabilityVersion *string
+
+	// The date and time when the deployment was created.
+	//
+	// For more information about the validation and formatting of timestamp fields in
+	// Security Hub, see [Timestamps].
+	//
+	// [Timestamps]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The Amazon Resource Name (ARN) of the provider deployment.
+	//
+	// This member is required.
+	DeploymentArn *string
+
+	// The unique identifier of the provider deployment.
+	//
+	// This member is required.
+	DeploymentId *string
+
+	// The status of the deployment. For the meaning of each status, see [Deployment statuses] in the
+	// Security Hub User Guide.
+	//
+	// [Deployment statuses]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status
+	//
+	// This member is required.
+	DeploymentStatus DeploymentStatus
+
+	// The identifier of the Extended plan product that the deployment is for.
+	//
+	// This member is required.
+	ProductId *string
+
+	// The identifier of the provider tenant that the deployment is for.
+	//
+	// This member is required.
+	TenantId *string
+
+	// The date and time when the deployment was last updated.
+	//
+	// For more information about the validation and formatting of timestamp fields in
+	// Security Hub, see [Timestamps].
+	//
+	// [Timestamps]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The date and time when the most recent deployment started.
+	//
+	// For more information about the validation and formatting of timestamp fields in
+	// Security Hub, see [Timestamps].
+	//
+	// [Timestamps]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+	StartedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProviderDeploymentSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProviderDeploymentSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProviderDeploymentSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoDeploymentMode != "" {
+		s.WriteString(schemas.ProviderDeploymentSummary_AutoDeploymentMode, string(v.AutoDeploymentMode))
+	}
+	if v.CapabilityId != nil {
+		s.WriteString(schemas.ProviderDeploymentSummary_CapabilityId, *v.CapabilityId)
+	}
+	if v.CapabilityVersion != nil {
+		s.WriteString(schemas.ProviderDeploymentSummary_CapabilityVersion, *v.CapabilityVersion)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ProviderDeploymentSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.DeploymentArn != nil {
+		s.WriteString(schemas.ProviderDeploymentSummary_DeploymentArn, *v.DeploymentArn)
+	}
+	if v.DeploymentId != nil {
+		s.WriteString(schemas.ProviderDeploymentSummary_DeploymentId, *v.DeploymentId)
+	}
+	if v.DeploymentStatus != "" {
+		s.WriteString(schemas.ProviderDeploymentSummary_DeploymentStatus, string(v.DeploymentStatus))
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.ProviderDeploymentSummary_ProductId, *v.ProductId)
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.ProviderDeploymentSummary_StartedAt, *v.StartedAt)
+	}
+	if v.TenantId != nil {
+		s.WriteString(schemas.ProviderDeploymentSummary_TenantId, *v.TenantId)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ProviderDeploymentSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ProviderDeploymentSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProviderDeploymentSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProviderDeploymentSummary_AutoDeploymentMode:
+			var ev string
+			if err := d.ReadString(schemas.ProviderDeploymentSummary_AutoDeploymentMode, &ev); err != nil {
+				return err
+			}
+			v.AutoDeploymentMode = AutoDeploymentMode(ev)
+			return nil
+		case schemas.ProviderDeploymentSummary_CapabilityId:
+			v.CapabilityId = new(string)
+			return d.ReadString(schemas.ProviderDeploymentSummary_CapabilityId, v.CapabilityId)
+		case schemas.ProviderDeploymentSummary_CapabilityVersion:
+			v.CapabilityVersion = new(string)
+			return d.ReadString(schemas.ProviderDeploymentSummary_CapabilityVersion, v.CapabilityVersion)
+		case schemas.ProviderDeploymentSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ProviderDeploymentSummary_CreatedAt, v.CreatedAt)
+		case schemas.ProviderDeploymentSummary_DeploymentArn:
+			v.DeploymentArn = new(string)
+			return d.ReadString(schemas.ProviderDeploymentSummary_DeploymentArn, v.DeploymentArn)
+		case schemas.ProviderDeploymentSummary_DeploymentId:
+			v.DeploymentId = new(string)
+			return d.ReadString(schemas.ProviderDeploymentSummary_DeploymentId, v.DeploymentId)
+		case schemas.ProviderDeploymentSummary_DeploymentStatus:
+			var ev string
+			if err := d.ReadString(schemas.ProviderDeploymentSummary_DeploymentStatus, &ev); err != nil {
+				return err
+			}
+			v.DeploymentStatus = DeploymentStatus(ev)
+			return nil
+		case schemas.ProviderDeploymentSummary_ProductId:
+			v.ProductId = new(string)
+			return d.ReadString(schemas.ProviderDeploymentSummary_ProductId, v.ProductId)
+		case schemas.ProviderDeploymentSummary_StartedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.ProviderDeploymentSummary_StartedAt, v.StartedAt)
+		case schemas.ProviderDeploymentSummary_TenantId:
+			v.TenantId = new(string)
+			return d.ReadString(schemas.ProviderDeploymentSummary_TenantId, v.TenantId)
+		case schemas.ProviderDeploymentSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ProviderDeploymentSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // The third-party provider detail for a service configuration.
 //
 // The following types satisfy this interface:
@@ -47038,6 +47306,52 @@ func (v *ProviderDetailMemberServiceNow) Deserialize(d smithy.ShapeDeserializer)
 	return v.Value.Deserialize(d)
 }
 
+// A key-value pair for a provider parameter that the provider sends with
+// PutProviderParameters .
+type ProviderParameter struct {
+
+	// The name of the provider parameter. The capability template declares the
+	// parameter names.
+	//
+	// This member is required.
+	Key *string
+
+	// The value of the provider parameter.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProviderParameter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProviderParameter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProviderParameter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.ProviderParameter_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ProviderParameter_Value, *v.Value)
+	}
+}
+func (v *ProviderParameter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProviderParameter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProviderParameter_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ProviderParameter_Key, v.Key)
+		case schemas.ProviderParameter_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.ProviderParameter_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // The connectorV2 third-party provider configuration summary.
 type ProviderSummary struct {
 
@@ -47089,6 +47403,122 @@ func (v *ProviderSummary) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ProviderName = ConnectorProviderName(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// A summary of a provider tenant, as returned by ListProviderTenants . The summary
+// doesn't include the tenant data or the encryption settings.
+type ProviderTenantSummary struct {
+
+	// The date and time when the tenant was created.
+	//
+	// For more information about the validation and formatting of timestamp fields in
+	// Security Hub, see [Timestamps].
+	//
+	// [Timestamps]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the Extended plan product that the tenant is for.
+	//
+	// This member is required.
+	ProductId *string
+
+	// The Amazon Resource Name (ARN) of the provider tenant.
+	//
+	// This member is required.
+	TenantArn *string
+
+	// The unique identifier of the provider tenant.
+	//
+	// This member is required.
+	TenantId *string
+
+	// The status of the tenant. For the meaning of each status, see [Tenant statuses] in the Security
+	// Hub User Guide.
+	//
+	// [Tenant statuses]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status
+	//
+	// This member is required.
+	TenantStatus TenantStatus
+
+	// The date and time when the tenant was last updated.
+	//
+	// For more information about the validation and formatting of timestamp fields in
+	// Security Hub, see [Timestamps].
+	//
+	// [Timestamps]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// Describes why the tenant is in a failed status. This parameter is present when
+	// TenantStatus is PROVIDER_PROVISIONING_FAILED .
+	TenantStatusReason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProviderTenantSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProviderTenantSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProviderTenantSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ProviderTenantSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.ProviderTenantSummary_ProductId, *v.ProductId)
+	}
+	if v.TenantArn != nil {
+		s.WriteString(schemas.ProviderTenantSummary_TenantArn, *v.TenantArn)
+	}
+	if v.TenantId != nil {
+		s.WriteString(schemas.ProviderTenantSummary_TenantId, *v.TenantId)
+	}
+	if v.TenantStatus != "" {
+		s.WriteString(schemas.ProviderTenantSummary_TenantStatus, string(v.TenantStatus))
+	}
+	if v.TenantStatusReason != nil {
+		s.WriteString(schemas.ProviderTenantSummary_TenantStatusReason, *v.TenantStatusReason)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ProviderTenantSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ProviderTenantSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProviderTenantSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProviderTenantSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ProviderTenantSummary_CreatedAt, v.CreatedAt)
+		case schemas.ProviderTenantSummary_ProductId:
+			v.ProductId = new(string)
+			return d.ReadString(schemas.ProviderTenantSummary_ProductId, v.ProductId)
+		case schemas.ProviderTenantSummary_TenantArn:
+			v.TenantArn = new(string)
+			return d.ReadString(schemas.ProviderTenantSummary_TenantArn, v.TenantArn)
+		case schemas.ProviderTenantSummary_TenantId:
+			v.TenantId = new(string)
+			return d.ReadString(schemas.ProviderTenantSummary_TenantId, v.TenantId)
+		case schemas.ProviderTenantSummary_TenantStatus:
+			var ev string
+			if err := d.ReadString(schemas.ProviderTenantSummary_TenantStatus, &ev); err != nil {
+				return err
+			}
+			v.TenantStatus = TenantStatus(ev)
+			return nil
+		case schemas.ProviderTenantSummary_TenantStatusReason:
+			v.TenantStatusReason = new(string)
+			return d.ReadString(schemas.ProviderTenantSummary_TenantStatusReason, v.TenantStatusReason)
+		case schemas.ProviderTenantSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ProviderTenantSummary_UpdatedAt, v.UpdatedAt)
 		}
 		return nil
 	})
@@ -55704,6 +56134,53 @@ func (v *TargetMemberRootId) Serialize(s smithy.ShapeSerializer) {
 }
 func (v *TargetMemberRootId) Deserialize(d smithy.ShapeDeserializer) error {
 	return d.ReadString(schemas.Target_RootId, &v.Value)
+}
+
+// A key-value pair of tenant data.
+type TenantDataItem struct {
+
+	// The key of the tenant data item. The product sets the keys that it requires.
+	// For the keys that each product requires, see [Tenant data and deployment parameters]in the Security Hub User Guide.
+	//
+	// [Tenant data and deployment parameters]: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys
+	//
+	// This member is required.
+	Key *string
+
+	// The value of the tenant data item. The product can set a format for the value.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TenantDataItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TenantDataItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TenantDataItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.TenantDataItem_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.TenantDataItem_Value, *v.Value)
+	}
+}
+func (v *TenantDataItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TenantDataItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TenantDataItem_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.TenantDataItem_Key, v.Key)
+		case schemas.TenantDataItem_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.TenantDataItem_Value, v.Value)
+		}
+		return nil
+	})
 }
 
 // Provides information about the threat detected in a security finding and the

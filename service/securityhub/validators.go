@@ -510,6 +510,46 @@ func (m *validateOpCreateMembers) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateProviderDeployment struct {
+}
+
+func (*validateOpCreateProviderDeployment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateProviderDeployment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateProviderDeploymentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateProviderDeploymentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateProviderTenant struct {
+}
+
+func (*validateOpCreateProviderTenant) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateProviderTenant) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateProviderTenantInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateProviderTenantInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateTicketV2 struct {
 }
 
@@ -745,6 +785,46 @@ func (m *validateOpDeleteMembers) HandleInitialize(ctx context.Context, in middl
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteMembersInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteProviderDeployment struct {
+}
+
+func (*validateOpDeleteProviderDeployment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteProviderDeployment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteProviderDeploymentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteProviderDeploymentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteProviderTenant struct {
+}
+
+func (*validateOpDeleteProviderTenant) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteProviderTenant) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteProviderTenantInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteProviderTenantInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1190,6 +1270,46 @@ func (m *validateOpGetMembers) HandleInitialize(ctx context.Context, in middlewa
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetProviderDeployment struct {
+}
+
+func (*validateOpGetProviderDeployment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetProviderDeployment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetProviderDeploymentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetProviderDeploymentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetProviderTenant struct {
+}
+
+func (*validateOpGetProviderTenant) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetProviderTenant) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetProviderTenantInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetProviderTenantInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetRecommendedPolicyV2 struct {
 }
 
@@ -1410,6 +1530,26 @@ func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutProviderParameters struct {
+}
+
+func (*validateOpPutProviderParameters) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutProviderParameters) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutProviderParametersInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutProviderParametersInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpRegisterConnectorV2 struct {
 }
 
@@ -1485,6 +1625,26 @@ func (m *validateOpStartExportJobV2) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpStartExportJobV2Input(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStartProviderDeployment struct {
+}
+
+func (*validateOpStartProviderDeployment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartProviderDeployment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartProviderDeploymentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartProviderDeploymentInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1730,6 +1890,46 @@ func (m *validateOpUpdateOrganizationConfiguration) HandleInitialize(ctx context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateProviderDeployment struct {
+}
+
+func (*validateOpUpdateProviderDeployment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateProviderDeployment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateProviderDeploymentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateProviderDeploymentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateProviderTenant struct {
+}
+
+func (*validateOpUpdateProviderTenant) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateProviderTenant) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateProviderTenantInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateProviderTenantInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateSecurityControl struct {
 }
 
@@ -1745,6 +1945,26 @@ func (m *validateOpUpdateSecurityControl) HandleInitialize(ctx context.Context, 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateSecurityControlInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateSecurityHubV2 struct {
+}
+
+func (*validateOpUpdateSecurityHubV2) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateSecurityHubV2) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateSecurityHubV2Input)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateSecurityHubV2Input(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1870,6 +2090,14 @@ func addOpCreateMembersValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateMembers{}, middleware.After)
 }
 
+func addOpCreateProviderDeploymentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateProviderDeployment{}, middleware.After)
+}
+
+func addOpCreateProviderTenantValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateProviderTenant{}, middleware.After)
+}
+
 func addOpCreateTicketV2ValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateTicketV2{}, middleware.After)
 }
@@ -1916,6 +2144,14 @@ func addOpDeleteInvitationsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDeleteMembersValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteMembers{}, middleware.After)
+}
+
+func addOpDeleteProviderDeploymentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteProviderDeployment{}, middleware.After)
+}
+
+func addOpDeleteProviderTenantValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteProviderTenant{}, middleware.After)
 }
 
 func addOpDescribeStandardsControlsValidationMiddleware(stack *middleware.Stack) error {
@@ -2006,6 +2242,14 @@ func addOpGetMembersValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetMembers{}, middleware.After)
 }
 
+func addOpGetProviderDeploymentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetProviderDeployment{}, middleware.After)
+}
+
+func addOpGetProviderTenantValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetProviderTenant{}, middleware.After)
+}
+
 func addOpGetRecommendedPolicyV2ValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetRecommendedPolicyV2{}, middleware.After)
 }
@@ -2050,6 +2294,10 @@ func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
 }
 
+func addOpPutProviderParametersValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutProviderParameters{}, middleware.After)
+}
+
 func addOpRegisterConnectorV2ValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRegisterConnectorV2{}, middleware.After)
 }
@@ -2064,6 +2312,10 @@ func addOpStartConfigurationPolicyDisassociationValidationMiddleware(stack *midd
 
 func addOpStartExportJobV2ValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartExportJobV2{}, middleware.After)
+}
+
+func addOpStartProviderDeploymentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartProviderDeployment{}, middleware.After)
 }
 
 func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
@@ -2114,8 +2366,20 @@ func addOpUpdateOrganizationConfigurationValidationMiddleware(stack *middleware.
 	return stack.Initialize.Add(&validateOpUpdateOrganizationConfiguration{}, middleware.After)
 }
 
+func addOpUpdateProviderDeploymentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateProviderDeployment{}, middleware.After)
+}
+
+func addOpUpdateProviderTenantValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateProviderTenant{}, middleware.After)
+}
+
 func addOpUpdateSecurityControlValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateSecurityControl{}, middleware.After)
+}
+
+func addOpUpdateSecurityHubV2ValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateSecurityHubV2{}, middleware.After)
 }
 
 func addOpUpdateStandardsControlValidationMiddleware(stack *middleware.Stack) error {
@@ -2522,6 +2786,59 @@ func validateCspmProviderUpdateConfiguration(v types.CspmProviderUpdateConfigura
 	}
 }
 
+func validateDeploymentParameter(v *types.DeploymentParameter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeploymentParameter"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDeploymentParameterList(v []types.DeploymentParameter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeploymentParameterList"}
+	for i := range v {
+		if err := validateDeploymentParameter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDeploymentTargets(v *types.DeploymentTargets) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeploymentTargets"}
+	if len(v.TargetType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetType"))
+	}
+	if v.OrganizationalUnitIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OrganizationalUnitIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateExportDestination(v types.ExportDestination) error {
 	if v == nil {
 		return nil
@@ -2883,6 +3200,41 @@ func validateProviderConfiguration(v types.ProviderConfiguration) error {
 			invalidParams.AddNested("[ServiceNow]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateProviderParameter(v *types.ProviderParameter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ProviderParameter"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateProviderParameterList(v []types.ProviderParameter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ProviderParameterList"}
+	for i := range v {
+		if err := validateProviderParameter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3385,6 +3737,41 @@ func validateStatusReasonsList(v []types.StatusReason) error {
 	invalidParams := smithy.InvalidParamsError{Context: "StatusReasonsList"}
 	for i := range v {
 		if err := validateStatusReason(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTenantDataItem(v *types.TenantDataItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TenantDataItem"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTenantDataList(v []types.TenantDataItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TenantDataList"}
+	for i := range v {
+		if err := validateTenantDataItem(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
@@ -3970,6 +4357,62 @@ func validateOpCreateMembersInput(v *CreateMembersInput) error {
 	}
 }
 
+func validateOpCreateProviderDeploymentInput(v *CreateProviderDeploymentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateProviderDeploymentInput"}
+	if v.TenantId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TenantId"))
+	}
+	if v.CapabilityId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CapabilityId"))
+	}
+	if v.DeploymentTargets == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeploymentTargets"))
+	} else if v.DeploymentTargets != nil {
+		if err := validateDeploymentTargets(v.DeploymentTargets); err != nil {
+			invalidParams.AddNested("DeploymentTargets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.TargetRegions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetRegions"))
+	}
+	if v.DeploymentParameters != nil {
+		if err := validateDeploymentParameterList(v.DeploymentParameters); err != nil {
+			invalidParams.AddNested("DeploymentParameters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.InvokerRoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InvokerRoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateProviderTenantInput(v *CreateProviderTenantInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateProviderTenantInput"}
+	if v.ProductId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ProductId"))
+	}
+	if v.TenantData != nil {
+		if err := validateTenantDataList(v.TenantData); err != nil {
+			invalidParams.AddNested("TenantData", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateTicketV2Input(v *CreateTicketV2Input) error {
 	if v == nil {
 		return nil
@@ -4145,6 +4588,36 @@ func validateOpDeleteMembersInput(v *DeleteMembersInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteMembersInput"}
 	if v.AccountIds == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("AccountIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteProviderDeploymentInput(v *DeleteProviderDeploymentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteProviderDeploymentInput"}
+	if v.DeploymentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeploymentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteProviderTenantInput(v *DeleteProviderTenantInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteProviderTenantInput"}
+	if v.TenantId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TenantId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4494,6 +4967,36 @@ func validateOpGetMembersInput(v *GetMembersInput) error {
 	}
 }
 
+func validateOpGetProviderDeploymentInput(v *GetProviderDeploymentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetProviderDeploymentInput"}
+	if v.DeploymentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeploymentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetProviderTenantInput(v *GetProviderTenantInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetProviderTenantInput"}
+	if v.TenantId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TenantId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetRecommendedPolicyV2Input(v *GetRecommendedPolicyV2Input) error {
 	if v == nil {
 		return nil
@@ -4675,6 +5178,32 @@ func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	}
 }
 
+func validateOpPutProviderParametersInput(v *PutProviderParametersInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutProviderParametersInput"}
+	if v.MessageId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MessageId"))
+	}
+	if v.CustomerAccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CustomerAccountId"))
+	}
+	if len(v.ProvisioningStatus) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ProvisioningStatus"))
+	}
+	if v.ProviderParameters != nil {
+		if err := validateProviderParameterList(v.ProviderParameters); err != nil {
+			invalidParams.AddNested("ProviderParameters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpRegisterConnectorV2Input(v *RegisterConnectorV2Input) error {
 	if v == nil {
 		return nil
@@ -4744,6 +5273,21 @@ func validateOpStartExportJobV2Input(v *StartExportJobV2Input) error {
 		if err := validateExportOutput(v.OutputConfiguration); err != nil {
 			invalidParams.AddNested("OutputConfiguration", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartProviderDeploymentInput(v *StartProviderDeploymentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartProviderDeploymentInput"}
+	if v.DeploymentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeploymentId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4969,6 +5513,46 @@ func validateOpUpdateOrganizationConfigurationInput(v *UpdateOrganizationConfigu
 	}
 }
 
+func validateOpUpdateProviderDeploymentInput(v *UpdateProviderDeploymentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateProviderDeploymentInput"}
+	if v.DeploymentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeploymentId"))
+	}
+	if v.DeploymentTargets != nil {
+		if err := validateDeploymentTargets(v.DeploymentTargets); err != nil {
+			invalidParams.AddNested("DeploymentTargets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DeploymentParameters != nil {
+		if err := validateDeploymentParameterList(v.DeploymentParameters); err != nil {
+			invalidParams.AddNested("DeploymentParameters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateProviderTenantInput(v *UpdateProviderTenantInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateProviderTenantInput"}
+	if v.TenantId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TenantId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateSecurityControlInput(v *UpdateSecurityControlInput) error {
 	if v == nil {
 		return nil
@@ -4983,6 +5567,21 @@ func validateOpUpdateSecurityControlInput(v *UpdateSecurityControlInput) error {
 		if err := validateParameters(v.Parameters); err != nil {
 			invalidParams.AddNested("Parameters", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateSecurityHubV2Input(v *UpdateSecurityHubV2Input) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateSecurityHubV2Input"}
+	if len(v.SecurityHubPlan) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("SecurityHubPlan"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

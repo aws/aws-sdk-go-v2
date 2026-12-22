@@ -192,6 +192,23 @@ func TestUpdateResponseSnapshot_AssociateService(t *testing.T) {
 					},
 				},
 			},
+			NotificationPolicy: &types.NotificationPolicy{
+				Delivery: types.NotificationDeliveryStatus("ENABLED"),
+				Filter: &types.NotificationFilter{
+					Priorities: []types.NotificationFilterPriority{
+						types.NotificationFilterPriority("CRITICAL"),
+						types.NotificationFilterPriority("CRITICAL"),
+					},
+					SourceAssociationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+						types.NotificationFilterTriageOutcome("LINKED"),
+						types.NotificationFilterTriageOutcome("LINKED"),
+					},
+				},
+			},
 		},
 		Webhook: &types.GenericWebhook{
 			WebhookUrl:    ptr.String("__WebhookUrl__"),
@@ -960,6 +977,23 @@ func TestUpdateResponseSnapshot_GetAssociation(t *testing.T) {
 					},
 				},
 			},
+			NotificationPolicy: &types.NotificationPolicy{
+				Delivery: types.NotificationDeliveryStatus("ENABLED"),
+				Filter: &types.NotificationFilter{
+					Priorities: []types.NotificationFilterPriority{
+						types.NotificationFilterPriority("CRITICAL"),
+						types.NotificationFilterPriority("CRITICAL"),
+					},
+					SourceAssociationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+						types.NotificationFilterTriageOutcome("LINKED"),
+						types.NotificationFilterTriageOutcome("LINKED"),
+					},
+				},
+			},
 		},
 	}
 	proto := restjson1.New(schemas.DevOpsAgent)
@@ -1489,6 +1523,23 @@ func TestUpdateResponseSnapshot_ListAssociations(t *testing.T) {
 						},
 					},
 				},
+				NotificationPolicy: &types.NotificationPolicy{
+					Delivery: types.NotificationDeliveryStatus("ENABLED"),
+					Filter: &types.NotificationFilter{
+						Priorities: []types.NotificationFilterPriority{
+							types.NotificationFilterPriority("CRITICAL"),
+							types.NotificationFilterPriority("CRITICAL"),
+						},
+						SourceAssociationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+							types.NotificationFilterTriageOutcome("LINKED"),
+							types.NotificationFilterTriageOutcome("LINKED"),
+						},
+					},
+				},
 			},
 			{
 				AgentSpaceId:  ptr.String("__AgentSpaceId__"),
@@ -1535,6 +1586,23 @@ func TestUpdateResponseSnapshot_ListAssociations(t *testing.T) {
 									},
 								},
 							},
+						},
+					},
+				},
+				NotificationPolicy: &types.NotificationPolicy{
+					Delivery: types.NotificationDeliveryStatus("ENABLED"),
+					Filter: &types.NotificationFilter{
+						Priorities: []types.NotificationFilterPriority{
+							types.NotificationFilterPriority("CRITICAL"),
+							types.NotificationFilterPriority("CRITICAL"),
+						},
+						SourceAssociationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+							types.NotificationFilterTriageOutcome("LINKED"),
+							types.NotificationFilterTriageOutcome("LINKED"),
 						},
 					},
 				},
@@ -2453,6 +2521,23 @@ func TestUpdateResponseSnapshot_UpdateAssociation(t *testing.T) {
 								},
 							},
 						},
+					},
+				},
+			},
+			NotificationPolicy: &types.NotificationPolicy{
+				Delivery: types.NotificationDeliveryStatus("ENABLED"),
+				Filter: &types.NotificationFilter{
+					Priorities: []types.NotificationFilterPriority{
+						types.NotificationFilterPriority("CRITICAL"),
+						types.NotificationFilterPriority("CRITICAL"),
+					},
+					SourceAssociationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+						types.NotificationFilterTriageOutcome("LINKED"),
+						types.NotificationFilterTriageOutcome("LINKED"),
 					},
 				},
 			},

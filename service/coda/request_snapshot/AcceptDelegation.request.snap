@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.AcceptDelegation
+
+{"Acknowledgments":["POLICY_AND_SCOPE_REVIEWED","POLICY_AND_SCOPE_REVIEWED"],"CapabilityParameters":[{"CapabilityArn":"__CapabilityArn__","Parameters":[{"Name":"__Name__","Value":"__Value__"},{"Name":"__Name__","Value":"__Value__"}],"RoleName":"__RoleName__"},{"CapabilityArn":"__CapabilityArn__","Parameters":[{"Name":"__Name__","Value":"__Value__"},{"Name":"__Name__","Value":"__Value__"}],"RoleName":"__RoleName__"}],"ClientToken":"__ClientToken__","DelegationArn":"__DelegationArn__"}

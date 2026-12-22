@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.UntagResource
+
+{"ClientToken":"__ClientToken__","ResourceArn":"__ResourceArn__","TagKeys":["__Member__","__Member__"]}

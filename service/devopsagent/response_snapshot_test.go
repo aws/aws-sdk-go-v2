@@ -158,6 +158,23 @@ func TestCheckResponseSnapshot_AssociateService(t *testing.T) {
 					},
 				},
 			},
+			NotificationPolicy: &types.NotificationPolicy{
+				Delivery: types.NotificationDeliveryStatus("ENABLED"),
+				Filter: &types.NotificationFilter{
+					Priorities: []types.NotificationFilterPriority{
+						types.NotificationFilterPriority("CRITICAL"),
+						types.NotificationFilterPriority("CRITICAL"),
+					},
+					SourceAssociationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+						types.NotificationFilterTriageOutcome("LINKED"),
+						types.NotificationFilterTriageOutcome("LINKED"),
+					},
+				},
+			},
 		},
 		Webhook: &types.GenericWebhook{
 			WebhookUrl:    ptr.String("__WebhookUrl__"),
@@ -216,6 +233,23 @@ func TestCheckResponseSnapshot_AssociateService(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -1047,6 +1081,23 @@ func TestCheckResponseSnapshot_GetAssociation(t *testing.T) {
 					},
 				},
 			},
+			NotificationPolicy: &types.NotificationPolicy{
+				Delivery: types.NotificationDeliveryStatus("ENABLED"),
+				Filter: &types.NotificationFilter{
+					Priorities: []types.NotificationFilterPriority{
+						types.NotificationFilterPriority("CRITICAL"),
+						types.NotificationFilterPriority("CRITICAL"),
+					},
+					SourceAssociationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+						types.NotificationFilterTriageOutcome("LINKED"),
+						types.NotificationFilterTriageOutcome("LINKED"),
+					},
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAssociation.response")
@@ -1585,6 +1636,23 @@ func TestCheckResponseSnapshot_ListAssociations(t *testing.T) {
 						},
 					},
 				},
+				NotificationPolicy: &types.NotificationPolicy{
+					Delivery: types.NotificationDeliveryStatus("ENABLED"),
+					Filter: &types.NotificationFilter{
+						Priorities: []types.NotificationFilterPriority{
+							types.NotificationFilterPriority("CRITICAL"),
+							types.NotificationFilterPriority("CRITICAL"),
+						},
+						SourceAssociationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+							types.NotificationFilterTriageOutcome("LINKED"),
+							types.NotificationFilterTriageOutcome("LINKED"),
+						},
+					},
+				},
 			},
 			{
 				AgentSpaceId:  ptr.String("__AgentSpaceId__"),
@@ -1631,6 +1699,23 @@ func TestCheckResponseSnapshot_ListAssociations(t *testing.T) {
 									},
 								},
 							},
+						},
+					},
+				},
+				NotificationPolicy: &types.NotificationPolicy{
+					Delivery: types.NotificationDeliveryStatus("ENABLED"),
+					Filter: &types.NotificationFilter{
+						Priorities: []types.NotificationFilterPriority{
+							types.NotificationFilterPriority("CRITICAL"),
+							types.NotificationFilterPriority("CRITICAL"),
+						},
+						SourceAssociationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+							types.NotificationFilterTriageOutcome("LINKED"),
+							types.NotificationFilterTriageOutcome("LINKED"),
 						},
 					},
 				},
@@ -2654,6 +2739,23 @@ func TestCheckResponseSnapshot_UpdateAssociation(t *testing.T) {
 					},
 				},
 			},
+			NotificationPolicy: &types.NotificationPolicy{
+				Delivery: types.NotificationDeliveryStatus("ENABLED"),
+				Filter: &types.NotificationFilter{
+					Priorities: []types.NotificationFilterPriority{
+						types.NotificationFilterPriority("CRITICAL"),
+						types.NotificationFilterPriority("CRITICAL"),
+					},
+					SourceAssociationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+						types.NotificationFilterTriageOutcome("LINKED"),
+						types.NotificationFilterTriageOutcome("LINKED"),
+					},
+				},
+			},
 		},
 		Webhook: &types.GenericWebhook{
 			WebhookUrl:    ptr.String("__WebhookUrl__"),
@@ -2712,6 +2814,23 @@ func TestCheckResponseSnapshot_UpdateAssociation(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -3084,6 +3203,23 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3154,6 +3290,23 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3220,6 +3373,23 @@ func TestCheckResponseSnapshot_Error_ContentSizeExceededException(t *testing.T) 
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -3321,6 +3491,23 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3387,6 +3574,23 @@ func TestCheckResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -3459,6 +3663,23 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3528,6 +3749,23 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3594,6 +3832,23 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -3673,6 +3928,23 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},

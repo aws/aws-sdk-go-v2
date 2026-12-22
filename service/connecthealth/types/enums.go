@@ -2,6 +2,59 @@
 
 package types
 
+type BaseSectionName string
+
+// Enum values for BaseSectionName
+const (
+	BaseSectionNameChiefComplaint          BaseSectionName = "CHIEF_COMPLAINT"
+	BaseSectionNameHistoryOfPresentIllness BaseSectionName = "HISTORY_OF_PRESENT_ILLNESS"
+	BaseSectionNameReviewOfSystems         BaseSectionName = "REVIEW_OF_SYSTEMS"
+	BaseSectionNamePastMedicalHistory      BaseSectionName = "PAST_MEDICAL_HISTORY"
+	BaseSectionNamePastFamilyHistory       BaseSectionName = "PAST_FAMILY_HISTORY"
+	BaseSectionNamePastSocialHistory       BaseSectionName = "PAST_SOCIAL_HISTORY"
+	BaseSectionNamePhysicalExamination     BaseSectionName = "PHYSICAL_EXAMINATION"
+	BaseSectionNameDiagnosticTesting       BaseSectionName = "DIAGNOSTIC_TESTING"
+	BaseSectionNameAssessment              BaseSectionName = "ASSESSMENT"
+	BaseSectionNamePlan                    BaseSectionName = "PLAN"
+	BaseSectionNameData                    BaseSectionName = "DATA"
+	BaseSectionNameGoal                    BaseSectionName = "GOAL"
+	BaseSectionNameProgress                BaseSectionName = "PROGRESS"
+	BaseSectionNameIntervention            BaseSectionName = "INTERVENTION"
+	BaseSectionNameResponse                BaseSectionName = "RESPONSE"
+	BaseSectionNameSituation               BaseSectionName = "SITUATION"
+	BaseSectionNameBehavior                BaseSectionName = "BEHAVIOR"
+	BaseSectionNameSubjective              BaseSectionName = "SUBJECTIVE"
+	BaseSectionNameObjective               BaseSectionName = "OBJECTIVE"
+)
+
+// Values returns all known values for BaseSectionName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BaseSectionName) Values() []BaseSectionName {
+	return []BaseSectionName{
+		"CHIEF_COMPLAINT",
+		"HISTORY_OF_PRESENT_ILLNESS",
+		"REVIEW_OF_SYSTEMS",
+		"PAST_MEDICAL_HISTORY",
+		"PAST_FAMILY_HISTORY",
+		"PAST_SOCIAL_HISTORY",
+		"PHYSICAL_EXAMINATION",
+		"DIAGNOSTIC_TESTING",
+		"ASSESSMENT",
+		"PLAN",
+		"DATA",
+		"GOAL",
+		"PROGRESS",
+		"INTERVENTION",
+		"RESPONSE",
+		"SITUATION",
+		"BEHAVIOR",
+		"SUBJECTIVE",
+		"OBJECTIVE",
+	}
+}
+
 type ChecklistItemStatus string
 
 // Enum values for ChecklistItemStatus

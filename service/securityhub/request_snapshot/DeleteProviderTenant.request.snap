@@ -1,0 +1,3 @@
+DELETE /providertenants/__TenantId__?ClientToken=__ClientToken__
+
+

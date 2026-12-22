@@ -73,6 +73,13 @@ type CreateSecurityGroupInput struct {
 	// UnauthorizedOperation .
 	DryRun *bool
 
+	// The maximum number of inbound or outbound rules for the security group. Use
+	// this parameter to set a limit that differs from your quota for inbound or
+	// outbound rules per security group. The value applies separately to IPv4 inbound,
+	// IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least
+	// 1 and can't exceed your quota for security group rules per network interface.
+	MaxRules *int32
+
 	// The tags to assign to the security group.
 	TagSpecifications []types.TagSpecification
 
@@ -98,6 +105,9 @@ func (v *CreateSecurityGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GroupName != nil {
 		s.WriteString(schemas.CreateSecurityGroupRequest_GroupName, *v.GroupName)
 	}
+	if v.MaxRules != nil {
+		s.WriteInt32(schemas.CreateSecurityGroupRequest_MaxRules, *v.MaxRules)
+	}
 	if v.TagSpecifications != nil {
 		serializeTagSpecificationList(s, schemas.CreateSecurityGroupRequest_TagSpecifications, v.TagSpecifications)
 	}
@@ -110,6 +120,9 @@ type CreateSecurityGroupOutput struct {
 
 	// The ID of the security group.
 	GroupId *string
+
+	// The maximum number of inbound or outbound rules for the security group.
+	MaxRules *int32
 
 	// The security group ARN.
 	SecurityGroupArn *string
@@ -133,6 +146,9 @@ func (v *CreateSecurityGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GroupId != nil {
 		s.WriteString(schemas.CreateSecurityGroupResult_GroupId, *v.GroupId)
 	}
+	if v.MaxRules != nil {
+		s.WriteInt32(schemas.CreateSecurityGroupResult_MaxRules, *v.MaxRules)
+	}
 	if v.SecurityGroupArn != nil {
 		s.WriteString(schemas.CreateSecurityGroupResult_SecurityGroupArn, *v.SecurityGroupArn)
 	}
@@ -146,6 +162,9 @@ func (v *CreateSecurityGroupOutput) Deserialize(d smithy.ShapeDeserializer) erro
 		case schemas.CreateSecurityGroupResult_GroupId:
 			v.GroupId = new(string)
 			return d.ReadString(schemas.CreateSecurityGroupResult_GroupId, v.GroupId)
+		case schemas.CreateSecurityGroupResult_MaxRules:
+			v.MaxRules = new(int32)
+			return d.ReadInt32(schemas.CreateSecurityGroupResult_MaxRules, v.MaxRules)
 		case schemas.CreateSecurityGroupResult_SecurityGroupArn:
 			v.SecurityGroupArn = new(string)
 			return d.ReadString(schemas.CreateSecurityGroupResult_SecurityGroupArn, v.SecurityGroupArn)

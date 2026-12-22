@@ -263,7 +263,9 @@ func serializeTimestampList(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func deserializeListWithMemberNamespace(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -284,7 +286,9 @@ func deserializeListWithMemberNamespace(d smithy.ShapeDeserializer, s *smithy.Sc
 }
 
 func deserializeListWithNamespace(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -305,7 +309,9 @@ func deserializeListWithNamespace(d smithy.ShapeDeserializer, s *smithy.Schema, 
 }
 
 func deserializeRenamedListMembers(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
-	*v = make([]string, 0)
+	if *v == nil {
+		*v = make([]string, 0)
+	}
 	var vv string
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -326,7 +332,9 @@ func deserializeRenamedListMembers(d smithy.ShapeDeserializer, s *smithy.Schema,
 }
 
 func deserializeStructureList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]StructureListMember) error {
-	*v = make([]StructureListMember, 0)
+	if *v == nil {
+		*v = make([]StructureListMember, 0)
+	}
 	var vv StructureListMember
 	return smithy.ReadList(d, s, func() error {
 		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
@@ -743,7 +751,9 @@ func serializeStringMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[s
 }
 
 func deserializeFlattenedXmlMapWithXmlNameInputOutputMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
-	*v = make(map[string]string)
+	if *v == nil {
+		*v = make(map[string]string)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -764,7 +774,9 @@ func deserializeFlattenedXmlMapWithXmlNameInputOutputMap(d smithy.ShapeDeseriali
 }
 
 func deserializeFlattenedXmlMapWithXmlNamespaceOutputMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
-	*v = make(map[string]string)
+	if *v == nil {
+		*v = make(map[string]string)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -806,7 +818,9 @@ func deserializeFooPrefixHeaders(d smithy.ShapeDeserializer, s *smithy.Schema, v
 }
 
 func deserializeNestedMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]map[string]FooEnum) error {
-	*v = make(map[string]map[string]FooEnum)
+	if *v == nil {
+		*v = make(map[string]map[string]FooEnum)
+	}
 	var vv map[string]FooEnum
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
@@ -936,7 +950,9 @@ func deserializeXmlMapWithXmlNamespaceInputOutputMap(d smithy.ShapeDeserializer,
 }
 
 func deserializeFooEnumMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]FooEnum) error {
-	*v = make(map[string]FooEnum)
+	if *v == nil {
+		*v = make(map[string]FooEnum)
+	}
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
 		if isNil, err := d.ReadNil(s.MapValue()); err != nil {

@@ -78,12 +78,12 @@ type BatchUpdateCaseInput struct {
 	DomainId *string
 
 	// An array of objects, each with a fieldIdentifier and a value . You can identify
-	// each field by its ID or by its name; identifying a field by name is supported
-	// only in BatchUpdateCase . The same field values are applied to every case in the
-	// request. This field must be present, but can be an empty list when you provide
-	// the top-level title , status , or customerId parameters. Do not include title ,
-	// status , or customerId in this list; set those values only through their
-	// top-level parameters. Duplicating them in fields results in a validation error.
+	// each field by its ID or by its name. The same field values are applied to every
+	// case in the request. This field must be present, but can be an empty list when
+	// you provide the top-level title , status , or customerId parameters. Do not
+	// include title , status , or customerId in this list; set those values only
+	// through their top-level parameters. Duplicating them in fields results in a
+	// validation error.
 	//
 	// This member is required.
 	Fields []types.FieldValueInput

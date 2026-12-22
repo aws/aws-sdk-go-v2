@@ -586,9 +586,7 @@ func validateCustomTemplate(v *types.CustomTemplate) error {
 	if len(v.TemplateType) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("TemplateType"))
 	}
-	if v.TemplateInstructions == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("TemplateInstructions"))
-	} else if v.TemplateInstructions != nil {
+	if v.TemplateInstructions != nil {
 		if err := validateTemplateInstructions(v.TemplateInstructions); err != nil {
 			invalidParams.AddNested("TemplateInstructions", err.(smithy.InvalidParamsError))
 		}

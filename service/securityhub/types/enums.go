@@ -97,6 +97,25 @@ func (AssociationType) Values() []AssociationType {
 	}
 }
 
+type AutoDeploymentMode string
+
+// Enum values for AutoDeploymentMode
+const (
+	AutoDeploymentModeEnabled  AutoDeploymentMode = "ENABLED"
+	AutoDeploymentModeDisabled AutoDeploymentMode = "DISABLED"
+)
+
+// Values returns all known values for AutoDeploymentMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AutoDeploymentMode) Values() []AutoDeploymentMode {
+	return []AutoDeploymentMode{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type AutoEnableStandards string
 
 // Enum values for AutoEnableStandards
@@ -537,6 +556,60 @@ func (DateRangeUnit) Values() []DateRangeUnit {
 	}
 }
 
+type DeploymentStatus string
+
+// Enum values for DeploymentStatus
+const (
+	DeploymentStatusCapabilityProvisioningInProgress DeploymentStatus = "CAPABILITY_PROVISIONING_IN_PROGRESS"
+	DeploymentStatusCapabilityProvisioningCompleted  DeploymentStatus = "CAPABILITY_PROVISIONING_COMPLETED"
+	DeploymentStatusCapabilityProvisioningFailed     DeploymentStatus = "CAPABILITY_PROVISIONING_FAILED"
+	DeploymentStatusPendingDeployment                DeploymentStatus = "PENDING_DEPLOYMENT"
+	DeploymentStatusDeploying                        DeploymentStatus = "DEPLOYING"
+	DeploymentStatusDeployFailed                     DeploymentStatus = "DEPLOY_FAILED"
+	DeploymentStatusDeployed                         DeploymentStatus = "DEPLOYED"
+	DeploymentStatusDeleting                         DeploymentStatus = "DELETING"
+	DeploymentStatusDeleteFailed                     DeploymentStatus = "DELETE_FAILED"
+	DeploymentStatusDeleted                          DeploymentStatus = "DELETED"
+)
+
+// Values returns all known values for DeploymentStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeploymentStatus) Values() []DeploymentStatus {
+	return []DeploymentStatus{
+		"CAPABILITY_PROVISIONING_IN_PROGRESS",
+		"CAPABILITY_PROVISIONING_COMPLETED",
+		"CAPABILITY_PROVISIONING_FAILED",
+		"PENDING_DEPLOYMENT",
+		"DEPLOYING",
+		"DEPLOY_FAILED",
+		"DEPLOYED",
+		"DELETING",
+		"DELETE_FAILED",
+		"DELETED",
+	}
+}
+
+type DeploymentTargetType string
+
+// Enum values for DeploymentTargetType
+const (
+	DeploymentTargetTypeAllAccounts         DeploymentTargetType = "ALL_ACCOUNTS"
+	DeploymentTargetTypeOrganizationalUnits DeploymentTargetType = "ORGANIZATIONAL_UNITS"
+)
+
+// Values returns all known values for DeploymentTargetType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeploymentTargetType) Values() []DeploymentTargetType {
+	return []DeploymentTargetType{
+		"ALL_ACCOUNTS",
+		"ORGANIZATIONAL_UNITS",
+	}
+}
+
 type DiscoveryType string
 
 // Enum values for DiscoveryType
@@ -582,6 +655,25 @@ func (EnablementStatus) Values() []EnablementStatus {
 		"FAILED_TO_UPDATE",
 		"PENDING_DELETION",
 		"FAILED_TO_DELETE",
+	}
+}
+
+type EncryptionKeyType string
+
+// Enum values for EncryptionKeyType
+const (
+	EncryptionKeyTypeCustomerManagedKey EncryptionKeyType = "CUSTOMER_MANAGED_KEY"
+	EncryptionKeyTypeAwsOwnedKey        EncryptionKeyType = "AWS_OWNED_KEY"
+)
+
+// Values returns all known values for EncryptionKeyType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EncryptionKeyType) Values() []EncryptionKeyType {
+	return []EncryptionKeyType{
+		"CUSTOMER_MANAGED_KEY",
+		"AWS_OWNED_KEY",
 	}
 }
 
@@ -1816,6 +1908,29 @@ func (Partition) Values() []Partition {
 	}
 }
 
+type ProvisioningStatus string
+
+// Enum values for ProvisioningStatus
+const (
+	ProvisioningStatusAcknowledged ProvisioningStatus = "ACKNOWLEDGED"
+	ProvisioningStatusInProgress   ProvisioningStatus = "IN_PROGRESS"
+	ProvisioningStatusCompleted    ProvisioningStatus = "COMPLETED"
+	ProvisioningStatusFailed       ProvisioningStatus = "FAILED"
+)
+
+// Values returns all known values for ProvisioningStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ProvisioningStatus) Values() []ProvisioningStatus {
+	return []ProvisioningStatus{
+		"ACKNOWLEDGED",
+		"IN_PROGRESS",
+		"COMPLETED",
+		"FAILED",
+	}
+}
+
 type RecommendationStatus string
 
 // Enum values for RecommendationStatus
@@ -2394,6 +2509,25 @@ func (SecurityHubFeature) Values() []SecurityHubFeature {
 	}
 }
 
+type SecurityHubPlan string
+
+// Enum values for SecurityHubPlan
+const (
+	SecurityHubPlanSecurityhub           SecurityHubPlan = "SECURITYHUB"
+	SecurityHubPlanSecurityhubEssentials SecurityHubPlan = "SECURITYHUB_ESSENTIALS"
+)
+
+// Values returns all known values for SecurityHubPlan. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecurityHubPlan) Values() []SecurityHubPlan {
+	return []SecurityHubPlan{
+		"SECURITYHUB",
+		"SECURITYHUB_ESSENTIALS",
+	}
+}
+
 type SeverityLabel string
 
 // Enum values for SeverityLabel
@@ -2674,6 +2808,29 @@ func (TargetType) Values() []TargetType {
 		"ACCOUNT",
 		"ORGANIZATIONAL_UNIT",
 		"ROOT",
+	}
+}
+
+type TenantStatus string
+
+// Enum values for TenantStatus
+const (
+	TenantStatusProviderProvisioningInProgress TenantStatus = "PROVIDER_PROVISIONING_IN_PROGRESS"
+	TenantStatusProviderProvisioningCompleted  TenantStatus = "PROVIDER_PROVISIONING_COMPLETED"
+	TenantStatusProviderProvisioningFailed     TenantStatus = "PROVIDER_PROVISIONING_FAILED"
+	TenantStatusDeleted                        TenantStatus = "DELETED"
+)
+
+// Values returns all known values for TenantStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TenantStatus) Values() []TenantStatus {
+	return []TenantStatus{
+		"PROVIDER_PROVISIONING_IN_PROGRESS",
+		"PROVIDER_PROVISIONING_COMPLETED",
+		"PROVIDER_PROVISIONING_FAILED",
+		"DELETED",
 	}
 }
 

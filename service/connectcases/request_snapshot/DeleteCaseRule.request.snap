@@ -1,3 +1,3 @@
-DELETE /domains/__DomainId__/case-rules/__CaseRuleId__
+DELETE /domains/__DomainId__/case-rules/__CaseRuleId__?identifierType=ID
 
 

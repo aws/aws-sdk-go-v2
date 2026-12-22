@@ -1,0 +1,5 @@
+PUT /v2/email/vdm/recommendations/__RecommendationId__
+
+Content-Type: application/json
+
+{"Status":"ACCEPTED"}

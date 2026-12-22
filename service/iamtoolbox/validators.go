@@ -5,6 +5,7 @@ package iamtoolbox
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/iamtoolbox/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
@@ -49,12 +50,71 @@ func (m *validateOpGetRequestAuthorizationPolicy) HandleInitialize(ctx context.C
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpTestRequestAuthorizationPolicies struct {
+}
+
+func (*validateOpTestRequestAuthorizationPolicies) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpTestRequestAuthorizationPolicies) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*TestRequestAuthorizationPoliciesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpTestRequestAuthorizationPoliciesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 func addOpGetRequestAuthorizationDetailsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetRequestAuthorizationDetails{}, middleware.After)
 }
 
 func addOpGetRequestAuthorizationPolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetRequestAuthorizationPolicy{}, middleware.After)
+}
+
+func addOpTestRequestAuthorizationPoliciesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpTestRequestAuthorizationPolicies{}, middleware.After)
+}
+
+func validatePolicyOverride(v *types.PolicyOverride) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PolicyOverride"}
+	if v.PolicyUri == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyUri"))
+	}
+	if v.PolicyDocument == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyDocument"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePolicyOverrideList(v []types.PolicyOverride) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PolicyOverrideList"}
+	for i := range v {
+		if err := validatePolicyOverride(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validateOpGetRequestAuthorizationDetailsInput(v *GetRequestAuthorizationDetailsInput) error {
@@ -82,6 +142,28 @@ func validateOpGetRequestAuthorizationPolicyInput(v *GetRequestAuthorizationPoli
 	}
 	if v.PolicyUri == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PolicyUri"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpTestRequestAuthorizationPoliciesInput(v *TestRequestAuthorizationPoliciesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TestRequestAuthorizationPoliciesInput"}
+	if v.AuthorizationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AuthorizationId"))
+	}
+	if v.PolicyOverrides == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyOverrides"))
+	} else if v.PolicyOverrides != nil {
+		if err := validatePolicyOverrideList(v.PolicyOverrides); err != nil {
+			invalidParams.AddNested("PolicyOverrides", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

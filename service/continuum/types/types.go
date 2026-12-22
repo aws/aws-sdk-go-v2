@@ -470,6 +470,102 @@ func (v *CodeScanSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The historical code source selected for a finding or issue. This is provenance,
+// not the environment's current configuration. The referenced integration may have
+// been removed.
+type CodeSourceRepository struct {
+
+	// The integration that supplied this repository when its source was pinned.
+	//
+	// This member is required.
+	IntegrationId *string
+
+	// The provider that supplied this repository.
+	//
+	// This member is required.
+	Provider CodeSourceRepositoryProvider
+
+	// GitHub owner/repo, GitLab full project path, or S3 logical archive name.
+	//
+	// This member is required.
+	Repository *string
+
+	// The Build workspace directory used in workspace-qualified code paths.
+	//
+	// This member is required.
+	WorkspaceName *string
+
+	// Optional pinned GitHub or GitLab branch captured with the finding's source.
+	// Absent for S3 and for older or backfilled records whose manifest has expired or
+	// did not record a branch. Read operations never fetch the manifest.
+	Branch *string
+
+	// Optional pinned GitHub or GitLab commit captured from the verified manifest
+	// when the finding is pinned or released, then inherited by its issue. Absent for
+	// S3 and for older or backfilled records whose manifest has expired or did not
+	// record a commit. Read operations never fetch the manifest. The repository can be
+	// known even when this member is absent.
+	CommitSha *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CodeSourceRepository) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CodeSourceRepository)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CodeSourceRepository) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Branch != nil {
+		s.WriteString(schemas.CodeSourceRepository_branch, *v.Branch)
+	}
+	if v.CommitSha != nil {
+		s.WriteString(schemas.CodeSourceRepository_commitSha, *v.CommitSha)
+	}
+	if v.IntegrationId != nil {
+		s.WriteString(schemas.CodeSourceRepository_integrationId, *v.IntegrationId)
+	}
+	if v.Provider != "" {
+		s.WriteString(schemas.CodeSourceRepository_provider, string(v.Provider))
+	}
+	if v.Repository != nil {
+		s.WriteString(schemas.CodeSourceRepository_repository, *v.Repository)
+	}
+	if v.WorkspaceName != nil {
+		s.WriteString(schemas.CodeSourceRepository_workspaceName, *v.WorkspaceName)
+	}
+}
+func (v *CodeSourceRepository) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CodeSourceRepository, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CodeSourceRepository_branch:
+			v.Branch = new(string)
+			return d.ReadString(schemas.CodeSourceRepository_branch, v.Branch)
+		case schemas.CodeSourceRepository_commitSha:
+			v.CommitSha = new(string)
+			return d.ReadString(schemas.CodeSourceRepository_commitSha, v.CommitSha)
+		case schemas.CodeSourceRepository_integrationId:
+			v.IntegrationId = new(string)
+			return d.ReadString(schemas.CodeSourceRepository_integrationId, v.IntegrationId)
+		case schemas.CodeSourceRepository_provider:
+			var ev string
+			if err := d.ReadString(schemas.CodeSourceRepository_provider, &ev); err != nil {
+				return err
+			}
+			v.Provider = CodeSourceRepositoryProvider(ev)
+			return nil
+		case schemas.CodeSourceRepository_repository:
+			v.Repository = new(string)
+			return d.ReadString(schemas.CodeSourceRepository_repository, v.Repository)
+		case schemas.CodeSourceRepository_workspaceName:
+			v.WorkspaceName = new(string)
+			return d.ReadString(schemas.CodeSourceRepository_workspaceName, v.WorkspaceName)
+		}
+		return nil
+	})
+}
+
 // Collector data access configuration returned for an environment.
 type CollectorDetails struct {
 
@@ -651,8 +747,8 @@ func (v *Condition) Deserialize(d smithy.ShapeDeserializer) error {
 
 // The value of a condition. Specify exactly one member, matching the signal and
 // operator: packageIdentity for PACKAGE_IDENTITY with MATCHES, severity for
-// INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, stringValue for EQUALS
-// or NOT_EQUALS, and stringSet for IN.
+// INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, and stringSet for
+// INSPECTOR_SEVERITY with IN. No signal takes stringValue .
 //
 // The following types satisfy this interface:
 //
@@ -716,7 +812,8 @@ func (v *ConditionValueMemberStringSet) Deserialize(d smithy.ShapeDeserializer) 
 	return deserializeConditionStringSet(d, schemas.ConditionValue_stringSet, &v.Value)
 }
 
-// A single value, for the EQUALS and NOT_EQUALS operators.
+// A single string value. No signal accepts it, so a condition that sets
+// stringValue returns ValidationException . For one severity, use severity .
 type ConditionValueMemberStringValue struct {
 	Value string
 
@@ -1846,9 +1943,9 @@ type FindingSummary struct {
 	SourceFindingId *string
 
 	// The lifecycle status of a finding as it moves through Continuum's processing
-	// pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is
-	// promoted into a separate Issue (not yet implemented), which owns the subsequent
-	// remediation lifecycle; the finding's own status does not change after that.
+	// pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED
+	// finding is associated with an issue, which owns the subsequent remediation
+	// lifecycle. The finding's own status doesn't change after that.
 	//
 	// This member is required.
 	Status FindingStatus
@@ -1897,6 +1994,13 @@ type FindingSummary struct {
 
 	// The identifier of the scan Run.
 	ScanRunId *string
+
+	// The historical repository or archive this item came from. Absent when source
+	// lineage is not yet pinned, or when older records cannot be resolved. Absence
+	// means unknown, not the currently configured repository. An issue carries its
+	// primary finding's source; all sourced members must have compatible repository
+	// provenance.
+	SourceRepository *CodeSourceRepository
 
 	// The status Message.
 	StatusMessage *string
@@ -1961,6 +2065,11 @@ func (v *FindingSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.SourceFindingId != nil {
 		s.WriteString(schemas.FindingSummary_sourceFindingId, *v.SourceFindingId)
+	}
+	if v.SourceRepository != nil {
+		s.WriteStruct(schemas.FindingSummary_sourceRepository)
+		v.SourceRepository.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.FindingSummary_status, string(v.Status))
@@ -2044,6 +2153,9 @@ func (v *FindingSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FindingSummary_sourceFindingId:
 			v.SourceFindingId = new(string)
 			return d.ReadString(schemas.FindingSummary_sourceFindingId, v.SourceFindingId)
+		case schemas.FindingSummary_sourceRepository:
+			v.SourceRepository = &CodeSourceRepository{}
+			return v.SourceRepository.Deserialize(d)
 		case schemas.FindingSummary_status:
 			var ev string
 			if err := d.ReadString(schemas.FindingSummary_status, &ev); err != nil {
@@ -2459,12 +2571,22 @@ func (v *GitHubAuthorizationConfiguration) Deserialize(d smithy.ShapeDeserialize
 	})
 }
 
-// Configuration for a GitHub.com integration using the OAuth authorization code
-// flow.
+// Configuration for a GitHub.com integration. Authorize it with either an OAuth
+// authorization code or an organization owner's access token.
 type GitHubConfiguration struct {
 
-	// OAuth authorization used to establish the integration. Required on create; not
-	// returned on read operations.
+	// A GitHub access token used to establish the integration in place of
+	// authorization . Set exactly one of authorization and accessToken . Requires
+	// organizationName . Write-only; not stored or returned after creation.
+	//
+	// Use a fine-grained personal access token that an owner of the GitHub
+	// organization created, with read access to Organization Administration. The
+	// Continuum GitHub App must be installed on the organization.
+	AccessToken *string
+
+	// OAuth authorization used to establish the integration. Optional when accessToken
+	// is set. Set exactly one of authorization and accessToken . Not returned on read
+	// operations.
 	Authorization *GitHubAuthorizationConfiguration
 
 	// Optional name of the GitHub organization to associate with the integration. If
@@ -2482,6 +2604,9 @@ func (v *GitHubConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GitHubConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessToken != nil {
+		s.WriteString(schemas.GitHubConfiguration_accessToken, *v.AccessToken)
+	}
 	if v.Authorization != nil {
 		s.WriteStruct(schemas.GitHubConfiguration_authorization)
 		v.Authorization.SerializeMembers(s)
@@ -2494,6 +2619,9 @@ func (v *GitHubConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *GitHubConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GitHubConfiguration, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GitHubConfiguration_accessToken:
+			v.AccessToken = new(string)
+			return d.ReadString(schemas.GitHubConfiguration_accessToken, v.AccessToken)
 		case schemas.GitHubConfiguration_authorization:
 			v.Authorization = &GitHubAuthorizationConfiguration{}
 			return v.Authorization.Deserialize(d)
@@ -3331,6 +3459,13 @@ type IssueSummary struct {
 	// The severity.
 	Severity IssueSeverity
 
+	// The historical repository or archive this item came from. Absent when source
+	// lineage is not yet pinned, or when older records cannot be resolved. Absence
+	// means unknown, not the currently configured repository. An issue carries its
+	// primary finding's source; all sourced members must have compatible repository
+	// provenance.
+	SourceRepository *CodeSourceRepository
+
 	// The status Message.
 	StatusMessage *string
 
@@ -3370,6 +3505,11 @@ func (v *IssueSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Severity != "" {
 		s.WriteString(schemas.IssueSummary_severity, string(v.Severity))
+	}
+	if v.SourceRepository != nil {
+		s.WriteStruct(schemas.IssueSummary_sourceRepository)
+		v.SourceRepository.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.IssueSummary_status, string(v.Status))
@@ -3419,6 +3559,9 @@ func (v *IssueSummary) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Severity = IssueSeverity(ev)
 			return nil
+		case schemas.IssueSummary_sourceRepository:
+			v.SourceRepository = &CodeSourceRepository{}
+			return v.SourceRepository.Deserialize(d)
 		case schemas.IssueSummary_status:
 			var ev string
 			if err := d.ReadString(schemas.IssueSummary_status, &ev); err != nil {
@@ -8809,8 +8952,8 @@ type ProviderConfiguration interface {
 	isProviderConfiguration()
 }
 
-// Configuration for a GitHub.com integration using the OAuth authorization code
-// flow.
+// Configuration for a GitHub.com integration. Authorize it with either an OAuth
+// authorization code or an organization owner's access token.
 type ProviderConfigurationMemberGithub struct {
 	Value GitHubConfiguration
 

@@ -469,7 +469,7 @@ var eNTJn,
 	egyhH, eEGgF, efF3s,
 	ecBvZ, ewdyr, eqvSD,
 	e9Eph, erlQh, efmAW, epmbd, e67Yc, e1WBm,
-	ePwaG, eoX9g,
+	ePwaG, eoX9g, exdiM, eVxxa, ePAQ9,
 	eqKNZ, eTrI4, egIwk, eWecZ, eCYAQ,
 	eguXu, emIM6, eBl7U, ebdm1, eNu9S,
 	enrFW, eyCh1, eCZTM, eMate, eD0y6, edmzB, ehPwM, eJw5C,
@@ -2036,7 +2036,7 @@ var mYqNT = l(&sxwbW)
 var mgyhH = l(&sEGgF, &sfF3s)
 var mcBvZ = l(&swdyr, &sqvSD)
 var m9Eph = l(&srlQh, &sfmAW, &spmbd, &s67Yc, &s1WBm)
-var mPwaG = l(&soX9g)
+var mPwaG = l(&soX9g, &sxdiM, &sVxxa, &sPAQ9)
 var mqKNZ = l(&sTrI4, &sgIwk, &sWecZ, &sCYAQ)
 var mguXu = l(&smIM6, &sBl7U, &sbdm1, &sNu9S)
 var mnrFW = l(&syCh1, &sCZTM, &sMate, &sD0y6, &sdmzB, &shPwM, &sJw5C)
@@ -4128,6 +4128,9 @@ var s67Yc = f("infrastructureOptimization", &i2gSS, &m2gSS, nil, kT, &e67Yc)
 var s1WBm = f("autoRepairConfiguration", &iFo5C, &mFo5C, nil, kT, &e1WBm)
 var sPwaG = s(&iPwaG, &mPwaG, nil, kT, &ePwaG)
 var soX9g = f("storageSizeGiB", &igcwo, nil, nil, ki, &eoX9g)
+var sxdiM = f("volumeType", &iLdlk, nil, nil, ks, &exdiM)
+var sVxxa = f("iops", &iwf9F, nil, nil, ki, &eVxxa)
+var sPAQ9 = f("throughputMiBps", &iwf9F, nil, nil, ki, &ePAQ9)
 var sqKNZ = s(&iqKNZ, &mqKNZ, nil, kT, &eqKNZ)
 var sTrI4 = f("arn", &iLdlk, nil, nil, ks, &eTrI4)
 var sgIwk = f("status", &iyubG, &myubG, nil, ke, &egIwk)
@@ -7697,6 +7700,9 @@ var ManagedInstancesProvider_autoRepairConfiguration = &s1WBm
 
 var ManagedInstancesStorageConfiguration = &sPwaG
 var ManagedInstancesStorageConfiguration_storageSizeGiB = &soX9g
+var ManagedInstancesStorageConfiguration_volumeType = &sxdiM
+var ManagedInstancesStorageConfiguration_iops = &sVxxa
+var ManagedInstancesStorageConfiguration_throughputMiBps = &sPAQ9
 
 var ManagedListener = &sqKNZ
 var ManagedListener_arn = &sTrI4

@@ -806,9 +806,13 @@ func TestCheckRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 			Constraints: []types.AIRecommendationConstraint{
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 			},
 		},
@@ -827,6 +831,44 @@ func TestCheckRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ClusterConfig: &types.AIRecommendationClusterConfig{
+				ClusterArn:        ptr.String("__ClusterArn__"),
+				Namespace:         ptr.String("__Namespace__"),
+				QueueName:         ptr.String("__QueueName__"),
+				PriorityClassName: ptr.String("__PriorityClassName__"),
+				ComputeAllowance: &types.AIRecommendationComputeAllowance{
+					NodeLimits: []types.AIRecommendationNodeLimit{
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+					},
+				},
+			},
+			ResourceLimits: &types.AIRecommendationResourceLimits{
+				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -8828,6 +8870,9 @@ func TestCheckRequestSnapshot_CreatePartnerApp(t *testing.T) {
 						"__Member__",
 					},
 				},
+			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
 			},
 		},
 		IdcConfig: &types.IdcConfigInput{
@@ -23729,6 +23774,9 @@ func TestCheckRequestSnapshot_UpdatePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		IdcConfig: &types.IdcConfigInput{
 			InstanceArn: ptr.String("__InstanceArn__"),
@@ -25334,9 +25382,13 @@ func TestUpdateRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 			Constraints: []types.AIRecommendationConstraint{
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 			},
 		},
@@ -25355,6 +25407,44 @@ func TestUpdateRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ClusterConfig: &types.AIRecommendationClusterConfig{
+				ClusterArn:        ptr.String("__ClusterArn__"),
+				Namespace:         ptr.String("__Namespace__"),
+				QueueName:         ptr.String("__QueueName__"),
+				PriorityClassName: ptr.String("__PriorityClassName__"),
+				ComputeAllowance: &types.AIRecommendationComputeAllowance{
+					NodeLimits: []types.AIRecommendationNodeLimit{
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+					},
+				},
+			},
+			ResourceLimits: &types.AIRecommendationResourceLimits{
+				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -33356,6 +33446,9 @@ func TestUpdateRequestSnapshot_CreatePartnerApp(t *testing.T) {
 						"__Member__",
 					},
 				},
+			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
 			},
 		},
 		IdcConfig: &types.IdcConfigInput{
@@ -48256,6 +48349,9 @@ func TestUpdateRequestSnapshot_UpdatePartnerApp(t *testing.T) {
 						"__Member__",
 					},
 				},
+			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
 			},
 		},
 		IdcConfig: &types.IdcConfigInput{

@@ -53,6 +53,11 @@ type UpdateAssociationInput struct {
 	// Enabled capabilities for this association.
 	Capabilities map[string]types.CapabilityConfiguration
 
+	// The notification policy to set on the association. It replaces the stored
+	// policy: a policy without delivery turns notifications on, and one without filter
+	// removes the filter. If you omit this field, the stored policy doesn't change.
+	NotificationPolicy *types.NotificationPolicy
+
 	noSmithyDocumentSerde
 }
 
@@ -74,6 +79,11 @@ func (v *UpdateAssociationInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Configuration != nil {
 		serializeServiceConfiguration(s, schemas.UpdateAssociationInput_configuration, v.Configuration)
+	}
+	if v.NotificationPolicy != nil {
+		s.WriteStruct(schemas.UpdateAssociationInput_notificationPolicy)
+		v.NotificationPolicy.SerializeMembers(s)
+		s.CloseStruct()
 	}
 }
 

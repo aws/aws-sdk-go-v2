@@ -392,14 +392,323 @@ func (v *AmazonMachineImageSecurityGroup) Deserialize(d smithy.ShapeDeserializer
 	})
 }
 
+// Describes one way that you can access the endpoints of an API fulfillment
+// option: by registering with the seller, or by paying per request.
+//
+// The following types satisfy this interface:
+//
+//	ApiAccessConfigurationMemberAgenticCommerce
+//	ApiAccessConfigurationMemberRegistrationWithSeller
+type ApiAccessConfiguration interface {
+	isApiAccessConfiguration()
+}
+
+// Your agent pays for each request through a supported payment protocol. You
+// don't register with the seller or use credentials that the seller issues.
+type ApiAccessConfigurationMemberAgenticCommerce struct {
+	Value ApiAgenticCommerceConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ApiAccessConfigurationMemberAgenticCommerce) isApiAccessConfiguration() {}
+func (v *ApiAccessConfigurationMemberAgenticCommerce) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiAccessConfiguration_agenticCommerce)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ApiAccessConfigurationMemberAgenticCommerce) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// You register with the seller and call the endpoints with credentials that the
+// seller issues.
+type ApiAccessConfigurationMemberRegistrationWithSeller struct {
+	Value ApiRegistrationWithSellerConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ApiAccessConfigurationMemberRegistrationWithSeller) isApiAccessConfiguration() {}
+func (v *ApiAccessConfigurationMemberRegistrationWithSeller) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiAccessConfiguration_registrationWithSeller)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ApiAccessConfigurationMemberRegistrationWithSeller) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Describes how your agent interacts with the endpoints of this fulfillment
+// option.
+type ApiAgenticCommerceConfiguration struct {
+
+	// The payment protocols that the endpoints of this fulfillment option accept.
+	//
+	// This member is required.
+	PaymentProtocols []ApiPaymentProtocol
+
+	// The public key that verifies the seller's signed payment quotes.
+	//
+	// This member is required.
+	PublicKeySource ApiPublicKeySource
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiAgenticCommerceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiAgenticCommerceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiAgenticCommerceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PaymentProtocols != nil {
+		serializeApiPaymentProtocolList(s, schemas.ApiAgenticCommerceConfiguration_paymentProtocols, v.PaymentProtocols)
+	}
+	if v.PublicKeySource != nil {
+		serializeApiPublicKeySource(s, schemas.ApiAgenticCommerceConfiguration_publicKeySource, v.PublicKeySource)
+	}
+}
+func (v *ApiAgenticCommerceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiAgenticCommerceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiAgenticCommerceConfiguration_paymentProtocols:
+			return deserializeApiPaymentProtocolList(d, schemas.ApiAgenticCommerceConfiguration_paymentProtocols, &v.PaymentProtocols)
+		case schemas.ApiAgenticCommerceConfiguration_publicKeySource:
+			return deserializeApiPublicKeySource(d, schemas.ApiAgenticCommerceConfiguration_publicKeySource, &v.PublicKeySource)
+		}
+		return nil
+	})
+}
+
+// Contains information about an endpoint through which you access an API
+// fulfillment option, including its URL, authorization types, integration
+// protocols, and schemas.
+type ApiEndpoint struct {
+
+	// The authorization types supported by this endpoint.
+	AuthorizationTypes []ApiAuthorizationType
+
+	// A description of this endpoint.
+	Description *string
+
+	// The behavior of this endpoint, which determines whether the URL is static or
+	// contains placeholder variables.
+	EndpointType ApiEndpointType
+
+	// The URL of this endpoint. It can include Request for Comments (RFC) 6570 Level
+	// 1 placeholders when endpointType is DYNAMIC .
+	EndpointUrl *string
+
+	// The parameters that define placeholder variables in a dynamic endpoint URL.
+	// Required when endpointType is DYNAMIC .
+	EndpointUrlParameters []ApiEndpointUrlParameter
+
+	// A seller-provided, free-form description of the estimated cost of a request to
+	// this endpoint.
+	EstimatedCostDescription *string
+
+	// The integration protocols supported by this endpoint.
+	IntegrationProtocols []ApiIntegrationProtocol
+
+	// The name of this endpoint.
+	Name *string
+
+	// The schemas describing this endpoint.
+	Schemas []ApiEndpointSchema
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizationTypes != nil {
+		serializeApiAuthorizationTypeList(s, schemas.ApiEndpoint_authorizationTypes, v.AuthorizationTypes)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ApiEndpoint_description, *v.Description)
+	}
+	if v.EndpointType != "" {
+		s.WriteString(schemas.ApiEndpoint_endpointType, string(v.EndpointType))
+	}
+	if v.EndpointUrl != nil {
+		s.WriteString(schemas.ApiEndpoint_endpointUrl, *v.EndpointUrl)
+	}
+	if v.EndpointUrlParameters != nil {
+		serializeApiEndpointUrlParameterList(s, schemas.ApiEndpoint_endpointUrlParameters, v.EndpointUrlParameters)
+	}
+	if v.EstimatedCostDescription != nil {
+		s.WriteString(schemas.ApiEndpoint_estimatedCostDescription, *v.EstimatedCostDescription)
+	}
+	if v.IntegrationProtocols != nil {
+		serializeApiIntegrationProtocolList(s, schemas.ApiEndpoint_integrationProtocols, v.IntegrationProtocols)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ApiEndpoint_name, *v.Name)
+	}
+	if v.Schemas != nil {
+		serializeApiEndpointSchemaList(s, schemas.ApiEndpoint_schemas, v.Schemas)
+	}
+}
+func (v *ApiEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiEndpoint_authorizationTypes:
+			return deserializeApiAuthorizationTypeList(d, schemas.ApiEndpoint_authorizationTypes, &v.AuthorizationTypes)
+		case schemas.ApiEndpoint_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ApiEndpoint_description, v.Description)
+		case schemas.ApiEndpoint_endpointType:
+			var ev string
+			if err := d.ReadString(schemas.ApiEndpoint_endpointType, &ev); err != nil {
+				return err
+			}
+			v.EndpointType = ApiEndpointType(ev)
+			return nil
+		case schemas.ApiEndpoint_endpointUrl:
+			v.EndpointUrl = new(string)
+			return d.ReadString(schemas.ApiEndpoint_endpointUrl, v.EndpointUrl)
+		case schemas.ApiEndpoint_endpointUrlParameters:
+			return deserializeApiEndpointUrlParameterList(d, schemas.ApiEndpoint_endpointUrlParameters, &v.EndpointUrlParameters)
+		case schemas.ApiEndpoint_estimatedCostDescription:
+			v.EstimatedCostDescription = new(string)
+			return d.ReadString(schemas.ApiEndpoint_estimatedCostDescription, v.EstimatedCostDescription)
+		case schemas.ApiEndpoint_integrationProtocols:
+			return deserializeApiIntegrationProtocolList(d, schemas.ApiEndpoint_integrationProtocols, &v.IntegrationProtocols)
+		case schemas.ApiEndpoint_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ApiEndpoint_name, v.Name)
+		case schemas.ApiEndpoint_schemas:
+			return deserializeApiEndpointSchemaList(d, schemas.ApiEndpoint_schemas, &v.Schemas)
+		}
+		return nil
+	})
+}
+
+// Contains information about a schema, such as its type and URL, that describes
+// the shape of data exchanged with an endpoint.
+type ApiEndpointSchema struct {
+
+	// The schema type.
+	//
+	// This member is required.
+	EndpointSchemaType ApiEndpointSchemaType
+
+	// The URL of the schema.
+	//
+	// This member is required.
+	SchemaUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiEndpointSchema) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiEndpointSchema)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiEndpointSchema) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndpointSchemaType != "" {
+		s.WriteString(schemas.ApiEndpointSchema_endpointSchemaType, string(v.EndpointSchemaType))
+	}
+	if v.SchemaUrl != nil {
+		s.WriteString(schemas.ApiEndpointSchema_schemaUrl, *v.SchemaUrl)
+	}
+}
+func (v *ApiEndpointSchema) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiEndpointSchema, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiEndpointSchema_endpointSchemaType:
+			var ev string
+			if err := d.ReadString(schemas.ApiEndpointSchema_endpointSchemaType, &ev); err != nil {
+				return err
+			}
+			v.EndpointSchemaType = ApiEndpointSchemaType(ev)
+			return nil
+		case schemas.ApiEndpointSchema_schemaUrl:
+			v.SchemaUrl = new(string)
+			return d.ReadString(schemas.ApiEndpointSchema_schemaUrl, v.SchemaUrl)
+		}
+		return nil
+	})
+}
+
+// A parameter that defines a placeholder variable in a dynamic endpoint URL.
+type ApiEndpointUrlParameter struct {
+
+	// The name of the parameter. Must match a placeholder in the endpoint URL.
+	//
+	// This member is required.
+	Name *string
+
+	// The default value for the parameter if you do not provide one.
+	DefaultValue *string
+
+	// A human-readable description of the parameter.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiEndpointUrlParameter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiEndpointUrlParameter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiEndpointUrlParameter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultValue != nil {
+		s.WriteString(schemas.ApiEndpointUrlParameter_defaultValue, *v.DefaultValue)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ApiEndpointUrlParameter_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ApiEndpointUrlParameter_name, *v.Name)
+	}
+}
+func (v *ApiEndpointUrlParameter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiEndpointUrlParameter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiEndpointUrlParameter_defaultValue:
+			v.DefaultValue = new(string)
+			return d.ReadString(schemas.ApiEndpointUrlParameter_defaultValue, v.DefaultValue)
+		case schemas.ApiEndpointUrlParameter_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ApiEndpointUrlParameter_description, v.Description)
+		case schemas.ApiEndpointUrlParameter_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ApiEndpointUrlParameter_name, v.Name)
+		}
+		return nil
+	})
+}
+
 // Describes an API-based fulfillment option, where you access the product through
 // an API integration.
 type ApiFulfillmentOption struct {
+
+	// The ways that you can access this fulfillment option.
+	//
+	// This member is required.
+	AccessModels []ApiAccessConfiguration
 
 	// The AWS services supported by this API integration.
 	//
 	// This member is required.
 	AwsSupportedServices []AwsSupportedService
+
+	// The endpoints for this API fulfillment option.
+	//
+	// This member is required.
+	Endpoints []ApiEndpoint
 
 	// A human-readable name for the fulfillment option type.
 	//
@@ -416,6 +725,15 @@ type ApiFulfillmentOption struct {
 	// This member is required.
 	FulfillmentOptionType FulfillmentOptionType
 
+	// The type of API, such as an agent, an MCP server, or a knowledge base.
+	ApiType ApiType
+
+	// The date and time when the fulfillment option became available.
+	AvailableFromTime *time.Time
+
+	// Specifies whether the fulfillment option supports Quick Launch.
+	QuickLaunch ApiQuickLaunchStatus
+
 	// Instructions on how to integrate with and use this API.
 	UsageInstructions *string
 
@@ -429,8 +747,20 @@ func (v *ApiFulfillmentOption) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ApiFulfillmentOption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessModels != nil {
+		serializeApiAccessConfigurationList(s, schemas.ApiFulfillmentOption_accessModels, v.AccessModels)
+	}
+	if v.ApiType != "" {
+		s.WriteString(schemas.ApiFulfillmentOption_apiType, string(v.ApiType))
+	}
+	if v.AvailableFromTime != nil {
+		s.WriteTime(schemas.ApiFulfillmentOption_availableFromTime, *v.AvailableFromTime)
+	}
 	if v.AwsSupportedServices != nil {
 		serializeAwsSupportedServiceList(s, schemas.ApiFulfillmentOption_awsSupportedServices, v.AwsSupportedServices)
+	}
+	if v.Endpoints != nil {
+		serializeApiEndpointList(s, schemas.ApiFulfillmentOption_endpoints, v.Endpoints)
 	}
 	if v.FulfillmentOptionDisplayName != nil {
 		s.WriteString(schemas.ApiFulfillmentOption_fulfillmentOptionDisplayName, *v.FulfillmentOptionDisplayName)
@@ -441,6 +771,9 @@ func (v *ApiFulfillmentOption) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FulfillmentOptionType != "" {
 		s.WriteString(schemas.ApiFulfillmentOption_fulfillmentOptionType, string(v.FulfillmentOptionType))
 	}
+	if v.QuickLaunch != "" {
+		s.WriteString(schemas.ApiFulfillmentOption_quickLaunch, string(v.QuickLaunch))
+	}
 	if v.UsageInstructions != nil {
 		s.WriteString(schemas.ApiFulfillmentOption_usageInstructions, *v.UsageInstructions)
 	}
@@ -448,8 +781,22 @@ func (v *ApiFulfillmentOption) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *ApiFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ApiFulfillmentOption, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ApiFulfillmentOption_accessModels:
+			return deserializeApiAccessConfigurationList(d, schemas.ApiFulfillmentOption_accessModels, &v.AccessModels)
+		case schemas.ApiFulfillmentOption_apiType:
+			var ev string
+			if err := d.ReadString(schemas.ApiFulfillmentOption_apiType, &ev); err != nil {
+				return err
+			}
+			v.ApiType = ApiType(ev)
+			return nil
+		case schemas.ApiFulfillmentOption_availableFromTime:
+			v.AvailableFromTime = new(time.Time)
+			return d.ReadTime(schemas.ApiFulfillmentOption_availableFromTime, v.AvailableFromTime)
 		case schemas.ApiFulfillmentOption_awsSupportedServices:
 			return deserializeAwsSupportedServiceList(d, schemas.ApiFulfillmentOption_awsSupportedServices, &v.AwsSupportedServices)
+		case schemas.ApiFulfillmentOption_endpoints:
+			return deserializeApiEndpointList(d, schemas.ApiFulfillmentOption_endpoints, &v.Endpoints)
 		case schemas.ApiFulfillmentOption_fulfillmentOptionDisplayName:
 			v.FulfillmentOptionDisplayName = new(string)
 			return d.ReadString(schemas.ApiFulfillmentOption_fulfillmentOptionDisplayName, v.FulfillmentOptionDisplayName)
@@ -463,9 +810,223 @@ func (v *ApiFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.FulfillmentOptionType = FulfillmentOptionType(ev)
 			return nil
+		case schemas.ApiFulfillmentOption_quickLaunch:
+			var ev string
+			if err := d.ReadString(schemas.ApiFulfillmentOption_quickLaunch, &ev); err != nil {
+				return err
+			}
+			v.QuickLaunch = ApiQuickLaunchStatus(ev)
+			return nil
 		case schemas.ApiFulfillmentOption_usageInstructions:
 			v.UsageInstructions = new(string)
 			return d.ReadString(schemas.ApiFulfillmentOption_usageInstructions, v.UsageInstructions)
+		}
+		return nil
+	})
+}
+
+// An integration protocol supported by an endpoint.
+type ApiIntegrationProtocol struct {
+
+	// The protocol type.
+	//
+	// This member is required.
+	IntegrationProtocolType ApiIntegrationProtocolType
+
+	// The instructions for using this protocol with the endpoint.
+	//
+	// This member is required.
+	UsageInstructions *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiIntegrationProtocol) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiIntegrationProtocol)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiIntegrationProtocol) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IntegrationProtocolType != "" {
+		s.WriteString(schemas.ApiIntegrationProtocol_integrationProtocolType, string(v.IntegrationProtocolType))
+	}
+	if v.UsageInstructions != nil {
+		s.WriteString(schemas.ApiIntegrationProtocol_usageInstructions, *v.UsageInstructions)
+	}
+}
+func (v *ApiIntegrationProtocol) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiIntegrationProtocol, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiIntegrationProtocol_integrationProtocolType:
+			var ev string
+			if err := d.ReadString(schemas.ApiIntegrationProtocol_integrationProtocolType, &ev); err != nil {
+				return err
+			}
+			v.IntegrationProtocolType = ApiIntegrationProtocolType(ev)
+			return nil
+		case schemas.ApiIntegrationProtocol_usageInstructions:
+			v.UsageInstructions = new(string)
+			return d.ReadString(schemas.ApiIntegrationProtocol_usageInstructions, v.UsageInstructions)
+		}
+		return nil
+	})
+}
+
+// Describes a JSON Web Key Set (JWKS) that the seller hosts to publish the public
+// key for its signed payment quotes.
+type ApiJwksKeySource struct {
+
+	// The HTTPS URL of the seller's JSON Web Key Set.
+	//
+	// This member is required.
+	JwksUri *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiJwksKeySource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiJwksKeySource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiJwksKeySource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JwksUri != nil {
+		s.WriteString(schemas.ApiJwksKeySource_jwksUri, *v.JwksUri)
+	}
+}
+func (v *ApiJwksKeySource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiJwksKeySource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiJwksKeySource_jwksUri:
+			v.JwksUri = new(string)
+			return d.ReadString(schemas.ApiJwksKeySource_jwksUri, v.JwksUri)
+		}
+		return nil
+	})
+}
+
+// Describes an AWS KMS key in the seller's AWS account that signs the seller's
+// payment quotes.
+type ApiKmsKeySource struct {
+
+	// The ARN of the AWS KMS alias that identifies the seller's signing key.
+	//
+	// This member is required.
+	AliasArn *string
+
+	// The ARN of the IAM role in the seller's AWS account.
+	//
+	// This member is required.
+	RoleArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiKmsKeySource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiKmsKeySource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiKmsKeySource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AliasArn != nil {
+		s.WriteString(schemas.ApiKmsKeySource_aliasArn, *v.AliasArn)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.ApiKmsKeySource_roleArn, *v.RoleArn)
+	}
+}
+func (v *ApiKmsKeySource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiKmsKeySource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiKmsKeySource_aliasArn:
+			v.AliasArn = new(string)
+			return d.ReadString(schemas.ApiKmsKeySource_aliasArn, v.AliasArn)
+		case schemas.ApiKmsKeySource_roleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.ApiKmsKeySource_roleArn, v.RoleArn)
+		}
+		return nil
+	})
+}
+
+// Identifies the seller's public key that verifies the seller's signed payment
+// quotes.
+//
+// The following types satisfy this interface:
+//
+//	ApiPublicKeySourceMemberJwksKeySource
+//	ApiPublicKeySourceMemberKmsKeySource
+type ApiPublicKeySource interface {
+	isApiPublicKeySource()
+}
+
+// The public key is published in a JSON Web Key Set (JWKS) that the seller hosts.
+type ApiPublicKeySourceMemberJwksKeySource struct {
+	Value ApiJwksKeySource
+
+	noSmithyDocumentSerde
+}
+
+func (*ApiPublicKeySourceMemberJwksKeySource) isApiPublicKeySource() {}
+func (v *ApiPublicKeySourceMemberJwksKeySource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiPublicKeySource_jwksKeySource)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ApiPublicKeySourceMemberJwksKeySource) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The key pair is held in AWS Key Management Service (AWS KMS) in the seller's
+// AWS account.
+type ApiPublicKeySourceMemberKmsKeySource struct {
+	Value ApiKmsKeySource
+
+	noSmithyDocumentSerde
+}
+
+func (*ApiPublicKeySourceMemberKmsKeySource) isApiPublicKeySource() {}
+func (v *ApiPublicKeySourceMemberKmsKeySource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiPublicKeySource_kmsKeySource)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ApiPublicKeySourceMemberKmsKeySource) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Describes how you register with the seller to access the endpoints of an API
+// fulfillment option.
+type ApiRegistrationWithSellerConfiguration struct {
+
+	// The URL of the seller's software registration landing page.
+	//
+	// This member is required.
+	FulfillmentUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiRegistrationWithSellerConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiRegistrationWithSellerConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiRegistrationWithSellerConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FulfillmentUrl != nil {
+		s.WriteString(schemas.ApiRegistrationWithSellerConfiguration_fulfillmentUrl, *v.FulfillmentUrl)
+	}
+}
+func (v *ApiRegistrationWithSellerConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiRegistrationWithSellerConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiRegistrationWithSellerConfiguration_fulfillmentUrl:
+			v.FulfillmentUrl = new(string)
+			return d.ReadString(schemas.ApiRegistrationWithSellerConfiguration_fulfillmentUrl, v.FulfillmentUrl)
 		}
 		return nil
 	})
@@ -598,6 +1159,157 @@ func (v *AwsVpcSseConnectFulfillmentOption) Deserialize(d smithy.ShapeDeserializ
 		case schemas.AwsVpcSseConnectFulfillmentOption_usageInstructions:
 			v.UsageInstructions = new(string)
 			return d.ReadString(schemas.AwsVpcSseConnectFulfillmentOption_usageInstructions, v.UsageInstructions)
+		}
+		return nil
+	})
+}
+
+// A failure for one ID requested in a batch operation. Match each error to its
+// request entry by identifier , not by position in the list.
+type BatchGetError struct {
+
+	// The category of the failure.
+	//
+	// This member is required.
+	Code BatchGetErrorCode
+
+	// The ID from the request entry that failed.
+	//
+	// This member is required.
+	Identifier *string
+
+	// A human-readable description of the failure.
+	//
+	// This member is required.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchGetError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.BatchGetError_code, string(v.Code))
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.BatchGetError_identifier, *v.Identifier)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.BatchGetError_message, *v.Message)
+	}
+}
+func (v *BatchGetError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetError_code:
+			var ev string
+			if err := d.ReadString(schemas.BatchGetError_code, &ev); err != nil {
+				return err
+			}
+			v.Code = BatchGetErrorCode(ev)
+			return nil
+		case schemas.BatchGetError_identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.BatchGetError_identifier, v.Identifier)
+		case schemas.BatchGetError_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchGetError_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// A request to retrieve one offer. It takes the same fields as the GetOffer input.
+type BatchGetOfferRequestEntry struct {
+
+	// The unique identifier of the offer to retrieve.
+	//
+	// This member is required.
+	OfferId *string
+
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
+	Locale *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchGetOfferRequestEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetOfferRequestEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetOfferRequestEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Locale != nil {
+		s.WriteString(schemas.BatchGetOfferRequestEntry_locale, *v.Locale)
+	}
+	if v.OfferId != nil {
+		s.WriteString(schemas.BatchGetOfferRequestEntry_offerId, *v.OfferId)
+	}
+}
+func (v *BatchGetOfferRequestEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetOfferRequestEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetOfferRequestEntry_locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.BatchGetOfferRequestEntry_locale, v.Locale)
+		case schemas.BatchGetOfferRequestEntry_offerId:
+			v.OfferId = new(string)
+			return d.ReadString(schemas.BatchGetOfferRequestEntry_offerId, v.OfferId)
+		}
+		return nil
+	})
+}
+
+// A request to retrieve one product. It takes the same fields as the GetProduct
+// input.
+type BatchGetProductRequestEntry struct {
+
+	// The unique identifier of the product to retrieve.
+	//
+	// This member is required.
+	ProductId *string
+
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
+	Locale *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchGetProductRequestEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchGetProductRequestEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchGetProductRequestEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Locale != nil {
+		s.WriteString(schemas.BatchGetProductRequestEntry_locale, *v.Locale)
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.BatchGetProductRequestEntry_productId, *v.ProductId)
+	}
+}
+func (v *BatchGetProductRequestEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchGetProductRequestEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchGetProductRequestEntry_locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.BatchGetProductRequestEntry_locale, v.Locale)
+		case schemas.BatchGetProductRequestEntry_productId:
+			v.ProductId = new(string)
+			return d.ReadString(schemas.BatchGetProductRequestEntry_productId, v.ProductId)
 		}
 		return nil
 	})
@@ -1052,6 +1764,78 @@ func (v *CloudFormationFulfillmentOption) Deserialize(d smithy.ShapeDeserializer
 		case schemas.CloudFormationFulfillmentOption_usageInstructions:
 			v.UsageInstructions = new(string)
 			return d.ReadString(schemas.CloudFormationFulfillmentOption_usageInstructions, v.UsageInstructions)
+		}
+		return nil
+	})
+}
+
+// Describes a commitment term that provides the total pre-tax amount that the
+// buyer commits to spend over the duration of the agreement.
+type CommitmentTerm struct {
+
+	// Defines the currency for the prices in this term.
+	//
+	// This member is required.
+	CurrencyCode *string
+
+	// The unique identifier of the term.
+	//
+	// This member is required.
+	Id *string
+
+	// The total amount committed for the duration of the agreement, before tax, in
+	// the currency given by currencyCode .
+	//
+	// This member is required.
+	TotalAmount *string
+
+	// The category of the term.
+	//
+	// This member is required.
+	Type TermType
+
+	noSmithyDocumentSerde
+}
+
+func (v *CommitmentTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CommitmentTerm)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CommitmentTerm) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrencyCode != nil {
+		s.WriteString(schemas.CommitmentTerm_currencyCode, *v.CurrencyCode)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CommitmentTerm_id, *v.Id)
+	}
+	if v.TotalAmount != nil {
+		s.WriteString(schemas.CommitmentTerm_totalAmount, *v.TotalAmount)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CommitmentTerm_type, string(v.Type))
+	}
+}
+func (v *CommitmentTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CommitmentTerm, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CommitmentTerm_currencyCode:
+			v.CurrencyCode = new(string)
+			return d.ReadString(schemas.CommitmentTerm_currencyCode, v.CurrencyCode)
+		case schemas.CommitmentTerm_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CommitmentTerm_id, v.Id)
+		case schemas.CommitmentTerm_totalAmount:
+			v.TotalAmount = new(string)
+			return d.ReadString(schemas.CommitmentTerm_totalAmount, v.TotalAmount)
+		case schemas.CommitmentTerm_type:
+			var ev string
+			if err := d.ReadString(schemas.CommitmentTerm_type, &ev); err != nil {
+				return err
+			}
+			v.Type = TermType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -1613,6 +2397,61 @@ func (v *DataExchangeFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) 
 	})
 }
 
+// The discount for one dimension.
+type DimensionDiscount struct {
+
+	// The key of the dimension that the discount applies to.
+	//
+	// This member is required.
+	DimensionKey *string
+
+	// The discount percentage, from 0.00 to 100.00 , with up to two decimal places.
+	//
+	// This member is required.
+	DiscountPercentage *string
+
+	// The human-readable name of the dimension.
+	//
+	// This member is required.
+	DisplayName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DimensionDiscount) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DimensionDiscount)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DimensionDiscount) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DimensionKey != nil {
+		s.WriteString(schemas.DimensionDiscount_dimensionKey, *v.DimensionKey)
+	}
+	if v.DiscountPercentage != nil {
+		s.WriteString(schemas.DimensionDiscount_discountPercentage, *v.DiscountPercentage)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.DimensionDiscount_displayName, *v.DisplayName)
+	}
+}
+func (v *DimensionDiscount) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DimensionDiscount, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DimensionDiscount_dimensionKey:
+			v.DimensionKey = new(string)
+			return d.ReadString(schemas.DimensionDiscount_dimensionKey, v.DimensionKey)
+		case schemas.DimensionDiscount_discountPercentage:
+			v.DiscountPercentage = new(string)
+			return d.ReadString(schemas.DimensionDiscount_discountPercentage, v.DiscountPercentage)
+		case schemas.DimensionDiscount_displayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.DimensionDiscount_displayName, v.DisplayName)
+		}
+		return nil
+	})
+}
+
 // A label that groups or categorizes pricing dimensions, such as by region or
 // SageMaker option.
 type DimensionLabel struct {
@@ -1670,6 +2509,200 @@ func (v *DimensionLabel) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DimensionLabel_labelValue:
 			v.LabelValue = new(string)
 			return d.ReadString(schemas.DimensionLabel_labelValue, v.LabelValue)
+		}
+		return nil
+	})
+}
+
+// The scope of a discount rule.
+type DiscountAppliesTo struct {
+
+	// The products that the discount rule applies to.
+	//
+	// This member is required.
+	Products []DiscountProduct
+
+	noSmithyDocumentSerde
+}
+
+func (v *DiscountAppliesTo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DiscountAppliesTo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DiscountAppliesTo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Products != nil {
+		serializeProductList(s, schemas.DiscountAppliesTo_products, v.Products)
+	}
+}
+func (v *DiscountAppliesTo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DiscountAppliesTo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DiscountAppliesTo_products:
+			return deserializeProductList(d, schemas.DiscountAppliesTo_products, &v.Products)
+		}
+		return nil
+	})
+}
+
+// Defines a discount pricing term.
+type DiscountPricingTerm struct {
+
+	// The discount rules for this term.
+	//
+	// This member is required.
+	Discounts []DiscountRule
+
+	// The unique identifier of the term.
+	//
+	// This member is required.
+	Id *string
+
+	// The category of the term.
+	//
+	// This member is required.
+	Type TermType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DiscountPricingTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DiscountPricingTerm)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DiscountPricingTerm) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Discounts != nil {
+		serializeDiscountRuleList(s, schemas.DiscountPricingTerm_discounts, v.Discounts)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DiscountPricingTerm_id, *v.Id)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.DiscountPricingTerm_type, string(v.Type))
+	}
+}
+func (v *DiscountPricingTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DiscountPricingTerm, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DiscountPricingTerm_discounts:
+			return deserializeDiscountRuleList(d, schemas.DiscountPricingTerm_discounts, &v.Discounts)
+		case schemas.DiscountPricingTerm_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DiscountPricingTerm_id, v.Id)
+		case schemas.DiscountPricingTerm_type:
+			var ev string
+			if err := d.ReadString(schemas.DiscountPricingTerm_type, &ev); err != nil {
+				return err
+			}
+			v.Type = TermType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A product that a discount rule applies to.
+type DiscountProduct struct {
+
+	// The unique identifier of the product.
+	//
+	// This member is required.
+	Id *string
+
+	// The display name of the product.
+	//
+	// This member is required.
+	ProductName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DiscountProduct) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DiscountProduct)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DiscountProduct) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.DiscountProduct_id, *v.Id)
+	}
+	if v.ProductName != nil {
+		s.WriteString(schemas.DiscountProduct_productName, *v.ProductName)
+	}
+}
+func (v *DiscountProduct) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DiscountProduct, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DiscountProduct_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DiscountProduct_id, v.Id)
+		case schemas.DiscountProduct_productName:
+			v.ProductName = new(string)
+			return d.ReadString(schemas.DiscountProduct_productName, v.ProductName)
+		}
+		return nil
+	})
+}
+
+// A discount rule that applies per-dimension discounts to a set of products.
+type DiscountRule struct {
+
+	// The products that the discount rule applies to.
+	//
+	// This member is required.
+	AppliesTo *DiscountAppliesTo
+
+	// The discount percentage for each dimension that the rule covers.
+	//
+	// This member is required.
+	DimensionDiscounts []DimensionDiscount
+
+	// Indicates whether price protection is enabled for this discount rule.
+	//
+	// This member is required.
+	PriceProtection PriceProtection
+
+	noSmithyDocumentSerde
+}
+
+func (v *DiscountRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DiscountRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DiscountRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AppliesTo != nil {
+		s.WriteStruct(schemas.DiscountRule_appliesTo)
+		v.AppliesTo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DimensionDiscounts != nil {
+		serializeDimensionDiscountList(s, schemas.DiscountRule_dimensionDiscounts, v.DimensionDiscounts)
+	}
+	if v.PriceProtection != "" {
+		s.WriteString(schemas.DiscountRule_priceProtection, string(v.PriceProtection))
+	}
+}
+func (v *DiscountRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DiscountRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DiscountRule_appliesTo:
+			v.AppliesTo = &DiscountAppliesTo{}
+			return v.AppliesTo.Deserialize(d)
+		case schemas.DiscountRule_dimensionDiscounts:
+			return deserializeDimensionDiscountList(d, schemas.DiscountRule_dimensionDiscounts, &v.DimensionDiscounts)
+		case schemas.DiscountRule_priceProtection:
+			var ev string
+			if err := d.ReadString(schemas.DiscountRule_priceProtection, &ev); err != nil {
+				return err
+			}
+			v.PriceProtection = PriceProtection(ev)
+			return nil
 		}
 		return nil
 	})
@@ -2672,6 +3705,391 @@ func (v *FulfillmentOptionSummary) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
+// Information about an offer. It has the same fields as the GetOffer output.
+type GetOfferResult struct {
+
+	// An encoded string that you pass when you accept the terms and create an
+	// agreement.
+	//
+	// This member is required.
+	AgreementProposalId *string
+
+	// The products and offer sets associated with this offer.
+	//
+	// This member is required.
+	AssociatedEntities []OfferAssociatedEntity
+
+	// Badges indicating special attributes of the offer, such as private pricing,
+	// future-dated, or replacement offer.
+	//
+	// This member is required.
+	Badges []PurchaseOptionBadge
+
+	// The name of the catalog that the offer belongs to.
+	//
+	// This member is required.
+	Catalog *string
+
+	// The unique identifier of the offer.
+	//
+	// This member is required.
+	OfferId *string
+
+	// The pricing model that determines how you are charged, such as usage-based,
+	// contract, Bring Your Own License (BYOL), or free.
+	//
+	// This member is required.
+	PricingModel *PricingModel
+
+	// The entity responsible for selling the product under this offer.
+	//
+	// This member is required.
+	SellerOfRecord *SellerInformation
+
+	// The identifier of the existing agreement that this offer would amend.
+	AmendmentAgreementId *string
+
+	// The date and time when the offer became available to you.
+	AvailableFromTime *time.Time
+
+	// The date and time until which you can procure the offer. This value is null for
+	// offers that never expire.
+	ExpirationTime *time.Time
+
+	// The locale of the returned content. This value indicates whether the response
+	// contains content in the requested locale or fell back to the default locale. See
+	// Locale for details.
+	Locale *string
+
+	// The display name of the offer. The seller provides this free-form text.
+	OfferName *string
+
+	// The identifier of the existing agreement that this offer would replace.
+	ReplacementAgreementId *string
+
+	// Compliance documents provided by the seller.
+	SellerComplianceDocuments map[string][]SellerComplianceDocument
+
+	noSmithyDocumentSerde
+}
+
+func (v *GetOfferResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOfferResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOfferResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgreementProposalId != nil {
+		s.WriteString(schemas.GetOfferResult_agreementProposalId, *v.AgreementProposalId)
+	}
+	if v.AmendmentAgreementId != nil {
+		s.WriteString(schemas.GetOfferResult_amendmentAgreementId, *v.AmendmentAgreementId)
+	}
+	if v.AssociatedEntities != nil {
+		serializeOfferAssociatedEntityList(s, schemas.GetOfferResult_associatedEntities, v.AssociatedEntities)
+	}
+	if v.AvailableFromTime != nil {
+		s.WriteTime(schemas.GetOfferResult_availableFromTime, *v.AvailableFromTime)
+	}
+	if v.Badges != nil {
+		serializePurchaseOptionBadgeList(s, schemas.GetOfferResult_badges, v.Badges)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.GetOfferResult_catalog, *v.Catalog)
+	}
+	if v.ExpirationTime != nil {
+		s.WriteTime(schemas.GetOfferResult_expirationTime, *v.ExpirationTime)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.GetOfferResult_locale, *v.Locale)
+	}
+	if v.OfferId != nil {
+		s.WriteString(schemas.GetOfferResult_offerId, *v.OfferId)
+	}
+	if v.OfferName != nil {
+		s.WriteString(schemas.GetOfferResult_offerName, *v.OfferName)
+	}
+	if v.PricingModel != nil {
+		s.WriteStruct(schemas.GetOfferResult_pricingModel)
+		v.PricingModel.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReplacementAgreementId != nil {
+		s.WriteString(schemas.GetOfferResult_replacementAgreementId, *v.ReplacementAgreementId)
+	}
+	if v.SellerComplianceDocuments != nil {
+		serializeSellerComplianceDocumentMap(s, schemas.GetOfferResult_sellerComplianceDocuments, v.SellerComplianceDocuments)
+	}
+	if v.SellerOfRecord != nil {
+		s.WriteStruct(schemas.GetOfferResult_sellerOfRecord)
+		v.SellerOfRecord.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetOfferResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetOfferResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetOfferResult_agreementProposalId:
+			v.AgreementProposalId = new(string)
+			return d.ReadString(schemas.GetOfferResult_agreementProposalId, v.AgreementProposalId)
+		case schemas.GetOfferResult_amendmentAgreementId:
+			v.AmendmentAgreementId = new(string)
+			return d.ReadString(schemas.GetOfferResult_amendmentAgreementId, v.AmendmentAgreementId)
+		case schemas.GetOfferResult_associatedEntities:
+			return deserializeOfferAssociatedEntityList(d, schemas.GetOfferResult_associatedEntities, &v.AssociatedEntities)
+		case schemas.GetOfferResult_availableFromTime:
+			v.AvailableFromTime = new(time.Time)
+			return d.ReadTime(schemas.GetOfferResult_availableFromTime, v.AvailableFromTime)
+		case schemas.GetOfferResult_badges:
+			return deserializePurchaseOptionBadgeList(d, schemas.GetOfferResult_badges, &v.Badges)
+		case schemas.GetOfferResult_catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.GetOfferResult_catalog, v.Catalog)
+		case schemas.GetOfferResult_expirationTime:
+			v.ExpirationTime = new(time.Time)
+			return d.ReadTime(schemas.GetOfferResult_expirationTime, v.ExpirationTime)
+		case schemas.GetOfferResult_locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.GetOfferResult_locale, v.Locale)
+		case schemas.GetOfferResult_offerId:
+			v.OfferId = new(string)
+			return d.ReadString(schemas.GetOfferResult_offerId, v.OfferId)
+		case schemas.GetOfferResult_offerName:
+			v.OfferName = new(string)
+			return d.ReadString(schemas.GetOfferResult_offerName, v.OfferName)
+		case schemas.GetOfferResult_pricingModel:
+			v.PricingModel = &PricingModel{}
+			return v.PricingModel.Deserialize(d)
+		case schemas.GetOfferResult_replacementAgreementId:
+			v.ReplacementAgreementId = new(string)
+			return d.ReadString(schemas.GetOfferResult_replacementAgreementId, v.ReplacementAgreementId)
+		case schemas.GetOfferResult_sellerComplianceDocuments:
+			return deserializeSellerComplianceDocumentMap(d, schemas.GetOfferResult_sellerComplianceDocuments, &v.SellerComplianceDocuments)
+		case schemas.GetOfferResult_sellerOfRecord:
+			v.SellerOfRecord = &SellerInformation{}
+			return v.SellerOfRecord.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Information about a product. It has the same fields as the GetProduct output.
+type GetProductResult struct {
+
+	// The name of the catalog that the product belongs to.
+	//
+	// This member is required.
+	Catalog *string
+
+	// The categories that classify this product into logical groups.
+	//
+	// This member is required.
+	Categories []Category
+
+	// Specifies whether the product is deployed on AWS infrastructure.
+	//
+	// This member is required.
+	DeployedOnAws DeployedOnAwsStatus
+
+	// A summary of fulfillment options available for deploying or accessing the
+	// product, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or
+	// Container.
+	//
+	// This member is required.
+	FulfillmentOptionSummaries []FulfillmentOptionSummary
+
+	// A list of key features that the product offers to customers.
+	//
+	// This member is required.
+	Highlights []string
+
+	// The default listing identifier associated with the product.
+	//
+	// This member is required.
+	ListingId *string
+
+	// The URL of the logo thumbnail image for the product.
+	//
+	// This member is required.
+	LogoThumbnailUrl *string
+
+	// A detailed description of what the product does, in paragraph format.
+	//
+	// This member is required.
+	LongDescription *string
+
+	// The entity who manufactured the product.
+	//
+	// This member is required.
+	Manufacturer *SellerInformation
+
+	// The unique identifier of the product.
+	//
+	// This member is required.
+	ProductId *string
+
+	// The human-readable display name of the product.
+	//
+	// This member is required.
+	ProductName *string
+
+	// Embedded promotional media provided by the creator of the product, such as
+	// images and videos.
+	//
+	// This member is required.
+	PromotionalMedia []PromotionalMedia
+
+	// Indicators describing purchase characteristics of this product, such as whether
+	// you can subscribe to it or use it without a subscription. The list is empty when
+	// no special purchase conditions apply.
+	//
+	// This member is required.
+	PurchaseIndicators []PurchaseIndicator
+
+	// Resources that provide further information about using the product or
+	// requesting support, such as documentation links, support contacts, and usage
+	// instructions.
+	//
+	// This member is required.
+	Resources []Resource
+
+	// The engagement options available to you, such as buying now, requesting a
+	// private offer, or requesting a demo.
+	//
+	// This member is required.
+	SellerEngagements []SellerEngagement
+
+	// A 1–3 sentence summary describing the key aspects of the product.
+	//
+	// This member is required.
+	ShortDescription *string
+
+	// The locale of the returned content. This value indicates whether the response
+	// contains content in the requested locale or fell back to the default locale. See
+	// Locale for details.
+	Locale *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *GetProductResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetProductResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetProductResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Catalog != nil {
+		s.WriteString(schemas.GetProductResult_catalog, *v.Catalog)
+	}
+	if v.Categories != nil {
+		serializeCategoryList(s, schemas.GetProductResult_categories, v.Categories)
+	}
+	if v.DeployedOnAws != "" {
+		s.WriteString(schemas.GetProductResult_deployedOnAws, string(v.DeployedOnAws))
+	}
+	if v.FulfillmentOptionSummaries != nil {
+		serializeFulfillmentOptionSummaryList(s, schemas.GetProductResult_fulfillmentOptionSummaries, v.FulfillmentOptionSummaries)
+	}
+	if v.Highlights != nil {
+		serializeHighlightList(s, schemas.GetProductResult_highlights, v.Highlights)
+	}
+	if v.ListingId != nil {
+		s.WriteString(schemas.GetProductResult_listingId, *v.ListingId)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.GetProductResult_locale, *v.Locale)
+	}
+	if v.LogoThumbnailUrl != nil {
+		s.WriteString(schemas.GetProductResult_logoThumbnailUrl, *v.LogoThumbnailUrl)
+	}
+	if v.LongDescription != nil {
+		s.WriteString(schemas.GetProductResult_longDescription, *v.LongDescription)
+	}
+	if v.Manufacturer != nil {
+		s.WriteStruct(schemas.GetProductResult_manufacturer)
+		v.Manufacturer.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.GetProductResult_productId, *v.ProductId)
+	}
+	if v.ProductName != nil {
+		s.WriteString(schemas.GetProductResult_productName, *v.ProductName)
+	}
+	if v.PromotionalMedia != nil {
+		serializePromotionalMediaList(s, schemas.GetProductResult_promotionalMedia, v.PromotionalMedia)
+	}
+	if v.PurchaseIndicators != nil {
+		serializePurchaseIndicatorList(s, schemas.GetProductResult_purchaseIndicators, v.PurchaseIndicators)
+	}
+	if v.Resources != nil {
+		serializeResourceList(s, schemas.GetProductResult_resources, v.Resources)
+	}
+	if v.SellerEngagements != nil {
+		serializeSellerEngagementList(s, schemas.GetProductResult_sellerEngagements, v.SellerEngagements)
+	}
+	if v.ShortDescription != nil {
+		s.WriteString(schemas.GetProductResult_shortDescription, *v.ShortDescription)
+	}
+}
+func (v *GetProductResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetProductResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetProductResult_catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.GetProductResult_catalog, v.Catalog)
+		case schemas.GetProductResult_categories:
+			return deserializeCategoryList(d, schemas.GetProductResult_categories, &v.Categories)
+		case schemas.GetProductResult_deployedOnAws:
+			var ev string
+			if err := d.ReadString(schemas.GetProductResult_deployedOnAws, &ev); err != nil {
+				return err
+			}
+			v.DeployedOnAws = DeployedOnAwsStatus(ev)
+			return nil
+		case schemas.GetProductResult_fulfillmentOptionSummaries:
+			return deserializeFulfillmentOptionSummaryList(d, schemas.GetProductResult_fulfillmentOptionSummaries, &v.FulfillmentOptionSummaries)
+		case schemas.GetProductResult_highlights:
+			return deserializeHighlightList(d, schemas.GetProductResult_highlights, &v.Highlights)
+		case schemas.GetProductResult_listingId:
+			v.ListingId = new(string)
+			return d.ReadString(schemas.GetProductResult_listingId, v.ListingId)
+		case schemas.GetProductResult_locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.GetProductResult_locale, v.Locale)
+		case schemas.GetProductResult_logoThumbnailUrl:
+			v.LogoThumbnailUrl = new(string)
+			return d.ReadString(schemas.GetProductResult_logoThumbnailUrl, v.LogoThumbnailUrl)
+		case schemas.GetProductResult_longDescription:
+			v.LongDescription = new(string)
+			return d.ReadString(schemas.GetProductResult_longDescription, v.LongDescription)
+		case schemas.GetProductResult_manufacturer:
+			v.Manufacturer = &SellerInformation{}
+			return v.Manufacturer.Deserialize(d)
+		case schemas.GetProductResult_productId:
+			v.ProductId = new(string)
+			return d.ReadString(schemas.GetProductResult_productId, v.ProductId)
+		case schemas.GetProductResult_productName:
+			v.ProductName = new(string)
+			return d.ReadString(schemas.GetProductResult_productName, v.ProductName)
+		case schemas.GetProductResult_promotionalMedia:
+			return deserializePromotionalMediaList(d, schemas.GetProductResult_promotionalMedia, &v.PromotionalMedia)
+		case schemas.GetProductResult_purchaseIndicators:
+			return deserializePurchaseIndicatorList(d, schemas.GetProductResult_purchaseIndicators, &v.PurchaseIndicators)
+		case schemas.GetProductResult_resources:
+			return deserializeResourceList(d, schemas.GetProductResult_resources, &v.Resources)
+		case schemas.GetProductResult_sellerEngagements:
+			return deserializeSellerEngagementList(d, schemas.GetProductResult_sellerEngagements, &v.SellerEngagements)
+		case schemas.GetProductResult_shortDescription:
+			v.ShortDescription = new(string)
+			return d.ReadString(schemas.GetProductResult_shortDescription, v.ShortDescription)
+		}
+		return nil
+	})
+}
+
 // An entitlement that you receive as part of a pricing term.
 type GrantItem struct {
 
@@ -3355,6 +4773,9 @@ type ListingSummary struct {
 	// studies with ListListingAttributes .
 	CaseStudiesSummary *CaseStudiesSummary
 
+	// The payment protocols that the listing supports.
+	PaymentProtocols []PaymentProtocol
+
 	// The seller engagement options available for this listing, such as buying now,
 	// requesting a private offer, or requesting a demo.
 	SellerEngagements []SellerEngagement
@@ -3405,6 +4826,9 @@ func (v *ListingSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.LogoThumbnailUrl != nil {
 		s.WriteString(schemas.ListingSummary_logoThumbnailUrl, *v.LogoThumbnailUrl)
+	}
+	if v.PaymentProtocols != nil {
+		serializePaymentProtocolList(s, schemas.ListingSummary_paymentProtocols, v.PaymentProtocols)
 	}
 	if v.PricingModels != nil {
 		serializePricingModelList(s, schemas.ListingSummary_pricingModels, v.PricingModels)
@@ -3465,6 +4889,8 @@ func (v *ListingSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ListingSummary_logoThumbnailUrl:
 			v.LogoThumbnailUrl = new(string)
 			return d.ReadString(schemas.ListingSummary_logoThumbnailUrl, v.LogoThumbnailUrl)
+		case schemas.ListingSummary_paymentProtocols:
+			return deserializePaymentProtocolList(d, schemas.ListingSummary_paymentProtocols, &v.PaymentProtocols)
 		case schemas.ListingSummary_pricingModels:
 			return deserializePricingModelList(d, schemas.ListingSummary_pricingModels, &v.PricingModels)
 		case schemas.ListingSummary_pricingUnits:
@@ -3787,6 +5213,7 @@ func (v *OfferSetInformation) Deserialize(d smithy.ShapeDeserializer) error {
 // The following types satisfy this interface:
 //
 //	OfferTermMemberByolPricingTerm
+//	OfferTermMemberCommitmentTerm
 //	OfferTermMemberConfigurableUpfrontPricingTerm
 //	OfferTermMemberFixedUpfrontPricingTerm
 //	OfferTermMemberFreeTrialPricingTerm
@@ -3818,6 +5245,24 @@ func (v *OfferTermMemberByolPricingTerm) Serialize(s smithy.ShapeSerializer) {
 	s.CloseStruct()
 }
 func (v *OfferTermMemberByolPricingTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Describes a commitment term that provides the total pre-tax amount that the
+// buyer commits to spend over the duration of the agreement.
+type OfferTermMemberCommitmentTerm struct {
+	Value CommitmentTerm
+
+	noSmithyDocumentSerde
+}
+
+func (*OfferTermMemberCommitmentTerm) isOfferTerm() {}
+func (v *OfferTermMemberCommitmentTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OfferTerm_commitmentTerm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *OfferTermMemberCommitmentTerm) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -4030,6 +5475,54 @@ func (v *OfferTermMemberVariablePaymentTerm) Serialize(s smithy.ShapeSerializer)
 }
 func (v *OfferTermMemberVariablePaymentTerm) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
+}
+
+// A payment protocol that a listing supports.
+type PaymentProtocol struct {
+
+	// The human-readable name of the payment protocol.
+	//
+	// This member is required.
+	DisplayName *string
+
+	// The machine-readable value of the payment protocol.
+	//
+	// This member is required.
+	PaymentProtocolType PaymentProtocolType
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentProtocol) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentProtocol)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentProtocol) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DisplayName != nil {
+		s.WriteString(schemas.PaymentProtocol_displayName, *v.DisplayName)
+	}
+	if v.PaymentProtocolType != "" {
+		s.WriteString(schemas.PaymentProtocol_paymentProtocolType, string(v.PaymentProtocolType))
+	}
+}
+func (v *PaymentProtocol) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentProtocol, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentProtocol_displayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.PaymentProtocol_displayName, v.DisplayName)
+		case schemas.PaymentProtocol_paymentProtocolType:
+			var ev string
+			if err := d.ReadString(schemas.PaymentProtocol_paymentProtocolType, &ev); err != nil {
+				return err
+			}
+			v.PaymentProtocolType = PaymentProtocolType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A single installment entry in the renewal payment schedule.
@@ -4397,6 +5890,70 @@ func (v *PricingUnit) Deserialize(d smithy.ShapeDeserializer) error {
 		}
 		return nil
 	})
+}
+
+// A term attached to a principal offer. Each element contains exactly one term
+// type, such as a discount pricing term, validity term, or legal term.
+//
+// The following types satisfy this interface:
+//
+//	PrincipalOfferTermMemberDiscountPricingTerm
+//	PrincipalOfferTermMemberLegalTerm
+//	PrincipalOfferTermMemberValidityTerm
+type PrincipalOfferTerm interface {
+	isPrincipalOfferTerm()
+}
+
+// A discount pricing term defining per-product, per-dimension discount
+// percentages.
+type PrincipalOfferTermMemberDiscountPricingTerm struct {
+	Value DiscountPricingTerm
+
+	noSmithyDocumentSerde
+}
+
+func (*PrincipalOfferTermMemberDiscountPricingTerm) isPrincipalOfferTerm() {}
+func (v *PrincipalOfferTermMemberDiscountPricingTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferTerm_discountPricingTerm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PrincipalOfferTermMemberDiscountPricingTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A legal term containing documents proposed to you.
+type PrincipalOfferTermMemberLegalTerm struct {
+	Value LegalTerm
+
+	noSmithyDocumentSerde
+}
+
+func (*PrincipalOfferTermMemberLegalTerm) isPrincipalOfferTerm() {}
+func (v *PrincipalOfferTermMemberLegalTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferTerm_legalTerm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PrincipalOfferTermMemberLegalTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A validity term specifying the duration or date range of the agreement.
+type PrincipalOfferTermMemberValidityTerm struct {
+	Value ValidityTerm
+
+	noSmithyDocumentSerde
+}
+
+func (*PrincipalOfferTermMemberValidityTerm) isPrincipalOfferTerm() {}
+func (v *PrincipalOfferTermMemberValidityTerm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrincipalOfferTerm_validityTerm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PrincipalOfferTermMemberValidityTerm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Summary information about a product, including the identifier, name, and
@@ -4848,7 +6405,7 @@ type PurchaseOptionFilter struct {
 	//
 	// PRODUCT_ID Filters by product.
 	//
-	// PURCHASE_OPTION_TYPE Filters by offer or offer set.
+	// PURCHASE_OPTION_TYPE Filters by offer, offer set, or principal offer.
 	//
 	// SELLER_OF_RECORD_PROFILE_ID Filters by seller.
 	//
@@ -4866,8 +6423,8 @@ type PurchaseOptionFilter struct {
 	//
 	// PRODUCT_ID One or more product identifiers to filter by.
 	//
-	// PURCHASE_OPTION_TYPE One or more purchase option types to filter by: OFFER or
-	// OFFERSET .
+	// PURCHASE_OPTION_TYPE One or more purchase option types to filter by: OFFER ,
+	// OFFERSET , or PRINCIPAL_OFFER .
 	//
 	// SELLER_OF_RECORD_PROFILE_ID One or more seller profile identifiers to filter by.
 	//
@@ -4913,11 +6470,12 @@ func (v *PurchaseOptionFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Summary information about a purchase option (offer or offer set) available to
-// you, including the seller, badges, and associated products.
+// Summary information about a purchase option (offer, offer set, or principal
+// offer) available to you, including the seller and badges.
 type PurchaseOptionSummary struct {
 
-	// The products, offers, and offer sets associated with this purchase option.
+	// The products, offers, and offer sets associated with this purchase option. For
+	// PRINCIPAL_OFFER purchase options, this list is empty.
 	//
 	// This member is required.
 	AssociatedEntities []PurchaseOptionAssociatedEntity
@@ -4937,6 +6495,8 @@ type PurchaseOptionSummary struct {
 	// OFFER An offer for a single product.
 	//
 	// OFFERSET An offer set that bundles offers for several products.
+	//
+	// PRINCIPAL_OFFER An offer whose terms apply across multiple products.
 	//
 	// This member is required.
 	PurchaseOptionType PurchaseOptionType
@@ -6286,6 +7846,9 @@ type SearchFilter struct {
 	//
 	// NUMBER_OF_PRODUCTS SINGLE_PRODUCT or MULTI_PRODUCT . Matches single-product
 	// listings or multi-product solutions.
+	//
+	// PAYMENT_PROTOCOL One or more PaymentProtocolType values, such as X402 . Matches
+	// listings that support those payment protocols.
 	//
 	// PRICING_MODEL One or more of BYOL , CONTRACT , FREE , and USAGE . Matches
 	// listings with offers that use those pricing models.
@@ -7917,10 +9480,13 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
+func (*UnknownUnionMember) isApiAccessConfiguration()  {}
+func (*UnknownUnionMember) isApiPublicKeySource()      {}
 func (*UnknownUnionMember) isFulfillmentOption()       {}
 func (*UnknownUnionMember) isListingAttributeResults() {}
 func (*UnknownUnionMember) isOfferTerm()               {}
 func (*UnknownUnionMember) isPriceIncrease()           {}
+func (*UnknownUnionMember) isPrincipalOfferTerm()      {}
 func (*UnknownUnionMember) isPromotionalMedia()        {}
 func (*UnknownUnionMember) isSaasDeploymentTemplate()  {}
 func (*UnknownUnionMember) isSpecializationDetail()    {}

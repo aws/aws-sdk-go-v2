@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"DnsProvider":"__DnsProvider__","SetupRecords":{"Bimi":{"Outcome":"INCLUDED","Reason":"EXISTING_RECORD"},"Dkim":{"Outcome":"INCLUDED","Reason":"EXISTING_RECORD"},"Dmarc":{"Outcome":"INCLUDED","Reason":"EXISTING_RECORD"},"MailFrom":{"Outcome":"INCLUDED","Reason":"EXISTING_RECORD"},"Tracking":{"Outcome":"INCLUDED","Reason":"EXISTING_RECORD"}},"SetupUrl":"__SetupUrl__"}

@@ -123,10 +123,6 @@ type CreateResolverEndpointInput struct {
 
 	// The Amazon Resource Name (ARN) of the Outpost. If you specify this, you must
 	// also specify a value for the PreferredInstanceType .
-	//
-	// Resolver endpoints on Outposts are supported on first-generation Outposts only.
-	// Inbound and outbound Resolver endpoints aren't supported on second-generation
-	// Outposts.
 	OutpostArn *string
 
 	// The instance type. If you specify this, you must also specify a value for the

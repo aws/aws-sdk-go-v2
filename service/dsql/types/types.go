@@ -332,18 +332,50 @@ func (v *MetricGroupResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Defines the structure for multi-Region cluster configurations, containing the
-// witness region and linked cluster settings.
+// Defines the structure for multi-Region cluster configurations, including the
+// set of linked clusters and, for a cluster that has a witness Region, the witness
+// Region.
 type MultiRegionProperties struct {
 
-	// The set of peered clusters that form the multi-Region cluster configuration.
-	// Each peered cluster represents a database instance in a different Amazon Web
-	// Services Region.
+	// The Amazon Resource Names (ARNs) of the clusters in the multi-Region cluster,
+	// one cluster per Amazon Web Services Region. In a request, specify the ARNs of
+	// the peer clusters. GetCluster returns the ARNs of all the clusters in the
+	// multi-Region cluster, including the cluster that you requested.
 	Clusters []string
+
+	// Specifies whether to create the cluster as part of a multi-Region cluster. To
+	// create a multi-Region cluster that has three peer Regions and no witness Region,
+	// set this property to true and omit witnessRegion . The cluster stays in the
+	// PENDING_SETUP state until you peer it with the other clusters by using
+	// UpdateCluster. For the steps, see [Create a three-Region cluster]in the Aurora DSQL User Guide.
+	//
+	// Specify this property only in requests. GetCluster doesn't return
+	// multiRegionEnabled .
+	//
+	// Aurora DSQL rejects the request in the following cases:
+	//
+	//   - You provide multiRegionProperties without multiRegionEnabled , a
+	//   witnessRegion , or clusters . To create a single-Region cluster, omit
+	//   multiRegionProperties .
+	//
+	//   - In CreateCluster, you set multiRegionEnabled to false and also provide a
+	//   witnessRegion or a non-empty clusters list.
+	//
+	//   - In UpdateCluster, you set multiRegionEnabled to false .
+	//
+	// Removing multiRegionProperties doesn't change a multi-Region cluster into a
+	// single-Region cluster.
+	//
+	// [Create a three-Region cluster]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/multi-region-aws-cli.html#creating-three-region-clusters
+	MultiRegionEnabled *bool
 
 	// The Amazon Web Services Region that serves as the witness region for a
 	// multi-Region cluster. The witness Region helps maintain cluster consistency and
 	// quorum.
+	//
+	// This property applies only to a multi-Region cluster that has two peer Regions
+	// and a witness Region. A multi-Region cluster that has three peer Regions has no
+	// witness Region and doesn't include this property.
 	WitnessRegion *string
 
 	noSmithyDocumentSerde
@@ -359,6 +391,9 @@ func (v *MultiRegionProperties) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Clusters != nil {
 		serializeClusterArnList(s, schemas.MultiRegionProperties_clusters, v.Clusters)
 	}
+	if v.MultiRegionEnabled != nil {
+		s.WriteBool(schemas.MultiRegionProperties_multiRegionEnabled, *v.MultiRegionEnabled)
+	}
 	if v.WitnessRegion != nil {
 		s.WriteString(schemas.MultiRegionProperties_witnessRegion, *v.WitnessRegion)
 	}
@@ -368,6 +403,9 @@ func (v *MultiRegionProperties) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.MultiRegionProperties_clusters:
 			return deserializeClusterArnList(d, schemas.MultiRegionProperties_clusters, &v.Clusters)
+		case schemas.MultiRegionProperties_multiRegionEnabled:
+			v.MultiRegionEnabled = new(bool)
+			return d.ReadBool(schemas.MultiRegionProperties_multiRegionEnabled, v.MultiRegionEnabled)
 		case schemas.MultiRegionProperties_witnessRegion:
 			v.WitnessRegion = new(string)
 			return d.ReadString(schemas.MultiRegionProperties_witnessRegion, v.WitnessRegion)

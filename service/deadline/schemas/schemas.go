@@ -656,7 +656,7 @@ var eSUVT,
 	esftC, ebUIO, eNEXe, eQXpb, eQYMJ,
 	e6RFO, eFhJK,
 	ez04v, e6f5O,
-	euhK1, eRcLa, eDhS6, ee3Cm,
+	euhK1, eRcLa, eDhS6, ee3Cm, eH1pm,
 	eS4SE,
 	e2f65, eV0uH,
 	eOfYK, eCVAt, epjkU, egzqr, etRhn,
@@ -2603,7 +2603,7 @@ var mstYb = l(&sLSbz, &sShZo, &sY2VN, &sXfSI, &sCztv, &sp8oJ, &sZGvY, &stuXQ)
 var msftC = l(&sbUIO, &sNEXe, &sQXpb, &sQYMJ)
 var m6RFO = l(&sFhJK)
 var mz04v = l(&s6f5O)
-var muhK1 = l(&sRcLa, &sDhS6, &se3Cm)
+var muhK1 = l(&sRcLa, &sDhS6, &se3Cm, &sH1pm)
 var m2f65 = l(&sV0uH)
 var mOfYK = l(&sCVAt, &spjkU, &sgzqr, &stRhn)
 var maupK = l(&sAgyP, &sfV2R)
@@ -4838,6 +4838,7 @@ var suhK1 = s(&iuhK1, &muhK1, nil, ke, &euhK1)
 var sRcLa = f("COMPUTE", &pUnit, nil, nil, kT, &eRcLa)
 var sDhS6 = f("LICENSE", &pUnit, nil, nil, kT, &eDhS6)
 var se3Cm = f("PERSISTENT_VOLUME", &pUnit, nil, nil, kT, &ee3Cm)
+var sH1pm = f("COMPUTE_IDLE", &pUnit, nil, nil, kT, &eH1pm)
 var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
 var s2f65 = s(&i2f65, &m2f65, nil, kT, &e2f65)
 var sV0uH = f("userIdentityId", &iLdlk, nil, nil, ks, &eV0uH)
@@ -8490,6 +8491,7 @@ var UsageType = &suhK1
 var UsageType_COMPUTE = &sRcLa
 var UsageType_LICENSE = &sDhS6
 var UsageType_PERSISTENT_VOLUME = &se3Cm
+var UsageType_COMPUTE_IDLE = &sH1pm
 
 var _UserId = &sS4SE
 

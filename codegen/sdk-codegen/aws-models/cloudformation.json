@@ -16890,6 +16890,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Information about the most recent operations performed on this stack.</p>"
                     }
+                },
+                "AliasName": {
+                    "target": "com.amazonaws.cloudformation#AliasName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The alias that you assign to the stack, if any. You can use an alias in place of the\n   stack name in any CloudFormation API call that accepts the <code>StackName</code>\n   parameter.</p>"
+                    }
                 }
             },
             "traits": {

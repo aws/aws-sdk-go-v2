@@ -22,7 +22,8 @@ import (
 //
 // You can update the DisplayName , ComputeCapacity , ImageARN , ImageName ,
 //
-//	IdleDisconnectTimeoutInSeconds , and DisconnectTimeoutInSeconds attributes.
+//	IdleDisconnectTimeoutInSeconds , and RootVolumeConfig , and
+//	DisconnectTimeoutInSeconds attributes.
 //
 //	- Elastic fleet type
 //
@@ -77,7 +78,7 @@ type UpdateFleetInput struct {
 	// connected to their previous session. Otherwise, they are connected to a new
 	// session with a new streaming instance.
 	//
-	// Specify a value between 60 and 36000.
+	// Specify a value between 60 and 432000.
 	DisconnectTimeoutInSeconds *int32
 
 	// The fleet name to display.

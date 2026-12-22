@@ -10,7 +10,14 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Updates contact list metadata. This operation does a complete replacement.
+// Updates contact list metadata. The request replaces the description and the
+// topics of the contact list. If you don't specify Description or Topics , Amazon
+// SES API v2 removes it from the contact list. The contact attributes schema
+// changes only if you specify AttributesSchema .
+//
+// The request fails if it removes a topic that a configuration set uses in its
+// ContactListOptions , or if it specifies a different SubscriptionManagement
+// value for an existing topic.
 func (c *Client) UpdateContactList(ctx context.Context, params *UpdateContactListInput, optFns ...func(*Options)) (*UpdateContactListOutput, error) {
 	if params == nil {
 		params = &UpdateContactListInput{}
@@ -33,6 +40,42 @@ type UpdateContactListInput struct {
 	// This member is required.
 	ContactListName *string
 
+	// The contact attributes schema of the contact list. The schema maps each
+	// attribute name to its type.
+	//
+	//   - If you don't specify this value, Amazon SES API v2 doesn't change the
+	//   schema.
+	//
+	//   - If you specify a map, it replaces the schema of the contact list. A map
+	//   with the same names and types as the current schema doesn't change the schema.
+	//
+	//   - If you specify an empty map, Amazon SES API v2 removes the schema from the
+	//   contact list.
+	//
+	// An attribute that you add, or whose type you change, is PENDING until Amazon
+	// SES API v2 indexes the existing contacts of the contact list. You can't use a
+	// PENDING attribute in a ListContacts filter. While any attribute is PENDING , a
+	// request that changes the schema fails with a ConcurrentModificationException .
+	//
+	// Adding a schema to a contact list that already has contacts doesn't change
+	// those contacts.
+	//
+	// The schema can have a maximum of 20 attributes. An attribute name can have from
+	// 1 to 64 characters. It can't contain spaces or other separator characters,
+	// control or format characters, private-use or unassigned characters, or a dollar
+	// sign ($). It can't start with ses: . An attribute can't be named * , because
+	// ListContacts reserves that name in AttributesToGet . Each type must be STRING ,
+	// NUMBER , BOOLEAN , or DATE . Amazon SES API v2 rejects a schema that doesn't
+	// meet these requirements with a BadRequestException .
+	//
+	// In an attribute name, a period (.) separates nesting levels. For example,
+	// address.city names the city value inside address , written as {"address":
+	// {"city": ...}} . A name can have at most 5 levels, a level can't be empty or
+	// contain [ , ] , or \ , and a level can't have whitespace at its start or end. In
+	// a schema, a name can't also be the parent of another name, such as address
+	// together with address.city .
+	AttributesSchema map[string]types.ContactAttributeType
+
 	// A description of what the contact list is about.
 	Description *string
 
@@ -50,6 +93,9 @@ func (v *UpdateContactListInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateContactListInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributesSchema != nil {
+		serializeContactAttributesSchema(s, schemas.UpdateContactListRequest_AttributesSchema, v.AttributesSchema)
+	}
 	if v.ContactListName != nil {
 		s.WriteString(schemas.UpdateContactListRequest_ContactListName, *v.ContactListName)
 	}

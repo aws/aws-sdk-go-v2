@@ -834,12 +834,14 @@ func TestUpdateResponseSnapshot_GetCase(t *testing.T) {
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 			{
 				Id: ptr.String("__Id__"),
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 		},
 		TemplateId: ptr.String("__TemplateId__"),
@@ -976,10 +978,12 @@ func TestUpdateResponseSnapshot_GetCaseEventConfiguration(t *testing.T) {
 				CaseData: &types.CaseEventIncludedData{
 					Fields: []types.FieldIdentifier{
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 					},
 					AutoIncludeFields: types.AutoIncludeFields("All"),
@@ -1055,10 +1059,12 @@ func TestUpdateResponseSnapshot_GetLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1068,10 +1074,12 @@ func TestUpdateResponseSnapshot_GetLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1085,10 +1093,12 @@ func TestUpdateResponseSnapshot_GetLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1098,10 +1108,12 @@ func TestUpdateResponseSnapshot_GetLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1173,14 +1185,17 @@ func TestUpdateResponseSnapshot_GetTemplate(t *testing.T) {
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
 		LayoutConfiguration: &types.LayoutConfiguration{
-			DefaultLayout: ptr.String("__DefaultLayout__"),
+			DefaultLayout:     ptr.String("__DefaultLayout__"),
+			DefaultLayoutName: ptr.String("__DefaultLayoutName__"),
 		},
 		RequiredFields: []types.RequiredField{
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 		},
 		Tags: map[string]*string{
@@ -1658,12 +1673,14 @@ func TestUpdateResponseSnapshot_SearchCases(t *testing.T) {
 						Value: &types.FieldValueUnionMemberStringValue{
 							Value: "__FieldValueUnionMemberStringValue__",
 						},
+						Name: ptr.String("__Name__"),
 					},
 					{
 						Id: ptr.String("__Id__"),
 						Value: &types.FieldValueUnionMemberStringValue{
 							Value: "__FieldValueUnionMemberStringValue__",
 						},
+						Name: ptr.String("__Name__"),
 					},
 				},
 				Tags: map[string]*string{
@@ -1679,12 +1696,14 @@ func TestUpdateResponseSnapshot_SearchCases(t *testing.T) {
 						Value: &types.FieldValueUnionMemberStringValue{
 							Value: "__FieldValueUnionMemberStringValue__",
 						},
+						Name: ptr.String("__Name__"),
 					},
 					{
 						Id: ptr.String("__Id__"),
 						Value: &types.FieldValueUnionMemberStringValue{
 							Value: "__FieldValueUnionMemberStringValue__",
 						},
+						Name: ptr.String("__Name__"),
 					},
 				},
 				Tags: map[string]*string{

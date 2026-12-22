@@ -1,0 +1,5 @@
+POST /authorization-details/__AuthorizationId__/test
+
+Content-Type: application/json
+
+{"policyOverrides":[{"policyDocument":"__Document__","policyUri":"__PolicyUri__"},{"policyDocument":"__Document__","policyUri":"__PolicyUri__"}]}

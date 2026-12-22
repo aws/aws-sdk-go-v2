@@ -13908,6 +13908,14 @@ type DistributionData struct {
 	// The data type of the column for the distribution.
 	DataType *string
 
+	// The number of rows with a null value in the column. Null values are not
+	// included in any bin.
+	NullCount *int32
+
+	// The number of rows in values that are not included in the bins because they are
+	// less frequent than the values returned. Applies only to value distributions.
+	TailCount *int32
+
 	noSmithyDocumentSerde
 }
 
@@ -13927,6 +13935,12 @@ func (v *DistributionData) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataType != nil {
 		s.WriteString(schemas.DistributionData_DataType, *v.DataType)
 	}
+	if v.NullCount != nil {
+		s.WriteInt32(schemas.DistributionData_NullCount, *v.NullCount)
+	}
+	if v.TailCount != nil {
+		s.WriteInt32(schemas.DistributionData_TailCount, *v.TailCount)
+	}
 }
 func (v *DistributionData) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DistributionData, func(s *smithy.Schema) error {
@@ -13938,6 +13952,12 @@ func (v *DistributionData) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DistributionData_DataType:
 			v.DataType = new(string)
 			return d.ReadString(schemas.DistributionData_DataType, v.DataType)
+		case schemas.DistributionData_NullCount:
+			v.NullCount = new(int32)
+			return d.ReadInt32(schemas.DistributionData_NullCount, v.NullCount)
+		case schemas.DistributionData_TailCount:
+			v.TailCount = new(int32)
+			return d.ReadInt32(schemas.DistributionData_TailCount, v.TailCount)
 		}
 		return nil
 	})

@@ -84,6 +84,9 @@ func ExampleEntityTypeFilters_outputUsage() {
 	case *types.EntityTypeFiltersMemberOfferSetFilters:
 		_ = v.Value // Value is types.OfferSetFilters
 
+	case *types.EntityTypeFiltersMemberPrincipalOfferFilters:
+		_ = v.Value // Value is types.PrincipalOfferFilters
+
 	case *types.EntityTypeFiltersMemberResaleAuthorizationFilters:
 		_ = v.Value // Value is types.ResaleAuthorizationFilters
 
@@ -103,6 +106,7 @@ func ExampleEntityTypeFilters_outputUsage() {
 }
 
 var _ *types.AmiProductFilters
+var _ *types.PrincipalOfferFilters
 var _ *types.ContainerProductFilters
 var _ *types.SaaSProductFilters
 var _ *types.OfferFilters
@@ -138,6 +142,9 @@ func ExampleEntityTypeSort_outputUsage() {
 	case *types.EntityTypeSortMemberOfferSort:
 		_ = v.Value // Value is types.OfferSort
 
+	case *types.EntityTypeSortMemberPrincipalOfferSort:
+		_ = v.Value // Value is types.PrincipalOfferSort
+
 	case *types.EntityTypeSortMemberResaleAuthorizationSort:
 		_ = v.Value // Value is types.ResaleAuthorizationSort
 
@@ -163,6 +170,7 @@ var _ *types.AmiProductSort
 var _ *types.OfferSetSort
 var _ *types.OfferSort
 var _ *types.DataProductSort
+var _ *types.PrincipalOfferSort
 var _ *types.ResaleAuthorizationSort
 var _ *types.SubsidiaryAuthorizationSort
 var _ *types.ContainerProductSort

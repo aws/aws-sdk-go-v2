@@ -102,7 +102,7 @@ func (v *UpdateApplicationInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type UpdateApplicationOutput struct {
 
-	// Describes an application in the application catalog.
+	// The application.
 	Application *types.Application
 
 	// Metadata pertaining to the operation's result.

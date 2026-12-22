@@ -1530,6 +1530,7 @@ type PrevalidationType string
 // Enum values for PrevalidationType
 const (
 	PrevalidationTypeDnsPrevalidation PrevalidationType = "DNS_PREVALIDATION"
+	PrevalidationTypeDns              PrevalidationType = "DNS"
 )
 
 // Values returns all known values for PrevalidationType. Note that this can be
@@ -1539,6 +1540,7 @@ const (
 func (PrevalidationType) Values() []PrevalidationType {
 	return []PrevalidationType{
 		"DNS_PREVALIDATION",
+		"DNS",
 	}
 }
 

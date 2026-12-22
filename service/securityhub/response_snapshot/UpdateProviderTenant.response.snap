@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"CreatedAt":"2000-01-01T00:00:00Z","EncryptionKeyType":"CUSTOMER_MANAGED_KEY","KmsEncryptionKeyArn":"__KmsEncryptionKeyArn__","ProductId":"__ProductId__","TenantArn":"__TenantArn__","TenantData":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"TenantId":"__TenantId__","TenantStatus":"PROVIDER_PROVISIONING_IN_PROGRESS","TenantStatusReason":"__TenantStatusReason__","UpdatedAt":"2000-01-01T00:00:00Z"}

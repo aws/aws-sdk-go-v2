@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.ListCapabilityGrants
+
+{"AccessGroupArn":[{"Comparison":"EQUALS","Value":"__Value__"},{"Comparison":"EQUALS","Value":"__Value__"}],"CapabilityArn":[{"Comparison":"EQUALS","Value":"__Value__"},{"Comparison":"EQUALS","Value":"__Value__"}],"DelegationArn":[{"Comparison":"EQUALS","Value":"__Value__"},{"Comparison":"EQUALS","Value":"__Value__"}],"LinkedAccountArn":[{"Comparison":"EQUALS","Value":"__Value__"},{"Comparison":"EQUALS","Value":"__Value__"}],"MaxResults":1,"NextToken":"__NextToken__","Status":[{"Comparison":"EQUALS","Value":"ACTIVE"},{"Comparison":"EQUALS","Value":"ACTIVE"}],"Type":[{"Comparison":"EQUALS","Value":"DELEGATION_AND_ACCESS"},{"Comparison":"EQUALS","Value":"DELEGATION_AND_ACCESS"}]}

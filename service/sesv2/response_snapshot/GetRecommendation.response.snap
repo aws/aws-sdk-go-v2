@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Recommendation":{"Action":{"ActionType":"SES_MANAGED","Description":"__Description__","Reversibility":"REVERSIBLE","Status":"PENDING"},"CreatedTimestamp":946684800,"Description":"__Description__","Impact":"LOW","LastUpdatedTimestamp":946684800,"RecommendationId":"__RecommendationId__","ResourceArn":"__ResourceArn__","Status":"OPEN","SuccessCondition":"__SuccessCondition__","Title":"__Title__","Type":"DKIM","Vital":"READINESS"}}

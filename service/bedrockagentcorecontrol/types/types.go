@@ -774,49 +774,57 @@ func (v *AllowedWorkloadConfiguration) Deserialize(d smithy.ShapeDeserializer) e
 	})
 }
 
-// Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The
-// merchant grants SP access in Seller Central out of band, then shares merchantId,
-// storeId, and authorizationToken: either the MWSAuthToken (amzn.mws.) from the
-// grant, or the delegated token from the V2 authorization-token exchange. The vend
-// exchanges an MWSAuthToken with the AgentCore Payments live SP key, signs each
-// call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend request, and
-// sends the delegated token in the X-Amz-Pay-AuthToken header.
-// https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+// Amazon Pay configuration. The merchant grants AgentCore access to its Amazon
+// Pay account in Seller Central, and then provides its merchant ID, store ID, and
+// authorization token.
 type AmazonPayConfigurationInput struct {
 
-	// The Amazon Pay region the merchant's authorization token belongs to (NA or EU).
-	// AgentCore uses it to pick the Amazon Pay API host and the x-amz-pay-region
-	// value.
+	// The Amazon Pay region that the merchant's authorization token belongs to.
+	// AgentCore uses it to select the Amazon Pay API endpoint.
+	//
+	//   - NA - North America.
+	//
+	//   - EU - Europe.
 	//
 	// This member is required.
 	AmazonPayRegion AmazonPayRegionType
 
-	// Amazon Pay environment: LIVE or SANDBOX.
+	// The Amazon Pay environment of the merchant account.
+	//
+	//   - LIVE - The Amazon Pay production environment.
+	//
+	//   - SANDBOX - The Amazon Pay sandbox environment, for testing.
 	//
 	// This member is required.
 	Environment AmazonPayEnvironmentType
 
-	// Amazon Pay merchant ID (Seller ID) of the merchant account.
+	// The Amazon Pay merchant ID (Seller ID) of the merchant account.
 	//
 	// This member is required.
 	MerchantId *string
 
-	// Amazon Pay client store ID of the merchant's store.
+	// The Amazon Pay client store ID of the merchant's store.
 	//
 	// This member is required.
 	StoreId *string
 
-	// Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually
-	// exclusive with authorizationTokenConfig. AgentCore stores it as given and
-	// exchanges an MWSAuthToken at vend.
+	// The authorization token, provided inline: either the MWS authorization token
+	// from the Seller Central grant or a delegated authorization token. AgentCore
+	// stores it for you. Mutually exclusive with authorizationTokenConfig .
 	AuthorizationToken *string
 
 	// Reference to your Secrets Manager secret that holds the authorization token
 	// (EXTERNAL). Mutually exclusive with authorizationToken.
 	AuthorizationTokenConfig *SecretReference
 
-	// Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in
-	// your Secrets Manager secret.
+	// Where the authorization token is stored. If you provide authorizationToken and
+	// omit this field, MANAGED is used.
+	//
+	//   - MANAGED - AgentCore stores the authorization token that you provide in
+	//   authorizationToken .
+	//
+	//   - EXTERNAL - The authorization token is in your own Amazon Web Services
+	//   Secrets Manager secret, referenced by authorizationTokenConfig .
 	AuthorizationTokenSource SecretSourceType
 
 	noSmithyDocumentSerde
@@ -894,8 +902,8 @@ func (v *AmazonPayConfigurationInput) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
-// Amazon Pay configuration output with secret ARNs. No SP key pair
-// (service-owned) and no raw token value.
+// Amazon Pay configuration output, with the ARN of the secret that holds the
+// authorization token.
 type AmazonPayConfigurationOutput struct {
 
 	// ARN of the secret that holds the authorization token.
@@ -903,30 +911,42 @@ type AmazonPayConfigurationOutput struct {
 	// This member is required.
 	AuthorizationTokenArn *Secret
 
-	// Amazon Pay environment: LIVE or SANDBOX.
+	// The Amazon Pay environment of the merchant account.
+	//
+	//   - LIVE - The Amazon Pay production environment.
+	//
+	//   - SANDBOX - The Amazon Pay sandbox environment, for testing.
 	//
 	// This member is required.
 	Environment AmazonPayEnvironmentType
 
-	// Amazon Pay merchant ID (Seller ID) of the merchant account.
+	// The Amazon Pay merchant ID (Seller ID) of the merchant account.
 	//
 	// This member is required.
 	MerchantId *string
 
-	// Amazon Pay client store ID of the merchant's store.
+	// The Amazon Pay client store ID of the merchant's store.
 	//
 	// This member is required.
 	StoreId *string
 
-	// The Amazon Pay region the merchant's authorization token belongs to (NA or EU).
+	// The Amazon Pay region that the merchant's authorization token belongs to.
+	//
+	//   - NA - North America.
+	//
+	//   - EU - Europe.
 	AmazonPayRegion AmazonPayRegionType
 
-	// JSON key of the authorization token inside the secret value, for an EXTERNAL
-	// secret.
+	// The key in the secret's JSON value that holds the authorization token. Present
+	// only when the secret stores the authorization token under a named key.
 	AuthorizationTokenJsonKey *string
 
-	// Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in
-	// your Secrets Manager secret.
+	// Where the authorization token is stored.
+	//
+	//   - MANAGED - AgentCore stores the authorization token.
+	//
+	//   - EXTERNAL - The authorization token is in your own Amazon Web Services
+	//   Secrets Manager secret.
 	AuthorizationTokenSource SecretSourceType
 
 	noSmithyDocumentSerde
@@ -4674,8 +4694,7 @@ type CredentialsProviderConfiguration interface {
 	isCredentialsProviderConfiguration()
 }
 
-// Configuration for a payment credential provider that stores authentication
-// credentials for a payment provider.
+// The credential provider configuration for an Amazon Pay payment connector.
 type CredentialsProviderConfigurationMemberAmazonPay struct {
 	Value PaymentCredentialProviderConfiguration
 
@@ -4729,8 +4748,7 @@ func (v *CredentialsProviderConfigurationMemberCoinbaseCDP) Deserialize(d smithy
 	return v.Value.Deserialize(d)
 }
 
-// Configuration for a payment credential provider that stores authentication
-// credentials for a payment provider.
+// The credential provider configuration for a PayPal payment connector.
 type CredentialsProviderConfigurationMemberPayPal struct {
 	Value PaymentCredentialProviderConfiguration
 
@@ -4747,8 +4765,7 @@ func (v *CredentialsProviderConfigurationMemberPayPal) Deserialize(d smithy.Shap
 	return v.Value.Deserialize(d)
 }
 
-// Configuration for a payment credential provider that stores authentication
-// credentials for a payment provider.
+// The credential provider configuration for a Stripe payment connector.
 type CredentialsProviderConfigurationMemberStripe struct {
 	Value PaymentCredentialProviderConfiguration
 
@@ -5555,6 +5572,11 @@ type CustomOauth2ProviderConfigInput struct {
 	// authenticate with the token endpoint.
 	PrivateKeyJwtConfig *PrivateKeyJwtConfig
 
+	// The configuration for access token refresh. This controls how long before an
+	// access token expires AgentCore Identity will attempt to obtain a new access
+	// token.
+	TokenRefreshConfig *TokenRefreshConfigType
+
 	noSmithyDocumentSerde
 }
 
@@ -5604,6 +5626,11 @@ func (v *CustomOauth2ProviderConfigInput) SerializeMembers(s smithy.ShapeSeriali
 		v.PrivateKeyJwtConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.TokenRefreshConfig != nil {
+		s.WriteStruct(schemas.CustomOauth2ProviderConfigInput_tokenRefreshConfig)
+		v.TokenRefreshConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *CustomOauth2ProviderConfigInput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CustomOauth2ProviderConfigInput, func(s *smithy.Schema) error {
@@ -5645,6 +5672,9 @@ func (v *CustomOauth2ProviderConfigInput) Deserialize(d smithy.ShapeDeserializer
 		case schemas.CustomOauth2ProviderConfigInput_privateKeyJwtConfig:
 			v.PrivateKeyJwtConfig = &PrivateKeyJwtConfig{}
 			return v.PrivateKeyJwtConfig.Deserialize(d)
+		case schemas.CustomOauth2ProviderConfigInput_tokenRefreshConfig:
+			v.TokenRefreshConfig = &TokenRefreshConfigType{}
+			return v.TokenRefreshConfig.Deserialize(d)
 		}
 		return nil
 	})
@@ -5687,6 +5717,11 @@ type CustomOauth2ProviderConfigOutput struct {
 	// credential provider.
 	PrivateKeyJwtConfig *PrivateKeyJwtConfig
 
+	// The configuration for access token refresh. This controls how long before an
+	// access token expires AgentCore Identity will attempt to obtain a new access
+	// token.
+	TokenRefreshConfig *TokenRefreshConfigType
+
 	noSmithyDocumentSerde
 }
 
@@ -5725,6 +5760,11 @@ func (v *CustomOauth2ProviderConfigOutput) SerializeMembers(s smithy.ShapeSerial
 		v.PrivateKeyJwtConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.TokenRefreshConfig != nil {
+		s.WriteStruct(schemas.CustomOauth2ProviderConfigOutput_tokenRefreshConfig)
+		v.TokenRefreshConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *CustomOauth2ProviderConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CustomOauth2ProviderConfigOutput, func(s *smithy.Schema) error {
@@ -5753,6 +5793,9 @@ func (v *CustomOauth2ProviderConfigOutput) Deserialize(d smithy.ShapeDeserialize
 		case schemas.CustomOauth2ProviderConfigOutput_privateKeyJwtConfig:
 			v.PrivateKeyJwtConfig = &PrivateKeyJwtConfig{}
 			return v.PrivateKeyJwtConfig.Deserialize(d)
+		case schemas.CustomOauth2ProviderConfigOutput_tokenRefreshConfig:
+			v.TokenRefreshConfig = &TokenRefreshConfigType{}
+			return v.TokenRefreshConfig.Deserialize(d)
 		}
 		return nil
 	})
@@ -10772,6 +10815,9 @@ func (v *HarnessGatewayOutboundAuthMemberNone) Deserialize(d smithy.ShapeDeseria
 //
 // The AUTHORIZATION_CODE grant type is not supported for outbound authentication
 // from a harness to an AgentCore Gateway, even when defaultReturnUrl is specified.
+//
+// Scope discovery ( enableScopeDiscovery ) is not supported for outbound
+// authentication from a harness to an AgentCore Gateway.
 type HarnessGatewayOutboundAuthMemberOauth struct {
 	Value OAuthCredentialProvider
 
@@ -15067,6 +15113,13 @@ type MCPGatewayConfiguration struct {
 	// instructions provide guidance on how to interact with the gateway.
 	Instructions *string
 
+	// Specifies what the gateway does when an MCP server target that lists its
+	// capabilities dynamically fails during a Model Context Protocol (MCP) list
+	// operation ( tools/list , prompts/list , resources/list , or
+	// resources/templates/list ). The setting applies to all such targets on the
+	// gateway. If you don't specify a value, the gateway uses FAIL_FAST .
+	ListingFailureMode ListingFailureMode
+
 	// The search type for the Model Context Protocol gateway. This field specifies
 	// how the gateway handles search operations.
 	SearchType SearchType
@@ -15099,6 +15152,9 @@ func (v *MCPGatewayConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Instructions != nil {
 		s.WriteString(schemas.MCPGatewayConfiguration_instructions, *v.Instructions)
 	}
+	if v.ListingFailureMode != "" {
+		s.WriteString(schemas.MCPGatewayConfiguration_listingFailureMode, string(v.ListingFailureMode))
+	}
 	if v.SearchType != "" {
 		s.WriteString(schemas.MCPGatewayConfiguration_searchType, string(v.SearchType))
 	}
@@ -15125,6 +15181,13 @@ func (v *MCPGatewayConfiguration) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.MCPGatewayConfiguration_instructions:
 			v.Instructions = new(string)
 			return d.ReadString(schemas.MCPGatewayConfiguration_instructions, v.Instructions)
+		case schemas.MCPGatewayConfiguration_listingFailureMode:
+			var ev string
+			if err := d.ReadString(schemas.MCPGatewayConfiguration_listingFailureMode, &ev); err != nil {
+				return err
+			}
+			v.ListingFailureMode = ListingFailureMode(ev)
+			return nil
 		case schemas.MCPGatewayConfiguration_searchType:
 			var ev string
 			if err := d.ReadString(schemas.MCPGatewayConfiguration_searchType, &ev); err != nil {
@@ -17572,6 +17635,14 @@ type OAuthCredentialProvider struct {
 	// authorization code. Generally points to the customer's application.
 	DefaultReturnUrl *string
 
+	// Specifies whether the gateway discovers the OAuth scopes that an MCP server
+	// target requires. When set to true , the gateway sends unauthenticated requests
+	// to the MCP server before it requests an access token. It adds the scopes from
+	// the WWW-Authenticate header of each 401 response to the scopes in scopes . When
+	// set to false or omitted, the gateway uses only the scopes in scopes . This
+	// setting has no effect on other target types.
+	EnableScopeDiscovery *bool
+
 	// Specifies the kind of credentials to use for authorization:
 	//
 	//   - CLIENT_CREDENTIALS - Authorization with a client ID and secret.
@@ -17600,6 +17671,9 @@ func (v *OAuthCredentialProvider) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DefaultReturnUrl != nil {
 		s.WriteString(schemas.OAuthCredentialProvider_defaultReturnUrl, *v.DefaultReturnUrl)
 	}
+	if v.EnableScopeDiscovery != nil {
+		s.WriteBool(schemas.OAuthCredentialProvider_enableScopeDiscovery, *v.EnableScopeDiscovery)
+	}
 	if v.GrantType != "" {
 		s.WriteString(schemas.OAuthCredentialProvider_grantType, string(v.GrantType))
 	}
@@ -17618,6 +17692,9 @@ func (v *OAuthCredentialProvider) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.OAuthCredentialProvider_defaultReturnUrl:
 			v.DefaultReturnUrl = new(string)
 			return d.ReadString(schemas.OAuthCredentialProvider_defaultReturnUrl, v.DefaultReturnUrl)
+		case schemas.OAuthCredentialProvider_enableScopeDiscovery:
+			v.EnableScopeDiscovery = new(bool)
+			return d.ReadBool(schemas.OAuthCredentialProvider_enableScopeDiscovery, v.EnableScopeDiscovery)
 		case schemas.OAuthCredentialProvider_grantType:
 			var ev string
 			if err := d.ReadString(schemas.OAuthCredentialProvider_grantType, &ev); err != nil {
@@ -18524,7 +18601,7 @@ type PaymentProviderConfigurationInput interface {
 	isPaymentProviderConfigurationInput()
 }
 
-// Configuration for an Amazon Pay payment credential provider.
+// The Amazon Pay configuration.
 type PaymentProviderConfigurationInputMemberAmazonPayConfiguration struct {
 	Value AmazonPayConfigurationInput
 
@@ -18560,7 +18637,7 @@ func (v *PaymentProviderConfigurationInputMemberCoinbaseCdpConfiguration) Deseri
 	return v.Value.Deserialize(d)
 }
 
-// Configuration for a PayPal payment credential provider.
+// The PayPal configuration.
 type PaymentProviderConfigurationInputMemberPayPalConfiguration struct {
 	Value PayPalConfigurationInput
 
@@ -18578,7 +18655,7 @@ func (v *PaymentProviderConfigurationInputMemberPayPalConfiguration) Deserialize
 	return v.Value.Deserialize(d)
 }
 
-// Configuration for a Stripe payment credential provider.
+// The Stripe configuration.
 type PaymentProviderConfigurationInputMemberStripeConfiguration struct {
 	Value StripeConfigurationInput
 
@@ -18628,7 +18705,7 @@ type PaymentProviderConfigurationOutput interface {
 	isPaymentProviderConfigurationOutput()
 }
 
-// Configuration of an Amazon Pay payment credential provider.
+// The Amazon Pay configuration.
 type PaymentProviderConfigurationOutputMemberAmazonPayConfiguration struct {
 	Value AmazonPayConfigurationOutput
 
@@ -18664,7 +18741,7 @@ func (v *PaymentProviderConfigurationOutputMemberCoinbaseCdpConfiguration) Deser
 	return v.Value.Deserialize(d)
 }
 
-// Configuration of a PayPal payment credential provider.
+// The PayPal configuration.
 type PaymentProviderConfigurationOutputMemberPayPalConfiguration struct {
 	Value PayPalConfigurationOutput
 
@@ -18682,7 +18759,7 @@ func (v *PaymentProviderConfigurationOutputMemberPayPalConfiguration) Deserializ
 	return v.Value.Deserialize(d)
 }
 
-// Configuration of a Stripe payment credential provider.
+// The Stripe configuration.
 type PaymentProviderConfigurationOutputMemberStripeConfiguration struct {
 	Value StripeConfigurationOutput
 
@@ -18718,10 +18795,10 @@ func (v *PaymentProviderConfigurationOutputMemberStripePrivyConfiguration) Deser
 	return v.Value.Deserialize(d)
 }
 
-// PayPal configuration - the merchant's own PayPal REST app
-// (clientId/clientSecret created in the PayPal Developer Dashboard). AgentCore
-// mints a short-lived OAuth2 access token from these credentials when you request
-// a token. https://developer.paypal.com/api/rest/
+// PayPal configuration: the client ID and client secret of the merchant's own
+// PayPal REST app, which you create in the PayPal Developer Dashboard. AgentCore
+// uses them to get a short-lived OAuth 2.0 access token when you request a payment
+// token.
 type PayPalConfigurationInput struct {
 
 	// PayPal REST app client ID.
@@ -18729,7 +18806,11 @@ type PayPalConfigurationInput struct {
 	// This member is required.
 	ClientId *string
 
-	// PayPal environment: LIVE or SANDBOX.
+	// The PayPal environment that the REST app belongs to.
+	//
+	//   - LIVE - The PayPal production environment.
+	//
+	//   - SANDBOX - The PayPal sandbox environment, for testing.
 	//
 	// This member is required.
 	Environment PayPalEnvironmentType
@@ -18742,8 +18823,14 @@ type PayPalConfigurationInput struct {
 	// (EXTERNAL). Mutually exclusive with clientSecret.
 	ClientSecretConfig *SecretReference
 
-	// Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
-	// Manager reference).
+	// Where the client secret is stored. If you provide clientSecret and omit this
+	// field, MANAGED is used.
+	//
+	//   - MANAGED - AgentCore stores the client secret that you provide in
+	//   clientSecret .
+	//
+	//   - EXTERNAL - The client secret is in your own Amazon Web Services Secrets
+	//   Manager secret, referenced by clientSecretConfig .
 	ClientSecretSource SecretSourceType
 
 	noSmithyDocumentSerde
@@ -18805,7 +18892,8 @@ func (v *PayPalConfigurationInput) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
-// PayPal configuration output with secret ARNs
+// PayPal configuration output, with the ARN of the secret that holds the client
+// secret.
 type PayPalConfigurationOutput struct {
 
 	// PayPal REST app client ID.
@@ -18818,18 +18906,25 @@ type PayPalConfigurationOutput struct {
 	// This member is required.
 	ClientSecretArn *Secret
 
-	// PayPal environment: LIVE or SANDBOX.
+	// The PayPal environment that the REST app belongs to.
+	//
+	//   - LIVE - The PayPal production environment.
+	//
+	//   - SANDBOX - The PayPal sandbox environment, for testing.
 	//
 	// This member is required.
 	Environment PayPalEnvironmentType
 
-	// The key within the Secrets Manager secret's JSON payload that holds the client
-	// secret. Present only when the secret stores the value under a named key rather
-	// than as the whole payload.
+	// The key in the secret's JSON value that holds the client secret. Present only
+	// when the secret stores the client secret under a named key.
 	ClientSecretJsonKey *string
 
-	// Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
-	// Manager reference).
+	// Where the client secret is stored.
+	//
+	//   - MANAGED - AgentCore stores the client secret.
+	//
+	//   - EXTERNAL - The client secret is in your own Amazon Web Services Secrets
+	//   Manager secret.
 	ClientSecretSource SecretSourceType
 
 	noSmithyDocumentSerde
@@ -23841,20 +23936,15 @@ func (v *StringValidation) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Stripe configuration - a restricted key the merchant creates in the Stripe
-// Dashboard. Stripe documents these as restricted API keys:
-// https://docs.stripe.com/keys/restricted-api-keys
-//
-// The key is supplied only as a Secrets Manager reference. AgentCore accepts a
-// restricted key ( rk_live_* or rk_test_* ) and rejects a secret key ( sk_* ) or a
-// publishable key ( pk_* ). Rotate by pointing restrictedKeyConfig at a new secret
-// version.
+// Stripe configuration: a restricted API key for the merchant's own Stripe
+// account. You create the restricted key in the Stripe Dashboard. The key must be
+// a restricted key ( rk_live_ or rk_test_ ); a secret key ( sk_ ) or a publishable
+// key ( pk_ ) is rejected.
 type StripeConfigurationInput struct {
 
-	// Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's
-	// design, so it is stored as a plain attribute on the provider record, never in
-	// Secrets Manager. Its mode must match the restricted key's (pk_test_ with
-	// rk_test_, pk_live_ with rk_live_).
+	// The Stripe publishable key, which begins with pk_live_ or pk_test_ . Optional.
+	// Its mode must match the restricted key's: use pk_test_ with rk_test_ and
+	// pk_live_ with rk_live_ .
 	PublishableKey *string
 
 	// The restricted key value, supplied inline. Use this when AgentCore should own
@@ -23868,9 +23958,14 @@ type StripeConfigurationInput struct {
 	// exclusive with restrictedKey.
 	RestrictedKeyConfig *SecretReference
 
-	// Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the
-	// merchant. Optional — supply restrictedKey inline and MANAGED is implied,
-	// matching CoinbaseCDP and StripePrivy.
+	// Where the restricted key is stored. If you provide restrictedKey and omit this
+	// field, MANAGED is used.
+	//
+	//   - MANAGED - AgentCore stores the restricted key that you provide in
+	//   restrictedKey .
+	//
+	//   - EXTERNAL - The restricted key is in your own Amazon Web Services Secrets
+	//   Manager secret, referenced by restrictedKeyConfig .
 	RestrictedKeySource SecretSourceType
 
 	noSmithyDocumentSerde
@@ -23922,13 +24017,8 @@ func (v *StripeConfigurationInput) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
-// Stripe configuration output with secret ARNs Stripe configuration output for a
-// MANUAL provider.
-//
-// Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access and
-// refresh token and no restricted key, so it needs its own output shape rather
-// than reusing this one — sharing it would leave a caller unable to tell which
-// credential members to expect, since neither shape carries a mode discriminator.
+// Stripe configuration output, with the ARN of the secret that holds the
+// restricted key.
 type StripeConfigurationOutput struct {
 
 	// Secrets Manager ARN of the restricted key. Always present: a MANUAL provider
@@ -23947,18 +24037,19 @@ type StripeConfigurationOutput struct {
 	// is NOT implemented, so do not rely on this field as a control.
 	ConnectedAccountId *string
 
-	// Stripe publishable key stored on the provider record. Present only when the
-	// merchant supplied one at create/update. Public by design, so it is echoed in
-	// plaintext, not as a secret ARN.
+	// The Stripe publishable key. Present only if you provided one.
 	PublishableKey *string
 
-	// The key within the Secrets Manager secret's JSON payload that holds the
-	// restricted key. Present only when the secret stores the value under a named key
-	// rather than as the whole payload.
+	// The key in the secret's JSON value that holds the restricted key. Present only
+	// when the secret stores the restricted key under a named key.
 	RestrictedKeyJsonKey *string
 
-	// Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets
-	// Manager reference).
+	// Where the restricted key is stored.
+	//
+	//   - MANAGED - AgentCore stores the restricted key.
+	//
+	//   - EXTERNAL - The restricted key is in your own Amazon Web Services Secrets
+	//   Manager secret.
 	RestrictedKeySource SecretSourceType
 
 	noSmithyDocumentSerde
@@ -25049,6 +25140,43 @@ func (v *TokenExchangeGrantTypeConfigType) Deserialize(d smithy.ShapeDeserialize
 			return nil
 		case schemas.TokenExchangeGrantTypeConfigType_actorTokenScopes:
 			return deserializeScopesListType(d, schemas.TokenExchangeGrantTypeConfigType_actorTokenScopes, &v.ActorTokenScopes)
+		}
+		return nil
+	})
+}
+
+// Configuration for access token refresh.
+type TokenRefreshConfigType struct {
+
+	// The number of seconds before the access token expires at which AgentCore
+	// Identity attempts to obtain a new access token. When the remaining lifetime of a
+	// stored access token is at or below this value, AgentCore Identity no longer
+	// returns the stored access token from the token vault. Instead, AgentCore
+	// Identity will attempt to obtain a new access token. Valid values are 0 to 3600.
+	//
+	// This member is required.
+	RefreshBeforeExpirySeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TokenRefreshConfigType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TokenRefreshConfigType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TokenRefreshConfigType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RefreshBeforeExpirySeconds != nil {
+		s.WriteInt32(schemas.TokenRefreshConfigType_refreshBeforeExpirySeconds, *v.RefreshBeforeExpirySeconds)
+	}
+}
+func (v *TokenRefreshConfigType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TokenRefreshConfigType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TokenRefreshConfigType_refreshBeforeExpirySeconds:
+			v.RefreshBeforeExpirySeconds = new(int32)
+			return d.ReadInt32(schemas.TokenRefreshConfigType_refreshBeforeExpirySeconds, v.RefreshBeforeExpirySeconds)
 		}
 		return nil
 	})

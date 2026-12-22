@@ -52,6 +52,10 @@ func (v *GetContactListInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type GetContactListOutput struct {
 
+	// The contact attributes schema of the contact list. The map contains the type
+	// and the status of each attribute, keyed by attribute name.
+	AttributesSchemaDetails map[string]types.ContactAttributesSchemaDetail
+
 	// The name of the contact list.
 	ContactListName *string
 
@@ -84,6 +88,9 @@ func (v *GetContactListOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetContactListOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributesSchemaDetails != nil {
+		serializeContactAttributesSchemaDetailsMap(s, schemas.GetContactListResponse_AttributesSchemaDetails, v.AttributesSchemaDetails)
+	}
 	if v.ContactListName != nil {
 		s.WriteString(schemas.GetContactListResponse_ContactListName, *v.ContactListName)
 	}
@@ -106,6 +113,8 @@ func (v *GetContactListOutput) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *GetContactListOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetContactListResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GetContactListResponse_AttributesSchemaDetails:
+			return deserializeContactAttributesSchemaDetailsMap(d, schemas.GetContactListResponse_AttributesSchemaDetails, &v.AttributesSchemaDetails)
 		case schemas.GetContactListResponse_ContactListName:
 			v.ContactListName = new(string)
 			return d.ReadString(schemas.GetContactListResponse_ContactListName, v.ContactListName)

@@ -13,10 +13,9 @@ import (
 // Creates a related item (comments, tasks, and contacts) and associates it with a
 // case.
 //
-// There's a quota for the number of fields allowed in a Custom type related item.
-// See [Connect Customer Cases quotas].
-//
-// There's a quota for the number of SLAs that can be attached to a case. See [Connect Customer Cases quotas].
+// There are quotas for the number of fields that you can add to a Custom type
+// related item and for the number of service level agreements (SLAs) that you can
+// attach to a case. See [Connect Customer Cases quotas].
 //
 // # Use cases
 //
@@ -97,6 +96,10 @@ type CreateRelatedItemInput struct {
 	// This member is required.
 	Type types.RelatedItemType
 
+	// Specifies how to read caseId . To identify the case by its reference ID, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	// Represents the creator of the related item.
 	PerformedBy types.UserUnion
 
@@ -119,6 +122,9 @@ func (v *CreateRelatedItemInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.CreateRelatedItemRequest_domainId, *v.DomainId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.CreateRelatedItemRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.PerformedBy != nil {
 		serializeUserUnion(s, schemas.CreateRelatedItemRequest_performedBy, v.PerformedBy)
 	}
@@ -137,6 +143,13 @@ func (v *CreateRelatedItemInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CreateRelatedItemRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.CreateRelatedItemRequest_domainId, v.DomainId)
+		case schemas.CreateRelatedItemRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.CreateRelatedItemRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.CreateRelatedItemRequest_performedBy:
 			return deserializeUserUnion(d, schemas.CreateRelatedItemRequest_performedBy, &v.PerformedBy)
 		case schemas.CreateRelatedItemRequest_type:

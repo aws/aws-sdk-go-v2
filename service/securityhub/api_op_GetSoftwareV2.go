@@ -31,6 +31,9 @@ import (
 //
 // This operation returns paginated results. To retrieve additional results, use
 // the NextToken value from the previous response.
+//
+// If the Security Hub Essentials plan isn't enabled for your account, this
+// operation returns an AccessDeniedException .
 func (c *Client) GetSoftwareV2(ctx context.Context, params *GetSoftwareV2Input, optFns ...func(*Options)) (*GetSoftwareV2Output, error) {
 	if params == nil {
 		params = &GetSoftwareV2Input{}

@@ -119,6 +119,13 @@ type GetCodeIssueOutput struct {
 	// The severity Reasoning.
 	SeverityReasoning *string
 
+	// The historical repository or archive this item came from. Absent when source
+	// lineage is not yet pinned, or when older records cannot be resolved. Absence
+	// means unknown, not the currently configured repository. An issue carries its
+	// primary finding's source; all sourced members must have compatible repository
+	// provenance.
+	SourceRepository *types.CodeSourceRepository
+
 	// The status Message.
 	StatusMessage *string
 
@@ -178,6 +185,11 @@ func (v *GetCodeIssueOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.SeverityReasoning != nil {
 		s.WriteString(schemas.GetCodeIssueOutput_severityReasoning, *v.SeverityReasoning)
+	}
+	if v.SourceRepository != nil {
+		s.WriteStruct(schemas.GetCodeIssueOutput_sourceRepository)
+		v.SourceRepository.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.GetCodeIssueOutput_status, string(v.Status))
@@ -248,6 +260,9 @@ func (v *GetCodeIssueOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetCodeIssueOutput_severityReasoning:
 			v.SeverityReasoning = new(string)
 			return d.ReadString(schemas.GetCodeIssueOutput_severityReasoning, v.SeverityReasoning)
+		case schemas.GetCodeIssueOutput_sourceRepository:
+			v.SourceRepository = &types.CodeSourceRepository{}
+			return v.SourceRepository.Deserialize(d)
 		case schemas.GetCodeIssueOutput_status:
 			var ev string
 			if err := d.ReadString(schemas.GetCodeIssueOutput_status, &ev); err != nil {

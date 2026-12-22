@@ -1544,6 +1544,7 @@ const (
 	UsageTypeCompute          UsageType = "COMPUTE"
 	UsageTypeLicense          UsageType = "LICENSE"
 	UsageTypePersistentVolume UsageType = "PERSISTENT_VOLUME"
+	UsageTypeComputeIdle      UsageType = "COMPUTE_IDLE"
 )
 
 // Values returns all known values for UsageType. Note that this can be expanded
@@ -1555,6 +1556,7 @@ func (UsageType) Values() []UsageType {
 		"COMPUTE",
 		"LICENSE",
 		"PERSISTENT_VOLUME",
+		"COMPUTE_IDLE",
 	}
 }
 

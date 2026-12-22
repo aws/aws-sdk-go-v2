@@ -1,0 +1,672 @@
+{
+    "smithy": "2.0",
+    "shapes": {
+        "com.amazonaws.codaaccess#AccessDeniedException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.codaaccess#errorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The error description.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>You don't have permission to perform this action.</p>",
+                "smithy.api#error": "client"
+            }
+        },
+        "com.amazonaws.codaaccess#AccessGroupArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of an access group. The account segment of the ARN identifies the owner. Example: <code>arn:aws:coda::111122223333:access-group/exampleaccessgroup1</code> </p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^arn:aws[a-z0-9-]*:coda::[0-9]{12}:access-group/[a-z0-9]{1,64}$"
+            }
+        },
+        "com.amazonaws.codaaccess#CODAAccess_20261007": {
+            "type": "service",
+            "version": "2026-10-07",
+            "operations": [
+                {
+                    "target": "com.amazonaws.codaaccess#IssueGrantContext"
+                }
+            ],
+            "traits": {
+                "aws.api#service": {
+                    "arnNamespace": "coda",
+                    "endpointPrefix": "coda-access",
+                    "sdkId": "CODA Access"
+                },
+                "aws.auth#sigv4": {
+                    "name": "coda-access"
+                },
+                "aws.endpoints#dualStackOnlyEndpoints": {},
+                "aws.endpoints#standardRegionalEndpoints": {},
+                "aws.iam#supportedPrincipalTypes": [
+                    "Root",
+                    "IAMUser",
+                    "IAMRole",
+                    "FederatedUser"
+                ],
+                "aws.protocols#awsJson1_0": {},
+                "smithy.api#auth": [
+                    "aws.auth#sigv4"
+                ],
+                "smithy.api#documentation": "<p>Amazon Web Services IAM CODA Access provides access to the IAM role that a capability grant has in its linked account. An operator is a principal that an access group's resource policy allows to call IssueGrantContext. The operator specifies an access group and a capability grant. If the access group's resource policy allows the operator, the grant is associated with the access group, the grant is <code>ACTIVE</code>, and its delegation is <code>ACCEPTED</code>, IAM CODA returns a grant context, which the operator presents to the STS AssumeRole operation to obtain credentials. No grant context is issued for a <code>DELEGATION_ONLY</code> grant, which has no role. Capability providers call the IssueGrantContext operation of IAM CODA Capability instead. To manage capabilities, delegations, and access groups, use the IAM CODA API.</p>",
+                "smithy.api#title": "AWS IAM CODA Access",
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        },
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "aws.partition",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ],
+                            "assign": "PartitionResult"
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseFIPS"
+                                },
+                                true
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://coda-access-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://coda-access.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Missing Region",
+                            "type": "error"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 6,
+                    "nodes": "/////wAAAAH/////AAAAAAAAAAYAAAADAAAAAQAAAAQF9eEFAAAAAgAAAAUF9eEFAAAAAwX14QMF9eEEAAAAAwX14QEF9eEC"
+                },
+                "smithy.rules#endpointRuleSet": {
+                    "version": "1.0",
+                    "parameters": {
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        },
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        }
+                    },
+                    "rules": [
+                        {
+                            "conditions": [
+                                {
+                                    "fn": "isSet",
+                                    "argv": [
+                                        {
+                                            "ref": "Endpoint"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "rules": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "fn": "booleanEquals",
+                                            "argv": [
+                                                {
+                                                    "ref": "UseFIPS"
+                                                },
+                                                true
+                                            ]
+                                        }
+                                    ],
+                                    "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                                    "type": "error"
+                                },
+                                {
+                                    "conditions": [],
+                                    "endpoint": {
+                                        "url": {
+                                            "ref": "Endpoint"
+                                        },
+                                        "properties": {},
+                                        "headers": {}
+                                    },
+                                    "type": "endpoint"
+                                }
+                            ],
+                            "type": "tree"
+                        },
+                        {
+                            "conditions": [],
+                            "rules": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "fn": "isSet",
+                                            "argv": [
+                                                {
+                                                    "ref": "Region"
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "rules": [
+                                        {
+                                            "conditions": [
+                                                {
+                                                    "fn": "aws.partition",
+                                                    "argv": [
+                                                        {
+                                                            "ref": "Region"
+                                                        }
+                                                    ],
+                                                    "assign": "PartitionResult"
+                                                }
+                                            ],
+                                            "rules": [
+                                                {
+                                                    "conditions": [
+                                                        {
+                                                            "fn": "booleanEquals",
+                                                            "argv": [
+                                                                {
+                                                                    "ref": "UseFIPS"
+                                                                },
+                                                                true
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "endpoint": {
+                                                        "url": "https://coda-access-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                                        "properties": {},
+                                                        "headers": {}
+                                                    },
+                                                    "type": "endpoint"
+                                                },
+                                                {
+                                                    "conditions": [],
+                                                    "endpoint": {
+                                                        "url": "https://coda-access.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                                        "properties": {},
+                                                        "headers": {}
+                                                    },
+                                                    "type": "endpoint"
+                                                }
+                                            ],
+                                            "type": "tree"
+                                        }
+                                    ],
+                                    "type": "tree"
+                                },
+                                {
+                                    "conditions": [],
+                                    "error": "Invalid Configuration: Missing Region",
+                                    "type": "error"
+                                }
+                            ],
+                            "type": "tree"
+                        }
+                    ]
+                },
+                "smithy.rules#endpointTests": {
+                    "testCases": [
+                        {
+                            "documentation": "For custom endpoint with region not set and fips disabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://example.com"
+                                }
+                            },
+                            "params": {
+                                "Endpoint": "https://example.com",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "For custom endpoint with fips enabled",
+                            "expect": {
+                                "error": "Invalid Configuration: FIPS and custom endpoint are not supported"
+                            },
+                            "params": {
+                                "Endpoint": "https://example.com",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region us-east-1 with FIPS enabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://coda-access-fips.us-east-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-east-1",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region us-east-1 with FIPS disabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://coda-access.us-east-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-east-1",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "For region cn-northwest-1 with FIPS enabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://coda-access-fips.cn-northwest-1.api.amazonwebservices.com.cn"
+                                }
+                            },
+                            "params": {
+                                "Region": "cn-northwest-1",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region cn-northwest-1 with FIPS disabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://coda-access.cn-northwest-1.api.amazonwebservices.com.cn"
+                                }
+                            },
+                            "params": {
+                                "Region": "cn-northwest-1",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "For region us-gov-west-1 with FIPS enabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://coda-access-fips.us-gov-west-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-gov-west-1",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region us-gov-west-1 with FIPS disabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://coda-access.us-gov-west-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-gov-west-1",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "Missing region",
+                            "expect": {
+                                "error": "Invalid Configuration: Missing Region"
+                            }
+                        }
+                    ],
+                    "version": "1.0"
+                }
+            }
+        },
+        "com.amazonaws.codaaccess#CapabilityGrantArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a capability grant. The account segment of the ARN identifies the owner. Example: <code>arn:aws:coda::111122223333:capability-grant/examplecapabilitygrant1</code> </p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^arn:aws[a-z0-9-]*:coda::[0-9]{12}:capability-grant/[a-z0-9]{1,64}$"
+            }
+        },
+        "com.amazonaws.codaaccess#ContextAssertion": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A signed, opaque context assertion. This value is sensitive; do not log it.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 8192
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.codaaccess#ContextProviderArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The ARN of an STS context provider.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^arn:aws[a-z0-9-]*:iam::[a-z0-9]*:contextProvider/[\\w+=,.@-]+$"
+            }
+        },
+        "com.amazonaws.codaaccess#GrantContext": {
+            "type": "structure",
+            "members": {
+                "RoleArn": {
+                    "target": "com.amazonaws.codaaccess#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the role to assume. The grant context is valid only for this role.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ProvidedContext": {
+                    "target": "com.amazonaws.codaaccess#ProvidedContext",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The entry to pass in <code>ProvidedContexts</code> on AssumeRole.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ExpiresAt": {
+                    "target": "com.amazonaws.codaaccess#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the grant context expires. Present the grant context to AssumeRole before this time.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RequestId": {
+                    "target": "com.amazonaws.codaaccess#IssueGrantContextRequestId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The request ID of the IssueGrantContext call, which is also the <code>x-amzn-RequestId</code> response header and the <code>requestID</code> of the call's CloudTrail event. Use this value to correlate the AssumeRole call with that event.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The values that you present to the STS AssumeRole operation to assume a capability grant's role, with the role that they are bound to and their expiration time.</p>"
+            }
+        },
+        "com.amazonaws.codaaccess#InternalServerException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.codaaccess#errorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The error description.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The request failed because of an unexpected server-side error.</p>",
+                "smithy.api#error": "server",
+                "smithy.api#retryable": {}
+            }
+        },
+        "com.amazonaws.codaaccess#IssueGrantContext": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.codaaccess#IssueGrantContextInput"
+            },
+            "output": {
+                "target": "com.amazonaws.codaaccess#IssueGrantContextOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.codaaccess#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.codaaccess#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.codaaccess#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.codaaccess#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to issue a grant context for the role of a capability grant through an access group",
+                    "resources": {
+                        "required": {
+                            "capability-grant": {}
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Returns a grant context for a capability grant. To assume the grant's role, call the STS AssumeRole operation with the grant context's <code>RoleArn</code> as the role to assume and its <code>ProvidedContext</code> as an entry in <code>ProvidedContexts</code>. You must have permission for <code>sts:AssumeRole</code> and <code>sts:SetContext</code> on the role.</p> <p>The access group's resource policy must allow you, and the grant must be associated with the access group. The grant must be <code>ACTIVE</code> and of type <code>DELEGATION_AND_ACCESS</code>, and its delegation must be <code>ACCEPTED</code> and not about to expire. Otherwise, or if the access group or the grant does not exist or is not in your account, the operation fails with <code>AccessDeniedException</code>. The session context mapping of your account must set <code>Operator</code> and <code>OperatorEntity</code>, and both must resolve for the calling principal; otherwise, the operation fails with <code>ValidationException</code>.</p> <p>The grant context is valid only for the calling principal and only for the role in its <code>RoleArn</code>. The session that you obtain lasts up to 1 hour and ends no later than the delegation's <code>ExpiresAt</code>. IAM CODA does not issue credentials, and a grant context does not guarantee that the role's trust policy allows you to assume the role. Each call returns a new grant context, and an unused grant context expires.</p>",
+                "smithy.test#smokeTests": [
+                    {
+                        "id": "IssueGrantContextAccessDenied",
+                        "params": {
+                            "AccessGroupArn": "arn:aws:coda::111122223333:access-group/aaaaaaaaaaaa",
+                            "CapabilityGrantArn": "arn:aws:coda::111122223333:capability-grant/bbbbbbbbbbbb"
+                        },
+                        "expect": {
+                            "failure": {}
+                        },
+                        "vendorParamsShape": "aws.test#AwsVendorParams",
+                        "vendorParams": {
+                            "region": "us-east-1"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.codaaccess#IssueGrantContextInput": {
+            "type": "structure",
+            "members": {
+                "AccessGroupArn": {
+                    "target": "com.amazonaws.codaaccess#AccessGroupArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the access group to issue the grant context for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CapabilityGrantArn": {
+                    "target": "com.amazonaws.codaaccess#CapabilityGrantArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the capability grant to issue the grant context for.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.codaaccess#IssueGrantContextOutput": {
+            "type": "structure",
+            "members": {
+                "GrantContext": {
+                    "target": "com.amazonaws.codaaccess#GrantContext",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issued grant context.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.codaaccess#IssueGrantContextRequestId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The request ID of an IssueGrantContext call.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-z0-9-]{1,64}$"
+            }
+        },
+        "com.amazonaws.codaaccess#ProvidedContext": {
+            "type": "structure",
+            "members": {
+                "ProviderArn": {
+                    "target": "com.amazonaws.codaaccess#ContextProviderArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the IAM CODA context provider for STS.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ContextAssertion": {
+                    "target": "com.amazonaws.codaaccess#ContextAssertion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The signed, opaque assertion. Pass it through unaltered; any change invalidates it.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A context assertion and the context provider that issued it. Pass the two values together as an entry of <code>ProvidedContexts</code> on AssumeRole, under the same member names.</p>"
+            }
+        },
+        "com.amazonaws.codaaccess#RoleArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The ARN of an IAM role.</p>",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^arn:aws[a-z0-9-]*:iam::[0-9]{12}:role/.+$"
+            }
+        },
+        "com.amazonaws.codaaccess#ThrottlingException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.codaaccess#errorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The error description.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The request was rejected because of throttling.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#retryable": {
+                    "throttling": true
+                }
+            }
+        },
+        "com.amazonaws.codaaccess#Timestamp": {
+            "type": "timestamp",
+            "traits": {
+                "smithy.api#documentation": "<p>A date and time.</p>"
+            }
+        },
+        "com.amazonaws.codaaccess#ValidationException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.codaaccess#errorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The error description.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The request was rejected because the input is not valid.</p>",
+                "smithy.api#error": "client"
+            }
+        },
+        "com.amazonaws.codaaccess#errorMessage": {
+            "type": "string"
+        }
+    }
+}

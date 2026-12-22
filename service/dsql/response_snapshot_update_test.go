@@ -153,6 +153,7 @@ func TestUpdateResponseSnapshot_CreateCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
 		EncryptionDetails: &types.EncryptionDetails{
 			EncryptionType:   types.EncryptionType("AWS_OWNED_KMS_KEY"),
@@ -323,6 +324,7 @@ func TestUpdateResponseSnapshot_GetCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
 		Tags: map[string]string{
 			"key0": "__Value__",

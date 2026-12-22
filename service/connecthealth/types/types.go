@@ -9,6 +9,28 @@ import (
 	"time"
 )
 
+// An empty structure. Set allSections to this structure to keep every standard
+// section of the base template without listing the sections by name.
+type AllBaseSections struct {
+	noSmithyDocumentSerde
+}
+
+func (v *AllBaseSections) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllBaseSections)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllBaseSections) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AllBaseSections) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AllBaseSections, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 // Details about a generated artifact including location and status
 type ArtifactDetails struct {
 
@@ -60,6 +82,58 @@ func (v *ArtifactDetails) Deserialize(d smithy.ShapeDeserializer) error {
 		}
 		return nil
 	})
+}
+
+// The standard sections of the base template to keep in the note. Specify exactly
+// one of allSections or sectionNames . Neither member has a default. If you omit
+// baseSectionsToInclude , the note contains only the sections that
+// templateInstructions define.
+//
+// The following types satisfy this interface:
+//
+//	BaseSectionSelectionMemberAllSections
+//	BaseSectionSelectionMemberSectionNames
+type BaseSectionSelection interface {
+	isBaseSectionSelection()
+}
+
+// Specifies that the note keeps every standard section of the base template.
+type BaseSectionSelectionMemberAllSections struct {
+	Value AllBaseSections
+
+	noSmithyDocumentSerde
+}
+
+func (*BaseSectionSelectionMemberAllSections) isBaseSectionSelection() {}
+func (v *BaseSectionSelectionMemberAllSections) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BaseSectionSelection_allSections)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *BaseSectionSelectionMemberAllSections) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The standard sections of the base template to keep in the note. The note leaves
+// out the standard sections that you don't list. Specify 1 to 50 names, with no
+// duplicates. Names are case sensitive.
+//
+// Each name must be a standard section of HISTORY_AND_PHYSICAL : CHIEF_COMPLAINT ,
+// HISTORY_OF_PRESENT_ILLNESS , REVIEW_OF_SYSTEMS , PAST_MEDICAL_HISTORY ,
+// PAST_FAMILY_HISTORY , PAST_SOCIAL_HISTORY , PHYSICAL_EXAMINATION ,
+// DIAGNOSTIC_TESTING , ASSESSMENT , or PLAN .
+type BaseSectionSelectionMemberSectionNames struct {
+	Value []BaseSectionName
+
+	noSmithyDocumentSerde
+}
+
+func (*BaseSectionSelectionMemberSectionNames) isBaseSectionSelection() {}
+func (v *BaseSectionSelectionMemberSectionNames) Serialize(s smithy.ShapeSerializer) {
+	serializeSectionNameList(s, schemas.BaseSectionSelection_sectionNames, v.Value)
+}
+func (v *BaseSectionSelectionMemberSectionNames) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeSectionNameList(d, schemas.BaseSectionSelection_sectionNames, &v.Value)
 }
 
 // Contains the sections of a note template checklist and the discussion status of
@@ -345,15 +419,36 @@ func (v *CreateWebAppConfiguration) Deserialize(d smithy.ShapeDeserializer) erro
 // Configuration for using a custom note template with specific instructions
 type CustomTemplate struct {
 
-	// Custom instructions for each section of the template
-	//
-	// This member is required.
-	TemplateInstructions []TemplateSectionInstruction
-
 	// The base template type to customize
 	//
 	// This member is required.
 	TemplateType CustomTemplateBase
+
+	// Additive template customization is in preview release for Amazon Connect Health
+	// and is subject to change. To request access to this feature, contact your AWS
+	// account team.
+	//
+	// The standard sections of the base template ( templateType ) to keep in the note.
+	// The service generates the sections that you keep as it does for the base
+	// template, so you only need to provide instructions for the sections that you add
+	// or rewrite. You can use this only when templateType is HISTORY_AND_PHYSICAL .
+	BaseSectionsToInclude BaseSectionSelection
+
+	// Custom instructions for each section of the template. If you provide
+	// instructions, specify 1 to 20. If you omit them, you must set
+	// baseSectionsToInclude , and the note contains only the standard sections that
+	// you keep.
+	//
+	// Without baseSectionsToInclude , the note contains exactly the sections that
+	// these instructions define.
+	//
+	// With baseSectionsToInclude , an instruction whose sectionHeader is the name of
+	// a standard section that you keep rewrites that section. An instruction with any
+	// other header adds a section to the note. The service rejects a header that names
+	// a standard section that you don't keep. It also rejects a header that matches a
+	// standard section name except for case or underscores, for example plan or
+	// HistoryOfPresentIllness . Section headers must be unique.
+	TemplateInstructions []TemplateSectionInstruction
 
 	noSmithyDocumentSerde
 }
@@ -365,6 +460,9 @@ func (v *CustomTemplate) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CustomTemplate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BaseSectionsToInclude != nil {
+		serializeBaseSectionSelection(s, schemas.CustomTemplate_baseSectionsToInclude, v.BaseSectionsToInclude)
+	}
 	if v.TemplateInstructions != nil {
 		serializeTemplateInstructions(s, schemas.CustomTemplate_templateInstructions, v.TemplateInstructions)
 	}
@@ -375,6 +473,8 @@ func (v *CustomTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *CustomTemplate) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CustomTemplate, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.CustomTemplate_baseSectionsToInclude:
+			return deserializeBaseSectionSelection(d, schemas.CustomTemplate_baseSectionsToInclude, &v.BaseSectionsToInclude)
 		case schemas.CustomTemplate_templateInstructions:
 			return deserializeTemplateInstructions(d, schemas.CustomTemplate_templateInstructions, &v.TemplateInstructions)
 		case schemas.CustomTemplate_templateType:
@@ -3230,6 +3330,7 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
+func (*UnknownUnionMember) isBaseSectionSelection()         {}
 func (*UnknownUnionMember) isDatasetArtifacts()             {}
 func (*UnknownUnionMember) isDatasetConfig()                {}
 func (*UnknownUnionMember) isMedicalScribeInputStream()     {}

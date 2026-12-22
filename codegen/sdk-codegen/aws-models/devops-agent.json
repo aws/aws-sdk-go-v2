@@ -480,13 +480,13 @@
                 "assumableRoleArn": {
                     "target": "com.amazonaws.devopsagent#RoleArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Contains the service details for an AgentSpace integration, including the role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>"
+                "smithy.api#documentation": "<p>Contains the service details for an AgentSpace integration, including the role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>"
             }
         },
         "com.amazonaws.devopsagent#ApiKeyValue": {
@@ -1182,6 +1182,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled capabilities for this association.</p>"
                     }
+                },
+                "notificationPolicy": {
+                    "target": "com.amazonaws.devopsagent#NotificationPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1277,6 +1283,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled capabilities for this association.</p>"
                     }
+                },
+                "notificationPolicy": {
+                    "target": "com.amazonaws.devopsagent#NotificationPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The notification policy stored on the association, if it has one.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1292,7 +1304,7 @@
                 "target": "com.amazonaws.devopsagent#CapabilityConfiguration"
             },
             "traits": {
-                "smithy.api#documentation": "<p>Per-capability enablement for the AWS DevOps Agent. Absent capability = disabled.</p>"
+                "smithy.api#documentation": "<p>Per-capability enablement for the AWS Ops Agent. Absent capability = disabled.</p>"
             }
         },
         "com.amazonaws.devopsagent#AssociationId": {
@@ -1509,7 +1521,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Capability configuration for the AWS DevOps Agent.</p>"
+                "smithy.api#documentation": "<p>Capability configuration for the AWS Ops Agent.</p>"
             }
         },
         "com.amazonaws.devopsagent#CapabilityType": {
@@ -1543,7 +1555,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>AWS DevOps Agent capability types representing the set of automated capabilities that can be enabled per association.</p>"
+                "smithy.api#documentation": "<p>AWS Ops Agent capability types representing the set of automated capabilities that can be enabled per association.</p>"
             }
         },
         "com.amazonaws.devopsagent#CertificateString": {
@@ -3581,7 +3593,7 @@
                         "http/1.1"
                     ]
                 },
-                "smithy.api#documentation": "<p>AWS DevOps Agent is your always-available operations teammate. It resolves and proactively prevents incidents, optimizes application reliability and performance, and handles on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS DevOps Agent investigates incidents as an experienced DevOps engineer would. It learns your applications and their relationships. It works with your observability tools, runbooks, code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and deployment data across all of them.</p>",
+                "smithy.api#documentation": "<p>AWS Ops Agent is your always-available operations teammate. It resolves and proactively prevents incidents, optimizes application reliability and performance, and handles on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS Ops Agent investigates incidents as an experienced DevOps engineer would. It learns your applications and their relationships. It works with your observability tools, runbooks, code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and deployment data across all of them.</p>",
                 "smithy.api#title": "AWS DevOps Agent Service",
                 "smithy.rules#endpointBdd": {
                     "version": "1.1",
@@ -8240,7 +8252,7 @@
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to list tags for a resource"
                 },
-                "smithy.api#documentation": "<p>Lists tags for the specified AWS DevOps Agent resource.</p>",
+                "smithy.api#documentation": "<p>Lists tags for the specified AWS Ops Agent resource.</p>",
                 "smithy.api#endpoint": {
                     "hostPrefix": "cp."
                 },
@@ -9355,7 +9367,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>"
+                "smithy.api#documentation": "<p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>"
             }
         },
         "com.amazonaws.devopsagent#NewRelicAlertPolicyIds": {
@@ -9518,6 +9530,160 @@
                     "min": 1,
                     "max": 2048
                 }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationDeliveryStatus": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilter": {
+            "type": "structure",
+            "members": {
+                "priorities": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilterPriorityList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority isn't in this list.</p>"
+                    }
+                },
+                "sourceAssociationIds": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilterAssociationIdList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The IDs of the associations, in the same agent space, whose investigations post to the integration. An investigation's source is the integration that started it. An investigation without a source always matches. Valid only on Slack and Microsoft Teams associations.</p>"
+                    }
+                },
+                "excludedTriageOutcomes": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilterTriageOutcomeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The triage outcomes whose notices AWS Ops Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Criteria that choose which investigations post to an integration, by priority, source integration and triage outcome. A field that you omit doesn't filter.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterAssociationIdList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#AssociationId"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 25
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterPriority": {
+            "type": "enum",
+            "members": {
+                "CRITICAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CRITICAL"
+                    }
+                },
+                "HIGH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HIGH"
+                    }
+                },
+                "MEDIUM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MEDIUM"
+                    }
+                },
+                "LOW": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOW"
+                    }
+                },
+                "MINIMAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MINIMAL"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterPriorityList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#NotificationFilterPriority"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterTriageOutcome": {
+            "type": "enum",
+            "members": {
+                "LINKED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LINKED"
+                    }
+                },
+                "SKIPPED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SKIPPED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterTriageOutcomeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#NotificationFilterTriageOutcome"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationPolicy": {
+            "type": "structure",
+            "members": {
+                "delivery": {
+                    "target": "com.amazonaws.devopsagent#NotificationDeliveryStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether AWS Ops Agent posts notifications to the integration. <code>DISABLED</code> stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on.</p>"
+                    }
+                },
+                "filter": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Chooses which investigations post to the integration. A post goes to the integration only when it matches every field that you set. If you omit this field, every investigation posts. The filter doesn't apply to custom agent notifications.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Controls the notifications that AWS Ops Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.</p>"
             }
         },
         "com.amazonaws.devopsagent#OAuthAdditionalStepDetails": {
@@ -10286,7 +10452,7 @@
                 "runtimeRoleArn": {
                     "target": "com.amazonaws.devopsagent#RoleArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>",
+                        "smithy.api#documentation": "<p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -10774,7 +10940,7 @@
                 "assumableRoleArn": {
                     "target": "com.amazonaws.devopsagent#RoleArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -10818,7 +10984,7 @@
                 "webIdentityRoleArn": {
                     "target": "com.amazonaws.devopsagent#RoleArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>",
+                        "smithy.api#documentation": "<p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -11294,7 +11460,7 @@
                 "networkAccess": {
                     "target": "com.amazonaws.devopsagent#NetworkAccessConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>",
+                        "smithy.api#documentation": "<p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -12994,7 +13160,7 @@
                 "roleArn": {
                     "target": "com.amazonaws.devopsagent#RoleArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace on behalf of this association.</p>",
+                        "smithy.api#documentation": "<p>IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack workspace on behalf of this association.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -13260,7 +13426,7 @@
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to tag a resource"
                 },
-                "smithy.api#documentation": "<p>Adds or overwrites tags for the specified AWS DevOps Agent resource.</p>",
+                "smithy.api#documentation": "<p>Adds or overwrites tags for the specified AWS Ops Agent resource.</p>",
                 "smithy.api#endpoint": {
                     "hostPrefix": "cp."
                 },
@@ -14085,7 +14251,7 @@
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to untag a resource"
                 },
-                "smithy.api#documentation": "<p>Removes tags from the specified AWS DevOps Agent resource.</p>",
+                "smithy.api#documentation": "<p>Removes tags from the specified AWS Ops Agent resource.</p>",
                 "smithy.api#endpoint": {
                     "hostPrefix": "cp."
                 },
@@ -14709,6 +14875,12 @@
                     "target": "com.amazonaws.devopsagent#AssociationCapabilities",
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled capabilities for this association.</p>"
+                    }
+                },
+                "notificationPolicy": {
+                    "target": "com.amazonaws.devopsagent#NotificationPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>"
                     }
                 }
             },

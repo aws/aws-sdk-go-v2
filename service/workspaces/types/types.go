@@ -4033,6 +4033,40 @@ func (v *ImageSourceIdentifierMemberImageBuildVersionArn) Deserialize(d smithy.S
 	return d.ReadString(schemas.ImageSourceIdentifier_ImageBuildVersionArn, &v.Value)
 }
 
+// Describes the applications that differ between a snapshot and the WorkSpace as
+// it is now.
+type InstalledApplicationsDifference struct {
+
+	// The applications that were installed when the snapshot was taken and aren't
+	// installed on the WorkSpace now. Restoring the snapshot restores the files of
+	// these applications, but it doesn't update the WorkSpaces application metadata.
+	// Associate and deploy each application again before you use it.
+	RemovedApplications []WorkSpaceApplicationSummary
+
+	noSmithyDocumentSerde
+}
+
+func (v *InstalledApplicationsDifference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InstalledApplicationsDifference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InstalledApplicationsDifference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RemovedApplications != nil {
+		serializeWorkSpaceApplicationSummaryList(s, schemas.InstalledApplicationsDifference_RemovedApplications, v.RemovedApplications)
+	}
+}
+func (v *InstalledApplicationsDifference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InstalledApplicationsDifference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InstalledApplicationsDifference_RemovedApplications:
+			return deserializeWorkSpaceApplicationSummaryList(d, schemas.InstalledApplicationsDifference_RemovedApplications, &v.RemovedApplications)
+		}
+		return nil
+	})
+}
+
 // The client branding attributes for iOS device types. These attributes are
 // displayed on the iOS client login screen only.
 //
@@ -4737,6 +4771,12 @@ type RebuildRequest struct {
 	// This member is required.
 	WorkspaceId *string
 
+	// The time of the snapshot to rebuild the WorkSpace from. Use a SnapshotTime
+	// value from RebuildSnapshots in the DescribeWorkspaceSnapshots response. If you
+	// don't specify a time, WorkSpaces rebuilds the WorkSpace from its most recent
+	// snapshot.
+	SelectedSnapshotTimestamp *time.Time
+
 	noSmithyDocumentSerde
 }
 
@@ -4747,6 +4787,9 @@ func (v *RebuildRequest) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RebuildRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SelectedSnapshotTimestamp != nil {
+		s.WriteTime(schemas.RebuildRequest_SelectedSnapshotTimestamp, *v.SelectedSnapshotTimestamp)
+	}
 	if v.WorkspaceId != nil {
 		s.WriteString(schemas.RebuildRequest_WorkspaceId, *v.WorkspaceId)
 	}
@@ -4754,6 +4797,9 @@ func (v *RebuildRequest) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *RebuildRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RebuildRequest, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.RebuildRequest_SelectedSnapshotTimestamp:
+			v.SelectedSnapshotTimestamp = new(time.Time)
+			return d.ReadTime(schemas.RebuildRequest_SelectedSnapshotTimestamp, v.SelectedSnapshotTimestamp)
 		case schemas.RebuildRequest_WorkspaceId:
 			v.WorkspaceId = new(string)
 			return d.ReadString(schemas.RebuildRequest_WorkspaceId, v.WorkspaceId)
@@ -5068,6 +5114,14 @@ func (v *SelfservicePermissions) Deserialize(d smithy.ShapeDeserializer) error {
 // Describes a snapshot.
 type Snapshot struct {
 
+	// The time when the snapshot expires. After this time, you can't use the snapshot
+	// to restore or rebuild the WorkSpace.
+	ExpirationTime *time.Time
+
+	// The properties of the snapshot, including how it differs from the WorkSpace as
+	// it is now.
+	SnapshotProperties *SnapshotProperties
+
 	// The time when the snapshot was created.
 	SnapshotTime *time.Time
 
@@ -5081,6 +5135,14 @@ func (v *Snapshot) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Snapshot) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExpirationTime != nil {
+		s.WriteTime(schemas.Snapshot_ExpirationTime, *v.ExpirationTime)
+	}
+	if v.SnapshotProperties != nil {
+		s.WriteStruct(schemas.Snapshot_SnapshotProperties)
+		v.SnapshotProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SnapshotTime != nil {
 		s.WriteTime(schemas.Snapshot_SnapshotTime, *v.SnapshotTime)
 	}
@@ -5088,9 +5150,138 @@ func (v *Snapshot) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *Snapshot) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Snapshot, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.Snapshot_ExpirationTime:
+			v.ExpirationTime = new(time.Time)
+			return d.ReadTime(schemas.Snapshot_ExpirationTime, v.ExpirationTime)
+		case schemas.Snapshot_SnapshotProperties:
+			v.SnapshotProperties = &SnapshotProperties{}
+			return v.SnapshotProperties.Deserialize(d)
 		case schemas.Snapshot_SnapshotTime:
 			v.SnapshotTime = new(time.Time)
 			return d.ReadTime(schemas.Snapshot_SnapshotTime, v.SnapshotTime)
+		}
+		return nil
+	})
+}
+
+// Describes the properties of a snapshot.
+type SnapshotProperties struct {
+
+	// The differences between the snapshot and the WorkSpace as it is now.
+	PropertyDifferences []SnapshotPropertyDifference
+
+	noSmithyDocumentSerde
+}
+
+func (v *SnapshotProperties) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SnapshotProperties)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SnapshotProperties) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PropertyDifferences != nil {
+		serializeSnapshotPropertyDifferenceList(s, schemas.SnapshotProperties_PropertyDifferences, v.PropertyDifferences)
+	}
+}
+func (v *SnapshotProperties) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SnapshotProperties, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SnapshotProperties_PropertyDifferences:
+			return deserializeSnapshotPropertyDifferenceList(d, schemas.SnapshotProperties_PropertyDifferences, &v.PropertyDifferences)
+		}
+		return nil
+	})
+}
+
+// Describes a difference between a snapshot and the WorkSpace as it is now.
+type SnapshotPropertyDifference struct {
+
+	// The details of the difference that PropertyName names. This member is absent
+	// when the property has no details to report.
+	Details *SnapshotPropertyDifferenceDetails
+
+	// The property that differs. The possible values are:
+	//
+	//   - INSTALLED_APPLICATIONS means that applications installed when the snapshot
+	//   was taken aren't installed on the WorkSpace now.
+	//
+	//   - PROTOCOL_COMPATIBILITY means that the streaming protocol of the WorkSpace
+	//   changed after the snapshot was taken. You can use the snapshot only to rebuild
+	//   the WorkSpace.
+	//
+	//   - FIRMWARE_COMPATIBILITY means that the firmware of the WorkSpace changed
+	//   after the snapshot was taken. You can use the snapshot only to rebuild the
+	//   WorkSpace.
+	PropertyName SnapshotPropertyName
+
+	noSmithyDocumentSerde
+}
+
+func (v *SnapshotPropertyDifference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SnapshotPropertyDifference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SnapshotPropertyDifference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Details != nil {
+		s.WriteStruct(schemas.SnapshotPropertyDifference_Details)
+		v.Details.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PropertyName != "" {
+		s.WriteString(schemas.SnapshotPropertyDifference_PropertyName, string(v.PropertyName))
+	}
+}
+func (v *SnapshotPropertyDifference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SnapshotPropertyDifference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SnapshotPropertyDifference_Details:
+			v.Details = &SnapshotPropertyDifferenceDetails{}
+			return v.Details.Deserialize(d)
+		case schemas.SnapshotPropertyDifference_PropertyName:
+			var ev string
+			if err := d.ReadString(schemas.SnapshotPropertyDifference_PropertyName, &ev); err != nil {
+				return err
+			}
+			v.PropertyName = SnapshotPropertyName(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes the details of a snapshot property difference. At most one member is
+// set, and it matches PropertyName . No member exists for PROTOCOL_COMPATIBILITY
+// or FIRMWARE_COMPATIBILITY .
+type SnapshotPropertyDifferenceDetails struct {
+
+	// The details of an INSTALLED_APPLICATIONS difference.
+	InstalledApplications *InstalledApplicationsDifference
+
+	noSmithyDocumentSerde
+}
+
+func (v *SnapshotPropertyDifferenceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SnapshotPropertyDifferenceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SnapshotPropertyDifferenceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstalledApplications != nil {
+		s.WriteStruct(schemas.SnapshotPropertyDifferenceDetails_InstalledApplications)
+		v.InstalledApplications.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SnapshotPropertyDifferenceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SnapshotPropertyDifferenceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SnapshotPropertyDifferenceDetails_InstalledApplications:
+			v.InstalledApplications = &InstalledApplicationsDifference{}
+			return v.InstalledApplications.Deserialize(d)
 		}
 		return nil
 	})
@@ -6397,6 +6588,51 @@ func (v *WorkSpaceApplicationDeployment) Deserialize(d smithy.ShapeDeserializer)
 		switch s {
 		case schemas.WorkSpaceApplicationDeployment_Associations:
 			return deserializeWorkspaceResourceAssociationList(d, schemas.WorkSpaceApplicationDeployment_Associations, &v.Associations)
+		}
+		return nil
+	})
+}
+
+// Describes a WorkSpaces application that a snapshot property difference refers
+// to.
+type WorkSpaceApplicationSummary struct {
+
+	// The identifier of the WorkSpaces application. Use it to associate and deploy
+	// the application again after a restore.
+	//
+	// This member is required.
+	ApplicationId *string
+
+	// The display name of the application. Use ApplicationId to identify or compare
+	// applications. This member is absent when WorkSpaces can't resolve the name.
+	DisplayName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkSpaceApplicationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkSpaceApplicationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkSpaceApplicationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationId != nil {
+		s.WriteString(schemas.WorkSpaceApplicationSummary_ApplicationId, *v.ApplicationId)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.WorkSpaceApplicationSummary_DisplayName, *v.DisplayName)
+	}
+}
+func (v *WorkSpaceApplicationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkSpaceApplicationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkSpaceApplicationSummary_ApplicationId:
+			v.ApplicationId = new(string)
+			return d.ReadString(schemas.WorkSpaceApplicationSummary_ApplicationId, v.ApplicationId)
+		case schemas.WorkSpaceApplicationSummary_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.WorkSpaceApplicationSummary_DisplayName, v.DisplayName)
 		}
 		return nil
 	})

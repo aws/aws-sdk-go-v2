@@ -12,9 +12,9 @@ import (
 
 // Associates the specified origination identity with a pool.
 //
-// If the origination identity is a phone number and is already associated with
-// another pool, an error is returned. A sender ID can be associated with multiple
-// pools.
+// If the origination identity is a phone number or an Amazon Web Services RCS
+// Agent and is already associated with another pool, an error is returned. A
+// sender ID can be associated with multiple pools.
 //
 // If the origination identity configuration doesn't match the pool's
 // configuration, an error is returned.
@@ -36,9 +36,9 @@ func (c *Client) AssociateOriginationIdentity(ctx context.Context, params *Assoc
 type AssociateOriginationIdentityInput struct {
 
 	// The origination identity to use, such as PhoneNumberId, PhoneNumberArn,
-	// SenderId, or SenderIdArn. You can use DescribePhoneNumbersto find the values for PhoneNumberId and
-	// PhoneNumberArn, while DescribeSenderIdscan be used to get the values for SenderId and
-	// SenderIdArn.
+	// SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use DescribePhoneNumbersto
+	// find the values for PhoneNumberId and PhoneNumberArn, DescribeSenderIdsto get the values for
+	// SenderId and SenderIdArn, and DescribeRcsAgentsto get the Amazon Web Services RCS Agent ARN.
 	//
 	// If you are using a shared End User Messaging SMS resource then you must use the
 	// full Amazon Resource Name(ARN).

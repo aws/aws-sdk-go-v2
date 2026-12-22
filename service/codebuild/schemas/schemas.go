@@ -146,7 +146,7 @@ var eqKDZ,
 	evWM1, epHwF,
 	e9oFl, e2fPc,
 	eD2jZ, eJl2H, ehxHy, efk3S, eh9AM, eQ1rV,
-	ei1z0, es0Hc, es82U, eW14C, efpfN, eCJjY, eaj6X, e1BPp, e5AYS, ePwHM, eKeHj, eOTt8, eXBwR,
+	ei1z0, es0Hc, es82U, eW14C, efpfN, eCJjY, eaj6X, e1BPp, e5AYS, ePwHM, eKeHj, eOTt8, eXBwR, eFeZI, ej7CP, e3Wih, ep6PD, eykpK,
 	e06OZ, eoswi,
 	ezD5A, eJFIm,
 	eocFq, eTk6z, el3EQ,
@@ -158,7 +158,7 @@ var eqKDZ,
 	eCjAv, eJVQ1,
 	eKweW, eeU0Y, eSxWU,
 	euGoc, ew7jl,
-	eDbEg, eFj2I, eZU1v, eslsk, eknZ8, eIv87, el5cs, eENuJ, eUtOv, ezTR2, eNK4V, eRFpB, ecBZJ,
+	eDbEg, eFj2I, eZU1v, eslsk, eknZ8, eIv87, el5cs, eENuJ, eUtOv, ezTR2, eNK4V, eRFpB, ecBZJ, ePxQf,
 	e1dXV, evKi9, exl3B, eAVFf,
 	efwZK, ePtOJ,
 	eUJXG, efkEY, eSyGH, em6Y9,
@@ -208,7 +208,7 @@ var eqKDZ,
 	ePEzu,
 	etlyx, ehuSK, e8gkJ,
 	e25Hu, e15jb,
-	eF9nU, eLRQB, egsRF, eDiqd, e4K1e,
+	eF9nU, eLRQB, egsRF, eDiqd, e4K1e, eMtAp,
 	ez2Wa, egWP9, egXCd, eDoOd, eUoPS, eqhDj, eIvxP, eigcE, ejrSE, eur8S, eYJ22, ei4cX, efvcy, eeir8, eltGn, eHtDK, eoG95, eRkUR, eIDIg, evycw, ecDaW, eZ4l0, e4hZj, ekPcP, ewVFm, ef11C, egU8t, ePNSw, ecBHe, eRmB9,
 	eWgDg, eNHxf,
 	eZUK4, evrlN, eAKJc, ePKSH, ex8W0, eqFfO, ersI8, ehKcH, ek7K2, edX6P, eMQSl,
@@ -869,7 +869,7 @@ var mA3h0 = l(&s99Pt)
 var mvWM1 = l(&spHwF)
 var m9oFl = l(&s2fPc)
 var mD2jZ = l(&sJl2H, &shxHy, &sfk3S, &sh9AM, &sQ1rV)
-var mi1z0 = lh(&hi1z0, &ss0Hc, &ss82U, &sW14C, &sfpfN, &sCJjY, &saj6X, &s1BPp, &s5AYS, &sPwHM, &sKeHj, &sOTt8, &sXBwR)
+var mi1z0 = lh(&hi1z0, &ss0Hc, &ss82U, &sW14C, &sfpfN, &sCJjY, &saj6X, &s1BPp, &s5AYS, &sPwHM, &sKeHj, &sOTt8, &sXBwR, &sFeZI, &sj7CP, &s3Wih, &sp6PD, &sykpK)
 var m06OZ = l(&soswi)
 var mzD5A = l(&sJFIm)
 var mocFq = l(&sTk6z, &sl3EQ)
@@ -881,7 +881,7 @@ var mkdf4 = l(&s8AZ2, &sM5gr)
 var mCjAv = l(&sJVQ1)
 var mKweW = l(&seU0Y, &sSxWU)
 var muGoc = l(&sw7jl)
-var mDbEg = lh(&hDbEg, &sFj2I, &sZU1v, &sslsk, &sknZ8, &sIv87, &sl5cs, &sENuJ, &sUtOv, &szTR2, &sNK4V, &sRFpB, &scBZJ)
+var mDbEg = lh(&hDbEg, &sFj2I, &sZU1v, &sslsk, &sknZ8, &sIv87, &sl5cs, &sENuJ, &sUtOv, &szTR2, &sNK4V, &sRFpB, &scBZJ, &sPxQf)
 var m1dXV = l(&svKi9, &sxl3B, &sAVFf)
 var mfwZK = l(&sPtOJ)
 var mUJXG = l(&sfkEY, &sSyGH, &sm6Y9)
@@ -923,7 +923,7 @@ var mi8co = l(&sBWpH, &sz1xH)
 var mtor6 = l(&sInXW)
 var mtlyx = l(&shuSK, &s8gkJ)
 var m25Hu = l(&s15jb)
-var mF9nU = l(&sLRQB, &sgsRF, &sDiqd, &s4K1e)
+var mF9nU = l(&sLRQB, &sgsRF, &sDiqd, &s4K1e, &sMtAp)
 var mz2Wa = lh(&hz2Wa, &sgWP9, &sgXCd, &sDoOd, &sUoPS, &sqhDj, &sIvxP, &sigcE, &sjrSE, &sur8S, &sYJ22, &si4cX, &sfvcy, &seir8, &sltGn, &sHtDK, &soG95, &sRkUR, &sIDIg, &svycw, &scDaW, &sZ4l0, &s4hZj, &skPcP, &swVFm, &sf11C, &sgU8t, &sPNSw, &scBHe, &sRmB9)
 var mWgDg = l(&sNHxf)
 var mZUK4 = lh(&hZUK4, &svrlN, &sAKJc, &sPKSH, &sx8W0, &sqFfO, &srsI8, &shKcH, &sk7K2, &sdX6P, &sMQSl)
@@ -1148,12 +1148,13 @@ var hcpFn = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	5, 10, 0, 0, 0, 3, 0, 0, 0, 2, 6, 9, 0, 0, 7, 0, 0, 0, 0, 8, 0, 0, 0, 0,
 	1, 0, 11, 4, 13, 0, 0, 12,
 }}
-var hi1z0 = smithy.MemberHash{Seed: 32, Slots: []uint16{
-	0, 0, 8, 0, 7, 0, 9, 0, 0, 3, 0, 6, 4, 0, 11, 2, 0, 0, 0, 0, 5, 0, 0, 0,
-	0, 10, 1, 0, 12, 0, 0, 0,
+var hi1z0 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 12, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6,
+	7, 0, 9, 0, 0, 0, 8, 0, 0, 0, 5, 13, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 10, 11, 0, 0, 0, 0, 3, 4, 14, 0, 17, 15,
 }}
 var hDbEg = smithy.MemberHash{Seed: 29, Slots: []uint16{
-	0, 8, 0, 11, 0, 6, 0, 2, 0, 0, 0, 0, 0, 3, 4, 7, 0, 10, 1, 0, 0, 12, 5, 0,
+	0, 8, 0, 11, 13, 6, 0, 2, 0, 0, 0, 0, 0, 3, 4, 7, 0, 10, 1, 0, 0, 12, 5, 0,
 	9, 0, 0, 0, 0, 0, 0, 0,
 }}
 var h2eG2 = smithy.MemberHash{Seed: 2, Slots: []uint16{
@@ -1570,6 +1571,11 @@ var sPwHM = f("BUILD_LAMBDA_8GB", &pUnit, nil, nil, kT, &ePwHM)
 var sKeHj = f("BUILD_LAMBDA_10GB", &pUnit, nil, nil, kT, &eKeHj)
 var sOTt8 = f("ATTRIBUTE_BASED_COMPUTE", &pUnit, nil, nil, kT, &eOTt8)
 var sXBwR = f("CUSTOM_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eXBwR)
+var sFeZI = f("BUILD_MICROVM_BASE_512MB", &pUnit, nil, nil, kT, &eFeZI)
+var sj7CP = f("BUILD_MICROVM_BASE_1GB", &pUnit, nil, nil, kT, &ej7CP)
+var s3Wih = f("BUILD_MICROVM_BASE_2GB", &pUnit, nil, nil, kT, &e3Wih)
+var sp6PD = f("BUILD_MICROVM_BASE_4GB", &pUnit, nil, nil, kT, &ep6PD)
+var sykpK = f("BUILD_MICROVM_BASE_8GB", &pUnit, nil, nil, kT, &eykpK)
 var s06OZ = s(&i06OZ, &m06OZ, nil, kL, &e06OZ)
 var soswi = f("member", &i5PaG, nil, nil, ks, &eoswi)
 var szD5A = s(&izD5A, &mzD5A, nil, ke, &ezD5A)
@@ -1613,6 +1619,7 @@ var szTR2 = f("LINUX_EC2", &pUnit, nil, nil, kT, &ezTR2)
 var sNK4V = f("ARM_EC2", &pUnit, nil, nil, kT, &eNK4V)
 var sRFpB = f("WINDOWS_EC2", &pUnit, nil, nil, kT, &eRFpB)
 var scBZJ = f("MAC_ARM", &pUnit, nil, nil, kT, &ecBZJ)
+var sPxQf = f("ARM_LAMBDA_MICROVM", &pUnit, nil, nil, kT, &ePxQf)
 var s1dXV = s(&i1dXV, &m1dXV, nil, kT, &e1dXV)
 var svKi9 = f("name", &i5PaG, nil, nil, ks, &evKi9)
 var sxl3B = f("value", &iLdlk, nil, nil, ks, &exl3B)
@@ -1774,6 +1781,7 @@ var sLRQB = f("DEBIAN", &pUnit, nil, nil, kT, &eLRQB)
 var sgsRF = f("AMAZON_LINUX", &pUnit, nil, nil, kT, &egsRF)
 var sDiqd = f("UBUNTU", &pUnit, nil, nil, kT, &eDiqd)
 var s4K1e = f("WINDOWS_SERVER", &pUnit, nil, nil, kT, &e4K1e)
+var sMtAp = f("ARM_LAMBDA_MICROVM", &pUnit, nil, nil, kT, &eMtAp)
 var sz2Wa = s(&iz2Wa, &mz2Wa, nil, kT, &ez2Wa)
 var sgWP9 = f("name", &ilGyu, nil, nil, ks, &egWP9)
 var sgXCd = f("arn", &iLdlk, nil, nil, ks, &egXCd)
@@ -3111,6 +3119,11 @@ var ComputeType_BUILD_LAMBDA_8GB = &sPwHM
 var ComputeType_BUILD_LAMBDA_10GB = &sKeHj
 var ComputeType_ATTRIBUTE_BASED_COMPUTE = &sOTt8
 var ComputeType_CUSTOM_INSTANCE_TYPE = &sXBwR
+var ComputeType_BUILD_MICROVM_BASE_512MB = &sFeZI
+var ComputeType_BUILD_MICROVM_BASE_1GB = &sj7CP
+var ComputeType_BUILD_MICROVM_BASE_2GB = &s3Wih
+var ComputeType_BUILD_MICROVM_BASE_4GB = &sp6PD
+var ComputeType_BUILD_MICROVM_BASE_8GB = &sykpK
 
 var _ComputeTypesAllowed = &s06OZ
 var _ComputeTypesAllowed_member = &soswi
@@ -3166,6 +3179,7 @@ var EnvironmentType_LINUX_EC2 = &szTR2
 var EnvironmentType_ARM_EC2 = &sNK4V
 var EnvironmentType_WINDOWS_EC2 = &sRFpB
 var EnvironmentType_MAC_ARM = &scBZJ
+var EnvironmentType_ARM_LAMBDA_MICROVM = &sPxQf
 
 var EnvironmentVariable = &s1dXV
 var EnvironmentVariable_name = &svKi9
@@ -3377,6 +3391,7 @@ var PlatformType_DEBIAN = &sLRQB
 var PlatformType_AMAZON_LINUX = &sgsRF
 var PlatformType_UBUNTU = &sDiqd
 var PlatformType_WINDOWS_SERVER = &s4K1e
+var PlatformType_ARM_LAMBDA_MICROVM = &sMtAp
 
 var Project = &sz2Wa
 var Project_name = &sgWP9

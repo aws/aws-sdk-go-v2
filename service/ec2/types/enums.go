@@ -9541,6 +9541,27 @@ func (MarketType) Values() []MarketType {
 	}
 }
 
+type MaxRulesUpdateStatusCode string
+
+// Enum values for MaxRulesUpdateStatusCode
+const (
+	MaxRulesUpdateStatusCodeModifyInProgress MaxRulesUpdateStatusCode = "modify-in-progress"
+	MaxRulesUpdateStatusCodeModifyComplete   MaxRulesUpdateStatusCode = "modify-complete"
+	MaxRulesUpdateStatusCodeModifyFailed     MaxRulesUpdateStatusCode = "modify-failed"
+)
+
+// Values returns all known values for MaxRulesUpdateStatusCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MaxRulesUpdateStatusCode) Values() []MaxRulesUpdateStatusCode {
+	return []MaxRulesUpdateStatusCode{
+		"modify-in-progress",
+		"modify-complete",
+		"modify-failed",
+	}
+}
+
 type MembershipType string
 
 // Enum values for MembershipType
@@ -12164,6 +12185,23 @@ func (SecondarySubnetState) Values() []SecondarySubnetState {
 		"delete-in-progress",
 		"delete-complete",
 		"delete-failed",
+	}
+}
+
+type SecurityGroupAttributeName string
+
+// Enum values for SecurityGroupAttributeName
+const (
+	SecurityGroupAttributeNameMaxRules SecurityGroupAttributeName = "maxRules"
+)
+
+// Values returns all known values for SecurityGroupAttributeName. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecurityGroupAttributeName) Values() []SecurityGroupAttributeName {
+	return []SecurityGroupAttributeName{
+		"maxRules",
 	}
 }
 

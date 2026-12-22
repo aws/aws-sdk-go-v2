@@ -11128,6 +11128,20 @@
                 "smithy.api#pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws):infrastructure-configuration/[a-z0-9-_]+$"
             }
         },
+        "com.amazonaws.workspaces#InstalledApplicationsDifference": {
+            "type": "structure",
+            "members": {
+                "RemovedApplications": {
+                    "target": "com.amazonaws.workspaces#WorkSpaceApplicationSummaryList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The applications that were installed when the snapshot was taken and aren't installed\n         on the WorkSpace now. Restoring the snapshot restores the files of these applications, but\n         it doesn't update the WorkSpaces application metadata. Associate and deploy each\n         application again before you use it.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the applications that differ between a snapshot and the WorkSpace as it is\n         now.</p>"
+            }
+        },
         "com.amazonaws.workspaces#InternalServerException": {
             "type": "structure",
             "members": {
@@ -13750,6 +13764,12 @@
                         "smithy.api#documentation": "<p>The identifier of the WorkSpace.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "SelectedSnapshotTimestamp": {
+                    "target": "com.amazonaws.workspaces#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time of the snapshot to rebuild the WorkSpace from. Use a <code>SnapshotTime</code>\n         value from <code>RebuildSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code>\n         response. If you don't specify a time, WorkSpaces rebuilds the WorkSpace from its most\n         recent snapshot.</p>"
+                    }
                 }
             },
             "traits": {
@@ -13777,6 +13797,9 @@
                 "target": "com.amazonaws.workspaces#RebuildWorkspacesResult"
             },
             "errors": [
+                {
+                    "target": "com.amazonaws.workspaces#AccessDeniedException"
+                },
                 {
                     "target": "com.amazonaws.workspaces#OperationNotSupportedException"
                 }
@@ -14280,6 +14303,12 @@
                         "smithy.api#documentation": "<p>The identifier of the WorkSpace.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "SelectedSnapshotTimestamp": {
+                    "target": "com.amazonaws.workspaces#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time of the snapshot to restore the WorkSpace from. Use a <code>SnapshotTime</code>\n         value from <code>RestoreSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code>\n         response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known\n         healthy state.</p>"
+                    }
                 }
             },
             "traits": {
@@ -14608,6 +14637,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The time when the snapshot was created.</p>"
                     }
+                },
+                "ExpirationTime": {
+                    "target": "com.amazonaws.workspaces#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time when the snapshot expires. After this time, you can't use the snapshot to\n         restore or rebuild the WorkSpace.</p>"
+                    }
+                },
+                "SnapshotProperties": {
+                    "target": "com.amazonaws.workspaces#SnapshotProperties",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The properties of the snapshot, including how it differs from the WorkSpace as it is\n         now.</p>"
+                    }
                 }
             },
             "traits": {
@@ -14618,6 +14659,83 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.workspaces#Snapshot"
+            }
+        },
+        "com.amazonaws.workspaces#SnapshotProperties": {
+            "type": "structure",
+            "members": {
+                "PropertyDifferences": {
+                    "target": "com.amazonaws.workspaces#SnapshotPropertyDifferenceList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The differences between the snapshot and the WorkSpace as it is now.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the properties of a snapshot.</p>"
+            }
+        },
+        "com.amazonaws.workspaces#SnapshotPropertyDifference": {
+            "type": "structure",
+            "members": {
+                "PropertyName": {
+                    "target": "com.amazonaws.workspaces#SnapshotPropertyName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The property that differs. The possible values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>INSTALLED_APPLICATIONS</code> means that applications installed when the\n               snapshot was taken aren't installed on the WorkSpace now.</p>\n            </li>\n            <li>\n               <p>\n                  <code>PROTOCOL_COMPATIBILITY</code> means that the streaming protocol of the\n               WorkSpace changed after the snapshot was taken. You can use the snapshot only to\n               rebuild the WorkSpace.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIRMWARE_COMPATIBILITY</code> means that the firmware of the WorkSpace\n               changed after the snapshot was taken. You can use the snapshot only to rebuild the\n               WorkSpace.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "Details": {
+                    "target": "com.amazonaws.workspaces#SnapshotPropertyDifferenceDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details of the difference that <code>PropertyName</code> names. This member is\n         absent when the property has no details to report.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a difference between a snapshot and the WorkSpace as it is now.</p>"
+            }
+        },
+        "com.amazonaws.workspaces#SnapshotPropertyDifferenceDetails": {
+            "type": "structure",
+            "members": {
+                "InstalledApplications": {
+                    "target": "com.amazonaws.workspaces#InstalledApplicationsDifference",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details of an <code>INSTALLED_APPLICATIONS</code> difference.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the details of a snapshot property difference. At most one member is set, and\n         it matches <code>PropertyName</code>. No member exists for\n            <code>PROTOCOL_COMPATIBILITY</code> or <code>FIRMWARE_COMPATIBILITY</code>.</p>"
+            }
+        },
+        "com.amazonaws.workspaces#SnapshotPropertyDifferenceList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.workspaces#SnapshotPropertyDifference"
+            }
+        },
+        "com.amazonaws.workspaces#SnapshotPropertyName": {
+            "type": "enum",
+            "members": {
+                "INSTALLED_APPLICATIONS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INSTALLED_APPLICATIONS"
+                    }
+                },
+                "PROTOCOL_COMPATIBILITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PROTOCOL_COMPATIBILITY"
+                    }
+                },
+                "FIRMWARE_COMPATIBILITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FIRMWARE_COMPATIBILITY"
+                    }
+                }
             }
         },
         "com.amazonaws.workspaces#StandbyWorkspace": {
@@ -16318,6 +16436,48 @@
                     "traits": {
                         "smithy.api#enumValue": "UNINSTALL_ONLY"
                     }
+                }
+            }
+        },
+        "com.amazonaws.workspaces#WorkSpaceApplicationSummary": {
+            "type": "structure",
+            "members": {
+                "ApplicationId": {
+                    "target": "com.amazonaws.workspaces#WorkSpaceApplicationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the WorkSpaces application. Use it to associate and deploy the\n         application again after a restore.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DisplayName": {
+                    "target": "com.amazonaws.workspaces#WorkSpaceApplicationSummaryDisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The display name of the application. Use <code>ApplicationId</code> to identify or\n         compare applications. This member is absent when WorkSpaces can't resolve the\n         name.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a WorkSpaces application that a snapshot property difference refers\n         to.</p>"
+            }
+        },
+        "com.amazonaws.workspaces#WorkSpaceApplicationSummaryDisplayName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.workspaces#WorkSpaceApplicationSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.workspaces#WorkSpaceApplicationSummary"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 500
                 }
             }
         },

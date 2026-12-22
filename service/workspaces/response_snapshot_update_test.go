@@ -3126,18 +3126,174 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceSnapshots(t *testing.T) {
 	want := &DescribeWorkspaceSnapshotsOutput{
 		RebuildSnapshots: []types.Snapshot{
 			{
-				SnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SnapshotTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SnapshotProperties: &types.SnapshotProperties{
+					PropertyDifferences: []types.SnapshotPropertyDifference{
+						{
+							PropertyName: types.SnapshotPropertyName("INSTALLED_APPLICATIONS"),
+							Details: &types.SnapshotPropertyDifferenceDetails{
+								InstalledApplications: &types.InstalledApplicationsDifference{
+									RemovedApplications: []types.WorkSpaceApplicationSummary{
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							PropertyName: types.SnapshotPropertyName("INSTALLED_APPLICATIONS"),
+							Details: &types.SnapshotPropertyDifferenceDetails{
+								InstalledApplications: &types.InstalledApplicationsDifference{
+									RemovedApplications: []types.WorkSpaceApplicationSummary{
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 			{
-				SnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SnapshotTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SnapshotProperties: &types.SnapshotProperties{
+					PropertyDifferences: []types.SnapshotPropertyDifference{
+						{
+							PropertyName: types.SnapshotPropertyName("INSTALLED_APPLICATIONS"),
+							Details: &types.SnapshotPropertyDifferenceDetails{
+								InstalledApplications: &types.InstalledApplicationsDifference{
+									RemovedApplications: []types.WorkSpaceApplicationSummary{
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							PropertyName: types.SnapshotPropertyName("INSTALLED_APPLICATIONS"),
+							Details: &types.SnapshotPropertyDifferenceDetails{
+								InstalledApplications: &types.InstalledApplicationsDifference{
+									RemovedApplications: []types.WorkSpaceApplicationSummary{
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 		},
 		RestoreSnapshots: []types.Snapshot{
 			{
-				SnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SnapshotTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SnapshotProperties: &types.SnapshotProperties{
+					PropertyDifferences: []types.SnapshotPropertyDifference{
+						{
+							PropertyName: types.SnapshotPropertyName("INSTALLED_APPLICATIONS"),
+							Details: &types.SnapshotPropertyDifferenceDetails{
+								InstalledApplications: &types.InstalledApplicationsDifference{
+									RemovedApplications: []types.WorkSpaceApplicationSummary{
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							PropertyName: types.SnapshotPropertyName("INSTALLED_APPLICATIONS"),
+							Details: &types.SnapshotPropertyDifferenceDetails{
+								InstalledApplications: &types.InstalledApplicationsDifference{
+									RemovedApplications: []types.WorkSpaceApplicationSummary{
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 			{
-				SnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SnapshotTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SnapshotProperties: &types.SnapshotProperties{
+					PropertyDifferences: []types.SnapshotPropertyDifference{
+						{
+							PropertyName: types.SnapshotPropertyName("INSTALLED_APPLICATIONS"),
+							Details: &types.SnapshotPropertyDifferenceDetails{
+								InstalledApplications: &types.InstalledApplicationsDifference{
+									RemovedApplications: []types.WorkSpaceApplicationSummary{
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							PropertyName: types.SnapshotPropertyName("INSTALLED_APPLICATIONS"),
+							Details: &types.SnapshotPropertyDifferenceDetails{
+								InstalledApplications: &types.InstalledApplicationsDifference{
+									RemovedApplications: []types.WorkSpaceApplicationSummary{
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+										{
+											ApplicationId: ptr.String("__ApplicationId__"),
+											DisplayName:   ptr.String("__DisplayName__"),
+										},
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 		},
 	}

@@ -2708,21 +2708,6 @@
                             ]
                         },
                         {
-                            "fn": "stringEquals",
-                            "argv": [
-                                {
-                                    "fn": "getAttr",
-                                    "argv": [
-                                        {
-                                            "ref": "PartitionResult"
-                                        },
-                                        "name"
-                                    ]
-                                },
-                                "aws"
-                            ]
-                        },
-                        {
                             "fn": "booleanEquals",
                             "argv": [
                                 {
@@ -2771,12 +2756,6 @@
                                 "headers": {}
                             },
                             "type": "endpoint"
-                        },
-                        {
-                            "documentation": "ACME operations are only available in the aws and aws-us-gov partitions",
-                            "conditions": [],
-                            "error": "ACME operations are only available in the aws and aws-us-gov partitions",
-                            "type": "error"
                         },
                         {
                             "conditions": [],
@@ -2852,8 +2831,8 @@
                         }
                     ],
                     "root": 2,
-                    "nodeCount": 15,
-                    "nodes": "/////wAAAAH/////AAAAAAX14QEAAAADAAAAAQAAAAQF9eEMAAAAAgAAAAsAAAAFAAAAAwAAAAoAAAAGAAAABAAAAAgAAAAHAAAABgX14QoF9eELAAAABgX14QcAAAAJAAAABwX14QgF9eEJAAAABAX14QUF9eEGAAAABAAAAA4AAAAMAAAABQX14QMAAAANAAAABwX14QMF9eEEAAAABQX14QIAAAAPAAAABwX14QIF9eEE"
+                    "nodeCount": 11,
+                    "nodes": "/////wAAAAH/////AAAAAAX14QEAAAADAAAAAQAAAAQF9eELAAAAAgAAAAsAAAAFAAAAAwAAAAoAAAAGAAAABAAAAAgAAAAHAAAABQX14QkF9eEKAAAABQX14QYAAAAJAAAABgX14QcF9eEIAAAABAX14QQF9eEFAAAABAX14QIF9eED"
                 },
                 "smithy.rules#endpointRuleSet": {
                     "version": "1.0",
@@ -2955,104 +2934,28 @@
                                             "type": "endpoint"
                                         },
                                         {
-                                            "documentation": "ACME in the aws partition",
+                                            "documentation": "FIPS endpoints are not available for ACME operations",
                                             "conditions": [
                                                 {
-                                                    "fn": "stringEquals",
+                                                    "fn": "booleanEquals",
                                                     "argv": [
                                                         {
-                                                            "fn": "getAttr",
-                                                            "argv": [
-                                                                {
-                                                                    "ref": "PartitionResult"
-                                                                },
-                                                                "name"
-                                                            ]
+                                                            "ref": "UseFIPS"
                                                         },
-                                                        "aws"
+                                                        true
                                                     ]
                                                 }
                                             ],
-                                            "rules": [
-                                                {
-                                                    "documentation": "FIPS endpoints are not available for ACME operations",
-                                                    "conditions": [
-                                                        {
-                                                            "fn": "booleanEquals",
-                                                            "argv": [
-                                                                {
-                                                                    "ref": "UseFIPS"
-                                                                },
-                                                                true
-                                                            ]
-                                                        }
-                                                    ],
-                                                    "error": "FIPS endpoints are not available for ACME operations",
-                                                    "type": "error"
-                                                },
-                                                {
-                                                    "documentation": "ACME standard",
-                                                    "conditions": [],
-                                                    "endpoint": {
-                                                        "url": "https://acm-acme.{Region}.{PartitionResult#dualStackDnsSuffix}"
-                                                    },
-                                                    "type": "endpoint"
-                                                }
-                                            ],
-                                            "type": "tree"
-                                        },
-                                        {
-                                            "documentation": "ACME in the aws-us-gov partition",
-                                            "conditions": [
-                                                {
-                                                    "fn": "stringEquals",
-                                                    "argv": [
-                                                        {
-                                                            "fn": "getAttr",
-                                                            "argv": [
-                                                                {
-                                                                    "ref": "PartitionResult"
-                                                                },
-                                                                "name"
-                                                            ]
-                                                        },
-                                                        "aws-us-gov"
-                                                    ]
-                                                }
-                                            ],
-                                            "rules": [
-                                                {
-                                                    "documentation": "FIPS endpoints are not available for ACME operations",
-                                                    "conditions": [
-                                                        {
-                                                            "fn": "booleanEquals",
-                                                            "argv": [
-                                                                {
-                                                                    "ref": "UseFIPS"
-                                                                },
-                                                                true
-                                                            ]
-                                                        }
-                                                    ],
-                                                    "error": "FIPS endpoints are not available for ACME operations",
-                                                    "type": "error"
-                                                },
-                                                {
-                                                    "documentation": "ACME standard",
-                                                    "conditions": [],
-                                                    "endpoint": {
-                                                        "url": "https://acm-acme.{Region}.{PartitionResult#dualStackDnsSuffix}"
-                                                    },
-                                                    "type": "endpoint"
-                                                }
-                                            ],
-                                            "type": "tree"
-                                        },
-                                        {
-                                            "documentation": "ACME operations are only available in the aws and aws-us-gov partitions",
-                                            "conditions": [],
-                                            "error": "ACME operations are only available in the aws and aws-us-gov partitions",
+                                            "error": "FIPS endpoints are not available for ACME operations",
                                             "type": "error"
+                                        },
+                                        {
+                                            "documentation": "ACME standard",
+                                            "conditions": [],
+                                            "endpoint": {
+                                                "url": "https://acm-acme.{Region}.{PartitionResult#dualStackDnsSuffix}"
+                                            },
+                                            "type": "endpoint"
                                         }
                                     ]
                                 },
@@ -3882,7 +3785,7 @@
                             }
                         },
                         {
-                            "documentation": "ACM-ACME in cn-north-1 returns partition error",
+                            "documentation": "ACM-ACME standard endpoint for cn-north-1",
                             "params": {
                                 "Region": "cn-north-1",
                                 "UseFIPS": false,
@@ -3890,11 +3793,13 @@
                                 "ServiceType": "ACM-ACME"
                             },
                             "expect": {
-                                "error": "ACME operations are only available in the aws and aws-us-gov partitions"
+                                "endpoint": {
+                                    "url": "https://acm-acme.cn-north-1.api.amazonwebservices.com.cn"
+                                }
                             }
                         },
                         {
-                            "documentation": "ACM-ACME in cn-northwest-1 returns partition error",
+                            "documentation": "ACM-ACME standard endpoint for cn-northwest-1",
                             "params": {
                                 "Region": "cn-northwest-1",
                                 "UseFIPS": false,
@@ -3902,7 +3807,9 @@
                                 "ServiceType": "ACM-ACME"
                             },
                             "expect": {
-                                "error": "ACME operations are only available in the aws and aws-us-gov partitions"
+                                "endpoint": {
+                                    "url": "https://acm-acme.cn-northwest-1.api.amazonwebservices.com.cn"
+                                }
                             }
                         },
                         {
@@ -4045,6 +3952,32 @@
                             }
                         },
                         {
+                            "documentation": "ACM-ACME FIPS in cn-north-1 returns error",
+                            "params": {
+                                "Region": "cn-north-1",
+                                "UseFIPS": true,
+                                "UseDualStack": false,
+                                "ServiceType": "ACM-ACME"
+                            },
+                            "expect": {
+                                "error": "FIPS endpoints are not available for ACME operations"
+                            }
+                        },
+                        {
+                            "documentation": "ACM-ACME with DualStack enabled for cn-north-1",
+                            "params": {
+                                "Region": "cn-north-1",
+                                "UseFIPS": false,
+                                "UseDualStack": true,
+                                "ServiceType": "ACM-ACME"
+                            },
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://acm-acme.cn-north-1.api.amazonwebservices.com.cn"
+                                }
+                            }
+                        },
+                        {
                             "documentation": "ACM-INVENTORY FIPS endpoint for us-gov-west-1",
                             "params": {
                                 "Region": "us-gov-west-1",
@@ -4069,6 +4002,34 @@
                             "expect": {
                                 "endpoint": {
                                     "url": "https://acm-inventory.us-iso-east-1.api.aws.ic.gov"
+                                }
+                            }
+                        },
+                        {
+                            "documentation": "ACM-ACME standard endpoint for eusc-de-east-1",
+                            "params": {
+                                "Region": "eusc-de-east-1",
+                                "UseFIPS": false,
+                                "UseDualStack": false,
+                                "ServiceType": "ACM-ACME"
+                            },
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://acm-acme.eusc-de-east-1.api.amazonwebservices.eu"
+                                }
+                            }
+                        },
+                        {
+                            "documentation": "ACM-ACME standard endpoint for us-iso-east-1",
+                            "params": {
+                                "Region": "us-iso-east-1",
+                                "UseFIPS": false,
+                                "UseDualStack": false,
+                                "ServiceType": "ACM-ACME"
+                            },
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://acm-acme.us-iso-east-1.api.aws.ic.gov"
                                 }
                             }
                         }
@@ -5949,7 +5910,7 @@
                     "min": 1,
                     "max": 253
                 },
-                "smithy.api#pattern": "^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$"
+                "smithy.api#pattern": "^((?!-)[a-z0-9-]{0,62}[a-z0-9]\\.)+(?!-)[a-z0-9-]{1,62}[a-z0-9]$"
             }
         },
         "com.amazonaws.acm#DomainNameString": {
@@ -11151,7 +11112,17 @@
                 "DNS_PREVALIDATION": {
                     "target": "smithy.api#Unit",
                     "traits": {
+                        "smithy.api#deprecated": {
+                            "message": "This value is deprecated. Use DNS instead.",
+                            "since": "2026-12-16"
+                        },
                         "smithy.api#enumValue": "DNS_PREVALIDATION"
+                    }
+                },
+                "DNS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DNS"
                     }
                 }
             }

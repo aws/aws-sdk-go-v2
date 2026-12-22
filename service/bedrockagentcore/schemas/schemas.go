@@ -607,12 +607,13 @@ var ePIud,
 	egn5x,
 	e3enZ, eIytX, eGyka, eVFyW, e7yTz,
 	eG3v3, eR6MM, eU0iq, eGEsn,
-	eoykr, eN6Pn, eZwdo, emX2Q, eo9yV, eUl99,
+	eoykr, eN6Pn, eZwdo, emX2Q, eo9yV, eUl99, en9uE,
 	e9q74,
 	eohtF, eH2J4, e6JPV,
 	ePu5e,
 	ePmks,
 	ePJa9,
+	eRuja,
 	eMsUq, euERo, enVIq, eB3za,
 	eQDRT,
 	eHm5N, eCMM0,
@@ -1624,6 +1625,7 @@ var iohtF = n("OAuthCustomParameters")
 var iPu5e = n("OAuthCustomParametersKey")
 var iPmks = n("OAuthCustomParametersValue")
 var iPJa9 = n("OAuthDefaultReturnUrl")
+var iRuja = n("OAuthEnableScopeDiscovery")
 var iMsUq = n("OAuthGrantType")
 var iQDRT = n("OAuthScope")
 var iHm5N = n("OAuthScopes")
@@ -2733,7 +2735,7 @@ var migXO = l(&sPNvj)
 var mE4NH = l(&sVlKy, &srmHg)
 var m3enZ = l(&sIytX, &sGyka, &sVFyW, &s7yTz)
 var mG3v3 = l(&sR6MM, &sU0iq, &sGEsn)
-var moykr = l(&sN6Pn, &sZwdo, &smX2Q, &so9yV, &sUl99)
+var moykr = l(&sN6Pn, &sZwdo, &smX2Q, &so9yV, &sUl99, &sn9uE)
 var mohtF = l(&sH2J4, &s6JPV)
 var mMsUq = l(&suERo, &snVIq, &sB3za)
 var mHm5N = l(&sCMM0)
@@ -4764,6 +4766,7 @@ var sZwdo = f("scopes", &iHm5N, &mHm5N, nil, kL, &eZwdo)
 var smX2Q = f("customParameters", &iohtF, &mohtF, nil, kM, &emX2Q)
 var so9yV = f("grantType", &iMsUq, &mMsUq, nil, ke, &eo9yV)
 var sUl99 = f("defaultReturnUrl", &iPJa9, nil, nil, ks, &eUl99)
+var sn9uE = f("enableScopeDiscovery", &iRuja, nil, nil, kz, &en9uE)
 var s9q74 = s(&i9q74, nil, nil, ks, &e9q74)
 var sohtF = s(&iohtF, &mohtF, nil, kM, &eohtF)
 var sH2J4 = f("key", &iPu5e, nil, nil, ks, &eH2J4)
@@ -4771,6 +4774,7 @@ var s6JPV = f("value", &iPmks, nil, &t85, ks, &e6JPV)
 var sPu5e = s(&iPu5e, nil, nil, ks, &ePu5e)
 var sPmks = s(&iPmks, nil, &t84, ks, &ePmks)
 var sPJa9 = s(&iPJa9, nil, nil, ks, &ePJa9)
+var sRuja = s(&iRuja, nil, nil, kz, &eRuja)
 var sMsUq = s(&iMsUq, &mMsUq, nil, ke, &eMsUq)
 var suERo = f("CLIENT_CREDENTIALS", &pUnit, nil, nil, kT, &euERo)
 var snVIq = f("AUTHORIZATION_CODE", &pUnit, nil, nil, kT, &enVIq)
@@ -8553,6 +8557,7 @@ var OAuthCredentialProvider_scopes = &sZwdo
 var OAuthCredentialProvider_customParameters = &smX2Q
 var OAuthCredentialProvider_grantType = &so9yV
 var OAuthCredentialProvider_defaultReturnUrl = &sUl99
+var OAuthCredentialProvider_enableScopeDiscovery = &sn9uE
 
 var _OAuthCredentialProviderArn = &s9q74
 
@@ -8565,6 +8570,8 @@ var _OAuthCustomParametersKey = &sPu5e
 var _OAuthCustomParametersValue = &sPmks
 
 var _OAuthDefaultReturnUrl = &sPJa9
+
+var _OAuthEnableScopeDiscovery = &sRuja
 
 var OAuthGrantType = &sMsUq
 var OAuthGrantType_CLIENT_CREDENTIALS = &suERo

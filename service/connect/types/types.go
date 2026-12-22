@@ -3934,6 +3934,10 @@ type CaseEntry struct {
 	// Unique identifier of the case in UUID format.
 	CaseId *string
 
+	// The unique identifier of the case. Use this field to reference the case; it is
+	// stable and unique.
+	CaseReferenceId *string
+
 	// A friendly number for the case. Reference numbers are not guaranteed to be
 	// unique.
 	CaseReferenceNumber *string
@@ -3951,6 +3955,9 @@ func (v *CaseEntry) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CaseId != nil {
 		s.WriteString(schemas.CaseEntry_CaseId, *v.CaseId)
 	}
+	if v.CaseReferenceId != nil {
+		s.WriteString(schemas.CaseEntry_CaseReferenceId, *v.CaseReferenceId)
+	}
 	if v.CaseReferenceNumber != nil {
 		s.WriteString(schemas.CaseEntry_CaseReferenceNumber, *v.CaseReferenceNumber)
 	}
@@ -3961,6 +3968,9 @@ func (v *CaseEntry) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CaseEntry_CaseId:
 			v.CaseId = new(string)
 			return d.ReadString(schemas.CaseEntry_CaseId, v.CaseId)
+		case schemas.CaseEntry_CaseReferenceId:
+			v.CaseReferenceId = new(string)
+			return d.ReadString(schemas.CaseEntry_CaseReferenceId, v.CaseReferenceId)
 		case schemas.CaseEntry_CaseReferenceNumber:
 			v.CaseReferenceNumber = new(string)
 			return d.ReadString(schemas.CaseEntry_CaseReferenceNumber, v.CaseReferenceNumber)
@@ -4132,6 +4142,96 @@ func (v *CategoriesAttributeFilter) Deserialize(d smithy.ShapeDeserializer) erro
 		case schemas.CategoriesAttributeFilter_TagCondition:
 			v.TagCondition = &TagCondition{}
 			return v.TagCondition.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The distribution of all channels, including queued callbacks, across the Amazon
+// Web Services Regions of the default traffic distribution group. Each Region is
+// marked enabled or disabled.
+//
+// The ChannelsConfig distribution is available only on a default
+// TrafficDistributionGroup .
+type ChannelsConfig struct {
+
+	// The two Amazon Web Services Regions of the traffic distribution group and
+	// whether each one is enabled. The list must include each Region exactly once, and
+	// at least one Region must be enabled.
+	//
+	// This member is required.
+	Distributions []ChannelsDistribution
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelsConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelsConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelsConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Distributions != nil {
+		serializeChannelsDistributionList(s, schemas.ChannelsConfig_Distributions, v.Distributions)
+	}
+}
+func (v *ChannelsConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelsConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelsConfig_Distributions:
+			return deserializeChannelsDistributionList(d, schemas.ChannelsConfig_Distributions, &v.Distributions)
+		}
+		return nil
+	})
+}
+
+// Specifies whether an Amazon Web Services Region receives traffic for all
+// channels, including queued callbacks.
+type ChannelsDistribution struct {
+
+	// Specifies whether the Region is enabled. At least one Region must be enabled.
+	// The result depends on how many Regions you enable:
+	//
+	//   - If you enable only one Region, that Region receives all telephony and agent
+	//   traffic, and agent sign-in uses only that Region. That Region also handles
+	//   customer first callbacks that haven't been dialed yet, and new ones.
+	//
+	//   - If you enable both Regions, telephony and agent traffic are split evenly,
+	//   and agent sign-in uses both Regions. Queued callbacks don't shift. Each one
+	//   stays in the Region that's handling it.
+	//
+	// This member is required.
+	Enabled bool
+
+	// The Amazon Web Services Region that this channels distribution applies to.
+	//
+	// This member is required.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ChannelsDistribution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelsDistribution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChannelsDistribution) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteBool(schemas.ChannelsDistribution_Enabled, v.Enabled)
+	if v.Region != nil {
+		s.WriteString(schemas.ChannelsDistribution_Region, *v.Region)
+	}
+}
+func (v *ChannelsDistribution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChannelsDistribution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChannelsDistribution_Enabled:
+			return d.ReadBool(schemas.ChannelsDistribution_Enabled, &v.Enabled)
+		case schemas.ChannelsDistribution_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.ChannelsDistribution_Region, v.Region)
 		}
 		return nil
 	})

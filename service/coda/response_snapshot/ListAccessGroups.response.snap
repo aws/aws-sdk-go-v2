@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.ListAccessGroups
+
+{"AccessGroups":[{"AccessGroupArn":"__AccessGroupArn__","CreatedAt":946684800,"Name":"__Name__","UpdatedAt":946684800},{"AccessGroupArn":"__AccessGroupArn__","CreatedAt":946684800,"Name":"__Name__","UpdatedAt":946684800}],"NextToken":"__NextToken__"}

@@ -148,6 +148,9 @@ type DeleteEventSourceMappingOutput struct {
 	// Related setting: For streams and Amazon SQS event sources, when you set
 	// BatchSize to a value greater than 10, you must set
 	// MaximumBatchingWindowInSeconds to at least 1.
+	//
+	// For Amazon SQS FIFO queues, you can set a batching window greater than 0
+	// seconds only if the event source mapping uses provisioned mode.
 	MaximumBatchingWindowInSeconds *int32
 
 	// (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard

@@ -7520,6 +7520,157 @@ func TestCheckResponseSnapshot_CreateMembers(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateProviderDeployment(t *testing.T) {
+	want := &CreateProviderDeploymentOutput{
+		DeploymentId:      ptr.String("__DeploymentId__"),
+		DeploymentArn:     ptr.String("__DeploymentArn__"),
+		TenantId:          ptr.String("__TenantId__"),
+		ProductId:         ptr.String("__ProductId__"),
+		CapabilityId:      ptr.String("__CapabilityId__"),
+		CapabilityVersion: ptr.String("__CapabilityVersion__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+		DeploymentResourceArn:  ptr.String("__DeploymentResourceArn__"),
+		DeploymentRequestToken: ptr.String("__DeploymentRequestToken__"),
+		StartedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateProviderDeployment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateProviderDeployment(context.Background(), &CreateProviderDeploymentInput{
+		TenantId:     ptr.String("__TenantId__"),
+		CapabilityId: ptr.String("__CapabilityId__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateProviderDeployment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateProviderTenant(t *testing.T) {
+	want := &CreateProviderTenantOutput{
+		TenantId:  ptr.String("__TenantId__"),
+		TenantArn: ptr.String("__TenantArn__"),
+		ProductId: ptr.String("__ProductId__"),
+		TenantData: []types.TenantDataItem{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		EncryptionKeyType:   types.EncryptionKeyType("CUSTOMER_MANAGED_KEY"),
+		KmsEncryptionKeyArn: ptr.String("__KmsEncryptionKeyArn__"),
+		TenantStatus:        types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+		TenantStatusReason:  ptr.String("__TenantStatusReason__"),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateProviderTenant.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateProviderTenant(context.Background(), &CreateProviderTenantInput{
+		ProductId: ptr.String("__ProductId__"),
+		TenantData: []types.TenantDataItem{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		KmsEncryptionKeyId: ptr.String("__KmsEncryptionKeyId__"),
+		EncryptionKeyType:  types.EncryptionKeyType("CUSTOMER_MANAGED_KEY"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateProviderTenant.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateTicketV2(t *testing.T) {
 	want := &CreateTicketV2Output{
 		TicketId:     ptr.String("__TicketId__"),
@@ -7828,6 +7979,60 @@ func TestCheckResponseSnapshot_DeleteMembers(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteProviderDeployment(t *testing.T) {
+	want := &DeleteProviderDeploymentOutput{
+		DeploymentId:           ptr.String("__DeploymentId__"),
+		DeploymentArn:          ptr.String("__DeploymentArn__"),
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteProviderDeployment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteProviderDeployment(context.Background(), &DeleteProviderDeploymentInput{
+		DeploymentId: ptr.String("__DeploymentId__"),
+		ClientToken:  ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteProviderDeployment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteProviderTenant(t *testing.T) {
+	want := &DeleteProviderTenantOutput{
+		TenantId:           ptr.String("__TenantId__"),
+		TenantArn:          ptr.String("__TenantArn__"),
+		TenantStatus:       types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+		TenantStatusReason: ptr.String("__TenantStatusReason__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteProviderTenant.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteProviderTenant(context.Background(), &DeleteProviderTenantInput{
+		TenantId:    ptr.String("__TenantId__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteProviderTenant.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeActionTargets(t *testing.T) {
 	want := &DescribeActionTargetsOutput{
 		ActionTargets: []types.ActionTarget{
@@ -8051,6 +8256,7 @@ func TestCheckResponseSnapshot_DescribeSecurityHubV2(t *testing.T) {
 				UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeSecurityHubV2.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -8452,6 +8658,7 @@ func TestCheckResponseSnapshot_EnableSecurityHubV2(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -16246,6 +16453,109 @@ func TestCheckResponseSnapshot_GetMembers(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetProviderDeployment(t *testing.T) {
+	want := &GetProviderDeploymentOutput{
+		DeploymentId:      ptr.String("__DeploymentId__"),
+		DeploymentArn:     ptr.String("__DeploymentArn__"),
+		TenantId:          ptr.String("__TenantId__"),
+		ProductId:         ptr.String("__ProductId__"),
+		CapabilityId:      ptr.String("__CapabilityId__"),
+		CapabilityVersion: ptr.String("__CapabilityVersion__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+		DeploymentResourceArn:  ptr.String("__DeploymentResourceArn__"),
+		DeploymentRequestToken: ptr.String("__DeploymentRequestToken__"),
+		StartedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetProviderDeployment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetProviderDeployment(context.Background(), &GetProviderDeploymentInput{
+		DeploymentId: ptr.String("__DeploymentId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetProviderDeployment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetProviderTenant(t *testing.T) {
+	want := &GetProviderTenantOutput{
+		TenantId:  ptr.String("__TenantId__"),
+		TenantArn: ptr.String("__TenantArn__"),
+		ProductId: ptr.String("__ProductId__"),
+		TenantData: []types.TenantDataItem{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		EncryptionKeyType:   types.EncryptionKeyType("CUSTOMER_MANAGED_KEY"),
+		KmsEncryptionKeyArn: ptr.String("__KmsEncryptionKeyArn__"),
+		TenantStatus:        types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+		TenantStatusReason:  ptr.String("__TenantStatusReason__"),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetProviderTenant.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetProviderTenant(context.Background(), &GetProviderTenantInput{
+		TenantId: ptr.String("__TenantId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetProviderTenant.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetRecommendedPolicyV2(t *testing.T) {
 	want := &GetRecommendedPolicyV2Output{
 		NextToken:          ptr.String("__NextToken__"),
@@ -18843,6 +19153,104 @@ func TestCheckResponseSnapshot_ListOrganizationAdminAccounts(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListProviderDeployments(t *testing.T) {
+	want := &ListProviderDeploymentsOutput{
+		ProviderDeployments: []types.ProviderDeploymentSummary{
+			{
+				DeploymentId:       ptr.String("__DeploymentId__"),
+				DeploymentArn:      ptr.String("__DeploymentArn__"),
+				TenantId:           ptr.String("__TenantId__"),
+				ProductId:          ptr.String("__ProductId__"),
+				CapabilityId:       ptr.String("__CapabilityId__"),
+				CapabilityVersion:  ptr.String("__CapabilityVersion__"),
+				DeploymentStatus:   types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+				AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StartedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				DeploymentId:       ptr.String("__DeploymentId__"),
+				DeploymentArn:      ptr.String("__DeploymentArn__"),
+				TenantId:           ptr.String("__TenantId__"),
+				ProductId:          ptr.String("__ProductId__"),
+				CapabilityId:       ptr.String("__CapabilityId__"),
+				CapabilityVersion:  ptr.String("__CapabilityVersion__"),
+				DeploymentStatus:   types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+				AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StartedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListProviderDeployments.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListProviderDeployments(context.Background(), &ListProviderDeploymentsInput{
+		TenantId:   ptr.String("__TenantId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListProviderDeployments.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListProviderTenants(t *testing.T) {
+	want := &ListProviderTenantsOutput{
+		ProviderTenants: []types.ProviderTenantSummary{
+			{
+				TenantId:           ptr.String("__TenantId__"),
+				TenantArn:          ptr.String("__TenantArn__"),
+				ProductId:          ptr.String("__ProductId__"),
+				TenantStatus:       types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+				TenantStatusReason: ptr.String("__TenantStatusReason__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				TenantId:           ptr.String("__TenantId__"),
+				TenantArn:          ptr.String("__TenantArn__"),
+				ProductId:          ptr.String("__ProductId__"),
+				TenantStatus:       types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+				TenantStatusReason: ptr.String("__TenantStatusReason__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListProviderTenants.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListProviderTenants(context.Background(), &ListProviderTenantsInput{
+		ProductId:  ptr.String("__ProductId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListProviderTenants.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListSecurityControlDefinitions(t *testing.T) {
 	want := &ListSecurityControlDefinitionsOutput{
 		SecurityControlDefinitions: []types.SecurityControlDefinition{
@@ -19001,6 +19409,44 @@ func TestCheckResponseSnapshot_ListTagsForResource(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListTagsForResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutProviderParameters(t *testing.T) {
+	want := &PutProviderParametersOutput{
+		MessageId: ptr.String("__MessageId__"),
+		Error:     ptr.String("__Error__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutProviderParameters.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutProviderParameters(context.Background(), &PutProviderParametersInput{
+		MessageId:          ptr.String("__MessageId__"),
+		CustomerAccountId:  ptr.String("__CustomerAccountId__"),
+		ProvisioningStatus: types.ProvisioningStatus("ACKNOWLEDGED"),
+		FailedReason:       ptr.String("__FailedReason__"),
+		ProviderParameters: []types.ProviderParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutProviderParameters.response", err)
 	}
 }
 
@@ -19373,6 +19819,69 @@ func TestCheckResponseSnapshot_StartExportJobV2(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "StartExportJobV2.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StartProviderDeployment(t *testing.T) {
+	want := &StartProviderDeploymentOutput{
+		DeploymentId:      ptr.String("__DeploymentId__"),
+		DeploymentArn:     ptr.String("__DeploymentArn__"),
+		TenantId:          ptr.String("__TenantId__"),
+		ProductId:         ptr.String("__ProductId__"),
+		CapabilityId:      ptr.String("__CapabilityId__"),
+		CapabilityVersion: ptr.String("__CapabilityVersion__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+		DeploymentResourceArn:  ptr.String("__DeploymentResourceArn__"),
+		DeploymentRequestToken: ptr.String("__DeploymentRequestToken__"),
+		StartedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartProviderDeployment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartProviderDeployment(context.Background(), &StartProviderDeploymentInput{
+		DeploymentId: ptr.String("__DeploymentId__"),
+		ClientToken:  ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartProviderDeployment.response", err)
 	}
 }
 
@@ -22542,6 +23051,140 @@ func TestCheckResponseSnapshot_UpdateOrganizationConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateProviderDeployment(t *testing.T) {
+	want := &UpdateProviderDeploymentOutput{
+		DeploymentId:      ptr.String("__DeploymentId__"),
+		DeploymentArn:     ptr.String("__DeploymentArn__"),
+		TenantId:          ptr.String("__TenantId__"),
+		ProductId:         ptr.String("__ProductId__"),
+		CapabilityId:      ptr.String("__CapabilityId__"),
+		CapabilityVersion: ptr.String("__CapabilityVersion__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentStatus:       types.DeploymentStatus("CAPABILITY_PROVISIONING_IN_PROGRESS"),
+		DeploymentStatusReason: ptr.String("__DeploymentStatusReason__"),
+		DeploymentResourceArn:  ptr.String("__DeploymentResourceArn__"),
+		DeploymentRequestToken: ptr.String("__DeploymentRequestToken__"),
+		StartedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateProviderDeployment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateProviderDeployment(context.Background(), &UpdateProviderDeploymentInput{
+		DeploymentId: ptr.String("__DeploymentId__"),
+		DeploymentTargets: &types.DeploymentTargets{
+			TargetType: types.DeploymentTargetType("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		TargetRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DeploymentParameters: []types.DeploymentParameter{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AutoDeploymentMode: types.AutoDeploymentMode("ENABLED"),
+		InvokerRoleArn:     ptr.String("__InvokerRoleArn__"),
+		CrossAccountRoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateProviderDeployment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateProviderTenant(t *testing.T) {
+	want := &UpdateProviderTenantOutput{
+		TenantId:  ptr.String("__TenantId__"),
+		TenantArn: ptr.String("__TenantArn__"),
+		ProductId: ptr.String("__ProductId__"),
+		TenantData: []types.TenantDataItem{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		EncryptionKeyType:   types.EncryptionKeyType("CUSTOMER_MANAGED_KEY"),
+		KmsEncryptionKeyArn: ptr.String("__KmsEncryptionKeyArn__"),
+		TenantStatus:        types.TenantStatus("PROVIDER_PROVISIONING_IN_PROGRESS"),
+		TenantStatusReason:  ptr.String("__TenantStatusReason__"),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateProviderTenant.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateProviderTenant(context.Background(), &UpdateProviderTenantInput{
+		TenantId:           ptr.String("__TenantId__"),
+		KmsEncryptionKeyId: ptr.String("__KmsEncryptionKeyId__"),
+		EncryptionKeyType:  types.EncryptionKeyType("CUSTOMER_MANAGED_KEY"),
+		ClientToken:        ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateProviderTenant.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateSecurityControl(t *testing.T) {
 	want := &UpdateSecurityControlOutput{}
 	status, header, body, err := serdeRespReadSnapshot("UpdateSecurityControl.response")
@@ -22591,6 +23234,29 @@ func TestCheckResponseSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSecurityHubConfiguration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	want := &UpdateSecurityHubV2Output{
+		HubV2Arn: ptr.String("__HubV2Arn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateSecurityHubV2.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateSecurityHubV2(context.Background(), &UpdateSecurityHubV2Input{
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSecurityHubV2.response", err)
 	}
 }
 

@@ -641,8 +641,9 @@ var ejQBO,
 	edXlC, eZ2PJ,
 	eb1Eg,
 	e8QwQ, e0Mao,
-	evLA7, eW41O, e58C2,
+	evLA7, eW41O, e58C2, eAG5h,
 	et89U,
+	eYgUs,
 	e1HfZ,
 	earTZ, ePu85, e56iR, eJdcm, ex0en, eWuBF,
 	escPl, eR0Mo,
@@ -651,6 +652,9 @@ var ejQBO,
 	emc8J, eD1oF, eOBTS, ei67S, eeBvQ,
 	eX02K, eZZez,
 	eR0QY, eBnMm,
+	e0xN8, edwmn,
+	eHEQR, enXAR, eu68X,
+	exL9a, encE4,
 	eyEl2, e5Gax, ehSeI,
 	e68yd, eBHOv, ejAiG, eBYGQ,
 	e8bJ2, eMzrK, emzuR, eshyM, erYtZ, eufQ5, ekAxv, ePoPq, eiJby,
@@ -2531,7 +2535,7 @@ var ejQBO,
 	eydkK, emERD, e6M00, e3KKI,
 	e7uA4, eYVvh, edYNK, ekuf7, eKuEO,
 	eFxCE, ezQmL,
-	ef0Jr, eudVu, edbVB, eJ8uL, eiuKI, e5ihD, eALJV,
+	ef0Jr, eudVu, edbVB, eJ8uL, eiuKI, e5ihD, ezSCD, eALJV,
 	ekdkr, eIu3C, eeEJ9, emuPo, eawDi, eE10B,
 	err4L, eOb8L, eqp91,
 	eeIWT, eFn1Z, eddTn, epR16, ep5Dk,
@@ -2902,7 +2906,7 @@ var ejQBO,
 	e29V6, e5o0q, eShQg, ebfv6, embCB, eCMbS, eQC5M, eolVS, eMnxS, eRqby, eGKW6, ezb2a, eMWy5, eLC6q, e8fNA,
 	eyeE9, ehjwq, eO6z7, enS2a, eTisV, eRwbS, ejLBC, eEQam, eG9Ax, e5pLF, efK6B, ekczw,
 	eRllj,
-	eJwgi, eacVg, eJVbs, eQd8X, eE99Y,
+	eJwgi, eacVg, eJVbs, eQd8X, eE99Y, eiKdf,
 	eftKi,
 	egonK, eY6L7, ebpUd, eDsm5, ekvCy, erURX, ex2zr, eMKpn,
 	eCf5s, etBUC, eK5dY, e3WsI,
@@ -3529,6 +3533,7 @@ var ib1Eg = n("CampaignId")
 var i8QwQ = n("CaseEntries")
 var ivLA7 = n("CaseEntry")
 var it89U = n("CaseId")
+var iYgUs = n("CaseReferenceId")
 var i1HfZ = n("CaseReferenceNumber")
 var iarTZ = n("CaseSlaConfiguration")
 var iscPl = n("CategoriesAttributeAndCondition")
@@ -3537,6 +3542,9 @@ var igt0T = n("CategoriesAttributeOrConditionList")
 var imc8J = n("Channel")
 var iX02K = n("ChannelList")
 var iR0QY = n("Channels")
+var i0xN8 = n("ChannelsConfig")
+var iHEQR = n("ChannelsDistribution")
+var ixL9a = n("ChannelsDistributionList")
 var iyEl2 = n("ChannelToCountMap")
 var i68yd = n("ChannelWorkloadBehaviorType")
 var i8bJ2 = n("ChatContactMetrics")
@@ -7245,7 +7253,7 @@ var mmos4 = l(&so1JB, &sZMmS, &sOKFj, &sPlY2)
 var mCgEj = l(&sKr4G)
 var mdXlC = l(&sZ2PJ)
 var m8QwQ = l(&s0Mao)
-var mvLA7 = l(&sW41O, &s58C2)
+var mvLA7 = l(&sW41O, &s58C2, &sAG5h)
 var marTZ = l(&sPu85, &s56iR, &sJdcm, &sx0en, &sWuBF)
 var mscPl = l(&sR0Mo)
 var mlq1J = l(&sjgbx, &stMR7, &sB25r)
@@ -7253,6 +7261,9 @@ var mgt0T = l(&sNIvP)
 var mmc8J = l(&sD1oF, &sOBTS, &si67S, &seBvQ)
 var mX02K = l(&sZZez)
 var mR0QY = l(&sBnMm)
+var m0xN8 = l(&sdwmn)
+var mHEQR = l(&snXAR, &su68X)
+var mxL9a = l(&sncE4)
 var myEl2 = l(&s5Gax, &shSeI)
 var m68yd = l(&sBHOv, &sjAiG, &sBYGQ)
 var m8bJ2 = l(&sMzrK, &smzuR, &sshyM, &srYtZ, &sufQ5, &skAxv, &sPoPq, &siJby)
@@ -8654,7 +8665,7 @@ var mdccI = lh(&hdccI, &sE83W, &sAriW, &sWyb4, &sakrw, &sUmDE, &sQwJI, &scJTe, &
 var mydkK = l(&smERD, &s6M00, &s3KKI)
 var m7uA4 = l(&sYVvh, &sdYNK, &skuf7, &sKuEO)
 var mFxCE = l(&szQmL)
-var mf0Jr = l(&sudVu, &sdbVB, &sJ8uL, &siuKI, &s5ihD, &sALJV)
+var mf0Jr = l(&sudVu, &sdbVB, &sJ8uL, &siuKI, &s5ihD, &szSCD, &sALJV)
 var mkdkr = l(&sIu3C, &seEJ9, &smuPo, &sawDi, &sE10B)
 var mrr4L = l(&sOb8L, &sqp91)
 var meIWT = l(&sFn1Z, &sddTn, &spR16, &sp5Dk)
@@ -8987,7 +8998,7 @@ var mAgSE = lh(&hAgSE, &sqRaM, &smMcr, &sZmmq, &sxUPG, &scd6p, &s5mMd, &s2nme, &
 var m9lzn = lh(&h9lzn, &sCAax, &s2k3a, &sy5jP, &s7Ao5, &s4pT2, &s8MRf, &sHNAp, &sxfVJ, &snQAo, &soUQq, &sxMT5)
 var m29V6 = lh(&h29V6, &s5o0q, &sShQg, &sbfv6, &smbCB, &sCMbS, &sQC5M, &solVS, &sMnxS, &sRqby, &sGKW6, &szb2a, &sMWy5, &sLC6q, &s8fNA)
 var myeE9 = lh(&hyeE9, &shjwq, &sO6z7, &snS2a, &sTisV, &sRwbS, &sjLBC, &sEQam, &sG9Ax, &s5pLF, &sfK6B, &skczw)
-var mJwgi = l(&sacVg, &sJVbs, &sQd8X, &sE99Y)
+var mJwgi = l(&sacVg, &sJVbs, &sQd8X, &sE99Y, &siKdf)
 var mgonK = l(&sY6L7, &sbpUd, &sDsm5, &skvCy, &srURX, &sx2zr, &sMKpn)
 var mCf5s = l(&stBUC, &sK5dY, &s3WsI)
 var mV4Yn = l(&sTHdQ, &scrna, &srUEV)
@@ -10605,7 +10616,9 @@ var s0Mao = f("member", &ivLA7, &mvLA7, nil, kT, &e0Mao)
 var svLA7 = s(&ivLA7, &mvLA7, nil, kT, &evLA7)
 var sW41O = f("CaseId", &it89U, nil, nil, ks, &eW41O)
 var s58C2 = f("CaseReferenceNumber", &i1HfZ, nil, nil, ks, &e58C2)
+var sAG5h = f("CaseReferenceId", &iYgUs, nil, nil, ks, &eAG5h)
 var st89U = s(&it89U, nil, nil, ks, &et89U)
+var sYgUs = s(&iYgUs, nil, nil, ks, &eYgUs)
 var s1HfZ = s(&i1HfZ, nil, nil, ks, &e1HfZ)
 var sarTZ = s(&iarTZ, &marTZ, nil, kT, &earTZ)
 var sPu85 = f("Name", &igWcF, nil, nil, ks, &ePu85)
@@ -10630,6 +10643,13 @@ var sX02K = s(&iX02K, &mX02K, nil, kL, &eX02K)
 var sZZez = f("member", &imc8J, &mmc8J, nil, ke, &eZZez)
 var sR0QY = s(&iR0QY, &mR0QY, nil, kL, &eR0QY)
 var sBnMm = f("member", &imc8J, &mmc8J, nil, ke, &eBnMm)
+var s0xN8 = s(&i0xN8, &m0xN8, nil, kT, &e0xN8)
+var sdwmn = f("Distributions", &ixL9a, &mxL9a, nil, kL, &edwmn)
+var sHEQR = s(&iHEQR, &mHEQR, nil, kT, &eHEQR)
+var snXAR = f("Region", &iWIKK, nil, nil, ks, &enXAR)
+var su68X = f("Enabled", &iQ92R, nil, nil, kz, &eu68X)
+var sxL9a = s(&ixL9a, &mxL9a, nil, kL, &exL9a)
+var sncE4 = f("member", &iHEQR, &mHEQR, nil, kT, &encE4)
 var syEl2 = s(&iyEl2, &myEl2, nil, kM, &eyEl2)
 var s5Gax = f("key", &imc8J, &mmc8J, nil, ke, &e5Gax)
 var shSeI = f("value", &iU8B8, nil, nil, ki, &ehSeI)
@@ -17089,6 +17109,7 @@ var sdbVB = f("Id", &iwW8T, nil, nil, ks, &edbVB)
 var sJ8uL = f("Arn", &i5yIc, nil, nil, ks, &eJ8uL)
 var siuKI = f("SignInConfig", &i6WIy, &m6WIy, nil, kT, &eiuKI)
 var s5ihD = f("AgentConfig", &iOcfk, &mOcfk, nil, kT, &e5ihD)
+var szSCD = f("ChannelsConfig", &i0xN8, &m0xN8, nil, kT, &ezSCD)
 var sALJV = f("LastFailoverTime", &inIVj, nil, nil, kt, &eALJV)
 var skdkr = s(&ikdkr, &mkdkr, nil, kT, &ekdkr)
 var sIu3C = f("InstanceId", &iIBhK, nil, nil, ks, &eIu3C)
@@ -18751,6 +18772,7 @@ var sacVg = f("Id", &iHVIQ, nil, &t422, ks, &eacVg)
 var sJVbs = f("TelephonyConfig", &iImEI, &mImEI, nil, kT, &eJVbs)
 var sQd8X = f("SignInConfig", &i6WIy, &m6WIy, nil, kT, &eQd8X)
 var sE99Y = f("AgentConfig", &iOcfk, &mOcfk, nil, kT, &eE99Y)
+var siKdf = f("ChannelsConfig", &i0xN8, &m0xN8, nil, kT, &eiKdf)
 var sftKi = s(&iftKi, nil, nil, kT, &eftKi)
 var sgonK = s(&igonK, &mgonK, nil, kT, &egonK)
 var sY6L7 = f("AutoAcceptConfigs", &i2Tgk, &m2Tgk, nil, kL, &eY6L7)
@@ -20454,8 +20476,11 @@ var _CaseEntries_member = &s0Mao
 var CaseEntry = &svLA7
 var CaseEntry_CaseId = &sW41O
 var CaseEntry_CaseReferenceNumber = &s58C2
+var CaseEntry_CaseReferenceId = &sAG5h
 
 var _CaseId = &st89U
+
+var _CaseReferenceId = &sYgUs
 
 var _CaseReferenceNumber = &s1HfZ
 
@@ -20488,6 +20513,16 @@ var _ChannelList_member = &sZZez
 
 var _Channels = &sR0QY
 var _Channels_member = &sBnMm
+
+var ChannelsConfig = &s0xN8
+var ChannelsConfig_Distributions = &sdwmn
+
+var ChannelsDistribution = &sHEQR
+var ChannelsDistribution_Region = &snXAR
+var ChannelsDistribution_Enabled = &su68X
+
+var _ChannelsDistributionList = &sxL9a
+var _ChannelsDistributionList_member = &sncE4
 
 var _ChannelToCountMap = &syEl2
 var _ChannelToCountMap_key = &s5Gax
@@ -28828,6 +28863,7 @@ var GetTrafficDistributionResponse_Id = &sdbVB
 var GetTrafficDistributionResponse_Arn = &sJ8uL
 var GetTrafficDistributionResponse_SignInConfig = &siuKI
 var GetTrafficDistributionResponse_AgentConfig = &s5ihD
+var GetTrafficDistributionResponse_ChannelsConfig = &szSCD
 var GetTrafficDistributionResponse_LastFailoverTime = &sALJV
 
 var ImportPhoneNumberRequest = &skdkr
@@ -30861,6 +30897,7 @@ var UpdateTrafficDistributionRequest_Id = &sacVg
 var UpdateTrafficDistributionRequest_TelephonyConfig = &sJVbs
 var UpdateTrafficDistributionRequest_SignInConfig = &sQd8X
 var UpdateTrafficDistributionRequest_AgentConfig = &sE99Y
+var UpdateTrafficDistributionRequest_ChannelsConfig = &siKdf
 
 var UpdateTrafficDistributionResponse = &sftKi
 

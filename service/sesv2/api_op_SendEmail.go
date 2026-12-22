@@ -116,7 +116,8 @@ type SendEmailInput struct {
 	FromEmailAddressIdentityArn *string
 
 	// An object used to specify a list or topic to which an email belongs, which will
-	// be used when a contact chooses to unsubscribe.
+	// be used when a contact chooses to unsubscribe. If the configuration set that the
+	// email uses specifies ContactListOptions , this value overrides it for this email.
 	ListManagementOptions *types.ListManagementOptions
 
 	// The "Reply-to" email addresses for the message. When the recipient replies to

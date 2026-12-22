@@ -10,7 +10,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes multiple DNS Firewall rules from the specified rule group.
+// Deletes multiple DNS Firewall rules from the specified rule group. Deleting an
+// AutoAllowlist rule also deletes its managed domain list and the domains that you
+// allowed.
 func (c *Client) BatchDeleteFirewallRule(ctx context.Context, params *BatchDeleteFirewallRuleInput, optFns ...func(*Options)) (*BatchDeleteFirewallRuleOutput, error) {
 	if params == nil {
 		params = &BatchDeleteFirewallRuleInput{}

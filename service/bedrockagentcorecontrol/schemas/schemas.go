@@ -469,8 +469,8 @@ var e6Z7Q,
 	e33Nx, eM2J6, eQKIn, eM98R,
 	eoT20, eKqfV, edtZi, eaq31, ez6nc, eFrcl, eiEwH, eE7tx, epa0P, elH5N, eS6rh,
 	e5XxB, e9pgM, ew5dP, eTett, eBRh3, ezFDB, eYfmh, eDwbm,
-	edsYv, e7QdR, engca, eVgcn, eMqTQ, eUwn4, eB8P0, eA8A8, eqAlu, ePIKZ, ebgkY, enFW5,
-	eASmH, eA5of, e5iym, eggGg, eRwcE, eSiLN, eh2sL, epYEx, emE5w,
+	edsYv, e7QdR, engca, eVgcn, eMqTQ, eUwn4, eB8P0, eBtHd, eA8A8, eqAlu, ePIKZ, ebgkY, enFW5,
+	eASmH, eA5of, e5iym, eggGg, efLbG, eRwcE, eSiLN, eh2sL, epYEx, emE5w,
 	eTNi6, ehk69, eWTGL,
 	eQgW2, ejxU5,
 	e1faD, eif9T,
@@ -824,6 +824,7 @@ var e6Z7Q,
 	eAQmF, ed23g, ePn3w,
 	eWYdm, eHwHS,
 	eEBU6, eIUzQ,
+	ec5U7, eUJ3W, eDhxH,
 	eTYpd, eOlQM, eVmaq,
 	eWvs3, eplLb, ei5zX, eEJMW,
 	eYR4D, eOLjy, eOpYu, eERrD,
@@ -850,7 +851,7 @@ var e6Z7Q,
 	eXYwW,
 	eZ2yn,
 	em6wp, euHoD, eqbr9,
-	egF2t, e3Tvg, ee9Nc, ehrOw, eEMSE, ev90x, et7VV,
+	egF2t, e3Tvg, ee9Nc, ehrOw, eEMSE, ev90x, et7VV, eTEo2,
 	e5Q4B,
 	er05A, eBWpD, evLgP,
 	e7LVk, efJ9l, e01EG, eyW7f, e7q6r,
@@ -929,12 +930,13 @@ var e6Z7Q,
 	ey7Vq, eeBNa, ercO7,
 	e7j0F, e06cp, eOxNF, eEJnt, ed6ku, eS8ew, e8GIY, e7ENr, eTrsN, eMFG6,
 	espcI, e5yK9, estGU, ehgtU, e6YFG, eYSVd, eSKqa, eqQUg, e3ZpR, eRtLY,
-	eoykr, eN6Pn, eZwdo, emX2Q, eo9yV, eUl99,
+	eoykr, eN6Pn, eZwdo, emX2Q, eo9yV, eUl99, en9uE,
 	e9q74,
 	eohtF, eH2J4, e6JPV,
 	ePu5e,
 	ePmks,
 	ePJa9,
+	eRuja,
 	eMsUq, euERo, enVIq, eB3za,
 	eQDRT,
 	eHm5N, eCMM0,
@@ -1064,6 +1066,7 @@ var e6Z7Q,
 	eVJxb,
 	eXuGe, ePinK, eDmPx,
 	e6vT1, eJnlG, etixz,
+	euLg6,
 	enpUy,
 	e2fy1, e4SPU, eDd5h,
 	e8Ble,
@@ -1263,6 +1266,7 @@ var e6Z7Q,
 	eRG4D, et3l0,
 	eIPzN,
 	eZZlm, eUSFn, ePxhC,
+	e8d3n, eA8eQ,
 	edcuw,
 	eZKiU, eeOqZ, evGuO, eZnH2, eJHO1,
 	eK8cl, eH9PO,
@@ -2475,6 +2479,7 @@ var isG2F = n("LinuxOperatingSystemConfiguration")
 var iAQmF = n("ListDatasetExamplesFilter")
 var iWYdm = n("ListDatasetsFilter")
 var iEBU6 = n("ListDatasetVersionsFilter")
+var ic5U7 = n("ListingFailureMode")
 var iTYpd = n("ListingMode")
 var iWvs3 = n("LlmAsAJudgeEvaluatorConfig")
 var iYR4D = n("LlmExtractionConfig")
@@ -2586,6 +2591,7 @@ var iohtF = n("OAuthCustomParameters")
 var iPu5e = n("OAuthCustomParametersKey")
 var iPmks = n("OAuthCustomParametersValue")
 var iPJa9 = n("OAuthDefaultReturnUrl")
+var iRuja = n("OAuthEnableScopeDiscovery")
 var iMsUq = n("OAuthGrantType")
 var iQDRT = n("OAuthScope")
 var iHm5N = n("OAuthScopes")
@@ -2715,6 +2721,7 @@ var ifuQ8 = n("RecordExpirySpecification")
 var iVJxb = n("RecordIdentifier")
 var iXuGe = n("RecordingConfig")
 var i6vT1 = n("ReflectionConfiguration")
+var iuLg6 = n("RefreshBeforeExpirySeconds")
 var inpUy = n("RegistryArn")
 var i2fy1 = n("RegistryAuthorizerType")
 var i8Ble = n("RegistryId")
@@ -2914,6 +2921,7 @@ var i9OEy = n("TokenBasedTriggerInput")
 var iRG4D = n("TokenEndpointAuthMethodsType")
 var iIPzN = n("TokenEndpointType")
 var iZZlm = n("TokenExchangeGrantTypeConfigType")
+var i8d3n = n("TokenRefreshConfigType")
 var idcuw = n("TokenVaultIdType")
 var iZKiU = n("ToolDefinition")
 var iK8cl = n("ToolDefinitions")
@@ -4089,8 +4097,8 @@ var msNXM = l(&sWvzO, &s5CdR, &sRDub)
 var m33Nx = l(&sM2J6, &sQKIn, &sM98R)
 var moT20 = lh(&hoT20, &sKqfV, &sdtZi, &saq31, &sz6nc, &sFrcl, &siEwH, &sE7tx, &spa0P, &slH5N, &sS6rh)
 var m5XxB = l(&s9pgM, &sw5dP, &sTett, &sBRh3, &szFDB, &sYfmh, &sDwbm)
-var mdsYv = lh(&hdsYv, &s7QdR, &sngca, &sVgcn, &sMqTQ, &sUwn4, &sB8P0, &sA8A8, &sqAlu, &sPIKZ, &sbgkY, &snFW5)
-var mASmH = l(&sA5of, &s5iym, &sggGg, &sRwcE, &sSiLN, &sh2sL, &spYEx, &smE5w)
+var mdsYv = lh(&hdsYv, &s7QdR, &sngca, &sVgcn, &sMqTQ, &sUwn4, &sB8P0, &sBtHd, &sA8A8, &sqAlu, &sPIKZ, &sbgkY, &snFW5)
+var mASmH = lh(&hASmH, &sA5of, &s5iym, &sggGg, &sfLbG, &sRwcE, &sSiLN, &sh2sL, &spYEx, &smE5w)
 var mTNi6 = l(&shk69, &sWTGL)
 var mQgW2 = l(&sjxU5)
 var m1faD = l(&sif9T)
@@ -4330,6 +4338,7 @@ var msG2F = l(&sJY9T)
 var mAQmF = l(&sd23g, &sPn3w)
 var mWYdm = l(&sHwHS)
 var mEBU6 = l(&sIUzQ)
+var mc5U7 = l(&sUJ3W, &sDhxH)
 var mTYpd = l(&sOlQM, &sVmaq)
 var mWvs3 = l(&splLb, &si5zX, &sEJMW)
 var mYR4D = l(&sOLjy, &sOpYu, &sERrD)
@@ -4348,7 +4357,7 @@ var m1JYN = l(&sd4Vl)
 var m8lvw = l(&sqEZf)
 var mUA4j = l(&s82Dn)
 var mm6wp = l(&suHoD, &sqbr9)
-var mgF2t = l(&s3Tvg, &se9Nc, &shrOw, &sEMSE, &sv90x, &st7VV)
+var mgF2t = l(&s3Tvg, &se9Nc, &shrOw, &sEMSE, &sv90x, &st7VV, &sTEo2)
 var mr05A = l(&sBWpD, &svLgP)
 var m7LVk = l(&sfJ9l, &s01EG, &syW7f, &s7q6r)
 var mNtLA = l(&sQAVl)
@@ -4406,7 +4415,7 @@ var mOyXi = l(&s0STy)
 var my7Vq = l(&seBNa, &srcO7)
 var m7j0F = lh(&h7j0F, &s06cp, &sOxNF, &sEJnt, &sd6ku, &sS8ew, &s8GIY, &s7ENr, &sTrsN, &sMFG6)
 var mspcI = lh(&hspcI, &s5yK9, &sstGU, &shgtU, &s6YFG, &sYSVd, &sSKqa, &sqQUg, &s3ZpR, &sRtLY)
-var moykr = l(&sN6Pn, &sZwdo, &smX2Q, &so9yV, &sUl99)
+var moykr = l(&sN6Pn, &sZwdo, &smX2Q, &so9yV, &sUl99, &sn9uE)
 var mohtF = l(&sH2J4, &s6JPV)
 var mMsUq = l(&suERo, &snVIq, &sB3za)
 var mHm5N = l(&sCMM0)
@@ -4637,6 +4646,7 @@ var mqBzE = l(&snj9L)
 var m9OEy = l(&sy5Aj)
 var mRG4D = l(&st3l0)
 var mZZlm = l(&sUSFn, &sPxhC)
+var m8d3n = l(&sA8eQ)
 var mZKiU = l(&seOqZ, &svGuO, &sZnH2, &sJHO1)
 var mK8cl = l(&sH9PO)
 var m0y2U = l(&sx6fM, &sAgjG)
@@ -5064,8 +5074,12 @@ var hoT20 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	6, 3, 0, 7, 0, 0, 0, 0,
 }}
 var hdsYv = smithy.MemberHash{Seed: 3, Slots: []uint16{
-	6, 0, 0, 0, 0, 0, 0, 3, 0, 0, 1, 0, 0, 10, 0, 4, 0, 0, 0, 0, 0, 0, 7, 0,
-	11, 0, 0, 9, 0, 5, 2, 8,
+	6, 0, 0, 0, 0, 0, 0, 3, 0, 0, 1, 7, 0, 11, 0, 4, 0, 0, 0, 0, 0, 0, 8, 0,
+	12, 0, 0, 10, 0, 5, 2, 9,
+}}
+var hASmH = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0,
+	8, 0, 0, 6, 0, 0, 2, 9,
 }}
 var h5Xbx = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 0, 0, 0, 6, 11, 0, 0, 0, 0, 2, 3, 1, 0, 5, 0, 4, 0, 0, 0, 8, 0, 0,
@@ -6343,6 +6357,7 @@ var sVgcn = f("clientSecret", &iyIiP, nil, &t177, ks, &eVgcn)
 var sMqTQ = f("clientSecretConfig", &i7JmX, &m7JmX, nil, kT, &eMqTQ)
 var sUwn4 = f("clientSecretSource", &iQhKY, &mQhKY, nil, ke, &eUwn4)
 var sB8P0 = f("onBehalfOfTokenExchangeConfig", &i0vnE, &m0vnE, nil, kT, &eB8P0)
+var sBtHd = f("tokenRefreshConfig", &i8d3n, &m8d3n, nil, kT, &eBtHd)
 var sA8A8 = f("clientAuthenticationMethod", &inS3I, &mnS3I, nil, ke, &eA8A8)
 var sqAlu = f("privateKeyJwtConfig", &iZvsr, &mZvsr, nil, kT, &eqAlu)
 var sPIKZ = f("privateEndpoint", &itJGV, &mtJGV, nil, kU, &ePIKZ)
@@ -6352,6 +6367,7 @@ var sASmH = s(&iASmH, &mASmH, nil, kT, &eASmH)
 var sA5of = f("oauthDiscovery", &iy7Vq, &my7Vq, nil, kU, &eA5of)
 var s5iym = f("clientId", &iFGOk, nil, nil, ks, &e5iym)
 var sggGg = f("onBehalfOfTokenExchangeConfig", &i0vnE, &m0vnE, nil, kT, &eggGg)
+var sfLbG = f("tokenRefreshConfig", &i8d3n, &m8d3n, nil, kT, &efLbG)
 var sRwcE = f("clientAuthenticationMethod", &inS3I, &mnS3I, nil, ke, &eRwcE)
 var sSiLN = f("privateEndpoint", &itJGV, &mtJGV, nil, kU, &eSiLN)
 var sh2sL = f("privateEndpointOverrides", &i4B5v, &m4B5v, nil, kL, &eh2sL)
@@ -7377,6 +7393,9 @@ var sWYdm = s(&iWYdm, &mWYdm, nil, kT, &eWYdm)
 var sHwHS = f("exampleCountByField", &ihZJ4, &mhZJ4, nil, kL, &eHwHS)
 var sEBU6 = s(&iEBU6, &mEBU6, nil, kT, &eEBU6)
 var sIUzQ = f("exampleCountByField", &ihZJ4, &mhZJ4, nil, kL, &eIUzQ)
+var sc5U7 = s(&ic5U7, &mc5U7, nil, ke, &ec5U7)
+var sUJ3W = f("FAIL_FAST", &pUnit, nil, nil, kT, &eUJ3W)
+var sDhxH = f("SKIP_FAILED", &pUnit, nil, nil, kT, &eDhxH)
 var sTYpd = s(&iTYpd, &mTYpd, nil, ke, &eTYpd)
 var sOlQM = f("DEFAULT", &pUnit, nil, nil, kT, &eOlQM)
 var sVmaq = f("DYNAMIC", &pUnit, nil, nil, kT, &eVmaq)
@@ -7443,6 +7462,7 @@ var shrOw = f("searchType", &inoEf, &mnoEf, nil, ke, &ehrOw)
 var sEMSE = f("sessionConfiguration", &ik4ea, &mk4ea, nil, kT, &eEMSE)
 var sv90x = f("streamingConfiguration", &idVr8, &mdVr8, nil, kT, &ev90x)
 var st7VV = f("disableMcpListToolsPagination", &pBoolean, nil, nil, kz, &et7VV)
+var sTEo2 = f("listingFailureMode", &ic5U7, &mc5U7, nil, ke, &eTEo2)
 var s5Q4B = s(&i5Q4B, nil, &t178, ks, &e5Q4B)
 var sr05A = s(&ir05A, &mr05A, nil, kT, &er05A)
 var sBWpD = f("lambdaArn", &iooAp, nil, nil, ks, &eBWpD)
@@ -7703,6 +7723,7 @@ var sZwdo = f("scopes", &iHm5N, &mHm5N, nil, kL, &eZwdo)
 var smX2Q = f("customParameters", &iohtF, &mohtF, nil, kM, &emX2Q)
 var so9yV = f("grantType", &iMsUq, &mMsUq, nil, ke, &eo9yV)
 var sUl99 = f("defaultReturnUrl", &iPJa9, nil, nil, ks, &eUl99)
+var sn9uE = f("enableScopeDiscovery", &iRuja, nil, nil, kz, &en9uE)
 var s9q74 = s(&i9q74, nil, nil, ks, &e9q74)
 var sohtF = s(&iohtF, &mohtF, nil, kM, &eohtF)
 var sH2J4 = f("key", &iPu5e, nil, nil, ks, &eH2J4)
@@ -7710,6 +7731,7 @@ var s6JPV = f("value", &iPmks, nil, &t177, ks, &e6JPV)
 var sPu5e = s(&iPu5e, nil, nil, ks, &ePu5e)
 var sPmks = s(&iPmks, nil, &t178, ks, &ePmks)
 var sPJa9 = s(&iPJa9, nil, nil, ks, &ePJa9)
+var sRuja = s(&iRuja, nil, nil, kz, &eRuja)
 var sMsUq = s(&iMsUq, &mMsUq, nil, ke, &eMsUq)
 var suERo = f("CLIENT_CREDENTIALS", &pUnit, nil, nil, kT, &euERo)
 var snVIq = f("AUTHORIZATION_CODE", &pUnit, nil, nil, kT, &enVIq)
@@ -8149,6 +8171,7 @@ var sDmPx = f("s3Location", &iKK2D, &mKK2D, nil, kT, &eDmPx)
 var s6vT1 = s(&i6vT1, &m6vT1, nil, kU, &e6vT1)
 var sJnlG = f("customReflectionConfiguration", &iQgW2, &mQgW2, nil, kU, &eJnlG)
 var stixz = f("episodicReflectionConfiguration", &i7JLu, &m7JLu, nil, kT, &etixz)
+var suLg6 = s(&iuLg6, nil, nil, ki, &euLg6)
 var snpUy = s(&inpUy, nil, nil, ks, &enpUy)
 var s2fy1 = s(&i2fy1, &m2fy1, nil, ke, &e2fy1)
 var s4SPU = f("CUSTOM_JWT", &pUnit, nil, nil, kT, &e4SPU)
@@ -8684,6 +8707,8 @@ var sIPzN = s(&iIPzN, nil, nil, ks, &eIPzN)
 var sZZlm = s(&iZZlm, &mZZlm, nil, kT, &eZZlm)
 var sUSFn = f("actorTokenContent", &iGyHC, &mGyHC, nil, ke, &eUSFn)
 var sPxhC = f("actorTokenScopes", &ijvsv, &mjvsv, nil, kL, &ePxhC)
+var s8d3n = s(&i8d3n, &m8d3n, nil, kT, &e8d3n)
+var sA8eQ = f("refreshBeforeExpirySeconds", &iuLg6, nil, nil, ki, &eA8eQ)
 var sdcuw = s(&idcuw, nil, nil, ks, &edcuw)
 var sZKiU = s(&iZKiU, &mZKiU, &t178, kT, &eZKiU)
 var seOqZ = f("name", &pString, nil, nil, ks, &eeOqZ)
@@ -12230,6 +12255,7 @@ var CustomOauth2ProviderConfigInput_clientSecret = &sVgcn
 var CustomOauth2ProviderConfigInput_clientSecretConfig = &sMqTQ
 var CustomOauth2ProviderConfigInput_clientSecretSource = &sUwn4
 var CustomOauth2ProviderConfigInput_onBehalfOfTokenExchangeConfig = &sB8P0
+var CustomOauth2ProviderConfigInput_tokenRefreshConfig = &sBtHd
 var CustomOauth2ProviderConfigInput_clientAuthenticationMethod = &sA8A8
 var CustomOauth2ProviderConfigInput_privateKeyJwtConfig = &sqAlu
 var CustomOauth2ProviderConfigInput_privateEndpoint = &sPIKZ
@@ -12240,6 +12266,7 @@ var CustomOauth2ProviderConfigOutput = &sASmH
 var CustomOauth2ProviderConfigOutput_oauthDiscovery = &sA5of
 var CustomOauth2ProviderConfigOutput_clientId = &s5iym
 var CustomOauth2ProviderConfigOutput_onBehalfOfTokenExchangeConfig = &sggGg
+var CustomOauth2ProviderConfigOutput_tokenRefreshConfig = &sfLbG
 var CustomOauth2ProviderConfigOutput_clientAuthenticationMethod = &sRwcE
 var CustomOauth2ProviderConfigOutput_privateEndpoint = &sSiLN
 var CustomOauth2ProviderConfigOutput_privateEndpointOverrides = &sh2sL
@@ -13619,6 +13646,10 @@ var ListDatasetsFilter_exampleCountByField = &sHwHS
 var ListDatasetVersionsFilter = &sEBU6
 var ListDatasetVersionsFilter_exampleCountByField = &sIUzQ
 
+var ListingFailureMode = &sc5U7
+var ListingFailureMode_FAIL_FAST = &sUJ3W
+var ListingFailureMode_SKIP_FAILED = &sDhxH
+
 var ListingMode = &sTYpd
 var ListingMode_DEFAULT = &sOlQM
 var ListingMode_DYNAMIC = &sVmaq
@@ -13711,6 +13742,7 @@ var MCPGatewayConfiguration_searchType = &shrOw
 var MCPGatewayConfiguration_sessionConfiguration = &sEMSE
 var MCPGatewayConfiguration_streamingConfiguration = &sv90x
 var MCPGatewayConfiguration_disableMcpListToolsPagination = &st7VV
+var MCPGatewayConfiguration_listingFailureMode = &sTEo2
 
 var _McpInstructions = &s5Q4B
 
@@ -14050,6 +14082,7 @@ var OAuthCredentialProvider_scopes = &sZwdo
 var OAuthCredentialProvider_customParameters = &smX2Q
 var OAuthCredentialProvider_grantType = &so9yV
 var OAuthCredentialProvider_defaultReturnUrl = &sUl99
+var OAuthCredentialProvider_enableScopeDiscovery = &sn9uE
 
 var _OAuthCredentialProviderArn = &s9q74
 
@@ -14062,6 +14095,8 @@ var _OAuthCustomParametersKey = &sPu5e
 var _OAuthCustomParametersValue = &sPmks
 
 var _OAuthDefaultReturnUrl = &sPJa9
+
+var _OAuthEnableScopeDiscovery = &sRuja
 
 var OAuthGrantType = &sMsUq
 var OAuthGrantType_CLIENT_CREDENTIALS = &suERo
@@ -14630,6 +14665,8 @@ var RecordingConfig_s3Location = &sDmPx
 var ReflectionConfiguration = &s6vT1
 var ReflectionConfiguration_customReflectionConfiguration = &sJnlG
 var ReflectionConfiguration_episodicReflectionConfiguration = &stixz
+
+var _RefreshBeforeExpirySeconds = &suLg6
 
 var _RegistryArn = &snpUy
 
@@ -15364,6 +15401,9 @@ var _TokenEndpointType = &sIPzN
 var TokenExchangeGrantTypeConfigType = &sZZlm
 var TokenExchangeGrantTypeConfigType_actorTokenContent = &sUSFn
 var TokenExchangeGrantTypeConfigType_actorTokenScopes = &sPxhC
+
+var TokenRefreshConfigType = &s8d3n
+var TokenRefreshConfigType_refreshBeforeExpirySeconds = &sA8eQ
 
 var _TokenVaultIdType = &sdcuw
 

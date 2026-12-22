@@ -1,0 +1,3 @@
+GET /providertenants?MaxResults=1&NextToken=__NextToken__&ProductId=__ProductId__
+
+

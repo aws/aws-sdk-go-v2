@@ -53,7 +53,7 @@ func (v *StopAppBlockBuilderInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type StopAppBlockBuilderOutput struct {
 
-	// Describes an app block builder.
+	// The app block builder.
 	AppBlockBuilder *types.AppBlockBuilder
 
 	// Metadata pertaining to the operation's result.

@@ -168,6 +168,50 @@ func (DirectS3Read) Values() []DirectS3Read {
 	}
 }
 
+type DurableExecutionJobStatus string
+
+// Enum values for DurableExecutionJobStatus
+const (
+	DurableExecutionJobStatusInProgress DurableExecutionJobStatus = "IN_PROGRESS"
+	DurableExecutionJobStatusCancelling DurableExecutionJobStatus = "CANCELLING"
+	DurableExecutionJobStatusCancelled  DurableExecutionJobStatus = "CANCELLED"
+	DurableExecutionJobStatusCompleted  DurableExecutionJobStatus = "COMPLETED"
+	DurableExecutionJobStatusFailed     DurableExecutionJobStatus = "FAILED"
+	DurableExecutionJobStatusTimedOut   DurableExecutionJobStatus = "TIMED_OUT"
+)
+
+// Values returns all known values for DurableExecutionJobStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DurableExecutionJobStatus) Values() []DurableExecutionJobStatus {
+	return []DurableExecutionJobStatus{
+		"IN_PROGRESS",
+		"CANCELLING",
+		"CANCELLED",
+		"COMPLETED",
+		"FAILED",
+		"TIMED_OUT",
+	}
+}
+
+type DurableExecutionJobType string
+
+// Enum values for DurableExecutionJobType
+const (
+	DurableExecutionJobTypeStopDurableExecutionsByFunction DurableExecutionJobType = "StopDurableExecutionsByFunction"
+)
+
+// Values returns all known values for DurableExecutionJobType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DurableExecutionJobType) Values() []DurableExecutionJobType {
+	return []DurableExecutionJobType{
+		"StopDurableExecutionsByFunction",
+	}
+}
+
 type EndPointType string
 
 // Enum values for EndPointType
@@ -1327,6 +1371,26 @@ func (StateReasonCode) Values() []StateReasonCode {
 	}
 }
 
+type StopDurableExecutionsByFunctionStatusFilter string
+
+// Enum values for StopDurableExecutionsByFunctionStatusFilter
+const (
+	StopDurableExecutionsByFunctionStatusFilterRunning StopDurableExecutionsByFunctionStatusFilter = "RUNNING"
+	StopDurableExecutionsByFunctionStatusFilterPaused  StopDurableExecutionsByFunctionStatusFilter = "PAUSED"
+)
+
+// Values returns all known values for
+// StopDurableExecutionsByFunctionStatusFilter. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StopDurableExecutionsByFunctionStatusFilter) Values() []StopDurableExecutionsByFunctionStatusFilter {
+	return []StopDurableExecutionsByFunctionStatusFilter{
+		"RUNNING",
+		"PAUSED",
+	}
+}
+
 type SystemLogLevel string
 
 // Enum values for SystemLogLevel
@@ -1375,6 +1439,7 @@ const (
 	ThrottleReasonReservedFunctionInvocationRateLimitExceeded       ThrottleReason = "ReservedFunctionInvocationRateLimitExceeded"
 	ThrottleReasonCallerRateLimitExceeded                           ThrottleReason = "CallerRateLimitExceeded"
 	ThrottleReasonConcurrentSnapshotCreateLimitExceeded             ThrottleReason = "ConcurrentSnapshotCreateLimitExceeded"
+	ThrottleReasonConcurrentJobLimitExceeded                        ThrottleReason = "ConcurrentJobLimitExceeded"
 )
 
 // Values returns all known values for ThrottleReason. Note that this can be
@@ -1389,6 +1454,7 @@ func (ThrottleReason) Values() []ThrottleReason {
 		"ReservedFunctionInvocationRateLimitExceeded",
 		"CallerRateLimitExceeded",
 		"ConcurrentSnapshotCreateLimitExceeded",
+		"ConcurrentJobLimitExceeded",
 	}
 }
 

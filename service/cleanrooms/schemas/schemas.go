@@ -544,7 +544,7 @@ var eYcdq,
 	ebBhb, evyQQ,
 	ehgfa, eXdxV,
 	eyhrC, edRQA, e1IZE, eBMii,
-	e5W45, eNJOK, ejGuz,
+	e5W45, eNJOK, ejGuz, exctE,
 	eU3aW, eDFR6, emKz8, evSFe, ecqFE, e2Hsg, euorx, eJDHk, ePsb7, ePZAZ, e9S6y, efDp8, efx6w, ex5yO,
 	eYj1J, ezrHo, exfmV,
 	erGFZ, eovzk,
@@ -644,7 +644,7 @@ var eYcdq,
 	eOfYK, eCVAt, epjkU, egzqr,
 	eaupK, eAgyP, efV2R,
 	ein10, efRly,
-	eRTRn,
+	eKUWJ, eY0BF, exjw3, ejjYZ, e9NBG,
 	eT8Fv, eAi0n, eDZPX, ex93m,
 	e0CMw, e0bpb,
 	eOfYz, eiq4X, ejEgF, egZU6,
@@ -1456,7 +1456,7 @@ var iInXU = n("UUID")
 var iOfYK = n("ValidationException")
 var iaupK = n("ValidationExceptionField")
 var iin10 = n("ValidationExceptionFieldList")
-var iRTRn = n("ValidationExceptionReason")
+var iKUWJ = n("ValidationExceptionReason")
 var iT8Fv = n("WorkerComputeConfiguration")
 var i0CMw = n("WorkerComputeConfigurationProperties")
 var iOfYz = n("WorkerComputeType")
@@ -2330,7 +2330,7 @@ var mVZsb = l(&sLRhQ, &sKrIT, &sb2er, &sR4Ji, &sKYRN, &s8B1q, &sTvnw, &s7Mu3)
 var mbBhb = l(&svyQQ)
 var mhgfa = l(&sXdxV)
 var myhrC = l(&sdRQA, &s1IZE, &sBMii)
-var m5W45 = l(&sNJOK, &sjGuz)
+var m5W45 = l(&sNJOK, &sjGuz, &sxctE)
 var mU3aW = lh(&hU3aW, &sDFR6, &smKz8, &svSFe, &scqFE, &s2Hsg, &suorx, &sJDHk, &sPsb7, &sPZAZ, &s9S6y, &sfDp8, &sfx6w, &sx5yO)
 var mYj1J = l(&szrHo, &sxfmV)
 var mrGFZ = l(&sovzk)
@@ -2405,6 +2405,7 @@ var mh8mH = l(&sPvA3, &seKFX, &sYY5y)
 var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
 var maupK = l(&sAgyP, &sfV2R)
 var min10 = l(&sfRly)
+var mKUWJ = l(&sY0BF, &sxjw3, &sjjYZ, &s9NBG)
 var mT8Fv = l(&sAi0n, &sDZPX, &sx93m)
 var m0CMw = l(&s0bpb)
 var mOfYz = l(&siq4X, &sjEgF, &sgZU6)
@@ -4412,6 +4413,7 @@ var sBMii = f("properties", &i0CMw, &m0CMw, nil, kU, &eBMii)
 var s5W45 = s(&i5W45, &m5W45, nil, ke, &e5W45)
 var sNJOK = f("CR1X", &pUnit, nil, nil, kT, &eNJOK)
 var sjGuz = f("CR4X", &pUnit, nil, nil, kT, &ejGuz)
+var sxctE = f("CR8X", &pUnit, nil, nil, kT, &exctE)
 var sU3aW = s(&iU3aW, &mU3aW, nil, kT, &eU3aW)
 var sDFR6 = f("id", &iInXU, nil, nil, ks, &eDFR6)
 var smKz8 = f("membershipId", &iInXU, nil, nil, ks, &emKz8)
@@ -4732,14 +4734,18 @@ var sunL2 = s(&iunL2, nil, nil, ki, &eunL2)
 var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
 var sOfYK = s(&iOfYK, &mOfYK, &t112, kT, &eOfYK)
 var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
-var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
 var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
 var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
 var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
 var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
 var sin10 = s(&iin10, &min10, nil, kL, &ein10)
 var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
-var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var sxjw3 = f("INVALID_CONFIGURATION", &pUnit, nil, nil, kT, &exjw3)
+var sjjYZ = f("INVALID_QUERY", &pUnit, nil, nil, kT, &ejjYZ)
+var s9NBG = f("IAM_SYNCHRONIZATION_DELAY", &pUnit, nil, nil, kT, &e9NBG)
 var sT8Fv = s(&iT8Fv, &mT8Fv, nil, kT, &eT8Fv)
 var sAi0n = f("type", &iOfYz, &mOfYz, nil, ke, &eAi0n)
 var sDZPX = f("number", &pInteger, nil, nil, ki, &eDZPX)
@@ -7533,6 +7539,7 @@ var ProtectedJobWorkerComputeConfiguration_properties = &sBMii
 var ProtectedJobWorkerComputeType = &s5W45
 var ProtectedJobWorkerComputeType_CR1X = &sNJOK
 var ProtectedJobWorkerComputeType_CR4X = &sjGuz
+var ProtectedJobWorkerComputeType_CR8X = &sxctE
 
 var ProtectedQuery = &sU3aW
 var ProtectedQuery_id = &sDFR6
@@ -7960,7 +7967,11 @@ var ValidationExceptionField_message = &sfV2R
 var _ValidationExceptionFieldList = &sin10
 var _ValidationExceptionFieldList_member = &sfRly
 
-var _ValidationExceptionReason = &sRTRn
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_INVALID_CONFIGURATION = &sxjw3
+var ValidationExceptionReason_INVALID_QUERY = &sjjYZ
+var ValidationExceptionReason_IAM_SYNCHRONIZATION_DELAY = &s9NBG
 
 var WorkerComputeConfiguration = &sT8Fv
 var WorkerComputeConfiguration_type = &sAi0n

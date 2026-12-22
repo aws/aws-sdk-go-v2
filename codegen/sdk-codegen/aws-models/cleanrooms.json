@@ -18375,6 +18375,12 @@
                     "traits": {
                         "smithy.api#enumValue": "CR.4X"
                     }
+                },
+                "CR8X": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CR.8X"
+                    }
                 }
             }
         },
@@ -22445,26 +22451,32 @@
             }
         },
         "com.amazonaws.cleanrooms#ValidationExceptionReason": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "FIELD_VALIDATION_FAILED",
-                        "name": "FIELD_VALIDATION_FAILED"
-                    },
-                    {
-                        "value": "INVALID_CONFIGURATION",
-                        "name": "INVALID_CONFIGURATION"
-                    },
-                    {
-                        "value": "INVALID_QUERY",
-                        "name": "INVALID_QUERY"
-                    },
-                    {
-                        "value": "IAM_SYNCHRONIZATION_DELAY",
-                        "name": "IAM_SYNCHRONIZATION_DELAY"
+            "type": "enum",
+            "members": {
+                "FIELD_VALIDATION_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FIELD_VALIDATION_FAILED"
                     }
-                ]
+                },
+                "INVALID_CONFIGURATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INVALID_CONFIGURATION"
+                    }
+                },
+                "INVALID_QUERY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INVALID_QUERY"
+                    }
+                },
+                "IAM_SYNCHRONIZATION_DELAY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IAM_SYNCHRONIZATION_DELAY"
+                    }
+                }
             }
         },
         "com.amazonaws.cleanrooms#WorkerComputeConfiguration": {

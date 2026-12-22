@@ -267,6 +267,11 @@ const (
 	ComputeTypeBuildLambda10gb       ComputeType = "BUILD_LAMBDA_10GB"
 	ComputeTypeAttributeBasedCompute ComputeType = "ATTRIBUTE_BASED_COMPUTE"
 	ComputeTypeCustomInstanceType    ComputeType = "CUSTOM_INSTANCE_TYPE"
+	ComputeTypeBuildMicrovmBase512mb ComputeType = "BUILD_MICROVM_BASE_512MB"
+	ComputeTypeBuildMicrovmBase1gb   ComputeType = "BUILD_MICROVM_BASE_1GB"
+	ComputeTypeBuildMicrovmBase2gb   ComputeType = "BUILD_MICROVM_BASE_2GB"
+	ComputeTypeBuildMicrovmBase4gb   ComputeType = "BUILD_MICROVM_BASE_4GB"
+	ComputeTypeBuildMicrovmBase8gb   ComputeType = "BUILD_MICROVM_BASE_8GB"
 )
 
 // Values returns all known values for ComputeType. Note that this can be expanded
@@ -287,6 +292,11 @@ func (ComputeType) Values() []ComputeType {
 		"BUILD_LAMBDA_10GB",
 		"ATTRIBUTE_BASED_COMPUTE",
 		"CUSTOM_INSTANCE_TYPE",
+		"BUILD_MICROVM_BASE_512MB",
+		"BUILD_MICROVM_BASE_1GB",
+		"BUILD_MICROVM_BASE_2GB",
+		"BUILD_MICROVM_BASE_4GB",
+		"BUILD_MICROVM_BASE_8GB",
 	}
 }
 
@@ -323,6 +333,7 @@ const (
 	EnvironmentTypeArmEc2                     EnvironmentType = "ARM_EC2"
 	EnvironmentTypeWindowsEc2                 EnvironmentType = "WINDOWS_EC2"
 	EnvironmentTypeMacArm                     EnvironmentType = "MAC_ARM"
+	EnvironmentTypeArmLambdaMicrovm           EnvironmentType = "ARM_LAMBDA_MICROVM"
 )
 
 // Values returns all known values for EnvironmentType. Note that this can be
@@ -343,6 +354,7 @@ func (EnvironmentType) Values() []EnvironmentType {
 		"ARM_EC2",
 		"WINDOWS_EC2",
 		"MAC_ARM",
+		"ARM_LAMBDA_MICROVM",
 	}
 }
 
@@ -688,10 +700,11 @@ type PlatformType string
 
 // Enum values for PlatformType
 const (
-	PlatformTypeDebian        PlatformType = "DEBIAN"
-	PlatformTypeAmazonLinux   PlatformType = "AMAZON_LINUX"
-	PlatformTypeUbuntu        PlatformType = "UBUNTU"
-	PlatformTypeWindowsServer PlatformType = "WINDOWS_SERVER"
+	PlatformTypeDebian           PlatformType = "DEBIAN"
+	PlatformTypeAmazonLinux      PlatformType = "AMAZON_LINUX"
+	PlatformTypeUbuntu           PlatformType = "UBUNTU"
+	PlatformTypeWindowsServer    PlatformType = "WINDOWS_SERVER"
+	PlatformTypeArmLambdaMicrovm PlatformType = "ARM_LAMBDA_MICROVM"
 )
 
 // Values returns all known values for PlatformType. Note that this can be
@@ -704,6 +717,7 @@ func (PlatformType) Values() []PlatformType {
 		"AMAZON_LINUX",
 		"UBUNTU",
 		"WINDOWS_SERVER",
+		"ARM_LAMBDA_MICROVM",
 	}
 }
 

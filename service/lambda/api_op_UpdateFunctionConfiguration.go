@@ -61,7 +61,10 @@ type UpdateFunctionConfigurationInput struct {
 	// This member is required.
 	FunctionName *string
 
-	// The accelerator resource settings for a Lambda execution environment.
+	// The accelerator resource settings for a Lambda execution environment, including
+	// the amount of accelerator memory to allocate. To use an accelerator, the
+	// function must also have a capacity provider configuration (
+	// CapacityProviderConfig ) for Lambda Managed Instances.
 	AcceleratorConfig *types.AcceleratorConfig
 
 	// Configuration for the capacity provider that manages compute resources for
@@ -317,7 +320,10 @@ func (v *UpdateFunctionConfigurationInput) SerializeMembers(s smithy.ShapeSerial
 // Details about a function's configuration.
 type UpdateFunctionConfigurationOutput struct {
 
-	// The accelerator resource settings for a Lambda execution environment.
+	// The accelerator resource settings for a Lambda execution environment, including
+	// the amount of accelerator memory to allocate. To use an accelerator, the
+	// function must also have a capacity provider configuration (
+	// CapacityProviderConfig ) for Lambda Managed Instances.
 	AcceleratorConfig *types.AcceleratorConfig
 
 	// The instruction set architecture that the function supports. Architecture is a

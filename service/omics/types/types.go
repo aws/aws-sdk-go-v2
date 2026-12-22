@@ -1078,7 +1078,8 @@ func (v *ContainerRegistryMap) Deserialize(d smithy.ShapeDeserializer) error {
 // Shared configuration applied to all runs in a batch. Fields specified in a
 // per-run InlineSetting entry override the corresponding fields in this object
 // for that run. The parameters and runTags fields are merged rather than replaced
-// — run-specific values take precedence when keys overlap.
+// — run-specific values take precedence when keys overlap. An entry that specifies
+// parametersUri doesn't use the parameters of this object.
 type DefaultRunSetting struct {
 
 	// The IAM role ARN that grants HealthOmics permissions to access required Amazon
@@ -2609,8 +2610,26 @@ type InlineSetting struct {
 	OutputUri *string
 
 	// Per-run workflow parameters. Merged with defaultRunSetting.parameters ; values
-	// in this object take precedence when keys overlap.
+	// in this object take precedence when keys overlap. If this entry specifies
+	// parametersUri , the run doesn't use defaultRunSetting.parameters .
 	Parameters document.Interface
+
+	// The S3 URI of a JSON file in your bucket that contains the parameters for this
+	// run. Specify either parameters or parametersUri for this run, not both. If you
+	// specify both, only this run fails. When you specify parametersUri , the run uses
+	// only this file and doesn't use defaultRunSetting.parameters .
+	//
+	// Amazon Web Services HealthOmics validates this file in the same way that it
+	// validates the parametersUri field of StartRun . If the file isn't valid, Amazon
+	// Web Services HealthOmics fails only this run with the failure reason
+	// INVALID_RUN_PARAMETERS . To fix the file, check failureReason and statusMessage
+	// in the GetRun response, correct the file, and start the run again. For more
+	// information about permissions, limits, and other requirements, see [Amazon Web Services HealthOmics run inputs]and [Amazon Web Services HealthOmics service quotas] in the
+	// Amazon Web Services HealthOmics User Guide.
+	//
+	// [Amazon Web Services HealthOmics run inputs]: https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html
+	// [Amazon Web Services HealthOmics service quotas]: https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html
+	ParametersUri *string
 
 	// Override the priority for this run.
 	Priority *int32
@@ -2643,6 +2662,9 @@ func (v *InlineSetting) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Parameters != nil {
 		s.WriteDocument(schemas.InlineSetting_parameters, &smithydocument.Opaque{Value: v.Parameters})
+	}
+	if v.ParametersUri != nil {
+		s.WriteString(schemas.InlineSetting_parametersUri, *v.ParametersUri)
 	}
 	if v.Priority != nil {
 		s.WriteInt32(schemas.InlineSetting_priority, *v.Priority)
@@ -2684,6 +2706,9 @@ func (v *InlineSetting) Deserialize(d smithy.ShapeDeserializer) error {
 				v.Parameters = internaldocument.NewDocumentUnmarshaler(ov.Value)
 			}
 			return nil
+		case schemas.InlineSetting_parametersUri:
+			v.ParametersUri = new(string)
+			return d.ReadString(schemas.InlineSetting_parametersUri, v.ParametersUri)
 		case schemas.InlineSetting_priority:
 			v.Priority = new(int32)
 			return d.ReadInt32(schemas.InlineSetting_priority, v.Priority)

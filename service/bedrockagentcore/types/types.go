@@ -2113,8 +2113,8 @@ func (v *BrowserSessionSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// A capture of previously-authorized funds against a payment intent. Created by
-// CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+// A capture of funds for a payment intent. CapturePaymentIntent creates a
+// capture, and so does AuthorizePaymentIntent for the INSTANT capture strategy.
 type Capture struct {
 
 	// The amount captured.
@@ -2122,28 +2122,37 @@ type Capture struct {
 	// This member is required.
 	CaptureAmount *PaymentIntentAmount
 
-	// The AgentCore identifier for this capture.
+	// The ID of the capture.
 	//
 	// This member is required.
 	CaptureId *string
 
-	// The timestamp when this capture was created.
+	// The time when the capture was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The status of this capture.
+	// The status of the capture. Valid values:
+	//
+	//   - CAPTURE_PENDING - The payment provider accepted the capture but hasn't
+	//   confirmed it yet, for example a PayPal capture with the status PENDING or an
+	//   Amazon Pay capture with the status Pending . A pending capture isn't counted
+	//   in the payment intent's capturedAmount until it settles.
+	//
+	//   - CAPTURED - The funds were captured.
+	//
+	//   - FAILED - The capture failed.
 	//
 	// This member is required.
 	Status CaptureStatus
 
-	// The timestamp when this capture was last updated.
+	// The time when the capture was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture
-	// id).
+	// The payment provider's reference for the capture, such as the Stripe
+	// PaymentIntent or charge ID, or the PayPal or Amazon Pay capture ID.
 	PartnerCaptureReference *string
 
 	noSmithyDocumentSerde
@@ -7453,6 +7462,9 @@ func (v *HarnessGatewayOutboundAuthMemberNone) Deserialize(d smithy.ShapeDeseria
 //
 // The AUTHORIZATION_CODE grant type is not supported for outbound authentication
 // from a harness to an AgentCore Gateway, even when defaultReturnUrl is specified.
+//
+// Scope discovery ( enableScopeDiscovery ) is not supported for outbound
+// authentication from a harness to an AgentCore Gateway.
 type HarnessGatewayOutboundAuthMemberOauth struct {
 	Value OAuthCredentialProvider
 
@@ -11419,18 +11431,16 @@ func (v *MemoryRecordUpdateInput) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// A merchant (payee) that receives the payment. Copied into the Payment Mandate
-// payee from trusted server state when the buyer confirms; the agent does not
-// supply it at authorization.
+// The merchant (payee) that receives a payment.
 type Merchant struct {
 
-	// The merchant name. The widget shows it to the buyer on the Trusted Surface.
+	// The name of the merchant. The buyer approval widget shows it to the buyer.
 	//
 	// This member is required.
 	Name *string
 
-	// The optional website URL. The widget shows it so the buyer can confirm the
-	// payee.
+	// The website URL of the merchant. The buyer approval widget shows it so that the
+	// buyer can confirm who they are paying.
 	Website *string
 
 	noSmithyDocumentSerde
@@ -12173,6 +12183,10 @@ type OAuthCredentialProvider struct {
 	// The default return URL for the OAuth 2.0 authorization flow.
 	DefaultReturnUrl *string
 
+	// Scope discovery is not supported for outbound authentication from a harness to
+	// an AgentCore Gateway.
+	EnableScopeDiscovery *bool
+
 	// The OAuth 2.0 grant type to use for authentication.
 	GrantType OAuthGrantType
 
@@ -12192,6 +12206,9 @@ func (v *OAuthCredentialProvider) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DefaultReturnUrl != nil {
 		s.WriteString(schemas.OAuthCredentialProvider_defaultReturnUrl, *v.DefaultReturnUrl)
 	}
+	if v.EnableScopeDiscovery != nil {
+		s.WriteBool(schemas.OAuthCredentialProvider_enableScopeDiscovery, *v.EnableScopeDiscovery)
+	}
 	if v.GrantType != "" {
 		s.WriteString(schemas.OAuthCredentialProvider_grantType, string(v.GrantType))
 	}
@@ -12210,6 +12227,9 @@ func (v *OAuthCredentialProvider) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.OAuthCredentialProvider_defaultReturnUrl:
 			v.DefaultReturnUrl = new(string)
 			return d.ReadString(schemas.OAuthCredentialProvider_defaultReturnUrl, v.DefaultReturnUrl)
+		case schemas.OAuthCredentialProvider_enableScopeDiscovery:
+			v.EnableScopeDiscovery = new(bool)
+			return d.ReadBool(schemas.OAuthCredentialProvider_enableScopeDiscovery, v.EnableScopeDiscovery)
 		case schemas.OAuthCredentialProvider_grantType:
 			var ev string
 			if err := d.ReadString(schemas.OAuthCredentialProvider_grantType, &ev); err != nil {
@@ -12820,10 +12840,25 @@ func (v *PaymentInstrumentSummary) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
-// Represents a payment intent
+// A payment intent, which represents a buyer's intention to pay a merchant.
 type PaymentIntent struct {
 
-	// Buyer Approval state for the current PaymentIntent version.
+	// The buyer approval status of the current version of the payment intent. Valid
+	// values:
+	//
+	//   - BUYER_APPROVAL_REQUIRED - The buyer hasn't started approving the current
+	//   version of the payment intent.
+	//
+	//   - BUYER_APPROVAL_IN_PROGRESS - The buyer opened the buyer approval URL and
+	//   hasn't decided yet.
+	//
+	//   - BUYER_APPROVAL_CONFIRMED - The buyer approved the current version of the
+	//   payment intent.
+	//
+	//   - BUYER_APPROVAL_REJECTED - The buyer declined the current version of the
+	//   payment intent.
+	//
+	//   - BUYER_APPROVAL_EXPIRED - The buyer approval expired before the buyer decided.
 	//
 	// This member is required.
 	BuyerApprovalStatus BuyerApprovalStatus
@@ -12833,17 +12868,18 @@ type PaymentIntent struct {
 	// This member is required.
 	CheckoutDetails *PaymentIntentCheckoutDetails
 
-	// The timestamp when this payment intent was created.
+	// The time when the payment intent was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The single connector selected when this payment intent was created.
+	// The ID of the payment connector that you specified when you created the payment
+	// intent.
 	//
 	// This member is required.
 	PaymentConnectorId *string
 
-	// The unique identifier for this payment intent.
+	// The ID of the payment intent.
 	//
 	// This member is required.
 	PaymentIntentId *string
@@ -12853,42 +12889,95 @@ type PaymentIntent struct {
 	// This member is required.
 	PaymentManagerArn *string
 
-	// The current status of this payment intent.
+	// The status of the payment intent. Valid values:
+	//
+	//   - CREATED - The payment intent was created.
+	//
+	//   - INITIATED - The payment intent was initiated with the payment provider.
+	//
+	//   - AUTHORIZED - The funds are authorized (held) but not yet captured. Applies
+	//   to the FUTURE capture strategy.
+	//
+	//   - PARTIALLY_CAPTURED - Part of the authorized funds was captured, and more
+	//   captures can follow. For the SETUP capture strategy, part of the total amount
+	//   was charged off-session, and more charges can follow until the total amount is
+	//   reached.
+	//
+	//   - CAPTURED - The funds were captured.
+	//
+	//   - FAILED - The payment failed, for example because it was declined, the
+	//   authorization expired, or a terminal error occurred.
+	//
+	//   - CANCELLED - The payment intent was cancelled before authorization, or its
+	//   authorization was voided.
+	//
+	//   - SAVE_PENDING - For the SETUP capture strategy, the Stripe-hosted setup
+	//   Checkout Session was created and is waiting for the buyer to save a payment
+	//   method.
+	//
+	//   - SAVED - For the SETUP capture strategy, a payment method was saved and can
+	//   be charged off-session.
+	//
+	//   - SAVE_FAILED - For the SETUP capture strategy, the buyer abandoned or failed
+	//   to save a payment method. This status is terminal.
+	//
+	//   - REAUTH_REQUIRED - For the SETUP capture strategy, the first off-session
+	//   charge requires the buyer to authenticate again. This status is terminal. A
+	//   later charge that requires authentication fails without changing a
+	//   PARTIALLY_CAPTURED payment intent.
+	//
+	//   - PAYMENT_DECLINED - For the SETUP capture strategy, the first off-session
+	//   charge against the saved payment method was declined. This status is terminal. A
+	//   later declined charge fails without changing a PARTIALLY_CAPTURED payment
+	//   intent.
 	//
 	// This member is required.
 	Status PaymentIntentStatus
 
-	// The timestamp when this payment intent was last updated.
+	// The time when the payment intent was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// The immutable version represented by this response.
+	// The version of the payment intent that this response represents. Buyer approval
+	// applies to a specific version.
 	//
 	// This member is required.
 	Version *int32
 
-	// The amount held at Authorize (for FUTURE); normally equal to
-	// checkoutDetails.totalAmount.
+	// The amount held at authorization, for the FUTURE capture strategy. It is
+	// normally equal to checkoutDetails.totalAmount .
 	AuthorizedAmount *PaymentIntentAmount
 
-	// The capture timing strategy for this intent (INSTANT | FUTURE). Set at
-	// CreatePaymentIntent.
+	// When the funds are captured. You set it when you create the payment intent.
+	// Valid values:
+	//
+	//   - INSTANT - Captures the funds when the payment intent is authorized.
+	//
+	//   - FUTURE - Holds the funds when the payment intent is authorized, so that you
+	//   can capture them later with CapturePaymentIntent .
+	//
+	//   - SETUP - Saves a payment method without charging it. The service starts a
+	//   Stripe-hosted Checkout Session in setup mode. Later CapturePaymentIntent calls
+	//   charge the saved payment method off-session, one or more times, until the
+	//   charges reach the total amount. Use it with the UPTO amount mode. Supported
+	//   for Stripe payment connectors only.
 	CaptureStrategy CaptureStrategy
 
-	// The cumulative amount captured across all captures (aggregate roll-up).
+	// The total amount captured across all captures.
 	CapturedAmount *PaymentIntentAmount
 
-	// The captures created against this intent (populated on Get). Empty until first
-	// capture.
+	// The captures of this payment intent, returned by GetPaymentIntent . The list is
+	// empty until the first capture.
 	Captures []Capture
 
-	// The provider authorization reference produced at Authorize (Stripe pi_, PayPal
-	// authorization_id, Amazon Pay chargeId). Consumed by CapturePaymentIntent and
-	// CancelPaymentIntent.
+	// The payment provider's authorization reference, such as the Stripe
+	// PaymentIntent ID, the PayPal authorization ID, or the Amazon Pay charge ID. It
+	// is used to capture or cancel the payment intent.
 	PartnerAuthorizationReference *string
 
-	// The PSP session reference created by InitiatePaymentIntent.
+	// The payment provider's reference for the payment session that
+	// InitiatePaymentIntent created.
 	PartnerIntentReference *string
 
 	noSmithyDocumentSerde
@@ -13017,13 +13106,14 @@ func (v *PaymentIntent) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Money amount with currency for payment intents, captures, and the mandates and
-// buyer approvals that bind to them. Separate from Amount , which payment sessions
-// use, so the currencies supported for traditional commerce can grow without
-// widening session budgets.
+// A monetary amount and its currency, for a payment intent or a capture.
 type PaymentIntentAmount struct {
 
-	// The currency code for this amount.
+	// The currency of the amount. Valid values:
+	//
+	//   - USD - US dollar.
+	//
+	//   - EUR - Euro.
 	//
 	// This member is required.
 	Currency PaymentIntentCurrency
@@ -13068,8 +13158,8 @@ func (v *PaymentIntentAmount) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The non-item parts of a payment intent's total. Each amount is optional, must
-// be zero or more, and must be in the same currency as totalAmount .
+// The parts of a payment intent's total that aren't line items. Each amount is
+// optional, must be zero or more, and must be in the same currency as totalAmount .
 type PaymentIntentAmountBreakdown struct {
 
 	// The discount applied to the order, as a positive amount that is subtracted from
@@ -13125,43 +13215,48 @@ func (v *PaymentIntentAmountBreakdown) Deserialize(d smithy.ShapeDeserializer) e
 	})
 }
 
-// Checkout details for a payment intent
+// The checkout details for a payment intent.
 type PaymentIntentCheckoutDetails struct {
 
-	// The merchant (payee) that receives this payment. The service copies it into the
-	// Payment Mandate payee when the buyer confirms, so the payee is trusted server
-	// state — the agent does not supply it at authorization.
+	// The merchant (payee) that receives this payment. The service records the
+	// merchant when the buyer approves the payment intent, so the agent doesn't
+	// provide it at authorization.
 	//
 	// This member is required.
 	Merchant *Merchant
 
-	// The total amount for this payment intent.
+	// The total amount of this payment intent.
 	//
 	// This member is required.
 	TotalAmount *PaymentIntentAmount
 
-	// The shipping, tax and discount that make up totalAmount alongside the line
-	// items. Optional; absent means none of them apply.
+	// The shipping, tax, and discount that make up totalAmount together with the line
+	// items. If you omit it, none of them apply.
 	AmountBreakdown *PaymentIntentAmountBreakdown
 
-	// How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO
-	// treats totalAmount as a ceiling for the save-and-reuse flow: off-session charges
-	// accumulate up to it, and the service rejects any charge that would take the
-	// total above it. Optional; absent means EXACT, so existing callers are
-	// unaffected.
+	// How the service interprets totalAmount . If you omit it, the default is EXACT .
+	// Valid values:
+	//
+	//   - EXACT - Charges exactly the total amount. This is the default, for a
+	//   purchase that the buyer completes now.
+	//
+	//   - UPTO - Treats the total amount as a maximum. Off-session charges can add up
+	//   to this amount, and the service rejects any charge that would take the total
+	//   above it. Use it with the SETUP capture strategy.
 	AmountMode AmountMode
 
-	// The line items included in this payment intent. When present, the service
-	// requires the sum of amount × quantity across them, plus amountBreakdown.shipping
-	// and amountBreakdown.tax , minus amountBreakdown.discount , to equal totalAmount
-	// , or, for a SETUP intent whose totalAmount is an UPTO ceiling, not to exceed it.
+	// The line items in this payment intent. When you provide line items, the sum of
+	// amount × quantity across them, plus amountBreakdown.shipping and
+	// amountBreakdown.tax , minus amountBreakdown.discount , must equal totalAmount .
+	// For a payment intent that uses the UPTO amount mode, where totalAmount is a
+	// maximum, the sum must not exceed it.
 	LineItems []PaymentLineItem
 
-	// The merchant's reference identifier. The service sends it to the payment
-	// provider. Optional.
+	// Your reference for this payment intent, such as an order number. The service
+	// sends it to the payment provider.
 	ReferenceId *string
 
-	// The URL to redirect to after payment selection.
+	// The URL to redirect the buyer to after they select a payment method.
 	ReturnUrl *string
 
 	noSmithyDocumentSerde
@@ -13234,7 +13329,7 @@ func (v *PaymentIntentCheckoutDetails) Deserialize(d smithy.ShapeDeserializer) e
 	})
 }
 
-// A line item in a payment intent
+// A line item in a payment intent.
 type PaymentLineItem struct {
 
 	// The unit price of one item. The line total is amount × quantity .
@@ -13242,12 +13337,12 @@ type PaymentLineItem struct {
 	// This member is required.
 	Amount *PaymentIntentAmount
 
-	// The quantity of this line item. Defaults to 1 if not specified.
+	// The quantity of this line item. Must be at least 1.
 	//
 	// This member is required.
 	Quantity *int32
 
-	// The SKU identifier for this line item.
+	// The SKU of this line item.
 	//
 	// This member is required.
 	Sku *string
@@ -13580,7 +13675,7 @@ func (v *PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest) Deserialize(d sm
 	return v.Value.Deserialize(d)
 }
 
-// Request for a short-lived PayPal OAuth2 access token.
+// The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access token.
 type PaymentTokenRequestInputMemberPayPalTokenRequest struct {
 	Value PayPalTokenRequestInput
 
@@ -13614,7 +13709,8 @@ func (v *PaymentTokenRequestInputMemberStripePrivyTokenRequest) Deserialize(d sm
 	return v.Value.Deserialize(d)
 }
 
-// Request for the Stripe restricted key that the credential provider stores.
+// The Stripe token request. Returns the Stripe restricted key that the payment
+// credential provider stores.
 type PaymentTokenRequestInputMemberStripeTokenRequest struct {
 	Value StripeTokenRequestInput
 
@@ -13660,7 +13756,8 @@ func (v *PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse) Deserialize(d
 	return v.Value.Deserialize(d)
 }
 
-// The short-lived PayPal OAuth2 access token and the environment it is valid in.
+// The PayPal token response, containing a short-lived OAuth 2.0 access token and
+// its PayPal environment.
 type PaymentTokenResponseOutputMemberPayPalTokenResponse struct {
 	Value PayPalTokenResponseOutput
 
@@ -13694,7 +13791,7 @@ func (v *PaymentTokenResponseOutputMemberStripePrivyTokenResponse) Deserialize(d
 	return v.Value.Deserialize(d)
 }
 
-// The Stripe restricted key that the credential provider stores.
+// The Stripe token response, containing the Stripe restricted key.
 type PaymentTokenResponseOutputMemberStripeTokenResponse struct {
 	Value StripeTokenResponseOutput
 
@@ -13711,8 +13808,10 @@ func (v *PaymentTokenResponseOutputMemberStripeTokenResponse) Deserialize(d smit
 	return v.Value.Deserialize(d)
 }
 
-// PayPal token request. Takes no parameters. The service mints a short-lived
-// OAuth2 bearer from the credential provider's PayPal client ID and client secret.
+// PayPal token request parameters. This structure has no members. Set it to
+// request a short-lived PayPal OAuth 2.0 access token, which the service creates
+// from the client ID and client secret that the payment credential provider
+// stores.
 type PayPalTokenRequestInput struct {
 	noSmithyDocumentSerde
 }
@@ -13733,26 +13832,31 @@ func (v *PayPalTokenRequestInput) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// PayPal token response carrying the short-lived OAuth2 bearer and the
-// environment it is valid in.
+// PayPal token response, containing a short-lived OAuth 2.0 access token and the
+// PayPal environment that the token is valid in.
 type PayPalTokenResponseOutput struct {
 
-	// Bearer credential for the Authorization header. A short-lived OAuth2 access
-	// token minted from the merchant's clientId/clientSecret. The caller applies it as
-	// Authorization: Bearer <bearerToken> .
+	// A short-lived PayPal OAuth 2.0 access token, created from the client ID and
+	// client secret that the payment credential provider stores. Send it in the
+	// Authorization header of PayPal API requests as a bearer token.
 	//
 	// This member is required.
 	BearerToken *string
 
-	// The provider's PayPal environment. The bearer is valid only against this
-	// environment's API: https://api-m.paypal.com for LIVE,
-	// https://api-m.sandbox.paypal.com for SANDBOX.
+	// The PayPal environment that the access token is valid in. Use the token only
+	// with that environment's API. Valid values:
+	//
+	//   - LIVE - The PayPal live environment ( https://api-m.paypal.com ).
+	//
+	//   - SANDBOX - The PayPal sandbox environment ( https://api-m.sandbox.paypal.com
+	//   ).
 	Environment PayPalEnvironmentType
 
-	// Space-delimited OAuth2 scopes granted to the token, when PayPal returns them.
+	// The OAuth 2.0 scopes granted to the access token, separated by spaces. Returned
+	// when PayPal provides them.
 	Scope *string
 
-	// Unix timestamp (seconds) when the bearer token expires.
+	// The time when the access token expires, as a Unix timestamp in seconds.
 	TokenExpiry *int64
 
 	noSmithyDocumentSerde
@@ -15922,20 +16026,11 @@ func (v *StripePrivyTokenResponseOutput) Deserialize(d smithy.ShapeDeserializer)
 	})
 }
 
-// Stripe token request. Intentionally empty: the vend takes no parameters.
+// Stripe token request parameters. This structure has no members. Set it to
+// request the Stripe restricted key that the payment credential provider stores.
 //
-// The member exists because paymentTokenRequest is @required and a union needs
-// exactly one member set, so a Stripe caller has to select this one. Nothing about
-// the request varies the result.
-//
-// No requestPath: unlike Coinbase and Privy, Stripe is a bearer partner, so the
-// declared path cannot constrain anything. A signature is valid only over the call
-// it was computed for; a restricted key is not, and the caller can send it to any
-// path Stripe accepts. What limits a restricted key is the scope the merchant set
-// on it in the Stripe Dashboard.
-//
-// No requestHost: there is a single Stripe host, api.stripe.com, in live and test
-// mode alike, and the mode comes from the key rather than from the caller.
+// A Stripe restricted key can access only the resources that the merchant granted
+// it in the Stripe Dashboard.
 type StripeTokenRequestInput struct {
 	noSmithyDocumentSerde
 }
@@ -15956,25 +16051,20 @@ func (v *StripeTokenRequestInput) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// Stripe token response carrying the bearer credential for the Authorization
-// header.
-//
-// One member, because that is all a bearer partner needs. A MANUAL restricted key
-// does not expire and only the merchant can revoke it, so there is no expiry to
-// report. Task 06's QUICK_CREATE tokens do expire; adding an optional expiry
-// member then is additive and breaks no client.
+// Stripe token response, containing the restricted key and, when the payment
+// credential provider stores one, the publishable key.
 type StripeTokenResponseOutput struct {
 
-	// Bearer credential for the Authorization header. A merchant-created restricted
-	// key (rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as
-	// Authorization: Bearer <bearerToken> .
+	// The Stripe restricted key that the payment credential provider stores, with the
+	// rk_live_ or rk_test_ prefix. Send it in the Authorization header of Stripe API
+	// requests as a bearer token.
 	//
 	// This member is required.
 	BearerToken *string
 
-	// Stripe publishable key (pk_live_* or pk_test_*). Present only when one is
-	// stored on the provider. Public by design, so the caller returns it to the
-	// browser for the Payment Element.
+	// The Stripe publishable key, with the pk_live_ or pk_test_ prefix. Returned only
+	// when the payment credential provider stores one. A publishable key is meant for
+	// browser code, such as the Stripe Payment Element.
 	PublishableKey *string
 
 	noSmithyDocumentSerde

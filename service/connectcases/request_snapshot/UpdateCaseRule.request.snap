@@ -1,4 +1,4 @@
-PUT /domains/__DomainId__/case-rules/__CaseRuleId__
+PUT /domains/__DomainId__/case-rules/__CaseRuleId__?identifierType=ID
 
 Content-Type: application/json
 

@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=ResetSecurityGroupAttribute&Attribute=maxRules&DryRun=true&GroupId=__GroupId__&Version=2016-11-15

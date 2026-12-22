@@ -1918,6 +1918,7 @@ func TestUpdateResponseSnapshot_GetRun(t *testing.T) {
 		OutputUriPrefixMode:  types.RunOutputUriPrefixMode("SERVICE_DEFINED"),
 		RequesterPaysEnabled: ptr.Bool(true),
 		ParametersUri:        ptr.String("__ParametersUri__"),
+		ResourceDigestsUri:   ptr.String("__ResourceDigestsUri__"),
 	}
 	proto := restjson1.New(schemas.Omics)
 	opSchema := smithy.NewOperationSchema(schemas.GetRun, schemas.GetRunResponse, schemas.GetRunResponse)

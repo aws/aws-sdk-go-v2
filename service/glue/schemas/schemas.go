@@ -797,7 +797,7 @@ var eCTlp,
 	eLekE, ezMgd, erz9z, eeBpx, eB86t, eZb2P,
 	eFZNW, eBm7j, eTbyX, eSs78, e5FrE,
 	eKtJd,
-	euMke, efX6g, eEdnW, e5Qvz,
+	euMke, efX6g, eEdnW, e5Qvz, e5ZAD, eJ4N2,
 	ee1I0, eZchM, ehf1s,
 	ey7ad,
 	e36vF, e3SiL, eBIH4, eQBGa, ej40B,
@@ -5154,7 +5154,7 @@ var mOLYh = l(&seRwp, &sZBaA, &sreJ1, &soknn, &sID5a, &sz7vy, &svmaV)
 var mzFrM = l(&snbtD, &s9tHu, &sgPcW, &sI3Vt, &sfsBn)
 var mLekE = l(&szMgd, &srz9z, &seBpx, &sB86t, &sZb2P)
 var mFZNW = l(&sBm7j, &sTbyX, &sSs78, &s5FrE)
-var muMke = l(&sfX6g, &sEdnW, &s5Qvz)
+var muMke = l(&sfX6g, &sEdnW, &s5Qvz, &s5ZAD, &sJ4N2)
 var me1I0 = l(&sZchM, &shf1s)
 var m36vF = l(&s3SiL, &sBIH4, &sQBGa, &sj40B)
 var mjqSS = l(&sqg8g, &suGe1)
@@ -9071,6 +9071,8 @@ var suMke = s(&iuMke, &muMke, nil, kT, &euMke)
 var sfX6g = f("BinEdges", &iWFl8, &mWFl8, nil, kL, &efX6g)
 var sEdnW = f("Count", &iLJM3, &mLJM3, nil, kL, &eEdnW)
 var s5Qvz = f("DataType", &iOt6l, nil, nil, ks, &e5Qvz)
+var s5ZAD = f("NullCount", &idvhv, nil, nil, ki, &e5ZAD)
+var sJ4N2 = f("TailCount", &idvhv, nil, nil, ki, &eJ4N2)
 var se1I0 = s(&ie1I0, &me1I0, nil, kT, &ee1I0)
 var sZchM = f("WriteDistributionResultsEnabled", &iZMQT, nil, nil, kz, &eZchM)
 var shf1s = f("CatalogTableConfig", &ivhdI, &mvhdI, nil, kT, &ehf1s)
@@ -17728,6 +17730,8 @@ var DistributionData = &suMke
 var DistributionData_BinEdges = &sfX6g
 var DistributionData_Count = &sEdnW
 var DistributionData_DataType = &s5Qvz
+var DistributionData_NullCount = &s5ZAD
+var DistributionData_TailCount = &sJ4N2
 
 var DistributionResultsOptions = &se1I0
 var DistributionResultsOptions_WriteDistributionResultsEnabled = &sZchM

@@ -27675,6 +27675,12 @@
                     "traits": {
                         "smithy.api#enumValue": "PERSISTENT_VOLUME"
                     }
+                },
+                "COMPUTE_IDLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COMPUTE_IDLE"
+                    }
                 }
             }
         },

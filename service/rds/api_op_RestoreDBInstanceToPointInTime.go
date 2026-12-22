@@ -441,6 +441,32 @@ type RestoreDBInstanceToPointInTimeInput struct {
 	//   - Must be an integer greater than 1000.
 	Iops *int32
 
+	// The Amazon Web Services KMS key identifier to use to encrypt the restored DB
+	// instance.
+	//
+	// The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN,
+	// or alias name for the KMS key.
+	//
+	// If you specify a value for the KmsKeyId parameter, Amazon RDS encrypts the
+	// restored DB instance with the specified KMS key. You can use this parameter to
+	// do the following:
+	//
+	//   - Encrypt a DB instance that you restore from an unencrypted source DB
+	//   instance or automated backup.
+	//
+	//   - Re-encrypt the restored DB instance with a different KMS key from the one
+	//   that encrypts the source DB instance or automated backup.
+	//
+	// If you don't specify a value for the KmsKeyId parameter, the following occurs:
+	//
+	//   - If the source DB instance in SourceDBInstanceIdentifier is encrypted, then
+	//   Amazon RDS encrypts the restored DB instance with the KMS key that was used to
+	//   encrypt the source DB instance.
+	//
+	//   - If the source DB instance in SourceDBInstanceIdentifier isn't encrypted,
+	//   then the restored DB instance isn't encrypted.
+	KmsKeyId *string
+
 	// The license model information for the restored DB instance.
 	//
 	// License models for RDS for Db2 require additional configuration. The bring your
@@ -789,6 +815,9 @@ func (v *RestoreDBInstanceToPointInTimeInput) SerializeMembers(s smithy.ShapeSer
 	}
 	if v.Iops != nil {
 		s.WriteInt32(schemas.RestoreDBInstanceToPointInTimeMessage_Iops, *v.Iops)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_KmsKeyId, *v.KmsKeyId)
 	}
 	if v.LicenseModel != nil {
 		s.WriteString(schemas.RestoreDBInstanceToPointInTimeMessage_LicenseModel, *v.LicenseModel)

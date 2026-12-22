@@ -31,6 +31,28 @@ func (ArtifactHttpMethod) Values() []ArtifactHttpMethod {
 	}
 }
 
+type CodeSourceRepositoryProvider string
+
+// Enum values for CodeSourceRepositoryProvider
+const (
+	CodeSourceRepositoryProviderGithub CodeSourceRepositoryProvider = "GITHUB"
+	CodeSourceRepositoryProviderGitlab CodeSourceRepositoryProvider = "GITLAB"
+	CodeSourceRepositoryProviderS3     CodeSourceRepositoryProvider = "S3"
+)
+
+// Values returns all known values for CodeSourceRepositoryProvider. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CodeSourceRepositoryProvider) Values() []CodeSourceRepositoryProvider {
+	return []CodeSourceRepositoryProvider{
+		"GITHUB",
+		"GITLAB",
+		"S3",
+	}
+}
+
 type CollectorStatus string
 
 // Enum values for CollectorStatus

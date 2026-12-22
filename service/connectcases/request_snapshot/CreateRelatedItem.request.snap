@@ -1,4 +1,4 @@
-POST /domains/__DomainId__/cases/__CaseId__/related-items/
+POST /domains/__DomainId__/cases/__CaseId__/related-items/?identifierType=ID
 
 Content-Type: application/json
 

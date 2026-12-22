@@ -64,7 +64,8 @@ type DescribeAgreementOutput struct {
 	// The unique identifier of the agreement.
 	AgreementId *string
 
-	// The type of agreement. Values are PurchaseAgreement or VendorInsightsAgreement .
+	// The type of agreement. Values are PurchaseAgreement or
+	// PrincipalPurchaseAgreement .
 	AgreementType *string
 
 	// The date and time when the agreement ends. The field is null for pay-as-you-go

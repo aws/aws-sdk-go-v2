@@ -244,6 +244,55 @@ func (v *ConflictException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The DNS provider of the domain doesn't support automatic setup. This can happen
+// because Amazon SES couldn't identify a provider that offers automatic setup for
+// the domain, or the provider it found isn't one Amazon SES supports.
+type DnsSetupNotSupportedException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DnsSetupNotSupportedException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DnsSetupNotSupportedException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DnsSetupNotSupportedException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DnsSetupNotSupportedException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DnsSetupNotSupportedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DnsSetupNotSupportedException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DnsSetupNotSupportedException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DnsSetupNotSupportedException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DnsSetupNotSupportedException_message, *v.Message)
+	}
+}
+func (v *DnsSetupNotSupportedException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DnsSetupNotSupportedException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DnsSetupNotSupportedException_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DnsSetupNotSupportedException_message, v.Message)
+		}
+		return nil
+	})
+}
+
 // The request couldn't be processed because an error occurred with the Amazon SES
 // API v2.
 type InternalServiceErrorException struct {

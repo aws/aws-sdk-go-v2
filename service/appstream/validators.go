@@ -2098,6 +2098,21 @@ func validateImageBuilderAgentAccessConfigForUpdate(v *types.ImageBuilderAgentAc
 	}
 }
 
+func validateNetworkOptimizerConfiguration(v *types.NetworkOptimizerConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "NetworkOptimizerConfiguration"}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateS3Location(v *types.S3Location) error {
 	if v == nil {
 		return nil
@@ -2752,6 +2767,11 @@ func validateOpCreateStackInput(v *CreateStackInput) error {
 	if v.AgentAccessConfig != nil {
 		if err := validateAgentAccessConfig(v.AgentAccessConfig); err != nil {
 			invalidParams.AddNested("AgentAccessConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NetworkOptimizerConfiguration != nil {
+		if err := validateNetworkOptimizerConfiguration(v.NetworkOptimizerConfiguration); err != nil {
+			invalidParams.AddNested("NetworkOptimizerConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -3712,6 +3732,11 @@ func validateOpUpdateStackInput(v *UpdateStackInput) error {
 	if v.AgentAccessConfig != nil {
 		if err := validateAgentAccessConfigForUpdate(v.AgentAccessConfig); err != nil {
 			invalidParams.AddNested("AgentAccessConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NetworkOptimizerConfiguration != nil {
+		if err := validateNetworkOptimizerConfiguration(v.NetworkOptimizerConfiguration); err != nil {
+			invalidParams.AddNested("NetworkOptimizerConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

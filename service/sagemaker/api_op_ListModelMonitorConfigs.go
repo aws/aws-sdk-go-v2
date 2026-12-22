@@ -17,9 +17,6 @@ import (
 // page, use NextToken . A target can have more than one configuration, so the
 // response includes every configuration that is attached to the target that you
 // specify.
-//
-// This operation is in public preview release for Amazon SageMaker AI and is
-// subject to change. This feature is not recommended for production environments.
 func (c *Client) ListModelMonitorConfigs(ctx context.Context, params *ListModelMonitorConfigsInput, optFns ...func(*Options)) (*ListModelMonitorConfigsOutput, error) {
 	if params == nil {
 		params = &ListModelMonitorConfigsInput{}

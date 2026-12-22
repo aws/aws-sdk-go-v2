@@ -102,6 +102,24 @@ func serializeCompatibleRuntimes(s smithy.ShapeSerializer, schema *smithy.Schema
 	s.CloseList()
 }
 
+func serializeDurableExecutionJobList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DurableExecutionJob) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDurableExecutionJobStatusList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DurableExecutionJobStatus) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeDurableExecutions(s smithy.ShapeSerializer, schema *smithy.Schema, v []Execution) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -386,6 +404,14 @@ func serializeStackTraceEntries(s smithy.ShapeSerializer, schema *smithy.Schema,
 	s.CloseList()
 }
 
+func serializeStopDurableExecutionsByFunctionStatusFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []StopDurableExecutionsByFunctionStatusFilter) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeStringList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -649,6 +675,49 @@ func deserializeCompatibleRuntimes(d smithy.ShapeDeserializer, s *smithy.Schema,
 		}
 
 		*v = append(*v, Runtime(vv))
+		return nil
+	})
+}
+
+func deserializeDurableExecutionJobList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DurableExecutionJob) error {
+	*v = make([]DurableExecutionJob, 0)
+	var vv DurableExecutionJob
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DurableExecutionJob
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DurableExecutionJob{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDurableExecutionJobStatusList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DurableExecutionJobStatus) error {
+	*v = make([]DurableExecutionJobStatus, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DurableExecutionJobStatus
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, DurableExecutionJobStatus(vv))
 		return nil
 	})
 }
@@ -1318,6 +1387,27 @@ func deserializeStackTraceEntries(d smithy.ShapeDeserializer, s *smithy.Schema, 
 		}
 
 		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeStopDurableExecutionsByFunctionStatusFilterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]StopDurableExecutionsByFunctionStatusFilter) error {
+	*v = make([]StopDurableExecutionsByFunctionStatusFilter, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero StopDurableExecutionsByFunctionStatusFilter
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, StopDurableExecutionsByFunctionStatusFilter(vv))
 		return nil
 	})
 }

@@ -1285,6 +1285,16 @@ func serializeChannels(s smithy.ShapeSerializer, schema *smithy.Schema, v []Chan
 	s.CloseList()
 }
 
+func serializeChannelsDistributionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ChannelsDistribution) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeChildHoursOfOperationsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []HoursOfOperationsIdentifier) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -5301,6 +5311,28 @@ func deserializeChannels(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Chan
 		}
 
 		*v = append(*v, Channel(vv))
+		return nil
+	})
+}
+
+func deserializeChannelsDistributionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ChannelsDistribution) error {
+	*v = make([]ChannelsDistribution, 0)
+	var vv ChannelsDistribution
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ChannelsDistribution
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = ChannelsDistribution{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
 		return nil
 	})
 }

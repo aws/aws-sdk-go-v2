@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"EndTimestamp":946684800,"FailureReason":"__FailureReason__","JobId":"__JobId__","JobStatus":"IN_PROGRESS","JobType":"StopDurableExecutionsByFunction","StartTimestamp":946684800,"StopDurableExecutionsByFunctionDetails":{"ApproximateExecutionsToStopCount":1,"DryRun":true,"ExecutionStatuses":["RUNNING","RUNNING"],"Qualifier":"__Qualifier__","StartedBefore":946684800,"StopReason":"__StopReason__","StoppedExecutionCount":1}}

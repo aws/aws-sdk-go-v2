@@ -10,6 +10,7 @@
         "api_client_test.go",
         "api_op_GetRequestAuthorizationDetails.go",
         "api_op_GetRequestAuthorizationPolicy.go",
+        "api_op_TestRequestAuthorizationPolicies.go",
         "auth.go",
         "common_serde.go",
         "doc.go",
@@ -37,7 +38,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/iamtoolbox",
     "unstable": false
 }

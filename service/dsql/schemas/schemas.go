@@ -94,7 +94,7 @@ var ey86I,
 	eN2Cb, eq3PF,
 	eVkZt, eIeZh,
 	eHjLS, eWZeH,
-	epSsB, eLfOu, eqNgl,
+	epSsB, eLfOu, eqNgl, eisoa,
 	eEW8R,
 	eO1kf, ezMqr, eyZf7,
 	elqc2, eh7nS,
@@ -282,6 +282,7 @@ var i8x6v = n("UpdateClusterOutput")
 var pString = p("String")
 var pUnit = p("Unit")
 var pInteger = p("Integer")
+var pBoolean = p("Boolean")
 var pTimestamp = p("Timestamp")
 var pLong = p("Long")
 
@@ -369,7 +370,7 @@ var m3W24 = l(&sM8ks)
 var mN2Cb = l(&sq3PF)
 var mVkZt = l(&sIeZh)
 var mHjLS = l(&sWZeH)
-var mpSsB = l(&sLfOu, &sqNgl)
+var mpSsB = l(&sLfOu, &sqNgl, &sisoa)
 var mO1kf = l(&szMqr, &syZf7)
 var mlqc2 = l(&sh7nS)
 var m5lhz = l(&stk7N, &sUoAC)
@@ -554,6 +555,7 @@ var sWZeH = f("member", &iVkZt, &mVkZt, nil, kT, &eWZeH)
 var spSsB = s(&ipSsB, &mpSsB, nil, kT, &epSsB)
 var sLfOu = f("witnessRegion", &isvEb, nil, nil, ks, &eLfOu)
 var sqNgl = f("clusters", &i93EC, &m93EC, nil, kL, &eqNgl)
+var sisoa = f("multiRegionEnabled", &pBoolean, nil, nil, kz, &eisoa)
 var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
 var sO1kf = s(&iO1kf, &mO1kf, nil, kT, &eO1kf)
 var szMqr = f("sourceClusterIdentifier", &ikioQ, nil, nil, ks, &ezMqr)
@@ -960,6 +962,7 @@ var _MetricGroupResponseList_member = &sWZeH
 var MultiRegionProperties = &spSsB
 var MultiRegionProperties_witnessRegion = &sLfOu
 var MultiRegionProperties_clusters = &sqNgl
+var MultiRegionProperties_multiRegionEnabled = &sisoa
 
 var _NextToken = &sEW8R
 

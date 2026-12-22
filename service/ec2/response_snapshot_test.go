@@ -14427,6 +14427,7 @@ func TestCheckResponseSnapshot_CreateSecurityGroup(t *testing.T) {
 			},
 		},
 		SecurityGroupArn: ptr.String("__SecurityGroupArn__"),
+		MaxRules:         ptr.Int32(1),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateSecurityGroup.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -14468,7 +14469,8 @@ func TestCheckResponseSnapshot_CreateSecurityGroup(t *testing.T) {
 				},
 			},
 		},
-		DryRun: ptr.Bool(true),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -56292,9 +56294,15 @@ func TestCheckResponseSnapshot_DescribeSecurityGroups(t *testing.T) {
 				},
 				VpcId:            ptr.String("__VpcId__"),
 				SecurityGroupArn: ptr.String("__SecurityGroupArn__"),
-				OwnerId:          ptr.String("__OwnerId__"),
-				GroupName:        ptr.String("__GroupName__"),
-				Description:      ptr.String("__Description__"),
+				MaxRules:         ptr.Int32(1),
+				MaxRulesUpdate: &types.MaxRulesUpdate{
+					Value:   ptr.Int32(1),
+					Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+					Message: ptr.String("__Message__"),
+				},
+				OwnerId:     ptr.String("__OwnerId__"),
+				GroupName:   ptr.String("__GroupName__"),
+				Description: ptr.String("__Description__"),
 				IpPermissions: []types.IpPermission{
 					{
 						IpProtocol: ptr.String("__IpProtocol__"),
@@ -56534,9 +56542,15 @@ func TestCheckResponseSnapshot_DescribeSecurityGroups(t *testing.T) {
 				},
 				VpcId:            ptr.String("__VpcId__"),
 				SecurityGroupArn: ptr.String("__SecurityGroupArn__"),
-				OwnerId:          ptr.String("__OwnerId__"),
-				GroupName:        ptr.String("__GroupName__"),
-				Description:      ptr.String("__Description__"),
+				MaxRules:         ptr.Int32(1),
+				MaxRulesUpdate: &types.MaxRulesUpdate{
+					Value:   ptr.Int32(1),
+					Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+					Message: ptr.String("__Message__"),
+				},
+				OwnerId:     ptr.String("__OwnerId__"),
+				GroupName:   ptr.String("__GroupName__"),
+				Description: ptr.String("__Description__"),
 				IpPermissions: []types.IpPermission{
 					{
 						IpProtocol: ptr.String("__IpProtocol__"),
@@ -80053,6 +80067,7 @@ func TestCheckResponseSnapshot_GetSecurityGroupsForVpc(t *testing.T) {
 					},
 				},
 				PrimaryVpcId: ptr.String("__PrimaryVpcId__"),
+				MaxRules:     ptr.Int32(1),
 			},
 			{
 				Description: ptr.String("__Description__"),
@@ -80070,6 +80085,7 @@ func TestCheckResponseSnapshot_GetSecurityGroupsForVpc(t *testing.T) {
 					},
 				},
 				PrimaryVpcId: ptr.String("__PrimaryVpcId__"),
+				MaxRules:     ptr.Int32(1),
 			},
 		},
 	}
@@ -85259,6 +85275,36 @@ func TestCheckResponseSnapshot_ModifyRouteServer(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ModifyRouteServer.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ModifySecurityGroupAttribute(t *testing.T) {
+	want := &ModifySecurityGroupAttributeOutput{
+		GroupId: ptr.String("__GroupId__"),
+		MaxRulesUpdate: &types.MaxRulesUpdate{
+			Value:   ptr.Int32(1),
+			Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+			Message: ptr.String("__Message__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifySecurityGroupAttribute.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifySecurityGroupAttribute(context.Background(), &ModifySecurityGroupAttributeInput{
+		GroupId:  ptr.String("__GroupId__"),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifySecurityGroupAttribute.response", err)
 	}
 }
 
@@ -94051,6 +94097,36 @@ func TestCheckResponseSnapshot_ResetNetworkInterfaceAttribute(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ResetNetworkInterfaceAttribute.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ResetSecurityGroupAttribute(t *testing.T) {
+	want := &ResetSecurityGroupAttributeOutput{
+		GroupId: ptr.String("__GroupId__"),
+		MaxRulesUpdate: &types.MaxRulesUpdate{
+			Value:   ptr.Int32(1),
+			Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+			Message: ptr.String("__Message__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResetSecurityGroupAttribute.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ResetSecurityGroupAttribute(context.Background(), &ResetSecurityGroupAttributeInput{
+		GroupId:   ptr.String("__GroupId__"),
+		Attribute: types.SecurityGroupAttributeName("maxRules"),
+		DryRun:    ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ResetSecurityGroupAttribute.response", err)
 	}
 }
 

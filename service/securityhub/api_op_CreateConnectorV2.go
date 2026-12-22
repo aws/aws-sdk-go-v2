@@ -12,6 +12,9 @@ import (
 )
 
 // Grants permission to create a connectorV2 based on input parameters.
+//
+// To create an Azure connector, the Security Hub Essentials plan must be enabled
+// for your account. Otherwise, this operation returns an AccessDeniedException .
 func (c *Client) CreateConnectorV2(ctx context.Context, params *CreateConnectorV2Input, optFns ...func(*Options)) (*CreateConnectorV2Output, error) {
 	if params == nil {
 		params = &CreateConnectorV2Input{}

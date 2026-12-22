@@ -1,3 +1,18 @@
+# v1.7.20 (2026-12-21)
+
+* **Documentation**: Update the developer guide link in the `feature/rds/auth` package documentation.
+
+# v1.7.19 (2026-12-17)
+
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.7.18 (2026-12-15)
+
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.7.17 (2026-12-14)
 
 * **Dependency Update**: Update to smithy-go v1.30.0.

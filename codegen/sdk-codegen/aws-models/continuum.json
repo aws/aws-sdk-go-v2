@@ -1475,6 +1475,90 @@
                 "smithy.api#documentation": "<p>The code Scan Summary.</p>"
             }
         },
+        "com.amazonaws.continuum#CodeSourceRepository": {
+            "type": "structure",
+            "members": {
+                "integrationId": {
+                    "target": "com.amazonaws.continuum#IntegrationId",
+                    "traits": {
+                        "smithy.api#documentation": "The integration that supplied this repository when its source was pinned.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "provider": {
+                    "target": "com.amazonaws.continuum#CodeSourceRepositoryProvider",
+                    "traits": {
+                        "smithy.api#documentation": "The provider that supplied this repository.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "repository": {
+                    "target": "com.amazonaws.continuum#CodeSourceRepositoryName",
+                    "traits": {
+                        "smithy.api#documentation": "GitHub owner/repo, GitLab full project path, or S3 logical archive name.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "workspaceName": {
+                    "target": "com.amazonaws.continuum#BuildRepositoryName",
+                    "traits": {
+                        "smithy.api#documentation": "The Build workspace directory used in workspace-qualified code paths.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "commitSha": {
+                    "target": "com.amazonaws.continuum#DeliveryGitCommitSha",
+                    "traits": {
+                        "smithy.api#documentation": "Optional pinned GitHub or GitLab commit captured from the verified manifest\nwhen the finding is pinned or released, then inherited by its issue.\nAbsent for S3 and for older or backfilled records whose manifest has expired\nor did not record a commit. Read operations never fetch the manifest.\nThe repository can be known even when this member is absent."
+                    }
+                },
+                "branch": {
+                    "target": "com.amazonaws.continuum#RepositoryBranch",
+                    "traits": {
+                        "smithy.api#documentation": "Optional pinned GitHub or GitLab branch captured with the finding's source.\nAbsent for S3 and for older or backfilled records whose manifest has expired\nor did not record a branch. Read operations never fetch the manifest."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The historical code source selected for a finding or issue. This is provenance, not the environment's current configuration. The referenced integration may have been removed."
+            }
+        },
+        "com.amazonaws.continuum#CodeSourceRepositoryName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The provider repository path, or the logical normalized S3 archive name.\nThe service validates provider-specific syntax. Not a URL or file path.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.continuum#CodeSourceRepositoryProvider": {
+            "type": "enum",
+            "members": {
+                "GITHUB": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GITHUB"
+                    }
+                },
+                "GITLAB": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GITLAB"
+                    }
+                },
+                "S3": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "S3"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The provider that supplied the historical code source."
+            }
+        },
         "com.amazonaws.continuum#Collector": {
             "type": "resource",
             "identifiers": {
@@ -1753,7 +1837,7 @@
                 "stringValue": {
                     "target": "com.amazonaws.continuum#ConditionScalar",
                     "traits": {
-                        "smithy.api#documentation": "<p>A single value, for the EQUALS and NOT_EQUALS operators.</p>"
+                        "smithy.api#documentation": "<p>A single string value. No signal accepts it, so a condition that sets <code>stringValue</code> returns <code>ValidationException</code>. For one severity, use <code>severity</code>.</p>"
                     }
                 },
                 "stringSet": {
@@ -1764,7 +1848,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The value of a condition. Specify exactly one member, matching the signal and operator: <code>packageIdentity</code> for PACKAGE_IDENTITY with MATCHES, <code>severity</code> for INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, <code>stringValue</code> for EQUALS or NOT_EQUALS, and <code>stringSet</code> for IN.</p>"
+                "smithy.api#documentation": "<p>The value of a condition. Specify exactly one member, matching the signal and operator: <code>packageIdentity</code> for PACKAGE_IDENTITY with MATCHES, <code>severity</code> for INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, and <code>stringSet</code> for INSPECTOR_SEVERITY with IN. No signal takes <code>stringValue</code>.</p>"
             }
         },
         "com.amazonaws.continuum#ConfigRecorderArn": {
@@ -2515,7 +2599,7 @@
                 "status": {
                     "target": "com.amazonaws.continuum#FindingStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>",
+                        "smithy.api#documentation": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -5989,7 +6073,7 @@
         "com.amazonaws.continuum#FindingFilePath": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "A repository-relative path to the file a finding is about.",
+                "smithy.api#documentation": "The existing code path exactly as reported by the producer. Adding repository\nlabels does not rewrite, normalize, or change this field's bytes or format.\nExisting scanner paths can already include a workspace root followed by the\nrepository workspace directory; single-repository Builds can omit that directory.\nCustomer-submitted code locations likewise retain their submitted path.\nUse the additive sourceRepository to identify the repository, not path prefixes.\nAn absent sourceRepository means unknown lineage; it does not change filePath.",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 4096
@@ -6363,7 +6447,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED and NOT_PURSUED are terminal states -- a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that. Clients must tolerate status values added in the future."
+                "smithy.api#documentation": "The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that. Clients must tolerate status values added in the future."
             }
         },
         "com.amazonaws.continuum#FindingStatusMessage": {
@@ -6438,7 +6522,7 @@
                 "status": {
                     "target": "com.amazonaws.continuum#FindingStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>",
+                        "smithy.api#documentation": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -6499,6 +6583,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The completed At.</p>",
                         "smithy.api#timestampFormat": "date-time"
+                    }
+                },
+                "sourceRepository": {
+                    "target": "com.amazonaws.continuum#CodeSourceRepository",
+                    "traits": {
+                        "smithy.api#documentation": "The historical repository or archive this item came from. Absent when source\nlineage is not yet pinned, or when older records cannot be resolved. Absence\nmeans unknown, not the currently configured repository. An issue carries its\nprimary finding's source; all sourced members must have compatible repository provenance."
                     }
                 },
                 "type": {
@@ -7200,7 +7290,7 @@
                 "status": {
                     "target": "com.amazonaws.continuum#FindingStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>",
+                        "smithy.api#documentation": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -7261,6 +7351,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The completed At.</p>",
                         "smithy.api#timestampFormat": "date-time"
+                    }
+                },
+                "sourceRepository": {
+                    "target": "com.amazonaws.continuum#CodeSourceRepository",
+                    "traits": {
+                        "smithy.api#documentation": "The historical repository or archive this item came from. Absent when source\nlineage is not yet pinned, or when older records cannot be resolved. Absence\nmeans unknown, not the currently configured repository. An issue carries its\nprimary finding's source; all sourced members must have compatible repository provenance."
                     }
                 },
                 "notPursuedReason": {
@@ -7480,6 +7576,12 @@
         "com.amazonaws.continuum#GetCodeIssueOutput": {
             "type": "structure",
             "members": {
+                "sourceRepository": {
+                    "target": "com.amazonaws.continuum#CodeSourceRepository",
+                    "traits": {
+                        "smithy.api#documentation": "The historical repository or archive this item came from. Absent when source\nlineage is not yet pinned, or when older records cannot be resolved. Absence\nmeans unknown, not the currently configured repository. An issue carries its\nprimary finding's source; all sourced members must have compatible repository provenance."
+                    }
+                },
                 "issueId": {
                     "target": "com.amazonaws.continuum#IssueId",
                     "traits": {
@@ -8848,6 +8950,17 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.continuum#GitHubAccessToken": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A fine-grained personal access token that an owner of a GitHub organization created. Write-only; not stored or returned.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 4096
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
         "com.amazonaws.continuum#GitHubAuthorizationConfiguration": {
             "type": "structure",
             "members": {
@@ -8882,7 +8995,7 @@
                 "authorization": {
                     "target": "com.amazonaws.continuum#GitHubAuthorizationConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>OAuth authorization used to establish the integration. Required on create; not returned on read operations.</p>"
+                        "smithy.api#documentation": "<p>OAuth authorization used to establish the integration. Optional when <code>accessToken</code> is set. Set exactly one of <code>authorization</code> and <code>accessToken</code>. Not returned on read operations.</p>"
                     }
                 },
                 "organizationName": {
@@ -8890,10 +9003,16 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account.</p>"
                     }
+                },
+                "accessToken": {
+                    "target": "com.amazonaws.continuum#GitHubAccessToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A GitHub access token used to establish the integration in place of <code>authorization</code>. Set exactly one of <code>authorization</code> and <code>accessToken</code>. Requires <code>organizationName</code>. Write-only; not stored or returned after creation.</p> <p>Use a fine-grained personal access token that an owner of the GitHub organization created, with read access to Organization Administration. The Continuum GitHub App must be installed on the organization.</p>"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Configuration for a GitHub.com integration using the OAuth authorization code flow.</p>"
+                "smithy.api#documentation": "<p>Configuration for a GitHub.com integration. Authorize it with either an OAuth authorization code or an organization owner's access token.</p>"
             }
         },
         "com.amazonaws.continuum#GitHubDetails": {
@@ -9998,6 +10117,12 @@
         "com.amazonaws.continuum#IssueSummary": {
             "type": "structure",
             "members": {
+                "sourceRepository": {
+                    "target": "com.amazonaws.continuum#CodeSourceRepository",
+                    "traits": {
+                        "smithy.api#documentation": "The historical repository or archive this item came from. Absent when source\nlineage is not yet pinned, or when older records cannot be resolved. Absence\nmeans unknown, not the currently configured repository. An issue carries its\nprimary finding's source; all sourced members must have compatible repository provenance."
+                    }
+                },
                 "issueId": {
                     "target": "com.amazonaws.continuum#IssueId",
                     "traits": {
@@ -17512,7 +17637,7 @@
                 "github": {
                     "target": "com.amazonaws.continuum#GitHubConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>Configuration for a GitHub.com integration using the OAuth authorization code flow.</p>"
+                        "smithy.api#documentation": "<p>Configuration for a GitHub.com integration. Authorize it with either an OAuth authorization code or an organization owner's access token.</p>"
                     }
                 },
                 "gitlab": {
