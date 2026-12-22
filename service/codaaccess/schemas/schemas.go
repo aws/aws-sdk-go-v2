@@ -69,8 +69,9 @@ var iFemn = n("IssueGrantContextOutput")
 
 var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}, &smithytraits.Retryable{Throttling: false}}}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t5 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}, &smithytraits.Retryable{Throttling: true}}}
 
 var mrhKV = l(&sxSnA)
 var mgSXP = l(&spbMN, &smR9R, &scw6V, &sfjU8)
@@ -102,7 +103,7 @@ var sgxab = s(&igxab, &mgxab, nil, kT, &egxab)
 var sWuBx = f("ProviderArn", &ii1qu, nil, nil, ks, &eWuBx)
 var s8lvn = f("ContextAssertion", &iXXdz, nil, &t4, ks, &e8lvn)
 var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
-var sOkKV = s(&iOkKV, &mOkKV, &t1, kT, &eOkKV)
+var sOkKV = s(&iOkKV, &mOkKV, &t5, kT, &eOkKV)
 var smGb8 = f("Message", &ilIeI, nil, nil, ks, &emGb8)
 var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
 var sOfYK = s(&iOfYK, &mOfYK, &t1, kT, &eOfYK)

@@ -8,7 +8,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.19
 	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.31
 	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery v1.13.19
-	github.com/aws/smithy-go v1.31.2
+	github.com/aws/smithy-go v1.32.0
 )
 
 replace github.com/aws/aws-sdk-go-v2 => ../../

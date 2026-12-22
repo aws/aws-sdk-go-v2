@@ -34,6 +34,12 @@ func (e *WAFAssociatedItemException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFAssociatedItemException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFAssociatedItemException) SmithySchema() *smithy.Schema {
+	return schemas.WAFAssociatedItemException
+}
+
 func (v *WAFAssociatedItemException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFAssociatedItemException)
 	v.SerializeMembers(s)
@@ -92,6 +98,12 @@ func (e *WAFConfigurationWarningException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFConfigurationWarningException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFConfigurationWarningException) SmithySchema() *smithy.Schema {
+	return schemas.WAFConfigurationWarningException
+}
+
 func (v *WAFConfigurationWarningException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFConfigurationWarningException)
 	v.SerializeMembers(s)
@@ -140,6 +152,12 @@ func (e *WAFDuplicateItemException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFDuplicateItemException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFDuplicateItemException) SmithySchema() *smithy.Schema {
+	return schemas.WAFDuplicateItemException
+}
+
 func (v *WAFDuplicateItemException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFDuplicateItemException)
 	v.SerializeMembers(s)
@@ -191,6 +209,12 @@ func (e *WAFExpiredManagedRuleGroupVersionException) ErrorCode() string {
 func (e *WAFExpiredManagedRuleGroupVersionException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFExpiredManagedRuleGroupVersionException) SmithySchema() *smithy.Schema {
+	return schemas.WAFExpiredManagedRuleGroupVersionException
+}
+
 func (v *WAFExpiredManagedRuleGroupVersionException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFExpiredManagedRuleGroupVersionException)
 	v.SerializeMembers(s)
@@ -243,6 +267,12 @@ func (e *WAFFeatureNotIncludedInPricingPlanException) ErrorCode() string {
 func (e *WAFFeatureNotIncludedInPricingPlanException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFFeatureNotIncludedInPricingPlanException) SmithySchema() *smithy.Schema {
+	return schemas.WAFFeatureNotIncludedInPricingPlanException
+}
+
 func (v *WAFFeatureNotIncludedInPricingPlanException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFFeatureNotIncludedInPricingPlanException)
 	v.SerializeMembers(s)
@@ -296,6 +326,12 @@ func (e *WAFInternalErrorException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFInternalErrorException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInternalErrorException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInternalErrorException
+}
+
 func (v *WAFInternalErrorException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFInternalErrorException)
 	v.SerializeMembers(s)
@@ -343,6 +379,12 @@ func (e *WAFInvalidOperationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFInvalidOperationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInvalidOperationException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInvalidOperationException
+}
+
 func (v *WAFInvalidOperationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFInvalidOperationException)
 	v.SerializeMembers(s)
@@ -406,6 +448,12 @@ func (e *WAFInvalidParameterException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFInvalidParameterException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInvalidParameterException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInvalidParameterException
+}
+
 func (v *WAFInvalidParameterException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFInvalidParameterException)
 	v.SerializeMembers(s)
@@ -496,6 +544,12 @@ func (e *WAFInvalidPermissionPolicyException) ErrorCode() string {
 func (e *WAFInvalidPermissionPolicyException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInvalidPermissionPolicyException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInvalidPermissionPolicyException
+}
+
 func (v *WAFInvalidPermissionPolicyException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFInvalidPermissionPolicyException)
 	v.SerializeMembers(s)
@@ -544,6 +598,12 @@ func (e *WAFInvalidResourceException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFInvalidResourceException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInvalidResourceException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInvalidResourceException
+}
+
 func (v *WAFInvalidResourceException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFInvalidResourceException)
 	v.SerializeMembers(s)
@@ -598,6 +658,12 @@ func (e *WAFLimitsExceededException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFLimitsExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFLimitsExceededException) SmithySchema() *smithy.Schema {
+	return schemas.WAFLimitsExceededException
+}
+
 func (v *WAFLimitsExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFLimitsExceededException)
 	v.SerializeMembers(s)
@@ -656,6 +722,12 @@ func (e *WAFLogDestinationPermissionIssueException) ErrorCode() string {
 func (e *WAFLogDestinationPermissionIssueException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFLogDestinationPermissionIssueException) SmithySchema() *smithy.Schema {
+	return schemas.WAFLogDestinationPermissionIssueException
+}
+
 func (v *WAFLogDestinationPermissionIssueException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFLogDestinationPermissionIssueException)
 	v.SerializeMembers(s)
@@ -706,6 +778,12 @@ func (e *WAFNonexistentItemException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFNonexistentItemException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFNonexistentItemException) SmithySchema() *smithy.Schema {
+	return schemas.WAFNonexistentItemException
+}
+
 func (v *WAFNonexistentItemException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFNonexistentItemException)
 	v.SerializeMembers(s)
@@ -755,6 +833,12 @@ func (e *WAFOptimisticLockException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFOptimisticLockException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFOptimisticLockException) SmithySchema() *smithy.Schema {
+	return schemas.WAFOptimisticLockException
+}
+
 func (v *WAFOptimisticLockException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFOptimisticLockException)
 	v.SerializeMembers(s)
@@ -811,6 +895,12 @@ func (e *WAFServiceLinkedRoleErrorException) ErrorCode() string {
 func (e *WAFServiceLinkedRoleErrorException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFServiceLinkedRoleErrorException) SmithySchema() *smithy.Schema {
+	return schemas.WAFServiceLinkedRoleErrorException
+}
+
 func (v *WAFServiceLinkedRoleErrorException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFServiceLinkedRoleErrorException)
 	v.SerializeMembers(s)
@@ -859,6 +949,12 @@ func (e *WAFSubscriptionNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFSubscriptionNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFSubscriptionNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.WAFSubscriptionNotFoundException
+}
+
 func (v *WAFSubscriptionNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFSubscriptionNotFoundException)
 	v.SerializeMembers(s)
@@ -906,6 +1002,12 @@ func (e *WAFTagOperationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFTagOperationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFTagOperationException) SmithySchema() *smithy.Schema {
+	return schemas.WAFTagOperationException
+}
+
 func (v *WAFTagOperationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFTagOperationException)
 	v.SerializeMembers(s)
@@ -956,6 +1058,12 @@ func (e *WAFTagOperationInternalErrorException) ErrorCode() string {
 func (e *WAFTagOperationInternalErrorException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFTagOperationInternalErrorException) SmithySchema() *smithy.Schema {
+	return schemas.WAFTagOperationInternalErrorException
+}
+
 func (v *WAFTagOperationInternalErrorException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFTagOperationInternalErrorException)
 	v.SerializeMembers(s)
@@ -1007,6 +1115,12 @@ func (e *WAFUnavailableEntityException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WAFUnavailableEntityException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFUnavailableEntityException) SmithySchema() *smithy.Schema {
+	return schemas.WAFUnavailableEntityException
+}
+
 func (v *WAFUnavailableEntityException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFUnavailableEntityException)
 	v.SerializeMembers(s)
@@ -1058,6 +1172,12 @@ func (e *WAFUnsupportedAggregateKeyTypeException) ErrorCode() string {
 func (e *WAFUnsupportedAggregateKeyTypeException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFUnsupportedAggregateKeyTypeException) SmithySchema() *smithy.Schema {
+	return schemas.WAFUnsupportedAggregateKeyTypeException
+}
+
 func (v *WAFUnsupportedAggregateKeyTypeException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WAFUnsupportedAggregateKeyTypeException)
 	v.SerializeMembers(s)

@@ -571,6 +571,7 @@ var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}, &smithytraits.Retryable{Throttling: false}}, DirectMask: 0x40}
 
 var ml8MA = lh(&hl8MA, &sG0HE, &sRAjp, &sXzD4, &sJ6wU, &s5MPS, &sElf1, &srHOg, &s7Grc, &sHI7y, &sKMWA, &sXBpY, &sHDSF, &sp3jJ)
 var mlqhN = l(&sEBtH)
@@ -1314,7 +1315,7 @@ var swZva = f("warningMessage", &pString, nil, nil, ks, &ewZva)
 var s5zMW = s(&i5zMW, &m5zMW, nil, ke, &e5zMW)
 var suIBm = f("ACTIVE", &pUnit, nil, nil, kT, &euIBm)
 var s9yrH = f("RESOLVED", &pUnit, nil, nil, kT, &e9yrH)
-var swJRi = s(&iwJRi, &mwJRi, &t2, kT, &ewJRi)
+var swJRi = s(&iwJRi, &mwJRi, &t8, kT, &ewJRi)
 var sJx9J = f("message", &pString, nil, nil, ks, &eJx9J)
 var sXRbv = f("resourceId", &pString, nil, nil, ks, &eXRbv)
 var sOS7m = f("resourceType", &pString, nil, nil, ks, &eOS7m)

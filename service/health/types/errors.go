@@ -37,6 +37,12 @@ func (e *ConcurrentModificationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ConcurrentModificationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ConcurrentModificationException) SmithySchema() *smithy.Schema {
+	return schemas.ConcurrentModificationException
+}
+
 func (v *ConcurrentModificationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ConcurrentModificationException)
 	v.SerializeMembers(s)
@@ -84,6 +90,10 @@ func (e *InvalidPaginationToken) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidPaginationToken) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidPaginationToken) SmithySchema() *smithy.Schema { return schemas.InvalidPaginationToken }
+
 func (v *InvalidPaginationToken) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidPaginationToken)
 	v.SerializeMembers(s)
@@ -131,6 +141,10 @@ func (e *UnsupportedLocale) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *UnsupportedLocale) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UnsupportedLocale) SmithySchema() *smithy.Schema { return schemas.UnsupportedLocale }
+
 func (v *UnsupportedLocale) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UnsupportedLocale)
 	v.SerializeMembers(s)

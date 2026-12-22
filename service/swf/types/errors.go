@@ -43,6 +43,10 @@ func (e *DefaultUndefinedFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DefaultUndefinedFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DefaultUndefinedFault) SmithySchema() *smithy.Schema { return schemas.DefaultUndefinedFault }
+
 func (v *DefaultUndefinedFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DefaultUndefinedFault)
 	v.SerializeMembers(s)
@@ -92,6 +96,12 @@ func (e *DomainAlreadyExistsFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DomainAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DomainAlreadyExistsFault) SmithySchema() *smithy.Schema {
+	return schemas.DomainAlreadyExistsFault
+}
+
 func (v *DomainAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DomainAlreadyExistsFault)
 	v.SerializeMembers(s)
@@ -139,6 +149,10 @@ func (e *DomainDeprecatedFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DomainDeprecatedFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DomainDeprecatedFault) SmithySchema() *smithy.Schema { return schemas.DomainDeprecatedFault }
+
 func (v *DomainDeprecatedFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DomainDeprecatedFault)
 	v.SerializeMembers(s)
@@ -188,6 +202,10 @@ func (e *LimitExceededFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *LimitExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *LimitExceededFault) SmithySchema() *smithy.Schema { return schemas.LimitExceededFault }
+
 func (v *LimitExceededFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.LimitExceededFault)
 	v.SerializeMembers(s)
@@ -236,6 +254,12 @@ func (e *OperationNotPermittedFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *OperationNotPermittedFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *OperationNotPermittedFault) SmithySchema() *smithy.Schema {
+	return schemas.OperationNotPermittedFault
+}
+
 func (v *OperationNotPermittedFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.OperationNotPermittedFault)
 	v.SerializeMembers(s)
@@ -283,6 +307,10 @@ func (e *TooManyTagsFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyTagsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *TooManyTagsFault) SmithySchema() *smithy.Schema { return schemas.TooManyTagsFault }
+
 func (v *TooManyTagsFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TooManyTagsFault)
 	v.SerializeMembers(s)
@@ -332,6 +360,10 @@ func (e *TypeAlreadyExistsFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TypeAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *TypeAlreadyExistsFault) SmithySchema() *smithy.Schema { return schemas.TypeAlreadyExistsFault }
+
 func (v *TypeAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TypeAlreadyExistsFault)
 	v.SerializeMembers(s)
@@ -379,6 +411,10 @@ func (e *TypeDeprecatedFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TypeDeprecatedFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *TypeDeprecatedFault) SmithySchema() *smithy.Schema { return schemas.TypeDeprecatedFault }
+
 func (v *TypeDeprecatedFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TypeDeprecatedFault)
 	v.SerializeMembers(s)
@@ -426,6 +462,10 @@ func (e *TypeNotDeprecatedFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TypeNotDeprecatedFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *TypeNotDeprecatedFault) SmithySchema() *smithy.Schema { return schemas.TypeNotDeprecatedFault }
+
 func (v *TypeNotDeprecatedFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TypeNotDeprecatedFault)
 	v.SerializeMembers(s)
@@ -475,6 +515,10 @@ func (e *UnknownResourceFault) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *UnknownResourceFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UnknownResourceFault) SmithySchema() *smithy.Schema { return schemas.UnknownResourceFault }
+
 func (v *UnknownResourceFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UnknownResourceFault)
 	v.SerializeMembers(s)
@@ -525,6 +569,12 @@ func (e *WorkflowExecutionAlreadyStartedFault) ErrorCode() string {
 func (e *WorkflowExecutionAlreadyStartedFault) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WorkflowExecutionAlreadyStartedFault) SmithySchema() *smithy.Schema {
+	return schemas.WorkflowExecutionAlreadyStartedFault
+}
+
 func (v *WorkflowExecutionAlreadyStartedFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WorkflowExecutionAlreadyStartedFault)
 	v.SerializeMembers(s)

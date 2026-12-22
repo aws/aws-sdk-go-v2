@@ -33,6 +33,12 @@ func (e *ActionExecutionNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ActionExecutionNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ActionExecutionNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ActionExecutionNotFoundException
+}
+
 func (v *ActionExecutionNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ActionExecutionNotFoundException)
 	v.SerializeMembers(s)
@@ -80,6 +86,12 @@ func (e *ActionNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ActionNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ActionNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ActionNotFoundException
+}
+
 func (v *ActionNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ActionNotFoundException)
 	v.SerializeMembers(s)
@@ -127,6 +139,12 @@ func (e *ActionTypeNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ActionTypeNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ActionTypeNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ActionTypeNotFoundException
+}
+
 func (v *ActionTypeNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ActionTypeNotFoundException)
 	v.SerializeMembers(s)
@@ -174,6 +192,12 @@ func (e *ApprovalAlreadyCompletedException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ApprovalAlreadyCompletedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ApprovalAlreadyCompletedException) SmithySchema() *smithy.Schema {
+	return schemas.ApprovalAlreadyCompletedException
+}
+
 func (v *ApprovalAlreadyCompletedException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ApprovalAlreadyCompletedException)
 	v.SerializeMembers(s)
@@ -221,6 +245,12 @@ func (e *ConcurrentModificationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ConcurrentModificationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ConcurrentModificationException) SmithySchema() *smithy.Schema {
+	return schemas.ConcurrentModificationException
+}
+
 func (v *ConcurrentModificationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ConcurrentModificationException)
 	v.SerializeMembers(s)
@@ -270,6 +300,12 @@ func (e *ConcurrentPipelineExecutionsLimitExceededException) ErrorCode() string 
 func (e *ConcurrentPipelineExecutionsLimitExceededException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ConcurrentPipelineExecutionsLimitExceededException) SmithySchema() *smithy.Schema {
+	return schemas.ConcurrentPipelineExecutionsLimitExceededException
+}
+
 func (v *ConcurrentPipelineExecutionsLimitExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ConcurrentPipelineExecutionsLimitExceededException)
 	v.SerializeMembers(s)
@@ -317,6 +353,12 @@ func (e *ConditionNotOverridableException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ConditionNotOverridableException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ConditionNotOverridableException) SmithySchema() *smithy.Schema {
+	return schemas.ConditionNotOverridableException
+}
+
 func (v *ConditionNotOverridableException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ConditionNotOverridableException)
 	v.SerializeMembers(s)
@@ -365,6 +407,10 @@ func (e *ConflictException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ConflictException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ConflictException) SmithySchema() *smithy.Schema { return schemas.ConflictException }
+
 func (v *ConflictException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ConflictException)
 	v.SerializeMembers(s)
@@ -416,6 +462,12 @@ func (e *DuplicatedStopRequestException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DuplicatedStopRequestException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DuplicatedStopRequestException) SmithySchema() *smithy.Schema {
+	return schemas.DuplicatedStopRequestException
+}
+
 func (v *DuplicatedStopRequestException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DuplicatedStopRequestException)
 	v.SerializeMembers(s)
@@ -463,6 +515,12 @@ func (e *InvalidActionDeclarationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidActionDeclarationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidActionDeclarationException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidActionDeclarationException
+}
+
 func (v *InvalidActionDeclarationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidActionDeclarationException)
 	v.SerializeMembers(s)
@@ -510,6 +568,12 @@ func (e *InvalidApprovalTokenException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidApprovalTokenException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidApprovalTokenException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidApprovalTokenException
+}
+
 func (v *InvalidApprovalTokenException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidApprovalTokenException)
 	v.SerializeMembers(s)
@@ -557,6 +621,10 @@ func (e *InvalidArnException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidArnException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidArnException) SmithySchema() *smithy.Schema { return schemas.InvalidArnException }
+
 func (v *InvalidArnException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidArnException)
 	v.SerializeMembers(s)
@@ -606,6 +674,12 @@ func (e *InvalidBlockerDeclarationException) ErrorCode() string {
 func (e *InvalidBlockerDeclarationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidBlockerDeclarationException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidBlockerDeclarationException
+}
+
 func (v *InvalidBlockerDeclarationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidBlockerDeclarationException)
 	v.SerializeMembers(s)
@@ -653,6 +727,12 @@ func (e *InvalidClientTokenException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidClientTokenException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidClientTokenException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidClientTokenException
+}
+
 func (v *InvalidClientTokenException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidClientTokenException)
 	v.SerializeMembers(s)
@@ -700,6 +780,10 @@ func (e *InvalidJobException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidJobException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidJobException) SmithySchema() *smithy.Schema { return schemas.InvalidJobException }
+
 func (v *InvalidJobException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidJobException)
 	v.SerializeMembers(s)
@@ -747,6 +831,12 @@ func (e *InvalidJobStateException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidJobStateException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidJobStateException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidJobStateException
+}
+
 func (v *InvalidJobStateException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidJobStateException)
 	v.SerializeMembers(s)
@@ -795,6 +885,12 @@ func (e *InvalidNextTokenException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidNextTokenException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidNextTokenException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidNextTokenException
+}
+
 func (v *InvalidNextTokenException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidNextTokenException)
 	v.SerializeMembers(s)
@@ -842,6 +938,10 @@ func (e *InvalidNonceException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidNonceException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidNonceException) SmithySchema() *smithy.Schema { return schemas.InvalidNonceException }
+
 func (v *InvalidNonceException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidNonceException)
 	v.SerializeMembers(s)
@@ -889,6 +989,12 @@ func (e *InvalidStageDeclarationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidStageDeclarationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidStageDeclarationException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidStageDeclarationException
+}
+
 func (v *InvalidStageDeclarationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidStageDeclarationException)
 	v.SerializeMembers(s)
@@ -936,6 +1042,12 @@ func (e *InvalidStructureException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidStructureException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidStructureException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidStructureException
+}
+
 func (v *InvalidStructureException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidStructureException)
 	v.SerializeMembers(s)
@@ -983,6 +1095,10 @@ func (e *InvalidTagsException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidTagsException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidTagsException) SmithySchema() *smithy.Schema { return schemas.InvalidTagsException }
+
 func (v *InvalidTagsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidTagsException)
 	v.SerializeMembers(s)
@@ -1032,6 +1148,12 @@ func (e *InvalidWebhookAuthenticationParametersException) ErrorCode() string {
 func (e *InvalidWebhookAuthenticationParametersException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidWebhookAuthenticationParametersException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidWebhookAuthenticationParametersException
+}
+
 func (v *InvalidWebhookAuthenticationParametersException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidWebhookAuthenticationParametersException)
 	v.SerializeMembers(s)
@@ -1081,6 +1203,12 @@ func (e *InvalidWebhookFilterPatternException) ErrorCode() string {
 func (e *InvalidWebhookFilterPatternException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidWebhookFilterPatternException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidWebhookFilterPatternException
+}
+
 func (v *InvalidWebhookFilterPatternException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidWebhookFilterPatternException)
 	v.SerializeMembers(s)
@@ -1128,6 +1256,10 @@ func (e *JobNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *JobNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *JobNotFoundException) SmithySchema() *smithy.Schema { return schemas.JobNotFoundException }
+
 func (v *JobNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.JobNotFoundException)
 	v.SerializeMembers(s)
@@ -1176,6 +1308,10 @@ func (e *LimitExceededException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *LimitExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *LimitExceededException) SmithySchema() *smithy.Schema { return schemas.LimitExceededException }
+
 func (v *LimitExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.LimitExceededException)
 	v.SerializeMembers(s)
@@ -1226,6 +1362,12 @@ func (e *NotLatestPipelineExecutionException) ErrorCode() string {
 func (e *NotLatestPipelineExecutionException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *NotLatestPipelineExecutionException) SmithySchema() *smithy.Schema {
+	return schemas.NotLatestPipelineExecutionException
+}
+
 func (v *NotLatestPipelineExecutionException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.NotLatestPipelineExecutionException)
 	v.SerializeMembers(s)
@@ -1275,6 +1417,12 @@ func (e *OutputVariablesSizeExceededException) ErrorCode() string {
 func (e *OutputVariablesSizeExceededException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *OutputVariablesSizeExceededException) SmithySchema() *smithy.Schema {
+	return schemas.OutputVariablesSizeExceededException
+}
+
 func (v *OutputVariablesSizeExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.OutputVariablesSizeExceededException)
 	v.SerializeMembers(s)
@@ -1325,6 +1473,12 @@ func (e *PipelineExecutionNotFoundException) ErrorCode() string {
 func (e *PipelineExecutionNotFoundException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *PipelineExecutionNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.PipelineExecutionNotFoundException
+}
+
 func (v *PipelineExecutionNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.PipelineExecutionNotFoundException)
 	v.SerializeMembers(s)
@@ -1375,6 +1529,12 @@ func (e *PipelineExecutionNotStoppableException) ErrorCode() string {
 func (e *PipelineExecutionNotStoppableException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *PipelineExecutionNotStoppableException) SmithySchema() *smithy.Schema {
+	return schemas.PipelineExecutionNotStoppableException
+}
+
 func (v *PipelineExecutionNotStoppableException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.PipelineExecutionNotStoppableException)
 	v.SerializeMembers(s)
@@ -1425,6 +1585,12 @@ func (e *PipelineExecutionOutdatedException) ErrorCode() string {
 func (e *PipelineExecutionOutdatedException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *PipelineExecutionOutdatedException) SmithySchema() *smithy.Schema {
+	return schemas.PipelineExecutionOutdatedException
+}
+
 func (v *PipelineExecutionOutdatedException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.PipelineExecutionOutdatedException)
 	v.SerializeMembers(s)
@@ -1472,6 +1638,12 @@ func (e *PipelineNameInUseException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *PipelineNameInUseException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *PipelineNameInUseException) SmithySchema() *smithy.Schema {
+	return schemas.PipelineNameInUseException
+}
+
 func (v *PipelineNameInUseException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.PipelineNameInUseException)
 	v.SerializeMembers(s)
@@ -1519,6 +1691,12 @@ func (e *PipelineNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *PipelineNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *PipelineNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.PipelineNotFoundException
+}
+
 func (v *PipelineNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.PipelineNotFoundException)
 	v.SerializeMembers(s)
@@ -1566,6 +1744,12 @@ func (e *PipelineVersionNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *PipelineVersionNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *PipelineVersionNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.PipelineVersionNotFoundException
+}
+
 func (v *PipelineVersionNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.PipelineVersionNotFoundException)
 	v.SerializeMembers(s)
@@ -1613,6 +1797,10 @@ func (e *RequestFailedException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *RequestFailedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *RequestFailedException) SmithySchema() *smithy.Schema { return schemas.RequestFailedException }
+
 func (v *RequestFailedException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.RequestFailedException)
 	v.SerializeMembers(s)
@@ -1660,6 +1848,12 @@ func (e *ResourceNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ResourceNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ResourceNotFoundException
+}
+
 func (v *ResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ResourceNotFoundException)
 	v.SerializeMembers(s)
@@ -1707,6 +1901,10 @@ func (e *StageNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *StageNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *StageNotFoundException) SmithySchema() *smithy.Schema { return schemas.StageNotFoundException }
+
 func (v *StageNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.StageNotFoundException)
 	v.SerializeMembers(s)
@@ -1755,6 +1953,12 @@ func (e *StageNotRetryableException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *StageNotRetryableException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *StageNotRetryableException) SmithySchema() *smithy.Schema {
+	return schemas.StageNotRetryableException
+}
+
 func (v *StageNotRetryableException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.StageNotRetryableException)
 	v.SerializeMembers(s)
@@ -1802,6 +2006,10 @@ func (e *TooManyTagsException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyTagsException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *TooManyTagsException) SmithySchema() *smithy.Schema { return schemas.TooManyTagsException }
+
 func (v *TooManyTagsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TooManyTagsException)
 	v.SerializeMembers(s)
@@ -1851,6 +2059,12 @@ func (e *UnableToRollbackStageException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *UnableToRollbackStageException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UnableToRollbackStageException) SmithySchema() *smithy.Schema {
+	return schemas.UnableToRollbackStageException
+}
+
 func (v *UnableToRollbackStageException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UnableToRollbackStageException)
 	v.SerializeMembers(s)
@@ -1898,6 +2112,10 @@ func (e *ValidationException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ValidationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ValidationException) SmithySchema() *smithy.Schema { return schemas.ValidationException }
+
 func (v *ValidationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ValidationException)
 	v.SerializeMembers(s)
@@ -1945,6 +2163,12 @@ func (e *WebhookNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *WebhookNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *WebhookNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.WebhookNotFoundException
+}
+
 func (v *WebhookNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.WebhookNotFoundException)
 	v.SerializeMembers(s)

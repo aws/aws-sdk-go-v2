@@ -36,6 +36,12 @@ func (e *ClientLimitExceededException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ClientLimitExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ClientLimitExceededException) SmithySchema() *smithy.Schema {
+	return schemas.ClientLimitExceededException
+}
+
 func (v *ClientLimitExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ClientLimitExceededException)
 	v.SerializeMembers(s)
@@ -84,6 +90,12 @@ func (e *InvalidArgumentException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidArgumentException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidArgumentException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidArgumentException
+}
+
 func (v *InvalidArgumentException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidArgumentException)
 	v.SerializeMembers(s)
@@ -132,6 +144,12 @@ func (e *InvalidCodecPrivateDataException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidCodecPrivateDataException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidCodecPrivateDataException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidCodecPrivateDataException
+}
+
 func (v *InvalidCodecPrivateDataException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidCodecPrivateDataException)
 	v.SerializeMembers(s)
@@ -180,6 +198,12 @@ func (e *InvalidMediaFrameException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidMediaFrameException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidMediaFrameException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidMediaFrameException
+}
+
 func (v *InvalidMediaFrameException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidMediaFrameException)
 	v.SerializeMembers(s)
@@ -227,6 +251,12 @@ func (e *MissingCodecPrivateDataException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *MissingCodecPrivateDataException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *MissingCodecPrivateDataException) SmithySchema() *smithy.Schema {
+	return schemas.MissingCodecPrivateDataException
+}
+
 func (v *MissingCodecPrivateDataException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.MissingCodecPrivateDataException)
 	v.SerializeMembers(s)
@@ -275,6 +305,12 @@ func (e *NoDataRetentionException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoDataRetentionException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *NoDataRetentionException) SmithySchema() *smithy.Schema {
+	return schemas.NoDataRetentionException
+}
+
 func (v *NoDataRetentionException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.NoDataRetentionException)
 	v.SerializeMembers(s)
@@ -323,6 +359,10 @@ func (e *NotAuthorizedException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NotAuthorizedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *NotAuthorizedException) SmithySchema() *smithy.Schema { return schemas.NotAuthorizedException }
+
 func (v *NotAuthorizedException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.NotAuthorizedException)
 	v.SerializeMembers(s)
@@ -377,6 +417,12 @@ func (e *ResourceNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ResourceNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ResourceNotFoundException
+}
+
 func (v *ResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ResourceNotFoundException)
 	v.SerializeMembers(s)
@@ -429,6 +475,12 @@ func (e *UnsupportedStreamMediaTypeException) ErrorCode() string {
 func (e *UnsupportedStreamMediaTypeException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UnsupportedStreamMediaTypeException) SmithySchema() *smithy.Schema {
+	return schemas.UnsupportedStreamMediaTypeException
+}
+
 func (v *UnsupportedStreamMediaTypeException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UnsupportedStreamMediaTypeException)
 	v.SerializeMembers(s)

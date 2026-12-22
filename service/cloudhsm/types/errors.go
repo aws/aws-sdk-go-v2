@@ -35,6 +35,12 @@ func (e *CloudHsmInternalException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CloudHsmInternalException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmInternalException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmInternalException
+}
+
 func (v *CloudHsmInternalException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmInternalException)
 	v.SerializeMembers(s)
@@ -89,6 +95,12 @@ func (e *CloudHsmServiceException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CloudHsmServiceException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmServiceException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmServiceException
+}
+
 func (v *CloudHsmServiceException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmServiceException)
 	v.SerializeMembers(s)
@@ -143,6 +155,12 @@ func (e *InvalidRequestException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidRequestException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidRequestException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidRequestException
+}
+
 func (v *InvalidRequestException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidRequestException)
 	v.SerializeMembers(s)
