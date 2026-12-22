@@ -14,6 +14,9 @@ import (
 // Lists registry records within a registry. You can optionally filter results
 // using the name , status , and descriptorType parameters. When multiple filters
 // are specified, they are combined using AND logic.
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) ListRegistryRecords(ctx context.Context, params *ListRegistryRecordsInput, optFns ...func(*Options)) (*ListRegistryRecordsOutput, error) {
 	if params == nil {
 		params = &ListRegistryRecordsInput{}

@@ -6,6 +6,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/account/schemas"
 	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
+	"time"
 )
 
 // A structure that contains the details of an alternate contact associated with
@@ -75,6 +76,128 @@ func (v *AlternateContact) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AlternateContact_Title:
 			v.Title = new(string)
 			return d.ReadString(schemas.AlternateContact_Title, v.Title)
+		}
+		return nil
+	})
+}
+
+// Describes a request to change the multi-party approval configuration of an
+// account.
+type ConfigurationRequestDetails struct {
+
+	// The date and time when the request ended, in ISO 8601 format. This member is
+	// omitted while the request is pending.
+	CompletedAt *time.Time
+
+	// The Amazon Resource Name (ARN) of the approval session for the team that was
+	// associated with the account when the request started. This member is omitted
+	// when the request enables multi-party approval.
+	CurrentTeamSessionArn *string
+
+	// The Amazon Resource Name (ARN) of the approval session for the requested team.
+	// This member is omitted for DeleteMpaConfiguration .
+	NewTeamSessionArn *string
+
+	// The operation that created the request, either PutMpaConfiguration or
+	// DeleteMpaConfiguration .
+	Operation Operation
+
+	// For PutMpaConfiguration , the version of protected actions that the request
+	// applies.
+	RequestedProtectedActionsVersion ProtectedActionsVersion
+
+	// For PutMpaConfiguration , the Amazon Resource Name (ARN) of the team that the
+	// request associates with the account. This member is omitted for
+	// DeleteMpaConfiguration .
+	RequestedTeamArn *string
+
+	// The date and time when the request started, in ISO 8601 format.
+	StartedAt *time.Time
+
+	// The status of the configuration request. Valid values:
+	//
+	//   - PENDING : The request is waiting for one or more approvals.
+	//
+	//   - APPROVED : The request received every required approval, and the change took
+	//   effect.
+	//
+	//   - FAILED or CANCELLED : The request ended without the change taking effect.
+	Status RequestStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *ConfigurationRequestDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConfigurationRequestDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConfigurationRequestDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompletedAt != nil {
+		s.WriteTime(schemas.ConfigurationRequestDetails_CompletedAt, *v.CompletedAt)
+	}
+	if v.CurrentTeamSessionArn != nil {
+		s.WriteString(schemas.ConfigurationRequestDetails_CurrentTeamSessionArn, *v.CurrentTeamSessionArn)
+	}
+	if v.NewTeamSessionArn != nil {
+		s.WriteString(schemas.ConfigurationRequestDetails_NewTeamSessionArn, *v.NewTeamSessionArn)
+	}
+	if v.Operation != "" {
+		s.WriteString(schemas.ConfigurationRequestDetails_Operation, string(v.Operation))
+	}
+	if v.RequestedProtectedActionsVersion != "" {
+		s.WriteString(schemas.ConfigurationRequestDetails_RequestedProtectedActionsVersion, string(v.RequestedProtectedActionsVersion))
+	}
+	if v.RequestedTeamArn != nil {
+		s.WriteString(schemas.ConfigurationRequestDetails_RequestedTeamArn, *v.RequestedTeamArn)
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.ConfigurationRequestDetails_StartedAt, *v.StartedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ConfigurationRequestDetails_Status, string(v.Status))
+	}
+}
+func (v *ConfigurationRequestDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConfigurationRequestDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConfigurationRequestDetails_CompletedAt:
+			v.CompletedAt = new(time.Time)
+			return d.ReadTime(schemas.ConfigurationRequestDetails_CompletedAt, v.CompletedAt)
+		case schemas.ConfigurationRequestDetails_CurrentTeamSessionArn:
+			v.CurrentTeamSessionArn = new(string)
+			return d.ReadString(schemas.ConfigurationRequestDetails_CurrentTeamSessionArn, v.CurrentTeamSessionArn)
+		case schemas.ConfigurationRequestDetails_NewTeamSessionArn:
+			v.NewTeamSessionArn = new(string)
+			return d.ReadString(schemas.ConfigurationRequestDetails_NewTeamSessionArn, v.NewTeamSessionArn)
+		case schemas.ConfigurationRequestDetails_Operation:
+			var ev string
+			if err := d.ReadString(schemas.ConfigurationRequestDetails_Operation, &ev); err != nil {
+				return err
+			}
+			v.Operation = Operation(ev)
+			return nil
+		case schemas.ConfigurationRequestDetails_RequestedProtectedActionsVersion:
+			var ev string
+			if err := d.ReadString(schemas.ConfigurationRequestDetails_RequestedProtectedActionsVersion, &ev); err != nil {
+				return err
+			}
+			v.RequestedProtectedActionsVersion = ProtectedActionsVersion(ev)
+			return nil
+		case schemas.ConfigurationRequestDetails_RequestedTeamArn:
+			v.RequestedTeamArn = new(string)
+			return d.ReadString(schemas.ConfigurationRequestDetails_RequestedTeamArn, v.RequestedTeamArn)
+		case schemas.ConfigurationRequestDetails_StartedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.ConfigurationRequestDetails_StartedAt, v.StartedAt)
+		case schemas.ConfigurationRequestDetails_Status:
+			var ev string
+			if err := d.ReadString(schemas.ConfigurationRequestDetails_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = RequestStatus(ev)
+			return nil
 		}
 		return nil
 	})
@@ -223,6 +346,60 @@ func (v *ContactInformation) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ContactInformation_WebsiteUrl:
 			v.WebsiteUrl = new(string)
 			return d.ReadString(schemas.ContactInformation_WebsiteUrl, v.WebsiteUrl)
+		}
+		return nil
+	})
+}
+
+// Describes the multi-party approval status of a primary email update. This
+// structure is present only when the update required multi-party approval.
+type PrimaryEmailMpaStatus struct {
+
+	// The Amazon Resource Name (ARN) of the approval session.
+	SessionArn *string
+
+	// The status of the approval session. Valid values:
+	//
+	//   - PENDING_APPROVAL : The approval session is waiting for a decision from the
+	//   account's multi-party approval team.
+	//
+	//   - APPROVED : The approval session ended with the team's approval.
+	//
+	//   - CANCELLED : The approval session was canceled.
+	//
+	//   - FAILED : The approval session failed.
+	Status PrimaryEmailMpaSessionStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrimaryEmailMpaStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrimaryEmailMpaStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrimaryEmailMpaStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SessionArn != nil {
+		s.WriteString(schemas.PrimaryEmailMpaStatus_SessionArn, *v.SessionArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PrimaryEmailMpaStatus_Status, string(v.Status))
+	}
+}
+func (v *PrimaryEmailMpaStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrimaryEmailMpaStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrimaryEmailMpaStatus_SessionArn:
+			v.SessionArn = new(string)
+			return d.ReadString(schemas.PrimaryEmailMpaStatus_SessionArn, v.SessionArn)
+		case schemas.PrimaryEmailMpaStatus_Status:
+			var ev string
+			if err := d.ReadString(schemas.PrimaryEmailMpaStatus_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = PrimaryEmailMpaSessionStatus(ev)
+			return nil
 		}
 		return nil
 	})

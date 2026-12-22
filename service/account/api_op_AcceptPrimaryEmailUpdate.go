@@ -29,26 +29,6 @@ func (c *Client) AcceptPrimaryEmailUpdate(ctx context.Context, params *AcceptPri
 
 type AcceptPrimaryEmailUpdateInput struct {
 
-	// Specifies the 12-digit account ID number of the Amazon Web Services account
-	// that you want to access or modify with this operation. To use this parameter,
-	// the caller must be an identity in the [organization's management account]or a delegated administrator account. The
-	// specified account ID must be a member account in the same organization. The
-	// organization must have [all features enabled], and the organization must have [trusted access] enabled for the
-	// Account Management service, and optionally a [delegated admin]account assigned.
-	//
-	// This operation can only be called from the management account or the delegated
-	// administrator account of an organization for a member account.
-	//
-	// The management account can't specify its own AccountId .
-	//
-	// [organization's management account]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account
-	// [all features enabled]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html
-	// [delegated admin]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin
-	// [trusted access]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
-	//
-	// This member is required.
-	AccountId *string
-
 	// The OTP code sent to the PrimaryEmail specified on the StartPrimaryEmailUpdate
 	// API call.
 	//
@@ -60,6 +40,33 @@ type AcceptPrimaryEmailUpdateInput struct {
 	//
 	// This member is required.
 	PrimaryEmail *string
+
+	// Specifies the 12-digit account ID number of the Amazon Web Services account
+	// that you want to access or modify with this operation. To use this parameter,
+	// the caller must be an identity in the [organization's management account]or a delegated administrator account. The
+	// specified account ID must be a member account in the same organization. The
+	// organization must have [all features enabled], and the organization must have [trusted access] enabled for the
+	// Account Management service, and optionally a [delegated admin]account assigned.
+	//
+	// This operation can only be called from the management account or the delegated
+	// administrator account of an organization for a member account.
+	//
+	// The AccountId is optional. If you omit it, the operation applies to the calling
+	// account. Omitting AccountId is supported when the caller is the management
+	// account of an organization that has multi-party approval enabled.
+	//
+	// The management account can't specify its own AccountId .
+	//
+	// [organization's management account]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account
+	// [all features enabled]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html
+	// [delegated admin]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin
+	// [trusted access]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
+	AccountId *string
+
+	// An optional comment, up to 200 characters. When multi-party approval protects
+	// the account, accepting the update starts an approval session for the associated
+	// team, and the approvers see this comment with the approval request.
+	RequesterComment *string
 
 	noSmithyDocumentSerde
 }
@@ -80,11 +87,24 @@ func (v *AcceptPrimaryEmailUpdateInput) SerializeMembers(s smithy.ShapeSerialize
 	if v.PrimaryEmail != nil {
 		s.WriteString(schemas.AcceptPrimaryEmailUpdateRequest_PrimaryEmail, *v.PrimaryEmail)
 	}
+	if v.RequesterComment != nil {
+		s.WriteString(schemas.AcceptPrimaryEmailUpdateRequest_RequesterComment, *v.RequesterComment)
+	}
 }
 
 type AcceptPrimaryEmailUpdateOutput struct {
 
-	// Retrieves the status of the accepted primary email update request.
+	// The Amazon Resource Name (ARN) of the approval session started for the
+	// associated team. This member is present only when the update requires approval.
+	// When the update requires approval, the Status is PENDING_APPROVAL and the
+	// primary email address changes only after the session is approved.
+	MpaSessionArn *string
+
+	// Retrieves the status of the accepted primary email update request. When the
+	// account is protected by multi-party approval, accepting the update starts an
+	// approval session and the status is PENDING_APPROVAL , which means the update is
+	// waiting for approval from the account's multi-party approval team. The primary
+	// email address changes only after the approval session is approved.
 	Status types.PrimaryEmailUpdateStatus
 
 	// Metadata pertaining to the operation's result.
@@ -100,6 +120,9 @@ func (v *AcceptPrimaryEmailUpdateOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AcceptPrimaryEmailUpdateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MpaSessionArn != nil {
+		s.WriteString(schemas.AcceptPrimaryEmailUpdateResponse_MpaSessionArn, *v.MpaSessionArn)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.AcceptPrimaryEmailUpdateResponse_Status, string(v.Status))
 	}
@@ -107,6 +130,9 @@ func (v *AcceptPrimaryEmailUpdateOutput) SerializeMembers(s smithy.ShapeSerializ
 func (v *AcceptPrimaryEmailUpdateOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AcceptPrimaryEmailUpdateResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.AcceptPrimaryEmailUpdateResponse_MpaSessionArn:
+			v.MpaSessionArn = new(string)
+			return d.ReadString(schemas.AcceptPrimaryEmailUpdateResponse_MpaSessionArn, v.MpaSessionArn)
 		case schemas.AcceptPrimaryEmailUpdateResponse_Status:
 			var ev string
 			if err := d.ReadString(schemas.AcceptPrimaryEmailUpdateResponse_Status, &ev); err != nil {

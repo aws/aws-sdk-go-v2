@@ -14,6 +14,9 @@ import (
 // Submits a registry record for approval. This transitions the record from DRAFT
 // status to PENDING_APPROVAL status. If the registry has auto-approval enabled,
 // the record is automatically approved.
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) SubmitRegistryRecordForApproval(ctx context.Context, params *SubmitRegistryRecordForApprovalInput, optFns ...func(*Options)) (*SubmitRegistryRecordForApprovalOutput, error) {
 	if params == nil {
 		params = &SubmitRegistryRecordForApprovalInput{}

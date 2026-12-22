@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches the hours of operation in an Connect Customer instance, with optional
+// Searches the hours of operation in a Connect Customer instance, with optional
 // filtering.
 func (c *Client) SearchHoursOfOperations(ctx context.Context, params *SearchHoursOfOperationsInput, optFns ...func(*Options)) (*SearchHoursOfOperationsOutput, error) {
 	if params == nil {

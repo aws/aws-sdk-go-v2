@@ -86,6 +86,18 @@ func TestCheckSnapshot_DeleteAlternateContact(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteMpaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteMpaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteMpaConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DisableRegion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisableRegion(context.Background(), nil, func(o *Options) {
@@ -151,6 +163,18 @@ func TestCheckSnapshot_GetGovCloudAccountInformation(t *testing.T) {
 	_, err := svc.GetGovCloudAccountInformation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetGovCloudAccountInformation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetMpaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetMpaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetMpaConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -242,6 +266,18 @@ func TestCheckSnapshot_PutContactInformation(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutMpaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutMpaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutMpaConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_SendPhoneNumberVerification(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SendPhoneNumberVerification(context.Background(), nil, func(o *Options) {
@@ -294,6 +330,18 @@ func TestUpdateSnapshot_DeleteAlternateContact(t *testing.T) {
 	_, err := svc.DeleteAlternateContact(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteAlternateContact")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteMpaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteMpaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteMpaConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -366,6 +414,18 @@ func TestUpdateSnapshot_GetGovCloudAccountInformation(t *testing.T) {
 	_, err := svc.GetGovCloudAccountInformation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetGovCloudAccountInformation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetMpaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetMpaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetMpaConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -450,6 +510,18 @@ func TestUpdateSnapshot_PutContactInformation(t *testing.T) {
 	_, err := svc.PutContactInformation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutContactInformation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutMpaConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutMpaConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutMpaConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

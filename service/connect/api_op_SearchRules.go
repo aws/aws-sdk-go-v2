@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches rules in an Connect Customer instance, with optional filtering.
+// Searches rules in a Connect Customer instance, with optional filtering.
 func (c *Client) SearchRules(ctx context.Context, params *SearchRulesInput, optFns ...func(*Options)) (*SearchRulesOutput, error) {
 	if params == nil {
 		params = &SearchRulesInput{}

@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches contacts in an Connect Customer instance.
+// Searches contacts in a Connect Customer instance.
 func (c *Client) SearchContacts(ctx context.Context, params *SearchContactsInput, optFns ...func(*Options)) (*SearchContactsOutput, error) {
 	if params == nil {
 		params = &SearchContactsInput{}

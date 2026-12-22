@@ -14,6 +14,9 @@ import (
 // Updates an existing registry record. This operation uses PATCH semantics, so
 // you only need to specify the fields you want to change. The update is processed
 // asynchronously and returns HTTP 202 Accepted.
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) UpdateRegistryRecord(ctx context.Context, params *UpdateRegistryRecordInput, optFns ...func(*Options)) (*UpdateRegistryRecordOutput, error) {
 	if params == nil {
 		params = &UpdateRegistryRecordInput{}

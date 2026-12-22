@@ -670,6 +670,46 @@ func (m *validateOpCreateAgentStatus) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateAnalyticsDashboard struct {
+}
+
+func (*validateOpCreateAnalyticsDashboard) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateAnalyticsDashboard) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateAnalyticsDashboardInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateAnalyticsDashboardInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateAnalyticsWidget struct {
+}
+
+func (*validateOpCreateAnalyticsWidget) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateAnalyticsWidget) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateAnalyticsWidgetInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateAnalyticsWidgetInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateAttachedFile struct {
 }
 
@@ -1530,6 +1570,46 @@ func (m *validateOpDeleteAllEntitySessions) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteAnalyticsDashboard struct {
+}
+
+func (*validateOpDeleteAnalyticsDashboard) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAnalyticsDashboard) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAnalyticsDashboardInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAnalyticsDashboardInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteAnalyticsWidget struct {
+}
+
+func (*validateOpDeleteAnalyticsWidget) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAnalyticsWidget) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAnalyticsWidgetInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAnalyticsWidgetInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteAttachedFile struct {
 }
 
@@ -2365,6 +2445,46 @@ func (m *validateOpDescribeAgentStatus) HandleInitialize(ctx context.Context, in
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeAgentStatusInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeAnalyticsDashboard struct {
+}
+
+func (*validateOpDescribeAnalyticsDashboard) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeAnalyticsDashboard) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeAnalyticsDashboardInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeAnalyticsDashboardInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeAnalyticsWidget struct {
+}
+
+func (*validateOpDescribeAnalyticsWidget) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeAnalyticsWidget) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeAnalyticsWidgetInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeAnalyticsWidgetInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3870,6 +3990,26 @@ func (m *validateOpListAgentStatuses) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListAnalyticsDashboards struct {
+}
+
+func (*validateOpListAnalyticsDashboards) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListAnalyticsDashboards) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListAnalyticsDashboardsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListAnalyticsDashboardsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListAnalyticsDataAssociations struct {
 }
 
@@ -3905,6 +4045,26 @@ func (m *validateOpListAnalyticsDataLakeDataSets) HandleInitialize(ctx context.C
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListAnalyticsDataLakeDataSetsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListAnalyticsWidgets struct {
+}
+
+func (*validateOpListAnalyticsWidgets) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListAnalyticsWidgets) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListAnalyticsWidgetsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListAnalyticsWidgetsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -5450,6 +5610,46 @@ func (m *validateOpSearchAgentStatuses) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpSearchAnalyticsDashboards struct {
+}
+
+func (*validateOpSearchAnalyticsDashboards) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSearchAnalyticsDashboards) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SearchAnalyticsDashboardsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSearchAnalyticsDashboardsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpSearchAnalyticsWidgets struct {
+}
+
+func (*validateOpSearchAnalyticsWidgets) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSearchAnalyticsWidgets) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SearchAnalyticsWidgetsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSearchAnalyticsWidgetsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpSearchAvailablePhoneNumbers struct {
 }
 
@@ -6605,6 +6805,86 @@ func (m *validateOpUpdateAgentStatus) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateAgentStatusInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateAnalyticsDashboardContent struct {
+}
+
+func (*validateOpUpdateAnalyticsDashboardContent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAnalyticsDashboardContent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAnalyticsDashboardContentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAnalyticsDashboardContentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateAnalyticsDashboardMetadata struct {
+}
+
+func (*validateOpUpdateAnalyticsDashboardMetadata) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAnalyticsDashboardMetadata) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAnalyticsDashboardMetadataInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAnalyticsDashboardMetadataInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateAnalyticsWidgetContent struct {
+}
+
+func (*validateOpUpdateAnalyticsWidgetContent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAnalyticsWidgetContent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAnalyticsWidgetContentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAnalyticsWidgetContentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateAnalyticsWidgetMetadata struct {
+}
+
+func (*validateOpUpdateAnalyticsWidgetMetadata) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAnalyticsWidgetMetadata) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAnalyticsWidgetMetadataInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAnalyticsWidgetMetadataInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -8142,6 +8422,14 @@ func addOpCreateAgentStatusValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateAgentStatus{}, middleware.After)
 }
 
+func addOpCreateAnalyticsDashboardValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateAnalyticsDashboard{}, middleware.After)
+}
+
+func addOpCreateAnalyticsWidgetValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateAnalyticsWidget{}, middleware.After)
+}
+
 func addOpCreateAttachedFileValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateAttachedFile{}, middleware.After)
 }
@@ -8314,6 +8602,14 @@ func addOpDeleteAllEntitySessionsValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpDeleteAllEntitySessions{}, middleware.After)
 }
 
+func addOpDeleteAnalyticsDashboardValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAnalyticsDashboard{}, middleware.After)
+}
+
+func addOpDeleteAnalyticsWidgetValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAnalyticsWidget{}, middleware.After)
+}
+
 func addOpDeleteAttachedFileValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteAttachedFile{}, middleware.After)
 }
@@ -8480,6 +8776,14 @@ func addOpDeleteWorkspacePageValidationMiddleware(stack *middleware.Stack) error
 
 func addOpDescribeAgentStatusValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeAgentStatus{}, middleware.After)
+}
+
+func addOpDescribeAnalyticsDashboardValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeAnalyticsDashboard{}, middleware.After)
+}
+
+func addOpDescribeAnalyticsWidgetValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeAnalyticsWidget{}, middleware.After)
 }
 
 func addOpDescribeAttachedFilesConfigurationValidationMiddleware(stack *middleware.Stack) error {
@@ -8782,12 +9086,20 @@ func addOpListAgentStatusesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListAgentStatuses{}, middleware.After)
 }
 
+func addOpListAnalyticsDashboardsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListAnalyticsDashboards{}, middleware.After)
+}
+
 func addOpListAnalyticsDataAssociationsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListAnalyticsDataAssociations{}, middleware.After)
 }
 
 func addOpListAnalyticsDataLakeDataSetsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListAnalyticsDataLakeDataSets{}, middleware.After)
+}
+
+func addOpListAnalyticsWidgetsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListAnalyticsWidgets{}, middleware.After)
 }
 
 func addOpListApprovedOriginsValidationMiddleware(stack *middleware.Stack) error {
@@ -9098,6 +9410,14 @@ func addOpSearchAgentStatusesValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpSearchAgentStatuses{}, middleware.After)
 }
 
+func addOpSearchAnalyticsDashboardsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSearchAnalyticsDashboards{}, middleware.After)
+}
+
+func addOpSearchAnalyticsWidgetsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSearchAnalyticsWidgets{}, middleware.After)
+}
+
 func addOpSearchAvailablePhoneNumbersValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSearchAvailablePhoneNumbers{}, middleware.After)
 }
@@ -9328,6 +9648,22 @@ func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateAgentStatusValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateAgentStatus{}, middleware.After)
+}
+
+func addOpUpdateAnalyticsDashboardContentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAnalyticsDashboardContent{}, middleware.After)
+}
+
+func addOpUpdateAnalyticsDashboardMetadataValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAnalyticsDashboardMetadata{}, middleware.After)
+}
+
+func addOpUpdateAnalyticsWidgetContentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAnalyticsWidgetContent{}, middleware.After)
+}
+
+func addOpUpdateAnalyticsWidgetMetadataValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAnalyticsWidgetMetadata{}, middleware.After)
 }
 
 func addOpUpdateAttachedFilesConfigurationValidationMiddleware(stack *middleware.Stack) error {
@@ -9743,6 +10079,24 @@ func validateAllowedExtensionsList(v []types.AllowedExtension) error {
 	}
 }
 
+func validateAnalyticsBooleanFilterCondition(v *types.AnalyticsBooleanFilterCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsBooleanFilterCondition"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if len(v.Comparison) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Comparison"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAnalyticsConfiguration(v *types.AnalyticsConfiguration) error {
 	if v == nil {
 		return nil
@@ -9774,6 +10128,440 @@ func validateAnalyticsConfiguration(v *types.AnalyticsConfiguration) error {
 	}
 	if v.RulesConfiguration == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RulesConfiguration"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsDashboardMetricConfiguration(v *types.AnalyticsDashboardMetricConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsDashboardMetricConfiguration"}
+	if v.DataSegments != nil {
+		if err := validateAnalyticsDataSegmentList(v.DataSegments); err != nil {
+			invalidParams.AddNested("DataSegments", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Metrics != nil {
+		if err := validateAnalyticsWidgetMetricList(v.Metrics); err != nil {
+			invalidParams.AddNested("Metrics", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Filters != nil {
+		if err := validateAnalyticsFilterSearchCriteria(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Overrides != nil {
+		if err := validateAnalyticsMetricConfigurationOverrides(v.Overrides); err != nil {
+			invalidParams.AddNested("Overrides", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsDashboardWidget(v *types.AnalyticsDashboardWidget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsDashboardWidget"}
+	if v.MetricConfiguration != nil {
+		if err := validateAnalyticsDashboardMetricConfiguration(v.MetricConfiguration); err != nil {
+			invalidParams.AddNested("MetricConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsDashboardWidgetList(v []types.AnalyticsDashboardWidget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsDashboardWidgetList"}
+	for i := range v {
+		if err := validateAnalyticsDashboardWidget(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsDataSegment(v *types.AnalyticsDataSegment) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsDataSegment"}
+	if v.TimeRange != nil {
+		if err := validateAnalyticsTimeRangeSegment(v.TimeRange); err != nil {
+			invalidParams.AddNested("TimeRange", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Filters != nil {
+		if err := validateAnalyticsFilterSearchCriteria(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsDataSegmentList(v []types.AnalyticsDataSegment) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsDataSegmentList"}
+	for i := range v {
+		if err := validateAnalyticsDataSegment(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsFilterSearchCriteria(v *types.AnalyticsFilterSearchCriteria) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsFilterSearchCriteria"}
+	if v.OrConditions != nil {
+		if err := validateAnalyticsFilterSearchCriteriaList(v.OrConditions); err != nil {
+			invalidParams.AddNested("OrConditions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AndConditions != nil {
+		if err := validateAnalyticsFilterSearchCriteriaList(v.AndConditions); err != nil {
+			invalidParams.AddNested("AndConditions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NumberCondition != nil {
+		if err := validateAnalyticsNumberFilterCondition(v.NumberCondition); err != nil {
+			invalidParams.AddNested("NumberCondition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.StringCondition != nil {
+		if err := validateAnalyticsStringFilterCondition(v.StringCondition); err != nil {
+			invalidParams.AddNested("StringCondition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.BooleanCondition != nil {
+		if err := validateAnalyticsBooleanFilterCondition(v.BooleanCondition); err != nil {
+			invalidParams.AddNested("BooleanCondition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MetricCondition != nil {
+		if err := validateAnalyticsMetricFilterCondition(v.MetricCondition); err != nil {
+			invalidParams.AddNested("MetricCondition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.TagCondition != nil {
+		if err := validateAnalyticsTagFilterCondition(v.TagCondition); err != nil {
+			invalidParams.AddNested("TagCondition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsFilterSearchCriteriaList(v []types.AnalyticsFilterSearchCriteria) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsFilterSearchCriteriaList"}
+	for i := range v {
+		if err := validateAnalyticsFilterSearchCriteria(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsMetricConfigurationOverrides(v *types.AnalyticsMetricConfigurationOverrides) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsMetricConfigurationOverrides"}
+	if v.Filters != nil {
+		if err := validateAnalyticsFilterSearchCriteria(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsMetricDefinition(v *types.AnalyticsMetricDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsMetricDefinition"}
+	if v.MetricExpressionComponents != nil {
+		if err := validateAnalyticsMetricExpressionComponentsList(v.MetricExpressionComponents); err != nil {
+			invalidParams.AddNested("MetricExpressionComponents", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Thresholds != nil {
+		if err := validateMetricThresholdList(v.Thresholds); err != nil {
+			invalidParams.AddNested("Thresholds", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsMetricExpressionComponent(v *types.AnalyticsMetricExpressionComponent) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsMetricExpressionComponent"}
+	if v.Thresholds != nil {
+		if err := validateMetricThresholdList(v.Thresholds); err != nil {
+			invalidParams.AddNested("Thresholds", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsMetricExpressionComponentsList(v []types.AnalyticsMetricExpressionComponent) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsMetricExpressionComponentsList"}
+	for i := range v {
+		if err := validateAnalyticsMetricExpressionComponent(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsMetricFilterCondition(v *types.AnalyticsMetricFilterCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsMetricFilterCondition"}
+	if v.MetricAlias == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricAlias"))
+	}
+	if len(v.Comparison) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Comparison"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsNumberFilterCondition(v *types.AnalyticsNumberFilterCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsNumberFilterCondition"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if len(v.Comparison) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Comparison"))
+	}
+	if v.Values == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Values"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsStringFilterCondition(v *types.AnalyticsStringFilterCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsStringFilterCondition"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if len(v.Comparison) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Comparison"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsTagFilterCondition(v *types.AnalyticsTagFilterCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsTagFilterCondition"}
+	if v.ResourceType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceType"))
+	}
+	if v.Values != nil {
+		if err := validateAnalyticsTagFilterValueList(v.Values); err != nil {
+			invalidParams.AddNested("Values", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsTagFilterValue(v *types.AnalyticsTagFilterValue) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsTagFilterValue"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsTagFilterValueList(v []types.AnalyticsTagFilterValue) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsTagFilterValueList"}
+	for i := range v {
+		if err := validateAnalyticsTagFilterValue(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsTimeRangeSegment(v *types.AnalyticsTimeRangeSegment) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsTimeRangeSegment"}
+	if v.Start == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Start"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsWidgetMetric(v *types.AnalyticsWidgetMetric) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsWidgetMetric"}
+	if v.MetricDefinition == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricDefinition"))
+	} else if v.MetricDefinition != nil {
+		if err := validateAnalyticsMetricDefinition(v.MetricDefinition); err != nil {
+			invalidParams.AddNested("MetricDefinition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsWidgetMetricConfiguration(v *types.AnalyticsWidgetMetricConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsWidgetMetricConfiguration"}
+	if v.Metrics == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Metrics"))
+	} else if v.Metrics != nil {
+		if err := validateAnalyticsWidgetMetricList(v.Metrics); err != nil {
+			invalidParams.AddNested("Metrics", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DataSegments != nil {
+		if err := validateAnalyticsDataSegmentList(v.DataSegments); err != nil {
+			invalidParams.AddNested("DataSegments", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Filters != nil {
+		if err := validateAnalyticsFilterSearchCriteria(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAnalyticsWidgetMetricList(v []types.AnalyticsWidgetMetric) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyticsWidgetMetricList"}
+	for i := range v {
+		if err := validateAnalyticsWidgetMetric(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -12001,6 +12789,41 @@ func validateMetricFilterStringCondition(v *types.MetricFilterStringCondition) e
 	}
 	if v.Values == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Values"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMetricThreshold(v *types.MetricThreshold) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MetricThreshold"}
+	if len(v.Comparison) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Comparison"))
+	}
+	if v.ThresholdValue == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ThresholdValue"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMetricThresholdList(v []types.MetricThreshold) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MetricThresholdList"}
+	for i := range v {
+		if err := validateMetricThreshold(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -14662,6 +15485,73 @@ func validateOpCreateAgentStatusInput(v *CreateAgentStatusInput) error {
 	}
 }
 
+func validateOpCreateAnalyticsDashboardInput(v *CreateAnalyticsDashboardInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateAnalyticsDashboardInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
+	if v.DataSegments != nil {
+		if err := validateAnalyticsDataSegmentList(v.DataSegments); err != nil {
+			invalidParams.AddNested("DataSegments", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Filters != nil {
+		if err := validateAnalyticsFilterSearchCriteria(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Widgets != nil {
+		if err := validateAnalyticsDashboardWidgetList(v.Widgets); err != nil {
+			invalidParams.AddNested("Widgets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateAnalyticsWidgetInput(v *CreateAnalyticsWidgetInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateAnalyticsWidgetInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
+	if v.Presentation == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Presentation"))
+	}
+	if v.MetricConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricConfiguration"))
+	} else if v.MetricConfiguration != nil {
+		if err := validateAnalyticsWidgetMetricConfiguration(v.MetricConfiguration); err != nil {
+			invalidParams.AddNested("MetricConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateAttachedFileInput(v *CreateAttachedFileInput) error {
 	if v == nil {
 		return nil
@@ -15732,6 +16622,42 @@ func validateOpDeleteAllEntitySessionsInput(v *DeleteAllEntitySessionsInput) err
 	}
 }
 
+func validateOpDeleteAnalyticsDashboardInput(v *DeleteAnalyticsDashboardInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAnalyticsDashboardInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.DashboardId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DashboardId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteAnalyticsWidgetInput(v *DeleteAnalyticsWidgetInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAnalyticsWidgetInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.WidgetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WidgetId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteAttachedFileInput(v *DeleteAttachedFileInput) error {
 	if v == nil {
 		return nil
@@ -16513,6 +17439,42 @@ func validateOpDescribeAgentStatusInput(v *DescribeAgentStatusInput) error {
 	}
 	if v.AgentStatusId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("AgentStatusId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeAnalyticsDashboardInput(v *DescribeAnalyticsDashboardInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeAnalyticsDashboardInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.DashboardId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DashboardId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeAnalyticsWidgetInput(v *DescribeAnalyticsWidgetInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeAnalyticsWidgetInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.WidgetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WidgetId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -17977,6 +18939,21 @@ func validateOpListAgentStatusesInput(v *ListAgentStatusesInput) error {
 	}
 }
 
+func validateOpListAnalyticsDashboardsInput(v *ListAnalyticsDashboardsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListAnalyticsDashboardsInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListAnalyticsDataAssociationsInput(v *ListAnalyticsDataAssociationsInput) error {
 	if v == nil {
 		return nil
@@ -17997,6 +18974,21 @@ func validateOpListAnalyticsDataLakeDataSetsInput(v *ListAnalyticsDataLakeDataSe
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ListAnalyticsDataLakeDataSetsInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListAnalyticsWidgetsInput(v *ListAnalyticsWidgetsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListAnalyticsWidgetsInput"}
 	if v.InstanceId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
 	}
@@ -19316,6 +20308,36 @@ func validateOpSearchAgentStatusesInput(v *SearchAgentStatusesInput) error {
 	}
 }
 
+func validateOpSearchAnalyticsDashboardsInput(v *SearchAnalyticsDashboardsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchAnalyticsDashboardsInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpSearchAnalyticsWidgetsInput(v *SearchAnalyticsWidgetsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchAnalyticsWidgetsInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpSearchAvailablePhoneNumbersInput(v *SearchAvailablePhoneNumbersInput) error {
 	if v == nil {
 		return nil
@@ -20565,6 +21587,98 @@ func validateOpUpdateAgentStatusInput(v *UpdateAgentStatusInput) error {
 	}
 	if v.AgentStatusId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("AgentStatusId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateAnalyticsDashboardContentInput(v *UpdateAnalyticsDashboardContentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAnalyticsDashboardContentInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.DashboardId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DashboardId"))
+	}
+	if v.DataSegments != nil {
+		if err := validateAnalyticsDataSegmentList(v.DataSegments); err != nil {
+			invalidParams.AddNested("DataSegments", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Filters != nil {
+		if err := validateAnalyticsFilterSearchCriteria(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Widgets != nil {
+		if err := validateAnalyticsDashboardWidgetList(v.Widgets); err != nil {
+			invalidParams.AddNested("Widgets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateAnalyticsDashboardMetadataInput(v *UpdateAnalyticsDashboardMetadataInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAnalyticsDashboardMetadataInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.DashboardId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DashboardId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateAnalyticsWidgetContentInput(v *UpdateAnalyticsWidgetContentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAnalyticsWidgetContentInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.WidgetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WidgetId"))
+	}
+	if v.MetricConfiguration != nil {
+		if err := validateAnalyticsWidgetMetricConfiguration(v.MetricConfiguration); err != nil {
+			invalidParams.AddNested("MetricConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateAnalyticsWidgetMetadataInput(v *UpdateAnalyticsWidgetMetadataInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAnalyticsWidgetMetadataInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.WidgetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WidgetId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

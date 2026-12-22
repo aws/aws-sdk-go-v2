@@ -1,0 +1,8 @@
+{
+    "id": "ef1c697c-dbec-400b-852f-473d4435fa9f",
+    "type": "feature",
+    "description": "Add nlb to IpamPolicyResourceType.",
+    "modules": [
+        "service/ec2"
+    ]
+}

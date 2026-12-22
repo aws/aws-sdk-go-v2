@@ -120,7 +120,7 @@ type StartOutboundChatContactInput struct {
 	// The details of the participant, including their display name.
 	ParticipantDetails *types.ParticipantDetails
 
-	// The unique identifier for an Connect Customer contact. This identifier is
+	// The unique identifier for a Connect Customer contact. This identifier is
 	// related to the contact starting.
 	RelatedContactId *string
 

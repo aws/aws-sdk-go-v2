@@ -17,6 +17,9 @@ import (
 //
 // If you specify CUSTOM_JWT as the authorizerType , you must provide an
 // authorizerConfiguration .
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) CreateRegistry(ctx context.Context, params *CreateRegistryInput, optFns ...func(*Options)) (*CreateRegistryOutput, error) {
 	if params == nil {
 		params = &CreateRegistryInput{}

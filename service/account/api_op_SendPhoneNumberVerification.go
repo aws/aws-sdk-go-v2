@@ -10,9 +10,13 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Sends a one-time passcode to the phone number in the primary contact
-// information of an Amazon Web Services account. Use VerifyPhoneNumberto submit the passcode and
-// complete the verification.
+// Sends a one-time passcode (OTP) by SMS to the primary contact phone number that
+// is currently associated with the specified Amazon Web Services account, to begin
+// verifying that phone number. You do not supply a phone number in the request;
+// the operation uses the number currently on file for the account. To use this
+// operation, you must have the account:SendPhoneNumberVerification IAM
+// permission. After the code is delivered, call VerifyPhoneNumberwith that code to complete
+// verification.
 //
 // For complete details about how to use the primary contact operations, see [Update the primary contact for your Amazon Web Services account].
 //
@@ -76,16 +80,9 @@ func (v *SendPhoneNumberVerificationInput) SerializeMembers(s smithy.ShapeSerial
 
 type SendPhoneNumberVerificationOutput struct {
 
-	// The verification status of the phone number in the primary contact information
-	// after the one-time passcode is sent. Valid values:
-	//
-	//   - PENDING – A one-time passcode has been sent and is waiting to be submitted.
-	//
-	//   - VERIFIED – The phone number has been verified.
-	//
-	//   - UNVERIFIED – The phone number has not been verified.
-	//
-	//   - NOT_SUPPORTED – Phone number verification isn't available for this account.
+	// The verification status of the phone number. On a successful call, the value is
+	// PENDING : a verification code has been sent to the account's primary contact
+	// phone number and is awaiting entry through VerifyPhoneNumber.
 	Status types.PhoneNumberVerificationStatus
 
 	// Metadata pertaining to the operation's result.

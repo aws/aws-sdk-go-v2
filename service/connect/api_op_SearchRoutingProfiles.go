@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches routing profiles in an Connect Customer instance, with optional
+// Searches routing profiles in a Connect Customer instance, with optional
 // filtering.
 //
 // SearchRoutingProfiles does not populate LastModifiedRegion, LastModifiedTime,

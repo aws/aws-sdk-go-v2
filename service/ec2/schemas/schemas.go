@@ -2219,7 +2219,7 @@ var ey7MM,
 	eIY46, esHir, euhuf,
 	e8dJI, e1Rod,
 	eg8J7, en4nY,
-	eN0nN, eUBJB, e4riO, eP6mI, eVpAo, ezfgl, eYcKF,
+	eN0nN, eUBJB, e4riO, eP6mI, eVpAo, ezfgl, eYcKF, eHX9a,
 	em7Fs, eaMIj,
 	epIDR, eO40J, ex9Oh, ek6dU, eilcz, e11sh, eeuZW, ePTiY, eSQ5M, esboH, eXCoJ, e8qHc, eYbDW,
 	e68IS, ehAfD, eFoX5, ebDCh, eJAVm, e3vUl, eVYCj, eFuDi, ewBk8, eoBzQ, eMYtm, eUgRJ, e9lYw, evlM8, e1WsL, eWBEV, eLrBg, eWaZ2, eL58K, eP2vW, eEXvx, exp7Q, eXLY4, ejZza, etU6b,
@@ -14764,7 +14764,7 @@ var maAGd = l(&shS6x)
 var mIY46 = l(&ssHir, &suhuf)
 var m8dJI = l(&s1Rod)
 var mg8J7 = l(&sn4nY)
-var mN0nN = l(&sUBJB, &s4riO, &sP6mI, &sVpAo, &szfgl, &sYcKF)
+var mN0nN = l(&sUBJB, &s4riO, &sP6mI, &sVpAo, &szfgl, &sYcKF, &sHX9a)
 var mm7Fs = l(&saMIj)
 var mpIDR = lh(&hpIDR, &sO40J, &sx9Oh, &sk6dU, &silcz, &s11sh, &seuZW, &sPTiY, &sSQ5M, &ssboH, &sXCoJ, &s8qHc, &sYbDW)
 var m68IS = lh(&h68IS, &shAfD, &sFoX5, &sbDCh, &sJAVm, &s3vUl, &sVYCj, &sFuDi, &swBk8, &soBzQ, &sMYtm, &sUgRJ, &s9lYw, &svlM8, &s1WsL, &sWBEV, &sLrBg, &sWaZ2, &sL58K, &sP2vW, &sEXvx, &sxp7Q, &sXLY4, &sjZza, &stU6b)
@@ -26227,6 +26227,7 @@ var sP6mI = f("rds", &pUnit, nil, nil, kT, &eP6mI)
 var sVpAo = f("rnat", &pUnit, nil, nil, kT, &eVpAo)
 var szfgl = f("lambda_network_connector", &pUnit, nil, nil, kT, &ezfgl)
 var sYcKF = f("igw_firewall", &pUnit, nil, nil, kT, &eYcKF)
+var sHX9a = f("nlb", &pUnit, nil, nil, kT, &eHX9a)
 var sm7Fs = s(&im7Fs, &mm7Fs, nil, kL, &em7Fs)
 var saMIj = f("member", &ibuu5, &mbuu5, &t4, kT, &eaMIj)
 var spIDR = s(&ipIDR, &mpIDR, nil, ke, &epIDR)
@@ -49250,6 +49251,7 @@ var IpamPolicyResourceType_rds = &sP6mI
 var IpamPolicyResourceType_rnat = &sVpAo
 var IpamPolicyResourceType_lambda_network_connector = &szfgl
 var IpamPolicyResourceType_igw_firewall = &sYcKF
+var IpamPolicyResourceType_nlb = &sHX9a
 
 var _IpamPolicySet = &sm7Fs
 var _IpamPolicySet_member = &saMIj

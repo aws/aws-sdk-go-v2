@@ -17,6 +17,9 @@ import (
 // resource with a custom schema.
 //
 // The record is processed asynchronously and returns HTTP 202 Accepted.
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) CreateRegistryRecord(ctx context.Context, params *CreateRegistryRecordInput, optFns ...func(*Options)) (*CreateRegistryRecordOutput, error) {
 	if params == nil {
 		params = &CreateRegistryRecordInput{}

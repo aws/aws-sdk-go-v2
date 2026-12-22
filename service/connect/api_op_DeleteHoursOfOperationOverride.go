@@ -9,8 +9,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes an hours of operation override in an Connect Customer hours of
-// operation resource.
+// Deletes an hours of operation override in a Connect Customer hours of operation
+// resource.
 func (c *Client) DeleteHoursOfOperationOverride(ctx context.Context, params *DeleteHoursOfOperationOverrideInput, optFns ...func(*Options)) (*DeleteHoursOfOperationOverrideOutput, error) {
 	if params == nil {
 		params = &DeleteHoursOfOperationOverrideInput{}

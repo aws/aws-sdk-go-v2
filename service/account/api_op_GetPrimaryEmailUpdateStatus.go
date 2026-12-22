@@ -12,8 +12,7 @@ import (
 )
 
 // Retrieves the status of the most recent primary email update for the specified
-// account. For complete details about how to update the primary email address, see
-// [Update the primary email address for your AWS account].
+// account. For more information about updating the primary email address, see [Update the primary email address for your AWS account].
 //
 // [Update the primary email address for your AWS account]: https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html
 func (c *Client) GetPrimaryEmailUpdateStatus(ctx context.Context, params *GetPrimaryEmailUpdateStatusInput, optFns ...func(*Options)) (*GetPrimaryEmailUpdateStatusOutput, error) {
@@ -43,6 +42,9 @@ type GetPrimaryEmailUpdateStatusInput struct {
 	// This operation can only be called from the management account or the delegated
 	// administrator account of an organization for a member account.
 	//
+	// The AccountId is optional. If you omit it, the operation returns the status of
+	// the most recent primary email update request for the calling account.
+	//
 	// The management account can't specify its own AccountId .
 	//
 	// [organization's management account]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account
@@ -68,10 +70,17 @@ func (v *GetPrimaryEmailUpdateStatusInput) SerializeMembers(s smithy.ShapeSerial
 
 type GetPrimaryEmailUpdateStatusOutput struct {
 
-	// The status of the most recent primary email update request.
+	// The status of the most recent primary email update request. A status of
+	// PENDING_APPROVAL means the update is waiting for approval from the account's
+	// multi-party approval team.
 	//
 	// This member is required.
 	Status types.PrimaryEmailUpdateStatus
+
+	// The approval session for the primary email update, with its Amazon Resource
+	// Name (ARN) and status. This member is present only when the update required
+	// multi-party approval.
+	MpaStatus *types.PrimaryEmailMpaStatus
 
 	// The date and time that the most recent primary email update status was last
 	// changed.
@@ -90,6 +99,11 @@ func (v *GetPrimaryEmailUpdateStatusOutput) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *GetPrimaryEmailUpdateStatusOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MpaStatus != nil {
+		s.WriteStruct(schemas.GetPrimaryEmailUpdateStatusResponse_MpaStatus)
+		v.MpaStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.GetPrimaryEmailUpdateStatusResponse_Status, string(v.Status))
 	}
@@ -100,6 +114,9 @@ func (v *GetPrimaryEmailUpdateStatusOutput) SerializeMembers(s smithy.ShapeSeria
 func (v *GetPrimaryEmailUpdateStatusOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetPrimaryEmailUpdateStatusResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GetPrimaryEmailUpdateStatusResponse_MpaStatus:
+			v.MpaStatus = &types.PrimaryEmailMpaStatus{}
+			return v.MpaStatus.Deserialize(d)
 		case schemas.GetPrimaryEmailUpdateStatusResponse_Status:
 			var ev string
 			if err := d.ReadString(schemas.GetPrimaryEmailUpdateStatusResponse_Status, &ev); err != nil {

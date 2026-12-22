@@ -1,0 +1,5 @@
+POST /analytics-dashboards/__InstanceId__/__DashboardId__/metadata
+
+Content-Type: application/json
+
+{"Description":"__Description__","Name":"__Name__","OwnerId":"__OwnerId__","Status":"PUBLISHED"}

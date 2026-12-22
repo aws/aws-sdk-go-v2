@@ -207,9 +207,10 @@ func serdeDecodeJSON(b []byte) (any, bool) {
 }
 func TestCheckRequestSnapshot_AcceptPrimaryEmailUpdate(t *testing.T) {
 	input := &AcceptPrimaryEmailUpdateInput{
-		AccountId:    ptr.String("__AccountId__"),
-		PrimaryEmail: ptr.String("__PrimaryEmail__"),
-		Otp:          ptr.String("__Otp__"),
+		AccountId:        ptr.String("__AccountId__"),
+		PrimaryEmail:     ptr.String("__PrimaryEmail__"),
+		Otp:              ptr.String("__Otp__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -258,6 +259,34 @@ func TestCheckRequestSnapshot_DeleteAlternateContact(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAlternateContact"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteMpaConfiguration(t *testing.T) {
+	input := &DeleteMpaConfigurationInput{
+		ClientToken:      ptr.String("__ClientToken__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMpaConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMpaConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -423,6 +452,31 @@ func TestCheckRequestSnapshot_GetGovCloudAccountInformation(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetGovCloudAccountInformation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetMpaConfiguration(t *testing.T) {
+	input := &GetMpaConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetMpaConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetMpaConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -643,6 +697,36 @@ func TestCheckRequestSnapshot_PutContactInformation(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PutMpaConfiguration(t *testing.T) {
+	input := &PutMpaConfigurationInput{
+		MpaApprovalTeamArn:      ptr.String("__MpaApprovalTeamArn__"),
+		ProtectedActionsVersion: types.ProtectedActionsVersion("V1"),
+		ClientToken:             ptr.String("__ClientToken__"),
+		RequesterComment:        ptr.String("__RequesterComment__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutMpaConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutMpaConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_SendPhoneNumberVerification(t *testing.T) {
 	input := &SendPhoneNumberVerificationInput{
 		AccountId: ptr.String("__AccountId__"),
@@ -727,9 +811,10 @@ func TestCheckRequestSnapshot_VerifyPhoneNumber(t *testing.T) {
 }
 func TestUpdateRequestSnapshot_AcceptPrimaryEmailUpdate(t *testing.T) {
 	input := &AcceptPrimaryEmailUpdateInput{
-		AccountId:    ptr.String("__AccountId__"),
-		PrimaryEmail: ptr.String("__PrimaryEmail__"),
-		Otp:          ptr.String("__Otp__"),
+		AccountId:        ptr.String("__AccountId__"),
+		PrimaryEmail:     ptr.String("__PrimaryEmail__"),
+		Otp:              ptr.String("__Otp__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -778,6 +863,34 @@ func TestUpdateRequestSnapshot_DeleteAlternateContact(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAlternateContact"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteMpaConfiguration(t *testing.T) {
+	input := &DeleteMpaConfigurationInput{
+		ClientToken:      ptr.String("__ClientToken__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMpaConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMpaConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -943,6 +1056,31 @@ func TestUpdateRequestSnapshot_GetGovCloudAccountInformation(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetGovCloudAccountInformation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetMpaConfiguration(t *testing.T) {
+	input := &GetMpaConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetMpaConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetMpaConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1159,6 +1297,36 @@ func TestUpdateRequestSnapshot_PutContactInformation(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutContactInformation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutMpaConfiguration(t *testing.T) {
+	input := &PutMpaConfigurationInput{
+		MpaApprovalTeamArn:      ptr.String("__MpaApprovalTeamArn__"),
+		ProtectedActionsVersion: types.ProtectedActionsVersion("V1"),
+		ClientToken:             ptr.String("__ClientToken__"),
+		RequesterComment:        ptr.String("__RequesterComment__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutMpaConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutMpaConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }

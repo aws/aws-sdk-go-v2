@@ -125,6 +125,14 @@ func serializeClusterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []C
 	s.CloseList()
 }
 
+func serializeEarlyAccessFeatureList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeMetricGroupRequestList(s smithy.ShapeSerializer, schema *smithy.Schema, v []MetricGroupRequest) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -173,6 +181,26 @@ func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smi
 	s.CloseList()
 }
 
+func serializeVersionEntryResponseList(s smithy.ShapeSerializer, schema *smithy.Schema, v []VersionEntryResponse) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeVersionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []CreateClusterVersionEntry) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func deserializeClusterArnList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
@@ -208,6 +236,27 @@ func deserializeClusterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]C
 
 		vv = ClusterSummary{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeEarlyAccessFeatureList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 
@@ -316,6 +365,50 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 		}
 
 		vv = ValidationExceptionField{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeVersionEntryResponseList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]VersionEntryResponse) error {
+	*v = make([]VersionEntryResponse, 0)
+	var vv VersionEntryResponse
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero VersionEntryResponse
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = VersionEntryResponse{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeVersionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]CreateClusterVersionEntry) error {
+	*v = make([]CreateClusterVersionEntry, 0)
+	var vv CreateClusterVersionEntry
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero CreateClusterVersionEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = CreateClusterVersionEntry{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

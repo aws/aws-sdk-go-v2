@@ -11,6 +11,9 @@ import (
 
 // Deletes a registry record. The record's status transitions to DELETING and the
 // record is removed asynchronously.
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) DeleteRegistryRecord(ctx context.Context, params *DeleteRegistryRecordInput, optFns ...func(*Options)) (*DeleteRegistryRecordOutput, error) {
 	if params == nil {
 		params = &DeleteRegistryRecordInput{}

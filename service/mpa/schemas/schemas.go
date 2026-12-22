@@ -75,9 +75,11 @@ var eED5W,
 	eCW2d, e3oKu, eJeMj,
 	eiFKv, eo14t,
 	eVQyX, efmOX, eLypO, eUsQw, e1hVG,
-	eHkZ3, ef5Oc, e2VvO, e0oV2, eQjCU, e0qtG, e6gaD, eNAMn, evZIi, eSx8h, ezX4t, e7dvM, eRxck,
+	eHkZ3, ef5Oc, e2VvO, e0oV2, eQjCU, e0qtG, e6gaD, eNAMn, evZIi, eSx8h, erHuB, ezX4t, e7dvM, eRxck,
 	enTbX, eBWSo, eoM5h, ehKIJ,
 	erXRE, eNc7w,
+	eMECV, exNsP,
+	etl3F, ehp5h,
 	eaKgY,
 	eq2Rq, ewf80, ejKJU, etTb4,
 	egZil, e2dEz, ePgFD, eLhkI, eHSwz, emTNZ, e9OZJ,
@@ -168,7 +170,7 @@ var eED5W,
 	eN6Tt, eIRzu, eSrVg,
 	e5rUm,
 	ePD29, ePn5w,
-	eLoB3, e8u7S, e0uG8, eRhw3, el3Vl, e3dzp, eOR88, eyt0m, eiWTO, e1gR5, eHakj, ev1GL, eziwE, eQDUj, eiNsC, eNtMI,
+	eLoB3, e8u7S, e0uG8, eRhw3, el3Vl, e3dzp, eOR88, eyt0m, eiWTO, e1gR5, eHakj, ev1GL, eziwE, eQDUj, eiNsC, eNtMI, ejE1X,
 	ejH8Q, escnp,
 	egfJp, eFMVN, eJZkW, eIEpe, e9oJD, eYXN2, eIcP3, eScng,
 	euZlQ, e4fI5,
@@ -241,6 +243,8 @@ var iVQyX = n("ApprovalTeamStatus")
 var iHkZ3 = n("ApprovalTeamStatusCode")
 var inTbX = n("ApproverLastActivity")
 var irXRE = n("ConflictException")
+var iMECV = n("DeletionFailureDetail")
+var itl3F = n("DeletionFailureDetailsList")
 var iaKgY = n("Description")
 var iq2Rq = n("Filter")
 var igZil = n("FilterField")
@@ -458,9 +462,11 @@ var m7ZHs = l(&sDXjy)
 var mCW2d = l(&s3oKu, &sJeMj)
 var miFKv = l(&so14t)
 var mVQyX = l(&sfmOX, &sLypO, &sUsQw, &s1hVG)
-var mHkZ3 = lh(&hHkZ3, &sf5Oc, &s2VvO, &s0oV2, &sQjCU, &s0qtG, &s6gaD, &sNAMn, &svZIi, &sSx8h, &szX4t, &s7dvM, &sRxck)
+var mHkZ3 = lh(&hHkZ3, &sf5Oc, &s2VvO, &s0oV2, &sQjCU, &s0qtG, &s6gaD, &sNAMn, &svZIi, &sSx8h, &srHuB, &szX4t, &s7dvM, &sRxck)
 var mnTbX = l(&sBWSo, &soM5h, &shKIJ)
 var mrXRE = l(&sNc7w)
+var mMECV = l(&sxNsP)
+var mtl3F = l(&shp5h)
 var mq2Rq = l(&swf80, &sjKJU, &stTb4)
 var mgZil = l(&s2dEz, &sPgFD, &sLhkI, &sHSwz, &smTNZ, &s9OZJ)
 var m0Bz0 = l(&sCgzy)
@@ -527,7 +533,7 @@ var maARp = l(&sQXD4, &snpj3, &sgVie)
 var mh2EI = l(&sPQ5E)
 var mN6Tt = l(&sIRzu, &sSrVg)
 var mPD29 = l(&sPn5w)
-var mLoB3 = lh(&hLoB3, &s8u7S, &s0uG8, &sRhw3, &sl3Vl, &s3dzp, &sOR88, &syt0m, &siWTO, &s1gR5, &sHakj, &sv1GL, &sziwE, &sQDUj, &siNsC, &sNtMI)
+var mLoB3 = lh(&hLoB3, &s8u7S, &s0uG8, &sRhw3, &sl3Vl, &s3dzp, &sOR88, &syt0m, &siWTO, &s1gR5, &sHakj, &sv1GL, &sziwE, &sQDUj, &siNsC, &sNtMI, &sjE1X)
 var mjH8Q = l(&sscnp)
 var mgfJp = l(&sFMVN, &sJZkW, &sIEpe, &s9oJD, &sYXN2, &sIcP3, &sScng)
 var muZlQ = l(&s4fI5)
@@ -560,7 +566,7 @@ var m0kvA = l(&sOOFJ, &sUvpA, &sBD70, &s1hZq, &sXMRo)
 var mlJIe = l(&sKpkb)
 
 var hHkZ3 = smithy.MemberHash{Seed: 7, Slots: []uint16{
-	8, 12, 0, 0, 0, 10, 9, 0, 0, 7, 0, 11, 0, 0, 0, 6, 0, 0, 0, 0, 4, 2, 0, 0,
+	8, 13, 0, 0, 0, 11, 9, 0, 10, 7, 0, 12, 0, 0, 0, 6, 0, 0, 0, 0, 4, 2, 0, 0,
 	5, 0, 0, 3, 0, 0, 1, 0,
 }}
 var hmT05 = smithy.MemberHash{Seed: 2, Slots: []uint16{
@@ -593,7 +599,7 @@ var h5bor = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	7, 0, 0, 8, 0, 5, 0, 0,
 }}
 var hLoB3 = smithy.MemberHash{Seed: 132, Slots: []uint16{
-	0, 5, 10, 0, 0, 0, 0, 13, 0, 3, 0, 11, 0, 0, 1, 0, 4, 0, 15, 0, 7, 6, 12, 8,
+	0, 5, 10, 0, 0, 0, 0, 13, 16, 3, 0, 11, 0, 0, 1, 0, 4, 0, 15, 0, 7, 6, 12, 8,
 	0, 0, 9, 0, 14, 2, 0, 0,
 }}
 var h1wt8 = smithy.MemberHash{Seed: 450, Slots: []uint16{
@@ -661,6 +667,7 @@ var s6gaD = f("UPDATE_PENDING_ACTIVATION", &pUnit, nil, nil, kT, &e6gaD)
 var sNAMn = f("UPDATE_FAILED_APPROVAL", &pUnit, nil, nil, kT, &eNAMn)
 var svZIi = f("UPDATE_FAILED_ACTIVATION", &pUnit, nil, nil, kT, &evZIi)
 var sSx8h = f("UPDATE_FAILED_VALIDATION", &pUnit, nil, nil, kT, &eSx8h)
+var srHuB = f("DELETE_PENDING_LOCKING", &pUnit, nil, nil, kT, &erHuB)
 var szX4t = f("DELETE_PENDING_APPROVAL", &pUnit, nil, nil, kT, &ezX4t)
 var s7dvM = f("DELETE_FAILED_APPROVAL", &pUnit, nil, nil, kT, &e7dvM)
 var sRxck = f("DELETE_FAILED_VALIDATION", &pUnit, nil, nil, kT, &eRxck)
@@ -670,6 +677,10 @@ var soM5h = f("BASELINED", &pUnit, nil, nil, kT, &eoM5h)
 var shKIJ = f("RESPONDED_TO_INVITATION", &pUnit, nil, nil, kT, &ehKIJ)
 var srXRE = s(&irXRE, &mrXRE, &t24, kT, &erXRE)
 var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sMECV = s(&iMECV, &mMECV, nil, kT, &eMECV)
+var sxNsP = f("ServiceName", &iLdlk, nil, nil, ks, &exNsP)
+var stl3F = s(&itl3F, &mtl3F, nil, kL, &etl3F)
+var shp5h = f("member", &iMECV, &mMECV, nil, kT, &ehp5h)
 var saKgY = s(&iaKgY, nil, &t25, ks, &eaKgY)
 var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
 var swf80 = f("FieldName", &igZil, &mgZil, nil, ke, &ewf80)
@@ -976,6 +987,7 @@ var sziwE = f("VersionId", &iLdlk, nil, nil, ks, &eziwE)
 var sQDUj = f("Policies", &iS40g, &mS40g, nil, kL, &eQDUj)
 var siNsC = f("LastUpdateTime", &is2aV, nil, &t26, kt, &eiNsC)
 var sNtMI = f("PendingUpdate", &i699b, &m699b, nil, kT, &eNtMI)
+var sjE1X = f("DeletionFailureDetails", &itl3F, &mtl3F, nil, kL, &ejE1X)
 var sjH8Q = s(&ijH8Q, &mjH8Q, nil, kT, &ejH8Q)
 var sscnp = f("IdentitySourceArn", &iLdlk, nil, &t34, ks, &escnp)
 var sgfJp = s(&igfJp, &mgfJp, nil, kT, &egfJp)
@@ -1194,6 +1206,7 @@ var ApprovalTeamStatusCode_UPDATE_PENDING_ACTIVATION = &s6gaD
 var ApprovalTeamStatusCode_UPDATE_FAILED_APPROVAL = &sNAMn
 var ApprovalTeamStatusCode_UPDATE_FAILED_ACTIVATION = &svZIi
 var ApprovalTeamStatusCode_UPDATE_FAILED_VALIDATION = &sSx8h
+var ApprovalTeamStatusCode_DELETE_PENDING_LOCKING = &srHuB
 var ApprovalTeamStatusCode_DELETE_PENDING_APPROVAL = &szX4t
 var ApprovalTeamStatusCode_DELETE_FAILED_APPROVAL = &s7dvM
 var ApprovalTeamStatusCode_DELETE_FAILED_VALIDATION = &sRxck
@@ -1205,6 +1218,12 @@ var ApproverLastActivity_RESPONDED_TO_INVITATION = &shKIJ
 
 var ConflictException = &srXRE
 var ConflictException_Message = &sNc7w
+
+var DeletionFailureDetail = &sMECV
+var DeletionFailureDetail_ServiceName = &sxNsP
+
+var _DeletionFailureDetailsList = &stl3F
+var _DeletionFailureDetailsList_member = &shp5h
 
 var _Description = &saKgY
 
@@ -1602,6 +1621,7 @@ var GetApprovalTeamResponse_VersionId = &sziwE
 var GetApprovalTeamResponse_Policies = &sQDUj
 var GetApprovalTeamResponse_LastUpdateTime = &siNsC
 var GetApprovalTeamResponse_PendingUpdate = &sNtMI
+var GetApprovalTeamResponse_DeletionFailureDetails = &sjE1X
 
 var GetIdentitySourceRequest = &sjH8Q
 var GetIdentitySourceRequest_IdentitySourceArn = &sscnp

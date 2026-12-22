@@ -100,17 +100,24 @@ type GetClusterOutput struct {
 	// DELETING or DELETED .
 	DeletionTime *time.Time
 
+	// The early-access features that are in effect on the cluster.
+	EarlyAccess []string
+
 	// The current encryption configuration details for the cluster.
 	EncryptionDetails *types.EncryptionDetails
 
 	// The connection endpoint for the cluster.
 	Endpoint *string
 
+	// When Aurora DSQL deletes the cluster automatically. Present only on ephemeral
+	// clusters.
+	Ephemeral *types.EphemeralDetails
+
 	// The metric groups that you enabled for advanced monitoring on the cluster. If
 	// you haven't enabled any metric groups, the list is empty.
 	MetricGroups []types.MetricGroupResponse
 
-	// The current multi-Region cluster configuration, which includes the linked
+	// The current multi-Region cluster configuration, which includes the peer
 	// clusters and, for a cluster that has a witness Region, the witness Region.
 	MultiRegionProperties *types.MultiRegionProperties
 
@@ -127,6 +134,10 @@ type GetClusterOutput struct {
 
 	// Map of tags.
 	Tags map[string]string
+
+	// The major versions of the cluster. Each entry shows the version, the most
+	// recent action for it, and the status of that action.
+	Versions []types.VersionEntryResponse
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -156,6 +167,9 @@ func (v *GetClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeletionTime != nil {
 		s.WriteTime(schemas.GetClusterOutput_deletionTime, *v.DeletionTime)
 	}
+	if v.EarlyAccess != nil {
+		serializeEarlyAccessFeatureList(s, schemas.GetClusterOutput_earlyAccess, v.EarlyAccess)
+	}
 	if v.EncryptionDetails != nil {
 		s.WriteStruct(schemas.GetClusterOutput_encryptionDetails)
 		v.EncryptionDetails.SerializeMembers(s)
@@ -163,6 +177,11 @@ func (v *GetClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Endpoint != nil {
 		s.WriteString(schemas.GetClusterOutput_endpoint, *v.Endpoint)
+	}
+	if v.Ephemeral != nil {
+		s.WriteStruct(schemas.GetClusterOutput_ephemeral)
+		v.Ephemeral.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Identifier != nil {
 		s.WriteString(schemas.GetClusterOutput_identifier, *v.Identifier)
@@ -194,6 +213,9 @@ func (v *GetClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.GetClusterOutput_tags, v.Tags)
 	}
+	if v.Versions != nil {
+		serializeVersionEntryResponseList(s, schemas.GetClusterOutput_versions, v.Versions)
+	}
 }
 func (v *GetClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetClusterOutput, func(s *smithy.Schema) error {
@@ -213,12 +235,17 @@ func (v *GetClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetClusterOutput_deletionTime:
 			v.DeletionTime = new(time.Time)
 			return d.ReadTime(schemas.GetClusterOutput_deletionTime, v.DeletionTime)
+		case schemas.GetClusterOutput_earlyAccess:
+			return deserializeEarlyAccessFeatureList(d, schemas.GetClusterOutput_earlyAccess, &v.EarlyAccess)
 		case schemas.GetClusterOutput_encryptionDetails:
 			v.EncryptionDetails = &types.EncryptionDetails{}
 			return v.EncryptionDetails.Deserialize(d)
 		case schemas.GetClusterOutput_endpoint:
 			v.Endpoint = new(string)
 			return d.ReadString(schemas.GetClusterOutput_endpoint, v.Endpoint)
+		case schemas.GetClusterOutput_ephemeral:
+			v.Ephemeral = &types.EphemeralDetails{}
+			return v.Ephemeral.Deserialize(d)
 		case schemas.GetClusterOutput_identifier:
 			v.Identifier = new(string)
 			return d.ReadString(schemas.GetClusterOutput_identifier, v.Identifier)
@@ -244,6 +271,8 @@ func (v *GetClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			return v.StatusReason.Deserialize(d)
 		case schemas.GetClusterOutput_tags:
 			return deserializeTagMap(d, schemas.GetClusterOutput_tags, &v.Tags)
+		case schemas.GetClusterOutput_versions:
+			return deserializeVersionEntryResponseList(d, schemas.GetClusterOutput_versions, &v.Versions)
 		}
 		return nil
 	})

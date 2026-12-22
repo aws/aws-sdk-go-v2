@@ -1,4 +1,4 @@
 200
 Content-Type: application/json
 
-{"Status":"PENDING"}
+{"MpaSessionArn":"__MpaSessionArn__","Status":"PENDING"}

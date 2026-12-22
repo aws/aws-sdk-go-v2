@@ -10,9 +10,16 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Verifies the phone number in the primary contact information of an Amazon Web
-// Services account by submitting the one-time passcode that SendPhoneNumberVerificationsent to that phone
-// number.
+// Completes verification of the primary contact phone number for the specified
+// Amazon Web Services account by submitting the one-time passcode (OTP) that was
+// delivered by SendPhoneNumberVerification. You do not supply a phone number in the request; the operation
+// verifies the number that the code was sent to. To use this operation, you must
+// have the account:VerifyPhoneNumber IAM permission.
+//
+// If the primary contact phone number changes after you call SendPhoneNumberVerification, this operation
+// returns a ConflictException . Call SendPhoneNumberVerification again to send a code to the current phone
+// number. If the code is incorrect or has expired, request a new code and try
+// again.
 //
 // For complete details about how to use the primary contact operations, see [Update the primary contact for your Amazon Web Services account].
 //
@@ -34,8 +41,9 @@ func (c *Client) VerifyPhoneNumber(ctx context.Context, params *VerifyPhoneNumbe
 
 type VerifyPhoneNumberInput struct {
 
-	// The one-time passcode sent to the phone number in the primary contact
-	// information by the SendPhoneNumberVerification operation.
+	// The one-time passcode (OTP) that was sent by SMS to the account's primary
+	// contact phone number by a call to SendPhoneNumberVerification. The code expires 5 minutes after it is
+	// sent. If you call SendPhoneNumberVerificationagain, codes that were sent earlier no longer work.
 	//
 	// This member is required.
 	Otp *string
@@ -85,16 +93,9 @@ func (v *VerifyPhoneNumberInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type VerifyPhoneNumberOutput struct {
 
-	// The verification status of the phone number in the primary contact information
-	// after the submitted one-time passcode is evaluated. Valid values:
-	//
-	//   - PENDING – A one-time passcode has been sent and is waiting to be submitted.
-	//
-	//   - VERIFIED – The phone number has been verified.
-	//
-	//   - UNVERIFIED – The phone number has not been verified.
-	//
-	//   - NOT_SUPPORTED – Phone number verification isn't available for this account.
+	// The verification status of the phone number. On a successful call, the value is
+	// VERIFIED : the passcode matched and the account's primary contact phone number
+	// is now verified.
 	Status types.PhoneNumberVerificationStatus
 
 	// Metadata pertaining to the operation's result.

@@ -12,6 +12,9 @@ import (
 )
 
 // Retrieves information about a specific registry.
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) GetRegistry(ctx context.Context, params *GetRegistryInput, optFns ...func(*Options)) (*GetRegistryOutput, error) {
 	if params == nil {
 		params = &GetRegistryInput{}

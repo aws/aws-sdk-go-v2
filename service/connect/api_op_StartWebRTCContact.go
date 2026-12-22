@@ -88,7 +88,7 @@ type StartWebRTCContactInput struct {
 	// during task creation.
 	References map[string]types.Reference
 
-	// The unique identifier for an Connect Customer contact. This identifier is
+	// The unique identifier for a Connect Customer contact. This identifier is
 	// related to the contact starting.
 	RelatedContactId *string
 

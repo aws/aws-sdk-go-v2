@@ -143,7 +143,8 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 }
 func TestUpdateResponseSnapshot_AcceptPrimaryEmailUpdate(t *testing.T) {
 	want := &AcceptPrimaryEmailUpdateOutput{
-		Status: types.PrimaryEmailUpdateStatus("PENDING"),
+		Status:        types.PrimaryEmailUpdateStatus("PENDING"),
+		MpaSessionArn: ptr.String("__MpaSessionArn__"),
 	}
 	proto := restjson1.New(schemas.Account)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptPrimaryEmailUpdate, schemas.AcceptPrimaryEmailUpdateResponse, schemas.AcceptPrimaryEmailUpdateResponse)
@@ -183,6 +184,30 @@ func TestUpdateResponseSnapshot_DeleteAlternateContact(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteAlternateContact.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteMpaConfiguration(t *testing.T) {
+	want := &DeleteMpaConfigurationOutput{
+		MpaSessionArn: ptr.String("__MpaSessionArn__"),
+	}
+	proto := restjson1.New(schemas.Account)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteMpaConfiguration, schemas.DeleteMpaConfigurationResponse, schemas.DeleteMpaConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteMpaConfiguration.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -351,6 +376,41 @@ func TestUpdateResponseSnapshot_GetGovCloudAccountInformation(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetMpaConfiguration(t *testing.T) {
+	want := &GetMpaConfigurationOutput{
+		MpaApprovalTeamArn:      ptr.String("__MpaApprovalTeamArn__"),
+		ProtectedActionsVersion: types.ProtectedActionsVersion("V1"),
+		ConfigurationRequest: &types.ConfigurationRequestDetails{
+			CurrentTeamSessionArn:            ptr.String("__CurrentTeamSessionArn__"),
+			NewTeamSessionArn:                ptr.String("__NewTeamSessionArn__"),
+			Operation:                        types.Operation("PutMpaConfiguration"),
+			Status:                           types.RequestStatus("PENDING"),
+			RequestedTeamArn:                 ptr.String("__RequestedTeamArn__"),
+			RequestedProtectedActionsVersion: types.ProtectedActionsVersion("V1"),
+			StartedAt:                        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CompletedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.Account)
+	opSchema := smithy.NewOperationSchema(schemas.GetMpaConfiguration, schemas.GetMpaConfigurationResponse, schemas.GetMpaConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetMpaConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetPrimaryEmail(t *testing.T) {
 	want := &GetPrimaryEmailOutput{
 		PrimaryEmail: ptr.String("__PrimaryEmail__"),
@@ -379,6 +439,10 @@ func TestUpdateResponseSnapshot_GetPrimaryEmailUpdateStatus(t *testing.T) {
 	want := &GetPrimaryEmailUpdateStatusOutput{
 		Status:    types.PrimaryEmailUpdateStatus("PENDING"),
 		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MpaStatus: &types.PrimaryEmailMpaStatus{
+			SessionArn: ptr.String("__SessionArn__"),
+			Status:     types.PrimaryEmailMpaSessionStatus("PENDING_APPROVAL"),
+		},
 	}
 	proto := restjson1.New(schemas.Account)
 	opSchema := smithy.NewOperationSchema(schemas.GetPrimaryEmailUpdateStatus, schemas.GetPrimaryEmailUpdateStatusResponse, schemas.GetPrimaryEmailUpdateStatusResponse)
@@ -521,6 +585,31 @@ func TestUpdateResponseSnapshot_PutContactInformation(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("PutContactInformation.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutMpaConfiguration(t *testing.T) {
+	want := &PutMpaConfigurationOutput{
+		CurrentTeamSessionArn: ptr.String("__CurrentTeamSessionArn__"),
+		NewTeamSessionArn:     ptr.String("__NewTeamSessionArn__"),
+	}
+	proto := restjson1.New(schemas.Account)
+	opSchema := smithy.NewOperationSchema(schemas.PutMpaConfiguration, schemas.PutMpaConfigurationResponse, schemas.PutMpaConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutMpaConfiguration.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

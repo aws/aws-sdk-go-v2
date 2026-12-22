@@ -12,7 +12,7 @@ import (
 
 // This API is in preview release for Connect Customer and is subject to change.
 //
-// Associates an approved origin to an Connect Customer instance.
+// Associates an approved origin to a Connect Customer instance.
 func (c *Client) AssociateApprovedOrigin(ctx context.Context, params *AssociateApprovedOriginInput, optFns ...func(*Options)) (*AssociateApprovedOriginOutput, error) {
 	if params == nil {
 		params = &AssociateApprovedOriginInput{}

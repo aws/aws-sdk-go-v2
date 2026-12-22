@@ -3,5 +3,14 @@
 // Package account provides the API client, operations, and parameter types for
 // AWS Account.
 //
-// Operations for Amazon Web Services Account Management
+// Amazon Web Services Account Management provides operations to view and modify
+// the settings of an Amazon Web Services account. You can manage the account name
+// and the primary contact information, and verify the contact phone number. You
+// can also set the alternate contacts for billing, operations, and security. You
+// can update the primary email address and control the Amazon Web Services Regions
+// available to the account.
+//
+// By default, an operation applies to the account that calls it. If you are in an
+// Organizations management account or a delegated administrator account, you can
+// specify the account ID of a member account in the same organization.
 package account

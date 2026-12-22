@@ -149,6 +149,39 @@ func (v *ClusterSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A major version to create a cluster on.
+type CreateClusterVersionEntry struct {
+
+	// The major version, such as MVR.2026.1 .
+	//
+	// This member is required.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CreateClusterVersionEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateClusterVersionEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateClusterVersionEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Version != nil {
+		s.WriteString(schemas.CreateClusterVersionEntry_version, *v.Version)
+	}
+}
+func (v *CreateClusterVersionEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateClusterVersionEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateClusterVersionEntry_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.CreateClusterVersionEntry_version, v.Version)
+		}
+		return nil
+	})
+}
+
 // Configuration details about encryption for the cluster including the KMS key
 // ARN, encryption type, and encryption status.
 type EncryptionDetails struct {
@@ -206,6 +239,40 @@ func (v *EncryptionDetails) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.EncryptionDetails_kmsKeyArn:
 			v.KmsKeyArn = new(string)
 			return d.ReadString(schemas.EncryptionDetails_kmsKeyArn, v.KmsKeyArn)
+		}
+		return nil
+	})
+}
+
+// Contains the details of an ephemeral cluster. An ephemeral cluster is a cluster
+// that Aurora DSQL deletes automatically after a set time.
+type EphemeralDetails struct {
+
+	// The time when Aurora DSQL deletes the cluster automatically.
+	//
+	// This member is required.
+	ClusterWillBeDeletedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *EphemeralDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EphemeralDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EphemeralDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterWillBeDeletedAt != nil {
+		s.WriteTime(schemas.EphemeralDetails_clusterWillBeDeletedAt, *v.ClusterWillBeDeletedAt)
+	}
+}
+func (v *EphemeralDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EphemeralDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EphemeralDetails_clusterWillBeDeletedAt:
+			v.ClusterWillBeDeletedAt = new(time.Time)
+			return d.ReadTime(schemas.EphemeralDetails_clusterWillBeDeletedAt, v.ClusterWillBeDeletedAt)
 		}
 		return nil
 	})
@@ -333,8 +400,7 @@ func (v *MetricGroupResponse) Deserialize(d smithy.ShapeDeserializer) error {
 }
 
 // Defines the structure for multi-Region cluster configurations, including the
-// set of linked clusters and, for a cluster that has a witness Region, the witness
-// Region.
+// peer clusters and, for a cluster that has a witness Region, the witness Region.
 type MultiRegionProperties struct {
 
 	// The Amazon Resource Names (ARNs) of the clusters in the multi-Region cluster,
@@ -844,6 +910,98 @@ func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.ValidationExceptionField_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.ValidationExceptionField_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// A major version of a cluster, with the most recent action for that version and
+// the status of the action.
+type VersionEntryResponse struct {
+
+	// The most recent action for the version. The following actions are available:
+	//
+	// DEFAULT The version accepts connections and is the default for new connections.
+	//
+	// ALLOW The version accepts connections that request it, but isn't the default.
+	//
+	// DRAIN The version stops accepting new connections and ends existing connections.
+	//
+	// CANCEL Aurora DSQL removes the version because the upgrade to it was canceled.
+	//
+	// DECOMMISSION Aurora DSQL retires the version permanently.
+	//
+	// This member is required.
+	Action VersionAction
+
+	// The status of the action. The following statuses are available:
+	//
+	// IN_PROGRESS The action is in progress.
+	//
+	// PENDING_MULTI_REGION_SYNC In a multi-Region cluster, the action is waiting for
+	// the peer clusters.
+	//
+	// COMPLETE The action is complete.
+	//
+	// FAILED The action failed.
+	//
+	// This member is required.
+	Status VersionStatus
+
+	// The major version, such as MVR.2026.1 .
+	//
+	// This member is required.
+	Version *string
+
+	// More information about the status, such as why the action failed.
+	StatusReason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *VersionEntryResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VersionEntryResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VersionEntryResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.VersionEntryResponse_action, string(v.Action))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.VersionEntryResponse_status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.VersionEntryResponse_statusReason, *v.StatusReason)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.VersionEntryResponse_version, *v.Version)
+	}
+}
+func (v *VersionEntryResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VersionEntryResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VersionEntryResponse_action:
+			var ev string
+			if err := d.ReadString(schemas.VersionEntryResponse_action, &ev); err != nil {
+				return err
+			}
+			v.Action = VersionAction(ev)
+			return nil
+		case schemas.VersionEntryResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.VersionEntryResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = VersionStatus(ev)
+			return nil
+		case schemas.VersionEntryResponse_statusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.VersionEntryResponse_statusReason, v.StatusReason)
+		case schemas.VersionEntryResponse_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.VersionEntryResponse_version, v.Version)
 		}
 		return nil
 	})

@@ -1,0 +1,8 @@
+{
+    "id": "58fe9371-42e2-4c01-aca6-517a3b3b6055",
+    "type": "feature",
+    "description": "Deprecates the legacy Amazon Bedrock AgentCore Registry SearchRegistryRecords operation, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+    "modules": [
+        "service/bedrockagentcore"
+    ]
+}

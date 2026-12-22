@@ -384,6 +384,14 @@ func TestUpdateResponseSnapshot_GetApprovalTeam(t *testing.T) {
 			},
 			UpdateInitiationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
+		DeletionFailureDetails: []types.DeletionFailureDetail{
+			{
+				ServiceName: ptr.String("__ServiceName__"),
+			},
+			{
+				ServiceName: ptr.String("__ServiceName__"),
+			},
+		},
 	}
 	proto := restjson1.New(schemas.AWSFluffyCoreService)
 	opSchema := smithy.NewOperationSchema(schemas.GetApprovalTeam, schemas.GetApprovalTeamResponse, schemas.GetApprovalTeamResponse)

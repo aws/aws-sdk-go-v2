@@ -10,7 +10,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches evaluation forms in an Connect Customer instance, with optional
+// Searches evaluation forms in a Connect Customer instance, with optional
 // filtering.
 //
 // # Use cases

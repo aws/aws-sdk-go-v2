@@ -76,12 +76,17 @@ var ey86I,
 	eMPTG, esIvs, efI6Z,
 	edHZy,
 	erXRE, eXdI4, euFRI, erLQn,
+	eXL7L, ebGe0,
 	eObHC,
 	ebA57,
+	e6BTS,
+	esZjU, e6WV4,
 	enhB4, eKa0x, ev6Bs, eUnld,
 	eakYP, emAmZ, e6jT2, ewXOX, ee4gi,
 	eg8Uk, eqoZv, eZ6dB,
 	efruU,
+	euNKr, eQVVa,
+	eSQFM,
 	eiLWx,
 	ew1MU, eFXmQ, eYgVK,
 	epPOc,
@@ -95,6 +100,7 @@ var ey86I,
 	eVkZt, eIeZh,
 	eHjLS, eWZeH,
 	epSsB, eLfOu, eqNgl, eisoa,
+	e2eVo,
 	eEW8R,
 	eO1kf, ezMqr, eyZf7,
 	elqc2, eh7nS,
@@ -129,8 +135,13 @@ var ey86I,
 	eaupK, eAgyP, efV2R,
 	ein10, efRly,
 	eKUWJ, eSppT, e8IQy, eY0BF, exu1x, eaUct,
-	eVh5R, etIaR, ekZ9K, eg021, ezxcA, eea1T, eoT8G, ehwiX, e5L4m, eZ6S1, euoqC,
-	eBaTv, euBcS, e4TGT, eLGTj, e00Li, e2Vcu, eiAye, ejb23, eV3ZW, eg575, e6Lgo, e220j,
+	eS7Aa, erqzV, ek9ev, exsZs, e4cje, ePPMK,
+	ezLbG, ejQEh, eTX1O, eaKhf, eiVZ0,
+	e8LAX, eFiDl,
+	epoml, eXki9,
+	exzji, eXIrt, eATmx, esOHT, en5T4,
+	eVh5R, etIaR, ekZ9K, eg021, ezxcA, eea1T, eoT8G, ehwiX, e5L4m, eZ6S1, euoqC, eY0RD, eGWul, ebSOb,
+	eBaTv, euBcS, e4TGT, eLGTj, e00Li, e2Vcu, eiAye, ejb23, eV3ZW, eg575, e6Lgo, e220j, eHaMS, ePCOz, eqawI,
 	eHi2h, eoOoz, emx33, eCpXk, eebve, eF1z2, edvMK,
 	ecFqy, eUcoy, eHxXP, eALYb, e7UwW, eN1Qr, eSFCI, eNGkZ,
 	eYpeW, eWhOi, eXGKh,
@@ -140,7 +151,7 @@ var ey86I,
 	elxFy, elapL, e9ME4, eSKkQ,
 	evokH, eoDuF, eYIOE, epXq6, etISV, eVxvK,
 	eLQBJ, eLJhN, e1brl,
-	eWpc8, eYINm, e3dtZ, e4UCI, eqtkH, eiKUh, eLTyI, eZR3b, ewQNs, eaZGK, e24QJ, eGcSA, epkVI, eKSow, ecaSz, ef0FP,
+	eWpc8, eYINm, e3dtZ, e4UCI, eqtkH, eiKUh, eLTyI, eZR3b, ewQNs, eaZGK, e24QJ, eGcSA, epkVI, eKSow, ecaSz, ef0FP, eUw3i, efGOd, eR1rt,
 	e5LrC, ev0KE,
 	etLPU, eMwdX, enQTz,
 	e6IWa, eCFwo, euQc4,
@@ -196,12 +207,17 @@ var i0EWJ = n("ClusterStatusReasonCode")
 var iMPTG = n("ClusterSummary")
 var idHZy = n("ClusterVpcEndpoint")
 var irXRE = n("ConflictException")
+var iXL7L = n("CreateClusterVersionEntry")
 var iObHC = n("CreationProgressPercent")
 var ibA57 = n("DeletionProtectionEnabled")
+var i6BTS = n("EarlyAccessFeature")
+var isZjU = n("EarlyAccessFeatureList")
 var inhB4 = n("EncryptionDetails")
 var iakYP = n("EncryptionStatus")
 var ig8Uk = n("EncryptionType")
 var ifruU = n("Endpoint")
+var iuNKr = n("EphemeralDetails")
+var iSQFM = n("EphemeralDuration")
 var iiLWx = n("IncludeDeleted")
 var iw1MU = n("InternalServerException")
 var ipPOc = n("KinesisStreamArn")
@@ -215,6 +231,7 @@ var iN2Cb = n("MetricGroupRequestList")
 var iVkZt = n("MetricGroupResponse")
 var iHjLS = n("MetricGroupResponseList")
 var ipSsB = n("MultiRegionProperties")
+var i2eVo = n("MvrVersion")
 var iEW8R = n("NextToken")
 var iO1kf = n("PointInTimeSource")
 var ilqc2 = n("PointInTimeSourceDetails")
@@ -249,6 +266,11 @@ var iOfYK = n("ValidationException")
 var iaupK = n("ValidationExceptionField")
 var iin10 = n("ValidationExceptionFieldList")
 var iKUWJ = n("ValidationExceptionReason")
+var iS7Aa = n("VersionAction")
+var izLbG = n("VersionEntryResponse")
+var i8LAX = n("VersionEntryResponseList")
+var ipoml = n("VersionList")
+var ixzji = n("VersionStatus")
 var iVh5R = n("CreateClusterInput")
 var iBaTv = n("CreateClusterOutput")
 var iHi2h = n("CreateStreamInput")
@@ -281,9 +303,9 @@ var iElKd = n("UpdateClusterInput")
 var i8x6v = n("UpdateClusterOutput")
 var pString = p("String")
 var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
 var pInteger = p("Integer")
 var pBoolean = p("Boolean")
-var pTimestamp = p("Timestamp")
 var pLong = p("Long")
 
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
@@ -360,9 +382,12 @@ var mTJZx = l(&sOFV7)
 var m0EWJ = lh(&h0EWJ, &sev61, &sEMTN, &sOH3H, &saQa0, &svrxa, &sgx6e, &sduTa, &sZhB1, &sdC7V, &stBVe)
 var mMPTG = l(&ssIvs, &sfI6Z)
 var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mXL7L = l(&sbGe0)
+var msZjU = l(&s6WV4)
 var mnhB4 = l(&sKa0x, &sv6Bs, &sUnld)
 var makYP = l(&smAmZ, &s6jT2, &swXOX, &se4gi)
 var mg8Uk = l(&sqoZv, &sZ6dB)
+var muNKr = l(&sQVVa)
 var mw1MU = l(&sFXmQ, &sYgVK)
 var mvbWD = l(&sqggg, &s3Z1Z)
 var mYxtA = l(&sVRqp)
@@ -393,8 +418,13 @@ var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
 var maupK = l(&sAgyP, &sfV2R)
 var min10 = l(&sfRly)
 var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &sxu1x, &saUct)
-var mVh5R = lh(&hVh5R, &stIaR, &skZ9K, &sg021, &szxcA, &sea1T, &soT8G, &shwiX, &s5L4m, &sZ6S1, &suoqC)
-var mBaTv = lh(&hBaTv, &suBcS, &s4TGT, &sLGTj, &s00Li, &s2Vcu, &siAye, &sjb23, &sV3ZW, &sg575, &s6Lgo, &s220j)
+var mS7Aa = l(&srqzV, &sk9ev, &sxsZs, &s4cje, &sPPMK)
+var mzLbG = l(&sjQEh, &sTX1O, &saKhf, &siVZ0)
+var m8LAX = l(&sFiDl)
+var mpoml = l(&sXki9)
+var mxzji = l(&sXIrt, &sATmx, &ssOHT, &sn5T4)
+var mVh5R = lh(&hVh5R, &stIaR, &skZ9K, &sg021, &szxcA, &sea1T, &soT8G, &shwiX, &s5L4m, &sZ6S1, &suoqC, &sY0RD, &sGWul, &sbSOb)
+var mBaTv = lh(&hBaTv, &suBcS, &s4TGT, &sLGTj, &s00Li, &s2Vcu, &siAye, &sjb23, &sV3ZW, &sg575, &s6Lgo, &s220j, &sHaMS, &sPCOz, &sqawI)
 var mHi2h = l(&soOoz, &smx33, &sCpXk, &sebve, &sF1z2, &sdvMK)
 var mcFqy = l(&sUcoy, &sHxXP, &sALYb, &s7UwW, &sN1Qr, &sSFCI, &sNGkZ)
 var mYpeW = l(&sWhOi, &sXGKh)
@@ -404,7 +434,7 @@ var mzukn = l(&syYrt)
 var mlxFy = l(&slapL, &s9ME4, &sSKkQ)
 var mvokH = l(&soDuF, &sYIOE, &spXq6, &stISV, &sVxvK)
 var mLQBJ = l(&sLJhN, &s1brl)
-var mWpc8 = lh(&hWpc8, &sYINm, &s3dtZ, &s4UCI, &sqtkH, &siKUh, &sLTyI, &sZR3b, &swQNs, &saZGK, &s24QJ, &sGcSA, &spkVI, &sKSow, &scaSz, &sf0FP)
+var mWpc8 = lh(&hWpc8, &sYINm, &s3dtZ, &s4UCI, &sqtkH, &siKUh, &sLTyI, &sZR3b, &swQNs, &saZGK, &s24QJ, &sGcSA, &spkVI, &sKSow, &scaSz, &sf0FP, &sUw3i, &sfGOd, &sR1rt)
 var m5LrC = l(&sv0KE)
 var mtLPU = l(&sMwdX, &snQTz)
 var m6IWa = l(&sCFwo, &suQc4)
@@ -433,16 +463,17 @@ var h0EWJ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	6, 0, 10, 0, 8, 9, 0, 0,
 }}
 var hVh5R = smithy.MemberHash{Seed: 2, Slots: []uint16{
-	0, 0, 4, 0, 9, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 0, 0, 0, 0, 0, 3, 0,
+	0, 0, 4, 0, 9, 6, 0, 0, 0, 12, 13, 11, 0, 0, 0, 1, 7, 0, 0, 0, 0, 0, 3, 0,
 	0, 8, 0, 0, 0, 5, 10, 2,
 }}
-var hBaTv = smithy.MemberHash{Seed: 13, Slots: []uint16{
-	0, 4, 0, 0, 2, 9, 0, 0, 0, 0, 0, 10, 0, 0, 7, 3, 0, 0, 1, 0, 0, 0, 0, 0,
-	0, 0, 6, 11, 0, 5, 8, 0,
+var hBaTv = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	4, 0, 9, 0, 7, 0, 0, 3, 8, 0, 0, 0, 0, 0, 1, 0, 0, 6, 0, 0, 0, 14, 0, 10,
+	5, 2, 11, 0, 0, 12, 0, 13,
 }}
-var hWpc8 = smithy.MemberHash{Seed: 45, Slots: []uint16{
-	13, 0, 11, 0, 0, 0, 0, 0, 0, 1, 0, 4, 8, 9, 0, 0, 2, 0, 0, 3, 0, 15, 0, 0,
-	10, 0, 6, 7, 5, 14, 0, 12,
+var hWpc8 = smithy.MemberHash{Seed: 27, Slots: []uint16{
+	0, 0, 0, 0, 0, 5, 0, 14, 0, 8, 2, 1, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	18, 0, 0, 0, 0, 0, 16, 17, 0, 13, 0, 0, 0, 0, 0, 0, 0, 12, 0, 11, 4, 0, 6, 7,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 3, 15,
 }}
 var hnCB7 = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 0, 8, 0, 1, 0, 0, 10, 0, 0, 6, 0, 0, 9, 0, 0, 0, 5, 2,
@@ -516,8 +547,13 @@ var srXRE = s(&irXRE, &mrXRE, &t18, kT, &erXRE)
 var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
 var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
 var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sXL7L = s(&iXL7L, &mXL7L, nil, kT, &eXL7L)
+var sbGe0 = f("version", &i2eVo, nil, nil, ks, &ebGe0)
 var sObHC = s(&iObHC, nil, nil, ki, &eObHC)
 var sbA57 = s(&ibA57, nil, nil, kz, &ebA57)
+var s6BTS = s(&i6BTS, nil, nil, ks, &e6BTS)
+var ssZjU = s(&isZjU, &msZjU, nil, kL, &esZjU)
+var s6WV4 = f("member", &i6BTS, nil, nil, ks, &e6WV4)
 var snhB4 = s(&inhB4, &mnhB4, nil, kT, &enhB4)
 var sKa0x = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &eKa0x)
 var sv6Bs = f("kmsKeyArn", &iNyb9, nil, nil, ks, &ev6Bs)
@@ -531,6 +567,9 @@ var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
 var sqoZv = f("AWS_OWNED_KMS_KEY", &pUnit, nil, nil, kT, &eqoZv)
 var sZ6dB = f("CUSTOMER_MANAGED_KMS_KEY", &pUnit, nil, nil, kT, &eZ6dB)
 var sfruU = s(&ifruU, nil, nil, ks, &efruU)
+var suNKr = s(&iuNKr, &muNKr, nil, kT, &euNKr)
+var sQVVa = f("clusterWillBeDeletedAt", &pTimestamp, nil, nil, kt, &eQVVa)
+var sSQFM = s(&iSQFM, nil, nil, ks, &eSQFM)
 var siLWx = s(&iiLWx, nil, nil, kz, &eiLWx)
 var sw1MU = s(&iw1MU, &mw1MU, &t19, kT, &ew1MU)
 var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
@@ -556,6 +595,7 @@ var spSsB = s(&ipSsB, &mpSsB, nil, kT, &epSsB)
 var sLfOu = f("witnessRegion", &isvEb, nil, nil, ks, &eLfOu)
 var sqNgl = f("clusters", &i93EC, &m93EC, nil, kL, &eqNgl)
 var sisoa = f("multiRegionEnabled", &pBoolean, nil, nil, kz, &eisoa)
+var s2eVo = s(&i2eVo, nil, nil, ks, &e2eVo)
 var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
 var sO1kf = s(&iO1kf, &mO1kf, nil, kT, &eO1kf)
 var szMqr = f("sourceClusterIdentifier", &ikioQ, nil, nil, ks, &ezMqr)
@@ -651,6 +691,26 @@ var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
 var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
 var sxu1x = f("DELETION_PROTECTION_ENABLED", &pUnit, nil, nil, kT, &exu1x)
 var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sS7Aa = s(&iS7Aa, &mS7Aa, nil, ke, &eS7Aa)
+var srqzV = f("DEFAULT", &pUnit, nil, nil, kT, &erqzV)
+var sk9ev = f("ALLOW", &pUnit, nil, nil, kT, &ek9ev)
+var sxsZs = f("DRAIN", &pUnit, nil, nil, kT, &exsZs)
+var s4cje = f("CANCEL", &pUnit, nil, nil, kT, &e4cje)
+var sPPMK = f("DECOMMISSION", &pUnit, nil, nil, kT, &ePPMK)
+var szLbG = s(&izLbG, &mzLbG, nil, kT, &ezLbG)
+var sjQEh = f("version", &i2eVo, nil, nil, ks, &ejQEh)
+var sTX1O = f("action", &iS7Aa, &mS7Aa, nil, ke, &eTX1O)
+var saKhf = f("status", &ixzji, &mxzji, nil, ke, &eaKhf)
+var siVZ0 = f("statusReason", &pString, nil, nil, ks, &eiVZ0)
+var s8LAX = s(&i8LAX, &m8LAX, nil, kL, &e8LAX)
+var sFiDl = f("member", &izLbG, &mzLbG, nil, kT, &eFiDl)
+var spoml = s(&ipoml, &mpoml, nil, kL, &epoml)
+var sXki9 = f("member", &iXL7L, &mXL7L, nil, kT, &eXki9)
+var sxzji = s(&ixzji, &mxzji, nil, ke, &exzji)
+var sXIrt = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eXIrt)
+var sATmx = f("PENDING_MULTI_REGION_SYNC", &pUnit, nil, nil, kT, &eATmx)
+var ssOHT = f("COMPLETE", &pUnit, nil, nil, kT, &esOHT)
+var sn5T4 = f("FAILED", &pUnit, nil, nil, kT, &en5T4)
 var sVh5R = s(&iVh5R, &mVh5R, nil, kT, &eVh5R)
 var stIaR = f("deletionProtectionEnabled", &ibA57, nil, nil, kz, &etIaR)
 var skZ9K = f("kmsEncryptionKey", &iamFk, nil, nil, ks, &ekZ9K)
@@ -662,6 +722,9 @@ var shwiX = f("recoveryPeriodInDays", &ixEqV, nil, nil, ki, &ehwiX)
 var s5L4m = f("source", &ixQN0, &mxQN0, nil, kU, &e5L4m)
 var sZ6S1 = f("metricGroups", &iN2Cb, &mN2Cb, nil, kL, &eZ6S1)
 var suoqC = f("bypassPolicyLockoutSafetyCheck", &iEmya, nil, nil, kz, &euoqC)
+var sY0RD = f("ephemeral", &iSQFM, nil, nil, ks, &eY0RD)
+var sGWul = f("earlyAccess", &isZjU, &msZjU, nil, kL, &eGWul)
+var sbSOb = f("versions", &ipoml, &mpoml, nil, kL, &ebSOb)
 var sBaTv = s(&iBaTv, &mBaTv, nil, kT, &eBaTv)
 var suBcS = f("identifier", &iccpY, nil, nil, ks, &euBcS)
 var s4TGT = f("arn", &ijaGr, nil, nil, ks, &e4TGT)
@@ -674,6 +737,9 @@ var sV3ZW = f("endpoint", &ifruU, nil, nil, ks, &eV3ZW)
 var sg575 = f("recoveryDetails", &irJm0, &mrJm0, nil, kT, &eg575)
 var s6Lgo = f("source", &i2S6X, &m2S6X, nil, kU, &e6Lgo)
 var s220j = f("metricGroups", &iHjLS, &mHjLS, nil, kL, &e220j)
+var sHaMS = f("versions", &i8LAX, &m8LAX, nil, kL, &eHaMS)
+var sPCOz = f("ephemeral", &iuNKr, &muNKr, nil, kT, &ePCOz)
+var sqawI = f("earlyAccess", &isZjU, &msZjU, nil, kL, &eqawI)
 var sHi2h = s(&iHi2h, &mHi2h, nil, kT, &eHi2h)
 var soOoz = f("clusterIdentifier", &iccpY, nil, &t25, ks, &eoOoz)
 var smx33 = f("targetDefinition", &iyW2x, &myW2x, nil, kU, &emx33)
@@ -732,6 +798,9 @@ var spkVI = f("source", &i2S6X, &m2S6X, nil, kU, &epkVI)
 var sKSow = f("creationProgressPercent", &iObHC, nil, nil, ki, &eKSow)
 var scaSz = f("statusReason", &iTJZx, &mTJZx, nil, kT, &ecaSz)
 var sf0FP = f("metricGroups", &iHjLS, &mHjLS, nil, kL, &ef0FP)
+var sUw3i = f("versions", &i8LAX, &m8LAX, nil, kL, &eUw3i)
+var sfGOd = f("ephemeral", &iuNKr, &muNKr, nil, kT, &efGOd)
+var sR1rt = f("earlyAccess", &isZjU, &msZjU, nil, kL, &eR1rt)
 var s5LrC = s(&i5LrC, &m5LrC, nil, kT, &e5LrC)
 var sv0KE = f("identifier", &iccpY, nil, &t25, ks, &ev0KE)
 var stLPU = s(&itLPU, &mtLPU, nil, kT, &etLPU)
@@ -905,9 +974,17 @@ var ConflictException_message = &sXdI4
 var ConflictException_resourceId = &suFRI
 var ConflictException_resourceType = &srLQn
 
+var CreateClusterVersionEntry = &sXL7L
+var CreateClusterVersionEntry_version = &sbGe0
+
 var _CreationProgressPercent = &sObHC
 
 var _DeletionProtectionEnabled = &sbA57
+
+var _EarlyAccessFeature = &s6BTS
+
+var _EarlyAccessFeatureList = &ssZjU
+var _EarlyAccessFeatureList_member = &s6WV4
 
 var EncryptionDetails = &snhB4
 var EncryptionDetails_encryptionType = &sKa0x
@@ -925,6 +1002,11 @@ var EncryptionType_AWS_OWNED_KMS_KEY = &sqoZv
 var EncryptionType_CUSTOMER_MANAGED_KMS_KEY = &sZ6dB
 
 var _Endpoint = &sfruU
+
+var EphemeralDetails = &suNKr
+var EphemeralDetails_clusterWillBeDeletedAt = &sQVVa
+
+var _EphemeralDuration = &sSQFM
 
 var _IncludeDeleted = &siLWx
 
@@ -963,6 +1045,8 @@ var MultiRegionProperties = &spSsB
 var MultiRegionProperties_witnessRegion = &sLfOu
 var MultiRegionProperties_clusters = &sqNgl
 var MultiRegionProperties_multiRegionEnabled = &sisoa
+
+var _MvrVersion = &s2eVo
 
 var _NextToken = &sEW8R
 
@@ -1093,6 +1177,31 @@ var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
 var ValidationExceptionReason_DELETION_PROTECTION_ENABLED = &sxu1x
 var ValidationExceptionReason_OTHER = &saUct
 
+var VersionAction = &sS7Aa
+var VersionAction_DEFAULT = &srqzV
+var VersionAction_ALLOW = &sk9ev
+var VersionAction_DRAIN = &sxsZs
+var VersionAction_CANCEL = &s4cje
+var VersionAction_DECOMMISSION = &sPPMK
+
+var VersionEntryResponse = &szLbG
+var VersionEntryResponse_version = &sjQEh
+var VersionEntryResponse_action = &sTX1O
+var VersionEntryResponse_status = &saKhf
+var VersionEntryResponse_statusReason = &siVZ0
+
+var _VersionEntryResponseList = &s8LAX
+var _VersionEntryResponseList_member = &sFiDl
+
+var _VersionList = &spoml
+var _VersionList_member = &sXki9
+
+var VersionStatus = &sxzji
+var VersionStatus_IN_PROGRESS = &sXIrt
+var VersionStatus_PENDING_MULTI_REGION_SYNC = &sATmx
+var VersionStatus_COMPLETE = &ssOHT
+var VersionStatus_FAILED = &sn5T4
+
 var CreateClusterInput = &sVh5R
 var CreateClusterInput_deletionProtectionEnabled = &stIaR
 var CreateClusterInput_kmsEncryptionKey = &skZ9K
@@ -1104,6 +1213,9 @@ var CreateClusterInput_recoveryPeriodInDays = &shwiX
 var CreateClusterInput_source = &s5L4m
 var CreateClusterInput_metricGroups = &sZ6S1
 var CreateClusterInput_bypassPolicyLockoutSafetyCheck = &suoqC
+var CreateClusterInput_ephemeral = &sY0RD
+var CreateClusterInput_earlyAccess = &sGWul
+var CreateClusterInput_versions = &sbSOb
 
 var CreateClusterOutput = &sBaTv
 var CreateClusterOutput_identifier = &suBcS
@@ -1117,6 +1229,9 @@ var CreateClusterOutput_endpoint = &sV3ZW
 var CreateClusterOutput_recoveryDetails = &sg575
 var CreateClusterOutput_source = &s6Lgo
 var CreateClusterOutput_metricGroups = &s220j
+var CreateClusterOutput_versions = &sHaMS
+var CreateClusterOutput_ephemeral = &sPCOz
+var CreateClusterOutput_earlyAccess = &sqawI
 
 var CreateStreamInput = &sHi2h
 var CreateStreamInput_clusterIdentifier = &soOoz
@@ -1185,6 +1300,9 @@ var GetClusterOutput_source = &spkVI
 var GetClusterOutput_creationProgressPercent = &sKSow
 var GetClusterOutput_statusReason = &scaSz
 var GetClusterOutput_metricGroups = &sf0FP
+var GetClusterOutput_versions = &sUw3i
+var GetClusterOutput_ephemeral = &sfGOd
+var GetClusterOutput_earlyAccess = &sR1rt
 
 var GetClusterPolicyInput = &s5LrC
 var GetClusterPolicyInput_identifier = &sv0KE

@@ -12,6 +12,9 @@ import (
 
 // Updates the primary contact information of an Amazon Web Services account.
 //
+// Changing the phone number doesn't send a verification code. To verify the new
+// phone number, call SendPhoneNumberVerification.
+//
 // For complete details about how to use the primary contact operations, see [Update the primary contact for your Amazon Web Services account].
 //
 // [Update the primary contact for your Amazon Web Services account]: https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html

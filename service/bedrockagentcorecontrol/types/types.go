@@ -5573,8 +5573,7 @@ type CustomOauth2ProviderConfigInput struct {
 	PrivateKeyJwtConfig *PrivateKeyJwtConfig
 
 	// The configuration for access token refresh. This controls how long before an
-	// access token expires AgentCore Identity will attempt to obtain a new access
-	// token.
+	// access token expires, AgentCore Identity attempts to obtain a new access token.
 	TokenRefreshConfig *TokenRefreshConfigType
 
 	noSmithyDocumentSerde
@@ -5718,8 +5717,7 @@ type CustomOauth2ProviderConfigOutput struct {
 	PrivateKeyJwtConfig *PrivateKeyJwtConfig
 
 	// The configuration for access token refresh. This controls how long before an
-	// access token expires AgentCore Identity will attempt to obtain a new access
-	// token.
+	// access token expires, AgentCore Identity attempts to obtain a new access token.
 	TokenRefreshConfig *TokenRefreshConfigType
 
 	noSmithyDocumentSerde
@@ -25152,7 +25150,7 @@ type TokenRefreshConfigType struct {
 	// Identity attempts to obtain a new access token. When the remaining lifetime of a
 	// stored access token is at or below this value, AgentCore Identity no longer
 	// returns the stored access token from the token vault. Instead, AgentCore
-	// Identity will attempt to obtain a new access token. Valid values are 0 to 3600.
+	// Identity attempts to obtain a new access token. Valid values are 0 to 3600.
 	//
 	// This member is required.
 	RefreshBeforeExpirySeconds *int32

@@ -14,9 +14,8 @@ import (
 
 // The CreateCluster API allows you to create both single-Region clusters and
 // multi-Region clusters. Use the multiRegionProperties parameter to create a
-// cluster that is part of a multi-Region cluster. A multi-Region cluster has
-// either two peer Regions and a witness Region, or three peer Regions and no
-// witness Region.
+// multi-Region cluster. A multi-Region cluster has either two peer Regions and a
+// witness Region, or three peer Regions and no witness Region.
 //
 // Creating multi-Region clusters requires additional IAM permissions beyond those
 // needed for single-Region clusters, as detailed in the Required permissions
@@ -103,6 +102,42 @@ type CreateClusterInput struct {
 	// before you can delete your cluster.
 	DeletionProtectionEnabled *bool
 
+	// The early-access features to enable for the cluster. Each feature can appear
+	// only once. For example:
+	//
+	// version-upgrades Makes the cluster eligible for a major version upgrade. To
+	// upgrade the cluster, use the Aurora DSQL console.
+	//
+	// preview-versions You can create the cluster on a preview major version. You
+	// must specify the preview version in versions .
+	//
+	// Both version-upgrades and preview-versions require an ephemeral cluster, so you
+	// must also specify ephemeral :
+	//
+	//   - To create an ephemeral cluster on a preview version, specify ephemeral ,
+	//   preview-versions in earlyAccess , and one preview version in versions .
+	//
+	//   - To create an ephemeral cluster from a source, specify ephemeral and
+	//   version-upgrades in earlyAccess , and omit versions . You can't specify
+	//   preview-versions together with source .
+	//
+	// You can't add or remove early-access features after you create the cluster.
+	EarlyAccess []string
+
+	// The amount of time that the cluster exists before Aurora DSQL deletes it
+	// automatically, as an ISO 8601 duration such as PT12H or P3D . The maximum is 7
+	// days ( P7D ). If you omit this parameter, the cluster isn't ephemeral.
+	//
+	// If you specify ephemeral , you must also specify at least one feature in
+	// earlyAccess . You can't create an ephemeral multi-Region cluster, and you can't
+	// change how long an ephemeral cluster exists after you create it.
+	//
+	// You can't recover an ephemeral cluster to an earlier point in time. Its
+	// recovery period is 0, even if you create it from a source cluster that has a
+	// recovery period. If you specify ephemeral and a recoveryPeriodInDays greater
+	// than 0, the request fails.
+	Ephemeral *string
+
 	// The KMS key that encrypts and protects the data on your cluster. You can
 	// specify the ARN, ID, or alias of an existing key or have Amazon Web Services
 	// create a default key for you.
@@ -115,7 +150,7 @@ type CreateClusterInput struct {
 	MetricGroups []types.MetricGroupRequest
 
 	// Specifies the multi-Region cluster configuration for the new cluster, such as
-	// the multiRegionEnabled setting, a witness Region, or a set of linked clusters.
+	// the multiRegionEnabled setting, a witness Region, or a set of peer clusters.
 	// The members you provide depend on the cluster's topology.
 	MultiRegionProperties *types.MultiRegionProperties
 
@@ -128,7 +163,13 @@ type CreateClusterInput struct {
 	//
 	// If you don't specify recoveryPeriodInDays and you create a new cluster, it
 	// defaults to 0. If you create a cluster from a source and don't specify it, the
-	// new cluster copies the source cluster's recovery period.
+	// new cluster copies the source cluster's recovery period, unless the new cluster
+	// is ephemeral.
+	//
+	// You can't recover an ephemeral cluster to an earlier point in time. If you
+	// specify ephemeral , the recovery period is 0, even if you create the cluster
+	// from a source cluster that has a recovery period. If you specify ephemeral and
+	// a recoveryPeriodInDays greater than 0, the request fails.
 	RecoveryPeriodInDays *int32
 
 	// The data to create the cluster from. To create a cluster from a source
@@ -139,6 +180,9 @@ type CreateClusterInput struct {
 	// cluster is CREATING until its data is restored. While it is, GetCluster returns
 	// its progress in creationProgressPercent .
 	//
+	// To create an ephemeral copy of the source cluster, also specify ephemeral and
+	// earlyAccess .
+	//
 	// To create a multi-Region cluster from a multi-Region source, call CreateCluster
 	// in each Region with that Region's source cluster and the same point in time,
 	// then peer the new clusters. If the Regions don't agree on the source, the
@@ -147,6 +191,16 @@ type CreateClusterInput struct {
 
 	// A map of key and value pairs to use to tag your cluster.
 	Tags map[string]string
+
+	// The major version to create the cluster on. Specify one version. If you omit
+	// this parameter, Aurora DSQL chooses the version.
+	//
+	// To create a cluster on a preview version, such as MVR.2026.1 , also specify
+	// preview-versions in earlyAccess and a duration in ephemeral .
+	//
+	// You can't specify versions together with source . A cluster that you create from
+	// a source uses the source cluster's version.
+	Versions []types.CreateClusterVersionEntry
 
 	noSmithyDocumentSerde
 }
@@ -166,6 +220,12 @@ func (v *CreateClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DeletionProtectionEnabled != nil {
 		s.WriteBool(schemas.CreateClusterInput_deletionProtectionEnabled, *v.DeletionProtectionEnabled)
+	}
+	if v.EarlyAccess != nil {
+		serializeEarlyAccessFeatureList(s, schemas.CreateClusterInput_earlyAccess, v.EarlyAccess)
+	}
+	if v.Ephemeral != nil {
+		s.WriteString(schemas.CreateClusterInput_ephemeral, *v.Ephemeral)
 	}
 	if v.KmsEncryptionKey != nil {
 		s.WriteString(schemas.CreateClusterInput_kmsEncryptionKey, *v.KmsEncryptionKey)
@@ -189,6 +249,9 @@ func (v *CreateClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.CreateClusterInput_tags, v.Tags)
+	}
+	if v.Versions != nil {
+		serializeVersionList(s, schemas.CreateClusterInput_versions, v.Versions)
 	}
 }
 
@@ -220,12 +283,19 @@ type CreateClusterOutput struct {
 	// This member is required.
 	Status types.ClusterStatus
 
+	// The early-access features that you requested for the created cluster.
+	EarlyAccess []string
+
 	// The encryption configuration for the cluster that was specified during the
 	// creation process, including the KMS key identifier and encryption state.
 	EncryptionDetails *types.EncryptionDetails
 
 	// The connection endpoint for the created cluster.
 	Endpoint *string
+
+	// When Aurora DSQL deletes the created cluster automatically. Absent if the
+	// cluster isn't ephemeral.
+	Ephemeral *types.EphemeralDetails
 
 	// The metric groups that you enabled for advanced monitoring on the created
 	// cluster.
@@ -241,6 +311,9 @@ type CreateClusterOutput struct {
 	// The source cluster that you created the cluster from. Absent if you created an
 	// empty cluster.
 	Source types.ClusterSourceDetails
+
+	// The major versions of the created cluster, with the action and status of each.
+	Versions []types.VersionEntryResponse
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -264,6 +337,9 @@ func (v *CreateClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeletionProtectionEnabled != nil {
 		s.WriteBool(schemas.CreateClusterOutput_deletionProtectionEnabled, *v.DeletionProtectionEnabled)
 	}
+	if v.EarlyAccess != nil {
+		serializeEarlyAccessFeatureList(s, schemas.CreateClusterOutput_earlyAccess, v.EarlyAccess)
+	}
 	if v.EncryptionDetails != nil {
 		s.WriteStruct(schemas.CreateClusterOutput_encryptionDetails)
 		v.EncryptionDetails.SerializeMembers(s)
@@ -271,6 +347,11 @@ func (v *CreateClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Endpoint != nil {
 		s.WriteString(schemas.CreateClusterOutput_endpoint, *v.Endpoint)
+	}
+	if v.Ephemeral != nil {
+		s.WriteStruct(schemas.CreateClusterOutput_ephemeral)
+		v.Ephemeral.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Identifier != nil {
 		s.WriteString(schemas.CreateClusterOutput_identifier, *v.Identifier)
@@ -294,6 +375,9 @@ func (v *CreateClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.CreateClusterOutput_status, string(v.Status))
 	}
+	if v.Versions != nil {
+		serializeVersionEntryResponseList(s, schemas.CreateClusterOutput_versions, v.Versions)
+	}
 }
 func (v *CreateClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CreateClusterOutput, func(s *smithy.Schema) error {
@@ -307,12 +391,17 @@ func (v *CreateClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CreateClusterOutput_deletionProtectionEnabled:
 			v.DeletionProtectionEnabled = new(bool)
 			return d.ReadBool(schemas.CreateClusterOutput_deletionProtectionEnabled, v.DeletionProtectionEnabled)
+		case schemas.CreateClusterOutput_earlyAccess:
+			return deserializeEarlyAccessFeatureList(d, schemas.CreateClusterOutput_earlyAccess, &v.EarlyAccess)
 		case schemas.CreateClusterOutput_encryptionDetails:
 			v.EncryptionDetails = &types.EncryptionDetails{}
 			return v.EncryptionDetails.Deserialize(d)
 		case schemas.CreateClusterOutput_endpoint:
 			v.Endpoint = new(string)
 			return d.ReadString(schemas.CreateClusterOutput_endpoint, v.Endpoint)
+		case schemas.CreateClusterOutput_ephemeral:
+			v.Ephemeral = &types.EphemeralDetails{}
+			return v.Ephemeral.Deserialize(d)
 		case schemas.CreateClusterOutput_identifier:
 			v.Identifier = new(string)
 			return d.ReadString(schemas.CreateClusterOutput_identifier, v.Identifier)
@@ -333,6 +422,8 @@ func (v *CreateClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = types.ClusterStatus(ev)
 			return nil
+		case schemas.CreateClusterOutput_versions:
+			return deserializeVersionEntryResponseList(d, schemas.CreateClusterOutput_versions, &v.Versions)
 		}
 		return nil
 	})

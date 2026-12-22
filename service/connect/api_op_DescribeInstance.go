@@ -64,7 +64,7 @@ type DescribeInstanceOutput struct {
 	Instance *types.Instance
 
 	// Status information about the replication process. This field is included only
-	// when you are using the [ReplicateInstance]API to replicate an Connect Customer instance across
+	// when you are using the [ReplicateInstance]API to replicate a Connect Customer instance across
 	// Amazon Web Services Regions. For information about replicating Connect Customer
 	// instances, see [Create a replica of your existing Connect Customer instance]in the Connect Customer Administrator Guide.
 	//

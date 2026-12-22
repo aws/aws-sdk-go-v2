@@ -265,3 +265,60 @@ func (ValidationExceptionReason) Values() []ValidationExceptionReason {
 		"other",
 	}
 }
+
+type VersionAction string
+
+// Enum values for VersionAction
+const (
+	// The version accepts connections and is the default for new connections.
+	VersionActionDefault VersionAction = "DEFAULT"
+	// The version accepts connections that request it, but isn't the default.
+	VersionActionAllow VersionAction = "ALLOW"
+	// The version stops accepting new connections and ends existing connections.
+	VersionActionDrain VersionAction = "DRAIN"
+	// Aurora DSQL removes the version because the upgrade to it was canceled.
+	VersionActionCancel VersionAction = "CANCEL"
+	// Aurora DSQL retires the version permanently.
+	VersionActionDecommission VersionAction = "DECOMMISSION"
+)
+
+// Values returns all known values for VersionAction. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VersionAction) Values() []VersionAction {
+	return []VersionAction{
+		"DEFAULT",
+		"ALLOW",
+		"DRAIN",
+		"CANCEL",
+		"DECOMMISSION",
+	}
+}
+
+type VersionStatus string
+
+// Enum values for VersionStatus
+const (
+	// The action is in progress.
+	VersionStatusInProgress VersionStatus = "IN_PROGRESS"
+	// In a multi-Region cluster, the action is waiting for the peer clusters.
+	VersionStatusPendingMultiRegionSync VersionStatus = "PENDING_MULTI_REGION_SYNC"
+	// The action is complete.
+	VersionStatusComplete VersionStatus = "COMPLETE"
+	// The action failed.
+	VersionStatusFailed VersionStatus = "FAILED"
+)
+
+// Values returns all known values for VersionStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VersionStatus) Values() []VersionStatus {
+	return []VersionStatus{
+		"IN_PROGRESS",
+		"PENDING_MULTI_REGION_SYNC",
+		"COMPLETE",
+		"FAILED",
+	}
+}

@@ -180,6 +180,27 @@ func TestUpdateResponseSnapshot_CreateCluster(t *testing.T) {
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
 			},
 		},
+		Versions: []types.VersionEntryResponse{
+			{
+				Version:      ptr.String("__Version__"),
+				Action:       types.VersionAction("DEFAULT"),
+				Status:       types.VersionStatus("IN_PROGRESS"),
+				StatusReason: ptr.String("__StatusReason__"),
+			},
+			{
+				Version:      ptr.String("__Version__"),
+				Action:       types.VersionAction("DEFAULT"),
+				Status:       types.VersionStatus("IN_PROGRESS"),
+				StatusReason: ptr.String("__StatusReason__"),
+			},
+		},
+		Ephemeral: &types.EphemeralDetails{
+			ClusterWillBeDeletedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	proto := restjson1.New(schemas.DSQL)
 	opSchema := smithy.NewOperationSchema(schemas.CreateCluster, schemas.CreateClusterOutput, schemas.CreateClusterOutput)
@@ -356,6 +377,27 @@ func TestUpdateResponseSnapshot_GetCluster(t *testing.T) {
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
 			},
+		},
+		Versions: []types.VersionEntryResponse{
+			{
+				Version:      ptr.String("__Version__"),
+				Action:       types.VersionAction("DEFAULT"),
+				Status:       types.VersionStatus("IN_PROGRESS"),
+				StatusReason: ptr.String("__StatusReason__"),
+			},
+			{
+				Version:      ptr.String("__Version__"),
+				Action:       types.VersionAction("DEFAULT"),
+				Status:       types.VersionStatus("IN_PROGRESS"),
+				StatusReason: ptr.String("__StatusReason__"),
+			},
+		},
+		Ephemeral: &types.EphemeralDetails{
+			ClusterWillBeDeletedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
 		},
 	}
 	proto := restjson1.New(schemas.DSQL)

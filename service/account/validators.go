@@ -110,26 +110,6 @@ func (m *validateOpGetAlternateContact) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
-type validateOpGetPrimaryEmail struct {
-}
-
-func (*validateOpGetPrimaryEmail) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpGetPrimaryEmail) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*GetPrimaryEmailInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpGetPrimaryEmailInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
 type validateOpGetRegionOptStatus struct {
 }
 
@@ -210,6 +190,26 @@ func (m *validateOpPutContactInformation) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutMpaConfiguration struct {
+}
+
+func (*validateOpPutMpaConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutMpaConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutMpaConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutMpaConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStartPrimaryEmailUpdate struct {
 }
 
@@ -270,10 +270,6 @@ func addOpGetAlternateContactValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpGetAlternateContact{}, middleware.After)
 }
 
-func addOpGetPrimaryEmailValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpGetPrimaryEmail{}, middleware.After)
-}
-
 func addOpGetRegionOptStatusValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetRegionOptStatus{}, middleware.After)
 }
@@ -288,6 +284,10 @@ func addOpPutAlternateContactValidationMiddleware(stack *middleware.Stack) error
 
 func addOpPutContactInformationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutContactInformation{}, middleware.After)
+}
+
+func addOpPutMpaConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutMpaConfiguration{}, middleware.After)
 }
 
 func addOpStartPrimaryEmailUpdateValidationMiddleware(stack *middleware.Stack) error {
@@ -333,9 +333,6 @@ func validateOpAcceptPrimaryEmailUpdateInput(v *AcceptPrimaryEmailUpdateInput) e
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "AcceptPrimaryEmailUpdateInput"}
-	if v.AccountId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
-	}
 	if v.PrimaryEmail == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PrimaryEmail"))
 	}
@@ -401,21 +398,6 @@ func validateOpGetAlternateContactInput(v *GetAlternateContactInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetAlternateContactInput"}
 	if len(v.AlternateContactType) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("AlternateContactType"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpGetPrimaryEmailInput(v *GetPrimaryEmailInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "GetPrimaryEmailInput"}
-	if v.AccountId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -500,14 +482,29 @@ func validateOpPutContactInformationInput(v *PutContactInformationInput) error {
 	}
 }
 
+func validateOpPutMpaConfigurationInput(v *PutMpaConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutMpaConfigurationInput"}
+	if v.MpaApprovalTeamArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MpaApprovalTeamArn"))
+	}
+	if len(v.ProtectedActionsVersion) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ProtectedActionsVersion"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpStartPrimaryEmailUpdateInput(v *StartPrimaryEmailUpdateInput) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "StartPrimaryEmailUpdateInput"}
-	if v.AccountId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
-	}
 	if v.PrimaryEmail == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PrimaryEmail"))
 	}

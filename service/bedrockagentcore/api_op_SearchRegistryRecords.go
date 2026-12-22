@@ -16,6 +16,9 @@ import (
 //
 // Returns metadata for matching records ordered by relevance within the specified
 // registry.
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) SearchRegistryRecords(ctx context.Context, params *SearchRegistryRecordsInput, optFns ...func(*Options)) (*SearchRegistryRecordsOutput, error) {
 	if params == nil {
 		params = &SearchRegistryRecordsInput{}

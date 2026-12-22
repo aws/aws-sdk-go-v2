@@ -961,7 +961,57 @@ func serializeAllowedUserActions(s smithy.ShapeSerializer, schema *smithy.Schema
 	s.CloseList()
 }
 
+func serializeAnalyticsDashboardDefinitionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsDashboardDefinition) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsDashboardSearchCriteriaList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsDashboardSearchCriteria) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsDashboardSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsDashboardSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsDashboardWidgetList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsDashboardWidget) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeAnalyticsDataAssociationResults(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsDataAssociationResult) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsDataSegmentList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsDataSegment) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -981,10 +1031,116 @@ func serializeAnalyticsDataSetsResults(s smithy.ShapeSerializer, schema *smithy.
 	s.CloseList()
 }
 
+func serializeAnalyticsFilterOptionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsFilterOption) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsFilterSearchCriteriaList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsFilterSearchCriteria) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsMetricExpressionComponentsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsMetricExpressionComponent) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeAnalyticsModes(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsMode) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsTagFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsTagFilterValue) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsWidgetDefinitionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsWidgetDefinition) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsWidgetDoubleList(s smithy.ShapeSerializer, schema *smithy.Schema, v []float64) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteFloat64(schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsWidgetGroupingList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsWidgetGrouping) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsWidgetMetricList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsWidgetMetric) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsWidgetSearchCriteriaList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsWidgetSearchCriteria) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsWidgetStringList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeAnalyticsWidgetSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AnalyticsWidgetSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	s.CloseList()
 }
@@ -2566,6 +2722,16 @@ func serializeMetricSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeMetricsV2(s smithy.ShapeSerializer, schema *smithy.Schema, v []MetricV2) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeMetricThresholdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []MetricThreshold) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -4575,6 +4741,94 @@ func deserializeAllowedUserActions(d smithy.ShapeDeserializer, s *smithy.Schema,
 	})
 }
 
+func deserializeAnalyticsDashboardDefinitionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsDashboardDefinition) error {
+	*v = make([]AnalyticsDashboardDefinition, 0)
+	var vv AnalyticsDashboardDefinition
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsDashboardDefinition
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsDashboardDefinition{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsDashboardSearchCriteriaList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsDashboardSearchCriteria) error {
+	*v = make([]AnalyticsDashboardSearchCriteria, 0)
+	var vv AnalyticsDashboardSearchCriteria
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsDashboardSearchCriteria
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsDashboardSearchCriteria{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsDashboardSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsDashboardSummary) error {
+	*v = make([]AnalyticsDashboardSummary, 0)
+	var vv AnalyticsDashboardSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsDashboardSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsDashboardSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsDashboardWidgetList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsDashboardWidget) error {
+	*v = make([]AnalyticsDashboardWidget, 0)
+	var vv AnalyticsDashboardWidget
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsDashboardWidget
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsDashboardWidget{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeAnalyticsDataAssociationResults(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsDataAssociationResult) error {
 	*v = make([]AnalyticsDataAssociationResult, 0)
 	var vv AnalyticsDataAssociationResult
@@ -4588,6 +4842,28 @@ func deserializeAnalyticsDataAssociationResults(d smithy.ShapeDeserializer, s *s
 		}
 
 		vv = AnalyticsDataAssociationResult{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsDataSegmentList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsDataSegment) error {
+	*v = make([]AnalyticsDataSegment, 0)
+	var vv AnalyticsDataSegment
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsDataSegment
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsDataSegment{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -4619,6 +4895,72 @@ func deserializeAnalyticsDataSetsResults(d smithy.ShapeDeserializer, s *smithy.S
 	})
 }
 
+func deserializeAnalyticsFilterOptionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsFilterOption) error {
+	*v = make([]AnalyticsFilterOption, 0)
+	var vv AnalyticsFilterOption
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsFilterOption
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsFilterOption{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsFilterSearchCriteriaList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsFilterSearchCriteria) error {
+	*v = make([]AnalyticsFilterSearchCriteria, 0)
+	var vv AnalyticsFilterSearchCriteria
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsFilterSearchCriteria
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsFilterSearchCriteria{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsMetricExpressionComponentsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsMetricExpressionComponent) error {
+	*v = make([]AnalyticsMetricExpressionComponent, 0)
+	var vv AnalyticsMetricExpressionComponent
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsMetricExpressionComponent
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsMetricExpressionComponent{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeAnalyticsModes(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsMode) error {
 	*v = make([]AnalyticsMode, 0)
 	var vv string
@@ -4636,6 +4978,180 @@ func deserializeAnalyticsModes(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 		}
 
 		*v = append(*v, AnalyticsMode(vv))
+		return nil
+	})
+}
+
+func deserializeAnalyticsTagFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsTagFilterValue) error {
+	*v = make([]AnalyticsTagFilterValue, 0)
+	var vv AnalyticsTagFilterValue
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsTagFilterValue
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsTagFilterValue{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsWidgetDefinitionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsWidgetDefinition) error {
+	*v = make([]AnalyticsWidgetDefinition, 0)
+	var vv AnalyticsWidgetDefinition
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsWidgetDefinition
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsWidgetDefinition{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsWidgetDoubleList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]float64) error {
+	*v = make([]float64, 0)
+	var vv float64
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero float64
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadFloat64(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsWidgetGroupingList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsWidgetGrouping) error {
+	*v = make([]AnalyticsWidgetGrouping, 0)
+	var vv AnalyticsWidgetGrouping
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsWidgetGrouping
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsWidgetGrouping{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsWidgetMetricList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsWidgetMetric) error {
+	*v = make([]AnalyticsWidgetMetric, 0)
+	var vv AnalyticsWidgetMetric
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsWidgetMetric
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsWidgetMetric{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsWidgetSearchCriteriaList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsWidgetSearchCriteria) error {
+	*v = make([]AnalyticsWidgetSearchCriteria, 0)
+	var vv AnalyticsWidgetSearchCriteria
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsWidgetSearchCriteria
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsWidgetSearchCriteria{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsWidgetStringList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyticsWidgetSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AnalyticsWidgetSummary) error {
+	*v = make([]AnalyticsWidgetSummary, 0)
+	var vv AnalyticsWidgetSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AnalyticsWidgetSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AnalyticsWidgetSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
 		return nil
 	})
 }
@@ -8246,6 +8762,28 @@ func deserializeMetricsV2(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Met
 		}
 
 		vv = MetricV2{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeMetricThresholdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]MetricThreshold) error {
+	*v = make([]MetricThreshold, 0)
+	var vv MetricThreshold
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MetricThreshold
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = MetricThreshold{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

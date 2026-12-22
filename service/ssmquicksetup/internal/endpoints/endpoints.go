@@ -157,6 +157,15 @@ func defaultPartitions() endpoints.Partitions {
 				IsRegionalized: true,
 				Endpoints: endpoints.Endpoints{
 					endpoints.EndpointKey{
+						Region: "af-south-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-east-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-east-2",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "ap-northeast-1",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{
@@ -166,10 +175,28 @@ func defaultPartitions() endpoints.Partitions {
 						Region: "ap-south-1",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{
+						Region: "ap-south-2",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "ap-southeast-1",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{
 						Region: "ap-southeast-2",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-3",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-4",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-5",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-6",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "ap-southeast-7",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{
 						Region: "ca-central-1",
@@ -181,10 +208,22 @@ func defaultPartitions() endpoints.Partitions {
 						Hostname: "ssm-quicksetup-fips.ca-central-1.amazonaws.com",
 					},
 					endpoints.EndpointKey{
+						Region: "ca-west-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "eu-central-1",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{
+						Region: "eu-central-2",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "eu-north-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "eu-south-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "eu-south-2",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{
 						Region: "eu-west-1",
@@ -240,6 +279,12 @@ func defaultPartitions() endpoints.Partitions {
 						},
 						Deprecated: aws.TrueTernary,
 					},
+					endpoints.EndpointKey{
+						Region: "il-central-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
+						Region: "mx-central-1",
+					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{
 						Region: "sa-east-1",
 					}: endpoints.Endpoint{},

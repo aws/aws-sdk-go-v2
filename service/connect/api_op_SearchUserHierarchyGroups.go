@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches UserHierarchyGroups in an Connect Customer instance, with optional
+// Searches UserHierarchyGroups in a Connect Customer instance, with optional
 // filtering.
 //
 // The UserHierarchyGroup with "LevelId": "0" is the foundation for building

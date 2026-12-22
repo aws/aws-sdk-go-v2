@@ -69,6 +69,25 @@ func (AwsAccountState) Values() []AwsAccountState {
 	}
 }
 
+type Operation string
+
+// Enum values for Operation
+const (
+	OperationPutMpaConfiguration    Operation = "PutMpaConfiguration"
+	OperationDeleteMpaConfiguration Operation = "DeleteMpaConfiguration"
+)
+
+// Values returns all known values for Operation. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Operation) Values() []Operation {
+	return []Operation{
+		"PutMpaConfiguration",
+		"DeleteMpaConfiguration",
+	}
+}
+
 type PhoneNumberVerificationStatus string
 
 // Enum values for PhoneNumberVerificationStatus
@@ -93,14 +112,39 @@ func (PhoneNumberVerificationStatus) Values() []PhoneNumberVerificationStatus {
 	}
 }
 
+type PrimaryEmailMpaSessionStatus string
+
+// Enum values for PrimaryEmailMpaSessionStatus
+const (
+	PrimaryEmailMpaSessionStatusPendingApproval PrimaryEmailMpaSessionStatus = "PENDING_APPROVAL"
+	PrimaryEmailMpaSessionStatusApproved        PrimaryEmailMpaSessionStatus = "APPROVED"
+	PrimaryEmailMpaSessionStatusCancelled       PrimaryEmailMpaSessionStatus = "CANCELLED"
+	PrimaryEmailMpaSessionStatusFailed          PrimaryEmailMpaSessionStatus = "FAILED"
+)
+
+// Values returns all known values for PrimaryEmailMpaSessionStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrimaryEmailMpaSessionStatus) Values() []PrimaryEmailMpaSessionStatus {
+	return []PrimaryEmailMpaSessionStatus{
+		"PENDING_APPROVAL",
+		"APPROVED",
+		"CANCELLED",
+		"FAILED",
+	}
+}
+
 type PrimaryEmailUpdateStatus string
 
 // Enum values for PrimaryEmailUpdateStatus
 const (
-	PrimaryEmailUpdateStatusPending   PrimaryEmailUpdateStatus = "PENDING"
-	PrimaryEmailUpdateStatusAccepted  PrimaryEmailUpdateStatus = "ACCEPTED"
-	PrimaryEmailUpdateStatusCompleted PrimaryEmailUpdateStatus = "COMPLETED"
-	PrimaryEmailUpdateStatusFailed    PrimaryEmailUpdateStatus = "FAILED"
+	PrimaryEmailUpdateStatusPending         PrimaryEmailUpdateStatus = "PENDING"
+	PrimaryEmailUpdateStatusAccepted        PrimaryEmailUpdateStatus = "ACCEPTED"
+	PrimaryEmailUpdateStatusCompleted       PrimaryEmailUpdateStatus = "COMPLETED"
+	PrimaryEmailUpdateStatusFailed          PrimaryEmailUpdateStatus = "FAILED"
+	PrimaryEmailUpdateStatusPendingApproval PrimaryEmailUpdateStatus = "PENDING_APPROVAL"
 )
 
 // Values returns all known values for PrimaryEmailUpdateStatus. Note that this
@@ -113,6 +157,24 @@ func (PrimaryEmailUpdateStatus) Values() []PrimaryEmailUpdateStatus {
 		"ACCEPTED",
 		"COMPLETED",
 		"FAILED",
+		"PENDING_APPROVAL",
+	}
+}
+
+type ProtectedActionsVersion string
+
+// Enum values for ProtectedActionsVersion
+const (
+	ProtectedActionsVersionV1 ProtectedActionsVersion = "V1"
+)
+
+// Values returns all known values for ProtectedActionsVersion. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ProtectedActionsVersion) Values() []ProtectedActionsVersion {
+	return []ProtectedActionsVersion{
+		"V1",
 	}
 }
 
@@ -138,6 +200,29 @@ func (RegionOptStatus) Values() []RegionOptStatus {
 		"DISABLING",
 		"DISABLED",
 		"ENABLED_BY_DEFAULT",
+	}
+}
+
+type RequestStatus string
+
+// Enum values for RequestStatus
+const (
+	RequestStatusPending   RequestStatus = "PENDING"
+	RequestStatusApproved  RequestStatus = "APPROVED"
+	RequestStatusFailed    RequestStatus = "FAILED"
+	RequestStatusCancelled RequestStatus = "CANCELLED"
+)
+
+// Values returns all known values for RequestStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RequestStatus) Values() []RequestStatus {
+	return []RequestStatus{
+		"PENDING",
+		"APPROVED",
+		"FAILED",
+		"CANCELLED",
 	}
 }
 

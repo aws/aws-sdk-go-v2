@@ -11,10 +11,10 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Removes the alias association between two email addresses in an Connect
-// Customer instance. After disassociation, emails sent to the former alias email
-// address are no longer forwarded to the primary email address. Both email
-// addresses continue to exist independently and can receive emails directly.
+// Removes the alias association between two email addresses in a Connect Customer
+// instance. After disassociation, emails sent to the former alias email address
+// are no longer forwarded to the primary email address. Both email addresses
+// continue to exist independently and can receive emails directly.
 //
 // # Use cases
 //
@@ -57,7 +57,7 @@ import (
 // # Related operations
 //
 // [AssociateEmailAddressAlias]
-//   - : Associates an email address alias with an existing email address in an
+//   - : Associates an email address alias with an existing email address in a
 //     Connect Customer instance.
 //
 // [DescribeEmailAddress]
