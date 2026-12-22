@@ -1462,3 +1462,13 @@ func TestUnmarshalBinaryIntoByteArray(t *testing.T) {
 		})
 	}
 }
+
+func TestUnmarshalEmptyListIntoReusedSlice(t *testing.T) {
+	out := []string{"previous"}
+	if err := Unmarshal(&types.AttributeValueMemberL{Value: []types.AttributeValue{}}, &out); err != nil {
+		t.Fatal(err)
+	}
+	if out == nil || len(out) != 0 {
+		t.Fatalf("expected an empty, non-nil slice, got %#v", out)
+	}
+}
