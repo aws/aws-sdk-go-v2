@@ -9701,6 +9701,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Creates a new registry in your Amazon Web Services account. A registry serves as a centralized catalog for organizing and managing registry records, including MCP servers, A2A agents, agent skills, and custom resource types.</p> <p>If you specify <code>CUSTOM_JWT</code> as the <code>authorizerType</code>, you must provide an <code>authorizerConfiguration</code>.</p>",
                 "smithy.api#http": {
                     "code": 202,
@@ -9742,6 +9746,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Creates a new registry record within the specified registry. A registry record represents an individual AI resource's metadata in the registry. This could be an MCP server (and associated tools), A2A agent, agent skill, or a custom resource with a custom schema.</p> <p>The record is processed asynchronously and returns HTTP 202 Accepted.</p>",
                 "smithy.api#http": {
                     "method": "POST",
@@ -10750,7 +10758,7 @@
                 "tokenRefreshConfig": {
                     "target": "com.amazonaws.bedrockagentcorecontrol#TokenRefreshConfigType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>"
+                        "smithy.api#documentation": "<p>The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to obtain a new access token.</p>"
                     }
                 },
                 "clientAuthenticationMethod": {
@@ -10813,7 +10821,7 @@
                 "tokenRefreshConfig": {
                     "target": "com.amazonaws.bedrockagentcorecontrol#TokenRefreshConfigType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>"
+                        "smithy.api#documentation": "<p>The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to obtain a new access token.</p>"
                     }
                 },
                 "clientAuthenticationMethod": {
@@ -13764,6 +13772,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Deletes a registry. The registry must contain zero records before it can be deleted. This operation initiates the deletion process asynchronously.</p>",
                 "smithy.api#http": {
                     "code": 202,
@@ -13802,6 +13814,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Deletes a registry record. The record's status transitions to <code>DELETING</code> and the record is removed asynchronously.</p>",
                 "smithy.api#http": {
                     "method": "DELETE",
@@ -21499,6 +21515,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Retrieves information about a specific registry.</p>",
                 "smithy.api#http": {
                     "code": 200,
@@ -21537,6 +21557,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Retrieves information about a specific registry record.</p>",
                 "smithy.api#http": {
                     "method": "GET",
@@ -29003,6 +29027,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Lists all registries in the account. You can optionally filter results by status using the <code>status</code> parameter, or by authorizer type using the <code>authorizerType</code> parameter.</p>",
                 "smithy.api#http": {
                     "code": 200,
@@ -29104,6 +29132,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Lists registry records within a registry. You can optionally filter results using the <code>name</code>, <code>status</code>, and <code>descriptorType</code> parameters. When multiple filters are specified, they are combined using AND logic.</p>",
                 "smithy.api#http": {
                     "method": "GET",
@@ -38229,6 +38261,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Submits a registry record for approval. This transitions the record from <code>DRAFT</code> status to <code>PENDING_APPROVAL</code> status. If the registry has auto-approval enabled, the record is automatically approved.</p>",
                 "smithy.api#http": {
                     "method": "POST",
@@ -39315,7 +39351,7 @@
                 "refreshBeforeExpirySeconds": {
                     "target": "com.amazonaws.bedrockagentcorecontrol#RefreshBeforeExpirySeconds",
                     "traits": {
-                        "smithy.api#documentation": "<p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.</p>",
+                        "smithy.api#documentation": "<p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -43539,6 +43575,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Updates an existing registry. This operation uses PATCH semantics, so you only need to specify the fields you want to change.</p>",
                 "smithy.api#http": {
                     "code": 202,
@@ -43576,6 +43616,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Updates an existing registry record. This operation uses PATCH semantics, so you only need to specify the fields you want to change. The update is processed asynchronously and returns HTTP 202 Accepted.</p>",
                 "smithy.api#http": {
                     "method": "PATCH",
@@ -43786,6 +43830,10 @@
                 }
             ],
             "traits": {
+                "smithy.api#deprecated": {
+                    "message": "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+                    "since": "2026-10-30"
+                },
                 "smithy.api#documentation": "<p>Updates the status of a registry record. Use this operation to approve, reject, or deprecate a registry record.</p>",
                 "smithy.api#http": {
                     "method": "PATCH",
