@@ -1,3 +1,8 @@
+# v1.72.3 (2026-12-22)
+
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.72.2 (2026-12-17)
 
 * **Documentation**: Documentation update - AcquireRole returns an existing role created from the same template, or creates one if none exists.

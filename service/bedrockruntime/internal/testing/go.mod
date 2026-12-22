@@ -3,17 +3,17 @@ module github.com/aws/aws-sdk-go-v2/service/bedrockruntime/internal/testing
 go 1.25
 
 require (
-	github.com/aws/aws-sdk-go-v2 v1.51.1
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.1
-	github.com/aws/aws-sdk-go-v2/service/bedrockruntime v1.66.2
-	github.com/aws/aws-sdk-go-v2/service/internal/eventstreamtesting v1.7.33
+	github.com/aws/aws-sdk-go-v2 v1.51.2
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.2
+	github.com/aws/aws-sdk-go-v2/service/bedrockruntime v1.66.3
+	github.com/aws/aws-sdk-go-v2/service/internal/eventstreamtesting v1.7.34
 	github.com/aws/smithy-go v1.32.0
 )
 
 require (
-	github.com/aws/aws-sdk-go-v2/credentials v1.22.2 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.19 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.19 // indirect
+	github.com/aws/aws-sdk-go-v2/credentials v1.22.3 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.20 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.20 // indirect
 )
 
 replace github.com/aws/aws-sdk-go-v2 => ../../../../

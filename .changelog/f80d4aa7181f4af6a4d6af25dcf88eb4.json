@@ -1,8 +1,0 @@
-{
-    "id": "f80d4aa7-181f-4af6-a4d6-af25dcf88eb4",
-    "type": "feature",
-    "description": "This release adds three new API operations (GetMpaConfiguration, PutMpaConfiguration, and DeleteMpaConfiguration) to manage multi-party approval for an AWS Organizations management account. It also makes AccountId optional in the primary email operations when multi-party approval is enabled.",
-    "modules": [
-        "service/account"
-    ]
-}

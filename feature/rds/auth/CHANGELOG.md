@@ -1,3 +1,8 @@
+# v1.7.21 (2026-12-22)
+
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.7.20 (2026-12-21)
 
 * **Documentation**: Update the developer guide link in the `feature/rds/auth` package documentation.

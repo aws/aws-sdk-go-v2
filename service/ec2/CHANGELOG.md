@@ -1,3 +1,9 @@
+# v1.357.0 (2026-12-22)
+
+* **Feature**: Add nlb to IpamPolicyResourceType.
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.356.1 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

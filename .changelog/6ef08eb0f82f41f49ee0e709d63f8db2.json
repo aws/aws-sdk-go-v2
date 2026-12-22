@@ -1,8 +1,0 @@
-{
-    "id": "6ef08eb0-f82f-41f4-9ee0-e709d63f8db2",
-    "type": "feature",
-    "description": "Multi-party approval now blocks deletion of an approval team while an integrated AWS service still depends on it, and reports which service blocked the request to end customers.",
-    "modules": [
-        "service/mpa"
-    ]
-}

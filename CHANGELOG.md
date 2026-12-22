@@ -1,3 +1,27 @@
+# Release (2026-12-22)
+
+## General Highlights
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/account`: [v1.45.0](service/account/CHANGELOG.md#v1450-2026-12-22)
+  * **Feature**: This release adds three new API operations (GetMpaConfiguration, PutMpaConfiguration, and DeleteMpaConfiguration) to manage multi-party approval for an AWS Organizations management account. It also makes AccountId optional in the primary email operations when multi-party approval is enabled.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcore`: [v1.66.0](service/bedrockagentcore/CHANGELOG.md#v1660-2026-12-22)
+  * **Feature**: Deprecates the legacy Amazon Bedrock AgentCore Registry SearchRegistryRecords operation, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol`: [v1.91.0](service/bedrockagentcorecontrol/CHANGELOG.md#v1910-2026-12-22)
+  * **Feature**: Deprecates the legacy Amazon Bedrock AgentCore Registry operations for registries and registry records, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.225.0](service/connect/CHANGELOG.md#v12250-2026-12-22)
+  * **Feature**: Amazon Connect Customer now offers 14 public APIs to create, manage, and search analytics dashboards and widgets. You can use these APIs to create dashboards and widgets in bulk, keep their definitions consistent across instances, and manage them in your existing CI-CD workflows.
+* `github.com/aws/aws-sdk-go-v2/service/dsql`: [v1.28.0](service/dsql/CHANGELOG.md#v1280-2026-12-22)
+  * **Feature**: Adds support for ephemeral clusters and early-access features in Amazon Aurora DSQL, including creating a cluster on a preview major version. Adds ephemeral, earlyAccess, and versions to CreateCluster requests and to CreateCluster and GetCluster responses.
+* `github.com/aws/aws-sdk-go-v2/service/ec2`: [v1.357.0](service/ec2/CHANGELOG.md#v13570-2026-12-22)
+  * **Feature**: Add nlb to IpamPolicyResourceType.
+* `github.com/aws/aws-sdk-go-v2/service/kms`: [v1.66.0](service/kms/CHANGELOG.md#v1660-2026-12-22)
+  * **Feature**: This release adds support for ML-DSA (Module-Lattice-Based Digital Signature Algorithm) data key pairs with the GenerateDataKeyPair and GenerateDataKeyPairWithoutPlaintext APIs in AWS KMS. ML-DSA, as specified in NIST FIPS 204, is a post-quantum digital signature algorithm.
+* `github.com/aws/aws-sdk-go-v2/service/mpa`: [v1.19.0](service/mpa/CHANGELOG.md#v1190-2026-12-22)
+  * **Feature**: Multi-party approval now blocks deletion of an approval team while an integrated AWS service still depends on it, and reports which service blocked the request to end customers.
+
 # Release (2026-12-21)
 
 ## Module Highlights

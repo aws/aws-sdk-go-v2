@@ -1,8 +1,0 @@
-{
-    "id": "bd56cebe-6c1d-4b83-9409-d7e218a82e83",
-    "type": "feature",
-    "description": "Adds support for ephemeral clusters and early-access features in Amazon Aurora DSQL, including creating a cluster on a preview major version. Adds ephemeral, earlyAccess, and versions to CreateCluster requests and to CreateCluster and GetCluster responses.",
-    "modules": [
-        "service/dsql"
-    ]
-}

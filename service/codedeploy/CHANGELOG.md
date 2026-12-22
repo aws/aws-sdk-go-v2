@@ -1,3 +1,8 @@
+# v1.50.1 (2026-12-22)
+
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.50.0 (2026-12-17)
 
 * **Feature**: Adds support for queuing CodeDeploy deployments when a deployment group already has a deployment in progress.

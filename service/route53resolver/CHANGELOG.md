@@ -1,3 +1,8 @@
+# v1.57.4 (2026-12-22)
+
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.57.3 (2026-12-21)
 
 * **Documentation**: Documentation updates for Route 53 Resolver on Outposts and DNS Firewall AutoAllowlist.

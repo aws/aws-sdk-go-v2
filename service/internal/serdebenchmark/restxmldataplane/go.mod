@@ -3,14 +3,14 @@ module github.com/aws/aws-sdk-go-v2/service/internal/serdebenchmark/restxmldatap
 go 1.25
 
 require (
-	github.com/aws/aws-sdk-go-v2 v1.51.1
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.19
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.19
-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.20
+	github.com/aws/aws-sdk-go-v2 v1.51.2
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.20
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.20
+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.21
 	github.com/aws/smithy-go v1.32.0
 )
 
-require github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.19 // indirect
+require github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.20 // indirect
 
 replace github.com/aws/aws-sdk-go-v2 => ../../../../
 
