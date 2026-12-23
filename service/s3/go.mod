@@ -12,7 +12,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.21
 	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.20
 	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.21.2
-	github.com/aws/smithy-go v1.32.0
+	github.com/aws/smithy-go v1.32.1
 )
 
 replace github.com/aws/aws-sdk-go-v2 => ../../
