@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches security profiles in an Connect Customer instance, with optional
+// Searches security profiles in a Connect Customer instance, with optional
 // filtering.
 //
 // For information about security profiles, see [Security Profiles] in the Connect Customer

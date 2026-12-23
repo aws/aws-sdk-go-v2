@@ -1,0 +1,5 @@
+POST /deleteMpaConfiguration
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__","RequesterComment":"__RequesterComment__"}

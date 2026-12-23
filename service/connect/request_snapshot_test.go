@@ -1520,6 +1520,1725 @@ func TestCheckRequestSnapshot_CreateAgentStatus(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateAnalyticsDashboard(t *testing.T) {
+	input := &CreateAnalyticsDashboardInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Status:      types.AnalyticsDashboardStatus("PUBLISHED"),
+		OwnerId:     ptr.String("__OwnerId__"),
+		DataSegments: []types.AnalyticsDataSegment{
+			{
+				Id: ptr.String("__Id__"),
+				TimeRange: &types.AnalyticsTimeRangeSegment{
+					Start:    ptr.String("__Start__"),
+					End:      ptr.String("__End__"),
+					Timezone: ptr.String("__Timezone__"),
+				},
+				Filters: &types.AnalyticsFilterSearchCriteria{
+					OrConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					AndConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					NumberCondition: &types.AnalyticsNumberFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+						Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+					},
+					StringCondition: &types.AnalyticsStringFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+					},
+					BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+					},
+					MetricCondition: &types.AnalyticsMetricFilterCondition{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+					},
+					TagCondition: &types.AnalyticsTagFilterCondition{
+						ResourceType: ptr.String("__ResourceType__"),
+						Values: []types.AnalyticsTagFilterValue{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+			{
+				Id: ptr.String("__Id__"),
+				TimeRange: &types.AnalyticsTimeRangeSegment{
+					Start:    ptr.String("__Start__"),
+					End:      ptr.String("__End__"),
+					Timezone: ptr.String("__Timezone__"),
+				},
+				Filters: &types.AnalyticsFilterSearchCriteria{
+					OrConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					AndConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					NumberCondition: &types.AnalyticsNumberFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+						Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+					},
+					StringCondition: &types.AnalyticsStringFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+					},
+					BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+					},
+					MetricCondition: &types.AnalyticsMetricFilterCondition{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+					},
+					TagCondition: &types.AnalyticsTagFilterCondition{
+						ResourceType: ptr.String("__ResourceType__"),
+						Values: []types.AnalyticsTagFilterValue{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+		},
+		Filters: &types.AnalyticsFilterSearchCriteria{
+			OrConditions: []types.AnalyticsFilterSearchCriteria{
+				{},
+				{},
+			},
+			AndConditions: []types.AnalyticsFilterSearchCriteria{
+				{},
+				{},
+			},
+			NumberCondition: &types.AnalyticsNumberFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+				Values: []float64{
+					1.0,
+					1.0,
+				},
+				FilterKeyType: ptr.String("__FilterKeyType__"),
+				Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+			},
+			StringCondition: &types.AnalyticsStringFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+				FilterKeyType: ptr.String("__FilterKeyType__"),
+			},
+			BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+			},
+			MetricCondition: &types.AnalyticsMetricFilterCondition{
+				MetricAlias: ptr.String("__MetricAlias__"),
+				Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+				Values: []float64{
+					1.0,
+					1.0,
+				},
+			},
+			TagCondition: &types.AnalyticsTagFilterCondition{
+				ResourceType: ptr.String("__ResourceType__"),
+				Values: []types.AnalyticsTagFilterValue{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		FilterOptions: []types.AnalyticsFilterOption{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		TemplateType:    ptr.String("__TemplateType__"),
+		TemplateVersion: ptr.Int32(1),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		Widgets: []types.AnalyticsDashboardWidget{
+			{
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				Presentation: ptr.String("__Presentation__"),
+				FilterOptions: []types.AnalyticsFilterOption{
+					{
+						Id: ptr.String("__Id__"),
+					},
+					{
+						Id: ptr.String("__Id__"),
+					},
+				},
+				MetricConfiguration: &types.AnalyticsDashboardMetricConfiguration{
+					DataSegments: []types.AnalyticsDataSegment{
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+					},
+					Groupings: []types.AnalyticsWidgetGrouping{
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+					},
+					Metrics: []types.AnalyticsWidgetMetric{
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+					},
+					SortOrder: &types.AnalyticsWidgetSortOrder{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+					DefaultResourceType: ptr.String("__DefaultResourceType__"),
+					Overrides: &types.AnalyticsMetricConfigurationOverrides{
+						SortOrder: &types.AnalyticsWidgetSortOrder{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+						},
+						Filters: &types.AnalyticsFilterSearchCriteria{
+							OrConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							AndConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							NumberCondition: &types.AnalyticsNumberFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+								Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							StringCondition: &types.AnalyticsStringFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+								Values: []string{
+									"__Member__",
+									"__Member__",
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+							},
+							BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+							},
+							MetricCondition: &types.AnalyticsMetricFilterCondition{
+								MetricAlias: ptr.String("__MetricAlias__"),
+								Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+							},
+							TagCondition: &types.AnalyticsTagFilterCondition{
+								ResourceType: ptr.String("__ResourceType__"),
+								Values: []types.AnalyticsTagFilterValue{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				TemplateType:    ptr.String("__TemplateType__"),
+				TemplateVersion: ptr.Int32(1),
+				RefId:           ptr.String("__RefId__"),
+				Overrides:       ptr.String("__Overrides__"),
+			},
+			{
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				Presentation: ptr.String("__Presentation__"),
+				FilterOptions: []types.AnalyticsFilterOption{
+					{
+						Id: ptr.String("__Id__"),
+					},
+					{
+						Id: ptr.String("__Id__"),
+					},
+				},
+				MetricConfiguration: &types.AnalyticsDashboardMetricConfiguration{
+					DataSegments: []types.AnalyticsDataSegment{
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+					},
+					Groupings: []types.AnalyticsWidgetGrouping{
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+					},
+					Metrics: []types.AnalyticsWidgetMetric{
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+					},
+					SortOrder: &types.AnalyticsWidgetSortOrder{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+					DefaultResourceType: ptr.String("__DefaultResourceType__"),
+					Overrides: &types.AnalyticsMetricConfigurationOverrides{
+						SortOrder: &types.AnalyticsWidgetSortOrder{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+						},
+						Filters: &types.AnalyticsFilterSearchCriteria{
+							OrConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							AndConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							NumberCondition: &types.AnalyticsNumberFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+								Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							StringCondition: &types.AnalyticsStringFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+								Values: []string{
+									"__Member__",
+									"__Member__",
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+							},
+							BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+							},
+							MetricCondition: &types.AnalyticsMetricFilterCondition{
+								MetricAlias: ptr.String("__MetricAlias__"),
+								Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+							},
+							TagCondition: &types.AnalyticsTagFilterCondition{
+								ResourceType: ptr.String("__ResourceType__"),
+								Values: []types.AnalyticsTagFilterValue{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				TemplateType:    ptr.String("__TemplateType__"),
+				TemplateVersion: ptr.Int32(1),
+				RefId:           ptr.String("__RefId__"),
+				Overrides:       ptr.String("__Overrides__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateAnalyticsDashboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateAnalyticsDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateAnalyticsWidget(t *testing.T) {
+	input := &CreateAnalyticsWidgetInput{
+		InstanceId:   ptr.String("__InstanceId__"),
+		Name:         ptr.String("__Name__"),
+		Description:  ptr.String("__Description__"),
+		Status:       types.AnalyticsWidgetStatus("PUBLISHED"),
+		Presentation: ptr.String("__Presentation__"),
+		MetricConfiguration: &types.AnalyticsWidgetMetricConfiguration{
+			Metrics: []types.AnalyticsWidgetMetric{
+				{
+					MetricDefinition: &types.AnalyticsMetricDefinition{
+						MetricId:         ptr.String("__MetricId__"),
+						MetricExpression: ptr.String("__MetricExpression__"),
+						MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+						},
+						SegmentId: ptr.String("__SegmentId__"),
+						Alias:     ptr.String("__Alias__"),
+						MetricFilters: []types.MetricFilterV2{
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+						},
+						Thresholds: []types.MetricThreshold{
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+						},
+					},
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+					Overrides: &types.AnalyticsWidgetMetricOverrides{
+						Name: ptr.String("__Name__"),
+					},
+					Visibility: ptr.String("__Visibility__"),
+				},
+				{
+					MetricDefinition: &types.AnalyticsMetricDefinition{
+						MetricId:         ptr.String("__MetricId__"),
+						MetricExpression: ptr.String("__MetricExpression__"),
+						MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+						},
+						SegmentId: ptr.String("__SegmentId__"),
+						Alias:     ptr.String("__Alias__"),
+						MetricFilters: []types.MetricFilterV2{
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+						},
+						Thresholds: []types.MetricThreshold{
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+						},
+					},
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+					Overrides: &types.AnalyticsWidgetMetricOverrides{
+						Name: ptr.String("__Name__"),
+					},
+					Visibility: ptr.String("__Visibility__"),
+				},
+			},
+			DataSegments: []types.AnalyticsDataSegment{
+				{
+					Id: ptr.String("__Id__"),
+					TimeRange: &types.AnalyticsTimeRangeSegment{
+						Start:    ptr.String("__Start__"),
+						End:      ptr.String("__End__"),
+						Timezone: ptr.String("__Timezone__"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+				{
+					Id: ptr.String("__Id__"),
+					TimeRange: &types.AnalyticsTimeRangeSegment{
+						Start:    ptr.String("__Start__"),
+						End:      ptr.String("__End__"),
+						Timezone: ptr.String("__Timezone__"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			Groupings: []types.AnalyticsWidgetGrouping{
+				{
+					Id:                ptr.String("__Id__"),
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+				},
+				{
+					Id:                ptr.String("__Id__"),
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+				},
+			},
+			SortOrder: &types.AnalyticsWidgetSortOrder{
+				MetricAlias: ptr.String("__MetricAlias__"),
+				Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+			},
+			Filters: &types.AnalyticsFilterSearchCriteria{
+				OrConditions: []types.AnalyticsFilterSearchCriteria{
+					{},
+					{},
+				},
+				AndConditions: []types.AnalyticsFilterSearchCriteria{
+					{},
+					{},
+				},
+				NumberCondition: &types.AnalyticsNumberFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+					Values: []float64{
+						1.0,
+						1.0,
+					},
+					FilterKeyType: ptr.String("__FilterKeyType__"),
+					Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+				},
+				StringCondition: &types.AnalyticsStringFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					FilterKeyType: ptr.String("__FilterKeyType__"),
+				},
+				BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+				},
+				MetricCondition: &types.AnalyticsMetricFilterCondition{
+					MetricAlias: ptr.String("__MetricAlias__"),
+					Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+					Values: []float64{
+						1.0,
+						1.0,
+					},
+				},
+				TagCondition: &types.AnalyticsTagFilterCondition{
+					ResourceType: ptr.String("__ResourceType__"),
+					Values: []types.AnalyticsTagFilterValue{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+			DefaultResourceType: ptr.String("__DefaultResourceType__"),
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		TemplateType:    ptr.String("__TemplateType__"),
+		TemplateVersion: ptr.Int32(1),
+		ClientToken:     ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateAnalyticsWidget(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateAnalyticsWidget"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateAttachedFile(t *testing.T) {
 	input := &CreateAttachedFileInput{
 		ClientToken:           ptr.String("__ClientToken__"),
@@ -4869,6 +6588,62 @@ func TestCheckRequestSnapshot_DeleteAllEntitySessions(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteAnalyticsDashboard(t *testing.T) {
+	input := &DeleteAnalyticsDashboardInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		DashboardId: ptr.String("__DashboardId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAnalyticsDashboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAnalyticsDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteAnalyticsWidget(t *testing.T) {
+	input := &DeleteAnalyticsWidgetInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		WidgetId:   ptr.String("__WidgetId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAnalyticsWidget(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAnalyticsWidget"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteAttachedFile(t *testing.T) {
 	input := &DeleteAttachedFileInput{
 		InstanceId:            ptr.String("__InstanceId__"),
@@ -6057,6 +7832,62 @@ func TestCheckRequestSnapshot_DescribeAgentStatus(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeAgentStatus"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeAnalyticsDashboard(t *testing.T) {
+	input := &DescribeAnalyticsDashboardInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		DashboardId: ptr.String("__DashboardId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeAnalyticsDashboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeAnalyticsDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeAnalyticsWidget(t *testing.T) {
+	input := &DescribeAnalyticsWidgetInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		WidgetId:   ptr.String("__WidgetId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeAnalyticsWidget(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeAnalyticsWidget"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -8543,6 +10374,36 @@ func TestCheckRequestSnapshot_ListAgentStatuses(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListAnalyticsDashboards(t *testing.T) {
+	input := &ListAnalyticsDashboardsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		Type:       types.AnalyticsDashboardType("CUSTOMER_MANAGED"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAnalyticsDashboards(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAnalyticsDashboards"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListAnalyticsDataAssociations(t *testing.T) {
 	input := &ListAnalyticsDataAssociationsInput{
 		InstanceId: ptr.String("__InstanceId__"),
@@ -8598,6 +10459,36 @@ func TestCheckRequestSnapshot_ListAnalyticsDataLakeDataSets(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAnalyticsDataLakeDataSets"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListAnalyticsWidgets(t *testing.T) {
+	input := &ListAnalyticsWidgetsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		Type:       types.AnalyticsWidgetType("CUSTOMER_MANAGED"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAnalyticsWidgets(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAnalyticsWidgets"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -11160,6 +13051,186 @@ func TestCheckRequestSnapshot_SearchAgentStatuses(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchAgentStatuses"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_SearchAnalyticsDashboards(t *testing.T) {
+	input := &SearchAnalyticsDashboardsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+		SearchFilter: &types.AnalyticsDashboardSearchFilter{
+			TagFilter: &types.ControlPlaneTagFilter{
+				OrConditions: [][]types.TagCondition{
+					{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+					{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+				},
+				AndConditions: []types.TagCondition{
+					{
+						TagKey:   ptr.String("__TagKey__"),
+						TagValue: ptr.String("__TagValue__"),
+					},
+					{
+						TagKey:   ptr.String("__TagKey__"),
+						TagValue: ptr.String("__TagValue__"),
+					},
+				},
+				TagCondition: &types.TagCondition{
+					TagKey:   ptr.String("__TagKey__"),
+					TagValue: ptr.String("__TagValue__"),
+				},
+			},
+		},
+		SearchCriteria: &types.AnalyticsDashboardSearchCriteria{
+			OrConditions: []types.AnalyticsDashboardSearchCriteria{
+				{},
+				{},
+			},
+			AndConditions: []types.AnalyticsDashboardSearchCriteria{
+				{},
+				{},
+			},
+			StringCondition: &types.StringCondition{
+				FieldName:      ptr.String("__FieldName__"),
+				Value:          ptr.String("__Value__"),
+				ComparisonType: types.StringComparisonType("STARTS_WITH"),
+			},
+			DateTimeCondition: &types.DateTimeCondition{
+				FieldName:      ptr.String("__FieldName__"),
+				MinValue:       ptr.String("__MinValue__"),
+				MaxValue:       ptr.String("__MaxValue__"),
+				ComparisonType: types.DateTimeComparisonType("GREATER_THAN"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SearchAnalyticsDashboards(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchAnalyticsDashboards"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_SearchAnalyticsWidgets(t *testing.T) {
+	input := &SearchAnalyticsWidgetsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+		SearchFilter: &types.AnalyticsWidgetSearchFilter{
+			TagFilter: &types.ControlPlaneTagFilter{
+				OrConditions: [][]types.TagCondition{
+					{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+					{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+				},
+				AndConditions: []types.TagCondition{
+					{
+						TagKey:   ptr.String("__TagKey__"),
+						TagValue: ptr.String("__TagValue__"),
+					},
+					{
+						TagKey:   ptr.String("__TagKey__"),
+						TagValue: ptr.String("__TagValue__"),
+					},
+				},
+				TagCondition: &types.TagCondition{
+					TagKey:   ptr.String("__TagKey__"),
+					TagValue: ptr.String("__TagValue__"),
+				},
+			},
+		},
+		SearchCriteria: &types.AnalyticsWidgetSearchCriteria{
+			OrConditions: []types.AnalyticsWidgetSearchCriteria{
+				{},
+				{},
+			},
+			AndConditions: []types.AnalyticsWidgetSearchCriteria{
+				{},
+				{},
+			},
+			StringCondition: &types.StringCondition{
+				FieldName:      ptr.String("__FieldName__"),
+				Value:          ptr.String("__Value__"),
+				ComparisonType: types.StringComparisonType("STARTS_WITH"),
+			},
+			DateTimeCondition: &types.DateTimeCondition{
+				FieldName:      ptr.String("__FieldName__"),
+				MinValue:       ptr.String("__MinValue__"),
+				MaxValue:       ptr.String("__MaxValue__"),
+				ComparisonType: types.DateTimeComparisonType("GREATER_THAN"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SearchAnalyticsWidgets(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchAnalyticsWidgets"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -15261,6 +17332,1775 @@ func TestCheckRequestSnapshot_UpdateAgentStatus(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAgentStatus"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateAnalyticsDashboardContent(t *testing.T) {
+	input := &UpdateAnalyticsDashboardContentInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		DashboardId: ptr.String("__DashboardId__"),
+		DataSegments: []types.AnalyticsDataSegment{
+			{
+				Id: ptr.String("__Id__"),
+				TimeRange: &types.AnalyticsTimeRangeSegment{
+					Start:    ptr.String("__Start__"),
+					End:      ptr.String("__End__"),
+					Timezone: ptr.String("__Timezone__"),
+				},
+				Filters: &types.AnalyticsFilterSearchCriteria{
+					OrConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					AndConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					NumberCondition: &types.AnalyticsNumberFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+						Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+					},
+					StringCondition: &types.AnalyticsStringFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+					},
+					BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+					},
+					MetricCondition: &types.AnalyticsMetricFilterCondition{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+					},
+					TagCondition: &types.AnalyticsTagFilterCondition{
+						ResourceType: ptr.String("__ResourceType__"),
+						Values: []types.AnalyticsTagFilterValue{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+			{
+				Id: ptr.String("__Id__"),
+				TimeRange: &types.AnalyticsTimeRangeSegment{
+					Start:    ptr.String("__Start__"),
+					End:      ptr.String("__End__"),
+					Timezone: ptr.String("__Timezone__"),
+				},
+				Filters: &types.AnalyticsFilterSearchCriteria{
+					OrConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					AndConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					NumberCondition: &types.AnalyticsNumberFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+						Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+					},
+					StringCondition: &types.AnalyticsStringFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+					},
+					BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+					},
+					MetricCondition: &types.AnalyticsMetricFilterCondition{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+					},
+					TagCondition: &types.AnalyticsTagFilterCondition{
+						ResourceType: ptr.String("__ResourceType__"),
+						Values: []types.AnalyticsTagFilterValue{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+		},
+		Filters: &types.AnalyticsFilterSearchCriteria{
+			OrConditions: []types.AnalyticsFilterSearchCriteria{
+				{},
+				{},
+			},
+			AndConditions: []types.AnalyticsFilterSearchCriteria{
+				{},
+				{},
+			},
+			NumberCondition: &types.AnalyticsNumberFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+				Values: []float64{
+					1.0,
+					1.0,
+				},
+				FilterKeyType: ptr.String("__FilterKeyType__"),
+				Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+			},
+			StringCondition: &types.AnalyticsStringFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+				FilterKeyType: ptr.String("__FilterKeyType__"),
+			},
+			BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+			},
+			MetricCondition: &types.AnalyticsMetricFilterCondition{
+				MetricAlias: ptr.String("__MetricAlias__"),
+				Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+				Values: []float64{
+					1.0,
+					1.0,
+				},
+			},
+			TagCondition: &types.AnalyticsTagFilterCondition{
+				ResourceType: ptr.String("__ResourceType__"),
+				Values: []types.AnalyticsTagFilterValue{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		FilterOptions: []types.AnalyticsFilterOption{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		TemplateType:    ptr.String("__TemplateType__"),
+		TemplateVersion: ptr.Int32(1),
+		Widgets: []types.AnalyticsDashboardWidget{
+			{
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				Presentation: ptr.String("__Presentation__"),
+				FilterOptions: []types.AnalyticsFilterOption{
+					{
+						Id: ptr.String("__Id__"),
+					},
+					{
+						Id: ptr.String("__Id__"),
+					},
+				},
+				MetricConfiguration: &types.AnalyticsDashboardMetricConfiguration{
+					DataSegments: []types.AnalyticsDataSegment{
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+					},
+					Groupings: []types.AnalyticsWidgetGrouping{
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+					},
+					Metrics: []types.AnalyticsWidgetMetric{
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+					},
+					SortOrder: &types.AnalyticsWidgetSortOrder{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+					DefaultResourceType: ptr.String("__DefaultResourceType__"),
+					Overrides: &types.AnalyticsMetricConfigurationOverrides{
+						SortOrder: &types.AnalyticsWidgetSortOrder{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+						},
+						Filters: &types.AnalyticsFilterSearchCriteria{
+							OrConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							AndConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							NumberCondition: &types.AnalyticsNumberFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+								Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							StringCondition: &types.AnalyticsStringFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+								Values: []string{
+									"__Member__",
+									"__Member__",
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+							},
+							BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+							},
+							MetricCondition: &types.AnalyticsMetricFilterCondition{
+								MetricAlias: ptr.String("__MetricAlias__"),
+								Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+							},
+							TagCondition: &types.AnalyticsTagFilterCondition{
+								ResourceType: ptr.String("__ResourceType__"),
+								Values: []types.AnalyticsTagFilterValue{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				TemplateType:    ptr.String("__TemplateType__"),
+				TemplateVersion: ptr.Int32(1),
+				RefId:           ptr.String("__RefId__"),
+				Overrides:       ptr.String("__Overrides__"),
+			},
+			{
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				Presentation: ptr.String("__Presentation__"),
+				FilterOptions: []types.AnalyticsFilterOption{
+					{
+						Id: ptr.String("__Id__"),
+					},
+					{
+						Id: ptr.String("__Id__"),
+					},
+				},
+				MetricConfiguration: &types.AnalyticsDashboardMetricConfiguration{
+					DataSegments: []types.AnalyticsDataSegment{
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+					},
+					Groupings: []types.AnalyticsWidgetGrouping{
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+					},
+					Metrics: []types.AnalyticsWidgetMetric{
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+					},
+					SortOrder: &types.AnalyticsWidgetSortOrder{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+					DefaultResourceType: ptr.String("__DefaultResourceType__"),
+					Overrides: &types.AnalyticsMetricConfigurationOverrides{
+						SortOrder: &types.AnalyticsWidgetSortOrder{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+						},
+						Filters: &types.AnalyticsFilterSearchCriteria{
+							OrConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							AndConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							NumberCondition: &types.AnalyticsNumberFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+								Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							StringCondition: &types.AnalyticsStringFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+								Values: []string{
+									"__Member__",
+									"__Member__",
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+							},
+							BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+							},
+							MetricCondition: &types.AnalyticsMetricFilterCondition{
+								MetricAlias: ptr.String("__MetricAlias__"),
+								Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+							},
+							TagCondition: &types.AnalyticsTagFilterCondition{
+								ResourceType: ptr.String("__ResourceType__"),
+								Values: []types.AnalyticsTagFilterValue{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				TemplateType:    ptr.String("__TemplateType__"),
+				TemplateVersion: ptr.Int32(1),
+				RefId:           ptr.String("__RefId__"),
+				Overrides:       ptr.String("__Overrides__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAnalyticsDashboardContent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAnalyticsDashboardContent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateAnalyticsDashboardMetadata(t *testing.T) {
+	input := &UpdateAnalyticsDashboardMetadataInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		DashboardId: ptr.String("__DashboardId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Status:      types.AnalyticsDashboardStatus("PUBLISHED"),
+		OwnerId:     ptr.String("__OwnerId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAnalyticsDashboardMetadata(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAnalyticsDashboardMetadata"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateAnalyticsWidgetContent(t *testing.T) {
+	input := &UpdateAnalyticsWidgetContentInput{
+		InstanceId:   ptr.String("__InstanceId__"),
+		WidgetId:     ptr.String("__WidgetId__"),
+		Presentation: ptr.String("__Presentation__"),
+		MetricConfiguration: &types.AnalyticsWidgetMetricConfiguration{
+			Metrics: []types.AnalyticsWidgetMetric{
+				{
+					MetricDefinition: &types.AnalyticsMetricDefinition{
+						MetricId:         ptr.String("__MetricId__"),
+						MetricExpression: ptr.String("__MetricExpression__"),
+						MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+						},
+						SegmentId: ptr.String("__SegmentId__"),
+						Alias:     ptr.String("__Alias__"),
+						MetricFilters: []types.MetricFilterV2{
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+						},
+						Thresholds: []types.MetricThreshold{
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+						},
+					},
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+					Overrides: &types.AnalyticsWidgetMetricOverrides{
+						Name: ptr.String("__Name__"),
+					},
+					Visibility: ptr.String("__Visibility__"),
+				},
+				{
+					MetricDefinition: &types.AnalyticsMetricDefinition{
+						MetricId:         ptr.String("__MetricId__"),
+						MetricExpression: ptr.String("__MetricExpression__"),
+						MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+						},
+						SegmentId: ptr.String("__SegmentId__"),
+						Alias:     ptr.String("__Alias__"),
+						MetricFilters: []types.MetricFilterV2{
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+						},
+						Thresholds: []types.MetricThreshold{
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+						},
+					},
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+					Overrides: &types.AnalyticsWidgetMetricOverrides{
+						Name: ptr.String("__Name__"),
+					},
+					Visibility: ptr.String("__Visibility__"),
+				},
+			},
+			DataSegments: []types.AnalyticsDataSegment{
+				{
+					Id: ptr.String("__Id__"),
+					TimeRange: &types.AnalyticsTimeRangeSegment{
+						Start:    ptr.String("__Start__"),
+						End:      ptr.String("__End__"),
+						Timezone: ptr.String("__Timezone__"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+				{
+					Id: ptr.String("__Id__"),
+					TimeRange: &types.AnalyticsTimeRangeSegment{
+						Start:    ptr.String("__Start__"),
+						End:      ptr.String("__End__"),
+						Timezone: ptr.String("__Timezone__"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			Groupings: []types.AnalyticsWidgetGrouping{
+				{
+					Id:                ptr.String("__Id__"),
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+				},
+				{
+					Id:                ptr.String("__Id__"),
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+				},
+			},
+			SortOrder: &types.AnalyticsWidgetSortOrder{
+				MetricAlias: ptr.String("__MetricAlias__"),
+				Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+			},
+			Filters: &types.AnalyticsFilterSearchCriteria{
+				OrConditions: []types.AnalyticsFilterSearchCriteria{
+					{},
+					{},
+				},
+				AndConditions: []types.AnalyticsFilterSearchCriteria{
+					{},
+					{},
+				},
+				NumberCondition: &types.AnalyticsNumberFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+					Values: []float64{
+						1.0,
+						1.0,
+					},
+					FilterKeyType: ptr.String("__FilterKeyType__"),
+					Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+				},
+				StringCondition: &types.AnalyticsStringFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					FilterKeyType: ptr.String("__FilterKeyType__"),
+				},
+				BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+				},
+				MetricCondition: &types.AnalyticsMetricFilterCondition{
+					MetricAlias: ptr.String("__MetricAlias__"),
+					Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+					Values: []float64{
+						1.0,
+						1.0,
+					},
+				},
+				TagCondition: &types.AnalyticsTagFilterCondition{
+					ResourceType: ptr.String("__ResourceType__"),
+					Values: []types.AnalyticsTagFilterValue{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+			DefaultResourceType: ptr.String("__DefaultResourceType__"),
+		},
+		TemplateType:    ptr.String("__TemplateType__"),
+		TemplateVersion: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAnalyticsWidgetContent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAnalyticsWidgetContent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateAnalyticsWidgetMetadata(t *testing.T) {
+	input := &UpdateAnalyticsWidgetMetadataInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		WidgetId:    ptr.String("__WidgetId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Status:      types.AnalyticsWidgetStatus("PUBLISHED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAnalyticsWidgetMetadata(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAnalyticsWidgetMetadata"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -20850,6 +24690,1725 @@ func TestUpdateRequestSnapshot_CreateAgentStatus(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateAnalyticsDashboard(t *testing.T) {
+	input := &CreateAnalyticsDashboardInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Status:      types.AnalyticsDashboardStatus("PUBLISHED"),
+		OwnerId:     ptr.String("__OwnerId__"),
+		DataSegments: []types.AnalyticsDataSegment{
+			{
+				Id: ptr.String("__Id__"),
+				TimeRange: &types.AnalyticsTimeRangeSegment{
+					Start:    ptr.String("__Start__"),
+					End:      ptr.String("__End__"),
+					Timezone: ptr.String("__Timezone__"),
+				},
+				Filters: &types.AnalyticsFilterSearchCriteria{
+					OrConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					AndConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					NumberCondition: &types.AnalyticsNumberFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+						Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+					},
+					StringCondition: &types.AnalyticsStringFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+					},
+					BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+					},
+					MetricCondition: &types.AnalyticsMetricFilterCondition{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+					},
+					TagCondition: &types.AnalyticsTagFilterCondition{
+						ResourceType: ptr.String("__ResourceType__"),
+						Values: []types.AnalyticsTagFilterValue{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+			{
+				Id: ptr.String("__Id__"),
+				TimeRange: &types.AnalyticsTimeRangeSegment{
+					Start:    ptr.String("__Start__"),
+					End:      ptr.String("__End__"),
+					Timezone: ptr.String("__Timezone__"),
+				},
+				Filters: &types.AnalyticsFilterSearchCriteria{
+					OrConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					AndConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					NumberCondition: &types.AnalyticsNumberFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+						Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+					},
+					StringCondition: &types.AnalyticsStringFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+					},
+					BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+					},
+					MetricCondition: &types.AnalyticsMetricFilterCondition{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+					},
+					TagCondition: &types.AnalyticsTagFilterCondition{
+						ResourceType: ptr.String("__ResourceType__"),
+						Values: []types.AnalyticsTagFilterValue{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+		},
+		Filters: &types.AnalyticsFilterSearchCriteria{
+			OrConditions: []types.AnalyticsFilterSearchCriteria{
+				{},
+				{},
+			},
+			AndConditions: []types.AnalyticsFilterSearchCriteria{
+				{},
+				{},
+			},
+			NumberCondition: &types.AnalyticsNumberFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+				Values: []float64{
+					1.0,
+					1.0,
+				},
+				FilterKeyType: ptr.String("__FilterKeyType__"),
+				Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+			},
+			StringCondition: &types.AnalyticsStringFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+				FilterKeyType: ptr.String("__FilterKeyType__"),
+			},
+			BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+			},
+			MetricCondition: &types.AnalyticsMetricFilterCondition{
+				MetricAlias: ptr.String("__MetricAlias__"),
+				Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+				Values: []float64{
+					1.0,
+					1.0,
+				},
+			},
+			TagCondition: &types.AnalyticsTagFilterCondition{
+				ResourceType: ptr.String("__ResourceType__"),
+				Values: []types.AnalyticsTagFilterValue{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		FilterOptions: []types.AnalyticsFilterOption{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		TemplateType:    ptr.String("__TemplateType__"),
+		TemplateVersion: ptr.Int32(1),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		Widgets: []types.AnalyticsDashboardWidget{
+			{
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				Presentation: ptr.String("__Presentation__"),
+				FilterOptions: []types.AnalyticsFilterOption{
+					{
+						Id: ptr.String("__Id__"),
+					},
+					{
+						Id: ptr.String("__Id__"),
+					},
+				},
+				MetricConfiguration: &types.AnalyticsDashboardMetricConfiguration{
+					DataSegments: []types.AnalyticsDataSegment{
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+					},
+					Groupings: []types.AnalyticsWidgetGrouping{
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+					},
+					Metrics: []types.AnalyticsWidgetMetric{
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+					},
+					SortOrder: &types.AnalyticsWidgetSortOrder{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+					DefaultResourceType: ptr.String("__DefaultResourceType__"),
+					Overrides: &types.AnalyticsMetricConfigurationOverrides{
+						SortOrder: &types.AnalyticsWidgetSortOrder{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+						},
+						Filters: &types.AnalyticsFilterSearchCriteria{
+							OrConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							AndConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							NumberCondition: &types.AnalyticsNumberFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+								Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							StringCondition: &types.AnalyticsStringFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+								Values: []string{
+									"__Member__",
+									"__Member__",
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+							},
+							BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+							},
+							MetricCondition: &types.AnalyticsMetricFilterCondition{
+								MetricAlias: ptr.String("__MetricAlias__"),
+								Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+							},
+							TagCondition: &types.AnalyticsTagFilterCondition{
+								ResourceType: ptr.String("__ResourceType__"),
+								Values: []types.AnalyticsTagFilterValue{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				TemplateType:    ptr.String("__TemplateType__"),
+				TemplateVersion: ptr.Int32(1),
+				RefId:           ptr.String("__RefId__"),
+				Overrides:       ptr.String("__Overrides__"),
+			},
+			{
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				Presentation: ptr.String("__Presentation__"),
+				FilterOptions: []types.AnalyticsFilterOption{
+					{
+						Id: ptr.String("__Id__"),
+					},
+					{
+						Id: ptr.String("__Id__"),
+					},
+				},
+				MetricConfiguration: &types.AnalyticsDashboardMetricConfiguration{
+					DataSegments: []types.AnalyticsDataSegment{
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+					},
+					Groupings: []types.AnalyticsWidgetGrouping{
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+					},
+					Metrics: []types.AnalyticsWidgetMetric{
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+					},
+					SortOrder: &types.AnalyticsWidgetSortOrder{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+					DefaultResourceType: ptr.String("__DefaultResourceType__"),
+					Overrides: &types.AnalyticsMetricConfigurationOverrides{
+						SortOrder: &types.AnalyticsWidgetSortOrder{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+						},
+						Filters: &types.AnalyticsFilterSearchCriteria{
+							OrConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							AndConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							NumberCondition: &types.AnalyticsNumberFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+								Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							StringCondition: &types.AnalyticsStringFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+								Values: []string{
+									"__Member__",
+									"__Member__",
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+							},
+							BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+							},
+							MetricCondition: &types.AnalyticsMetricFilterCondition{
+								MetricAlias: ptr.String("__MetricAlias__"),
+								Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+							},
+							TagCondition: &types.AnalyticsTagFilterCondition{
+								ResourceType: ptr.String("__ResourceType__"),
+								Values: []types.AnalyticsTagFilterValue{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				TemplateType:    ptr.String("__TemplateType__"),
+				TemplateVersion: ptr.Int32(1),
+				RefId:           ptr.String("__RefId__"),
+				Overrides:       ptr.String("__Overrides__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateAnalyticsDashboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateAnalyticsDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateAnalyticsWidget(t *testing.T) {
+	input := &CreateAnalyticsWidgetInput{
+		InstanceId:   ptr.String("__InstanceId__"),
+		Name:         ptr.String("__Name__"),
+		Description:  ptr.String("__Description__"),
+		Status:       types.AnalyticsWidgetStatus("PUBLISHED"),
+		Presentation: ptr.String("__Presentation__"),
+		MetricConfiguration: &types.AnalyticsWidgetMetricConfiguration{
+			Metrics: []types.AnalyticsWidgetMetric{
+				{
+					MetricDefinition: &types.AnalyticsMetricDefinition{
+						MetricId:         ptr.String("__MetricId__"),
+						MetricExpression: ptr.String("__MetricExpression__"),
+						MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+						},
+						SegmentId: ptr.String("__SegmentId__"),
+						Alias:     ptr.String("__Alias__"),
+						MetricFilters: []types.MetricFilterV2{
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+						},
+						Thresholds: []types.MetricThreshold{
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+						},
+					},
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+					Overrides: &types.AnalyticsWidgetMetricOverrides{
+						Name: ptr.String("__Name__"),
+					},
+					Visibility: ptr.String("__Visibility__"),
+				},
+				{
+					MetricDefinition: &types.AnalyticsMetricDefinition{
+						MetricId:         ptr.String("__MetricId__"),
+						MetricExpression: ptr.String("__MetricExpression__"),
+						MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+						},
+						SegmentId: ptr.String("__SegmentId__"),
+						Alias:     ptr.String("__Alias__"),
+						MetricFilters: []types.MetricFilterV2{
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+						},
+						Thresholds: []types.MetricThreshold{
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+						},
+					},
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+					Overrides: &types.AnalyticsWidgetMetricOverrides{
+						Name: ptr.String("__Name__"),
+					},
+					Visibility: ptr.String("__Visibility__"),
+				},
+			},
+			DataSegments: []types.AnalyticsDataSegment{
+				{
+					Id: ptr.String("__Id__"),
+					TimeRange: &types.AnalyticsTimeRangeSegment{
+						Start:    ptr.String("__Start__"),
+						End:      ptr.String("__End__"),
+						Timezone: ptr.String("__Timezone__"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+				{
+					Id: ptr.String("__Id__"),
+					TimeRange: &types.AnalyticsTimeRangeSegment{
+						Start:    ptr.String("__Start__"),
+						End:      ptr.String("__End__"),
+						Timezone: ptr.String("__Timezone__"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			Groupings: []types.AnalyticsWidgetGrouping{
+				{
+					Id:                ptr.String("__Id__"),
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+				},
+				{
+					Id:                ptr.String("__Id__"),
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+				},
+			},
+			SortOrder: &types.AnalyticsWidgetSortOrder{
+				MetricAlias: ptr.String("__MetricAlias__"),
+				Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+			},
+			Filters: &types.AnalyticsFilterSearchCriteria{
+				OrConditions: []types.AnalyticsFilterSearchCriteria{
+					{},
+					{},
+				},
+				AndConditions: []types.AnalyticsFilterSearchCriteria{
+					{},
+					{},
+				},
+				NumberCondition: &types.AnalyticsNumberFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+					Values: []float64{
+						1.0,
+						1.0,
+					},
+					FilterKeyType: ptr.String("__FilterKeyType__"),
+					Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+				},
+				StringCondition: &types.AnalyticsStringFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					FilterKeyType: ptr.String("__FilterKeyType__"),
+				},
+				BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+				},
+				MetricCondition: &types.AnalyticsMetricFilterCondition{
+					MetricAlias: ptr.String("__MetricAlias__"),
+					Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+					Values: []float64{
+						1.0,
+						1.0,
+					},
+				},
+				TagCondition: &types.AnalyticsTagFilterCondition{
+					ResourceType: ptr.String("__ResourceType__"),
+					Values: []types.AnalyticsTagFilterValue{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+			DefaultResourceType: ptr.String("__DefaultResourceType__"),
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		TemplateType:    ptr.String("__TemplateType__"),
+		TemplateVersion: ptr.Int32(1),
+		ClientToken:     ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateAnalyticsWidget(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateAnalyticsWidget"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateAttachedFile(t *testing.T) {
 	input := &CreateAttachedFileInput{
 		ClientToken:           ptr.String("__ClientToken__"),
@@ -24199,6 +29758,62 @@ func TestUpdateRequestSnapshot_DeleteAllEntitySessions(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteAnalyticsDashboard(t *testing.T) {
+	input := &DeleteAnalyticsDashboardInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		DashboardId: ptr.String("__DashboardId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAnalyticsDashboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAnalyticsDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteAnalyticsWidget(t *testing.T) {
+	input := &DeleteAnalyticsWidgetInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		WidgetId:   ptr.String("__WidgetId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAnalyticsWidget(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAnalyticsWidget"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteAttachedFile(t *testing.T) {
 	input := &DeleteAttachedFileInput{
 		InstanceId:            ptr.String("__InstanceId__"),
@@ -25387,6 +31002,62 @@ func TestUpdateRequestSnapshot_DescribeAgentStatus(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeAgentStatus"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeAnalyticsDashboard(t *testing.T) {
+	input := &DescribeAnalyticsDashboardInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		DashboardId: ptr.String("__DashboardId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeAnalyticsDashboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeAnalyticsDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeAnalyticsWidget(t *testing.T) {
+	input := &DescribeAnalyticsWidgetInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		WidgetId:   ptr.String("__WidgetId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeAnalyticsWidget(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeAnalyticsWidget"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -27873,6 +33544,36 @@ func TestUpdateRequestSnapshot_ListAgentStatuses(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListAnalyticsDashboards(t *testing.T) {
+	input := &ListAnalyticsDashboardsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		Type:       types.AnalyticsDashboardType("CUSTOMER_MANAGED"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAnalyticsDashboards(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAnalyticsDashboards"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListAnalyticsDataAssociations(t *testing.T) {
 	input := &ListAnalyticsDataAssociationsInput{
 		InstanceId: ptr.String("__InstanceId__"),
@@ -27928,6 +33629,36 @@ func TestUpdateRequestSnapshot_ListAnalyticsDataLakeDataSets(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAnalyticsDataLakeDataSets"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListAnalyticsWidgets(t *testing.T) {
+	input := &ListAnalyticsWidgetsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		Type:       types.AnalyticsWidgetType("CUSTOMER_MANAGED"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAnalyticsWidgets(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAnalyticsWidgets"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -30490,6 +36221,186 @@ func TestUpdateRequestSnapshot_SearchAgentStatuses(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchAgentStatuses"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_SearchAnalyticsDashboards(t *testing.T) {
+	input := &SearchAnalyticsDashboardsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+		SearchFilter: &types.AnalyticsDashboardSearchFilter{
+			TagFilter: &types.ControlPlaneTagFilter{
+				OrConditions: [][]types.TagCondition{
+					{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+					{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+				},
+				AndConditions: []types.TagCondition{
+					{
+						TagKey:   ptr.String("__TagKey__"),
+						TagValue: ptr.String("__TagValue__"),
+					},
+					{
+						TagKey:   ptr.String("__TagKey__"),
+						TagValue: ptr.String("__TagValue__"),
+					},
+				},
+				TagCondition: &types.TagCondition{
+					TagKey:   ptr.String("__TagKey__"),
+					TagValue: ptr.String("__TagValue__"),
+				},
+			},
+		},
+		SearchCriteria: &types.AnalyticsDashboardSearchCriteria{
+			OrConditions: []types.AnalyticsDashboardSearchCriteria{
+				{},
+				{},
+			},
+			AndConditions: []types.AnalyticsDashboardSearchCriteria{
+				{},
+				{},
+			},
+			StringCondition: &types.StringCondition{
+				FieldName:      ptr.String("__FieldName__"),
+				Value:          ptr.String("__Value__"),
+				ComparisonType: types.StringComparisonType("STARTS_WITH"),
+			},
+			DateTimeCondition: &types.DateTimeCondition{
+				FieldName:      ptr.String("__FieldName__"),
+				MinValue:       ptr.String("__MinValue__"),
+				MaxValue:       ptr.String("__MaxValue__"),
+				ComparisonType: types.DateTimeComparisonType("GREATER_THAN"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SearchAnalyticsDashboards(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchAnalyticsDashboards"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_SearchAnalyticsWidgets(t *testing.T) {
+	input := &SearchAnalyticsWidgetsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+		SearchFilter: &types.AnalyticsWidgetSearchFilter{
+			TagFilter: &types.ControlPlaneTagFilter{
+				OrConditions: [][]types.TagCondition{
+					{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+					{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+				},
+				AndConditions: []types.TagCondition{
+					{
+						TagKey:   ptr.String("__TagKey__"),
+						TagValue: ptr.String("__TagValue__"),
+					},
+					{
+						TagKey:   ptr.String("__TagKey__"),
+						TagValue: ptr.String("__TagValue__"),
+					},
+				},
+				TagCondition: &types.TagCondition{
+					TagKey:   ptr.String("__TagKey__"),
+					TagValue: ptr.String("__TagValue__"),
+				},
+			},
+		},
+		SearchCriteria: &types.AnalyticsWidgetSearchCriteria{
+			OrConditions: []types.AnalyticsWidgetSearchCriteria{
+				{},
+				{},
+			},
+			AndConditions: []types.AnalyticsWidgetSearchCriteria{
+				{},
+				{},
+			},
+			StringCondition: &types.StringCondition{
+				FieldName:      ptr.String("__FieldName__"),
+				Value:          ptr.String("__Value__"),
+				ComparisonType: types.StringComparisonType("STARTS_WITH"),
+			},
+			DateTimeCondition: &types.DateTimeCondition{
+				FieldName:      ptr.String("__FieldName__"),
+				MinValue:       ptr.String("__MinValue__"),
+				MaxValue:       ptr.String("__MaxValue__"),
+				ComparisonType: types.DateTimeComparisonType("GREATER_THAN"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SearchAnalyticsWidgets(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchAnalyticsWidgets"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -34591,6 +40502,1775 @@ func TestUpdateRequestSnapshot_UpdateAgentStatus(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAgentStatus"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateAnalyticsDashboardContent(t *testing.T) {
+	input := &UpdateAnalyticsDashboardContentInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		DashboardId: ptr.String("__DashboardId__"),
+		DataSegments: []types.AnalyticsDataSegment{
+			{
+				Id: ptr.String("__Id__"),
+				TimeRange: &types.AnalyticsTimeRangeSegment{
+					Start:    ptr.String("__Start__"),
+					End:      ptr.String("__End__"),
+					Timezone: ptr.String("__Timezone__"),
+				},
+				Filters: &types.AnalyticsFilterSearchCriteria{
+					OrConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					AndConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					NumberCondition: &types.AnalyticsNumberFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+						Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+					},
+					StringCondition: &types.AnalyticsStringFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+					},
+					BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+					},
+					MetricCondition: &types.AnalyticsMetricFilterCondition{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+					},
+					TagCondition: &types.AnalyticsTagFilterCondition{
+						ResourceType: ptr.String("__ResourceType__"),
+						Values: []types.AnalyticsTagFilterValue{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+			{
+				Id: ptr.String("__Id__"),
+				TimeRange: &types.AnalyticsTimeRangeSegment{
+					Start:    ptr.String("__Start__"),
+					End:      ptr.String("__End__"),
+					Timezone: ptr.String("__Timezone__"),
+				},
+				Filters: &types.AnalyticsFilterSearchCriteria{
+					OrConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					AndConditions: []types.AnalyticsFilterSearchCriteria{
+						{},
+						{},
+					},
+					NumberCondition: &types.AnalyticsNumberFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+						Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+					},
+					StringCondition: &types.AnalyticsStringFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FilterKeyType: ptr.String("__FilterKeyType__"),
+					},
+					BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+						Key:        ptr.String("__Key__"),
+						Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+					},
+					MetricCondition: &types.AnalyticsMetricFilterCondition{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+						Values: []float64{
+							1.0,
+							1.0,
+						},
+					},
+					TagCondition: &types.AnalyticsTagFilterCondition{
+						ResourceType: ptr.String("__ResourceType__"),
+						Values: []types.AnalyticsTagFilterValue{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+		},
+		Filters: &types.AnalyticsFilterSearchCriteria{
+			OrConditions: []types.AnalyticsFilterSearchCriteria{
+				{},
+				{},
+			},
+			AndConditions: []types.AnalyticsFilterSearchCriteria{
+				{},
+				{},
+			},
+			NumberCondition: &types.AnalyticsNumberFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+				Values: []float64{
+					1.0,
+					1.0,
+				},
+				FilterKeyType: ptr.String("__FilterKeyType__"),
+				Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+			},
+			StringCondition: &types.AnalyticsStringFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+				FilterKeyType: ptr.String("__FilterKeyType__"),
+			},
+			BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+				Key:        ptr.String("__Key__"),
+				Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+			},
+			MetricCondition: &types.AnalyticsMetricFilterCondition{
+				MetricAlias: ptr.String("__MetricAlias__"),
+				Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+				Values: []float64{
+					1.0,
+					1.0,
+				},
+			},
+			TagCondition: &types.AnalyticsTagFilterCondition{
+				ResourceType: ptr.String("__ResourceType__"),
+				Values: []types.AnalyticsTagFilterValue{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		FilterOptions: []types.AnalyticsFilterOption{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		TemplateType:    ptr.String("__TemplateType__"),
+		TemplateVersion: ptr.Int32(1),
+		Widgets: []types.AnalyticsDashboardWidget{
+			{
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				Presentation: ptr.String("__Presentation__"),
+				FilterOptions: []types.AnalyticsFilterOption{
+					{
+						Id: ptr.String("__Id__"),
+					},
+					{
+						Id: ptr.String("__Id__"),
+					},
+				},
+				MetricConfiguration: &types.AnalyticsDashboardMetricConfiguration{
+					DataSegments: []types.AnalyticsDataSegment{
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+					},
+					Groupings: []types.AnalyticsWidgetGrouping{
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+					},
+					Metrics: []types.AnalyticsWidgetMetric{
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+					},
+					SortOrder: &types.AnalyticsWidgetSortOrder{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+					DefaultResourceType: ptr.String("__DefaultResourceType__"),
+					Overrides: &types.AnalyticsMetricConfigurationOverrides{
+						SortOrder: &types.AnalyticsWidgetSortOrder{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+						},
+						Filters: &types.AnalyticsFilterSearchCriteria{
+							OrConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							AndConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							NumberCondition: &types.AnalyticsNumberFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+								Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							StringCondition: &types.AnalyticsStringFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+								Values: []string{
+									"__Member__",
+									"__Member__",
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+							},
+							BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+							},
+							MetricCondition: &types.AnalyticsMetricFilterCondition{
+								MetricAlias: ptr.String("__MetricAlias__"),
+								Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+							},
+							TagCondition: &types.AnalyticsTagFilterCondition{
+								ResourceType: ptr.String("__ResourceType__"),
+								Values: []types.AnalyticsTagFilterValue{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				TemplateType:    ptr.String("__TemplateType__"),
+				TemplateVersion: ptr.Int32(1),
+				RefId:           ptr.String("__RefId__"),
+				Overrides:       ptr.String("__Overrides__"),
+			},
+			{
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				Presentation: ptr.String("__Presentation__"),
+				FilterOptions: []types.AnalyticsFilterOption{
+					{
+						Id: ptr.String("__Id__"),
+					},
+					{
+						Id: ptr.String("__Id__"),
+					},
+				},
+				MetricConfiguration: &types.AnalyticsDashboardMetricConfiguration{
+					DataSegments: []types.AnalyticsDataSegment{
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							Id: ptr.String("__Id__"),
+							TimeRange: &types.AnalyticsTimeRangeSegment{
+								Start:    ptr.String("__Start__"),
+								End:      ptr.String("__End__"),
+								Timezone: ptr.String("__Timezone__"),
+							},
+							Filters: &types.AnalyticsFilterSearchCriteria{
+								OrConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								AndConditions: []types.AnalyticsFilterSearchCriteria{
+									{},
+									{},
+								},
+								NumberCondition: &types.AnalyticsNumberFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+									Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+								},
+								StringCondition: &types.AnalyticsStringFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+									FilterKeyType: ptr.String("__FilterKeyType__"),
+								},
+								BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+									Key:        ptr.String("__Key__"),
+									Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+								},
+								MetricCondition: &types.AnalyticsMetricFilterCondition{
+									MetricAlias: ptr.String("__MetricAlias__"),
+									Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+								TagCondition: &types.AnalyticsTagFilterCondition{
+									ResourceType: ptr.String("__ResourceType__"),
+									Values: []types.AnalyticsTagFilterValue{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+					},
+					Groupings: []types.AnalyticsWidgetGrouping{
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+						{
+							Id:                ptr.String("__Id__"),
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+						},
+					},
+					Metrics: []types.AnalyticsWidgetMetric{
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+						{
+							MetricDefinition: &types.AnalyticsMetricDefinition{
+								MetricId:         ptr.String("__MetricId__"),
+								MetricExpression: ptr.String("__MetricExpression__"),
+								MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+									{
+										MetricId:  ptr.String("__MetricId__"),
+										SegmentId: ptr.String("__SegmentId__"),
+										Alias:     ptr.String("__Alias__"),
+										Thresholds: []types.MetricThreshold{
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+											{
+												Comparison:     types.MetricThresholdComparison("LESSER"),
+												ThresholdValue: ptr.Float64(1.0),
+												Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+											},
+										},
+										MetricFilters: []types.MetricFilterV2{
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+											{
+												MetricFilterKey: ptr.String("__MetricFilterKey__"),
+												MetricFilterValues: []string{
+													"__Member__",
+													"__Member__",
+												},
+												Negate: true,
+											},
+										},
+										DropLastGrouping: ptr.Bool(true),
+									},
+								},
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+							},
+							DisplayProperties: ptr.String("__DisplayProperties__"),
+							Overrides: &types.AnalyticsWidgetMetricOverrides{
+								Name: ptr.String("__Name__"),
+							},
+							Visibility: ptr.String("__Visibility__"),
+						},
+					},
+					SortOrder: &types.AnalyticsWidgetSortOrder{
+						MetricAlias: ptr.String("__MetricAlias__"),
+						Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+					DefaultResourceType: ptr.String("__DefaultResourceType__"),
+					Overrides: &types.AnalyticsMetricConfigurationOverrides{
+						SortOrder: &types.AnalyticsWidgetSortOrder{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+						},
+						Filters: &types.AnalyticsFilterSearchCriteria{
+							OrConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							AndConditions: []types.AnalyticsFilterSearchCriteria{
+								{},
+								{},
+							},
+							NumberCondition: &types.AnalyticsNumberFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+								Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							StringCondition: &types.AnalyticsStringFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+								Values: []string{
+									"__Member__",
+									"__Member__",
+								},
+								FilterKeyType: ptr.String("__FilterKeyType__"),
+							},
+							BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+								Key:        ptr.String("__Key__"),
+								Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+							},
+							MetricCondition: &types.AnalyticsMetricFilterCondition{
+								MetricAlias: ptr.String("__MetricAlias__"),
+								Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+								Values: []float64{
+									1.0,
+									1.0,
+								},
+							},
+							TagCondition: &types.AnalyticsTagFilterCondition{
+								ResourceType: ptr.String("__ResourceType__"),
+								Values: []types.AnalyticsTagFilterValue{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				TemplateType:    ptr.String("__TemplateType__"),
+				TemplateVersion: ptr.Int32(1),
+				RefId:           ptr.String("__RefId__"),
+				Overrides:       ptr.String("__Overrides__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAnalyticsDashboardContent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAnalyticsDashboardContent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateAnalyticsDashboardMetadata(t *testing.T) {
+	input := &UpdateAnalyticsDashboardMetadataInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		DashboardId: ptr.String("__DashboardId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Status:      types.AnalyticsDashboardStatus("PUBLISHED"),
+		OwnerId:     ptr.String("__OwnerId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAnalyticsDashboardMetadata(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAnalyticsDashboardMetadata"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateAnalyticsWidgetContent(t *testing.T) {
+	input := &UpdateAnalyticsWidgetContentInput{
+		InstanceId:   ptr.String("__InstanceId__"),
+		WidgetId:     ptr.String("__WidgetId__"),
+		Presentation: ptr.String("__Presentation__"),
+		MetricConfiguration: &types.AnalyticsWidgetMetricConfiguration{
+			Metrics: []types.AnalyticsWidgetMetric{
+				{
+					MetricDefinition: &types.AnalyticsMetricDefinition{
+						MetricId:         ptr.String("__MetricId__"),
+						MetricExpression: ptr.String("__MetricExpression__"),
+						MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+						},
+						SegmentId: ptr.String("__SegmentId__"),
+						Alias:     ptr.String("__Alias__"),
+						MetricFilters: []types.MetricFilterV2{
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+						},
+						Thresholds: []types.MetricThreshold{
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+						},
+					},
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+					Overrides: &types.AnalyticsWidgetMetricOverrides{
+						Name: ptr.String("__Name__"),
+					},
+					Visibility: ptr.String("__Visibility__"),
+				},
+				{
+					MetricDefinition: &types.AnalyticsMetricDefinition{
+						MetricId:         ptr.String("__MetricId__"),
+						MetricExpression: ptr.String("__MetricExpression__"),
+						MetricExpressionComponents: []types.AnalyticsMetricExpressionComponent{
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+							{
+								MetricId:  ptr.String("__MetricId__"),
+								SegmentId: ptr.String("__SegmentId__"),
+								Alias:     ptr.String("__Alias__"),
+								Thresholds: []types.MetricThreshold{
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+									{
+										Comparison:     types.MetricThresholdComparison("LESSER"),
+										ThresholdValue: ptr.Float64(1.0),
+										Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+									},
+								},
+								MetricFilters: []types.MetricFilterV2{
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+									{
+										MetricFilterKey: ptr.String("__MetricFilterKey__"),
+										MetricFilterValues: []string{
+											"__Member__",
+											"__Member__",
+										},
+										Negate: true,
+									},
+								},
+								DropLastGrouping: ptr.Bool(true),
+							},
+						},
+						SegmentId: ptr.String("__SegmentId__"),
+						Alias:     ptr.String("__Alias__"),
+						MetricFilters: []types.MetricFilterV2{
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+							{
+								MetricFilterKey: ptr.String("__MetricFilterKey__"),
+								MetricFilterValues: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Negate: true,
+							},
+						},
+						Thresholds: []types.MetricThreshold{
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+							{
+								Comparison:     types.MetricThresholdComparison("LESSER"),
+								ThresholdValue: ptr.Float64(1.0),
+								Unit:           types.AnalyticsWidgetUnit("SECONDS"),
+							},
+						},
+					},
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+					Overrides: &types.AnalyticsWidgetMetricOverrides{
+						Name: ptr.String("__Name__"),
+					},
+					Visibility: ptr.String("__Visibility__"),
+				},
+			},
+			DataSegments: []types.AnalyticsDataSegment{
+				{
+					Id: ptr.String("__Id__"),
+					TimeRange: &types.AnalyticsTimeRangeSegment{
+						Start:    ptr.String("__Start__"),
+						End:      ptr.String("__End__"),
+						Timezone: ptr.String("__Timezone__"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+				{
+					Id: ptr.String("__Id__"),
+					TimeRange: &types.AnalyticsTimeRangeSegment{
+						Start:    ptr.String("__Start__"),
+						End:      ptr.String("__End__"),
+						Timezone: ptr.String("__Timezone__"),
+					},
+					Filters: &types.AnalyticsFilterSearchCriteria{
+						OrConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						AndConditions: []types.AnalyticsFilterSearchCriteria{
+							{},
+							{},
+						},
+						NumberCondition: &types.AnalyticsNumberFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+							Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+						},
+						StringCondition: &types.AnalyticsStringFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+							FilterKeyType: ptr.String("__FilterKeyType__"),
+						},
+						BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+							Key:        ptr.String("__Key__"),
+							Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+						},
+						MetricCondition: &types.AnalyticsMetricFilterCondition{
+							MetricAlias: ptr.String("__MetricAlias__"),
+							Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+							Values: []float64{
+								1.0,
+								1.0,
+							},
+						},
+						TagCondition: &types.AnalyticsTagFilterCondition{
+							ResourceType: ptr.String("__ResourceType__"),
+							Values: []types.AnalyticsTagFilterValue{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			Groupings: []types.AnalyticsWidgetGrouping{
+				{
+					Id:                ptr.String("__Id__"),
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+				},
+				{
+					Id:                ptr.String("__Id__"),
+					DisplayProperties: ptr.String("__DisplayProperties__"),
+				},
+			},
+			SortOrder: &types.AnalyticsWidgetSortOrder{
+				MetricAlias: ptr.String("__MetricAlias__"),
+				Direction:   types.AnalyticsWidgetSortDirection("ASC"),
+			},
+			Filters: &types.AnalyticsFilterSearchCriteria{
+				OrConditions: []types.AnalyticsFilterSearchCriteria{
+					{},
+					{},
+				},
+				AndConditions: []types.AnalyticsFilterSearchCriteria{
+					{},
+					{},
+				},
+				NumberCondition: &types.AnalyticsNumberFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsNumberConditionComparison("LESSER"),
+					Values: []float64{
+						1.0,
+						1.0,
+					},
+					FilterKeyType: ptr.String("__FilterKeyType__"),
+					Unit:          types.AnalyticsWidgetUnit("SECONDS"),
+				},
+				StringCondition: &types.AnalyticsStringFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsStringConditionComparison("MATCHES_ANY"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					FilterKeyType: ptr.String("__FilterKeyType__"),
+				},
+				BooleanCondition: &types.AnalyticsBooleanFilterCondition{
+					Key:        ptr.String("__Key__"),
+					Comparison: types.AnalyticsBooleanConditionComparison("IS_TRUE"),
+				},
+				MetricCondition: &types.AnalyticsMetricFilterCondition{
+					MetricAlias: ptr.String("__MetricAlias__"),
+					Comparison:  types.AnalyticsMetricConditionComparison("LESSER"),
+					Values: []float64{
+						1.0,
+						1.0,
+					},
+				},
+				TagCondition: &types.AnalyticsTagFilterCondition{
+					ResourceType: ptr.String("__ResourceType__"),
+					Values: []types.AnalyticsTagFilterValue{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+			DefaultResourceType: ptr.String("__DefaultResourceType__"),
+		},
+		TemplateType:    ptr.String("__TemplateType__"),
+		TemplateVersion: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAnalyticsWidgetContent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAnalyticsWidgetContent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateAnalyticsWidgetMetadata(t *testing.T) {
+	input := &UpdateAnalyticsWidgetMetadataInput{
+		InstanceId:  ptr.String("__InstanceId__"),
+		WidgetId:    ptr.String("__WidgetId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Status:      types.AnalyticsWidgetStatus("PUBLISHED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAnalyticsWidgetMetadata(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAnalyticsWidgetMetadata"); err != nil {
 		t.Fatal(err)
 	}
 }

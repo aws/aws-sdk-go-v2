@@ -389,6 +389,21 @@ func validateClusterSource(v types.ClusterSource) error {
 	}
 }
 
+func validateCreateClusterVersionEntry(v *types.CreateClusterVersionEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateClusterVersionEntry"}
+	if v.Version == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Version"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateKinesisTargetDefinition(v *types.KinesisTargetDefinition) error {
 	if v == nil {
 		return nil
@@ -514,6 +529,23 @@ func validateTimespec(v *types.Timespec) error {
 	}
 }
 
+func validateVersionList(v []types.CreateClusterVersionEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VersionList"}
+	for i := range v {
+		if err := validateCreateClusterVersionEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateClusterInput(v *CreateClusterInput) error {
 	if v == nil {
 		return nil
@@ -527,6 +559,11 @@ func validateOpCreateClusterInput(v *CreateClusterInput) error {
 	if v.MetricGroups != nil {
 		if err := validateMetricGroupRequestList(v.MetricGroups); err != nil {
 			invalidParams.AddNested("MetricGroups", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Versions != nil {
+		if err := validateVersionList(v.Versions); err != nil {
+			invalidParams.AddNested("Versions", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

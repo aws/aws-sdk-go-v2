@@ -1,3 +1,8 @@
+# v1.5.1 (2026-12-22)
+
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.5.0 (2026-12-21)
 
 * **Feature**: Adds optional accessToken to GitHubConfiguration in CreateIntegration for GitHub fine-grained access tokens. Adds optional sourceRepository to GetCodeFinding, ListCodeFindings, GetCodeIssue and ListCodeIssues. Enables tagging for Continuum environments and collectors.

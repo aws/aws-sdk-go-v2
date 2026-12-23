@@ -241,6 +241,19 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -758,6 +771,19 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""

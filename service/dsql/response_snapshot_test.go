@@ -146,6 +146,27 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
 			},
 		},
+		Versions: []types.VersionEntryResponse{
+			{
+				Version:      ptr.String("__Version__"),
+				Action:       types.VersionAction("DEFAULT"),
+				Status:       types.VersionStatus("IN_PROGRESS"),
+				StatusReason: ptr.String("__StatusReason__"),
+			},
+			{
+				Version:      ptr.String("__Version__"),
+				Action:       types.VersionAction("DEFAULT"),
+				Status:       types.VersionStatus("IN_PROGRESS"),
+				StatusReason: ptr.String("__StatusReason__"),
+			},
+		},
+		Ephemeral: &types.EphemeralDetails{
+			ClusterWillBeDeletedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateCluster.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -189,6 +210,19 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -366,6 +400,27 @@ func TestCheckResponseSnapshot_GetCluster(t *testing.T) {
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
 			},
+		},
+		Versions: []types.VersionEntryResponse{
+			{
+				Version:      ptr.String("__Version__"),
+				Action:       types.VersionAction("DEFAULT"),
+				Status:       types.VersionStatus("IN_PROGRESS"),
+				StatusReason: ptr.String("__StatusReason__"),
+			},
+			{
+				Version:      ptr.String("__Version__"),
+				Action:       types.VersionAction("DEFAULT"),
+				Status:       types.VersionStatus("IN_PROGRESS"),
+				StatusReason: ptr.String("__StatusReason__"),
+			},
+		},
+		Ephemeral: &types.EphemeralDetails{
+			ClusterWillBeDeletedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetCluster.response")
@@ -748,6 +803,19 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -809,6 +877,19 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -869,6 +950,19 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -930,6 +1024,19 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -993,6 +1100,19 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1055,6 +1175,19 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1125,6 +1258,19 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 			},
 		},
 		BypassPolicyLockoutSafetyCheck: true,
+		Ephemeral:                      ptr.String("__Ephemeral__"),
+		EarlyAccess: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Versions: []types.CreateClusterVersionEntry{
+			{
+				Version: ptr.String("__Version__"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

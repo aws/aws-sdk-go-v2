@@ -28,11 +28,13 @@ import (
 // or a KMS key in a custom key store. To get the type and origin of your KMS key,
 // use the DescribeKeyoperation.
 //
-// Use the KeyPairSpec parameter to choose an RSA or Elliptic Curve (ECC) data key
-// pair. In China Regions, you can also choose an SM2 data key pair. KMS recommends
-// that you use ECC key pairs for signing, and use RSA and SM2 key pairs for either
-// encryption or signing, but not both. However, KMS cannot enforce any
-// restrictions on the use of data key pairs outside of KMS.
+// Use the KeyPairSpec parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data key
+// pair. In the China Regions, you can also choose an SM2 data key pair. Use ECC
+// key pairs for either ECDSA signing or ECDH key agreement, but not both. Use RSA
+// key pairs for either encryption or signing, but not both. Use SM2 key pairs for
+// encryption, signing, or ECDH key agreement, but only one of these purposes.
+// However, KMS cannot enforce any restrictions on the use of data key pairs
+// outside of KMS.
 //
 // If you are using the data key pair to encrypt data, or for any operation where
 // you don't immediately need a private key, consider using the GenerateDataKeyPairWithoutPlaintextoperation.
@@ -48,9 +50,9 @@ import (
 // SubjectPublicKeyInfo, as specified in [RFC 5280]. The private key is a DER-encoded PKCS8
 // PrivateKeyInfo, as specified in [RFC 5958].
 //
-// For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the
-// private key in seed format. As a result, the length of the private key is the
-// same for all ML-KEM key pair specs.
+// For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo
+// contains the private key in seed format. The private key length is the same for
+// all key pair specs within each family.
 //
 // GenerateDataKeyPair also supports [Amazon Web Services Nitro Enclaves], which provide an isolated compute
 // environment in Amazon EC2. To call GenerateDataKeyPair for an Amazon Web
@@ -148,12 +150,13 @@ type GenerateDataKeyPairInput struct {
 
 	// Determines the type of data key pair that is generated.
 	//
-	// The KMS rule that restricts the use of asymmetric RSA and SM2 KMS keys to
-	// encrypt and decrypt or to sign and verify (but not both), the rule that permits
-	// you to use ECC KMS keys only to sign and verify, and the rule that permits you
-	// to use ML-DSA key pairs to sign and verify only are not effective on data key
-	// pairs, which are used outside of KMS. The SM2 key spec is only available in
-	// China Regions. The ML-KEM key specs are not available in China Regions.
+	// RSA KMS keys can be used for either encryption and decryption or signing and
+	// verification. ECC KMS keys can be used for signing and verification or, for
+	// supported key specs, key agreement. SM2 KMS keys can be used for encryption and
+	// decryption, signing and verification, or key agreement. Each KMS key is limited
+	// to one of these usages, but these restrictions do not apply to data key pairs,
+	// which are used outside of KMS. The SM2 key spec is only available in the China
+	// Regions. The ML-KEM and ML-DSA key specs are not available in the China Regions.
 	//
 	// This member is required.
 	KeyPairSpec types.DataKeyPairSpec

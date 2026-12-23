@@ -34,6 +34,12 @@ func (e *ContainerInUseException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ContainerInUseException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ContainerInUseException) SmithySchema() *smithy.Schema {
+	return schemas.ContainerInUseException
+}
+
 func (v *ContainerInUseException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ContainerInUseException)
 	v.SerializeMembers(s)
@@ -81,6 +87,12 @@ func (e *ContainerNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ContainerNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ContainerNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ContainerNotFoundException
+}
+
 func (v *ContainerNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ContainerNotFoundException)
 	v.SerializeMembers(s)
@@ -128,6 +140,12 @@ func (e *CorsPolicyNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CorsPolicyNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CorsPolicyNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.CorsPolicyNotFoundException
+}
+
 func (v *CorsPolicyNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CorsPolicyNotFoundException)
 	v.SerializeMembers(s)
@@ -175,6 +193,10 @@ func (e *InternalServerError) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InternalServerError) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InternalServerError) SmithySchema() *smithy.Schema { return schemas.InternalServerError }
+
 func (v *InternalServerError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InternalServerError)
 	v.SerializeMembers(s)
@@ -222,6 +244,10 @@ func (e *LimitExceededException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *LimitExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *LimitExceededException) SmithySchema() *smithy.Schema { return schemas.LimitExceededException }
+
 func (v *LimitExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.LimitExceededException)
 	v.SerializeMembers(s)
@@ -269,6 +295,12 @@ func (e *PolicyNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *PolicyNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *PolicyNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.PolicyNotFoundException
+}
+
 func (v *PolicyNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.PolicyNotFoundException)
 	v.SerializeMembers(s)

@@ -1,3 +1,9 @@
+# v1.28.0 (2026-12-22)
+
+* **Feature**: Adds support for ephemeral clusters and early-access features in Amazon Aurora DSQL, including creating a cluster on a preview major version. Adds ephemeral, earlyAccess, and versions to CreateCluster requests and to CreateCluster and GetCluster responses.
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.27.0 (2026-12-17)
 
 * **Feature**: Added support for Amazon Aurora DSQL multi-Region clusters across three Regions, with no witness Region. Adds the multiRegionEnabled parameter to multiRegionProperties in CreateCluster and UpdateCluster.

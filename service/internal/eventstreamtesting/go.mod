@@ -3,12 +3,12 @@ module github.com/aws/aws-sdk-go-v2/service/internal/eventstreamtesting
 go 1.25
 
 require (
-	github.com/aws/aws-sdk-go-v2 v1.51.1
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.1
-	github.com/aws/aws-sdk-go-v2/credentials v1.22.2
+	github.com/aws/aws-sdk-go-v2 v1.51.2
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.2
+	github.com/aws/aws-sdk-go-v2/credentials v1.22.3
 )
 
-require github.com/aws/smithy-go v1.31.2 // indirect
+require github.com/aws/smithy-go v1.32.0 // indirect
 
 replace github.com/aws/aws-sdk-go-v2 => ../../../
 

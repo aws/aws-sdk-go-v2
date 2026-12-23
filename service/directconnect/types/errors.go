@@ -33,6 +33,12 @@ func (e *DirectConnectClientException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DirectConnectClientException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DirectConnectClientException) SmithySchema() *smithy.Schema {
+	return schemas.DirectConnectClientException
+}
+
 func (v *DirectConnectClientException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DirectConnectClientException)
 	v.SerializeMembers(s)
@@ -80,6 +86,12 @@ func (e *DirectConnectServerException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DirectConnectServerException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DirectConnectServerException) SmithySchema() *smithy.Schema {
+	return schemas.DirectConnectServerException
+}
+
 func (v *DirectConnectServerException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DirectConnectServerException)
 	v.SerializeMembers(s)
@@ -127,6 +139,12 @@ func (e *DuplicateTagKeysException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DuplicateTagKeysException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DuplicateTagKeysException) SmithySchema() *smithy.Schema {
+	return schemas.DuplicateTagKeysException
+}
+
 func (v *DuplicateTagKeysException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DuplicateTagKeysException)
 	v.SerializeMembers(s)
@@ -175,6 +193,10 @@ func (e *LimitExceededException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *LimitExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *LimitExceededException) SmithySchema() *smithy.Schema { return schemas.LimitExceededException }
+
 func (v *LimitExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.LimitExceededException)
 	v.SerializeMembers(s)
@@ -222,6 +244,10 @@ func (e *TooManyTagsException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyTagsException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *TooManyTagsException) SmithySchema() *smithy.Schema { return schemas.TooManyTagsException }
+
 func (v *TooManyTagsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TooManyTagsException)
 	v.SerializeMembers(s)

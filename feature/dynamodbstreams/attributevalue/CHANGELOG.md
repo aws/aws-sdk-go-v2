@@ -1,3 +1,8 @@
+# v1.20.33 (2026-12-22)
+
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.20.32 (2026-12-17)
 
 * **Bug Fix**: Fix a panic in `Marshal` when encoding a slice or array whose element type is a named byte type, such as `type myByte byte`.

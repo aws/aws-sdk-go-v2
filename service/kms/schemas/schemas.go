@@ -129,7 +129,7 @@ var eIqIr,
 	eW7gi, eAjOg,
 	eti2y, eLv8e, eV0NP, e9yxG, eudf5, eiowb, eLOlq, eOS6u, esRro, eqp7u,
 	eVNUi, ez77X, eB2WF,
-	eL82X, ezfHN, egGZW, eUQVe, eXZyn, eaxZC, ewRLV, eeLuX, eJRbe, eWHbc, e5iLq, eK9os, e1N3p,
+	eL82X, ezfHN, egGZW, eUQVe, eXZyn, eaxZC, ewRLV, eeLuX, eJRbe, eWHbc, e5iLq, eK9os, e1N3p, eJoGA, eSsru, eGqKH,
 	eDqEH, eM5eh, eRt7x,
 	erPZ3,
 	epNyY, eUYv6,
@@ -200,7 +200,7 @@ var eIqIr,
 	ejHRf, eOMBW,
 	eKoCC, eJjdu,
 	ejP8g,
-	eo6JB, e1TXv, etPA9, ewk0T,
+	eo6JB, e1TXv, etPA9, ewk0T, elv6x,
 	eesoT, eqbQM, e3yKf, eiFv8,
 	e2usy, e9qzf, eGiJm,
 	ekJDR, eEiOo,
@@ -794,7 +794,7 @@ var mlBPG = l(&sAkUn)
 var mW7gi = l(&sAjOg)
 var mti2y = lh(&hti2y, &sLv8e, &sV0NP, &s9yxG, &sudf5, &siowb, &sLOlq, &sOS6u, &ssRro, &sqp7u)
 var mVNUi = l(&sz77X, &sB2WF)
-var mL82X = lh(&hL82X, &szfHN, &sgGZW, &sUQVe, &sXZyn, &saxZC, &swRLV, &seLuX, &sJRbe, &sWHbc, &s5iLq, &sK9os, &s1N3p)
+var mL82X = lh(&hL82X, &szfHN, &sgGZW, &sUQVe, &sXZyn, &saxZC, &swRLV, &seLuX, &sJRbe, &sWHbc, &s5iLq, &sK9os, &s1N3p, &sJoGA, &sSsru, &sGqKH)
 var mDqEH = l(&sM5eh, &sRt7x)
 var mpNyY = l(&sUYv6)
 var mWisu = l(&sSclK)
@@ -850,7 +850,7 @@ var meC8n = l(&sjZ9s)
 var mmp5D = l(&sNd3J, &sSwPG, &snB8q, &s5rUr)
 var mjHRf = l(&sOMBW)
 var mKoCC = l(&sJjdu)
-var mo6JB = l(&s1TXv, &stPA9, &swk0T)
+var mo6JB = l(&s1TXv, &stPA9, &swk0T, &slv6x)
 var mesoT = l(&sqbQM, &s3yKf, &siFv8)
 var m2usy = l(&s9qzf, &sGiJm)
 var mkJDR = l(&sEiOo)
@@ -995,9 +995,9 @@ var hti2y = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 0, 9, 3, 1, 4, 0, 0, 0, 6, 0, 5, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0,
 	0, 0, 0, 2, 0, 0, 0, 7,
 }}
-var hL82X = smithy.MemberHash{Seed: 18, Slots: []uint16{
-	7, 0, 12, 0, 0, 0, 0, 0, 9, 0, 0, 6, 0, 1, 5, 0, 0, 3, 0, 0, 2, 0, 0, 0,
-	0, 0, 0, 8, 11, 10, 4, 0,
+var hL82X = smithy.MemberHash{Seed: 138, Slots: []uint16{
+	0, 0, 0, 3, 10, 6, 11, 2, 4, 0, 0, 12, 0, 1, 0, 0, 0, 15, 14, 9, 0, 0, 0, 0,
+	5, 8, 0, 7, 13, 0, 0, 0,
 }}
 var hACMr = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 5, 0, 7, 1, 0, 0, 0, 9, 3, 0, 0, 0, 11, 10, 0, 4, 0, 0,
@@ -1229,6 +1229,9 @@ var sWHbc = f("ECC_NIST_EDWARDS25519", &pUnit, nil, nil, kT, &eWHbc)
 var s5iLq = f("ML_KEM_512", &pUnit, nil, nil, kT, &e5iLq)
 var sK9os = f("ML_KEM_768", &pUnit, nil, nil, kT, &eK9os)
 var s1N3p = f("ML_KEM_1024", &pUnit, nil, nil, kT, &e1N3p)
+var sJoGA = f("ML_DSA_44", &pUnit, nil, nil, kT, &eJoGA)
+var sSsru = f("ML_DSA_65", &pUnit, nil, nil, kT, &eSsru)
+var sGqKH = f("ML_DSA_87", &pUnit, nil, nil, kT, &eGqKH)
 var sDqEH = s(&iDqEH, &mDqEH, nil, ke, &eDqEH)
 var sM5eh = f("AES_256", &pUnit, nil, nil, kT, &eM5eh)
 var sRt7x = f("AES_128", &pUnit, nil, nil, kT, &eRt7x)
@@ -1477,6 +1480,7 @@ var so6JB = s(&io6JB, &mo6JB, nil, ke, &eo6JB)
 var s1TXv = f("RAW", &pUnit, nil, nil, kT, &e1TXv)
 var stPA9 = f("DIGEST", &pUnit, nil, nil, kT, &etPA9)
 var swk0T = f("EXTERNAL_MU", &pUnit, nil, nil, kT, &ewk0T)
+var slv6x = f("PRE_HASH", &pUnit, nil, nil, kT, &elv6x)
 var sesoT = s(&iesoT, &mesoT, nil, kT, &eesoT)
 var sqbQM = f("MultiRegionKeyType", &ibdhy, &mbdhy, nil, ke, &eqbQM)
 var s3yKf = f("PrimaryKey", &i2usy, &m2usy, nil, kT, &e3yKf)
@@ -2323,6 +2327,9 @@ var DataKeyPairSpec_ECC_NIST_EDWARDS25519 = &sWHbc
 var DataKeyPairSpec_ML_KEM_512 = &s5iLq
 var DataKeyPairSpec_ML_KEM_768 = &sK9os
 var DataKeyPairSpec_ML_KEM_1024 = &s1N3p
+var DataKeyPairSpec_ML_DSA_44 = &sJoGA
+var DataKeyPairSpec_ML_DSA_65 = &sSsru
+var DataKeyPairSpec_ML_DSA_87 = &sGqKH
 
 var DataKeySpec = &sDqEH
 var DataKeySpec_AES_256 = &sM5eh
@@ -2642,6 +2649,7 @@ var MessageType = &so6JB
 var MessageType_RAW = &s1TXv
 var MessageType_DIGEST = &stPA9
 var MessageType_EXTERNAL_MU = &swk0T
+var MessageType_PRE_HASH = &slv6x
 
 var MultiRegionConfiguration = &sesoT
 var MultiRegionConfiguration_MultiRegionKeyType = &sqbQM

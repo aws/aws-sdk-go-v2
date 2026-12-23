@@ -73,6 +73,8 @@ type GetIpamPolicyAllocationRulesInput struct {
 	//
 	//   - Application Load Balancers
 	//
+	//   - Network Load Balancers
+	//
 	//   - Amazon RDS
 	//
 	//   - NAT gateways in regional availability mode

@@ -14,6 +14,9 @@ import (
 // Lists all registries in the account. You can optionally filter results by
 // status using the status parameter, or by authorizer type using the
 // authorizerType parameter.
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) ListRegistries(ctx context.Context, params *ListRegistriesInput, optFns ...func(*Options)) (*ListRegistriesOutput, error) {
 	if params == nil {
 		params = &ListRegistriesInput{}

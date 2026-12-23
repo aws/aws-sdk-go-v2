@@ -1,3 +1,9 @@
+# v1.19.0 (2026-12-22)
+
+* **Feature**: Multi-party approval now blocks deletion of an approval team while an integrated AWS service still depends on it, and reports which service blocked the request to end customers.
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.18.2 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

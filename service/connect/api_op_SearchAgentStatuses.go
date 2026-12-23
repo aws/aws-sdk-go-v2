@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches AgentStatuses in an Connect Customer instance, with optional filtering.
+// Searches AgentStatuses in a Connect Customer instance, with optional filtering.
 func (c *Client) SearchAgentStatuses(ctx context.Context, params *SearchAgentStatusesInput, optFns ...func(*Options)) (*SearchAgentStatusesOutput, error) {
 	if params == nil {
 		params = &SearchAgentStatusesInput{}

@@ -109,7 +109,8 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 }
 func TestCheckResponseSnapshot_AcceptPrimaryEmailUpdate(t *testing.T) {
 	want := &AcceptPrimaryEmailUpdateOutput{
-		Status: types.PrimaryEmailUpdateStatus("PENDING"),
+		Status:        types.PrimaryEmailUpdateStatus("PENDING"),
+		MpaSessionArn: ptr.String("__MpaSessionArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("AcceptPrimaryEmailUpdate.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -120,9 +121,10 @@ func TestCheckResponseSnapshot_AcceptPrimaryEmailUpdate(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.AcceptPrimaryEmailUpdate(context.Background(), &AcceptPrimaryEmailUpdateInput{
-		AccountId:    ptr.String("__AccountId__"),
-		PrimaryEmail: ptr.String("__PrimaryEmail__"),
-		Otp:          ptr.String("__Otp__"),
+		AccountId:        ptr.String("__AccountId__"),
+		PrimaryEmail:     ptr.String("__PrimaryEmail__"),
+		Otp:              ptr.String("__Otp__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -151,6 +153,30 @@ func TestCheckResponseSnapshot_DeleteAlternateContact(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteAlternateContact.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteMpaConfiguration(t *testing.T) {
+	want := &DeleteMpaConfigurationOutput{
+		MpaSessionArn: ptr.String("__MpaSessionArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteMpaConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteMpaConfiguration(context.Background(), &DeleteMpaConfigurationInput{
+		ClientToken:      ptr.String("__ClientToken__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteMpaConfiguration.response", err)
 	}
 }
 
@@ -315,6 +341,38 @@ func TestCheckResponseSnapshot_GetGovCloudAccountInformation(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetMpaConfiguration(t *testing.T) {
+	want := &GetMpaConfigurationOutput{
+		MpaApprovalTeamArn:      ptr.String("__MpaApprovalTeamArn__"),
+		ProtectedActionsVersion: types.ProtectedActionsVersion("V1"),
+		ConfigurationRequest: &types.ConfigurationRequestDetails{
+			CurrentTeamSessionArn:            ptr.String("__CurrentTeamSessionArn__"),
+			NewTeamSessionArn:                ptr.String("__NewTeamSessionArn__"),
+			Operation:                        types.Operation("PutMpaConfiguration"),
+			Status:                           types.RequestStatus("PENDING"),
+			RequestedTeamArn:                 ptr.String("__RequestedTeamArn__"),
+			RequestedProtectedActionsVersion: types.ProtectedActionsVersion("V1"),
+			StartedAt:                        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CompletedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetMpaConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetMpaConfiguration(context.Background(), &GetMpaConfigurationInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetMpaConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetPrimaryEmail(t *testing.T) {
 	want := &GetPrimaryEmailOutput{
 		PrimaryEmail: ptr.String("__PrimaryEmail__"),
@@ -342,6 +400,10 @@ func TestCheckResponseSnapshot_GetPrimaryEmailUpdateStatus(t *testing.T) {
 	want := &GetPrimaryEmailUpdateStatusOutput{
 		Status:    types.PrimaryEmailUpdateStatus("PENDING"),
 		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MpaStatus: &types.PrimaryEmailMpaStatus{
+			SessionArn: ptr.String("__SessionArn__"),
+			Status:     types.PrimaryEmailMpaSessionStatus("PENDING_APPROVAL"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetPrimaryEmailUpdateStatus.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -509,6 +571,33 @@ func TestCheckResponseSnapshot_PutContactInformation(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutMpaConfiguration(t *testing.T) {
+	want := &PutMpaConfigurationOutput{
+		CurrentTeamSessionArn: ptr.String("__CurrentTeamSessionArn__"),
+		NewTeamSessionArn:     ptr.String("__NewTeamSessionArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutMpaConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutMpaConfiguration(context.Background(), &PutMpaConfigurationInput{
+		MpaApprovalTeamArn:      ptr.String("__MpaApprovalTeamArn__"),
+		ProtectedActionsVersion: types.ProtectedActionsVersion("V1"),
+		ClientToken:             ptr.String("__ClientToken__"),
+		RequesterComment:        ptr.String("__RequesterComment__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutMpaConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_SendPhoneNumberVerification(t *testing.T) {
 	want := &SendPhoneNumberVerificationOutput{
 		Status: types.PhoneNumberVerificationStatus("PENDING"),
@@ -594,9 +683,10 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptPrimaryEmailUpdate(context.Background(), &AcceptPrimaryEmailUpdateInput{
-		AccountId:    ptr.String("__AccountId__"),
-		PrimaryEmail: ptr.String("__PrimaryEmail__"),
-		Otp:          ptr.String("__Otp__"),
+		AccountId:        ptr.String("__AccountId__"),
+		PrimaryEmail:     ptr.String("__PrimaryEmail__"),
+		Otp:              ptr.String("__Otp__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -624,9 +714,10 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptPrimaryEmailUpdate(context.Background(), &AcceptPrimaryEmailUpdateInput{
-		AccountId:    ptr.String("__AccountId__"),
-		PrimaryEmail: ptr.String("__PrimaryEmail__"),
-		Otp:          ptr.String("__Otp__"),
+		AccountId:        ptr.String("__AccountId__"),
+		PrimaryEmail:     ptr.String("__PrimaryEmail__"),
+		Otp:              ptr.String("__Otp__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -654,9 +745,10 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptPrimaryEmailUpdate(context.Background(), &AcceptPrimaryEmailUpdateInput{
-		AccountId:    ptr.String("__AccountId__"),
-		PrimaryEmail: ptr.String("__PrimaryEmail__"),
-		Otp:          ptr.String("__Otp__"),
+		AccountId:        ptr.String("__AccountId__"),
+		PrimaryEmail:     ptr.String("__PrimaryEmail__"),
+		Otp:              ptr.String("__Otp__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -684,9 +776,10 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptPrimaryEmailUpdate(context.Background(), &AcceptPrimaryEmailUpdateInput{
-		AccountId:    ptr.String("__AccountId__"),
-		PrimaryEmail: ptr.String("__PrimaryEmail__"),
-		Otp:          ptr.String("__Otp__"),
+		AccountId:        ptr.String("__AccountId__"),
+		PrimaryEmail:     ptr.String("__PrimaryEmail__"),
+		Otp:              ptr.String("__Otp__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -742,9 +835,10 @@ func TestCheckResponseSnapshot_Error_TooManyRequestsException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptPrimaryEmailUpdate(context.Background(), &AcceptPrimaryEmailUpdateInput{
-		AccountId:    ptr.String("__AccountId__"),
-		PrimaryEmail: ptr.String("__PrimaryEmail__"),
-		Otp:          ptr.String("__Otp__"),
+		AccountId:        ptr.String("__AccountId__"),
+		PrimaryEmail:     ptr.String("__PrimaryEmail__"),
+		Otp:              ptr.String("__Otp__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -782,9 +876,10 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptPrimaryEmailUpdate(context.Background(), &AcceptPrimaryEmailUpdateInput{
-		AccountId:    ptr.String("__AccountId__"),
-		PrimaryEmail: ptr.String("__PrimaryEmail__"),
-		Otp:          ptr.String("__Otp__"),
+		AccountId:        ptr.String("__AccountId__"),
+		PrimaryEmail:     ptr.String("__PrimaryEmail__"),
+		Otp:              ptr.String("__Otp__"),
+		RequesterComment: ptr.String("__RequesterComment__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

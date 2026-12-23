@@ -33,6 +33,13 @@ import (
 //   - If any of the AMIs have a product code attached for which the user has not
 //     subscribed, the request fails.
 //
+//   - You can no longer launch an instance from an Amazon S3-backed AMI. The
+//     request fails with the UnsupportedOperation error and the following message:
+//     Amazon S3-backed AMI ami-id can no longer be used to launch instances. Use an
+//     Amazon EBS-backed AMI instead. Amazon EC2 returns the same error when you
+//     specify DryRun . This restriction applies whether you specify the AMI directly
+//     on the request or through a launch template.
+//
 // You can create a [launch template], which is a resource that contains the parameters to launch
 // an instance. When you launch an instance using RunInstances, you can specify the launch
 // template instead of specifying the launch parameters.
@@ -234,6 +241,10 @@ type RunInstancesInput struct {
 
 	// The ID of the AMI. An AMI ID is required to launch an instance and must be
 	// specified here or in a launch template.
+	//
+	// You can no longer use an Amazon S3-backed AMI to launch an instance, whether
+	// specified directly here or through a launch template. Use an Amazon EBS-backed
+	// AMI instead.
 	ImageId *string
 
 	// Indicates whether an instance stops or terminates when you initiate shutdown
@@ -380,6 +391,8 @@ type RunInstancesInput struct {
 	//   - Spot Instance requests
 	//
 	//   - Network interfaces
+	//
+	//   - Secondary interfaces
 	//
 	// To tag a resource after it has been created, see [CreateTags].
 	//

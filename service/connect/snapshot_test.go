@@ -458,6 +458,30 @@ func TestCheckSnapshot_CreateAgentStatus(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateAnalyticsDashboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAnalyticsDashboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateAnalyticsDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateAnalyticsWidget(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAnalyticsWidget(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateAnalyticsWidget")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateAttachedFile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateAttachedFile(context.Background(), nil, func(o *Options) {
@@ -974,6 +998,30 @@ func TestCheckSnapshot_DeleteAllEntitySessions(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteAnalyticsDashboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAnalyticsDashboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteAnalyticsDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteAnalyticsWidget(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAnalyticsWidget(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteAnalyticsWidget")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteAttachedFile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteAttachedFile(context.Background(), nil, func(o *Options) {
@@ -1471,6 +1519,30 @@ func TestCheckSnapshot_DescribeAgentStatus(t *testing.T) {
 	_, err := svc.DescribeAgentStatus(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DescribeAgentStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeAnalyticsDashboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeAnalyticsDashboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeAnalyticsDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeAnalyticsWidget(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeAnalyticsWidget(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeAnalyticsWidget")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2378,6 +2450,18 @@ func TestCheckSnapshot_ListAgentStatuses(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListAnalyticsDashboards(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAnalyticsDashboards(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAnalyticsDashboards")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListAnalyticsDataAssociations(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListAnalyticsDataAssociations(context.Background(), nil, func(o *Options) {
@@ -2395,6 +2479,18 @@ func TestCheckSnapshot_ListAnalyticsDataLakeDataSets(t *testing.T) {
 	_, err := svc.ListAnalyticsDataLakeDataSets(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListAnalyticsDataLakeDataSets")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListAnalyticsWidgets(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAnalyticsWidgets(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAnalyticsWidgets")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3362,6 +3458,30 @@ func TestCheckSnapshot_SearchAgentStatuses(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_SearchAnalyticsDashboards(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchAnalyticsDashboards(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SearchAnalyticsDashboards")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SearchAnalyticsWidgets(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchAnalyticsWidgets(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SearchAnalyticsWidgets")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_SearchAvailablePhoneNumbers(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SearchAvailablePhoneNumbers(context.Background(), nil, func(o *Options) {
@@ -4075,6 +4195,54 @@ func TestCheckSnapshot_UpdateAgentStatus(t *testing.T) {
 	_, err := svc.UpdateAgentStatus(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateAgentStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateAnalyticsDashboardContent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAnalyticsDashboardContent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateAnalyticsDashboardContent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateAnalyticsDashboardMetadata(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAnalyticsDashboardMetadata(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateAnalyticsDashboardMetadata")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateAnalyticsWidgetContent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAnalyticsWidgetContent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateAnalyticsWidgetContent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateAnalyticsWidgetMetadata(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAnalyticsWidgetMetadata(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateAnalyticsWidgetMetadata")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5317,6 +5485,30 @@ func TestUpdateSnapshot_CreateAgentStatus(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateAnalyticsDashboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAnalyticsDashboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateAnalyticsDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateAnalyticsWidget(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAnalyticsWidget(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateAnalyticsWidget")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateAttachedFile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateAttachedFile(context.Background(), nil, func(o *Options) {
@@ -5833,6 +6025,30 @@ func TestUpdateSnapshot_DeleteAllEntitySessions(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteAnalyticsDashboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAnalyticsDashboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteAnalyticsDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteAnalyticsWidget(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAnalyticsWidget(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteAnalyticsWidget")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteAttachedFile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteAttachedFile(context.Background(), nil, func(o *Options) {
@@ -6330,6 +6546,30 @@ func TestUpdateSnapshot_DescribeAgentStatus(t *testing.T) {
 	_, err := svc.DescribeAgentStatus(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeAgentStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeAnalyticsDashboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeAnalyticsDashboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeAnalyticsDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeAnalyticsWidget(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeAnalyticsWidget(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeAnalyticsWidget")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -7237,6 +7477,18 @@ func TestUpdateSnapshot_ListAgentStatuses(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListAnalyticsDashboards(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAnalyticsDashboards(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAnalyticsDashboards")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListAnalyticsDataAssociations(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListAnalyticsDataAssociations(context.Background(), nil, func(o *Options) {
@@ -7254,6 +7506,18 @@ func TestUpdateSnapshot_ListAnalyticsDataLakeDataSets(t *testing.T) {
 	_, err := svc.ListAnalyticsDataLakeDataSets(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListAnalyticsDataLakeDataSets")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListAnalyticsWidgets(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAnalyticsWidgets(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAnalyticsWidgets")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -8221,6 +8485,30 @@ func TestUpdateSnapshot_SearchAgentStatuses(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_SearchAnalyticsDashboards(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchAnalyticsDashboards(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SearchAnalyticsDashboards")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SearchAnalyticsWidgets(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchAnalyticsWidgets(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SearchAnalyticsWidgets")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_SearchAvailablePhoneNumbers(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SearchAvailablePhoneNumbers(context.Background(), nil, func(o *Options) {
@@ -8934,6 +9222,54 @@ func TestUpdateSnapshot_UpdateAgentStatus(t *testing.T) {
 	_, err := svc.UpdateAgentStatus(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateAgentStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateAnalyticsDashboardContent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAnalyticsDashboardContent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateAnalyticsDashboardContent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateAnalyticsDashboardMetadata(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAnalyticsDashboardMetadata(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateAnalyticsDashboardMetadata")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateAnalyticsWidgetContent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAnalyticsWidgetContent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateAnalyticsWidgetContent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateAnalyticsWidgetMetadata(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAnalyticsWidgetMetadata(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateAnalyticsWidgetMetadata")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

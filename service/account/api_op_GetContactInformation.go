@@ -75,16 +75,19 @@ type GetContactInformationOutput struct {
 	// Amazon Web Services account.
 	ContactInformation *types.ContactInformation
 
-	// The verification status of the phone number in the primary contact information
-	// associated with an Amazon Web Services account. Valid values:
+	// The verification status of the primary contact phone number that is currently
+	// associated with the account. Valid values:
 	//
-	//   - PENDING – A one-time passcode has been sent and is waiting to be submitted.
+	//   - VERIFIED : The phone number currently on file is verified.
 	//
-	//   - VERIFIED – The phone number has been verified.
+	//   - UNVERIFIED : The phone number currently on file isn't verified. If you
+	//   change the phone number, the status describes the new number.
 	//
-	//   - UNVERIFIED – The phone number has not been verified.
+	//   - NOT_SUPPORTED : Phone number verification isn't available for this account.
 	//
-	//   - NOT_SUPPORTED – Phone number verification isn't available for this account.
+	// This operation doesn't return PENDING . After you call SendPhoneNumberVerification, the status remains
+	// UNVERIFIED until VerifyPhoneNumber succeeds. In partitions where phone number verification isn't
+	// offered, the response doesn't include this field.
 	VerificationStatus types.PhoneNumberVerificationStatus
 
 	// Metadata pertaining to the operation's result.

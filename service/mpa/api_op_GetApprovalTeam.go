@@ -65,6 +65,11 @@ type GetApprovalTeamOutput struct {
 	// Timestamp when the team was created.
 	CreationTime *time.Time
 
+	// An array of DeletionFailureDetail objects. Contains details about the services
+	// that prevented the team from being deleted. Returned only when the team's status
+	// code is DELETE_FAILED_VALIDATION .
+	DeletionFailureDetails []types.DeletionFailureDetail
+
 	// Description for the team.
 	Description *string
 
@@ -131,6 +136,9 @@ func (v *GetApprovalTeamOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.GetApprovalTeamResponse_CreationTime, *v.CreationTime)
 	}
+	if v.DeletionFailureDetails != nil {
+		serializeDeletionFailureDetailsList(s, schemas.GetApprovalTeamResponse_DeletionFailureDetails, v.DeletionFailureDetails)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.GetApprovalTeamResponse_Description, *v.Description)
 	}
@@ -180,6 +188,8 @@ func (v *GetApprovalTeamOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetApprovalTeamResponse_CreationTime:
 			v.CreationTime = new(time.Time)
 			return d.ReadTime(schemas.GetApprovalTeamResponse_CreationTime, v.CreationTime)
+		case schemas.GetApprovalTeamResponse_DeletionFailureDetails:
+			return deserializeDeletionFailureDetailsList(d, schemas.GetApprovalTeamResponse_DeletionFailureDetails, &v.DeletionFailureDetails)
 		case schemas.GetApprovalTeamResponse_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.GetApprovalTeamResponse_Description, v.Description)

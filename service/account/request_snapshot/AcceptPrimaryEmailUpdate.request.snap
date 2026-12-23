@@ -2,4 +2,4 @@ POST /acceptPrimaryEmailUpdate
 
 Content-Type: application/json
 
-{"AccountId":"__AccountId__","Otp":"__Otp__","PrimaryEmail":"__PrimaryEmail__"}
+{"AccountId":"__AccountId__","Otp":"__Otp__","PrimaryEmail":"__PrimaryEmail__","RequesterComment":"__RequesterComment__"}

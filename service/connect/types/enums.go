@@ -172,6 +172,92 @@ func (AllowedUserAction) Values() []AllowedUserAction {
 	}
 }
 
+type AnalyticsBooleanConditionComparison string
+
+// Enum values for AnalyticsBooleanConditionComparison
+const (
+	AnalyticsBooleanConditionComparisonIsTrue  AnalyticsBooleanConditionComparison = "IS_TRUE"
+	AnalyticsBooleanConditionComparisonIsFalse AnalyticsBooleanConditionComparison = "IS_FALSE"
+)
+
+// Values returns all known values for AnalyticsBooleanConditionComparison. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsBooleanConditionComparison) Values() []AnalyticsBooleanConditionComparison {
+	return []AnalyticsBooleanConditionComparison{
+		"IS_TRUE",
+		"IS_FALSE",
+	}
+}
+
+type AnalyticsDashboardStatus string
+
+// Enum values for AnalyticsDashboardStatus
+const (
+	AnalyticsDashboardStatusPublished AnalyticsDashboardStatus = "PUBLISHED"
+	AnalyticsDashboardStatusSaved     AnalyticsDashboardStatus = "SAVED"
+)
+
+// Values returns all known values for AnalyticsDashboardStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsDashboardStatus) Values() []AnalyticsDashboardStatus {
+	return []AnalyticsDashboardStatus{
+		"PUBLISHED",
+		"SAVED",
+	}
+}
+
+type AnalyticsDashboardType string
+
+// Enum values for AnalyticsDashboardType
+const (
+	AnalyticsDashboardTypeCustomerManaged AnalyticsDashboardType = "CUSTOMER_MANAGED"
+	AnalyticsDashboardTypeAwsManaged      AnalyticsDashboardType = "AWS_MANAGED"
+)
+
+// Values returns all known values for AnalyticsDashboardType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsDashboardType) Values() []AnalyticsDashboardType {
+	return []AnalyticsDashboardType{
+		"CUSTOMER_MANAGED",
+		"AWS_MANAGED",
+	}
+}
+
+type AnalyticsMetricConditionComparison string
+
+// Enum values for AnalyticsMetricConditionComparison
+const (
+	AnalyticsMetricConditionComparisonLesser         AnalyticsMetricConditionComparison = "LESSER"
+	AnalyticsMetricConditionComparisonLesserOrEqual  AnalyticsMetricConditionComparison = "LESSER_OR_EQUAL"
+	AnalyticsMetricConditionComparisonGreater        AnalyticsMetricConditionComparison = "GREATER"
+	AnalyticsMetricConditionComparisonGreaterOrEqual AnalyticsMetricConditionComparison = "GREATER_OR_EQUAL"
+	AnalyticsMetricConditionComparisonEqual          AnalyticsMetricConditionComparison = "EQUAL"
+	AnalyticsMetricConditionComparisonNotApplicable  AnalyticsMetricConditionComparison = "NOT_APPLICABLE"
+)
+
+// Values returns all known values for AnalyticsMetricConditionComparison. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsMetricConditionComparison) Values() []AnalyticsMetricConditionComparison {
+	return []AnalyticsMetricConditionComparison{
+		"LESSER",
+		"LESSER_OR_EQUAL",
+		"GREATER",
+		"GREATER_OR_EQUAL",
+		"EQUAL",
+		"NOT_APPLICABLE",
+	}
+}
+
 type AnalyticsMode string
 
 // Enum values for AnalyticsMode
@@ -192,6 +278,135 @@ func (AnalyticsMode) Values() []AnalyticsMode {
 		"RealTime",
 		"ContactLens",
 		"AutomatedInteraction",
+	}
+}
+
+type AnalyticsNumberConditionComparison string
+
+// Enum values for AnalyticsNumberConditionComparison
+const (
+	AnalyticsNumberConditionComparisonLesser         AnalyticsNumberConditionComparison = "LESSER"
+	AnalyticsNumberConditionComparisonLesserOrEqual  AnalyticsNumberConditionComparison = "LESSER_OR_EQUAL"
+	AnalyticsNumberConditionComparisonGreater        AnalyticsNumberConditionComparison = "GREATER"
+	AnalyticsNumberConditionComparisonGreaterOrEqual AnalyticsNumberConditionComparison = "GREATER_OR_EQUAL"
+	AnalyticsNumberConditionComparisonBetween        AnalyticsNumberConditionComparison = "BETWEEN"
+	AnalyticsNumberConditionComparisonEqual          AnalyticsNumberConditionComparison = "EQUAL"
+)
+
+// Values returns all known values for AnalyticsNumberConditionComparison. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsNumberConditionComparison) Values() []AnalyticsNumberConditionComparison {
+	return []AnalyticsNumberConditionComparison{
+		"LESSER",
+		"LESSER_OR_EQUAL",
+		"GREATER",
+		"GREATER_OR_EQUAL",
+		"BETWEEN",
+		"EQUAL",
+	}
+}
+
+type AnalyticsStringConditionComparison string
+
+// Enum values for AnalyticsStringConditionComparison
+const (
+	AnalyticsStringConditionComparisonMatchesAny AnalyticsStringConditionComparison = "MATCHES_ANY"
+	AnalyticsStringConditionComparisonNotExists  AnalyticsStringConditionComparison = "NOT_EXISTS"
+)
+
+// Values returns all known values for AnalyticsStringConditionComparison. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsStringConditionComparison) Values() []AnalyticsStringConditionComparison {
+	return []AnalyticsStringConditionComparison{
+		"MATCHES_ANY",
+		"NOT_EXISTS",
+	}
+}
+
+type AnalyticsWidgetSortDirection string
+
+// Enum values for AnalyticsWidgetSortDirection
+const (
+	AnalyticsWidgetSortDirectionAsc  AnalyticsWidgetSortDirection = "ASC"
+	AnalyticsWidgetSortDirectionDesc AnalyticsWidgetSortDirection = "DESC"
+)
+
+// Values returns all known values for AnalyticsWidgetSortDirection. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsWidgetSortDirection) Values() []AnalyticsWidgetSortDirection {
+	return []AnalyticsWidgetSortDirection{
+		"ASC",
+		"DESC",
+	}
+}
+
+type AnalyticsWidgetStatus string
+
+// Enum values for AnalyticsWidgetStatus
+const (
+	AnalyticsWidgetStatusPublished AnalyticsWidgetStatus = "PUBLISHED"
+	AnalyticsWidgetStatusSaved     AnalyticsWidgetStatus = "SAVED"
+)
+
+// Values returns all known values for AnalyticsWidgetStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsWidgetStatus) Values() []AnalyticsWidgetStatus {
+	return []AnalyticsWidgetStatus{
+		"PUBLISHED",
+		"SAVED",
+	}
+}
+
+type AnalyticsWidgetType string
+
+// Enum values for AnalyticsWidgetType
+const (
+	AnalyticsWidgetTypeCustomerManaged AnalyticsWidgetType = "CUSTOMER_MANAGED"
+	AnalyticsWidgetTypeAwsManaged      AnalyticsWidgetType = "AWS_MANAGED"
+)
+
+// Values returns all known values for AnalyticsWidgetType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsWidgetType) Values() []AnalyticsWidgetType {
+	return []AnalyticsWidgetType{
+		"CUSTOMER_MANAGED",
+		"AWS_MANAGED",
+	}
+}
+
+type AnalyticsWidgetUnit string
+
+// Enum values for AnalyticsWidgetUnit
+const (
+	AnalyticsWidgetUnitSeconds AnalyticsWidgetUnit = "SECONDS"
+	AnalyticsWidgetUnitMinutes AnalyticsWidgetUnit = "MINUTES"
+	AnalyticsWidgetUnitHours   AnalyticsWidgetUnit = "HOURS"
+	AnalyticsWidgetUnitDays    AnalyticsWidgetUnit = "DAYS"
+)
+
+// Values returns all known values for AnalyticsWidgetUnit. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnalyticsWidgetUnit) Values() []AnalyticsWidgetUnit {
+	return []AnalyticsWidgetUnit{
+		"SECONDS",
+		"MINUTES",
+		"HOURS",
+		"DAYS",
 	}
 }
 
@@ -3111,6 +3326,27 @@ func (MetricStatus) Values() []MetricStatus {
 	return []MetricStatus{
 		"PUBLISHED",
 		"SAVED",
+	}
+}
+
+type MetricThresholdComparison string
+
+// Enum values for MetricThresholdComparison
+const (
+	MetricThresholdComparisonLesser        MetricThresholdComparison = "LESSER"
+	MetricThresholdComparisonLesserOrEqual MetricThresholdComparison = "LESSER_OR_EQUAL"
+	MetricThresholdComparisonGreater       MetricThresholdComparison = "GREATER"
+)
+
+// Values returns all known values for MetricThresholdComparison. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MetricThresholdComparison) Values() []MetricThresholdComparison {
+	return []MetricThresholdComparison{
+		"LESSER",
+		"LESSER_OR_EQUAL",
+		"GREATER",
 	}
 }
 

@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches tags used in an Connect Customer instance using optional search
+// Searches tags used in a Connect Customer instance using optional search
 // criteria.
 func (c *Client) SearchResourceTags(ctx context.Context, params *SearchResourceTagsInput, optFns ...func(*Options)) (*SearchResourceTagsOutput, error) {
 	if params == nil {

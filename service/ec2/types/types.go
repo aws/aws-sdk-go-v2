@@ -35526,6 +35526,8 @@ type IpamPolicyDocument struct {
 	//
 	//   - Application Load Balancers
 	//
+	//   - Network Load Balancers
+	//
 	//   - Amazon RDS
 	//
 	//   - NAT gateways in regional availability mode
@@ -83385,7 +83387,7 @@ type VpnTunnelOptionsSpecification struct {
 	//
 	// Constraints: A value greater than or equal to 30.
 	//
-	// Default: 30
+	// Default: 40
 	DPDTimeoutSeconds *int32
 
 	// Turn on or off tunnel endpoint lifecycle control feature.

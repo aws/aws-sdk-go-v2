@@ -100,8 +100,6 @@ type GetAccountInformationOutput struct {
 	// The state of the account. Each account state represents a specific phase in the
 	// account lifecycle. Use this information to manage account access, automate
 	// workflows, or trigger actions based on account state changes.
-	//
-	// Valid values: PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED
 	AccountState types.AccountState
 
 	// Metadata pertaining to the operation's result.

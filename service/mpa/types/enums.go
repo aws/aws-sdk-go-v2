@@ -73,6 +73,7 @@ const (
 	ApprovalTeamStatusCodeUpdateFailedApproval    ApprovalTeamStatusCode = "UPDATE_FAILED_APPROVAL"
 	ApprovalTeamStatusCodeUpdateFailedActivation  ApprovalTeamStatusCode = "UPDATE_FAILED_ACTIVATION"
 	ApprovalTeamStatusCodeUpdateFailedValidation  ApprovalTeamStatusCode = "UPDATE_FAILED_VALIDATION"
+	ApprovalTeamStatusCodeDeletePendingLocking    ApprovalTeamStatusCode = "DELETE_PENDING_LOCKING"
 	ApprovalTeamStatusCodeDeletePendingApproval   ApprovalTeamStatusCode = "DELETE_PENDING_APPROVAL"
 	ApprovalTeamStatusCodeDeleteFailedApproval    ApprovalTeamStatusCode = "DELETE_FAILED_APPROVAL"
 	ApprovalTeamStatusCodeDeleteFailedValidation  ApprovalTeamStatusCode = "DELETE_FAILED_VALIDATION"
@@ -93,6 +94,7 @@ func (ApprovalTeamStatusCode) Values() []ApprovalTeamStatusCode {
 		"UPDATE_FAILED_APPROVAL",
 		"UPDATE_FAILED_ACTIVATION",
 		"UPDATE_FAILED_VALIDATION",
+		"DELETE_PENDING_LOCKING",
 		"DELETE_PENDING_APPROVAL",
 		"DELETE_FAILED_APPROVAL",
 		"DELETE_FAILED_VALIDATION",

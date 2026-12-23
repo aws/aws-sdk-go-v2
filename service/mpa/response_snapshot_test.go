@@ -383,6 +383,14 @@ func TestCheckResponseSnapshot_GetApprovalTeam(t *testing.T) {
 			},
 			UpdateInitiationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
+		DeletionFailureDetails: []types.DeletionFailureDetail{
+			{
+				ServiceName: ptr.String("__ServiceName__"),
+			},
+			{
+				ServiceName: ptr.String("__ServiceName__"),
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetApprovalTeam.response")
 	if errors.Is(err, fs.ErrNotExist) {

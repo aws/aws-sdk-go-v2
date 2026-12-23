@@ -37,14 +37,17 @@ type GetPrimaryEmailInput struct {
 	// This operation can only be called from the management account or the delegated
 	// administrator account of an organization for a member account.
 	//
+	// The AccountId is optional. If you omit it, the operation returns the primary
+	// email address of the calling account. Omitting AccountId is supported when the
+	// caller is the management account of an organization that has multi-party
+	// approval enabled.
+	//
 	// The management account can't specify its own AccountId .
 	//
 	// [organization's management account]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account
 	// [all features enabled]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html
 	// [delegated admin]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin
 	// [trusted access]: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
-	//
-	// This member is required.
 	AccountId *string
 
 	noSmithyDocumentSerde
@@ -112,9 +115,6 @@ func (c *Client) addOperationGetPrimaryEmailMiddlewares(stack *middleware.Stack,
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = addOpGetPrimaryEmailValidationMiddleware(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

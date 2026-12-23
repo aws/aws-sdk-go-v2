@@ -34,6 +34,12 @@ func (e *CloudHsmAccessDeniedException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CloudHsmAccessDeniedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmAccessDeniedException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmAccessDeniedException
+}
+
 func (v *CloudHsmAccessDeniedException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmAccessDeniedException)
 	v.SerializeMembers(s)
@@ -82,6 +88,12 @@ func (e *CloudHsmInternalFailureException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CloudHsmInternalFailureException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmInternalFailureException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmInternalFailureException
+}
+
 func (v *CloudHsmInternalFailureException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmInternalFailureException)
 	v.SerializeMembers(s)
@@ -129,6 +141,12 @@ func (e *CloudHsmInvalidRequestException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CloudHsmInvalidRequestException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmInvalidRequestException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmInvalidRequestException
+}
+
 func (v *CloudHsmInvalidRequestException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmInvalidRequestException)
 	v.SerializeMembers(s)
@@ -178,6 +196,12 @@ func (e *CloudHsmResourceLimitExceededException) ErrorCode() string {
 func (e *CloudHsmResourceLimitExceededException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmResourceLimitExceededException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmResourceLimitExceededException
+}
+
 func (v *CloudHsmResourceLimitExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmResourceLimitExceededException)
 	v.SerializeMembers(s)
@@ -225,6 +249,12 @@ func (e *CloudHsmResourceNotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CloudHsmResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmResourceNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmResourceNotFoundException
+}
+
 func (v *CloudHsmResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmResourceNotFoundException)
 	v.SerializeMembers(s)
@@ -272,6 +302,12 @@ func (e *CloudHsmServiceException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CloudHsmServiceException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmServiceException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmServiceException
+}
+
 func (v *CloudHsmServiceException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmServiceException)
 	v.SerializeMembers(s)
@@ -320,6 +356,10 @@ func (e *CloudHsmTagException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CloudHsmTagException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmTagException) SmithySchema() *smithy.Schema { return schemas.CloudHsmTagException }
+
 func (v *CloudHsmTagException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmTagException)
 	v.SerializeMembers(s)

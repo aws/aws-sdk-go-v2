@@ -106,6 +106,38 @@ func (v *ApprovalTeamRequestApprover) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
+// Contains details about a service that prevented an approval team from being
+// deleted.
+type DeletionFailureDetail struct {
+
+	// The name of the service that prevented the team from being deleted.
+	ServiceName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeletionFailureDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeletionFailureDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeletionFailureDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ServiceName != nil {
+		s.WriteString(schemas.DeletionFailureDetail_ServiceName, *v.ServiceName)
+	}
+}
+func (v *DeletionFailureDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeletionFailureDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeletionFailureDetail_ServiceName:
+			v.ServiceName = new(string)
+			return d.ReadString(schemas.DeletionFailureDetail_ServiceName, v.ServiceName)
+		}
+		return nil
+	})
+}
+
 // Contains the filter to apply to requests. You can specify up to 10 filters for
 // a request.
 type Filter struct {

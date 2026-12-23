@@ -10,8 +10,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Creates an hours of operation override in an Connect Customer hours of
-// operation resource.
+// Creates an hours of operation override in a Connect Customer hours of operation
+// resource.
 func (c *Client) CreateHoursOfOperationOverride(ctx context.Context, params *CreateHoursOfOperationOverrideInput, optFns ...func(*Options)) (*CreateHoursOfOperationOverrideOutput, error) {
 	if params == nil {
 		params = &CreateHoursOfOperationOverrideInput{}

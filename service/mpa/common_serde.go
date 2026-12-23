@@ -118,6 +118,16 @@ func serializeApprovalTeamRequestApprovers(s smithy.ShapeSerializer, schema *smi
 	s.CloseList()
 }
 
+func serializeDeletionFailureDetailsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DeletionFailureDetail) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeFilters(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Filter) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -286,6 +296,28 @@ func deserializeApprovalTeamRequestApprovers(d smithy.ShapeDeserializer, s *smit
 		}
 
 		vv = types.ApprovalTeamRequestApprover{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDeletionFailureDetailsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.DeletionFailureDetail) error {
+	*v = make([]types.DeletionFailureDetail, 0)
+	var vv types.DeletionFailureDetail
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.DeletionFailureDetail
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.DeletionFailureDetail{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

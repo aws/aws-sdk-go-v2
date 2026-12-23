@@ -8030,6 +8030,7 @@ const (
 	IpamPolicyResourceTypeRnat                   IpamPolicyResourceType = "rnat"
 	IpamPolicyResourceTypeLambdaNetworkConnector IpamPolicyResourceType = "lambda-network-connector"
 	IpamPolicyResourceTypeIgwFirewall            IpamPolicyResourceType = "igw-firewall"
+	IpamPolicyResourceTypeNlb                    IpamPolicyResourceType = "nlb"
 )
 
 // Values returns all known values for IpamPolicyResourceType. Note that this can
@@ -8044,6 +8045,7 @@ func (IpamPolicyResourceType) Values() []IpamPolicyResourceType {
 		"rnat",
 		"lambda-network-connector",
 		"igw-firewall",
+		"nlb",
 	}
 }
 

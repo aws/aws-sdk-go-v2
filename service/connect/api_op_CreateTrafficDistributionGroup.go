@@ -10,8 +10,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Creates a traffic distribution group given an Connect Customer instance that
-// has been replicated.
+// Creates a traffic distribution group given a Connect Customer instance that has
+// been replicated.
 //
 // The SignInConfig distribution is available only on a default
 // TrafficDistributionGroup (see the IsDefault parameter in the [TrafficDistributionGroup] data type). If

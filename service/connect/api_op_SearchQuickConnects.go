@@ -11,8 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches quick connects in an Connect Customer instance, with optional
-// filtering.
+// Searches quick connects in a Connect Customer instance, with optional filtering.
 func (c *Client) SearchQuickConnects(ctx context.Context, params *SearchQuickConnectsInput, optFns ...func(*Options)) (*SearchQuickConnectsOutput, error) {
 	if params == nil {
 		params = &SearchQuickConnectsInput{}

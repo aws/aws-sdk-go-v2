@@ -1,3 +1,9 @@
+# v1.66.0 (2026-12-22)
+
+* **Feature**: Deprecates the legacy Amazon Bedrock AgentCore Registry SearchRegistryRecords operation, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.
+* **Dependency Update**: Update to smithy-go v1.32.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.65.1 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

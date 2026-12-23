@@ -18,9 +18,9 @@ import (
 // $SAVED needs to be supplied if a view is unpublished.
 //
 // The view identifier can contain an optional qualifier, for example, :$SAVED ,
-// which is either an actual version number or an Connect Customer managed
-// qualifier $SAVED | $LATEST . If it is not supplied, then $LATEST is assumed for
-// customer managed views and an error is returned if there is no published content
+// which is either an actual version number or a Connect Customer managed qualifier
+// $SAVED | $LATEST . If it is not supplied, then $LATEST is assumed for customer
+// managed views and an error is returned if there is no published content
 // available. Version 1 is assumed for Amazon Web Services managed views.
 func (c *Client) DescribeView(ctx context.Context, params *DescribeViewInput, optFns ...func(*Options)) (*DescribeViewOutput, error) {
 	if params == nil {

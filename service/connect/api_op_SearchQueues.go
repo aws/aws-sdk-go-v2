@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches queues in an Connect Customer instance, with optional filtering.
+// Searches queues in a Connect Customer instance, with optional filtering.
 func (c *Client) SearchQueues(ctx context.Context, params *SearchQueuesInput, optFns ...func(*Options)) (*SearchQueuesOutput, error) {
 	if params == nil {
 		params = &SearchQueuesInput{}

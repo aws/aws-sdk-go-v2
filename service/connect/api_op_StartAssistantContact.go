@@ -83,7 +83,7 @@ type StartAssistantContactInput struct {
 	// [Enable persistent chat]: https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html
 	PersistentChat *types.PersistentChat
 
-	// The identifier of an Connect Customer contact related to the new assistant
+	// The identifier of a Connect Customer contact related to the new assistant
 	// contact.
 	//
 	// You cannot provide both RelatedContactId and PersistentChat .

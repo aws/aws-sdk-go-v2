@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches the flow modules in an Connect Customer instance, with optional
+// Searches the flow modules in a Connect Customer instance, with optional
 // filtering.
 func (c *Client) SearchContactFlowModules(ctx context.Context, params *SearchContactFlowModulesInput, optFns ...func(*Options)) (*SearchContactFlowModulesOutput, error) {
 	if params == nil {

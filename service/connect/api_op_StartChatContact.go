@@ -169,7 +169,7 @@ type StartChatContactInput struct {
 	// [Enable persistent chat]: https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html
 	PersistentChat *types.PersistentChat
 
-	// The unique identifier for an Connect Customer contact. This identifier is
+	// The unique identifier for a Connect Customer contact. This identifier is
 	// related to the chat starting.
 	//
 	// You cannot provide data for both RelatedContactId and PersistentChat.

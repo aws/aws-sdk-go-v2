@@ -36,6 +36,10 @@ func (e *DnssecLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DnssecLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DnssecLimitExceeded) SmithySchema() *smithy.Schema { return schemas.DnssecLimitExceeded }
+
 func (v *DnssecLimitExceeded) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DnssecLimitExceeded)
 	v.SerializeMembers(s)
@@ -83,6 +87,10 @@ func (e *DomainLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DomainLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DomainLimitExceeded) SmithySchema() *smithy.Schema { return schemas.DomainLimitExceeded }
+
 func (v *DomainLimitExceeded) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DomainLimitExceeded)
 	v.SerializeMembers(s)
@@ -132,6 +140,10 @@ func (e *DuplicateRequest) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DuplicateRequest) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *DuplicateRequest) SmithySchema() *smithy.Schema { return schemas.DuplicateRequest }
+
 func (v *DuplicateRequest) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DuplicateRequest)
 	v.SerializeMembers(s)
@@ -188,6 +200,10 @@ func (e *InvalidInput) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidInput) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidInput) SmithySchema() *smithy.Schema { return schemas.InvalidInput }
+
 func (v *InvalidInput) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidInput)
 	v.SerializeMembers(s)
@@ -236,6 +252,10 @@ func (e *OperationLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *OperationLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *OperationLimitExceeded) SmithySchema() *smithy.Schema { return schemas.OperationLimitExceeded }
+
 func (v *OperationLimitExceeded) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.OperationLimitExceeded)
 	v.SerializeMembers(s)
@@ -286,6 +306,10 @@ func (e *TLDInMaintenance) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TLDInMaintenance) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *TLDInMaintenance) SmithySchema() *smithy.Schema { return schemas.TLDInMaintenance }
+
 func (v *TLDInMaintenance) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TLDInMaintenance)
 	v.SerializeMembers(s)
@@ -339,6 +363,10 @@ func (e *TLDRulesViolation) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TLDRulesViolation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *TLDRulesViolation) SmithySchema() *smithy.Schema { return schemas.TLDRulesViolation }
+
 func (v *TLDRulesViolation) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TLDRulesViolation)
 	v.SerializeMembers(s)
@@ -386,6 +414,10 @@ func (e *UnsupportedTLD) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *UnsupportedTLD) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *UnsupportedTLD) SmithySchema() *smithy.Schema { return schemas.UnsupportedTLD }
+
 func (v *UnsupportedTLD) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UnsupportedTLD)
 	v.SerializeMembers(s)

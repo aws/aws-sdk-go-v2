@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches prompts in an Connect Customer instance, with optional filtering.
+// Searches prompts in a Connect Customer instance, with optional filtering.
 func (c *Client) SearchPrompts(ctx context.Context, params *SearchPromptsInput, optFns ...func(*Options)) (*SearchPromptsOutput, error) {
 	if params == nil {
 		params = &SearchPromptsInput{}

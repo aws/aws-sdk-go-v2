@@ -36,6 +36,10 @@ func (e *ComplexError) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ComplexError) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ComplexError) SmithySchema() *smithy.Schema { return schemas.ComplexError }
+
 func (v *ComplexError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ComplexError)
 	v.SerializeMembers(s)
@@ -90,6 +94,10 @@ func (e *CustomCodeError) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CustomCodeError) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CustomCodeError) SmithySchema() *smithy.Schema { return schemas.CustomCodeError }
+
 func (v *CustomCodeError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CustomCodeError)
 	v.SerializeMembers(s)
@@ -137,6 +145,10 @@ func (e *InvalidGreeting) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidGreeting) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidGreeting) SmithySchema() *smithy.Schema { return schemas.InvalidGreeting }
+
 func (v *InvalidGreeting) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidGreeting)
 	v.SerializeMembers(s)

@@ -1,0 +1,5 @@
+POST /putMpaConfiguration
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__","MpaApprovalTeamArn":"__MpaApprovalTeamArn__","ProtectedActionsVersion":"V1","RequesterComment":"__RequesterComment__"}

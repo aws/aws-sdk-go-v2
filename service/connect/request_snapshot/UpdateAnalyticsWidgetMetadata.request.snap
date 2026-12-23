@@ -1,0 +1,5 @@
+POST /analytics-widgets/__InstanceId__/__WidgetId__/metadata
+
+Content-Type: application/json
+
+{"Description":"__Description__","Name":"__Name__","Status":"PUBLISHED"}

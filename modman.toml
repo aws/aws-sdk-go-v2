@@ -1,6 +1,6 @@
 
 [dependencies]
-  "github.com/aws/smithy-go" = "v1.31.2"
+  "github.com/aws/smithy-go" = "v1.32.0"
 
 [modules]
 

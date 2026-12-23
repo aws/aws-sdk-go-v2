@@ -181,6 +181,9 @@ const (
 	DataKeyPairSpecMlKem512            DataKeyPairSpec = "ML_KEM_512"
 	DataKeyPairSpecMlKem768            DataKeyPairSpec = "ML_KEM_768"
 	DataKeyPairSpecMlKem1024           DataKeyPairSpec = "ML_KEM_1024"
+	DataKeyPairSpecMlDsa44             DataKeyPairSpec = "ML_DSA_44"
+	DataKeyPairSpecMlDsa65             DataKeyPairSpec = "ML_DSA_65"
+	DataKeyPairSpecMlDsa87             DataKeyPairSpec = "ML_DSA_87"
 )
 
 // Values returns all known values for DataKeyPairSpec. Note that this can be
@@ -201,6 +204,9 @@ func (DataKeyPairSpec) Values() []DataKeyPairSpec {
 		"ML_KEM_512",
 		"ML_KEM_768",
 		"ML_KEM_1024",
+		"ML_DSA_44",
+		"ML_DSA_65",
+		"ML_DSA_87",
 	}
 }
 
@@ -670,6 +676,7 @@ const (
 	MessageTypeRaw        MessageType = "RAW"
 	MessageTypeDigest     MessageType = "DIGEST"
 	MessageTypeExternalMu MessageType = "EXTERNAL_MU"
+	MessageTypePreHash    MessageType = "PRE_HASH"
 )
 
 // Values returns all known values for MessageType. Note that this can be expanded
@@ -681,6 +688,7 @@ func (MessageType) Values() []MessageType {
 		"RAW",
 		"DIGEST",
 		"EXTERNAL_MU",
+		"PRE_HASH",
 	}
 }
 

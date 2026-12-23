@@ -1929,7 +1929,7 @@ type GetMetricDataV2Input struct {
 	// This member is required.
 	Metrics []types.MetricV2
 
-	// The Amazon Resource Name (ARN) of the resource. This includes the instanceId an
+	// The Amazon Resource Name (ARN) of the resource. This includes the instanceId a
 	// Connect Customer instance.
 	//
 	// This member is required.

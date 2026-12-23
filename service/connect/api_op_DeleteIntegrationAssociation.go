@@ -9,7 +9,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes an Amazon Web Services resource association from an Connect Customer
+// Deletes an Amazon Web Services resource association from a Connect Customer
 // instance. The association must not have any use cases associated with it.
 func (c *Client) DeleteIntegrationAssociation(ctx context.Context, params *DeleteIntegrationAssociationInput, optFns ...func(*Options)) (*DeleteIntegrationAssociationOutput, error) {
 	if params == nil {

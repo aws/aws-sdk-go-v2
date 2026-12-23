@@ -10,12 +10,12 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Replicates an Connect Customer instance in the specified Amazon Web Services
+// Replicates a Connect Customer instance in the specified Amazon Web Services
 // Region and copies configuration information for Connect Customer resources
 // across Amazon Web Services Regions.
 //
-// For more information about replicating an Connect Customer instance, see [Create a replica of your existing Connect Customer instance] in
-// the Connect Customer Administrator Guide.
+// For more information about replicating a Connect Customer instance, see [Create a replica of your existing Connect Customer instance] in the
+// Connect Customer Administrator Guide.
 //
 // [Create a replica of your existing Connect Customer instance]: https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html
 func (c *Client) ReplicateInstance(ctx context.Context, params *ReplicateInstanceInput, optFns ...func(*Options)) (*ReplicateInstanceOutput, error) {

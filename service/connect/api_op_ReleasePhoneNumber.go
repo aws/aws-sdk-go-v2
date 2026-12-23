@@ -10,7 +10,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Releases a phone number previously claimed to an Connect Customer instance or
+// Releases a phone number previously claimed to a Connect Customer instance or
 // traffic distribution group. You can call this API only in the Amazon Web
 // Services Region where the number was claimed.
 //

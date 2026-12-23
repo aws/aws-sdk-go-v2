@@ -137,6 +137,8 @@ type UpdateClusterInput struct {
 	// The number of days that you can recover the cluster to an earlier point in
 	// time. To opt the cluster out of point-in-time recovery, specify 0. If you omit
 	// this parameter, the recovery period doesn't change.
+	//
+	// You can't specify a value greater than 0 for an ephemeral cluster.
 	RecoveryPeriodInDays *int32
 
 	noSmithyDocumentSerde

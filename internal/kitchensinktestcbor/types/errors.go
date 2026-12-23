@@ -32,6 +32,10 @@ func (e *CborItemNotFound) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CborItemNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *CborItemNotFound) SmithySchema() *smithy.Schema { return schemas.CborItemNotFound }
+
 func (v *CborItemNotFound) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CborItemNotFound)
 	v.SerializeMembers(s)

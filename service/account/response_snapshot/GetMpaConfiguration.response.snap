@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ConfigurationRequest":{"CompletedAt":"2000-01-01T00:00:00Z","CurrentTeamSessionArn":"__CurrentTeamSessionArn__","NewTeamSessionArn":"__NewTeamSessionArn__","Operation":"PutMpaConfiguration","RequestedProtectedActionsVersion":"V1","RequestedTeamArn":"__RequestedTeamArn__","StartedAt":"2000-01-01T00:00:00Z","Status":"PENDING"},"MpaApprovalTeamArn":"__MpaApprovalTeamArn__","ProtectedActionsVersion":"V1"}

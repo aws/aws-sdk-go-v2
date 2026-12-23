@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Associates an email address alias with an existing email address in an Connect
+// Associates an email address alias with an existing email address in a Connect
 // Customer instance. This creates a forwarding relationship where emails sent to
 // the alias email address are automatically forwarded to the primary email
 // address.
@@ -55,7 +55,7 @@ import (
 // # Related operations
 //
 // [DisassociateEmailAddressAlias]
-//   - : Removes the alias association between two email addresses in an Connect
+//   - : Removes the alias association between two email addresses in a Connect
 //     Customer instance.
 //
 // [DescribeEmailAddress]

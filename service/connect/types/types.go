@@ -1417,6 +1417,54 @@ func (v *AllowedExtension) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A condition on a boolean value.
+type AnalyticsBooleanFilterCondition struct {
+
+	// The comparison operator. Valid values: IS_TRUE | IS_FALSE .
+	//
+	// This member is required.
+	Comparison AnalyticsBooleanConditionComparison
+
+	// The filter key.
+	//
+	// This member is required.
+	Key *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsBooleanFilterCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsBooleanFilterCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsBooleanFilterCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comparison != "" {
+		s.WriteString(schemas.AnalyticsBooleanFilterCondition_Comparison, string(v.Comparison))
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.AnalyticsBooleanFilterCondition_Key, *v.Key)
+	}
+}
+func (v *AnalyticsBooleanFilterCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsBooleanFilterCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsBooleanFilterCondition_Comparison:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsBooleanFilterCondition_Comparison, &ev); err != nil {
+				return err
+			}
+			v.Comparison = AnalyticsBooleanConditionComparison(ev)
+			return nil
+		case schemas.AnalyticsBooleanFilterCondition_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.AnalyticsBooleanFilterCondition_Key, v.Key)
+		}
+		return nil
+	})
+}
+
 // The configuration for conversational analytics.
 type AnalyticsConfiguration struct {
 
@@ -1504,6 +1552,722 @@ func (v *AnalyticsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The full definition of an analytics dashboard.
+type AnalyticsDashboardDefinition struct {
+
+	// The Amazon Resource Name (ARN) of the dashboard.
+	//
+	// This member is required.
+	Arn *string
+
+	// The data segments of the dashboard.
+	//
+	// This member is required.
+	DataSegments []AnalyticsDataSegment
+
+	// The identifier of the dashboard.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the dashboard.
+	//
+	// This member is required.
+	Name *string
+
+	// The status of the dashboard. Valid values: PUBLISHED | SAVED .
+	//
+	// This member is required.
+	Status AnalyticsDashboardStatus
+
+	// The type of the dashboard. Valid values: CUSTOMER_MANAGED | AWS_MANAGED .
+	//
+	// This member is required.
+	Type AnalyticsDashboardType
+
+	// The widgets on the dashboard.
+	//
+	// This member is required.
+	Widgets []AnalyticsDashboardWidget
+
+	// The timestamp of when the dashboard was created.
+	CreatedTime *time.Time
+
+	// The user or identity that created the dashboard.
+	CreatedUser CreatedByInfo
+
+	// The description of the dashboard.
+	Description *string
+
+	// The filters that users viewing the dashboard can change.
+	FilterOptions []AnalyticsFilterOption
+
+	// The filters applied to all widgets on the dashboard.
+	Filters *AnalyticsFilterSearchCriteria
+
+	// The Region where the dashboard was last modified.
+	LastModifiedRegion *string
+
+	// The timestamp of when the dashboard was last modified.
+	LastModifiedTime *time.Time
+
+	// The user or identity that last modified the dashboard.
+	LastModifiedUser CreatedByInfo
+
+	// The identifier of the owner of the dashboard.
+	OwnerId *string
+
+	// The tags used to organize, track, or control access for this resource. For
+	// example, { "Tags": {"key1":"value1", "key2":"value2"} }.
+	Tags map[string]string
+
+	// The template type that the dashboard was created from.
+	TemplateType *string
+
+	// The template version that the dashboard was created from.
+	TemplateVersion *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsDashboardDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsDashboardDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsDashboardDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.AnalyticsDashboardDefinition_Arn, *v.Arn)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.AnalyticsDashboardDefinition_CreatedTime, *v.CreatedTime)
+	}
+	if v.CreatedUser != nil {
+		serializeCreatedByInfo(s, schemas.AnalyticsDashboardDefinition_CreatedUser, v.CreatedUser)
+	}
+	if v.DataSegments != nil {
+		serializeAnalyticsDataSegmentList(s, schemas.AnalyticsDashboardDefinition_DataSegments, v.DataSegments)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AnalyticsDashboardDefinition_Description, *v.Description)
+	}
+	if v.FilterOptions != nil {
+		serializeAnalyticsFilterOptionList(s, schemas.AnalyticsDashboardDefinition_FilterOptions, v.FilterOptions)
+	}
+	if v.Filters != nil {
+		s.WriteStruct(schemas.AnalyticsDashboardDefinition_Filters)
+		v.Filters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AnalyticsDashboardDefinition_Id, *v.Id)
+	}
+	if v.LastModifiedRegion != nil {
+		s.WriteString(schemas.AnalyticsDashboardDefinition_LastModifiedRegion, *v.LastModifiedRegion)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.AnalyticsDashboardDefinition_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.LastModifiedUser != nil {
+		serializeCreatedByInfo(s, schemas.AnalyticsDashboardDefinition_LastModifiedUser, v.LastModifiedUser)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AnalyticsDashboardDefinition_Name, *v.Name)
+	}
+	if v.OwnerId != nil {
+		s.WriteString(schemas.AnalyticsDashboardDefinition_OwnerId, *v.OwnerId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AnalyticsDashboardDefinition_Status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.AnalyticsDashboardDefinition_Tags, v.Tags)
+	}
+	if v.TemplateType != nil {
+		s.WriteString(schemas.AnalyticsDashboardDefinition_TemplateType, *v.TemplateType)
+	}
+	if v.TemplateVersion != nil {
+		s.WriteInt32(schemas.AnalyticsDashboardDefinition_TemplateVersion, *v.TemplateVersion)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.AnalyticsDashboardDefinition_Type, string(v.Type))
+	}
+	if v.Widgets != nil {
+		serializeAnalyticsDashboardWidgetList(s, schemas.AnalyticsDashboardDefinition_Widgets, v.Widgets)
+	}
+}
+func (v *AnalyticsDashboardDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsDashboardDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsDashboardDefinition_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardDefinition_Arn, v.Arn)
+		case schemas.AnalyticsDashboardDefinition_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.AnalyticsDashboardDefinition_CreatedTime, v.CreatedTime)
+		case schemas.AnalyticsDashboardDefinition_CreatedUser:
+			return deserializeCreatedByInfo(d, schemas.AnalyticsDashboardDefinition_CreatedUser, &v.CreatedUser)
+		case schemas.AnalyticsDashboardDefinition_DataSegments:
+			return deserializeAnalyticsDataSegmentList(d, schemas.AnalyticsDashboardDefinition_DataSegments, &v.DataSegments)
+		case schemas.AnalyticsDashboardDefinition_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardDefinition_Description, v.Description)
+		case schemas.AnalyticsDashboardDefinition_FilterOptions:
+			return deserializeAnalyticsFilterOptionList(d, schemas.AnalyticsDashboardDefinition_FilterOptions, &v.FilterOptions)
+		case schemas.AnalyticsDashboardDefinition_Filters:
+			v.Filters = &AnalyticsFilterSearchCriteria{}
+			return v.Filters.Deserialize(d)
+		case schemas.AnalyticsDashboardDefinition_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardDefinition_Id, v.Id)
+		case schemas.AnalyticsDashboardDefinition_LastModifiedRegion:
+			v.LastModifiedRegion = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardDefinition_LastModifiedRegion, v.LastModifiedRegion)
+		case schemas.AnalyticsDashboardDefinition_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.AnalyticsDashboardDefinition_LastModifiedTime, v.LastModifiedTime)
+		case schemas.AnalyticsDashboardDefinition_LastModifiedUser:
+			return deserializeCreatedByInfo(d, schemas.AnalyticsDashboardDefinition_LastModifiedUser, &v.LastModifiedUser)
+		case schemas.AnalyticsDashboardDefinition_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardDefinition_Name, v.Name)
+		case schemas.AnalyticsDashboardDefinition_OwnerId:
+			v.OwnerId = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardDefinition_OwnerId, v.OwnerId)
+		case schemas.AnalyticsDashboardDefinition_Status:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsDashboardDefinition_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AnalyticsDashboardStatus(ev)
+			return nil
+		case schemas.AnalyticsDashboardDefinition_Tags:
+			return deserializeTagMap(d, schemas.AnalyticsDashboardDefinition_Tags, &v.Tags)
+		case schemas.AnalyticsDashboardDefinition_TemplateType:
+			v.TemplateType = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardDefinition_TemplateType, v.TemplateType)
+		case schemas.AnalyticsDashboardDefinition_TemplateVersion:
+			v.TemplateVersion = new(int32)
+			return d.ReadInt32(schemas.AnalyticsDashboardDefinition_TemplateVersion, v.TemplateVersion)
+		case schemas.AnalyticsDashboardDefinition_Type:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsDashboardDefinition_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = AnalyticsDashboardType(ev)
+			return nil
+		case schemas.AnalyticsDashboardDefinition_Widgets:
+			return deserializeAnalyticsDashboardWidgetList(d, schemas.AnalyticsDashboardDefinition_Widgets, &v.Widgets)
+		}
+		return nil
+	})
+}
+
+// The metric configuration of a dashboard widget. An inline widget sets Metrics
+// and the other fields. A linked saved widget sets only Overrides .
+type AnalyticsDashboardMetricConfiguration struct {
+
+	// The data segments of the widget.
+	DataSegments []AnalyticsDataSegment
+
+	// The default resource type of the widget.
+	DefaultResourceType *string
+
+	// The filters applied to the widget data.
+	Filters *AnalyticsFilterSearchCriteria
+
+	// The groupings of the widget data.
+	Groupings []AnalyticsWidgetGrouping
+
+	// The metrics shown in the widget.
+	Metrics []AnalyticsWidgetMetric
+
+	// Overrides for the metric configuration of a linked saved widget.
+	Overrides *AnalyticsMetricConfigurationOverrides
+
+	// The sort order of the widget data.
+	SortOrder *AnalyticsWidgetSortOrder
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsDashboardMetricConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsDashboardMetricConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsDashboardMetricConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataSegments != nil {
+		serializeAnalyticsDataSegmentList(s, schemas.AnalyticsDashboardMetricConfiguration_DataSegments, v.DataSegments)
+	}
+	if v.DefaultResourceType != nil {
+		s.WriteString(schemas.AnalyticsDashboardMetricConfiguration_DefaultResourceType, *v.DefaultResourceType)
+	}
+	if v.Filters != nil {
+		s.WriteStruct(schemas.AnalyticsDashboardMetricConfiguration_Filters)
+		v.Filters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Groupings != nil {
+		serializeAnalyticsWidgetGroupingList(s, schemas.AnalyticsDashboardMetricConfiguration_Groupings, v.Groupings)
+	}
+	if v.Metrics != nil {
+		serializeAnalyticsWidgetMetricList(s, schemas.AnalyticsDashboardMetricConfiguration_Metrics, v.Metrics)
+	}
+	if v.Overrides != nil {
+		s.WriteStruct(schemas.AnalyticsDashboardMetricConfiguration_Overrides)
+		v.Overrides.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SortOrder != nil {
+		s.WriteStruct(schemas.AnalyticsDashboardMetricConfiguration_SortOrder)
+		v.SortOrder.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalyticsDashboardMetricConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsDashboardMetricConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsDashboardMetricConfiguration_DataSegments:
+			return deserializeAnalyticsDataSegmentList(d, schemas.AnalyticsDashboardMetricConfiguration_DataSegments, &v.DataSegments)
+		case schemas.AnalyticsDashboardMetricConfiguration_DefaultResourceType:
+			v.DefaultResourceType = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardMetricConfiguration_DefaultResourceType, v.DefaultResourceType)
+		case schemas.AnalyticsDashboardMetricConfiguration_Filters:
+			v.Filters = &AnalyticsFilterSearchCriteria{}
+			return v.Filters.Deserialize(d)
+		case schemas.AnalyticsDashboardMetricConfiguration_Groupings:
+			return deserializeAnalyticsWidgetGroupingList(d, schemas.AnalyticsDashboardMetricConfiguration_Groupings, &v.Groupings)
+		case schemas.AnalyticsDashboardMetricConfiguration_Metrics:
+			return deserializeAnalyticsWidgetMetricList(d, schemas.AnalyticsDashboardMetricConfiguration_Metrics, &v.Metrics)
+		case schemas.AnalyticsDashboardMetricConfiguration_Overrides:
+			v.Overrides = &AnalyticsMetricConfigurationOverrides{}
+			return v.Overrides.Deserialize(d)
+		case schemas.AnalyticsDashboardMetricConfiguration_SortOrder:
+			v.SortOrder = &AnalyticsWidgetSortOrder{}
+			return v.SortOrder.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The search criteria to be used to return analytics dashboards.
+type AnalyticsDashboardSearchCriteria struct {
+
+	// A list of conditions which would be applied together with an AND condition.
+	AndConditions []AnalyticsDashboardSearchCriteria
+
+	// A leaf node condition which can be used to specify a date and time condition.
+	DateTimeCondition *DateTimeCondition
+
+	// A list of conditions which would be applied together with an OR condition.
+	OrConditions []AnalyticsDashboardSearchCriteria
+
+	// A leaf node condition which can be used to specify a string condition.
+	//
+	// The currently supported values for FieldName are name , description , status ,
+	// type , createdUser , lastModifiedUser , and ownerId .
+	StringCondition *StringCondition
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsDashboardSearchCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsDashboardSearchCriteria)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsDashboardSearchCriteria) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AndConditions != nil {
+		serializeAnalyticsDashboardSearchCriteriaList(s, schemas.AnalyticsDashboardSearchCriteria_AndConditions, v.AndConditions)
+	}
+	if v.DateTimeCondition != nil {
+		s.WriteStruct(schemas.AnalyticsDashboardSearchCriteria_DateTimeCondition)
+		v.DateTimeCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OrConditions != nil {
+		serializeAnalyticsDashboardSearchCriteriaList(s, schemas.AnalyticsDashboardSearchCriteria_OrConditions, v.OrConditions)
+	}
+	if v.StringCondition != nil {
+		s.WriteStruct(schemas.AnalyticsDashboardSearchCriteria_StringCondition)
+		v.StringCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalyticsDashboardSearchCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsDashboardSearchCriteria, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsDashboardSearchCriteria_AndConditions:
+			return deserializeAnalyticsDashboardSearchCriteriaList(d, schemas.AnalyticsDashboardSearchCriteria_AndConditions, &v.AndConditions)
+		case schemas.AnalyticsDashboardSearchCriteria_DateTimeCondition:
+			v.DateTimeCondition = &DateTimeCondition{}
+			return v.DateTimeCondition.Deserialize(d)
+		case schemas.AnalyticsDashboardSearchCriteria_OrConditions:
+			return deserializeAnalyticsDashboardSearchCriteriaList(d, schemas.AnalyticsDashboardSearchCriteria_OrConditions, &v.OrConditions)
+		case schemas.AnalyticsDashboardSearchCriteria_StringCondition:
+			v.StringCondition = &StringCondition{}
+			return v.StringCondition.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Filters to apply when searching for analytics dashboards.
+type AnalyticsDashboardSearchFilter struct {
+
+	// An object that can be used to specify tag conditions inside the SearchFilter .
+	// This accepts an OR of AND (List of List) input where:
+	//
+	//   - The top level list specifies conditions that need to be applied with OR
+	//   operator.
+	//
+	//   - The inner list specifies conditions that need to be applied with AND
+	//   operator.
+	TagFilter *ControlPlaneTagFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsDashboardSearchFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsDashboardSearchFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsDashboardSearchFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TagFilter != nil {
+		s.WriteStruct(schemas.AnalyticsDashboardSearchFilter_TagFilter)
+		v.TagFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalyticsDashboardSearchFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsDashboardSearchFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsDashboardSearchFilter_TagFilter:
+			v.TagFilter = &ControlPlaneTagFilter{}
+			return v.TagFilter.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about an analytics dashboard.
+type AnalyticsDashboardSummary struct {
+
+	// The Amazon Resource Name (ARN) of the dashboard.
+	//
+	// This member is required.
+	Arn *string
+
+	// The identifier of the dashboard.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the dashboard.
+	//
+	// This member is required.
+	Name *string
+
+	// The status of the dashboard.
+	//
+	// This member is required.
+	Status AnalyticsDashboardStatus
+
+	// The type of the dashboard.
+	//
+	// This member is required.
+	Type AnalyticsDashboardType
+
+	// The Region where the dashboard was last modified.
+	LastModifiedRegion *string
+
+	// The timestamp of when the dashboard was last modified.
+	LastModifiedTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsDashboardSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsDashboardSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsDashboardSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.AnalyticsDashboardSummary_Arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AnalyticsDashboardSummary_Id, *v.Id)
+	}
+	if v.LastModifiedRegion != nil {
+		s.WriteString(schemas.AnalyticsDashboardSummary_LastModifiedRegion, *v.LastModifiedRegion)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.AnalyticsDashboardSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AnalyticsDashboardSummary_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AnalyticsDashboardSummary_Status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.AnalyticsDashboardSummary_Type, string(v.Type))
+	}
+}
+func (v *AnalyticsDashboardSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsDashboardSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsDashboardSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardSummary_Arn, v.Arn)
+		case schemas.AnalyticsDashboardSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardSummary_Id, v.Id)
+		case schemas.AnalyticsDashboardSummary_LastModifiedRegion:
+			v.LastModifiedRegion = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardSummary_LastModifiedRegion, v.LastModifiedRegion)
+		case schemas.AnalyticsDashboardSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.AnalyticsDashboardSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.AnalyticsDashboardSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardSummary_Name, v.Name)
+		case schemas.AnalyticsDashboardSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsDashboardSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AnalyticsDashboardStatus(ev)
+			return nil
+		case schemas.AnalyticsDashboardSummary_Type:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsDashboardSummary_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = AnalyticsDashboardType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A widget on a dashboard. A widget is either a link to a saved analytics widget
+// or an inline widget. To link a saved widget, set Id , and optionally RefId ,
+// Overrides , and MetricConfiguration.Overrides . To define an inline widget,
+// leave out Id and set Name , Presentation , and MetricConfiguration . The inline
+// widget can also optionally include Description , FilterOptions , RefId ,
+// TemplateType , and TemplateVersion .
+type AnalyticsDashboardWidget struct {
+
+	// The description of an inline widget.
+	Description *string
+
+	// The filters that users viewing an inline widget can change.
+	FilterOptions []AnalyticsFilterOption
+
+	// The identifier of the saved widget to link.
+	Id *string
+
+	// The metric configuration of the widget. For an inline widget, this defines the
+	// metrics. For a linked widget, set only Overrides .
+	MetricConfiguration *AnalyticsDashboardMetricConfiguration
+
+	// The name of an inline widget.
+	Name *string
+
+	// Overrides for a linked saved widget, as a JSON string.
+	//
+	//   - Name : The name for the widget.
+	//
+	//   - ColSpan : The column span of the widget.
+	//
+	// Valid Range: Minimum value of 1. Maximum value of 6.
+	//
+	//   - RowSpan : The row span of the widget.
+	//
+	// Valid Range: Minimum value of 1. Maximum value of 100.
+	//
+	//   - PageSize : The page size of the widget, for a TABLE or CHART type.
+	//
+	// Valid Range: Minimum value of 1. Maximum value of 200.
+	//
+	//   - ExpandAll : The display setting for rows to be all expanded, for a TABLE
+	//   type. Valid values are: true | false . It defaults to false .
+	Overrides *string
+
+	// The presentation of an inline widget, as a JSON string. Some presentation
+	// properties are required as indicated below.
+	//
+	//   - Type : The presentation type for the widget. Valid values are: SUMMARY_ROW |
+	//   TABLE | CHART .
+	//
+	// Required: Yes
+	//
+	//   - ColSpan : The column span of the widget.
+	//
+	// Valid Range: Minimum value of 1. Maximum value of 6.
+	//
+	// Required: Yes
+	//
+	//   - RowSpan : The row span of the widget.
+	//
+	// Valid Range: Minimum value of 1. Maximum value of 100.
+	//
+	// Required: Yes
+	//
+	//   - PageSize : The page size of the widget, for a TABLE or CHART type.
+	//
+	// Valid Range: Minimum value of 1. Maximum value of 200.
+	//
+	// Required: No
+	//
+	//   - Layout : The layout for the widget. It applies to type CHART . Valid values
+	//   are: VERTICAL | HORIZONTAL . It defaults to VERTICAL .
+	//
+	// Required: No
+	//
+	//   - StackingProperties : The stacking properties for the widget, which enables
+	//   series stacking. It applies to type CHART . It includes the following:
+	//
+	//   - Id : The identifier of the second grouping set to enable stacking on.
+	//
+	// Required: No
+	//
+	//   - Mark : The mark applied to all data for the widget. It applies to type CHART
+	//   . Valid values are: BAR | LINE .
+	//
+	// Required: No
+	//
+	//   - ExpandAll : The display setting for rows to be all expanded, for a TABLE
+	//   type. Valid values are: true | false . It defaults to false .
+	//
+	// Required: No
+	//
+	//   - Annotations : The annotations for the widget. It applies to type CHART . It
+	//   includes the following:
+	//
+	//   - Mark : The mark for the annotation. Valid values are: LINE .
+	//
+	// Required: Yes
+	//
+	//   - AnnotationType : The type for the annotation. Valid values are:
+	//
+	//   - LAST_UPDATE : The most recent metric update. Useful for intraday timeseries
+	//   charts.
+	//
+	// Required: Yes
+	//
+	//   - Points : The points for the annotation. It includes the following:
+	//
+	//   - X : The point on the x-axis. Can be set to {now} for when LAST_UPDATE is set
+	//   for the type.
+	//
+	// Required: Yes
+	//
+	// Required: No
+	Presentation *string
+
+	// The reference ID of the widget on this dashboard. If you leave it out, Connect
+	// Customer generates a new one on every create and update, so set it when the
+	// reference ID must stay stable.
+	RefId *string
+
+	// The template type of an inline widget. This is only relevant for Amazon Web
+	// Services managed widget templates.
+	TemplateType *string
+
+	// The template version of an inline widget. This is only relevant for Amazon Web
+	// Services managed widget templates.
+	TemplateVersion *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsDashboardWidget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsDashboardWidget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsDashboardWidget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.AnalyticsDashboardWidget_Description, *v.Description)
+	}
+	if v.FilterOptions != nil {
+		serializeAnalyticsFilterOptionList(s, schemas.AnalyticsDashboardWidget_FilterOptions, v.FilterOptions)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AnalyticsDashboardWidget_Id, *v.Id)
+	}
+	if v.MetricConfiguration != nil {
+		s.WriteStruct(schemas.AnalyticsDashboardWidget_MetricConfiguration)
+		v.MetricConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AnalyticsDashboardWidget_Name, *v.Name)
+	}
+	if v.Overrides != nil {
+		s.WriteString(schemas.AnalyticsDashboardWidget_Overrides, *v.Overrides)
+	}
+	if v.Presentation != nil {
+		s.WriteString(schemas.AnalyticsDashboardWidget_Presentation, *v.Presentation)
+	}
+	if v.RefId != nil {
+		s.WriteString(schemas.AnalyticsDashboardWidget_RefId, *v.RefId)
+	}
+	if v.TemplateType != nil {
+		s.WriteString(schemas.AnalyticsDashboardWidget_TemplateType, *v.TemplateType)
+	}
+	if v.TemplateVersion != nil {
+		s.WriteInt32(schemas.AnalyticsDashboardWidget_TemplateVersion, *v.TemplateVersion)
+	}
+}
+func (v *AnalyticsDashboardWidget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsDashboardWidget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsDashboardWidget_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardWidget_Description, v.Description)
+		case schemas.AnalyticsDashboardWidget_FilterOptions:
+			return deserializeAnalyticsFilterOptionList(d, schemas.AnalyticsDashboardWidget_FilterOptions, &v.FilterOptions)
+		case schemas.AnalyticsDashboardWidget_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardWidget_Id, v.Id)
+		case schemas.AnalyticsDashboardWidget_MetricConfiguration:
+			v.MetricConfiguration = &AnalyticsDashboardMetricConfiguration{}
+			return v.MetricConfiguration.Deserialize(d)
+		case schemas.AnalyticsDashboardWidget_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardWidget_Name, v.Name)
+		case schemas.AnalyticsDashboardWidget_Overrides:
+			v.Overrides = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardWidget_Overrides, v.Overrides)
+		case schemas.AnalyticsDashboardWidget_Presentation:
+			v.Presentation = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardWidget_Presentation, v.Presentation)
+		case schemas.AnalyticsDashboardWidget_RefId:
+			v.RefId = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardWidget_RefId, v.RefId)
+		case schemas.AnalyticsDashboardWidget_TemplateType:
+			v.TemplateType = new(string)
+			return d.ReadString(schemas.AnalyticsDashboardWidget_TemplateType, v.TemplateType)
+		case schemas.AnalyticsDashboardWidget_TemplateVersion:
+			v.TemplateVersion = new(int32)
+			return d.ReadInt32(schemas.AnalyticsDashboardWidget_TemplateVersion, v.TemplateVersion)
+		}
+		return nil
+	})
+}
+
 // This API is in preview release for Connect Customer and is subject to change.
 //
 // Information about associations that are successfully created: DataSetId ,
@@ -1574,6 +2338,60 @@ func (v *AnalyticsDataAssociationResult) Deserialize(d smithy.ShapeDeserializer)
 	})
 }
 
+// A data segment. A data segment has a time range or filters, which the metrics
+// in a widget read from.
+type AnalyticsDataSegment struct {
+
+	// The filters of the data segment.
+	Filters *AnalyticsFilterSearchCriteria
+
+	// The identifier of the data segment. Valid values: Initial | Benchmark .
+	Id *string
+
+	// The time range of the data segment.
+	TimeRange *AnalyticsTimeRangeSegment
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsDataSegment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsDataSegment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsDataSegment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		s.WriteStruct(schemas.AnalyticsDataSegment_Filters)
+		v.Filters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AnalyticsDataSegment_Id, *v.Id)
+	}
+	if v.TimeRange != nil {
+		s.WriteStruct(schemas.AnalyticsDataSegment_TimeRange)
+		v.TimeRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalyticsDataSegment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsDataSegment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsDataSegment_Filters:
+			v.Filters = &AnalyticsFilterSearchCriteria{}
+			return v.Filters.Deserialize(d)
+		case schemas.AnalyticsDataSegment_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnalyticsDataSegment_Id, v.Id)
+		case schemas.AnalyticsDataSegment_TimeRange:
+			v.TimeRange = &AnalyticsTimeRangeSegment{}
+			return v.TimeRange.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Information about datasets that are available to associate with: DataSetId ,
 // DataSetName .
 type AnalyticsDataSetsResult struct {
@@ -1610,6 +2428,1458 @@ func (v *AnalyticsDataSetsResult) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.AnalyticsDataSetsResult_DataSetName:
 			v.DataSetName = new(string)
 			return d.ReadString(schemas.AnalyticsDataSetsResult_DataSetName, v.DataSetName)
+		}
+		return nil
+	})
+}
+
+// A filter that users viewing a dashboard or widget can change.
+type AnalyticsFilterOption struct {
+
+	// The identifier of the filter.
+	Id *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsFilterOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsFilterOption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsFilterOption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.AnalyticsFilterOption_Id, *v.Id)
+	}
+}
+func (v *AnalyticsFilterOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsFilterOption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsFilterOption_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnalyticsFilterOption_Id, v.Id)
+		}
+		return nil
+	})
+}
+
+// Filter criteria. Combine conditions with AndConditions and OrConditions . Set
+// one condition type, or one combination, per criteria.
+type AnalyticsFilterSearchCriteria struct {
+
+	// Criteria that must all match.
+	AndConditions []AnalyticsFilterSearchCriteria
+
+	// A condition on a boolean value.
+	BooleanCondition *AnalyticsBooleanFilterCondition
+
+	// A condition on a metric value.
+	MetricCondition *AnalyticsMetricFilterCondition
+
+	// A condition on a number value.
+	NumberCondition *AnalyticsNumberFilterCondition
+
+	// Criteria of which at least one must match.
+	OrConditions []AnalyticsFilterSearchCriteria
+
+	// A condition on a string value.
+	StringCondition *AnalyticsStringFilterCondition
+
+	// A condition on resource tags.
+	TagCondition *AnalyticsTagFilterCondition
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsFilterSearchCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsFilterSearchCriteria)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsFilterSearchCriteria) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AndConditions != nil {
+		serializeAnalyticsFilterSearchCriteriaList(s, schemas.AnalyticsFilterSearchCriteria_AndConditions, v.AndConditions)
+	}
+	if v.BooleanCondition != nil {
+		s.WriteStruct(schemas.AnalyticsFilterSearchCriteria_BooleanCondition)
+		v.BooleanCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MetricCondition != nil {
+		s.WriteStruct(schemas.AnalyticsFilterSearchCriteria_MetricCondition)
+		v.MetricCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NumberCondition != nil {
+		s.WriteStruct(schemas.AnalyticsFilterSearchCriteria_NumberCondition)
+		v.NumberCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OrConditions != nil {
+		serializeAnalyticsFilterSearchCriteriaList(s, schemas.AnalyticsFilterSearchCriteria_OrConditions, v.OrConditions)
+	}
+	if v.StringCondition != nil {
+		s.WriteStruct(schemas.AnalyticsFilterSearchCriteria_StringCondition)
+		v.StringCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TagCondition != nil {
+		s.WriteStruct(schemas.AnalyticsFilterSearchCriteria_TagCondition)
+		v.TagCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalyticsFilterSearchCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsFilterSearchCriteria, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsFilterSearchCriteria_AndConditions:
+			return deserializeAnalyticsFilterSearchCriteriaList(d, schemas.AnalyticsFilterSearchCriteria_AndConditions, &v.AndConditions)
+		case schemas.AnalyticsFilterSearchCriteria_BooleanCondition:
+			v.BooleanCondition = &AnalyticsBooleanFilterCondition{}
+			return v.BooleanCondition.Deserialize(d)
+		case schemas.AnalyticsFilterSearchCriteria_MetricCondition:
+			v.MetricCondition = &AnalyticsMetricFilterCondition{}
+			return v.MetricCondition.Deserialize(d)
+		case schemas.AnalyticsFilterSearchCriteria_NumberCondition:
+			v.NumberCondition = &AnalyticsNumberFilterCondition{}
+			return v.NumberCondition.Deserialize(d)
+		case schemas.AnalyticsFilterSearchCriteria_OrConditions:
+			return deserializeAnalyticsFilterSearchCriteriaList(d, schemas.AnalyticsFilterSearchCriteria_OrConditions, &v.OrConditions)
+		case schemas.AnalyticsFilterSearchCriteria_StringCondition:
+			v.StringCondition = &AnalyticsStringFilterCondition{}
+			return v.StringCondition.Deserialize(d)
+		case schemas.AnalyticsFilterSearchCriteria_TagCondition:
+			v.TagCondition = &AnalyticsTagFilterCondition{}
+			return v.TagCondition.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Overrides for the metric configuration of a linked saved widget.
+type AnalyticsMetricConfigurationOverrides struct {
+
+	// The filters to use instead of the filters of the saved widget.
+	Filters *AnalyticsFilterSearchCriteria
+
+	// The sort order to use instead of the sort order of the saved widget.
+	SortOrder *AnalyticsWidgetSortOrder
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsMetricConfigurationOverrides) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsMetricConfigurationOverrides)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsMetricConfigurationOverrides) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		s.WriteStruct(schemas.AnalyticsMetricConfigurationOverrides_Filters)
+		v.Filters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SortOrder != nil {
+		s.WriteStruct(schemas.AnalyticsMetricConfigurationOverrides_SortOrder)
+		v.SortOrder.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalyticsMetricConfigurationOverrides) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsMetricConfigurationOverrides, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsMetricConfigurationOverrides_Filters:
+			v.Filters = &AnalyticsFilterSearchCriteria{}
+			return v.Filters.Deserialize(d)
+		case schemas.AnalyticsMetricConfigurationOverrides_SortOrder:
+			v.SortOrder = &AnalyticsWidgetSortOrder{}
+			return v.SortOrder.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The metric to show, as a metric ID or a metric expression.
+type AnalyticsMetricDefinition struct {
+
+	// The alias of the metric.
+	Alias *string
+
+	// A metric expression that combines the metrics in MetricExpressionComponents ,
+	// for example PERCENTAGE(m0, m1) .
+	MetricExpression *string
+
+	// The metrics that are used in the expression.
+	MetricExpressionComponents []AnalyticsMetricExpressionComponent
+
+	// The filters of the metric.
+	MetricFilters []MetricFilterV2
+
+	// The identifier of the metric.
+	MetricId *string
+
+	// The data segment that the metric reads.
+	SegmentId *string
+
+	// The thresholds of the metric.
+	Thresholds []MetricThreshold
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsMetricDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsMetricDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsMetricDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alias != nil {
+		s.WriteString(schemas.AnalyticsMetricDefinition_Alias, *v.Alias)
+	}
+	if v.MetricExpression != nil {
+		s.WriteString(schemas.AnalyticsMetricDefinition_MetricExpression, *v.MetricExpression)
+	}
+	if v.MetricExpressionComponents != nil {
+		serializeAnalyticsMetricExpressionComponentsList(s, schemas.AnalyticsMetricDefinition_MetricExpressionComponents, v.MetricExpressionComponents)
+	}
+	if v.MetricFilters != nil {
+		serializeMetricFiltersV2List(s, schemas.AnalyticsMetricDefinition_MetricFilters, v.MetricFilters)
+	}
+	if v.MetricId != nil {
+		s.WriteString(schemas.AnalyticsMetricDefinition_MetricId, *v.MetricId)
+	}
+	if v.SegmentId != nil {
+		s.WriteString(schemas.AnalyticsMetricDefinition_SegmentId, *v.SegmentId)
+	}
+	if v.Thresholds != nil {
+		serializeMetricThresholdList(s, schemas.AnalyticsMetricDefinition_Thresholds, v.Thresholds)
+	}
+}
+func (v *AnalyticsMetricDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsMetricDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsMetricDefinition_Alias:
+			v.Alias = new(string)
+			return d.ReadString(schemas.AnalyticsMetricDefinition_Alias, v.Alias)
+		case schemas.AnalyticsMetricDefinition_MetricExpression:
+			v.MetricExpression = new(string)
+			return d.ReadString(schemas.AnalyticsMetricDefinition_MetricExpression, v.MetricExpression)
+		case schemas.AnalyticsMetricDefinition_MetricExpressionComponents:
+			return deserializeAnalyticsMetricExpressionComponentsList(d, schemas.AnalyticsMetricDefinition_MetricExpressionComponents, &v.MetricExpressionComponents)
+		case schemas.AnalyticsMetricDefinition_MetricFilters:
+			return deserializeMetricFiltersV2List(d, schemas.AnalyticsMetricDefinition_MetricFilters, &v.MetricFilters)
+		case schemas.AnalyticsMetricDefinition_MetricId:
+			v.MetricId = new(string)
+			return d.ReadString(schemas.AnalyticsMetricDefinition_MetricId, v.MetricId)
+		case schemas.AnalyticsMetricDefinition_SegmentId:
+			v.SegmentId = new(string)
+			return d.ReadString(schemas.AnalyticsMetricDefinition_SegmentId, v.SegmentId)
+		case schemas.AnalyticsMetricDefinition_Thresholds:
+			return deserializeMetricThresholdList(d, schemas.AnalyticsMetricDefinition_Thresholds, &v.Thresholds)
+		}
+		return nil
+	})
+}
+
+// A metric that is used inside a metric expression.
+type AnalyticsMetricExpressionComponent struct {
+
+	// The alias that is used for the metric in the expression.
+	Alias *string
+
+	// Specifies whether to drop the last grouping for this component.
+	DropLastGrouping *bool
+
+	// The filters of the metric.
+	MetricFilters []MetricFilterV2
+
+	// The identifier of the metric.
+	MetricId *string
+
+	// The data segment that the metric reads.
+	SegmentId *string
+
+	// The thresholds of the metric.
+	Thresholds []MetricThreshold
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsMetricExpressionComponent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsMetricExpressionComponent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsMetricExpressionComponent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alias != nil {
+		s.WriteString(schemas.AnalyticsMetricExpressionComponent_Alias, *v.Alias)
+	}
+	if v.DropLastGrouping != nil {
+		s.WriteBool(schemas.AnalyticsMetricExpressionComponent_DropLastGrouping, *v.DropLastGrouping)
+	}
+	if v.MetricFilters != nil {
+		serializeMetricFiltersV2List(s, schemas.AnalyticsMetricExpressionComponent_MetricFilters, v.MetricFilters)
+	}
+	if v.MetricId != nil {
+		s.WriteString(schemas.AnalyticsMetricExpressionComponent_MetricId, *v.MetricId)
+	}
+	if v.SegmentId != nil {
+		s.WriteString(schemas.AnalyticsMetricExpressionComponent_SegmentId, *v.SegmentId)
+	}
+	if v.Thresholds != nil {
+		serializeMetricThresholdList(s, schemas.AnalyticsMetricExpressionComponent_Thresholds, v.Thresholds)
+	}
+}
+func (v *AnalyticsMetricExpressionComponent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsMetricExpressionComponent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsMetricExpressionComponent_Alias:
+			v.Alias = new(string)
+			return d.ReadString(schemas.AnalyticsMetricExpressionComponent_Alias, v.Alias)
+		case schemas.AnalyticsMetricExpressionComponent_DropLastGrouping:
+			v.DropLastGrouping = new(bool)
+			return d.ReadBool(schemas.AnalyticsMetricExpressionComponent_DropLastGrouping, v.DropLastGrouping)
+		case schemas.AnalyticsMetricExpressionComponent_MetricFilters:
+			return deserializeMetricFiltersV2List(d, schemas.AnalyticsMetricExpressionComponent_MetricFilters, &v.MetricFilters)
+		case schemas.AnalyticsMetricExpressionComponent_MetricId:
+			v.MetricId = new(string)
+			return d.ReadString(schemas.AnalyticsMetricExpressionComponent_MetricId, v.MetricId)
+		case schemas.AnalyticsMetricExpressionComponent_SegmentId:
+			v.SegmentId = new(string)
+			return d.ReadString(schemas.AnalyticsMetricExpressionComponent_SegmentId, v.SegmentId)
+		case schemas.AnalyticsMetricExpressionComponent_Thresholds:
+			return deserializeMetricThresholdList(d, schemas.AnalyticsMetricExpressionComponent_Thresholds, &v.Thresholds)
+		}
+		return nil
+	})
+}
+
+// A condition on a metric value.
+type AnalyticsMetricFilterCondition struct {
+
+	// The comparison operator. Valid values: LESSER | LESSER_OR_EQUAL | GREATER |
+	// GREATER_OR_EQUAL | EQUAL | NOT_APPLICABLE .
+	//
+	// This member is required.
+	Comparison AnalyticsMetricConditionComparison
+
+	// The alias of the metric.
+	//
+	// This member is required.
+	MetricAlias *string
+
+	// The values to compare against.
+	Values []float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsMetricFilterCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsMetricFilterCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsMetricFilterCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comparison != "" {
+		s.WriteString(schemas.AnalyticsMetricFilterCondition_Comparison, string(v.Comparison))
+	}
+	if v.MetricAlias != nil {
+		s.WriteString(schemas.AnalyticsMetricFilterCondition_MetricAlias, *v.MetricAlias)
+	}
+	if v.Values != nil {
+		serializeAnalyticsWidgetDoubleList(s, schemas.AnalyticsMetricFilterCondition_Values, v.Values)
+	}
+}
+func (v *AnalyticsMetricFilterCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsMetricFilterCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsMetricFilterCondition_Comparison:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsMetricFilterCondition_Comparison, &ev); err != nil {
+				return err
+			}
+			v.Comparison = AnalyticsMetricConditionComparison(ev)
+			return nil
+		case schemas.AnalyticsMetricFilterCondition_MetricAlias:
+			v.MetricAlias = new(string)
+			return d.ReadString(schemas.AnalyticsMetricFilterCondition_MetricAlias, v.MetricAlias)
+		case schemas.AnalyticsMetricFilterCondition_Values:
+			return deserializeAnalyticsWidgetDoubleList(d, schemas.AnalyticsMetricFilterCondition_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// A condition on a number value.
+type AnalyticsNumberFilterCondition struct {
+
+	// The comparison operator. Valid values: LESSER | LESSER_OR_EQUAL | GREATER |
+	// GREATER_OR_EQUAL | BETWEEN | EQUAL .
+	//
+	// This member is required.
+	Comparison AnalyticsNumberConditionComparison
+
+	// The filter key.
+	//
+	// This member is required.
+	Key *string
+
+	// The values to compare against.
+	//
+	// This member is required.
+	Values []float64
+
+	// The type of the filter key.
+	FilterKeyType *string
+
+	// The unit of the values. Valid values: SECONDS | MINUTES | HOURS | DAYS .
+	Unit AnalyticsWidgetUnit
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsNumberFilterCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsNumberFilterCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsNumberFilterCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comparison != "" {
+		s.WriteString(schemas.AnalyticsNumberFilterCondition_Comparison, string(v.Comparison))
+	}
+	if v.FilterKeyType != nil {
+		s.WriteString(schemas.AnalyticsNumberFilterCondition_FilterKeyType, *v.FilterKeyType)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.AnalyticsNumberFilterCondition_Key, *v.Key)
+	}
+	if v.Unit != "" {
+		s.WriteString(schemas.AnalyticsNumberFilterCondition_Unit, string(v.Unit))
+	}
+	if v.Values != nil {
+		serializeAnalyticsWidgetDoubleList(s, schemas.AnalyticsNumberFilterCondition_Values, v.Values)
+	}
+}
+func (v *AnalyticsNumberFilterCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsNumberFilterCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsNumberFilterCondition_Comparison:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsNumberFilterCondition_Comparison, &ev); err != nil {
+				return err
+			}
+			v.Comparison = AnalyticsNumberConditionComparison(ev)
+			return nil
+		case schemas.AnalyticsNumberFilterCondition_FilterKeyType:
+			v.FilterKeyType = new(string)
+			return d.ReadString(schemas.AnalyticsNumberFilterCondition_FilterKeyType, v.FilterKeyType)
+		case schemas.AnalyticsNumberFilterCondition_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.AnalyticsNumberFilterCondition_Key, v.Key)
+		case schemas.AnalyticsNumberFilterCondition_Unit:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsNumberFilterCondition_Unit, &ev); err != nil {
+				return err
+			}
+			v.Unit = AnalyticsWidgetUnit(ev)
+			return nil
+		case schemas.AnalyticsNumberFilterCondition_Values:
+			return deserializeAnalyticsWidgetDoubleList(d, schemas.AnalyticsNumberFilterCondition_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// A condition on a string value.
+type AnalyticsStringFilterCondition struct {
+
+	// The comparison operator. Valid values: MATCHES_ANY | NOT_EXISTS .
+	//
+	// This member is required.
+	Comparison AnalyticsStringConditionComparison
+
+	// The filter key.
+	//
+	// This member is required.
+	Key *string
+
+	// The type of the filter key.
+	FilterKeyType *string
+
+	// The values to compare against.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsStringFilterCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsStringFilterCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsStringFilterCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comparison != "" {
+		s.WriteString(schemas.AnalyticsStringFilterCondition_Comparison, string(v.Comparison))
+	}
+	if v.FilterKeyType != nil {
+		s.WriteString(schemas.AnalyticsStringFilterCondition_FilterKeyType, *v.FilterKeyType)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.AnalyticsStringFilterCondition_Key, *v.Key)
+	}
+	if v.Values != nil {
+		serializeAnalyticsWidgetStringList(s, schemas.AnalyticsStringFilterCondition_Values, v.Values)
+	}
+}
+func (v *AnalyticsStringFilterCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsStringFilterCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsStringFilterCondition_Comparison:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsStringFilterCondition_Comparison, &ev); err != nil {
+				return err
+			}
+			v.Comparison = AnalyticsStringConditionComparison(ev)
+			return nil
+		case schemas.AnalyticsStringFilterCondition_FilterKeyType:
+			v.FilterKeyType = new(string)
+			return d.ReadString(schemas.AnalyticsStringFilterCondition_FilterKeyType, v.FilterKeyType)
+		case schemas.AnalyticsStringFilterCondition_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.AnalyticsStringFilterCondition_Key, v.Key)
+		case schemas.AnalyticsStringFilterCondition_Values:
+			return deserializeAnalyticsWidgetStringList(d, schemas.AnalyticsStringFilterCondition_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// A condition on resource tags.
+type AnalyticsTagFilterCondition struct {
+
+	// The resource type that the tags belong to.
+	//
+	// This member is required.
+	ResourceType *string
+
+	// The tags to match.
+	Values []AnalyticsTagFilterValue
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsTagFilterCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsTagFilterCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsTagFilterCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceType != nil {
+		s.WriteString(schemas.AnalyticsTagFilterCondition_ResourceType, *v.ResourceType)
+	}
+	if v.Values != nil {
+		serializeAnalyticsTagFilterValueList(s, schemas.AnalyticsTagFilterCondition_Values, v.Values)
+	}
+}
+func (v *AnalyticsTagFilterCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsTagFilterCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsTagFilterCondition_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.AnalyticsTagFilterCondition_ResourceType, v.ResourceType)
+		case schemas.AnalyticsTagFilterCondition_Values:
+			return deserializeAnalyticsTagFilterValueList(d, schemas.AnalyticsTagFilterCondition_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// A tag key and value.
+type AnalyticsTagFilterValue struct {
+
+	// The tag key.
+	//
+	// This member is required.
+	Key *string
+
+	// The tag value.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsTagFilterValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsTagFilterValue)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsTagFilterValue) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.AnalyticsTagFilterValue_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.AnalyticsTagFilterValue_Value, *v.Value)
+	}
+}
+func (v *AnalyticsTagFilterValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsTagFilterValue, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsTagFilterValue_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.AnalyticsTagFilterValue_Key, v.Key)
+		case schemas.AnalyticsTagFilterValue_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.AnalyticsTagFilterValue_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The time range of a data segment.
+type AnalyticsTimeRangeSegment struct {
+
+	// The start of the time range, for example now-15m .
+	//
+	// This member is required.
+	Start *string
+
+	// The end of the time range, for example now .
+	End *string
+
+	// The time zone of the time range, for example America/Los_Angeles .
+	Timezone *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsTimeRangeSegment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsTimeRangeSegment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsTimeRangeSegment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.End != nil {
+		s.WriteString(schemas.AnalyticsTimeRangeSegment_End, *v.End)
+	}
+	if v.Start != nil {
+		s.WriteString(schemas.AnalyticsTimeRangeSegment_Start, *v.Start)
+	}
+	if v.Timezone != nil {
+		s.WriteString(schemas.AnalyticsTimeRangeSegment_Timezone, *v.Timezone)
+	}
+}
+func (v *AnalyticsTimeRangeSegment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsTimeRangeSegment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsTimeRangeSegment_End:
+			v.End = new(string)
+			return d.ReadString(schemas.AnalyticsTimeRangeSegment_End, v.End)
+		case schemas.AnalyticsTimeRangeSegment_Start:
+			v.Start = new(string)
+			return d.ReadString(schemas.AnalyticsTimeRangeSegment_Start, v.Start)
+		case schemas.AnalyticsTimeRangeSegment_Timezone:
+			v.Timezone = new(string)
+			return d.ReadString(schemas.AnalyticsTimeRangeSegment_Timezone, v.Timezone)
+		}
+		return nil
+	})
+}
+
+// Contains the full definition of an analytics widget.
+type AnalyticsWidgetDefinition struct {
+
+	// The Amazon Resource Name (ARN) of the widget.
+	//
+	// This member is required.
+	Arn *string
+
+	// The identifier of the widget.
+	//
+	// This member is required.
+	Id *string
+
+	// The metric configuration of the widget.
+	//
+	// This member is required.
+	MetricConfiguration *AnalyticsWidgetMetricConfiguration
+
+	// The name of the widget.
+	//
+	// This member is required.
+	Name *string
+
+	// The presentation of the widget, as a JSON string.
+	//
+	//   - Type : The presentation type for the widget. Valid values are: SUMMARY_ROW |
+	//   TABLE | CHART .
+	//
+	// Required: Yes
+	//
+	//   - ColSpan : The column span of the widget.
+	//
+	// Valid Range: Minimum value of 1. Maximum value of 6.
+	//
+	// Required: Yes
+	//
+	//   - RowSpan : The row span of the widget.
+	//
+	// Valid Range: Minimum value of 1. Maximum value of 100.
+	//
+	// Required: Yes
+	//
+	//   - PageSize : The page size of the widget, for a TABLE or CHART type.
+	//
+	// Valid Range: Minimum value of 1. Maximum value of 200.
+	//
+	// Required: No
+	//
+	//   - Layout : The layout for the widget. It applies to type CHART . Valid values
+	//   are: VERTICAL | HORIZONTAL . It defaults to VERTICAL .
+	//
+	// Required: No
+	//
+	//   - StackingProperties : The stacking properties for the widget, which enables
+	//   series stacking. It applies to type CHART . It includes the following:
+	//
+	//   - Id : The identifier of the second grouping set to enable stacking on.
+	//
+	// Required: No
+	//
+	//   - Mark : The mark applied to all data for the widget. It applies to type CHART
+	//   . Valid values are: BAR | LINE .
+	//
+	// Required: No
+	//
+	//   - ExpandAll : The display setting for rows to be all expanded, for a TABLE
+	//   type. Valid values are: true | false . It defaults to false .
+	//
+	// Required: No
+	//
+	//   - Annotations : The annotations for the widget. It applies to type CHART . It
+	//   includes the following:
+	//
+	//   - Mark : The mark for the annotation. Valid values are: LINE .
+	//
+	// Required: Yes
+	//
+	//   - AnnotationType : The type for the annotation. Valid values are:
+	//
+	//   - LAST_UPDATE : The most recent metric update. Useful for intraday timeseries
+	//   charts.
+	//
+	// Required: Yes
+	//
+	//   - Points : The points for the annotation. It includes the following:
+	//
+	//   - X : The point on the x-axis. Can be set to {now} for when LAST_UPDATE is set
+	//   for the type.
+	//
+	// Required: Yes
+	//
+	// Required: No
+	//
+	// This member is required.
+	Presentation *string
+
+	// The status of the widget. Valid values: PUBLISHED | SAVED .
+	//
+	// This member is required.
+	Status AnalyticsWidgetStatus
+
+	// The type of the widget. Valid values: CUSTOMER_MANAGED | AWS_MANAGED .
+	//
+	// This member is required.
+	Type AnalyticsWidgetType
+
+	// The category of the widget.
+	Category *string
+
+	// The timestamp of when the widget was created.
+	CreatedTime *time.Time
+
+	// The user or identity that created the widget.
+	CreatedUser CreatedByInfo
+
+	// The description of the widget.
+	Description *string
+
+	// The Region where the widget was last modified.
+	LastModifiedRegion *string
+
+	// The timestamp of when the widget was last modified.
+	LastModifiedTime *time.Time
+
+	// The user or identity that last modified the widget.
+	LastModifiedUser CreatedByInfo
+
+	// The tags used to organize, track, or control access for this resource. For
+	// example, { "Tags": {"key1":"value1", "key2":"value2"} }.
+	Tags map[string]string
+
+	// The template type that the widget was created from. This is mostly relevant for
+	// Amazon Web Services managed widget templates.
+	TemplateType *string
+
+	// The template version that the widget was created from. This is mostly relevant
+	// for Amazon Web Services managed widget templates.
+	TemplateVersion *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsWidgetDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsWidgetDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsWidgetDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_Arn, *v.Arn)
+	}
+	if v.Category != nil {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_Category, *v.Category)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.AnalyticsWidgetDefinition_CreatedTime, *v.CreatedTime)
+	}
+	if v.CreatedUser != nil {
+		serializeCreatedByInfo(s, schemas.AnalyticsWidgetDefinition_CreatedUser, v.CreatedUser)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_Id, *v.Id)
+	}
+	if v.LastModifiedRegion != nil {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_LastModifiedRegion, *v.LastModifiedRegion)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.AnalyticsWidgetDefinition_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.LastModifiedUser != nil {
+		serializeCreatedByInfo(s, schemas.AnalyticsWidgetDefinition_LastModifiedUser, v.LastModifiedUser)
+	}
+	if v.MetricConfiguration != nil {
+		s.WriteStruct(schemas.AnalyticsWidgetDefinition_MetricConfiguration)
+		v.MetricConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_Name, *v.Name)
+	}
+	if v.Presentation != nil {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_Presentation, *v.Presentation)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_Status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.AnalyticsWidgetDefinition_Tags, v.Tags)
+	}
+	if v.TemplateType != nil {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_TemplateType, *v.TemplateType)
+	}
+	if v.TemplateVersion != nil {
+		s.WriteInt32(schemas.AnalyticsWidgetDefinition_TemplateVersion, *v.TemplateVersion)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.AnalyticsWidgetDefinition_Type, string(v.Type))
+	}
+}
+func (v *AnalyticsWidgetDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsWidgetDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsWidgetDefinition_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetDefinition_Arn, v.Arn)
+		case schemas.AnalyticsWidgetDefinition_Category:
+			v.Category = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetDefinition_Category, v.Category)
+		case schemas.AnalyticsWidgetDefinition_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.AnalyticsWidgetDefinition_CreatedTime, v.CreatedTime)
+		case schemas.AnalyticsWidgetDefinition_CreatedUser:
+			return deserializeCreatedByInfo(d, schemas.AnalyticsWidgetDefinition_CreatedUser, &v.CreatedUser)
+		case schemas.AnalyticsWidgetDefinition_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetDefinition_Description, v.Description)
+		case schemas.AnalyticsWidgetDefinition_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetDefinition_Id, v.Id)
+		case schemas.AnalyticsWidgetDefinition_LastModifiedRegion:
+			v.LastModifiedRegion = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetDefinition_LastModifiedRegion, v.LastModifiedRegion)
+		case schemas.AnalyticsWidgetDefinition_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.AnalyticsWidgetDefinition_LastModifiedTime, v.LastModifiedTime)
+		case schemas.AnalyticsWidgetDefinition_LastModifiedUser:
+			return deserializeCreatedByInfo(d, schemas.AnalyticsWidgetDefinition_LastModifiedUser, &v.LastModifiedUser)
+		case schemas.AnalyticsWidgetDefinition_MetricConfiguration:
+			v.MetricConfiguration = &AnalyticsWidgetMetricConfiguration{}
+			return v.MetricConfiguration.Deserialize(d)
+		case schemas.AnalyticsWidgetDefinition_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetDefinition_Name, v.Name)
+		case schemas.AnalyticsWidgetDefinition_Presentation:
+			v.Presentation = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetDefinition_Presentation, v.Presentation)
+		case schemas.AnalyticsWidgetDefinition_Status:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsWidgetDefinition_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AnalyticsWidgetStatus(ev)
+			return nil
+		case schemas.AnalyticsWidgetDefinition_Tags:
+			return deserializeTagMap(d, schemas.AnalyticsWidgetDefinition_Tags, &v.Tags)
+		case schemas.AnalyticsWidgetDefinition_TemplateType:
+			v.TemplateType = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetDefinition_TemplateType, v.TemplateType)
+		case schemas.AnalyticsWidgetDefinition_TemplateVersion:
+			v.TemplateVersion = new(int32)
+			return d.ReadInt32(schemas.AnalyticsWidgetDefinition_TemplateVersion, v.TemplateVersion)
+		case schemas.AnalyticsWidgetDefinition_Type:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsWidgetDefinition_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = AnalyticsWidgetType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A grouping of the widget data.
+type AnalyticsWidgetGrouping struct {
+
+	// The display properties of the grouping, as a JSON string.
+	//
+	//   - RenderForm : The way the grouping will be rendered. Valid values are: TEXT |
+	//   LINK .
+	DisplayProperties *string
+
+	// The identifier of the grouping.
+	Id *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsWidgetGrouping) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsWidgetGrouping)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsWidgetGrouping) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DisplayProperties != nil {
+		s.WriteString(schemas.AnalyticsWidgetGrouping_DisplayProperties, *v.DisplayProperties)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AnalyticsWidgetGrouping_Id, *v.Id)
+	}
+}
+func (v *AnalyticsWidgetGrouping) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsWidgetGrouping, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsWidgetGrouping_DisplayProperties:
+			v.DisplayProperties = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetGrouping_DisplayProperties, v.DisplayProperties)
+		case schemas.AnalyticsWidgetGrouping_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetGrouping_Id, v.Id)
+		}
+		return nil
+	})
+}
+
+// A metric shown in a widget.
+type AnalyticsWidgetMetric struct {
+
+	// The metric to show, as a metric ID or a metric expression.
+	//
+	// This member is required.
+	MetricDefinition *AnalyticsMetricDefinition
+
+	// The display properties of the metric, as a JSON string.
+	//
+	//   - Mark : The mark applied to this metric. It applies to widget presentation
+	//   type CHART . Valid values are: BAR | LINE .
+	//
+	//   - CellType : The cell format for the specified metric, for a TABLE
+	//   presentation type. Valid values are: MINI_BAR_CHART | MINI_PROGRESS_BAR .
+	//
+	//   - Width : The width for the specified metric, for a TABLE presentation type.
+	//
+	//   - ConditionalFormats : The conditional formats for the widget, defined as a
+	//   list. Each list item includes the following:
+	//
+	//   - Color : The color for the conditional format. Valid values are: RED | YELLOW
+	//   | GREEN .
+	//
+	// Required: Yes
+	//
+	//   - AndConditions : The list of conditions (defined by Condition below) to match
+	//   in order to display the above color.
+	//
+	// Required: Yes if Condition is not defined
+	//
+	//   - Condition : The condition to meet to display the above color. It includes
+	//   the following:
+	//
+	//   - MetricAlias : The point on the x-axis. Can be set to {now} for when
+	//   LAST_UPDATE is set for the type.
+	//
+	//   - MetricAlias : The alias for the metric set in Metrics .
+	//
+	// Required: Yes
+	//
+	//   - Comparison : The comparison to use for the metric. Valid values are:
+	//   MATCHES_ANY | LESSER | LESSER_OR_EQUAL | GREATER | GREATER_OR_EQUAL | BETWEEN .
+	//
+	// Required: Yes
+	//
+	//   - Values : The value(s) set for comparison. It should include two values when
+	//   using a comparison of BETWEEN .
+	//
+	// Required: Yes
+	//
+	//   - Unit : The unit to use for comparison. Can be set to {now} for when
+	//   LAST_UPDATE is set for the type.
+	//
+	// Required: No
+	//
+	// Required: Yes if AndConditions is not defined
+	//
+	//   - Tooltip : The tooltip displayed next to the metric header. It includes the
+	//   following:
+	//
+	//   - Content : The content to be displayed in the tooltip.
+	DisplayProperties *string
+
+	// Overrides for the metric.
+	Overrides *AnalyticsWidgetMetricOverrides
+
+	// The visibility of the metric.
+	Visibility *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsWidgetMetric) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsWidgetMetric)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsWidgetMetric) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DisplayProperties != nil {
+		s.WriteString(schemas.AnalyticsWidgetMetric_DisplayProperties, *v.DisplayProperties)
+	}
+	if v.MetricDefinition != nil {
+		s.WriteStruct(schemas.AnalyticsWidgetMetric_MetricDefinition)
+		v.MetricDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Overrides != nil {
+		s.WriteStruct(schemas.AnalyticsWidgetMetric_Overrides)
+		v.Overrides.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Visibility != nil {
+		s.WriteString(schemas.AnalyticsWidgetMetric_Visibility, *v.Visibility)
+	}
+}
+func (v *AnalyticsWidgetMetric) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsWidgetMetric, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsWidgetMetric_DisplayProperties:
+			v.DisplayProperties = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetMetric_DisplayProperties, v.DisplayProperties)
+		case schemas.AnalyticsWidgetMetric_MetricDefinition:
+			v.MetricDefinition = &AnalyticsMetricDefinition{}
+			return v.MetricDefinition.Deserialize(d)
+		case schemas.AnalyticsWidgetMetric_Overrides:
+			v.Overrides = &AnalyticsWidgetMetricOverrides{}
+			return v.Overrides.Deserialize(d)
+		case schemas.AnalyticsWidgetMetric_Visibility:
+			v.Visibility = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetMetric_Visibility, v.Visibility)
+		}
+		return nil
+	})
+}
+
+// The metric configuration of a widget.
+type AnalyticsWidgetMetricConfiguration struct {
+
+	// The metrics shown in the widget.
+	//
+	// This member is required.
+	Metrics []AnalyticsWidgetMetric
+
+	// The data segments of the widget.
+	DataSegments []AnalyticsDataSegment
+
+	// The default resource type of the widget.
+	DefaultResourceType *string
+
+	// The filters applied to the widget data.
+	Filters *AnalyticsFilterSearchCriteria
+
+	// The groupings of the widget data.
+	Groupings []AnalyticsWidgetGrouping
+
+	// The sort order of the widget data.
+	SortOrder *AnalyticsWidgetSortOrder
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsWidgetMetricConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsWidgetMetricConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsWidgetMetricConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataSegments != nil {
+		serializeAnalyticsDataSegmentList(s, schemas.AnalyticsWidgetMetricConfiguration_DataSegments, v.DataSegments)
+	}
+	if v.DefaultResourceType != nil {
+		s.WriteString(schemas.AnalyticsWidgetMetricConfiguration_DefaultResourceType, *v.DefaultResourceType)
+	}
+	if v.Filters != nil {
+		s.WriteStruct(schemas.AnalyticsWidgetMetricConfiguration_Filters)
+		v.Filters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Groupings != nil {
+		serializeAnalyticsWidgetGroupingList(s, schemas.AnalyticsWidgetMetricConfiguration_Groupings, v.Groupings)
+	}
+	if v.Metrics != nil {
+		serializeAnalyticsWidgetMetricList(s, schemas.AnalyticsWidgetMetricConfiguration_Metrics, v.Metrics)
+	}
+	if v.SortOrder != nil {
+		s.WriteStruct(schemas.AnalyticsWidgetMetricConfiguration_SortOrder)
+		v.SortOrder.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalyticsWidgetMetricConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsWidgetMetricConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsWidgetMetricConfiguration_DataSegments:
+			return deserializeAnalyticsDataSegmentList(d, schemas.AnalyticsWidgetMetricConfiguration_DataSegments, &v.DataSegments)
+		case schemas.AnalyticsWidgetMetricConfiguration_DefaultResourceType:
+			v.DefaultResourceType = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetMetricConfiguration_DefaultResourceType, v.DefaultResourceType)
+		case schemas.AnalyticsWidgetMetricConfiguration_Filters:
+			v.Filters = &AnalyticsFilterSearchCriteria{}
+			return v.Filters.Deserialize(d)
+		case schemas.AnalyticsWidgetMetricConfiguration_Groupings:
+			return deserializeAnalyticsWidgetGroupingList(d, schemas.AnalyticsWidgetMetricConfiguration_Groupings, &v.Groupings)
+		case schemas.AnalyticsWidgetMetricConfiguration_Metrics:
+			return deserializeAnalyticsWidgetMetricList(d, schemas.AnalyticsWidgetMetricConfiguration_Metrics, &v.Metrics)
+		case schemas.AnalyticsWidgetMetricConfiguration_SortOrder:
+			v.SortOrder = &AnalyticsWidgetSortOrder{}
+			return v.SortOrder.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Overrides for a widget metric.
+type AnalyticsWidgetMetricOverrides struct {
+
+	// The display name of the metric.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsWidgetMetricOverrides) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsWidgetMetricOverrides)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsWidgetMetricOverrides) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.AnalyticsWidgetMetricOverrides_Name, *v.Name)
+	}
+}
+func (v *AnalyticsWidgetMetricOverrides) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsWidgetMetricOverrides, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsWidgetMetricOverrides_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetMetricOverrides_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// The search criteria to be used to return analytics widgets.
+type AnalyticsWidgetSearchCriteria struct {
+
+	// A list of conditions which would be applied together with an AND condition.
+	AndConditions []AnalyticsWidgetSearchCriteria
+
+	// A leaf node condition which can be used to specify a date and time condition.
+	DateTimeCondition *DateTimeCondition
+
+	// A list of conditions which would be applied together with an OR condition.
+	OrConditions []AnalyticsWidgetSearchCriteria
+
+	// A leaf node condition which can be used to specify a string condition.
+	//
+	// The currently supported values for FieldName are name , description , status ,
+	// type , createdUser , and lastModifiedUser .
+	StringCondition *StringCondition
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsWidgetSearchCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsWidgetSearchCriteria)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsWidgetSearchCriteria) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AndConditions != nil {
+		serializeAnalyticsWidgetSearchCriteriaList(s, schemas.AnalyticsWidgetSearchCriteria_AndConditions, v.AndConditions)
+	}
+	if v.DateTimeCondition != nil {
+		s.WriteStruct(schemas.AnalyticsWidgetSearchCriteria_DateTimeCondition)
+		v.DateTimeCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OrConditions != nil {
+		serializeAnalyticsWidgetSearchCriteriaList(s, schemas.AnalyticsWidgetSearchCriteria_OrConditions, v.OrConditions)
+	}
+	if v.StringCondition != nil {
+		s.WriteStruct(schemas.AnalyticsWidgetSearchCriteria_StringCondition)
+		v.StringCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalyticsWidgetSearchCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsWidgetSearchCriteria, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsWidgetSearchCriteria_AndConditions:
+			return deserializeAnalyticsWidgetSearchCriteriaList(d, schemas.AnalyticsWidgetSearchCriteria_AndConditions, &v.AndConditions)
+		case schemas.AnalyticsWidgetSearchCriteria_DateTimeCondition:
+			v.DateTimeCondition = &DateTimeCondition{}
+			return v.DateTimeCondition.Deserialize(d)
+		case schemas.AnalyticsWidgetSearchCriteria_OrConditions:
+			return deserializeAnalyticsWidgetSearchCriteriaList(d, schemas.AnalyticsWidgetSearchCriteria_OrConditions, &v.OrConditions)
+		case schemas.AnalyticsWidgetSearchCriteria_StringCondition:
+			v.StringCondition = &StringCondition{}
+			return v.StringCondition.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Filters to apply when searching for analytics widgets.
+type AnalyticsWidgetSearchFilter struct {
+
+	// An object that can be used to specify tag conditions inside the SearchFilter .
+	// This accepts an OR of AND (List of List) input where:
+	//
+	//   - The top level list specifies conditions that need to be applied with OR
+	//   operator.
+	//
+	//   - The inner list specifies conditions that need to be applied with AND
+	//   operator.
+	TagFilter *ControlPlaneTagFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsWidgetSearchFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsWidgetSearchFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsWidgetSearchFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TagFilter != nil {
+		s.WriteStruct(schemas.AnalyticsWidgetSearchFilter_TagFilter)
+		v.TagFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AnalyticsWidgetSearchFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsWidgetSearchFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsWidgetSearchFilter_TagFilter:
+			v.TagFilter = &ControlPlaneTagFilter{}
+			return v.TagFilter.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The sort order of the widget data.
+type AnalyticsWidgetSortOrder struct {
+
+	// The sort direction. Valid values: ASC | DESC .
+	Direction AnalyticsWidgetSortDirection
+
+	// The alias of the metric to sort by.
+	MetricAlias *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsWidgetSortOrder) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsWidgetSortOrder)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsWidgetSortOrder) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Direction != "" {
+		s.WriteString(schemas.AnalyticsWidgetSortOrder_Direction, string(v.Direction))
+	}
+	if v.MetricAlias != nil {
+		s.WriteString(schemas.AnalyticsWidgetSortOrder_MetricAlias, *v.MetricAlias)
+	}
+}
+func (v *AnalyticsWidgetSortOrder) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsWidgetSortOrder, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsWidgetSortOrder_Direction:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsWidgetSortOrder_Direction, &ev); err != nil {
+				return err
+			}
+			v.Direction = AnalyticsWidgetSortDirection(ev)
+			return nil
+		case schemas.AnalyticsWidgetSortOrder_MetricAlias:
+			v.MetricAlias = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetSortOrder_MetricAlias, v.MetricAlias)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about an analytics widget.
+type AnalyticsWidgetSummary struct {
+
+	// The Amazon Resource Name (ARN) of the widget.
+	//
+	// This member is required.
+	Arn *string
+
+	// The identifier of the widget.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the widget.
+	//
+	// This member is required.
+	Name *string
+
+	// The status of the widget.
+	//
+	// This member is required.
+	Status AnalyticsWidgetStatus
+
+	// The type of the widget.
+	//
+	// This member is required.
+	Type AnalyticsWidgetType
+
+	// The Region where the widget was last modified.
+	LastModifiedRegion *string
+
+	// The timestamp of when the widget was last modified.
+	LastModifiedTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *AnalyticsWidgetSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnalyticsWidgetSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnalyticsWidgetSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.AnalyticsWidgetSummary_Arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AnalyticsWidgetSummary_Id, *v.Id)
+	}
+	if v.LastModifiedRegion != nil {
+		s.WriteString(schemas.AnalyticsWidgetSummary_LastModifiedRegion, *v.LastModifiedRegion)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.AnalyticsWidgetSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AnalyticsWidgetSummary_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AnalyticsWidgetSummary_Status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.AnalyticsWidgetSummary_Type, string(v.Type))
+	}
+}
+func (v *AnalyticsWidgetSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnalyticsWidgetSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnalyticsWidgetSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetSummary_Arn, v.Arn)
+		case schemas.AnalyticsWidgetSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetSummary_Id, v.Id)
+		case schemas.AnalyticsWidgetSummary_LastModifiedRegion:
+			v.LastModifiedRegion = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetSummary_LastModifiedRegion, v.LastModifiedRegion)
+		case schemas.AnalyticsWidgetSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.AnalyticsWidgetSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.AnalyticsWidgetSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AnalyticsWidgetSummary_Name, v.Name)
+		case schemas.AnalyticsWidgetSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsWidgetSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AnalyticsWidgetStatus(ev)
+			return nil
+		case schemas.AnalyticsWidgetSummary_Type:
+			var ev string
+			if err := d.ReadString(schemas.AnalyticsWidgetSummary_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = AnalyticsWidgetType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -2675,7 +4945,7 @@ type AuthenticationProfile struct {
 
 	// Shows whether the authentication profile is the default authentication profile
 	// for the Connect Customer instance. The default authentication profile applies to
-	// all agents in an Connect Customer instance, unless overridden by another
+	// all agents in a Connect Customer instance, unless overridden by another
 	// authentication profile.
 	IsDefault bool
 
@@ -2828,7 +5098,7 @@ type AuthenticationProfileSummary struct {
 
 	// Shows whether the authentication profile is the default authentication profile
 	// for the Connect Customer instance. The default authentication profile applies to
-	// all agents in an Connect Customer instance, unless overridden by another
+	// all agents in a Connect Customer instance, unless overridden by another
 	// authentication profile.
 	IsDefault bool
 
@@ -4954,7 +7224,9 @@ type Contact struct {
 	// List of additional email addresses for an email contact.
 	AdditionalEmailRecipients *AdditionalEmailRecipients
 
-	// Information about the agent who accepted the contact.
+	// This field contains information about the agent who connected to the contact
+	// or, for outbound campaign contacts in preview dialing mode, the agent who
+	// accepted the contact.
 	AgentInfo *AgentInfo
 
 	// Indicates how an [outbound campaign] call is actually disposed if the contact is connected to
@@ -22455,6 +24727,67 @@ func (v *MetricSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A threshold on a metric.
+type MetricThreshold struct {
+
+	// The comparison operator. Valid values: LESSER | LESSER_OR_EQUAL | GREATER .
+	//
+	// This member is required.
+	Comparison MetricThresholdComparison
+
+	// The threshold value.
+	//
+	// This member is required.
+	ThresholdValue *float64
+
+	// The unit of the threshold value. Valid values: SECONDS | MINUTES | HOURS | DAYS .
+	Unit AnalyticsWidgetUnit
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetricThreshold) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricThreshold)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricThreshold) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comparison != "" {
+		s.WriteString(schemas.MetricThreshold_Comparison, string(v.Comparison))
+	}
+	if v.ThresholdValue != nil {
+		s.WriteFloat64(schemas.MetricThreshold_ThresholdValue, *v.ThresholdValue)
+	}
+	if v.Unit != "" {
+		s.WriteString(schemas.MetricThreshold_Unit, string(v.Unit))
+	}
+}
+func (v *MetricThreshold) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricThreshold, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricThreshold_Comparison:
+			var ev string
+			if err := d.ReadString(schemas.MetricThreshold_Comparison, &ev); err != nil {
+				return err
+			}
+			v.Comparison = MetricThresholdComparison(ev)
+			return nil
+		case schemas.MetricThreshold_ThresholdValue:
+			v.ThresholdValue = new(float64)
+			return d.ReadFloat64(schemas.MetricThreshold_ThresholdValue, v.ThresholdValue)
+		case schemas.MetricThreshold_Unit:
+			var ev string
+			if err := d.ReadString(schemas.MetricThreshold_Unit, &ev); err != nil {
+				return err
+			}
+			v.Unit = AnalyticsWidgetUnit(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains information about the metric.
 //
 // Only one of either the Name or MetricId is required.
@@ -35660,7 +37993,7 @@ func (v *UseCase) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Contains information about a user account for an Connect Customer instance.
+// Contains information about a user account for a Connect Customer instance.
 type User struct {
 
 	// The list of after contact work (ACW) timeout configuration settings for each

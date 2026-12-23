@@ -13,6 +13,9 @@ import (
 
 // Updates the status of a registry record. Use this operation to approve, reject,
 // or deprecate a registry record.
+//
+// Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on
+// 2026-10-30. Use AWS Agent Registry instead.
 func (c *Client) UpdateRegistryRecordStatus(ctx context.Context, params *UpdateRegistryRecordStatusInput, optFns ...func(*Options)) (*UpdateRegistryRecordStatusOutput, error) {
 	if params == nil {
 		params = &UpdateRegistryRecordStatusInput{}
