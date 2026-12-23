@@ -1,3 +1,7 @@
+# v1.75.0 (2026-12-23)
+
+* **Feature**: This release adds the fullSnapshotSizeInBytes field to the GetDiskSnapshot, GetDiskSnapshots, GetInstanceSnapshot, and GetInstanceSnapshots API responses, which reports the full stored size of a snapshot in bytes.
+
 # v1.74.3 (2026-12-22)
 
 * **Dependency Update**: Update to smithy-go v1.32.0.

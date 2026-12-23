@@ -1,3 +1,7 @@
+# v1.358.0 (2026-12-23)
+
+* **Feature**: Adds new instance types to the InstanceType enum. T9g are burstable general-purpose instances. I9g and I9ge are storage-optimized and X9g and X9gd are memory-optimized. G7, Trn3, and P7 are accelerated computing instances. All are built on the AWS Nitro System.
+
 # v1.357.0 (2026-12-22)
 
 * **Feature**: Add nlb to IpamPolicyResourceType.

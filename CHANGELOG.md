@@ -1,3 +1,30 @@
+# Release (2026-12-23)
+
+## General Highlights
+* **Feature**: Add reflectionless DynamoDB code generation
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider`: [v1.83.0](service/cognitoidentityprovider/CHANGELOG.md#v1830-2026-12-23)
+  * **Feature**: This release adds APIs that associate managed login branding and terms with multiple user pool clients and a MessageAction parameter on AdminResetUserPassword that lets administrators suppress the password-reset message so users receive a reset code only when they start password recovery themselves.
+* `github.com/aws/aws-sdk-go-v2/service/connectcampaignsv2`: [v1.29.0](service/connectcampaignsv2/CHANGELOG.md#v1290-2026-12-23)
+  * **Feature**: Amazon Connect Campaigns SDK update for task campaigns
+* `github.com/aws/aws-sdk-go-v2/service/ec2`: [v1.358.0](service/ec2/CHANGELOG.md#v13580-2026-12-23)
+  * **Feature**: Adds new instance types to the InstanceType enum. T9g are burstable general-purpose instances. I9g and I9ge are storage-optimized and X9g and X9gd are memory-optimized. G7, Trn3, and P7 are accelerated computing instances. All are built on the AWS Nitro System.
+* `github.com/aws/aws-sdk-go-v2/service/lightsail`: [v1.75.0](service/lightsail/CHANGELOG.md#v1750-2026-12-23)
+  * **Feature**: This release adds the fullSnapshotSizeInBytes field to the GetDiskSnapshot, GetDiskSnapshots, GetInstanceSnapshot, and GetInstanceSnapshots API responses, which reports the full stored size of a snapshot in bytes.
+* `github.com/aws/aws-sdk-go-v2/service/lookoutequipment`: [v1.52.0](service/lookoutequipment/CHANGELOG.md#v1520-2026-12-23)
+  * **Feature**: Marked proton/lookoutequipment services as deprecated. These services have reached end-of-life.
+* `github.com/aws/aws-sdk-go-v2/service/medialive`: [v1.122.0](service/medialive/CHANGELOG.md#v11220-2026-12-23)
+  * **Feature**: This release adds the AribDynamicAudioTrack setting to AWS Elemental MediaLive audio descriptions, which updates input audio channel selection and AAC settings dynamically based on the audio mode signaled in ARIB STD-B39 VANC.
+* `github.com/aws/aws-sdk-go-v2/service/mediatailor`: [v1.77.0](service/mediatailor/CHANGELOG.md#v1770-2026-12-23)
+  * **Feature**: Add DASH tag processor function
+* `github.com/aws/aws-sdk-go-v2/service/proton`: [v1.51.0](service/proton/CHANGELOG.md#v1510-2026-12-23)
+  * **Feature**: Marked proton/lookoutequipment services as deprecated. These services have reached end-of-life.
+* `github.com/aws/aws-sdk-go-v2/service/resiliencehubv2`: [v1.18.0](service/resiliencehubv2/CHANGELOG.md#v1180-2026-12-23)
+  * **Feature**: AWS Resilience Hub adds attributed resources to ListDependencies, the busiest resources whose DNS queries are attributed to each dependency, with the number of attributed resources per dependency and per data point.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.302.0](service/sagemaker/CHANGELOG.md#v13020-2026-12-23)
+  * **Feature**: Amazon SageMaker Batch Transform now supports G7 instances, powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs. They deliver highly cost-effective and powerful performance for generative AI inference.
+
 # Release (2026-12-22)
 
 ## General Highlights

@@ -1,3 +1,7 @@
+# v1.52.0 (2026-12-23)
+
+* **Feature**: Marked proton/lookoutequipment services as deprecated. These services have reached end-of-life.
+
 # v1.51.3 (2026-12-22)
 
 * **Dependency Update**: Update to smithy-go v1.32.0.

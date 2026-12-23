@@ -1,8 +1,0 @@
-{
-    "id": "f5a9991e-0370-4c34-811d-6ad02af2247b",
-    "type": "feature",
-    "description": "Amazon Connect Campaigns SDK update for task campaigns",
-    "modules": [
-        "service/connectcampaignsv2"
-    ]
-}

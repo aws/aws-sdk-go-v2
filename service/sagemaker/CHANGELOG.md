@@ -1,3 +1,7 @@
+# v1.302.0 (2026-12-23)
+
+* **Feature**: Amazon SageMaker Batch Transform now supports G7 instances, powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs. They deliver highly cost-effective and powerful performance for generative AI inference.
+
 # v1.301.1 (2026-12-22)
 
 * **Dependency Update**: Update to smithy-go v1.32.0.

@@ -1,3 +1,7 @@
+# v1.83.0 (2026-12-23)
+
+* **Feature**: This release adds APIs that associate managed login branding and terms with multiple user pool clients and a MessageAction parameter on AdminResetUserPassword that lets administrators suppress the password-reset message so users receive a reset code only when they start password recovery themselves.
+
 # v1.82.3 (2026-12-22)
 
 * **Dependency Update**: Update to smithy-go v1.32.0.

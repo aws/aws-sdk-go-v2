@@ -1,3 +1,7 @@
+# v1.18.0 (2026-12-23)
+
+* **Feature**: AWS Resilience Hub adds attributed resources to ListDependencies, the busiest resources whose DNS queries are attributed to each dependency, with the number of attributed resources per dependency and per data point.
+
 # v1.17.3 (2026-12-22)
 
 * **Dependency Update**: Update to smithy-go v1.32.0.

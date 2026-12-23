@@ -1,8 +1,0 @@
-{
-    "id": "8a8ae888-2ddf-49b4-a099-cb5cb00d065c",
-    "type": "feature",
-    "description": "AWS Resilience Hub adds attributed resources to ListDependencies, the busiest resources whose DNS queries are attributed to each dependency, with the number of attributed resources per dependency and per data point.",
-    "modules": [
-        "service/resiliencehubv2"
-    ]
-}

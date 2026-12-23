@@ -1,3 +1,7 @@
+# v1.2.4 (2026-12-23)
+
+* No change notes available for this release.
+
 # v1.2.3 (2026-12-22)
 
 * **Dependency Update**: Update to smithy-go v1.32.0.

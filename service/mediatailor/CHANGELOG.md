@@ -1,3 +1,7 @@
+# v1.77.0 (2026-12-23)
+
+* **Feature**: Add DASH tag processor function
+
 # v1.76.3 (2026-12-22)
 
 * **Dependency Update**: Update to smithy-go v1.32.0.
