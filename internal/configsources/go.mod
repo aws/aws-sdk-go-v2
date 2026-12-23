@@ -4,6 +4,6 @@ go 1.25
 
 require github.com/aws/aws-sdk-go-v2 v1.51.2
 
-require github.com/aws/smithy-go v1.32.0 // indirect
+require github.com/aws/smithy-go v1.32.1 // indirect
 
 replace github.com/aws/aws-sdk-go-v2 => ../../
