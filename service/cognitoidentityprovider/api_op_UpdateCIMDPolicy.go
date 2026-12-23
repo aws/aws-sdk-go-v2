@@ -53,8 +53,10 @@ type UpdateCIMDPolicyInput struct {
 	ClientId *string
 
 	// One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata
-	// document URL only when it matches one of these patterns. Patterns can contain
-	// the * wildcard character.
+	// document URL only when it matches one of these patterns. Each pattern can
+	// contain at most one * wildcard, which must replace a whole domain label or path
+	// segment. For example, https://*.example.com/client.json or
+	// https://client.example.com/cimd/* .
 	//
 	// This member is required.
 	URLPatterns []string
@@ -65,11 +67,15 @@ type UpdateCIMDPolicyInput struct {
 	UserPoolId *string
 
 	// The length of time, in seconds, that Amazon Cognito caches a client metadata
-	// document that it retrieved from a URL that matches the policy. The value must be
-	// between 86,400 seconds (one day) and 31,556,952 seconds (one year).
+	// document when the document's Cache-Control header doesn't set a max-age between
+	// one day and one year. When the header sets a max-age in that range, Amazon
+	// Cognito uses the header value instead. The value must be between 86,400 seconds
+	// (one day) and 31,556,952 seconds (one year). If you don't set a value, Amazon
+	// Cognito keeps the current cache duration.
 	CacheDuration *int32
 
-	// A friendly name for the CIMD policy.
+	// A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito
+	// keeps the current name.
 	PolicyName *string
 
 	noSmithyDocumentSerde

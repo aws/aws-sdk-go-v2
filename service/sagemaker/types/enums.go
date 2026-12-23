@@ -12166,6 +12166,12 @@ const (
 	TransformInstanceTypeMlG6e16xlarge  TransformInstanceType = "ml.g6e.16xlarge"
 	TransformInstanceTypeMlG6e24xlarge  TransformInstanceType = "ml.g6e.24xlarge"
 	TransformInstanceTypeMlG6e48xlarge  TransformInstanceType = "ml.g6e.48xlarge"
+	TransformInstanceTypeMlG72xlarge    TransformInstanceType = "ml.g7.2xlarge"
+	TransformInstanceTypeMlG74xlarge    TransformInstanceType = "ml.g7.4xlarge"
+	TransformInstanceTypeMlG78xlarge    TransformInstanceType = "ml.g7.8xlarge"
+	TransformInstanceTypeMlG712xlarge   TransformInstanceType = "ml.g7.12xlarge"
+	TransformInstanceTypeMlG724xlarge   TransformInstanceType = "ml.g7.24xlarge"
+	TransformInstanceTypeMlG748xlarge   TransformInstanceType = "ml.g7.48xlarge"
 )
 
 // Values returns all known values for TransformInstanceType. Note that this can
@@ -12290,6 +12296,12 @@ func (TransformInstanceType) Values() []TransformInstanceType {
 		"ml.g6e.16xlarge",
 		"ml.g6e.24xlarge",
 		"ml.g6e.48xlarge",
+		"ml.g7.2xlarge",
+		"ml.g7.4xlarge",
+		"ml.g7.8xlarge",
+		"ml.g7.12xlarge",
+		"ml.g7.24xlarge",
+		"ml.g7.48xlarge",
 	}
 }
 

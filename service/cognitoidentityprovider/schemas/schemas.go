@@ -73,7 +73,9 @@ var eY50l,
 	ej0Bo,
 	egcJw,
 	eWRc8,
+	esO6r,
 	ezZhV,
+	e6QPx,
 	eJDoW,
 	eXbdS,
 	eAshJ,
@@ -118,6 +120,8 @@ var eY50l,
 	eLg0x,
 	ehchC,
 	eSA0V,
+	eXDEb,
+	efrt6,
 	eu0aO,
 	eZDJd,
 	egKYx,
@@ -145,10 +149,13 @@ var eY50l,
 	enkyP,
 	eS8kT,
 	eHsCh,
+	ecy6M,
+	eBc6a,
 	e9w64,
 	eF5RW,
 	eM9Sf,
 	eLQ85,
+	e7PsX,
 	ebkhD,
 	eq7im,
 	efcrN,
@@ -211,6 +218,7 @@ var eY50l,
 	eQxKl,
 	efrfE, eZiZs, ekaHj, e82Q9,
 	egSLN,
+	evTkD, evAP3, eXazf,
 	emc1Y, eIhaw,
 	eKaWm, eQH34, eH6mJ,
 	eqA2S, eIjZG, edk4I, eqA0S,
@@ -403,6 +411,7 @@ var eY50l,
 	e3TP0, ejJKb, elSdY, eWQYm,
 	eO3Fu, eW6s6, eypic,
 	eCs4X,
+	eJJ33,
 	eePpd, e3qnU,
 	eBoN8,
 	eHgkU,
@@ -413,9 +422,14 @@ var eY50l,
 	eEq02, epGBv, ePEIy,
 	e5fhe, e2YsO,
 	eWydy,
+	eprF1, ebc9H,
+	e7l5W, eHTdq, eq3N4, eu3rs, eWue1,
 	eS2Sy, eK5Ur,
 	eyUAH,
-	erwKn, enNhy, eE8E8, eyk4O, e5nUN, esnOh, eiDH6, eJ7he,
+	euFxK,
+	e3ZZS, emIvY,
+	ecjn1, e6tBI, e5wvT, eN4u6, ekwpS, e2CPz, e5ERs,
+	erwKn, enNhy, eFuwF, eE8E8, eyk4O, e5nUN, esnOh, eiDH6, eJ7he,
 	eMMIb,
 	eotJz, eJ3XZ, eqj8w,
 	eOSo5, emr1a, eHOWm, eyLTH,
@@ -434,6 +448,7 @@ var eY50l,
 	egcKO, evg9I, eiD88,
 	e4PHY, ewDRE,
 	eC5Ls,
+	eBLx8,
 	eh206,
 	eXFk3,
 	e4W22, eT8wB, eyoyZ, ekTJY, e6JmT,
@@ -543,6 +558,8 @@ var eY50l,
 	eiZmE,
 	edqK5,
 	eYvUR,
+	e7j7T, eEgzd,
+	ec9MF, e9P16, ebxaS, eRAjj, eaLdZ,
 	eTeY2, eINg1,
 	eaEts, eB8tE, e6c5o, e1oys, emC25, eaO3g,
 	ephic, e4fXk,
@@ -672,7 +689,7 @@ var eY50l,
 	ezuXG, eXAjT, eG0lx, ed2Ha,
 	eHAJG, eFik9, ekveG,
 	e8VZi, eXPls, e12zz, eTFKk,
-	ey3hz, esyFa, eP77d, eZhML,
+	ey3hz, esyFa, eP77d, eZhML, euVD9,
 	e8oyZ,
 	e0r9P, e0vuQ, eJwrH, eIDwX, ebe4z, eAEca, ePmjd, ewU0i, eWVD6,
 	eot9A, e0OCN, enbzf, e3Wk6, eBODv, ekKfW,
@@ -692,8 +709,12 @@ var eY50l,
 	ezPi1,
 	eteu8, eDUjc, efKPQ,
 	eltpr,
+	eyZ6m, eOB6s, e8wk5, eoYuu,
+	eadqb, e7KLM,
 	eQQR8, eKBTj, eZycT,
 	ewokG, eKc0M, euM51,
+	e3Qmb, eN2FE, eP0xH, eQwgF,
+	eW4oB, e5SSo,
 	eOEbw, euxXH, eP81q,
 	e89ZC, eJTDL,
 	e6ixs, eym2b, eNdP0, egaQZ,
@@ -712,7 +733,7 @@ var eY50l,
 	eAymr, envIk,
 	eiNPg, eWBj8, e3750, eJQJG, e6z1V, ejDNj, e6Yf9, eMfBa,
 	eDvWD, eyYkN,
-	eZiyX, eNZz5, eVhAW, ezxg0, eVkZT, efArF,
+	eZiyX, eNZz5, eVhAW, evZlR, ezxg0, eVkZT, efArF,
 	ekDwM, ewjHh,
 	ebP9A, e7W6d, eyDZg, elxci, elV0p,
 	eDAZT, e4ND9,
@@ -774,6 +795,10 @@ var eY50l,
 	eP7bP, e8YC3,
 	e2ZuF, eSSXI,
 	eJefv, ebr53,
+	ecHPU, edCIi, eKWZb, eZgYf,
+	efTXM,
+	ejwpB, e1iVg, ei68u, eiUzc,
+	eDCgm,
 	eRJ9H, euyU0, esWKU,
 	e9DbN, e70Kc, e90l8, etBTK, enG8p, eSqMZ, eUFHz,
 	eu1Qa, emyFW,
@@ -827,12 +852,18 @@ var eY50l,
 	eER2J, etXVM, enPxO,
 	ea7cz, efz3v, ecUCJ, eDBzs,
 	eJU3D, emEDJ, eR4aJ,
+	e3aDX, exoCE, eGTK1, ec1XR, eHuvJ,
+	eAHhq, eD1As, ei97a,
+	eSowN, es1co, eyZvR, esWoR,
+	exUnG, epiaO, e0f27,
 	eMund, eqQbS, eVyoS, ehemT,
 	eQ4eu, emxNW, eac82,
 	eDCeQ, eH1Tf, ebqiM, eamLd,
 	easxr, eewdo, eTRQ3,
 	ehTxW, ecWhG,
 	eafXZ, eXaSM,
+	etB5M, e5Few, ecHDI, eBhYD, elX7V,
+	eIaWK, ebK8T, evY0R,
 	eJSUY, eOdLc, eq8rz, expcl,
 	eYuvo, eSHoa, eLeCi,
 	edGND, eVISs, eVNBQ, eNc89,
@@ -903,7 +934,7 @@ var eY50l,
 	egBYo, e6k5S,
 	eonVA, eaFA4, e29sk, exkzP, emIZS, eYVME, ezimS,
 	eDu4p, eLpQQ,
-	eeRUt, eQniU, ersI1, et9pU, eWdK3, e1V7O,
+	eeRUt, eQniU, ersI1, erQh4, et9pU, eWdK3, e1V7O,
 	eK94r, ek4iG,
 	ez5lq, eM78l, eqays,
 	eD8i4, e1bbZ,
@@ -958,7 +989,9 @@ var ie9dm = n("AdminUpdateAuthEventFeedback")
 var ij0Bo = n("AdminUpdateDeviceStatus")
 var igcJw = n("AdminUpdateUserAttributes")
 var iWRc8 = n("AdminUserGlobalSignOut")
+var isO6r = n("AssociateManagedLoginBranding")
 var izZhV = n("AssociateSoftwareToken")
+var i6QPx = n("AssociateTerms")
 var iJDoW = n("CancelPointInTimeRecovery")
 var iXbdS = n("ChangePassword")
 var iAshJ = n("CompleteWebAuthnRegistration")
@@ -1003,6 +1036,8 @@ var itnWo = n("DescribeUserImportJob")
 var iLg0x = n("DescribeUserPool")
 var ihchC = n("DescribeUserPoolClient")
 var iSA0V = n("DescribeUserPoolDomain")
+var iXDEb = n("DisassociateManagedLoginBranding")
+var ifrt6 = n("DisassociateTerms")
 var iu0aO = n("ForgetDevice")
 var iZDJd = n("ForgotPassword")
 var igKYx = n("GetClientToken")
@@ -1030,10 +1065,13 @@ var iCacO = n("ListClientMetadataURLs")
 var inkyP = n("ListDevices")
 var iS8kT = n("ListGroups")
 var iHsCh = n("ListIdentityProviders")
+var icy6M = n("ListManagedLoginBrandingAssociations")
+var iBc6a = n("ListManagedLoginBrandings")
 var i9w64 = n("ListPointInTimeRecoveries")
 var iF5RW = n("ListResourceServers")
 var iM9Sf = n("ListTagsForResource")
 var iLQ85 = n("ListTerms")
+var i7PsX = n("ListTermsAssociations")
 var ibkhD = n("ListUserImportJobs")
 var iq7im = n("ListUserPoolClients")
 var ifcrN = n("ListUserPoolClientSecrets")
@@ -1096,6 +1134,7 @@ var iUtVw = n("AcrMappingType")
 var iQxKl = n("AcrValueType")
 var ifrfE = n("AdminCreateUserConfigType")
 var igSLN = n("AdminCreateUserUnusedAccountValidityDaysType")
+var ivTkD = n("AdminResetUserPasswordMessageActionType")
 var imc1Y = n("AdvancedSecurityAdditionalFlowsType")
 var iKaWm = n("AdvancedSecurityEnabledModeType")
 var iqA2S = n("AdvancedSecurityModeType")
@@ -1288,6 +1327,7 @@ var ieC8n = n("LimitExceededException")
 var i3TP0 = n("LimitType")
 var iO3Fu = n("LinksType")
 var iCs4X = n("LinkUrlType")
+var iJJ33 = n("ListMaxResultsType")
 var iePpd = n("ListOfStringTypes")
 var iBoN8 = n("ListProvidersLimitType")
 var iHgkU = n("ListResourceServersLimitType")
@@ -1298,8 +1338,13 @@ var isSur = n("LogDeliveryConfigurationType")
 var iEq02 = n("LogLevel")
 var i5fhe = n("LogoutURLsListType")
 var iWydy = n("LongType")
+var iprF1 = n("ManagedLoginBrandingAssociationListType")
+var i7l5W = n("ManagedLoginBrandingAssociationType")
 var iS2Sy = n("ManagedLoginBrandingExistsException")
 var iyUAH = n("ManagedLoginBrandingIdType")
+var iuFxK = n("ManagedLoginBrandingNameType")
+var i3ZZS = n("ManagedLoginBrandingsDescriptionListType")
+var icjn1 = n("ManagedLoginBrandingsDescriptionType")
 var irwKn = n("ManagedLoginBrandingType")
 var iMMIb = n("MaxSessionsPerUserType")
 var iotJz = n("MessageActionType")
@@ -1319,6 +1364,7 @@ var i7xXh = n("OAuthFlowType")
 var igcKO = n("OAuthTokenTypeType")
 var i4PHY = n("OperationNotEnabledException")
 var iC5Ls = n("OptionalArnType")
+var iBLx8 = n("OptionalClientIdType")
 var ih206 = n("PaginationKey")
 var iXFk3 = n("PaginationKeyType")
 var i4W22 = n("PasswordHashingAlgorithmType")
@@ -1428,6 +1474,8 @@ var ia3tE = n("SupportedIdentityProvidersListType")
 var iiZmE = n("TagKeysType")
 var idqK5 = n("TagValueType")
 var iYvUR = n("TemporaryPasswordValidityDaysType")
+var i7j7T = n("TermsAssociationListType")
+var ic9MF = n("TermsAssociationType")
 var iTeY2 = n("TermsDescriptionListType")
 var iaEts = n("TermsDescriptionType")
 var iphic = n("TermsEnforcementType")
@@ -1577,8 +1625,12 @@ var iBuAH = n("AdminUpdateUserAttributesRequest")
 var izPi1 = n("AdminUpdateUserAttributesResponse")
 var iteu8 = n("AdminUserGlobalSignOutRequest")
 var iltpr = n("AdminUserGlobalSignOutResponse")
+var iyZ6m = n("AssociateManagedLoginBrandingRequest")
+var iadqb = n("AssociateManagedLoginBrandingResponse")
 var iQQR8 = n("AssociateSoftwareTokenRequest")
 var iwokG = n("AssociateSoftwareTokenResponse")
+var i3Qmb = n("AssociateTermsRequest")
+var iW4oB = n("AssociateTermsResponse")
 var iOEbw = n("CancelPointInTimeRecoveryRequest")
 var i89ZC = n("CancelPointInTimeRecoveryResponse")
 var i6ixs = n("ChangePasswordRequest")
@@ -1659,6 +1711,10 @@ var iOMEr = n("DescribeUserPoolDomainRequest")
 var iP7bP = n("DescribeUserPoolDomainResponse")
 var i2ZuF = n("DescribeUserPoolRequest")
 var iJefv = n("DescribeUserPoolResponse")
+var icHPU = n("DisassociateManagedLoginBrandingRequest")
+var ifTXM = n("DisassociateManagedLoginBrandingResponse")
+var ijwpB = n("DisassociateTermsRequest")
+var iDCgm = n("DisassociateTermsResponse")
 var iRJ9H = n("ForgetDeviceRequest")
 var i9DbN = n("ForgotPasswordRequest")
 var iu1Qa = n("ForgotPasswordResponse")
@@ -1712,12 +1768,18 @@ var ilRfA = n("ListGroupsRequest")
 var iER2J = n("ListGroupsResponse")
 var ia7cz = n("ListIdentityProvidersRequest")
 var iJU3D = n("ListIdentityProvidersResponse")
+var i3aDX = n("ListManagedLoginBrandingAssociationsRequest")
+var iAHhq = n("ListManagedLoginBrandingAssociationsResponse")
+var iSowN = n("ListManagedLoginBrandingsRequest")
+var ixUnG = n("ListManagedLoginBrandingsResponse")
 var iMund = n("ListPointInTimeRecoveriesRequest")
 var iQ4eu = n("ListPointInTimeRecoveriesResponse")
 var iDCeQ = n("ListResourceServersRequest")
 var iasxr = n("ListResourceServersResponse")
 var ihTxW = n("ListTagsForResourceRequest")
 var iafXZ = n("ListTagsForResourceResponse")
+var itB5M = n("ListTermsAssociationsRequest")
+var iIaWK = n("ListTermsAssociationsResponse")
 var iJSUY = n("ListTermsRequest")
 var iYuvo = n("ListTermsResponse")
 var idGND = n("ListUserImportJobsRequest")
@@ -1832,6 +1894,7 @@ var mXxMq = l(&sxkLk, &sgCnp)
 var mPFJq = l(&sqFNJ)
 var mUtVw = l(&s5YEX, &s0ETI)
 var mfrfE = l(&sZiZs, &skaHj, &s82Q9)
+var mvTkD = l(&svAP3, &sXazf)
 var mmc1Y = l(&sIhaw)
 var mKaWm = l(&sQH34, &sH6mJ)
 var mqA2S = l(&sIjZG, &sdk4I, &sqA0S)
@@ -1974,8 +2037,12 @@ var m5DG4 = l(&sPZKc, &sfegT, &sIC2B, &sQDAl, &sNVyf)
 var msSur = l(&sid3X, &sd63H)
 var mEq02 = l(&spGBv, &sPEIy)
 var m5fhe = l(&s2YsO)
+var mprF1 = l(&sbc9H)
+var m7l5W = l(&sHTdq, &sq3N4, &su3rs, &sWue1)
 var mS2Sy = l(&sK5Ur)
-var mrwKn = l(&snNhy, &sE8E8, &syk4O, &s5nUN, &ssnOh, &siDH6, &sJ7he)
+var m3ZZS = l(&smIvY)
+var mcjn1 = l(&s6tBI, &s5wvT, &sN4u6, &skwpS, &s2CPz, &s5ERs)
+var mrwKn = l(&snNhy, &sFuwF, &sE8E8, &syk4O, &s5nUN, &ssnOh, &siDH6, &sJ7he)
 var motJz = l(&sJ3XZ, &sqj8w)
 var mOSo5 = l(&smr1a, &sHOWm, &syLTH)
 var mKnmq = l(&sawcA)
@@ -2053,6 +2120,8 @@ var mDStX = l(&saL64, &sdGKv)
 var m5FX0 = l(&sGLvH, &s0Gnb)
 var mPaks = l(&sPbFn, &sfEul)
 var ma3tE = l(&sHVQ5)
+var m7j7T = l(&sEgzd)
+var mc9MF = l(&s9P16, &sbxaS, &sRAjj, &saLdZ)
 var mTeY2 = l(&sINg1)
 var maEts = l(&sB8tE, &s6c5o, &s1oys, &smC25, &saO3g)
 var mphic = l(&s4fXk)
@@ -2159,7 +2228,7 @@ var m5Nbh = l(&sdwFX, &sr6s4)
 var mzuXG = l(&sXAjT, &sG0lx, &sd2Ha)
 var mHAJG = l(&sFik9, &skveG)
 var m8VZi = l(&sXPls, &s12zz, &sTFKk)
-var my3hz = l(&ssyFa, &sP77d, &sZhML)
+var my3hz = l(&ssyFa, &sP77d, &sZhML, &suVD9)
 var m0r9P = l(&s0vuQ, &sJwrH, &sIDwX, &sbe4z, &sAEca, &sPmjd, &swU0i, &sWVD6)
 var mot9A = l(&s0OCN, &snbzf, &s3Wk6, &sBODv, &skKfW)
 var mYgle = l(&sGfEo, &sU3od, &sJcRH, &sVhoN)
@@ -2170,8 +2239,12 @@ var m4itq = l(&sYI33, &sEvNb, &sNAvr, &swkKy)
 var mXIls = l(&sXW8L, &sfOKz, &sqoQp, &sW64V)
 var mBuAH = l(&s7x7v, &srIZA, &soLXZ, &sfQhF)
 var mteu8 = l(&sDUjc, &sfKPQ)
+var myZ6m = l(&sOB6s, &s8wk5, &soYuu)
+var madqb = l(&s7KLM)
 var mQQR8 = l(&sKBTj, &sZycT)
 var mwokG = l(&sKc0M, &suM51)
+var m3Qmb = l(&sN2FE, &sP0xH, &sQwgF)
+var mW4oB = l(&s5SSo)
 var mOEbw = l(&suxXH, &sP81q)
 var m89ZC = l(&sJTDL)
 var m6ixs = l(&sym2b, &sNdP0, &sgaQZ)
@@ -2187,7 +2260,7 @@ var mrbql = l(&s0lbr, &sFUGY, &swfsO, &sVras, &sbaKZ)
 var mAymr = l(&snvIk)
 var miNPg = l(&sWBj8, &s3750, &sJQJG, &s6z1V, &sjDNj, &s6Yf9, &sMfBa)
 var mDvWD = l(&syYkN)
-var mZiyX = l(&sNZz5, &sVhAW, &szxg0, &sVkZT, &sfArF)
+var mZiyX = l(&sNZz5, &sVhAW, &svZlR, &szxg0, &sVkZT, &sfArF)
 var mkDwM = l(&swjHh)
 var mbP9A = l(&s7W6d, &syDZg, &slxci, &slV0p)
 var mDAZT = l(&s4ND9)
@@ -2244,6 +2317,8 @@ var mOMEr = l(&smRV3)
 var mP7bP = l(&s8YC3)
 var m2ZuF = l(&sSSXI)
 var mJefv = l(&sbr53)
+var mcHPU = l(&sdCIi, &sKWZb, &sZgYf)
+var mjwpB = l(&s1iVg, &si68u, &siUzc)
 var mRJ9H = l(&suyU0, &ssWKU)
 var m9DbN = l(&s70Kc, &s90l8, &stBTK, &snG8p, &sSqMZ, &sUFHz)
 var mu1Qa = l(&smyFW)
@@ -2296,12 +2371,18 @@ var mlRfA = l(&sx3KJ, &sYC1u, &s7lZ6)
 var mER2J = l(&stXVM, &snPxO)
 var ma7cz = l(&sfz3v, &scUCJ, &sDBzs)
 var mJU3D = l(&smEDJ, &sR4aJ)
+var m3aDX = l(&sxoCE, &sGTK1, &sc1XR, &sHuvJ)
+var mAHhq = l(&sD1As, &si97a)
+var mSowN = l(&ss1co, &syZvR, &ssWoR)
+var mxUnG = l(&spiaO, &s0f27)
 var mMund = l(&sqQbS, &sVyoS, &shemT)
 var mQ4eu = l(&smxNW, &sac82)
 var mDCeQ = l(&sH1Tf, &sbqiM, &samLd)
 var masxr = l(&sewdo, &sTRQ3)
 var mhTxW = l(&scWhG)
 var mafXZ = l(&sXaSM)
+var mtB5M = l(&s5Few, &scHDI, &sBhYD, &slX7V)
+var mIaWK = l(&sbK8T, &svY0R)
 var mJSUY = l(&sOdLc, &sq8rz, &sxpcl)
 var mYuvo = l(&sSHoa, &sLeCi)
 var mdGND = l(&sVISs, &sVNBQ, &sNc89)
@@ -2363,7 +2444,7 @@ var mpjV1 = l(&srdWB, &seanX, &svWQg, &syPZN, &suo68)
 var mgBYo = l(&s6k5S)
 var monVA = l(&saFA4, &s29sk, &sxkzP, &smIZS, &sYVME, &szimS)
 var mDu4p = l(&sLpQQ)
-var meRUt = l(&sQniU, &srsI1, &st9pU, &sWdK3, &s1V7O)
+var meRUt = l(&sQniU, &srsI1, &srQh4, &st9pU, &sWdK3, &s1V7O)
 var mK94r = l(&sk4iG)
 var mz5lq = l(&sM78l, &sqays)
 var mD8i4 = l(&s1bbZ)
@@ -2510,7 +2591,9 @@ var se9dm = s(&ie9dm, nil, nil, kO, &ee9dm)
 var sj0Bo = s(&ij0Bo, nil, nil, kO, &ej0Bo)
 var sgcJw = s(&igcJw, nil, nil, kO, &egcJw)
 var sWRc8 = s(&iWRc8, nil, nil, kO, &eWRc8)
+var ssO6r = s(&isO6r, nil, nil, kO, &esO6r)
 var szZhV = s(&izZhV, nil, nil, kO, &ezZhV)
+var s6QPx = s(&i6QPx, nil, nil, kO, &e6QPx)
 var sJDoW = s(&iJDoW, nil, nil, kO, &eJDoW)
 var sXbdS = s(&iXbdS, nil, nil, kO, &eXbdS)
 var sAshJ = s(&iAshJ, nil, nil, kO, &eAshJ)
@@ -2555,6 +2638,8 @@ var stnWo = s(&itnWo, nil, nil, kO, &etnWo)
 var sLg0x = s(&iLg0x, nil, nil, kO, &eLg0x)
 var shchC = s(&ihchC, nil, nil, kO, &ehchC)
 var sSA0V = s(&iSA0V, nil, nil, kO, &eSA0V)
+var sXDEb = s(&iXDEb, nil, nil, kO, &eXDEb)
+var sfrt6 = s(&ifrt6, nil, nil, kO, &efrt6)
 var su0aO = s(&iu0aO, nil, nil, kO, &eu0aO)
 var sZDJd = s(&iZDJd, nil, nil, kO, &eZDJd)
 var sgKYx = s(&igKYx, nil, nil, kO, &egKYx)
@@ -2582,10 +2667,13 @@ var sCacO = s(&iCacO, nil, nil, kO, &eCacO)
 var snkyP = s(&inkyP, nil, nil, kO, &enkyP)
 var sS8kT = s(&iS8kT, nil, nil, kO, &eS8kT)
 var sHsCh = s(&iHsCh, nil, nil, kO, &eHsCh)
+var scy6M = s(&icy6M, nil, nil, kO, &ecy6M)
+var sBc6a = s(&iBc6a, nil, nil, kO, &eBc6a)
 var s9w64 = s(&i9w64, nil, nil, kO, &e9w64)
 var sF5RW = s(&iF5RW, nil, nil, kO, &eF5RW)
 var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
 var sLQ85 = s(&iLQ85, nil, nil, kO, &eLQ85)
+var s7PsX = s(&i7PsX, nil, nil, kO, &e7PsX)
 var sbkhD = s(&ibkhD, nil, nil, kO, &ebkhD)
 var sq7im = s(&iq7im, nil, nil, kO, &eq7im)
 var sfcrN = s(&ifcrN, nil, nil, kO, &efcrN)
@@ -2669,6 +2757,9 @@ var sZiZs = f("AllowAdminCreateUserOnly", &i0Rrf, nil, nil, kz, &eZiZs)
 var skaHj = f("UnusedAccountValidityDays", &igSLN, nil, nil, ki, &ekaHj)
 var s82Q9 = f("InviteMessageTemplate", &iOSo5, &mOSo5, nil, kT, &e82Q9)
 var sgSLN = s(&igSLN, nil, nil, ki, &egSLN)
+var svTkD = s(&ivTkD, &mvTkD, nil, ke, &evTkD)
+var svAP3 = f("SEND", &pUnit, nil, nil, kT, &evAP3)
+var sXazf = f("SUPPRESS", &pUnit, nil, nil, kT, &eXazf)
 var smc1Y = s(&imc1Y, &mmc1Y, nil, kT, &emc1Y)
 var sIhaw = f("CustomAuthMode", &iKaWm, &mKaWm, nil, ke, &eIhaw)
 var sKaWm = s(&iKaWm, &mKaWm, nil, ke, &eKaWm)
@@ -3225,6 +3316,7 @@ var sO3Fu = s(&iO3Fu, &mO3Fu, nil, kM, &eO3Fu)
 var sW6s6 = f("key", &iSqzL, nil, nil, ks, &eW6s6)
 var sypic = f("value", &iCs4X, nil, nil, ks, &eypic)
 var sCs4X = s(&iCs4X, nil, nil, ks, &eCs4X)
+var sJJ33 = s(&iJJ33, nil, nil, ki, &eJJ33)
 var sePpd = s(&iePpd, &mePpd, nil, kL, &eePpd)
 var s3qnU = f("member", &iJAOs, nil, nil, ks, &e3qnU)
 var sBoN8 = s(&iBoN8, nil, nil, ki, &eBoN8)
@@ -3247,11 +3339,29 @@ var sPEIy = f("INFO", &pUnit, nil, nil, kT, &ePEIy)
 var s5fhe = s(&i5fhe, &m5fhe, nil, kL, &e5fhe)
 var s2YsO = f("member", &iVcMU, nil, nil, ks, &e2YsO)
 var sWydy = s(&iWydy, nil, nil, kl, &eWydy)
+var sprF1 = s(&iprF1, &mprF1, nil, kL, &eprF1)
+var sbc9H = f("member", &i7l5W, &m7l5W, nil, kT, &ebc9H)
+var s7l5W = s(&i7l5W, &m7l5W, nil, kT, &e7l5W)
+var sHTdq = f("UserPoolId", &ikTnu, nil, nil, ks, &eHTdq)
+var sq3N4 = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &eq3N4)
+var su3rs = f("ClientId", &iFGOk, nil, &t4, ks, &eu3rs)
+var sWue1 = f("CreationDate", &irPZ3, nil, nil, kt, &eWue1)
 var sS2Sy = s(&iS2Sy, &mS2Sy, &t3, kT, &eS2Sy)
 var sK5Ur = f("message", &iWcDz, nil, nil, ks, &eK5Ur)
 var syUAH = s(&iyUAH, nil, nil, ks, &eyUAH)
+var suFxK = s(&iuFxK, nil, nil, ks, &euFxK)
+var s3ZZS = s(&i3ZZS, &m3ZZS, nil, kL, &e3ZZS)
+var smIvY = f("member", &icjn1, &mcjn1, nil, kT, &emIvY)
+var scjn1 = s(&icjn1, &mcjn1, nil, kT, &ecjn1)
+var s6tBI = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &e6tBI)
+var s5wvT = f("ManagedLoginBrandingName", &iuFxK, nil, nil, ks, &e5wvT)
+var sN4u6 = f("UserPoolId", &ikTnu, nil, nil, ks, &eN4u6)
+var skwpS = f("UseCognitoProvidedValues", &i0Rrf, nil, nil, kz, &ekwpS)
+var s2CPz = f("CreationDate", &irPZ3, nil, nil, kt, &e2CPz)
+var s5ERs = f("LastModifiedDate", &irPZ3, nil, nil, kt, &e5ERs)
 var srwKn = s(&irwKn, &mrwKn, nil, kT, &erwKn)
 var snNhy = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &enNhy)
+var sFuwF = f("ManagedLoginBrandingName", &iuFxK, nil, nil, ks, &eFuwF)
 var sE8E8 = f("UserPoolId", &ikTnu, nil, nil, ks, &eE8E8)
 var syk4O = f("UseCognitoProvidedValues", &i0Rrf, nil, nil, kz, &eyk4O)
 var s5nUN = f("Settings", &ioAB3, nil, nil, kd, &e5nUN)
@@ -3306,6 +3416,7 @@ var siD88 = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eiD88)
 var s4PHY = s(&i4PHY, &m4PHY, &t3, kT, &e4PHY)
 var swDRE = f("message", &iWcDz, nil, nil, ks, &ewDRE)
 var sC5Ls = s(&iC5Ls, nil, nil, ks, &eC5Ls)
+var sBLx8 = s(&iBLx8, nil, nil, ks, &eBLx8)
 var sh206 = s(&ih206, nil, nil, ks, &eh206)
 var sXFk3 = s(&iXFk3, nil, nil, ks, &eXFk3)
 var s4W22 = s(&i4W22, &m4W22, nil, ke, &e4W22)
@@ -3566,6 +3677,13 @@ var sHVQ5 = f("member", &i3j5m, nil, nil, ks, &eHVQ5)
 var siZmE = s(&iiZmE, nil, nil, ks, &eiZmE)
 var sdqK5 = s(&idqK5, nil, nil, ks, &edqK5)
 var sYvUR = s(&iYvUR, nil, nil, ki, &eYvUR)
+var s7j7T = s(&i7j7T, &m7j7T, nil, kL, &e7j7T)
+var sEgzd = f("member", &ic9MF, &mc9MF, nil, kT, &eEgzd)
+var sc9MF = s(&ic9MF, &mc9MF, nil, kT, &ec9MF)
+var s9P16 = f("UserPoolId", &ikTnu, nil, nil, ks, &e9P16)
+var sbxaS = f("TermsId", &i18x6, nil, nil, ks, &ebxaS)
+var sRAjj = f("ClientId", &iFGOk, nil, &t4, ks, &eRAjj)
+var saLdZ = f("CreationDate", &irPZ3, nil, nil, kt, &eaLdZ)
 var sTeY2 = s(&iTeY2, &mTeY2, nil, kL, &eTeY2)
 var sINg1 = f("member", &iaEts, &maEts, nil, kT, &eINg1)
 var saEts = s(&iaEts, &maEts, nil, kT, &eaEts)
@@ -3585,7 +3703,7 @@ var s2qFk = f("LINK", &pUnit, nil, nil, kT, &e2qFk)
 var s8aaY = s(&i8aaY, &m8aaY, nil, kT, &e8aaY)
 var sAIkj = f("TermsId", &i18x6, nil, nil, ks, &eAIkj)
 var sVDNs = f("UserPoolId", &ikTnu, nil, nil, ks, &eVDNs)
-var sRTaa = f("ClientId", &iFGOk, nil, &t4, ks, &eRTaa)
+var sRTaa = f("ClientId", &iBLx8, nil, nil, ks, &eRTaa)
 var sgE5g = f("TermsName", &iq4O1, nil, nil, ks, &egE5g)
 var sfpmz = f("TermsSource", &inu5R, &mnu5R, nil, ke, &efpmz)
 var s3rdq = f("Enforcement", &iphic, &mphic, nil, ke, &e3rdq)
@@ -4034,6 +4152,7 @@ var sy3hz = s(&iy3hz, &my3hz, nil, kT, &ey3hz)
 var ssyFa = f("UserPoolId", &ikTnu, nil, nil, ks, &esyFa)
 var sP77d = f("Username", &iYqhq, nil, &t4, ks, &eP77d)
 var sZhML = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eZhML)
+var suVD9 = f("MessageAction", &ivTkD, &mvTkD, nil, ke, &euVD9)
 var s8oyZ = s(&i8oyZ, nil, nil, kT, &e8oyZ)
 var s0r9P = s(&i0r9P, &m0r9P, nil, kT, &e0r9P)
 var s0vuQ = f("UserPoolId", &ikTnu, nil, nil, ks, &e0vuQ)
@@ -4097,12 +4216,24 @@ var steu8 = s(&iteu8, &mteu8, nil, kT, &eteu8)
 var sDUjc = f("UserPoolId", &ikTnu, nil, nil, ks, &eDUjc)
 var sfKPQ = f("Username", &iYqhq, nil, &t4, ks, &efKPQ)
 var sltpr = s(&iltpr, nil, nil, kT, &eltpr)
+var syZ6m = s(&iyZ6m, &myZ6m, nil, kT, &eyZ6m)
+var sOB6s = f("UserPoolId", &ikTnu, nil, nil, ks, &eOB6s)
+var s8wk5 = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &e8wk5)
+var soYuu = f("ClientId", &iFGOk, nil, &t4, ks, &eoYuu)
+var sadqb = s(&iadqb, &madqb, nil, kT, &eadqb)
+var s7KLM = f("ManagedLoginBrandingAssociation", &i7l5W, &m7l5W, nil, kT, &e7KLM)
 var sQQR8 = s(&iQQR8, &mQQR8, nil, kT, &eQQR8)
 var sKBTj = f("AccessToken", &ink4Q, nil, &t4, ks, &eKBTj)
 var sZycT = f("Session", &idEcD, nil, &t4, ks, &eZycT)
 var swokG = s(&iwokG, &mwokG, nil, kT, &ewokG)
 var sKc0M = f("SecretCode", &iA8fc, nil, &t4, ks, &eKc0M)
 var suM51 = f("Session", &idEcD, nil, &t4, ks, &euM51)
+var s3Qmb = s(&i3Qmb, &m3Qmb, nil, kT, &e3Qmb)
+var sN2FE = f("UserPoolId", &ikTnu, nil, nil, ks, &eN2FE)
+var sP0xH = f("TermsId", &i18x6, nil, nil, ks, &eP0xH)
+var sQwgF = f("ClientId", &iFGOk, nil, &t4, ks, &eQwgF)
+var sW4oB = s(&iW4oB, &mW4oB, nil, kT, &eW4oB)
+var s5SSo = f("TermsAssociation", &ic9MF, &mc9MF, nil, kT, &e5SSo)
 var sOEbw = s(&iOEbw, &mOEbw, nil, kT, &eOEbw)
 var suxXH = f("UserPoolId", &ikTnu, nil, nil, ks, &euxXH)
 var sP81q = f("RestoreId", &i4cdd, nil, nil, ks, &eP81q)
@@ -4174,7 +4305,8 @@ var sDvWD = s(&iDvWD, &mDvWD, nil, kT, &eDvWD)
 var syYkN = f("IdentityProvider", &i0UrI, &m0UrI, nil, kT, &eyYkN)
 var sZiyX = s(&iZiyX, &mZiyX, nil, kT, &eZiyX)
 var sNZz5 = f("UserPoolId", &ikTnu, nil, nil, ks, &eNZz5)
-var sVhAW = f("ClientId", &iFGOk, nil, &t4, ks, &eVhAW)
+var sVhAW = f("ClientId", &iBLx8, nil, nil, ks, &eVhAW)
+var svZlR = f("ManagedLoginBrandingName", &iuFxK, nil, nil, ks, &evZlR)
 var szxg0 = f("UseCognitoProvidedValues", &i0Rrf, nil, nil, kz, &ezxg0)
 var sVkZT = f("Settings", &ioAB3, nil, nil, kd, &eVkZT)
 var sfArF = f("Assets", &ihn7w, &mhn7w, nil, kL, &efArF)
@@ -4189,7 +4321,7 @@ var sDAZT = s(&iDAZT, &mDAZT, nil, kT, &eDAZT)
 var s4ND9 = f("ResourceServer", &i3SS1, &m3SS1, nil, kT, &e4ND9)
 var sIdwW = s(&iIdwW, &mIdwW, nil, kT, &eIdwW)
 var svK0q = f("UserPoolId", &ikTnu, nil, nil, ks, &evK0q)
-var sp22T = f("ClientId", &iFGOk, nil, &t4, ks, &ep22T)
+var sp22T = f("ClientId", &iBLx8, nil, nil, ks, &ep22T)
 var skLab = f("TermsName", &iq4O1, nil, nil, ks, &ekLab)
 var s3PS1 = f("TermsSource", &inu5R, &mnu5R, nil, ke, &e3PS1)
 var sc7Y4 = f("Enforcement", &iphic, &mphic, nil, ke, &ec7Y4)
@@ -4392,6 +4524,16 @@ var s2ZuF = s(&i2ZuF, &m2ZuF, nil, kT, &e2ZuF)
 var sSSXI = f("UserPoolId", &ikTnu, nil, nil, ks, &eSSXI)
 var sJefv = s(&iJefv, &mJefv, nil, kT, &eJefv)
 var sbr53 = f("UserPool", &i3ad5, &m3ad5, nil, kT, &ebr53)
+var scHPU = s(&icHPU, &mcHPU, nil, kT, &ecHPU)
+var sdCIi = f("UserPoolId", &ikTnu, nil, nil, ks, &edCIi)
+var sKWZb = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &eKWZb)
+var sZgYf = f("ClientId", &iFGOk, nil, &t4, ks, &eZgYf)
+var sfTXM = s(&ifTXM, nil, nil, kT, &efTXM)
+var sjwpB = s(&ijwpB, &mjwpB, nil, kT, &ejwpB)
+var s1iVg = f("UserPoolId", &ikTnu, nil, nil, ks, &e1iVg)
+var si68u = f("TermsId", &i18x6, nil, nil, ks, &ei68u)
+var siUzc = f("ClientId", &iFGOk, nil, &t4, ks, &eiUzc)
+var sDCgm = s(&iDCgm, nil, nil, kT, &eDCgm)
 var sRJ9H = s(&iRJ9H, &mRJ9H, nil, kT, &eRJ9H)
 var suyU0 = f("AccessToken", &ink4Q, nil, &t4, ks, &euyU0)
 var ssWKU = f("DeviceKey", &iipgb, nil, nil, ks, &esWKU)
@@ -4575,6 +4717,21 @@ var sDBzs = f("NextToken", &iXFk3, nil, nil, ks, &eDBzs)
 var sJU3D = s(&iJU3D, &mJU3D, nil, kT, &eJU3D)
 var smEDJ = f("Providers", &itDja, &mtDja, nil, kL, &emEDJ)
 var sR4aJ = f("NextToken", &iXFk3, nil, nil, ks, &eR4aJ)
+var s3aDX = s(&i3aDX, &m3aDX, nil, kT, &e3aDX)
+var sxoCE = f("UserPoolId", &ikTnu, nil, nil, ks, &exoCE)
+var sGTK1 = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &eGTK1)
+var sc1XR = f("MaxResults", &iJJ33, nil, nil, ki, &ec1XR)
+var sHuvJ = f("NextToken", &iJAOs, nil, nil, ks, &eHuvJ)
+var sAHhq = s(&iAHhq, &mAHhq, nil, kT, &eAHhq)
+var sD1As = f("ManagedLoginBrandingAssociations", &iprF1, &mprF1, nil, kL, &eD1As)
+var si97a = f("NextToken", &iJAOs, nil, nil, ks, &ei97a)
+var sSowN = s(&iSowN, &mSowN, nil, kT, &eSowN)
+var ss1co = f("UserPoolId", &ikTnu, nil, nil, ks, &es1co)
+var syZvR = f("MaxResults", &iJJ33, nil, nil, ki, &eyZvR)
+var ssWoR = f("NextToken", &iJAOs, nil, nil, ks, &esWoR)
+var sxUnG = s(&ixUnG, &mxUnG, nil, kT, &exUnG)
+var spiaO = f("ManagedLoginBrandings", &i3ZZS, &m3ZZS, nil, kL, &epiaO)
+var s0f27 = f("NextToken", &iJAOs, nil, nil, ks, &e0f27)
 var sMund = s(&iMund, &mMund, nil, kT, &eMund)
 var sqQbS = f("UserPoolId", &ikTnu, nil, nil, ks, &eqQbS)
 var sVyoS = f("NextToken", &iXFk3, nil, nil, ks, &eVyoS)
@@ -4593,6 +4750,14 @@ var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
 var scWhG = f("ResourceArn", &iUcDb, nil, nil, ks, &ecWhG)
 var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
 var sXaSM = f("Tags", &iLR9S, &mLR9S, nil, kM, &eXaSM)
+var stB5M = s(&itB5M, &mtB5M, nil, kT, &etB5M)
+var s5Few = f("UserPoolId", &ikTnu, nil, nil, ks, &e5Few)
+var scHDI = f("TermsId", &i18x6, nil, nil, ks, &ecHDI)
+var sBhYD = f("MaxResults", &iJJ33, nil, nil, ki, &eBhYD)
+var slX7V = f("NextToken", &iJAOs, nil, nil, ks, &elX7V)
+var sIaWK = s(&iIaWK, &mIaWK, nil, kT, &eIaWK)
+var sbK8T = f("TermsAssociations", &i7j7T, &m7j7T, nil, kL, &ebK8T)
+var svY0R = f("NextToken", &iJAOs, nil, nil, ks, &evY0R)
 var sJSUY = s(&iJSUY, &mJSUY, nil, kT, &eJSUY)
 var sOdLc = f("UserPoolId", &ikTnu, nil, nil, ks, &eOdLc)
 var sq8rz = f("MaxResults", &ijTXs, nil, nil, ki, &eq8rz)
@@ -4847,6 +5012,7 @@ var sLpQQ = f("IdentityProvider", &i0UrI, &m0UrI, nil, kT, &eLpQQ)
 var seRUt = s(&ieRUt, &meRUt, nil, kT, &eeRUt)
 var sQniU = f("UserPoolId", &ikTnu, nil, nil, ks, &eQniU)
 var srsI1 = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &ersI1)
+var srQh4 = f("ManagedLoginBrandingName", &iuFxK, nil, nil, ks, &erQh4)
 var st9pU = f("UseCognitoProvidedValues", &i0Rrf, nil, nil, kz, &et9pU)
 var sWdK3 = f("Settings", &ioAB3, nil, nil, kd, &eWdK3)
 var s1V7O = f("Assets", &ihn7w, &mhn7w, nil, kL, &e1V7O)
@@ -5027,7 +5193,11 @@ var AdminUpdateUserAttributes = &sgcJw
 
 var AdminUserGlobalSignOut = &sWRc8
 
+var AssociateManagedLoginBranding = &ssO6r
+
 var AssociateSoftwareToken = &szZhV
+
+var AssociateTerms = &s6QPx
 
 var CancelPointInTimeRecovery = &sJDoW
 
@@ -5117,6 +5287,10 @@ var DescribeUserPoolClient = &shchC
 
 var DescribeUserPoolDomain = &sSA0V
 
+var DisassociateManagedLoginBranding = &sXDEb
+
+var DisassociateTerms = &sfrt6
+
 var ForgetDevice = &su0aO
 
 var ForgotPassword = &sZDJd
@@ -5171,6 +5345,10 @@ var ListGroups = &sS8kT
 
 var ListIdentityProviders = &sHsCh
 
+var ListManagedLoginBrandingAssociations = &scy6M
+
+var ListManagedLoginBrandings = &sBc6a
+
 var ListPointInTimeRecoveries = &s9w64
 
 var ListResourceServers = &sF5RW
@@ -5178,6 +5356,8 @@ var ListResourceServers = &sF5RW
 var ListTagsForResource = &sM9Sf
 
 var ListTerms = &sLQ85
+
+var ListTermsAssociations = &s7PsX
 
 var ListUserImportJobs = &sbkhD
 
@@ -5323,6 +5503,10 @@ var AdminCreateUserConfigType_UnusedAccountValidityDays = &skaHj
 var AdminCreateUserConfigType_InviteMessageTemplate = &s82Q9
 
 var _AdminCreateUserUnusedAccountValidityDaysType = &sgSLN
+
+var AdminResetUserPasswordMessageActionType = &svTkD
+var AdminResetUserPasswordMessageActionType_SEND = &svAP3
+var AdminResetUserPasswordMessageActionType_SUPPRESS = &sXazf
 
 var AdvancedSecurityAdditionalFlowsType = &smc1Y
 var AdvancedSecurityAdditionalFlowsType_CustomAuthMode = &sIhaw
@@ -6072,6 +6256,8 @@ var _LinksType_value = &sypic
 
 var _LinkUrlType = &sCs4X
 
+var _ListMaxResultsType = &sJJ33
+
 var _ListOfStringTypes = &sePpd
 var _ListOfStringTypes_member = &s3qnU
 
@@ -6104,13 +6290,36 @@ var _LogoutURLsListType_member = &s2YsO
 
 var _LongType = &sWydy
 
+var _ManagedLoginBrandingAssociationListType = &sprF1
+var _ManagedLoginBrandingAssociationListType_member = &sbc9H
+
+var ManagedLoginBrandingAssociationType = &s7l5W
+var ManagedLoginBrandingAssociationType_UserPoolId = &sHTdq
+var ManagedLoginBrandingAssociationType_ManagedLoginBrandingId = &sq3N4
+var ManagedLoginBrandingAssociationType_ClientId = &su3rs
+var ManagedLoginBrandingAssociationType_CreationDate = &sWue1
+
 var ManagedLoginBrandingExistsException = &sS2Sy
 var ManagedLoginBrandingExistsException_message = &sK5Ur
 
 var _ManagedLoginBrandingIdType = &syUAH
 
+var _ManagedLoginBrandingNameType = &suFxK
+
+var _ManagedLoginBrandingsDescriptionListType = &s3ZZS
+var _ManagedLoginBrandingsDescriptionListType_member = &smIvY
+
+var ManagedLoginBrandingsDescriptionType = &scjn1
+var ManagedLoginBrandingsDescriptionType_ManagedLoginBrandingId = &s6tBI
+var ManagedLoginBrandingsDescriptionType_ManagedLoginBrandingName = &s5wvT
+var ManagedLoginBrandingsDescriptionType_UserPoolId = &sN4u6
+var ManagedLoginBrandingsDescriptionType_UseCognitoProvidedValues = &skwpS
+var ManagedLoginBrandingsDescriptionType_CreationDate = &s2CPz
+var ManagedLoginBrandingsDescriptionType_LastModifiedDate = &s5ERs
+
 var ManagedLoginBrandingType = &srwKn
 var ManagedLoginBrandingType_ManagedLoginBrandingId = &snNhy
+var ManagedLoginBrandingType_ManagedLoginBrandingName = &sFuwF
 var ManagedLoginBrandingType_UserPoolId = &sE8E8
 var ManagedLoginBrandingType_UseCognitoProvidedValues = &syk4O
 var ManagedLoginBrandingType_Settings = &s5nUN
@@ -6183,6 +6392,8 @@ var OperationNotEnabledException = &s4PHY
 var OperationNotEnabledException_message = &swDRE
 
 var _OptionalArnType = &sC5Ls
+
+var _OptionalClientIdType = &sBLx8
 
 var _PaginationKey = &sh206
 
@@ -6552,6 +6763,15 @@ var _TagKeysType = &siZmE
 var _TagValueType = &sdqK5
 
 var _TemporaryPasswordValidityDaysType = &sYvUR
+
+var _TermsAssociationListType = &s7j7T
+var _TermsAssociationListType_member = &sEgzd
+
+var TermsAssociationType = &sc9MF
+var TermsAssociationType_UserPoolId = &s9P16
+var TermsAssociationType_TermsId = &sbxaS
+var TermsAssociationType_ClientId = &sRAjj
+var TermsAssociationType_CreationDate = &saLdZ
 
 var _TermsDescriptionListType = &sTeY2
 var _TermsDescriptionListType_member = &sINg1
@@ -7150,6 +7370,7 @@ var AdminResetUserPasswordRequest = &sy3hz
 var AdminResetUserPasswordRequest_UserPoolId = &ssyFa
 var AdminResetUserPasswordRequest_Username = &sP77d
 var AdminResetUserPasswordRequest_ClientMetadata = &sZhML
+var AdminResetUserPasswordRequest_MessageAction = &suVD9
 
 var AdminResetUserPasswordResponse = &s8oyZ
 
@@ -7233,6 +7454,14 @@ var AdminUserGlobalSignOutRequest_Username = &sfKPQ
 
 var AdminUserGlobalSignOutResponse = &sltpr
 
+var AssociateManagedLoginBrandingRequest = &syZ6m
+var AssociateManagedLoginBrandingRequest_UserPoolId = &sOB6s
+var AssociateManagedLoginBrandingRequest_ManagedLoginBrandingId = &s8wk5
+var AssociateManagedLoginBrandingRequest_ClientId = &soYuu
+
+var AssociateManagedLoginBrandingResponse = &sadqb
+var AssociateManagedLoginBrandingResponse_ManagedLoginBrandingAssociation = &s7KLM
+
 var AssociateSoftwareTokenRequest = &sQQR8
 var AssociateSoftwareTokenRequest_AccessToken = &sKBTj
 var AssociateSoftwareTokenRequest_Session = &sZycT
@@ -7240,6 +7469,14 @@ var AssociateSoftwareTokenRequest_Session = &sZycT
 var AssociateSoftwareTokenResponse = &swokG
 var AssociateSoftwareTokenResponse_SecretCode = &sKc0M
 var AssociateSoftwareTokenResponse_Session = &suM51
+
+var AssociateTermsRequest = &s3Qmb
+var AssociateTermsRequest_UserPoolId = &sN2FE
+var AssociateTermsRequest_TermsId = &sP0xH
+var AssociateTermsRequest_ClientId = &sQwgF
+
+var AssociateTermsResponse = &sW4oB
+var AssociateTermsResponse_TermsAssociation = &s5SSo
 
 var CancelPointInTimeRecoveryRequest = &sOEbw
 var CancelPointInTimeRecoveryRequest_UserPoolId = &suxXH
@@ -7331,6 +7568,7 @@ var CreateIdentityProviderResponse_IdentityProvider = &syYkN
 var CreateManagedLoginBrandingRequest = &sZiyX
 var CreateManagedLoginBrandingRequest_UserPoolId = &sNZz5
 var CreateManagedLoginBrandingRequest_ClientId = &sVhAW
+var CreateManagedLoginBrandingRequest_ManagedLoginBrandingName = &svZlR
 var CreateManagedLoginBrandingRequest_UseCognitoProvidedValues = &szxg0
 var CreateManagedLoginBrandingRequest_Settings = &sVkZT
 var CreateManagedLoginBrandingRequest_Assets = &sfArF
@@ -7610,6 +7848,20 @@ var DescribeUserPoolRequest_UserPoolId = &sSSXI
 var DescribeUserPoolResponse = &sJefv
 var DescribeUserPoolResponse_UserPool = &sbr53
 
+var DisassociateManagedLoginBrandingRequest = &scHPU
+var DisassociateManagedLoginBrandingRequest_UserPoolId = &sdCIi
+var DisassociateManagedLoginBrandingRequest_ManagedLoginBrandingId = &sKWZb
+var DisassociateManagedLoginBrandingRequest_ClientId = &sZgYf
+
+var DisassociateManagedLoginBrandingResponse = &sfTXM
+
+var DisassociateTermsRequest = &sjwpB
+var DisassociateTermsRequest_UserPoolId = &s1iVg
+var DisassociateTermsRequest_TermsId = &si68u
+var DisassociateTermsRequest_ClientId = &siUzc
+
+var DisassociateTermsResponse = &sDCgm
+
 var ForgetDeviceRequest = &sRJ9H
 var ForgetDeviceRequest_AccessToken = &suyU0
 var ForgetDeviceRequest_DeviceKey = &ssWKU
@@ -7846,6 +8098,25 @@ var ListIdentityProvidersResponse = &sJU3D
 var ListIdentityProvidersResponse_Providers = &smEDJ
 var ListIdentityProvidersResponse_NextToken = &sR4aJ
 
+var ListManagedLoginBrandingAssociationsRequest = &s3aDX
+var ListManagedLoginBrandingAssociationsRequest_UserPoolId = &sxoCE
+var ListManagedLoginBrandingAssociationsRequest_ManagedLoginBrandingId = &sGTK1
+var ListManagedLoginBrandingAssociationsRequest_MaxResults = &sc1XR
+var ListManagedLoginBrandingAssociationsRequest_NextToken = &sHuvJ
+
+var ListManagedLoginBrandingAssociationsResponse = &sAHhq
+var ListManagedLoginBrandingAssociationsResponse_ManagedLoginBrandingAssociations = &sD1As
+var ListManagedLoginBrandingAssociationsResponse_NextToken = &si97a
+
+var ListManagedLoginBrandingsRequest = &sSowN
+var ListManagedLoginBrandingsRequest_UserPoolId = &ss1co
+var ListManagedLoginBrandingsRequest_MaxResults = &syZvR
+var ListManagedLoginBrandingsRequest_NextToken = &ssWoR
+
+var ListManagedLoginBrandingsResponse = &sxUnG
+var ListManagedLoginBrandingsResponse_ManagedLoginBrandings = &spiaO
+var ListManagedLoginBrandingsResponse_NextToken = &s0f27
+
 var ListPointInTimeRecoveriesRequest = &sMund
 var ListPointInTimeRecoveriesRequest_UserPoolId = &sqQbS
 var ListPointInTimeRecoveriesRequest_NextToken = &sVyoS
@@ -7869,6 +8140,16 @@ var ListTagsForResourceRequest_ResourceArn = &scWhG
 
 var ListTagsForResourceResponse = &safXZ
 var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTermsAssociationsRequest = &stB5M
+var ListTermsAssociationsRequest_UserPoolId = &s5Few
+var ListTermsAssociationsRequest_TermsId = &scHDI
+var ListTermsAssociationsRequest_MaxResults = &sBhYD
+var ListTermsAssociationsRequest_NextToken = &slX7V
+
+var ListTermsAssociationsResponse = &sIaWK
+var ListTermsAssociationsResponse_TermsAssociations = &sbK8T
+var ListTermsAssociationsResponse_NextToken = &svY0R
 
 var ListTermsRequest = &sJSUY
 var ListTermsRequest_UserPoolId = &sOdLc
@@ -8194,6 +8475,7 @@ var UpdateIdentityProviderResponse_IdentityProvider = &sLpQQ
 var UpdateManagedLoginBrandingRequest = &seRUt
 var UpdateManagedLoginBrandingRequest_UserPoolId = &sQniU
 var UpdateManagedLoginBrandingRequest_ManagedLoginBrandingId = &srsI1
+var UpdateManagedLoginBrandingRequest_ManagedLoginBrandingName = &srQh4
 var UpdateManagedLoginBrandingRequest_UseCognitoProvidedValues = &st9pU
 var UpdateManagedLoginBrandingRequest_Settings = &sWdK3
 var UpdateManagedLoginBrandingRequest_Assets = &s1V7O

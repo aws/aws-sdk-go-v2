@@ -1143,6 +1143,35 @@ func TestUpdateResponseSnapshot_AdminUserGlobalSignOut(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_AssociateManagedLoginBranding(t *testing.T) {
+	want := &AssociateManagedLoginBrandingOutput{
+		ManagedLoginBrandingAssociation: &types.ManagedLoginBrandingAssociationType{
+			UserPoolId:             ptr.String("__UserPoolId__"),
+			ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+			ClientId:               ptr.String("__ClientId__"),
+			CreationDate:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateManagedLoginBranding, schemas.AssociateManagedLoginBrandingResponse, schemas.AssociateManagedLoginBrandingResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateManagedLoginBranding.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_AssociateSoftwareToken(t *testing.T) {
 	want := &AssociateSoftwareTokenOutput{
 		SecretCode: ptr.String("__SecretCode__"),
@@ -1164,6 +1193,35 @@ func TestUpdateResponseSnapshot_AssociateSoftwareToken(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("AssociateSoftwareToken.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_AssociateTerms(t *testing.T) {
+	want := &AssociateTermsOutput{
+		TermsAssociation: &types.TermsAssociationType{
+			UserPoolId:   ptr.String("__UserPoolId__"),
+			TermsId:      ptr.String("__TermsId__"),
+			ClientId:     ptr.String("__ClientId__"),
+			CreationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateTerms, schemas.AssociateTermsResponse, schemas.AssociateTermsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateTerms.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1440,6 +1498,7 @@ func TestUpdateResponseSnapshot_CreateManagedLoginBranding(t *testing.T) {
 	want := &CreateManagedLoginBrandingOutput{
 		ManagedLoginBranding: &types.ManagedLoginBrandingType{
 			ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+			ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 			UserPoolId:               ptr.String("__UserPoolId__"),
 			UseCognitoProvidedValues: true,
 			Settings:                 document.NewLazyDocument("__Document__"),
@@ -2378,6 +2437,7 @@ func TestUpdateResponseSnapshot_DescribeManagedLoginBranding(t *testing.T) {
 	want := &DescribeManagedLoginBrandingOutput{
 		ManagedLoginBranding: &types.ManagedLoginBrandingType{
 			ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+			ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 			UserPoolId:               ptr.String("__UserPoolId__"),
 			UseCognitoProvidedValues: true,
 			Settings:                 document.NewLazyDocument("__Document__"),
@@ -2425,6 +2485,7 @@ func TestUpdateResponseSnapshot_DescribeManagedLoginBrandingByClient(t *testing.
 	want := &DescribeManagedLoginBrandingByClientOutput{
 		ManagedLoginBranding: &types.ManagedLoginBrandingType{
 			ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+			ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 			UserPoolId:               ptr.String("__UserPoolId__"),
 			UseCognitoProvidedValues: true,
 			Settings:                 document.NewLazyDocument("__Document__"),
@@ -3106,6 +3167,50 @@ func TestUpdateResponseSnapshot_DescribeUserPoolDomain(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DescribeUserPoolDomain.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DisassociateManagedLoginBranding(t *testing.T) {
+	want := &DisassociateManagedLoginBrandingOutput{}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.DisassociateManagedLoginBranding, schemas.DisassociateManagedLoginBrandingResponse, schemas.DisassociateManagedLoginBrandingResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisassociateManagedLoginBranding.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DisassociateTerms(t *testing.T) {
+	want := &DisassociateTermsOutput{}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.DisassociateTerms, schemas.DisassociateTermsResponse, schemas.DisassociateTermsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisassociateTerms.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4083,6 +4188,86 @@ func TestUpdateResponseSnapshot_ListIdentityProviders(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListManagedLoginBrandingAssociations(t *testing.T) {
+	want := &ListManagedLoginBrandingAssociationsOutput{
+		ManagedLoginBrandingAssociations: []types.ManagedLoginBrandingAssociationType{
+			{
+				UserPoolId:             ptr.String("__UserPoolId__"),
+				ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+				ClientId:               ptr.String("__ClientId__"),
+				CreationDate:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				UserPoolId:             ptr.String("__UserPoolId__"),
+				ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+				ClientId:               ptr.String("__ClientId__"),
+				CreationDate:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.ListManagedLoginBrandingAssociations, schemas.ListManagedLoginBrandingAssociationsResponse, schemas.ListManagedLoginBrandingAssociationsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListManagedLoginBrandingAssociations.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListManagedLoginBrandings(t *testing.T) {
+	want := &ListManagedLoginBrandingsOutput{
+		ManagedLoginBrandings: []types.ManagedLoginBrandingsDescriptionType{
+			{
+				ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+				ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
+				UserPoolId:               ptr.String("__UserPoolId__"),
+				UseCognitoProvidedValues: true,
+				CreationDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+				ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
+				UserPoolId:               ptr.String("__UserPoolId__"),
+				UseCognitoProvidedValues: true,
+				CreationDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.ListManagedLoginBrandings, schemas.ListManagedLoginBrandingsResponse, schemas.ListManagedLoginBrandingsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListManagedLoginBrandings.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListPointInTimeRecoveries(t *testing.T) {
 	want := &ListPointInTimeRecoveriesOutput{
 		Restorations: []types.RestorationDescriptionType{
@@ -4239,6 +4424,44 @@ func TestUpdateResponseSnapshot_ListTerms(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListTerms.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListTermsAssociations(t *testing.T) {
+	want := &ListTermsAssociationsOutput{
+		TermsAssociations: []types.TermsAssociationType{
+			{
+				UserPoolId:   ptr.String("__UserPoolId__"),
+				TermsId:      ptr.String("__TermsId__"),
+				ClientId:     ptr.String("__ClientId__"),
+				CreationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				UserPoolId:   ptr.String("__UserPoolId__"),
+				TermsId:      ptr.String("__TermsId__"),
+				ClientId:     ptr.String("__ClientId__"),
+				CreationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.ListTermsAssociations, schemas.ListTermsAssociationsResponse, schemas.ListTermsAssociationsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListTermsAssociations.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5619,6 +5842,7 @@ func TestUpdateResponseSnapshot_UpdateManagedLoginBranding(t *testing.T) {
 	want := &UpdateManagedLoginBrandingOutput{
 		ManagedLoginBranding: &types.ManagedLoginBrandingType{
 			ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+			ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 			UserPoolId:               ptr.String("__UserPoolId__"),
 			UseCognitoProvidedValues: true,
 			Settings:                 document.NewLazyDocument("__Document__"),
@@ -6154,7 +6378,7 @@ func TestUpdateResponseSnapshot_Error_ConcurrentModificationException(t *testing
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
-	opSchema := smithy.NewOperationSchema(schemas.AssociateSoftwareToken, schemas.ConcurrentModificationException, schemas.ConcurrentModificationException)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateManagedLoginBranding, schemas.ConcurrentModificationException, schemas.ConcurrentModificationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

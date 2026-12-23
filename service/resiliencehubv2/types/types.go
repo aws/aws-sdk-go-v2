@@ -600,10 +600,105 @@ func (v *AssociatedSystem) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A resource that a dependency's DNS queries are attributed to.
+type AttributedResource struct {
+
+	// The AWS Region of the resource.
+	//
+	// This member is required.
+	AwsRegion *string
+
+	// The identifier of the resource, such as its ARN. For a VPC, this is the VPC ID.
+	//
+	// This member is required.
+	Identifier *string
+
+	// The number of DNS queries for the dependency that are attributed to the
+	// resource over the query range.
+	//
+	// This member is required.
+	QueryCount *int64
+
+	// The CloudFormation resource type of the resource, such as AWS::Lambda::Function .
+	//
+	// This member is required.
+	ResourceType *string
+
+	// The name of the resource. The response includes this member only for the
+	// following resource types:
+	//
+	//   - For an AWS::AutoScaling::AutoScalingGroup resource, this member contains the
+	//   name of the Auto Scaling group.
+	//
+	//   - For an AWS::EC2::Instance resource, this member contains the ID of the
+	//   Amazon EC2 instance.
+	//
+	//   - For an AWS::EC2::VPC resource, this member contains the ID of the VPC.
+	//
+	//   - For an AWS::Lambda::Function resource, this member contains the name of the
+	//   AWS Lambda function.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AttributedResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AttributedResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttributedResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsRegion != nil {
+		s.WriteString(schemas.AttributedResource_awsRegion, *v.AwsRegion)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.AttributedResource_identifier, *v.Identifier)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AttributedResource_name, *v.Name)
+	}
+	if v.QueryCount != nil {
+		s.WriteInt64(schemas.AttributedResource_queryCount, *v.QueryCount)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.AttributedResource_resourceType, *v.ResourceType)
+	}
+}
+func (v *AttributedResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AttributedResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AttributedResource_awsRegion:
+			v.AwsRegion = new(string)
+			return d.ReadString(schemas.AttributedResource_awsRegion, v.AwsRegion)
+		case schemas.AttributedResource_identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.AttributedResource_identifier, v.Identifier)
+		case schemas.AttributedResource_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AttributedResource_name, v.Name)
+		case schemas.AttributedResource_queryCount:
+			v.QueryCount = new(int64)
+			return d.ReadInt64(schemas.AttributedResource_queryCount, v.QueryCount)
+		case schemas.AttributedResource_resourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.AttributedResource_resourceType, v.ResourceType)
+		}
+		return nil
+	})
+}
+
 // Defines the availability service level objective (SLO) for a resilience policy.
 type AvailabilitySlo struct {
 
-	// The target availability percentage, expressed as a value between 0 and 100.
+	// The target availability percentage. Choose the value that matches how much
+	// downtime your service can tolerate. There's no default value. Valid values:
+	//
+	//   - 99.9 - Allows about 8.8 hours of downtime per year.
+	//
+	//   - 99.95 - Allows about 4.4 hours of downtime per year.
+	//
+	//   - 99.99 - Allows about 53 minutes of downtime per year.
 	Target *float64
 
 	noSmithyDocumentSerde
@@ -677,7 +772,9 @@ func (v *CrossAccountRole) Deserialize(d smithy.ShapeDeserializer) error {
 // Defines data recovery targets for a resilience policy.
 type DataRecoveryTargets struct {
 
-	// The target time between backups, in minutes.
+	// Specifies the target time between backups, in minutes. This is the longest
+	// interval between backups that your workload can tolerate. Valid values are
+	// 0–129,600 (90 days).
 	TimeBetweenBackupsInMinutes *int32
 
 	noSmithyDocumentSerde
@@ -880,11 +977,20 @@ type DependencySummary struct {
 	// This member is required.
 	SourceRegions []string
 
+	// The number of distinct resources that the dependency's DNS queries are
+	// attributed to over the query range. If more than 25 resources queried the
+	// dependency in any hour of the range, this is a lower bound.
+	AttributedResourceCount *int32
+
 	// A user-provided comment about the dependency.
 	Comment *string
 
 	// The provider of the dependency.
 	Provider *string
+
+	// The resources with the most DNS queries for the dependency over the query
+	// range, up to three, in descending order of query count.
+	TopAttributedResources []AttributedResource
 
 	noSmithyDocumentSerde
 }
@@ -896,6 +1002,9 @@ func (v *DependencySummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DependencySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributedResourceCount != nil {
+		s.WriteInt32(schemas.DependencySummary_attributedResourceCount, *v.AttributedResourceCount)
+	}
 	if v.Comment != nil {
 		s.WriteString(schemas.DependencySummary_comment, *v.Comment)
 	}
@@ -931,10 +1040,16 @@ func (v *DependencySummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SourceRegions != nil {
 		serializeRegionList(s, schemas.DependencySummary_sourceRegions, v.SourceRegions)
 	}
+	if v.TopAttributedResources != nil {
+		serializeTopAttributedResourceList(s, schemas.DependencySummary_topAttributedResources, v.TopAttributedResources)
+	}
 }
 func (v *DependencySummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DependencySummary, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.DependencySummary_attributedResourceCount:
+			v.AttributedResourceCount = new(int32)
+			return d.ReadInt32(schemas.DependencySummary_attributedResourceCount, v.AttributedResourceCount)
 		case schemas.DependencySummary_comment:
 			v.Comment = new(string)
 			return d.ReadString(schemas.DependencySummary_comment, v.Comment)
@@ -971,6 +1086,8 @@ func (v *DependencySummary) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.DependencySummary_serviceArn, v.ServiceArn)
 		case schemas.DependencySummary_sourceRegions:
 			return deserializeRegionList(d, schemas.DependencySummary_sourceRegions, &v.SourceRegions)
+		case schemas.DependencySummary_topAttributedResources:
+			return deserializeTopAttributedResourceList(d, schemas.DependencySummary_topAttributedResources, &v.TopAttributedResources)
 		}
 		return nil
 	})
@@ -2598,10 +2715,16 @@ type MultiAzTargets struct {
 	// The disaster recovery approach for multi-AZ.
 	DisasterRecoveryApproach MultiAzDisasterRecoveryApproach
 
-	// The recovery point objective (RPO) target for multi-AZ, in minutes.
+	// Specifies the recovery point objective (RPO) target for multiple Availability
+	// Zones (multi-AZ), in minutes. This is the most data loss, measured in time, that
+	// your workload can tolerate if an Availability Zone fails. Valid values are
+	// 0–129,600 (90 days).
 	RpoInMinutes *int32
 
-	// The recovery time objective (RTO) target for multi-AZ, in minutes.
+	// Specifies the recovery time objective (RTO) target for multiple Availability
+	// Zones (multi-AZ), in minutes. This is the longest time that your workload can
+	// take to recover if an Availability Zone fails. Valid values are 0–129,600 (90
+	// days).
 	RtoInMinutes *int32
 
 	noSmithyDocumentSerde
@@ -2651,10 +2774,14 @@ type MultiRegionTargets struct {
 	// The disaster recovery approach for multi-Region.
 	DisasterRecoveryApproach MultiRegionDisasterRecoveryApproach
 
-	// The recovery point objective (RPO) target for multi-Region, in minutes.
+	// Specifies the recovery point objective (RPO) target for multi-Region, in
+	// minutes. This is the most data loss, measured in time, that your workload can
+	// tolerate if a Region fails. Valid values are 0–129,600 (90 days).
 	RpoInMinutes *int32
 
-	// The recovery time objective (RTO) target for multi-Region, in minutes.
+	// Specifies the recovery time objective (RTO) target for multi-Region, in
+	// minutes. This is the longest time that your workload can take to recover if a
+	// Region fails. Valid values are 0–129,600 (90 days).
 	RtoInMinutes *int32
 
 	noSmithyDocumentSerde
@@ -3616,6 +3743,11 @@ type QueryDataPoint struct {
 	// This member is required.
 	Timestamp *time.Time
 
+	// The number of distinct resources that the dependency's DNS queries are
+	// attributed to in the data point's period. For an hourly data point, the count is
+	// exact. For a daily data point, a count above 25 can be a lower bound.
+	AttributedResourceCount *int32
+
 	noSmithyDocumentSerde
 }
 
@@ -3626,6 +3758,9 @@ func (v *QueryDataPoint) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *QueryDataPoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributedResourceCount != nil {
+		s.WriteInt32(schemas.QueryDataPoint_attributedResourceCount, *v.AttributedResourceCount)
+	}
 	if v.QueryCount != nil {
 		s.WriteInt64(schemas.QueryDataPoint_queryCount, *v.QueryCount)
 	}
@@ -3636,6 +3771,9 @@ func (v *QueryDataPoint) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *QueryDataPoint) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.QueryDataPoint, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.QueryDataPoint_attributedResourceCount:
+			v.AttributedResourceCount = new(int32)
+			return d.ReadInt32(schemas.QueryDataPoint_attributedResourceCount, v.AttributedResourceCount)
 		case schemas.QueryDataPoint_queryCount:
 			v.QueryCount = new(int64)
 			return d.ReadInt64(schemas.QueryDataPoint_queryCount, v.QueryCount)

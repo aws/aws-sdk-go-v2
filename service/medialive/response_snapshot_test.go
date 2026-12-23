@@ -1883,7 +1883,8 @@ func TestCheckResponseSnapshot_CreateChannel(t *testing.T) {
 							types.DashRoleAudio("ALTERNATE"),
 							types.DashRoleAudio("ALTERNATE"),
 						},
-						DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						AribDynamicAudioTrack: ptr.Int32(1),
 					},
 					{
 						AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -2021,7 +2022,8 @@ func TestCheckResponseSnapshot_CreateChannel(t *testing.T) {
 							types.DashRoleAudio("ALTERNATE"),
 							types.DashRoleAudio("ALTERNATE"),
 						},
-						DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						AribDynamicAudioTrack: ptr.Int32(1),
 					},
 				},
 				AvailBlanking: &types.AvailBlanking{
@@ -5570,7 +5572,8 @@ func TestCheckResponseSnapshot_CreateChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 				{
 					AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -5708,7 +5711,8 @@ func TestCheckResponseSnapshot_CreateChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 			},
 			AvailBlanking: &types.AvailBlanking{
@@ -10868,7 +10872,8 @@ func TestCheckResponseSnapshot_DeleteChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 				{
 					AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -11006,7 +11011,8 @@ func TestCheckResponseSnapshot_DeleteChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 			},
 			AvailBlanking: &types.AvailBlanking{
@@ -15220,7 +15226,8 @@ func TestCheckResponseSnapshot_DescribeChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 				{
 					AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -15358,7 +15365,8 @@ func TestCheckResponseSnapshot_DescribeChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 			},
 			AvailBlanking: &types.AvailBlanking{
@@ -22858,7 +22866,8 @@ func TestCheckResponseSnapshot_RestartChannelPipelines(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 				{
 					AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -22996,7 +23005,8 @@ func TestCheckResponseSnapshot_RestartChannelPipelines(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 			},
 			AvailBlanking: &types.AvailBlanking{
@@ -26576,7 +26586,8 @@ func TestCheckResponseSnapshot_StartChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 				{
 					AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -26714,7 +26725,8 @@ func TestCheckResponseSnapshot_StartChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 			},
 			AvailBlanking: &types.AvailBlanking{
@@ -30706,7 +30718,8 @@ func TestCheckResponseSnapshot_StopChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 				{
 					AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -30844,7 +30857,8 @@ func TestCheckResponseSnapshot_StopChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 			},
 			AvailBlanking: &types.AvailBlanking{
@@ -34545,7 +34559,8 @@ func TestCheckResponseSnapshot_UpdateChannel(t *testing.T) {
 							types.DashRoleAudio("ALTERNATE"),
 							types.DashRoleAudio("ALTERNATE"),
 						},
-						DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						AribDynamicAudioTrack: ptr.Int32(1),
 					},
 					{
 						AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -34683,7 +34698,8 @@ func TestCheckResponseSnapshot_UpdateChannel(t *testing.T) {
 							types.DashRoleAudio("ALTERNATE"),
 							types.DashRoleAudio("ALTERNATE"),
 						},
-						DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						AribDynamicAudioTrack: ptr.Int32(1),
 					},
 				},
 				AvailBlanking: &types.AvailBlanking{
@@ -38232,7 +38248,8 @@ func TestCheckResponseSnapshot_UpdateChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 				{
 					AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -38370,7 +38387,8 @@ func TestCheckResponseSnapshot_UpdateChannel(t *testing.T) {
 						types.DashRoleAudio("ALTERNATE"),
 						types.DashRoleAudio("ALTERNATE"),
 					},
-					DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+					AribDynamicAudioTrack: ptr.Int32(1),
 				},
 			},
 			AvailBlanking: &types.AvailBlanking{
@@ -41926,7 +41944,8 @@ func TestCheckResponseSnapshot_UpdateChannelClass(t *testing.T) {
 							types.DashRoleAudio("ALTERNATE"),
 							types.DashRoleAudio("ALTERNATE"),
 						},
-						DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						AribDynamicAudioTrack: ptr.Int32(1),
 					},
 					{
 						AudioNormalizationSettings: &types.AudioNormalizationSettings{
@@ -42064,7 +42083,8 @@ func TestCheckResponseSnapshot_UpdateChannelClass(t *testing.T) {
 							types.DashRoleAudio("ALTERNATE"),
 							types.DashRoleAudio("ALTERNATE"),
 						},
-						DvbDashAccessibility: types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						DvbDashAccessibility:  types.DvbDashAccessibility("DVBDASH_1_VISUALLY_IMPAIRED"),
+						AribDynamicAudioTrack: ptr.Int32(1),
 					},
 				},
 				AvailBlanking: &types.AvailBlanking{

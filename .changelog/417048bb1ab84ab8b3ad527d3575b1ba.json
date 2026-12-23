@@ -1,0 +1,8 @@
+{
+    "id": "417048bb-1ab8-4ab8-b3ad-527d3575b1ba",
+    "type": "feature",
+    "description": "This release adds the fullSnapshotSizeInBytes field to the GetDiskSnapshot, GetDiskSnapshots, GetInstanceSnapshot, and GetInstanceSnapshots API responses, which reports the full stored size of a snapshot in bytes.",
+    "modules": [
+        "service/lightsail"
+    ]
+}

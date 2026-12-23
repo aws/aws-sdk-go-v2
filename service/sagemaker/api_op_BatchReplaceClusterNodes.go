@@ -10,13 +10,10 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Replaces specific nodes within a SageMaker HyperPod cluster with new hardware.
+// Replaces specific nodes within a SageMaker HyperPod cluster with new instances.
 // BatchReplaceClusterNodes terminates the specified instances and provisions new
-// replacement instances with the same configuration but fresh hardware. The Amazon
+// replacement instances with the same configuration but freshly booted. The Amazon
 // Machine Image (AMI) and instance configuration remain the same.
-//
-// This operation is useful for recovering from hardware failures or persistent
-// issues that cannot be resolved through a reboot.
 //
 //   - Data Loss Warning: Replacing nodes destroys all instance volumes, including
 //     both root and secondary volumes. All data stored on these volumes will be
@@ -59,7 +56,7 @@ type BatchReplaceClusterNodesInput struct {
 	// This member is required.
 	ClusterName *string
 
-	// A list of EC2 instance IDs to replace with new hardware. You can specify
+	// A list of EC2 instance IDs to replace with new instances. You can specify
 	// between 1 and 25 instance IDs.
 	//
 	// Replace operations destroy all instance volumes (root and secondary). Ensure
@@ -75,7 +72,7 @@ type BatchReplaceClusterNodesInput struct {
 	//   cannot replace instances that are configured as Slurm controller nodes.
 	NodeIds []string
 
-	// A list of logical node IDs to replace with new hardware. You can specify
+	// A list of logical node IDs to replace with new instances. You can specify
 	// between 1 and 25 logical node IDs.
 	//
 	// The NodeLogicalId is a unique identifier that persists throughout the node's

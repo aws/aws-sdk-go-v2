@@ -991,17 +991,23 @@ type CIMDPolicySummaryType struct {
 	PolicyName *string
 
 	// The length of time, in seconds, that Amazon Cognito caches a client metadata
-	// document that it retrieved from a URL that matches the policy.
+	// document when the document's Cache-Control header doesn't set a max-age between
+	// one day and one year. When the header sets a max-age in that range, Amazon
+	// Cognito uses the header value instead.
 	CacheDuration *int32
 
 	// The ID of the app client that the CIMD policy is associated with. Amazon
 	// Cognito omits this value when the app client no longer exists.
 	ClientId *string
 
-	// The date and time when the CIMD policy was created.
+	// The date and time when the item was created. Amazon Cognito returns this
+	// timestamp in UNIX epoch time format. Your SDK might render the output in a
+	// human-readable format like ISO 8601 or a Java Date object.
 	CreationDate *time.Time
 
-	// The date and time when the CIMD policy was last modified.
+	// The date and time when the item was modified. Amazon Cognito returns this
+	// timestamp in UNIX epoch time format. Your SDK might render the output in a
+	// human-readable format like ISO 8601 or a Java Date object.
 	LastModifiedDate *time.Time
 
 	noSmithyDocumentSerde
@@ -1059,7 +1065,8 @@ func (v *CIMDPolicySummaryType) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The configuration of a Client ID Metadata Document (CIMD) policy.
+// The configuration of a Client ID Metadata Document (CIMD) policy, including its
+// app client, name, cache duration, and URL patterns.
 type CIMDPolicyType struct {
 
 	// The ID of the CIMD policy.
@@ -1078,20 +1085,27 @@ type CIMDPolicyType struct {
 	UserPoolId *string
 
 	// The length of time, in seconds, that Amazon Cognito caches a client metadata
-	// document that it retrieved from a URL that matches the policy.
+	// document when the document's Cache-Control header doesn't set a max-age between
+	// one day and one year. When the header sets a max-age in that range, Amazon
+	// Cognito uses the header value instead.
 	CacheDuration *int32
 
 	// The ID of the app client that the CIMD policy is associated with. Amazon
 	// Cognito omits this value when the app client no longer exists.
 	ClientId *string
 
-	// The date and time when the CIMD policy was created.
+	// The date and time when the item was created. Amazon Cognito returns this
+	// timestamp in UNIX epoch time format. Your SDK might render the output in a
+	// human-readable format like ISO 8601 or a Java Date object.
 	CreationDate *time.Time
 
-	// The date and time when the CIMD policy was last modified.
+	// The date and time when the item was modified. Amazon Cognito returns this
+	// timestamp in UNIX epoch time format. Your SDK might render the output in a
+	// human-readable format like ISO 8601 or a Java Date object.
 	LastModifiedDate *time.Time
 
-	// The HTTPS URL patterns that a client ID metadata document URL must match.
+	// The HTTPS URL patterns that a client ID metadata document URL must match. Each
+	// pattern contains at most one * wildcard.
 	URLPatterns []string
 
 	noSmithyDocumentSerde
@@ -1220,10 +1234,14 @@ type ClientMetadataURLType struct {
 	URL *string
 
 	// The date and time when Amazon Cognito cached the client metadata document from
-	// this URL.
+	// this URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your
+	// SDK might render the output in a human-readable format like ISO 8601 or a Java
+	// Date object.
 	CachedDate *time.Time
 
-	// The date and time when the cached client metadata document expires.
+	// The date and time when the cached client metadata document expires. Amazon
+	// Cognito returns this timestamp in UNIX epoch time format. Your SDK might render
+	// the output in a human-readable format like ISO 8601 or a Java Date object.
 	ExpirationDate *time.Time
 
 	noSmithyDocumentSerde
@@ -3592,7 +3610,8 @@ func (v *LambdaConfigType) Deserialize(d smithy.ShapeDeserializer) error {
 type LimitDefinitionType struct {
 
 	// The attributes that identify the specific limit. For API rate limits, specify
-	// the Category key with a value like UserAuthentication or UserCreation .
+	// the Category key with a value like UserAuthentication , UserFederation , or
+	// UserCreation .
 	//
 	// This member is required.
 	Attributes map[string]string
@@ -3836,7 +3855,159 @@ func (v *LogDeliveryConfigurationType) Deserialize(d smithy.ShapeDeserializer) e
 	})
 }
 
-// A managed login branding style that's assigned to a user pool app client.
+// The assignment between a managed login branding style and a user pool app
+// client. The app client displays the style that it's assigned.
+type ManagedLoginBrandingAssociationType struct {
+
+	// The ID of the app client that displays the branding style.
+	//
+	// This member is required.
+	ClientId *string
+
+	// The date and time when the app client was assigned the branding style. When you
+	// move an app client from one style to another, this is the date and time of the
+	// move. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK
+	// might render the output in a human-readable format like ISO 8601.
+	//
+	// This member is required.
+	CreationDate *time.Time
+
+	// The ID of the branding style that the app client displays.
+	//
+	// This member is required.
+	ManagedLoginBrandingId *string
+
+	// The ID of the user pool that contains the branding style and the app client.
+	//
+	// This member is required.
+	UserPoolId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ManagedLoginBrandingAssociationType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedLoginBrandingAssociationType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedLoginBrandingAssociationType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.ManagedLoginBrandingAssociationType_ClientId, *v.ClientId)
+	}
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.ManagedLoginBrandingAssociationType_CreationDate, *v.CreationDate)
+	}
+	if v.ManagedLoginBrandingId != nil {
+		s.WriteString(schemas.ManagedLoginBrandingAssociationType_ManagedLoginBrandingId, *v.ManagedLoginBrandingId)
+	}
+	if v.UserPoolId != nil {
+		s.WriteString(schemas.ManagedLoginBrandingAssociationType_UserPoolId, *v.UserPoolId)
+	}
+}
+func (v *ManagedLoginBrandingAssociationType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedLoginBrandingAssociationType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedLoginBrandingAssociationType_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.ManagedLoginBrandingAssociationType_ClientId, v.ClientId)
+		case schemas.ManagedLoginBrandingAssociationType_CreationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.ManagedLoginBrandingAssociationType_CreationDate, v.CreationDate)
+		case schemas.ManagedLoginBrandingAssociationType_ManagedLoginBrandingId:
+			v.ManagedLoginBrandingId = new(string)
+			return d.ReadString(schemas.ManagedLoginBrandingAssociationType_ManagedLoginBrandingId, v.ManagedLoginBrandingId)
+		case schemas.ManagedLoginBrandingAssociationType_UserPoolId:
+			v.UserPoolId = new(string)
+			return d.ReadString(schemas.ManagedLoginBrandingAssociationType_UserPoolId, v.UserPoolId)
+		}
+		return nil
+	})
+}
+
+// A summary of a managed login branding style. Doesn't include the style's
+// settings and assets.
+type ManagedLoginBrandingsDescriptionType struct {
+
+	// The date and time when the item was created. Amazon Cognito returns this
+	// timestamp in UNIX epoch time format. Your SDK might render the output in a
+	// human-readable format like ISO 8601 or a Java Date object.
+	CreationDate *time.Time
+
+	// The date and time when the item was modified. Amazon Cognito returns this
+	// timestamp in UNIX epoch time format. Your SDK might render the output in a
+	// human-readable format like ISO 8601 or a Java Date object.
+	LastModifiedDate *time.Time
+
+	// The ID of the branding style.
+	ManagedLoginBrandingId *string
+
+	// The friendly name of the branding style.
+	ManagedLoginBrandingName *string
+
+	// Specifies whether the style applies the default branding style options that are
+	// managed by Amazon Cognito.
+	UseCognitoProvidedValues bool
+
+	// The ID of the user pool that contains the branding style.
+	UserPoolId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ManagedLoginBrandingsDescriptionType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedLoginBrandingsDescriptionType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedLoginBrandingsDescriptionType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.ManagedLoginBrandingsDescriptionType_CreationDate, *v.CreationDate)
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteTime(schemas.ManagedLoginBrandingsDescriptionType_LastModifiedDate, *v.LastModifiedDate)
+	}
+	if v.ManagedLoginBrandingId != nil {
+		s.WriteString(schemas.ManagedLoginBrandingsDescriptionType_ManagedLoginBrandingId, *v.ManagedLoginBrandingId)
+	}
+	if v.ManagedLoginBrandingName != nil {
+		s.WriteString(schemas.ManagedLoginBrandingsDescriptionType_ManagedLoginBrandingName, *v.ManagedLoginBrandingName)
+	}
+	if v.UseCognitoProvidedValues != false {
+		s.WriteBool(schemas.ManagedLoginBrandingsDescriptionType_UseCognitoProvidedValues, v.UseCognitoProvidedValues)
+	}
+	if v.UserPoolId != nil {
+		s.WriteString(schemas.ManagedLoginBrandingsDescriptionType_UserPoolId, *v.UserPoolId)
+	}
+}
+func (v *ManagedLoginBrandingsDescriptionType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedLoginBrandingsDescriptionType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedLoginBrandingsDescriptionType_CreationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.ManagedLoginBrandingsDescriptionType_CreationDate, v.CreationDate)
+		case schemas.ManagedLoginBrandingsDescriptionType_LastModifiedDate:
+			v.LastModifiedDate = new(time.Time)
+			return d.ReadTime(schemas.ManagedLoginBrandingsDescriptionType_LastModifiedDate, v.LastModifiedDate)
+		case schemas.ManagedLoginBrandingsDescriptionType_ManagedLoginBrandingId:
+			v.ManagedLoginBrandingId = new(string)
+			return d.ReadString(schemas.ManagedLoginBrandingsDescriptionType_ManagedLoginBrandingId, v.ManagedLoginBrandingId)
+		case schemas.ManagedLoginBrandingsDescriptionType_ManagedLoginBrandingName:
+			v.ManagedLoginBrandingName = new(string)
+			return d.ReadString(schemas.ManagedLoginBrandingsDescriptionType_ManagedLoginBrandingName, v.ManagedLoginBrandingName)
+		case schemas.ManagedLoginBrandingsDescriptionType_UseCognitoProvidedValues:
+			return d.ReadBool(schemas.ManagedLoginBrandingsDescriptionType_UseCognitoProvidedValues, &v.UseCognitoProvidedValues)
+		case schemas.ManagedLoginBrandingsDescriptionType_UserPoolId:
+			v.UserPoolId = new(string)
+			return d.ReadString(schemas.ManagedLoginBrandingsDescriptionType_UserPoolId, v.UserPoolId)
+		}
+		return nil
+	})
+}
+
+// A managed login branding style in a user pool. You can assign a style to
+// multiple app clients, and a style can have no app clients.
 type ManagedLoginBrandingType struct {
 
 	// An array of image files that you want to apply to roles like backgrounds,
@@ -3856,6 +4027,10 @@ type ManagedLoginBrandingType struct {
 
 	// The ID of the managed login branding style.
 	ManagedLoginBrandingId *string
+
+	// The friendly name of the branding style. Amazon Cognito returns this name in
+	// responses and displays it in the branding editor.
+	ManagedLoginBrandingName *string
 
 	// A JSON file, encoded as a Document type, with the the settings that you want to
 	// apply to your style.
@@ -3907,6 +4082,9 @@ func (v *ManagedLoginBrandingType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ManagedLoginBrandingId != nil {
 		s.WriteString(schemas.ManagedLoginBrandingType_ManagedLoginBrandingId, *v.ManagedLoginBrandingId)
 	}
+	if v.ManagedLoginBrandingName != nil {
+		s.WriteString(schemas.ManagedLoginBrandingType_ManagedLoginBrandingName, *v.ManagedLoginBrandingName)
+	}
 	if v.Settings != nil {
 		s.WriteDocument(schemas.ManagedLoginBrandingType_Settings, &smithydocument.Opaque{Value: v.Settings})
 	}
@@ -3931,6 +4109,9 @@ func (v *ManagedLoginBrandingType) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.ManagedLoginBrandingType_ManagedLoginBrandingId:
 			v.ManagedLoginBrandingId = new(string)
 			return d.ReadString(schemas.ManagedLoginBrandingType_ManagedLoginBrandingId, v.ManagedLoginBrandingId)
+		case schemas.ManagedLoginBrandingType_ManagedLoginBrandingName:
+			v.ManagedLoginBrandingName = new(string)
+			return d.ReadString(schemas.ManagedLoginBrandingType_ManagedLoginBrandingName, v.ManagedLoginBrandingName)
 		case schemas.ManagedLoginBrandingType_Settings:
 			var dv smithydocument.Value
 			if err := d.ReadDocument(schemas.ManagedLoginBrandingType_Settings, &dv); err != nil {
@@ -5883,6 +6064,80 @@ func (v *StringAttributeConstraintsType) Deserialize(d smithy.ShapeDeserializer)
 	})
 }
 
+// The assignment between a set of terms documents and a user pool app client. The
+// sign-up page of managed login for the app client displays links to the documents
+// that it's assigned. For more information, see [Terms documents].
+//
+// [Terms documents]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents
+type TermsAssociationType struct {
+
+	// The ID of the app client that displays the terms documents.
+	//
+	// This member is required.
+	ClientId *string
+
+	// The date and time when the app client was assigned the terms documents. When
+	// you move an app client from one set of terms documents to another with the same
+	// TermsName , this is the date and time of the move. Amazon Cognito returns this
+	// timestamp in UNIX epoch time format. Your SDK might render the output in a
+	// human-readable format like ISO 8601.
+	//
+	// This member is required.
+	CreationDate *time.Time
+
+	// The ID of the terms documents that the app client displays.
+	//
+	// This member is required.
+	TermsId *string
+
+	// The ID of the user pool that contains the terms documents and the app client.
+	//
+	// This member is required.
+	UserPoolId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TermsAssociationType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TermsAssociationType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TermsAssociationType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.TermsAssociationType_ClientId, *v.ClientId)
+	}
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.TermsAssociationType_CreationDate, *v.CreationDate)
+	}
+	if v.TermsId != nil {
+		s.WriteString(schemas.TermsAssociationType_TermsId, *v.TermsId)
+	}
+	if v.UserPoolId != nil {
+		s.WriteString(schemas.TermsAssociationType_UserPoolId, *v.UserPoolId)
+	}
+}
+func (v *TermsAssociationType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TermsAssociationType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TermsAssociationType_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.TermsAssociationType_ClientId, v.ClientId)
+		case schemas.TermsAssociationType_CreationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.TermsAssociationType_CreationDate, v.CreationDate)
+		case schemas.TermsAssociationType_TermsId:
+			v.TermsId = new(string)
+			return d.ReadString(schemas.TermsAssociationType_TermsId, v.TermsId)
+		case schemas.TermsAssociationType_UserPoolId:
+			v.UserPoolId = new(string)
+			return d.ReadString(schemas.TermsAssociationType_UserPoolId, v.UserPoolId)
+		}
+		return nil
+	})
+}
+
 // The details of a set of terms documents. For more information, see [Terms documents].
 //
 // [Terms documents]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents
@@ -5975,11 +6230,6 @@ func (v *TermsDescriptionType) Deserialize(d smithy.ShapeDeserializer) error {
 // [Terms documents]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents
 type TermsType struct {
 
-	// The ID of the app client that the terms documents are assigned to.
-	//
-	// This member is required.
-	ClientId *string
-
 	// The date and time when the item was created. Amazon Cognito returns this
 	// timestamp in UNIX epoch time format. Your SDK might render the output in a
 	// human-readable format like ISO 8601 or a Java Date object.
@@ -6028,6 +6278,10 @@ type TermsType struct {
 	//
 	// This member is required.
 	UserPoolId *string
+
+	// The ID of the app client that displays the terms documents. When the terms
+	// documents have no app client, Amazon Cognito returns an empty string.
+	ClientId *string
 
 	noSmithyDocumentSerde
 }
@@ -6805,7 +7059,21 @@ type UserPoolClientType struct {
 	// The name of the app client.
 	ClientName *string
 
-	// The app client secret.
+	// The app client secret. Amazon Cognito returns this value only for the secret
+	// that it generated when you created the app client, and only until you delete
+	// that secret. Amazon Cognito doesn't return this value in the following cases:
+	//
+	//   - You provided a custom ClientSecret when you created the app client.
+	//
+	//   - You deleted the app client's original secret with DeleteUserPoolClientSecret
+	//   .
+	//
+	//   - Amazon Cognito manages the app client's secret in Amazon Web Services
+	//   Secrets Manager. Amazon Cognito returns ClientSecretArn instead.
+	//
+	// Amazon Cognito never returns a secret that you added with
+	// AddUserPoolClientSecret in this field. When an app client has two active
+	// secrets, this field contains the original secret.
 	ClientSecret *string
 
 	// The Amazon Resource Name (ARN) of the [Amazon Web Services Secrets Manager] secret that stores this app client's
@@ -7035,10 +7303,18 @@ type UserPoolClientType struct {
 	// them to set or modify their own attribute value for any attribute in this list.
 	//
 	// When you don't specify the WriteAttributes for your app client, your app can
-	// write the values of the Standard attributes of your user pool. When your user
-	// pool has write access to these default attributes, WriteAttributes doesn't
-	// return any information. Amazon Cognito only populates WriteAttributes in the
-	// API response if you have specified your own custom set of write attributes.
+	// write the values of all standard and custom attributes of your user pool. When
+	// your user pool has write access to these default attributes, WriteAttributes
+	// doesn't return any information. Amazon Cognito only populates WriteAttributes
+	// in the API response if you have specified your own custom set of write
+	// attributes.
+	//
+	// User attributes are shared by all app clients in a user pool. A value that a
+	// user writes through one app client appears in the tokens that every app client
+	// issues for that user. If you use an attribute for authorization decisions, for
+	// example as a principal tag in an identity pool, remove that attribute from the
+	// WriteAttributes of every app client in your user pool. For more information, see [Using attributes for access control]
+	// .
 	//
 	// If your app client allows users to sign in through an IdP, this array must
 	// include all attributes that you have mapped to IdP attributes. Amazon Cognito
@@ -7048,6 +7324,7 @@ type UserPoolClientType struct {
 	// information, see [Specifying IdP Attribute Mappings for Your user pool].
 	//
 	// [Specifying IdP Attribute Mappings for Your user pool]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html
+	// [Using attributes for access control]: https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html
 	WriteAttributes []string
 
 	noSmithyDocumentSerde

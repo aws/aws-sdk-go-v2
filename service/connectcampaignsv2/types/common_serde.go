@@ -21,6 +21,12 @@ func serializeChannelSubtypeParameters(s smithy.ShapeSerializer, schema *smithy.
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *ChannelSubtypeParametersMemberTask:
+		s.WriteUnion(schema, schemas.ChannelSubtypeParameters_task)
+		s.WriteStruct(schemas.ChannelSubtypeParameters_task)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *ChannelSubtypeParametersMemberTelephony:
 		s.WriteUnion(schema, schemas.ChannelSubtypeParameters_telephony)
 		s.WriteStruct(schemas.ChannelSubtypeParameters_telephony)
@@ -180,6 +186,17 @@ func serializeSource(s smithy.ShapeSerializer, schema *smithy.Schema, v Source) 
 	}
 }
 
+func serializeTaskOutboundMode(s smithy.ShapeSerializer, schema *smithy.Schema, v TaskOutboundMode) {
+	switch vv := v.(type) {
+	case *TaskOutboundModeMemberAgentless:
+		s.WriteUnion(schema, schemas.TaskOutboundMode_agentless)
+		s.WriteStruct(schemas.TaskOutboundMode_agentless)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeTelephonyOutboundMode(s smithy.ShapeSerializer, schema *smithy.Schema, v TelephonyOutboundMode) {
 	switch vv := v.(type) {
 	case *TelephonyOutboundModeMemberAgentless:
@@ -229,6 +246,10 @@ func deserializeChannelSubtypeParameters(d smithy.ShapeDeserializer, s *smithy.S
 			return vv.Deserialize(d)
 		case schemas.ChannelSubtypeParameters_sms:
 			vv := &ChannelSubtypeParametersMemberSms{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ChannelSubtypeParameters_task:
+			vv := &ChannelSubtypeParametersMemberTask{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.ChannelSubtypeParameters_telephony:
@@ -385,6 +406,18 @@ func deserializeSource(d smithy.ShapeDeserializer, s *smithy.Schema, v *Source) 
 			return vv.Deserialize(d)
 		case schemas.Source_eventTrigger:
 			vv := &SourceMemberEventTrigger{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeTaskOutboundMode(d smithy.ShapeDeserializer, s *smithy.Schema, v *TaskOutboundMode) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.TaskOutboundMode_agentless:
+			vv := &TaskOutboundModeMemberAgentless{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -1042,11 +1075,33 @@ func serializeObjectTypeNamesMap(s smithy.ShapeSerializer, schema *smithy.Schema
 	s.CloseMap()
 }
 
+func serializeSegmentAttributes(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]SegmentAttributeValue) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseMap()
+}
+
 func serializeTagMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
 		s.WriteString(schema.MapValue(), string(vv))
+	}
+	s.CloseMap()
+}
+
+func serializeTaskReferences(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]TaskReference) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	s.CloseMap()
 }
@@ -1115,6 +1170,28 @@ func deserializeObjectTypeNamesMap(d smithy.ShapeDeserializer, s *smithy.Schema,
 	})
 }
 
+func deserializeSegmentAttributes(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]SegmentAttributeValue) error {
+	*v = make(map[string]SegmentAttributeValue)
+	var vv SegmentAttributeValue
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero SegmentAttributeValue
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = SegmentAttributeValue{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
 func deserializeTagMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
 	*v = make(map[string]string)
 	var vv string
@@ -1128,6 +1205,28 @@ func deserializeTagMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[stri
 		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializeTaskReferences(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]TaskReference) error {
+	*v = make(map[string]TaskReference)
+	var vv TaskReference
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero TaskReference
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = TaskReference{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 

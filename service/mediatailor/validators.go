@@ -1349,6 +1349,24 @@ func validateCustomOutputConfiguration(v *types.CustomOutputConfiguration) error
 	}
 }
 
+func validateDashNodeProcessorConfiguration(v *types.DashNodeProcessorConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DashNodeProcessorConfiguration"}
+	if len(v.Runtime) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Runtime"))
+	}
+	if v.NodeFilter == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NodeFilter"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateHlsTagProcessorConfiguration(v *types.HlsTagProcessorConfiguration) error {
 	if v == nil {
 		return nil
@@ -2415,6 +2433,11 @@ func validateOpPutFunctionInput(v *PutFunctionInput) error {
 	if v.HlsTagProcessorConfiguration != nil {
 		if err := validateHlsTagProcessorConfiguration(v.HlsTagProcessorConfiguration); err != nil {
 			invalidParams.AddNested("HlsTagProcessorConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DashNodeProcessorConfiguration != nil {
+		if err := validateDashNodeProcessorConfiguration(v.DashNodeProcessorConfiguration); err != nil {
+			invalidParams.AddNested("DashNodeProcessorConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

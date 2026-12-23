@@ -13,6 +13,9 @@ import (
 // Creates a new client secret for an existing confidential user pool app client.
 // Supports up to 2 active secrets per app client for zero-downtime credential
 // rotation workflows.
+//
+// DescribeUserPoolClient and UpdateUserPoolClient don't return secrets that you
+// add with this operation.
 func (c *Client) AddUserPoolClientSecret(ctx context.Context, params *AddUserPoolClientSecretInput, optFns ...func(*Options)) (*AddUserPoolClientSecretOutput, error) {
 	if params == nil {
 		params = &AddUserPoolClientSecretInput{}

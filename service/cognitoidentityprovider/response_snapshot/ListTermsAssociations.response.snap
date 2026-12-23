@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: AWSCognitoIdentityProviderService.ListTermsAssociations
+
+{"NextToken":"__NextToken__","TermsAssociations":[{"ClientId":"__ClientId__","CreationDate":946684800,"TermsId":"__TermsId__","UserPoolId":"__UserPoolId__"},{"ClientId":"__ClientId__","CreationDate":946684800,"TermsId":"__TermsId__","UserPoolId":"__UserPoolId__"}]}

@@ -2973,7 +2973,7 @@ var eNPrG,
 	eYpxb,
 	eVtxo, eIXe1, e4N0T, elTOG, eTsbt,
 	e1spp,
-	e6KB5, eQtUe, eL5uG, e1SbG, exWsY, edY4K, ed0Sf, eI9Qf, e3Vri, etBcl, eMT1j, eZVVo, eOqza, ePE4J, eupjq, esMGv, eczjK, ehCIh, emfyR, e9h6s, ePZsF, e7kgL, eQ6Jz, ebkDS, edNqw, eAtbA, e4twe, eaBAi, eNHz7, eqCmC, eJC2d, eB19a, eqDmU, eUxgk, eJ3Bf, eMPxh, eCGov, eLiOE, eZonR, eUQvz, ekNAT, eKmBr, eKDrU, ed4Ro, eKTde, edLsy, ekxKw, ezrBn, eWEPk, eRzHj, eovTz, etJRX, eHHUU, ebmee, e1cf0, ePsJw, ehgLK, eX9ZO, eikQc, efCbE, erMSl, eGkFm, eGfln, exK0O, ennWW, e9IxX, eG1BB, es8Lq, esWEe, eDPXS, eYWsq, e4VXQ, eKKed, eK075, eeY52, eNRGj, eNyIq, ecyVw, eljsy, e4Div, ePcqG, eyvdN, eOTh5, euYRG, e4buE, en5cU, em2SV, exGws, e23Kk, exIKO, eu7jF, eB3gC, ebYoQ, evDKF, eTKzE, e45YV, e04U7, eSB6D, eYTl8, ebXfb, e2zUf, eB5Wd, e5EMB, eqKGm, evVbC, ezyJH, eCzB9, e3caM, e5mq1, eW1U5, eMsdC, e7wpq, eG6Mi, eHabD, encoG, e0QFU, ey3VQ,
+	e6KB5, eQtUe, eL5uG, e1SbG, exWsY, edY4K, ed0Sf, eI9Qf, e3Vri, etBcl, eMT1j, eZVVo, eOqza, ePE4J, eupjq, esMGv, eczjK, ehCIh, emfyR, e9h6s, ePZsF, e7kgL, eQ6Jz, ebkDS, edNqw, eAtbA, e4twe, eaBAi, eNHz7, eqCmC, eJC2d, eB19a, eqDmU, eUxgk, eJ3Bf, eMPxh, eCGov, eLiOE, eZonR, eUQvz, ekNAT, eKmBr, eKDrU, ed4Ro, eKTde, edLsy, ekxKw, ezrBn, eWEPk, eRzHj, eovTz, etJRX, eHHUU, ebmee, e1cf0, ePsJw, ehgLK, eX9ZO, eikQc, efCbE, erMSl, eGkFm, eGfln, exK0O, ennWW, e9IxX, eG1BB, es8Lq, esWEe, eDPXS, eYWsq, e4VXQ, eKKed, eK075, eeY52, eNRGj, eNyIq, ecyVw, eljsy, e4Div, ePcqG, eyvdN, eOTh5, euYRG, e4buE, en5cU, em2SV, exGws, e23Kk, exIKO, eu7jF, eB3gC, ebYoQ, evDKF, eTKzE, e45YV, e04U7, eSB6D, eYTl8, ebXfb, e2zUf, eB5Wd, e5EMB, eqKGm, evVbC, ezyJH, eCzB9, e3caM, e5mq1, eW1U5, eMsdC, e7wpq, eG6Mi, eHabD, encoG, e0QFU, ey3VQ, eROpl, erN4W, e3p9y, ecjFh, eRMip, eXpCj,
 	e0W4A, eQyf6,
 	eeisV, eX0TW, e2Y52, eTm2l, e4hKI, eSERT, eYUIs, eaSPJ, eehBQ, eq0i7, ecrmr, eZUGU, emsJb, eacOy, eeX2L, elhZj, ebffi, eDMWw, eLvdd, euD24, e6jMY, e0EH7, e0tXc,
 	edo7U,
@@ -9548,7 +9548,7 @@ var mmvPC = lh(&hmvPC, &swCbS, &sKbbv, &s2Azv, &sfeFf, &sdrsi, &sJv4m, &srVWY, &
 var m7qWE = l(&saJJ9)
 var mExpN = l(&s5a37, &sYgaj)
 var mVtxo = l(&sIXe1, &s4N0T, &slTOG, &sTsbt)
-var m6KB5 = lh(&h6KB5, &sQtUe, &sL5uG, &s1SbG, &sxWsY, &sdY4K, &sd0Sf, &sI9Qf, &s3Vri, &stBcl, &sMT1j, &sZVVo, &sOqza, &sPE4J, &supjq, &ssMGv, &sczjK, &shCIh, &smfyR, &s9h6s, &sPZsF, &s7kgL, &sQ6Jz, &sbkDS, &sdNqw, &sAtbA, &s4twe, &saBAi, &sNHz7, &sqCmC, &sJC2d, &sB19a, &sqDmU, &sUxgk, &sJ3Bf, &sMPxh, &sCGov, &sLiOE, &sZonR, &sUQvz, &skNAT, &sKmBr, &sKDrU, &sd4Ro, &sKTde, &sdLsy, &skxKw, &szrBn, &sWEPk, &sRzHj, &sovTz, &stJRX, &sHHUU, &sbmee, &s1cf0, &sPsJw, &shgLK, &sX9ZO, &sikQc, &sfCbE, &srMSl, &sGkFm, &sGfln, &sxK0O, &snnWW, &s9IxX, &sG1BB, &ss8Lq, &ssWEe, &sDPXS, &sYWsq, &s4VXQ, &sKKed, &sK075, &seY52, &sNRGj, &sNyIq, &scyVw, &sljsy, &s4Div, &sPcqG, &syvdN, &sOTh5, &suYRG, &s4buE, &sn5cU, &sm2SV, &sxGws, &s23Kk, &sxIKO, &su7jF, &sB3gC, &sbYoQ, &svDKF, &sTKzE, &s45YV, &s04U7, &sSB6D, &sYTl8, &sbXfb, &s2zUf, &sB5Wd, &s5EMB, &sqKGm, &svVbC, &szyJH, &sCzB9, &s3caM, &s5mq1, &sW1U5, &sMsdC, &s7wpq, &sG6Mi, &sHabD, &sncoG, &s0QFU, &sy3VQ)
+var m6KB5 = lh(&h6KB5, &sQtUe, &sL5uG, &s1SbG, &sxWsY, &sdY4K, &sd0Sf, &sI9Qf, &s3Vri, &stBcl, &sMT1j, &sZVVo, &sOqza, &sPE4J, &supjq, &ssMGv, &sczjK, &shCIh, &smfyR, &s9h6s, &sPZsF, &s7kgL, &sQ6Jz, &sbkDS, &sdNqw, &sAtbA, &s4twe, &saBAi, &sNHz7, &sqCmC, &sJC2d, &sB19a, &sqDmU, &sUxgk, &sJ3Bf, &sMPxh, &sCGov, &sLiOE, &sZonR, &sUQvz, &skNAT, &sKmBr, &sKDrU, &sd4Ro, &sKTde, &sdLsy, &skxKw, &szrBn, &sWEPk, &sRzHj, &sovTz, &stJRX, &sHHUU, &sbmee, &s1cf0, &sPsJw, &shgLK, &sX9ZO, &sikQc, &sfCbE, &srMSl, &sGkFm, &sGfln, &sxK0O, &snnWW, &s9IxX, &sG1BB, &ss8Lq, &ssWEe, &sDPXS, &sYWsq, &s4VXQ, &sKKed, &sK075, &seY52, &sNRGj, &sNyIq, &scyVw, &sljsy, &s4Div, &sPcqG, &syvdN, &sOTh5, &suYRG, &s4buE, &sn5cU, &sm2SV, &sxGws, &s23Kk, &sxIKO, &su7jF, &sB3gC, &sbYoQ, &svDKF, &sTKzE, &s45YV, &s04U7, &sSB6D, &sYTl8, &sbXfb, &s2zUf, &sB5Wd, &s5EMB, &sqKGm, &svVbC, &szyJH, &sCzB9, &s3caM, &s5mq1, &sW1U5, &sMsdC, &s7wpq, &sG6Mi, &sHabD, &sncoG, &s0QFU, &sy3VQ, &sROpl, &srN4W, &s3p9y, &scjFh, &sRMip, &sXpCj)
 var m0W4A = l(&sQyf6)
 var meisV = lh(&heisV, &sX0TW, &s2Y52, &sTm2l, &s4hKI, &sSERT, &sYUIs, &saSPJ, &sehBQ, &sq0i7, &scrmr, &sZUGU, &smsJb, &sacOy, &seX2L, &slhZj, &sbffi, &sDMWw, &sLvdd, &suD24, &s6jMY, &s0EH7, &s0tXc)
 var mKb74 = l(&sHN2z, &sCiGl, &snQQv, &sWPEf, &sJmut, &spWDK, &sBT1t)
@@ -11630,8 +11630,8 @@ var hmvPC = smithy.MemberHash{Seed: 10, Slots: []uint16{
 }}
 var h6KB5 = smithy.MemberHash{Seed: 631, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 106, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
-	0, 88, 104, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102, 0, 0, 0, 82, 67, 0, 0, 0,
-	72, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 87, 0, 0, 0, 0,
+	0, 88, 104, 0, 0, 0, 0, 0, 119, 0, 0, 0, 0, 0, 0, 102, 0, 0, 0, 82, 67, 0, 0, 0,
+	72, 0, 24, 120, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 87, 0, 0, 0, 0,
 	0, 0, 0, 0, 90, 54, 0, 0, 0, 94, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 115, 0, 0, 111,
 	0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0,
 	0, 47, 0, 0, 0, 0, 0, 0, 0, 112, 0, 45, 0, 0, 0, 0, 0, 0, 0, 0, 76, 0, 0, 0,
@@ -11644,7 +11644,7 @@ var h6KB5 = smithy.MemberHash{Seed: 631, Slots: []uint16{
 	0, 0, 0, 23, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 98, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 69, 0, 0, 0, 70, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 122, 69, 0, 0, 0, 70, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 80, 0, 0, 0, 0, 15, 0, 0, 55, 0, 0, 0, 0, 43, 0, 77, 0, 0, 0,
 	0, 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 75, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 28, 33, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -11654,12 +11654,12 @@ var h6KB5 = smithy.MemberHash{Seed: 631, Slots: []uint16{
 	114, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 84, 12, 0, 0, 0,
 	0, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 10, 0, 0,
 	0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 105, 0, 0, 9, 0, 0, 0, 0, 0, 40,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 121, 0, 0, 0, 0, 0, 0, 0, 0,
 	31, 0, 0, 0, 36, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 79, 0, 0, 0,
 	0, 0, 64, 0, 0, 0, 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 110, 0, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0,
-	0, 0, 0, 71, 0, 0, 74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 0,
+	0, 0, 0, 71, 0, 0, 74, 0, 0, 0, 0, 0, 118, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 0, 35, 30, 0, 0, 0, 86, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -11669,7 +11669,7 @@ var h6KB5 = smithy.MemberHash{Seed: 631, Slots: []uint16{
 	0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 81, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 59, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 51, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 116, 0, 0, 0, 108, 0, 48, 0, 0, 0, 0, 0, 0, 78, 0, 113, 0, 0,
+	0, 0, 0, 0, 0, 0, 116, 0, 0, 0, 108, 0, 48, 117, 0, 0, 0, 0, 0, 78, 0, 113, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 85, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
@@ -22004,6 +22004,12 @@ var sHabD = f("ML_G6E_12XLARGE", &pUnit, nil, nil, kT, &eHabD)
 var sncoG = f("ML_G6E_16XLARGE", &pUnit, nil, nil, kT, &encoG)
 var s0QFU = f("ML_G6E_24XLARGE", &pUnit, nil, nil, kT, &e0QFU)
 var sy3VQ = f("ML_G6E_48XLARGE", &pUnit, nil, nil, kT, &ey3VQ)
+var sROpl = f("ML_G7_2XLARGE", &pUnit, nil, nil, kT, &eROpl)
+var srN4W = f("ML_G7_4XLARGE", &pUnit, nil, nil, kT, &erN4W)
+var s3p9y = f("ML_G7_8XLARGE", &pUnit, nil, nil, kT, &e3p9y)
+var scjFh = f("ML_G7_12XLARGE", &pUnit, nil, nil, kT, &ecjFh)
+var sRMip = f("ML_G7_24XLARGE", &pUnit, nil, nil, kT, &eRMip)
+var sXpCj = f("ML_G7_48XLARGE", &pUnit, nil, nil, kT, &eXpCj)
 var s0W4A = s(&i0W4A, &m0W4A, nil, kL, &e0W4A)
 var sQyf6 = f("member", &i6KB5, &m6KB5, nil, ke, &eQyf6)
 var seisV = s(&ieisV, &meisV, nil, kT, &eeisV)
@@ -39553,6 +39559,12 @@ var TransformInstanceType_ML_G6E_12XLARGE = &sHabD
 var TransformInstanceType_ML_G6E_16XLARGE = &sncoG
 var TransformInstanceType_ML_G6E_24XLARGE = &s0QFU
 var TransformInstanceType_ML_G6E_48XLARGE = &sy3VQ
+var TransformInstanceType_ML_G7_2XLARGE = &sROpl
+var TransformInstanceType_ML_G7_4XLARGE = &srN4W
+var TransformInstanceType_ML_G7_8XLARGE = &s3p9y
+var TransformInstanceType_ML_G7_12XLARGE = &scjFh
+var TransformInstanceType_ML_G7_24XLARGE = &sRMip
+var TransformInstanceType_ML_G7_48XLARGE = &sXpCj
 
 var _TransformInstanceTypes = &s0W4A
 var _TransformInstanceTypes_member = &sQyf6

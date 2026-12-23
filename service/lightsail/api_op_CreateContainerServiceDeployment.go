@@ -22,6 +22,13 @@ import (
 // a public registry such as Amazon ECR Public, or from your local machine. For
 // more information, see [Creating container images for your Amazon Lightsail container services]in the Amazon Lightsail Developer Guide.
 //
+// Amazon Lightsail container services run on the x86_64 architecture. The
+// container images you deploy must be built for the linux/amd64 platform. This
+// matters most if you build on an arm64 machine, such as a Mac with Apple silicon
+// or a Graviton instance. Add the --platform linux/amd64 option to your docker
+// build command. Containers built for another platform fail to start, and the
+// deployment fails.
+//
 // [Creating container images for your Amazon Lightsail container services]: https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-container-images
 func (c *Client) CreateContainerServiceDeployment(ctx context.Context, params *CreateContainerServiceDeploymentInput, optFns ...func(*Options)) (*CreateContainerServiceDeploymentOutput, error) {
 	if params == nil {

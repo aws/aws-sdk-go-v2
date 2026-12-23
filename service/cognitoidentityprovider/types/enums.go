@@ -26,6 +26,26 @@ func (AccountTakeoverEventActionType) Values() []AccountTakeoverEventActionType 
 	}
 }
 
+type AdminResetUserPasswordMessageActionType string
+
+// Enum values for AdminResetUserPasswordMessageActionType
+const (
+	AdminResetUserPasswordMessageActionTypeSend     AdminResetUserPasswordMessageActionType = "SEND"
+	AdminResetUserPasswordMessageActionTypeSuppress AdminResetUserPasswordMessageActionType = "SUPPRESS"
+)
+
+// Values returns all known values for AdminResetUserPasswordMessageActionType.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AdminResetUserPasswordMessageActionType) Values() []AdminResetUserPasswordMessageActionType {
+	return []AdminResetUserPasswordMessageActionType{
+		"SEND",
+		"SUPPRESS",
+	}
+}
+
 type AdvancedSecurityEnabledModeType string
 
 // Enum values for AdvancedSecurityEnabledModeType

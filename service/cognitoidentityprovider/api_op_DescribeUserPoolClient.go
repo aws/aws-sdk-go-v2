@@ -15,6 +15,14 @@ import (
 // replicate the configuration to another app client. For more information about
 // app clients, see [App clients].
 //
+// The response includes ClientSecret only when Amazon Cognito generated the app
+// client's original secret and you haven't deleted it. The response doesn't
+// include custom secrets that you provided, or secrets that you added with
+// AddUserPoolClientSecret . After you delete the original secret with
+// DeleteUserPoolClientSecret , the response doesn't include ClientSecret . To get
+// the IDs and creation dates of all of an app client's secrets without their
+// values, use ListUserPoolClientSecrets .
+//
 // Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 // requests for this API operation. For this operation, you must use IAM
 // credentials to authorize requests, and you must grant yourself the corresponding

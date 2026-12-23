@@ -979,6 +979,11 @@ func validateChannelSubtypeConfig(v *types.ChannelSubtypeConfig) error {
 			invalidParams.AddNested("WhatsApp", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.Task != nil {
+		if err := validateTaskChannelSubtypeConfig(v.Task); err != nil {
+			invalidParams.AddNested("Task", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1000,6 +1005,11 @@ func validateChannelSubtypeParameters(v types.ChannelSubtypeParameters) error {
 	case *types.ChannelSubtypeParametersMemberSms:
 		if err := validateSmsChannelSubtypeParameters(&uv.Value); err != nil {
 			invalidParams.AddNested("[sms]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ChannelSubtypeParametersMemberTask:
+		if err := validateTaskChannelSubtypeParameters(&uv.Value); err != nil {
+			invalidParams.AddNested("[task]", err.(smithy.InvalidParamsError))
 		}
 
 	case *types.ChannelSubtypeParametersMemberTelephony:
@@ -1731,6 +1741,80 @@ func validateSmsOutboundConfig(v *types.SmsOutboundConfig) error {
 	}
 	if v.WisdomTemplateArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("WisdomTemplateArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTaskChannelSubtypeConfig(v *types.TaskChannelSubtypeConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TaskChannelSubtypeConfig"}
+	if v.OutboundMode == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OutboundMode"))
+	}
+	if v.DefaultOutboundConfig == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DefaultOutboundConfig"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTaskChannelSubtypeParameters(v *types.TaskChannelSubtypeParameters) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TaskChannelSubtypeParameters"}
+	if v.TaskName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TaskName"))
+	}
+	if v.References != nil {
+		if err := validateTaskReferences(v.References); err != nil {
+			invalidParams.AddNested("References", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTaskReference(v *types.TaskReference) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TaskReference"}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTaskReferences(v map[string]types.TaskReference) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TaskReferences"}
+	for key := range v {
+		value := v[key]
+		if err := validateTaskReference(&value); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%q]", key), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -78,6 +78,9 @@ type GetFunctionOutput struct {
 	// The configuration for a CUSTOM_OUTPUT function.
 	CustomOutputConfiguration *types.CustomOutputConfiguration
 
+	// Returns the saved DASH node processor settings for the requested function.
+	DashNodeProcessorConfiguration *types.DashNodeProcessorConfiguration
+
 	// A description of the function.
 	Description *string
 
@@ -131,6 +134,11 @@ func (v *GetFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CustomOutputConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.DashNodeProcessorConfiguration != nil {
+		s.WriteStruct(schemas.GetFunctionResponse_DashNodeProcessorConfiguration)
+		v.DashNodeProcessorConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.GetFunctionResponse_Description, *v.Description)
 	}
@@ -179,6 +187,9 @@ func (v *GetFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetFunctionResponse_CustomOutputConfiguration:
 			v.CustomOutputConfiguration = &types.CustomOutputConfiguration{}
 			return v.CustomOutputConfiguration.Deserialize(d)
+		case schemas.GetFunctionResponse_DashNodeProcessorConfiguration:
+			v.DashNodeProcessorConfiguration = &types.DashNodeProcessorConfiguration{}
+			return v.DashNodeProcessorConfiguration.Deserialize(d)
 		case schemas.GetFunctionResponse_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.GetFunctionResponse_Description, v.Description)

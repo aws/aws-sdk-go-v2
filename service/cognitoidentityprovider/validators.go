@@ -650,6 +650,46 @@ func (m *validateOpAdminUserGlobalSignOut) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAssociateManagedLoginBranding struct {
+}
+
+func (*validateOpAssociateManagedLoginBranding) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateManagedLoginBranding) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateManagedLoginBrandingInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateManagedLoginBrandingInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpAssociateTerms struct {
+}
+
+func (*validateOpAssociateTerms) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateTerms) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateTermsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateTermsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCancelPointInTimeRecovery struct {
 }
 
@@ -1530,6 +1570,46 @@ func (m *validateOpDescribeUserPool) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDisassociateManagedLoginBranding struct {
+}
+
+func (*validateOpDisassociateManagedLoginBranding) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateManagedLoginBranding) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateManagedLoginBrandingInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateManagedLoginBrandingInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDisassociateTerms struct {
+}
+
+func (*validateOpDisassociateTerms) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateTerms) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateTermsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateTermsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpForgetDevice struct {
 }
 
@@ -2070,6 +2150,46 @@ func (m *validateOpListIdentityProviders) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListManagedLoginBrandingAssociations struct {
+}
+
+func (*validateOpListManagedLoginBrandingAssociations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListManagedLoginBrandingAssociations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListManagedLoginBrandingAssociationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListManagedLoginBrandingAssociationsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListManagedLoginBrandings struct {
+}
+
+func (*validateOpListManagedLoginBrandings) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListManagedLoginBrandings) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListManagedLoginBrandingsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListManagedLoginBrandingsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListPointInTimeRecoveries struct {
 }
 
@@ -2125,6 +2245,26 @@ func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListTagsForResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListTermsAssociations struct {
+}
+
+func (*validateOpListTermsAssociations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListTermsAssociations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListTermsAssociationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListTermsAssociationsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3178,6 +3318,14 @@ func addOpAdminUserGlobalSignOutValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpAdminUserGlobalSignOut{}, middleware.After)
 }
 
+func addOpAssociateManagedLoginBrandingValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateManagedLoginBranding{}, middleware.After)
+}
+
+func addOpAssociateTermsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateTerms{}, middleware.After)
+}
+
 func addOpCancelPointInTimeRecoveryValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCancelPointInTimeRecovery{}, middleware.After)
 }
@@ -3354,6 +3502,14 @@ func addOpDescribeUserPoolValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeUserPool{}, middleware.After)
 }
 
+func addOpDisassociateManagedLoginBrandingValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateManagedLoginBranding{}, middleware.After)
+}
+
+func addOpDisassociateTermsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateTerms{}, middleware.After)
+}
+
 func addOpForgetDeviceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpForgetDevice{}, middleware.After)
 }
@@ -3462,6 +3618,14 @@ func addOpListIdentityProvidersValidationMiddleware(stack *middleware.Stack) err
 	return stack.Initialize.Add(&validateOpListIdentityProviders{}, middleware.After)
 }
 
+func addOpListManagedLoginBrandingAssociationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListManagedLoginBrandingAssociations{}, middleware.After)
+}
+
+func addOpListManagedLoginBrandingsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListManagedLoginBrandings{}, middleware.After)
+}
+
 func addOpListPointInTimeRecoveriesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListPointInTimeRecoveries{}, middleware.After)
 }
@@ -3472,6 +3636,10 @@ func addOpListResourceServersValidationMiddleware(stack *middleware.Stack) error
 
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
+}
+
+func addOpListTermsAssociationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListTermsAssociations{}, middleware.After)
 }
 
 func addOpListTermsValidationMiddleware(stack *middleware.Stack) error {
@@ -4993,6 +5161,48 @@ func validateOpAdminUserGlobalSignOutInput(v *AdminUserGlobalSignOutInput) error
 	}
 }
 
+func validateOpAssociateManagedLoginBrandingInput(v *AssociateManagedLoginBrandingInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateManagedLoginBrandingInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.ManagedLoginBrandingId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ManagedLoginBrandingId"))
+	}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAssociateTermsInput(v *AssociateTermsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateTermsInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.TermsId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TermsId"))
+	}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCancelPointInTimeRecoveryInput(v *CancelPointInTimeRecoveryInput) error {
 	if v == nil {
 		return nil
@@ -5184,9 +5394,6 @@ func validateOpCreateManagedLoginBrandingInput(v *CreateManagedLoginBrandingInpu
 	if v.UserPoolId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
 	}
-	if v.ClientId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
-	}
 	if v.Assets != nil {
 		if err := validateAssetListType(v.Assets); err != nil {
 			invalidParams.AddNested("Assets", err.(smithy.InvalidParamsError))
@@ -5232,9 +5439,6 @@ func validateOpCreateTermsInput(v *CreateTermsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "CreateTermsInput"}
 	if v.UserPoolId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
-	}
-	if v.ClientId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
 	}
 	if v.TermsName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TermsName"))
@@ -5864,6 +6068,48 @@ func validateOpDescribeUserPoolInput(v *DescribeUserPoolInput) error {
 	}
 }
 
+func validateOpDisassociateManagedLoginBrandingInput(v *DisassociateManagedLoginBrandingInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateManagedLoginBrandingInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.ManagedLoginBrandingId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ManagedLoginBrandingId"))
+	}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDisassociateTermsInput(v *DisassociateTermsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateTermsInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.TermsId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TermsId"))
+	}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpForgetDeviceInput(v *ForgetDeviceInput) error {
 	if v == nil {
 		return nil
@@ -6309,6 +6555,39 @@ func validateOpListIdentityProvidersInput(v *ListIdentityProvidersInput) error {
 	}
 }
 
+func validateOpListManagedLoginBrandingAssociationsInput(v *ListManagedLoginBrandingAssociationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListManagedLoginBrandingAssociationsInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.ManagedLoginBrandingId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ManagedLoginBrandingId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListManagedLoginBrandingsInput(v *ListManagedLoginBrandingsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListManagedLoginBrandingsInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListPointInTimeRecoveriesInput(v *ListPointInTimeRecoveriesInput) error {
 	if v == nil {
 		return nil
@@ -6346,6 +6625,24 @@ func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListTagsForResourceInput"}
 	if v.ResourceArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListTermsAssociationsInput(v *ListTermsAssociationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListTermsAssociationsInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.TermsId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TermsId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

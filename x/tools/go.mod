@@ -3,8 +3,8 @@ module github.com/aws/aws-sdk-go-v2/x/tools
 go 1.25
 
 require (
-	github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue v1.21.26
-	github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue v1.20.26
+	github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue v1.21.33
+	github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue v1.20.33
 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.76.3
 	github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.50.3
 )

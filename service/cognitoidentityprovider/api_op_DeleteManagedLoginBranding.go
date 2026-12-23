@@ -14,6 +14,9 @@ import (
 // assigned, your managed login pages for that app client are nonfunctional until
 // you create a new style or switch the domain branding version.
 //
+// You can't delete a style that more than one app client displays. Remove the
+// additional assignments with before you delete the style.
+//
 // Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 // requests for this API operation. For this operation, you must use IAM
 // credentials to authorize requests, and you must grant yourself the corresponding

@@ -62613,6 +62613,11 @@ type TransformResources struct {
 	//   - Accelerator: GPU
 	//
 	//   - NVIDIA driver version: 535
+	//
+	// al2-ami-sagemaker-batch-gpu-580
+	//   - Accelerator: GPU
+	//
+	//   - NVIDIA driver version: 580
 	TransformAmiVersion *string
 
 	// The Amazon Web Services Key Management Service (Amazon Web Services KMS) key

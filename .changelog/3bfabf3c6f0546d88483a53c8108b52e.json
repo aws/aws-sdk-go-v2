@@ -1,0 +1,8 @@
+{
+    "id": "3bfabf3c-6f05-46d8-8483-a53c8108b52e",
+    "type": "feature",
+    "description": "Add DASH tag processor function",
+    "modules": [
+        "service/mediatailor"
+    ]
+}

@@ -10,9 +10,14 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Creates terms documents for the requested app client. When Terms and conditions
-// and Privacy policy documents are configured, the app client displays links to
-// them in the sign-up page of managed login for the app client.
+// Creates terms documents in an Amazon Cognito user pool. When Terms and
+// conditions and Privacy policy documents are configured, an app client that is
+// assigned them displays links to them in the sign-up page of managed login for
+// the app client.
+//
+// To assign the new terms documents to an app client immediately, provide a
+// ClientId . To create terms documents that you want to assign to app clients
+// later, omit ClientId and then assign them with .
 //
 // You can provide URLs for terms documents in the languages that are supported by [managed login localization]
 // . Amazon Cognito directs users to the terms documents for their current
@@ -57,12 +62,6 @@ func (c *Client) CreateTerms(ctx context.Context, params *CreateTermsInput, optF
 
 type CreateTermsInput struct {
 
-	// The ID of the app client where you want to create terms documents. Must be an
-	// app client in the requested user pool.
-	//
-	// This member is required.
-	ClientId *string
-
 	// This parameter is reserved for future use and currently accepts only one value.
 	//
 	// This member is required.
@@ -85,6 +84,13 @@ type CreateTermsInput struct {
 	//
 	// This member is required.
 	UserPoolId *string
+
+	// The ID of the app client that you want to display the new terms documents. Must
+	// be an app client in the requested user pool.
+	//
+	// When you omit this parameter, Amazon Cognito creates the terms documents
+	// without an app client. Assign them to app clients later with .
+	ClientId *string
 
 	// A map of URLs to languages. For each localized language that will view the
 	// requested TermsName , assign a URL. A selection of cognito:default displays for

@@ -1239,6 +1239,16 @@ func serializeTestTemplateVersionSummaryList(s smithy.ShapeSerializer, schema *s
 	s.CloseList()
 }
 
+func serializeTopAttributedResourceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AttributedResource) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeUserJourneyIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -2630,6 +2640,28 @@ func deserializeTestTemplateVersionSummaryList(d smithy.ShapeDeserializer, s *sm
 		}
 
 		vv = types.TestTemplateVersionSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTopAttributedResourceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.AttributedResource) error {
+	*v = make([]types.AttributedResource, 0)
+	var vv types.AttributedResource
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AttributedResource
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.AttributedResource{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

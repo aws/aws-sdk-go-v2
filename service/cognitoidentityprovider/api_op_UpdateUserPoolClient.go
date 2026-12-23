@@ -365,10 +365,18 @@ type UpdateUserPoolClientInput struct {
 	// them to set or modify their own attribute value for any attribute in this list.
 	//
 	// When you don't specify the WriteAttributes for your app client, your app can
-	// write the values of the Standard attributes of your user pool. When your user
-	// pool has write access to these default attributes, WriteAttributes doesn't
-	// return any information. Amazon Cognito only populates WriteAttributes in the
-	// API response if you have specified your own custom set of write attributes.
+	// write the values of all standard and custom attributes of your user pool. When
+	// your user pool has write access to these default attributes, WriteAttributes
+	// doesn't return any information. Amazon Cognito only populates WriteAttributes
+	// in the API response if you have specified your own custom set of write
+	// attributes.
+	//
+	// User attributes are shared by all app clients in a user pool. A value that a
+	// user writes through one app client appears in the tokens that every app client
+	// issues for that user. If you use an attribute for authorization decisions, for
+	// example as a principal tag in an identity pool, remove that attribute from the
+	// WriteAttributes of every app client in your user pool. For more information, see [Using attributes for access control]
+	// .
 	//
 	// If your app client allows users to sign in through an IdP, this array must
 	// include all attributes that you have mapped to IdP attributes. Amazon Cognito
@@ -378,6 +386,7 @@ type UpdateUserPoolClientInput struct {
 	// information, see [Specifying IdP Attribute Mappings for Your user pool].
 	//
 	// [Specifying IdP Attribute Mappings for Your user pool]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html
+	// [Using attributes for access control]: https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html
 	WriteAttributes []string
 
 	noSmithyDocumentSerde

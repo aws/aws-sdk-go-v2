@@ -11,6 +11,9 @@ import (
 
 // Deletes the terms documents with the requested ID from your app client.
 //
+// You can't delete terms documents that more than one app client displays. Remove
+// the additional assignments with before you delete the documents.
+//
 // Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 // requests for this API operation. For this operation, you must use IAM
 // credentials to authorize requests, and you must grant yourself the corresponding

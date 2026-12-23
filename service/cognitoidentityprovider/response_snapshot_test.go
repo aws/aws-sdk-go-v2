@@ -1004,6 +1004,7 @@ func TestCheckResponseSnapshot_AdminResetUserPassword(t *testing.T) {
 		ClientMetadata: map[string]string{
 			"key0": "__Value__",
 		},
+		MessageAction: types.AdminResetUserPasswordMessageActionType("SEND"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1305,6 +1306,36 @@ func TestCheckResponseSnapshot_AdminUserGlobalSignOut(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AssociateManagedLoginBranding(t *testing.T) {
+	want := &AssociateManagedLoginBrandingOutput{
+		ManagedLoginBrandingAssociation: &types.ManagedLoginBrandingAssociationType{
+			UserPoolId:             ptr.String("__UserPoolId__"),
+			ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+			ClientId:               ptr.String("__ClientId__"),
+			CreationDate:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("AssociateManagedLoginBranding.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateManagedLoginBranding(context.Background(), &AssociateManagedLoginBrandingInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		ClientId:               ptr.String("__ClientId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateManagedLoginBranding.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AssociateSoftwareToken(t *testing.T) {
 	want := &AssociateSoftwareTokenOutput{
 		SecretCode: ptr.String("__SecretCode__"),
@@ -1327,6 +1358,36 @@ func TestCheckResponseSnapshot_AssociateSoftwareToken(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "AssociateSoftwareToken.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_AssociateTerms(t *testing.T) {
+	want := &AssociateTermsOutput{
+		TermsAssociation: &types.TermsAssociationType{
+			UserPoolId:   ptr.String("__UserPoolId__"),
+			TermsId:      ptr.String("__TermsId__"),
+			ClientId:     ptr.String("__ClientId__"),
+			CreationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("AssociateTerms.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateTerms(context.Background(), &AssociateTermsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		TermsId:    ptr.String("__TermsId__"),
+		ClientId:   ptr.String("__ClientId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateTerms.response", err)
 	}
 }
 
@@ -1658,6 +1719,7 @@ func TestCheckResponseSnapshot_CreateManagedLoginBranding(t *testing.T) {
 	want := &CreateManagedLoginBrandingOutput{
 		ManagedLoginBranding: &types.ManagedLoginBrandingType{
 			ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+			ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 			UserPoolId:               ptr.String("__UserPoolId__"),
 			UseCognitoProvidedValues: true,
 			Settings:                 document.NewLazyDocument("__Document__"),
@@ -1692,6 +1754,7 @@ func TestCheckResponseSnapshot_CreateManagedLoginBranding(t *testing.T) {
 	got, err := svc.CreateManagedLoginBranding(context.Background(), &CreateManagedLoginBrandingInput{
 		UserPoolId:               ptr.String("__UserPoolId__"),
 		ClientId:                 ptr.String("__ClientId__"),
+		ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 		UseCognitoProvidedValues: true,
 		Settings:                 document.NewLazyDocument("__Document__"),
 		Assets: []types.AssetType{
@@ -2905,6 +2968,7 @@ func TestCheckResponseSnapshot_DescribeManagedLoginBranding(t *testing.T) {
 	want := &DescribeManagedLoginBrandingOutput{
 		ManagedLoginBranding: &types.ManagedLoginBrandingType{
 			ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+			ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 			UserPoolId:               ptr.String("__UserPoolId__"),
 			UseCognitoProvidedValues: true,
 			Settings:                 document.NewLazyDocument("__Document__"),
@@ -2953,6 +3017,7 @@ func TestCheckResponseSnapshot_DescribeManagedLoginBrandingByClient(t *testing.T
 	want := &DescribeManagedLoginBrandingByClientOutput{
 		ManagedLoginBranding: &types.ManagedLoginBrandingType{
 			ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+			ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 			UserPoolId:               ptr.String("__UserPoolId__"),
 			UseCognitoProvidedValues: true,
 			Settings:                 document.NewLazyDocument("__Document__"),
@@ -3635,6 +3700,52 @@ func TestCheckResponseSnapshot_DescribeUserPoolDomain(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DescribeUserPoolDomain.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisassociateManagedLoginBranding(t *testing.T) {
+	want := &DisassociateManagedLoginBrandingOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateManagedLoginBranding.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateManagedLoginBranding(context.Background(), &DisassociateManagedLoginBrandingInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		ClientId:               ptr.String("__ClientId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateManagedLoginBranding.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisassociateTerms(t *testing.T) {
+	want := &DisassociateTermsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateTerms.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateTerms(context.Background(), &DisassociateTermsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		TermsId:    ptr.String("__TermsId__"),
+		ClientId:   ptr.String("__ClientId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateTerms.response", err)
 	}
 }
 
@@ -4672,6 +4783,89 @@ func TestCheckResponseSnapshot_ListIdentityProviders(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListManagedLoginBrandingAssociations(t *testing.T) {
+	want := &ListManagedLoginBrandingAssociationsOutput{
+		ManagedLoginBrandingAssociations: []types.ManagedLoginBrandingAssociationType{
+			{
+				UserPoolId:             ptr.String("__UserPoolId__"),
+				ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+				ClientId:               ptr.String("__ClientId__"),
+				CreationDate:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				UserPoolId:             ptr.String("__UserPoolId__"),
+				ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+				ClientId:               ptr.String("__ClientId__"),
+				CreationDate:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListManagedLoginBrandingAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListManagedLoginBrandingAssociations(context.Background(), &ListManagedLoginBrandingAssociationsInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		MaxResults:             ptr.Int32(1),
+		NextToken:              ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListManagedLoginBrandingAssociations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListManagedLoginBrandings(t *testing.T) {
+	want := &ListManagedLoginBrandingsOutput{
+		ManagedLoginBrandings: []types.ManagedLoginBrandingsDescriptionType{
+			{
+				ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+				ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
+				UserPoolId:               ptr.String("__UserPoolId__"),
+				UseCognitoProvidedValues: true,
+				CreationDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+				ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
+				UserPoolId:               ptr.String("__UserPoolId__"),
+				UseCognitoProvidedValues: true,
+				CreationDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListManagedLoginBrandings.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListManagedLoginBrandings(context.Background(), &ListManagedLoginBrandingsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListManagedLoginBrandings.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListPointInTimeRecoveries(t *testing.T) {
 	want := &ListPointInTimeRecoveriesOutput{
 		Restorations: []types.RestorationDescriptionType{
@@ -4831,6 +5025,46 @@ func TestCheckResponseSnapshot_ListTerms(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListTerms.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListTermsAssociations(t *testing.T) {
+	want := &ListTermsAssociationsOutput{
+		TermsAssociations: []types.TermsAssociationType{
+			{
+				UserPoolId:   ptr.String("__UserPoolId__"),
+				TermsId:      ptr.String("__TermsId__"),
+				ClientId:     ptr.String("__ClientId__"),
+				CreationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				UserPoolId:   ptr.String("__UserPoolId__"),
+				TermsId:      ptr.String("__TermsId__"),
+				ClientId:     ptr.String("__ClientId__"),
+				CreationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListTermsAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListTermsAssociations(context.Background(), &ListTermsAssociationsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		TermsId:    ptr.String("__TermsId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListTermsAssociations.response", err)
 	}
 }
 
@@ -6458,6 +6692,7 @@ func TestCheckResponseSnapshot_UpdateManagedLoginBranding(t *testing.T) {
 	want := &UpdateManagedLoginBrandingOutput{
 		ManagedLoginBranding: &types.ManagedLoginBrandingType{
 			ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+			ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 			UserPoolId:               ptr.String("__UserPoolId__"),
 			UseCognitoProvidedValues: true,
 			Settings:                 document.NewLazyDocument("__Document__"),
@@ -6492,6 +6727,7 @@ func TestCheckResponseSnapshot_UpdateManagedLoginBranding(t *testing.T) {
 	got, err := svc.UpdateManagedLoginBranding(context.Background(), &UpdateManagedLoginBrandingInput{
 		UserPoolId:               ptr.String("__UserPoolId__"),
 		ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+		ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 		UseCognitoProvidedValues: true,
 		Settings:                 document.NewLazyDocument("__Document__"),
 		Assets: []types.AssetType{
@@ -7359,9 +7595,10 @@ func TestCheckResponseSnapshot_Error_ConcurrentModificationException(t *testing.
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.AssociateSoftwareToken(context.Background(), &AssociateSoftwareTokenInput{
-		AccessToken: ptr.String("__AccessToken__"),
-		Session:     ptr.String("__Session__"),
+	_, opErr := svc.AssociateManagedLoginBranding(context.Background(), &AssociateManagedLoginBrandingInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		ClientId:               ptr.String("__ClientId__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -8273,6 +8510,7 @@ func TestCheckResponseSnapshot_Error_ManagedLoginBrandingExistsException(t *test
 	_, opErr := svc.CreateManagedLoginBranding(context.Background(), &CreateManagedLoginBrandingInput{
 		UserPoolId:               ptr.String("__UserPoolId__"),
 		ClientId:                 ptr.String("__ClientId__"),
+		ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 		UseCognitoProvidedValues: true,
 		Settings:                 document.NewLazyDocument("__Document__"),
 		Assets: []types.AssetType{

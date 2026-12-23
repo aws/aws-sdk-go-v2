@@ -17,6 +17,9 @@ func ExampleChannelSubtypeParameters_outputUsage() {
 	case *types.ChannelSubtypeParametersMemberSms:
 		_ = v.Value // Value is types.SmsChannelSubtypeParameters
 
+	case *types.ChannelSubtypeParametersMemberTask:
+		_ = v.Value // Value is types.TaskChannelSubtypeParameters
+
 	case *types.ChannelSubtypeParametersMemberTelephony:
 		_ = v.Value // Value is types.TelephonyChannelSubtypeParameters
 
@@ -34,6 +37,7 @@ func ExampleChannelSubtypeParameters_outputUsage() {
 
 var _ *types.TelephonyChannelSubtypeParameters
 var _ *types.EmailChannelSubtypeParameters
+var _ *types.TaskChannelSubtypeParameters
 var _ *types.WhatsAppChannelSubtypeParameters
 var _ *types.SmsChannelSubtypeParameters
 
@@ -244,6 +248,24 @@ func ExampleSource_outputUsage() {
 
 var _ *string
 var _ *types.EventTrigger
+
+func ExampleTaskOutboundMode_outputUsage() {
+	var union types.TaskOutboundMode
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.TaskOutboundModeMemberAgentless:
+		_ = v.Value // Value is types.AgentlessConfig
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AgentlessConfig
 
 func ExampleTelephonyOutboundMode_outputUsage() {
 	var union types.TelephonyOutboundMode

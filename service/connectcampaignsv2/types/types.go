@@ -516,6 +516,9 @@ type ChannelSubtypeConfig struct {
 	// SMS Channel Subtype config
 	Sms *SmsChannelSubtypeConfig
 
+	// Task Channel Subtype config
+	Task *TaskChannelSubtypeConfig
+
 	// Telephony Channel Subtype config
 	Telephony *TelephonyChannelSubtypeConfig
 
@@ -542,6 +545,11 @@ func (v *ChannelSubtypeConfig) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Sms.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Task != nil {
+		s.WriteStruct(schemas.ChannelSubtypeConfig_task)
+		v.Task.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Telephony != nil {
 		s.WriteStruct(schemas.ChannelSubtypeConfig_telephony)
 		v.Telephony.SerializeMembers(s)
@@ -562,6 +570,9 @@ func (v *ChannelSubtypeConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ChannelSubtypeConfig_sms:
 			v.Sms = &SmsChannelSubtypeConfig{}
 			return v.Sms.Deserialize(d)
+		case schemas.ChannelSubtypeConfig_task:
+			v.Task = &TaskChannelSubtypeConfig{}
+			return v.Task.Deserialize(d)
 		case schemas.ChannelSubtypeConfig_telephony:
 			v.Telephony = &TelephonyChannelSubtypeConfig{}
 			return v.Telephony.Deserialize(d)
@@ -579,6 +590,7 @@ func (v *ChannelSubtypeConfig) Deserialize(d smithy.ShapeDeserializer) error {
 //
 //	ChannelSubtypeParametersMemberEmail
 //	ChannelSubtypeParametersMemberSms
+//	ChannelSubtypeParametersMemberTask
 //	ChannelSubtypeParametersMemberTelephony
 //	ChannelSubtypeParametersMemberWhatsApp
 type ChannelSubtypeParameters interface {
@@ -616,6 +628,23 @@ func (v *ChannelSubtypeParametersMemberSms) Serialize(s smithy.ShapeSerializer) 
 	s.CloseStruct()
 }
 func (v *ChannelSubtypeParametersMemberSms) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Parameters for the Task Channel Subtype
+type ChannelSubtypeParametersMemberTask struct {
+	Value TaskChannelSubtypeParameters
+
+	noSmithyDocumentSerde
+}
+
+func (*ChannelSubtypeParametersMemberTask) isChannelSubtypeParameters() {}
+func (v *ChannelSubtypeParametersMemberTask) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChannelSubtypeParameters_task)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ChannelSubtypeParametersMemberTask) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -2566,6 +2595,55 @@ func (v *Schedule) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A segment attribute value. valueMap enables nested values such as
+// ContactExpiry.ExpiryDuration.
+type SegmentAttributeValue struct {
+
+	// An integer value, e.g. ContactExpiry.ExpiryDuration in minutes.
+	ValueInteger *int32
+
+	// A nested map of segment attribute values.
+	ValueMap map[string]SegmentAttributeValue
+
+	// A string value.
+	ValueString *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SegmentAttributeValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SegmentAttributeValue)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SegmentAttributeValue) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ValueInteger != nil {
+		s.WriteInt32(schemas.SegmentAttributeValue_valueInteger, *v.ValueInteger)
+	}
+	if v.ValueMap != nil {
+		serializeSegmentAttributes(s, schemas.SegmentAttributeValue_valueMap, v.ValueMap)
+	}
+	if v.ValueString != nil {
+		s.WriteString(schemas.SegmentAttributeValue_valueString, *v.ValueString)
+	}
+}
+func (v *SegmentAttributeValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SegmentAttributeValue, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SegmentAttributeValue_valueInteger:
+			v.ValueInteger = new(int32)
+			return d.ReadInt32(schemas.SegmentAttributeValue_valueInteger, v.ValueInteger)
+		case schemas.SegmentAttributeValue_valueMap:
+			return deserializeSegmentAttributes(d, schemas.SegmentAttributeValue_valueMap, &v.ValueMap)
+		case schemas.SegmentAttributeValue_valueString:
+			v.ValueString = new(string)
+			return d.ReadString(schemas.SegmentAttributeValue_valueString, v.ValueString)
+		}
+		return nil
+	})
+}
+
 // SMS Channel Subtype config
 type SmsChannelSubtypeConfig struct {
 
@@ -2917,6 +2995,317 @@ func (v *SuccessfulRequest) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SuccessfulRequest_id:
 			v.Id = new(string)
 			return d.ReadString(schemas.SuccessfulRequest_id, v.Id)
+		}
+		return nil
+	})
+}
+
+// Task Channel Subtype config
+type TaskChannelSubtypeConfig struct {
+
+	// Default Task Outbound config. At least one of contactFlowId or taskTemplateId
+	// must be provided at task creation time; a contact flow is not required when a
+	// task template is supplied.
+	//
+	// This member is required.
+	DefaultOutboundConfig *TaskOutboundConfig
+
+	// Task Outbound Mode
+	//
+	// This member is required.
+	OutboundMode TaskOutboundMode
+
+	// Allocates outbound capacity for the specific channel subtype of this campaign
+	// between multiple active campaigns
+	Capacity *float64
+
+	// The queue for the call. If you specify a queue, the phone displayed for caller
+	// ID is the phone number specified in the queue. If you do not specify a queue,
+	// the queue defined in the contact flow is used. If you do not specify a queue,
+	// you must specify a source phone number.
+	ConnectQueueId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaskChannelSubtypeConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskChannelSubtypeConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskChannelSubtypeConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Capacity != nil {
+		s.WriteFloat64(schemas.TaskChannelSubtypeConfig_capacity, *v.Capacity)
+	}
+	if v.ConnectQueueId != nil {
+		s.WriteString(schemas.TaskChannelSubtypeConfig_connectQueueId, *v.ConnectQueueId)
+	}
+	if v.DefaultOutboundConfig != nil {
+		s.WriteStruct(schemas.TaskChannelSubtypeConfig_defaultOutboundConfig)
+		v.DefaultOutboundConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OutboundMode != nil {
+		serializeTaskOutboundMode(s, schemas.TaskChannelSubtypeConfig_outboundMode, v.OutboundMode)
+	}
+}
+func (v *TaskChannelSubtypeConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskChannelSubtypeConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskChannelSubtypeConfig_capacity:
+			v.Capacity = new(float64)
+			return d.ReadFloat64(schemas.TaskChannelSubtypeConfig_capacity, v.Capacity)
+		case schemas.TaskChannelSubtypeConfig_connectQueueId:
+			v.ConnectQueueId = new(string)
+			return d.ReadString(schemas.TaskChannelSubtypeConfig_connectQueueId, v.ConnectQueueId)
+		case schemas.TaskChannelSubtypeConfig_defaultOutboundConfig:
+			v.DefaultOutboundConfig = &TaskOutboundConfig{}
+			return v.DefaultOutboundConfig.Deserialize(d)
+		case schemas.TaskChannelSubtypeConfig_outboundMode:
+			return deserializeTaskOutboundMode(d, schemas.TaskChannelSubtypeConfig_outboundMode, &v.OutboundMode)
+		}
+		return nil
+	})
+}
+
+// Parameters for the Task Channel Subtype
+type TaskChannelSubtypeParameters struct {
+
+	// The name of the task shown to the agent in CCP.
+	//
+	// This member is required.
+	TaskName *string
+
+	// A custom key-value pair using an attribute map. The attributes are standard
+	// Amazon Connect attributes, and can be accessed in contact flows just like any
+	// other contact attributes.
+	Attributes map[string]string
+
+	// The identifier of the contact flow for the outbound call.
+	ContactFlowId *string
+
+	// The identifier of a Connect contact. Matches Connect's ContactId, which is a
+	// string with no UUID pattern enforced.
+	PreviousContactId *string
+
+	// The identifier of the quick connect used to initiate the task. Mutually
+	// exclusive with contactFlowId/taskTemplateId.
+	QuickConnectId *string
+
+	// References attached to the task, shown in agent CCP.
+	References map[string]TaskReference
+
+	// The identifier of a Connect contact. Matches Connect's ContactId, which is a
+	// string with no UUID pattern enforced.
+	RelatedContactId *string
+
+	// Timestamp with no UTC offset or timezone
+	ScheduledTime *time.Time
+
+	// System-defined segment attributes passed through to StartTaskContact, e.g.
+	// connect:ContactExpiry.
+	SegmentAttributes map[string]SegmentAttributeValue
+
+	// The description of the task shown to the agent in CCP.
+	TaskDescription *string
+
+	// The identifier of the task template.
+	TaskTemplateId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaskChannelSubtypeParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskChannelSubtypeParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskChannelSubtypeParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		serializeAttributes(s, schemas.TaskChannelSubtypeParameters_attributes, v.Attributes)
+	}
+	if v.ContactFlowId != nil {
+		s.WriteString(schemas.TaskChannelSubtypeParameters_contactFlowId, *v.ContactFlowId)
+	}
+	if v.PreviousContactId != nil {
+		s.WriteString(schemas.TaskChannelSubtypeParameters_previousContactId, *v.PreviousContactId)
+	}
+	if v.QuickConnectId != nil {
+		s.WriteString(schemas.TaskChannelSubtypeParameters_quickConnectId, *v.QuickConnectId)
+	}
+	if v.References != nil {
+		serializeTaskReferences(s, schemas.TaskChannelSubtypeParameters_references, v.References)
+	}
+	if v.RelatedContactId != nil {
+		s.WriteString(schemas.TaskChannelSubtypeParameters_relatedContactId, *v.RelatedContactId)
+	}
+	if v.ScheduledTime != nil {
+		s.WriteTime(schemas.TaskChannelSubtypeParameters_scheduledTime, *v.ScheduledTime)
+	}
+	if v.SegmentAttributes != nil {
+		serializeSegmentAttributes(s, schemas.TaskChannelSubtypeParameters_segmentAttributes, v.SegmentAttributes)
+	}
+	if v.TaskDescription != nil {
+		s.WriteString(schemas.TaskChannelSubtypeParameters_taskDescription, *v.TaskDescription)
+	}
+	if v.TaskName != nil {
+		s.WriteString(schemas.TaskChannelSubtypeParameters_taskName, *v.TaskName)
+	}
+	if v.TaskTemplateId != nil {
+		s.WriteString(schemas.TaskChannelSubtypeParameters_taskTemplateId, *v.TaskTemplateId)
+	}
+}
+func (v *TaskChannelSubtypeParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskChannelSubtypeParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskChannelSubtypeParameters_attributes:
+			return deserializeAttributes(d, schemas.TaskChannelSubtypeParameters_attributes, &v.Attributes)
+		case schemas.TaskChannelSubtypeParameters_contactFlowId:
+			v.ContactFlowId = new(string)
+			return d.ReadString(schemas.TaskChannelSubtypeParameters_contactFlowId, v.ContactFlowId)
+		case schemas.TaskChannelSubtypeParameters_previousContactId:
+			v.PreviousContactId = new(string)
+			return d.ReadString(schemas.TaskChannelSubtypeParameters_previousContactId, v.PreviousContactId)
+		case schemas.TaskChannelSubtypeParameters_quickConnectId:
+			v.QuickConnectId = new(string)
+			return d.ReadString(schemas.TaskChannelSubtypeParameters_quickConnectId, v.QuickConnectId)
+		case schemas.TaskChannelSubtypeParameters_references:
+			return deserializeTaskReferences(d, schemas.TaskChannelSubtypeParameters_references, &v.References)
+		case schemas.TaskChannelSubtypeParameters_relatedContactId:
+			v.RelatedContactId = new(string)
+			return d.ReadString(schemas.TaskChannelSubtypeParameters_relatedContactId, v.RelatedContactId)
+		case schemas.TaskChannelSubtypeParameters_scheduledTime:
+			v.ScheduledTime = new(time.Time)
+			return d.ReadTime(schemas.TaskChannelSubtypeParameters_scheduledTime, v.ScheduledTime)
+		case schemas.TaskChannelSubtypeParameters_segmentAttributes:
+			return deserializeSegmentAttributes(d, schemas.TaskChannelSubtypeParameters_segmentAttributes, &v.SegmentAttributes)
+		case schemas.TaskChannelSubtypeParameters_taskDescription:
+			v.TaskDescription = new(string)
+			return d.ReadString(schemas.TaskChannelSubtypeParameters_taskDescription, v.TaskDescription)
+		case schemas.TaskChannelSubtypeParameters_taskName:
+			v.TaskName = new(string)
+			return d.ReadString(schemas.TaskChannelSubtypeParameters_taskName, v.TaskName)
+		case schemas.TaskChannelSubtypeParameters_taskTemplateId:
+			v.TaskTemplateId = new(string)
+			return d.ReadString(schemas.TaskChannelSubtypeParameters_taskTemplateId, v.TaskTemplateId)
+		}
+		return nil
+	})
+}
+
+// Default Task Outbound config. At least one of contactFlowId or taskTemplateId
+// must be provided at task creation time; a contact flow is not required when a
+// task template is supplied.
+type TaskOutboundConfig struct {
+
+	// The identifier of the contact flow for the outbound call.
+	ContactFlowId *string
+
+	// The identifier of the task template.
+	TaskTemplateId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaskOutboundConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskOutboundConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskOutboundConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContactFlowId != nil {
+		s.WriteString(schemas.TaskOutboundConfig_contactFlowId, *v.ContactFlowId)
+	}
+	if v.TaskTemplateId != nil {
+		s.WriteString(schemas.TaskOutboundConfig_taskTemplateId, *v.TaskTemplateId)
+	}
+}
+func (v *TaskOutboundConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskOutboundConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskOutboundConfig_contactFlowId:
+			v.ContactFlowId = new(string)
+			return d.ReadString(schemas.TaskOutboundConfig_contactFlowId, v.ContactFlowId)
+		case schemas.TaskOutboundConfig_taskTemplateId:
+			v.TaskTemplateId = new(string)
+			return d.ReadString(schemas.TaskOutboundConfig_taskTemplateId, v.TaskTemplateId)
+		}
+		return nil
+	})
+}
+
+// Task Outbound Mode
+//
+// The following types satisfy this interface:
+//
+//	TaskOutboundModeMemberAgentless
+type TaskOutboundMode interface {
+	isTaskOutboundMode()
+}
+
+// Agentless config
+type TaskOutboundModeMemberAgentless struct {
+	Value AgentlessConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*TaskOutboundModeMemberAgentless) isTaskOutboundMode() {}
+func (v *TaskOutboundModeMemberAgentless) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskOutboundMode_agentless)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TaskOutboundModeMemberAgentless) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A reference attached to a task
+type TaskReference struct {
+
+	// Reference type
+	//
+	// This member is required.
+	Type ReferenceType
+
+	// Reference value
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaskReference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskReference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskReference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Type != "" {
+		s.WriteString(schemas.TaskReference_type, string(v.Type))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.TaskReference_value, *v.Value)
+	}
+}
+func (v *TaskReference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskReference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskReference_type:
+			var ev string
+			if err := d.ReadString(schemas.TaskReference_type, &ev); err != nil {
+				return err
+			}
+			v.Type = ReferenceType(ev)
+			return nil
+		case schemas.TaskReference_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.TaskReference_value, v.Value)
 		}
 		return nil
 	})
@@ -3574,5 +3963,6 @@ func (*UnknownUnionMember) isPacingStrategy()           {}
 func (*UnknownUnionMember) isRestrictedPeriods()        {}
 func (*UnknownUnionMember) isSmsOutboundMode()          {}
 func (*UnknownUnionMember) isSource()                   {}
+func (*UnknownUnionMember) isTaskOutboundMode()         {}
 func (*UnknownUnionMember) isTelephonyOutboundMode()    {}
 func (*UnknownUnionMember) isWhatsAppOutboundMode()     {}

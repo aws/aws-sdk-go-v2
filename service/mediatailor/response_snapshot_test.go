@@ -3191,6 +3191,17 @@ func TestCheckResponseSnapshot_GetFunction(t *testing.T) {
 			},
 			RunCondition: ptr.String("__RunCondition__"),
 		},
+		DashNodeProcessorConfiguration: &types.DashNodeProcessorConfiguration{
+			Runtime: types.RuntimeType("JSONATA"),
+			Output: map[string]string{
+				"key0": "__Value__",
+			},
+			NodeFilter: []types.DashNodeFilter{
+				types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
+				types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
+			},
+			RunCondition: ptr.String("__RunCondition__"),
+		},
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -3783,6 +3794,17 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					},
 					RunCondition: ptr.String("__RunCondition__"),
 				},
+				DashNodeProcessorConfiguration: &types.DashNodeProcessorConfiguration{
+					Runtime: types.RuntimeType("JSONATA"),
+					Output: map[string]string{
+						"key0": "__Value__",
+					},
+					NodeFilter: []types.DashNodeFilter{
+						types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
+						types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
+					},
+					RunCondition: ptr.String("__RunCondition__"),
+				},
 				Tags: map[string]string{
 					"key0": "__Value__",
 				},
@@ -3901,6 +3923,17 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					TagFilter: []types.HlsTagName{
 						types.HlsTagName("EXT-X-DATERANGE"),
 						types.HlsTagName("EXT-X-DATERANGE"),
+					},
+					RunCondition: ptr.String("__RunCondition__"),
+				},
+				DashNodeProcessorConfiguration: &types.DashNodeProcessorConfiguration{
+					Runtime: types.RuntimeType("JSONATA"),
+					Output: map[string]string{
+						"key0": "__Value__",
+					},
+					NodeFilter: []types.DashNodeFilter{
+						types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
+						types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
 					},
 					RunCondition: ptr.String("__RunCondition__"),
 				},
@@ -4787,6 +4820,17 @@ func TestCheckResponseSnapshot_PutFunction(t *testing.T) {
 			},
 			RunCondition: ptr.String("__RunCondition__"),
 		},
+		DashNodeProcessorConfiguration: &types.DashNodeProcessorConfiguration{
+			Runtime: types.RuntimeType("JSONATA"),
+			Output: map[string]string{
+				"key0": "__Value__",
+			},
+			NodeFilter: []types.DashNodeFilter{
+				types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
+				types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
+			},
+			RunCondition: ptr.String("__RunCondition__"),
+		},
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -4913,6 +4957,17 @@ func TestCheckResponseSnapshot_PutFunction(t *testing.T) {
 			TagFilter: []types.HlsTagName{
 				types.HlsTagName("EXT-X-DATERANGE"),
 				types.HlsTagName("EXT-X-DATERANGE"),
+			},
+			RunCondition: ptr.String("__RunCondition__"),
+		},
+		DashNodeProcessorConfiguration: &types.DashNodeProcessorConfiguration{
+			Runtime: types.RuntimeType("JSONATA"),
+			Output: map[string]string{
+				"key0": "__Value__",
+			},
+			NodeFilter: []types.DashNodeFilter{
+				types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
+				types.DashNodeFilter("EVENT_SCTE_35_BINARY"),
 			},
 			RunCondition: ptr.String("__RunCondition__"),
 		},

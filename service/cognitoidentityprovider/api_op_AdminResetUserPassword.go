@@ -5,6 +5,7 @@ package cognitoidentityprovider
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
@@ -111,6 +112,11 @@ type AdminResetUserPasswordInput struct {
 	// [Connecting API actions to Lambda triggers]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event
 	ClientMetadata map[string]string
 
+	// Set to SUPPRESS to suppress sending the password-reset message. Set to SEND , or
+	// omit this parameter, to send the user a message with a password-reset code. You
+	// can specify only one value.
+	MessageAction types.AdminResetUserPasswordMessageActionType
+
 	noSmithyDocumentSerde
 }
 
@@ -123,6 +129,9 @@ func (v *AdminResetUserPasswordInput) Serialize(s smithy.ShapeSerializer) {
 func (v *AdminResetUserPasswordInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClientMetadata != nil {
 		serializeClientMetadataType(s, schemas.AdminResetUserPasswordRequest_ClientMetadata, v.ClientMetadata)
+	}
+	if v.MessageAction != "" {
+		s.WriteString(schemas.AdminResetUserPasswordRequest_MessageAction, string(v.MessageAction))
 	}
 	if v.UserPoolId != nil {
 		s.WriteString(schemas.AdminResetUserPasswordRequest_UserPoolId, *v.UserPoolId)

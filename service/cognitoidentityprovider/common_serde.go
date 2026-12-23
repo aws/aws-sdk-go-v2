@@ -265,6 +265,26 @@ func serializeLogoutURLsListType(s smithy.ShapeSerializer, schema *smithy.Schema
 	s.CloseList()
 }
 
+func serializeManagedLoginBrandingAssociationListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ManagedLoginBrandingAssociationType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeManagedLoginBrandingsDescriptionListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ManagedLoginBrandingsDescriptionType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeMFAOptionListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.MFAOptionType) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -407,6 +427,16 @@ func serializeSupportedIdentityProvidersListType(s smithy.ShapeSerializer, schem
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeTermsAssociationListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TermsAssociationType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	s.CloseList()
 }
@@ -1151,6 +1181,50 @@ func deserializeLogoutURLsListType(d smithy.ShapeDeserializer, s *smithy.Schema,
 	})
 }
 
+func deserializeManagedLoginBrandingAssociationListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ManagedLoginBrandingAssociationType) error {
+	*v = make([]types.ManagedLoginBrandingAssociationType, 0)
+	var vv types.ManagedLoginBrandingAssociationType
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ManagedLoginBrandingAssociationType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ManagedLoginBrandingAssociationType{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeManagedLoginBrandingsDescriptionListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ManagedLoginBrandingsDescriptionType) error {
+	*v = make([]types.ManagedLoginBrandingsDescriptionType, 0)
+	var vv types.ManagedLoginBrandingsDescriptionType
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ManagedLoginBrandingsDescriptionType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ManagedLoginBrandingsDescriptionType{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeMFAOptionListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.MFAOptionType) error {
 	*v = make([]types.MFAOptionType, 0)
 	var vv types.MFAOptionType
@@ -1488,6 +1562,28 @@ func deserializeSupportedIdentityProvidersListType(d smithy.ShapeDeserializer, s
 		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTermsAssociationListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.TermsAssociationType) error {
+	*v = make([]types.TermsAssociationType, 0)
+	var vv types.TermsAssociationType
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TermsAssociationType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.TermsAssociationType{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 

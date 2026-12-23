@@ -1076,6 +1076,11 @@ type AudioDescription struct {
 	// This member is required.
 	Name *string
 
+	// When set to a non-zero value, input audio channel selection and AAC settings
+	// will be dynamically updated based on the encoding of 'audio mode' found in ARIB
+	// STD B-39 VANC. 0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo.
+	AribDynamicAudioTrack *int32
+
 	// Identifies the DASH roles to assign to this audio output. Applies only when the
 	// audio output is configured for DVB DASH accessibility signaling.
 	AudioDashRoles []DashRoleAudio
@@ -1136,6 +1141,9 @@ func (v *AudioDescription) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AudioDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AribDynamicAudioTrack != nil {
+		s.WriteInt32(schemas.AudioDescription_AribDynamicAudioTrack, *v.AribDynamicAudioTrack)
+	}
 	if v.AudioDashRoles != nil {
 		serialize__listOfDashRoleAudio(s, schemas.AudioDescription_AudioDashRoles, v.AudioDashRoles)
 	}
@@ -1187,6 +1195,9 @@ func (v *AudioDescription) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *AudioDescription) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AudioDescription, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.AudioDescription_AribDynamicAudioTrack:
+			v.AribDynamicAudioTrack = new(int32)
+			return d.ReadInt32(schemas.AudioDescription_AribDynamicAudioTrack, v.AribDynamicAudioTrack)
 		case schemas.AudioDescription_AudioDashRoles:
 			return deserialize__listOfDashRoleAudio(d, schemas.AudioDescription_AudioDashRoles, &v.AudioDashRoles)
 		case schemas.AudioDescription_AudioNormalizationSettings:

@@ -10,11 +10,11 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD
-// policy lets OAuth clients identify themselves to your user pool with an HTTPS
-// URL as their client ID. Amazon Cognito retrieves the client metadata document
-// from that URL and accepts the client only when the URL matches one of the URL
-// patterns in the policy.
+// Creates a Client ID Metadata Document (CIMD) policy for an app client. With a
+// CIMD policy, OAuth clients can identify themselves to your user pool with an
+// HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata
+// document from that URL and accepts the client only when the URL matches one of
+// the URL patterns in the policy.
 //
 // Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 // requests for this API operation. For this operation, you must use IAM
@@ -57,8 +57,10 @@ type CreateCIMDPolicyInput struct {
 	PolicyName *string
 
 	// One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata
-	// document URL only when it matches one of these patterns. Patterns can contain
-	// the * wildcard character.
+	// document URL only when it matches one of these patterns. Each pattern can
+	// contain at most one * wildcard, which must replace a whole domain label or path
+	// segment. For example, https://*.example.com/client.json or
+	// https://client.example.com/cimd/* .
 	//
 	// This member is required.
 	URLPatterns []string
@@ -69,8 +71,11 @@ type CreateCIMDPolicyInput struct {
 	UserPoolId *string
 
 	// The length of time, in seconds, that Amazon Cognito caches a client metadata
-	// document that it retrieved from a URL that matches the policy. The value must be
-	// between 86,400 seconds (one day) and 31,556,952 seconds (one year).
+	// document when the document's Cache-Control header doesn't set a max-age between
+	// one day and one year. When the header sets a max-age in that range, Amazon
+	// Cognito uses the header value instead. The value must be between 86,400 seconds
+	// (one day) and 31,556,952 seconds (one year). If you don't set a value, the
+	// default is 86,400 seconds.
 	CacheDuration *int32
 
 	noSmithyDocumentSerde

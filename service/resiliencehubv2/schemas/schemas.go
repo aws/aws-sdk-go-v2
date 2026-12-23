@@ -151,6 +151,7 @@ var eD23I,
 	eBl9v, eFqOu,
 	eO9Vy, emIj0, e5b6T, erfQn,
 	eMREh, eZHlm,
+	eDkNX, evM9R, eCXuo, esshb, eLOwr, ecJNo,
 	e9luf, esuG5,
 	e4vtH,
 	eWIKK,
@@ -169,7 +170,7 @@ var eD23I,
 	eZT0K, eqqvC, eRXoX, epJ5d,
 	eteJa, eRH5w,
 	eu1NR, eKA5K, eJVo1, eublg,
-	efn58, eWvGP, enS8F, emW2G, eXUsI, epQ4Q, e9NqQ, eyAoo, eiix1, e726e, egBlD, eno2w,
+	efn58, eWvGP, enS8F, emW2G, eXUsI, epQ4Q, e9NqQ, eyAoo, eiix1, e726e, egBlD, eno2w, ea3L5, esVyE,
 	eiOD2, ePhgw,
 	ezR7C, eQQZp, e22FC, e8R1I,
 	eEVjE, eM2vO,
@@ -266,7 +267,7 @@ var eD23I,
 	ez3El, era2t, ekxc9, eSEEi, eI0Ei, eY7VN, eGodK, e1pYb, ehZHS, eRjmd, euTHN, eVs0d,
 	eVYWU, eEgPk,
 	eUSfJ, earY6, eOoxt,
-	eIOZW, e6JLY, eOiBr,
+	eIOZW, e6JLY, eOiBr, emfPO,
 	eT1sK, eMF0N,
 	ei2pX, eVeQZ, ejyxb,
 	eRpaQ, eM3Uy, e9EO1, eO3mq, eRELK,
@@ -463,6 +464,7 @@ var eD23I,
 	efTMk, eGeZA, eJNAw, ekNhr, eZ5wl, eWEWs, eLTwZ,
 	ehGaX, eyze2,
 	eOkKV, eJb8b, ezMF9,
+	eTX4c, ex9n0,
 	eHmEy, emwa2, eLiq7, eYMQQ, eH7Nc,
 	eo5hR, eOSb4, er3Le, e5gY0, eiWGL, e9hRm, ezuZw,
 	e2sQV, eKMr3, eXxDa,
@@ -751,6 +753,7 @@ var iDAXC = n("AssessmentSummary")
 var iBl9v = n("AssessmentSummaryList")
 var iO9Vy = n("AssociatedSystem")
 var iMREh = n("AssociatedSystemList")
+var iDkNX = n("AttributedResource")
 var i9luf = n("AvailabilitySlo")
 var i4vtH = n("AwsAccountId")
 var iWIKK = n("AwsRegion")
@@ -1063,6 +1066,7 @@ var iruzQ = n("TestTemplateVersionId")
 var ifTMk = n("TestTemplateVersionSummary")
 var ihGaX = n("TestTemplateVersionSummaryList")
 var iOkKV = n("ThrottlingException")
+var iTX4c = n("TopAttributedResourceList")
 var iHmEy = n("TopologyType")
 var io5hR = n("UserJourney")
 var i2sQV = n("UserJourneyChanges")
@@ -1245,8 +1249,8 @@ var pUnit = p("Unit")
 var pTimestamp = p("Timestamp")
 var pDouble = p("Double")
 var pInteger = p("Integer")
-var pBoolean = p("Boolean")
 var pLong = p("Long")
+var pBoolean = p("Boolean")
 
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/create-assertion",
@@ -1568,6 +1572,7 @@ var mDAXC = lh(&hDAXC, &sz5Fk, &sIokB, &sefB3, &sul5F, &sBWij, &siYPE, &sbsvz, &
 var mBl9v = l(&sFqOu)
 var mO9Vy = l(&smIj0, &s5b6T, &srfQn)
 var mMREh = l(&sZHlm)
+var mDkNX = l(&svM9R, &sCXuo, &ssshb, &sLOwr, &scJNo)
 var m9luf = l(&ssuG5)
 var mrXRE = l(&sXdI4)
 var mxbrr = l(&sRJHm)
@@ -1582,7 +1587,7 @@ var mdVNO = l(&sqNUE, &sA7sF)
 var mZT0K = l(&sqqvC, &sRXoX, &spJ5d)
 var mteJa = l(&sRH5w)
 var mu1NR = l(&sKA5K, &sJVo1, &sublg)
-var mfn58 = lh(&hfn58, &sWvGP, &snS8F, &smW2G, &sXUsI, &spQ4Q, &s9NqQ, &syAoo, &siix1, &s726e, &sgBlD, &sno2w)
+var mfn58 = lh(&hfn58, &sWvGP, &snS8F, &smW2G, &sXUsI, &spQ4Q, &s9NqQ, &syAoo, &siix1, &s726e, &sgBlD, &sno2w, &sa3L5, &ssVyE)
 var miOD2 = l(&sPhgw)
 var mzR7C = l(&sQQZp, &s22FC, &s8R1I)
 var mEVjE = l(&sM2vO)
@@ -1658,7 +1663,7 @@ var mmNi8 = l(&sUnNO)
 var mz3El = lh(&hz3El, &sra2t, &skxc9, &sSEEi, &sI0Ei, &sY7VN, &sGodK, &s1pYb, &shZHS, &sRjmd, &suTHN, &sVs0d)
 var mVYWU = l(&sEgPk)
 var mUSfJ = l(&sarY6, &sOoxt)
-var mIOZW = l(&s6JLY, &sOiBr)
+var mIOZW = l(&s6JLY, &sOiBr, &smfPO)
 var mT1sK = l(&sMF0N)
 var mi2pX = l(&sVeQZ, &sjyxb)
 var mRpaQ = l(&sM3Uy, &s9EO1, &sO3mq, &sRELK)
@@ -1828,6 +1833,7 @@ var m9Al9 = l(&sme7a, &sENCB, &sg0Fm)
 var mfTMk = l(&sGeZA, &sJNAw, &skNhr, &sZ5wl, &sWEWs, &sLTwZ)
 var mhGaX = l(&syze2)
 var mOkKV = l(&sJb8b, &szMF9)
+var mTX4c = l(&sx9n0)
 var mHmEy = l(&smwa2, &sLiq7, &sYMQQ, &sH7Nc)
 var mo5hR = l(&sOSb4, &sr3Le, &s5gY0, &siWGL, &s9hRm, &szuZw)
 var m2sQV = l(&sKMr3, &sXxDa)
@@ -2008,8 +2014,8 @@ var hDAXC = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	12, 0, 0, 0, 0, 0, 0, 0,
 }}
 var hfn58 = smithy.MemberHash{Seed: 4, Slots: []uint16{
-	0, 0, 3, 0, 0, 11, 10, 1, 0, 4, 0, 2, 0, 0, 0, 0, 0, 8, 0, 7, 0, 0, 0, 9,
-	0, 0, 0, 5, 0, 6, 0, 0,
+	0, 0, 3, 0, 0, 11, 10, 1, 0, 4, 0, 2, 0, 0, 0, 0, 0, 8, 12, 7, 0, 0, 0, 9,
+	0, 0, 0, 5, 13, 6, 0, 0,
 }}
 var hffV4 = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	0, 0, 0, 0, 0, 6, 8, 0, 9, 15, 10, 2, 7, 0, 0, 0, 5, 0, 0, 12, 0, 0, 0, 13,
@@ -2288,6 +2294,12 @@ var s5b6T = f("systemName", &iZYsv, nil, nil, ks, &e5b6T)
 var srfQn = f("userJourneyIds", &iQnED, &mQnED, nil, kL, &erfQn)
 var sMREh = s(&iMREh, &mMREh, nil, kL, &eMREh)
 var sZHlm = f("member", &iO9Vy, &mO9Vy, nil, kT, &eZHlm)
+var sDkNX = s(&iDkNX, &mDkNX, nil, kT, &eDkNX)
+var svM9R = f("identifier", &pString, nil, nil, ks, &evM9R)
+var sCXuo = f("resourceType", &pString, nil, nil, ks, &eCXuo)
+var ssshb = f("awsRegion", &iWIKK, nil, nil, ks, &esshb)
+var sLOwr = f("name", &pString, nil, nil, ks, &eLOwr)
+var scJNo = f("queryCount", &pLong, nil, nil, kl, &ecJNo)
 var s9luf = s(&i9luf, &m9luf, nil, kT, &e9luf)
 var ssuG5 = f("target", &pDouble, nil, nil, kx, &esuG5)
 var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
@@ -2346,6 +2358,8 @@ var siix1 = f("provider", &pString, nil, nil, ks, &eiix1)
 var s726e = f("queryRange", &iRpaQ, &mRpaQ, nil, kT, &e726e)
 var sgBlD = f("criticality", &ibzAt, &mbzAt, nil, ke, &egBlD)
 var sno2w = f("comment", &pString, nil, nil, ks, &eno2w)
+var sa3L5 = f("topAttributedResources", &iTX4c, &mTX4c, nil, kL, &ea3L5)
+var ssVyE = f("attributedResourceCount", &pInteger, nil, nil, ki, &esVyE)
 var siOD2 = s(&iiOD2, &miOD2, nil, kL, &eiOD2)
 var sPhgw = f("member", &ifn58, &mfn58, nil, kT, &ePhgw)
 var szR7C = s(&izR7C, &mzR7C, nil, ke, &ezR7C)
@@ -2693,6 +2707,7 @@ var sOoxt = f("CROSS_ACCOUNT", &pUnit, nil, nil, kT, &eOoxt)
 var sIOZW = s(&iIOZW, &mIOZW, nil, kT, &eIOZW)
 var s6JLY = f("timestamp", &pTimestamp, nil, nil, kt, &e6JLY)
 var sOiBr = f("queryCount", &pLong, nil, nil, kl, &eOiBr)
+var smfPO = f("attributedResourceCount", &pInteger, nil, nil, ki, &emfPO)
 var sT1sK = s(&iT1sK, &mT1sK, nil, kL, &eT1sK)
 var sMF0N = f("member", &iIOZW, &mIOZW, nil, kT, &eMF0N)
 var si2pX = s(&ii2pX, &mi2pX, nil, ke, &ei2pX)
@@ -3510,6 +3525,8 @@ var syze2 = f("member", &ifTMk, &mfTMk, nil, kT, &eyze2)
 var sOkKV = s(&iOkKV, &mOkKV, &t90, kT, &eOkKV)
 var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
 var szMF9 = f("retryAfterSeconds", &pInteger, nil, nil, ki, &ezMF9)
+var sTX4c = s(&iTX4c, &mTX4c, nil, kL, &eTX4c)
+var sx9n0 = f("member", &iDkNX, &mDkNX, nil, kT, &ex9n0)
 var sHmEy = s(&iHmEy, &mHmEy, nil, ke, &eHmEy)
 var smwa2 = f("CONTAINMENT", &pUnit, nil, nil, kT, &emwa2)
 var sLiq7 = f("DATA_FLOW", &pUnit, nil, nil, kT, &eLiq7)
@@ -4460,6 +4477,13 @@ var AssociatedSystem_userJourneyIds = &srfQn
 var _AssociatedSystemList = &sMREh
 var _AssociatedSystemList_member = &sZHlm
 
+var AttributedResource = &sDkNX
+var AttributedResource_identifier = &svM9R
+var AttributedResource_resourceType = &sCXuo
+var AttributedResource_awsRegion = &ssshb
+var AttributedResource_name = &sLOwr
+var AttributedResource_queryCount = &scJNo
+
 var AvailabilitySlo = &s9luf
 var AvailabilitySlo_target = &ssuG5
 
@@ -4536,6 +4560,8 @@ var DependencySummary_provider = &siix1
 var DependencySummary_queryRange = &s726e
 var DependencySummary_criticality = &sgBlD
 var DependencySummary_comment = &sno2w
+var DependencySummary_topAttributedResources = &sa3L5
+var DependencySummary_attributedResourceCount = &ssVyE
 
 var _DependencySummaryList = &siOD2
 var _DependencySummaryList_member = &sPhgw
@@ -4980,6 +5006,7 @@ var PolicyValueSource_CROSS_ACCOUNT = &sOoxt
 var QueryDataPoint = &sIOZW
 var QueryDataPoint_timestamp = &s6JLY
 var QueryDataPoint_queryCount = &sOiBr
+var QueryDataPoint_attributedResourceCount = &smfPO
 
 var _QueryDataPointList = &sT1sK
 var _QueryDataPointList_member = &sMF0N
@@ -5993,6 +6020,9 @@ var _TestTemplateVersionSummaryList_member = &syze2
 var ThrottlingException = &sOkKV
 var ThrottlingException_message = &sJb8b
 var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _TopAttributedResourceList = &sTX4c
+var _TopAttributedResourceList_member = &sx9n0
 
 var TopologyType = &sHmEy
 var TopologyType_CONTAINMENT = &smwa2

@@ -1751,6 +1751,88 @@ func (v *DashConfigurationForPut) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// Contains the settings that control how a DASH_NODE_PROCESSOR function evaluates
+// nodes, including the runtime, node filter, optional run condition, and output
+// expressions.
+type DashNodeProcessorConfiguration struct {
+
+	// A list of DASH node types used as the node filter for function evaluation.
+	// Currently supported values:
+	//
+	//   - EVENT_SCTE_35_BINARY matches Event nodes in an EventStream whose schemeIdUri
+	//   is urn:scte:scte35:2014:xml+bin .
+	//
+	//   - EVENT_SCTE_35_SPLICE_INFO matches Event nodes in an EventStream whose
+	//   schemeIdUri is urn:scte:scte35:2013:xml .
+	//
+	// This member is required.
+	NodeFilter []DashNodeFilter
+
+	// The expression language used to evaluate expressions in the function
+	// configuration. The only supported value is JSONATA .
+	//
+	// This member is required.
+	Runtime RuntimeType
+
+	// A map of output bindings that MediaTailor evaluates for each DASH node that
+	// matches NodeFilter and, when specified, passes RunCondition . The required node
+	// binding must return exactly one node action: $updateNode , $removeNode , or
+	// $passthroughNode . Optional player_params.<name> bindings write strings,
+	// numbers, or booleans that persist for the player session. Optional temp.<name>
+	// bindings hold any JSON value for the current invocation and are not persisted.
+	// For more information about expression syntax, see [JSONata expression reference]in the MediaTailor User Guide.
+	//
+	// [JSONata expression reference]: https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-jsonata.html
+	Output map[string]string
+
+	// JSONata expression that must evaluate to true for the processor to run.
+	RunCondition *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DashNodeProcessorConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DashNodeProcessorConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DashNodeProcessorConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NodeFilter != nil {
+		serializeDashNodeFilterList(s, schemas.DashNodeProcessorConfiguration_NodeFilter, v.NodeFilter)
+	}
+	if v.Output != nil {
+		serialize__mapOf__string(s, schemas.DashNodeProcessorConfiguration_Output, v.Output)
+	}
+	if v.RunCondition != nil {
+		s.WriteString(schemas.DashNodeProcessorConfiguration_RunCondition, *v.RunCondition)
+	}
+	if v.Runtime != "" {
+		s.WriteString(schemas.DashNodeProcessorConfiguration_Runtime, string(v.Runtime))
+	}
+}
+func (v *DashNodeProcessorConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DashNodeProcessorConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DashNodeProcessorConfiguration_NodeFilter:
+			return deserializeDashNodeFilterList(d, schemas.DashNodeProcessorConfiguration_NodeFilter, &v.NodeFilter)
+		case schemas.DashNodeProcessorConfiguration_Output:
+			return deserialize__mapOf__string(d, schemas.DashNodeProcessorConfiguration_Output, &v.Output)
+		case schemas.DashNodeProcessorConfiguration_RunCondition:
+			v.RunCondition = new(string)
+			return d.ReadString(schemas.DashNodeProcessorConfiguration_RunCondition, v.RunCondition)
+		case schemas.DashNodeProcessorConfiguration_Runtime:
+			var ev string
+			if err := d.ReadString(schemas.DashNodeProcessorConfiguration_Runtime, &ev); err != nil {
+				return err
+			}
+			v.Runtime = RuntimeType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Dash manifest configuration parameters.
 type DashPlaylistSettings struct {
 
@@ -1881,6 +1963,10 @@ type Function struct {
 	// The configuration for a CUSTOM_OUTPUT function.
 	CustomOutputConfiguration *CustomOutputConfiguration
 
+	// Provides the saved DASH node processor settings for this item in the
+	// ListFunctions response.
+	DashNodeProcessorConfiguration *DashNodeProcessorConfiguration
+
 	// A description of the function.
 	Description *string
 
@@ -1931,6 +2017,11 @@ func (v *Function) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CustomOutputConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.DashNodeProcessorConfiguration != nil {
+		s.WriteStruct(schemas.Function_DashNodeProcessorConfiguration)
+		v.DashNodeProcessorConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.Function_Description, *v.Description)
 	}
@@ -1979,6 +2070,9 @@ func (v *Function) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Function_CustomOutputConfiguration:
 			v.CustomOutputConfiguration = &CustomOutputConfiguration{}
 			return v.CustomOutputConfiguration.Deserialize(d)
+		case schemas.Function_DashNodeProcessorConfiguration:
+			v.DashNodeProcessorConfiguration = &DashNodeProcessorConfiguration{}
+			return v.DashNodeProcessorConfiguration.Deserialize(d)
 		case schemas.Function_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.Function_Description, v.Description)

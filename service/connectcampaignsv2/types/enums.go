@@ -232,6 +232,7 @@ const (
 	EventTypeCampaignOrchestration   EventType = "Campaign-Orchestration"
 	EventTypeCampaignWhatsApp        EventType = "Campaign-WhatsApp"
 	EventTypeCampaignWebNotification EventType = "Campaign-WebNotification"
+	EventTypeCampaignTask            EventType = "Campaign-Task"
 )
 
 // Values returns all known values for EventType. Note that this can be expanded
@@ -246,6 +247,7 @@ func (EventType) Values() []EventType {
 		"Campaign-Orchestration",
 		"Campaign-WhatsApp",
 		"Campaign-WebNotification",
+		"Campaign-Task",
 	}
 }
 
@@ -470,5 +472,30 @@ func (ProfileOutboundRequestFailureCode) Values() []ProfileOutboundRequestFailur
 		"Conflict",
 		"RequestThrottled",
 		"InvalidInput",
+	}
+}
+
+type ReferenceType string
+
+// Enum values for ReferenceType
+const (
+	ReferenceTypeUrl    ReferenceType = "URL"
+	ReferenceTypeNumber ReferenceType = "NUMBER"
+	ReferenceTypeString ReferenceType = "STRING"
+	ReferenceTypeDate   ReferenceType = "DATE"
+	ReferenceTypeEmail  ReferenceType = "EMAIL"
+)
+
+// Values returns all known values for ReferenceType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReferenceType) Values() []ReferenceType {
+	return []ReferenceType{
+		"URL",
+		"NUMBER",
+		"STRING",
+		"DATE",
+		"EMAIL",
 	}
 }

@@ -258,6 +258,14 @@ func serializeBeaconEventTypeList(s smithy.ShapeSerializer, schema *smithy.Schem
 	s.CloseList()
 }
 
+func serializeDashNodeFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DashNodeFilter) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeHttpPackageConfigurations(s smithy.ShapeSerializer, schema *smithy.Schema, v []HttpPackageConfiguration) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -895,6 +903,27 @@ func deserializeBeaconEventTypeList(d smithy.ShapeDeserializer, s *smithy.Schema
 		}
 
 		*v = append(*v, BeaconEventType(vv))
+		return nil
+	})
+}
+
+func deserializeDashNodeFilterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DashNodeFilter) error {
+	*v = make([]DashNodeFilter, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DashNodeFilter
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, DashNodeFilter(vv))
 		return nil
 	})
 }

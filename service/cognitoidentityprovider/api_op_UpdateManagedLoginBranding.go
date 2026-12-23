@@ -63,6 +63,11 @@ type UpdateManagedLoginBrandingInput struct {
 	// The ID of the managed login branding style that you want to update.
 	ManagedLoginBrandingId *string
 
+	// The new friendly name that you want to apply to the requested branding style.
+	// Amazon Cognito returns this name in responses and displays it in the branding
+	// editor.
+	ManagedLoginBrandingName *string
+
 	// A JSON file, encoded as a Document type, with the the settings that you want to
 	// apply to your style.
 	//
@@ -107,6 +112,9 @@ func (v *UpdateManagedLoginBrandingInput) SerializeMembers(s smithy.ShapeSeriali
 	}
 	if v.ManagedLoginBrandingId != nil {
 		s.WriteString(schemas.UpdateManagedLoginBrandingRequest_ManagedLoginBrandingId, *v.ManagedLoginBrandingId)
+	}
+	if v.ManagedLoginBrandingName != nil {
+		s.WriteString(schemas.UpdateManagedLoginBrandingRequest_ManagedLoginBrandingName, *v.ManagedLoginBrandingName)
 	}
 	if v.Settings != nil {
 		s.WriteDocument(schemas.UpdateManagedLoginBrandingRequest_Settings, &smithydocument.Opaque{Value: v.Settings})

@@ -950,6 +950,7 @@ func TestCheckRequestSnapshot_AdminResetUserPassword(t *testing.T) {
 		ClientMetadata: map[string]string{
 			"key0": "__Value__",
 		},
+		MessageAction: types.AdminResetUserPasswordMessageActionType("SEND"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1299,6 +1300,35 @@ func TestCheckRequestSnapshot_AdminUserGlobalSignOut(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_AssociateManagedLoginBranding(t *testing.T) {
+	input := &AssociateManagedLoginBrandingInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		ClientId:               ptr.String("__ClientId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateManagedLoginBranding(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateManagedLoginBranding"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_AssociateSoftwareToken(t *testing.T) {
 	input := &AssociateSoftwareTokenInput{
 		AccessToken: ptr.String("__AccessToken__"),
@@ -1323,6 +1353,35 @@ func TestCheckRequestSnapshot_AssociateSoftwareToken(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateSoftwareToken"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_AssociateTerms(t *testing.T) {
+	input := &AssociateTermsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		TermsId:    ptr.String("__TermsId__"),
+		ClientId:   ptr.String("__ClientId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateTerms(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateTerms"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1639,6 +1698,7 @@ func TestCheckRequestSnapshot_CreateManagedLoginBranding(t *testing.T) {
 	input := &CreateManagedLoginBrandingInput{
 		UserPoolId:               ptr.String("__UserPoolId__"),
 		ClientId:                 ptr.String("__ClientId__"),
+		ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 		UseCognitoProvidedValues: true,
 		Settings:                 document.NewLazyDocument("__Document__"),
 		Assets: []types.AssetType{
@@ -2925,6 +2985,64 @@ func TestCheckRequestSnapshot_DescribeUserPoolDomain(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DisassociateManagedLoginBranding(t *testing.T) {
+	input := &DisassociateManagedLoginBrandingInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		ClientId:               ptr.String("__ClientId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateManagedLoginBranding(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateManagedLoginBranding"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DisassociateTerms(t *testing.T) {
+	input := &DisassociateTermsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		TermsId:    ptr.String("__TermsId__"),
+		ClientId:   ptr.String("__ClientId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateTerms(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateTerms"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ForgetDevice(t *testing.T) {
 	input := &ForgetDeviceInput{
 		AccessToken: ptr.String("__AccessToken__"),
@@ -3742,6 +3860,65 @@ func TestCheckRequestSnapshot_ListIdentityProviders(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListManagedLoginBrandingAssociations(t *testing.T) {
+	input := &ListManagedLoginBrandingAssociationsInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		MaxResults:             ptr.Int32(1),
+		NextToken:              ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListManagedLoginBrandingAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListManagedLoginBrandingAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListManagedLoginBrandings(t *testing.T) {
+	input := &ListManagedLoginBrandingsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListManagedLoginBrandings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListManagedLoginBrandings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListPointInTimeRecoveries(t *testing.T) {
 	input := &ListPointInTimeRecoveriesInput{
 		UserPoolId: ptr.String("__UserPoolId__"),
@@ -3852,6 +4029,36 @@ func TestCheckRequestSnapshot_ListTerms(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTerms"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListTermsAssociations(t *testing.T) {
+	input := &ListTermsAssociationsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		TermsId:    ptr.String("__TermsId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTermsAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTermsAssociations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5060,6 +5267,7 @@ func TestCheckRequestSnapshot_UpdateManagedLoginBranding(t *testing.T) {
 	input := &UpdateManagedLoginBrandingInput{
 		UserPoolId:               ptr.String("__UserPoolId__"),
 		ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+		ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 		UseCognitoProvidedValues: true,
 		Settings:                 document.NewLazyDocument("__Document__"),
 		Assets: []types.AssetType{
@@ -6386,6 +6594,7 @@ func TestUpdateRequestSnapshot_AdminResetUserPassword(t *testing.T) {
 		ClientMetadata: map[string]string{
 			"key0": "__Value__",
 		},
+		MessageAction: types.AdminResetUserPasswordMessageActionType("SEND"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6735,6 +6944,35 @@ func TestUpdateRequestSnapshot_AdminUserGlobalSignOut(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_AssociateManagedLoginBranding(t *testing.T) {
+	input := &AssociateManagedLoginBrandingInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		ClientId:               ptr.String("__ClientId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateManagedLoginBranding(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateManagedLoginBranding"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_AssociateSoftwareToken(t *testing.T) {
 	input := &AssociateSoftwareTokenInput{
 		AccessToken: ptr.String("__AccessToken__"),
@@ -6759,6 +6997,35 @@ func TestUpdateRequestSnapshot_AssociateSoftwareToken(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateSoftwareToken"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_AssociateTerms(t *testing.T) {
+	input := &AssociateTermsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		TermsId:    ptr.String("__TermsId__"),
+		ClientId:   ptr.String("__ClientId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateTerms(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateTerms"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7075,6 +7342,7 @@ func TestUpdateRequestSnapshot_CreateManagedLoginBranding(t *testing.T) {
 	input := &CreateManagedLoginBrandingInput{
 		UserPoolId:               ptr.String("__UserPoolId__"),
 		ClientId:                 ptr.String("__ClientId__"),
+		ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 		UseCognitoProvidedValues: true,
 		Settings:                 document.NewLazyDocument("__Document__"),
 		Assets: []types.AssetType{
@@ -8361,6 +8629,64 @@ func TestUpdateRequestSnapshot_DescribeUserPoolDomain(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DisassociateManagedLoginBranding(t *testing.T) {
+	input := &DisassociateManagedLoginBrandingInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		ClientId:               ptr.String("__ClientId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateManagedLoginBranding(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateManagedLoginBranding"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DisassociateTerms(t *testing.T) {
+	input := &DisassociateTermsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		TermsId:    ptr.String("__TermsId__"),
+		ClientId:   ptr.String("__ClientId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateTerms(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateTerms"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ForgetDevice(t *testing.T) {
 	input := &ForgetDeviceInput{
 		AccessToken: ptr.String("__AccessToken__"),
@@ -9178,6 +9504,65 @@ func TestUpdateRequestSnapshot_ListIdentityProviders(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListManagedLoginBrandingAssociations(t *testing.T) {
+	input := &ListManagedLoginBrandingAssociationsInput{
+		UserPoolId:             ptr.String("__UserPoolId__"),
+		ManagedLoginBrandingId: ptr.String("__ManagedLoginBrandingId__"),
+		MaxResults:             ptr.Int32(1),
+		NextToken:              ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListManagedLoginBrandingAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListManagedLoginBrandingAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListManagedLoginBrandings(t *testing.T) {
+	input := &ListManagedLoginBrandingsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListManagedLoginBrandings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListManagedLoginBrandings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListPointInTimeRecoveries(t *testing.T) {
 	input := &ListPointInTimeRecoveriesInput{
 		UserPoolId: ptr.String("__UserPoolId__"),
@@ -9288,6 +9673,36 @@ func TestUpdateRequestSnapshot_ListTerms(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTerms"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListTermsAssociations(t *testing.T) {
+	input := &ListTermsAssociationsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		TermsId:    ptr.String("__TermsId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTermsAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTermsAssociations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -10496,6 +10911,7 @@ func TestUpdateRequestSnapshot_UpdateManagedLoginBranding(t *testing.T) {
 	input := &UpdateManagedLoginBrandingInput{
 		UserPoolId:               ptr.String("__UserPoolId__"),
 		ManagedLoginBrandingId:   ptr.String("__ManagedLoginBrandingId__"),
+		ManagedLoginBrandingName: ptr.String("__ManagedLoginBrandingName__"),
 		UseCognitoProvidedValues: true,
 		Settings:                 document.NewLazyDocument("__Document__"),
 		Assets: []types.AssetType{

@@ -14,9 +14,10 @@ import (
 // between the default limit and your account-level maximum limit in Service
 // Quotas.
 //
-// Managed login user pools don't support adjustments to the UserAuthentication or
-// UserFederation categories. To increase these limits, submit a Service Quotas
-// increase request.
+// If you use managed login user pools, submit an Amazon Web Services Support case
+// and receive Amazon Cognito approval before you adjust the UserAuthentication or
+// UserFederation categories. Without approval, adjustments succeed but don't apply
+// to managed login.
 //
 // Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 // requests for this API operation. For this operation, you must use IAM

@@ -10,8 +10,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Changes the cache state of a client metadata document URL for a client ID
-// metadata document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve
+// Changes the cache state of a client metadata document URL for a Client ID
+// Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve
 // the client metadata document again, or invalidate it to remove the cached
 // document.
 //
@@ -45,8 +45,12 @@ func (c *Client) UpdateClientMetadataURLState(ctx context.Context, params *Updat
 
 type UpdateClientMetadataURLStateInput struct {
 
-	// The action to take on the cached client metadata document. REFRESH retrieves
-	// the document from the URL again. INVALIDATE removes the cached document.
+	// The action to take on the cached client metadata document. Valid values are as
+	// follows:
+	//
+	//   - REFRESH : Retrieve the document from the URL again.
+	//
+	//   - INVALIDATE : Remove the cached document.
 	//
 	// This member is required.
 	Action types.CIMDCacheActionType

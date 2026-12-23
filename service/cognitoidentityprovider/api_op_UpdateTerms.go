@@ -25,6 +25,10 @@ import (
 //
 // For more information, see [Terms documents].
 //
+// You can't rename terms documents that more than one app client displays. To
+// give an app client terms documents with a different name, assign it another set
+// of documents with . To change where the current documents point, update Links .
+//
 // Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 // requests for this API operation. For this operation, you must use IAM
 // credentials to authorize requests, and you must grant yourself the corresponding
@@ -78,7 +82,8 @@ type UpdateTermsInput struct {
 	// "https://terms.example.com/es" .
 	Links map[string]string
 
-	// The new name that you want to apply to the requested terms documents.
+	// The new name that you want to apply to the requested terms documents. You can't
+	// rename terms documents that more than one app client displays.
 	TermsName *string
 
 	// This parameter is reserved for future use and currently accepts only one value.

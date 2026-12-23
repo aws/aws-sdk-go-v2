@@ -11,6 +11,10 @@ import (
 
 // Deletes a specific client secret from a user pool app client. You cannot delete
 // the last remaining secret for an app client.
+//
+// When you delete the secret that the app client had when you created it,
+// DescribeUserPoolClient and UpdateUserPoolClient no longer return ClientSecret
+// for the app client.
 func (c *Client) DeleteUserPoolClientSecret(ctx context.Context, params *DeleteUserPoolClientSecretInput, optFns ...func(*Options)) (*DeleteUserPoolClientSecretOutput, error) {
 	if params == nil {
 		params = &DeleteUserPoolClientSecretInput{}

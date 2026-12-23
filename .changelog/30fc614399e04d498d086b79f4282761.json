@@ -1,0 +1,8 @@
+{
+    "id": "30fc6143-99e0-4d49-8d08-6b79f4282761",
+    "type": "feature",
+    "description": "Adds new instance types to the InstanceType enum. T9g are burstable general-purpose instances. I9g and I9ge are storage-optimized and X9g and X9gd are memory-optimized. G7, Trn3, and P7 are accelerated computing instances. All are built on the AWS Nitro System.",
+    "modules": [
+        "service/ec2"
+    ]
+}

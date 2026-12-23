@@ -11,6 +11,10 @@ import (
 
 // Deletes a user pool app client. After you delete an app client, users can no
 // longer sign in to the associated application.
+//
+// Deleting an app client doesn't delete the managed login branding style or the
+// terms documents that the app client displayed. Those resources remain in your
+// user pool, and you can assign them to other app clients or delete them.
 func (c *Client) DeleteUserPoolClient(ctx context.Context, params *DeleteUserPoolClientInput, optFns ...func(*Options)) (*DeleteUserPoolClientOutput, error) {
 	if params == nil {
 		params = &DeleteUserPoolClientInput{}

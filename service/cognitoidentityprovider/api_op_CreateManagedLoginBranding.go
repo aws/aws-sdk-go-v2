@@ -12,9 +12,12 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Creates a new set of branding settings for a user pool style and associates it
-// with an app client. This operation is the programmatic option for the creation
-// of a new style in the branding editor.
+// Creates a new set of branding settings for a user pool style in Amazon Cognito.
+// This operation programmatically creates a new style in the branding editor.
+//
+// To assign the new style to an app client immediately, provide a ClientId . To
+// create a style that you want to assign to app clients later, omit ClientId and
+// then assign the style with .
 //
 // Provides values for UI customization in a Settings JSON object and image files
 // in an Assets array. To send the JSON object Document type parameter in Settings
@@ -59,12 +62,6 @@ func (c *Client) CreateManagedLoginBranding(ctx context.Context, params *CreateM
 
 type CreateManagedLoginBrandingInput struct {
 
-	// The app client that you want to create the branding style for. Each style is
-	// linked to an app client until you delete it.
-	//
-	// This member is required.
-	ClientId *string
-
 	// The ID of the user pool where you want to create a new branding style.
 	//
 	// This member is required.
@@ -74,6 +71,18 @@ type CreateManagedLoginBrandingInput struct {
 	// logos, and icons. Each object must also indicate whether it is for dark mode,
 	// light mode, or browser-adaptive mode.
 	Assets []types.AssetType
+
+	// The app client that you want to display the new branding style. Must be an app
+	// client in the requested user pool.
+	//
+	// When you omit this parameter, Amazon Cognito creates the style without an app
+	// client. Assign it to app clients later with .
+	ClientId *string
+
+	// A friendly name that identifies the new branding style in responses and in the
+	// branding editor. When you reuse a style across app clients, a name tells you
+	// what the style is for.
+	ManagedLoginBrandingName *string
 
 	// A JSON file, encoded as a Document type, with the the settings that you want to
 	// apply to your style.
@@ -114,6 +123,9 @@ func (v *CreateManagedLoginBrandingInput) SerializeMembers(s smithy.ShapeSeriali
 	}
 	if v.ClientId != nil {
 		s.WriteString(schemas.CreateManagedLoginBrandingRequest_ClientId, *v.ClientId)
+	}
+	if v.ManagedLoginBrandingName != nil {
+		s.WriteString(schemas.CreateManagedLoginBrandingRequest_ManagedLoginBrandingName, *v.ManagedLoginBrandingName)
 	}
 	if v.Settings != nil {
 		s.WriteDocument(schemas.CreateManagedLoginBrandingRequest_Settings, &smithydocument.Opaque{Value: v.Settings})

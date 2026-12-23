@@ -102,9 +102,9 @@ var eQ6MD,
 	eOgN2,
 	eg0Uk, e1mZ8,
 	erPFv,
-	edCrZ, esjwn, eWm6v, e5ZK2, eJw4k,
+	edCrZ, esjwn, eWm6v, e5ZK2, eJw4k, eTpsy,
 	eAKhT, eHcAR,
-	ecPkr, etNPW, eyLxt, eRzv1, eSEWr,
+	ecPkr, etNPW, eyLxt, eRzv1, eSEWr, eM1D6,
 	eMQq9,
 	eh1Cf, evxlP, esJKJ, e3eas,
 	efPWv, eiqWO,
@@ -117,6 +117,7 @@ var eQ6MD,
 	erXRE, eXdI4, e8lf7,
 	eh4SW,
 	e5ujT,
+	eHdif,
 	e2jkZ, eUHY0, eW5Xx,
 	eN0pq, e9Nq0,
 	ePIfm, eeQep, etAtw,
@@ -196,6 +197,10 @@ var eQ6MD,
 	eayUb, efcG7,
 	eBcnb, eDi30,
 	e5V0Q,
+	edHIU,
+	efVJe,
+	eOAGT,
+	edMLx,
 	evunP, ezfzD, ek1JG,
 	eSKP7, eKGSa, enmvW, ePF1g,
 	eNvCg, eaT3N,
@@ -203,6 +208,9 @@ var eQ6MD,
 	erLjN, eNpUv,
 	eXj6s,
 	e70CE, epxvJ, e4Z8c, eAFAO,
+	eH2fj,
+	eKzPM, eTNJh, eLYjk,
+	e4Hya, eem2E, eHJgJ, eTI35,
 	eYtqx,
 	e0a0b, eqpX5, eENDs,
 	em8VT,
@@ -224,6 +232,15 @@ var eQ6MD,
 	e3suJ, eKVhH, eC7qN,
 	eH8rv,
 	edN49,
+	eZEgK, eKhbM, ekebh, eWXow, eYJae,
+	e7lg1, eqO6j, eIpby, eCh09, eenIV, eXBtt, eAnt8, exuuo, eDHvN, eH0pT, eJCWw, eJBQv,
+	ek0Na,
+	eeRIR,
+	emouf, eg9AT, eF1Iy,
+	ezl0p, eJ1ue,
+	elxvx, e9gt5, eEyrQ,
+	eOmPF, e8fAC, ePdkH,
+	e1hpu,
 	ecYRz, eimgl, eHeCU, ePZ47, er7XH,
 	e9MMW, eV1kZ, eCvya, eXflR, eg6M2, euqvE,
 	esfm4, eYWVi, eG5ia, eMR8y, edWz0,
@@ -372,6 +389,7 @@ var iri0g = n("CommunicationTimeConfigType")
 var irXRE = n("ConflictException")
 var ih4SW = n("ConnectionStartPoint")
 var i5ujT = n("ContactFlowId")
+var iHdif = n("ContactId")
 var i2jkZ = n("CustomerProfilesIntegrationConfig")
 var iN0pq = n("CustomerProfilesIntegrationIdentifier")
 var iPIfm = n("CustomerProfilesIntegrationSummary")
@@ -451,6 +469,10 @@ var iJ8pp = n("QConnectIntegrationConfig")
 var iayUb = n("QConnectIntegrationIdentifier")
 var iBcnb = n("QConnectIntegrationSummary")
 var i5V0Q = n("QueueId")
+var idHIU = n("QuickConnectId")
+var ifVJe = n("ReferenceName")
+var iOAGT = n("ReferenceType")
+var idMLx = n("ReferenceValue")
 var ivunP = n("ResourceNotFoundException")
 var iSKP7 = n("RestrictedPeriod")
 var iNvCg = n("RestrictedPeriodList")
@@ -458,6 +480,9 @@ var iNuPO = n("RestrictedPeriodName")
 var irLjN = n("RestrictedPeriods")
 var iXj6s = n("RingTimeout")
 var i70CE = n("Schedule")
+var iH2fj = n("SegmentAttributeName")
+var iKzPM = n("SegmentAttributes")
+var i4Hya = n("SegmentAttributeValue")
 var iYtqx = n("ServiceLinkedRoleArn")
 var i0a0b = n("ServiceQuotaExceededException")
 var im8VT = n("SessionId")
@@ -479,6 +504,15 @@ var iB7IJ = n("TagKeyList")
 var i3suJ = n("TagMap")
 var iH8rv = n("TagValue")
 var idN49 = n("TargetRate")
+var iZEgK = n("TaskChannelSubtypeConfig")
+var i7lg1 = n("TaskChannelSubtypeParameters")
+var ik0Na = n("TaskDescription")
+var ieRIR = n("TaskName")
+var imouf = n("TaskOutboundConfig")
+var izl0p = n("TaskOutboundMode")
+var ilxvx = n("TaskReference")
+var iOmPF = n("TaskReferences")
+var i1hpu = n("TaskTemplateId")
 var icYRz = n("TelephonyChannelSubtypeConfig")
 var i9MMW = n("TelephonyChannelSubtypeParameters")
 var isfm4 = n("TelephonyOutboundConfig")
@@ -694,9 +728,9 @@ var mluue = l(&siyxN)
 var mQ7Et = lh(&hQ7Et, &srVZR, &sp2LE, &sAiBU, &sGxIM, &sR5AQ, &sQnED, &snIpH, &sRir0, &sqAkh, &sWgvu)
 var mGzwV = l(&sSKv9)
 var mg0Uk = l(&s1mZ8)
-var mdCrZ = l(&ssjwn, &sWm6v, &s5ZK2, &sJw4k)
+var mdCrZ = l(&ssjwn, &sWm6v, &s5ZK2, &sJw4k, &sTpsy)
 var mAKhT = l(&sHcAR)
-var mcPkr = l(&stNPW, &syLxt, &sRzv1, &sSEWr)
+var mcPkr = l(&stNPW, &syLxt, &sRzv1, &sSEWr, &sM1D6)
 var mh1Cf = l(&svxlP, &ssJKJ, &s3eas)
 var mfPWv = l(&siqWO)
 var mI8CM = l(&sg05Z)
@@ -756,6 +790,8 @@ var mSKP7 = l(&sKGSa, &snmvW, &sPF1g)
 var mNvCg = l(&saT3N)
 var mrLjN = l(&sNpUv)
 var m70CE = l(&spxvJ, &s4Z8c, &sAFAO)
+var mKzPM = l(&sTNJh, &sLYjk)
+var m4Hya = l(&sem2E, &sHJgJ, &sTI35)
 var m0a0b = l(&sqpX5, &sENDs)
 var m36lQ = l(&sJQsN, &syb1S, &snhUx)
 var mFBVC = l(&s6E6l, &sZ74m, &sdYeB, &sjdg2)
@@ -770,6 +806,12 @@ var muZkK = l(&sk0Pg, &scF9D)
 var mDppf = l(&sObmJ)
 var mB7IJ = l(&suv5f)
 var m3suJ = l(&sKVhH, &sC7qN)
+var mZEgK = l(&sKhbM, &skebh, &sWXow, &sYJae)
+var m7lg1 = lh(&h7lg1, &sqO6j, &sIpby, &sCh09, &senIV, &sXBtt, &sAnt8, &sxuuo, &sDHvN, &sH0pT, &sJCWw, &sJBQv)
+var mmouf = l(&sg9AT, &sF1Iy)
+var mzl0p = l(&sJ1ue)
+var mlxvx = l(&s9gt5, &sEyrQ)
+var mOmPF = l(&s8fAC, &sPdkH)
 var mcYRz = l(&simgl, &sHeCU, &sPZ47, &sr7XH)
 var m9MMW = l(&sV1kZ, &sCvya, &sXflR, &sg6M2, &suqvE)
 var msfm4 = l(&sYWVi, &sG5ia, &sMR8y, &sdWz0)
@@ -843,6 +885,10 @@ var hdXlC = smithy.MemberHash{Seed: 2, Slots: []uint16{
 var hQ7Et = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	2, 9, 0, 3, 4, 0, 0, 10, 0, 8, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 6, 0, 0, 0,
 	0, 0, 0, 0, 0, 7, 0, 0,
+}}
+var h7lg1 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 4, 0, 3, 2, 0, 8, 0, 0, 0, 0, 7, 0, 0, 11, 0, 0, 9, 0, 6, 1, 0,
+	0, 0, 10, 0, 0, 5, 0, 0,
 }}
 var hiurF = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 6, 0, 1, 2, 0, 0, 0, 0, 8, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 4, 0, 11, 0,
@@ -956,6 +1002,7 @@ var ssjwn = f("telephony", &icYRz, &mcYRz, nil, kT, &esjwn)
 var sWm6v = f("sms", &i36lQ, &m36lQ, nil, kT, &eWm6v)
 var s5ZK2 = f("email", &iPszk, &mPszk, nil, kT, &e5ZK2)
 var sJw4k = f("whatsApp", &iASn2, &mASn2, nil, kT, &eJw4k)
+var sTpsy = f("task", &iZEgK, &mZEgK, nil, kT, &eTpsy)
 var sAKhT = s(&iAKhT, &mAKhT, nil, kL, &eAKhT)
 var sHcAR = f("member", &irPFv, nil, nil, ks, &eHcAR)
 var scPkr = s(&icPkr, &mcPkr, nil, kU, &ecPkr)
@@ -963,6 +1010,7 @@ var stNPW = f("telephony", &i9MMW, &m9MMW, nil, kT, &etNPW)
 var syLxt = f("sms", &iFBVC, &mFBVC, nil, kT, &eyLxt)
 var sRzv1 = f("email", &ioJS3, &moJS3, nil, kT, &eRzv1)
 var sSEWr = f("whatsApp", &iMGJa, &mMGJa, nil, kT, &eSEWr)
+var sM1D6 = f("task", &i7lg1, &m7lg1, nil, kT, &eM1D6)
 var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
 var sh1Cf = s(&ih1Cf, &mh1Cf, nil, kT, &eh1Cf)
 var svxlP = f("maxCountPerRecipient", &pInteger, nil, nil, ki, &evxlP)
@@ -989,6 +1037,7 @@ var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
 var s8lf7 = f("xAmzErrorType", &iBcvO, nil, &t39, ks, &e8lf7)
 var sh4SW = s(&ih4SW, nil, nil, ks, &eh4SW)
 var s5ujT = s(&i5ujT, nil, nil, ks, &e5ujT)
+var sHdif = s(&iHdif, nil, nil, ks, &eHdif)
 var s2jkZ = s(&i2jkZ, &m2jkZ, nil, kT, &e2jkZ)
 var sUHY0 = f("domainArn", &ic9eP, nil, nil, ks, &eUHY0)
 var sW5Xx = f("objectTypeNames", &ii72L, &mi72L, nil, kM, &eW5Xx)
@@ -1161,6 +1210,10 @@ var sfcG7 = f("knowledgeBaseArn", &ic9eP, nil, nil, ks, &efcG7)
 var sBcnb = s(&iBcnb, &mBcnb, nil, kT, &eBcnb)
 var sDi30 = f("knowledgeBaseArn", &ic9eP, nil, nil, ks, &eDi30)
 var s5V0Q = s(&i5V0Q, nil, nil, ks, &e5V0Q)
+var sdHIU = s(&idHIU, nil, nil, ks, &edHIU)
+var sfVJe = s(&ifVJe, nil, nil, ks, &efVJe)
+var sOAGT = s(&iOAGT, nil, nil, ks, &eOAGT)
+var sdMLx = s(&idMLx, nil, nil, ks, &edMLx)
 var svunP = s(&ivunP, &mvunP, &t45, kT, &evunP)
 var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
 var sk1JG = f("xAmzErrorType", &iBcvO, nil, &t39, ks, &ek1JG)
@@ -1178,6 +1231,14 @@ var s70CE = s(&i70CE, &m70CE, nil, kT, &e70CE)
 var spxvJ = f("startTime", &iPtMB, nil, &t41, kt, &epxvJ)
 var s4Z8c = f("endTime", &iPtMB, nil, &t41, kt, &e4Z8c)
 var sAFAO = f("refreshFrequency", &iiiD4, nil, nil, ks, &eAFAO)
+var sH2fj = s(&iH2fj, nil, nil, ks, &eH2fj)
+var sKzPM = s(&iKzPM, &mKzPM, nil, kM, &eKzPM)
+var sTNJh = f("key", &iH2fj, nil, nil, ks, &eTNJh)
+var sLYjk = f("value", &i4Hya, &m4Hya, nil, kT, &eLYjk)
+var s4Hya = s(&i4Hya, &m4Hya, nil, kT, &e4Hya)
+var sem2E = f("valueString", &pString, nil, nil, ks, &eem2E)
+var sHJgJ = f("valueInteger", &pInteger, nil, nil, ki, &eHJgJ)
+var sTI35 = f("valueMap", &iKzPM, nil, nil, kM, &eTI35)
 var sYtqx = s(&iYtqx, nil, nil, ks, &eYtqx)
 var s0a0b = s(&i0a0b, &m0a0b, &t46, kT, &e0a0b)
 var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
@@ -1225,6 +1286,37 @@ var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
 var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
 var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
 var sdN49 = s(&idN49, nil, nil, kx, &edN49)
+var sZEgK = s(&iZEgK, &mZEgK, nil, kT, &eZEgK)
+var sKhbM = f("capacity", &iOgN2, nil, nil, kx, &eKhbM)
+var skebh = f("connectQueueId", &i5V0Q, nil, nil, ks, &ekebh)
+var sWXow = f("outboundMode", &izl0p, &mzl0p, nil, kU, &eWXow)
+var sYJae = f("defaultOutboundConfig", &imouf, &mmouf, nil, kT, &eYJae)
+var s7lg1 = s(&i7lg1, &m7lg1, nil, kT, &e7lg1)
+var sqO6j = f("taskName", &ieRIR, nil, nil, ks, &eqO6j)
+var sIpby = f("taskDescription", &ik0Na, nil, nil, ks, &eIpby)
+var sCh09 = f("contactFlowId", &i5ujT, nil, nil, ks, &eCh09)
+var senIV = f("quickConnectId", &idHIU, nil, nil, ks, &eenIV)
+var sXBtt = f("taskTemplateId", &i1hpu, nil, nil, ks, &eXBtt)
+var sAnt8 = f("attributes", &iOwgy, &mOwgy, &t43, kM, &eAnt8)
+var sxuuo = f("references", &iOmPF, &mOmPF, nil, kM, &exuuo)
+var sDHvN = f("scheduledTime", &iPtMB, nil, &t41, kt, &eDHvN)
+var sH0pT = f("previousContactId", &iHdif, nil, nil, ks, &eH0pT)
+var sJCWw = f("relatedContactId", &iHdif, nil, nil, ks, &eJCWw)
+var sJBQv = f("segmentAttributes", &iKzPM, &mKzPM, nil, kM, &eJBQv)
+var sk0Na = s(&ik0Na, nil, nil, ks, &ek0Na)
+var seRIR = s(&ieRIR, nil, nil, ks, &eeRIR)
+var smouf = s(&imouf, &mmouf, nil, kT, &emouf)
+var sg9AT = f("contactFlowId", &i5ujT, nil, nil, ks, &eg9AT)
+var sF1Iy = f("taskTemplateId", &i1hpu, nil, nil, ks, &eF1Iy)
+var szl0p = s(&izl0p, &mzl0p, nil, kU, &ezl0p)
+var sJ1ue = f("agentless", &i1Bvw, nil, nil, kT, &eJ1ue)
+var slxvx = s(&ilxvx, &mlxvx, nil, kT, &elxvx)
+var s9gt5 = f("value", &idMLx, nil, nil, ks, &e9gt5)
+var sEyrQ = f("type", &iOAGT, nil, nil, ks, &eEyrQ)
+var sOmPF = s(&iOmPF, &mOmPF, nil, kM, &eOmPF)
+var s8fAC = f("key", &ifVJe, nil, nil, ks, &e8fAC)
+var sPdkH = f("value", &ilxvx, &mlxvx, nil, kT, &ePdkH)
+var s1hpu = s(&i1hpu, nil, nil, ks, &e1hpu)
 var scYRz = s(&icYRz, &mcYRz, nil, kT, &ecYRz)
 var simgl = f("capacity", &iOgN2, nil, nil, kx, &eimgl)
 var sHeCU = f("connectQueueId", &i5V0Q, nil, nil, ks, &eHeCU)
@@ -1425,6 +1517,12 @@ var sat8i = s(&iat8i, &mat8i, nil, kT, &eat8i)
 var sA69j = f("id", &ib1Eg, nil, &t50, ks, &eA69j)
 var smK7c = f("source", &iGj5T, &mGj5T, nil, kU, &emK7c)
 
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sTI35 = f("valueMap", &iKzPM, &mKzPM, nil, kM, &eTI35)
+}
+
 var CreateCampaign = &sQ6MD
 
 var DeleteCampaign = &sHJce
@@ -1595,6 +1693,7 @@ var ChannelSubtypeConfig_telephony = &ssjwn
 var ChannelSubtypeConfig_sms = &sWm6v
 var ChannelSubtypeConfig_email = &s5ZK2
 var ChannelSubtypeConfig_whatsApp = &sJw4k
+var ChannelSubtypeConfig_task = &sTpsy
 
 var _ChannelSubtypeList = &sAKhT
 var _ChannelSubtypeList_member = &sHcAR
@@ -1604,6 +1703,7 @@ var ChannelSubtypeParameters_telephony = &stNPW
 var ChannelSubtypeParameters_sms = &syLxt
 var ChannelSubtypeParameters_email = &sRzv1
 var ChannelSubtypeParameters_whatsApp = &sSEWr
+var ChannelSubtypeParameters_task = &sM1D6
 
 var _ClientToken = &sMQq9
 
@@ -1642,6 +1742,8 @@ var ConflictException_xAmzErrorType = &s8lf7
 var _ConnectionStartPoint = &sh4SW
 
 var _ContactFlowId = &s5ujT
+
+var _ContactId = &sHdif
 
 var CustomerProfilesIntegrationConfig = &s2jkZ
 var CustomerProfilesIntegrationConfig_domainArn = &sUHY0
@@ -1894,6 +1996,14 @@ var QConnectIntegrationSummary_knowledgeBaseArn = &sDi30
 
 var _QueueId = &s5V0Q
 
+var _QuickConnectId = &sdHIU
+
+var _ReferenceName = &sfVJe
+
+var _ReferenceType = &sOAGT
+
+var _ReferenceValue = &sdMLx
+
 var ResourceNotFoundException = &svunP
 var ResourceNotFoundException_message = &szfzD
 var ResourceNotFoundException_xAmzErrorType = &sk1JG
@@ -1917,6 +2027,17 @@ var Schedule = &s70CE
 var Schedule_startTime = &spxvJ
 var Schedule_endTime = &s4Z8c
 var Schedule_refreshFrequency = &sAFAO
+
+var _SegmentAttributeName = &sH2fj
+
+var _SegmentAttributes = &sKzPM
+var _SegmentAttributes_key = &sTNJh
+var _SegmentAttributes_value = &sLYjk
+
+var SegmentAttributeValue = &s4Hya
+var SegmentAttributeValue_valueString = &sem2E
+var SegmentAttributeValue_valueInteger = &sHJgJ
+var SegmentAttributeValue_valueMap = &sTI35
 
 var _ServiceLinkedRoleArn = &sYtqx
 
@@ -1985,6 +2106,46 @@ var _TagMap_value = &sC7qN
 var _TagValue = &sH8rv
 
 var _TargetRate = &sdN49
+
+var TaskChannelSubtypeConfig = &sZEgK
+var TaskChannelSubtypeConfig_capacity = &sKhbM
+var TaskChannelSubtypeConfig_connectQueueId = &skebh
+var TaskChannelSubtypeConfig_outboundMode = &sWXow
+var TaskChannelSubtypeConfig_defaultOutboundConfig = &sYJae
+
+var TaskChannelSubtypeParameters = &s7lg1
+var TaskChannelSubtypeParameters_taskName = &sqO6j
+var TaskChannelSubtypeParameters_taskDescription = &sIpby
+var TaskChannelSubtypeParameters_contactFlowId = &sCh09
+var TaskChannelSubtypeParameters_quickConnectId = &senIV
+var TaskChannelSubtypeParameters_taskTemplateId = &sXBtt
+var TaskChannelSubtypeParameters_attributes = &sAnt8
+var TaskChannelSubtypeParameters_references = &sxuuo
+var TaskChannelSubtypeParameters_scheduledTime = &sDHvN
+var TaskChannelSubtypeParameters_previousContactId = &sH0pT
+var TaskChannelSubtypeParameters_relatedContactId = &sJCWw
+var TaskChannelSubtypeParameters_segmentAttributes = &sJBQv
+
+var _TaskDescription = &sk0Na
+
+var _TaskName = &seRIR
+
+var TaskOutboundConfig = &smouf
+var TaskOutboundConfig_contactFlowId = &sg9AT
+var TaskOutboundConfig_taskTemplateId = &sF1Iy
+
+var TaskOutboundMode = &szl0p
+var TaskOutboundMode_agentless = &sJ1ue
+
+var TaskReference = &slxvx
+var TaskReference_value = &s9gt5
+var TaskReference_type = &sEyrQ
+
+var _TaskReferences = &sOmPF
+var _TaskReferences_key = &s8fAC
+var _TaskReferences_value = &sPdkH
+
+var _TaskTemplateId = &s1hpu
 
 var TelephonyChannelSubtypeConfig = &scYRz
 var TelephonyChannelSubtypeConfig_capacity = &simgl

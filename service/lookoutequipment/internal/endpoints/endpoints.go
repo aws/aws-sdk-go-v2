@@ -155,17 +155,6 @@ func defaultPartitions() endpoints.Partitions {
 				},
 				RegionRegex:    partitionRegexp().Aws,
 				IsRegionalized: true,
-				Endpoints: endpoints.Endpoints{
-					endpoints.EndpointKey{
-						Region: "ap-northeast-2",
-					}: endpoints.Endpoint{},
-					endpoints.EndpointKey{
-						Region: "eu-west-1",
-					}: endpoints.Endpoint{},
-					endpoints.EndpointKey{
-						Region: "us-east-1",
-					}: endpoints.Endpoint{},
-				},
 			},
 			{
 				ID: "aws-cn",

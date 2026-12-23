@@ -164,14 +164,17 @@ var e0K0I,
 	erHZK, eBUdB, evanK,
 	e1KIO, eX0OG, ehf3O, eFYwG, egKVR,
 	ehtuy, edYOT, eSlqu,
+	enjs1, eYtWy, eG7yU,
+	ebD9N, eZssS,
+	exOVf, eAMeA, efaYp, e9QZ7, ePzQi,
 	epfO6, en94Q, e8jNQ, eK60d, eRTGZ,
 	eaZnP, e4rrv,
 	e26KE, e6dIF, ePGGH, eERqu, egWJ6, eIjui,
 	elTAD, ekX7j, enoR1,
-	eZwlv, es0Pt, erO7O, e4f60, enCoa, ee6RY, ehAD0, eS9dk, eR31P, efMjs, eNupO, e915X, eb2dw,
+	eZwlv, es0Pt, erO7O, e4f60, enCoa, ee6RY, ehAD0, eS9dk, eR31P, efMjs, eNupO, esQP8, e915X, eb2dw,
 	etbZQ, eNHFc, eBTOK,
 	etuHe, es3yL, egMvu, egGs6,
-	eDfS9, eIC0b, eu8n1, eS7aT, euCaK, eikPC, eM7Ay, eLJwL,
+	eDfS9, eIC0b, eu8n1, eS7aT, euCaK, eikPC, eM7Ay, eLJwL, eCcJf,
 	eaMjQ, erXsX, e5upv,
 	eqiCF, eB4pQ, eeI5x,
 	eJsp4, ec0gx,
@@ -304,7 +307,7 @@ var e0K0I,
 	eY6RR, ePkwW, elxLc, esqm0, enGAR, egeFT,
 	e0POX, edWis, eSFDF,
 	eFZyu, elP0N,
-	eDzQo, enClo, exiZn, e7UeI, ejgyK, eX1ei, eeZdi, eu6Qc, e9KZP, eRzpn, ez9cH, eK1P6, eCoGo,
+	eDzQo, enClo, exiZn, e7UeI, ejgyK, eX1ei, eeZdi, eu6Qc, e9KZP, eRzpn, ez9cH, eY3rZ, eK1P6, eCoGo,
 	e7NMs, evK32,
 	eco5Y, eKl8p, eg8IT, e02tZ, eWocG, etmbS, e1iM0, ei7NU, essHS, efUiZ, esCw9, ekkq8, e59B6, eyaz8, eSOpz, e3l4f, e1d6u, ePdKn, eOZSz, e29BE, engYE, eExTZ, elCdF, emfjT, ex7BE, eAnQG, eNPGn, eUJJz, e1AfE, enUyI,
 	eQFEi, eSedP, ejXsV,
@@ -329,8 +332,8 @@ var e0K0I,
 	ekaR0, eGfzc, eVm7f,
 	eX9Xf, eUnCq, e21Vt,
 	eeeYH,
-	eUpki, ezTiH, edHwe, eeKtr, ebSRp, ePsqj, exJ7y, eMQlh, efpST, eIP4b, eRuJ0, eq0Od,
-	exK1K, eqpJz, eII9V, ekr2T, eUlKq, eGxs7, eudq1, eFESU, esDb6, eqawg, eg2Gy, e6j0d, ex5Gw,
+	eUpki, ezTiH, edHwe, eeKtr, ebSRp, ePsqj, exJ7y, eMQlh, efpST, eIP4b, eRuJ0, eyg64, eq0Od,
+	exK1K, eqpJz, eII9V, ekr2T, eUlKq, eGxs7, eudq1, eFESU, esDb6, eqawg, eg2Gy, e8nqI, e6j0d, ex5Gw,
 	ekntG, enyZI, ekZAa, e9F66, e1Vzt, e6sD1, evvsJ, e7uk9, ewCxb, eaBPU, eS500, ea3CL, ezXK6, eMxiA, e3ZQ5, eJBIM, eo03y, eVUmC, eD2aW, e5r8s, evvXr, erAqo, eJ2OX,
 	ecA4u, eDFur, eqvmh, eaGJl, e04cR, eLCnj, eRORb, euvjd, eJkmx, evyvP, eEmCr, eis3P, eX9co, ekgQj, ewrKx, eT4x5, e02ax, enh7O, eFq3D, eoDTb, eJZWo, erwzy, eC2yO, eXY6E, e3U4w, e3K2W, e11Pa, eY4rg, ezmrc, ekFIb,
 	eegER, eSxCy,
@@ -475,6 +478,9 @@ var iGAbU = n("ConfigurationAliasesResponse")
 var irHZK = n("CustomOutputConfiguration")
 var i1KIO = n("DashConfiguration")
 var ihtuy = n("DashConfigurationForPut")
+var injs1 = n("DashNodeFilter")
+var ibD9N = n("DashNodeFilterList")
+var ixOVf = n("DashNodeProcessorConfiguration")
 var ipfO6 = n("DashPlaylistSettings")
 var iaZnP = n("DefaultSegmentDeliveryConfiguration")
 var i26KE = n("EventName")
@@ -890,14 +896,17 @@ var mGAbU = l(&sZsy7, &sbSGJ)
 var mrHZK = l(&sBUdB, &svanK)
 var m1KIO = l(&sX0OG, &shf3O, &sFYwG, &sgKVR)
 var mhtuy = l(&sdYOT, &sSlqu)
+var mnjs1 = l(&sYtWy, &sG7yU)
+var mbD9N = l(&sZssS)
+var mxOVf = l(&sAMeA, &sfaYp, &s9QZ7, &sPzQi)
 var mpfO6 = l(&sn94Q, &s8jNQ, &sK60d, &sRTGZ)
 var maZnP = l(&s4rrv)
 var m26KE = l(&s6dIF, &sPGGH, &sERqu, &sgWJ6, &sIjui)
 var mlTAD = l(&skX7j, &snoR1)
-var mZwlv = lh(&hZwlv, &ss0Pt, &srO7O, &s4f60, &snCoa, &se6RY, &shAD0, &sS9dk, &sR31P, &sfMjs, &sNupO, &s915X, &sb2dw)
+var mZwlv = lh(&hZwlv, &ss0Pt, &srO7O, &s4f60, &snCoa, &se6RY, &shAD0, &sS9dk, &sR31P, &sfMjs, &sNupO, &ssQP8, &s915X, &sb2dw)
 var mtbZQ = l(&sNHFc, &sBTOK)
 var mtuHe = l(&ss3yL, &sgMvu, &sgGs6)
-var mDfS9 = l(&sIC0b, &su8n1, &sS7aT, &suCaK, &sikPC, &sM7Ay, &sLJwL)
+var mDfS9 = l(&sIC0b, &su8n1, &sS7aT, &suCaK, &sikPC, &sM7Ay, &sLJwL, &sCcJf)
 var maMjQ = l(&srXsX, &s5upv)
 var mqiCF = l(&sB4pQ, &seI5x)
 var mJsp4 = l(&sc0gx)
@@ -1017,7 +1026,7 @@ var meYuO = l(&sufku)
 var mY6RR = l(&sPkwW, &slxLc, &ssqm0, &snGAR, &sgeFT)
 var m0POX = l(&sdWis, &sSFDF)
 var mFZyu = l(&slP0N)
-var mDzQo = lh(&hDzQo, &snClo, &sxiZn, &s7UeI, &sjgyK, &sX1ei, &seZdi, &su6Qc, &s9KZP, &sRzpn, &sz9cH, &sK1P6, &sCoGo)
+var mDzQo = lh(&hDzQo, &snClo, &sxiZn, &s7UeI, &sjgyK, &sX1ei, &seZdi, &su6Qc, &s9KZP, &sRzpn, &sz9cH, &sY3rZ, &sK1P6, &sCoGo)
 var m7NMs = l(&svK32)
 var mco5Y = lh(&hco5Y, &sKl8p, &sg8IT, &s02tZ, &sWocG, &stmbS, &s1iM0, &si7NU, &sssHS, &sfUiZ, &ssCw9, &skkq8, &s59B6, &syaz8, &sSOpz, &s3l4f, &s1d6u, &sPdKn, &sOZSz, &s29BE, &sngYE, &sExTZ, &slCdF, &smfjT, &sx7BE, &sAnQG, &sNPGn, &sUJJz, &s1AfE, &snUyI)
 var mQFEi = l(&sSedP, &sjXsV)
@@ -1041,8 +1050,8 @@ var mafXZ = l(&sXaSM)
 var mvFWW = l(&swG7g, &sON7H, &s7cK9)
 var mkaR0 = l(&sGfzc, &sVm7f)
 var mX9Xf = l(&sUnCq, &s21Vt)
-var mUpki = lh(&hUpki, &szTiH, &sdHwe, &seKtr, &sbSRp, &sPsqj, &sxJ7y, &sMQlh, &sfpST, &sIP4b, &sRuJ0, &sq0Od)
-var mxK1K = lh(&hxK1K, &sqpJz, &sII9V, &skr2T, &sUlKq, &sGxs7, &sudq1, &sFESU, &ssDb6, &sqawg, &sg2Gy, &s6j0d, &sx5Gw)
+var mUpki = lh(&hUpki, &szTiH, &sdHwe, &seKtr, &sbSRp, &sPsqj, &sxJ7y, &sMQlh, &sfpST, &sIP4b, &sRuJ0, &syg64, &sq0Od)
+var mxK1K = lh(&hxK1K, &sqpJz, &sII9V, &skr2T, &sUlKq, &sGxs7, &sudq1, &sFESU, &ssDb6, &sqawg, &sg2Gy, &s8nqI, &s6j0d, &sx5Gw)
 var mkntG = lh(&hkntG, &snyZI, &skZAa, &s9F66, &s1Vzt, &s6sD1, &svvsJ, &s7uk9, &swCxb, &saBPU, &sS500, &sa3CL, &szXK6, &sMxiA, &s3ZQ5, &sJBIM, &so03y, &sVUmC, &sD2aW, &s5r8s, &svvXr, &srAqo, &sJ2OX)
 var mcA4u = lh(&hcA4u, &sDFur, &sqvmh, &saGJl, &s04cR, &sLCnj, &sRORb, &suvjd, &sJkmx, &svyvP, &sEmCr, &sis3P, &sX9co, &skgQj, &swrKx, &sT4x5, &s02ax, &snh7O, &sFq3D, &soDTb, &sJZWo, &srwzy, &sC2yO, &sXY6E, &s3U4w, &s3K2W, &s11Pa, &sY4rg, &szmrc, &skFIb)
 var megER = l(&sSxCy)
@@ -1081,7 +1090,7 @@ var hmc8J = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 10, 0, 3, 6, 0, 12, 0,
 }}
 var hZwlv = smithy.MemberHash{Seed: 7, Slots: []uint16{
-	3, 0, 10, 11, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 8, 7, 12, 4, 0, 0, 6, 0, 0, 9,
+	3, 0, 10, 12, 0, 0, 0, 0, 5, 11, 0, 0, 0, 0, 8, 7, 13, 4, 0, 0, 6, 0, 0, 9,
 	0, 0, 1, 2, 0, 0, 0, 0,
 }}
 var hBuOw = smithy.MemberHash{Seed: 31, Slots: []uint16{
@@ -1142,7 +1151,7 @@ var hFtJI = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 3, 0, 0, 0, 0,
 }}
 var hDzQo = smithy.MemberHash{Seed: 7, Slots: []uint16{
-	3, 0, 10, 11, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 8, 7, 12, 4, 0, 0, 6, 0, 0, 9,
+	3, 0, 10, 12, 0, 0, 0, 0, 5, 11, 0, 0, 0, 0, 8, 7, 13, 4, 0, 0, 6, 0, 0, 9,
 	0, 0, 1, 2, 0, 0, 0, 0,
 }}
 var hco5Y = smithy.MemberHash{Seed: 1662, Slots: []uint16{
@@ -1155,11 +1164,11 @@ var hrUxQ = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	8, 0, 0, 0, 0, 2, 0, 9,
 }}
 var hUpki = smithy.MemberHash{Seed: 2, Slots: []uint16{
-	7, 0, 2, 0, 0, 1, 3, 0, 0, 0, 0, 0, 8, 11, 0, 0, 0, 9, 5, 0, 0, 0, 10, 4,
+	7, 0, 2, 0, 0, 1, 3, 0, 0, 0, 0, 0, 8, 12, 0, 0, 0, 9, 5, 0, 11, 0, 10, 4,
 	0, 0, 6, 0, 0, 0, 0, 0,
 }}
 var hxK1K = smithy.MemberHash{Seed: 7, Slots: []uint16{
-	3, 0, 10, 11, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 8, 7, 12, 4, 0, 0, 6, 0, 0, 9,
+	3, 0, 10, 12, 0, 0, 0, 0, 5, 11, 0, 0, 0, 0, 8, 7, 13, 4, 0, 0, 6, 0, 0, 9,
 	0, 0, 1, 2, 0, 0, 0, 0,
 }}
 var hkntG = smithy.MemberHash{Seed: 133, Slots: []uint16{
@@ -1514,6 +1523,16 @@ var sgKVR = f("OriginManifestType", &iEqBC, &mEqBC, nil, ke, &egKVR)
 var shtuy = s(&ihtuy, &mhtuy, nil, kT, &ehtuy)
 var sdYOT = f("MpdLocation", &ioC68, nil, nil, ks, &edYOT)
 var sSlqu = f("OriginManifestType", &iEqBC, &mEqBC, nil, ke, &eSlqu)
+var snjs1 = s(&injs1, &mnjs1, nil, ke, &enjs1)
+var sYtWy = f("EVENT_SCTE_35_BINARY", &pUnit, nil, nil, kT, &eYtWy)
+var sG7yU = f("EVENT_SCTE_35_SPLICE_INFO", &pUnit, nil, nil, kT, &eG7yU)
+var sbD9N = s(&ibD9N, &mbD9N, nil, kL, &ebD9N)
+var sZssS = f("member", &injs1, &mnjs1, nil, ke, &eZssS)
+var sxOVf = s(&ixOVf, &mxOVf, nil, kT, &exOVf)
+var sAMeA = f("Runtime", &iazMP, &mazMP, nil, ke, &eAMeA)
+var sfaYp = f("Output", &iV5ao, &mV5ao, nil, kM, &efaYp)
+var s9QZ7 = f("NodeFilter", &ibD9N, &mbD9N, nil, kL, &e9QZ7)
+var sPzQi = f("RunCondition", &ioC68, nil, nil, ks, &ePzQi)
 var spfO6 = s(&ipfO6, &mpfO6, nil, kT, &epfO6)
 var sn94Q = f("ManifestWindowSeconds", &iJ8LX, nil, nil, ki, &en94Q)
 var s8jNQ = f("MinBufferTimeSeconds", &iJ8LX, nil, nil, ki, &e8jNQ)
@@ -1541,6 +1560,7 @@ var sS9dk = f("ConcurrentExecutorConfiguration", &iSQN8, &mSQN8, nil, kT, &eS9dk
 var sR31P = f("SequentialExecutorConfiguration", &iny4q, &mny4q, nil, kT, &eR31P)
 var sfMjs = f("VastRequestConfiguration", &ijRbU, &mjRbU, nil, kT, &efMjs)
 var sNupO = f("HlsTagProcessorConfiguration", &imave, &mmave, nil, kT, &eNupO)
+var ssQP8 = f("DashNodeProcessorConfiguration", &ixOVf, &mxOVf, nil, kT, &esQP8)
 var s915X = f("Tags", &iV5ao, &mV5ao, &t52, kM, &e915X)
 var sb2dw = f("Arn", &ioC68, nil, nil, ks, &eb2dw)
 var stbZQ = s(&itbZQ, &mtbZQ, nil, kM, &etbZQ)
@@ -1558,6 +1578,7 @@ var suCaK = f("CONCURRENT_EXECUTOR", &pUnit, nil, nil, kT, &euCaK)
 var sikPC = f("SEQUENTIAL_EXECUTOR", &pUnit, nil, nil, kT, &eikPC)
 var sM7Ay = f("VAST_REQUEST", &pUnit, nil, nil, kT, &eM7Ay)
 var sLJwL = f("HLS_TAG_PROCESSOR", &pUnit, nil, nil, kT, &eLJwL)
+var sCcJf = f("DASH_NODE_PROCESSOR", &pUnit, nil, nil, kT, &eCcJf)
 var saMjQ = s(&iaMjQ, &maMjQ, nil, kT, &eaMjQ)
 var srXsX = f("ManifestEndpointPrefix", &ioC68, nil, nil, ks, &erXsX)
 var s5upv = f("DualStackManifestEndpointPrefix", &ioC68, nil, nil, ks, &e5upv)
@@ -2188,6 +2209,7 @@ var su6Qc = f("ConcurrentExecutorConfiguration", &iSQN8, &mSQN8, nil, kT, &eu6Qc
 var s9KZP = f("SequentialExecutorConfiguration", &iny4q, &mny4q, nil, kT, &e9KZP)
 var sRzpn = f("VastRequestConfiguration", &ijRbU, &mjRbU, nil, kT, &eRzpn)
 var sz9cH = f("HlsTagProcessorConfiguration", &imave, &mmave, nil, kT, &ez9cH)
+var sY3rZ = f("DashNodeProcessorConfiguration", &ixOVf, &mxOVf, nil, kT, &eY3rZ)
 var sK1P6 = f("Tags", &iV5ao, &mV5ao, &t52, kM, &eK1P6)
 var sCoGo = f("Arn", &ioC68, nil, nil, ks, &eCoGo)
 var s7NMs = s(&i7NMs, &m7NMs, nil, kT, &e7NMs)
@@ -2308,6 +2330,7 @@ var sMQlh = f("ConcurrentExecutorConfiguration", &iSQN8, &mSQN8, nil, kT, &eMQlh
 var sfpST = f("SequentialExecutorConfiguration", &iny4q, &mny4q, nil, kT, &efpST)
 var sIP4b = f("VastRequestConfiguration", &ijRbU, &mjRbU, nil, kT, &eIP4b)
 var sRuJ0 = f("HlsTagProcessorConfiguration", &imave, &mmave, nil, kT, &eRuJ0)
+var syg64 = f("DashNodeProcessorConfiguration", &ixOVf, &mxOVf, nil, kT, &eyg64)
 var sq0Od = f("Tags", &iV5ao, &mV5ao, &t52, kM, &eq0Od)
 var sxK1K = s(&ixK1K, &mxK1K, nil, kT, &exK1K)
 var sqpJz = f("FunctionId", &ioC68, nil, nil, ks, &eqpJz)
@@ -2320,6 +2343,7 @@ var sFESU = f("ConcurrentExecutorConfiguration", &iSQN8, &mSQN8, nil, kT, &eFESU
 var ssDb6 = f("SequentialExecutorConfiguration", &iny4q, &mny4q, nil, kT, &esDb6)
 var sqawg = f("VastRequestConfiguration", &ijRbU, &mjRbU, nil, kT, &eqawg)
 var sg2Gy = f("HlsTagProcessorConfiguration", &imave, &mmave, nil, kT, &eg2Gy)
+var s8nqI = f("DashNodeProcessorConfiguration", &ixOVf, &mxOVf, nil, kT, &e8nqI)
 var s6j0d = f("Tags", &iV5ao, &mV5ao, &t52, kM, &e6j0d)
 var sx5Gw = f("Arn", &ioC68, nil, nil, ks, &ex5Gw)
 var skntG = s(&ikntG, &mkntG, nil, kT, &ekntG)
@@ -2923,6 +2947,19 @@ var DashConfigurationForPut = &shtuy
 var DashConfigurationForPut_MpdLocation = &sdYOT
 var DashConfigurationForPut_OriginManifestType = &sSlqu
 
+var DashNodeFilter = &snjs1
+var DashNodeFilter_EVENT_SCTE_35_BINARY = &sYtWy
+var DashNodeFilter_EVENT_SCTE_35_SPLICE_INFO = &sG7yU
+
+var _DashNodeFilterList = &sbD9N
+var _DashNodeFilterList_member = &sZssS
+
+var DashNodeProcessorConfiguration = &sxOVf
+var DashNodeProcessorConfiguration_Runtime = &sAMeA
+var DashNodeProcessorConfiguration_Output = &sfaYp
+var DashNodeProcessorConfiguration_NodeFilter = &s9QZ7
+var DashNodeProcessorConfiguration_RunCondition = &sPzQi
+
 var DashPlaylistSettings = &spfO6
 var DashPlaylistSettings_ManifestWindowSeconds = &sn94Q
 var DashPlaylistSettings_MinBufferTimeSeconds = &s8jNQ
@@ -2954,6 +2991,7 @@ var Function_ConcurrentExecutorConfiguration = &sS9dk
 var Function_SequentialExecutorConfiguration = &sR31P
 var Function_VastRequestConfiguration = &sfMjs
 var Function_HlsTagProcessorConfiguration = &sNupO
+var Function_DashNodeProcessorConfiguration = &ssQP8
 var Function_Tags = &s915X
 var Function_Arn = &sb2dw
 
@@ -2974,6 +3012,7 @@ var FunctionType_CONCURRENT_EXECUTOR = &suCaK
 var FunctionType_SEQUENTIAL_EXECUTOR = &sikPC
 var FunctionType_VAST_REQUEST = &sM7Ay
 var FunctionType_HLS_TAG_PROCESSOR = &sLJwL
+var FunctionType_DASH_NODE_PROCESSOR = &sCcJf
 
 var HlsConfiguration = &saMjQ
 var HlsConfiguration_ManifestEndpointPrefix = &srXsX
@@ -3737,6 +3776,7 @@ var GetFunctionResponse_ConcurrentExecutorConfiguration = &su6Qc
 var GetFunctionResponse_SequentialExecutorConfiguration = &s9KZP
 var GetFunctionResponse_VastRequestConfiguration = &sRzpn
 var GetFunctionResponse_HlsTagProcessorConfiguration = &sz9cH
+var GetFunctionResponse_DashNodeProcessorConfiguration = &sY3rZ
 var GetFunctionResponse_Tags = &sK1P6
 var GetFunctionResponse_Arn = &sCoGo
 
@@ -3882,6 +3922,7 @@ var PutFunctionRequest_ConcurrentExecutorConfiguration = &sMQlh
 var PutFunctionRequest_SequentialExecutorConfiguration = &sfpST
 var PutFunctionRequest_VastRequestConfiguration = &sIP4b
 var PutFunctionRequest_HlsTagProcessorConfiguration = &sRuJ0
+var PutFunctionRequest_DashNodeProcessorConfiguration = &syg64
 var PutFunctionRequest_Tags = &sq0Od
 
 var PutFunctionResponse = &sxK1K
@@ -3895,6 +3936,7 @@ var PutFunctionResponse_ConcurrentExecutorConfiguration = &sFESU
 var PutFunctionResponse_SequentialExecutorConfiguration = &ssDb6
 var PutFunctionResponse_VastRequestConfiguration = &sqawg
 var PutFunctionResponse_HlsTagProcessorConfiguration = &sg2Gy
+var PutFunctionResponse_DashNodeProcessorConfiguration = &s8nqI
 var PutFunctionResponse_Tags = &s6j0d
 var PutFunctionResponse_Arn = &sx5Gw
 

@@ -260,6 +260,17 @@ func TestCheckRequestSnapshot_CreateCampaign(t *testing.T) {
 					WisdomTemplateArn:           ptr.String("__WisdomTemplateArn__"),
 				},
 			},
+			Task: &types.TaskChannelSubtypeConfig{
+				Capacity:       ptr.Float64(1.0),
+				ConnectQueueId: ptr.String("__ConnectQueueId__"),
+				OutboundMode: &types.TaskOutboundModeMemberAgentless{
+					Value: types.AgentlessConfig{},
+				},
+				DefaultOutboundConfig: &types.TaskOutboundConfig{
+					ContactFlowId:  ptr.String("__ContactFlowId__"),
+					TaskTemplateId: ptr.String("__TaskTemplateId__"),
+				},
+			},
 		},
 		Type: types.ExternalCampaignType("MANAGED"),
 		Source: &types.SourceMemberCustomerProfilesSegmentArn{
@@ -1383,6 +1394,17 @@ func TestCheckRequestSnapshot_UpdateCampaignChannelSubtypeConfig(t *testing.T) {
 					WisdomTemplateArn:           ptr.String("__WisdomTemplateArn__"),
 				},
 			},
+			Task: &types.TaskChannelSubtypeConfig{
+				Capacity:       ptr.Float64(1.0),
+				ConnectQueueId: ptr.String("__ConnectQueueId__"),
+				OutboundMode: &types.TaskOutboundModeMemberAgentless{
+					Value: types.AgentlessConfig{},
+				},
+				DefaultOutboundConfig: &types.TaskOutboundConfig{
+					ContactFlowId:  ptr.String("__ContactFlowId__"),
+					TaskTemplateId: ptr.String("__TaskTemplateId__"),
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -1809,6 +1831,17 @@ func TestUpdateRequestSnapshot_CreateCampaign(t *testing.T) {
 				DefaultOutboundConfig: &types.WhatsAppOutboundConfig{
 					ConnectSourcePhoneNumberArn: ptr.String("__ConnectSourcePhoneNumberArn__"),
 					WisdomTemplateArn:           ptr.String("__WisdomTemplateArn__"),
+				},
+			},
+			Task: &types.TaskChannelSubtypeConfig{
+				Capacity:       ptr.Float64(1.0),
+				ConnectQueueId: ptr.String("__ConnectQueueId__"),
+				OutboundMode: &types.TaskOutboundModeMemberAgentless{
+					Value: types.AgentlessConfig{},
+				},
+				DefaultOutboundConfig: &types.TaskOutboundConfig{
+					ContactFlowId:  ptr.String("__ContactFlowId__"),
+					TaskTemplateId: ptr.String("__TaskTemplateId__"),
 				},
 			},
 		},
@@ -2932,6 +2965,17 @@ func TestUpdateRequestSnapshot_UpdateCampaignChannelSubtypeConfig(t *testing.T) 
 				DefaultOutboundConfig: &types.WhatsAppOutboundConfig{
 					ConnectSourcePhoneNumberArn: ptr.String("__ConnectSourcePhoneNumberArn__"),
 					WisdomTemplateArn:           ptr.String("__WisdomTemplateArn__"),
+				},
+			},
+			Task: &types.TaskChannelSubtypeConfig{
+				Capacity:       ptr.Float64(1.0),
+				ConnectQueueId: ptr.String("__ConnectQueueId__"),
+				OutboundMode: &types.TaskOutboundModeMemberAgentless{
+					Value: types.AgentlessConfig{},
+				},
+				DefaultOutboundConfig: &types.TaskOutboundConfig{
+					ContactFlowId:  ptr.String("__ContactFlowId__"),
+					TaskTemplateId: ptr.String("__TaskTemplateId__"),
 				},
 			},
 		},

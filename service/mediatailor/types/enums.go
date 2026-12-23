@@ -338,6 +338,25 @@ func (CompressionMethod) Values() []CompressionMethod {
 	}
 }
 
+type DashNodeFilter string
+
+// Enum values for DashNodeFilter
+const (
+	DashNodeFilterEventScte35Binary     DashNodeFilter = "EVENT_SCTE_35_BINARY"
+	DashNodeFilterEventScte35SpliceInfo DashNodeFilter = "EVENT_SCTE_35_SPLICE_INFO"
+)
+
+// Values returns all known values for DashNodeFilter. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DashNodeFilter) Values() []DashNodeFilter {
+	return []DashNodeFilter{
+		"EVENT_SCTE_35_BINARY",
+		"EVENT_SCTE_35_SPLICE_INFO",
+	}
+}
+
 type EventName string
 
 // Enum values for EventName
@@ -393,6 +412,7 @@ const (
 	FunctionTypeSequentialExecutor FunctionType = "SEQUENTIAL_EXECUTOR"
 	FunctionTypeVastRequest        FunctionType = "VAST_REQUEST"
 	FunctionTypeHlsTagProcessor    FunctionType = "HLS_TAG_PROCESSOR"
+	FunctionTypeDashNodeProcessor  FunctionType = "DASH_NODE_PROCESSOR"
 )
 
 // Values returns all known values for FunctionType. Note that this can be
@@ -408,6 +428,7 @@ func (FunctionType) Values() []FunctionType {
 		"SEQUENTIAL_EXECUTOR",
 		"VAST_REQUEST",
 		"HLS_TAG_PROCESSOR",
+		"DASH_NODE_PROCESSOR",
 	}
 }
 

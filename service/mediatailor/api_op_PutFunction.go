@@ -42,25 +42,28 @@ type PutFunctionInput struct {
 	// The type of the function, which determines what the function can do at runtime.
 	// Valid values:
 	//
-	//   - CUSTOM_OUTPUT – Evaluates expressions and produces output bindings with no
+	//   - CUSTOM_OUTPUT evaluates expressions and produces output bindings with no
 	//   external calls.
 	//
-	//   - HTTP_REQUEST – Makes an HTTP call to an external service and evaluates
-	//   output expressions that can reference the response.
+	//   - HTTP_REQUEST makes an HTTP call to an external service and evaluates output
+	//   expressions that can reference the response.
 	//
-	//   - AWS_SERVICE_REQUEST – Makes an authenticated request to a supported AWS
+	//   - AWS_SERVICE_REQUEST makes an authenticated request to a supported AWS
 	//   service API and evaluates output expressions that can reference the response.
 	//
-	//   - HLS_TAG_PROCESSOR – Reads and changes HLS tags in the origin manifest at the
+	//   - HLS_TAG_PROCESSOR reads and changes HLS tags in the origin manifest at the
 	//   POST_ORIGIN_RESPONSE lifecycle hook.
 	//
-	//   - VAST_REQUEST – Calls a VAST endpoint, parses the response as VAST, and makes
+	//   - DASH_NODE_PROCESSOR reads and changes nodes in a DASH origin manifest at the
+	//   POST_ORIGIN_RESPONSE lifecycle hook.
+	//
+	//   - VAST_REQUEST calls a VAST endpoint, parses the response as VAST, and makes
 	//   the parsed ads available to output expressions.
 	//
-	//   - SEQUENTIAL_EXECUTOR – Runs a sequence of child functions in order, passing
+	//   - SEQUENTIAL_EXECUTOR runs a sequence of child functions in order, passing
 	//   data between steps through temporary data.
 	//
-	//   - CONCURRENT_EXECUTOR – Runs a set of child functions in parallel, up to a
+	//   - CONCURRENT_EXECUTOR runs a set of child functions in parallel, up to a
 	//   maximum concurrency, and combines their output when all functions complete.
 	//
 	// For more information, see [Function types and composition] in the MediaTailor User Guide.
@@ -82,6 +85,11 @@ type PutFunctionInput struct {
 	// The configuration for a CUSTOM_OUTPUT function. Specifies the runtime and
 	// output expressions. Required when FunctionType is CUSTOM_OUTPUT .
 	CustomOutputConfiguration *types.CustomOutputConfiguration
+
+	// The runtime, node filter, optional run condition, and output expressions that
+	// define how this DASH_NODE_PROCESSOR function evaluates nodes. You need to
+	// configure this when FunctionType is DASH_NODE_PROCESSOR .
+	DashNodeProcessorConfiguration *types.DashNodeProcessorConfiguration
 
 	// A description of the function.
 	Description *string
@@ -136,6 +144,11 @@ func (v *PutFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CustomOutputConfiguration != nil {
 		s.WriteStruct(schemas.PutFunctionRequest_CustomOutputConfiguration)
 		v.CustomOutputConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DashNodeProcessorConfiguration != nil {
+		s.WriteStruct(schemas.PutFunctionRequest_DashNodeProcessorConfiguration)
+		v.DashNodeProcessorConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.Description != nil {
@@ -198,6 +211,10 @@ type PutFunctionOutput struct {
 	// The configuration for a CUSTOM_OUTPUT function.
 	CustomOutputConfiguration *types.CustomOutputConfiguration
 
+	// Returns the saved DASH node processor settings after MediaTailor creates or
+	// updates the function.
+	DashNodeProcessorConfiguration *types.DashNodeProcessorConfiguration
+
 	// A description of the function.
 	Description *string
 
@@ -251,6 +268,11 @@ func (v *PutFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CustomOutputConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.DashNodeProcessorConfiguration != nil {
+		s.WriteStruct(schemas.PutFunctionResponse_DashNodeProcessorConfiguration)
+		v.DashNodeProcessorConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.PutFunctionResponse_Description, *v.Description)
 	}
@@ -299,6 +321,9 @@ func (v *PutFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PutFunctionResponse_CustomOutputConfiguration:
 			v.CustomOutputConfiguration = &types.CustomOutputConfiguration{}
 			return v.CustomOutputConfiguration.Deserialize(d)
+		case schemas.PutFunctionResponse_DashNodeProcessorConfiguration:
+			v.DashNodeProcessorConfiguration = &types.DashNodeProcessorConfiguration{}
+			return v.DashNodeProcessorConfiguration.Deserialize(d)
 		case schemas.PutFunctionResponse_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.PutFunctionResponse_Description, v.Description)

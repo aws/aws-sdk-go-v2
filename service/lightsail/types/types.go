@@ -2881,6 +2881,10 @@ type Container struct {
 	//
 	// Container images sourced from a public registry like Docker Hub don't start
 	// with a colon. For example, nginx:latest or nginx .
+	//
+	// The container image must be built for the linux/amd64 platform, because Amazon
+	// Lightsail container services run on the x86_64 architecture. An image built for
+	// another platform fails to start, and the deployment fails.
 	Image *string
 
 	// The open firewall ports of the container.
@@ -4359,6 +4363,17 @@ type DiskSnapshot struct {
 	// snapshot was created.
 	FromInstanceName *string
 
+	// The full size of the disk snapshot, in bytes. This is the total amount of data
+	// stored for the snapshot, including the data that it references from earlier
+	// snapshots of the same disk.
+	//
+	// This is not the incremental size of the snapshot. This is the full snapshot
+	// size and represents the size of all the blocks that were written to the source
+	// volume at the time the snapshot was created.
+	//
+	// This value is not returned while the snapshot is being created.
+	FullSnapshotSizeInBytes *int64
+
 	// A Boolean value indicating whether the snapshot was created from an automatic
 	// snapshot.
 	IsFromAutoSnapshot *bool
@@ -4420,6 +4435,9 @@ func (v *DiskSnapshot) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FromInstanceName != nil {
 		s.WriteString(schemas.DiskSnapshot_fromInstanceName, *v.FromInstanceName)
 	}
+	if v.FullSnapshotSizeInBytes != nil {
+		s.WriteInt64(schemas.DiskSnapshot_fullSnapshotSizeInBytes, *v.FullSnapshotSizeInBytes)
+	}
 	if v.IsFromAutoSnapshot != nil {
 		s.WriteBool(schemas.DiskSnapshot_isFromAutoSnapshot, *v.IsFromAutoSnapshot)
 	}
@@ -4471,6 +4489,9 @@ func (v *DiskSnapshot) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DiskSnapshot_fromInstanceName:
 			v.FromInstanceName = new(string)
 			return d.ReadString(schemas.DiskSnapshot_fromInstanceName, v.FromInstanceName)
+		case schemas.DiskSnapshot_fullSnapshotSizeInBytes:
+			v.FullSnapshotSizeInBytes = new(int64)
+			return d.ReadInt64(schemas.DiskSnapshot_fullSnapshotSizeInBytes, v.FullSnapshotSizeInBytes)
 		case schemas.DiskSnapshot_isFromAutoSnapshot:
 			v.IsFromAutoSnapshot = new(bool)
 			return d.ReadBool(schemas.DiskSnapshot_isFromAutoSnapshot, v.IsFromAutoSnapshot)
@@ -7077,6 +7098,18 @@ type InstanceSnapshot struct {
 	// The instance from which the snapshot was created.
 	FromInstanceName *string
 
+	// The full size of the instance snapshot, in bytes. This is the sum of the full
+	// snapshot sizes of the instance's system disk and any attached disks included in
+	// the snapshot. Each full snapshot size includes the data that the snapshot
+	// references from earlier snapshots of the same disk.
+	//
+	// This is not the incremental size of the snapshot. This is the full snapshot
+	// size and represents the size of all the blocks that were written to the source
+	// volume at the time the snapshot was created.
+	//
+	// This value is not returned while the snapshot is being created.
+	FullSnapshotSizeInBytes *int64
+
 	// A Boolean value indicating whether the snapshot was created from an automatic
 	// snapshot.
 	IsFromAutoSnapshot *bool
@@ -7143,6 +7176,9 @@ func (v *InstanceSnapshot) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FromInstanceName != nil {
 		s.WriteString(schemas.InstanceSnapshot_fromInstanceName, *v.FromInstanceName)
 	}
+	if v.FullSnapshotSizeInBytes != nil {
+		s.WriteInt64(schemas.InstanceSnapshot_fullSnapshotSizeInBytes, *v.FullSnapshotSizeInBytes)
+	}
 	if v.IsFromAutoSnapshot != nil {
 		s.WriteBool(schemas.InstanceSnapshot_isFromAutoSnapshot, *v.IsFromAutoSnapshot)
 	}
@@ -7196,6 +7232,9 @@ func (v *InstanceSnapshot) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.InstanceSnapshot_fromInstanceName:
 			v.FromInstanceName = new(string)
 			return d.ReadString(schemas.InstanceSnapshot_fromInstanceName, v.FromInstanceName)
+		case schemas.InstanceSnapshot_fullSnapshotSizeInBytes:
+			v.FullSnapshotSizeInBytes = new(int64)
+			return d.ReadInt64(schemas.InstanceSnapshot_fullSnapshotSizeInBytes, v.FullSnapshotSizeInBytes)
 		case schemas.InstanceSnapshot_isFromAutoSnapshot:
 			v.IsFromAutoSnapshot = new(bool)
 			return d.ReadBool(schemas.InstanceSnapshot_isFromAutoSnapshot, v.IsFromAutoSnapshot)

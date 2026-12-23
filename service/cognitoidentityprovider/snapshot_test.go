@@ -446,11 +446,35 @@ func TestCheckSnapshot_AdminUserGlobalSignOut(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AssociateManagedLoginBranding(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateManagedLoginBranding(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateManagedLoginBranding")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AssociateSoftwareToken(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateSoftwareToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "AssociateSoftwareToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_AssociateTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateTerms")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -986,6 +1010,30 @@ func TestCheckSnapshot_DescribeUserPoolDomain(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DisassociateManagedLoginBranding(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateManagedLoginBranding(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateManagedLoginBranding")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DisassociateTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ForgetDevice(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ForgetDevice(context.Background(), nil, func(o *Options) {
@@ -1310,6 +1358,30 @@ func TestCheckSnapshot_ListIdentityProviders(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListManagedLoginBrandingAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListManagedLoginBrandingAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListManagedLoginBrandingAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListManagedLoginBrandings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListManagedLoginBrandings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListManagedLoginBrandings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListPointInTimeRecoveries(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListPointInTimeRecoveries(context.Background(), nil, func(o *Options) {
@@ -1351,6 +1423,18 @@ func TestCheckSnapshot_ListTerms(t *testing.T) {
 	_, err := svc.ListTerms(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListTermsAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTermsAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListTermsAssociations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2281,11 +2365,35 @@ func TestUpdateSnapshot_AdminUserGlobalSignOut(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_AssociateManagedLoginBranding(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateManagedLoginBranding(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateManagedLoginBranding")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AssociateSoftwareToken(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateSoftwareToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AssociateSoftwareToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AssociateTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateTerms")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2821,6 +2929,30 @@ func TestUpdateSnapshot_DescribeUserPoolDomain(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DisassociateManagedLoginBranding(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateManagedLoginBranding(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateManagedLoginBranding")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DisassociateTerms(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateTerms(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ForgetDevice(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ForgetDevice(context.Background(), nil, func(o *Options) {
@@ -3145,6 +3277,30 @@ func TestUpdateSnapshot_ListIdentityProviders(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListManagedLoginBrandingAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListManagedLoginBrandingAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListManagedLoginBrandingAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListManagedLoginBrandings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListManagedLoginBrandings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListManagedLoginBrandings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListPointInTimeRecoveries(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListPointInTimeRecoveries(context.Background(), nil, func(o *Options) {
@@ -3186,6 +3342,18 @@ func TestUpdateSnapshot_ListTerms(t *testing.T) {
 	_, err := svc.ListTerms(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListTerms")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListTermsAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTermsAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListTermsAssociations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

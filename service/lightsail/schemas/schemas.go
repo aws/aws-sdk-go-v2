@@ -336,7 +336,7 @@ var eEs2A,
 	eE9c0, eEvXO,
 	ejMUB, eJgCT, eCXbO,
 	eV4yl, eFdq9,
-	eOcI7, exyXi, eWbsU, e6hBb, eOwyc, em7u7, eTNsG, e27Y4, eTbrE, eGVhR, eN24X, egt1a, eJmRY, ekIGv, ecmDC, enJVB,
+	eOcI7, exyXi, eWbsU, e6hBb, eOwyc, em7u7, eTNsG, e27Y4, eTbrE, eGVhR, eN24X, egt1a, eJmRY, ekIGv, ecmDC, enJVB, eM30I,
 	egjcH, eaLbW,
 	eYIYq, e9adl,
 	eIMBL, ezYAG, e5Vs3, ev58D, eBwYY,
@@ -412,7 +412,7 @@ var eEs2A,
 	eifKS, ewBAn,
 	ecLzN, eO96b, eOE02, e6Llz, eqE2p, e2Bt9, ej69F, ejUIZ,
 	eTnJB, e5QZS,
-	eKfoG, eq2mH, ezU0v, eg1jk, etW84, e9pUn, elzfd, elknL, eIWs1, e1AvH, elV5E, etGfs, eDMcy, eoLLa, eh0nU, eKxp0, evhxS,
+	eKfoG, eq2mH, ezU0v, eg1jk, etW84, e9pUn, elzfd, elknL, eIWs1, e1AvH, elV5E, etGfs, eDMcy, eoLLa, eh0nU, eKxp0, evhxS, esztD,
 	eaax7, ex6UV, e8CxN, eouU1,
 	eKt9X, ehvpd,
 	eATrY, eInl2, elNBz, eTVr1,
@@ -2460,7 +2460,7 @@ var mIxe0 = l(&sS0OZ)
 var mE9c0 = l(&sEvXO)
 var mjMUB = l(&sJgCT, &sCXbO)
 var mV4yl = l(&sFdq9)
-var mOcI7 = lh(&hOcI7, &sxyXi, &sWbsU, &s6hBb, &sOwyc, &sm7u7, &sTNsG, &s27Y4, &sTbrE, &sGVhR, &sN24X, &sgt1a, &sJmRY, &skIGv, &scmDC, &snJVB)
+var mOcI7 = lh(&hOcI7, &sxyXi, &sWbsU, &s6hBb, &sOwyc, &sm7u7, &sTNsG, &s27Y4, &sTbrE, &sGVhR, &sN24X, &sgt1a, &sJmRY, &skIGv, &scmDC, &snJVB, &sM30I)
 var mgjcH = l(&saLbW)
 var mYIYq = l(&s9adl)
 var mIMBL = l(&szYAG, &s5Vs3, &sv58D, &sBwYY)
@@ -2527,7 +2527,7 @@ var mzhDl = lh(&hzhDl, &s5Eem, &sg1f3, &sBI3N, &sug1v, &sw5Ce, &suPil, &saNSQ, &
 var mifKS = l(&swBAn)
 var mcLzN = l(&sO96b, &sOE02, &s6Llz, &sqE2p, &s2Bt9, &sj69F, &sjUIZ)
 var mTnJB = l(&s5QZS)
-var mKfoG = lh(&hKfoG, &sq2mH, &szU0v, &sg1jk, &stW84, &s9pUn, &slzfd, &slknL, &sIWs1, &s1AvH, &slV5E, &stGfs, &sDMcy, &soLLa, &sh0nU, &sKxp0, &svhxS)
+var mKfoG = lh(&hKfoG, &sq2mH, &szU0v, &sg1jk, &stW84, &s9pUn, &slzfd, &slknL, &sIWs1, &s1AvH, &slV5E, &stGfs, &sDMcy, &soLLa, &sh0nU, &sKxp0, &svhxS, &ssztD)
 var maax7 = l(&sx6UV, &s8CxN, &souU1)
 var mKt9X = l(&shvpd)
 var mATrY = l(&sInl2, &slNBz, &sTVr1)
@@ -3048,9 +3048,9 @@ var h5Z49 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 8, 0, 11, 0, 14, 0, 0, 0, 18, 15,
 	13, 0, 0, 0, 0, 0, 7, 0, 17, 16, 0, 0, 0, 9, 12, 0,
 }}
-var hOcI7 = smithy.MemberHash{Seed: 9, Slots: []uint16{
-	10, 5, 6, 0, 8, 11, 0, 0, 0, 0, 0, 1, 4, 0, 0, 2, 0, 0, 0, 15, 0, 13, 0, 7,
-	3, 0, 0, 0, 14, 9, 0, 12,
+var hOcI7 = smithy.MemberHash{Seed: 47, Slots: []uint16{
+	14, 7, 0, 16, 0, 8, 10, 3, 11, 0, 0, 0, 0, 0, 6, 0, 1, 2, 12, 0, 0, 15, 13, 0,
+	9, 0, 0, 4, 0, 0, 0, 5,
 }}
 var htoh9 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 2, 9, 0, 0, 1, 0, 0, 6, 8, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 5, 0, 0, 3,
@@ -3081,9 +3081,10 @@ var hzhDl = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 0, 0, 0, 7, 0, 0, 0, 2, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 9,
 	8, 1, 0, 0, 0, 3, 10, 6,
 }}
-var hKfoG = smithy.MemberHash{Seed: 84, Slots: []uint16{
-	0, 0, 9, 6, 3, 5, 0, 0, 0, 0, 14, 0, 0, 16, 0, 7, 10, 2, 8, 1, 12, 0, 0, 0,
-	0, 13, 4, 15, 0, 0, 11, 0,
+var hKfoG = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	9, 0, 0, 0, 16, 0, 0, 14, 0, 0, 0, 1, 4, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 12, 0, 0, 17, 0, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0,
+	0, 13, 0, 15, 0, 11, 0, 7, 3, 0, 0, 0, 0, 8, 0, 0,
 }}
 var h2HPx = smithy.MemberHash{Seed: 255, Slots: []uint16{
 	4, 0, 0, 0, 0, 6, 0, 0, 16, 0, 21, 0, 19, 10, 0, 2, 0, 1, 11, 20, 23, 7, 12, 0,
@@ -3936,6 +3937,7 @@ var sJmRY = f("fromDiskArn", &i5PaG, nil, nil, ks, &eJmRY)
 var skIGv = f("fromInstanceName", &iSKtp, nil, nil, ks, &ekIGv)
 var scmDC = f("fromInstanceArn", &i5PaG, nil, nil, ks, &ecmDC)
 var snJVB = f("isFromAutoSnapshot", &ir1Gn, nil, nil, kz, &enJVB)
+var sM30I = f("fullSnapshotSizeInBytes", &ihHyw, nil, nil, kl, &eM30I)
 var sgjcH = s(&igjcH, &mgjcH, nil, kT, &egjcH)
 var saLbW = f("sizeInGb", &iEd6S, nil, nil, ki, &eaLbW)
 var sYIYq = s(&iYIYq, &mYIYq, nil, kL, &eYIYq)
@@ -4291,6 +4293,7 @@ var soLLa = f("fromBlueprintId", &i3cUl, nil, nil, ks, &eoLLa)
 var sh0nU = f("fromBundleId", &i3cUl, nil, nil, ks, &eh0nU)
 var sKxp0 = f("isFromAutoSnapshot", &ir1Gn, nil, nil, kz, &eKxp0)
 var svhxS = f("sizeInGb", &iEd6S, nil, nil, ki, &evhxS)
+var ssztD = f("fullSnapshotSizeInBytes", &ihHyw, nil, nil, kl, &esztD)
 var saax7 = s(&iaax7, &maax7, nil, kT, &eaax7)
 var sx6UV = f("fromBundleId", &i5PaG, nil, nil, ks, &ex6UV)
 var s8CxN = f("fromBlueprintId", &i5PaG, nil, nil, ks, &e8CxN)
@@ -7254,6 +7257,7 @@ var DiskSnapshot_fromDiskArn = &sJmRY
 var DiskSnapshot_fromInstanceName = &skIGv
 var DiskSnapshot_fromInstanceArn = &scmDC
 var DiskSnapshot_isFromAutoSnapshot = &snJVB
+var DiskSnapshot_fullSnapshotSizeInBytes = &sM30I
 
 var DiskSnapshotInfo = &sgjcH
 var DiskSnapshotInfo_sizeInGb = &saLbW
@@ -7685,6 +7689,7 @@ var InstanceSnapshot_fromBlueprintId = &soLLa
 var InstanceSnapshot_fromBundleId = &sh0nU
 var InstanceSnapshot_isFromAutoSnapshot = &sKxp0
 var InstanceSnapshot_sizeInGb = &svhxS
+var InstanceSnapshot_fullSnapshotSizeInBytes = &ssztD
 
 var InstanceSnapshotInfo = &saax7
 var InstanceSnapshotInfo_fromBundleId = &sx6UV
