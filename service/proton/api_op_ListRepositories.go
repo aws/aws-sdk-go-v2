@@ -13,7 +13,7 @@ import (
 
 // List linked repositories with detail data.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListRepositories(ctx context.Context, params *ListRepositoriesInput, optFns ...func(*Options)) (*ListRepositoriesOutput, error) {
 	if params == nil {
 		params = &ListRepositoriesInput{}
@@ -32,10 +32,14 @@ func (c *Client) ListRepositories(ctx context.Context, params *ListRepositoriesI
 type ListRepositoriesInput struct {
 
 	// The maximum number of repositories to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// A token that indicates the location of the next repository in the array of
 	// repositories, after the list of repositories previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -74,10 +78,14 @@ type ListRepositoriesOutput struct {
 	// An array of repository links.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Repositories []types.RepositorySummary
 
 	// A token that indicates the location of the next repository in the array of
 	// repositories, after the current requested list of repositories.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

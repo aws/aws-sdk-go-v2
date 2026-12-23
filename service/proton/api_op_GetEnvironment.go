@@ -16,7 +16,7 @@ import (
 
 // Get detailed data for an environment.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetEnvironment(ctx context.Context, params *GetEnvironmentInput, optFns ...func(*Options)) (*GetEnvironmentOutput, error) {
 	if params == nil {
 		params = &GetEnvironmentInput{}
@@ -37,6 +37,8 @@ type GetEnvironmentInput struct {
 	// The name of the environment that you want to get the detailed data for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -69,6 +71,8 @@ type GetEnvironmentOutput struct {
 	// The detailed data of the requested environment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Environment *types.Environment
 
 	// Metadata pertaining to the operation's result.

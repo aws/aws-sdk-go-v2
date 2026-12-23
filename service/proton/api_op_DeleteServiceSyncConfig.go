@@ -12,7 +12,7 @@ import (
 
 // Delete the Proton Ops file.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteServiceSyncConfig(ctx context.Context, params *DeleteServiceSyncConfigInput, optFns ...func(*Options)) (*DeleteServiceSyncConfigOutput, error) {
 	if params == nil {
 		params = &DeleteServiceSyncConfigInput{}
@@ -34,6 +34,8 @@ type DeleteServiceSyncConfigInput struct {
 	// for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -64,6 +66,8 @@ func (v *DeleteServiceSyncConfigInput) Deserialize(d smithy.ShapeDeserializer) e
 type DeleteServiceSyncConfigOutput struct {
 
 	// The detailed data for the service sync config.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceSyncConfig *types.ServiceSyncConfig
 
 	// Metadata pertaining to the operation's result.

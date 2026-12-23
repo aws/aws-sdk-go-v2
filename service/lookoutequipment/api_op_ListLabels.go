@@ -14,9 +14,7 @@ import (
 
 //	Provides a list of labels.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListLabels(ctx context.Context, params *ListLabelsInput, optFns ...func(*Options)) (*ListLabelsOutput, error) {
 	if params == nil {
 		params = &ListLabelsInput{}
@@ -37,26 +35,40 @@ type ListLabelsInput struct {
 	//  Returns the name of the label group.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  Lists the labels that pertain to a particular piece of equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Equipment *string
 
 	//  Returns labels with a particular fault code.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FaultCode *string
 
 	//  Returns all labels with a start time earlier than the end time given.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IntervalEndTime *time.Time
 
 	//  Returns all the labels with a end time equal to or later than the start time
 	// given.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IntervalStartTime *time.Time
 
 	//  Specifies the maximum number of labels to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	//  An opaque pagination token indicating where to continue the listing of label
 	// groups.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -99,10 +111,14 @@ type ListLabelsOutput struct {
 	// If you don't supply the LabelGroupName request parameter, or if you supply the
 	// name of a label group that doesn't exist, ListLabels returns an empty array in
 	// LabelSummaries .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelSummaries []types.LabelSummary
 
 	//  An opaque pagination token indicating where to continue the listing of
 	// datasets.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

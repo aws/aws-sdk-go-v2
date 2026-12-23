@@ -11,9 +11,7 @@ import (
 
 // Sets the active model version for a given machine learning model.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateActiveModelVersion(ctx context.Context, params *UpdateActiveModelVersionInput, optFns ...func(*Options)) (*UpdateActiveModelVersionOutput, error) {
 	if params == nil {
 		params = &UpdateActiveModelVersionInput{}
@@ -35,12 +33,16 @@ type UpdateActiveModelVersionInput struct {
 	// being set.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The version of the machine learning model for which the active model version is
 	// being set.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelVersion *int64
 
 	noSmithyDocumentSerde
@@ -65,26 +67,38 @@ type UpdateActiveModelVersionOutput struct {
 
 	// The version that is currently active of the machine learning model for which
 	// the active model version was set.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CurrentActiveVersion *int64
 
 	// The Amazon Resource Name (ARN) of the machine learning model version that is
 	// the current active model version.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CurrentActiveVersionArn *string
 
 	// The Amazon Resource Name (ARN) of the machine learning model for which the
 	// active model version was set.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the machine learning model for which the active model version was
 	// set.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The previous version that was active of the machine learning model for which
 	// the active model version was set.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PreviousActiveVersion *int64
 
 	// The Amazon Resource Name (ARN) of the machine learning model version that was
 	// the previous active model version.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PreviousActiveVersionArn *string
 
 	// Metadata pertaining to the operation's result.

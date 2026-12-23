@@ -14,9 +14,7 @@ import (
 
 //	Creates a label for an event.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateLabel(ctx context.Context, params *CreateLabelInput, optFns ...func(*Options)) (*CreateLabelOutput, error) {
 	if params == nil {
 		params = &CreateLabelInput{}
@@ -38,11 +36,15 @@ type CreateLabelInput struct {
 	// client request token, Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	//  The end time of the labeled event.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EndTime *time.Time
 
 	//  The name of a group of labels.
@@ -51,22 +53,30 @@ type CreateLabelInput struct {
 	// for the security of your data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  Indicates whether a labeled event represents an anomaly.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Rating types.LabelRating
 
 	//  The start time of the labeled event.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StartTime *time.Time
 
 	//  Indicates that a label pertains to a particular piece of equipment.
 	//
 	// Data in this field will be retained for service usage. Follow best practices
 	// for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Equipment *string
 
 	//  Provides additional information about the label. The fault code must be
@@ -74,12 +84,16 @@ type CreateLabelInput struct {
 	//
 	// Data in this field will be retained for service usage. Follow best practices
 	// for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FaultCode *string
 
 	//  Metadata providing additional information about the label.
 	//
 	// Data in this field will be retained for service usage. Follow best practices
 	// for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Notes *string
 
 	noSmithyDocumentSerde
@@ -121,6 +135,8 @@ func (v *CreateLabelInput) SerializeMembers(s smithy.ShapeSerializer) {
 type CreateLabelOutput struct {
 
 	//  The ID of the label that you have created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelId *string
 
 	// Metadata pertaining to the operation's result.

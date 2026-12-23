@@ -21,7 +21,7 @@ import (
 //
 // For more information about components, see [Proton components] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
 func (c *Client) UpdateComponent(ctx context.Context, params *UpdateComponentInput, optFns ...func(*Options)) (*UpdateComponentOutput, error) {
@@ -55,17 +55,25 @@ type UpdateComponentInput struct {
 	// updated.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentType types.ComponentDeploymentUpdateType
 
 	// The name of the component to update.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The client token for the updated component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// An optional customer-provided description of the component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The name of the service instance that you want to attach this component to.
@@ -73,6 +81,8 @@ type UpdateComponentInput struct {
 	// Specify an empty string to detach the component from the service instance it's
 	// attached to. Specify non-empty values for both serviceInstanceName and
 	// serviceName or for neither of them.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service that serviceInstanceName is associated with. Don't
@@ -80,12 +90,16 @@ type UpdateComponentInput struct {
 	// empty string to detach the component from the service instance it's attached to.
 	// Specify non-empty values for both serviceInstanceName and serviceName or for
 	// neither of them.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The service spec that you want the component to use to access service inputs.
 	// Set this only when the component is attached to a service instance.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceSpec *string
 
 	// A path to the Infrastructure as Code (IaC) file describing infrastructure that
@@ -95,6 +109,8 @@ type UpdateComponentInput struct {
 	// template language.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateFile *string
 
 	noSmithyDocumentSerde
@@ -173,6 +189,8 @@ type UpdateComponentOutput struct {
 	// The detailed data of the updated component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Component *types.Component
 
 	// Metadata pertaining to the operation's result.

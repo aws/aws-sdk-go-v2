@@ -12,7 +12,7 @@ import (
 
 // Update a service template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateServiceTemplate(ctx context.Context, params *UpdateServiceTemplateInput, optFns ...func(*Options)) (*UpdateServiceTemplateOutput, error) {
 	if params == nil {
 		params = &UpdateServiceTemplateInput{}
@@ -33,13 +33,19 @@ type UpdateServiceTemplateInput struct {
 	// The name of the service template to update.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A description of the service template update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The name of the service template to update that's displayed in the developer
 	// interface.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DisplayName *string
 
 	noSmithyDocumentSerde
@@ -84,6 +90,8 @@ type UpdateServiceTemplateOutput struct {
 	// The service template detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceTemplate *types.ServiceTemplate
 
 	// Metadata pertaining to the operation's result.

@@ -25,7 +25,7 @@ import (
 //     include the provisioning parameter and set the value to CUSTOMER_MANAGED . For
 //     more information, see [Register and publish an environment template]in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Register and publish an environment template]: https://docs.aws.amazon.com/proton/latest/userguide/template-create.html
 // [Environment Templates]: https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html
@@ -49,19 +49,29 @@ type CreateEnvironmentTemplateInput struct {
 	// The name of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A description of the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The environment template name as displayed in the developer interface.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DisplayName *string
 
 	// A customer provided encryption key that Proton uses to encrypt data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EncryptionKey *string
 
 	// When included, indicates that the environment template is for customer
 	// provisioned and managed infrastructure.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provisioning types.Provisioning
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -70,6 +80,8 @@ type CreateEnvironmentTemplateInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -135,6 +147,8 @@ type CreateEnvironmentTemplateOutput struct {
 	// The environment template detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplate *types.EnvironmentTemplate
 
 	// Metadata pertaining to the operation's result.

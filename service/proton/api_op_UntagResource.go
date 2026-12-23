@@ -14,7 +14,7 @@ import (
 //
 // For more information, see [Proton resources and tagging] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
 func (c *Client) UntagResource(ctx context.Context, params *UntagResourceInput, optFns ...func(*Options)) (*UntagResourceOutput, error) {
@@ -37,12 +37,16 @@ type UntagResourceInput struct {
 	// The Amazon Resource Name (ARN) of the resource to remove customer tags from.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourceArn *string
 
 	// A list of customer tag keys that indicate the customer tags to be removed from
 	// the resource.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TagKeys []string
 
 	noSmithyDocumentSerde

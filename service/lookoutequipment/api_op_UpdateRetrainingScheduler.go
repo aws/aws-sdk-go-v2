@@ -13,9 +13,7 @@ import (
 
 // Updates a retraining scheduler.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateRetrainingScheduler(ctx context.Context, params *UpdateRetrainingSchedulerInput, optFns ...func(*Options)) (*UpdateRetrainingSchedulerOutput, error) {
 	if params == nil {
 		params = &UpdateRetrainingSchedulerInput{}
@@ -36,9 +34,13 @@ type UpdateRetrainingSchedulerInput struct {
 	// The name of the model whose retraining scheduler you want to update.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The number of past days of data that will be used for retraining.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LookbackWindow *string
 
 	// Indicates how the service will use new models. In MANAGED mode, new models will
@@ -46,6 +48,8 @@ type UpdateRetrainingSchedulerInput struct {
 	// current model. In MANUAL mode, the new models will not be used [until they are manually activated].
 	//
 	// [until they are manually activated]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/versioning-model.html#model-activation
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PromoteMode types.ModelPromoteMode
 
 	// This parameter uses the [ISO 8601] standard to set the frequency at which you want
@@ -61,10 +65,14 @@ type UpdateRetrainingSchedulerInput struct {
 	//   - P150D – Every 150 days
 	//
 	// [ISO 8601]: https://en.wikipedia.org/wiki/ISO_8601#Durations
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingFrequency *string
 
 	// The start date for the retraining scheduler. Lookout for Equipment truncates
 	// the time you provide to the nearest UTC day.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingStartDate *time.Time
 
 	noSmithyDocumentSerde

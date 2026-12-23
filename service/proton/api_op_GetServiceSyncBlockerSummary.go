@@ -12,7 +12,7 @@ import (
 
 // Get detailed data for the service sync blocker summary.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetServiceSyncBlockerSummary(ctx context.Context, params *GetServiceSyncBlockerSummaryInput, optFns ...func(*Options)) (*GetServiceSyncBlockerSummaryOutput, error) {
 	if params == nil {
 		params = &GetServiceSyncBlockerSummaryInput{}
@@ -34,11 +34,15 @@ type GetServiceSyncBlockerSummaryInput struct {
 	// for. If given only the service name, all instances are blocked.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The name of the service instance that you want to get the service sync blocker
 	// summary for. If given bothe the instance name and the service name, only the
 	// instance is blocked.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	noSmithyDocumentSerde
@@ -75,6 +79,8 @@ func (v *GetServiceSyncBlockerSummaryInput) Deserialize(d smithy.ShapeDeserializ
 type GetServiceSyncBlockerSummaryOutput struct {
 
 	// The detailed data of the requested service sync blocker summary.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceSyncBlockerSummary *types.ServiceSyncBlockerSummary
 
 	// Metadata pertaining to the operation's result.

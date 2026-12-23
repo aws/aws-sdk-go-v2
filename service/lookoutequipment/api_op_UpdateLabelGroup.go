@@ -11,9 +11,7 @@ import (
 
 //	Updates the label group.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateLabelGroup(ctx context.Context, params *UpdateLabelGroupInput, optFns ...func(*Options)) (*UpdateLabelGroupOutput, error) {
 	if params == nil {
 		params = &UpdateLabelGroupInput{}
@@ -34,12 +32,16 @@ type UpdateLabelGroupInput struct {
 	//  The name of the label group to be updated.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  Updates the code indicating the type of anomaly associated with the label.
 	//
 	// Data in this field will be retained for service usage. Follow best practices
 	// for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FaultCodes []string
 
 	noSmithyDocumentSerde

@@ -12,9 +12,7 @@ import (
 
 // Stops an inference scheduler.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) StopInferenceScheduler(ctx context.Context, params *StopInferenceSchedulerInput, optFns ...func(*Options)) (*StopInferenceSchedulerOutput, error) {
 	if params == nil {
 		params = &StopInferenceSchedulerInput{}
@@ -35,6 +33,8 @@ type StopInferenceSchedulerInput struct {
 	// The name of the inference scheduler to be stopped.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	noSmithyDocumentSerde
@@ -55,20 +55,30 @@ func (v *StopInferenceSchedulerInput) SerializeMembers(s smithy.ShapeSerializer)
 type StopInferenceSchedulerOutput struct {
 
 	// The Amazon Resource Name (ARN) of the inference schedule being stopped.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerArn *string
 
 	// The name of the inference scheduler being stopped.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	// The Amazon Resource Name (ARN) of the machine learning model used by the
 	// inference scheduler being stopped.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the machine learning model used by the inference scheduler being
 	// stopped.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// Indicates the status of the inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.InferenceSchedulerStatus
 
 	// Metadata pertaining to the operation's result.

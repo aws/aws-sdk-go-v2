@@ -12,7 +12,7 @@ import (
 
 // Get the status of the synced service instance.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetServiceInstanceSyncStatus(ctx context.Context, params *GetServiceInstanceSyncStatusInput, optFns ...func(*Options)) (*GetServiceInstanceSyncStatusOutput, error) {
 	if params == nil {
 		params = &GetServiceInstanceSyncStatusInput{}
@@ -33,11 +33,15 @@ type GetServiceInstanceSyncStatusInput struct {
 	// The name of the service instance that you want the sync status input for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service that the service instance belongs to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -74,12 +78,18 @@ func (v *GetServiceInstanceSyncStatusInput) Deserialize(d smithy.ShapeDeserializ
 type GetServiceInstanceSyncStatusOutput struct {
 
 	// The service instance sync desired state that's returned by Proton
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DesiredState *types.Revision
 
 	// The detailed data of the latest successful sync with the service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestSuccessfulSync *types.ResourceSyncAttempt
 
 	// The detailed data of the latest sync with the service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestSync *types.ResourceSyncAttempt
 
 	// Metadata pertaining to the operation's result.

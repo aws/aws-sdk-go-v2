@@ -12,9 +12,7 @@ import (
 
 // Starts a retraining scheduler.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) StartRetrainingScheduler(ctx context.Context, params *StartRetrainingSchedulerInput, optFns ...func(*Options)) (*StartRetrainingSchedulerOutput, error) {
 	if params == nil {
 		params = &StartRetrainingSchedulerInput{}
@@ -35,6 +33,8 @@ type StartRetrainingSchedulerInput struct {
 	// The name of the model whose retraining scheduler you want to start.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	noSmithyDocumentSerde
@@ -55,12 +55,18 @@ func (v *StartRetrainingSchedulerInput) SerializeMembers(s smithy.ShapeSerialize
 type StartRetrainingSchedulerOutput struct {
 
 	// The ARN of the model whose retraining scheduler is being started.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the model whose retraining scheduler is being started.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The status of the retraining scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.RetrainingSchedulerStatus
 
 	// Metadata pertaining to the operation's result.

@@ -12,7 +12,7 @@ import (
 
 // Update a major or minor version of a service template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateServiceTemplateVersion(ctx context.Context, params *UpdateServiceTemplateVersionInput, optFns ...func(*Options)) (*UpdateServiceTemplateVersionOutput, error) {
 	if params == nil {
 		params = &UpdateServiceTemplateVersionInput{}
@@ -33,27 +33,39 @@ type UpdateServiceTemplateVersionInput struct {
 	// To update a major version of a service template, include major Version .
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// To update a minor version of a service template, include minorVersion .
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// An array of environment template objects that are compatible with this service
 	// template version. A service instance based on this service template version can
 	// run in environments based on compatible templates.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CompatibleEnvironmentTemplates []types.CompatibleEnvironmentTemplateInput
 
 	// A description of a service template version to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The status of the service template minor version to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.TemplateVersionStatus
 
 	// An array of supported component sources. Components with supported sources can
@@ -66,6 +78,8 @@ type UpdateServiceTemplateVersionInput struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SupportedComponentSources []types.ServiceTemplateSupportedComponentSourceType
 
 	noSmithyDocumentSerde
@@ -136,6 +150,8 @@ type UpdateServiceTemplateVersionOutput struct {
 	// The service template version detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceTemplateVersion *types.ServiceTemplateVersion
 
 	// Metadata pertaining to the operation's result.

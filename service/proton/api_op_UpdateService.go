@@ -24,7 +24,7 @@ import (
 //
 // For more information about components, see [Proton components] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
 func (c *Client) UpdateService(ctx context.Context, params *UpdateServiceInput, optFns ...func(*Options)) (*UpdateServiceOutput, error) {
@@ -47,9 +47,13 @@ type UpdateServiceInput struct {
 	// The name of the service to edit.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The edited service description.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// Lists the service instances to add and the existing service instances to
@@ -60,6 +64,8 @@ type UpdateServiceInput struct {
 	// [Edit a service]: https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-update.html
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	noSmithyDocumentSerde
@@ -104,6 +110,8 @@ type UpdateServiceOutput struct {
 	// The service detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Service *types.Service
 
 	// Metadata pertaining to the operation's result.

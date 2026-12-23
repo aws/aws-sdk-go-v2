@@ -15,7 +15,7 @@ import (
 //
 // For more information, see [Environment account connections] in the Proton User guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Environment account connections]: https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html
 func (c *Client) ListEnvironmentAccountConnections(ctx context.Context, params *ListEnvironmentAccountConnectionsInput, optFns ...func(*Options)) (*ListEnvironmentAccountConnectionsOutput, error) {
@@ -38,21 +38,31 @@ type ListEnvironmentAccountConnectionsInput struct {
 	// The type of account making the ListEnvironmentAccountConnections request.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RequestedBy types.EnvironmentAccountConnectionRequesterAccountType
 
 	// The environment name that's associated with each listed environment account
 	// connection.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The maximum number of environment account connections to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// A token that indicates the location of the next environment account connection
 	// in the array of environment account connections, after the list of environment
 	// account connections that was previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// The status details for each listed environment account connection.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Statuses []types.EnvironmentAccountConnectionStatus
 
 	noSmithyDocumentSerde
@@ -113,11 +123,15 @@ type ListEnvironmentAccountConnectionsOutput struct {
 	// Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountConnections []types.EnvironmentAccountConnectionSummary
 
 	// A token that indicates the location of the next environment account connection
 	// in the array of environment account connections, after the current requested
 	// list of environment account connections.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

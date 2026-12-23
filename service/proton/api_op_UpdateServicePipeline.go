@@ -40,7 +40,7 @@ import (
 // You can specify a different major version that's higher than the major version
 // in use and a minor version.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateServicePipeline(ctx context.Context, params *UpdateServicePipelineInput, optFns ...func(*Options)) (*UpdateServicePipelineOutput, error) {
 	if params == nil {
 		params = &UpdateServicePipelineInput{}
@@ -89,11 +89,15 @@ type UpdateServicePipelineInput struct {
 	// version in use and a minor version.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentType types.DeploymentUpdateType
 
 	// The name of the service to that the pipeline is associated with.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The spec for the service pipeline to update.
@@ -101,14 +105,20 @@ type UpdateServicePipelineInput struct {
 	// This value conforms to the media type: application/yaml
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	// The major version of the service template that was used to create the service
 	// that the pipeline is associated with.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the service template that was used to create the service
 	// that the pipeline is associated with.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	noSmithyDocumentSerde
@@ -169,6 +179,8 @@ type UpdateServicePipelineOutput struct {
 	// The pipeline details that are returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Pipeline *types.ServicePipeline
 
 	// Metadata pertaining to the operation's result.

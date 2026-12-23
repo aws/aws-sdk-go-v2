@@ -25,9 +25,7 @@ import (
 // to equipment failure. Another portion of the data is used to evaluate the
 // model's accuracy.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateModel(ctx context.Context, params *CreateModelInput, optFns ...func(*Options)) (*CreateModelOutput, error) {
 	if params == nil {
 		params = &CreateModelInput{}
@@ -49,16 +47,22 @@ type CreateModelInput struct {
 	// token, Amazon Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// The name of the dataset for the machine learning model being created.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	// The name for the machine learning model to be created.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The configuration is the TargetSamplingRate , which is the sampling rate of the
@@ -70,51 +74,75 @@ type CreateModelInput struct {
 	// When providing a value for the TargetSamplingRate , you must attach the prefix
 	// "PT" to the rate you want. The value for a 1 second rate is therefore PT1S, the
 	// value for a 15 minute rate is PT15M, and the value for a 1 hour rate is PT1H
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataPreProcessingConfiguration *types.DataPreProcessingConfiguration
 
 	// The data schema for the machine learning model being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetSchema *types.DatasetSchema
 
 	//  Indicates the time reference in the dataset that should be used to end the
 	// subset of evaluation data for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EvaluationDataEndTime *time.Time
 
 	// Indicates the time reference in the dataset that should be used to begin the
 	// subset of evaluation data for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EvaluationDataStartTime *time.Time
 
 	// The input configuration for the labels being used for the machine learning
 	// model that's being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelsInputConfiguration *types.LabelsInputConfiguration
 
 	// The Amazon S3 location where you want Amazon Lookout for Equipment to save the
 	// pointwise model diagnostics.
 	//
 	// You must also specify the RoleArn request parameter.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelDiagnosticsOutputConfiguration *types.ModelDiagnosticsOutputConfiguration
 
 	// Indicates that the asset associated with this sensor has been shut off. As long
 	// as this condition is met, Lookout for Equipment will not use data from this
 	// asset for training, evaluation, or inference.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	OffCondition *string
 
 	//  The Amazon Resource Name (ARN) of a role with permission to access the data
 	// source being used to create the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	// Provides the identifier of the KMS key used to encrypt model data by Amazon
 	// Lookout for Equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServerSideKmsKeyId *string
 
 	//  Any tags associated with the machine learning model being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	// Indicates the time reference in the dataset that should be used to end the
 	// subset of training data for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TrainingDataEndTime *time.Time
 
 	// Indicates the time reference in the dataset that should be used to begin the
 	// subset of training data for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TrainingDataStartTime *time.Time
 
 	noSmithyDocumentSerde
@@ -185,9 +213,13 @@ func (v *CreateModelInput) SerializeMembers(s smithy.ShapeSerializer) {
 type CreateModelOutput struct {
 
 	// The Amazon Resource Name (ARN) of the model being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// Indicates the status of the CreateModel operation.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.ModelStatus
 
 	// Metadata pertaining to the operation's result.

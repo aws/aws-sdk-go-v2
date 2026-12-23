@@ -11,9 +11,7 @@ import (
 
 //	Deletes a label.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteLabel(ctx context.Context, params *DeleteLabelInput, optFns ...func(*Options)) (*DeleteLabelOutput, error) {
 	if params == nil {
 		params = &DeleteLabelInput{}
@@ -36,11 +34,15 @@ type DeleteLabelInput struct {
 	// the security of your data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  The ID of the label that you want to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelId *string
 
 	noSmithyDocumentSerde

@@ -13,7 +13,7 @@ import (
 
 // List provisioned resources for a service and pipeline with details.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListServicePipelineProvisionedResources(ctx context.Context, params *ListServicePipelineProvisionedResourcesInput, optFns ...func(*Options)) (*ListServicePipelineProvisionedResourcesOutput, error) {
 	if params == nil {
 		params = &ListServicePipelineProvisionedResourcesInput{}
@@ -34,11 +34,15 @@ type ListServicePipelineProvisionedResourcesInput struct {
 	// The name of the service whose pipeline's provisioned resources you want.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// A token that indicates the location of the next provisioned resource in the
 	// array of provisioned resources, after the list of provisioned resources that was
 	// previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -77,11 +81,15 @@ type ListServicePipelineProvisionedResourcesOutput struct {
 	// An array of provisioned resources for a service and pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProvisionedResources []types.ProvisionedResource
 
 	// A token that indicates the location of the next provisioned resource in the
 	// array of provisioned resources, after the current requested list of provisioned
 	// resources.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

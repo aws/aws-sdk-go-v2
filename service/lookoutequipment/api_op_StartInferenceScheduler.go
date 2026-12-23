@@ -12,9 +12,7 @@ import (
 
 // Starts an inference scheduler.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) StartInferenceScheduler(ctx context.Context, params *StartInferenceSchedulerInput, optFns ...func(*Options)) (*StartInferenceSchedulerOutput, error) {
 	if params == nil {
 		params = &StartInferenceSchedulerInput{}
@@ -35,6 +33,8 @@ type StartInferenceSchedulerInput struct {
 	// The name of the inference scheduler to be started.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	noSmithyDocumentSerde
@@ -55,19 +55,29 @@ func (v *StartInferenceSchedulerInput) SerializeMembers(s smithy.ShapeSerializer
 type StartInferenceSchedulerOutput struct {
 
 	// The Amazon Resource Name (ARN) of the inference scheduler being started.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerArn *string
 
 	// The name of the inference scheduler being started.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	// The Amazon Resource Name (ARN) of the machine learning model being used by the
 	// inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the machine learning model being used by the inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// Indicates the status of the inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.InferenceSchedulerStatus
 
 	// Metadata pertaining to the operation's result.

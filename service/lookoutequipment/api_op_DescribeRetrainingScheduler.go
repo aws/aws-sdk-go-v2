@@ -14,9 +14,7 @@ import (
 // Provides a description of the retraining scheduler, including information such
 // as the model name and retraining parameters.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DescribeRetrainingScheduler(ctx context.Context, params *DescribeRetrainingSchedulerInput, optFns ...func(*Options)) (*DescribeRetrainingSchedulerOutput, error) {
 	if params == nil {
 		params = &DescribeRetrainingSchedulerInput{}
@@ -37,6 +35,8 @@ type DescribeRetrainingSchedulerInput struct {
 	// The name of the model that the retraining scheduler is attached to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	noSmithyDocumentSerde
@@ -57,15 +57,23 @@ func (v *DescribeRetrainingSchedulerInput) SerializeMembers(s smithy.ShapeSerial
 type DescribeRetrainingSchedulerOutput struct {
 
 	// Indicates the time and date at which the retraining scheduler was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	// The number of past days of data used for retraining.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LookbackWindow *string
 
 	// The ARN of the model that the retraining scheduler is attached to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the model that the retraining scheduler is attached to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// Indicates how the service uses new models. In MANAGED mode, new models are used
@@ -73,22 +81,32 @@ type DescribeRetrainingSchedulerOutput struct {
 	// mode, the new models are not used until they are [manually activated].
 	//
 	// [manually activated]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/versioning-model.html#model-activation
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PromoteMode types.ModelPromoteMode
 
 	// The frequency at which the model retraining is set. This follows the [ISO 8601]
 	// guidelines.
 	//
 	// [ISO 8601]: https://en.wikipedia.org/wiki/ISO_8601#Durations
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingFrequency *string
 
 	// The start date for the retraining scheduler. Lookout for Equipment truncates
 	// the time you provide to the nearest UTC day.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingStartDate *time.Time
 
 	// The status of the retraining scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.RetrainingSchedulerStatus
 
 	// Indicates the time and date at which the retraining scheduler was updated.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	UpdatedAt *time.Time
 
 	// Metadata pertaining to the operation's result.

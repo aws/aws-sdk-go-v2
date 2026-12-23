@@ -18,7 +18,7 @@ import (
 // defined by the selected service template. For more information, see [Proton templates]in the
 // Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton templates]: https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html
 func (c *Client) CreateServiceTemplate(ctx context.Context, params *CreateServiceTemplateInput, optFns ...func(*Options)) (*CreateServiceTemplateOutput, error) {
@@ -41,15 +41,23 @@ type CreateServiceTemplateInput struct {
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A description of the service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The name of the service template as displayed in the developer interface.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DisplayName *string
 
 	// A customer provided encryption key that's used to encrypt data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EncryptionKey *string
 
 	// By default, Proton provides a service pipeline for your service. When this
@@ -58,6 +66,8 @@ type CreateServiceTemplateInput struct {
 	// information, see [Template bundles]in the Proton User Guide.
 	//
 	// [Template bundles]: https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PipelineProvisioning types.Provisioning
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -66,6 +76,8 @@ type CreateServiceTemplateInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -131,6 +143,8 @@ type CreateServiceTemplateOutput struct {
 	// The service template detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceTemplate *types.ServiceTemplate
 
 	// Metadata pertaining to the operation's result.

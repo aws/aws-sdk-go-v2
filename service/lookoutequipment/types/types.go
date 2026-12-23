@@ -16,9 +16,13 @@ type CategoricalValues struct {
 	// values.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status StatisticalIssueStatus
 
 	//  Indicates the number of categories in the data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NumberOfCategory *int32
 
 	noSmithyDocumentSerde
@@ -62,11 +66,15 @@ type CountPercent struct {
 	//  Indicates the count of occurences of the given statistic.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Count *int32
 
 	//  Indicates the percentage of occurances of the given statistic.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Percentage float32
 
 	noSmithyDocumentSerde
@@ -102,19 +110,29 @@ func (v *CountPercent) Deserialize(d smithy.ShapeDeserializer) error {
 type DataIngestionJobSummary struct {
 
 	// The Amazon Resource Name (ARN) of the dataset used in the data ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetArn *string
 
 	// The name of the dataset used for the data ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	//  Specifies information for the input data for the data inference job, including
 	// data Amazon S3 location parameters.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IngestionInputConfiguration *IngestionInputConfiguration
 
 	// Indicates the job ID of the data ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	JobId *string
 
 	// Indicates the status of the data ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status IngestionJobStatus
 
 	noSmithyDocumentSerde
@@ -191,6 +209,8 @@ type DataPreProcessingConfiguration struct {
 	// When providing a value for the TargetSamplingRate , you must attach the prefix
 	// "PT" to the rate you want. The value for a 1 second rate is therefore PT1S, the
 	// value for a 15 minute rate is PT15M, and the value for a 1 hour rate is PT1H
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TargetSamplingRate TargetSamplingRate
 
 	noSmithyDocumentSerde
@@ -232,6 +252,8 @@ type DataQualitySummary struct {
 	//  Parameter that gives information about duplicate timestamps in the input data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DuplicateTimestamps *DuplicateTimestamps
 
 	//  Parameter that gives information about insufficient data for sensors in the
@@ -239,24 +261,32 @@ type DataQualitySummary struct {
 	// missing and those with a short date range.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InsufficientSensorData *InsufficientSensorData
 
 	//  Parameter that gives information about data that is invalid over all the
 	// sensors in the input data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InvalidSensorData *InvalidSensorData
 
 	//  Parameter that gives information about data that is missing over all the
 	// sensors in the input data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MissingSensorData *MissingSensorData
 
 	//  Parameter that gives information about unsupported timestamps in the input
 	// data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	UnsupportedTimestamps *UnsupportedTimestamps
 
 	noSmithyDocumentSerde
@@ -324,6 +354,8 @@ type DatasetSchema struct {
 	// The data schema used within the given dataset.
 	//
 	// This value conforms to the media type: application/json
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InlineDataSchema *string
 
 	noSmithyDocumentSerde
@@ -356,15 +388,23 @@ func (v *DatasetSchema) Deserialize(d smithy.ShapeDeserializer) error {
 type DatasetSummary struct {
 
 	// The time at which the dataset was created in Amazon Lookout for Equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	// The Amazon Resource Name (ARN) of the specified dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetArn *string
 
 	// The name of the dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	// Indicates the status of the dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status DatasetStatus
 
 	noSmithyDocumentSerde
@@ -420,6 +460,8 @@ type DuplicateTimestamps struct {
 	//  Indicates the total number of duplicate timestamps.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TotalNumberOfDuplicateTimestamps *int32
 
 	noSmithyDocumentSerde
@@ -453,22 +495,34 @@ type InferenceEventSummary struct {
 
 	//  An array which specifies the names and values of all sensors contributing to
 	// an inference event.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Diagnostics *string
 
 	//  Indicates the size of an inference event in seconds.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EventDurationInSeconds *int64
 
 	// Indicates the ending time of an inference event.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EventEndTime *time.Time
 
 	// Indicates the starting time of an inference event.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EventStartTime *time.Time
 
 	//  The Amazon Resource Name (ARN) of the inference scheduler being used for the
 	// inference event.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerArn *string
 
 	// The name of the inference scheduler being used for the inference events.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	noSmithyDocumentSerde
@@ -532,53 +586,81 @@ func (v *InferenceEventSummary) Deserialize(d smithy.ShapeDeserializer) error {
 type InferenceExecutionSummary struct {
 
 	// The S3 object that the inference execution results were uploaded to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CustomerResultObject *S3Object
 
 	// Indicates the time reference in the dataset at which the inference execution
 	// stopped.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataEndTime *time.Time
 
 	//  Specifies configuration information for the input data for the inference
 	// scheduler, including delimiter, format, and dataset location.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataInputConfiguration *InferenceInputConfiguration
 
 	//  Specifies configuration information for the output results from for the
 	// inference execution, including the output Amazon S3 location.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataOutputConfiguration *InferenceOutputConfiguration
 
 	// Indicates the time reference in the dataset at which the inference execution
 	// began.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataStartTime *time.Time
 
 	//  Specifies the reason for failure when an inference execution has failed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FailedReason *string
 
 	//  The Amazon Resource Name (ARN) of the inference scheduler being used for the
 	// inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerArn *string
 
 	// The name of the inference scheduler being used for the inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	// The Amazon Resource Name (ARN) of the machine learning model used for the
 	// inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the machine learning model being used for the inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The model version used for the inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelVersion *int64
 
 	// The Amazon Resource Number (ARN) of the model version used for the inference
 	// execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelVersionArn *string
 
 	// Indicates the start time at which the inference scheduler began the specific
 	// inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ScheduledStartTime *time.Time
 
 	// Indicates the status of the inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status InferenceExecutionStatus
 
 	noSmithyDocumentSerde
@@ -700,14 +782,20 @@ type InferenceInputConfiguration struct {
 
 	// Specifies configuration information for the input data for the inference,
 	// including timestamp format and delimiter.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceInputNameConfiguration *InferenceInputNameConfiguration
 
 	// Indicates the difference between your time zone and Coordinated Universal Time
 	// (UTC).
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InputTimeZoneOffset *string
 
 	//  Specifies configuration information for the input data for the inference,
 	// including Amazon S3 location of input data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	S3InputConfiguration *InferenceS3InputConfiguration
 
 	noSmithyDocumentSerde
@@ -756,10 +844,14 @@ func (v *InferenceInputConfiguration) Deserialize(d smithy.ShapeDeserializer) er
 type InferenceInputNameConfiguration struct {
 
 	// Indicates the delimiter character used between items in the data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentTimestampDelimiter *string
 
 	// The format of the timestamp, whether Epoch time, or standard, with or without
 	// hyphens (-).
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TimestampFormat *string
 
 	noSmithyDocumentSerde
@@ -802,9 +894,13 @@ type InferenceOutputConfiguration struct {
 	// inference, output S3 location.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	S3OutputConfiguration *InferenceS3OutputConfiguration
 
 	// The ID number for the KMS key key used to encrypt the inference output.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	KmsKeyId *string
 
 	noSmithyDocumentSerde
@@ -848,9 +944,13 @@ type InferenceS3InputConfiguration struct {
 	// The bucket containing the input dataset for the inference.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Bucket *string
 
 	// The prefix for the S3 bucket used for the input data for the inference.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Prefix *string
 
 	noSmithyDocumentSerde
@@ -892,9 +992,13 @@ type InferenceS3OutputConfiguration struct {
 	//  The bucket containing the output results from the inference
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Bucket *string
 
 	//  The prefix for the S3 bucket used for the output results from the inference.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Prefix *string
 
 	noSmithyDocumentSerde
@@ -940,6 +1044,8 @@ type InferenceSchedulerSummary struct {
 	// five minute delay time to check the customer S3 bucket. The customer can upload
 	// data at the same frequency and they don't need to stop and restart the scheduler
 	// when uploading new data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataDelayOffsetInMinutes *int64
 
 	// How often data is uploaded to the source S3 bucket for the input data. This
@@ -948,26 +1054,40 @@ type InferenceSchedulerSummary struct {
 	// source bucket once every 5 minutes. This frequency also determines how often
 	// Amazon Lookout for Equipment starts a scheduled inference on your data. In this
 	// example, it starts once every 5 minutes.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataUploadFrequency DataUploadFrequency
 
 	//  The Amazon Resource Name (ARN) of the inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerArn *string
 
 	// The name of the inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	// Indicates whether the latest execution for the inference scheduler was
 	// Anomalous (anomalous events found) or Normal (no anomalous events found).
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestInferenceResult LatestInferenceResult
 
 	//  The Amazon Resource Name (ARN) of the machine learning model used by the
 	// inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the machine learning model used for the inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// Indicates the status of the inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status InferenceSchedulerStatus
 
 	noSmithyDocumentSerde
@@ -1056,15 +1176,21 @@ type IngestedFilesSummary struct {
 	// Indicates the number of files that were successfully ingested.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IngestedNumberOfFiles *int32
 
 	// Indicates the total number of files that were submitted for ingestion.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TotalNumberOfFiles *int32
 
 	// Indicates the number of files that were discarded. A file could be discarded
 	// because its format is invalid (for example, a jpg or pdf) or not readable.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DiscardedFiles []S3Object
 
 	noSmithyDocumentSerde
@@ -1112,6 +1238,8 @@ type IngestionInputConfiguration struct {
 	// ingestion.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	S3InputConfiguration *IngestionS3InputConfiguration
 
 	noSmithyDocumentSerde
@@ -1149,6 +1277,8 @@ type IngestionS3InputConfiguration struct {
 	// The name of the S3 bucket used for the input data for the data ingestion.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Bucket *string
 
 	//  The pattern for matching the Amazon S3 files that will be used for ingestion.
@@ -1160,10 +1290,14 @@ type IngestionS3InputConfiguration struct {
 	// Valid Values: {prefix}/{component_name}_* | {prefix}/{component_name}/* |
 	// {prefix}/{component_name}[DELIMITER]* (Allowed delimiters : space, dot,
 	// underscore, hyphen)
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	KeyPattern *string
 
 	// The prefix for the S3 location being used for the input data for the data
 	// ingestion.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Prefix *string
 
 	noSmithyDocumentSerde
@@ -1212,12 +1346,16 @@ type InsufficientSensorData struct {
 	// missing for it.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MissingCompleteSensorData *MissingCompleteSensorData
 
 	//  Parameter that describes the total number of sensors that have a short date
 	// range of less than 14 days of data overall.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SensorsWithShortDateRange *SensorsWithShortDateRange
 
 	noSmithyDocumentSerde
@@ -1263,11 +1401,15 @@ type InvalidSensorData struct {
 	//  Indicates the number of sensors that have at least some invalid values.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	AffectedSensorCount *int32
 
 	//  Indicates the total number of invalid values across all the sensors.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TotalNumberOfInvalidValues *int32
 
 	noSmithyDocumentSerde
@@ -1305,15 +1447,23 @@ func (v *InvalidSensorData) Deserialize(d smithy.ShapeDeserializer) error {
 type LabelGroupSummary struct {
 
 	//  The time at which the label group was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	//  The Amazon Resource Name (ARN) of the label group.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupArn *string
 
 	//  The name of the label group.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  The time at which the label group was updated.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
@@ -1364,9 +1514,13 @@ func (v *LabelGroupSummary) Deserialize(d smithy.ShapeDeserializer) error {
 type LabelsInputConfiguration struct {
 
 	//  The name of the label group to be used for label data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	// Contains location information for the S3 location being used for label data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	S3InputConfiguration *LabelsS3InputConfiguration
 
 	noSmithyDocumentSerde
@@ -1409,9 +1563,13 @@ type LabelsS3InputConfiguration struct {
 	// The name of the S3 bucket holding the label data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Bucket *string
 
 	//  The prefix for the S3 bucket used for the label data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Prefix *string
 
 	noSmithyDocumentSerde
@@ -1449,33 +1607,51 @@ func (v *LabelsS3InputConfiguration) Deserialize(d smithy.ShapeDeserializer) err
 type LabelSummary struct {
 
 	//  The time at which the label was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	//  The timestamp indicating the end of the label.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EndTime *time.Time
 
 	//  Indicates that a label pertains to a particular piece of equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Equipment *string
 
 	//  Indicates the type of anomaly associated with the label.
 	//
 	// Data in this field will be retained for service usage. Follow best practices
 	// for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FaultCode *string
 
 	//  The Amazon Resource Name (ARN) of the label group.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupArn *string
 
 	//  The name of the label group.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  The ID of the label.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelId *string
 
 	//  Indicates whether a labeled event represents an anomaly.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Rating LabelRating
 
 	//  The timestamp indicating the start of the label.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StartTime *time.Time
 
 	noSmithyDocumentSerde
@@ -1564,12 +1740,18 @@ type LargeTimestampGaps struct {
 	// timestamps.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status StatisticalIssueStatus
 
 	//  Indicates the size of the largest timestamp gap, in days.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxTimestampGapInDays *int32
 
 	//  Indicates the number of large timestamp gaps, if there are any.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NumberOfLargeTimestampGaps *int32
 
 	noSmithyDocumentSerde
@@ -1621,6 +1803,8 @@ type MissingCompleteSensorData struct {
 	//  Indicates the number of sensors that have data missing completely.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	AffectedSensorCount *int32
 
 	noSmithyDocumentSerde
@@ -1654,11 +1838,15 @@ type MissingSensorData struct {
 	//  Indicates the number of sensors that have atleast some data missing.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	AffectedSensorCount *int32
 
 	//  Indicates the total number of missing values across all the sensors.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TotalNumberOfMissingValues *int32
 
 	noSmithyDocumentSerde
@@ -1699,10 +1887,14 @@ type ModelDiagnosticsOutputConfiguration struct {
 	// The Amazon S3 location for the pointwise model diagnostics.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	S3OutputConfiguration *ModelDiagnosticsS3OutputConfiguration
 
 	// The Amazon Web Services Key Management Service (KMS) key identifier to encrypt
 	// the pointwise model diagnostics files.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	KmsKeyId *string
 
 	noSmithyDocumentSerde
@@ -1746,6 +1938,8 @@ type ModelDiagnosticsS3OutputConfiguration struct {
 	// located. You must be the owner of the Amazon S3 bucket.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Bucket *string
 
 	// The Amazon S3 prefix for the location of the pointwise model diagnostics. The
@@ -1758,6 +1952,8 @@ type ModelDiagnosticsS3OutputConfiguration struct {
 	//
 	// When you call DescribeModel or DescribeModelVersion , prefix contains the file
 	// path and filename of the model evaluation file.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Prefix *string
 
 	noSmithyDocumentSerde
@@ -1797,39 +1993,61 @@ type ModelSummary struct {
 
 	// The model version that the inference scheduler uses to run an inference
 	// execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ActiveModelVersion *int64
 
 	// The Amazon Resource Name (ARN) of the model version that is set as active. The
 	// active model version is the model version that the inference scheduler uses to
 	// run an inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ActiveModelVersionArn *string
 
 	// The time at which the specific model was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	//  The Amazon Resource Name (ARN) of the dataset used to create the model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetArn *string
 
 	// The name of the dataset being used for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	// Indicates the most recent model version that was generated by retraining.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestScheduledRetrainingModelVersion *int64
 
 	// Indicates the start time of the most recent scheduled retraining run.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestScheduledRetrainingStartTime *time.Time
 
 	// Indicates the status of the most recent scheduled retraining run.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestScheduledRetrainingStatus ModelVersionStatus
 
 	//  The Amazon Resource Name (ARN) of the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// Output configuration information for the pointwise model diagnostics for an
 	// Amazon Lookout for Equipment model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelDiagnosticsOutputConfiguration *ModelDiagnosticsOutputConfiguration
 
 	// The name of the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// Provides a quality assessment for a model that uses labels. If Lookout for
@@ -1848,18 +2066,26 @@ type ModelSummary struct {
 	//
 	// [Best practices with Amazon Lookout for Equipment]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/best-practices.html
 	// [Understanding labeling]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/understanding-labeling.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelQuality ModelQuality
 
 	// Indicates the date that the next scheduled retraining run will start on.
 	// Lookout for Equipment truncates the time you provide to [the nearest UTC day].
 	//
 	// [the nearest UTC day]: https://docs.aws.amazon.com/https:/docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-timestamp
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextScheduledRetrainingStartDate *time.Time
 
 	// Indicates the status of the retraining scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingSchedulerStatus RetrainingSchedulerStatus
 
 	// Indicates the status of the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status ModelStatus
 
 	noSmithyDocumentSerde
@@ -1993,13 +2219,19 @@ func (v *ModelSummary) Deserialize(d smithy.ShapeDeserializer) error {
 type ModelVersionSummary struct {
 
 	// The time when this model version was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	// The Amazon Resource Name (ARN) of the model that this model version is a
 	// version of.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the model that this model version is a version of.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// Provides a quality assessment for a model that uses labels. If Lookout for
@@ -2015,18 +2247,28 @@ type ModelVersionSummary struct {
 	// For information about improving the quality of a model, see [Best practices with Amazon Lookout for Equipment].
 	//
 	// [Best practices with Amazon Lookout for Equipment]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/best-practices.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelQuality ModelQuality
 
 	// The version of the model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelVersion *int64
 
 	// The Amazon Resource Name (ARN) of the model version.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelVersionArn *string
 
 	// Indicates how this model version was generated.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SourceType ModelVersionSourceType
 
 	// The current status of the model version.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status ModelVersionStatus
 
 	noSmithyDocumentSerde
@@ -2115,10 +2357,14 @@ type MonotonicValues struct {
 	// values.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status StatisticalIssueStatus
 
 	//  Indicates the monotonicity of values. Can be INCREASING, DECREASING, or
 	// STATIC.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Monotonicity Monotonicity
 
 	noSmithyDocumentSerde
@@ -2167,6 +2413,8 @@ type MultipleOperatingModes struct {
 	// operating modes.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status StatisticalIssueStatus
 
 	noSmithyDocumentSerde
@@ -2203,25 +2451,37 @@ func (v *MultipleOperatingModes) Deserialize(d smithy.ShapeDeserializer) error {
 type RetrainingSchedulerSummary struct {
 
 	// The number of past days of data used for retraining.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LookbackWindow *string
 
 	// The ARN of the model that the retraining scheduler is attached to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the model that the retraining scheduler is attached to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The frequency at which the model retraining is set. This follows the [ISO 8601]
 	// guidelines.
 	//
 	// [ISO 8601]: https://en.wikipedia.org/wiki/ISO_8601#Durations
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingFrequency *string
 
 	// The start date for the retraining scheduler. Lookout for Equipment truncates
 	// the time you provide to the nearest UTC day.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingStartDate *time.Time
 
 	// The status of the retraining scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status RetrainingSchedulerStatus
 
 	noSmithyDocumentSerde
@@ -2289,12 +2549,16 @@ type S3Object struct {
 	// The name of the specific S3 bucket.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Bucket *string
 
 	// The Amazon Web Services Key Management Service (KMS key) key being used to
 	// encrypt the S3 object. Without this key, data in the bucket is not accessible.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Key *string
 
 	noSmithyDocumentSerde
@@ -2335,53 +2599,79 @@ type SensorStatisticsSummary struct {
 
 	//  Parameter that describes potential risk about whether data associated with the
 	// sensor is categorical.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CategoricalValues *CategoricalValues
 
 	//  Name of the component to which the particular sensor belongs for which the
 	// statistics belong to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentName *string
 
 	//  Indicates the time reference to indicate the end of valid data associated with
 	// the sensor that the statistics belong to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataEndTime *time.Time
 
 	//  Parameter that indicates whether data exists for the sensor that the
 	// statistics belong to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataExists bool
 
 	//  Indicates the time reference to indicate the beginning of valid data
 	// associated with the sensor that the statistics belong to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataStartTime *time.Time
 
 	//  Parameter that describes the total number of duplicate timestamp records
 	// associated with the sensor that the statistics belong to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DuplicateTimestamps *CountPercent
 
 	//  Parameter that describes the total number of invalid date entries associated
 	// with the sensor that the statistics belong to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InvalidDateEntries *CountPercent
 
 	//  Parameter that describes the total number of, and percentage of, values that
 	// are invalid for the sensor that the statistics belong to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InvalidValues *CountPercent
 
 	//  Parameter that describes potential risk about whether data associated with the
 	// sensor contains one or more large gaps between consecutive timestamps.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LargeTimestampGaps *LargeTimestampGaps
 
 	//  Parameter that describes the total number of, and percentage of, values that
 	// are missing for the sensor that the statistics belong to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MissingValues *CountPercent
 
 	//  Parameter that describes potential risk about whether data associated with the
 	// sensor is mostly monotonic.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MonotonicValues *MonotonicValues
 
 	//  Parameter that describes potential risk about whether data associated with the
 	// sensor has more than one operating mode.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MultipleOperatingModes *MultipleOperatingModes
 
 	//  Name of the sensor that the statistics belong to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SensorName *string
 
 	noSmithyDocumentSerde
@@ -2502,6 +2792,8 @@ type SensorsWithShortDateRange struct {
 	//  Indicates the number of sensors that have less than 14 days of data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	AffectedSensorCount *int32
 
 	noSmithyDocumentSerde
@@ -2535,11 +2827,15 @@ type Tag struct {
 	// The key for the specified tag.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Key *string
 
 	// The value for the specified tag.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Value *string
 
 	noSmithyDocumentSerde
@@ -2581,6 +2877,8 @@ type UnsupportedTimestamps struct {
 	//  Indicates the total number of unsupported timestamps across the ingested data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TotalNumberOfUnsupportedTimestamps *int32
 
 	noSmithyDocumentSerde

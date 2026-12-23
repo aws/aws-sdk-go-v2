@@ -12,7 +12,7 @@ import (
 
 // Get detailed data for a deployment.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetDeployment(ctx context.Context, params *GetDeploymentInput, optFns ...func(*Options)) (*GetDeploymentOutput, error) {
 	if params == nil {
 		params = &GetDeploymentInput{}
@@ -33,19 +33,29 @@ type GetDeploymentInput struct {
 	// The ID of the deployment that you want to get the detailed data for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Id *string
 
 	// The name of a component that you want to get the detailed data for.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentName *string
 
 	// The name of a environment that you want to get the detailed data for.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The name of the service instance associated with the given deployment ID.
 	// serviceName must be specified to identify the service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service associated with the given deployment ID.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -78,6 +88,8 @@ func (v *GetDeploymentInput) SerializeMembers(s smithy.ShapeSerializer) {
 type GetDeploymentOutput struct {
 
 	// The detailed data of the requested deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Deployment *types.Deployment
 
 	// Metadata pertaining to the operation's result.

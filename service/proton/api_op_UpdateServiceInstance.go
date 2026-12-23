@@ -21,7 +21,7 @@ import (
 //
 // For more information about components, see [Proton components] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
 func (c *Client) UpdateServiceInstance(ctx context.Context, params *UpdateServiceInstanceInput, optFns ...func(*Options)) (*UpdateServiceInstanceOutput, error) {
@@ -70,30 +70,44 @@ type UpdateServiceInstanceInput struct {
 	// version in use and a minor version.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentType types.DeploymentUpdateType
 
 	// The name of the service instance to update.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The name of the service that the service instance belongs to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The client token of the service instance to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// The formatted specification that defines the service instance update.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	// The major version of the service template to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the service template to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	noSmithyDocumentSerde
@@ -166,6 +180,8 @@ type UpdateServiceInstanceOutput struct {
 	// The service instance summary data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstance *types.ServiceInstance
 
 	// Metadata pertaining to the operation's result.

@@ -13,9 +13,7 @@ import (
 
 //	Returns a list of the label groups.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListLabelGroups(ctx context.Context, params *ListLabelGroupsInput, optFns ...func(*Options)) (*ListLabelGroupsOutput, error) {
 	if params == nil {
 		params = &ListLabelGroupsInput{}
@@ -34,13 +32,19 @@ func (c *Client) ListLabelGroups(ctx context.Context, params *ListLabelGroupsInp
 type ListLabelGroupsInput struct {
 
 	//  The beginning of the name of the label groups to be listed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupNameBeginsWith *string
 
 	//  Specifies the maximum number of label groups to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	//  An opaque pagination token indicating where to continue the listing of label
 	// groups.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -67,10 +71,14 @@ func (v *ListLabelGroupsInput) SerializeMembers(s smithy.ShapeSerializer) {
 type ListLabelGroupsOutput struct {
 
 	//  A summary of the label groups.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupSummaries []types.LabelGroupSummary
 
 	//  An opaque pagination token indicating where to continue the listing of label
 	// groups.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

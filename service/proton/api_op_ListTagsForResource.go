@@ -13,7 +13,7 @@ import (
 
 // List tags for a resource. For more information, see [Proton resources and tagging] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
 func (c *Client) ListTagsForResource(ctx context.Context, params *ListTagsForResourceInput, optFns ...func(*Options)) (*ListTagsForResourceOutput, error) {
@@ -36,9 +36,13 @@ type ListTagsForResourceInput struct {
 	// The Amazon Resource Name (ARN) of the resource for the listed tags.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourceArn *string
 
 	// The maximum number of tags to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// A token that indicates the location of the next resource tag in the array of
@@ -87,6 +91,8 @@ type ListTagsForResourceOutput struct {
 	// A list of resource tags with detail data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	// A token that indicates the location of the next resource tag in the array of

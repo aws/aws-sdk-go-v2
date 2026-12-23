@@ -15,7 +15,7 @@ import (
 //
 // For more information, see [Self-managed provisioning] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Self-managed provisioning]: https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self
 func (c *Client) NotifyResourceDeploymentStatusChange(ctx context.Context, params *NotifyResourceDeploymentStatusChangeInput, optFns ...func(*Options)) (*NotifyResourceDeploymentStatusChangeOutput, error) {
@@ -38,18 +38,28 @@ type NotifyResourceDeploymentStatusChangeInput struct {
 	// The provisioned resource Amazon Resource Name (ARN).
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourceArn *string
 
 	// The deployment ID for your provisioned resource.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentId *string
 
 	// The provisioned resource state change detail data that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Outputs []types.Output
 
 	// The status of your provisioned resource.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.ResourceDeploymentStatus
 
 	// The deployment status message for your provisioned resource.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StatusMessage *string
 
 	noSmithyDocumentSerde

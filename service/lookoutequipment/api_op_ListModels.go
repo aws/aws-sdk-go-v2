@@ -14,9 +14,7 @@ import (
 // Generates a list of all models in the account, including model name and ARN,
 // dataset, and status.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListModels(ctx context.Context, params *ListModelsInput, optFns ...func(*Options)) (*ListModelsOutput, error) {
 	if params == nil {
 		params = &ListModelsInput{}
@@ -36,19 +34,29 @@ type ListModelsInput struct {
 
 	// The beginning of the name of the dataset of the machine learning models to be
 	// listed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetNameBeginsWith *string
 
 	//  Specifies the maximum number of machine learning models to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// The beginning of the name of the machine learning models being listed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelNameBeginsWith *string
 
 	//  An opaque pagination token indicating where to continue the listing of machine
 	// learning models.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// The status of the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.ModelStatus
 
 	noSmithyDocumentSerde
@@ -82,10 +90,14 @@ type ListModelsOutput struct {
 
 	// Provides information on the specified model, including created time, model and
 	// dataset ARNs, and status.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelSummaries []types.ModelSummary
 
 	//  An opaque pagination token indicating where to continue the listing of machine
 	// learning models.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

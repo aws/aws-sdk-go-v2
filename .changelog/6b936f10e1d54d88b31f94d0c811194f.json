@@ -1,0 +1,9 @@
+{
+    "id": "6b936f10-e1d5-4d88-b31f-94d0c811194f",
+    "type": "feature",
+    "description": "Marked proton/lookoutequipment services as deprecated. These services have reached end-of-life.",
+    "modules": [
+        "service/lookoutequipment",
+        "service/proton"
+    ]
+}

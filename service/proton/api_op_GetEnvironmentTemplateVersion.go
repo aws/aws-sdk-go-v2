@@ -16,7 +16,7 @@ import (
 
 // Get detailed data for a major or minor version of an environment template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetEnvironmentTemplateVersion(ctx context.Context, params *GetEnvironmentTemplateVersionInput, optFns ...func(*Options)) (*GetEnvironmentTemplateVersionOutput, error) {
 	if params == nil {
 		params = &GetEnvironmentTemplateVersionInput{}
@@ -37,17 +37,23 @@ type GetEnvironmentTemplateVersionInput struct {
 	// To get environment template major version detail data, include major Version .
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// To get environment template minor version detail data, include minorVersion .
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The name of the environment template a version of which you want to get
 	// detailed data for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	noSmithyDocumentSerde
@@ -92,6 +98,8 @@ type GetEnvironmentTemplateVersionOutput struct {
 	// The detailed data of the requested environment template version.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplateVersion *types.EnvironmentTemplateVersion
 
 	// Metadata pertaining to the operation's result.

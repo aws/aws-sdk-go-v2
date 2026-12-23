@@ -12,7 +12,7 @@ import (
 
 // Create the Proton Ops configuration file.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateServiceSyncConfig(ctx context.Context, params *CreateServiceSyncConfigInput, optFns ...func(*Options)) (*CreateServiceSyncConfigOutput, error) {
 	if params == nil {
 		params = &CreateServiceSyncConfigInput{}
@@ -33,26 +33,36 @@ type CreateServiceSyncConfigInput struct {
 	// The repository branch for your Proton Ops file.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The path to the Proton Ops file.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FilePath *string
 
 	// The repository name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryName *string
 
 	// The provider type for your repository.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryProvider types.RepositoryProvider
 
 	// The name of the service the Proton Ops file is for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -111,6 +121,8 @@ func (v *CreateServiceSyncConfigInput) Deserialize(d smithy.ShapeDeserializer) e
 type CreateServiceSyncConfigOutput struct {
 
 	// The detailed data of the Proton Ops file.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceSyncConfig *types.ServiceSyncConfig
 
 	// Metadata pertaining to the operation's result.

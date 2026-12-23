@@ -14,9 +14,7 @@ import (
 // Starts a data ingestion job. Amazon Lookout for Equipment returns the job
 // status.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) StartDataIngestionJob(ctx context.Context, params *StartDataIngestionJobInput, optFns ...func(*Options)) (*StartDataIngestionJobOutput, error) {
 	if params == nil {
 		params = &StartDataIngestionJobInput{}
@@ -38,23 +36,31 @@ type StartDataIngestionJobInput struct {
 	// token, Amazon Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// The name of the dataset being used by the data ingestion job.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	//  Specifies information for the input data for the data ingestion job, including
 	// dataset S3 location.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IngestionInputConfiguration *types.IngestionInputConfiguration
 
 	//  The Amazon Resource Name (ARN) of a role with permission to access the data
 	// source for the data ingestion job.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	noSmithyDocumentSerde
@@ -86,9 +92,13 @@ func (v *StartDataIngestionJobInput) SerializeMembers(s smithy.ShapeSerializer) 
 type StartDataIngestionJobOutput struct {
 
 	// Indicates the job ID of the data ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	JobId *string
 
 	// Indicates the status of the StartDataIngestionJob operation.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.IngestionJobStatus
 
 	// Metadata pertaining to the operation's result.

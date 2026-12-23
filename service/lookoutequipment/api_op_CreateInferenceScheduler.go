@@ -19,9 +19,7 @@ import (
 // if desired, and set the frequency of inferencing. You must also provide an S3
 // bucket location for the output data.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateInferenceScheduler(ctx context.Context, params *CreateInferenceSchedulerInput, optFns ...func(*Options)) (*CreateInferenceSchedulerOutput, error) {
 	if params == nil {
 		params = &CreateInferenceSchedulerInput{}
@@ -43,18 +41,24 @@ type CreateInferenceSchedulerInput struct {
 	// token, Amazon Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// Specifies configuration information for the input data for the inference
 	// scheduler, including delimiter, format, and dataset location.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataInputConfiguration *types.InferenceInputConfiguration
 
 	// Specifies configuration information for the output results for the inference
 	// scheduler, including the S3 location for the output.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataOutputConfiguration *types.InferenceOutputConfiguration
 
 	//  How often data is uploaded to the source Amazon S3 bucket for the input data.
@@ -68,23 +72,31 @@ type CreateInferenceSchedulerInput struct {
 	// [Understanding the inference process]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/understanding-inference-process.html
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataUploadFrequency types.DataUploadFrequency
 
 	// The name of the inference scheduler being created.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	// The name of the previously trained machine learning model being used to create
 	// the inference scheduler.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The Amazon Resource Name (ARN) of a role with permission to access the data
 	// source being used for the inference.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	// The interval (in minutes) of planned delay at the start of each inference
@@ -99,13 +111,19 @@ type CreateInferenceSchedulerInput struct {
 	// For more information, see [Understanding the inference process].
 	//
 	// [Understanding the inference process]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/understanding-inference-process.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataDelayOffsetInMinutes *int64
 
 	// Provides the identifier of the KMS key used to encrypt inference scheduler data
 	// by Amazon Lookout for Equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServerSideKmsKeyId *string
 
 	// Any tags associated with the inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -157,9 +175,13 @@ func (v *CreateInferenceSchedulerInput) SerializeMembers(s smithy.ShapeSerialize
 type CreateInferenceSchedulerOutput struct {
 
 	// The Amazon Resource Name (ARN) of the inference scheduler being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerArn *string
 
 	// The name of inference scheduler being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	// Provides a quality assessment for a model that uses labels. If Lookout for
@@ -178,9 +200,13 @@ type CreateInferenceSchedulerOutput struct {
 	//
 	// [Best practices with Amazon Lookout for Equipment]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/best-practices.html
 	// [Understanding labeling]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/understanding-labeling.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelQuality types.ModelQuality
 
 	// Indicates the status of the CreateInferenceScheduler operation.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.InferenceSchedulerStatus
 
 	// Metadata pertaining to the operation's result.

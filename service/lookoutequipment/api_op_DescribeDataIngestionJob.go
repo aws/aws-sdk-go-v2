@@ -14,9 +14,7 @@ import (
 // Provides information on a specific data ingestion job such as creation time,
 // dataset ARN, and status.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DescribeDataIngestionJob(ctx context.Context, params *DescribeDataIngestionJobInput, optFns ...func(*Options)) (*DescribeDataIngestionJobOutput, error) {
 	if params == nil {
 		params = &DescribeDataIngestionJobInput{}
@@ -37,6 +35,8 @@ type DescribeDataIngestionJobInput struct {
 	// The job ID of the data ingestion job.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	JobId *string
 
 	noSmithyDocumentSerde
@@ -57,56 +57,84 @@ func (v *DescribeDataIngestionJobInput) SerializeMembers(s smithy.ShapeSerialize
 type DescribeDataIngestionJobOutput struct {
 
 	// The time at which the data ingestion job was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	//  Indicates the latest timestamp corresponding to data that was successfully
 	// ingested during this specific ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataEndTime *time.Time
 
 	//  Gives statistics about a completed ingestion job. These statistics primarily
 	// relate to quantifying incorrect data such as MissingCompleteSensorData,
 	// MissingSensorData, UnsupportedDateFormats, InsufficientSensorData, and
 	// DuplicateTimeStamps.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataQualitySummary *types.DataQualitySummary
 
 	//  Indicates the earliest timestamp corresponding to data that was successfully
 	// ingested during this specific ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataStartTime *time.Time
 
 	// The Amazon Resource Name (ARN) of the dataset being used in the data ingestion
 	// job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetArn *string
 
 	// Specifies the reason for failure when a data ingestion job has failed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FailedReason *string
 
 	//  Indicates the size of the ingested dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IngestedDataSize *int64
 
 	// Gives statistics about how many files have been ingested, and which files have
 	// not been ingested, for a particular ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IngestedFilesSummary *types.IngestedFilesSummary
 
 	// Specifies the S3 location configuration for the data input for the data
 	// ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IngestionInputConfiguration *types.IngestionInputConfiguration
 
 	// Indicates the job ID of the data ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	JobId *string
 
 	// The Amazon Resource Name (ARN) of an IAM role with permission to access the
 	// data source being ingested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	// The Amazon Resource Name (ARN) of the source dataset from which the data used
 	// for the data ingestion job was imported from.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SourceDatasetArn *string
 
 	// Indicates the status of the DataIngestionJob operation.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.IngestionJobStatus
 
 	//  Provides details about status of the ingestion job that is currently in
 	// progress.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StatusDetail *string
 
 	// Metadata pertaining to the operation's result.

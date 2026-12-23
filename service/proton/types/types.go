@@ -16,17 +16,23 @@ type AccountSettings struct {
 	// The Amazon Resource Name (ARN) of the service role that Proton uses for
 	// provisioning pipelines. Proton assumes this role for CodeBuild-based
 	// provisioning.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PipelineCodebuildRoleArn *string
 
 	// The linked repository for pipeline provisioning. Required if you have
 	// environments configured for self-managed provisioning with services that include
 	// pipelines. A linked repository is a repository that has been registered with
 	// Proton. For more information, see CreateRepository.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PipelineProvisioningRepository *RepositoryBranch
 
 	// The Amazon Resource Name (ARN) of the service role you want to use for
 	// provisioning pipelines. Assumed by Proton for Amazon Web Services-managed
 	// provisioning, and by customer-owned automation for self-managed provisioning.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PipelineServiceRoleArn *string
 
 	noSmithyDocumentSerde
@@ -74,11 +80,15 @@ type CompatibleEnvironmentTemplate struct {
 	// The major version of the compatible environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The compatible environment template name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	noSmithyDocumentSerde
@@ -118,11 +128,15 @@ type CompatibleEnvironmentTemplateInput struct {
 	// The major version of the compatible environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The compatible environment template name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	noSmithyDocumentSerde
@@ -166,6 +180,8 @@ type Component struct {
 	// The Amazon Resource Name (ARN) of the component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the component was created.
@@ -176,11 +192,15 @@ type Component struct {
 	// The component deployment status.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatus DeploymentStatus
 
 	// The name of the Proton environment that this component is associated with.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The time when the component was last modified.
@@ -191,15 +211,23 @@ type Component struct {
 	// The name of the component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The message associated with the component deployment status.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatusMessage *string
 
 	// A description of the component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The ID of the last attempted deployment of this component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastAttemptedDeploymentId *string
 
 	// The last token the client requested.
@@ -212,20 +240,28 @@ type Component struct {
 	LastDeploymentSucceededAt *time.Time
 
 	// The ID of the last successful deployment of this component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSucceededDeploymentId *string
 
 	// The name of the service instance that this component is attached to. Provided
 	// when a component is attached to a service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service that serviceInstanceName is associated with. Provided
 	// when a component is attached to a service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The service spec that the component uses to access service inputs. Provided
 	// when a component is attached to a service instance.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceSpec *string
 
 	noSmithyDocumentSerde
@@ -352,21 +388,29 @@ type ComponentState struct {
 
 	// The name of the service instance that this component is attached to. Provided
 	// when a component is attached to a service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service that serviceInstanceName is associated with. Provided
 	// when a component is attached to a service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The service spec that the component uses to access service inputs. Provided
 	// when a component is attached to a service instance.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceSpec *string
 
 	// The template file used.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateFile *string
 
 	noSmithyDocumentSerde
@@ -422,6 +466,8 @@ type ComponentSummary struct {
 	// The Amazon Resource Name (ARN) of the component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the component was created.
@@ -432,11 +478,15 @@ type ComponentSummary struct {
 	// The component deployment status.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatus DeploymentStatus
 
 	// The name of the Proton environment that this component is associated with.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The time when the component was last modified.
@@ -447,12 +497,18 @@ type ComponentSummary struct {
 	// The name of the component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The message associated with the component deployment status.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatusMessage *string
 
 	// The ID of the last attempted deployment of this component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastAttemptedDeploymentId *string
 
 	// The time when a deployment of the component was last attempted.
@@ -462,14 +518,20 @@ type ComponentSummary struct {
 	LastDeploymentSucceededAt *time.Time
 
 	// The ID of the last successful deployment of this component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSucceededDeploymentId *string
 
 	// The name of the service instance that this component is attached to. Provided
 	// when a component is attached to a service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service that serviceInstanceName is associated with. Provided
 	// when a component is attached to a service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -583,28 +645,42 @@ type CountsSummary struct {
 	// time components don't have associated templates, therefore they don't have the
 	// concept of staleness. The components object will only contain total and failed
 	// members.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Components *ResourceCountsSummary
 
 	// The total number of environment templates in the Amazon Web Services account.
 	// The environmentTemplates object will only contain total members.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplates *ResourceCountsSummary
 
 	// The staleness counts for Proton environments in the Amazon Web Services
 	// account. The environments object will only contain total members.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Environments *ResourceCountsSummary
 
 	// The staleness counts for Proton pipelines in the Amazon Web Services account.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Pipelines *ResourceCountsSummary
 
 	// The staleness counts for Proton service instances in the Amazon Web Services
 	// account.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstances *ResourceCountsSummary
 
 	// The total number of service templates in the Amazon Web Services account. The
 	// serviceTemplates object will only contain total members.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceTemplates *ResourceCountsSummary
 
 	// The staleness counts for Proton services in the Amazon Web Services account.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Services *ResourceCountsSummary
 
 	noSmithyDocumentSerde
@@ -688,6 +764,8 @@ type Deployment struct {
 	// The Amazon Resource Name (ARN) of the deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The date and time the deployment was created.
@@ -698,16 +776,22 @@ type Deployment struct {
 	// The status of the deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatus DeploymentStatus
 
 	// The name of the environment associated with this deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The ID of the deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Id *string
 
 	// The date and time the deployment was last modified.
@@ -718,6 +802,8 @@ type Deployment struct {
 	// The Amazon Resource Name (ARN) of the target of the deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TargetArn *string
 
 	// The date and time the depoyment target was created.
@@ -729,33 +815,51 @@ type Deployment struct {
 	// service instance, or component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TargetResourceType DeploymentTargetResourceType
 
 	// The date and time the deployment was completed.
 	CompletedAt *time.Time
 
 	// The name of the component associated with this deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentName *string
 
 	// The deployment status message.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatusMessage *string
 
 	// The initial state of the target resource at the time of the deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InitialState DeploymentState
 
 	// The ID of the last attempted deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastAttemptedDeploymentId *string
 
 	// The ID of the last successful deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSucceededDeploymentId *string
 
 	// The name of the deployment's service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service in this deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The target state of the target resource at the time of the deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TargetState DeploymentState
 
 	noSmithyDocumentSerde
@@ -904,6 +1008,8 @@ type DeploymentState interface {
 }
 
 // The state of the component associated with the deployment.
+//
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 type DeploymentStateMemberComponent struct {
 	Value ComponentState
 
@@ -921,6 +1027,8 @@ func (v *DeploymentStateMemberComponent) Deserialize(d smithy.ShapeDeserializer)
 }
 
 // The state of the environment associated with the deployment.
+//
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 type DeploymentStateMemberEnvironment struct {
 	Value EnvironmentState
 
@@ -938,6 +1046,8 @@ func (v *DeploymentStateMemberEnvironment) Deserialize(d smithy.ShapeDeserialize
 }
 
 // The state of the service instance associated with the deployment.
+//
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 type DeploymentStateMemberServiceInstance struct {
 	Value ServiceInstanceState
 
@@ -955,6 +1065,8 @@ func (v *DeploymentStateMemberServiceInstance) Deserialize(d smithy.ShapeDeseria
 }
 
 // The state of the service pipeline associated with the deployment.
+//
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 type DeploymentStateMemberServicePipeline struct {
 	Value ServicePipelineState
 
@@ -977,6 +1089,8 @@ type DeploymentSummary struct {
 	// The Amazon Resource Name (ARN) of the deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The date and time the deployment was created.
@@ -987,16 +1101,22 @@ type DeploymentSummary struct {
 	// The current status of the deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatus DeploymentStatus
 
 	// The name of the environment associated with the deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The ID of the deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Id *string
 
 	// The date and time the deployment was last modified.
@@ -1007,6 +1127,8 @@ type DeploymentSummary struct {
 	// The Amazon Resource Name (ARN) of the target of the deployment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TargetArn *string
 
 	// The date and time the target resource was created.
@@ -1018,24 +1140,36 @@ type DeploymentSummary struct {
 	// service instance, or component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TargetResourceType DeploymentTargetResourceType
 
 	// The date and time the deployment was completed.
 	CompletedAt *time.Time
 
 	// The name of the component associated with the deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentName *string
 
 	// The ID of the last attempted deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastAttemptedDeploymentId *string
 
 	// The ID of the last successful deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSucceededDeploymentId *string
 
 	// The name of the service instance associated with the deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service associated with the deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -1162,6 +1296,8 @@ type Environment struct {
 	// The Amazon Resource Name (ARN) of the environment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the environment was created.
@@ -1172,6 +1308,8 @@ type Environment struct {
 	// The environment deployment status.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatus DeploymentStatus
 
 	// The time when a deployment of the environment was last attempted.
@@ -1187,25 +1325,35 @@ type Environment struct {
 	// The name of the environment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The major version of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	// The Amazon Resource Name (ARN) of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that allows Proton to
 	// provision infrastructure using CodeBuild-based provisioning on your behalf.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CodebuildRoleArn *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that Proton uses when
@@ -1218,34 +1366,52 @@ type Environment struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentRoleArn *string
 
 	// An environment deployment status message.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatusMessage *string
 
 	// The description of the environment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The ID of the environment account connection that's used to provision
 	// infrastructure resources in an environment account.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountConnectionId *string
 
 	// The ID of the environment account that the environment infrastructure resources
 	// are provisioned in.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountId *string
 
 	// The ID of the last attempted deployment of this environment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastAttemptedDeploymentId *string
 
 	// The ID of the last successful deployment of this environment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSucceededDeploymentId *string
 
 	// The Amazon Resource Name (ARN) of the Proton service role that allows Proton to
 	// make calls to other services on your behalf.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProtonServiceRoleArn *string
 
 	// When included, indicates that the environment template is for customer
 	// provisioned and managed infrastructure.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provisioning Provisioning
 
 	// The linked repository that you use to host your rendered infrastructure
@@ -1253,11 +1419,15 @@ type Environment struct {
 	// that has been registered with Proton. For more information, see [CreateRepository].
 	//
 	// [CreateRepository]: https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateRepository.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProvisioningRepository *RepositoryBranch
 
 	// The environment spec.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	noSmithyDocumentSerde
@@ -1421,22 +1591,30 @@ type EnvironmentAccountConnection struct {
 	// The Amazon Resource Name (ARN) of the environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The environment account that's connected to the environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountId *string
 
 	// The name of the environment that's associated with the environment account
 	// connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The ID of the environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Id *string
 
 	// The time when the environment account connection was last modified.
@@ -1448,6 +1626,8 @@ type EnvironmentAccountConnection struct {
 	// connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ManagementAccountId *string
 
 	// The time when the environment account connection request was made.
@@ -1458,16 +1638,22 @@ type EnvironmentAccountConnection struct {
 	// The IAM service role that's associated with the environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	// The status of the environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status EnvironmentAccountConnectionStatus
 
 	// The Amazon Resource Name (ARN) of an IAM service role in the environment
 	// account. Proton uses this role to provision infrastructure resources using
 	// CodeBuild-based provisioning in the associated environment account.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CodebuildRoleArn *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that Proton uses when
@@ -1482,6 +1668,8 @@ type EnvironmentAccountConnection struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentRoleArn *string
 
 	noSmithyDocumentSerde
@@ -1579,23 +1767,31 @@ type EnvironmentAccountConnectionSummary struct {
 	// The Amazon Resource Name (ARN) of the environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The ID of the environment account that's connected to the environment account
 	// connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountId *string
 
 	// The name of the environment that's associated with the environment account
 	// connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The ID of the environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Id *string
 
 	// The time when the environment account connection was last modified.
@@ -1607,6 +1803,8 @@ type EnvironmentAccountConnectionSummary struct {
 	// connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ManagementAccountId *string
 
 	// The time when the environment account connection request was made.
@@ -1617,11 +1815,15 @@ type EnvironmentAccountConnectionSummary struct {
 	// The IAM service role that's associated with the environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	// The status of the environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status EnvironmentAccountConnectionStatus
 
 	// The Amazon Resource Name (ARN) of the IAM service role that Proton uses when
@@ -1636,6 +1838,8 @@ type EnvironmentAccountConnectionSummary struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentRoleArn *string
 
 	noSmithyDocumentSerde
@@ -1728,22 +1932,30 @@ type EnvironmentState struct {
 	// environment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the environment template that was used to create the
 	// environment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	// The name of the environment template that was used to create the environment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The environment spec that was used to create the environment.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	noSmithyDocumentSerde
@@ -1796,6 +2008,8 @@ type EnvironmentSummary struct {
 	// The Amazon Resource Name (ARN) of the environment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the environment was created.
@@ -1806,6 +2020,8 @@ type EnvironmentSummary struct {
 	// The environment deployment status.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatus DeploymentStatus
 
 	// The time when a deployment of the environment was last attempted.
@@ -1821,21 +2037,29 @@ type EnvironmentSummary struct {
 	// The name of the environment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The major version of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	// The name of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that Proton uses when
@@ -1848,34 +2072,52 @@ type EnvironmentSummary struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentRoleArn *string
 
 	// An environment deployment status message.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatusMessage *string
 
 	// The description of the environment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The ID of the environment account connection that the environment is associated
 	// with.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountConnectionId *string
 
 	// The ID of the environment account that the environment infrastructure resources
 	// are provisioned in.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountId *string
 
 	// The ID of the last attempted deployment of this environment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastAttemptedDeploymentId *string
 
 	// The ID of the last successful deployment of this environment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSucceededDeploymentId *string
 
 	// The Amazon Resource Name (ARN) of the Proton service role that allows Proton to
 	// make calls to other services on your behalf.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProtonServiceRoleArn *string
 
 	// When included, indicates that the environment template is for customer
 	// provisioned and managed infrastructure.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provisioning Provisioning
 
 	noSmithyDocumentSerde
@@ -2019,6 +2261,8 @@ type EnvironmentTemplate struct {
 	// The Amazon Resource Name (ARN) of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the environment template was created.
@@ -2034,22 +2278,34 @@ type EnvironmentTemplate struct {
 	// The name of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A description of the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The name of the environment template as displayed in the developer interface.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DisplayName *string
 
 	// The customer provided encryption key for the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EncryptionKey *string
 
 	// When included, indicates that the environment template is for customer
 	// provisioned and managed infrastructure.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provisioning Provisioning
 
 	// The ID of the recommended version of the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RecommendedVersion *string
 
 	noSmithyDocumentSerde
@@ -2135,11 +2391,15 @@ type EnvironmentTemplateFilter struct {
 	// Include majorVersion to filter search for a major version.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// Include templateName to filter search for a template name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	noSmithyDocumentSerde
@@ -2179,6 +2439,8 @@ type EnvironmentTemplateSummary struct {
 	// The Amazon Resource Name (ARN) of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the environment template was created.
@@ -2194,19 +2456,29 @@ type EnvironmentTemplateSummary struct {
 	// The name of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A description of the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The name of the environment template as displayed in the developer interface.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DisplayName *string
 
 	// When included, indicates that the environment template is for customer
 	// provisioned and managed infrastructure.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provisioning Provisioning
 
 	// The recommended version of the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RecommendedVersion *string
 
 	noSmithyDocumentSerde
@@ -2286,6 +2558,8 @@ type EnvironmentTemplateVersion struct {
 	// The Amazon Resource Name (ARN) of the version of an environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the version of an environment template was created.
@@ -2302,35 +2576,51 @@ type EnvironmentTemplateVersion struct {
 	// template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The minor version of an environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The status of the version of an environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status TemplateVersionStatus
 
 	// The name of the version of an environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// A description of the minor version of an environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The recommended minor version of the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RecommendedMinorVersion *string
 
 	// The schema of the version of an environment template.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Schema *string
 
 	// The status message of the version of an environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StatusMessage *string
 
 	noSmithyDocumentSerde
@@ -2428,6 +2718,8 @@ type EnvironmentTemplateVersionSummary struct {
 	// The Amazon Resource Name (ARN) of the version of an environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the version of an environment template was created.
@@ -2444,30 +2736,44 @@ type EnvironmentTemplateVersionSummary struct {
 	// template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The version of an environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The status of the version of an environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status TemplateVersionStatus
 
 	// The name of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// A description of the version of an environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The recommended minor version of the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RecommendedMinorVersion *string
 
 	// The status message of the version of an environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StatusMessage *string
 
 	noSmithyDocumentSerde
@@ -2557,6 +2863,8 @@ func (v *EnvironmentTemplateVersionSummary) Deserialize(d smithy.ShapeDeserializ
 type ListServiceInstancesFilter struct {
 
 	// The name of a filtering criterion.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Key ListServiceInstancesFilterBy
 
 	// A value to filter by.
@@ -2566,6 +2874,8 @@ type ListServiceInstancesFilter struct {
 	// 1985-04-12T23:20:50.52Z ).
 	//
 	// [RFC 3339]: https://datatracker.ietf.org/doc/html/rfc3339.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Value *string
 
 	noSmithyDocumentSerde
@@ -2607,9 +2917,13 @@ func (v *ListServiceInstancesFilter) Deserialize(d smithy.ShapeDeserializer) err
 type Output struct {
 
 	// The output key.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Key *string
 
 	// The output value.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ValueString *string
 
 	noSmithyDocumentSerde
@@ -2647,9 +2961,13 @@ func (v *Output) Deserialize(d smithy.ShapeDeserializer) error {
 type ProvisionedResource struct {
 
 	// The provisioned resource identifier.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Identifier *string
 
 	// The provisioned resource name.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The resource provisioning engine. At this time, CLOUDFORMATION can be used for
@@ -2659,6 +2977,8 @@ type ProvisionedResource struct {
 	// For more information, see [Self-managed provisioning] in the Proton User Guide.
 	//
 	// [Self-managed provisioning]: https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProvisioningEngine ProvisionedResourceEngine
 
 	noSmithyDocumentSerde
@@ -2709,25 +3029,35 @@ type Repository struct {
 	// The Amazon Resource Name (ARN) of the linked repository.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The Amazon Resource Name (ARN) of your AWS CodeStar connection that connects
 	// Proton to your repository provider account.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ConnectionArn *string
 
 	// The repository name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provider RepositoryProvider
 
 	// Your customer Amazon Web Services KMS encryption key.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EncryptionKey *string
 
 	noSmithyDocumentSerde
@@ -2789,21 +3119,29 @@ type RepositoryBranch struct {
 	// The Amazon Resource Name (ARN) of the linked repository.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The repository branch.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The repository name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provider RepositoryProvider
 
 	noSmithyDocumentSerde
@@ -2859,16 +3197,22 @@ type RepositoryBranchInput struct {
 	// The repository branch.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The repository name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provider RepositoryProvider
 
 	noSmithyDocumentSerde
@@ -2919,22 +3263,30 @@ type RepositorySummary struct {
 	// The Amazon Resource Name (ARN) of the linked repository.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The Amazon Resource Name (ARN) of the of your connection that connects Proton
 	// to your repository.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ConnectionArn *string
 
 	// The repository name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provider RepositoryProvider
 
 	noSmithyDocumentSerde
@@ -2990,6 +3342,8 @@ type RepositorySyncAttempt struct {
 	// Detail data for sync attempt events.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Events []RepositorySyncEvent
 
 	// The time when the sync attempt started.
@@ -3000,6 +3354,8 @@ type RepositorySyncAttempt struct {
 	// The sync attempt status.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status RepositorySyncStatus
 
 	noSmithyDocumentSerde
@@ -3048,6 +3404,8 @@ type RepositorySyncDefinition struct {
 	// The repository branch.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The directory in the repository.
@@ -3251,11 +3609,15 @@ type ResourceSyncAttempt struct {
 	// An array of events with detail data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Events []ResourceSyncEvent
 
 	// Detail data for the initial repository commit, path and push.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InitialRevision *Revision
 
 	// The time when the sync attempt started.
@@ -3266,6 +3628,8 @@ type ResourceSyncAttempt struct {
 	// The status of the sync attempt.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status ResourceSyncStatus
 
 	// The resource that is synced to.
@@ -3276,6 +3640,8 @@ type ResourceSyncAttempt struct {
 	// Detail data for the target revision.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TargetRevision *Revision
 
 	noSmithyDocumentSerde
@@ -3410,6 +3776,8 @@ type Revision struct {
 	// The repository branch.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The repository directory changed by a commit and push that activated the sync
@@ -3421,16 +3789,22 @@ type Revision struct {
 	// The repository name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryName *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryProvider RepositoryProvider
 
 	// The secure hash algorithm (SHA) hash for the revision.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Sha *string
 
 	noSmithyDocumentSerde
@@ -3492,11 +3866,15 @@ type S3ObjectSource struct {
 	// The name of the S3 bucket that contains a template bundle.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Bucket *string
 
 	// The path to the S3 bucket that contains a template bundle.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Key *string
 
 	noSmithyDocumentSerde
@@ -3536,6 +3914,8 @@ type Service struct {
 	// The Amazon Resource Name (ARN) of the service.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the service was created.
@@ -3551,6 +3931,8 @@ type Service struct {
 	// The name of the service.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The formatted specification that defines the service.
@@ -3558,38 +3940,56 @@ type Service struct {
 	// This value conforms to the media type: application/yaml
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	// The status of the service.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status ServiceStatus
 
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The name of the code repository branch that holds the code that's deployed in
 	// Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	BranchName *string
 
 	// A description of the service.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The service pipeline detail data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Pipeline *ServicePipeline
 
 	// The Amazon Resource Name (ARN) of the repository connection. For more
 	// information, see [Setting up an AWS CodeStar connection]in the Proton User Guide.
 	//
 	// [Setting up an AWS CodeStar connection]: https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html#setting-up-vcontrol
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryConnectionArn *string
 
 	// The ID of the source code repository.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryId *string
 
 	// A service status message.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StatusMessage *string
 
 	noSmithyDocumentSerde
@@ -3701,6 +4101,8 @@ type ServiceInstance struct {
 	// The Amazon Resource Name (ARN) of the service instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the service instance was created.
@@ -3711,11 +4113,15 @@ type ServiceInstance struct {
 	// The service instance deployment status.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatus DeploymentStatus
 
 	// The name of the environment that the service instance was deployed into.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The time when a deployment of the service instance was last attempted.
@@ -3731,45 +4137,63 @@ type ServiceInstance struct {
 	// The name of the service instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The name of the service that the service instance belongs to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The major version of the service template that was used to create the service
 	// instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the service template that was used to create the service
 	// instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	// The name of the service template that was used to create the service instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The message associated with the service instance deployment status.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatusMessage *string
 
 	// The ID of the last attempted deployment of this service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastAttemptedDeploymentId *string
 
 	// The last client request token received.
 	LastClientRequestToken *string
 
 	// The ID of the last successful deployment of this service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSucceededDeploymentId *string
 
 	// The service spec that was used to create the service instance.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	noSmithyDocumentSerde
@@ -3899,33 +4323,47 @@ type ServiceInstanceState struct {
 	// This value conforms to the media type: application/yaml
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	// The major version of the service template that was used to create the service
 	// pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the service template that was used to create the service
 	// pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	// The name of the service template that was used to create the service instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The IDs for the last successful components deployed for this service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSuccessfulComponentDeploymentIds []string
 
 	// The ID for the last successful environment deployed for this service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSuccessfulEnvironmentDeploymentId *string
 
 	// The ID for the last successful service pipeline deployed for this service
 	// instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSuccessfulServicePipelineDeploymentId *string
 
 	noSmithyDocumentSerde
@@ -3994,6 +4432,8 @@ type ServiceInstanceSummary struct {
 	// The Amazon Resource Name (ARN) of the service instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the service instance was created.
@@ -4004,11 +4444,15 @@ type ServiceInstanceSummary struct {
 	// The service instance deployment status.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatus DeploymentStatus
 
 	// The name of the environment that the service instance was deployed into.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The time when a deployment of the service was last attempted.
@@ -4024,35 +4468,51 @@ type ServiceInstanceSummary struct {
 	// The name of the service instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The name of the service that the service instance belongs to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The service instance template major version.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The service instance template minor version.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// A service instance deployment status message.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatusMessage *string
 
 	// The ID of the last attempted deployment of this service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastAttemptedDeploymentId *string
 
 	// The ID of the last successful deployment of this service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSucceededDeploymentId *string
 
 	noSmithyDocumentSerde
@@ -4168,6 +4628,8 @@ type ServicePipeline struct {
 	// The Amazon Resource Name (ARN) of the service pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the service pipeline was created.
@@ -4178,6 +4640,8 @@ type ServicePipeline struct {
 	// The deployment status of the service pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatus DeploymentStatus
 
 	// The time when a deployment of the service pipeline was last attempted.
@@ -4194,31 +4658,45 @@ type ServicePipeline struct {
 	// pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the service template that was used to create the service
 	// pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	// The name of the service template that was used to create the service pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// A service pipeline deployment status message.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentStatusMessage *string
 
 	// The ID of the last attempted deployment of this service pipeline.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastAttemptedDeploymentId *string
 
 	// The ID of the last successful deployment of this service pipeline.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastSucceededDeploymentId *string
 
 	// The service spec that was used to create the service pipeline.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	noSmithyDocumentSerde
@@ -4323,22 +4801,30 @@ type ServicePipelineState struct {
 	// pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the service template that was used to create the service
 	// pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	// The name of the service template that was used to create the service pipeline.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The service spec that was used to create the service pipeline.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	noSmithyDocumentSerde
@@ -4390,6 +4876,8 @@ type ServiceSummary struct {
 	// The Amazon Resource Name (ARN) of the service.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the service was created.
@@ -4405,22 +4893,32 @@ type ServiceSummary struct {
 	// The name of the service.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The status of the service.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status ServiceStatus
 
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// A description of the service.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// A service status message.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StatusMessage *string
 
 	noSmithyDocumentSerde
@@ -4514,6 +5012,8 @@ type ServiceSyncBlockerSummary struct {
 	ServiceName *string
 
 	// The latest active blockers for the synced service.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestBlockers []SyncBlocker
 
 	// The name of the service instance that you want sync your service configuration
@@ -4563,28 +5063,38 @@ type ServiceSyncConfig struct {
 	// sync with.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The file path to the service sync configuration file.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FilePath *string
 
 	// The name of the code repository that holds the service code Proton will sync
 	// with.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryName *string
 
 	// The name of the repository provider that holds the repository Proton will sync
 	// with.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryProvider RepositoryProvider
 
 	// The name of the service that the service instance is added to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -4646,6 +5156,8 @@ type ServiceTemplate struct {
 	// The Amazon Resource Name (ARN) of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the service template was created.
@@ -4661,23 +5173,35 @@ type ServiceTemplate struct {
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A description of the service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The service template name as displayed in the developer interface.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DisplayName *string
 
 	// The customer provided service template encryption key that's used to encrypt
 	// data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EncryptionKey *string
 
 	// If pipelineProvisioning is true , a service pipeline is included in the service
 	// template. Otherwise, a service pipeline isn't included in the service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PipelineProvisioning Provisioning
 
 	// The recommended version of the service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RecommendedVersion *string
 
 	noSmithyDocumentSerde
@@ -4763,6 +5287,8 @@ type ServiceTemplateSummary struct {
 	// The Amazon Resource Name (ARN) of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the service template was created.
@@ -4778,19 +5304,29 @@ type ServiceTemplateSummary struct {
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A description of the service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The service template name as displayed in the developer interface.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DisplayName *string
 
 	// If pipelineProvisioning is true , a service pipeline is included in the service
 	// template, otherwise a service pipeline isn't included in the service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PipelineProvisioning Provisioning
 
 	// The recommended version of the service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RecommendedVersion *string
 
 	noSmithyDocumentSerde
@@ -4870,12 +5406,16 @@ type ServiceTemplateVersion struct {
 	// The Amazon Resource Name (ARN) of the version of a service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// An array of compatible environment template names for the major version of a
 	// service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CompatibleEnvironmentTemplates []CompatibleEnvironmentTemplate
 
 	// The time when the version of a service template was created.
@@ -4892,35 +5432,51 @@ type ServiceTemplateVersion struct {
 	// template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The minor version of a service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The service template version status.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status TemplateVersionStatus
 
 	// The name of the version of a service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// A description of the version of a service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The recommended minor version of the service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RecommendedMinorVersion *string
 
 	// The schema of the version of a service template.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Schema *string
 
 	// A service template version status message.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StatusMessage *string
 
 	// An array of supported component sources. Components with supported sources can
@@ -4929,6 +5485,8 @@ type ServiceTemplateVersion struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SupportedComponentSources []ServiceTemplateSupportedComponentSourceType
 
 	noSmithyDocumentSerde
@@ -5036,6 +5594,8 @@ type ServiceTemplateVersionSummary struct {
 	// The Amazon Resource Name (ARN) of the version of a service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Arn *string
 
 	// The time when the version of a service template was created.
@@ -5052,30 +5612,44 @@ type ServiceTemplateVersionSummary struct {
 	// template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The minor version of a service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The service template minor version status.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status TemplateVersionStatus
 
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// A description of the version of a service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The recommended minor version of the service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RecommendedMinorVersion *string
 
 	// A service template minor version status message.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StatusMessage *string
 
 	noSmithyDocumentSerde
@@ -5182,14 +5756,20 @@ type SyncBlocker struct {
 	// The status of the sync blocker.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status BlockerStatus
 
 	// The type of the sync blocker.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Type BlockerType
 
 	// The contexts for the sync blocker.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Contexts []SyncBlockerContext
 
 	// The time the sync blocker was resolved.
@@ -5322,11 +5902,15 @@ type Tag struct {
 	// The key of the resource tag.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Key *string
 
 	// The value of the resource tag.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Value *string
 
 	noSmithyDocumentSerde
@@ -5366,29 +5950,41 @@ type TemplateSyncConfig struct {
 	// The repository branch.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The repository name (for example, myrepos/myrepo ).
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryName *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryProvider RepositoryProvider
 
 	// The template name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The template type.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateType TemplateType
 
 	// A subdirectory path to your template bundle version.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Subdirectory *string
 
 	noSmithyDocumentSerde
@@ -5465,6 +6061,8 @@ type TemplateVersionSourceInput interface {
 
 // An S3 source object that includes the template bundle S3 path and name for a
 // template minor version.
+//
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 type TemplateVersionSourceInputMemberS3 struct {
 	Value S3ObjectSource
 

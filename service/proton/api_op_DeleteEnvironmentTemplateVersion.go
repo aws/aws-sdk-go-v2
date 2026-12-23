@@ -21,7 +21,7 @@ import (
 // other minor versions of the environment template exist. A minor version of an
 // environment template is a version that's backward compatible.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteEnvironmentTemplateVersion(ctx context.Context, params *DeleteEnvironmentTemplateVersionInput, optFns ...func(*Options)) (*DeleteEnvironmentTemplateVersionOutput, error) {
 	if params == nil {
 		params = &DeleteEnvironmentTemplateVersionInput{}
@@ -42,16 +42,22 @@ type DeleteEnvironmentTemplateVersionInput struct {
 	// The environment template major version to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The environment template minor version to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The name of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	noSmithyDocumentSerde
@@ -94,6 +100,8 @@ func (v *DeleteEnvironmentTemplateVersionInput) Deserialize(d smithy.ShapeDeseri
 type DeleteEnvironmentTemplateVersionOutput struct {
 
 	// The detailed data of the environment template version being deleted.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplateVersion *types.EnvironmentTemplateVersion
 
 	// Metadata pertaining to the operation's result.

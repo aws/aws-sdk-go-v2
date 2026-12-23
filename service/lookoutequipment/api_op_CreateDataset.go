@@ -17,9 +17,7 @@ import (
 // the data schema, and other information. A dataset also contains any tags
 // associated with the ingested data.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateDataset(ctx context.Context, params *CreateDatasetInput, optFns ...func(*Options)) (*CreateDatasetOutput, error) {
 	if params == nil {
 		params = &CreateDatasetInput{}
@@ -41,22 +39,32 @@ type CreateDatasetInput struct {
 	// token, Amazon Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// The name of the dataset being created.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	// A JSON description of the data that is in each time series dataset, including
 	// names, column names, and data types.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetSchema *types.DatasetSchema
 
 	// Provides the identifier of the KMS key used to encrypt dataset data by Amazon
 	// Lookout for Equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServerSideKmsKeyId *string
 
 	// Any tags associated with the ingested data described in the dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -91,12 +99,18 @@ func (v *CreateDatasetInput) SerializeMembers(s smithy.ShapeSerializer) {
 type CreateDatasetOutput struct {
 
 	//  The Amazon Resource Name (ARN) of the dataset being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetArn *string
 
 	// The name of the dataset being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	// Indicates the status of the CreateDataset operation.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.DatasetStatus
 
 	// Metadata pertaining to the operation's result.

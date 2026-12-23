@@ -14,9 +14,7 @@ import (
 // Retrieves a list of all inference schedulers currently available for your
 // account.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListInferenceSchedulers(ctx context.Context, params *ListInferenceSchedulersInput, optFns ...func(*Options)) (*ListInferenceSchedulersOutput, error) {
 	if params == nil {
 		params = &ListInferenceSchedulersInput{}
@@ -35,20 +33,30 @@ func (c *Client) ListInferenceSchedulers(ctx context.Context, params *ListInfere
 type ListInferenceSchedulersInput struct {
 
 	// The beginning of the name of the inference schedulers to be listed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerNameBeginsWith *string
 
 	//  Specifies the maximum number of inference schedulers to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// The name of the machine learning model used by the inference scheduler to be
 	// listed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	//  An opaque pagination token indicating where to continue the listing of
 	// inference schedulers.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Specifies the current status of the inference schedulers.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.InferenceSchedulerStatus
 
 	noSmithyDocumentSerde
@@ -82,10 +90,14 @@ type ListInferenceSchedulersOutput struct {
 
 	// Provides information about the specified inference scheduler, including data
 	// upload frequency, model name and ARN, and status.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerSummaries []types.InferenceSchedulerSummary
 
 	//  An opaque pagination token indicating where to continue the listing of
 	// inference schedulers.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

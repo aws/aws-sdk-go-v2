@@ -51,7 +51,11 @@ public class DeprecateService implements GoIntegration {
         // 10/19/2026
         "com.amazonaws.finspace#AWSHabaneroManagementService",
         "com.amazonaws.finspacedata#AWSHabaneroPublicAPI",
-        "com.amazonaws.tnb#TNB"
+        "com.amazonaws.tnb#TNB",
+
+        // 12/23/2026
+        "com.amazonaws.proton#AwsProton20200720",
+        "com.amazonaws.lookoutequipment#AWSLookoutEquipmentFrontendService"
     );
 
     @Override

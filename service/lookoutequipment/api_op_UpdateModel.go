@@ -12,9 +12,7 @@ import (
 
 // Updates a model in the account.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateModel(ctx context.Context, params *UpdateModelInput, optFns ...func(*Options)) (*UpdateModelOutput, error) {
 	if params == nil {
 		params = &UpdateModelInput{}
@@ -35,18 +33,26 @@ type UpdateModelInput struct {
 	// The name of the model to update.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// Contains the configuration information for the S3 location being used to hold
 	// label data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelsInputConfiguration *types.LabelsInputConfiguration
 
 	// The Amazon S3 location where you want Amazon Lookout for Equipment to save the
 	// pointwise model diagnostics for the model. You must also specify the RoleArn
 	// request parameter.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelDiagnosticsOutputConfiguration *types.ModelDiagnosticsOutputConfiguration
 
 	// The ARN of the model to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	noSmithyDocumentSerde

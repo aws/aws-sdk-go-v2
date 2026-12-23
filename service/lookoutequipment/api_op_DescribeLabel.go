@@ -13,9 +13,7 @@ import (
 
 //	Returns the name of the label.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DescribeLabel(ctx context.Context, params *DescribeLabelInput, optFns ...func(*Options)) (*DescribeLabelOutput, error) {
 	if params == nil {
 		params = &DescribeLabelInput{}
@@ -36,11 +34,15 @@ type DescribeLabelInput struct {
 	//  Returns the name of the group containing the label.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  Returns the ID of the label.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelId *string
 
 	noSmithyDocumentSerde
@@ -64,39 +66,59 @@ func (v *DescribeLabelInput) SerializeMembers(s smithy.ShapeSerializer) {
 type DescribeLabelOutput struct {
 
 	//  The time at which the label was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	//  The end time of the requested label.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EndTime *time.Time
 
 	//  Indicates that a label pertains to a particular piece of equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Equipment *string
 
 	//  Indicates the type of anomaly associated with the label.
 	//
 	// Data in this field will be retained for service usage. Follow best practices
 	// for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FaultCode *string
 
 	//  The Amazon Resource Name (ARN) of the requested label group.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupArn *string
 
 	//  The name of the requested label group.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  The ID of the requested label.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelId *string
 
 	// Metadata providing additional information about the label.
 	//
 	// Data in this field will be retained for service usage. Follow best practices
 	// for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Notes *string
 
 	//  Indicates whether a labeled event represents an anomaly.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Rating types.LabelRating
 
 	//  The start time of the requested label.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	StartTime *time.Time
 
 	// Metadata pertaining to the operation's result.

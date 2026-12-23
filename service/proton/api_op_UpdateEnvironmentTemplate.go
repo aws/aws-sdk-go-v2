@@ -12,7 +12,7 @@ import (
 
 // Update an environment template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateEnvironmentTemplate(ctx context.Context, params *UpdateEnvironmentTemplateInput, optFns ...func(*Options)) (*UpdateEnvironmentTemplateOutput, error) {
 	if params == nil {
 		params = &UpdateEnvironmentTemplateInput{}
@@ -33,13 +33,19 @@ type UpdateEnvironmentTemplateInput struct {
 	// The name of the environment template to update.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A description of the environment template update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The name of the environment template to update as displayed in the developer
 	// interface.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DisplayName *string
 
 	noSmithyDocumentSerde
@@ -84,6 +90,8 @@ type UpdateEnvironmentTemplateOutput struct {
 	// The environment template detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplate *types.EnvironmentTemplate
 
 	// Metadata pertaining to the operation's result.

@@ -13,9 +13,7 @@ import (
 
 // Imports a model that has been trained successfully.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ImportModelVersion(ctx context.Context, params *ImportModelVersionInput, optFns ...func(*Options)) (*ImportModelVersionOutput, error) {
 	if params == nil {
 		params = &ImportModelVersionInput{}
@@ -37,16 +35,22 @@ type ImportModelVersionInput struct {
 	// token, Amazon Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// The name of the dataset for the machine learning model being imported.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	// The Amazon Resource Name (ARN) of the model version to import.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SourceModelVersionArn *string
 
 	// Indicates how to import the accumulated inference data when a model version is
@@ -59,26 +63,38 @@ type ImportModelVersionInput struct {
 	//
 	//   - OVERWRITE – Import the data from the source model and overwrite the
 	//   existing data in the target model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceDataImportStrategy types.InferenceDataImportStrategy
 
 	// Contains the configuration information for the S3 location being used to hold
 	// label data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelsInputConfiguration *types.LabelsInputConfiguration
 
 	// The name for the machine learning model to be created. If the model already
 	// exists, Amazon Lookout for Equipment creates a new version. If you do not
 	// specify this field, it is filled with the name of the source model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The Amazon Resource Name (ARN) of a role with permission to access the data
 	// source being used to create the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	// Provides the identifier of the KMS key key used to encrypt model data by Amazon
 	// Lookout for Equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServerSideKmsKeyId *string
 
 	// The tags associated with the machine learning model to be created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -125,18 +141,28 @@ func (v *ImportModelVersionInput) SerializeMembers(s smithy.ShapeSerializer) {
 type ImportModelVersionOutput struct {
 
 	// The Amazon Resource Name (ARN) of the model being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The version of the model being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelVersion *int64
 
 	// The Amazon Resource Name (ARN) of the model version being created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelVersionArn *string
 
 	// The status of the ImportModelVersion operation.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.ModelVersionStatus
 
 	// Metadata pertaining to the operation's result.

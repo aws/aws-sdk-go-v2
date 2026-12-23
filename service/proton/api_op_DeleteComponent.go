@@ -14,7 +14,7 @@ import (
 //
 // For more information about components, see [Proton components] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
 func (c *Client) DeleteComponent(ctx context.Context, params *DeleteComponentInput, optFns ...func(*Options)) (*DeleteComponentOutput, error) {
@@ -37,6 +37,8 @@ type DeleteComponentInput struct {
 	// The name of the component to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -67,6 +69,8 @@ func (v *DeleteComponentInput) Deserialize(d smithy.ShapeDeserializer) error {
 type DeleteComponentOutput struct {
 
 	// The detailed data of the component being deleted.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Component *types.Component
 
 	// Metadata pertaining to the operation's result.

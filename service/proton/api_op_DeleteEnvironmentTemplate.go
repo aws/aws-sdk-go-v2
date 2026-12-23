@@ -13,7 +13,7 @@ import (
 // If no other major or minor versions of an environment template exist, delete
 // the environment template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteEnvironmentTemplate(ctx context.Context, params *DeleteEnvironmentTemplateInput, optFns ...func(*Options)) (*DeleteEnvironmentTemplateOutput, error) {
 	if params == nil {
 		params = &DeleteEnvironmentTemplateInput{}
@@ -34,6 +34,8 @@ type DeleteEnvironmentTemplateInput struct {
 	// The name of the environment template to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -64,6 +66,8 @@ func (v *DeleteEnvironmentTemplateInput) Deserialize(d smithy.ShapeDeserializer)
 type DeleteEnvironmentTemplateOutput struct {
 
 	// The detailed data of the environment template being deleted.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplate *types.EnvironmentTemplate
 
 	// Metadata pertaining to the operation's result.

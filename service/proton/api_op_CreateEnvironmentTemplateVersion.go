@@ -16,7 +16,7 @@ import (
 // version of an environment template is a version that's backwards compatible
 // within its major version.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateEnvironmentTemplateVersion(ctx context.Context, params *CreateEnvironmentTemplateVersionInput, optFns ...func(*Options)) (*CreateEnvironmentTemplateVersionOutput, error) {
 	if params == nil {
 		params = &CreateEnvironmentTemplateVersionInput{}
@@ -38,18 +38,26 @@ type CreateEnvironmentTemplateVersionInput struct {
 	// version of an template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Source types.TemplateVersionSourceInput
 
 	// The name of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// When included, if two identical requests are made with the same client token,
 	// Proton returns the environment template version that the first request created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// A description of the new version of an environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// To create a new minor version of the environment template, include major Version
@@ -57,6 +65,8 @@ type CreateEnvironmentTemplateVersionInput struct {
 	//
 	// To create a new major and minor version of the environment template, exclude
 	// major Version .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -65,6 +75,8 @@ type CreateEnvironmentTemplateVersionInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -125,6 +137,8 @@ type CreateEnvironmentTemplateVersionOutput struct {
 	// The environment template detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplateVersion *types.EnvironmentTemplateVersion
 
 	// Metadata pertaining to the operation's result.

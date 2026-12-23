@@ -13,9 +13,7 @@ import (
 
 // Imports a dataset.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ImportDataset(ctx context.Context, params *ImportDatasetInput, optFns ...func(*Options)) (*ImportDatasetOutput, error) {
 	if params == nil {
 		params = &ImportDatasetInput{}
@@ -37,23 +35,33 @@ type ImportDatasetInput struct {
 	// token, Amazon Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// The Amazon Resource Name (ARN) of the dataset to import.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SourceDatasetArn *string
 
 	// The name of the machine learning dataset to be created. If the dataset already
 	// exists, Amazon Lookout for Equipment overwrites the existing dataset. If you
 	// don't specify this field, it is filled with the name of the source dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	// Provides the identifier of the KMS key key used to encrypt model data by Amazon
 	// Lookout for Equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServerSideKmsKeyId *string
 
 	// Any tags associated with the dataset to be created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -86,15 +94,23 @@ func (v *ImportDatasetInput) SerializeMembers(s smithy.ShapeSerializer) {
 type ImportDatasetOutput struct {
 
 	// The Amazon Resource Name (ARN) of the dataset that was imported.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetArn *string
 
 	// The name of the created machine learning dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	// A unique identifier for the job of importing the dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	JobId *string
 
 	// The status of the ImportDataset operation.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.DatasetStatus
 
 	// Metadata pertaining to the operation's result.

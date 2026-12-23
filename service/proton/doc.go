@@ -149,6 +149,8 @@
 //
 //   - DeleteService
 //
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
+//
 // [data types]: https://docs.aws.amazon.com/proton/latest/APIReference/API_Types.html
 // [actions]: https://docs.aws.amazon.com/proton/latest/APIReference/API_Operations.html
 // [Amazon Web Services Command Line Interface User Guide]: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html

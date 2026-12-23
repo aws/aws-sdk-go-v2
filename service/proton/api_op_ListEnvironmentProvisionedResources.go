@@ -13,7 +13,7 @@ import (
 
 // List the provisioned resources for your environment.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListEnvironmentProvisionedResources(ctx context.Context, params *ListEnvironmentProvisionedResourcesInput, optFns ...func(*Options)) (*ListEnvironmentProvisionedResourcesOutput, error) {
 	if params == nil {
 		params = &ListEnvironmentProvisionedResourcesInput{}
@@ -34,11 +34,15 @@ type ListEnvironmentProvisionedResourcesInput struct {
 	// The environment name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// A token that indicates the location of the next environment provisioned
 	// resource in the array of environment provisioned resources, after the list of
 	// environment provisioned resources that was previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -77,11 +81,15 @@ type ListEnvironmentProvisionedResourcesOutput struct {
 	// An array of environment provisioned resources.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProvisionedResources []types.ProvisionedResource
 
 	// A token that indicates the location of the next environment provisioned
 	// resource in the array of provisioned resources, after the current requested list
 	// of environment provisioned resources.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

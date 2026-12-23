@@ -16,7 +16,7 @@ import (
 // a service template is a version that's backward compatible within its major
 // version.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateServiceTemplateVersion(ctx context.Context, params *CreateServiceTemplateVersionInput, optFns ...func(*Options)) (*CreateServiceTemplateVersionOutput, error) {
 	if params == nil {
 		params = &CreateServiceTemplateVersionInput{}
@@ -39,30 +39,42 @@ type CreateServiceTemplateVersionInput struct {
 	// version can run in environments based on compatible templates.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CompatibleEnvironmentTemplates []types.CompatibleEnvironmentTemplateInput
 
 	// An object that includes the template bundle S3 bucket path and name for the new
 	// version of a service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Source types.TemplateVersionSourceInput
 
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// When included, if two identical requests are made with the same client token,
 	// Proton returns the service template version that the first request created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// A description of the new version of a service template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// To create a new minor version of the service template, include a major Version .
 	//
 	// To create a new major and minor version of the service template, exclude major
 	// Version .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// An array of supported component sources. Components with supported sources can
@@ -71,6 +83,8 @@ type CreateServiceTemplateVersionInput struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SupportedComponentSources []types.ServiceTemplateSupportedComponentSourceType
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -79,6 +93,8 @@ type CreateServiceTemplateVersionInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -149,6 +165,8 @@ type CreateServiceTemplateVersionOutput struct {
 	// The service template version summary of detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceTemplateVersion *types.ServiceTemplateVersion
 
 	// Metadata pertaining to the operation's result.

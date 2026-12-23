@@ -15,7 +15,7 @@ import (
 //
 // For more information about components, see [Proton components] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
 func (c *Client) CancelComponentDeployment(ctx context.Context, params *CancelComponentDeploymentInput, optFns ...func(*Options)) (*CancelComponentDeploymentOutput, error) {
@@ -38,6 +38,8 @@ type CancelComponentDeploymentInput struct {
 	// The name of the component with the deployment to cancel.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentName *string
 
 	noSmithyDocumentSerde
@@ -70,6 +72,8 @@ type CancelComponentDeploymentOutput struct {
 	// The detailed data of the component with the deployment that is being canceled.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Component *types.Component
 
 	// Metadata pertaining to the operation's result.

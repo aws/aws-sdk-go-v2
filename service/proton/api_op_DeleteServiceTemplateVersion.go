@@ -21,7 +21,7 @@ import (
 // minor versions of the service template exist. A minor version of a service
 // template is a version that's backwards compatible.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteServiceTemplateVersion(ctx context.Context, params *DeleteServiceTemplateVersionInput, optFns ...func(*Options)) (*DeleteServiceTemplateVersionOutput, error) {
 	if params == nil {
 		params = &DeleteServiceTemplateVersionInput{}
@@ -42,16 +42,22 @@ type DeleteServiceTemplateVersionInput struct {
 	// The service template major version to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The service template minor version to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	noSmithyDocumentSerde
@@ -94,6 +100,8 @@ func (v *DeleteServiceTemplateVersionInput) Deserialize(d smithy.ShapeDeserializ
 type DeleteServiceTemplateVersionOutput struct {
 
 	// The detailed data of the service template version being deleted.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceTemplateVersion *types.ServiceTemplateVersion
 
 	// Metadata pertaining to the operation's result.

@@ -12,9 +12,7 @@ import (
 // Deletes a retraining scheduler from a model. The retraining scheduler must be
 // in the STOPPED status.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteRetrainingScheduler(ctx context.Context, params *DeleteRetrainingSchedulerInput, optFns ...func(*Options)) (*DeleteRetrainingSchedulerOutput, error) {
 	if params == nil {
 		params = &DeleteRetrainingSchedulerInput{}
@@ -35,6 +33,8 @@ type DeleteRetrainingSchedulerInput struct {
 	// The name of the model whose retraining scheduler you want to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	noSmithyDocumentSerde

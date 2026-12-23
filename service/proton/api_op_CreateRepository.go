@@ -18,7 +18,7 @@ import (
 //
 // For more information, see [Self-managed provisioning], [Template bundles], and [Template sync configurations] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Self-managed provisioning]: https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self
 // [Template sync configurations]: https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html
@@ -48,20 +48,28 @@ type CreateRepositoryInput struct {
 	// [Setting up for Proton]: https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ConnectionArn *string
 
 	// The repository name (for example, myrepos/myrepo ).
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provider types.RepositoryProvider
 
 	// The ARN of your customer Amazon Web Services Key Management Service (Amazon Web
 	// Services KMS) key.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EncryptionKey *string
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -70,6 +78,8 @@ type CreateRepositoryInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -129,6 +139,8 @@ type CreateRepositoryOutput struct {
 	// The repository link's detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Repository *types.Repository
 
 	// Metadata pertaining to the operation's result.

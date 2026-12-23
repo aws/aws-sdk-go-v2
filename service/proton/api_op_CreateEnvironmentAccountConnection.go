@@ -19,7 +19,7 @@ import (
 // a management account and an environment account that maintains authorization and
 // permissions. For more information, see [Environment account connections]in the Proton User guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Environment account connections]: https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html
 func (c *Client) CreateEnvironmentAccountConnection(ctx context.Context, params *CreateEnvironmentAccountConnectionInput, optFns ...func(*Options)) (*CreateEnvironmentAccountConnectionOutput, error) {
@@ -43,6 +43,8 @@ type CreateEnvironmentAccountConnectionInput struct {
 	// account.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The ID of the management account that accepts or rejects the environment
@@ -52,16 +54,22 @@ type CreateEnvironmentAccountConnectionInput struct {
 	// resources in the associated environment account.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ManagementAccountId *string
 
 	// When included, if two identical requests are made with the same client token,
 	// Proton returns the environment account connection that the first request
 	// created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// The Amazon Resource Name (ARN) of an IAM service role in the environment
 	// account. Proton uses this role to provision infrastructure resources using
 	// CodeBuild-based provisioning in the associated environment account.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CodebuildRoleArn *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that Proton uses when
@@ -75,11 +83,15 @@ type CreateEnvironmentAccountConnectionInput struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentRoleArn *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that's created in the
 	// environment account. Proton uses this role to provision infrastructure resources
 	// in the associated environment account.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -88,6 +100,8 @@ type CreateEnvironmentAccountConnectionInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -155,6 +169,8 @@ type CreateEnvironmentAccountConnectionOutput struct {
 	// The environment account connection detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountConnection *types.EnvironmentAccountConnection
 
 	// Metadata pertaining to the operation's result.

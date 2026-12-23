@@ -12,7 +12,7 @@ import (
 
 // Update a major or minor version of an environment template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateEnvironmentTemplateVersion(ctx context.Context, params *UpdateEnvironmentTemplateVersionInput, optFns ...func(*Options)) (*UpdateEnvironmentTemplateVersionOutput, error) {
 	if params == nil {
 		params = &UpdateEnvironmentTemplateVersionInput{}
@@ -33,22 +33,32 @@ type UpdateEnvironmentTemplateVersionInput struct {
 	// To update a major version of an environment template, include major Version .
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// To update a minor version of an environment template, include minorVersion .
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The name of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// A description of environment template version to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The status of the environment template minor version to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.TemplateVersionStatus
 
 	noSmithyDocumentSerde
@@ -109,6 +119,8 @@ type UpdateEnvironmentTemplateVersionOutput struct {
 	// The environment template version detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplateVersion *types.EnvironmentTemplateVersion
 
 	// Metadata pertaining to the operation's result.

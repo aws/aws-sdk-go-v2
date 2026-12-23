@@ -14,9 +14,7 @@ import (
 // Provides a JSON description of the data in each time series dataset, including
 // names, column names, and data types.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DescribeDataset(ctx context.Context, params *DescribeDatasetInput, optFns ...func(*Options)) (*DescribeDatasetOutput, error) {
 	if params == nil {
 		params = &DescribeDatasetInput{}
@@ -37,6 +35,8 @@ type DescribeDatasetInput struct {
 	// The name of the dataset to be described.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	noSmithyDocumentSerde
@@ -57,58 +57,86 @@ func (v *DescribeDatasetInput) SerializeMembers(s smithy.ShapeSerializer) {
 type DescribeDatasetOutput struct {
 
 	// Specifies the time the dataset was created in Lookout for Equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	//  Indicates the latest timestamp corresponding to data that was successfully
 	// ingested during the most recent ingestion of this particular dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataEndTime *time.Time
 
 	//  Gives statistics associated with the given dataset for the latest successful
 	// associated ingestion job id. These statistics primarily relate to quantifying
 	// incorrect data such as MissingCompleteSensorData, MissingSensorData,
 	// UnsupportedDateFormats, InsufficientSensorData, and DuplicateTimeStamps.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataQualitySummary *types.DataQualitySummary
 
 	//  Indicates the earliest timestamp corresponding to data that was successfully
 	// ingested during the most recent ingestion of this particular dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataStartTime *time.Time
 
 	// The Amazon Resource Name (ARN) of the dataset being described.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetArn *string
 
 	// The name of the dataset being described.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	// IngestedFilesSummary associated with the given dataset for the latest
 	// successful associated ingestion job id.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IngestedFilesSummary *types.IngestedFilesSummary
 
 	// Specifies the S3 location configuration for the data input for the data
 	// ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IngestionInputConfiguration *types.IngestionInputConfiguration
 
 	// Specifies the time the dataset was last updated, if it was.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastUpdatedAt *time.Time
 
 	//  The Amazon Resource Name (ARN) of the IAM role that you are using for this the
 	// data ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	// A JSON description of the data that is in each time series dataset, including
 	// names, column names, and data types.
 	//
 	// This value conforms to the media type: application/json
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Schema *string
 
 	// Provides the identifier of the KMS key used to encrypt dataset data by Amazon
 	// Lookout for Equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServerSideKmsKeyId *string
 
 	// The Amazon Resource Name (ARN) of the source dataset from which the current
 	// data being described was imported from.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SourceDatasetArn *string
 
 	// Indicates the status of the dataset.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.DatasetStatus
 
 	// Metadata pertaining to the operation's result.

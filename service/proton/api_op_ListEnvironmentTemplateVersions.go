@@ -13,7 +13,7 @@ import (
 
 // List major or minor versions of an environment template with detail data.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListEnvironmentTemplateVersions(ctx context.Context, params *ListEnvironmentTemplateVersionsInput, optFns ...func(*Options)) (*ListEnvironmentTemplateVersionsOutput, error) {
 	if params == nil {
 		params = &ListEnvironmentTemplateVersionsInput{}
@@ -34,6 +34,8 @@ type ListEnvironmentTemplateVersionsInput struct {
 	// The name of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// To view a list of minor of versions under a major version of an environment
@@ -41,15 +43,21 @@ type ListEnvironmentTemplateVersionsInput struct {
 	//
 	// To view a list of major versions of an environment template, exclude major
 	// Version .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The maximum number of major or minor versions of an environment template to
 	// list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// A token that indicates the location of the next major or minor version in the
 	// array of major or minor versions of an environment template, after the list of
 	// major or minor versions that was previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -100,11 +108,15 @@ type ListEnvironmentTemplateVersionsOutput struct {
 	// An array of major or minor versions of an environment template detail data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateVersions []types.EnvironmentTemplateVersionSummary
 
 	// A token that indicates the location of the next major or minor version in the
 	// array of major or minor versions of an environment template, after the list of
 	// major or minor versions that was previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
