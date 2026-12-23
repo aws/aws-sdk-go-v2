@@ -13,7 +13,7 @@ import (
 
 // Create a service instance.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateServiceInstance(ctx context.Context, params *CreateServiceInstanceInput, optFns ...func(*Options)) (*CreateServiceInstanceOutput, error) {
 	if params == nil {
 		params = &CreateServiceInstanceInput{}
@@ -34,11 +34,15 @@ type CreateServiceInstanceInput struct {
 	// The name of the service instance to create.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The name of the service the service instance is added to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The spec for the service instance you want to create.
@@ -46,9 +50,13 @@ type CreateServiceInstanceInput struct {
 	// This value conforms to the media type: application/yaml
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	// The client token of the service instance to create.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -57,13 +65,19 @@ type CreateServiceInstanceInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	// To create a new major and minor version of the service template, exclude major
 	// Version .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// To create a new minor version of the service template, include a major Version .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	noSmithyDocumentSerde
@@ -131,6 +145,8 @@ type CreateServiceInstanceOutput struct {
 	// The detailed data of the service instance being created.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstance *types.ServiceInstance
 
 	// Metadata pertaining to the operation's result.

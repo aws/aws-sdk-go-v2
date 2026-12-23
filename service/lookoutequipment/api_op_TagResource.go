@@ -16,9 +16,7 @@ import (
 // filter by tag. Multiple tags can be added to a resource, either when you create
 // it, or later. Up to 50 tags can be associated with each resource.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) TagResource(ctx context.Context, params *TagResourceInput, optFns ...func(*Options)) (*TagResourceOutput, error) {
 	if params == nil {
 		params = &TagResourceInput{}
@@ -40,12 +38,16 @@ type TagResourceInput struct {
 	// be associated.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourceArn *string
 
 	// The tag or tags to be associated with a specific resource. Both the tag key and
 	// value are specified.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde

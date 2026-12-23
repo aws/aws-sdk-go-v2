@@ -11,9 +11,7 @@ import (
 
 // Deletes the resource policy attached to the resource.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteResourcePolicy(ctx context.Context, params *DeleteResourcePolicyInput, optFns ...func(*Options)) (*DeleteResourcePolicyOutput, error) {
 	if params == nil {
 		params = &DeleteResourcePolicyInput{}
@@ -35,6 +33,8 @@ type DeleteResourcePolicyInput struct {
 	// should be deleted.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourceArn *string
 
 	noSmithyDocumentSerde

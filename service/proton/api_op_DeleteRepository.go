@@ -12,7 +12,7 @@ import (
 
 // De-register and unlink your repository.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteRepository(ctx context.Context, params *DeleteRepositoryInput, optFns ...func(*Options)) (*DeleteRepositoryOutput, error) {
 	if params == nil {
 		params = &DeleteRepositoryInput{}
@@ -33,11 +33,15 @@ type DeleteRepositoryInput struct {
 	// The repository name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Provider types.RepositoryProvider
 
 	noSmithyDocumentSerde
@@ -78,6 +82,8 @@ func (v *DeleteRepositoryInput) Deserialize(d smithy.ShapeDeserializer) error {
 type DeleteRepositoryOutput struct {
 
 	// The deleted repository link's detail data that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Repository *types.Repository
 
 	// Metadata pertaining to the operation's result.

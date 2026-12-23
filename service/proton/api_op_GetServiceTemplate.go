@@ -12,7 +12,7 @@ import (
 
 // Get detailed data for a service template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetServiceTemplate(ctx context.Context, params *GetServiceTemplateInput, optFns ...func(*Options)) (*GetServiceTemplateOutput, error) {
 	if params == nil {
 		params = &GetServiceTemplateInput{}
@@ -33,6 +33,8 @@ type GetServiceTemplateInput struct {
 	// The name of the service template that you want to get detailed data for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -65,6 +67,8 @@ type GetServiceTemplateOutput struct {
 	// The detailed data of the requested service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceTemplate *types.ServiceTemplate
 
 	// Metadata pertaining to the operation's result.

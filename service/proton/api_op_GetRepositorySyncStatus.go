@@ -20,7 +20,7 @@ import (
 //
 // For more information about ABAC, see [ABAC] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [ABAC]: https://docs.aws.amazon.com/proton/latest/userguide/security_iam_service-with-iam.html#security_iam_service-with-iam-tags
 func (c *Client) GetRepositorySyncStatus(ctx context.Context, params *GetRepositorySyncStatusInput, optFns ...func(*Options)) (*GetRepositorySyncStatusOutput, error) {
@@ -43,21 +43,29 @@ type GetRepositorySyncStatusInput struct {
 	// The repository branch.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The repository name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryName *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryProvider types.RepositoryProvider
 
 	// The repository sync type.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SyncType types.SyncType
 
 	noSmithyDocumentSerde
@@ -114,6 +122,8 @@ func (v *GetRepositorySyncStatusInput) Deserialize(d smithy.ShapeDeserializer) e
 type GetRepositorySyncStatusOutput struct {
 
 	// The repository sync status detail data that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestSync *types.RepositorySyncAttempt
 
 	// Metadata pertaining to the operation's result.

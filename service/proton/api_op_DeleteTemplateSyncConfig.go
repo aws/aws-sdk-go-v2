@@ -12,7 +12,7 @@ import (
 
 // Delete a template sync configuration.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteTemplateSyncConfig(ctx context.Context, params *DeleteTemplateSyncConfigInput, optFns ...func(*Options)) (*DeleteTemplateSyncConfigOutput, error) {
 	if params == nil {
 		params = &DeleteTemplateSyncConfigInput{}
@@ -33,11 +33,15 @@ type DeleteTemplateSyncConfigInput struct {
 	// The template name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The template type.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateType types.TemplateType
 
 	noSmithyDocumentSerde
@@ -78,6 +82,8 @@ func (v *DeleteTemplateSyncConfigInput) Deserialize(d smithy.ShapeDeserializer) 
 type DeleteTemplateSyncConfigOutput struct {
 
 	// The template sync configuration detail data that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateSyncConfig *types.TemplateSyncConfig
 
 	// Metadata pertaining to the operation's result.

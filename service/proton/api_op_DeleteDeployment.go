@@ -12,7 +12,7 @@ import (
 
 // Delete the deployment.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteDeployment(ctx context.Context, params *DeleteDeploymentInput, optFns ...func(*Options)) (*DeleteDeploymentOutput, error) {
 	if params == nil {
 		params = &DeleteDeploymentInput{}
@@ -33,6 +33,8 @@ type DeleteDeploymentInput struct {
 	// The ID of the deployment to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Id *string
 
 	noSmithyDocumentSerde
@@ -53,6 +55,8 @@ func (v *DeleteDeploymentInput) SerializeMembers(s smithy.ShapeSerializer) {
 type DeleteDeploymentOutput struct {
 
 	// The detailed data of the deployment being deleted.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Deployment *types.Deployment
 
 	// Metadata pertaining to the operation's result.

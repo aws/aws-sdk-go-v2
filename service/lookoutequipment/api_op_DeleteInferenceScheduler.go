@@ -12,9 +12,7 @@ import (
 // Deletes an inference scheduler that has been set up. Prior inference results
 // will not be deleted.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteInferenceScheduler(ctx context.Context, params *DeleteInferenceSchedulerInput, optFns ...func(*Options)) (*DeleteInferenceSchedulerOutput, error) {
 	if params == nil {
 		params = &DeleteInferenceSchedulerInput{}
@@ -35,6 +33,8 @@ type DeleteInferenceSchedulerInput struct {
 	// The name of the inference scheduler to be deleted.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	noSmithyDocumentSerde

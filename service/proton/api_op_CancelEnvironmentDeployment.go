@@ -24,7 +24,7 @@ import (
 //     resulting deployment state is SUCCEEDED and the cancellation attempt has no
 //     effect.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Update an environment]: https://docs.aws.amazon.com/proton/latest/userguide/ag-env-update.html
 func (c *Client) CancelEnvironmentDeployment(ctx context.Context, params *CancelEnvironmentDeploymentInput, optFns ...func(*Options)) (*CancelEnvironmentDeploymentOutput, error) {
@@ -47,6 +47,8 @@ type CancelEnvironmentDeploymentInput struct {
 	// The name of the environment with the deployment to cancel.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	noSmithyDocumentSerde
@@ -79,6 +81,8 @@ type CancelEnvironmentDeploymentOutput struct {
 	// The environment summary data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Environment *types.Environment
 
 	// Metadata pertaining to the operation's result.

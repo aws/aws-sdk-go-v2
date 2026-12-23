@@ -19,7 +19,7 @@ import (
 // major or minor version of its template is created, if the version doesn’t
 // already exist. For more information, see [Template sync configurations]in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Template sync configurations]: https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html
 func (c *Client) CreateTemplateSyncConfig(ctx context.Context, params *CreateTemplateSyncConfigInput, optFns ...func(*Options)) (*CreateTemplateSyncConfigOutput, error) {
@@ -42,30 +42,42 @@ type CreateTemplateSyncConfigInput struct {
 	// The repository branch for your template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The repository name (for example, myrepos/myrepo ).
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryName *string
 
 	// The provider type for your repository.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryProvider types.RepositoryProvider
 
 	// The name of your registered template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The type of the registered template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateType types.TemplateType
 
 	// A repository subdirectory path to your template bundle directory. When
 	// included, Proton limits the template bundle search to this repository directory.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Subdirectory *string
 
 	noSmithyDocumentSerde
@@ -134,6 +146,8 @@ func (v *CreateTemplateSyncConfigInput) Deserialize(d smithy.ShapeDeserializer) 
 type CreateTemplateSyncConfigOutput struct {
 
 	// The template sync configuration detail data that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateSyncConfig *types.TemplateSyncConfig
 
 	// Metadata pertaining to the operation's result.

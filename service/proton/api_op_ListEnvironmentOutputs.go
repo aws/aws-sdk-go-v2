@@ -13,7 +13,7 @@ import (
 
 // List the infrastructure as code outputs for your environment.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListEnvironmentOutputs(ctx context.Context, params *ListEnvironmentOutputsInput, optFns ...func(*Options)) (*ListEnvironmentOutputsOutput, error) {
 	if params == nil {
 		params = &ListEnvironmentOutputsInput{}
@@ -34,14 +34,20 @@ type ListEnvironmentOutputsInput struct {
 	// The environment name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The ID of the deployment whose outputs you want.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentId *string
 
 	// A token that indicates the location of the next environment output in the array
 	// of environment outputs, after the list of environment outputs that was
 	// previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -86,10 +92,14 @@ type ListEnvironmentOutputsOutput struct {
 	// An array of environment outputs with detail data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Outputs []types.Output
 
 	// A token that indicates the location of the next environment output in the array
 	// of environment outputs, after the current requested list of environment outputs.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

@@ -25,7 +25,7 @@ import (
 //
 // For more information, see [Environments] and [Provisioning methods] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Environments]: https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html
 // [Provisioning methods]: https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html
@@ -49,6 +49,8 @@ type CreateEnvironmentInput struct {
 	// The name of the environment.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A YAML formatted string that provides inputs as defined in the environment
@@ -59,11 +61,15 @@ type CreateEnvironmentInput struct {
 	// This value conforms to the media type: application/yaml
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	// The major version of the environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The name of the environment template. For more information, see [Environment Templates] in the Proton
@@ -72,6 +78,8 @@ type CreateEnvironmentInput struct {
 	// [Environment Templates]: https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that allows Proton to
@@ -80,6 +88,8 @@ type CreateEnvironmentInput struct {
 	// To use CodeBuild-based provisioning for the environment or for any service
 	// instance running in the environment, specify either the
 	// environmentAccountConnectionId or codebuildRoleArn parameter.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CodebuildRoleArn *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that Proton uses when
@@ -92,9 +102,13 @@ type CreateEnvironmentInput struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentRoleArn *string
 
 	// A description of the environment that's being created and deployed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The ID of the environment account connection that you provide if you're
@@ -106,6 +120,8 @@ type CreateEnvironmentInput struct {
 	// omit the provisioningRepository parameter.
 	//
 	// [Environment account connections]: https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountConnectionId *string
 
 	// The Amazon Resource Name (ARN) of the Proton service role that allows Proton to
@@ -114,6 +130,8 @@ type CreateEnvironmentInput struct {
 	// To use Amazon Web Services-managed provisioning for the environment, specify
 	// either the environmentAccountConnectionId or protonServiceRoleArn parameter and
 	// omit the provisioningRepository parameter.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProtonServiceRoleArn *string
 
 	// The linked repository that you use to host your rendered infrastructure
@@ -122,6 +140,8 @@ type CreateEnvironmentInput struct {
 	//
 	// To use self-managed provisioning for the environment, specify this parameter
 	// and omit the environmentAccountConnectionId and protonServiceRoleArn parameters.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProvisioningRepository *types.RepositoryBranchInput
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -130,9 +150,13 @@ type CreateEnvironmentInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	// The minor version of the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	noSmithyDocumentSerde
@@ -232,6 +256,8 @@ type CreateEnvironmentOutput struct {
 	// The environment detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Environment *types.Environment
 
 	// Metadata pertaining to the operation's result.

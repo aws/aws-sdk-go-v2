@@ -14,9 +14,7 @@ import (
 // Provides a list of all data ingestion jobs, including dataset name and ARN, S3
 // location of the input data, status, and so on.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListDataIngestionJobs(ctx context.Context, params *ListDataIngestionJobsInput, optFns ...func(*Options)) (*ListDataIngestionJobsOutput, error) {
 	if params == nil {
 		params = &ListDataIngestionJobsInput{}
@@ -35,16 +33,24 @@ func (c *Client) ListDataIngestionJobs(ctx context.Context, params *ListDataInge
 type ListDataIngestionJobsInput struct {
 
 	// The name of the dataset being used for the data ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	//  Specifies the maximum number of data ingestion jobs to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// An opaque pagination token indicating where to continue the listing of data
 	// ingestion jobs.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Indicates the status of the data ingestion job.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.IngestionJobStatus
 
 	noSmithyDocumentSerde
@@ -75,10 +81,14 @@ type ListDataIngestionJobsOutput struct {
 
 	// Specifies information about the specific data ingestion job, including dataset
 	// name and status.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataIngestionJobSummaries []types.DataIngestionJobSummary
 
 	//  An opaque pagination token indicating where to continue the listing of data
 	// ingestion jobs.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

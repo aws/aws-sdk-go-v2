@@ -16,7 +16,7 @@ import (
 //
 // For more information about components, see [Proton components] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
 func (c *Client) CreateComponent(ctx context.Context, params *CreateComponentInput, optFns ...func(*Options)) (*CreateComponentOutput, error) {
@@ -43,11 +43,15 @@ type CreateComponentInput struct {
 	// This value conforms to the media type: application/yaml
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Manifest *string
 
 	// The customer-provided name of the component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A path to the Infrastructure as Code (IaC) file describing infrastructure that
@@ -59,33 +63,47 @@ type CreateComponentInput struct {
 	// This value conforms to the media type: application/yaml
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateFile *string
 
 	// The client token for the created component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// An optional customer-provided description of the component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The name of the Proton environment that you want to associate this component
 	// with. You must specify this when you don't specify serviceInstanceName and
 	// serviceName .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The name of the service instance that you want to attach this component to. If
 	// you don't specify this, the component isn't attached to any service instance.
 	// Specify both serviceInstanceName and serviceName or neither of them.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service that serviceInstanceName is associated with. If you
 	// don't specify this, the component isn't attached to any service instance.
 	// Specify both serviceInstanceName and serviceName or neither of them.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The service spec that you want the component to use to access service inputs.
 	// Set this only when you attach the component to a service instance.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceSpec *string
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -94,6 +112,8 @@ type CreateComponentInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -179,6 +199,8 @@ type CreateComponentOutput struct {
 	// The detailed data of the created component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Component *types.Component
 
 	// Metadata pertaining to the operation's result.

@@ -13,7 +13,7 @@ import (
 
 // List provisioned resources for a service instance with details.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListServiceInstanceProvisionedResources(ctx context.Context, params *ListServiceInstanceProvisionedResourcesInput, optFns ...func(*Options)) (*ListServiceInstanceProvisionedResourcesOutput, error) {
 	if params == nil {
 		params = &ListServiceInstanceProvisionedResourcesInput{}
@@ -34,16 +34,22 @@ type ListServiceInstanceProvisionedResourcesInput struct {
 	// The name of the service instance whose provisioned resources you want.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service that serviceInstanceName is associated to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// A token that indicates the location of the next provisioned resource in the
 	// array of provisioned resources, after the list of provisioned resources that was
 	// previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -88,11 +94,15 @@ type ListServiceInstanceProvisionedResourcesOutput struct {
 	// An array of provisioned resources for a service instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProvisionedResources []types.ProvisionedResource
 
 	// A token that indicates the location of the next provisioned resource in the
 	// array of provisioned resources, after the current requested list of provisioned
 	// resources.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

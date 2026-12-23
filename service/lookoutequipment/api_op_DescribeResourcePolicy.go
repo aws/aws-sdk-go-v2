@@ -12,9 +12,7 @@ import (
 
 // Provides the details of a resource policy attached to a resource.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DescribeResourcePolicy(ctx context.Context, params *DescribeResourcePolicyInput, optFns ...func(*Options)) (*DescribeResourcePolicyOutput, error) {
 	if params == nil {
 		params = &DescribeResourcePolicyInput{}
@@ -36,6 +34,8 @@ type DescribeResourcePolicyInput struct {
 	// resource policy.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourceArn *string
 
 	noSmithyDocumentSerde
@@ -56,15 +56,23 @@ func (v *DescribeResourcePolicyInput) SerializeMembers(s smithy.ShapeSerializer)
 type DescribeResourcePolicyOutput struct {
 
 	// The time when the resource policy was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreationTime *time.Time
 
 	// The time when the resource policy was last modified.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastModifiedTime *time.Time
 
 	// A unique identifier for a revision of the resource policy.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PolicyRevisionId *string
 
 	// The resource policy in a JSON-formatted string.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourcePolicy *string
 
 	// Metadata pertaining to the operation's result.

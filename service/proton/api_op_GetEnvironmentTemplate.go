@@ -12,7 +12,7 @@ import (
 
 // Get detailed data for an environment template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetEnvironmentTemplate(ctx context.Context, params *GetEnvironmentTemplateInput, optFns ...func(*Options)) (*GetEnvironmentTemplateOutput, error) {
 	if params == nil {
 		params = &GetEnvironmentTemplateInput{}
@@ -33,6 +33,8 @@ type GetEnvironmentTemplateInput struct {
 	// The name of the environment template that you want to get the detailed data for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -65,6 +67,8 @@ type GetEnvironmentTemplateOutput struct {
 	// The detailed data of the requested environment template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplate *types.EnvironmentTemplate
 
 	// Metadata pertaining to the operation's result.

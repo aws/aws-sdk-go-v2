@@ -13,9 +13,7 @@ import (
 // Equipment. This will prevent it from being used with an inference scheduler,
 // even one that is already set up.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteModel(ctx context.Context, params *DeleteModelInput, optFns ...func(*Options)) (*DeleteModelOutput, error) {
 	if params == nil {
 		params = &DeleteModelInput{}
@@ -36,6 +34,8 @@ type DeleteModelInput struct {
 	// The name of the machine learning model to be deleted.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	noSmithyDocumentSerde

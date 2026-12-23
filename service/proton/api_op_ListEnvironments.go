@@ -13,7 +13,7 @@ import (
 
 // List environments with detail data summaries.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListEnvironments(ctx context.Context, params *ListEnvironmentsInput, optFns ...func(*Options)) (*ListEnvironmentsOutput, error) {
 	if params == nil {
 		params = &ListEnvironmentsInput{}
@@ -32,13 +32,19 @@ func (c *Client) ListEnvironments(ctx context.Context, params *ListEnvironmentsI
 type ListEnvironmentsInput struct {
 
 	// An array of the versions of the environment template.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentTemplates []types.EnvironmentTemplateFilter
 
 	// The maximum number of environments to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// A token that indicates the location of the next environment in the array of
 	// environments, after the list of environments that was previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -82,10 +88,14 @@ type ListEnvironmentsOutput struct {
 	// An array of environment detail data summaries.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Environments []types.EnvironmentSummary
 
 	// A token that indicates the location of the next environment in the array of
 	// environments, after the current requested list of environments.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

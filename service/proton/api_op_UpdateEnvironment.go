@@ -66,7 +66,7 @@ import (
 // default. You can also specify a different major version that's higher than the
 // major version in use and a minor version.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Environments]: https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html
 // [Provisioning methods]: https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html
@@ -116,15 +116,21 @@ type UpdateEnvironmentInput struct {
 	// major version in use and a minor version (optional).
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentType types.DeploymentUpdateType
 
 	// The name of the environment to update.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that allows Proton to
 	// provision infrastructure using CodeBuild-based provisioning on your behalf.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CodebuildRoleArn *string
 
 	// The Amazon Resource Name (ARN) of the IAM service role that Proton uses when
@@ -137,9 +143,13 @@ type UpdateEnvironmentInput struct {
 	// For more information about components, see [Proton components] in the Proton User Guide.
 	//
 	// [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentRoleArn *string
 
 	// A description of the environment update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The ID of the environment account connection.
@@ -147,26 +157,38 @@ type UpdateEnvironmentInput struct {
 	// You can only update to a new environment account connection if it was created
 	// in the same environment account that the current environment account connection
 	// was created in and is associated with the current environment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountConnectionId *string
 
 	// The Amazon Resource Name (ARN) of the Proton service role that allows Proton to
 	// make API calls to other services your behalf.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProtonServiceRoleArn *string
 
 	// The linked repository that you use to host your rendered infrastructure
 	// templates for self-managed provisioning. A linked repository is a repository
 	// that has been registered with Proton. For more information, see CreateRepository.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProvisioningRepository *types.RepositoryBranchInput
 
 	// The formatted specification that defines the update.
 	//
 	// This value conforms to the media type: application/yaml
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	// The major version of the environment to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The minor version of the environment to update.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	noSmithyDocumentSerde
@@ -265,6 +287,8 @@ type UpdateEnvironmentOutput struct {
 	// The environment detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Environment *types.Environment
 
 	// Metadata pertaining to the operation's result.

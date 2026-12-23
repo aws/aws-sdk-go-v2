@@ -13,7 +13,7 @@ import (
 
 // List major or minor versions of a service template with detail data.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListServiceTemplateVersions(ctx context.Context, params *ListServiceTemplateVersionsInput, optFns ...func(*Options)) (*ListServiceTemplateVersionsOutput, error) {
 	if params == nil {
 		params = &ListServiceTemplateVersionsInput{}
@@ -34,20 +34,28 @@ type ListServiceTemplateVersionsInput struct {
 	// The name of the service template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// To view a list of minor of versions under a major version of a service
 	// template, include major Version .
 	//
 	// To view a list of major versions of a service template, exclude major Version .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// The maximum number of major or minor versions of a service template to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// A token that indicates the location of the next major or minor version in the
 	// array of major or minor versions of a service template, after the list of major
 	// or minor versions that was previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -98,11 +106,15 @@ type ListServiceTemplateVersionsOutput struct {
 	// An array of major or minor versions of a service template with detail data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateVersions []types.ServiceTemplateVersionSummary
 
 	// A token that indicates the location of the next major or minor version in the
 	// array of major or minor versions of a service template, after the current
 	// requested list of service major or minor versions.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

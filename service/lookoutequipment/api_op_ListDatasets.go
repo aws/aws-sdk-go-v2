@@ -14,9 +14,7 @@ import (
 // Lists all datasets currently available in your account, filtering on the
 // dataset name.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListDatasets(ctx context.Context, params *ListDatasetsInput, optFns ...func(*Options)) (*ListDatasetsOutput, error) {
 	if params == nil {
 		params = &ListDatasetsInput{}
@@ -35,13 +33,19 @@ func (c *Client) ListDatasets(ctx context.Context, params *ListDatasetsInput, op
 type ListDatasetsInput struct {
 
 	// The beginning of the name of the datasets to be listed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetNameBeginsWith *string
 
 	//  Specifies the maximum number of datasets to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	//  An opaque pagination token indicating where to continue the listing of
 	// datasets.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -69,10 +73,14 @@ type ListDatasetsOutput struct {
 
 	// Provides information about the specified dataset, including creation time,
 	// dataset ARN, and status.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetSummaries []types.DatasetSummary
 
 	//  An opaque pagination token indicating where to continue the listing of
 	// datasets.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

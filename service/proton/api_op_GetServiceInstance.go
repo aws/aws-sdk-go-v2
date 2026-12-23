@@ -17,7 +17,7 @@ import (
 // Get detailed data for a service instance. A service instance is an
 // instantiation of service template and it runs in a specific environment.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetServiceInstance(ctx context.Context, params *GetServiceInstanceInput, optFns ...func(*Options)) (*GetServiceInstanceOutput, error) {
 	if params == nil {
 		params = &GetServiceInstanceInput{}
@@ -38,11 +38,15 @@ type GetServiceInstanceInput struct {
 	// The name of a service instance that you want to get the detailed data for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// The name of the service that you want the service instance input for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -81,6 +85,8 @@ type GetServiceInstanceOutput struct {
 	// The detailed data of the requested service instance.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstance *types.ServiceInstance
 
 	// Metadata pertaining to the operation's result.

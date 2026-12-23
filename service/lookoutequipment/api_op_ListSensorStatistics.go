@@ -16,9 +16,7 @@ import (
 // been successfully ingested in the particular dataset. Can also be used to
 // retreive Sensor Statistics for a previous ingestion job.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListSensorStatistics(ctx context.Context, params *ListSensorStatisticsInput, optFns ...func(*Options)) (*ListSensorStatisticsOutput, error) {
 	if params == nil {
 		params = &ListSensorStatisticsInput{}
@@ -39,18 +37,26 @@ type ListSensorStatisticsInput struct {
 	//  The name of the dataset associated with the list of Sensor Statistics.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	//  The ingestion job id associated with the list of Sensor Statistics. To get
 	// sensor statistics for a particular ingestion job id, both dataset name and
 	// ingestion job id must be submitted as inputs.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IngestionJobId *string
 
 	// Specifies the maximum number of sensors for which to retrieve statistics.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// An opaque pagination token indicating where to continue the listing of sensor
 	// statistics.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -81,12 +87,16 @@ type ListSensorStatisticsOutput struct {
 
 	// An opaque pagination token indicating where to continue the listing of sensor
 	// statistics.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Provides ingestion-based statistics regarding the specified sensor with respect
 	// to various validation types, such as whether data exists, the number and
 	// percentage of missing values, and the number and percentage of duplicate
 	// timestamps.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SensorStatisticsSummaries []types.SensorStatisticsSummary
 
 	// Metadata pertaining to the operation's result.

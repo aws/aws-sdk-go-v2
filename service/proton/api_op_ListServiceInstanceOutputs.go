@@ -13,7 +13,7 @@ import (
 
 // Get a list service of instance Infrastructure as Code (IaC) outputs.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListServiceInstanceOutputs(ctx context.Context, params *ListServiceInstanceOutputsInput, optFns ...func(*Options)) (*ListServiceInstanceOutputsOutput, error) {
 	if params == nil {
 		params = &ListServiceInstanceOutputsInput{}
@@ -34,18 +34,26 @@ type ListServiceInstanceOutputsInput struct {
 	// The name of the service instance whose outputs you want.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service that serviceInstanceName is associated to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The ID of the deployment whose outputs you want.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DeploymentId *string
 
 	// A token that indicates the location of the next output in the array of outputs,
 	// after the list of outputs that was previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -96,10 +104,14 @@ type ListServiceInstanceOutputsOutput struct {
 	// An array of service instance Infrastructure as Code (IaC) outputs.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Outputs []types.Output
 
 	// A token that indicates the location of the next output in the array of outputs,
 	// after the current requested list of outputs.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

@@ -16,9 +16,7 @@ import (
 // version, model version ARN, and status. To list a subset of versions, use the
 // MaxModelVersion and MinModelVersion fields.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListModelVersions(ctx context.Context, params *ListModelVersionsInput, optFns ...func(*Options)) (*ListModelVersionsOutput, error) {
 	if params == nil {
 		params = &ListModelVersionsInput{}
@@ -40,33 +38,51 @@ type ListModelVersionsInput struct {
 	// listed.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// Filter results to return all the model versions created before this time.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAtEndTime *time.Time
 
 	// Filter results to return all the model versions created after this time.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAtStartTime *time.Time
 
 	// Specifies the highest version of the model to return in the list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxModelVersion *int64
 
 	// Specifies the maximum number of machine learning model versions to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// Specifies the lowest version of the model to return in the list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinModelVersion *int64
 
 	// If the total number of results exceeds the limit that the response can display,
 	// the response returns an opaque pagination token indicating where to continue the
 	// listing of machine learning model versions. Use this token in the NextToken
 	// field in the request to list the next page of results.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Filter the results based on the way the model version was generated.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SourceType types.ModelVersionSourceType
 
 	// Filter the results based on the current status of the model version.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.ModelVersionStatus
 
 	noSmithyDocumentSerde
@@ -116,12 +132,16 @@ type ListModelVersionsOutput struct {
 	// If you don't supply the ModelName request parameter, or if you supply the name
 	// of a model that doesn't exist, ListModelVersions returns an empty array in
 	// ModelVersionSummaries .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelVersionSummaries []types.ModelVersionSummary
 
 	// If the total number of results exceeds the limit that the response can display,
 	// the response returns an opaque pagination token indicating where to continue the
 	// listing of machine learning model versions. Use this token in the NextToken
 	// field in the request to list the next page of results.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

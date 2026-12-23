@@ -17,7 +17,7 @@ import (
 
 // Get detailed data for a service.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetService(ctx context.Context, params *GetServiceInput, optFns ...func(*Options)) (*GetServiceOutput, error) {
 	if params == nil {
 		params = &GetServiceInput{}
@@ -38,6 +38,8 @@ type GetServiceInput struct {
 	// The name of the service that you want to get the detailed data for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -68,6 +70,8 @@ func (v *GetServiceInput) Deserialize(d smithy.ShapeDeserializer) error {
 type GetServiceOutput struct {
 
 	// The detailed data of the requested service.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Service *types.Service
 
 	// Metadata pertaining to the operation's result.

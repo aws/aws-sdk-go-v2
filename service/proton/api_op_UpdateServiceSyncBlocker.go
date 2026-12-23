@@ -12,7 +12,7 @@ import (
 
 // Update the service sync blocker by resolving it.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateServiceSyncBlocker(ctx context.Context, params *UpdateServiceSyncBlockerInput, optFns ...func(*Options)) (*UpdateServiceSyncBlockerOutput, error) {
 	if params == nil {
 		params = &UpdateServiceSyncBlockerInput{}
@@ -76,15 +76,21 @@ type UpdateServiceSyncBlockerOutput struct {
 	// The name of the service that you want to update the service sync blocker for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The detailed data on the service sync blocker that was updated.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceSyncBlocker *types.SyncBlocker
 
 	// The name of the service instance that you want to update the service sync
 	// blocker for.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// Metadata pertaining to the operation's result.

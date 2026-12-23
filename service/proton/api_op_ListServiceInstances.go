@@ -14,7 +14,7 @@ import (
 // List service instances with summary data. This action lists service instances
 // of all services in the Amazon Web Services account.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListServiceInstances(ctx context.Context, params *ListServiceInstancesInput, optFns ...func(*Options)) (*ListServiceInstancesOutput, error) {
 	if params == nil {
 		params = &ListServiceInstancesInput{}
@@ -34,16 +34,24 @@ type ListServiceInstancesInput struct {
 
 	// An array of filtering criteria that scope down the result list. By default, all
 	// service instances in the Amazon Web Services account are returned.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Filters []types.ListServiceInstancesFilter
 
 	// The maximum number of service instances to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// A token that indicates the location of the next service in the array of service
 	// instances, after the list of service instances that was previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// The name of the service that the service instance belongs to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	// The field that the result list is sorted by.
@@ -52,11 +60,15 @@ type ListServiceInstancesInput struct {
 	// are sorted by service instance name.
 	//
 	// Default: serviceName
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SortBy types.ListServiceInstancesSortBy
 
 	// Result list sort order.
 	//
 	// Default: ASCENDING
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SortOrder types.SortOrder
 
 	noSmithyDocumentSerde
@@ -126,10 +138,14 @@ type ListServiceInstancesOutput struct {
 	// An array of service instances with summary data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstances []types.ServiceInstanceSummary
 
 	// A token that indicates the location of the next service instance in the array
 	// of service instances, after the current requested list of service instances.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

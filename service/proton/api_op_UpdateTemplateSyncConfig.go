@@ -15,7 +15,7 @@ import (
 // linked repository. A linked repository is a repository that has been registered
 // with Proton. For more information, see CreateRepository.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateTemplateSyncConfig(ctx context.Context, params *UpdateTemplateSyncConfigInput, optFns ...func(*Options)) (*UpdateTemplateSyncConfigOutput, error) {
 	if params == nil {
 		params = &UpdateTemplateSyncConfigInput{}
@@ -36,30 +36,42 @@ type UpdateTemplateSyncConfigInput struct {
 	// The repository branch for your template.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Branch *string
 
 	// The repository name (for example, myrepos/myrepo ).
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryName *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryProvider types.RepositoryProvider
 
 	// The synced template name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The synced template type.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateType types.TemplateType
 
 	// A subdirectory path to your template bundle version. When included, limits the
 	// template bundle search to this repository directory.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Subdirectory *string
 
 	noSmithyDocumentSerde
@@ -128,6 +140,8 @@ func (v *UpdateTemplateSyncConfigInput) Deserialize(d smithy.ShapeDeserializer) 
 type UpdateTemplateSyncConfigOutput struct {
 
 	// The template sync configuration detail data that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateSyncConfig *types.TemplateSyncConfig
 
 	// Metadata pertaining to the operation's result.

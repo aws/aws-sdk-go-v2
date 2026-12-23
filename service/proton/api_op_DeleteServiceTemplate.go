@@ -13,7 +13,7 @@ import (
 // If no other major or minor versions of the service template exist, delete the
 // service template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DeleteServiceTemplate(ctx context.Context, params *DeleteServiceTemplateInput, optFns ...func(*Options)) (*DeleteServiceTemplateOutput, error) {
 	if params == nil {
 		params = &DeleteServiceTemplateInput{}
@@ -34,6 +34,8 @@ type DeleteServiceTemplateInput struct {
 	// The name of the service template to delete.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -64,6 +66,8 @@ func (v *DeleteServiceTemplateInput) Deserialize(d smithy.ShapeDeserializer) err
 type DeleteServiceTemplateOutput struct {
 
 	// The detailed data of the service template being deleted.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceTemplate *types.ServiceTemplate
 
 	// Metadata pertaining to the operation's result.

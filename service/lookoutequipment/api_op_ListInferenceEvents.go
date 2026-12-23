@@ -16,9 +16,7 @@ import (
 //
 // scheduler.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListInferenceEvents(ctx context.Context, params *ListInferenceEventsInput, optFns ...func(*Options)) (*ListInferenceEventsOutput, error) {
 	if params == nil {
 		params = &ListInferenceEventsInput{}
@@ -39,25 +37,35 @@ type ListInferenceEventsInput struct {
 	// The name of the inference scheduler for the inference events listed.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	// Returns all the inference events with an end start time equal to or greater
 	// than less than the end time given.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IntervalEndTime *time.Time
 
 	//  Lookout for Equipment will return all the inference events with an end time
 	// equal to or greater than the start time given.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	IntervalStartTime *time.Time
 
 	// Specifies the maximum number of inference events to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// An opaque pagination token indicating where to continue the listing of
 	// inference events.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -92,10 +100,14 @@ type ListInferenceEventsOutput struct {
 	// Provides an array of information about the individual inference events returned
 	// from the ListInferenceEvents operation, including scheduler used, event start
 	// time, event end time, diagnostics, and so on.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceEventSummaries []types.InferenceEventSummary
 
 	// An opaque pagination token indicating where to continue the listing of
 	// inference executions.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

@@ -12,9 +12,7 @@ import (
 
 // Updates an inference scheduler.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) UpdateInferenceScheduler(ctx context.Context, params *UpdateInferenceSchedulerInput, optFns ...func(*Options)) (*UpdateInferenceSchedulerOutput, error) {
 	if params == nil {
 		params = &UpdateInferenceSchedulerInput{}
@@ -35,6 +33,8 @@ type UpdateInferenceSchedulerInput struct {
 	// The name of the inference scheduler to be updated.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	//  A period of time (in minutes) by which inference on the data is delayed after
@@ -45,14 +45,20 @@ type UpdateInferenceSchedulerInput struct {
 	// five minute delay time to check the customer S3 bucket. The customer can upload
 	// data at the same frequency and they don't need to stop and restart the scheduler
 	// when uploading new data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataDelayOffsetInMinutes *int64
 
 	//  Specifies information for the input data for the inference scheduler,
 	// including delimiter, format, and dataset location.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataInputConfiguration *types.InferenceInputConfiguration
 
 	//  Specifies information for the output results from the inference scheduler,
 	// including the output S3 location.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataOutputConfiguration *types.InferenceOutputConfiguration
 
 	// How often data is uploaded to the source S3 bucket for the input data. The
@@ -61,10 +67,14 @@ type UpdateInferenceSchedulerInput struct {
 	// the source bucket once every 5 minutes. This frequency also determines how often
 	// Amazon Lookout for Equipment starts a scheduled inference on your data. In this
 	// example, it starts once every 5 minutes.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataUploadFrequency types.DataUploadFrequency
 
 	//  The Amazon Resource Name (ARN) of a role with permission to access the data
 	// source for the inference scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	noSmithyDocumentSerde

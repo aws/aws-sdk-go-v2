@@ -16,9 +16,7 @@ import (
 //
 // inference scheduler.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListInferenceExecutions(ctx context.Context, params *ListInferenceExecutionsInput, optFns ...func(*Options)) (*ListInferenceExecutionsOutput, error) {
 	if params == nil {
 		params = &ListInferenceExecutionsInput{}
@@ -39,24 +37,36 @@ type ListInferenceExecutionsInput struct {
 	// The name of the inference scheduler for the inference execution listed.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceSchedulerName *string
 
 	// The time reference in the inferenced dataset before which Amazon Lookout for
 	// Equipment stopped the inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataEndTimeBefore *time.Time
 
 	// The time reference in the inferenced dataset after which Amazon Lookout for
 	// Equipment started the inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataStartTimeAfter *time.Time
 
 	// Specifies the maximum number of inference executions to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// An opaque pagination token indicating where to continue the listing of
 	// inference executions.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// The status of the inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.InferenceExecutionStatus
 
 	noSmithyDocumentSerde
@@ -98,10 +108,14 @@ type ListInferenceExecutionsOutput struct {
 	// If you don't supply the InferenceSchedulerName request parameter, or if you
 	// supply the name of an inference scheduler that doesn't exist,
 	// ListInferenceExecutions returns an empty array in InferenceExecutionSummaries .
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	InferenceExecutionSummaries []types.InferenceExecutionSummary
 
 	//  An opaque pagination token indicating where to continue the listing of
 	// inference executions.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

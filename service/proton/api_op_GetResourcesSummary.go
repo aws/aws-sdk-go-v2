@@ -29,7 +29,7 @@ import (
 //
 // For more information, see [Proton dashboard] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton dashboard]: https://docs.aws.amazon.com/proton/latest/userguide/monitoring-dashboard.html
 func (c *Client) GetResourcesSummary(ctx context.Context, params *GetResourcesSummaryInput, optFns ...func(*Options)) (*GetResourcesSummaryOutput, error) {
@@ -72,6 +72,8 @@ type GetResourcesSummaryOutput struct {
 	// Summary counts of each Proton resource type.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Counts *types.CountsSummary
 
 	// Metadata pertaining to the operation's result.

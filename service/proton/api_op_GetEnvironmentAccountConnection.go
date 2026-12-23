@@ -15,7 +15,7 @@ import (
 //
 // For more information, see [Environment account connections] in the Proton User guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Environment account connections]: https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html
 func (c *Client) GetEnvironmentAccountConnection(ctx context.Context, params *GetEnvironmentAccountConnectionInput, optFns ...func(*Options)) (*GetEnvironmentAccountConnectionOutput, error) {
@@ -39,6 +39,8 @@ type GetEnvironmentAccountConnectionInput struct {
 	// data for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Id *string
 
 	noSmithyDocumentSerde
@@ -71,6 +73,8 @@ type GetEnvironmentAccountConnectionOutput struct {
 	// The detailed data of the requested environment account connection.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentAccountConnection *types.EnvironmentAccountConnection
 
 	// Metadata pertaining to the operation's result.

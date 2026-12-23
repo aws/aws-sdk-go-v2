@@ -15,9 +15,7 @@ import (
 // learning model, including model name and ARN, dataset, training and evaluation
 // information, status, and so on.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DescribeModel(ctx context.Context, params *DescribeModelInput, optFns ...func(*Options)) (*DescribeModelOutput, error) {
 	if params == nil {
 		params = &DescribeModelInput{}
@@ -38,6 +36,8 @@ type DescribeModelInput struct {
 	// The name of the machine learning model to be described.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	noSmithyDocumentSerde
@@ -58,20 +58,30 @@ func (v *DescribeModelInput) SerializeMembers(s smithy.ShapeSerializer) {
 type DescribeModelOutput struct {
 
 	// Indicates the end time of the inference data that has been accumulated.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	AccumulatedInferenceDataEndTime *time.Time
 
 	// Indicates the start time of the inference data that has been accumulated.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	AccumulatedInferenceDataStartTime *time.Time
 
 	// The name of the model version used by the inference schedular when running a
 	// scheduled inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ActiveModelVersion *int64
 
 	// The Amazon Resource Name (ARN) of the model version used by the inference
 	// scheduler when running a scheduled inference execution.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ActiveModelVersionArn *string
 
 	// Indicates the time and date at which the machine learning model was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	// The configuration is the TargetSamplingRate , which is the sampling rate of the
@@ -83,64 +93,98 @@ type DescribeModelOutput struct {
 	// When providing a value for the TargetSamplingRate , you must attach the prefix
 	// "PT" to the rate you want. The value for a 1 second rate is therefore PT1S, the
 	// value for a 15 minute rate is PT15M, and the value for a 1 hour rate is PT1H
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DataPreProcessingConfiguration *types.DataPreProcessingConfiguration
 
 	// The Amazon Resouce Name (ARN) of the dataset used to create the machine
 	// learning model being described.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetArn *string
 
 	// The name of the dataset being used by the machine learning being described.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DatasetName *string
 
 	//  Indicates the time reference in the dataset that was used to end the subset of
 	// evaluation data for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EvaluationDataEndTime *time.Time
 
 	//  Indicates the time reference in the dataset that was used to begin the subset
 	// of evaluation data for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EvaluationDataStartTime *time.Time
 
 	// If the training of the machine learning model failed, this indicates the reason
 	// for that failure.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FailedReason *string
 
 	// The date and time when the import job was completed. This field appears if the
 	// active model version was imported.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ImportJobEndTime *time.Time
 
 	// The date and time when the import job was started. This field appears if the
 	// active model version was imported.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ImportJobStartTime *time.Time
 
 	// Specifies configuration information about the labels input, including its S3
 	// location.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelsInputConfiguration *types.LabelsInputConfiguration
 
 	// Indicates the last time the machine learning model was updated. The type of
 	// update is not specified.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LastUpdatedTime *time.Time
 
 	// Indicates the number of days of data used in the most recent scheduled
 	// retraining run.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestScheduledRetrainingAvailableDataInDays *int32
 
 	// If the model version was generated by retraining and the training failed, this
 	// indicates the reason for that failure.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestScheduledRetrainingFailedReason *string
 
 	// Indicates the most recent model version that was generated by retraining.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestScheduledRetrainingModelVersion *int64
 
 	// Indicates the start time of the most recent scheduled retraining run.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestScheduledRetrainingStartTime *time.Time
 
 	// Indicates the status of the most recent scheduled retraining run.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestScheduledRetrainingStatus types.ModelVersionStatus
 
 	// The Amazon Resource Name (ARN) of the machine learning model being described.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// Configuration information for the model's pointwise model diagnostics.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelDiagnosticsOutputConfiguration *types.ModelDiagnosticsOutputConfiguration
 
 	// The Model Metrics show an aggregated summary of the model's performance within
@@ -148,9 +192,13 @@ type DescribeModelOutput struct {
 	// evaluating the model.
 	//
 	// This value conforms to the media type: application/json
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelMetrics *string
 
 	// The name of the machine learning model being described.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// Provides a quality assessment for a model that uses labels. If Lookout for
@@ -169,29 +217,43 @@ type DescribeModelOutput struct {
 	//
 	// [Best practices with Amazon Lookout for Equipment]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/best-practices.html
 	// [Understanding labeling]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/understanding-labeling.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelQuality types.ModelQuality
 
 	// The date the active model version was activated.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelVersionActivatedAt *time.Time
 
 	// Indicates the date and time that the next scheduled retraining run will start
 	// on. Lookout for Equipment truncates the time you provide to the nearest UTC day.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextScheduledRetrainingStartDate *time.Time
 
 	// Indicates that the asset associated with this sensor has been shut off. As long
 	// as this condition is met, Lookout for Equipment will not use data from this
 	// asset for training, evaluation, or inference.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	OffCondition *string
 
 	// The model version that was set as the active model version prior to the current
 	// active model version.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PreviousActiveModelVersion *int64
 
 	// The ARN of the model version that was set as the active model version prior to
 	// the current active model version.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PreviousActiveModelVersionArn *string
 
 	// The date and time when the previous active model version was activated.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PreviousModelVersionActivatedAt *time.Time
 
 	// If the model version was retrained, this field shows a summary of the
@@ -200,46 +262,68 @@ type DescribeModelOutput struct {
 	// the prior model version.
 	//
 	// This value conforms to the media type: application/json
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PriorModelMetrics *string
 
 	// Indicates the status of the retraining scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingSchedulerStatus types.RetrainingSchedulerStatus
 
 	//  The Amazon Resource Name (ARN) of a role with permission to access the data
 	// source for the machine learning model being described.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RoleArn *string
 
 	// A JSON description of the data that is in each time series dataset, including
 	// names, column names, and data types.
 	//
 	// This value conforms to the media type: application/json
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Schema *string
 
 	// Provides the identifier of the KMS key used to encrypt model data by Amazon
 	// Lookout for Equipment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServerSideKmsKeyId *string
 
 	// The Amazon Resource Name (ARN) of the source model version. This field appears
 	// if the active model version was imported.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SourceModelVersionArn *string
 
 	// Specifies the current status of the model being described. Status describes the
 	// status of the most recent action of the model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.ModelStatus
 
 	//  Indicates the time reference in the dataset that was used to end the subset of
 	// training data for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TrainingDataEndTime *time.Time
 
 	//  Indicates the time reference in the dataset that was used to begin the subset
 	// of training data for the machine learning model.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TrainingDataStartTime *time.Time
 
 	// Indicates the time at which the training of the machine learning model was
 	// completed.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TrainingExecutionEndTime *time.Time
 
 	// Indicates the time at which the training of the machine learning model began.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TrainingExecutionStartTime *time.Time
 
 	// Metadata pertaining to the operation's result.

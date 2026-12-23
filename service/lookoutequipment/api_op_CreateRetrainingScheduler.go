@@ -14,9 +14,7 @@ import (
 
 // Creates a retraining scheduler on the specified model.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateRetrainingScheduler(ctx context.Context, params *CreateRetrainingSchedulerInput, optFns ...func(*Options)) (*CreateRetrainingSchedulerOutput, error) {
 	if params == nil {
 		params = &CreateRetrainingSchedulerInput{}
@@ -38,16 +36,22 @@ type CreateRetrainingSchedulerInput struct {
 	// token, Amazon Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// The number of past days of data that will be used for retraining.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LookbackWindow *string
 
 	// The name of the model to add the retraining scheduler to.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// This parameter uses the [ISO 8601] standard to set the frequency at which you want
@@ -65,6 +69,8 @@ type CreateRetrainingSchedulerInput struct {
 	// [ISO 8601]: https://en.wikipedia.org/wiki/ISO_8601#Durations
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingFrequency *string
 
 	// Indicates how the service will use new models. In MANAGED mode, new models will
@@ -72,10 +78,14 @@ type CreateRetrainingSchedulerInput struct {
 	// current model. In MANUAL mode, the new models will not be used [until they are manually activated].
 	//
 	// [until they are manually activated]: https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/versioning-model.html#model-activation
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PromoteMode types.ModelPromoteMode
 
 	// The start date for the retraining scheduler. Lookout for Equipment truncates
 	// the time you provide to the nearest UTC day.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingStartDate *time.Time
 
 	noSmithyDocumentSerde
@@ -111,12 +121,18 @@ func (v *CreateRetrainingSchedulerInput) SerializeMembers(s smithy.ShapeSerializ
 type CreateRetrainingSchedulerOutput struct {
 
 	// The ARN of the model that you added the retraining scheduler to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelArn *string
 
 	// The name of the model that you added the retraining scheduler to.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelName *string
 
 	// The status of the retraining scheduler.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.RetrainingSchedulerStatus
 
 	// Metadata pertaining to the operation's result.

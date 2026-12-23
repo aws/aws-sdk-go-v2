@@ -24,7 +24,7 @@ import (
 //     resulting deployment state is SUCCEEDED and the cancellation attempt has no
 //     effect.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Update a service instance]: https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-instance-update.html
 func (c *Client) CancelServiceInstanceDeployment(ctx context.Context, params *CancelServiceInstanceDeploymentInput, optFns ...func(*Options)) (*CancelServiceInstanceDeploymentOutput, error) {
@@ -47,11 +47,15 @@ type CancelServiceInstanceDeploymentInput struct {
 	// The name of the service instance with the deployment to cancel.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of the service with the service instance deployment to cancel.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -90,6 +94,8 @@ type CancelServiceInstanceDeploymentOutput struct {
 	// The service instance summary data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstance *types.ServiceInstance
 
 	// Metadata pertaining to the operation's result.

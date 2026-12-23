@@ -12,9 +12,7 @@ import (
 
 // Lists all the tags for a specified resource, including key and value.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListTagsForResource(ctx context.Context, params *ListTagsForResourceInput, optFns ...func(*Options)) (*ListTagsForResourceOutput, error) {
 	if params == nil {
 		params = &ListTagsForResourceInput{}
@@ -36,6 +34,8 @@ type ListTagsForResourceInput struct {
 	// that is the focus of the ListTagsForResource operation.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourceArn *string
 
 	noSmithyDocumentSerde
@@ -56,6 +56,8 @@ func (v *ListTagsForResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
 type ListTagsForResourceOutput struct {
 
 	//  Any tags associated with the resource.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	// Metadata pertaining to the operation's result.

@@ -14,7 +14,7 @@ import (
 // List deployments. You can filter the result list by environment, service, or a
 // single service instance.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListDeployments(ctx context.Context, params *ListDeploymentsInput, optFns ...func(*Options)) (*ListDeploymentsOutput, error) {
 	if params == nil {
 		params = &ListDeploymentsInput{}
@@ -34,25 +34,37 @@ type ListDeploymentsInput struct {
 
 	// The name of a component for result list filtering. Proton returns deployments
 	// associated with that component.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentName *string
 
 	// The name of an environment for result list filtering. Proton returns
 	// deployments associated with the environment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	EnvironmentName *string
 
 	// The maximum number of deployments to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// A token that indicates the location of the next deployment in the array of
 	// deployment, after the list of deployment that was previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// The name of a service instance for result list filtering. Proton returns the
 	// deployments associated with the service instance.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceInstanceName *string
 
 	// The name of a service for result list filtering. Proton returns deployments
 	// associated with service instances of the service.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -90,10 +102,14 @@ type ListDeploymentsOutput struct {
 	// An array of deployment with summary data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Deployments []types.DeploymentSummary
 
 	// A token that indicates the location of the next deployment in the array of
 	// deployment, after the current requested list of deployment.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

@@ -16,7 +16,7 @@ import (
 
 // Get detailed data for a major or minor version of a service template.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetServiceTemplateVersion(ctx context.Context, params *GetServiceTemplateVersionInput, optFns ...func(*Options)) (*GetServiceTemplateVersionOutput, error) {
 	if params == nil {
 		params = &GetServiceTemplateVersionInput{}
@@ -37,17 +37,23 @@ type GetServiceTemplateVersionInput struct {
 	// To get service template major version detail data, include major Version .
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MajorVersion *string
 
 	// To get service template minor version detail data, include minorVersion .
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MinorVersion *string
 
 	// The name of the service template a version of which you want to get detailed
 	// data for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	noSmithyDocumentSerde
@@ -92,6 +98,8 @@ type GetServiceTemplateVersionOutput struct {
 	// The detailed data of the requested service template version.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceTemplateVersion *types.ServiceTemplateVersion
 
 	// Metadata pertaining to the operation's result.

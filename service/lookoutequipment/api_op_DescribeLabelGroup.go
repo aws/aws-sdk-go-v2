@@ -12,9 +12,7 @@ import (
 
 //	Returns information about the label group.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) DescribeLabelGroup(ctx context.Context, params *DescribeLabelGroupInput, optFns ...func(*Options)) (*DescribeLabelGroupOutput, error) {
 	if params == nil {
 		params = &DescribeLabelGroupInput{}
@@ -35,6 +33,8 @@ type DescribeLabelGroupInput struct {
 	//  Returns the name of the label group.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	noSmithyDocumentSerde
@@ -55,19 +55,29 @@ func (v *DescribeLabelGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
 type DescribeLabelGroupOutput struct {
 
 	//  The time at which the label group was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	CreatedAt *time.Time
 
 	//  Codes indicating the type of anomaly associated with the labels in the lagbel
 	// group.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FaultCodes []string
 
 	//  The Amazon Resource Name (ARN) of the label group.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupArn *string
 
 	//  The name of the label group.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  The time at which the label group was updated.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	UpdatedAt *time.Time
 
 	// Metadata pertaining to the operation's result.

@@ -13,7 +13,7 @@ import (
 
 // List service templates with detail data.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListServiceTemplates(ctx context.Context, params *ListServiceTemplatesInput, optFns ...func(*Options)) (*ListServiceTemplatesOutput, error) {
 	if params == nil {
 		params = &ListServiceTemplatesInput{}
@@ -32,10 +32,14 @@ func (c *Client) ListServiceTemplates(ctx context.Context, params *ListServiceTe
 type ListServiceTemplatesInput struct {
 
 	// The maximum number of service templates to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// A token that indicates the location of the next service template in the array
 	// of service templates, after the list of service templates previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -74,10 +78,14 @@ type ListServiceTemplatesOutput struct {
 	// An array of service templates with detail data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Templates []types.ServiceTemplateSummary
 
 	// A token that indicates the location of the next service template in the array
 	// of service templates, after the current requested list of service templates.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

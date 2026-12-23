@@ -12,7 +12,7 @@ import (
 
 // Get detail data for a template sync configuration.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetTemplateSyncConfig(ctx context.Context, params *GetTemplateSyncConfigInput, optFns ...func(*Options)) (*GetTemplateSyncConfigOutput, error) {
 	if params == nil {
 		params = &GetTemplateSyncConfigInput{}
@@ -33,11 +33,15 @@ type GetTemplateSyncConfigInput struct {
 	// The template name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The template type.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateType types.TemplateType
 
 	noSmithyDocumentSerde
@@ -78,6 +82,8 @@ func (v *GetTemplateSyncConfigInput) Deserialize(d smithy.ShapeDeserializer) err
 type GetTemplateSyncConfigOutput struct {
 
 	// The template sync configuration detail data that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateSyncConfig *types.TemplateSyncConfig
 
 	// Metadata pertaining to the operation's result.

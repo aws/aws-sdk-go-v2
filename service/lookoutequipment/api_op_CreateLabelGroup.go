@@ -13,9 +13,7 @@ import (
 
 //	Creates a group of labels.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) CreateLabelGroup(ctx context.Context, params *CreateLabelGroupInput, optFns ...func(*Options)) (*CreateLabelGroupOutput, error) {
 	if params == nil {
 		params = &CreateLabelGroupInput{}
@@ -37,6 +35,8 @@ type CreateLabelGroupInput struct {
 	// the client request token, Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	//  Names a group of labels.
@@ -45,6 +45,8 @@ type CreateLabelGroupInput struct {
 	// for the security of your data.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	//  The acceptable fault codes (indicating the type of anomaly associated with the
@@ -52,12 +54,16 @@ type CreateLabelGroupInput struct {
 	//
 	// Data in this field will be retained for service usage. Follow best practices
 	// for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	FaultCodes []string
 
 	//  Tags that provide metadata about the label group you are creating.
 	//
 	// Data in this field will be retained for service usage. Follow best practices
 	// for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
@@ -87,10 +93,14 @@ func (v *CreateLabelGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
 type CreateLabelGroupOutput struct {
 
 	//  The Amazon Resource Name (ARN) of the label group that you have created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupArn *string
 
 	//  The name of the label group that you have created. Data in this field will be
 	// retained for service usage. Follow best practices for the security of your data.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LabelGroupName *string
 
 	// Metadata pertaining to the operation's result.

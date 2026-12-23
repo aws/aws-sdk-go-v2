@@ -14,7 +14,7 @@ import (
 // template and often includes several service instances and pipeline. For more
 // information, see [Services]in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Services]: https://docs.aws.amazon.com/proton/latest/userguide/ag-services.html
 func (c *Client) CreateService(ctx context.Context, params *CreateServiceInput, optFns ...func(*Options)) (*CreateServiceOutput, error) {
@@ -37,6 +37,8 @@ type CreateServiceInput struct {
 	// The service name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Name *string
 
 	// A link to a spec file that provides inputs as defined in the service template
@@ -49,24 +51,34 @@ type CreateServiceInput struct {
 	// This value conforms to the media type: application/yaml
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Spec *string
 
 	// The major version of the service template that was used to create the service.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMajorVersion *string
 
 	// The name of the service template that's used to create the service.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The name of the code repository branch that holds the code that's deployed in
 	// Proton. Don't include this parameter if your service template doesn't include a
 	// service pipeline.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	BranchName *string
 
 	// A description of the Proton service.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Description *string
 
 	// The Amazon Resource Name (ARN) of the repository connection. For more
@@ -74,10 +86,14 @@ type CreateServiceInput struct {
 	// service template doesn't include a service pipeline.
 	//
 	// [Setting up an AWS CodeStar connection]: https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html#setting-up-vcontrol
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryConnectionArn *string
 
 	// The ID of the code repository. Don't include this parameter if your service
 	// template doesn't include a service pipeline.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryId *string
 
 	// An optional list of metadata items that you can associate with the Proton
@@ -86,9 +102,13 @@ type CreateServiceInput struct {
 	// For more information, see [Proton resources and tagging] in the Proton User Guide.
 	//
 	// [Proton resources and tagging]: https://docs.aws.amazon.com/proton/latest/userguide/resources.html
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Tags []types.Tag
 
 	// The minor version of the service template that was used to create the service.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateMinorVersion *string
 
 	noSmithyDocumentSerde
@@ -174,6 +194,8 @@ type CreateServiceOutput struct {
 	// The service detail data that's returned by Proton.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Service *types.Service
 
 	// Metadata pertaining to the operation's result.

@@ -13,7 +13,7 @@ import (
 
 // List repository sync definitions with detail data.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListRepositorySyncDefinitions(ctx context.Context, params *ListRepositorySyncDefinitionsInput, optFns ...func(*Options)) (*ListRepositorySyncDefinitionsOutput, error) {
 	if params == nil {
 		params = &ListRepositorySyncDefinitionsInput{}
@@ -34,21 +34,29 @@ type ListRepositorySyncDefinitionsInput struct {
 	// The repository name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryName *string
 
 	// The repository provider.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RepositoryProvider types.RepositoryProvider
 
 	// The sync type. The only supported value is TEMPLATE_SYNC .
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SyncType types.SyncType
 
 	// A token that indicates the location of the next repository sync definition in
 	// the array of repository sync definitions, after the list of repository sync
 	// definitions previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -107,11 +115,15 @@ type ListRepositorySyncDefinitionsOutput struct {
 	// An array of repository sync definitions.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	SyncDefinitions []types.RepositorySyncDefinition
 
 	// A token that indicates the location of the next repository sync definition in
 	// the array of repository sync definitions, after the current requested list of
 	// repository sync definitions.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

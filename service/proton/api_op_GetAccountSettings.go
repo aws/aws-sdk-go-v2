@@ -12,7 +12,7 @@ import (
 
 // Get detail data for Proton account-wide settings.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetAccountSettings(ctx context.Context, params *GetAccountSettingsInput, optFns ...func(*Options)) (*GetAccountSettingsOutput, error) {
 	if params == nil {
 		params = &GetAccountSettingsInput{}
@@ -51,6 +51,8 @@ func (v *GetAccountSettingsInput) Deserialize(d smithy.ShapeDeserializer) error 
 type GetAccountSettingsOutput struct {
 
 	// The Proton pipeline service role detail data that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	AccountSettings *types.AccountSettings
 
 	// Metadata pertaining to the operation's result.

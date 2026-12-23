@@ -14,9 +14,7 @@ import (
 // Lists all retraining schedulers in your account, filtering by model name prefix
 // and status.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) ListRetrainingSchedulers(ctx context.Context, params *ListRetrainingSchedulersInput, optFns ...func(*Options)) (*ListRetrainingSchedulersOutput, error) {
 	if params == nil {
 		params = &ListRetrainingSchedulersInput{}
@@ -35,18 +33,26 @@ func (c *Client) ListRetrainingSchedulers(ctx context.Context, params *ListRetra
 type ListRetrainingSchedulersInput struct {
 
 	// Specifies the maximum number of retraining schedulers to list.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	MaxResults *int32
 
 	// Specify this field to only list retraining schedulers whose machine learning
 	// models begin with the value you specify.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ModelNameBeginsWith *string
 
 	// If the number of results exceeds the maximum, a pagination token is returned.
 	// Use the token in the request to show the next page of retraining schedulers.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Specify this field to only list retraining schedulers whose status matches the
 	// value you specify.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	Status types.RetrainingSchedulerStatus
 
 	noSmithyDocumentSerde
@@ -78,10 +84,14 @@ type ListRetrainingSchedulersOutput struct {
 	// If the number of results exceeds the maximum, this pagination token is
 	// returned. Use this token in the request to show the next page of retraining
 	// schedulers.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Provides information on the specified retraining scheduler, including the model
 	// name, model ARN, status, and start date.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	RetrainingSchedulerSummaries []types.RetrainingSchedulerSummary
 
 	// Metadata pertaining to the operation's result.

@@ -12,7 +12,7 @@ import (
 
 // Get the status of a template sync.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetTemplateSyncStatus(ctx context.Context, params *GetTemplateSyncStatusInput, optFns ...func(*Options)) (*GetTemplateSyncStatusOutput, error) {
 	if params == nil {
 		params = &GetTemplateSyncStatusInput{}
@@ -33,16 +33,22 @@ type GetTemplateSyncStatusInput struct {
 	// The template name.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateName *string
 
 	// The template type.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateType types.TemplateType
 
 	// The template major version.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	TemplateVersion *string
 
 	noSmithyDocumentSerde
@@ -89,12 +95,18 @@ func (v *GetTemplateSyncStatusInput) Deserialize(d smithy.ShapeDeserializer) err
 type GetTemplateSyncStatusOutput struct {
 
 	// The template sync desired state that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	DesiredState *types.Revision
 
 	// The details of the last successful sync that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestSuccessfulSync *types.ResourceSyncAttempt
 
 	// The details of the last sync that's returned by Proton.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	LatestSync *types.ResourceSyncAttempt
 
 	// Metadata pertaining to the operation's result.

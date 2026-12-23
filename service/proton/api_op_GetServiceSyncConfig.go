@@ -12,7 +12,7 @@ import (
 
 // Get detailed information for the service sync configuration.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) GetServiceSyncConfig(ctx context.Context, params *GetServiceSyncConfigInput, optFns ...func(*Options)) (*GetServiceSyncConfigOutput, error) {
 	if params == nil {
 		params = &GetServiceSyncConfigInput{}
@@ -33,6 +33,8 @@ type GetServiceSyncConfigInput struct {
 	// The name of the service that you want to get the service sync configuration for.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceName *string
 
 	noSmithyDocumentSerde
@@ -63,6 +65,8 @@ func (v *GetServiceSyncConfigInput) Deserialize(d smithy.ShapeDeserializer) erro
 type GetServiceSyncConfigOutput struct {
 
 	// The detailed data of the requested service sync configuration.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ServiceSyncConfig *types.ServiceSyncConfig
 
 	// Metadata pertaining to the operation's result.

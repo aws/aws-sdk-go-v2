@@ -15,7 +15,7 @@ import (
 //
 // For more information about components, see [Proton components] in the Proton User Guide.
 //
-// Deprecated: AWS Proton is not accepting new customers.
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 //
 // [Proton components]: https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html
 func (c *Client) ListComponentProvisionedResources(ctx context.Context, params *ListComponentProvisionedResourcesInput, optFns ...func(*Options)) (*ListComponentProvisionedResourcesOutput, error) {
@@ -38,11 +38,15 @@ type ListComponentProvisionedResourcesInput struct {
 	// The name of the component whose provisioned resources you want.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ComponentName *string
 
 	// A token that indicates the location of the next provisioned resource in the
 	// array of provisioned resources, after the list of provisioned resources that was
 	// previously requested.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -81,11 +85,15 @@ type ListComponentProvisionedResourcesOutput struct {
 	// An array of provisioned resources for a component.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ProvisionedResources []types.ProvisionedResource
 
 	// A token that indicates the location of the next provisioned resource in the
 	// array of provisioned resources, after the current requested list of provisioned
 	// resources.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.

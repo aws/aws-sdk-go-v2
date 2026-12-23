@@ -12,9 +12,7 @@ import (
 
 // Creates a resource control policy for a given resource.
 //
-// Deprecated: End of support notice: On October 7, 2026, AWS ended support for
-// Amazon Lookout for Equipment. For more information, see
-// https://aws.amazon.com/products/lifecycle/
+// Deprecated: AWS has deprecated this service. It is no longer available for use.
 func (c *Client) PutResourcePolicy(ctx context.Context, params *PutResourcePolicyInput, optFns ...func(*Options)) (*PutResourcePolicyOutput, error) {
 	if params == nil {
 		params = &PutResourcePolicyInput{}
@@ -36,20 +34,28 @@ type PutResourcePolicyInput struct {
 	// token, Amazon Lookout for Equipment generates one.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ClientToken *string
 
 	// The Amazon Resource Name (ARN) of the resource for which the policy is being
 	// created.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourceArn *string
 
 	// The JSON-formatted resource policy to create.
 	//
 	// This member is required.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourcePolicy *string
 
 	// A unique identifier for a revision of the resource policy.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PolicyRevisionId *string
 
 	noSmithyDocumentSerde
@@ -79,9 +85,13 @@ func (v *PutResourcePolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
 type PutResourcePolicyOutput struct {
 
 	// A unique identifier for a revision of the resource policy.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	PolicyRevisionId *string
 
 	// The Amazon Resource Name (ARN) of the resource for which the policy was created.
+	//
+	// Deprecated: AWS has deprecated this service. It is no longer available for use.
 	ResourceArn *string
 
 	// Metadata pertaining to the operation's result.
