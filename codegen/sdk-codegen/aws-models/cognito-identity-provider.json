@@ -140,7 +140,13 @@
                     "target": "com.amazonaws.cognitoidentityprovider#AdminUserGlobalSignOut"
                 },
                 {
+                    "target": "com.amazonaws.cognitoidentityprovider#AssociateManagedLoginBranding"
+                },
+                {
                     "target": "com.amazonaws.cognitoidentityprovider#AssociateSoftwareToken"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#AssociateTerms"
                 },
                 {
                     "target": "com.amazonaws.cognitoidentityprovider#CancelPointInTimeRecovery"
@@ -275,6 +281,12 @@
                     "target": "com.amazonaws.cognitoidentityprovider#DescribeUserPoolDomain"
                 },
                 {
+                    "target": "com.amazonaws.cognitoidentityprovider#DisassociateManagedLoginBranding"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#DisassociateTerms"
+                },
+                {
                     "target": "com.amazonaws.cognitoidentityprovider#ForgetDevice"
                 },
                 {
@@ -356,6 +368,12 @@
                     "target": "com.amazonaws.cognitoidentityprovider#ListIdentityProviders"
                 },
                 {
+                    "target": "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingAssociations"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandings"
+                },
+                {
                     "target": "com.amazonaws.cognitoidentityprovider#ListPointInTimeRecoveries"
                 },
                 {
@@ -366,6 +384,9 @@
                 },
                 {
                     "target": "com.amazonaws.cognitoidentityprovider#ListTerms"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ListTermsAssociations"
                 },
                 {
                     "target": "com.amazonaws.cognitoidentityprovider#ListUserImportJobs"
@@ -2265,7 +2286,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows.</p>"
+                "smithy.api#documentation": "<p>Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows.</p>\n         <p>\n            <code>DescribeUserPoolClient</code> and <code>UpdateUserPoolClient</code> don't\n            return secrets that you add with this operation.</p>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#AddUserPoolClientSecretRequest": {
@@ -4240,6 +4261,23 @@
                 "smithy.api#documentation": "<p>Begins the password reset process. Sets the requested user’s account into a\n                <code>RESET_REQUIRED</code> status, and sends them a password-reset code. Your user\n            pool also sends the user a notification with a reset code and the information that their\n            password has been reset. At sign-in, your application or the managed login session\n            receives a challenge to complete the reset by confirming the code and setting a new\n            password.</p>\n         <p>To use this API operation, your user pool must have self-service account recovery\n            configured.</p>\n         <note>\n            <p>This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers\n            require you to register an origination phone number before you can send SMS messages\n            to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a\n            phone number with <a href=\"https://console.aws.amazon.com/pinpoint/home/\">Amazon Pinpoint</a>.\n            Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must\n            receive SMS messages might not be able to sign up, activate their accounts, or sign\n            in.</p>\n            <p>If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service,\n            Amazon Simple Notification Service might place your account in the SMS sandbox. In <i>\n                  <a href=\"https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html\">sandbox\n                    mode</a>\n               </i>, you can send messages only to verified phone\n            numbers. After you test your app while in the sandbox environment, you can move out\n            of the sandbox and into production. For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html\"> SMS message settings for Amazon Cognito user pools</a> in the <i>Amazon Cognito\n                Developer Guide</i>.</p>\n         </note>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
             }
         },
+        "com.amazonaws.cognitoidentityprovider#AdminResetUserPasswordMessageActionType": {
+            "type": "enum",
+            "members": {
+                "SEND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SEND"
+                    }
+                },
+                "SUPPRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUPPRESS"
+                    }
+                }
+            }
+        },
         "com.amazonaws.cognitoidentityprovider#AdminResetUserPasswordRequest": {
             "type": "structure",
             "members": {
@@ -4261,6 +4299,12 @@
                     "target": "com.amazonaws.cognitoidentityprovider#ClientMetadataType",
                     "traits": {
                         "smithy.api#documentation": "<p>A map of custom key-value pairs that you can provide as input for any custom workflows\n            that this action triggers. You create custom workflows by assigning Lambda functions\n            to user pool triggers.</p>\n         <p>When Amazon Cognito invokes any of these functions, it passes a JSON payload, which the\n            function receives as input. This payload contains a <code>clientMetadata</code>\n            attribute that provides the data that you assigned to the ClientMetadata parameter in\n            your request. In your function code, you can process the <code>clientMetadata</code>\n            value to enhance your workflow for your specific needs.</p>\n         <p>To review the Lambda trigger types that Amazon Cognito invokes at runtime with API requests, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event\">\nConnecting API actions to Lambda triggers</a> in the <i>Amazon Cognito Developer Guide</i>.</p>\n         <note>\n            <p>When you use the <code>ClientMetadata</code> parameter, note that Amazon Cognito won't do the\n                following:</p>\n            <ul>\n               <li>\n                  <p>Store the <code>ClientMetadata</code> value. This data is available only\n                        to Lambda triggers that are assigned to a user pool to support custom\n                        workflows. If your user pool configuration doesn't include triggers, the\n                        <code>ClientMetadata</code> parameter serves no purpose.</p>\n               </li>\n               <li>\n                  <p>Validate the <code>ClientMetadata</code> value.</p>\n               </li>\n               <li>\n                  <p>Encrypt the <code>ClientMetadata</code> value. Don't send sensitive\n                        information in this parameter.</p>\n               </li>\n            </ul>\n         </note>"
+                    }
+                },
+                "MessageAction": {
+                    "target": "com.amazonaws.cognitoidentityprovider#AdminResetUserPasswordMessageActionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message. Set to\n                <code>SEND</code>, or omit this parameter, to send the user a message with a\n            password-reset code. You can specify only one value.</p>"
                     }
                 }
             },
@@ -5489,6 +5533,85 @@
                 "smithy.api#documentation": "<p>An image file from a managed login branding style in a user pool.</p>"
             }
         },
+        "com.amazonaws.cognitoidentityprovider#AssociateManagedLoginBranding": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cognitoidentityprovider#AssociateManagedLoginBrandingRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.cognitoidentityprovider#AssociateManagedLoginBrandingResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InternalErrorException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Assigns an Amazon Cognito managed login branding style to an app client. The app client then\n            displays that style in managed login. You can assign one style to multiple app clients\n            and reuse a single style across your user pool.</p>\n         <p>When the app client currently displays another style, this operation moves it to the\n            requested style in one step, so that managed login is never without a style. The style\n            that the app client left remains in your user pool, even when it has no other app\n            clients. You can assign it to app clients again, or delete it.</p>\n         <p>When the app client already displays the requested style, this operation changes\n            nothing and returns the existing assignment.</p>\n         <p>You can assign a style to a maximum of 100 app clients. For more information about\n            quotas, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html\">Quotas in Amazon Cognito</a>.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#AssociateManagedLoginBrandingRequest": {
+            "type": "structure",
+            "members": {
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool that contains the branding style and the app client.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ManagedLoginBrandingId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the branding style that you want the app client to display.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ClientIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the app client that you want to display the requested branding style. Must\n            be an app client in the requested user pool.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#AssociateManagedLoginBrandingResponse": {
+            "type": "structure",
+            "members": {
+                "ManagedLoginBrandingAssociation": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingAssociationType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details of the assignment between the branding style and the app client.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.cognitoidentityprovider#AssociateSoftwareToken": {
             "type": "operation",
             "input": {
@@ -5562,6 +5685,85 @@
                     "target": "com.amazonaws.cognitoidentityprovider#SessionType",
                     "traits": {
                         "smithy.api#documentation": "<p>The session identifier that maintains the state of authentication requests and\n            challenge responses.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#AssociateTerms": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cognitoidentityprovider#AssociateTermsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.cognitoidentityprovider#AssociateTermsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InternalErrorException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Assigns a set of Amazon Cognito terms documents to an app client. The app client then displays\n            links to those documents in the sign-up page of managed login. You can assign one set of\n            terms documents to multiple app clients and reuse a single set across your user\n            pool.</p>\n         <p>An app client displays one set of terms documents for each <code>TermsName</code>, for\n            example one <code>terms-of-use</code> document and one <code>privacy-policy</code>\n            document. When the app client is already assigned another set with the same\n                <code>TermsName</code>, this operation moves it to the requested set in one step.\n            The set that the app client left remains in your user pool, even when it has no other\n            app clients. You can assign it to app clients again, or delete it.</p>\n         <p>When the <code>TermsName</code> differs, the app client keeps its existing assignment\n            and gains an additional one.</p>\n         <p>When the app client is already assigned the requested terms documents, this operation\n            changes nothing and returns the existing assignment.</p>\n         <p>You can assign a set of terms documents to a maximum of 100 app clients. For more\n            information about quotas, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html\">Quotas in Amazon Cognito</a>.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents\">Terms documents</a>.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#AssociateTermsRequest": {
+            "type": "structure",
+            "members": {
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool that contains the terms documents and the app client.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TermsId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#TermsIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the terms documents that you want the app client to display.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ClientIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the app client that you want to display the requested terms documents. Must\n            be an app client in the requested user pool.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#AssociateTermsResponse": {
+            "type": "structure",
+            "members": {
+                "TermsAssociation": {
+                    "target": "com.amazonaws.cognitoidentityprovider#TermsAssociationType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details of the assignment between the terms documents and the app client.</p>",
+                        "smithy.api#required": {}
                     }
                 }
             },
@@ -6006,19 +6208,19 @@
                 "CacheDuration": {
                     "target": "com.amazonaws.cognitoidentityprovider#CacheDurationType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document\n            that it retrieved from a URL that matches the policy.</p>"
+                        "smithy.api#documentation": "<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document\n            when the document's <code>Cache-Control</code> header doesn't set a\n            <code>max-age</code> between one day and one year. When the header sets a\n            <code>max-age</code> in that range, Amazon Cognito uses the header value instead.</p>"
                     }
                 },
                 "CreationDate": {
                     "target": "com.amazonaws.cognitoidentityprovider#DateType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The date and time when the CIMD policy was created.</p>"
+                        "smithy.api#documentation": "<p>The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a \nhuman-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"
                     }
                 },
                 "LastModifiedDate": {
                     "target": "com.amazonaws.cognitoidentityprovider#DateType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The date and time when the CIMD policy was last modified.</p>"
+                        "smithy.api#documentation": "<p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a \nhuman-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"
                     }
                 }
             },
@@ -6059,30 +6261,30 @@
                 "CacheDuration": {
                     "target": "com.amazonaws.cognitoidentityprovider#CacheDurationType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document\n            that it retrieved from a URL that matches the policy.</p>"
+                        "smithy.api#documentation": "<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document\n            when the document's <code>Cache-Control</code> header doesn't set a\n            <code>max-age</code> between one day and one year. When the header sets a\n            <code>max-age</code> in that range, Amazon Cognito uses the header value instead.</p>"
                     }
                 },
                 "URLPatterns": {
                     "target": "com.amazonaws.cognitoidentityprovider#URLPatternListType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The HTTPS URL patterns that a client ID metadata document URL must match.</p>"
+                        "smithy.api#documentation": "<p>The HTTPS URL patterns that a client ID metadata document URL must match. Each\n            pattern contains at most one <code>*</code> wildcard.</p>"
                     }
                 },
                 "CreationDate": {
                     "target": "com.amazonaws.cognitoidentityprovider#DateType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The date and time when the CIMD policy was created.</p>"
+                        "smithy.api#documentation": "<p>The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a \nhuman-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"
                     }
                 },
                 "LastModifiedDate": {
                     "target": "com.amazonaws.cognitoidentityprovider#DateType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The date and time when the CIMD policy was last modified.</p>"
+                        "smithy.api#documentation": "<p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a \nhuman-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The configuration of a Client ID Metadata Document (CIMD) policy.</p>"
+                "smithy.api#documentation": "<p>The configuration of a Client ID Metadata Document (CIMD) policy, including its app\n            client, name, cache duration, and URL patterns.</p>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#CSSType": {
@@ -6551,13 +6753,13 @@
                 "CachedDate": {
                     "target": "com.amazonaws.cognitoidentityprovider#DateType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The date and time when Amazon Cognito cached the client metadata document from this\n            URL.</p>"
+                        "smithy.api#documentation": "<p>The date and time when Amazon Cognito cached the client metadata document from this\n            URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a\n            human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"
                     }
                 },
                 "ExpirationDate": {
                     "target": "com.amazonaws.cognitoidentityprovider#DateType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The date and time when the cached client metadata document expires.</p>"
+                        "smithy.api#documentation": "<p>The date and time when the cached client metadata document expires. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a\n            human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"
                     }
                 }
             },
@@ -7453,7 +7655,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD policy\n            lets OAuth clients identify themselves to your user pool with an HTTPS URL as their\n            client ID. Amazon Cognito retrieves the client metadata document from that URL and\n            accepts the client only when the URL matches one of the URL patterns in the\n            policy.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+                "smithy.api#documentation": "<p>Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD\n            policy, OAuth clients can identify themselves to your user pool with an HTTPS URL as\n            their client ID. Amazon Cognito retrieves the client metadata document from that URL and\n            accepts the client only when the URL matches one of the URL patterns in the\n            policy.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#CreateCIMDPolicyRequest": {
@@ -7483,13 +7685,13 @@
                 "CacheDuration": {
                     "target": "com.amazonaws.cognitoidentityprovider#CacheDurationType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document\n            that it retrieved from a URL that matches the policy. The value must be between 86,400\n            seconds (one day) and 31,556,952 seconds (one year).</p>"
+                        "smithy.api#documentation": "<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document\n            when the document's <code>Cache-Control</code> header doesn't set a\n            <code>max-age</code> between one day and one year. When the header sets a\n            <code>max-age</code> in that range, Amazon Cognito uses the header value instead. The value must\n            be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't\n            set a value, the default is 86,400 seconds.</p>"
                     }
                 },
                 "URLPatterns": {
                     "target": "com.amazonaws.cognitoidentityprovider#URLPatternListType",
                     "traits": {
-                        "smithy.api#documentation": "<p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document\n            URL only when it matches one of these patterns. Patterns can contain the <code>*</code>\n            wildcard character.</p>",
+                        "smithy.api#documentation": "<p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document\n            URL only when it matches one of these patterns. Each pattern can contain at most one\n            <code>*</code> wildcard, which must replace a whole domain label or path segment. For\n            example, <code>https://*.example.com/client.json</code> or\n            <code>https://client.example.com/cimd/*</code>.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -7747,7 +7949,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a new set of branding settings for a user pool style and associates it with an\n            app client. This operation is the programmatic option for the creation of a new style in\n            the branding editor.</p>\n         <p>Provides values for UI customization in a <code>Settings</code> JSON object and image\n            files in an <code>Assets</code> array. To send the JSON object <code>Document</code>\n            type parameter in <code>Settings</code>, you might need to update to the most recent\n            version of your Amazon Web Services SDK. To create a new style with default settings, set\n                <code>UseCognitoProvidedValues</code> to <code>true</code> and don't provide\n            values for any other options.</p>\n         <p> This operation has a 2-megabyte request-size limit and include the CSS settings and\n            image assets for your app client. Your branding settings might exceed 2MB in size. Amazon Cognito\n            doesn't require that you pass all parameters in one request and preserves existing\n            style settings that you don't specify. If your request is larger than 2MB, separate it\n            into multiple requests, each with a size smaller than the limit. </p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+                "smithy.api#documentation": "<p>Creates a new set of branding settings for a user pool style in Amazon Cognito. This operation\n            programmatically creates a new style in the branding editor.</p>\n         <p>To assign the new style to an app client immediately, provide a\n                <code>ClientId</code>. To create a style that you want to assign to app clients\n            later, omit <code>ClientId</code> and then assign the style with .</p>\n         <p>Provides values for UI customization in a <code>Settings</code> JSON object and image\n            files in an <code>Assets</code> array. To send the JSON object <code>Document</code>\n            type parameter in <code>Settings</code>, you might need to update to the most recent\n            version of your Amazon Web Services SDK. To create a new style with default settings, set\n                <code>UseCognitoProvidedValues</code> to <code>true</code> and don't provide\n            values for any other options.</p>\n         <p> This operation has a 2-megabyte request-size limit and include the CSS settings and\n            image assets for your app client. Your branding settings might exceed 2MB in size. Amazon Cognito\n            doesn't require that you pass all parameters in one request and preserves existing\n            style settings that you don't specify. If your request is larger than 2MB, separate it\n            into multiple requests, each with a size smaller than the limit. </p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#CreateManagedLoginBrandingRequest": {
@@ -7761,10 +7963,17 @@
                     }
                 },
                 "ClientId": {
-                    "target": "com.amazonaws.cognitoidentityprovider#ClientIdType",
+                    "target": "com.amazonaws.cognitoidentityprovider#OptionalClientIdType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The app client that you want to create the branding style for. Each style is linked to\n            an app client until you delete it.</p>",
-                        "smithy.api#required": {}
+                        "smithy.api#addedDefault": {},
+                        "smithy.api#default": "",
+                        "smithy.api#documentation": "<p>The app client that you want to display the new branding style. Must be an app client\n            in the requested user pool.</p>\n         <p>When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it\n            to app clients later with .</p>"
+                    }
+                },
+                "ManagedLoginBrandingName": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingNameType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A friendly name that identifies the new branding style in  responses and in the branding editor. When\n            you reuse a style across app clients, a name tells you what the style is for.</p>"
                     }
                 },
                 "UseCognitoProvidedValues": {
@@ -7928,7 +8137,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates terms documents for the requested app client. When Terms and conditions and\n            Privacy policy documents are configured, the app client displays links to them in the\n            sign-up page of managed login for the app client.</p>\n         <p>You can provide URLs for terms documents in the languages that are supported by <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization\">managed login localization</a>. Amazon Cognito directs users to the terms documents for\n            their current language, with fallback to <code>default</code> if no document exists for\n            the language.</p>\n         <p>Each request accepts one type of terms document and a map of language-to-link for that\n            document type. You must provide both types of terms documents in at least one language\n            before Amazon Cognito displays your terms documents. Supply each type in separate\n            requests.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents\">Terms documents</a>.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+                "smithy.api#documentation": "<p>Creates terms documents in an Amazon Cognito user pool. When Terms and conditions and Privacy\n            policy documents are configured, an app client that is assigned them displays links to\n            them in the sign-up page of managed login for the app client.</p>\n         <p>To assign the new terms documents to an app client immediately, provide a\n                <code>ClientId</code>. To create terms documents that you want to assign to app\n            clients later, omit <code>ClientId</code> and then assign them with .</p>\n         <p>You can provide URLs for terms documents in the languages that are supported by <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization\">managed login localization</a>. Amazon Cognito directs users to the terms documents for\n            their current language, with fallback to <code>default</code> if no document exists for\n            the language.</p>\n         <p>Each request accepts one type of terms document and a map of language-to-link for that\n            document type. You must provide both types of terms documents in at least one language\n            before Amazon Cognito displays your terms documents. Supply each type in separate\n            requests.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents\">Terms documents</a>.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#CreateTermsRequest": {
@@ -7942,10 +8151,11 @@
                     }
                 },
                 "ClientId": {
-                    "target": "com.amazonaws.cognitoidentityprovider#ClientIdType",
+                    "target": "com.amazonaws.cognitoidentityprovider#OptionalClientIdType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The ID of the app client where you want to create terms documents. Must be an app\n            client in the requested user pool.</p>",
-                        "smithy.api#required": {}
+                        "smithy.api#addedDefault": {},
+                        "smithy.api#default": "",
+                        "smithy.api#documentation": "<p>The ID of the app client that you want to display the new terms documents. Must be an\n            app client in the requested user pool.</p>\n         <p>When you omit this parameter, Amazon Cognito creates the terms documents without an app client.\n            Assign them to app clients later with .</p>"
                     }
                 },
                 "TermsName": {
@@ -8822,7 +9032,7 @@
                 "WriteAttributes": {
                     "target": "com.amazonaws.cognitoidentityprovider#ClientPermissionListType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The list of user attributes that you want your app client to have write access to.\n    After your user authenticates in your app, their access token authorizes them to set or\n    modify their own attribute value for any attribute in this list.</p>\n         <p>When you don't specify the <code>WriteAttributes</code> for your app client, your\n    app can write the values of the Standard attributes of your user pool. When your user\n    pool has write access to these default attributes, <code>WriteAttributes</code>\n    doesn't return any information. Amazon Cognito only populates\n        <code>WriteAttributes</code> in the API response if you have specified your own\n    custom set of write attributes.</p>\n         <p>If your app client allows users to sign in through an IdP, this array must include all\n    attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when\n    users sign in to your application through an IdP. If your app client does not have write\n    access to a mapped attribute, Amazon Cognito throws an error when it tries to update the\n    attribute. For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html\">Specifying IdP Attribute Mappings for Your user\n    pool</a>.</p>"
+                        "smithy.api#documentation": "<p>The list of user attributes that you want your app client to have write access to.\n    After your user authenticates in your app, their access token authorizes them to set or\n    modify their own attribute value for any attribute in this list.</p>\n         <p>When you don't specify the <code>WriteAttributes</code> for your app client, your\n    app can write the values of all standard and custom attributes of your user pool. When\n    your user pool has write access to these default attributes, <code>WriteAttributes</code>\n    doesn't return any information. Amazon Cognito only populates\n        <code>WriteAttributes</code> in the API response if you have specified your own\n    custom set of write attributes.</p>\n         <p>User attributes are shared by all app clients in a user pool. A value that a user\n    writes through one app client appears in the tokens that every app client issues for\n    that user. If you use an attribute for authorization decisions, for example as a\n    principal tag in an identity pool, remove that attribute from the\n    <code>WriteAttributes</code> of every app client in your user pool. For more information,\n    see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html\">Using attributes for access control</a>.</p>\n         <p>If your app client allows users to sign in through an IdP, this array must include all\n    attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when\n    users sign in to your application through an IdP. If your app client does not have write\n    access to a mapped attribute, Amazon Cognito throws an error when it tries to update the\n    attribute. For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html\">Specifying IdP Attribute Mappings for Your user\n    pool</a>.</p>"
                     }
                 },
                 "ExplicitAuthFlows": {
@@ -9710,7 +9920,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes a managed login branding style. When you delete a style, you delete the\n            branding association for an app client. When an app client doesn't have a style\n            assigned, your managed login pages for that app client are nonfunctional until you\n            create a new style or switch the domain branding version.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+                "smithy.api#documentation": "<p>Deletes a managed login branding style. When you delete a style, you delete the\n            branding association for an app client. When an app client doesn't have a style\n            assigned, your managed login pages for that app client are nonfunctional until you\n            create a new style or switch the domain branding version.</p>\n         <note>\n            <p>You can't delete a style that more than one app client displays. Remove the\n                additional assignments with \n                before you delete the style.</p>\n         </note>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#DeleteManagedLoginBrandingRequest": {
@@ -9821,7 +10031,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes the terms documents with the requested ID from your app client.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+                "smithy.api#documentation": "<p>Deletes the terms documents with the requested ID from your app client.</p>\n         <note>\n            <p>You can't delete terms documents that more than one app client displays.\n                Remove the additional assignments with  before\n                you delete the documents.</p>\n         </note>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#DeleteTermsRequest": {
@@ -10036,7 +10246,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes a user pool app client. After you delete an app client, users can no longer\n            sign in to the associated application.</p>"
+                "smithy.api#documentation": "<p>Deletes a user pool app client. After you delete an app client, users can no longer\n            sign in to the associated application.</p>\n         <note>\n            <p>Deleting an app client doesn't delete the managed login branding style or the\n                terms documents that the app client displayed. Those resources remain in your user\n                pool, and you can assign them to other app clients or delete them.</p>\n         </note>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#DeleteUserPoolClientRequest": {
@@ -10088,7 +10298,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.</p>"
+                "smithy.api#documentation": "<p>Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.</p>\n         <p>When you delete the secret that the app client had when you created it,\n                <code>DescribeUserPoolClient</code> and <code>UpdateUserPoolClient</code> no longer\n            return <code>ClientSecret</code> for the app client.</p>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#DeleteUserPoolClientSecretRequest": {
@@ -11190,7 +11400,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Given an app client ID, returns configuration information. This operation is useful\n            when you want to inspect an existing app client and programmatically replicate the\n            configuration to another app client. For more information about app clients, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html\">App clients</a>.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+                "smithy.api#documentation": "<p>Given an app client ID, returns configuration information. This operation is useful\n            when you want to inspect an existing app client and programmatically replicate the\n            configuration to another app client. For more information about app clients, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html\">App clients</a>.</p>\n         <p>The response includes <code>ClientSecret</code> only when Amazon Cognito generated the app\n            client's original secret and you haven't deleted it. The response doesn't\n            include custom secrets that you provided, or secrets that you added with\n                <code>AddUserPoolClientSecret</code>. After you delete the original secret with\n                <code>DeleteUserPoolClientSecret</code>, the response doesn't include\n                <code>ClientSecret</code>. To get the IDs and creation dates of all of an app\n            client's secrets without their values, use\n                <code>ListUserPoolClientSecrets</code>.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#DescribeUserPoolClientRequest": {
@@ -11462,6 +11672,148 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Information about a user's device that they've registered for device SRP\n            authentication in your application. For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html\">Working with user devices in your user pool</a>.</p>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#DisassociateManagedLoginBranding": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cognitoidentityprovider#DisassociateManagedLoginBrandingRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.cognitoidentityprovider#DisassociateManagedLoginBrandingResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InternalErrorException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Removes the assignment of a managed login branding style from an app client. The app\n            client then displays the default Amazon Cognito style in managed login.</p>\n         <p>The branding style remains in your user pool, even when the requested app client was\n            its last one. You can assign it to app clients again, or delete it with .</p>\n         <p>When the requested app client doesn't display the requested style, this operation\n            changes nothing and succeeds. When the requested style doesn't exist, this operation\n            returns a <code>ResourceNotFoundException</code> error.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#DisassociateManagedLoginBrandingRequest": {
+            "type": "structure",
+            "members": {
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool that contains the branding style and the app client.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ManagedLoginBrandingId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the branding style that you want the app client to stop displaying.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ClientIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the app client that you want to stop displaying the requested branding\n            style.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#DisassociateManagedLoginBrandingResponse": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#DisassociateTerms": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cognitoidentityprovider#DisassociateTermsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.cognitoidentityprovider#DisassociateTermsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InternalErrorException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Removes the assignment of a set of terms documents from an app client. The sign-up\n            page of managed login for the app client stops displaying links to those\n            documents.</p>\n         <p>The terms documents remain in your user pool, even when the requested app client was\n            their last one. You can assign them to app clients again, or delete them with .</p>\n         <p>When the requested app client isn't assigned the requested terms documents, this\n            operation changes nothing and succeeds. When the requested terms documents don't exist,\n            this operation returns a <code>ResourceNotFoundException</code> error.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents\">Terms documents</a>.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#DisassociateTermsRequest": {
+            "type": "structure",
+            "members": {
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool that contains the terms documents and the app client.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TermsId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#TermsIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the terms documents that you want the app client to stop displaying.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ClientIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the app client that you want to stop displaying the requested terms\n            documents.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#DisassociateTermsResponse": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.cognitoidentityprovider#Document": {
@@ -12754,7 +13106,7 @@
                 "SubjectToken": {
                     "target": "com.amazonaws.cognitoidentityprovider#GetDerivedTokenTokenModelType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The token that you want to exchange for a new token. This is the credential that\n            represents the identity of the party on behalf of whom the request is being\n            made.</p>",
+                        "smithy.api#documentation": "<p>The token that you want to exchange for a new token. This is the credential that\n            represents the identity of the party on behalf of whom the request is being\n            made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app\n            client that you use to make the request.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -12774,7 +13126,7 @@
                 "ActorToken": {
                     "target": "com.amazonaws.cognitoidentityprovider#GetDerivedTokenTokenModelType",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token that identifies the intermediary service that is exchanging the token on\n            behalf of the user. When you provide an <code>ActorToken</code>, the token that\n                Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary,\n            so that downstream services can distinguish a user acting directly from an\n            intermediary acting on the user's behalf.</p>"
+                        "smithy.api#documentation": "<p>A token that identifies the intermediary service that is exchanging the token on\n            behalf of the user. When you provide an <code>ActorToken</code>, the token that\n                Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary,\n            so that downstream services can distinguish a user acting directly from an\n            intermediary acting on the user's behalf. This token is subject to the same user\n            pool restriction as <code>SubjectToken</code>.</p>"
                     }
                 },
                 "ActorTokenType": {
@@ -15050,7 +15402,7 @@
                 "Attributes": {
                     "target": "com.amazonaws.cognitoidentityprovider#StringToStringMapType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The attributes that identify the specific limit. For API rate limits, specify the\n            <code>Category</code> key with a value like <code>UserAuthentication</code> or\n            <code>UserCreation</code>.</p>",
+                        "smithy.api#documentation": "<p>The attributes that identify the specific limit. For API rate limits, specify the\n            <code>Category</code> key with a value like <code>UserAuthentication</code>,\n            <code>UserFederation</code>, or <code>UserCreation</code>.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -15179,7 +15531,7 @@
                 "NextToken": {
                     "target": "com.amazonaws.cognitoidentityprovider#PaginationKeyType",
                     "traits": {
-                        "smithy.api#documentation": "<p>This API operation returns a limited number of results. The pagination token is an\n            identifier that you can present in an additional API request with the same parameters.\n            When you include the pagination token, Amazon Cognito returns the next set of\n            items after the current list. Subsequent requests return a new pagination token. By\n            use of this token, you can paginate through the full list of items.</p>"
+                        "smithy.api#documentation": "<p>This API operation returns a limited number of results. The pagination token is\nan identifier that you can present in an additional API request with the same parameters. When\nyou include the pagination token, Amazon Cognito returns the next set of items after the current list. \nSubsequent requests return a new pagination token. By use of this token, you can paginate \nthrough the full list of items.</p>"
                     }
                 },
                 "MaxResults": {
@@ -15199,7 +15551,7 @@
                 "NextToken": {
                     "target": "com.amazonaws.cognitoidentityprovider#PaginationKeyType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The identifier that Amazon Cognito returned with the previous request to this\n            operation. When you include a pagination token in your request, Amazon Cognito returns\n            the next set of items in the list. By use of this token, you can paginate through the\n            full list of items.</p>"
+                        "smithy.api#documentation": "<p>The identifier that Amazon Cognito returned with the previous request to this operation. When \nyou include a pagination token in your request, Amazon Cognito returns the next set of items in \nthe list. By use of this token, you can paginate through the full list of items.</p>"
                     }
                 },
                 "CIMDPolicies": {
@@ -15269,7 +15621,7 @@
                 "NextToken": {
                     "target": "com.amazonaws.cognitoidentityprovider#PaginationKeyType",
                     "traits": {
-                        "smithy.api#documentation": "<p>This API operation returns a limited number of results. The pagination token is an\n            identifier that you can present in an additional API request with the same parameters.\n            When you include the pagination token, Amazon Cognito returns the next set of\n            items after the current list. Subsequent requests return a new pagination token. By\n            use of this token, you can paginate through the full list of items.</p>"
+                        "smithy.api#documentation": "<p>This API operation returns a limited number of results. The pagination token is\nan identifier that you can present in an additional API request with the same parameters. When\nyou include the pagination token, Amazon Cognito returns the next set of items after the current list. \nSubsequent requests return a new pagination token. By use of this token, you can paginate \nthrough the full list of items.</p>"
                     }
                 },
                 "MaxResults": {
@@ -15289,7 +15641,7 @@
                 "NextToken": {
                     "target": "com.amazonaws.cognitoidentityprovider#PaginationKeyType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The identifier that Amazon Cognito returned with the previous request to this\n            operation. When you include a pagination token in your request, Amazon Cognito returns\n            the next set of items in the list. By use of this token, you can paginate through the\n            full list of items.</p>"
+                        "smithy.api#documentation": "<p>The identifier that Amazon Cognito returned with the previous request to this operation. When \nyou include a pagination token in your request, Amazon Cognito returns the next set of items in \nthe list. By use of this token, you can paginate through the full list of items.</p>"
                     }
                 },
                 "ClientMetadataURLs": {
@@ -15568,6 +15920,182 @@
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingAssociations": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingAssociationsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingAssociationsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InternalErrorException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the app clients that display a managed login branding style. Results are\n            paginated. To retrieve additional results, present the pagination token from the\n            response in a new request with the same parameters.</p>\n         <p>A pagination token is bound to the user pool and the branding style that you requested\n            it with. To list the app clients of another style, start a new request without a\n            pagination token.</p>\n         <p>When the requested style doesn't exist in the requested user pool, this operation\n            returns a <code>ResourceNotFoundException</code> error.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingAssociationsRequest": {
+            "type": "structure",
+            "members": {
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool that contains the branding style.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ManagedLoginBrandingId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the branding style whose app clients you want to list.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ListMaxResultsType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of app clients that you want Amazon Cognito to return in the response. When\n            you don't provide a value, Amazon Cognito returns up to 60 app clients.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.cognitoidentityprovider#StringType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>This API operation returns a limited number of results. The pagination token is\nan identifier that you can present in an additional API request with the same parameters. When\nyou include the pagination token, Amazon Cognito returns the next set of items after the current list. \nSubsequent requests return a new pagination token. By use of this token, you can paginate \nthrough the full list of items.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingAssociationsResponse": {
+            "type": "structure",
+            "members": {
+                "ManagedLoginBrandingAssociations": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingAssociationListType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The assignments between the requested branding style and the app clients that display\n            it.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.cognitoidentityprovider#StringType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier that Amazon Cognito returned with the previous request to this operation. When \nyou include a pagination token in your request, Amazon Cognito returns the next set of items in \nthe list. By use of this token, you can paginate through the full list of items.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandings": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InternalErrorException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the managed login branding styles in a user pool, with a summary of each.\n            Results are paginated. To retrieve additional results, present the pagination token from\n            the response in a new request with the same parameters.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingsRequest": {
+            "type": "structure",
+            "members": {
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool where you want to list branding styles.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ListMaxResultsType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of branding styles that you want Amazon Cognito to return in the response.\n            When you don't provide a value, Amazon Cognito returns up to 60 branding styles.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.cognitoidentityprovider#StringType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>This API operation returns a limited number of results. The pagination token is\nan identifier that you can present in an additional API request with the same parameters. When\nyou include the pagination token, Amazon Cognito returns the next set of items after the current list. \nSubsequent requests return a new pagination token. By use of this token, you can paginate \nthrough the full list of items.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListManagedLoginBrandingsResponse": {
+            "type": "structure",
+            "members": {
+                "ManagedLoginBrandings": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingsDescriptionListType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A summary of each branding style in the requested user pool. Includes the unique\n            identifier for later changes to a style.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.cognitoidentityprovider#StringType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier that Amazon Cognito returned with the previous request to this operation. When \nyou include a pagination token in your request, Amazon Cognito returns the next set of items in \nthe list. By use of this token, you can paginate through the full list of items.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListMaxResultsType": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 60
+                }
             }
         },
         "com.amazonaws.cognitoidentityprovider#ListOfStringTypes": {
@@ -15853,6 +16381,93 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Returns details about all terms documents for the requested user pool.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListTermsAssociations": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cognitoidentityprovider#ListTermsAssociationsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.cognitoidentityprovider#ListTermsAssociationsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InternalErrorException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the app clients that display a set of terms documents. Results are paginated.\n            To retrieve additional results, present the pagination token from the response in a new\n            request with the same parameters.</p>\n         <p>A pagination token is bound to the user pool and the terms documents that you requested\n            it with. To list the app clients of another set of terms documents, start a new request\n            without a pagination token.</p>\n         <p>When the requested terms documents don't exist in the requested user pool, this\n            operation returns a <code>ResourceNotFoundException</code> error.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents\">Terms documents</a>.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListTermsAssociationsRequest": {
+            "type": "structure",
+            "members": {
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool that contains the terms documents.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TermsId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#TermsIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the terms documents whose app clients you want to list.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ListMaxResultsType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of app clients that you want Amazon Cognito to return in the response. When\n            you don't provide a value, Amazon Cognito returns up to 60 app clients.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.cognitoidentityprovider#StringType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>This API operation returns a limited number of results. The pagination token is\nan identifier that you can present in an additional API request with the same parameters. When\nyou include the pagination token, Amazon Cognito returns the next set of items after the current list. \nSubsequent requests return a new pagination token. By use of this token, you can paginate \nthrough the full list of items.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ListTermsAssociationsResponse": {
+            "type": "structure",
+            "members": {
+                "TermsAssociations": {
+                    "target": "com.amazonaws.cognitoidentityprovider#TermsAssociationListType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The assignments between the requested terms documents and the app clients that display\n            them.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.cognitoidentityprovider#StringType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier that Amazon Cognito returned with the previous request to this operation. When \nyou include a pagination token in your request, Amazon Cognito returns the next set of items in \nthe list. By use of this token, you can paginate through the full list of items.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.cognitoidentityprovider#ListTermsRequest": {
@@ -16985,6 +17600,54 @@
                 "smithy.api#documentation": "<p>\n            <i>This data type is no longer supported.</i> Applies only to SMS\n            multi-factor authentication (MFA) configurations. Does not apply to time-based one-time\n            password (TOTP) software token MFA configurations.</p>"
             }
         },
+        "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingAssociationListType": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingAssociationType"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 60
+                }
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingAssociationType": {
+            "type": "structure",
+            "members": {
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool that contains the branding style and the app client.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ManagedLoginBrandingId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the branding style that the app client displays.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ClientIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the app client that displays the branding style.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreationDate": {
+                    "target": "com.amazonaws.cognitoidentityprovider#DateType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the app client was assigned the branding style. When you move\n            an app client from one style to another, this is the date and time of the move. Amazon Cognito\n            returns this timestamp in UNIX epoch time format. Your SDK might render the output in a\n            human-readable format like ISO 8601.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The assignment between a managed login branding style and a user pool app client. The\n            app client displays the style that it's assigned.</p>"
+            }
+        },
         "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingExistsException": {
             "type": "structure",
             "members": {
@@ -17004,6 +17667,16 @@
                 "smithy.api#pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
             }
         },
+        "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingNameType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                },
+                "smithy.api#pattern": "^[\\w\\s+=,.@-]+$"
+            }
+        },
         "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingType": {
             "type": "structure",
             "members": {
@@ -17011,6 +17684,12 @@
                     "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingIdType",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the managed login branding style.</p>"
+                    }
+                },
+                "ManagedLoginBrandingName": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingNameType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The friendly name of the branding style. Amazon Cognito returns this name in  responses and displays it in the branding\n            editor.</p>"
                     }
                 },
                 "UserPoolId": {
@@ -17052,7 +17731,58 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>A managed login branding style that's assigned to a user pool app client.</p>"
+                "smithy.api#documentation": "<p>A managed login branding style in a user pool. You can assign a style to multiple app\n            clients, and a style can have no app clients.</p>"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingsDescriptionListType": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingsDescriptionType"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingsDescriptionType": {
+            "type": "structure",
+            "members": {
+                "ManagedLoginBrandingId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the branding style.</p>"
+                    }
+                },
+                "ManagedLoginBrandingName": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingNameType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The friendly name of the branding style.</p>"
+                    }
+                },
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool that contains the branding style.</p>"
+                    }
+                },
+                "UseCognitoProvidedValues": {
+                    "target": "com.amazonaws.cognitoidentityprovider#BooleanType",
+                    "traits": {
+                        "smithy.api#default": false,
+                        "smithy.api#documentation": "<p>Specifies whether the style applies the default branding style options that are\n            managed by Amazon Cognito.</p>"
+                    }
+                },
+                "CreationDate": {
+                    "target": "com.amazonaws.cognitoidentityprovider#DateType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a \nhuman-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"
+                    }
+                },
+                "LastModifiedDate": {
+                    "target": "com.amazonaws.cognitoidentityprovider#DateType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a \nhuman-readable format like ISO 8601 or a Java <code>Date</code> object.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A summary of a managed login branding style. Doesn't include the style's settings and\n            assets.</p>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#MaxSessionsPerUserType": {
@@ -17321,6 +18051,16 @@
                     "max": 2048
                 },
                 "smithy.api#pattern": "^(arn:[\\w+=/,.@-]+:[\\w+=/,.@-]+:([\\w+=/,.@-]*)?:[0-9]+:[\\w+=/,.@-]+(:[\\w+=/,.@-]+)?(:[\\w+=/,.@-]+)?)?$"
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#OptionalClientIdType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 128
+                },
+                "smithy.api#pattern": "^[\\w+-]*$"
             }
         },
         "com.amazonaws.cognitoidentityprovider#PaginationKey": {
@@ -20841,6 +21581,54 @@
                 }
             }
         },
+        "com.amazonaws.cognitoidentityprovider#TermsAssociationListType": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cognitoidentityprovider#TermsAssociationType"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 60
+                }
+            }
+        },
+        "com.amazonaws.cognitoidentityprovider#TermsAssociationType": {
+            "type": "structure",
+            "members": {
+                "UserPoolId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#UserPoolIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the user pool that contains the terms documents and the app client.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TermsId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#TermsIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the terms documents that the app client displays.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientId": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ClientIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the app client that displays the terms documents.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreationDate": {
+                    "target": "com.amazonaws.cognitoidentityprovider#DateType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the app client was assigned the terms documents. When you move\n            an app client from one set of terms documents to another with the same\n                <code>TermsName</code>, this is the date and time of the move. Amazon Cognito returns this\n            timestamp in UNIX epoch time format. Your SDK might render the output in a\n            human-readable format like ISO 8601.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The assignment between a set of terms documents and a user pool app client. The\n            sign-up page of managed login for the app client displays links to the documents that\n            it's assigned. For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents\">Terms documents</a>.</p>"
+            }
+        },
         "com.amazonaws.cognitoidentityprovider#TermsDescriptionListType": {
             "type": "list",
             "member": {
@@ -20955,10 +21743,11 @@
                     }
                 },
                 "ClientId": {
-                    "target": "com.amazonaws.cognitoidentityprovider#ClientIdType",
+                    "target": "com.amazonaws.cognitoidentityprovider#OptionalClientIdType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The ID of the app client that the terms documents are assigned to.</p>",
-                        "smithy.api#required": {}
+                        "smithy.api#addedDefault": {},
+                        "smithy.api#default": "",
+                        "smithy.api#documentation": "<p>The ID of the app client that displays the terms documents. When the terms documents\n            have no app client, Amazon Cognito returns an empty string.</p>"
                     }
                 },
                 "TermsName": {
@@ -21513,19 +22302,19 @@
                 "PolicyName": {
                     "target": "com.amazonaws.cognitoidentityprovider#CIMDPolicyNameType",
                     "traits": {
-                        "smithy.api#documentation": "<p>A friendly name for the CIMD policy.</p>"
+                        "smithy.api#documentation": "<p>A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito keeps the current name.</p>"
                     }
                 },
                 "CacheDuration": {
                     "target": "com.amazonaws.cognitoidentityprovider#CacheDurationType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document\n            that it retrieved from a URL that matches the policy. The value must be between 86,400\n            seconds (one day) and 31,556,952 seconds (one year).</p>"
+                        "smithy.api#documentation": "<p>The length of time, in seconds, that Amazon Cognito caches a client metadata document\n            when the document's <code>Cache-Control</code> header doesn't set a\n            <code>max-age</code> between one day and one year. When the header sets a\n            <code>max-age</code> in that range, Amazon Cognito uses the header value instead. The value must\n            be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't set a value, Amazon Cognito keeps the\n            current cache duration.</p>"
                     }
                 },
                 "URLPatterns": {
                     "target": "com.amazonaws.cognitoidentityprovider#URLPatternListType",
                     "traits": {
-                        "smithy.api#documentation": "<p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document\n            URL only when it matches one of these patterns. Patterns can contain the <code>*</code>\n            wildcard character.</p>",
+                        "smithy.api#documentation": "<p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document\n            URL only when it matches one of these patterns. Each pattern can contain at most one\n            <code>*</code> wildcard, which must replace a whole domain label or path segment. For\n            example, <code>https://*.example.com/client.json</code> or\n            <code>https://client.example.com/cimd/*</code>.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -21584,7 +22373,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Changes the cache state of a client metadata document URL for a client ID metadata\n            document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client\n            metadata document again, or invalidate it to remove the cached document.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+                "smithy.api#documentation": "<p>Changes the cache state of a client metadata document URL for a Client ID Metadata\n            Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client\n            metadata document again, or invalidate it to remove the cached document.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#UpdateClientMetadataURLStateRequest": {
@@ -21614,7 +22403,7 @@
                 "Action": {
                     "target": "com.amazonaws.cognitoidentityprovider#CIMDCacheActionType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The action to take on the cached client metadata document. <code>REFRESH</code>\n            retrieves the document from the URL again. <code>INVALIDATE</code> removes the cached\n            document.</p>",
+                        "smithy.api#documentation": "<p>The action to take on the cached client metadata document. Valid values are as\n            follows:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>REFRESH</code>: Retrieve the document from the URL again.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INVALIDATE</code>: Remove the cached document.</p>\n            </li>\n         </ul>",
                         "smithy.api#required": {}
                     }
                 }
@@ -21948,6 +22737,12 @@
                         "smithy.api#documentation": "<p>The ID of the managed login branding style that you want to update.</p>"
                     }
                 },
+                "ManagedLoginBrandingName": {
+                    "target": "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingNameType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The new friendly name that you want to apply to the requested branding style. Amazon Cognito\n            returns this name in  responses and\n            displays it in the branding editor.</p>"
+                    }
+                },
                 "UseCognitoProvidedValues": {
                     "target": "com.amazonaws.cognitoidentityprovider#BooleanType",
                     "traits": {
@@ -22015,7 +22810,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Sets the provisioned limit for a specific API category. The value must be between the\n            default limit and your account-level maximum limit in Service Quotas.</p>\n         <p>Managed login user pools don't support adjustments to the\n            <code>UserAuthentication</code> or <code>UserFederation</code> categories. To\n            increase these limits, submit a Service Quotas increase request.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>",
+                "smithy.api#documentation": "<p>Sets the provisioned limit for a specific API category. The value must be between the\n            default limit and your account-level maximum limit in Service Quotas.</p>\n         <p>If you use managed login user pools, submit an Amazon Web Services Support case and receive Amazon Cognito\n            approval before you adjust the <code>UserAuthentication</code> or\n            <code>UserFederation</code> categories. Without approval, adjustments succeed but\n            don't apply to managed login.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>",
                 "smithy.api#examples": [
                     {
                         "title": "Example update a provisioned limit",
@@ -22217,7 +23012,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Modifies existing terms documents for the requested app client. When Terms and\n            conditions and Privacy policy documents are configured, the app client displays links to\n            them in the sign-up page of managed login for the app client.</p>\n         <p>You can provide URLs for terms documents in the languages that are supported by <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization\">managed login localization</a>. Amazon Cognito directs users to the terms documents for\n            their current language, with fallback to <code>default</code> if no document exists for\n            the language.</p>\n         <p>Each request accepts one type of terms document and a map of language-to-link for that\n            document type. You must provide both types of terms documents in at least one language\n            before Amazon Cognito displays your terms documents. Supply each type in separate\n            requests.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents\">Terms documents</a>.</p>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
+                "smithy.api#documentation": "<p>Modifies existing terms documents for the requested app client. When Terms and\n            conditions and Privacy policy documents are configured, the app client displays links to\n            them in the sign-up page of managed login for the app client.</p>\n         <p>You can provide URLs for terms documents in the languages that are supported by <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization\">managed login localization</a>. Amazon Cognito directs users to the terms documents for\n            their current language, with fallback to <code>default</code> if no document exists for\n            the language.</p>\n         <p>Each request accepts one type of terms document and a map of language-to-link for that\n            document type. You must provide both types of terms documents in at least one language\n            before Amazon Cognito displays your terms documents. Supply each type in separate\n            requests.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents\">Terms documents</a>.</p>\n         <note>\n            <p>You can't rename terms documents that more than one app client displays. To\n                give an app client terms documents with a different name, assign it another set of\n                documents with . To change where the current\n                documents point, update <code>Links</code>.</p>\n         </note>\n         <note>\n            <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For\n    this operation, you must use IAM credentials to authorize requests, and you must\n    grant yourself the corresponding IAM permission in a policy.</p>\n            <p class=\"title\">\n               <b>Learn more</b>\n            </p>\n            <ul>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html\">Signing Amazon Web Services API Requests</a>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito user pools API and user pool endpoints</a>\n                  </p>\n               </li>\n            </ul>\n         </note>"
             }
         },
         "com.amazonaws.cognitoidentityprovider#UpdateTermsRequest": {
@@ -22240,7 +23035,7 @@
                 "TermsName": {
                     "target": "com.amazonaws.cognitoidentityprovider#TermsNameType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The new name that you want to apply to the requested terms documents.</p>"
+                        "smithy.api#documentation": "<p>The new name that you want to apply to the requested terms documents. You can't\n            rename terms documents that more than one app client displays.</p>"
                     }
                 },
                 "TermsSource": {
@@ -22557,7 +23352,7 @@
                 "WriteAttributes": {
                     "target": "com.amazonaws.cognitoidentityprovider#ClientPermissionListType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The list of user attributes that you want your app client to have write access to.\n    After your user authenticates in your app, their access token authorizes them to set or\n    modify their own attribute value for any attribute in this list.</p>\n         <p>When you don't specify the <code>WriteAttributes</code> for your app client, your\n    app can write the values of the Standard attributes of your user pool. When your user\n    pool has write access to these default attributes, <code>WriteAttributes</code>\n    doesn't return any information. Amazon Cognito only populates\n        <code>WriteAttributes</code> in the API response if you have specified your own\n    custom set of write attributes.</p>\n         <p>If your app client allows users to sign in through an IdP, this array must include all\n    attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when\n    users sign in to your application through an IdP. If your app client does not have write\n    access to a mapped attribute, Amazon Cognito throws an error when it tries to update the\n    attribute. For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html\">Specifying IdP Attribute Mappings for Your user\n    pool</a>.</p>"
+                        "smithy.api#documentation": "<p>The list of user attributes that you want your app client to have write access to.\n    After your user authenticates in your app, their access token authorizes them to set or\n    modify their own attribute value for any attribute in this list.</p>\n         <p>When you don't specify the <code>WriteAttributes</code> for your app client, your\n    app can write the values of all standard and custom attributes of your user pool. When\n    your user pool has write access to these default attributes, <code>WriteAttributes</code>\n    doesn't return any information. Amazon Cognito only populates\n        <code>WriteAttributes</code> in the API response if you have specified your own\n    custom set of write attributes.</p>\n         <p>User attributes are shared by all app clients in a user pool. A value that a user\n    writes through one app client appears in the tokens that every app client issues for\n    that user. If you use an attribute for authorization decisions, for example as a\n    principal tag in an identity pool, remove that attribute from the\n    <code>WriteAttributes</code> of every app client in your user pool. For more information,\n    see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html\">Using attributes for access control</a>.</p>\n         <p>If your app client allows users to sign in through an IdP, this array must include all\n    attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when\n    users sign in to your application through an IdP. If your app client does not have write\n    access to a mapped attribute, Amazon Cognito throws an error when it tries to update the\n    attribute. For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html\">Specifying IdP Attribute Mappings for Your user\n    pool</a>.</p>"
                     }
                 },
                 "ExplicitAuthFlows": {
@@ -23424,7 +24219,7 @@
                 "ClientSecret": {
                     "target": "com.amazonaws.cognitoidentityprovider#ClientSecretType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The app client secret.</p>"
+                        "smithy.api#documentation": "<p>The app client secret. Amazon Cognito returns this value only for the secret that it generated\n            when you created the app client, and only until you delete that secret. Amazon Cognito\n            doesn't return this value in the following cases:</p>\n         <ul>\n            <li>\n               <p>You provided a custom <code>ClientSecret</code> when you created the app\n                    client.</p>\n            </li>\n            <li>\n               <p>You deleted the app client's original secret with\n                        <code>DeleteUserPoolClientSecret</code>.</p>\n            </li>\n            <li>\n               <p>Amazon Cognito manages the app client's secret in Amazon Web Services Secrets Manager. Amazon Cognito\n                    returns <code>ClientSecretArn</code> instead.</p>\n            </li>\n         </ul>\n         <p>Amazon Cognito never returns a secret that you added with\n                <code>AddUserPoolClientSecret</code> in this field. When an app client has two\n            active secrets, this field contains the original secret.</p>"
                     }
                 },
                 "ClientSecretArn": {
@@ -23479,7 +24274,7 @@
                 "WriteAttributes": {
                     "target": "com.amazonaws.cognitoidentityprovider#ClientPermissionListType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The list of user attributes that you want your app client to have write access to.\n    After your user authenticates in your app, their access token authorizes them to set or\n    modify their own attribute value for any attribute in this list.</p>\n         <p>When you don't specify the <code>WriteAttributes</code> for your app client, your\n    app can write the values of the Standard attributes of your user pool. When your user\n    pool has write access to these default attributes, <code>WriteAttributes</code>\n    doesn't return any information. Amazon Cognito only populates\n        <code>WriteAttributes</code> in the API response if you have specified your own\n    custom set of write attributes.</p>\n         <p>If your app client allows users to sign in through an IdP, this array must include all\n    attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when\n    users sign in to your application through an IdP. If your app client does not have write\n    access to a mapped attribute, Amazon Cognito throws an error when it tries to update the\n    attribute. For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html\">Specifying IdP Attribute Mappings for Your user\n    pool</a>.</p>"
+                        "smithy.api#documentation": "<p>The list of user attributes that you want your app client to have write access to.\n    After your user authenticates in your app, their access token authorizes them to set or\n    modify their own attribute value for any attribute in this list.</p>\n         <p>When you don't specify the <code>WriteAttributes</code> for your app client, your\n    app can write the values of all standard and custom attributes of your user pool. When\n    your user pool has write access to these default attributes, <code>WriteAttributes</code>\n    doesn't return any information. Amazon Cognito only populates\n        <code>WriteAttributes</code> in the API response if you have specified your own\n    custom set of write attributes.</p>\n         <p>User attributes are shared by all app clients in a user pool. A value that a user\n    writes through one app client appears in the tokens that every app client issues for\n    that user. If you use an attribute for authorization decisions, for example as a\n    principal tag in an identity pool, remove that attribute from the\n    <code>WriteAttributes</code> of every app client in your user pool. For more information,\n    see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html\">Using attributes for access control</a>.</p>\n         <p>If your app client allows users to sign in through an IdP, this array must include all\n    attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when\n    users sign in to your application through an IdP. If your app client does not have write\n    access to a mapped attribute, Amazon Cognito throws an error when it tries to update the\n    attribute. For more information, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html\">Specifying IdP Attribute Mappings for Your user\n    pool</a>.</p>"
                     }
                 },
                 "ExplicitAuthFlows": {

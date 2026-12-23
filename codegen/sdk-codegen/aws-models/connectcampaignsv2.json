@@ -1435,6 +1435,9 @@
                 },
                 "whatsApp": {
                     "target": "com.amazonaws.connectcampaignsv2#WhatsAppChannelSubtypeConfig"
+                },
+                "task": {
+                    "target": "com.amazonaws.connectcampaignsv2#TaskChannelSubtypeConfig"
                 }
             },
             "traits": {
@@ -1465,6 +1468,9 @@
                 },
                 "whatsApp": {
                     "target": "com.amazonaws.connectcampaignsv2#WhatsAppChannelSubtypeParameters"
+                },
+                "task": {
+                    "target": "com.amazonaws.connectcampaignsv2#TaskChannelSubtypeParameters"
                 }
             },
             "traits": {
@@ -1679,6 +1685,16 @@
                 "smithy.api#documentation": "The identifier of the contact flow for the outbound call.",
                 "smithy.api#length": {
                     "max": 500
+                }
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#ContactId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The identifier of a Connect contact. Matches Connect's ContactId, which is a string with no UUID pattern enforced.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
                 }
             }
         },
@@ -2656,6 +2672,10 @@
                     {
                         "value": "Campaign-WebNotification",
                         "name": "CAMPAIGN_WEB_NOTIFICATION"
+                    },
+                    {
+                        "value": "Campaign-Task",
+                        "name": "CAMPAIGN_TASK"
                     }
                 ]
             }
@@ -4401,6 +4421,64 @@
                 }
             }
         },
+        "com.amazonaws.connectcampaignsv2#QuickConnectId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The identifier of the quick connect used to initiate the task. Mutually exclusive with contactFlowId/taskTemplateId.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#ReferenceName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "Reference name",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 4096
+                }
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#ReferenceType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "Reference type",
+                "smithy.api#enum": [
+                    {
+                        "value": "URL",
+                        "name": "URL"
+                    },
+                    {
+                        "value": "NUMBER",
+                        "name": "NUMBER"
+                    },
+                    {
+                        "value": "STRING",
+                        "name": "STRING"
+                    },
+                    {
+                        "value": "DATE",
+                        "name": "DATE"
+                    },
+                    {
+                        "value": "EMAIL",
+                        "name": "EMAIL"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#ReferenceValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "Reference value",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 4096
+                }
+            }
+        },
         "com.amazonaws.connectcampaignsv2#ResourceNotFoundException": {
             "type": "structure",
             "members": {
@@ -4562,6 +4640,61 @@
             },
             "traits": {
                 "smithy.api#documentation": "Campaign schedule"
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#SegmentAttributeName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A segment attribute key, e.g. connect:ContactExpiry.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#SegmentAttributeValue": {
+            "type": "structure",
+            "members": {
+                "valueString": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A string value.",
+                        "smithy.api#length": {
+                            "max": 4096
+                        }
+                    }
+                },
+                "valueInteger": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "An integer value, e.g. ContactExpiry.ExpiryDuration in minutes."
+                    }
+                },
+                "valueMap": {
+                    "target": "com.amazonaws.connectcampaignsv2#SegmentAttributes",
+                    "traits": {
+                        "smithy.api#documentation": "A nested map of segment attribute values."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A segment attribute value. valueMap enables nested values such as ContactExpiry.ExpiryDuration."
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#SegmentAttributes": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.connectcampaignsv2#SegmentAttributeName"
+            },
+            "value": {
+                "target": "com.amazonaws.connectcampaignsv2#SegmentAttributeValue"
+            },
+            "traits": {
+                "smithy.api#documentation": "System-defined segment attributes passed through to StartTaskContact, e.g. connect:ContactExpiry.",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 50
+                }
             }
         },
         "com.amazonaws.connectcampaignsv2#ServiceLinkedRoleArn": {
@@ -5088,6 +5221,167 @@
                 "smithy.api#range": {
                     "min": 0.0,
                     "max": 1.0
+                }
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#TaskChannelSubtypeConfig": {
+            "type": "structure",
+            "members": {
+                "capacity": {
+                    "target": "com.amazonaws.connectcampaignsv2#Capacity"
+                },
+                "connectQueueId": {
+                    "target": "com.amazonaws.connectcampaignsv2#QueueId"
+                },
+                "outboundMode": {
+                    "target": "com.amazonaws.connectcampaignsv2#TaskOutboundMode",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "defaultOutboundConfig": {
+                    "target": "com.amazonaws.connectcampaignsv2#TaskOutboundConfig",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Task Channel Subtype config"
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#TaskChannelSubtypeParameters": {
+            "type": "structure",
+            "members": {
+                "taskName": {
+                    "target": "com.amazonaws.connectcampaignsv2#TaskName",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "taskDescription": {
+                    "target": "com.amazonaws.connectcampaignsv2#TaskDescription"
+                },
+                "contactFlowId": {
+                    "target": "com.amazonaws.connectcampaignsv2#ContactFlowId"
+                },
+                "quickConnectId": {
+                    "target": "com.amazonaws.connectcampaignsv2#QuickConnectId"
+                },
+                "taskTemplateId": {
+                    "target": "com.amazonaws.connectcampaignsv2#TaskTemplateId"
+                },
+                "attributes": {
+                    "target": "com.amazonaws.connectcampaignsv2#Attributes"
+                },
+                "references": {
+                    "target": "com.amazonaws.connectcampaignsv2#TaskReferences"
+                },
+                "scheduledTime": {
+                    "target": "com.amazonaws.connectcampaignsv2#TimeStamp"
+                },
+                "previousContactId": {
+                    "target": "com.amazonaws.connectcampaignsv2#ContactId"
+                },
+                "relatedContactId": {
+                    "target": "com.amazonaws.connectcampaignsv2#ContactId"
+                },
+                "segmentAttributes": {
+                    "target": "com.amazonaws.connectcampaignsv2#SegmentAttributes"
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Parameters for the Task Channel Subtype"
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#TaskDescription": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The description of the task shown to the agent in CCP.",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 4096
+                }
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#TaskName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The name of the task shown to the agent in CCP.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#TaskOutboundConfig": {
+            "type": "structure",
+            "members": {
+                "contactFlowId": {
+                    "target": "com.amazonaws.connectcampaignsv2#ContactFlowId"
+                },
+                "taskTemplateId": {
+                    "target": "com.amazonaws.connectcampaignsv2#TaskTemplateId"
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Default Task Outbound config. At least one of contactFlowId or taskTemplateId must be provided at task creation time; a contact flow is not required when a task template is supplied."
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#TaskOutboundMode": {
+            "type": "union",
+            "members": {
+                "agentless": {
+                    "target": "com.amazonaws.connectcampaignsv2#AgentlessConfig"
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Task Outbound Mode"
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#TaskReference": {
+            "type": "structure",
+            "members": {
+                "value": {
+                    "target": "com.amazonaws.connectcampaignsv2#ReferenceValue",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "type": {
+                    "target": "com.amazonaws.connectcampaignsv2#ReferenceType",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A reference attached to a task"
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#TaskReferences": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.connectcampaignsv2#ReferenceName"
+            },
+            "value": {
+                "target": "com.amazonaws.connectcampaignsv2#TaskReference"
+            },
+            "traits": {
+                "smithy.api#documentation": "References attached to the task, shown in agent CCP.",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.connectcampaignsv2#TaskTemplateId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The identifier of the task template.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 500
                 }
             }
         },

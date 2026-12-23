@@ -99273,6 +99273,282 @@
                     "traits": {
                         "smithy.api#enumValue": "trn2u.48xlarge"
                     }
+                },
+                "t9g_nano": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "t9g.nano"
+                    }
+                },
+                "t9g_micro": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "t9g.micro"
+                    }
+                },
+                "t9g_small": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "t9g.small"
+                    }
+                },
+                "t9g_medium": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "t9g.medium"
+                    }
+                },
+                "g7_metal": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "g7.metal"
+                    }
+                },
+                "trn3_48xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "trn3.48xlarge"
+                    }
+                },
+                "i9g_large": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.large"
+                    }
+                },
+                "i9g_xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.xlarge"
+                    }
+                },
+                "i9g_2xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.2xlarge"
+                    }
+                },
+                "i9g_4xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.4xlarge"
+                    }
+                },
+                "i9g_8xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.8xlarge"
+                    }
+                },
+                "i9g_12xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.12xlarge"
+                    }
+                },
+                "i9g_16xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.16xlarge"
+                    }
+                },
+                "i9g_24xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.24xlarge"
+                    }
+                },
+                "i9g_48xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.48xlarge"
+                    }
+                },
+                "i9g_metal_48xl": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9g.metal-48xl"
+                    }
+                },
+                "i9ge_large": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.large"
+                    }
+                },
+                "i9ge_xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.xlarge"
+                    }
+                },
+                "i9ge_2xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.2xlarge"
+                    }
+                },
+                "i9ge_3xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.3xlarge"
+                    }
+                },
+                "i9ge_6xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.6xlarge"
+                    }
+                },
+                "i9ge_12xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.12xlarge"
+                    }
+                },
+                "i9ge_18xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.18xlarge"
+                    }
+                },
+                "i9ge_24xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.24xlarge"
+                    }
+                },
+                "i9ge_48xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.48xlarge"
+                    }
+                },
+                "i9ge_metal_48xl": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i9ge.metal-48xl"
+                    }
+                },
+                "x9g_medium": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9g.medium"
+                    }
+                },
+                "x9g_large": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9g.large"
+                    }
+                },
+                "x9g_xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9g.xlarge"
+                    }
+                },
+                "x9g_2xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9g.2xlarge"
+                    }
+                },
+                "x9g_4xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9g.4xlarge"
+                    }
+                },
+                "x9g_12xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9g.12xlarge"
+                    }
+                },
+                "x9g_24xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9g.24xlarge"
+                    }
+                },
+                "x9g_48xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9g.48xlarge"
+                    }
+                },
+                "x9g_metal_48xl": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9g.metal-48xl"
+                    }
+                },
+                "x9gd_medium": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9gd.medium"
+                    }
+                },
+                "x9gd_large": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9gd.large"
+                    }
+                },
+                "x9gd_xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9gd.xlarge"
+                    }
+                },
+                "x9gd_2xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9gd.2xlarge"
+                    }
+                },
+                "x9gd_4xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9gd.4xlarge"
+                    }
+                },
+                "x9gd_12xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9gd.12xlarge"
+                    }
+                },
+                "x9gd_24xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9gd.24xlarge"
+                    }
+                },
+                "x9gd_48xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9gd.48xlarge"
+                    }
+                },
+                "x9gd_metal_48xl": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "x9gd.metal-48xl"
+                    }
+                },
+                "p7_verarubin_88xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "p7-verarubin.88xlarge"
+                    }
+                },
+                "p7_rubin_48xlarge": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "p7-rubin.48xlarge"
+                    }
                 }
             }
         },
