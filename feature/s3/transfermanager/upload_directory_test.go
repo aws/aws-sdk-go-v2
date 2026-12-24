@@ -578,6 +578,45 @@ func TestUploadDirectory(t *testing.T) {
 	}
 }
 
+func TestUploadDirectoryOperationListenersAreIsolated(t *testing.T) {
+	client := New(nil, func(o *Options) {
+		for i := 0; i < 3; i++ {
+			o.DirectoryProgressListeners.Register(&mockDirectoryListener{})
+		}
+	})
+	// Empty directories avoid S3 calls; Register grows the hook lists normally.
+	input := &UploadDirectoryInput{Bucket: aws.String("unused"), Source: aws.String(t.TempDir())}
+	a, b := &mockDirectoryListener{}, &mockDirectoryListener{}
+	ready, resume := make(chan struct{}), make(chan struct{})
+	done := make(chan error, 1)
+	var outputA *UploadDirectoryOutput
+	go func() {
+		var err error
+		outputA, err = client.UploadDirectory(context.Background(), input, func(o *Options) {
+			o.DirectoryProgressListeners.Register(a)
+			close(ready)
+			<-resume
+		})
+		done <- err
+	}()
+	// Fix the interleaving so shared backing storage always fails the regression.
+	<-ready
+	outputB, errB := client.UploadDirectory(context.Background(), input, func(o *Options) {
+		o.DirectoryProgressListeners.Register(b)
+	})
+	close(resume)
+	errA := <-done
+	if errA != nil || errB != nil {
+		t.Fatalf("directory transfer failed: A=%v B=%v", errA, errB)
+	}
+	if len(a.complete) != 1 || a.complete[0].Output != outputA {
+		t.Errorf("A received %d completions; expected its own completion once", len(a.complete))
+	}
+	if len(b.complete) != 1 || b.complete[0].Output != outputB {
+		t.Errorf("B received %d completions; expected its own completion once", len(b.complete))
+	}
+}
+
 func TestUploadDirectoryObjectsTransferred(t *testing.T) {
 	_, filename, _, _ := runtime.Caller(0)
 	root := filepath.Join(filepath.Dir(filename), "testdata")
