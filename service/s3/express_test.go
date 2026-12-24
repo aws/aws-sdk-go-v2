@@ -289,6 +289,7 @@ func TestS3Express_OperationCredentialOverride(t *testing.T) {
 	key0 := cacheKey{
 		CredentialsHash: gethmac("AKID0", "SECRET0"),
 		Bucket:          "bucket--usw2-az1--x-s3",
+		Region:          "us-west-2",
 	}
 	_, ok := expressProvider.cache.Get(key0)
 	if !ok {
@@ -312,6 +313,7 @@ func TestS3Express_OperationCredentialOverride(t *testing.T) {
 	key1 := cacheKey{
 		CredentialsHash: gethmac("AKID1", "SECRET1"),
 		Bucket:          "bucket--usw2-az1--x-s3",
+		Region:          "us-west-2",
 	}
 	_, ok = expressProvider.cache.Get(key1)
 	if !ok {
@@ -483,6 +485,43 @@ func TestS3Express_OperationRegionOverrideAppliesToCreateSession(t *testing.T) {
 
 	expectStrings(t, "CreateSession hosts", []string{expectHost}, stub.createSessionHosts)
 	expectStrings(t, "data-plane hosts", []string{expectHost}, stub.dataPlaneHosts)
+}
+
+func TestS3Express_SessionsAreCachedPerRegion(t *testing.T) {
+	stub := &expressStubHTTP{}
+	svc := New(Options{
+		Region:      "us-west-1",
+		Credentials: newMockCreds("AKID", "SECRET", ""),
+		HTTPClient:  stub,
+	})
+
+	// the last two calls use the sessions cached by the first two
+	for _, region := range []string{"us-west-1", "us-west-2", "us-west-1", "us-west-2"} {
+		out, err := svc.GetObject(context.Background(), &GetObjectInput{
+			Bucket: aws.String(expressTestBucket),
+			Key:    aws.String("key"),
+		}, func(o *Options) {
+			o.Region = region
+		})
+		if err != nil {
+			t.Fatalf("get object in %s: %v", region, err)
+		}
+		out.Body.Close()
+	}
+
+	expectStrings(t, "CreateSession hosts", []string{
+		expressTestBucket + ".s3express-usw2-az1.us-west-1.amazonaws.com",
+		expressTestBucket + ".s3express-usw2-az1.us-west-2.amazonaws.com",
+	}, stub.createSessionHosts)
+}
+
+func TestS3Express_CacheKeySlugIncludesRegion(t *testing.T) {
+	west1 := cacheKey{CredentialsHash: "hash", Bucket: "bucket", Region: "us-west-1"}
+	west2 := west1
+	west2.Region = "us-west-2"
+	if west1.Slug() == west2.Slug() {
+		t.Errorf("expected different slugs per region, got %q for both", west1.Slug())
+	}
 }
 
 func TestS3Express_ClientProviderUsesClientRegion(t *testing.T) {

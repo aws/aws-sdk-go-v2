@@ -23,10 +23,11 @@ const s3ExpressRefreshWindow = 1 * time.Minute
 type cacheKey struct {
 	CredentialsHash string // hmac(sigv4 akid, sigv4 secret)
 	Bucket          string
+	Region          string
 }
 
 func (c cacheKey) Slug() string {
-	return fmt.Sprintf("%s%s", c.CredentialsHash, c.Bucket)
+	return fmt.Sprintf("%s%s/%s", c.CredentialsHash, c.Bucket, c.Region)
 }
 
 type sessionCredsCache struct {
@@ -99,6 +100,7 @@ func (p *defaultS3ExpressCredentialsProvider) Retrieve(ctx context.Context, buck
 	key := cacheKey{
 		CredentialsHash: gethmac(v4creds.AccessKeyID, v4creds.SecretAccessKey),
 		Bucket:          bucket,
+		Region:          p.region,
 	}
 	creds, ok := p.cache.Get(key)
 	if !ok || creds.Expired() {
