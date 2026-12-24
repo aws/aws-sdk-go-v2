@@ -63,6 +63,7 @@ type defaultS3ExpressCredentialsProvider struct {
 	cache         *sessionCredsCache
 	refreshWindow time.Duration
 	v4creds       aws.CredentialsProvider // underlying credentials used for CreateSession
+	region        string                  // region used for CreateSession
 }
 
 type createSessionAPIClient interface {
@@ -137,6 +138,7 @@ func (p *defaultS3ExpressCredentialsProvider) retrieve(ctx context.Context, key 
 		o.Credentials = aws.CredentialsProviderFunc(func(context.Context) (aws.Credentials, error) {
 			return v4creds, nil
 		})
+		o.Region = p.region
 	})
 	if err != nil {
 		return aws.Credentials{}, err

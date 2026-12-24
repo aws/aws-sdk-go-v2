@@ -349,7 +349,9 @@ var expressStubCredentialRe = regexp.MustCompile(`Credential=([^/]+)/`)
 type expressStubHTTP struct {
 	mu                 sync.Mutex
 	createSessionAKIDs []string
+	createSessionHosts []string
 	dataPlaneTokens    []string
+	dataPlaneHosts     []string
 }
 
 func (s *expressStubHTTP) Do(r *http.Request) (*http.Response, error) {
@@ -362,6 +364,7 @@ func (s *expressStubHTTP) Do(r *http.Request) (*http.Response, error) {
 	}
 	if _, ok := r.URL.Query()["session"]; ok {
 		s.createSessionAKIDs = append(s.createSessionAKIDs, akid)
+		s.createSessionHosts = append(s.createSessionHosts, r.URL.Host)
 		body := fmt.Sprintf(`<?xml version="1.0" encoding="UTF-8"?>
 <CreateSessionResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Credentials><SessionToken>SESSION_TOKEN_OF_%s</SessionToken><SecretAccessKey>SESSION_SECRET_OF_%s</SecretAccessKey><AccessKeyId>SESSION_AKID_OF_%s</AccessKeyId><Expiration>2099-01-01T00:00:00Z</Expiration></Credentials></CreateSessionResult>`, akid, akid, akid)
 		return &http.Response{
@@ -373,6 +376,7 @@ func (s *expressStubHTTP) Do(r *http.Request) (*http.Response, error) {
 	}
 
 	s.dataPlaneTokens = append(s.dataPlaneTokens, r.Header.Get("X-Amz-S3session-Token"))
+	s.dataPlaneHosts = append(s.dataPlaneHosts, r.URL.Host)
 	return &http.Response{
 		StatusCode: 200,
 		Header:     http.Header{},
@@ -453,6 +457,75 @@ func TestS3Express_PresignCredentialOverrideSignsCreateSession(t *testing.T) {
 	expectStrings(t, "CreateSession signers", []string{"AKID_B"}, stub.createSessionAKIDs)
 	if !strings.Contains(req.URL, "SESSION_TOKEN_OF_AKID_B") {
 		t.Errorf("expected presigned URL to carry session of AKID_B, got %s", req.URL)
+	}
+}
+
+func TestS3Express_OperationRegionOverrideAppliesToCreateSession(t *testing.T) {
+	const expectHost = expressTestBucket + ".s3express-usw2-az1.us-west-2.amazonaws.com"
+
+	stub := &expressStubHTTP{}
+	svc := New(Options{
+		Region:      "us-west-1",
+		Credentials: newMockCreds("AKID", "SECRET", ""),
+		HTTPClient:  stub,
+	})
+
+	out, err := svc.GetObject(context.Background(), &GetObjectInput{
+		Bucket: aws.String(expressTestBucket),
+		Key:    aws.String("key"),
+	}, func(o *Options) {
+		o.Region = "us-west-2"
+	})
+	if err != nil {
+		t.Fatalf("get object: %v", err)
+	}
+	out.Body.Close()
+
+	expectStrings(t, "CreateSession hosts", []string{expectHost}, stub.createSessionHosts)
+	expectStrings(t, "data-plane hosts", []string{expectHost}, stub.dataPlaneHosts)
+}
+
+func TestS3Express_ClientProviderUsesClientRegion(t *testing.T) {
+	stub := &expressStubHTTP{}
+	svc := New(Options{
+		Region:      "us-west-2",
+		Credentials: newMockCreds("AKID", "SECRET", ""),
+		HTTPClient:  stub,
+	})
+
+	if _, err := svc.Options().ExpressCredentials.Retrieve(context.Background(), expressTestBucket); err != nil {
+		t.Fatalf("retrieve: %v", err)
+	}
+
+	expectStrings(t, "CreateSession hosts",
+		[]string{expressTestBucket + ".s3express-usw2-az1.us-west-2.amazonaws.com"}, stub.createSessionHosts)
+}
+
+func TestS3Express_PresignRegionOverrideAppliesToCreateSession(t *testing.T) {
+	const expectHost = expressTestBucket + ".s3express-usw2-az1.us-west-2.amazonaws.com"
+
+	stub := &expressStubHTTP{}
+	svc := New(Options{
+		Region:      "us-west-1",
+		Credentials: newMockCreds("AKID", "SECRET", ""),
+		HTTPClient:  stub,
+	})
+
+	req, err := NewPresignClient(svc).PresignGetObject(context.Background(), &GetObjectInput{
+		Bucket: aws.String(expressTestBucket),
+		Key:    aws.String("key"),
+	}, func(po *PresignOptions) {
+		po.ClientOptions = append(po.ClientOptions, func(o *Options) {
+			o.Region = "us-west-2"
+		})
+	})
+	if err != nil {
+		t.Fatalf("presign get object: %v", err)
+	}
+
+	expectStrings(t, "CreateSession hosts", []string{expectHost}, stub.createSessionHosts)
+	if !strings.Contains(req.URL, expectHost) {
+		t.Errorf("expected presigned URL for %s, got %s", expectHost, req.URL)
 	}
 }
 
