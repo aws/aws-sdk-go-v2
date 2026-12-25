@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"runtime"
@@ -177,7 +179,7 @@ func TestUploadDirectory(t *testing.T) {
 				if err := os.Symlink(filepath.Join(root, "dstFile2"), symlinkPath2); err != nil {
 					return postprocessFunc, err
 				}
-				relTarget, err := filepath.Rel(symlinkPath3, filepath.Join(root, "dstFile2"))
+				relTarget, err := filepath.Rel(filepath.Dir(symlinkPath3), filepath.Join(root, "dstFile2"))
 				if err != nil {
 					return postprocessFunc, err
 				}
@@ -575,6 +577,216 @@ func TestUploadDirectory(t *testing.T) {
 				t.Errorf("expect upload keys to be %v, got %v", e, a)
 			}
 		})
+	}
+}
+
+func TestUploadDirectoryRelativeSymlinks(t *testing.T) {
+	cases := map[string]struct {
+		source string
+		files  map[string]string // path -> content
+		links  map[string]string // path -> target
+		expect map[string]string // key -> content
+	}{
+		"file in the same folder": {
+			source: "src",
+			files:  map[string]string{"src/foo": "foo"},
+			links:  map[string]string{"src/link": "foo"},
+			expect: map[string]string{"foo": "foo", "link": "foo"},
+		},
+		"folder in the same folder": {
+			source: "src",
+			files:  map[string]string{"src/dir/foo": "foo"},
+			links:  map[string]string{"src/link": "dir"},
+			expect: map[string]string{"dir/foo": "foo", "link/foo": "foo"},
+		},
+		"chain of links": {
+			source: "src",
+			files:  map[string]string{"src/foo": "foo"},
+			links:  map[string]string{"src/link1": "foo", "src/link2": "link1"},
+			expect: map[string]string{"foo": "foo", "link1": "foo", "link2": "foo"},
+		},
+		// a file with the target's name also exists next to the link
+		"file in the parent folder": {
+			source: "src",
+			files:  map[string]string{"src/foo": "parent", "src/dir/foo": "sibling"},
+			links:  map[string]string{"src/dir/link": "../foo"},
+			expect: map[string]string{"foo": "parent", "dir/foo": "sibling", "dir/link": "parent"},
+		},
+		// a file with the target's name also exists where the folder is linked
+		"link inside a linked folder": {
+			source: "src",
+			files:  map[string]string{"src/shared/foo": "wrong", "other/shared/foo": "right"},
+			links:  map[string]string{"src/dir": "../other/real", "other/real/link": "../shared/foo"},
+			expect: map[string]string{"shared/foo": "wrong", "dir/link": "right"},
+		},
+		"linked source": {
+			source: "src",
+			files:  map[string]string{"foo": "wrong", "other/foo": "right"},
+			links:  map[string]string{"src": "other/real", "other/real/link": "../foo"},
+			expect: map[string]string{"link": "right"},
+		},
+		// the target only exists once the source link is followed
+		"source is an absolute link": {
+			source: "app/current",
+			files:  map[string]string{"app/shared/log": "log", "app/releases/1/foo": "foo"},
+			links:  map[string]string{"app/current": "$root/app/releases/1", "app/releases/1/log": "../../shared/log"},
+			expect: map[string]string{"foo": "foo", "log": "log"},
+		},
+	}
+
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			root := t.TempDir()
+			for path, content := range c.files {
+				path = filepath.Join(root, path)
+				if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			// Windows needs a linked folder to exist before its link is created
+			for path := range c.links {
+				if err := os.MkdirAll(filepath.Dir(filepath.Join(root, path)), 0755); err != nil {
+					t.Fatal(err)
+				}
+			}
+			for path, target := range c.links {
+				target = strings.Replace(target, "$root", root, 1)
+				if err := os.Symlink(filepath.FromSlash(target), filepath.Join(root, path)); err != nil {
+					t.Fatal(err)
+				}
+			}
+
+			var mu sync.Mutex
+			actual := map[string]string{}
+			s3Client, _ := s3testing.NewUploadDirectoryClient(nil)
+			s3Client.PutObjectFn = func(_ *s3testing.TransferManagerLoggingClient, in *s3.PutObjectInput) (*s3.PutObjectOutput, error) {
+				body, err := io.ReadAll(in.Body)
+				if err != nil {
+					return nil, err
+				}
+				mu.Lock()
+				defer mu.Unlock()
+				actual[aws.ToString(in.Key)] = string(body)
+				return &s3.PutObjectOutput{}, nil
+			}
+
+			_, err := New(s3Client).UploadDirectory(context.Background(), &UploadDirectoryInput{
+				Bucket:              aws.String("mock-bucket"),
+				Source:              aws.String(filepath.Join(root, c.source)),
+				FollowSymbolicLinks: aws.Bool(true),
+				Recursive:           aws.Bool(true),
+			})
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if e, a := c.expect, actual; !reflect.DeepEqual(e, a) {
+				t.Errorf("expect uploaded objects to be %v, got %v", e, a)
+			}
+		})
+	}
+}
+
+func TestUploadDirectoryBrokenSymlink(t *testing.T) {
+	for _, recursive := range []bool{true, false} {
+		for _, follow := range []bool{true, false} {
+			t.Run(fmt.Sprintf("recursive=%v follow=%v", recursive, follow), func(t *testing.T) {
+				source := t.TempDir()
+				if err := os.WriteFile(filepath.Join(source, "foo"), []byte("foo"), 0644); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.Symlink("missing", filepath.Join(source, "link")); err != nil {
+					t.Fatal(err)
+				}
+
+				s3Client, _ := s3testing.NewUploadDirectoryClient(nil)
+				out, err := New(s3Client).UploadDirectory(context.Background(), &UploadDirectoryInput{
+					Bucket:              aws.String("mock-bucket"),
+					Source:              aws.String(source),
+					FollowSymbolicLinks: aws.Bool(follow),
+					Recursive:           aws.Bool(recursive),
+				})
+				if follow {
+					if err == nil || !strings.Contains(err.Error(), "error when stating file") {
+						t.Fatalf("expect error about the broken link, got %v", err)
+					}
+					return
+				}
+				if err != nil {
+					t.Fatalf("expect no error, got %v", err)
+				}
+				if e, a := int64(1), out.ObjectsUploaded; e != a {
+					t.Errorf("expect %d object uploaded, got %d", e, a)
+				}
+			})
+		}
+	}
+}
+
+// A bind mount can make a real folder look like one of its ancestors. That
+// isn't a loop, so only links are compared.
+func TestUploadDirectoryFolderSameAsAncestor(t *testing.T) {
+	source := t.TempDir()
+	if err := os.WriteFile(filepath.Join(source, "foo"), []byte("foo"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	info, err := os.Stat(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	u := &directoryUploader{in: &UploadDirectoryInput{
+		Source:              aws.String(source),
+		FollowSymbolicLinks: aws.Bool(true),
+	}}
+	ch := make(chan fileEntry, 1)
+	u.traverse(source, "", ch, []os.FileInfo{info})
+	if u.err != nil {
+		t.Fatalf("expect no error, got %v", u.err)
+	}
+	if e, a := 1, len(ch); e != a {
+		t.Errorf("expect %d file, got %d", e, a)
+	}
+}
+
+// A link has to work when the path to it goes through a junction, which
+// filepath.EvalSymlinks does not support.
+func TestUploadDirectorySymlinksThroughJunction(t *testing.T) {
+	if runtime.GOOS != "windows" {
+		t.Skip("junctions only exist on Windows")
+	}
+
+	root := t.TempDir()
+	source := filepath.Join(root, "junction", "src")
+	if err := os.MkdirAll(filepath.Join(root, "real", "src"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if out, err := exec.Command("cmd", "/c", "mklink", "/J", filepath.Dir(source), filepath.Join(root, "real")).CombinedOutput(); err != nil {
+		t.Fatalf("create junction: %v, %s", err, out)
+	}
+	if err := os.WriteFile(filepath.Join(source, "foo"), []byte("foo"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("foo", filepath.Join(source, "relative")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(filepath.Join(source, "foo"), filepath.Join(source, "absolute")); err != nil {
+		t.Fatal(err)
+	}
+
+	s3Client, params := s3testing.NewUploadDirectoryClient(nil)
+	_, err := New(s3Client).UploadDirectory(context.Background(), &UploadDirectoryInput{
+		Bucket:              aws.String("mock-bucket"),
+		Source:              aws.String(source),
+		FollowSymbolicLinks: aws.Bool(true),
+	})
+	if err != nil {
+		t.Fatalf("expect no error, got %v", err)
+	}
+	if e, a := 3, len(*params); e != a {
+		t.Errorf("expect %d uploaded objects, got %d", e, a)
 	}
 }
 

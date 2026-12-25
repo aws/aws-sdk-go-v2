@@ -150,7 +150,7 @@ func (u *directoryUploader) uploadDirectory(ctx context.Context) (*UploadDirecto
 	}
 
 	if aws.ToBool(u.in.Recursive) {
-		u.traverse(aws.ToString(u.in.Source), aws.ToString(u.in.KeyPrefix), ch, map[string]struct{}{})
+		u.traverse(aws.ToString(u.in.Source), aws.ToString(u.in.KeyPrefix), ch, nil)
 	} else {
 		files, err := u.traverseFolder(aws.ToString(u.in.Source))
 		if err != nil {
@@ -163,20 +163,12 @@ func (u *directoryUploader) uploadDirectory(ctx context.Context) (*UploadDirecto
 			}
 
 			path := filepath.Join(aws.ToString(u.in.Source), f)
-			absPath, err := u.getAbsPath(path)
+			fileInfo, _, err := u.stat(path)
 			if err != nil {
-				u.setErr(fmt.Errorf("error when getting abs path of file %s: %v", path, err))
-				break
-			} else if absPath == "" {
-				continue
-			}
-
-			fileInfo, err := os.Lstat(absPath)
-			if err != nil {
-				u.setErr(fmt.Errorf("error when stating abs path %s: %v", absPath, err))
+				u.setErr(fmt.Errorf("error when stating file %s: %v", path, err))
 				break
 			}
-			if fileInfo.IsDir() {
+			if fileInfo == nil || fileInfo.IsDir() {
 				continue
 			}
 
@@ -184,9 +176,9 @@ func (u *directoryUploader) uploadDirectory(ctx context.Context) (*UploadDirecto
 				continue
 			}
 			if kp := aws.ToString(u.in.KeyPrefix); kp == "" {
-				ch <- fileEntry{f, absPath}
+				ch <- fileEntry{f, path}
 			} else {
-				ch <- fileEntry{kp + "/" + f, absPath}
+				ch <- fileEntry{kp + "/" + f, path}
 			}
 		}
 	}
@@ -227,22 +219,20 @@ type fileEntry struct {
 // traverse recursively visits each folder and sends each
 // valid file's request to worker goroutines.
 //
-// ancestors tracks the real directory paths currently active on the call
-// stack. It is used to detect symlinks that would create an infinite loop by
-// pointing back to a directory that is already being recursed into. Entries
-// are added before recursing into a directory and removed afterward (DFS
-// backtracking), so two sibling symlinks that resolve to the same directory
-// are each traversed independently without triggering a false positive.
-func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, ancestors map[string]struct{}) {
+// ancestors holds the directories currently active on the call stack. It is
+// used to detect symlinks that would create an infinite loop by pointing back
+// to a directory that is already being recursed into. Two sibling symlinks
+// that resolve to the same directory are each traversed independently.
+func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, ancestors []os.FileInfo) {
 	if u.getErr() != nil {
 		return
 	}
 
-	absPath, err := u.getAbsPath(path)
+	fileInfo, isLink, err := u.stat(path)
 	if err != nil {
-		u.setErr(fmt.Errorf("error when getting abs path of file %s: %v", path, err))
+		u.setErr(fmt.Errorf("error when stating file %s: %v", path, err))
 		return
-	} else if absPath == "" {
+	} else if fileInfo == nil {
 		return
 	}
 
@@ -254,57 +244,47 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 	} else {
 		key = keyPrefix + "/" + filepath.Base(path)
 	}
-	fileInfo, err := os.Lstat(absPath)
-	if err != nil {
-		u.setErr(fmt.Errorf("error when stating file %s: %v", absPath, err))
-		return
-	}
 	if fileInfo.IsDir() {
-		// Detect symlink-induced directory loops: if absPath is already an
-		// ancestor on the current recursion stack we would loop forever.
-		if _, loop := ancestors[absPath]; loop {
-			u.setErr(fmt.Errorf("traversed duplicate path %s", absPath))
-			return
+		// Only a symlink can lead back to an ancestor. A real folder can still
+		// look like one, on a bind mount or where file IDs aren't unique.
+		if isLink {
+			for _, ancestor := range ancestors {
+				if os.SameFile(ancestor, fileInfo) {
+					u.setErr(fmt.Errorf("traversed duplicate path %s", path))
+					return
+				}
+			}
 		}
-		subFiles, err := u.traverseFolder(absPath)
+		subFiles, err := u.traverseFolder(path)
 		if err != nil {
-			u.setErr(fmt.Errorf("error when traversing folder %s: %v", absPath, err))
+			u.setErr(fmt.Errorf("error when traversing folder %s: %v", path, err))
 			return
 		}
-		// Mark this directory as active for all children, then unmark it
-		// once done so sibling subtrees can legitimately enter the same dir.
-		ancestors[absPath] = struct{}{}
+		ancestors = append(ancestors, fileInfo)
 		for _, f := range subFiles {
 			u.traverse(filepath.Join(path, f), key, ch, ancestors)
 		}
-		delete(ancestors, absPath)
 	} else {
 		if u.in.Filter != nil && !u.in.Filter.FilterFile(path) {
 			return
 		}
-		ch <- fileEntry{key, absPath}
+		ch <- fileEntry{key, path}
 	}
 }
 
-// getAbsPath resolves a path's destination absolute path, following symlinks
-// when FollowSymbolicLinks is enabled.
-func (u *directoryUploader) getAbsPath(path string) (string, error) {
-	fileInfo, err := os.Lstat(path)
-	if err != nil {
-		return "", fmt.Errorf("error when stating info of file %s: %v", path, err)
+// stat returns the info of the file at path, or of the file it links to when
+// FollowSymbolicLinks is enabled, and whether path is a symlink. The info is
+// nil for a symlink that isn't followed.
+func (u *directoryUploader) stat(path string) (info os.FileInfo, isLink bool, err error) {
+	info, err = os.Lstat(path)
+	if err != nil || info.Mode()&os.ModeSymlink == 0 {
+		return info, false, err
 	}
-
-	if fileInfo.Mode()&os.ModeSymlink == os.ModeSymlink {
-		if !aws.ToBool(u.in.FollowSymbolicLinks) {
-			return "", nil
-		}
-		path, err = u.traverseSymlink(path)
-		if err != nil {
-			return "", err
-		}
+	if !aws.ToBool(u.in.FollowSymbolicLinks) {
+		return nil, true, nil
 	}
-
-	return path, nil
+	info, err = os.Stat(path)
+	return info, true, err
 }
 
 // traverseFolder returns subfiles at this level
@@ -329,36 +309,6 @@ func (u *directoryUploader) traverseFolder(path string) ([]string, error) {
 	}
 
 	return files, nil
-}
-
-func (u *directoryUploader) traverseSymlink(path string) (string, error) {
-	originPath := path
-	// visited is local to this resolution chain and detects circular symlink
-	// references (e.g. a → b → a) without interfering with other symlinks that
-	// may legitimately resolve to the same target.
-	visited := map[string]struct{}{path: {}}
-	for {
-		dst, err := os.Readlink(path)
-		if err != nil {
-			return "", fmt.Errorf("error when reading symlink of %s: %v", originPath, err)
-		}
-		if filepath.IsAbs(dst) {
-			path = dst
-		} else {
-			path = filepath.Join(path, dst)
-		}
-		if _, seen := visited[path]; seen {
-			return "", fmt.Errorf("traversed duplicate path: %s", path)
-		}
-		fileInfo, err := os.Lstat(path)
-		if err != nil {
-			return "", fmt.Errorf("error when stating linked path %s: %v", path, err)
-		}
-		if fileInfo.Mode()&os.ModeSymlink != os.ModeSymlink {
-			return path, nil
-		}
-		visited[path] = struct{}{}
-	}
 }
 
 func (u *directoryUploader) uploadFile(ctx context.Context, ch chan fileEntry) {
