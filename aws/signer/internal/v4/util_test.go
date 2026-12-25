@@ -156,3 +156,44 @@ func BenchmarkStripExcessSpaces(b *testing.B) {
 		}
 	}
 }
+
+func TestEncodeQuery(t *testing.T) {
+	for _, tc := range []struct {
+		query url.Values
+		want  string
+	}{
+		{nil, ""},
+		{url.Values{"unused": nil}, ""},
+		{url.Values{"": {""}}, "="},
+		{url.Values{"a-b": {"+"}, "a/b": {"x-y", "x/y", "", "x/y", "x y"}}, "a%2Fb=&a%2Fb=x%20y&a%2Fb=x%2Fy&a%2Fb=x%2Fy&a%2Fb=x-y&a-b=%2B"},
+	} {
+		if got := EncodeQuery(tc.query); got != tc.want {
+			t.Errorf("EncodeQuery(%v) = %q, want %q", tc.query, got, tc.want)
+		}
+	}
+}
+
+func BenchmarkEncodeQuery(b *testing.B) {
+	for _, tc := range []struct {
+		name  string
+		query url.Values
+	}{
+		{"Empty", nil},
+		{"Single", url.Values{"versionId": {"abc123"}}},
+		{"Repeated", url.Values{"tag": {"a/b", "a-b", "two words"}, "prefix": {"dir/"}}},
+		{"Presign", url.Values{
+			"X-Amz-Algorithm":     {"AWS4-HMAC-SHA256"},
+			"X-Amz-Credential":    {"AKID/20250101/us-west-2/s3/aws4_request"},
+			"X-Amz-Date":          {"20250101T000000Z"},
+			"X-Amz-Expires":       {"900"},
+			"X-Amz-SignedHeaders": {"host"},
+		}},
+	} {
+		b.Run(tc.name, func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() {
+				EncodeQuery(tc.query)
+			}
+		})
+	}
+}
