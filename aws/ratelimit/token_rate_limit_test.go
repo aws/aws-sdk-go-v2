@@ -26,7 +26,7 @@ func TestTokenRateLimit(t *testing.T) {
 				{Cost: 5, Release: true},
 				{Cost: 5},
 				{Cost: 5},
-				{Cost: 5, Err: "retry quota exceeded"},
+				{Cost: 5, Err: "client-side retry quota exceeded, 0 available, 5 requested"},
 				{AddTokens: 5},
 				{Cost: 5},
 			},
