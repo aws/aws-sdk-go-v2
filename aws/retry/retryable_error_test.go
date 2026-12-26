@@ -2,12 +2,15 @@ package retry
 
 import (
 	"fmt"
+	"io"
 	"net"
+	"net/http"
 	"net/url"
 	"testing"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/smithy-go"
+	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 type mockTemporaryError struct{ b bool }
@@ -86,6 +89,8 @@ func (m *mockModeledAPIError) Error() string {
 func (m *mockModeledAPIError) Unwrap() error { return m.err }
 
 func TestRetryConnectionErrors(t *testing.T) {
+	resp := &smithyhttp.Response{Response: &http.Response{StatusCode: 200}}
+
 	cases := map[string]struct {
 		Err       error
 		Retryable aws.Ternary
@@ -155,6 +160,31 @@ func TestRetryConnectionErrors(t *testing.T) {
 		"net.ErrClosed": {
 			Retryable: aws.TrueTernary,
 			Err:       net.ErrClosed,
+		},
+		"response cut off": {
+			Retryable: aws.TrueTernary,
+			Err: &smithyhttp.ResponseError{
+				Response: resp,
+				Err:      &smithy.DeserializationError{Err: io.ErrUnexpectedEOF},
+			},
+		},
+		"response cut off before deserializer": {
+			Retryable: aws.TrueTernary,
+			Err:       &smithyhttp.ResponseError{Response: resp, Err: io.ErrUnexpectedEOF},
+		},
+		"response complete but malformed": {
+			Retryable: aws.UnknownTernary,
+			Err: &smithyhttp.ResponseError{
+				Response: resp,
+				Err: &smithy.DeserializationError{
+					Err:      fmt.Errorf("failed to decode response body, %w", io.ErrUnexpectedEOF),
+					Snapshot: []byte(`{"message":`),
+				},
+			},
+		},
+		"unexpected EOF without response": {
+			Retryable: aws.UnknownTernary,
+			Err:       fmt.Errorf("compute checksum: %w", io.ErrUnexpectedEOF),
 		},
 	}
 
