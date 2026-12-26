@@ -3,6 +3,7 @@ package retry
 import (
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"net/url"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/smithy-go"
+	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // IsErrorRetryable provides the interface of an implementation to determine if
@@ -82,7 +84,7 @@ func (NoRetryCanceledError) IsErrorRetryable(err error) aws.Ternary {
 // connection and returns if it should be retried.
 //
 // Includes errors such as connection reset, connection refused, net dial,
-// temporary, and timeout errors.
+// temporary, timeout, and response body cut off errors.
 type RetryableConnectionError struct{}
 
 // IsErrorRetryable returns if the error is caused by and HTTP connection
@@ -116,6 +118,9 @@ func (r RetryableConnectionError) IsErrorRetryable(err error) aws.Ternary {
 
 	switch {
 	case errors.As(err, &conErr) && conErr.ConnectionError():
+		retryable = true
+
+	case isResponseCutOff(err):
 		retryable = true
 
 	case strings.Contains(err.Error(), "use of closed network connection"):
@@ -161,6 +166,26 @@ func (r RetryableConnectionError) IsErrorRetryable(err error) aws.Ternary {
 
 	return aws.BoolTernary(retryable)
 
+}
+
+// isResponseCutOff returns true if the connection was closed before the whole
+// response body arrived.
+func isResponseCutOff(err error) bool {
+	if !errors.Is(err, io.ErrUnexpectedEOF) {
+		return false
+	}
+
+	// Without a response, the error came from somewhere else, such as the
+	// caller's request stream while its checksum was computed.
+	var respErr *smithyhttp.ResponseError
+	if !errors.As(err, &respErr) {
+		return false
+	}
+
+	// JSON parsers return the same error for a complete but malformed body.
+	// Deserializers add a snapshot of the body to parse errors.
+	var deserErr *smithy.DeserializationError
+	return !errors.As(err, &deserErr) || len(deserErr.Snapshot) == 0
 }
 
 // RetryableHTTPStatusCode provides a IsErrorRetryable based on HTTP status
