@@ -296,7 +296,7 @@ func (s *Standard) GetRetryToken(ctx context.Context, opErr error) (func(error) 
 
 	fn, err := s.options.RateLimiter.GetToken(ctx, cost)
 	if err != nil {
-		return nil, fmt.Errorf("failed to get rate limit token, %w", err)
+		return nil, fmt.Errorf("failed to get retry token, %w", err)
 	}
 
 	return releaseToken(fn).release, nil

@@ -78,6 +78,6 @@ type QuotaExceededError struct {
 }
 
 func (e QuotaExceededError) Error() string {
-	return fmt.Sprintf("retry quota exceeded, %d available, %d requested",
+	return fmt.Sprintf("client-side retry quota exceeded, %d available, %d requested",
 		e.Available, e.Requested)
 }

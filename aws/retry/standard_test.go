@@ -320,6 +320,9 @@ func TestStandard_defaultRetryQuota(t *testing.T) {
 			if !errors.As(err, &qe) {
 				t.Fatalf("expect QuotaExceededError, got %v", err)
 			}
+			if e, a := "failed to get retry token, client-side retry quota exceeded, 10 available, 14 requested", err.Error(); e != a {
+				t.Errorf("expect %q error, got %q", e, a)
+			}
 			break
 		}
 		count++
