@@ -852,6 +852,12 @@ func TestMarshalMap_keyTypes(t *testing.T) {
 				"b": &types.AttributeValueMemberS{Value: "efg"},
 			},
 		},
+		"string key with String method": {
+			input: map[formattedMapKey]int{"a": 123},
+			expectAV: map[string]types.AttributeValue{
+				"key:a": &types.AttributeValueMemberN{Value: "123"},
+			},
+		},
 		"Number key": {
 			input: map[Number]interface{}{
 				Number("1"): 123,
@@ -1134,6 +1140,28 @@ func TestMarshalNamedByteElem(t *testing.T) {
 			expect := &types.AttributeValueMemberB{Value: []byte{1, 2, 3}}
 			if diff := cmpDiff(expect, av); diff != "" {
 				t.Errorf("expect value match\n%s", diff)
+			}
+		})
+	}
+}
+
+type formattedMapKey string
+
+func (k formattedMapKey) String() string { return "key:" + string(k) }
+
+func BenchmarkMarshalMapStringKeys(b *testing.B) {
+	for _, size := range []int{1, 16, 100} {
+		b.Run(strconv.Itoa(size), func(b *testing.B) {
+			input := make(map[string]string, size)
+			for i := 0; i < size; i++ {
+				input["attribute_"+strconv.Itoa(i)] = "value"
+			}
+			b.ReportAllocs()
+			for b.Loop() {
+				got, err := MarshalMap(input)
+				if err != nil || len(got) != size {
+					b.Fatalf("got %d attributes, err %v", len(got), err)
+				}
 			}
 		})
 	}
