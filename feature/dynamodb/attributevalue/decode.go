@@ -330,6 +330,14 @@ func (d *Decoder) decode(av types.AttributeValue, v reflect.Value, fieldTag tag)
 		}
 	}
 
+	// A nil interface with methods can't hold the decoded value, since the
+	// concrete types produced below (map, slice, string, ...) don't implement
+	// the interface. Report a type error instead of panicking in reflect.Set.
+	// A non-nil interface has already been unwrapped to its concrete value by indirect.
+	if v.IsValid() && v.Kind() == reflect.Interface && v.NumMethod() > 0 {
+		return &UnmarshalTypeError{Value: attributeValueType(av), Type: v.Type()}
+	}
+
 	switch tv := av.(type) {
 	case *types.AttributeValueMemberB:
 		return d.decodeBinary(tv.Value, v)
@@ -989,6 +997,35 @@ func (n Number) String() string {
 // An UnmarshalTypeError is an error type representing a error
 // unmarshaling the AttributeValue's element to a Go value type.
 // Includes details about the AttributeValue type and Go value type.
+
+// attributeValueType returns the DynamoDB type descriptor of av, e.g. "M" or "S".
+func attributeValueType(av types.AttributeValue) string {
+	switch av.(type) {
+	case *types.AttributeValueMemberB:
+		return "B"
+	case *types.AttributeValueMemberBOOL:
+		return "BOOL"
+	case *types.AttributeValueMemberBS:
+		return "BS"
+	case *types.AttributeValueMemberL:
+		return "L"
+	case *types.AttributeValueMemberM:
+		return "M"
+	case *types.AttributeValueMemberN:
+		return "N"
+	case *types.AttributeValueMemberNS:
+		return "NS"
+	case *types.AttributeValueMemberS:
+		return "S"
+	case *types.AttributeValueMemberSS:
+		return "SS"
+	case *types.AttributeValueMemberNULL:
+		return "NULL"
+	default:
+		return fmt.Sprintf("%T", av)
+	}
+}
+
 type UnmarshalTypeError struct {
 	Value string
 	Type  reflect.Type
