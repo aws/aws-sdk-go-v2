@@ -1,3 +1,9 @@
+# v1.226.0 (2026-12-28)
+
+* **Feature**: This release makes AfterContactWorkTimeLimit optional and adds AfterContactWorkMode to AfterContactWorkConfig, letting agents enter after contact work always, never, or on demand per channel. Also adds AgentContactHandlingConfig to UpdateContact and DescribeContact .
+* **Dependency Update**: Update to smithy-go v1.33.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.225.0 (2026-12-22)
 
 * **Feature**: Amazon Connect Customer now offers 14 public APIs to create, manage, and search analytics dashboards and widgets. You can use these APIs to create dashboards and widgets in bulk, keep their definitions consistent across instances, and manage them in your existing CI-CD workflows.

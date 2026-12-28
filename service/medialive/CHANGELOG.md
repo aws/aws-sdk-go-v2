@@ -1,3 +1,9 @@
+# v1.123.0 (2026-12-28)
+
+* **Feature**: Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode.
+* **Dependency Update**: Update to smithy-go v1.33.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.122.0 (2026-12-23)
 
 * **Feature**: This release adds the AribDynamicAudioTrack setting to AWS Elemental MediaLive audio descriptions, which updates input audio channel selection and AAC settings dynamically based on the audio mode signaled in ARIB STD-B39 VANC.

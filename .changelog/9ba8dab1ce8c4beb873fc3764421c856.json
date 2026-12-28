@@ -1,8 +1,0 @@
-{
-    "id": "9ba8dab1-ce8c-4beb-873f-c3764421c856",
-    "type": "feature",
-    "description": "Update API parameter public documentation.",
-    "modules": [
-        "service/agentregistrycontrol"
-    ]
-}

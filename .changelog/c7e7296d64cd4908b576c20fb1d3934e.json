@@ -1,8 +1,0 @@
-{
-    "id": "c7e7296d-64cd-4908-b576-c20fb1d3934e",
-    "type": "feature",
-    "description": "This release makes AfterContactWorkTimeLimit optional and adds AfterContactWorkMode to AfterContactWorkConfig, letting agents enter after contact work always, never, or on demand per channel. Also adds AgentContactHandlingConfig to UpdateContact and DescribeContact .",
-    "modules": [
-        "service/connect"
-    ]
-}

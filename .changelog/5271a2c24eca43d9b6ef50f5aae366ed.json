@@ -1,8 +1,0 @@
-{
-    "id": "5271a2c2-4eca-43d9-b6ef-50f5aae366ed",
-    "type": "feature",
-    "description": "Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode.",
-    "modules": [
-        "service/medialive"
-    ]
-}

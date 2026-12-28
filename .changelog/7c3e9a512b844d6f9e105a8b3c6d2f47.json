@@ -1,8 +1,0 @@
-{
-    "id": "7c3e9a51-2b84-4d6f-9e10-5a8b3c6d2f47",
-    "type": "announcement",
-    "description": "Directory progress listeners registered for one operation no longer receive callbacks for another overlapping operation, and adding a listener for one operation no longer changes the client's registered directory listeners. Code that relied on listeners being shared across operations through per-operation options must register them on the client instead.",
-    "modules": [
-        "feature/s3/transfermanager"
-    ]
-}

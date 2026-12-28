@@ -1,3 +1,33 @@
+# Release (2026-12-28)
+
+## General Highlights
+* **Dependency Update**: Update to smithy-go v1.33.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager`: [v0.6.11](feature/s3/transfermanager/CHANGELOG.md#v0611-2026-12-28)
+  * **Announcement**: BREAKFIX: A download response whose Content-Range range has more than one hyphen, such as "bytes 0-5-10/100", now returns an error. It was previously parsed using only the first two numbers.
+  * **Announcement**: BREAKFIX: GetObject now sends IfMatch on its initial HeadObject request. A stale IfMatch value now fails with PreconditionFailed when GetObject is called. Previously it was ignored and the current object was returned.
+  * **Announcement**: BREAKFIX: UploadObject no longer replaces UploadObjectInput.Body during multipart uploads. Rewinding the original Body and reusing the input now uploads the full payload again. Previously a reused input could upload an empty object or extra bytes, and code that read the replaced Body after the call no longer sees the read-ahead bytes.
+  * **Announcement**: Directory progress listeners registered for one operation no longer receive callbacks for another overlapping operation, and adding a listener for one operation no longer changes the client's registered directory listeners. Code that relied on listeners being shared across operations through per-operation options must register them on the client instead.
+  * **Bug Fix**: Return an error instead of panicking when a download response has a malformed Content-Range header.
+  * **Bug Fix**: Stop GetObject from keeping a CPU core busy while it waits for buffer capacity during a multipart download.
+* `github.com/aws/aws-sdk-go-v2/service/agentregistrycontrol`: [v1.15.0](service/agentregistrycontrol/CHANGELOG.md#v1150-2026-12-28)
+  * **Feature**: Update API parameter public documentation.
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.226.0](service/connect/CHANGELOG.md#v12260-2026-12-28)
+  * **Feature**: This release makes AfterContactWorkTimeLimit optional and adds AfterContactWorkMode to AfterContactWorkConfig, letting agents enter after contact work always, never, or on demand per channel. Also adds AgentContactHandlingConfig to UpdateContact and DescribeContact .
+* `github.com/aws/aws-sdk-go-v2/service/kiroadmin`: [v1.0.0](service/kiroadmin/CHANGELOG.md#v100-2026-12-28)
+  * **Release**: New AWS service client module
+  * **Feature**: Initial release of the Kiro Admin API, which lets administrators subscribe users and groups to Kiro subscription tiers, and manage credit pools and credit usage limits for their organization.
+* `github.com/aws/aws-sdk-go-v2/service/mediaconvert`: [v1.112.0](service/mediaconvert/CHANGELOG.md#v11120-2026-12-28)
+  * **Feature**: This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile.
+* `github.com/aws/aws-sdk-go-v2/service/medialive`: [v1.123.0](service/medialive/CHANGELOG.md#v11230-2026-12-28)
+  * **Feature**: Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.303.0](service/sagemaker/CHANGELOG.md#v13030-2026-12-28)
+  * **Feature**: This release adds t3 instance types for SageMaker inference endpoints.
+* `github.com/aws/aws-sdk-go-v2/service/workspaces`: [v1.92.0](service/workspaces/CHANGELOG.md#v1920-2026-12-28)
+  * **Feature**: This release adds support for IAM roles for WorkSpaces. Use the new ModifyWorkspaceIamProperties API to set the IAM role for a WorkSpace or the default role for a directory, and the new IamProperties member to set a role when you create a WorkSpace.
+
 # Release (2026-12-23)
 
 ## General Highlights

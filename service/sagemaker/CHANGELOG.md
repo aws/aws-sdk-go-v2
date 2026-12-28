@@ -1,3 +1,9 @@
+# v1.303.0 (2026-12-28)
+
+* **Feature**: This release adds t3 instance types for SageMaker inference endpoints.
+* **Dependency Update**: Update to smithy-go v1.33.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.302.0 (2026-12-23)
 
 * **Feature**: Amazon SageMaker Batch Transform now supports G7 instances, powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs. They deliver highly cost-effective and powerful performance for generative AI inference.

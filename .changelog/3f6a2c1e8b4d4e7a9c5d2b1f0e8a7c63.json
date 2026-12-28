@@ -1,8 +1,0 @@
-{
-    "id": "3f6a2c1e-8b4d-4e7a-9c5d-2b1f0e8a7c63",
-    "type": "bugfix",
-    "description": "Return an error instead of panicking when a download response has a malformed Content-Range header.",
-    "modules": [
-        "feature/s3/transfermanager"
-    ]
-}

@@ -1,3 +1,9 @@
+# v1.92.0 (2026-12-28)
+
+* **Feature**: This release adds support for IAM roles for WorkSpaces. Use the new ModifyWorkspaceIamProperties API to set the IAM role for a WorkSpace or the default role for a directory, and the new IamProperties member to set a role when you create a WorkSpace.
+* **Dependency Update**: Update to smithy-go v1.33.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.91.1 (2026-12-22)
 
 * **Dependency Update**: Update to smithy-go v1.32.0.

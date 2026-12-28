@@ -1,8 +1,0 @@
-{
-    "id": "7606d429-b25e-413e-a428-b465b9860a22",
-    "type": "feature",
-    "description": "Initial release of the Kiro Admin API, which lets administrators subscribe users and groups to Kiro subscription tiers, and manage credit pools and credit usage limits for their organization.",
-    "modules": [
-        "service/kiroadmin"
-    ]
-}

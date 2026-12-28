@@ -1,8 +1,0 @@
-{
-    "id": "7b488f5a-0cc9-4aaf-b504-ef3171a4a9e2",
-    "type": "feature",
-    "description": "This release adds t3 instance types for SageMaker inference endpoints.",
-    "modules": [
-        "service/sagemaker"
-    ]
-}

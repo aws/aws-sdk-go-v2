@@ -1,8 +1,0 @@
-{
-    "id": "3f9c1e2a-7b8d-4c5e-9a6f-0b1d2c3e4f5a",
-    "type": "bugfix",
-    "description": "Stop GetObject from keeping a CPU core busy while it waits for buffer capacity during a multipart download.",
-    "modules": [
-        "feature/s3/transfermanager"
-    ]
-}
