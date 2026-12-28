@@ -379,6 +379,52 @@ func TestUploadOrderMultiSeekableBodyUsesSectionReaders(t *testing.T) {
 	}
 }
 
+func TestUploadSeekableBodyThresholdBoundary(t *testing.T) {
+	cases := map[string]struct {
+		body      string
+		expectOps []string
+	}{
+		"below threshold": {
+			body:      "01234",
+			expectOps: []string{"PutObject"},
+		},
+		"at threshold": {
+			body:      "012345",
+			expectOps: []string{"CreateMultipartUpload", "UploadPart", "CompleteMultipartUpload"},
+		},
+		"just above threshold": {
+			body:      "0123456",
+			expectOps: []string{"CreateMultipartUpload", "UploadPart", "CompleteMultipartUpload"},
+		},
+		"equal to part size": {
+			body:      "01234567",
+			expectOps: []string{"CreateMultipartUpload", "UploadPart", "CompleteMultipartUpload"},
+		},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			c, ops, _ := s3testing.NewUploadLoggingClient(nil)
+			mgr := New(c, func(options *Options) {
+				options.PartSizeBytes = 8
+				options.MultipartUploadThreshold = 6
+				options.Concurrency = 1
+			})
+
+			_, err := mgr.UploadObject(context.Background(), &UploadObjectInput{
+				Bucket: aws.String("Bucket"),
+				Key:    aws.String("Key"),
+				Body:   bytes.NewReader([]byte(tc.body)),
+			})
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if diff := cmpDiff(tc.expectOps, *ops); len(diff) > 0 {
+				t.Error(diff)
+			}
+		})
+	}
+}
+
 func TestUploadOrderMultiWithPartSizeEqualToThreshold(t *testing.T) {
 	c, ops, args := s3testing.NewUploadLoggingClient(nil)
 	mgr := New(c, func(options *Options) {

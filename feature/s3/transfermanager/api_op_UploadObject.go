@@ -998,6 +998,7 @@ func (u *uploader) nextReader(ctx context.Context) (io.Reader, int, func(), erro
 }
 
 func (u *uploader) nextSectionReader(r readerAtSeeker) (io.Reader, int, func(), error) {
+	first := false
 	if !u.multipleRead {
 		u.multipleRead = true
 		if u.objectSize < u.options.MultipartUploadThreshold {
@@ -1006,6 +1007,7 @@ func (u *uploader) nextSectionReader(r readerAtSeeker) (io.Reader, int, func(), 
 			u.readerPos += n
 			return reader, int(n), func() {}, io.EOF
 		}
+		first = true
 	}
 
 	bytesLeft := u.objectSize - (u.readerPos - u.readerStart)
@@ -1017,7 +1019,12 @@ func (u *uploader) nextSectionReader(r readerAtSeeker) (io.Reader, int, func(), 
 	var err error
 	if bytesLeft <= n {
 		n = bytesLeft
-		err = io.EOF
+		// The first part never signals EOF, so a body at or above the
+		// threshold still uses multipart upload. The next call returns
+		// the empty EOF section.
+		if !first {
+			err = io.EOF
+		}
 	}
 
 	reader := io.NewSectionReader(r, u.readerPos, n)
