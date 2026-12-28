@@ -48,8 +48,6 @@ type concurrentReader struct {
 	wg   sync.WaitGroup
 	wake chan struct{}
 
-	dispatchWaits int
-
 	err error
 }
 
@@ -103,7 +101,6 @@ func (r *concurrentReader) Read(p []byte) (int, error) {
 		}
 
 		if r.index == atomic.LoadInt32(&r.capacity) {
-			r.dispatchWaits++
 			<-r.wake
 			continue
 		}
