@@ -1,2 +1,2 @@
-github.com/aws/smithy-go v1.33.0 h1:92u11Gd/NdJJXwCGXul0w0vdTGQoTcWzV1XtKWOZbCo=
-github.com/aws/smithy-go v1.33.0/go.mod h1:ETKfyR6YQKD5kMM7NCLBFaL1TuQ+X9hLTHdy8IM7JTg=
+github.com/aws/smithy-go v1.33.1 h1:7t53nRpRjJkUFvniULucl3/lo8y4YzUtge8NNShFFy0=
+github.com/aws/smithy-go v1.33.1/go.mod h1:ETKfyR6YQKD5kMM7NCLBFaL1TuQ+X9hLTHdy8IM7JTg=
