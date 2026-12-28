@@ -132,7 +132,7 @@ func serviceAuthOptions(params *AuthResolverParameters) []*smithyauth.Option {
 			SchemeID: smithyauth.SchemeIDSigV4,
 			SignerProperties: func() smithy.Properties {
 				var props smithy.Properties
-				smithyhttp.SetSigV4SigningName(&props, "awsrestjsondataplane")
+				smithyhttp.SetSigV4SigningName(&props, "example")
 				smithyhttp.SetSigV4SigningRegion(&props, params.Region)
 				return props
 			}(),
