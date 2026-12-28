@@ -11,6 +11,7 @@ effectively respond to your bug report or contribution.
 Jump To:
 
 * [Bug Reports](#bug-reports)
+* [Changes that require an issue first](#changes-that-require-an-issue-first)
 * [Feature Requests](#feature-requests)
 * [Code Contributions](#code-contributions)
 
@@ -21,8 +22,8 @@ Jump To:
 1. You're working from the latest source on the `main` branch.
 2. You check existing open, and recently closed, pull requests to be sure
    that someone else hasn't already addressed the problem.
-3. You create an issue before working on a contribution that will take a
-   significant amount of your time.
+3. You have an agreed issue if your change is one of the
+   [changes that require an issue first](#changes-that-require-an-issue-first).
 
 *Creating a Pull Request*
 
@@ -31,11 +32,20 @@ Jump To:
 3. Commit the change to your fork, using a clear and descriptive commit message.
 4. Open a pull request, answering any questions in the pull request form.
 
-For contributions that will take a significant amount of time, open a new
-issue to pitch your idea before you get started. Explain the problem and
-describe the content you want to see added to the documentation. Let us know
-if you'll write it yourself or if you'd like us to help. We'll discuss your
-proposal with you and let you know whether we're likely to accept it.
+## Changes that require an issue first
+
+Open an issue and wait for a maintainer to agree on the approach **before**
+opening a pull request that does any of the following:
+
+* Adds a feature.
+* Adds to or changes the public API, including new exported types, functions,
+  methods, fields, or configuration options.
+* Changes existing behavior in a way that callers can observe, such as
+  defaults, retry behavior, error types, or what is sent over the wire.
+
+**We will close pull requests in these categories that have no agreed issue.**
+You're welcome to reopen or resubmit once we've agreed on an approach in the
+issue.
 
 ## Bug Reports
 
@@ -90,16 +100,12 @@ Please be aware of the following notes prior to opening a pull request:
    will be released under that license. For substantial contributions, we may
    ask you to sign a [Contributor License Agreement (CLA)][cla].
 
-2. If you would like to implement support for a significant feature that is not
-   yet available in the SDK, please talk to us beforehand to avoid any
-   duplication of effort.
-
-3. Wherever possible, pull requests should contain tests as appropriate.
+2. Wherever possible, pull requests should contain tests as appropriate.
    Bugfixes should contain tests that exercise the corrected behavior (i.e., the
    test should fail without the bugfix and pass with it), and new features
    should be accompanied by tests exercising the feature.
 
-4. Pull requests that contain failing tests will not be merged until the test
+3. Pull requests that contain failing tests will not be merged until the test
    failures are addressed. Pull requests that cause a significant drop in the
    SDK's test coverage percentage are unlikely to be merged until tests have
    been added.
