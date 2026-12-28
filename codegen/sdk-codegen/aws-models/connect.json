@@ -366,16 +366,22 @@
         "com.amazonaws.connect#AfterContactWorkConfig": {
             "type": "structure",
             "members": {
+                "AfterContactWorkMode": {
+                    "target": "com.amazonaws.connect#AfterContactWorkMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies how after contact work (ACW) begins when a contact ends.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ON</code> – ACW starts automatically when the contact ends. ACW ends when the agent closes the\n    contact. If <code>AfterContactWorkTimeLimit</code> is greater than 0, ACW also ends when that limit\n    elapses.</p>\n            </li>\n            <li>\n               <p>\n                  <code>OFF</code> – ACW does not start. The agent becomes available for the next contact when the\n    contact ends, and <code>AfterContactWorkTimeLimit</code> is not applied.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ON_DEMAND</code> – ACW does not start automatically. The agent becomes available for the next\n    contact, but can request ACW for the contact that ended. <code>AfterContactWorkTimeLimit</code> applies to ACW that\n    the agent requests.</p>\n            </li>\n         </ul>\n         <p>If you don't specify a mode, the default is <code>ON</code>.</p>"
+                    }
+                },
                 "AfterContactWorkTimeLimit": {
                     "target": "com.amazonaws.connect#AfterContactWorkTimeLimit",
                     "traits": {
-                        "smithy.api#default": 0,
-                        "smithy.api#documentation": "<p>The after contact work (ACW) timeout duration in seconds. Minimum: 1 second. Maximum: 2,000,000 seconds (24 days). For the CHAT channel, the maximum for a specific duration is 5,400 seconds (90 minutes); higher values end ACW after 90 minutes. For all channels, including chat, you can enter 0 for an indefinite amount of time, meaning agents must manually choose to end ACW.</p>"
+                        "smithy.api#default": null,
+                        "smithy.api#documentation": "<p>The after contact work (ACW) timeout duration in seconds. Minimum: 1 second. Maximum: 2,000,000 seconds (24 days). For the CHAT channel, the maximum for a specific duration is 5,400 seconds (90 minutes); higher values end ACW after 90 minutes. For all channels, including chat, you can enter 0 for an indefinite amount of time, meaning agents must manually choose to end ACW.</p>\n         <p>This value applies when <code>AfterContactWorkMode</code> is <code>ON</code>, and to ACW that the agent requests\n   when the mode is <code>ON_DEMAND</code>. It is not applied when the mode is <code>OFF</code>.</p>\n         <p>This parameter is optional. If you omit it in an <code>UpdateUserConfig</code> request, the stored value is\n   unchanged. If you omit it in a <code>CreateUser</code> request, it is set to 0.</p>\n         <note>\n            <p>Newer Amazon Web Services SDK for Go v2, Rust, and Kotlin versions model this parameter as optional. Upgrading to one of these\n    versions can cause compile errors in existing code.</p>\n            <ul>\n               <li>\n                  <p>Amazon Web Services SDK for Go v2 – The field type changes from <code>int32</code> to\n     <code>*int32</code>. Set it with <code>aws.Int32(n)</code> and read it with\n     <code>aws.ToInt32</code>.</p>\n               </li>\n               <li>\n                  <p>Amazon Web Services SDK for Rust – The accessor returns <code>Option<i32></code> instead of\n     <code>i32</code>. Builder calls are unchanged. Handle the returned value, for example with\n     <code>unwrap_or(0)</code>.</p>\n               </li>\n               <li>\n                  <p>Amazon Web Services SDK for Kotlin – The property type changes from <code>Int</code> to\n     <code>Int?</code>. Assignments are unchanged. Handle the returned value, for example with\n     <code>?: 0</code>.</p>\n               </li>\n            </ul>\n            <p>The Amazon Web Services SDKs for Java, Python, JavaScript, and .NET, and the Amazon Web Services CLI, are not affected.</p>\n         </note>\n         <p>We recommend that you set <code>AfterContactWorkTimeLimit</code> explicitly when you want a specific value,\n   including 0 for indefinite ACW time. Treat a missing value in a response as not set.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Configuration settings for after contact work (ACW) timeout.</p>"
+                "smithy.api#documentation": "<p>Configuration settings for after contact work (ACW). These settings specify whether ACW begins when a contact\n   ends, and how long it lasts.</p>"
             }
         },
         "com.amazonaws.connect#AfterContactWorkConfigPerChannel": {
@@ -413,6 +419,46 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>A list of after contact work (ACW) timeout configuration settings for each channel.</p>"
+            }
+        },
+        "com.amazonaws.connect#AfterContactWorkHandling": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.connect#AfterContactWorkMode": {
+            "type": "enum",
+            "members": {
+                "ON": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ON"
+                    }
+                },
+                "OFF": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "OFF"
+                    }
+                },
+                "ON_DEMAND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ON_DEMAND"
+                    }
+                }
             }
         },
         "com.amazonaws.connect#AfterContactWorkTimeLimit": {
@@ -454,6 +500,20 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The distribution of agents between the instance and its replica(s).</p>"
+            }
+        },
+        "com.amazonaws.connect#AgentContactHandlingConfig": {
+            "type": "structure",
+            "members": {
+                "AfterContactWorkHandling": {
+                    "target": "com.amazonaws.connect#AfterContactWorkHandling",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether after contact work (ACW) is enabled for this contact.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ENABLED</code> – The agent enters ACW when the contact ends.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DISABLED</code> – The agent does not enter ACW when the contact ends. The agent becomes\n    available for the next contact.</p>\n            </li>\n         </ul>\n         <p>This value applies only when the ACW mode of the agent is <code>ON_DEMAND</code> for the channel of the\n   contact. If the mode is <code>ON_DEMAND</code> and this value is not set, the agent does not enter ACW.</p>\n         <p>The <code>AfterContactWorkTimeLimit</code> value of the agent applies to ACW that is enabled for this\n   contact.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Information about how after contact work (ACW) is handled for a contact.</p>"
             }
         },
         "com.amazonaws.connect#AgentContactReference": {
@@ -11064,6 +11124,12 @@
                     "target": "com.amazonaws.connect#VoicemailInfo",
                     "traits": {
                         "smithy.api#documentation": "<p>If one or more voicemails were recorded for the contact, this contains information about the\n   voicemails.</p>"
+                    }
+                },
+                "AgentContactHandlingConfig": {
+                    "target": "com.amazonaws.connect#AgentContactHandlingConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about how after contact work (ACW) is handled for the contact. This value is present only when it\n   was set for the contact.</p>\n         <p>This value reports the setting that was requested for the contact. It does not report whether the agent entered\n   ACW.</p>"
                     }
                 }
             },
@@ -69747,6 +69813,12 @@
                     "target": "com.amazonaws.connect#NullableAdditionalRecipients",
                     "traits": {
                         "smithy.api#documentation": "<p>The additional recipients of an outbound email. Use this field to update the CC email address recipients of a\n   contact. An empty list clears the existing CC recipients.</p>"
+                    }
+                },
+                "AgentContactHandlingConfig": {
+                    "target": "com.amazonaws.connect#AgentContactHandlingConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or\n   disable ACW for a contact that the agent is handling.</p>\n         <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for the channel of the contact. This parameter cannot\n   be updated for external audio contacts.</p>\n         <p>When you include this parameter, you cannot include <code>Name</code>, <code>Description</code>,\n   <code>References</code>, or <code>SegmentAttributes</code> in the same request.</p>\n         <p>Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call\n   <code>UpdateContact</code> through the Connect Customer service-linked role. If you include this parameter in a\n   request made with other credentials, the request fails with <code>InvalidRequestException</code>.</p>"
                     }
                 }
             },

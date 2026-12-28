@@ -79021,6 +79021,30 @@
                         "smithy.api#enumValue": "ml.t2.2xlarge"
                     }
                 },
+                "ML_T3_MEDIUM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ml.t3.medium"
+                    }
+                },
+                "ML_T3_LARGE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ml.t3.large"
+                    }
+                },
+                "ML_T3_XLARGE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ml.t3.xlarge"
+                    }
+                },
+                "ML_T3_2XLARGE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ml.t3.2xlarge"
+                    }
+                },
                 "ML_M4_XLARGE": {
                     "target": "smithy.api#Unit",
                     "traits": {

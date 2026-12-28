@@ -761,6 +761,478 @@
                 "smithy.api#documentation": "Ac3 Settings"
             }
         },
+        "com.amazonaws.medialive#Ac4Bed": {
+            "type": "structure",
+            "members": {
+                "BitstreamMode": {
+                    "target": "com.amazonaws.medialive#Ac4BitstreamMode",
+                    "traits": {
+                        "smithy.api#documentation": "The bitstream mode, which indicates the audio service the program carries, such as a complete main program.",
+                        "smithy.api#jsonName": "bitstreamMode"
+                    }
+                },
+                "CodingMode": {
+                    "target": "com.amazonaws.medialive#Ac4CodingMode",
+                    "traits": {
+                        "smithy.api#documentation": "AC-4 coding mode. Determines the number of output channels.",
+                        "smithy.api#jsonName": "codingMode"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The bed of an AC-4 presentation: the channel-based audio the program is built on. Its coding mode sets the number\nand arrangement of channels, and its bitstream mode indicates the audio service the program carries."
+            }
+        },
+        "com.amazonaws.medialive#Ac4BitstreamMode": {
+            "type": "enum",
+            "members": {
+                "COMPLETE_MAIN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COMPLETE_MAIN"
+                    }
+                },
+                "EMERGENCY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EMERGENCY"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Ac4 Bitstream Mode"
+            }
+        },
+        "com.amazonaws.medialive#Ac4CenterMixLevel": {
+            "type": "enum",
+            "members": {
+                "AUTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO"
+                    }
+                },
+                "LEVEL_0_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_0_0"
+                    }
+                },
+                "LEVEL_MINUS_1_5": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_MINUS_1_5"
+                    }
+                },
+                "LEVEL_MINUS_3_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_MINUS_3_0"
+                    }
+                },
+                "LEVEL_MINUS_4_5": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_MINUS_4_5"
+                    }
+                },
+                "LEVEL_MINUS_6_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_MINUS_6_0"
+                    }
+                },
+                "LEVEL_PLUS_1_5": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_PLUS_1_5"
+                    }
+                },
+                "LEVEL_PLUS_3_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_PLUS_3_0"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Ac4 Center Mix Level"
+            }
+        },
+        "com.amazonaws.medialive#Ac4CodingMode": {
+            "type": "enum",
+            "members": {
+                "CODING_MODE_2_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CODING_MODE_2_0"
+                    }
+                },
+                "CODING_MODE_5_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CODING_MODE_5_1"
+                    }
+                },
+                "CODING_MODE_5_1_4": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CODING_MODE_5_1_4"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Ac4 Coding Mode"
+            }
+        },
+        "com.amazonaws.medialive#Ac4DrcProfile": {
+            "type": "enum",
+            "members": {
+                "AUTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO"
+                    }
+                },
+                "FILM_LIGHT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FILM_LIGHT"
+                    }
+                },
+                "FILM_STANDARD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FILM_STANDARD"
+                    }
+                },
+                "MUSIC_LIGHT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MUSIC_LIGHT"
+                    }
+                },
+                "MUSIC_STANDARD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MUSIC_STANDARD"
+                    }
+                },
+                "NONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NONE"
+                    }
+                },
+                "SPEECH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SPEECH"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Ac4 Drc Profile"
+            }
+        },
+        "com.amazonaws.medialive#Ac4HeightDownmixGain": {
+            "type": "enum",
+            "members": {
+                "AUTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO"
+                    }
+                },
+                "GAIN_0_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GAIN_0_0"
+                    }
+                },
+                "GAIN_MINUS_12_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GAIN_MINUS_12_0"
+                    }
+                },
+                "GAIN_MINUS_1_5": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GAIN_MINUS_1_5"
+                    }
+                },
+                "GAIN_MINUS_3_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GAIN_MINUS_3_0"
+                    }
+                },
+                "GAIN_MINUS_4_5": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GAIN_MINUS_4_5"
+                    }
+                },
+                "GAIN_MINUS_6_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GAIN_MINUS_6_0"
+                    }
+                },
+                "GAIN_MINUS_9_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GAIN_MINUS_9_0"
+                    }
+                },
+                "GAIN_MINUS_INF": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GAIN_MINUS_INF"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Ac4 Height Downmix Gain"
+            }
+        },
+        "com.amazonaws.medialive#Ac4HeightDownmixTarget": {
+            "type": "enum",
+            "members": {
+                "AUTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO"
+                    }
+                },
+                "FRONT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FRONT"
+                    }
+                },
+                "FRONT_AND_SURROUND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FRONT_AND_SURROUND"
+                    }
+                },
+                "SURROUND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SURROUND"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Ac4 Height Downmix Target"
+            }
+        },
+        "com.amazonaws.medialive#Ac4Presentation": {
+            "type": "structure",
+            "members": {
+                "Bed": {
+                    "target": "com.amazonaws.medialive#Ac4Bed",
+                    "traits": {
+                        "smithy.api#documentation": "The bed (channel program) this presentation selects for playback.",
+                        "smithy.api#jsonName": "bed"
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "The presentation name.",
+                        "smithy.api#jsonName": "name"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A single AC-4 presentation: a complete audio program that a playback device renders, built on a bed."
+            }
+        },
+        "com.amazonaws.medialive#Ac4Settings": {
+            "type": "structure",
+            "members": {
+                "Bitrate": {
+                    "target": "com.amazonaws.medialive#__double",
+                    "traits": {
+                        "smithy.api#documentation": "Average bitrate in bits/second. A single bitrate is shared across all presentations and must be valid for each\npresentation's coding mode. Leave blank to use the default bitrate for your configuration.",
+                        "smithy.api#jsonName": "bitrate"
+                    }
+                },
+                "DialogueEnhancementMaxGain": {
+                    "target": "com.amazonaws.medialive#__double",
+                    "traits": {
+                        "smithy.api#documentation": "Maximum gain that a decoder may apply for dialogue enhancement, in dB.",
+                        "smithy.api#jsonName": "dialogueEnhancementMaxGain"
+                    }
+                },
+                "DynamicRangeCompressionFlatPanelTv": {
+                    "target": "com.amazonaws.medialive#Ac4DrcProfile",
+                    "traits": {
+                        "smithy.api#documentation": "Dolby dynamic range compression profile presented to flat-panel-TV playback devices.",
+                        "smithy.api#jsonName": "dynamicRangeCompressionFlatPanelTv"
+                    }
+                },
+                "DynamicRangeCompressionHomeTheater": {
+                    "target": "com.amazonaws.medialive#Ac4DrcProfile",
+                    "traits": {
+                        "smithy.api#documentation": "Dolby dynamic range compression profile presented to home-theater playback devices.",
+                        "smithy.api#jsonName": "dynamicRangeCompressionHomeTheater"
+                    }
+                },
+                "DynamicRangeCompressionPortableHeadphones": {
+                    "target": "com.amazonaws.medialive#Ac4DrcProfile",
+                    "traits": {
+                        "smithy.api#documentation": "Dolby dynamic range compression profile presented to portable-headphone playback devices.",
+                        "smithy.api#jsonName": "dynamicRangeCompressionPortableHeadphones"
+                    }
+                },
+                "DynamicRangeCompressionPortableSpeakers": {
+                    "target": "com.amazonaws.medialive#Ac4DrcProfile",
+                    "traits": {
+                        "smithy.api#documentation": "Dolby dynamic range compression profile presented to portable-speaker playback devices.",
+                        "smithy.api#jsonName": "dynamicRangeCompressionPortableSpeakers"
+                    }
+                },
+                "HeightDownmixGain": {
+                    "target": "com.amazonaws.medialive#Ac4HeightDownmixGain",
+                    "traits": {
+                        "smithy.api#documentation": "Attenuation applied to the height channels when they are folded down, in dB.",
+                        "smithy.api#jsonName": "heightDownmixGain"
+                    }
+                },
+                "HeightDownmixTarget": {
+                    "target": "com.amazonaws.medialive#Ac4HeightDownmixTarget",
+                    "traits": {
+                        "smithy.api#documentation": "Selects which channels the height content is folded into when downmixing.",
+                        "smithy.api#jsonName": "heightDownmixTarget"
+                    }
+                },
+                "LoRoCenterMixLevel": {
+                    "target": "com.amazonaws.medialive#Ac4CenterMixLevel",
+                    "traits": {
+                        "smithy.api#documentation": "Left only/Right only center mix level, in dB.",
+                        "smithy.api#jsonName": "loRoCenterMixLevel"
+                    }
+                },
+                "LoRoSurroundMixLevel": {
+                    "target": "com.amazonaws.medialive#Ac4SurroundMixLevel",
+                    "traits": {
+                        "smithy.api#documentation": "Left only/Right only surround mix level, in dB.",
+                        "smithy.api#jsonName": "loRoSurroundMixLevel"
+                    }
+                },
+                "LtRtCenterMixLevel": {
+                    "target": "com.amazonaws.medialive#Ac4CenterMixLevel",
+                    "traits": {
+                        "smithy.api#documentation": "Left total/Right total center mix level, in dB.",
+                        "smithy.api#jsonName": "ltRtCenterMixLevel"
+                    }
+                },
+                "LtRtSurroundMixLevel": {
+                    "target": "com.amazonaws.medialive#Ac4SurroundMixLevel",
+                    "traits": {
+                        "smithy.api#documentation": "Left total/Right total surround mix level, in dB.",
+                        "smithy.api#jsonName": "ltRtSurroundMixLevel"
+                    }
+                },
+                "Presentations": {
+                    "target": "com.amazonaws.medialive#__listOfAc4Presentation",
+                    "traits": {
+                        "smithy.api#documentation": "The AC-4 presentations. A presentation is the complete audio program that playback devices render; it is built\non a bed, the program's channel-based audio whose coding mode determines the number and arrangement of channels.\nExactly one presentation is supported.",
+                        "smithy.api#jsonName": "presentations"
+                    }
+                },
+                "StereoDownmix": {
+                    "target": "com.amazonaws.medialive#Ac4StereoDownmix",
+                    "traits": {
+                        "smithy.api#documentation": "Preferred stereo downmix mode.",
+                        "smithy.api#jsonName": "stereoDownmix"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Ac4 Settings"
+            }
+        },
+        "com.amazonaws.medialive#Ac4StereoDownmix": {
+            "type": "enum",
+            "members": {
+                "AUTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO"
+                    }
+                },
+                "LO_RO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LO_RO"
+                    }
+                },
+                "LT_RT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LT_RT"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Ac4 Stereo Downmix"
+            }
+        },
+        "com.amazonaws.medialive#Ac4SurroundMixLevel": {
+            "type": "enum",
+            "members": {
+                "AUTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO"
+                    }
+                },
+                "LEVEL_0_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_0_0"
+                    }
+                },
+                "LEVEL_MINUS_1_5": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_MINUS_1_5"
+                    }
+                },
+                "LEVEL_MINUS_3_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_MINUS_3_0"
+                    }
+                },
+                "LEVEL_MINUS_4_5": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_MINUS_4_5"
+                    }
+                },
+                "LEVEL_MINUS_6_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_MINUS_6_0"
+                    }
+                },
+                "LEVEL_MINUS_INF": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEVEL_MINUS_INF"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Ac4 Surround Mix Level"
+            }
+        },
         "com.amazonaws.medialive#AcceptHeader": {
             "type": "enum",
             "members": {
@@ -1181,6 +1653,12 @@
                     "target": "com.amazonaws.medialive#WavSettings",
                     "traits": {
                         "smithy.api#jsonName": "wavSettings"
+                    }
+                },
+                "Ac4Settings": {
+                    "target": "com.amazonaws.medialive#Ac4Settings",
+                    "traits": {
+                        "smithy.api#jsonName": "ac4Settings"
                     }
                 }
             },
@@ -5672,6 +6150,13 @@
                     "traits": {
                         "smithy.api#documentation": "String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.",
                         "smithy.api#jsonName": "nameModifier"
+                    }
+                },
+                "SwitchingSetId": {
+                    "target": "com.amazonaws.medialive#__stringMax256",
+                    "traits": {
+                        "smithy.api#documentation": "Identifies the switching set (alternative encodings of the same content) that this output belongs to. Outputs that share an ID must conform to the CMAF switching set constraints.",
+                        "smithy.api#jsonName": "switchingSetId"
                     }
                 }
             },
@@ -42048,6 +42533,15 @@
             "type": "integer",
             "traits": {
                 "smithy.api#documentation": "Placeholder documentation for __integerMinNegative60Max60"
+            }
+        },
+        "com.amazonaws.medialive#__listOfAc4Presentation": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.medialive#Ac4Presentation"
+            },
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __listOfAc4Presentation"
             }
         },
         "com.amazonaws.medialive#__listOfAdditionalDestinations": {
