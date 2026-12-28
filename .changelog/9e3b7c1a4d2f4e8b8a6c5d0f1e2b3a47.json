@@ -1,0 +1,8 @@
+{
+    "id": "9e3b7c1a-4d2f-4e8b-8a6c-5d0f1e2b3a47",
+    "type": "announcement",
+    "description": "BREAKFIX: UploadObject now reads each multipart part of a Body that implements io.ReaderAt and io.Seeker with ReadAt through an io.SectionReader instead of copying it into a buffer. Parts are read from the Body's current offset, the Body's seek position is no longer moved to the end by the upload, and the Body must support concurrent ReadAt calls.",
+    "modules": [
+        "feature/s3/transfermanager"
+    ]
+}
