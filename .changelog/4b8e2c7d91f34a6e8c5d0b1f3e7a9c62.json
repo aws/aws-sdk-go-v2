@@ -1,0 +1,8 @@
+{
+    "id": "4b8e2c7d-91f3-4a6e-8c5d-0b1f3e7a9c62",
+    "type": "announcement",
+    "description": "BREAKFIX: GetObject now sends IfMatch on its initial HeadObject request. A stale IfMatch value now fails with PreconditionFailed when GetObject is called. Previously it was ignored and the current object was returned.",
+    "modules": [
+        "feature/s3/transfermanager"
+    ]
+}
