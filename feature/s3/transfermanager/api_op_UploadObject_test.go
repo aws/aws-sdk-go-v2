@@ -3,6 +3,7 @@ package transfermanager
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -250,6 +251,58 @@ func TestUploadOrderMultiJustMeetThreshold(t *testing.T) {
 
 	if e, a := "content/type", aws.ToString(cmu.ContentType); e != a {
 		t.Errorf("expect %q, got %q", e, a)
+	}
+}
+
+func TestUploadObjectReuseInput(t *testing.T) {
+	for name, firstErr := range map[string]error{
+		"after success": nil,
+		"after failure": errors.New("create failed"),
+	} {
+		t.Run(name, func(t *testing.T) {
+			c, _, _ := s3testing.NewUploadLoggingClient(nil)
+			mgr := New(c, func(o *Options) {
+				o.PartSizeBytes = 4
+				o.MultipartUploadThreshold = 8
+				o.Concurrency = 1 // Record the parts in order.
+			})
+			const data = "abcdefghij"
+			// Keep this on the buffered path even if ReaderAt is handled separately.
+			body := struct{ io.ReadSeeker }{strings.NewReader(data)}
+			input := &UploadObjectInput{Bucket: aws.String("Bucket"), Key: aws.String("Key"), Body: body}
+
+			var uploaded bytes.Buffer
+			c.UploadPartFn = func(_ context.Context, _ *s3testing.TransferManagerLoggingClient, part *s3.UploadPartInput) (*s3.UploadPartOutput, error) {
+				_, err := uploaded.ReadFrom(part.Body)
+				return &s3.UploadPartOutput{ETag: aws.String("etag")}, err
+			}
+			if firstErr != nil {
+				c.CreateMultipartUploadFn = func(*s3testing.TransferManagerLoggingClient, *s3.CreateMultipartUploadInput) (*s3.CreateMultipartUploadOutput, error) {
+					return nil, firstErr
+				}
+			}
+			if _, err := mgr.UploadObject(context.Background(), input); !errors.Is(err, firstErr) {
+				t.Fatalf("first upload: got error %v, want %v", err, firstErr)
+			}
+			if input.Body != body {
+				t.Error("UploadObject replaced the caller's Body")
+			}
+			if got := uploaded.String(); firstErr == nil && got != data {
+				t.Errorf("first upload: got %q, want %q", got, data)
+			}
+
+			if _, err := body.Seek(0, io.SeekStart); err != nil {
+				t.Fatal(err)
+			}
+			c.CreateMultipartUploadFn = nil
+			uploaded.Reset()
+			if _, err := mgr.UploadObject(context.Background(), input); err != nil {
+				t.Fatal(err)
+			}
+			if got := uploaded.String(); got != data {
+				t.Errorf("second upload: got %q, want %q", got, data)
+			}
+		})
 	}
 }
 
