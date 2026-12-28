@@ -11,6 +11,7 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager/types"
+	"github.com/aws/aws-sdk-go-v2/service/s3"
 )
 
 func TestInteg_GetObject(t *testing.T) {
@@ -149,5 +150,76 @@ func TestInteg_GetObject_ZeroLengthRead(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			testGetObjectZeroLengthRead(t, setupMetadata.Buckets.Source.Name, c)
 		})
+	}
+}
+
+// TestInteg_GetObject_IfMatch verifies against S3 that GetObject sends the
+// caller's IfMatch on its initial HeadObject request in both parts and ranges
+// modes (#3729). A stale value must fail with PreconditionFailed before the
+// transfer starts, and the object's current ETag must still download.
+func TestInteg_GetObject_IfMatch(t *testing.T) {
+	const staleETag = `"00000000000000000000000000000000"`
+
+	modes := map[string][]func(*Options){
+		"parts": nil,
+		"ranges": {
+			func(o *Options) { o.GetObjectType = types.GetObjectRanges },
+		},
+	}
+	bodies := map[string][]byte{
+		"small": []byte("hello world"),
+		"large": largeObjectBuf,
+	}
+
+	for modeName, optFns := range modes {
+		for bodyName, body := range bodies {
+			t.Run(modeName+" "+bodyName, func(t *testing.T) {
+				ctx := context.Background()
+				bucket := setupMetadata.Buckets.Source.Name
+				key := UniqueID()
+
+				put, err := s3Client.PutObject(ctx, &s3.PutObjectInput{
+					Bucket: aws.String(bucket),
+					Key:    aws.String(key),
+					Body:   bytes.NewReader(body),
+				})
+				if err != nil {
+					t.Fatalf("PutObject: %v", err)
+				}
+
+				t.Run("stale", func(t *testing.T) {
+					out, err := s3TransferManagerClient.GetObject(ctx, &GetObjectInput{
+						Bucket:  aws.String(bucket),
+						Key:     aws.String(key),
+						IfMatch: aws.String(staleETag),
+					}, optFns...)
+					if err == nil {
+						io.Copy(io.Discard, out.Body)
+						t.Fatalf("expect PreconditionFailed, got none")
+					}
+					if e, a := "PreconditionFailed", err.Error(); !strings.Contains(a, e) {
+						t.Fatalf("expect error to contain %v, got %v", e, a)
+					}
+				})
+
+				t.Run("current", func(t *testing.T) {
+					out, err := s3TransferManagerClient.GetObject(ctx, &GetObjectInput{
+						Bucket:  aws.String(bucket),
+						Key:     aws.String(key),
+						IfMatch: put.ETag,
+					}, optFns...)
+					if err != nil {
+						t.Fatalf("expect no error, got %v", err)
+					}
+					got, err := io.ReadAll(out.Body)
+					if err != nil {
+						t.Fatalf("read GetObject body: %v", err)
+					}
+					if !bytes.Equal(body, got) {
+						t.Errorf("expect %d bytes of uploaded content, got %d bytes", len(body), len(got))
+					}
+				})
+			})
+		}
 	}
 }

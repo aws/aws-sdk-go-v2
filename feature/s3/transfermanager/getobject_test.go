@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/base64"
+	"errors"
 	"fmt"
 	"io"
 	"reflect"
@@ -19,6 +20,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager/types"
 	"github.com/aws/aws-sdk-go-v2/internal/awstesting"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
+	"github.com/aws/smithy-go"
 )
 
 var etag string = "myetag"
@@ -619,6 +621,7 @@ func TestGetObject_HeadObjectForwardsRequiredFields(t *testing.T) {
 				ExpectedBucketOwner:  aws.String("123456789012"),
 				RequestPayer:         "requester",
 				VersionID:            aws.String("version-abc"),
+				IfMatch:              aws.String(etag),
 				IfModifiedSince:      &modifiedSince,
 				IfUnmodifiedSince:    &unmodifiedSince,
 			}
@@ -663,11 +666,108 @@ func TestGetObject_HeadObjectForwardsRequiredFields(t *testing.T) {
 			}
 
 			// Conditional request fields
+			if e, a := etag, aws.ToString(headInput.IfMatch); e != a {
+				t.Errorf("HeadObject IfMatch: expected %q, got %q", e, a)
+			}
 			if headInput.IfModifiedSince == nil || !headInput.IfModifiedSince.Equal(modifiedSince) {
 				t.Errorf("HeadObject IfModifiedSince: expected %v, got %v", modifiedSince, headInput.IfModifiedSince)
 			}
 			if headInput.IfUnmodifiedSince == nil || !headInput.IfUnmodifiedSince.Equal(unmodifiedSince) {
 				t.Errorf("HeadObject IfUnmodifiedSince: expected %v, got %v", unmodifiedSince, headInput.IfUnmodifiedSince)
+			}
+		})
+	}
+}
+
+// ifMatchClient answers HeadObject and GetObject like S3 does for an object
+// whose current ETag is etag: a request whose IfMatch names another ETag fails
+// with PreconditionFailed.
+type ifMatchClient struct {
+	*s3testing.TransferManagerLoggingClient
+}
+
+func preconditionFailed(ifMatch *string) error {
+	if ifMatch != nil && aws.ToString(ifMatch) != etag {
+		return &smithy.GenericAPIError{Code: "PreconditionFailed", Message: "At least one of the pre-conditions you specified did not hold"}
+	}
+	return nil
+}
+
+func (c *ifMatchClient) HeadObject(ctx context.Context, params *s3.HeadObjectInput, optFns ...func(*s3.Options)) (*s3.HeadObjectOutput, error) {
+	if err := preconditionFailed(params.IfMatch); err != nil {
+		return nil, err
+	}
+	return c.TransferManagerLoggingClient.HeadObject(ctx, params, optFns...)
+}
+
+func (c *ifMatchClient) GetObject(ctx context.Context, params *s3.GetObjectInput, optFns ...func(*s3.Options)) (*s3.GetObjectOutput, error) {
+	if err := preconditionFailed(params.IfMatch); err != nil {
+		return nil, err
+	}
+	return c.TransferManagerLoggingClient.GetObject(ctx, params, optFns...)
+}
+
+func TestGetObject_IfMatch(t *testing.T) {
+	cases := map[string]struct {
+		getObjectType types.GetObjectType
+		ifMatch       string
+		expectErr     bool
+	}{
+		"GetObjectParts, ETag differs": {
+			getObjectType: types.GetObjectParts,
+			ifMatch:       "oldetag",
+			expectErr:     true,
+		},
+		"GetObjectRanges, ETag differs": {
+			getObjectType: types.GetObjectRanges,
+			ifMatch:       "oldetag",
+			expectErr:     true,
+		},
+		"GetObjectParts, ETag matches": {
+			getObjectType: types.GetObjectParts,
+			ifMatch:       etag,
+		},
+		"GetObjectRanges, ETag matches": {
+			getObjectType: types.GetObjectRanges,
+			ifMatch:       etag,
+		},
+	}
+
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			s3Client, _, _, _, _, _ := s3testing.NewDownloadClient()
+			s3Client.Data = buf2MB
+			s3Client.GetObjectFn = s3testing.RangeGetObjectFn
+			if c.getObjectType == types.GetObjectParts {
+				s3Client.PartsCount = 3
+				s3Client.GetObjectFn = s3testing.PartGetObjectFn
+			}
+
+			mgr := New(&ifMatchClient{s3Client}, func(o *Options) {
+				o.GetObjectType = c.getObjectType
+			})
+
+			out, err := mgr.GetObject(context.Background(), &GetObjectInput{
+				Bucket:  aws.String("bucket"),
+				Key:     aws.String("key"),
+				IfMatch: aws.String(c.ifMatch),
+			})
+			if err == nil {
+				_, err = io.ReadAll(out.Body)
+			}
+
+			if !c.expectErr {
+				if err != nil {
+					t.Fatalf("expected no error, got %v", err)
+				}
+				return
+			}
+			var apiErr smithy.APIError
+			if !errors.As(err, &apiErr) {
+				t.Fatalf("expected a PreconditionFailed error, got %v", err)
+			}
+			if e, a := "PreconditionFailed", apiErr.ErrorCode(); e != a {
+				t.Errorf("expected error code %q, got %q", e, a)
 			}
 		})
 	}
