@@ -1,0 +1,8 @@
+{
+    "id": "5d2a8f3c-6e1b-4a7d-9c0e-2f4b6a8d1c37",
+    "type": "announcement",
+    "description": "BREAKFIX: UploadObject no longer replaces UploadObjectInput.Body during multipart uploads. Rewinding the original Body and reusing the input now uploads the full payload again. Previously a reused input could upload an empty object or extra bytes, and code that read the replaced Body after the call no longer sees the read-ahead bytes.",
+    "modules": [
+        "feature/s3/transfermanager"
+    ]
+}
