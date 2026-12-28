@@ -1,0 +1,8 @@
+{
+    "id": "2a4053ab-79a2-4c45-b881-ca3f9a9d572e",
+    "type": "feature",
+    "description": "This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile.",
+    "modules": [
+        "service/mediaconvert"
+    ]
+}

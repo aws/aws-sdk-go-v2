@@ -1,0 +1,7 @@
+POST /service/KiroControlPlaneQDeveloperService/operation/BatchDescribeGroups
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿hgroupIdsŸj__Member__j__Member__ÿjprofileArnn__ProfileArn__ÿ

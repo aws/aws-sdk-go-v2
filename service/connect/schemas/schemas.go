@@ -475,12 +475,15 @@ var ejQBO,
 	e0c6u,
 	ezSWp, eulgY,
 	edGgv, eqN4k, eOAiM,
-	eKQlB, eIePU,
+	eKQlB, e4Hil, eIePU,
 	e1IXp, elP11, eaSyg, eMaP1,
 	eoCxL, eyWLr,
+	ePnZN, eQvIj, eLdNb,
+	ed3St, eg0X3, eSWTM, e3NFM,
 	eQHiM,
 	eyuEP, eQPsn, eL1e8,
 	eOcfk, eEsaM,
+	eHuz3, e6kRX,
 	eSi2d, eQlht, eMJLg, eXMwN, eMamc, eT46m, eEqq9, ewYdc,
 	eY1Xn, etdQc,
 	ehFu0, eg0PM,
@@ -781,7 +784,7 @@ var ejQBO,
 	eMn01, ewzrP, eLfvT,
 	eaPAp, eWqhw, eA3eX, earmf, e2HES,
 	eSrVf, eQNdZ,
-	ezwvF, eWtp8, eEeQg, eI8UM, eyCqc, eBW6p, e90aE, eM7vv, erdvG, eku4q, e4jqQ, eL5fI, evrJO, e2EDR, exuyw, ealsy, ePuPT, e9O6m, eO2gq, e6Hhn, e0WNm, e41tc, egGnE, eQzAR, eRPa9, eCkE3, ehFTt, e4w2i, eGzxL, eKran, eOD6Z, eQSiA, eI4ja, eZmve, eY4YT, eTe3U, eNhWU, e34nD, e43Lh, eblcX, ekicS, eoTv5, efI4K, ersYL, e6nDB, eo9yO, ecH72, eW6xG, eCalE, eg6k2, eYfl0, e4Yu8,
+	ezwvF, eWtp8, eEeQg, eI8UM, eyCqc, eBW6p, e90aE, eM7vv, erdvG, eku4q, e4jqQ, eL5fI, evrJO, e2EDR, exuyw, ealsy, ePuPT, e9O6m, eO2gq, e6Hhn, e0WNm, e41tc, egGnE, eQzAR, eRPa9, eCkE3, ehFTt, e4w2i, eGzxL, eKran, eOD6Z, eQSiA, eI4ja, eZmve, eY4YT, eTe3U, eNhWU, e34nD, e43Lh, eblcX, ekicS, eoTv5, efI4K, ersYL, e6nDB, eo9yO, ecH72, eW6xG, eCalE, eg6k2, eYfl0, e4Yu8, e6jrq,
 	eC9ob, eddnz,
 	ePWrh, eaCHw, eM8vL, eg6oe, eq1Cw, eXgkc, e0XBG,
 	eRZ8r, eNkxy, eFRLl,
@@ -2967,7 +2970,7 @@ var ejQBO,
 	el9yr,
 	eOV0u, eSwvM, eicVn, eBD1q, euI4K,
 	efWrA,
-	e4U01, ez1PJ, ed9ov, edI0d, eTkGY, e7GCU, eSaP3, eHxL0, eDTUL, eQq0I, eWw10, eRD0o,
+	e4U01, ez1PJ, ed9ov, edI0d, eTkGY, e7GCU, eSaP3, eHxL0, eDTUL, eQq0I, eWw10, eRD0o, e7ZSN,
 	e49dQ,
 	egt2v, ebVV2, e5Lqt, eyLOQ, eqMEs, eG543,
 	esg1o,
@@ -3492,9 +3495,12 @@ var idGgv = n("AdditionalEmailRecipients")
 var iKQlB = n("AfterContactWorkConfig")
 var i1IXp = n("AfterContactWorkConfigPerChannel")
 var ioCxL = n("AfterContactWorkConfigs")
+var iPnZN = n("AfterContactWorkHandling")
+var id3St = n("AfterContactWorkMode")
 var iQHiM = n("AfterContactWorkTimeLimit")
 var iyuEP = n("AgentAvailabilityTimer")
 var iOcfk = n("AgentConfig")
+var iHuz3 = n("AgentContactHandlingConfig")
 var iSi2d = n("AgentContactReference")
 var iY1Xn = n("AgentContactReferenceList")
 var ihFu0 = n("AgentFirst")
@@ -7407,11 +7413,14 @@ var mdD25 = l(&sQSWf)
 var mi7lp = lh(&hi7lp, &sfodP, &sYISj, &sHHz6, &s8X2o, &shsg9, &s2KTt, &s7LUq, &sJnlf, &smXDl, &sfm2c, &sRFsN, &s1WLx)
 var mzSWp = l(&sulgY)
 var mdGgv = l(&sqN4k, &sOAiM)
-var mKQlB = l(&sIePU)
+var mKQlB = l(&s4Hil, &sIePU)
 var m1IXp = l(&slP11, &saSyg, &sMaP1)
 var moCxL = l(&syWLr)
+var mPnZN = l(&sQvIj, &sLdNb)
+var md3St = l(&sg0X3, &sSWTM, &s3NFM)
 var myuEP = l(&sQPsn, &sL1e8)
 var mOcfk = l(&sEsaM)
+var mHuz3 = l(&s6kRX)
 var mSi2d = l(&sQlht, &sMJLg, &sXMwN, &sMamc, &sT46m, &sEqq9, &swYdc)
 var mY1Xn = l(&stdQc)
 var mhFu0 = l(&sg0PM)
@@ -7632,7 +7641,7 @@ var mJJDP = l(&sCTI3, &s5H6Y)
 var mMn01 = l(&swzrP, &sLfvT)
 var maPAp = l(&sWqhw, &sA3eX, &sarmf, &s2HES)
 var mSrVf = l(&sQNdZ)
-var mzwvF = lh(&hzwvF, &sWtp8, &sEeQg, &sI8UM, &syCqc, &sBW6p, &s90aE, &sM7vv, &srdvG, &sku4q, &s4jqQ, &sL5fI, &svrJO, &s2EDR, &sxuyw, &salsy, &sPuPT, &s9O6m, &sO2gq, &s6Hhn, &s0WNm, &s41tc, &sgGnE, &sQzAR, &sRPa9, &sCkE3, &shFTt, &s4w2i, &sGzxL, &sKran, &sOD6Z, &sQSiA, &sI4ja, &sZmve, &sY4YT, &sTe3U, &sNhWU, &s34nD, &s43Lh, &sblcX, &skicS, &soTv5, &sfI4K, &srsYL, &s6nDB, &so9yO, &scH72, &sW6xG, &sCalE, &sg6k2, &sYfl0, &s4Yu8)
+var mzwvF = lh(&hzwvF, &sWtp8, &sEeQg, &sI8UM, &syCqc, &sBW6p, &s90aE, &sM7vv, &srdvG, &sku4q, &s4jqQ, &sL5fI, &svrJO, &s2EDR, &sxuyw, &salsy, &sPuPT, &s9O6m, &sO2gq, &s6Hhn, &s0WNm, &s41tc, &sgGnE, &sQzAR, &sRPa9, &sCkE3, &shFTt, &s4w2i, &sGzxL, &sKran, &sOD6Z, &sQSiA, &sI4ja, &sZmve, &sY4YT, &sTe3U, &sNhWU, &s34nD, &s43Lh, &sblcX, &skicS, &soTv5, &sfI4K, &srsYL, &s6nDB, &so9yO, &scH72, &sW6xG, &sCalE, &sg6k2, &sYfl0, &s4Yu8, &s6jrq)
 var mC9ob = l(&sddnz)
 var mPWrh = l(&saCHw, &sM8vL, &sg6oe, &sq1Cw, &sXgkc, &s0XBG)
 var mRZ8r = l(&sNkxy, &sFRLl)
@@ -9316,7 +9325,7 @@ var m4P2Z = l(&s50mz, &spxcA, &sNoih, &shoeo, &shMzT, &sEbSh)
 var mlIEK = l(&sd2We, &sPxaR, &szrcd, &saw7k)
 var mri7k = l(&s8Jwa, &sHFm0, &sG9yJ, &spGtM, &sWmVX)
 var mOV0u = l(&sSwvM, &sicVn, &sBD1q, &suI4K)
-var m4U01 = lh(&h4U01, &sz1PJ, &sd9ov, &sdI0d, &sTkGY, &s7GCU, &sSaP3, &sHxL0, &sDTUL, &sQq0I, &sWw10, &sRD0o)
+var m4U01 = lh(&h4U01, &sz1PJ, &sd9ov, &sdI0d, &sTkGY, &s7GCU, &sSaP3, &sHxL0, &sDTUL, &sQq0I, &sWw10, &sRD0o, &s7ZSN)
 var mgt2v = l(&sbVV2, &s5Lqt, &syLOQ, &sqMEs, &sG543)
 var mNgd9 = l(&sH1qf, &s2N2g, &sUsLQ)
 var mtSdU = l(&sl1Vg, &s13pb, &ss4rv)
@@ -9432,13 +9441,18 @@ var hMJgv = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 9, 7, 0, 0, 0, 1, 0, 5, 0, 0, 6, 2, 0, 0, 11, 0, 4, 0, 0, 0, 0, 0, 0,
 	3, 10, 0, 0, 0, 0, 8, 0,
 }}
-var hzwvF = smithy.MemberHash{Seed: 123386, Slots: []uint16{
-	0, 0, 0, 0, 47, 0, 0, 0, 39, 0, 0, 0, 27, 20, 37, 0, 29, 48, 0, 0, 0, 51, 0, 12,
-	0, 19, 0, 7, 0, 23, 34, 35, 0, 49, 18, 0, 0, 0, 0, 0, 24, 0, 0, 0, 46, 0, 0, 0,
-	0, 17, 9, 0, 31, 0, 8, 0, 45, 13, 0, 0, 22, 15, 44, 0, 0, 42, 0, 0, 43, 0, 4, 0,
-	0, 0, 0, 10, 0, 0, 0, 14, 0, 41, 30, 0, 0, 33, 25, 0, 0, 0, 0, 0, 1, 0, 11, 0,
-	0, 0, 36, 28, 0, 0, 32, 0, 0, 40, 0, 0, 0, 5, 26, 0, 3, 21, 50, 0, 38, 0, 0, 0,
-	0, 0, 0, 0, 0, 2, 16, 6,
+var hzwvF = smithy.MemberHash{Seed: 165, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 43, 0, 0, 34,
+	19, 0, 0, 14, 0, 0, 0, 0, 39, 0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	35, 0, 46, 0, 25, 51, 30, 0, 0, 0, 0, 8, 0, 0, 47, 0, 0, 0, 0, 41, 0, 0, 0, 0,
+	0, 0, 0, 0, 3, 0, 5, 0, 2, 0, 0, 0, 11, 0, 0, 12, 0, 36, 0, 37, 48, 0, 0, 0,
+	0, 17, 0, 0, 0, 0, 0, 0, 0, 27, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22,
+	0, 0, 0, 0, 0, 0, 0, 0, 40, 26, 0, 0, 21, 0, 0, 0, 0, 0, 23, 29, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 4, 0, 0, 1, 0, 0, 0, 0, 38, 0, 0, 0,
+	0, 42, 0, 0, 0, 0, 0, 0, 0, 45, 10, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50,
+	7, 0, 0, 0, 0, 0, 28, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 33, 0, 0, 0, 44, 0,
+	0, 0, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 49, 52, 0, 0, 0, 0,
 }}
 var hBSbT = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 2, 3, 0, 0, 6, 0, 11, 12, 0, 0, 0, 10, 5, 9, 1, 4, 0, 14, 8, 0, 0,
@@ -10021,7 +10035,7 @@ var hEUEl = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 0, 0, 0, 0, 2, 9,
 }}
 var h4U01 = smithy.MemberHash{Seed: 5, Slots: []uint16{
-	0, 0, 0, 0, 3, 0, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 9, 2, 11, 0, 5, 8,
+	0, 0, 12, 0, 3, 0, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 9, 2, 11, 0, 5, 8,
 	7, 1, 0, 0, 6, 0, 0, 0,
 }}
 var hDpP0 = smithy.MemberHash{Seed: 166, Slots: []uint16{
@@ -10502,6 +10516,7 @@ var sdGgv = s(&idGgv, &mdGgv, nil, kT, &edGgv)
 var sqN4k = f("ToList", &i1SbP, &m1SbP, nil, kL, &eqN4k)
 var sOAiM = f("CcList", &i1SbP, &m1SbP, nil, kL, &eOAiM)
 var sKQlB = s(&iKQlB, &mKQlB, nil, kT, &eKQlB)
+var s4Hil = f("AfterContactWorkMode", &id3St, &md3St, nil, ke, &e4Hil)
 var sIePU = f("AfterContactWorkTimeLimit", &iQHiM, nil, nil, ki, &eIePU)
 var s1IXp = s(&i1IXp, &m1IXp, nil, kT, &e1IXp)
 var slP11 = f("Channel", &imc8J, &mmc8J, nil, ke, &elP11)
@@ -10509,12 +10524,21 @@ var saSyg = f("AfterContactWorkConfig", &iKQlB, &mKQlB, nil, kT, &eaSyg)
 var sMaP1 = f("AgentFirstCallbackAfterContactWorkConfig", &iKQlB, &mKQlB, nil, kT, &eMaP1)
 var soCxL = s(&ioCxL, &moCxL, nil, kL, &eoCxL)
 var syWLr = f("member", &i1IXp, &m1IXp, nil, kT, &eyWLr)
+var sPnZN = s(&iPnZN, &mPnZN, nil, ke, &ePnZN)
+var sQvIj = f("ENABLED", &pUnit, nil, nil, kT, &eQvIj)
+var sLdNb = f("DISABLED", &pUnit, nil, nil, kT, &eLdNb)
+var sd3St = s(&id3St, &md3St, nil, ke, &ed3St)
+var sg0X3 = f("ON", &pUnit, nil, nil, kT, &eg0X3)
+var sSWTM = f("OFF", &pUnit, nil, nil, kT, &eSWTM)
+var s3NFM = f("ON_DEMAND", &pUnit, nil, nil, kT, &e3NFM)
 var sQHiM = s(&iQHiM, nil, nil, ki, &eQHiM)
 var syuEP = s(&iyuEP, &myuEP, nil, ke, &eyuEP)
 var sQPsn = f("TIME_SINCE_LAST_ACTIVITY", &pUnit, nil, nil, kT, &eQPsn)
 var sL1e8 = f("TIME_SINCE_LAST_INBOUND", &pUnit, nil, nil, kT, &eL1e8)
 var sOcfk = s(&iOcfk, &mOcfk, nil, kT, &eOcfk)
 var sEsaM = f("Distributions", &i3bUJ, &m3bUJ, nil, kL, &eEsaM)
+var sHuz3 = s(&iHuz3, &mHuz3, nil, kT, &eHuz3)
+var s6kRX = f("AfterContactWorkHandling", &iPnZN, &mPnZN, nil, ke, &e6kRX)
 var sSi2d = s(&iSi2d, &mSi2d, nil, kT, &eSi2d)
 var sQlht = f("ContactId", &iHdif, nil, nil, ks, &eQlht)
 var sMJLg = f("Channel", &imc8J, &mmc8J, nil, ke, &eMJLg)
@@ -11462,6 +11486,7 @@ var sCalE = f("NextContacts", &iugjV, &mugjV, nil, kL, &eCalE)
 var sg6k2 = f("GlobalResiliencyMetadata", &iP2Lg, &mP2Lg, nil, kT, &eg6k2)
 var sYfl0 = f("ContactLens", &i30kd, &m30kd, nil, kT, &eYfl0)
 var s4Yu8 = f("VoicemailInfo", &i12J9, &m12J9, nil, kT, &e4Yu8)
+var s6jrq = f("AgentContactHandlingConfig", &iHuz3, &mHuz3, nil, kT, &e6jrq)
 var sC9ob = s(&iC9ob, &mC9ob, nil, kT, &eC9ob)
 var sddnz = f("Transcript", &ibYlq, &mbYlq, nil, kT, &eddnz)
 var sPWrh = s(&iPWrh, &mPWrh, nil, kT, &ePWrh)
@@ -19268,6 +19293,7 @@ var sDTUL = f("UserInfo", &intWJ, &mntWJ, nil, kT, &eDTUL)
 var sQq0I = f("CustomerEndpoint", &ii5Yq, &mi5Yq, nil, kT, &eQq0I)
 var sWw10 = f("SystemEndpoint", &ii5Yq, &mi5Yq, nil, kT, &eWw10)
 var sRD0o = f("AdditionalRecipients", &iB0QW, &mB0QW, nil, kT, &eRD0o)
+var s7ZSN = f("AgentContactHandlingConfig", &iHuz3, &mHuz3, nil, kT, &e7ZSN)
 var s49dQ = s(&i49dQ, nil, nil, kT, &e49dQ)
 var sgt2v = s(&igt2v, &mgt2v, nil, kT, &egt2v)
 var sbVV2 = f("InstanceId", &iIBhK, nil, &t436, ks, &ebVV2)
@@ -20605,6 +20631,7 @@ var AdditionalEmailRecipients_ToList = &sqN4k
 var AdditionalEmailRecipients_CcList = &sOAiM
 
 var AfterContactWorkConfig = &sKQlB
+var AfterContactWorkConfig_AfterContactWorkMode = &s4Hil
 var AfterContactWorkConfig_AfterContactWorkTimeLimit = &sIePU
 
 var AfterContactWorkConfigPerChannel = &s1IXp
@@ -20615,6 +20642,15 @@ var AfterContactWorkConfigPerChannel_AgentFirstCallbackAfterContactWorkConfig = 
 var _AfterContactWorkConfigs = &soCxL
 var _AfterContactWorkConfigs_member = &syWLr
 
+var AfterContactWorkHandling = &sPnZN
+var AfterContactWorkHandling_ENABLED = &sQvIj
+var AfterContactWorkHandling_DISABLED = &sLdNb
+
+var AfterContactWorkMode = &sd3St
+var AfterContactWorkMode_ON = &sg0X3
+var AfterContactWorkMode_OFF = &sSWTM
+var AfterContactWorkMode_ON_DEMAND = &s3NFM
+
 var _AfterContactWorkTimeLimit = &sQHiM
 
 var AgentAvailabilityTimer = &syuEP
@@ -20623,6 +20659,9 @@ var AgentAvailabilityTimer_TIME_SINCE_LAST_INBOUND = &sL1e8
 
 var AgentConfig = &sOcfk
 var AgentConfig_Distributions = &sEsaM
+
+var AgentContactHandlingConfig = &sHuz3
+var AgentContactHandlingConfig_AfterContactWorkHandling = &s6kRX
 
 var AgentContactReference = &sSi2d
 var AgentContactReference_ContactId = &sQlht
@@ -21871,6 +21910,7 @@ var Contact_NextContacts = &sCalE
 var Contact_GlobalResiliencyMetadata = &sg6k2
 var Contact_ContactLens = &sYfl0
 var Contact_VoicemailInfo = &s4Yu8
+var Contact_AgentContactHandlingConfig = &s6jrq
 
 var ContactAnalysis = &sC9ob
 var ContactAnalysis_Transcript = &sddnz
@@ -31863,6 +31903,7 @@ var UpdateContactRequest_UserInfo = &sDTUL
 var UpdateContactRequest_CustomerEndpoint = &sQq0I
 var UpdateContactRequest_SystemEndpoint = &sWw10
 var UpdateContactRequest_AdditionalRecipients = &sRD0o
+var UpdateContactRequest_AgentContactHandlingConfig = &s7ZSN
 
 var UpdateContactResponse = &s49dQ
 

@@ -6257,19 +6257,23 @@ func TestCheckResponseSnapshot_CreateUser(t *testing.T) {
 			{
 				Channel: types.Channel("VOICE"),
 				AfterContactWorkConfig: &types.AfterContactWorkConfig{
-					AfterContactWorkTimeLimit: 1,
+					AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+					AfterContactWorkTimeLimit: ptr.Int32(1),
 				},
 				AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-					AfterContactWorkTimeLimit: 1,
+					AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+					AfterContactWorkTimeLimit: ptr.Int32(1),
 				},
 			},
 			{
 				Channel: types.Channel("VOICE"),
 				AfterContactWorkConfig: &types.AfterContactWorkConfig{
-					AfterContactWorkTimeLimit: 1,
+					AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+					AfterContactWorkTimeLimit: ptr.Int32(1),
 				},
 				AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-					AfterContactWorkTimeLimit: 1,
+					AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+					AfterContactWorkTimeLimit: ptr.Int32(1),
 				},
 			},
 		},
@@ -9993,6 +9997,9 @@ func TestCheckResponseSnapshot_DescribeContact(t *testing.T) {
 			VoicemailInfo: &types.VoicemailInfo{
 				NumberOfVoicemails: ptr.Int32(1),
 			},
+			AgentContactHandlingConfig: &types.AgentContactHandlingConfig{
+				AfterContactWorkHandling: types.AfterContactWorkHandling("ENABLED"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeContact.response")
@@ -13715,19 +13722,23 @@ func TestCheckResponseSnapshot_DescribeUser(t *testing.T) {
 				{
 					Channel: types.Channel("VOICE"),
 					AfterContactWorkConfig: &types.AfterContactWorkConfig{
-						AfterContactWorkTimeLimit: 1,
+						AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+						AfterContactWorkTimeLimit: ptr.Int32(1),
 					},
 					AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-						AfterContactWorkTimeLimit: 1,
+						AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+						AfterContactWorkTimeLimit: ptr.Int32(1),
 					},
 				},
 				{
 					Channel: types.Channel("VOICE"),
 					AfterContactWorkConfig: &types.AfterContactWorkConfig{
-						AfterContactWorkTimeLimit: 1,
+						AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+						AfterContactWorkTimeLimit: ptr.Int32(1),
 					},
 					AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-						AfterContactWorkTimeLimit: 1,
+						AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+						AfterContactWorkTimeLimit: ptr.Int32(1),
 					},
 				},
 			},
@@ -27856,19 +27867,23 @@ func TestCheckResponseSnapshot_SearchUsers(t *testing.T) {
 					{
 						Channel: types.Channel("VOICE"),
 						AfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 						AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 					},
 					{
 						Channel: types.Channel("VOICE"),
 						AfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 						AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 					},
 				},
@@ -27946,19 +27961,23 @@ func TestCheckResponseSnapshot_SearchUsers(t *testing.T) {
 					{
 						Channel: types.Channel("VOICE"),
 						AfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 						AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 					},
 					{
 						Channel: types.Channel("VOICE"),
 						AfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 						AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 					},
 				},
@@ -31854,6 +31873,9 @@ func TestCheckResponseSnapshot_UpdateContact(t *testing.T) {
 				},
 			},
 		},
+		AgentContactHandlingConfig: &types.AgentContactHandlingConfig{
+			AfterContactWorkHandling: types.AfterContactWorkHandling("ENABLED"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -35163,19 +35185,23 @@ func TestCheckResponseSnapshot_UpdateUserConfig(t *testing.T) {
 			{
 				Channel: types.Channel("VOICE"),
 				AfterContactWorkConfig: &types.AfterContactWorkConfig{
-					AfterContactWorkTimeLimit: 1,
+					AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+					AfterContactWorkTimeLimit: ptr.Int32(1),
 				},
 				AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-					AfterContactWorkTimeLimit: 1,
+					AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+					AfterContactWorkTimeLimit: ptr.Int32(1),
 				},
 			},
 			{
 				Channel: types.Channel("VOICE"),
 				AfterContactWorkConfig: &types.AfterContactWorkConfig{
-					AfterContactWorkTimeLimit: 1,
+					AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+					AfterContactWorkTimeLimit: ptr.Int32(1),
 				},
 				AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-					AfterContactWorkTimeLimit: 1,
+					AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+					AfterContactWorkTimeLimit: ptr.Int32(1),
 				},
 			},
 		},

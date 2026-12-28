@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/ModifyWorkspaceIamProperties
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿rPropertiesToDeleteŸvWORKSPACE_IAM_ROLE_ARNvWORKSPACE_IAM_ROLE_ARNÿjResourceIdn__ResourceId__sWorkspaceIamRoleArnw__WorkspaceIamRoleArn__ÿ

@@ -113,6 +113,7 @@
         "api_op_ModifyStreamingProperties.go",
         "api_op_ModifyWorkspaceAccessProperties.go",
         "api_op_ModifyWorkspaceCreationProperties.go",
+        "api_op_ModifyWorkspaceIamProperties.go",
         "api_op_ModifyWorkspaceProperties.go",
         "api_op_ModifyWorkspaceState.go",
         "api_op_RebootWorkspaces.go",

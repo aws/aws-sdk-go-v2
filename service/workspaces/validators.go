@@ -1690,6 +1690,26 @@ func (m *validateOpModifyWorkspaceCreationProperties) HandleInitialize(ctx conte
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpModifyWorkspaceIamProperties struct {
+}
+
+func (*validateOpModifyWorkspaceIamProperties) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpModifyWorkspaceIamProperties) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ModifyWorkspaceIamPropertiesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpModifyWorkspaceIamPropertiesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpModifyWorkspaceProperties struct {
 }
 
@@ -2444,6 +2464,10 @@ func addOpModifyWorkspaceAccessPropertiesValidationMiddleware(stack *middleware.
 
 func addOpModifyWorkspaceCreationPropertiesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpModifyWorkspaceCreationProperties{}, middleware.After)
+}
+
+func addOpModifyWorkspaceIamPropertiesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpModifyWorkspaceIamProperties{}, middleware.After)
 }
 
 func addOpModifyWorkspacePropertiesValidationMiddleware(stack *middleware.Stack) error {
@@ -4631,6 +4655,21 @@ func validateOpModifyWorkspaceCreationPropertiesInput(v *ModifyWorkspaceCreation
 	}
 	if v.WorkspaceCreationProperties == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceCreationProperties"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpModifyWorkspaceIamPropertiesInput(v *ModifyWorkspaceIamPropertiesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModifyWorkspaceIamPropertiesInput"}
+	if v.ResourceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

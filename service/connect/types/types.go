@@ -84,15 +84,61 @@ func (v *AdditionalEmailRecipients) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
-// Configuration settings for after contact work (ACW) timeout.
+// Configuration settings for after contact work (ACW). These settings specify
+// whether ACW begins when a contact ends, and how long it lasts.
 type AfterContactWorkConfig struct {
+
+	// Specifies how after contact work (ACW) begins when a contact ends.
+	//
+	//   - ON – ACW starts automatically when the contact ends. ACW ends when the agent
+	//   closes the contact. If AfterContactWorkTimeLimit is greater than 0, ACW also
+	//   ends when that limit elapses.
+	//
+	//   - OFF – ACW does not start. The agent becomes available for the next contact
+	//   when the contact ends, and AfterContactWorkTimeLimit is not applied.
+	//
+	//   - ON_DEMAND – ACW does not start automatically. The agent becomes available
+	//   for the next contact, but can request ACW for the contact that ended.
+	//   AfterContactWorkTimeLimit applies to ACW that the agent requests.
+	//
+	// If you don't specify a mode, the default is ON .
+	AfterContactWorkMode AfterContactWorkMode
 
 	// The after contact work (ACW) timeout duration in seconds. Minimum: 1 second.
 	// Maximum: 2,000,000 seconds (24 days). For the CHAT channel, the maximum for a
 	// specific duration is 5,400 seconds (90 minutes); higher values end ACW after 90
 	// minutes. For all channels, including chat, you can enter 0 for an indefinite
 	// amount of time, meaning agents must manually choose to end ACW.
-	AfterContactWorkTimeLimit int32
+	//
+	// This value applies when AfterContactWorkMode is ON , and to ACW that the agent
+	// requests when the mode is ON_DEMAND . It is not applied when the mode is OFF .
+	//
+	// This parameter is optional. If you omit it in an UpdateUserConfig request, the
+	// stored value is unchanged. If you omit it in a CreateUser request, it is set to
+	// 0.
+	//
+	// Newer Amazon Web Services SDK for Go v2, Rust, and Kotlin versions model this
+	// parameter as optional. Upgrading to one of these versions can cause compile
+	// errors in existing code.
+	//
+	//   - Amazon Web Services SDK for Go v2 – The field type changes from int32 to
+	//   *int32 . Set it with aws.Int32(n) and read it with aws.ToInt32 .
+	//
+	//   - Amazon Web Services SDK for Rust – The accessor returns Option instead of
+	//   i32 . Builder calls are unchanged. Handle the returned value, for example with
+	//   unwrap_or(0) .
+	//
+	//   - Amazon Web Services SDK for Kotlin – The property type changes from Int to
+	//   Int? . Assignments are unchanged. Handle the returned value, for example with
+	//   ?: 0 .
+	//
+	// The Amazon Web Services SDKs for Java, Python, JavaScript, and .NET, and the
+	// Amazon Web Services CLI, are not affected.
+	//
+	// We recommend that you set AfterContactWorkTimeLimit explicitly when you want a
+	// specific value, including 0 for indefinite ACW time. Treat a missing value in a
+	// response as not set.
+	AfterContactWorkTimeLimit *int32
 
 	noSmithyDocumentSerde
 }
@@ -104,15 +150,26 @@ func (v *AfterContactWorkConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AfterContactWorkConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	if v.AfterContactWorkTimeLimit != 0 {
-		s.WriteInt32(schemas.AfterContactWorkConfig_AfterContactWorkTimeLimit, v.AfterContactWorkTimeLimit)
+	if v.AfterContactWorkMode != "" {
+		s.WriteString(schemas.AfterContactWorkConfig_AfterContactWorkMode, string(v.AfterContactWorkMode))
+	}
+	if v.AfterContactWorkTimeLimit != nil {
+		s.WriteInt32(schemas.AfterContactWorkConfig_AfterContactWorkTimeLimit, *v.AfterContactWorkTimeLimit)
 	}
 }
 func (v *AfterContactWorkConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AfterContactWorkConfig, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.AfterContactWorkConfig_AfterContactWorkMode:
+			var ev string
+			if err := d.ReadString(schemas.AfterContactWorkConfig_AfterContactWorkMode, &ev); err != nil {
+				return err
+			}
+			v.AfterContactWorkMode = AfterContactWorkMode(ev)
+			return nil
 		case schemas.AfterContactWorkConfig_AfterContactWorkTimeLimit:
-			return d.ReadInt32(schemas.AfterContactWorkConfig_AfterContactWorkTimeLimit, &v.AfterContactWorkTimeLimit)
+			v.AfterContactWorkTimeLimit = new(int32)
+			return d.ReadInt32(schemas.AfterContactWorkConfig_AfterContactWorkTimeLimit, v.AfterContactWorkTimeLimit)
 		}
 		return nil
 	})
@@ -209,6 +266,53 @@ func (v *AgentConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.AgentConfig_Distributions:
 			return deserializeDistributionList(d, schemas.AgentConfig_Distributions, &v.Distributions)
+		}
+		return nil
+	})
+}
+
+// Information about how after contact work (ACW) is handled for a contact.
+type AgentContactHandlingConfig struct {
+
+	// Specifies whether after contact work (ACW) is enabled for this contact.
+	//
+	//   - ENABLED – The agent enters ACW when the contact ends.
+	//
+	//   - DISABLED – The agent does not enter ACW when the contact ends. The agent
+	//   becomes available for the next contact.
+	//
+	// This value applies only when the ACW mode of the agent is ON_DEMAND for the
+	// channel of the contact. If the mode is ON_DEMAND and this value is not set, the
+	// agent does not enter ACW.
+	//
+	// The AfterContactWorkTimeLimit value of the agent applies to ACW that is enabled
+	// for this contact.
+	AfterContactWorkHandling AfterContactWorkHandling
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentContactHandlingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentContactHandlingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentContactHandlingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AfterContactWorkHandling != "" {
+		s.WriteString(schemas.AgentContactHandlingConfig_AfterContactWorkHandling, string(v.AfterContactWorkHandling))
+	}
+}
+func (v *AgentContactHandlingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentContactHandlingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentContactHandlingConfig_AfterContactWorkHandling:
+			var ev string
+			if err := d.ReadString(schemas.AgentContactHandlingConfig_AfterContactWorkHandling, &ev); err != nil {
+				return err
+			}
+			v.AfterContactWorkHandling = AfterContactWorkHandling(ev)
+			return nil
 		}
 		return nil
 	})
@@ -7224,6 +7328,13 @@ type Contact struct {
 	// List of additional email addresses for an email contact.
 	AdditionalEmailRecipients *AdditionalEmailRecipients
 
+	// Information about how after contact work (ACW) is handled for the contact. This
+	// value is present only when it was set for the contact.
+	//
+	// This value reports the setting that was requested for the contact. It does not
+	// report whether the agent entered ACW.
+	AgentContactHandlingConfig *AgentContactHandlingConfig
+
 	// This field contains information about the agent who connected to the contact
 	// or, for outbound campaign contacts in preview dialing mode, the agent who
 	// accepted the contact.
@@ -7439,6 +7550,11 @@ func (v *Contact) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AdditionalEmailRecipients.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.AgentContactHandlingConfig != nil {
+		s.WriteStruct(schemas.Contact_AgentContactHandlingConfig)
+		v.AgentContactHandlingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.AgentInfo != nil {
 		s.WriteStruct(schemas.Contact_AgentInfo)
 		v.AgentInfo.SerializeMembers(s)
@@ -7632,6 +7748,9 @@ func (v *Contact) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Contact_AdditionalEmailRecipients:
 			v.AdditionalEmailRecipients = &AdditionalEmailRecipients{}
 			return v.AdditionalEmailRecipients.Deserialize(d)
+		case schemas.Contact_AgentContactHandlingConfig:
+			v.AgentContactHandlingConfig = &AgentContactHandlingConfig{}
+			return v.AgentContactHandlingConfig.Deserialize(d)
 		case schemas.Contact_AgentInfo:
 			v.AgentInfo = &AgentInfo{}
 			return v.AgentInfo.Deserialize(d)

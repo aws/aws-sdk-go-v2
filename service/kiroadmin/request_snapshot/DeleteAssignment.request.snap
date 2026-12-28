@@ -1,0 +1,7 @@
+POST /service/KiroControlPlaneQDeveloperService/operation/DeleteAssignment
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿ldeletionModeiIMMEDIATEmdeletionScopeiPRINCIPALkprincipalIdo__PrincipalId__mprincipalTypedUSERpsubscriptionTypekCREDIT_POOLÿ

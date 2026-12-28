@@ -5813,6 +5813,9 @@ func TestUpdateResponseSnapshot_DescribeContact(t *testing.T) {
 			VoicemailInfo: &types.VoicemailInfo{
 				NumberOfVoicemails: ptr.Int32(1),
 			},
+			AgentContactHandlingConfig: &types.AgentContactHandlingConfig{
+				AfterContactWorkHandling: types.AfterContactWorkHandling("ENABLED"),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AmazonConnectService)
@@ -9531,19 +9534,23 @@ func TestUpdateResponseSnapshot_DescribeUser(t *testing.T) {
 				{
 					Channel: types.Channel("VOICE"),
 					AfterContactWorkConfig: &types.AfterContactWorkConfig{
-						AfterContactWorkTimeLimit: 1,
+						AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+						AfterContactWorkTimeLimit: ptr.Int32(1),
 					},
 					AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-						AfterContactWorkTimeLimit: 1,
+						AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+						AfterContactWorkTimeLimit: ptr.Int32(1),
 					},
 				},
 				{
 					Channel: types.Channel("VOICE"),
 					AfterContactWorkConfig: &types.AfterContactWorkConfig{
-						AfterContactWorkTimeLimit: 1,
+						AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+						AfterContactWorkTimeLimit: ptr.Int32(1),
 					},
 					AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-						AfterContactWorkTimeLimit: 1,
+						AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+						AfterContactWorkTimeLimit: ptr.Int32(1),
 					},
 				},
 			},
@@ -21329,19 +21336,23 @@ func TestUpdateResponseSnapshot_SearchUsers(t *testing.T) {
 					{
 						Channel: types.Channel("VOICE"),
 						AfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 						AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 					},
 					{
 						Channel: types.Channel("VOICE"),
 						AfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 						AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 					},
 				},
@@ -21419,19 +21430,23 @@ func TestUpdateResponseSnapshot_SearchUsers(t *testing.T) {
 					{
 						Channel: types.Channel("VOICE"),
 						AfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 						AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 					},
 					{
 						Channel: types.Channel("VOICE"),
 						AfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 						AgentFirstCallbackAfterContactWorkConfig: &types.AfterContactWorkConfig{
-							AfterContactWorkTimeLimit: 1,
+							AfterContactWorkMode:      types.AfterContactWorkMode("ON"),
+							AfterContactWorkTimeLimit: ptr.Int32(1),
 						},
 					},
 				},

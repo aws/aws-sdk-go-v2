@@ -474,6 +474,14 @@ func serializeDeletableCertificateBasedAuthPropertiesList(s smithy.ShapeSerializ
 	s.CloseList()
 }
 
+func serializeDeletableIamPropertiesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DeletableIamProperty) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeDeletableSamlPropertiesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DeletableSamlProperty) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -2198,6 +2206,27 @@ func deserializeDeletableCertificateBasedAuthPropertiesList(d smithy.ShapeDeseri
 		}
 
 		*v = append(*v, DeletableCertificateBasedAuthProperty(vv))
+		return nil
+	})
+}
+
+func deserializeDeletableIamPropertiesList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DeletableIamProperty) error {
+	*v = make([]DeletableIamProperty, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DeletableIamProperty
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, DeletableIamProperty(vv))
 		return nil
 	})
 }

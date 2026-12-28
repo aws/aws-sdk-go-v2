@@ -1442,6 +1442,37 @@ func TestUpdateResponseSnapshot_CreateChannel(t *testing.T) {
 								CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 								SampleRate: ptr.Float64(1.0),
 							},
+							Ac4Settings: &types.Ac4Settings{
+								Bitrate:                                   ptr.Float64(1.0),
+								DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+								DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+								HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+								HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+								LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								Presentations: []types.Ac4Presentation{
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+								},
+								StereoDownmix: types.Ac4StereoDownmix("AUTO"),
+							},
 						},
 						LanguageCode:        ptr.String("__LanguageCode__"),
 						LanguageCodeControl: types.AudioDescriptionLanguageCodeControl("FOLLOW_INPUT"),
@@ -1580,6 +1611,37 @@ func TestUpdateResponseSnapshot_CreateChannel(t *testing.T) {
 								BitDepth:   ptr.Float64(1.0),
 								CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 								SampleRate: ptr.Float64(1.0),
+							},
+							Ac4Settings: &types.Ac4Settings{
+								Bitrate:                                   ptr.Float64(1.0),
+								DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+								DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+								HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+								HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+								LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								Presentations: []types.Ac4Presentation{
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+								},
+								StereoDownmix: types.Ac4StereoDownmix("AUTO"),
 							},
 						},
 						LanguageCode:        ptr.String("__LanguageCode__"),
@@ -2517,7 +2579,8 @@ func TestUpdateResponseSnapshot_CreateChannel(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -2916,7 +2979,8 @@ func TestUpdateResponseSnapshot_CreateChannel(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -3653,7 +3717,8 @@ func TestUpdateResponseSnapshot_CreateChannel(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -4052,7 +4117,8 @@ func TestUpdateResponseSnapshot_CreateChannel(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -6364,6 +6430,37 @@ func TestUpdateResponseSnapshot_DeleteChannel(t *testing.T) {
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
 						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
+						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
 					LanguageCodeControl: types.AudioDescriptionLanguageCodeControl("FOLLOW_INPUT"),
@@ -6502,6 +6599,37 @@ func TestUpdateResponseSnapshot_DeleteChannel(t *testing.T) {
 							BitDepth:   ptr.Float64(1.0),
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
+						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
 						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
@@ -7439,7 +7567,8 @@ func TestUpdateResponseSnapshot_DeleteChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -7838,7 +7967,8 @@ func TestUpdateResponseSnapshot_DeleteChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -8575,7 +8705,8 @@ func TestUpdateResponseSnapshot_DeleteChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -8974,7 +9105,8 @@ func TestUpdateResponseSnapshot_DeleteChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -10732,6 +10864,37 @@ func TestUpdateResponseSnapshot_DescribeChannel(t *testing.T) {
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
 						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
+						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
 					LanguageCodeControl: types.AudioDescriptionLanguageCodeControl("FOLLOW_INPUT"),
@@ -10870,6 +11033,37 @@ func TestUpdateResponseSnapshot_DescribeChannel(t *testing.T) {
 							BitDepth:   ptr.Float64(1.0),
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
+						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
 						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
@@ -11807,7 +12001,8 @@ func TestUpdateResponseSnapshot_DescribeChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -12206,7 +12401,8 @@ func TestUpdateResponseSnapshot_DescribeChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -12943,7 +13139,8 @@ func TestUpdateResponseSnapshot_DescribeChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -13342,7 +13539,8 @@ func TestUpdateResponseSnapshot_DescribeChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -18338,6 +18536,37 @@ func TestUpdateResponseSnapshot_RestartChannelPipelines(t *testing.T) {
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
 						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
+						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
 					LanguageCodeControl: types.AudioDescriptionLanguageCodeControl("FOLLOW_INPUT"),
@@ -18476,6 +18705,37 @@ func TestUpdateResponseSnapshot_RestartChannelPipelines(t *testing.T) {
 							BitDepth:   ptr.Float64(1.0),
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
+						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
 						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
@@ -19413,7 +19673,8 @@ func TestUpdateResponseSnapshot_RestartChannelPipelines(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -19812,7 +20073,8 @@ func TestUpdateResponseSnapshot_RestartChannelPipelines(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -20549,7 +20811,8 @@ func TestUpdateResponseSnapshot_RestartChannelPipelines(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -20948,7 +21211,8 @@ func TestUpdateResponseSnapshot_RestartChannelPipelines(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -22055,6 +22319,37 @@ func TestUpdateResponseSnapshot_StartChannel(t *testing.T) {
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
 						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
+						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
 					LanguageCodeControl: types.AudioDescriptionLanguageCodeControl("FOLLOW_INPUT"),
@@ -22193,6 +22488,37 @@ func TestUpdateResponseSnapshot_StartChannel(t *testing.T) {
 							BitDepth:   ptr.Float64(1.0),
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
+						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
 						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
@@ -23130,7 +23456,8 @@ func TestUpdateResponseSnapshot_StartChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -23529,7 +23856,8 @@ func TestUpdateResponseSnapshot_StartChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -24266,7 +24594,8 @@ func TestUpdateResponseSnapshot_StartChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -24665,7 +24994,8 @@ func TestUpdateResponseSnapshot_StartChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -26181,6 +26511,37 @@ func TestUpdateResponseSnapshot_StopChannel(t *testing.T) {
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
 						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
+						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
 					LanguageCodeControl: types.AudioDescriptionLanguageCodeControl("FOLLOW_INPUT"),
@@ -26319,6 +26680,37 @@ func TestUpdateResponseSnapshot_StopChannel(t *testing.T) {
 							BitDepth:   ptr.Float64(1.0),
 							CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 							SampleRate: ptr.Float64(1.0),
+						},
+						Ac4Settings: &types.Ac4Settings{
+							Bitrate:                                   ptr.Float64(1.0),
+							DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+							DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+							DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+							HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+							HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+							LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+							LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+							Presentations: []types.Ac4Presentation{
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+								{
+									Bed: &types.Ac4Bed{
+										BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+										CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+									},
+									Name: ptr.String("__Name__"),
+								},
+							},
+							StereoDownmix: types.Ac4StereoDownmix("AUTO"),
 						},
 					},
 					LanguageCode:        ptr.String("__LanguageCode__"),
@@ -27256,7 +27648,8 @@ func TestUpdateResponseSnapshot_StopChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -27655,7 +28048,8 @@ func TestUpdateResponseSnapshot_StopChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -28392,7 +28786,8 @@ func TestUpdateResponseSnapshot_StopChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -28791,7 +29186,8 @@ func TestUpdateResponseSnapshot_StopChannel(t *testing.T) {
 									},
 								},
 								CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-									NameModifier: ptr.String("__NameModifier__"),
+									NameModifier:   ptr.String("__NameModifier__"),
+									SwitchingSetId: ptr.String("__SwitchingSetId__"),
 								},
 								SrtOutputSettings: &types.SrtOutputSettings{
 									BufferMsec: ptr.Int32(1),
@@ -30022,6 +30418,37 @@ func TestUpdateResponseSnapshot_UpdateChannel(t *testing.T) {
 								CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 								SampleRate: ptr.Float64(1.0),
 							},
+							Ac4Settings: &types.Ac4Settings{
+								Bitrate:                                   ptr.Float64(1.0),
+								DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+								DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+								HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+								HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+								LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								Presentations: []types.Ac4Presentation{
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+								},
+								StereoDownmix: types.Ac4StereoDownmix("AUTO"),
+							},
 						},
 						LanguageCode:        ptr.String("__LanguageCode__"),
 						LanguageCodeControl: types.AudioDescriptionLanguageCodeControl("FOLLOW_INPUT"),
@@ -30160,6 +30587,37 @@ func TestUpdateResponseSnapshot_UpdateChannel(t *testing.T) {
 								BitDepth:   ptr.Float64(1.0),
 								CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 								SampleRate: ptr.Float64(1.0),
+							},
+							Ac4Settings: &types.Ac4Settings{
+								Bitrate:                                   ptr.Float64(1.0),
+								DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+								DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+								HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+								HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+								LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								Presentations: []types.Ac4Presentation{
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+								},
+								StereoDownmix: types.Ac4StereoDownmix("AUTO"),
 							},
 						},
 						LanguageCode:        ptr.String("__LanguageCode__"),
@@ -31097,7 +31555,8 @@ func TestUpdateResponseSnapshot_UpdateChannel(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -31496,7 +31955,8 @@ func TestUpdateResponseSnapshot_UpdateChannel(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -32233,7 +32693,8 @@ func TestUpdateResponseSnapshot_UpdateChannel(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -32632,7 +33093,8 @@ func TestUpdateResponseSnapshot_UpdateChannel(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -33734,6 +34196,37 @@ func TestUpdateResponseSnapshot_UpdateChannelClass(t *testing.T) {
 								CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 								SampleRate: ptr.Float64(1.0),
 							},
+							Ac4Settings: &types.Ac4Settings{
+								Bitrate:                                   ptr.Float64(1.0),
+								DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+								DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+								HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+								HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+								LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								Presentations: []types.Ac4Presentation{
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+								},
+								StereoDownmix: types.Ac4StereoDownmix("AUTO"),
+							},
 						},
 						LanguageCode:        ptr.String("__LanguageCode__"),
 						LanguageCodeControl: types.AudioDescriptionLanguageCodeControl("FOLLOW_INPUT"),
@@ -33872,6 +34365,37 @@ func TestUpdateResponseSnapshot_UpdateChannelClass(t *testing.T) {
 								BitDepth:   ptr.Float64(1.0),
 								CodingMode: types.WavCodingMode("CODING_MODE_1_0"),
 								SampleRate: ptr.Float64(1.0),
+							},
+							Ac4Settings: &types.Ac4Settings{
+								Bitrate:                                   ptr.Float64(1.0),
+								DialogueEnhancementMaxGain:                ptr.Float64(1.0),
+								DynamicRangeCompressionFlatPanelTv:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionHomeTheater:        types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableHeadphones: types.Ac4DrcProfile("AUTO"),
+								DynamicRangeCompressionPortableSpeakers:   types.Ac4DrcProfile("AUTO"),
+								HeightDownmixGain:                         types.Ac4HeightDownmixGain("AUTO"),
+								HeightDownmixTarget:                       types.Ac4HeightDownmixTarget("AUTO"),
+								LoRoCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LoRoSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								LtRtCenterMixLevel:                        types.Ac4CenterMixLevel("AUTO"),
+								LtRtSurroundMixLevel:                      types.Ac4SurroundMixLevel("AUTO"),
+								Presentations: []types.Ac4Presentation{
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+									{
+										Bed: &types.Ac4Bed{
+											BitstreamMode: types.Ac4BitstreamMode("COMPLETE_MAIN"),
+											CodingMode:    types.Ac4CodingMode("CODING_MODE_2_0"),
+										},
+										Name: ptr.String("__Name__"),
+									},
+								},
+								StereoDownmix: types.Ac4StereoDownmix("AUTO"),
 							},
 						},
 						LanguageCode:        ptr.String("__LanguageCode__"),
@@ -34809,7 +35333,8 @@ func TestUpdateResponseSnapshot_UpdateChannelClass(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -35208,7 +35733,8 @@ func TestUpdateResponseSnapshot_UpdateChannelClass(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -35945,7 +36471,8 @@ func TestUpdateResponseSnapshot_UpdateChannelClass(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),
@@ -36344,7 +36871,8 @@ func TestUpdateResponseSnapshot_UpdateChannelClass(t *testing.T) {
 										},
 									},
 									CmafIngestOutputSettings: &types.CmafIngestOutputSettings{
-										NameModifier: ptr.String("__NameModifier__"),
+										NameModifier:   ptr.String("__NameModifier__"),
+										SwitchingSetId: ptr.String("__SwitchingSetId__"),
 									},
 									SrtOutputSettings: &types.SrtOutputSettings{
 										BufferMsec: ptr.Int32(1),

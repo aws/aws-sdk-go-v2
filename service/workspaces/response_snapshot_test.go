@@ -1506,6 +1506,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 					WorkspaceName:                 ptr.String("__WorkspaceName__"),
 					Ipv6Address:                   ptr.String("__Ipv6Address__"),
 					AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+					IamProperties: &types.IamProperties{
+						WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+					},
 				},
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -1548,6 +1551,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 					WorkspaceName:                 ptr.String("__WorkspaceName__"),
 					Ipv6Address:                   ptr.String("__Ipv6Address__"),
 					AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+					IamProperties: &types.IamProperties{
+						WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+					},
 				},
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -1570,6 +1576,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 				UserVolumeEncryptionEnabled: ptr.Bool(true),
 				RootVolumeEncryptionEnabled: ptr.Bool(true),
 				WorkspaceName:               ptr.String("__WorkspaceName__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 				WorkspaceProperties: &types.WorkspaceProperties{
 					RunningMode:                         types.RunningMode("AUTO_STOP"),
 					RunningModeAutoStopTimeoutInMinutes: ptr.Int32(1),
@@ -1645,6 +1654,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 				UserVolumeEncryptionEnabled: ptr.Bool(true),
 				RootVolumeEncryptionEnabled: ptr.Bool(true),
 				WorkspaceName:               ptr.String("__WorkspaceName__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 				WorkspaceProperties: &types.WorkspaceProperties{
 					RunningMode:                         types.RunningMode("AUTO_STOP"),
 					RunningModeAutoStopTimeoutInMinutes: ptr.Int32(1),
@@ -1753,6 +1765,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 				WorkspaceName:                 ptr.String("__WorkspaceName__"),
 				Ipv6Address:                   ptr.String("__Ipv6Address__"),
 				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 			},
 			{
 				DirectoryId:                 ptr.String("__DirectoryId__"),
@@ -1791,6 +1806,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 				WorkspaceName:                 ptr.String("__WorkspaceName__"),
 				Ipv6Address:                   ptr.String("__Ipv6Address__"),
 				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 			},
 		},
 	})
@@ -3180,7 +3198,10 @@ func TestCheckResponseSnapshot_DescribeWorkspaceDirectories(t *testing.T) {
 					},
 				},
 				WorkspaceOsUserMode: types.WorkspaceOSUserMode("LOCAL_USER"),
-				ErrorMessage:        ptr.String("__ErrorMessage__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
+				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
 			{
 				DirectoryId:      ptr.String("__DirectoryId__"),
@@ -3309,7 +3330,10 @@ func TestCheckResponseSnapshot_DescribeWorkspaceDirectories(t *testing.T) {
 					},
 				},
 				WorkspaceOsUserMode: types.WorkspaceOSUserMode("LOCAL_USER"),
-				ErrorMessage:        ptr.String("__ErrorMessage__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
+				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3692,6 +3716,9 @@ func TestCheckResponseSnapshot_DescribeWorkspaces(t *testing.T) {
 				UserVolumeEncryptionEnabled: ptr.Bool(true),
 				RootVolumeEncryptionEnabled: ptr.Bool(true),
 				WorkspaceName:               ptr.String("__WorkspaceName__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 				WorkspaceProperties: &types.WorkspaceProperties{
 					RunningMode:                         types.RunningMode("AUTO_STOP"),
 					RunningModeAutoStopTimeoutInMinutes: ptr.Int32(1),
@@ -3767,6 +3794,9 @@ func TestCheckResponseSnapshot_DescribeWorkspaces(t *testing.T) {
 				UserVolumeEncryptionEnabled: ptr.Bool(true),
 				RootVolumeEncryptionEnabled: ptr.Bool(true),
 				WorkspaceName:               ptr.String("__WorkspaceName__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 				WorkspaceProperties: &types.WorkspaceProperties{
 					RunningMode:                         types.RunningMode("AUTO_STOP"),
 					RunningModeAutoStopTimeoutInMinutes: ptr.Int32(1),
@@ -5286,6 +5316,32 @@ func TestCheckResponseSnapshot_ModifyWorkspaceCreationProperties(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ModifyWorkspaceCreationProperties.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ModifyWorkspaceIamProperties(t *testing.T) {
+	want := &ModifyWorkspaceIamPropertiesOutput{}
+	status, header, body, err := serdeRespReadSnapshot("ModifyWorkspaceIamProperties.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifyWorkspaceIamProperties(context.Background(), &ModifyWorkspaceIamPropertiesInput{
+		ResourceId:          ptr.String("__ResourceId__"),
+		WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+		PropertiesToDelete: []types.DeletableIamProperty{
+			types.DeletableIamProperty("WORKSPACE_IAM_ROLE_ARN"),
+			types.DeletableIamProperty("WORKSPACE_IAM_ROLE_ARN"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifyWorkspaceIamProperties.response", err)
 	}
 }
 

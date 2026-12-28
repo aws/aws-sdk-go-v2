@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿inextTokenm__NextToken__eusersŸ¿hfullName¿jfamilyNamen__FamilyName__igivenNamem__GivenName__ÿdnameh__Name__fuserIdj__UserId__ÿ¿hfullName¿jfamilyNamen__FamilyName__igivenNamem__GivenName__ÿdnameh__Name__fuserIdj__UserId__ÿÿÿ

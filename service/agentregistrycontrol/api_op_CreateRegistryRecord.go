@@ -59,7 +59,12 @@ type CreateRegistryRecordInput struct {
 	// that uploads a package can't also set a skill source or send new skillMd.data .
 	Artifact *types.RegistryRecordArtifactUpload
 
-	// Client token for idempotency
+	// A unique, case-sensitive identifier that you provide to ensure that the
+	// operation completes no more than one time. The Amazon Web Services SDKs and the
+	// Amazon Web Services CLI generate one for you. If you call the API directly, you
+	// must provide one. If you retry a request with the same client token and the same
+	// parameters, the service returns the original record instead of creating a new
+	// one.
 	ClientToken *string
 
 	// The custom metadata for the record. Values are strings or JSON booleans.

@@ -1,0 +1,7 @@
+POST /service/KiroControlPlaneQDeveloperService/operation/UpdateProfile
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kdescriptiono__Description__ikmsKeyArnm__KmsKeyArn__jprofileArnn__ProfileArn__kprofileNameo__ProfileName__xreferenceTrackerConfiguration¿xrecommendationsWithReferenceseBLOCKÿÿ

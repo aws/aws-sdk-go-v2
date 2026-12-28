@@ -3806,6 +3806,38 @@ func (v *GlobalAcceleratorForWorkSpace) Deserialize(d smithy.ShapeDeserializer) 
 	})
 }
 
+// Describes the IAM role that a WorkSpace uses to obtain short-lived credentials.
+type IamProperties struct {
+
+	// The ARN of the IAM role that the WorkSpace assumes to obtain short-lived
+	// credentials.
+	WorkspaceIamRoleArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IamProperties) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IamProperties)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IamProperties) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.WorkspaceIamRoleArn != nil {
+		s.WriteString(schemas.IamProperties_WorkspaceIamRoleArn, *v.WorkspaceIamRoleArn)
+	}
+}
+func (v *IamProperties) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IamProperties, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IamProperties_WorkspaceIamRoleArn:
+			v.WorkspaceIamRoleArn = new(string)
+			return d.ReadString(schemas.IamProperties_WorkspaceIamRoleArn, v.WorkspaceIamRoleArn)
+		}
+		return nil
+	})
+}
+
 // Specifies the configurations of the identity center.
 type IDCConfig struct {
 
@@ -5889,6 +5921,11 @@ type Workspace struct {
 	// created.
 	ErrorMessage *string
 
+	// The IAM role that is associated with the WorkSpace. This member is absent when
+	// the WorkSpace has no role of its own, in which case it uses the default role of
+	// its directory.
+	IamProperties *IamProperties
+
 	// The IP address of the WorkSpace.
 	IpAddress *string
 
@@ -6011,6 +6048,11 @@ func (v *Workspace) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ErrorMessage != nil {
 		s.WriteString(schemas.Workspace_ErrorMessage, *v.ErrorMessage)
 	}
+	if v.IamProperties != nil {
+		s.WriteStruct(schemas.Workspace_IamProperties)
+		v.IamProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.IpAddress != nil {
 		s.WriteString(schemas.Workspace_IpAddress, *v.IpAddress)
 	}
@@ -6080,6 +6122,9 @@ func (v *Workspace) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Workspace_ErrorMessage:
 			v.ErrorMessage = new(string)
 			return d.ReadString(schemas.Workspace_ErrorMessage, v.ErrorMessage)
+		case schemas.Workspace_IamProperties:
+			v.IamProperties = &IamProperties{}
+			return v.IamProperties.Deserialize(d)
 		case schemas.Workspace_IpAddress:
 			v.IpAddress = new(string)
 			return d.ReadString(schemas.Workspace_IpAddress, v.IpAddress)
@@ -6984,6 +7029,12 @@ type WorkspaceDirectory struct {
 	// Specifies details about identity center configurations.
 	IDCConfig *IDCConfig
 
+	// The default IAM role for the WorkSpaces in the directory. A WorkSpace that has
+	// a role of its own uses that role instead. This is not the role that Amazon
+	// WorkSpaces itself assumes to call other services on your behalf, which is
+	// reported by IamRoleId .
+	IamProperties *IamProperties
+
 	// The identifier of the IAM role. This is the role that allows Amazon WorkSpaces
 	// to make calls to other services, such as Amazon EC2, on your behalf.
 	IamRoleId *string
@@ -7105,6 +7156,11 @@ func (v *WorkspaceDirectory) SerializeMembers(s smithy.ShapeSerializer) {
 		v.IDCConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.IamProperties != nil {
+		s.WriteStruct(schemas.WorkspaceDirectory_IamProperties)
+		v.IamProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.IamRoleId != nil {
 		s.WriteString(schemas.WorkspaceDirectory_IamRoleId, *v.IamRoleId)
 	}
@@ -7217,6 +7273,9 @@ func (v *WorkspaceDirectory) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.WorkspaceDirectory_IDCConfig:
 			v.IDCConfig = &IDCConfig{}
 			return v.IDCConfig.Deserialize(d)
+		case schemas.WorkspaceDirectory_IamProperties:
+			v.IamProperties = &IamProperties{}
+			return v.IamProperties.Deserialize(d)
 		case schemas.WorkspaceDirectory_IamRoleId:
 			v.IamRoleId = new(string)
 			return d.ReadString(schemas.WorkspaceDirectory_IamRoleId, v.IamRoleId)
@@ -8059,6 +8118,10 @@ type WorkspaceRequest struct {
 	// AgenticConfiguration.PersonaNotFound .
 	AgenticPersonaConfigurationId *string
 
+	// The IAM role to associate with the WorkSpace. Omit this member to have the
+	// WorkSpace use the default role of its directory.
+	IamProperties *IamProperties
+
 	// The IPv6 address for the WorkSpace.
 	Ipv6Address *string
 
@@ -8104,6 +8167,11 @@ func (v *WorkspaceRequest) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DirectoryId != nil {
 		s.WriteString(schemas.WorkspaceRequest_DirectoryId, *v.DirectoryId)
 	}
+	if v.IamProperties != nil {
+		s.WriteStruct(schemas.WorkspaceRequest_IamProperties)
+		v.IamProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Ipv6Address != nil {
 		s.WriteString(schemas.WorkspaceRequest_Ipv6Address, *v.Ipv6Address)
 	}
@@ -8143,6 +8211,9 @@ func (v *WorkspaceRequest) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.WorkspaceRequest_DirectoryId:
 			v.DirectoryId = new(string)
 			return d.ReadString(schemas.WorkspaceRequest_DirectoryId, v.DirectoryId)
+		case schemas.WorkspaceRequest_IamProperties:
+			v.IamProperties = &IamProperties{}
+			return v.IamProperties.Deserialize(d)
 		case schemas.WorkspaceRequest_Ipv6Address:
 			v.Ipv6Address = new(string)
 			return d.ReadString(schemas.WorkspaceRequest_Ipv6Address, v.Ipv6Address)

@@ -1354,6 +1354,9 @@ func TestCheckRequestSnapshot_CreateWorkspaces(t *testing.T) {
 				WorkspaceName:                 ptr.String("__WorkspaceName__"),
 				Ipv6Address:                   ptr.String("__Ipv6Address__"),
 				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 			},
 			{
 				DirectoryId:                 ptr.String("__DirectoryId__"),
@@ -1392,6 +1395,9 @@ func TestCheckRequestSnapshot_CreateWorkspaces(t *testing.T) {
 				WorkspaceName:                 ptr.String("__WorkspaceName__"),
 				Ipv6Address:                   ptr.String("__Ipv6Address__"),
 				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 			},
 		},
 	}
@@ -3753,6 +3759,38 @@ func TestCheckRequestSnapshot_ModifyWorkspaceCreationProperties(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ModifyWorkspaceIamProperties(t *testing.T) {
+	input := &ModifyWorkspaceIamPropertiesInput{
+		ResourceId:          ptr.String("__ResourceId__"),
+		WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+		PropertiesToDelete: []types.DeletableIamProperty{
+			types.DeletableIamProperty("WORKSPACE_IAM_ROLE_ARN"),
+			types.DeletableIamProperty("WORKSPACE_IAM_ROLE_ARN"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyWorkspaceIamProperties(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyWorkspaceIamProperties"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ModifyWorkspaceProperties(t *testing.T) {
 	input := &ModifyWorkspacePropertiesInput{
 		WorkspaceId: ptr.String("__WorkspaceId__"),
@@ -5663,6 +5701,9 @@ func TestUpdateRequestSnapshot_CreateWorkspaces(t *testing.T) {
 				WorkspaceName:                 ptr.String("__WorkspaceName__"),
 				Ipv6Address:                   ptr.String("__Ipv6Address__"),
 				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 			},
 			{
 				DirectoryId:                 ptr.String("__DirectoryId__"),
@@ -5701,6 +5742,9 @@ func TestUpdateRequestSnapshot_CreateWorkspaces(t *testing.T) {
 				WorkspaceName:                 ptr.String("__WorkspaceName__"),
 				Ipv6Address:                   ptr.String("__Ipv6Address__"),
 				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 			},
 		},
 	}
@@ -8058,6 +8102,38 @@ func TestUpdateRequestSnapshot_ModifyWorkspaceCreationProperties(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyWorkspaceCreationProperties"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ModifyWorkspaceIamProperties(t *testing.T) {
+	input := &ModifyWorkspaceIamPropertiesInput{
+		ResourceId:          ptr.String("__ResourceId__"),
+		WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+		PropertiesToDelete: []types.DeletableIamProperty{
+			types.DeletableIamProperty("WORKSPACE_IAM_ROLE_ARN"),
+			types.DeletableIamProperty("WORKSPACE_IAM_ROLE_ARN"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyWorkspaceIamProperties(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyWorkspaceIamProperties"); err != nil {
 		t.Fatal(err)
 	}
 }

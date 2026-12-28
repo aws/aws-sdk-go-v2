@@ -145,6 +145,7 @@ var egjl3,
 	edoJs,
 	ehFfX,
 	eqnPa,
+	eM8Dx,
 	e1XSK,
 	e1HUF,
 	eT7j0,
@@ -362,6 +363,8 @@ var egjl3,
 	ehUCV, e11sm, euojQ, eQyaa, eFwiS, e7dNZ, eyiSd,
 	e4A2K, eBDHL,
 	ecD9h, ehLZE,
+	e65Lz, eWXJs,
+	eiEp9, eR6D7,
 	ead0c, eQUXL,
 	eqhsv, ekMHJ, eqfGm,
 	eNIsO, eCHuu, eMhwP,
@@ -415,6 +418,7 @@ var egjl3,
 	e2P5k, eHCop, eONBe, eWX4u,
 	eMDT9, efxZo, ec9n9,
 	evIMr, e3gHl, e6WoI,
+	eR0JW, e6i9z,
 	eBspK, eSYPx, e3Fb8,
 	eeXvk,
 	eKKQh,
@@ -590,7 +594,7 @@ var egjl3,
 	eOfYK, eCVAt,
 	esY5Z,
 	eXPkr,
-	ekhs9, e8zRs, eXvjS, eCfg0, eXkYE, eePbb, eJLGN, eeoet, eF2kV, e45CL, eC46l, ePVyD, efWAY, et3T8, eFvLJ, eq8V1, eZbhd, eVFbY, eAkpy, eGs1l, eETVj, edTkK,
+	ekhs9, e8zRs, eXvjS, eCfg0, eXkYE, eePbb, eJLGN, eeoet, eF2kV, e45CL, eC46l, ePVyD, efWAY, et3T8, eFvLJ, eq8V1, eG2TD, eZbhd, eVFbY, eAkpy, eGs1l, eETVj, edTkK,
 	ezUD9, eASBy, eAXGf, euVJn, ewptU, eu1fz, emGZ8, eIN72, eBR2B, eqdU5, epkAp,
 	eUsD8, eUURv, ehWtd,
 	ei9iI, e6dwG,
@@ -620,7 +624,7 @@ var egjl3,
 	eFPZV, eOMvQ, e7nQx, eBjPo, eoXs1,
 	ePJ8p, exEv3,
 	eY31p, eVvZv, eGhXr, eUPYd, eaTUq, e4p0U, eSFYZ,
-	eg457, eObdi, evfGv, e15hU, epVuG, eFEFm, eRlc9, e2ck0, eWxzD, eZ4eE, eJKby, eyd3u, eSoeA, eyjbe, elwyR, e1GRF, eAzxb, e5oLM, euSeD, eyWse, eG9yq, eVoXs, eG9yw, esalu, e1Y5q, e3wTQ, eM2bl, e6ZTo, eBlGY, eE6SN, ekxy5,
+	eg457, eObdi, evfGv, e15hU, epVuG, eFEFm, eRlc9, e2ck0, eWxzD, eZ4eE, eJKby, eyd3u, eSoeA, eyjbe, elwyR, e1GRF, eAzxb, e5oLM, euSeD, eyWse, eG9yq, eVoXs, eG9yw, esalu, e1Y5q, e3wTQ, eM2bl, e6ZTo, eBlGY, eE6SN, eqH2z, ekxy5,
 	eSaOu,
 	eQg03,
 	eE0py, eUZYn,
@@ -638,6 +642,7 @@ var egjl3,
 	e2Oz5, eXSJT,
 	eYs8S, eWQOt, eTDGN, ekYbu, eflpd,
 	eqXKo,
+	ecC4w,
 	eL8d3,
 	eO8eg, eJl1X,
 	eIoOQ, eEkVx, eOdm3, ez20J, eUwe7, eCEU8, eeUG6, eoKn3, eFrzx, eE00m, eKWEN, eTEhv, ebtCz,
@@ -658,7 +663,7 @@ var egjl3,
 	eAjFQ,
 	ekRyX, ee4Ei, e6rnv, eSptl, ewfXV,
 	eutW9, e1Yc9, eprrq, eesYX, eZalE, e2Wpv, eMlzy, ePDD1, eOq4L, eKqWf,
-	eBwLz, eyipy, efBfs, e6xjK, evhWX, e851n, eNARa, e110o, eoeul, e92OG, ejAv2, eiCtN,
+	eBwLz, eyipy, efBfs, e6xjK, evhWX, e851n, eNARa, e110o, eoeul, e92OG, ejAv2, eiCtN, eCHJy,
 	eDvIO, eb2E7,
 	eGaHJ, ePthN, eCSfL, e00fs, eEVTC, edfOA, eQgIC, ejuxf,
 	eptKa, e3HtO,
@@ -889,6 +894,8 @@ var egjl3,
 	egKch,
 	efgh0, eOojZ, eaihc,
 	e0ZAX,
+	eZ4t2, evuGk, eUZet, eF5JW,
+	eryEt,
 	etHOk, eYV38, e2f8U, eu1Z8,
 	eyKBt,
 	e5zF1, ei7hF, eSSIM,
@@ -1041,6 +1048,7 @@ var ihurR = n("ModifySelfservicePermissions")
 var idoJs = n("ModifyStreamingProperties")
 var ihFfX = n("ModifyWorkspaceAccessProperties")
 var iqnPa = n("ModifyWorkspaceCreationProperties")
+var iM8Dx = n("ModifyWorkspaceIamProperties")
 var i1XSK = n("ModifyWorkspaceProperties")
 var i1HUF = n("ModifyWorkspaceState")
 var iT7j0 = n("RebootWorkspaces")
@@ -1258,6 +1266,8 @@ var izEox = n("DefaultOu")
 var ihUCV = n("DefaultWorkspaceCreationProperties")
 var i4A2K = n("DeletableCertificateBasedAuthPropertiesList")
 var icD9h = n("DeletableCertificateBasedAuthProperty")
+var i65Lz = n("DeletableIamPropertiesList")
+var iiEp9 = n("DeletableIamProperty")
 var iad0c = n("DeletableSamlPropertiesList")
 var iqhsv = n("DeletableSamlProperty")
 var iNIsO = n("DescribeWorkspaceDirectoriesFilter")
@@ -1311,6 +1321,7 @@ var iIGFS = n("FailedTerminateWorkspaceRequests")
 var i2P5k = n("FailedWorkspaceChangeRequest")
 var iMDT9 = n("GlobalAcceleratorForDirectory")
 var ivIMr = n("GlobalAcceleratorForWorkSpace")
+var iR0JW = n("IamProperties")
 var iBspK = n("IDCConfig")
 var ieXvk = n("IdempotencyToken")
 var iKKQh = n("IdleDisconnectTimeoutInSeconds")
@@ -1534,6 +1545,7 @@ var i8eNT = n("WorkspaceEnforcedPolicyListSummaryPage")
 var i2Oz5 = n("WorkspaceEnforcedPolicyLookupIdList")
 var iYs8S = n("WorkspaceEnforcedPolicySummary")
 var iqXKo = n("WorkspaceErrorCode")
+var icC4w = n("WorkspaceIamResourceId")
 var iL8d3 = n("WorkspaceId")
 var iO8eg = n("WorkspaceIdList")
 var iIoOQ = n("WorkspaceImage")
@@ -1785,6 +1797,8 @@ var igkAP = n("ModifyWorkspaceAccessPropertiesRequest")
 var igKch = n("ModifyWorkspaceAccessPropertiesResult")
 var ifgh0 = n("ModifyWorkspaceCreationPropertiesRequest")
 var i0ZAX = n("ModifyWorkspaceCreationPropertiesResult")
+var iZ4t2 = n("ModifyWorkspaceIamPropertiesRequest")
+var iryEt = n("ModifyWorkspaceIamPropertiesResult")
 var itHOk = n("ModifyWorkspacePropertiesRequest")
 var iyKBt = n("ModifyWorkspacePropertiesResult")
 var i5zF1 = n("ModifyWorkspaceStateRequest")
@@ -1979,6 +1993,8 @@ var mPmCr = l(&s1EEd, &sHUCO, &s6Cn0, &sssqN, &sSNyA)
 var mhUCV = l(&s11sm, &suojQ, &sQyaa, &sFwiS, &s7dNZ, &syiSd)
 var m4A2K = l(&sBDHL)
 var mcD9h = l(&shLZE)
+var m65Lz = l(&sWXJs)
+var miEp9 = l(&sR6D7)
 var mad0c = l(&sQUXL)
 var mqhsv = l(&skMHJ, &sqfGm)
 var mNIsO = l(&sCHuu, &sMhwP)
@@ -2011,6 +2027,7 @@ var mIGFS = l(&sO41Z)
 var m2P5k = l(&sHCop, &sONBe, &sWX4u)
 var mMDT9 = l(&sfxZo, &sc9n9)
 var mvIMr = l(&s3gHl, &s6WoI)
+var mR0JW = l(&s6i9z)
 var mBspK = l(&sSYPx, &s3Fb8)
 var mUbow = l(&sPK9j)
 var m4z5K = l(&sKGil)
@@ -2132,7 +2149,7 @@ var m6cSU = l(&sxKff, &s0glI)
 var mkF6M = l(&sBlQE)
 var mV7iH = l(&s3Mn8)
 var mOfYK = l(&sCVAt)
-var mkhs9 = lh(&hkhs9, &s8zRs, &sXvjS, &sCfg0, &sXkYE, &sePbb, &sJLGN, &seoet, &sF2kV, &s45CL, &sC46l, &sPVyD, &sfWAY, &st3T8, &sFvLJ, &sq8V1, &sZbhd, &sVFbY, &sAkpy, &sGs1l, &sETVj, &sdTkK)
+var mkhs9 = lh(&hkhs9, &s8zRs, &sXvjS, &sCfg0, &sXkYE, &sePbb, &sJLGN, &seoet, &sF2kV, &s45CL, &sC46l, &sPVyD, &sfWAY, &st3T8, &sFvLJ, &sq8V1, &sG2TD, &sZbhd, &sVFbY, &sAkpy, &sGs1l, &sETVj, &sdTkK)
 var mzUD9 = lh(&hzUD9, &sASBy, &sAXGf, &suVJn, &swptU, &su1fz, &smGZ8, &sIN72, &sBR2B, &sqdU5, &spkAp)
 var mUsD8 = l(&sUURv, &shWtd)
 var mi9iI = l(&s6dwG)
@@ -2157,7 +2174,7 @@ var mbBNb = l(&swgkA, &sMLhp)
 var mFPZV = l(&sOMvQ, &s7nQx, &sBjPo, &soXs1)
 var mPJ8p = l(&sxEv3)
 var mY31p = l(&sVvZv, &sGhXr, &sUPYd, &saTUq, &s4p0U, &sSFYZ)
-var mg457 = lh(&hg457, &sObdi, &svfGv, &s15hU, &spVuG, &sFEFm, &sRlc9, &s2ck0, &sWxzD, &sZ4eE, &sJKby, &syd3u, &sSoeA, &syjbe, &slwyR, &s1GRF, &sAzxb, &s5oLM, &suSeD, &syWse, &sG9yq, &sVoXs, &sG9yw, &ssalu, &s1Y5q, &s3wTQ, &sM2bl, &s6ZTo, &sBlGY, &sE6SN, &skxy5)
+var mg457 = lh(&hg457, &sObdi, &svfGv, &s15hU, &spVuG, &sFEFm, &sRlc9, &s2ck0, &sWxzD, &sZ4eE, &sJKby, &syd3u, &sSoeA, &syjbe, &slwyR, &s1GRF, &sAzxb, &s5oLM, &suSeD, &syWse, &sG9yq, &sVoXs, &sG9yw, &ssalu, &s1Y5q, &s3wTQ, &sM2bl, &s6ZTo, &sBlGY, &sE6SN, &sqH2z, &skxy5)
 var mE0py = l(&sUZYn)
 var m5L7C = l(&saTvx, &sGmPg, &sFVZY, &s5ExZ, &sDfiD)
 var m0Kig = l(&sM51U, &sFRRO, &sP9oL, &scpUD)
@@ -2185,7 +2202,7 @@ var mMjPd = l(&sZ3lB)
 var mqGth = l(&sHKIo)
 var mkRyX = l(&se4Ei, &s6rnv, &sSptl, &swfXV)
 var mutW9 = lh(&hutW9, &s1Yc9, &sprrq, &sesYX, &sZalE, &s2Wpv, &sMlzy, &sPDD1, &sOq4L, &sKqWf)
-var mBwLz = lh(&hBwLz, &syipy, &sfBfs, &s6xjK, &svhWX, &s851n, &sNARa, &s110o, &soeul, &s92OG, &sjAv2, &siCtN)
+var mBwLz = lh(&hBwLz, &syipy, &sfBfs, &s6xjK, &svhWX, &s851n, &sNARa, &s110o, &soeul, &s92OG, &sjAv2, &siCtN, &sCHJy)
 var mDvIO = l(&sb2E7)
 var mGaHJ = l(&sPthN, &sCSfL, &s00fs, &sEVTC, &sdfOA, &sQgIC, &sjuxf)
 var mptKa = l(&s3HtO)
@@ -2376,6 +2393,7 @@ var maHvQ = l(&sPbiX, &sMXoY)
 var mkSr2 = l(&sjJ79, &sViiL)
 var mgkAP = l(&sSg1n, &sOj5z)
 var mfgh0 = l(&sOojZ, &saihc)
+var mZ4t2 = l(&svuGk, &sUZet, &sF5JW)
 var mtHOk = l(&sYV38, &s2f8U, &su1Z8)
 var m5zF1 = l(&si7hF, &sSSIM)
 var mN5gE = l(&sA44f)
@@ -2445,10 +2463,10 @@ var hjkEJ = smithy.MemberHash{Seed: 49, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 11, 0, 0, 19, 0, 0, 10, 0, 0, 0, 0, 0, 4, 18,
 	0, 20, 0, 0, 16, 14, 6, 0, 0, 0, 0, 0, 5, 0, 0, 8,
 }}
-var hkhs9 = smithy.MemberHash{Seed: 22, Slots: []uint16{
-	20, 0, 7, 3, 0, 0, 0, 0, 0, 0, 15, 0, 0, 2, 18, 0, 9, 0, 0, 0, 0, 11, 0, 0,
-	19, 0, 8, 10, 0, 0, 6, 12, 0, 0, 0, 16, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 17, 21, 0, 14, 0, 0, 0, 0, 0, 0, 0, 13, 4, 5, 0,
+var hkhs9 = smithy.MemberHash{Seed: 82, Slots: []uint16{
+	9, 0, 7, 0, 0, 20, 0, 0, 0, 0, 0, 19, 0, 0, 5, 0, 0, 10, 0, 0, 0, 0, 11, 4,
+	22, 14, 0, 1, 16, 0, 18, 0, 0, 17, 0, 0, 0, 0, 15, 0, 13, 3, 0, 0, 0, 0, 0, 21,
+	12, 6, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0,
 }}
 var hzUD9 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 9, 0, 0, 4, 5, 0, 0, 0, 0, 0, 7, 0, 0, 0,
@@ -2464,8 +2482,8 @@ var hAqch = smithy.MemberHash{Seed: 11, Slots: []uint16{
 }}
 var hg457 = smithy.MemberHash{Seed: 1234, Slots: []uint16{
 	0, 0, 0, 6, 0, 0, 23, 12, 0, 7, 18, 0, 0, 0, 10, 29, 5, 13, 0, 0, 0, 0, 26, 0,
-	0, 0, 20, 0, 0, 17, 28, 3, 9, 1, 8, 0, 0, 0, 24, 0, 16, 0, 0, 15, 25, 0, 0, 27,
-	2, 0, 0, 21, 11, 0, 0, 0, 4, 14, 0, 30, 19, 22, 0, 0,
+	0, 0, 20, 0, 0, 17, 28, 3, 9, 1, 8, 0, 0, 0, 24, 0, 16, 0, 30, 15, 25, 0, 0, 27,
+	2, 0, 0, 21, 11, 0, 0, 0, 4, 14, 0, 31, 19, 22, 0, 0,
 }}
 var hIoOQ = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 0, 1, 0, 4, 0, 8, 12, 0, 0, 0, 0, 7, 6, 0, 0, 0, 0, 11, 0, 0, 5, 0, 10,
@@ -2483,9 +2501,9 @@ var hutW9 = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 6, 0, 0, 0, 0, 2, 0, 0, 0, 3, 1, 4, 8, 9, 5, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 7,
 }}
-var hBwLz = smithy.MemberHash{Seed: 31, Slots: []uint16{
-	0, 0, 2, 0, 0, 4, 0, 1, 8, 0, 5, 0, 0, 0, 10, 0, 0, 0, 6, 0, 7, 0, 0, 9,
-	3, 0, 0, 11, 0, 0, 0, 0,
+var hBwLz = smithy.MemberHash{Seed: 55, Slots: []uint16{
+	11, 0, 0, 0, 0, 0, 6, 2, 0, 10, 7, 1, 0, 0, 3, 0, 0, 8, 0, 0, 0, 0, 0, 0,
+	0, 9, 4, 0, 12, 5, 0, 0,
 }}
 var hw02V = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 4, 5, 12, 9, 0, 11, 0, 0, 0, 10, 0, 0, 1, 0, 8, 0, 13,
@@ -2634,6 +2652,7 @@ var shurR = s(&ihurR, nil, nil, kO, &ehurR)
 var sdoJs = s(&idoJs, nil, nil, kO, &edoJs)
 var shFfX = s(&ihFfX, nil, nil, kO, &ehFfX)
 var sqnPa = s(&iqnPa, nil, nil, kO, &eqnPa)
+var sM8Dx = s(&iM8Dx, nil, nil, kO, &eM8Dx)
 var s1XSK = s(&i1XSK, nil, nil, kO, &e1XSK)
 var s1HUF = s(&i1HUF, nil, nil, kO, &e1HUF)
 var sT7j0 = s(&iT7j0, nil, nil, kO, &eT7j0)
@@ -3276,6 +3295,10 @@ var s4A2K = s(&i4A2K, &m4A2K, nil, kL, &e4A2K)
 var sBDHL = f("member", &icD9h, &mcD9h, nil, ke, &eBDHL)
 var scD9h = s(&icD9h, &mcD9h, nil, ke, &ecD9h)
 var shLZE = f("CERTIFICATE_BASED_AUTH_PROPERTIES_CERTIFICATE_AUTHORITY_ARN", &pUnit, nil, nil, kT, &ehLZE)
+var s65Lz = s(&i65Lz, &m65Lz, nil, kL, &e65Lz)
+var sWXJs = f("member", &iiEp9, &miEp9, nil, ke, &eWXJs)
+var siEp9 = s(&iiEp9, &miEp9, nil, ke, &eiEp9)
+var sR6D7 = f("WORKSPACE_IAM_ROLE_ARN", &pUnit, nil, nil, kT, &eR6D7)
 var sad0c = s(&iad0c, &mad0c, nil, kL, &ead0c)
 var sQUXL = f("member", &iqhsv, &mqhsv, nil, ke, &eQUXL)
 var sqhsv = s(&iqhsv, &mqhsv, nil, ke, &eqhsv)
@@ -3381,6 +3404,8 @@ var sc9n9 = f("PreferredProtocol", &il26D, &ml26D, nil, ke, &ec9n9)
 var svIMr = s(&ivIMr, &mvIMr, nil, kT, &evIMr)
 var s3gHl = f("Mode", &izdvD, &mzdvD, nil, ke, &e3gHl)
 var s6WoI = f("PreferredProtocol", &iYfBM, &mYfBM, nil, ke, &e6WoI)
+var sR0JW = s(&iR0JW, &mR0JW, nil, kT, &eR0JW)
+var s6i9z = f("WorkspaceIamRoleArn", &iv8pW, nil, nil, ks, &e6i9z)
 var sBspK = s(&iBspK, &mBspK, nil, kT, &eBspK)
 var sSYPx = f("InstanceArn", &iv8pW, nil, nil, ks, &eSYPx)
 var s3Fb8 = f("ApplicationArn", &iv8pW, nil, nil, ks, &e3Fb8)
@@ -3821,6 +3846,7 @@ var sfWAY = f("VolumeEncryptionKey", &isY5Z, nil, nil, ks, &efWAY)
 var st3T8 = f("UserVolumeEncryptionEnabled", &i3f4g, nil, nil, kz, &et3T8)
 var sFvLJ = f("RootVolumeEncryptionEnabled", &i3f4g, nil, nil, kz, &eFvLJ)
 var sq8V1 = f("WorkspaceName", &iAjFQ, nil, nil, ks, &eq8V1)
+var sG2TD = f("IamProperties", &iR0JW, &mR0JW, nil, kT, &eG2TD)
 var sZbhd = f("WorkspaceProperties", &iutW9, &mutW9, nil, kT, &eZbhd)
 var sVFbY = f("ModificationStates", &i8HOr, &m8HOr, nil, kL, &eVFbY)
 var sAkpy = f("RelatedWorkspaces", &ikSES, &mkSES, nil, kL, &eAkpy)
@@ -3959,6 +3985,7 @@ var sM2bl = f("IDCConfig", &iBspK, &mBspK, nil, kT, &eM2bl)
 var s6ZTo = f("ActiveDirectoryConfig", &idCN0, &mdCN0, nil, kT, &e6ZTo)
 var sBlGY = f("StreamingProperties", &ipL8t, &mpL8t, nil, kT, &eBlGY)
 var sE6SN = f("WorkspaceOsUserMode", &ikRyX, &mkRyX, nil, ke, &eE6SN)
+var sqH2z = f("IamProperties", &iR0JW, &mR0JW, nil, kT, &eqH2z)
 var skxy5 = f("ErrorMessage", &iaKgY, nil, nil, ks, &ekxy5)
 var sSaOu = s(&iSaOu, nil, nil, ks, &eSaOu)
 var sQg03 = s(&iQg03, nil, nil, ks, &eQg03)
@@ -4011,6 +4038,7 @@ var sTDGN = f("Name", &iNO7q, nil, nil, ks, &eTDGN)
 var skYbu = f("CreatedAt", &inIVj, nil, nil, kt, &ekYbu)
 var sflpd = f("Owner", &ivXNv, &mvXNv, nil, ke, &eflpd)
 var sqXKo = s(&iqXKo, nil, nil, ks, &eqXKo)
+var scC4w = s(&icC4w, nil, nil, ks, &ecC4w)
 var sL8d3 = s(&iL8d3, nil, nil, ks, &eL8d3)
 var sO8eg = s(&iO8eg, &mO8eg, nil, kL, &eO8eg)
 var sJl1X = f("member", &iL8d3, nil, nil, ks, &eJl1X)
@@ -4137,6 +4165,7 @@ var soeul = f("Tags", &ivT8A, &mvT8A, nil, kL, &eoeul)
 var s92OG = f("WorkspaceName", &iAjFQ, nil, nil, ks, &e92OG)
 var sjAv2 = f("Ipv6Address", &iEMRC, nil, nil, ks, &ejAv2)
 var siCtN = f("AgenticPersonaConfigurationId", &i0bsg, nil, nil, ks, &eiCtN)
+var sCHJy = f("IamProperties", &iR0JW, &mR0JW, nil, kT, &eCHJy)
 var sDvIO = s(&iDvIO, &mDvIO, nil, kL, &eDvIO)
 var sb2E7 = f("member", &iBwLz, &mBwLz, nil, kT, &eb2E7)
 var sGaHJ = s(&iGaHJ, &mGaHJ, nil, kT, &eGaHJ)
@@ -4883,6 +4912,11 @@ var sfgh0 = s(&ifgh0, &mfgh0, nil, kT, &efgh0)
 var sOojZ = f("ResourceId", &iPvzt, nil, nil, ks, &eOojZ)
 var saihc = f("WorkspaceCreationProperties", &iY31p, &mY31p, nil, kT, &eaihc)
 var s0ZAX = s(&i0ZAX, nil, nil, kT, &e0ZAX)
+var sZ4t2 = s(&iZ4t2, &mZ4t2, nil, kT, &eZ4t2)
+var svuGk = f("ResourceId", &icC4w, nil, nil, ks, &evuGk)
+var sUZet = f("WorkspaceIamRoleArn", &iv8pW, nil, nil, ks, &eUZet)
+var sF5JW = f("PropertiesToDelete", &i65Lz, &m65Lz, nil, kL, &eF5JW)
+var sryEt = s(&iryEt, nil, nil, kT, &eryEt)
 var stHOk = s(&itHOk, &mtHOk, nil, kT, &etHOk)
 var sYV38 = f("WorkspaceId", &iL8d3, nil, nil, ks, &eYV38)
 var s2f8U = f("WorkspaceProperties", &iutW9, &mutW9, nil, kT, &e2f8U)
@@ -5207,6 +5241,8 @@ var ModifyStreamingProperties = &sdoJs
 var ModifyWorkspaceAccessProperties = &shFfX
 
 var ModifyWorkspaceCreationProperties = &sqnPa
+
+var ModifyWorkspaceIamProperties = &sM8Dx
 
 var ModifyWorkspaceProperties = &s1XSK
 
@@ -6067,6 +6103,12 @@ var _DeletableCertificateBasedAuthPropertiesList_member = &sBDHL
 var DeletableCertificateBasedAuthProperty = &scD9h
 var DeletableCertificateBasedAuthProperty_CERTIFICATE_BASED_AUTH_PROPERTIES_CERTIFICATE_AUTHORITY_ARN = &shLZE
 
+var _DeletableIamPropertiesList = &s65Lz
+var _DeletableIamPropertiesList_member = &sWXJs
+
+var DeletableIamProperty = &siEp9
+var DeletableIamProperty_WORKSPACE_IAM_ROLE_ARN = &sR6D7
+
 var _DeletableSamlPropertiesList = &sad0c
 var _DeletableSamlPropertiesList_member = &sQUXL
 
@@ -6224,6 +6266,9 @@ var GlobalAcceleratorForDirectory_PreferredProtocol = &sc9n9
 var GlobalAcceleratorForWorkSpace = &svIMr
 var GlobalAcceleratorForWorkSpace_Mode = &s3gHl
 var GlobalAcceleratorForWorkSpace_PreferredProtocol = &s6WoI
+
+var IamProperties = &sR0JW
+var IamProperties_WorkspaceIamRoleArn = &s6i9z
 
 var IDCConfig = &sBspK
 var IDCConfig_InstanceArn = &sSYPx
@@ -6840,6 +6885,7 @@ var Workspace_VolumeEncryptionKey = &sfWAY
 var Workspace_UserVolumeEncryptionEnabled = &st3T8
 var Workspace_RootVolumeEncryptionEnabled = &sFvLJ
 var Workspace_WorkspaceName = &sq8V1
+var Workspace_IamProperties = &sG2TD
 var Workspace_WorkspaceProperties = &sZbhd
 var Workspace_ModificationStates = &sVFbY
 var Workspace_RelatedWorkspaces = &sAkpy
@@ -7008,6 +7054,7 @@ var WorkspaceDirectory_IDCConfig = &sM2bl
 var WorkspaceDirectory_ActiveDirectoryConfig = &s6ZTo
 var WorkspaceDirectory_StreamingProperties = &sBlGY
 var WorkspaceDirectory_WorkspaceOsUserMode = &sE6SN
+var WorkspaceDirectory_IamProperties = &sqH2z
 var WorkspaceDirectory_ErrorMessage = &skxy5
 
 var _WorkspaceDirectoryDescription = &sSaOu
@@ -7077,6 +7124,8 @@ var WorkspaceEnforcedPolicySummary_CreatedAt = &skYbu
 var WorkspaceEnforcedPolicySummary_Owner = &sflpd
 
 var _WorkspaceErrorCode = &sqXKo
+
+var _WorkspaceIamResourceId = &scC4w
 
 var _WorkspaceId = &sL8d3
 
@@ -7224,6 +7273,7 @@ var WorkspaceRequest_Tags = &soeul
 var WorkspaceRequest_WorkspaceName = &s92OG
 var WorkspaceRequest_Ipv6Address = &sjAv2
 var WorkspaceRequest_AgenticPersonaConfigurationId = &siCtN
+var WorkspaceRequest_IamProperties = &sCHJy
 
 var _WorkspaceRequestList = &sDvIO
 var _WorkspaceRequestList_member = &sb2E7
@@ -8200,6 +8250,13 @@ var ModifyWorkspaceCreationPropertiesRequest_ResourceId = &sOojZ
 var ModifyWorkspaceCreationPropertiesRequest_WorkspaceCreationProperties = &saihc
 
 var ModifyWorkspaceCreationPropertiesResult = &s0ZAX
+
+var ModifyWorkspaceIamPropertiesRequest = &sZ4t2
+var ModifyWorkspaceIamPropertiesRequest_ResourceId = &svuGk
+var ModifyWorkspaceIamPropertiesRequest_WorkspaceIamRoleArn = &sUZet
+var ModifyWorkspaceIamPropertiesRequest_PropertiesToDelete = &sF5JW
+
+var ModifyWorkspaceIamPropertiesResult = &sryEt
 
 var ModifyWorkspacePropertiesRequest = &stHOk
 var ModifyWorkspacePropertiesRequest_WorkspaceId = &sYV38

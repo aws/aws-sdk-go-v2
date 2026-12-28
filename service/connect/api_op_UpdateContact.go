@@ -53,6 +53,22 @@ type UpdateContactInput struct {
 	// recipients.
 	AdditionalRecipients *types.NullableAdditionalRecipients
 
+	// Information about how after contact work (ACW) is handled for the contact. Use
+	// this parameter to enable or disable ACW for a contact that the agent is
+	// handling.
+	//
+	// The ACW mode of the agent must be ON_DEMAND for the channel of the contact.
+	// This parameter cannot be updated for external audio contacts.
+	//
+	// When you include this parameter, you cannot include Name , Description ,
+	// References , or SegmentAttributes in the same request.
+	//
+	// Only the Connect Customer agent workspace and Contact Control Panel (CCP) can
+	// set this parameter. They call UpdateContact through the Connect Customer
+	// service-linked role. If you include this parameter in a request made with other
+	// credentials, the request fails with InvalidRequestException .
+	AgentContactHandlingConfig *types.AgentContactHandlingConfig
+
 	// The endpoint of the customer for which the contact was initiated. For external
 	// audio contacts, this is usually the end customer's phone number. This value can
 	// only be updated for external audio contacts. For more information, see [Connect Customer Contact Lens integration]in the
@@ -123,6 +139,11 @@ func (v *UpdateContactInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AdditionalRecipients != nil {
 		s.WriteStruct(schemas.UpdateContactRequest_AdditionalRecipients)
 		v.AdditionalRecipients.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AgentContactHandlingConfig != nil {
+		s.WriteStruct(schemas.UpdateContactRequest_AgentContactHandlingConfig)
+		v.AgentContactHandlingConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.ContactId != nil {

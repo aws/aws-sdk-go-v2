@@ -1048,6 +1048,23 @@ func (DeletableCertificateBasedAuthProperty) Values() []DeletableCertificateBase
 	}
 }
 
+type DeletableIamProperty string
+
+// Enum values for DeletableIamProperty
+const (
+	DeletableIamPropertyWorkspaceIamRoleArn DeletableIamProperty = "WORKSPACE_IAM_ROLE_ARN"
+)
+
+// Values returns all known values for DeletableIamProperty. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeletableIamProperty) Values() []DeletableIamProperty {
+	return []DeletableIamProperty{
+		"WORKSPACE_IAM_ROLE_ARN",
+	}
+}
+
 type DeletableSamlProperty string
 
 // Enum values for DeletableSamlProperty

@@ -1322,6 +1322,18 @@ func TestCheckSnapshot_ModifyWorkspaceCreationProperties(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ModifyWorkspaceIamProperties(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyWorkspaceIamProperties(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ModifyWorkspaceIamProperties")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ModifyWorkspaceProperties(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ModifyWorkspaceProperties(context.Background(), nil, func(o *Options) {
@@ -2850,6 +2862,18 @@ func TestUpdateSnapshot_ModifyWorkspaceCreationProperties(t *testing.T) {
 	_, err := svc.ModifyWorkspaceCreationProperties(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ModifyWorkspaceCreationProperties")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ModifyWorkspaceIamProperties(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyWorkspaceIamProperties(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ModifyWorkspaceIamProperties")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -58,6 +58,46 @@ func (ActionType) Values() []ActionType {
 	}
 }
 
+type AfterContactWorkHandling string
+
+// Enum values for AfterContactWorkHandling
+const (
+	AfterContactWorkHandlingEnabled  AfterContactWorkHandling = "ENABLED"
+	AfterContactWorkHandlingDisabled AfterContactWorkHandling = "DISABLED"
+)
+
+// Values returns all known values for AfterContactWorkHandling. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AfterContactWorkHandling) Values() []AfterContactWorkHandling {
+	return []AfterContactWorkHandling{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type AfterContactWorkMode string
+
+// Enum values for AfterContactWorkMode
+const (
+	AfterContactWorkModeOn       AfterContactWorkMode = "ON"
+	AfterContactWorkModeOff      AfterContactWorkMode = "OFF"
+	AfterContactWorkModeOnDemand AfterContactWorkMode = "ON_DEMAND"
+)
+
+// Values returns all known values for AfterContactWorkMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AfterContactWorkMode) Values() []AfterContactWorkMode {
+	return []AfterContactWorkMode{
+		"ON",
+		"OFF",
+		"ON_DEMAND",
+	}
+}
+
 type AgentAvailabilityTimer string
 
 // Enum values for AgentAvailabilityTimer

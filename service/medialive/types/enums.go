@@ -371,6 +371,212 @@ func (Ac3MetadataControl) Values() []Ac3MetadataControl {
 	}
 }
 
+type Ac4BitstreamMode string
+
+// Enum values for Ac4BitstreamMode
+const (
+	Ac4BitstreamModeCompleteMain Ac4BitstreamMode = "COMPLETE_MAIN"
+	Ac4BitstreamModeEmergency    Ac4BitstreamMode = "EMERGENCY"
+)
+
+// Values returns all known values for Ac4BitstreamMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Ac4BitstreamMode) Values() []Ac4BitstreamMode {
+	return []Ac4BitstreamMode{
+		"COMPLETE_MAIN",
+		"EMERGENCY",
+	}
+}
+
+type Ac4CenterMixLevel string
+
+// Enum values for Ac4CenterMixLevel
+const (
+	Ac4CenterMixLevelAuto         Ac4CenterMixLevel = "AUTO"
+	Ac4CenterMixLevelLevel00      Ac4CenterMixLevel = "LEVEL_0_0"
+	Ac4CenterMixLevelLevelMinus15 Ac4CenterMixLevel = "LEVEL_MINUS_1_5"
+	Ac4CenterMixLevelLevelMinus30 Ac4CenterMixLevel = "LEVEL_MINUS_3_0"
+	Ac4CenterMixLevelLevelMinus45 Ac4CenterMixLevel = "LEVEL_MINUS_4_5"
+	Ac4CenterMixLevelLevelMinus60 Ac4CenterMixLevel = "LEVEL_MINUS_6_0"
+	Ac4CenterMixLevelLevelPlus15  Ac4CenterMixLevel = "LEVEL_PLUS_1_5"
+	Ac4CenterMixLevelLevelPlus30  Ac4CenterMixLevel = "LEVEL_PLUS_3_0"
+)
+
+// Values returns all known values for Ac4CenterMixLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Ac4CenterMixLevel) Values() []Ac4CenterMixLevel {
+	return []Ac4CenterMixLevel{
+		"AUTO",
+		"LEVEL_0_0",
+		"LEVEL_MINUS_1_5",
+		"LEVEL_MINUS_3_0",
+		"LEVEL_MINUS_4_5",
+		"LEVEL_MINUS_6_0",
+		"LEVEL_PLUS_1_5",
+		"LEVEL_PLUS_3_0",
+	}
+}
+
+type Ac4CodingMode string
+
+// Enum values for Ac4CodingMode
+const (
+	Ac4CodingModeCodingMode20  Ac4CodingMode = "CODING_MODE_2_0"
+	Ac4CodingModeCodingMode51  Ac4CodingMode = "CODING_MODE_5_1"
+	Ac4CodingModeCodingMode514 Ac4CodingMode = "CODING_MODE_5_1_4"
+)
+
+// Values returns all known values for Ac4CodingMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Ac4CodingMode) Values() []Ac4CodingMode {
+	return []Ac4CodingMode{
+		"CODING_MODE_2_0",
+		"CODING_MODE_5_1",
+		"CODING_MODE_5_1_4",
+	}
+}
+
+type Ac4DrcProfile string
+
+// Enum values for Ac4DrcProfile
+const (
+	Ac4DrcProfileAuto          Ac4DrcProfile = "AUTO"
+	Ac4DrcProfileFilmLight     Ac4DrcProfile = "FILM_LIGHT"
+	Ac4DrcProfileFilmStandard  Ac4DrcProfile = "FILM_STANDARD"
+	Ac4DrcProfileMusicLight    Ac4DrcProfile = "MUSIC_LIGHT"
+	Ac4DrcProfileMusicStandard Ac4DrcProfile = "MUSIC_STANDARD"
+	Ac4DrcProfileNone          Ac4DrcProfile = "NONE"
+	Ac4DrcProfileSpeech        Ac4DrcProfile = "SPEECH"
+)
+
+// Values returns all known values for Ac4DrcProfile. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Ac4DrcProfile) Values() []Ac4DrcProfile {
+	return []Ac4DrcProfile{
+		"AUTO",
+		"FILM_LIGHT",
+		"FILM_STANDARD",
+		"MUSIC_LIGHT",
+		"MUSIC_STANDARD",
+		"NONE",
+		"SPEECH",
+	}
+}
+
+type Ac4HeightDownmixGain string
+
+// Enum values for Ac4HeightDownmixGain
+const (
+	Ac4HeightDownmixGainAuto         Ac4HeightDownmixGain = "AUTO"
+	Ac4HeightDownmixGainGain00       Ac4HeightDownmixGain = "GAIN_0_0"
+	Ac4HeightDownmixGainGainMinus120 Ac4HeightDownmixGain = "GAIN_MINUS_12_0"
+	Ac4HeightDownmixGainGainMinus15  Ac4HeightDownmixGain = "GAIN_MINUS_1_5"
+	Ac4HeightDownmixGainGainMinus30  Ac4HeightDownmixGain = "GAIN_MINUS_3_0"
+	Ac4HeightDownmixGainGainMinus45  Ac4HeightDownmixGain = "GAIN_MINUS_4_5"
+	Ac4HeightDownmixGainGainMinus60  Ac4HeightDownmixGain = "GAIN_MINUS_6_0"
+	Ac4HeightDownmixGainGainMinus90  Ac4HeightDownmixGain = "GAIN_MINUS_9_0"
+	Ac4HeightDownmixGainGainMinusInf Ac4HeightDownmixGain = "GAIN_MINUS_INF"
+)
+
+// Values returns all known values for Ac4HeightDownmixGain. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Ac4HeightDownmixGain) Values() []Ac4HeightDownmixGain {
+	return []Ac4HeightDownmixGain{
+		"AUTO",
+		"GAIN_0_0",
+		"GAIN_MINUS_12_0",
+		"GAIN_MINUS_1_5",
+		"GAIN_MINUS_3_0",
+		"GAIN_MINUS_4_5",
+		"GAIN_MINUS_6_0",
+		"GAIN_MINUS_9_0",
+		"GAIN_MINUS_INF",
+	}
+}
+
+type Ac4HeightDownmixTarget string
+
+// Enum values for Ac4HeightDownmixTarget
+const (
+	Ac4HeightDownmixTargetAuto             Ac4HeightDownmixTarget = "AUTO"
+	Ac4HeightDownmixTargetFront            Ac4HeightDownmixTarget = "FRONT"
+	Ac4HeightDownmixTargetFrontAndSurround Ac4HeightDownmixTarget = "FRONT_AND_SURROUND"
+	Ac4HeightDownmixTargetSurround         Ac4HeightDownmixTarget = "SURROUND"
+)
+
+// Values returns all known values for Ac4HeightDownmixTarget. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Ac4HeightDownmixTarget) Values() []Ac4HeightDownmixTarget {
+	return []Ac4HeightDownmixTarget{
+		"AUTO",
+		"FRONT",
+		"FRONT_AND_SURROUND",
+		"SURROUND",
+	}
+}
+
+type Ac4StereoDownmix string
+
+// Enum values for Ac4StereoDownmix
+const (
+	Ac4StereoDownmixAuto Ac4StereoDownmix = "AUTO"
+	Ac4StereoDownmixLoRo Ac4StereoDownmix = "LO_RO"
+	Ac4StereoDownmixLtRt Ac4StereoDownmix = "LT_RT"
+)
+
+// Values returns all known values for Ac4StereoDownmix. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Ac4StereoDownmix) Values() []Ac4StereoDownmix {
+	return []Ac4StereoDownmix{
+		"AUTO",
+		"LO_RO",
+		"LT_RT",
+	}
+}
+
+type Ac4SurroundMixLevel string
+
+// Enum values for Ac4SurroundMixLevel
+const (
+	Ac4SurroundMixLevelAuto          Ac4SurroundMixLevel = "AUTO"
+	Ac4SurroundMixLevelLevel00       Ac4SurroundMixLevel = "LEVEL_0_0"
+	Ac4SurroundMixLevelLevelMinus15  Ac4SurroundMixLevel = "LEVEL_MINUS_1_5"
+	Ac4SurroundMixLevelLevelMinus30  Ac4SurroundMixLevel = "LEVEL_MINUS_3_0"
+	Ac4SurroundMixLevelLevelMinus45  Ac4SurroundMixLevel = "LEVEL_MINUS_4_5"
+	Ac4SurroundMixLevelLevelMinus60  Ac4SurroundMixLevel = "LEVEL_MINUS_6_0"
+	Ac4SurroundMixLevelLevelMinusInf Ac4SurroundMixLevel = "LEVEL_MINUS_INF"
+)
+
+// Values returns all known values for Ac4SurroundMixLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Ac4SurroundMixLevel) Values() []Ac4SurroundMixLevel {
+	return []Ac4SurroundMixLevel{
+		"AUTO",
+		"LEVEL_0_0",
+		"LEVEL_MINUS_1_5",
+		"LEVEL_MINUS_3_0",
+		"LEVEL_MINUS_4_5",
+		"LEVEL_MINUS_6_0",
+		"LEVEL_MINUS_INF",
+	}
+}
+
 type AcceptHeader string
 
 // Enum values for AcceptHeader

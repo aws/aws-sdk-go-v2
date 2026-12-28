@@ -8731,6 +8731,10 @@ const (
 	ProductionVariantInstanceTypeMlT2Large          ProductionVariantInstanceType = "ml.t2.large"
 	ProductionVariantInstanceTypeMlT2Xlarge         ProductionVariantInstanceType = "ml.t2.xlarge"
 	ProductionVariantInstanceTypeMlT22xlarge        ProductionVariantInstanceType = "ml.t2.2xlarge"
+	ProductionVariantInstanceTypeMlT3Medium         ProductionVariantInstanceType = "ml.t3.medium"
+	ProductionVariantInstanceTypeMlT3Large          ProductionVariantInstanceType = "ml.t3.large"
+	ProductionVariantInstanceTypeMlT3Xlarge         ProductionVariantInstanceType = "ml.t3.xlarge"
+	ProductionVariantInstanceTypeMlT32xlarge        ProductionVariantInstanceType = "ml.t3.2xlarge"
 	ProductionVariantInstanceTypeMlM4Xlarge         ProductionVariantInstanceType = "ml.m4.xlarge"
 	ProductionVariantInstanceTypeMlM42xlarge        ProductionVariantInstanceType = "ml.m4.2xlarge"
 	ProductionVariantInstanceTypeMlM44xlarge        ProductionVariantInstanceType = "ml.m4.4xlarge"
@@ -9017,6 +9021,10 @@ func (ProductionVariantInstanceType) Values() []ProductionVariantInstanceType {
 		"ml.t2.large",
 		"ml.t2.xlarge",
 		"ml.t2.2xlarge",
+		"ml.t3.medium",
+		"ml.t3.large",
+		"ml.t3.xlarge",
+		"ml.t3.2xlarge",
 		"ml.m4.xlarge",
 		"ml.m4.2xlarge",
 		"ml.m4.4xlarge",

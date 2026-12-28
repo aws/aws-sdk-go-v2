@@ -4416,6 +4416,45 @@ type CmafGroupSettings struct {
 	// DRM settings.
 	Encryption *CmafEncryptionSettings
 
+	// Specify what MediaConvert does when your input ends partway through a segment,
+	// so that the final segment of each output in this output group would be shorter
+	// than the others. To write the final segment even when it is shorter: Keep the
+	// default value, Disabled. To make every segment the same length: Choose Black.
+	// MediaConvert completes the final segment of each output in this output group
+	// with black video, so every segment has the full segment length and your outputs
+	// can be longer than your input by up to one segment length. To also complete the
+	// audio with silence, set Audio duration to Match video duration for your audio
+	// outputs. Captions end where your input ends. If your input is shorter than one
+	// segment, MediaConvert writes one full segment. When your input ends exactly at
+	// the end of a segment, MediaConvert doesn't add a segment. To make every segment
+	// the same length with a still picture: Choose Last frame. MediaConvert completes
+	// the final segment of each output in this output group by repeating the last
+	// picture of your input, so every segment has the full segment length and your
+	// outputs can be longer than your input by up to one segment length. To also
+	// complete the audio with silence, set Audio duration to Match video duration for
+	// your audio outputs. Captions end where your input ends. If your input is shorter
+	// than one segment, MediaConvert writes one full segment. When your input ends
+	// exactly at the end of a segment, MediaConvert doesn't add a segment. Black and
+	// Last frame have the following requirements: - Segment length control: Choose
+	// Exact. - Segment control: Choose Segmented files. - Minimum final segment
+	// length: Leave blank. - Segment length: MediaConvert rounds your segment length
+	// up to a whole number of fragments. - Video outputs: Include at least one video
+	// output. Use AVC (H.264) or HEVC (H.265) for every video output. Video
+	// passthrough and Dolby Vision aren't supported. - GOP structure: For every video
+	// output, set GOP mode control to Specified frames or Specified seconds, and
+	// choose a GOP size that divides evenly into your fragment length. Set Closed GOP
+	// cadence to 1. Set Scene change detection to Disabled. - Frame rates: Choose
+	// output frame rates that give the same segment duration, such as 30 and 15, or 25
+	// and 50. 29.97 and 59.94 give the same segment duration only when your fragment
+	// length is 16 seconds or less. - Captions: Sidecar caption outputs aren't
+	// supported. Embedded and burn-in captions are supported. - Several inputs:
+	// MediaConvert completes the final segment after the last input ends. Your inputs
+	// play as they do without Final segment fill. - Output groups: You can choose a
+	// different value for Final segment fill in each output group of your job. Output
+	// groups that keep the default value, Disabled, are not changed. - Accelerated
+	// transcoding isn't supported. Automated ABR isn't supported.
+	FinalSegmentFill CmafFinalSegmentFill
+
 	// Specify the length, in whole seconds, of the mp4 fragments. When you don't
 	// specify a value, MediaConvert defaults to 2. Related setting: Use Fragment
 	// length control to specify whether the encoder enforces this value strictly.
@@ -4608,6 +4647,9 @@ func (v *CmafGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Encryption.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.FinalSegmentFill != "" {
+		s.WriteString(schemas.CmafGroupSettings_FinalSegmentFill, string(v.FinalSegmentFill))
+	}
 	if v.FragmentLength != nil {
 		s.WriteInt32(schemas.CmafGroupSettings_FragmentLength, *v.FragmentLength)
 	}
@@ -4714,6 +4756,13 @@ func (v *CmafGroupSettings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CmafGroupSettings_Encryption:
 			v.Encryption = &CmafEncryptionSettings{}
 			return v.Encryption.Deserialize(d)
+		case schemas.CmafGroupSettings_FinalSegmentFill:
+			var ev string
+			if err := d.ReadString(schemas.CmafGroupSettings_FinalSegmentFill, &ev); err != nil {
+				return err
+			}
+			v.FinalSegmentFill = CmafFinalSegmentFill(ev)
+			return nil
 		case schemas.CmafGroupSettings_FragmentLength:
 			v.FragmentLength = new(int32)
 			return d.ReadInt32(schemas.CmafGroupSettings_FragmentLength, v.FragmentLength)
@@ -6319,6 +6368,45 @@ type DashIsoGroupSettings struct {
 	// DRM settings.
 	Encryption *DashIsoEncryptionSettings
 
+	// Specify what MediaConvert does when your input ends partway through a segment,
+	// so that the final segment of each output in this output group would be shorter
+	// than the others. To write the final segment even when it is shorter: Keep the
+	// default value, Disabled. To make every segment the same length: Choose Black.
+	// MediaConvert completes the final segment of each output in this output group
+	// with black video, so every segment has the full segment length and your outputs
+	// can be longer than your input by up to one segment length. To also complete the
+	// audio with silence, set Audio duration to Match video duration for your audio
+	// outputs. Captions end where your input ends. If your input is shorter than one
+	// segment, MediaConvert writes one full segment. When your input ends exactly at
+	// the end of a segment, MediaConvert doesn't add a segment. To make every segment
+	// the same length with a still picture: Choose Last frame. MediaConvert completes
+	// the final segment of each output in this output group by repeating the last
+	// picture of your input, so every segment has the full segment length and your
+	// outputs can be longer than your input by up to one segment length. To also
+	// complete the audio with silence, set Audio duration to Match video duration for
+	// your audio outputs. Captions end where your input ends. If your input is shorter
+	// than one segment, MediaConvert writes one full segment. When your input ends
+	// exactly at the end of a segment, MediaConvert doesn't add a segment. Black and
+	// Last frame have the following requirements: - Segment length control: Choose
+	// Exact. - Segment control: Choose Segmented files. - Minimum final segment
+	// length: Leave blank. - Segment length: MediaConvert rounds your segment length
+	// up to a whole number of fragments. - Video outputs: Include at least one video
+	// output. Use AVC (H.264) or HEVC (H.265) for every video output. Video
+	// passthrough and Dolby Vision aren't supported. - GOP structure: For every video
+	// output, set GOP mode control to Specified frames or Specified seconds, and
+	// choose a GOP size that divides evenly into your fragment length. Set Closed GOP
+	// cadence to 1. Set Scene change detection to Disabled. - Frame rates: Choose
+	// output frame rates that give the same segment duration, such as 30 and 15, or 25
+	// and 50. 29.97 and 59.94 give the same segment duration only when your fragment
+	// length is 16 seconds or less. - Captions: Sidecar caption outputs aren't
+	// supported. Embedded and burn-in captions are supported. - Several inputs:
+	// MediaConvert completes the final segment after the last input ends. Your inputs
+	// play as they do without Final segment fill. - Output groups: You can choose a
+	// different value for Final segment fill in each output group of your job. Output
+	// groups that keep the default value, Disabled, are not changed. - Accelerated
+	// transcoding isn't supported. Automated ABR isn't supported.
+	FinalSegmentFill DashIsoFinalSegmentFill
+
 	// Length of fragments to generate (in seconds). Fragment length must be
 	// compatible with GOP size and Framerate. Note that fragments will end on the next
 	// keyframe after this number of seconds, so actual fragment length may be longer.
@@ -6483,6 +6571,9 @@ func (v *DashIsoGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Encryption.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.FinalSegmentFill != "" {
+		s.WriteString(schemas.DashIsoGroupSettings_FinalSegmentFill, string(v.FinalSegmentFill))
+	}
 	if v.FragmentLength != nil {
 		s.WriteInt32(schemas.DashIsoGroupSettings_FragmentLength, *v.FragmentLength)
 	}
@@ -6567,6 +6658,13 @@ func (v *DashIsoGroupSettings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DashIsoGroupSettings_Encryption:
 			v.Encryption = &DashIsoEncryptionSettings{}
 			return v.Encryption.Deserialize(d)
+		case schemas.DashIsoGroupSettings_FinalSegmentFill:
+			var ev string
+			if err := d.ReadString(schemas.DashIsoGroupSettings_FinalSegmentFill, &ev); err != nil {
+				return err
+			}
+			v.FinalSegmentFill = DashIsoFinalSegmentFill(ev)
+			return nil
 		case schemas.DashIsoGroupSettings_FragmentLength:
 			v.FragmentLength = new(int32)
 			return d.ReadInt32(schemas.DashIsoGroupSettings_FragmentLength, v.FragmentLength)
@@ -8157,19 +8255,47 @@ func (v *DynamicAudioSelector) Deserialize(d smithy.ShapeDeserializer) error {
 // Multiview reduces compression efficiency.
 type DynamicMultiviewSettings struct {
 
+	// Width, in pixels, of the black border on this Dynamic Multiview output. Applies
+	// only when Enabled is ENABLED. Specify an even number from 0 to 100, or 0 for no
+	// border. Without regions, the border is drawn inside the edges of the picture.
+	// Use 0 for an output that will be shown inside another output, such as an ad in a
+	// squeeze-back box. With regions, on H.264 only, the border is a black band drawn
+	// just outside each region, on the region edges that are not at the edge of the
+	// picture; the regions and the rest of the picture keep their size. Use it on a
+	// full-frame ad, such as an L-band, that a downstream packager places around a
+	// program, to carry the outer half of the program's border, and set it per output
+	// to the border width of the program rendition of the same size. If you leave this
+	// blank, H.264 outputs without regions get an automatic border and other outputs
+	// get no border. Setting Border width or Position overrides the automatic border.
+	// You can't use a Border width other than 0 with Position, or with regions on an
+	// H.265 output. Outputs with Scaling behavior set to SMART_CROP ignore Border
+	// width and Position. On an H.264 output without regions, Border width 0 requires
+	// Entropy encoding set to CABAC, a Profile other than Baseline, and Softness set
+	// to 0.
+	BorderWidth *int32
+
 	// Choose Enabled to encode this video output for Dynamic Multiview. With no
 	// regions, the whole frame is one view in the presentation. With regions, only
 	// those rectangles can be replaced. Keep the default value, Disabled, to leave
-	// Dynamic Multiview off; regions must then be empty. Dynamic Multiview outputs
-	// must be progressive and use a Dynamic sub-GOP of Static. MediaConvert also
-	// overrides some encoder settings on these outputs: Explicit weighted prediction
-	// for H.264, and Tree block size and MV temporal predictor for H.265.
+	// Dynamic Multiview off; regions must then be empty and Border width blank.
+	// Dynamic Multiview outputs must be progressive and use a Dynamic sub-GOP of
+	// Static. MediaConvert also overrides some encoder settings on these outputs:
+	// Explicit weighted prediction for H.264, and Tree block size and MV temporal
+	// predictor for H.265.
 	Enabled DynamicMultiviewSettingsEnabled
 
 	// Optional rectangles that a downstream packager can replace with other content,
 	// such as an ad. MediaConvert fills each region with black and encodes it
 	// independently of the rest of the frame. Leave empty to use the whole frame as
-	// one view. H.264 outputs support up to 8 regions; H.265 outputs support 1.
+	// one view. An H.264 output can have up to 8 regions. An H.265 output can have
+	// only 1 region. Each region must lie inside the picture and must not cover all of
+	// it. Set x, y, width and height to multiples of 16 for H.264, or 32 for H.265.
+	// With regions, the output resolution doesn't need to be a multiple of 16 or 32.
+	// For H.265, the region must be at least 256 pixels wide and 64 pixels tall. On
+	// each side, it must either touch the edge of the picture or leave at least 256
+	// pixels to the left or right edge and 64 pixels to the top or bottom edge. On
+	// H.264, a Border width draws a black band that wide just outside each region, on
+	// the region edges that are not at the edge of the picture.
 	Regions []Rectangle
 
 	noSmithyDocumentSerde
@@ -8182,6 +8308,9 @@ func (v *DynamicMultiviewSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DynamicMultiviewSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BorderWidth != nil {
+		s.WriteInt32(schemas.DynamicMultiviewSettings_BorderWidth, *v.BorderWidth)
+	}
 	if v.Enabled != "" {
 		s.WriteString(schemas.DynamicMultiviewSettings_Enabled, string(v.Enabled))
 	}
@@ -8192,6 +8321,9 @@ func (v *DynamicMultiviewSettings) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *DynamicMultiviewSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DynamicMultiviewSettings, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.DynamicMultiviewSettings_BorderWidth:
+			v.BorderWidth = new(int32)
+			return d.ReadInt32(schemas.DynamicMultiviewSettings_BorderWidth, v.BorderWidth)
 		case schemas.DynamicMultiviewSettings_Enabled:
 			var ev string
 			if err := d.ReadString(schemas.DynamicMultiviewSettings_Enabled, &ev); err != nil {
@@ -12326,6 +12458,44 @@ type HlsGroupSettings struct {
 	// DRM settings.
 	Encryption *HlsEncryptionSettings
 
+	// Specify what MediaConvert does when your input ends partway through a segment,
+	// so that the final segment of each output in this output group would be shorter
+	// than the others. To write the final segment even when it is shorter: Keep the
+	// default value, Disabled. To make every segment the same length: Choose Black.
+	// MediaConvert completes the final segment of each output in this output group
+	// with black video, so every segment has the full segment length and your outputs
+	// can be longer than your input by up to one segment length. To also complete the
+	// audio with silence, set Audio duration to Match video duration for your audio
+	// outputs. Captions end where your input ends. If your input is shorter than one
+	// segment, MediaConvert writes one full segment. When your input ends exactly at
+	// the end of a segment, MediaConvert doesn't add a segment. To make every segment
+	// the same length with a still picture: Choose Last frame. MediaConvert completes
+	// the final segment of each output in this output group by repeating the last
+	// picture of your input, so every segment has the full segment length and your
+	// outputs can be longer than your input by up to one segment length. To also
+	// complete the audio with silence, set Audio duration to Match video duration for
+	// your audio outputs. Captions end where your input ends. If your input is shorter
+	// than one segment, MediaConvert writes one full segment. When your input ends
+	// exactly at the end of a segment, MediaConvert doesn't add a segment. Black and
+	// Last frame have the following requirements: - Segment length control: Choose
+	// Exact. - Segment control: Keep the default value, Segmented files. - Minimum
+	// final segment length: Leave blank. - Video outputs: Include at least one video
+	// output. Use AVC (H.264) or HEVC (H.265) for every video output. Video
+	// passthrough and Dolby Vision aren't supported. - GOP structure: For every video
+	// output, set GOP mode control to Specified frames or Specified seconds, and
+	// choose a GOP size that divides evenly into your segment length. Set Closed GOP
+	// cadence to 1. Set Scene change detection to Disabled. - Frame rates: Choose
+	// output frame rates that give the same segment duration, such as 30 and 15, or 25
+	// and 50. 29.97 and 59.94 give the same segment duration only when your segment
+	// length is 16 seconds or less. - Captions: Sidecar caption outputs aren't
+	// supported. Embedded and burn-in captions are supported. - Several inputs:
+	// MediaConvert completes the final segment after the last input ends. Your inputs
+	// play as they do without Final segment fill. - Output groups: You can choose a
+	// different value for Final segment fill in each output group of your job. Output
+	// groups that keep the default value, Disabled, are not changed. - Accelerated
+	// transcoding isn't supported. Automated ABR isn't supported.
+	FinalSegmentFill HlsFinalSegmentFill
+
 	// Specify whether MediaConvert generates images for trick play. Keep the default
 	// value, None, to not generate any images. Choose Thumbnail to generate tiled
 	// thumbnails. Choose Thumbnail and full frame to generate tiled thumbnails and
@@ -12514,6 +12684,9 @@ func (v *HlsGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Encryption.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.FinalSegmentFill != "" {
+		s.WriteString(schemas.HlsGroupSettings_FinalSegmentFill, string(v.FinalSegmentFill))
+	}
 	if v.ImageBasedTrickPlay != "" {
 		s.WriteString(schemas.HlsGroupSettings_ImageBasedTrickPlay, string(v.ImageBasedTrickPlay))
 	}
@@ -12640,6 +12813,13 @@ func (v *HlsGroupSettings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.HlsGroupSettings_Encryption:
 			v.Encryption = &HlsEncryptionSettings{}
 			return v.Encryption.Deserialize(d)
+		case schemas.HlsGroupSettings_FinalSegmentFill:
+			var ev string
+			if err := d.ReadString(schemas.HlsGroupSettings_FinalSegmentFill, &ev); err != nil {
+				return err
+			}
+			v.FinalSegmentFill = HlsFinalSegmentFill(ev)
+			return nil
 		case schemas.HlsGroupSettings_ImageBasedTrickPlay:
 			var ev string
 			if err := d.ReadString(schemas.HlsGroupSettings_ImageBasedTrickPlay, &ev); err != nil {
@@ -13457,7 +13637,10 @@ type Input struct {
 
 	// Enable the image inserter feature to include a graphic overlay on your video.
 	// Enable or disable this feature for each input individually. This setting is
-	// disabled by default.
+	// disabled by default. When your input has an odd-numbered width or height and
+	// 4:2:0 chroma subsampling, an overlay that extends past a picture edge can leave
+	// a line of incorrect color along that edge in your output. To avoid this, keep
+	// the overlay fully inside the picture, or use an output overlay instead.
 	ImageInserter *ImageInserter
 
 	// Contains sets of start and end times that together specify a portion of the
@@ -14096,7 +14279,10 @@ type InputTemplate struct {
 
 	// Enable the image inserter feature to include a graphic overlay on your video.
 	// Enable or disable this feature for each input individually. This setting is
-	// disabled by default.
+	// disabled by default. When your input has an odd-numbered width or height and
+	// 4:2:0 chroma subsampling, an overlay that extends past a picture edge can leave
+	// a line of incorrect color along that edge in your output. To avoid this, keep
+	// the overlay fully inside the picture, or use an output overlay instead.
 	ImageInserter *ImageInserter
 
 	// Contains sets of start and end times that together specify a portion of the
@@ -15193,8 +15379,10 @@ type JobSettings struct {
 	// watermarks in your output audio. In addition to specifying these values, you
 	// also need to set up your cloud TIC server. These settings apply to every output
 	// in your job. The MediaConvert implementation is currently with the following
-	// Nielsen versions: Nielsen Watermark SDK Version 6.0.13 Nielsen NLM Watermark
-	// Engine Version 1.3.3 Nielsen Watermark Authenticator [SID_TIC] Version [7.0.0]
+	// Nielsen versions: Nielsen Watermark SDK Version 6.2.8 Nielsen NLM Watermark
+	// Engine Version 1.3.3 Nielsen requires SID/TIC Server Version 7.0.19 for this SDK
+	// version. Update your SID/TIC server to 7.0.19 before you submit a job that uses
+	// Nielsen non-linear watermarking.
 	NielsenNonLinearWatermark *NielsenNonLinearWatermarkSettings
 
 	// Contains one group of settings for each set of outputs that share a common
@@ -15645,8 +15833,10 @@ type JobTemplateSettings struct {
 	// watermarks in your output audio. In addition to specifying these values, you
 	// also need to set up your cloud TIC server. These settings apply to every output
 	// in your job. The MediaConvert implementation is currently with the following
-	// Nielsen versions: Nielsen Watermark SDK Version 6.0.13 Nielsen NLM Watermark
-	// Engine Version 1.3.3 Nielsen Watermark Authenticator [SID_TIC] Version [7.0.0]
+	// Nielsen versions: Nielsen Watermark SDK Version 6.2.8 Nielsen NLM Watermark
+	// Engine Version 1.3.3 Nielsen requires SID/TIC Server Version 7.0.19 for this SDK
+	// version. Update your SID/TIC server to 7.0.19 before you submit a job that uses
+	// Nielsen non-linear watermarking.
 	NielsenNonLinearWatermark *NielsenNonLinearWatermarkSettings
 
 	// Contains one group of settings for each set of outputs that share a common
@@ -17160,6 +17350,27 @@ func (v *MinTopRenditionSize) Deserialize(d smithy.ShapeDeserializer) error {
 // https://docs.aws.amazon.com/mediaconvert/latest/ug/motion-graphic-overlay.html.
 type MotionImageInserter struct {
 
+	// Optional. Specify how long, in milliseconds, the motion overlay remains on your
+	// video, starting from the Start time. If you don't specify a Start time, the
+	// duration starts at the first frame of your video and continues across your
+	// inputs. MediaConvert rounds the duration to the nearest frame of your video,
+	// with a minimum of one frame. When you specify a Start time, Duration must be
+	// less than 24 hours, and if the overlay continues past midnight, your input
+	// timecode must reach the Start time before midnight. You can specify Duration or
+	// End time, but not both.
+	Duration *int32
+
+	// Optional. Specify when the motion overlay ends. Use timecode format
+	// (HH:MM:SS:FF or HH:MM:SS;FF), on the same timeline as Start time. The overlay
+	// appears on frames before the end time and doesn't appear on the frame at the end
+	// time. If you specify a Start time, the end time must be later than the Start
+	// time on the same day; to continue past midnight, use Duration instead. You can
+	// specify End time or Duration, but not both. When you specify neither, the
+	// overlay continues until the end of your video, or until the end of the motion
+	// graphic when Playback is set to Once. As with Start time, when your job has
+	// multiple inputs, End time applies to the timecode of each input.
+	EndTime *string
+
 	// If your motion graphic asset is a .mov file, keep this setting unspecified. If
 	// your motion graphic asset is a series of .png files, specify the frame rate of
 	// the overlay in frames per second, as a fraction. For example, specify 24 fps as
@@ -17216,6 +17427,12 @@ func (v *MotionImageInserter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *MotionImageInserter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Duration != nil {
+		s.WriteInt32(schemas.MotionImageInserter_Duration, *v.Duration)
+	}
+	if v.EndTime != nil {
+		s.WriteString(schemas.MotionImageInserter_EndTime, *v.EndTime)
+	}
 	if v.Framerate != nil {
 		s.WriteStruct(schemas.MotionImageInserter_Framerate)
 		v.Framerate.SerializeMembers(s)
@@ -17242,6 +17459,12 @@ func (v *MotionImageInserter) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *MotionImageInserter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MotionImageInserter, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.MotionImageInserter_Duration:
+			v.Duration = new(int32)
+			return d.ReadInt32(schemas.MotionImageInserter_Duration, v.Duration)
+		case schemas.MotionImageInserter_EndTime:
+			v.EndTime = new(string)
+			return d.ReadString(schemas.MotionImageInserter_EndTime, v.EndTime)
 		case schemas.MotionImageInserter_Framerate:
 			v.Framerate = &MotionImageInsertionFramerate{}
 			return v.Framerate.Deserialize(d)
@@ -18912,6 +19135,43 @@ func (v *MultiViewSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF
+// profile to AS-10.
+type MxfAs10ProfileSettings struct {
+
+	// Specify the AMWA AS-10 shim (constraint set) for this output. HIGH_HD_2014 is
+	// the only supported shim.
+	ShimName MxfAs10ShimName
+
+	noSmithyDocumentSerde
+}
+
+func (v *MxfAs10ProfileSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MxfAs10ProfileSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MxfAs10ProfileSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ShimName != "" {
+		s.WriteString(schemas.MxfAs10ProfileSettings_ShimName, string(v.ShimName))
+	}
+}
+func (v *MxfAs10ProfileSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MxfAs10ProfileSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MxfAs10ProfileSettings_ShimName:
+			var ev string
+			if err := d.ReadString(schemas.MxfAs10ProfileSettings_ShimName, &ev); err != nil {
+				return err
+			}
+			v.ShimName = MxfAs10ShimName(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // These settings relate to your MXF output container.
 type MxfSettings struct {
 
@@ -18924,6 +19184,10 @@ type MxfSettings struct {
 	// values, see AfdSignaling, under VideoDescription. On the console, find AFD
 	// signaling under the output's video encoding settings.
 	AfdSignaling MxfAfdSignaling
+
+	// Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF
+	// profile to AS-10.
+	As10ProfileSettings *MxfAs10ProfileSettings
 
 	// Specify the MXF profile, also called shim, for this output. To automatically
 	// select a profile according to your output video codec and resolution, leave
@@ -18956,6 +19220,11 @@ func (v *MxfSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AfdSignaling != "" {
 		s.WriteString(schemas.MxfSettings_AfdSignaling, string(v.AfdSignaling))
 	}
+	if v.As10ProfileSettings != nil {
+		s.WriteStruct(schemas.MxfSettings_As10ProfileSettings)
+		v.As10ProfileSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Profile != "" {
 		s.WriteString(schemas.MxfSettings_Profile, string(v.Profile))
 	}
@@ -18978,6 +19247,9 @@ func (v *MxfSettings) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.AfdSignaling = MxfAfdSignaling(ev)
 			return nil
+		case schemas.MxfSettings_As10ProfileSettings:
+			v.As10ProfileSettings = &MxfAs10ProfileSettings{}
+			return v.As10ProfileSettings.Deserialize(d)
 		case schemas.MxfSettings_Profile:
 			var ev string
 			if err := d.ReadString(schemas.MxfSettings_Profile, &ev); err != nil {
@@ -19182,8 +19454,10 @@ func (v *NielsenConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 // watermarks in your output audio. In addition to specifying these values, you
 // also need to set up your cloud TIC server. These settings apply to every output
 // in your job. The MediaConvert implementation is currently with the following
-// Nielsen versions: Nielsen Watermark SDK Version 6.0.13 Nielsen NLM Watermark
-// Engine Version 1.3.3 Nielsen Watermark Authenticator [SID_TIC] Version [7.0.0]
+// Nielsen versions: Nielsen Watermark SDK Version 6.2.8 Nielsen NLM Watermark
+// Engine Version 1.3.3 Nielsen requires SID/TIC Server Version 7.0.19 for this SDK
+// version. Update your SID/TIC server to 7.0.19 before you submit a job that uses
+// Nielsen non-linear watermarking.
 type NielsenNonLinearWatermarkSettings struct {
 
 	// Choose the type of Nielsen watermarks that you want in your outputs. When you

@@ -1359,6 +1359,8 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 				Metadata8:             ptr.String("__Metadata8__"),
 			},
 			MotionImageInserter: &types.MotionImageInserter{
+				Duration: ptr.Int32(1),
+				EndTime:  ptr.String("__EndTime__"),
 				Framerate: &types.MotionImageInsertionFramerate{
 					FramerateDenominator: ptr.Int32(1),
 					FramerateNumerator:   ptr.Int32(1),
@@ -1374,6 +1376,8 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 			},
 			MotionImageInserters: []types.MotionImageInserter{
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -1388,6 +1392,8 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 					StartTime: ptr.String("__StartTime__"),
 				},
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -1570,6 +1576,7 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -1670,6 +1677,7 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -1808,6 +1816,7 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -2675,7 +2684,10 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -3066,7 +3078,8 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -3981,7 +3994,10 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -4372,7 +4388,8 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -4675,6 +4692,7 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -4775,6 +4793,7 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -4913,6 +4932,7 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -5780,7 +5800,10 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -6171,7 +6194,8 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -7086,7 +7110,10 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -7477,7 +7504,8 @@ func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -8726,6 +8754,8 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 				Metadata8:             ptr.String("__Metadata8__"),
 			},
 			MotionImageInserter: &types.MotionImageInserter{
+				Duration: ptr.Int32(1),
+				EndTime:  ptr.String("__EndTime__"),
 				Framerate: &types.MotionImageInsertionFramerate{
 					FramerateDenominator: ptr.Int32(1),
 					FramerateNumerator:   ptr.Int32(1),
@@ -8741,6 +8771,8 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 			},
 			MotionImageInserters: []types.MotionImageInserter{
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -8755,6 +8787,8 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 					StartTime: ptr.String("__StartTime__"),
 				},
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -8937,6 +8971,7 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -9037,6 +9072,7 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -9175,6 +9211,7 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -10042,7 +10079,10 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -10433,7 +10473,8 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -11348,7 +11389,10 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -11739,7 +11783,8 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -12042,6 +12087,7 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -12142,6 +12188,7 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -12280,6 +12327,7 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -13147,7 +13195,10 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -13538,7 +13589,8 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -14453,7 +14505,10 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -14844,7 +14899,8 @@ func TestCheckRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -15802,7 +15858,10 @@ func TestCheckRequestSnapshot_CreatePreset(t *testing.T) {
 					TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 				},
 				MxfSettings: &types.MxfSettings{
-					AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+					AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+					As10ProfileSettings: &types.MxfAs10ProfileSettings{
+						ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+					},
 					Profile:                   types.MxfProfile("D_10"),
 					UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 					XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -16179,7 +16238,8 @@ func TestCheckRequestSnapshot_CreatePreset(t *testing.T) {
 				},
 				DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 				DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-					Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+					BorderWidth: ptr.Int32(1),
+					Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 					Regions: []types.Rectangle{
 						{
 							Height: ptr.Int32(1),
@@ -18172,6 +18232,8 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 				Metadata8:             ptr.String("__Metadata8__"),
 			},
 			MotionImageInserter: &types.MotionImageInserter{
+				Duration: ptr.Int32(1),
+				EndTime:  ptr.String("__EndTime__"),
 				Framerate: &types.MotionImageInsertionFramerate{
 					FramerateDenominator: ptr.Int32(1),
 					FramerateNumerator:   ptr.Int32(1),
@@ -18187,6 +18249,8 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 			},
 			MotionImageInserters: []types.MotionImageInserter{
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -18201,6 +18265,8 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 					StartTime: ptr.String("__StartTime__"),
 				},
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -18383,6 +18449,7 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -18483,6 +18550,7 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -18621,6 +18689,7 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -19488,7 +19557,10 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -19879,7 +19951,8 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -20794,7 +20867,10 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -21185,7 +21261,8 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -21488,6 +21565,7 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -21588,6 +21666,7 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -21726,6 +21805,7 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -22593,7 +22673,10 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -22984,7 +23067,8 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -23899,7 +23983,10 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -24290,7 +24377,8 @@ func TestCheckRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -25245,7 +25333,10 @@ func TestCheckRequestSnapshot_UpdatePreset(t *testing.T) {
 					TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 				},
 				MxfSettings: &types.MxfSettings{
-					AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+					AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+					As10ProfileSettings: &types.MxfAs10ProfileSettings{
+						ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+					},
 					Profile:                   types.MxfProfile("D_10"),
 					UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 					XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -25622,7 +25713,8 @@ func TestCheckRequestSnapshot_UpdatePreset(t *testing.T) {
 				},
 				DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 				DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-					Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+					BorderWidth: ptr.Int32(1),
+					Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 					Regions: []types.Rectangle{
 						{
 							Height: ptr.Int32(1),
@@ -26986,6 +27078,8 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 				Metadata8:             ptr.String("__Metadata8__"),
 			},
 			MotionImageInserter: &types.MotionImageInserter{
+				Duration: ptr.Int32(1),
+				EndTime:  ptr.String("__EndTime__"),
 				Framerate: &types.MotionImageInsertionFramerate{
 					FramerateDenominator: ptr.Int32(1),
 					FramerateNumerator:   ptr.Int32(1),
@@ -27001,6 +27095,8 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 			},
 			MotionImageInserters: []types.MotionImageInserter{
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -27015,6 +27111,8 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 					StartTime: ptr.String("__StartTime__"),
 				},
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -27197,6 +27295,7 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -27297,6 +27396,7 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -27435,6 +27535,7 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -28302,7 +28403,10 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -28693,7 +28797,8 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -29608,7 +29713,10 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -29999,7 +30107,8 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -30302,6 +30411,7 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -30402,6 +30512,7 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -30540,6 +30651,7 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -31407,7 +31519,10 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -31798,7 +31913,8 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -32713,7 +32829,10 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -33104,7 +33223,8 @@ func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -34353,6 +34473,8 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 				Metadata8:             ptr.String("__Metadata8__"),
 			},
 			MotionImageInserter: &types.MotionImageInserter{
+				Duration: ptr.Int32(1),
+				EndTime:  ptr.String("__EndTime__"),
 				Framerate: &types.MotionImageInsertionFramerate{
 					FramerateDenominator: ptr.Int32(1),
 					FramerateNumerator:   ptr.Int32(1),
@@ -34368,6 +34490,8 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 			},
 			MotionImageInserters: []types.MotionImageInserter{
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -34382,6 +34506,8 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 					StartTime: ptr.String("__StartTime__"),
 				},
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -34564,6 +34690,7 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -34664,6 +34791,7 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -34802,6 +34930,7 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -35669,7 +35798,10 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -36060,7 +36192,8 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -36975,7 +37108,10 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -37366,7 +37502,8 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -37669,6 +37806,7 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -37769,6 +37907,7 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -37907,6 +38046,7 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -38774,7 +38914,10 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -39165,7 +39308,8 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -40080,7 +40224,10 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -40471,7 +40618,8 @@ func TestUpdateRequestSnapshot_CreateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -41429,7 +41577,10 @@ func TestUpdateRequestSnapshot_CreatePreset(t *testing.T) {
 					TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 				},
 				MxfSettings: &types.MxfSettings{
-					AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+					AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+					As10ProfileSettings: &types.MxfAs10ProfileSettings{
+						ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+					},
 					Profile:                   types.MxfProfile("D_10"),
 					UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 					XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -41806,7 +41957,8 @@ func TestUpdateRequestSnapshot_CreatePreset(t *testing.T) {
 				},
 				DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 				DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-					Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+					BorderWidth: ptr.Int32(1),
+					Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 					Regions: []types.Rectangle{
 						{
 							Height: ptr.Int32(1),
@@ -43799,6 +43951,8 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 				Metadata8:             ptr.String("__Metadata8__"),
 			},
 			MotionImageInserter: &types.MotionImageInserter{
+				Duration: ptr.Int32(1),
+				EndTime:  ptr.String("__EndTime__"),
 				Framerate: &types.MotionImageInsertionFramerate{
 					FramerateDenominator: ptr.Int32(1),
 					FramerateNumerator:   ptr.Int32(1),
@@ -43814,6 +43968,8 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 			},
 			MotionImageInserters: []types.MotionImageInserter{
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -43828,6 +43984,8 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 					StartTime: ptr.String("__StartTime__"),
 				},
 				{
+					Duration: ptr.Int32(1),
+					EndTime:  ptr.String("__EndTime__"),
 					Framerate: &types.MotionImageInsertionFramerate{
 						FramerateDenominator: ptr.Int32(1),
 						FramerateNumerator:   ptr.Int32(1),
@@ -44010,6 +44168,7 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -44110,6 +44269,7 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -44248,6 +44408,7 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -45115,7 +45276,10 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -45506,7 +45670,8 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -46421,7 +46586,10 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -46812,7 +46980,8 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -47115,6 +47284,7 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								Type: types.CmafKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.CmafFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							ImageBasedTrickPlay: types.CmafImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.CmafImageBasedTrickPlaySettings{
@@ -47215,6 +47385,7 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									Url: ptr.String("__Url__"),
 								},
 							},
+							FinalSegmentFill:    types.DashIsoFinalSegmentFill("DISABLED"),
 							FragmentLength:      ptr.Int32(1),
 							HbbtvCompliance:     types.DashIsoHbbtvCompliance("HBBTV_1_5"),
 							ImageBasedTrickPlay: types.DashIsoImageBasedTrickPlay("NONE"),
@@ -47353,6 +47524,7 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								Type: types.HlsKeyProviderType("SPEKE"),
 							},
+							FinalSegmentFill:    types.HlsFinalSegmentFill("DISABLED"),
 							ImageBasedTrickPlay: types.HlsImageBasedTrickPlay("NONE"),
 							ImageBasedTrickPlaySettings: &types.HlsImageBasedTrickPlaySettings{
 								IntervalCadence:   types.HlsIntervalCadence("FOLLOW_IFRAME"),
@@ -48220,7 +48392,10 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -48611,7 +48786,8 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -49526,7 +49702,10 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 									TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 								},
 								MxfSettings: &types.MxfSettings{
-									AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+									AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+									As10ProfileSettings: &types.MxfAs10ProfileSettings{
+										ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+									},
 									Profile:                   types.MxfProfile("D_10"),
 									UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 									XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -49917,7 +50096,8 @@ func TestUpdateRequestSnapshot_UpdateJobTemplate(t *testing.T) {
 								},
 								DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 								DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-									Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+									BorderWidth: ptr.Int32(1),
+									Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 									Regions: []types.Rectangle{
 										{
 											Height: ptr.Int32(1),
@@ -50872,7 +51052,10 @@ func TestUpdateRequestSnapshot_UpdatePreset(t *testing.T) {
 					TimedMetadataValue:        ptr.String("__TimedMetadataValue__"),
 				},
 				MxfSettings: &types.MxfSettings{
-					AfdSignaling:              types.MxfAfdSignaling("NO_COPY"),
+					AfdSignaling: types.MxfAfdSignaling("NO_COPY"),
+					As10ProfileSettings: &types.MxfAs10ProfileSettings{
+						ShimName: types.MxfAs10ShimName("HIGH_HD_2014"),
+					},
 					Profile:                   types.MxfProfile("D_10"),
 					UncompressedAudioWrapping: types.MxfUncompressedAudioWrapping("AUTO"),
 					XavcProfileSettings: &types.MxfXavcProfileSettings{
@@ -51249,7 +51432,8 @@ func TestUpdateRequestSnapshot_UpdatePreset(t *testing.T) {
 				},
 				DropFrameTimecode: types.DropFrameTimecode("DISABLED"),
 				DynamicMultiviewSettings: &types.DynamicMultiviewSettings{
-					Enabled: types.DynamicMultiviewSettingsEnabled("DISABLED"),
+					BorderWidth: ptr.Int32(1),
+					Enabled:     types.DynamicMultiviewSettingsEnabled("DISABLED"),
 					Regions: []types.Rectangle{
 						{
 							Height: ptr.Int32(1),

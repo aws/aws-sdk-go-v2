@@ -39,6 +39,16 @@ func serialize__listOf__stringPatternS(s smithy.ShapeSerializer, schema *smithy.
 	s.CloseList()
 }
 
+func serialize__listOfAc4Presentation(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Ac4Presentation) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serialize__listOfAdditionalDestinations(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AdditionalDestinations) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1179,6 +1189,28 @@ func deserialize__listOf__stringPatternS(d smithy.ShapeDeserializer, s *smithy.S
 		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserialize__listOfAc4Presentation(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.Ac4Presentation) error {
+	*v = make([]types.Ac4Presentation, 0)
+	var vv types.Ac4Presentation
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Ac4Presentation
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.Ac4Presentation{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 

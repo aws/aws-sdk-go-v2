@@ -1,0 +1,7 @@
+POST /service/KiroControlPlaneQDeveloperService/operation/DeleteProfile
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jprofileArnn__ProfileArn__ÿ

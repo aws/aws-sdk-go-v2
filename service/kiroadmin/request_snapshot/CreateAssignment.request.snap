@@ -1,0 +1,7 @@
+POST /service/KiroControlPlaneQDeveloperService/operation/CreateAssignment
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nassignmentTypepASSIGN_PRINCIPALkprincipalIdo__PrincipalId__mprincipalTypedUSERpsubscriptionTypekCREDIT_POOLÿ

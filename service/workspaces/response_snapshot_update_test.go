@@ -1315,6 +1315,9 @@ func TestUpdateResponseSnapshot_CreateWorkspaces(t *testing.T) {
 					WorkspaceName:                 ptr.String("__WorkspaceName__"),
 					Ipv6Address:                   ptr.String("__Ipv6Address__"),
 					AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+					IamProperties: &types.IamProperties{
+						WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+					},
 				},
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -1357,6 +1360,9 @@ func TestUpdateResponseSnapshot_CreateWorkspaces(t *testing.T) {
 					WorkspaceName:                 ptr.String("__WorkspaceName__"),
 					Ipv6Address:                   ptr.String("__Ipv6Address__"),
 					AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+					IamProperties: &types.IamProperties{
+						WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+					},
 				},
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -1379,6 +1385,9 @@ func TestUpdateResponseSnapshot_CreateWorkspaces(t *testing.T) {
 				UserVolumeEncryptionEnabled: ptr.Bool(true),
 				RootVolumeEncryptionEnabled: ptr.Bool(true),
 				WorkspaceName:               ptr.String("__WorkspaceName__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 				WorkspaceProperties: &types.WorkspaceProperties{
 					RunningMode:                         types.RunningMode("AUTO_STOP"),
 					RunningModeAutoStopTimeoutInMinutes: ptr.Int32(1),
@@ -1454,6 +1463,9 @@ func TestUpdateResponseSnapshot_CreateWorkspaces(t *testing.T) {
 				UserVolumeEncryptionEnabled: ptr.Bool(true),
 				RootVolumeEncryptionEnabled: ptr.Bool(true),
 				WorkspaceName:               ptr.String("__WorkspaceName__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 				WorkspaceProperties: &types.WorkspaceProperties{
 					RunningMode:                         types.RunningMode("AUTO_STOP"),
 					RunningModeAutoStopTimeoutInMinutes: ptr.Int32(1),
@@ -2853,7 +2865,10 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceDirectories(t *testing.T) {
 					},
 				},
 				WorkspaceOsUserMode: types.WorkspaceOSUserMode("LOCAL_USER"),
-				ErrorMessage:        ptr.String("__ErrorMessage__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
+				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
 			{
 				DirectoryId:      ptr.String("__DirectoryId__"),
@@ -2982,7 +2997,10 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceDirectories(t *testing.T) {
 					},
 				},
 				WorkspaceOsUserMode: types.WorkspaceOSUserMode("LOCAL_USER"),
-				ErrorMessage:        ptr.String("__ErrorMessage__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
+				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3336,6 +3354,9 @@ func TestUpdateResponseSnapshot_DescribeWorkspaces(t *testing.T) {
 				UserVolumeEncryptionEnabled: ptr.Bool(true),
 				RootVolumeEncryptionEnabled: ptr.Bool(true),
 				WorkspaceName:               ptr.String("__WorkspaceName__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 				WorkspaceProperties: &types.WorkspaceProperties{
 					RunningMode:                         types.RunningMode("AUTO_STOP"),
 					RunningModeAutoStopTimeoutInMinutes: ptr.Int32(1),
@@ -3411,6 +3432,9 @@ func TestUpdateResponseSnapshot_DescribeWorkspaces(t *testing.T) {
 				UserVolumeEncryptionEnabled: ptr.Bool(true),
 				RootVolumeEncryptionEnabled: ptr.Bool(true),
 				WorkspaceName:               ptr.String("__WorkspaceName__"),
+				IamProperties: &types.IamProperties{
+					WorkspaceIamRoleArn: ptr.String("__WorkspaceIamRoleArn__"),
+				},
 				WorkspaceProperties: &types.WorkspaceProperties{
 					RunningMode:                         types.RunningMode("AUTO_STOP"),
 					RunningModeAutoStopTimeoutInMinutes: ptr.Int32(1),
@@ -4699,6 +4723,28 @@ func TestUpdateResponseSnapshot_ModifyWorkspaceCreationProperties(t *testing.T) 
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ModifyWorkspaceCreationProperties.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ModifyWorkspaceIamProperties(t *testing.T) {
+	want := &ModifyWorkspaceIamPropertiesOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.ModifyWorkspaceIamProperties, schemas.ModifyWorkspaceIamPropertiesResult, schemas.ModifyWorkspaceIamPropertiesResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ModifyWorkspaceIamProperties.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

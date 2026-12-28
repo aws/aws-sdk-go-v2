@@ -1904,6 +1904,27 @@ func (CmafEncryptionType) Values() []CmafEncryptionType {
 	}
 }
 
+type CmafFinalSegmentFill string
+
+// Enum values for CmafFinalSegmentFill
+const (
+	CmafFinalSegmentFillDisabled  CmafFinalSegmentFill = "DISABLED"
+	CmafFinalSegmentFillBlack     CmafFinalSegmentFill = "BLACK"
+	CmafFinalSegmentFillLastFrame CmafFinalSegmentFill = "LAST_FRAME"
+)
+
+// Values returns all known values for CmafFinalSegmentFill. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CmafFinalSegmentFill) Values() []CmafFinalSegmentFill {
+	return []CmafFinalSegmentFill{
+		"DISABLED",
+		"BLACK",
+		"LAST_FRAME",
+	}
+}
+
 type CmafImageBasedTrickPlay string
 
 // Enum values for CmafImageBasedTrickPlay
@@ -2786,6 +2807,27 @@ const (
 func (DashAdaptationSetGrouping) Values() []DashAdaptationSetGrouping {
 	return []DashAdaptationSetGrouping{
 		"CODEC",
+	}
+}
+
+type DashIsoFinalSegmentFill string
+
+// Enum values for DashIsoFinalSegmentFill
+const (
+	DashIsoFinalSegmentFillDisabled  DashIsoFinalSegmentFill = "DISABLED"
+	DashIsoFinalSegmentFillBlack     DashIsoFinalSegmentFill = "BLACK"
+	DashIsoFinalSegmentFillLastFrame DashIsoFinalSegmentFill = "LAST_FRAME"
+)
+
+// Values returns all known values for DashIsoFinalSegmentFill. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DashIsoFinalSegmentFill) Values() []DashIsoFinalSegmentFill {
+	return []DashIsoFinalSegmentFill{
+		"DISABLED",
+		"BLACK",
+		"LAST_FRAME",
 	}
 }
 
@@ -5955,6 +5997,27 @@ func (HlsEncryptionType) Values() []HlsEncryptionType {
 	}
 }
 
+type HlsFinalSegmentFill string
+
+// Enum values for HlsFinalSegmentFill
+const (
+	HlsFinalSegmentFillDisabled  HlsFinalSegmentFill = "DISABLED"
+	HlsFinalSegmentFillBlack     HlsFinalSegmentFill = "BLACK"
+	HlsFinalSegmentFillLastFrame HlsFinalSegmentFill = "LAST_FRAME"
+)
+
+// Values returns all known values for HlsFinalSegmentFill. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HlsFinalSegmentFill) Values() []HlsFinalSegmentFill {
+	return []HlsFinalSegmentFill{
+		"DISABLED",
+		"BLACK",
+		"LAST_FRAME",
+	}
+}
+
 type HlsIFrameOnlyManifest string
 
 // Enum values for HlsIFrameOnlyManifest
@@ -8389,6 +8452,23 @@ func (MxfAfdSignaling) Values() []MxfAfdSignaling {
 	}
 }
 
+type MxfAs10ShimName string
+
+// Enum values for MxfAs10ShimName
+const (
+	MxfAs10ShimNameHighHd2014 MxfAs10ShimName = "HIGH_HD_2014"
+)
+
+// Values returns all known values for MxfAs10ShimName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MxfAs10ShimName) Values() []MxfAs10ShimName {
+	return []MxfAs10ShimName{
+		"HIGH_HD_2014",
+	}
+}
+
 type MxfProfile string
 
 // Enum values for MxfProfile
@@ -8398,6 +8478,7 @@ const (
 	MxfProfileOp1a      MxfProfile = "OP1A"
 	MxfProfileXavc      MxfProfile = "XAVC"
 	MxfProfileXdcamRdd9 MxfProfile = "XDCAM_RDD9"
+	MxfProfileAs10      MxfProfile = "AS10"
 )
 
 // Values returns all known values for MxfProfile. Note that this can be expanded
@@ -8411,6 +8492,7 @@ func (MxfProfile) Values() []MxfProfile {
 		"OP1A",
 		"XAVC",
 		"XDCAM_RDD9",
+		"AS10",
 	}
 }
 

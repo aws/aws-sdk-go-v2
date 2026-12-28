@@ -510,6 +510,300 @@ func (v *Ac3Settings) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The bed of an AC-4 presentation: the channel-based audio the program is built
+// on. Its coding mode sets the number and arrangement of channels, and its
+// bitstream mode indicates the audio service the program carries.
+type Ac4Bed struct {
+
+	// The bitstream mode, which indicates the audio service the program carries, such
+	// as a complete main program.
+	BitstreamMode Ac4BitstreamMode
+
+	// AC-4 coding mode. Determines the number of output channels.
+	CodingMode Ac4CodingMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *Ac4Bed) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Ac4Bed)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Ac4Bed) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BitstreamMode != "" {
+		s.WriteString(schemas.Ac4Bed_BitstreamMode, string(v.BitstreamMode))
+	}
+	if v.CodingMode != "" {
+		s.WriteString(schemas.Ac4Bed_CodingMode, string(v.CodingMode))
+	}
+}
+func (v *Ac4Bed) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Ac4Bed, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Ac4Bed_BitstreamMode:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Bed_BitstreamMode, &ev); err != nil {
+				return err
+			}
+			v.BitstreamMode = Ac4BitstreamMode(ev)
+			return nil
+		case schemas.Ac4Bed_CodingMode:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Bed_CodingMode, &ev); err != nil {
+				return err
+			}
+			v.CodingMode = Ac4CodingMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A single AC-4 presentation: a complete audio program that a playback device
+// renders, built on a bed.
+type Ac4Presentation struct {
+
+	// The bed (channel program) this presentation selects for playback.
+	Bed *Ac4Bed
+
+	// The presentation name.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Ac4Presentation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Ac4Presentation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Ac4Presentation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bed != nil {
+		s.WriteStruct(schemas.Ac4Presentation_Bed)
+		v.Bed.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Ac4Presentation_Name, *v.Name)
+	}
+}
+func (v *Ac4Presentation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Ac4Presentation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Ac4Presentation_Bed:
+			v.Bed = &Ac4Bed{}
+			return v.Bed.Deserialize(d)
+		case schemas.Ac4Presentation_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Ac4Presentation_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Ac4 Settings
+type Ac4Settings struct {
+
+	// Average bitrate in bits/second. A single bitrate is shared across all
+	// presentations and must be valid for each presentation's coding mode. Leave blank
+	// to use the default bitrate for your configuration.
+	Bitrate *float64
+
+	// Maximum gain that a decoder may apply for dialogue enhancement, in dB.
+	DialogueEnhancementMaxGain *float64
+
+	// Dolby dynamic range compression profile presented to flat-panel-TV playback
+	// devices.
+	DynamicRangeCompressionFlatPanelTv Ac4DrcProfile
+
+	// Dolby dynamic range compression profile presented to home-theater playback
+	// devices.
+	DynamicRangeCompressionHomeTheater Ac4DrcProfile
+
+	// Dolby dynamic range compression profile presented to portable-headphone
+	// playback devices.
+	DynamicRangeCompressionPortableHeadphones Ac4DrcProfile
+
+	// Dolby dynamic range compression profile presented to portable-speaker playback
+	// devices.
+	DynamicRangeCompressionPortableSpeakers Ac4DrcProfile
+
+	// Attenuation applied to the height channels when they are folded down, in dB.
+	HeightDownmixGain Ac4HeightDownmixGain
+
+	// Selects which channels the height content is folded into when downmixing.
+	HeightDownmixTarget Ac4HeightDownmixTarget
+
+	// Left only/Right only center mix level, in dB.
+	LoRoCenterMixLevel Ac4CenterMixLevel
+
+	// Left only/Right only surround mix level, in dB.
+	LoRoSurroundMixLevel Ac4SurroundMixLevel
+
+	// Left total/Right total center mix level, in dB.
+	LtRtCenterMixLevel Ac4CenterMixLevel
+
+	// Left total/Right total surround mix level, in dB.
+	LtRtSurroundMixLevel Ac4SurroundMixLevel
+
+	// The AC-4 presentations. A presentation is the complete audio program that
+	// playback devices render; it is built on a bed, the program's channel-based audio
+	// whose coding mode determines the number and arrangement of channels. Exactly one
+	// presentation is supported.
+	Presentations []Ac4Presentation
+
+	// Preferred stereo downmix mode.
+	StereoDownmix Ac4StereoDownmix
+
+	noSmithyDocumentSerde
+}
+
+func (v *Ac4Settings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Ac4Settings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Ac4Settings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bitrate != nil {
+		s.WriteFloat64(schemas.Ac4Settings_Bitrate, *v.Bitrate)
+	}
+	if v.DialogueEnhancementMaxGain != nil {
+		s.WriteFloat64(schemas.Ac4Settings_DialogueEnhancementMaxGain, *v.DialogueEnhancementMaxGain)
+	}
+	if v.DynamicRangeCompressionFlatPanelTv != "" {
+		s.WriteString(schemas.Ac4Settings_DynamicRangeCompressionFlatPanelTv, string(v.DynamicRangeCompressionFlatPanelTv))
+	}
+	if v.DynamicRangeCompressionHomeTheater != "" {
+		s.WriteString(schemas.Ac4Settings_DynamicRangeCompressionHomeTheater, string(v.DynamicRangeCompressionHomeTheater))
+	}
+	if v.DynamicRangeCompressionPortableHeadphones != "" {
+		s.WriteString(schemas.Ac4Settings_DynamicRangeCompressionPortableHeadphones, string(v.DynamicRangeCompressionPortableHeadphones))
+	}
+	if v.DynamicRangeCompressionPortableSpeakers != "" {
+		s.WriteString(schemas.Ac4Settings_DynamicRangeCompressionPortableSpeakers, string(v.DynamicRangeCompressionPortableSpeakers))
+	}
+	if v.HeightDownmixGain != "" {
+		s.WriteString(schemas.Ac4Settings_HeightDownmixGain, string(v.HeightDownmixGain))
+	}
+	if v.HeightDownmixTarget != "" {
+		s.WriteString(schemas.Ac4Settings_HeightDownmixTarget, string(v.HeightDownmixTarget))
+	}
+	if v.LoRoCenterMixLevel != "" {
+		s.WriteString(schemas.Ac4Settings_LoRoCenterMixLevel, string(v.LoRoCenterMixLevel))
+	}
+	if v.LoRoSurroundMixLevel != "" {
+		s.WriteString(schemas.Ac4Settings_LoRoSurroundMixLevel, string(v.LoRoSurroundMixLevel))
+	}
+	if v.LtRtCenterMixLevel != "" {
+		s.WriteString(schemas.Ac4Settings_LtRtCenterMixLevel, string(v.LtRtCenterMixLevel))
+	}
+	if v.LtRtSurroundMixLevel != "" {
+		s.WriteString(schemas.Ac4Settings_LtRtSurroundMixLevel, string(v.LtRtSurroundMixLevel))
+	}
+	if v.Presentations != nil {
+		serialize__listOfAc4Presentation(s, schemas.Ac4Settings_Presentations, v.Presentations)
+	}
+	if v.StereoDownmix != "" {
+		s.WriteString(schemas.Ac4Settings_StereoDownmix, string(v.StereoDownmix))
+	}
+}
+func (v *Ac4Settings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Ac4Settings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Ac4Settings_Bitrate:
+			v.Bitrate = new(float64)
+			return d.ReadFloat64(schemas.Ac4Settings_Bitrate, v.Bitrate)
+		case schemas.Ac4Settings_DialogueEnhancementMaxGain:
+			v.DialogueEnhancementMaxGain = new(float64)
+			return d.ReadFloat64(schemas.Ac4Settings_DialogueEnhancementMaxGain, v.DialogueEnhancementMaxGain)
+		case schemas.Ac4Settings_DynamicRangeCompressionFlatPanelTv:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_DynamicRangeCompressionFlatPanelTv, &ev); err != nil {
+				return err
+			}
+			v.DynamicRangeCompressionFlatPanelTv = Ac4DrcProfile(ev)
+			return nil
+		case schemas.Ac4Settings_DynamicRangeCompressionHomeTheater:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_DynamicRangeCompressionHomeTheater, &ev); err != nil {
+				return err
+			}
+			v.DynamicRangeCompressionHomeTheater = Ac4DrcProfile(ev)
+			return nil
+		case schemas.Ac4Settings_DynamicRangeCompressionPortableHeadphones:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_DynamicRangeCompressionPortableHeadphones, &ev); err != nil {
+				return err
+			}
+			v.DynamicRangeCompressionPortableHeadphones = Ac4DrcProfile(ev)
+			return nil
+		case schemas.Ac4Settings_DynamicRangeCompressionPortableSpeakers:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_DynamicRangeCompressionPortableSpeakers, &ev); err != nil {
+				return err
+			}
+			v.DynamicRangeCompressionPortableSpeakers = Ac4DrcProfile(ev)
+			return nil
+		case schemas.Ac4Settings_HeightDownmixGain:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_HeightDownmixGain, &ev); err != nil {
+				return err
+			}
+			v.HeightDownmixGain = Ac4HeightDownmixGain(ev)
+			return nil
+		case schemas.Ac4Settings_HeightDownmixTarget:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_HeightDownmixTarget, &ev); err != nil {
+				return err
+			}
+			v.HeightDownmixTarget = Ac4HeightDownmixTarget(ev)
+			return nil
+		case schemas.Ac4Settings_LoRoCenterMixLevel:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_LoRoCenterMixLevel, &ev); err != nil {
+				return err
+			}
+			v.LoRoCenterMixLevel = Ac4CenterMixLevel(ev)
+			return nil
+		case schemas.Ac4Settings_LoRoSurroundMixLevel:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_LoRoSurroundMixLevel, &ev); err != nil {
+				return err
+			}
+			v.LoRoSurroundMixLevel = Ac4SurroundMixLevel(ev)
+			return nil
+		case schemas.Ac4Settings_LtRtCenterMixLevel:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_LtRtCenterMixLevel, &ev); err != nil {
+				return err
+			}
+			v.LtRtCenterMixLevel = Ac4CenterMixLevel(ev)
+			return nil
+		case schemas.Ac4Settings_LtRtSurroundMixLevel:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_LtRtSurroundMixLevel, &ev); err != nil {
+				return err
+			}
+			v.LtRtSurroundMixLevel = Ac4SurroundMixLevel(ev)
+			return nil
+		case schemas.Ac4Settings_Presentations:
+			return deserialize__listOfAc4Presentation(d, schemas.Ac4Settings_Presentations, &v.Presentations)
+		case schemas.Ac4Settings_StereoDownmix:
+			var ev string
+			if err := d.ReadString(schemas.Ac4Settings_StereoDownmix, &ev); err != nil {
+				return err
+			}
+			v.StereoDownmix = Ac4StereoDownmix(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Placeholder documentation for AccountConfiguration
 type AccountConfiguration struct {
 
@@ -971,6 +1265,9 @@ type AudioCodecSettings struct {
 	// Ac3 Settings
 	Ac3Settings *Ac3Settings
 
+	// Ac4 Settings
+	Ac4Settings *Ac4Settings
+
 	// Eac3 Atmos Settings
 	Eac3AtmosSettings *Eac3AtmosSettings
 
@@ -1004,6 +1301,11 @@ func (v *AudioCodecSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Ac3Settings != nil {
 		s.WriteStruct(schemas.AudioCodecSettings_Ac3Settings)
 		v.Ac3Settings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Ac4Settings != nil {
+		s.WriteStruct(schemas.AudioCodecSettings_Ac4Settings)
+		v.Ac4Settings.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.Eac3AtmosSettings != nil {
@@ -1041,6 +1343,9 @@ func (v *AudioCodecSettings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AudioCodecSettings_Ac3Settings:
 			v.Ac3Settings = &Ac3Settings{}
 			return v.Ac3Settings.Deserialize(d)
+		case schemas.AudioCodecSettings_Ac4Settings:
+			v.Ac4Settings = &Ac4Settings{}
+			return v.Ac4Settings.Deserialize(d)
 		case schemas.AudioCodecSettings_Eac3AtmosSettings:
 			v.Eac3AtmosSettings = &Eac3AtmosSettings{}
 			return v.Eac3AtmosSettings.Deserialize(d)
@@ -5857,6 +6162,11 @@ type CmafIngestOutputSettings struct {
 	// multiple outputs of the same type.
 	NameModifier *string
 
+	// Identifies the switching set (alternative encodings of the same content) that
+	// this output belongs to. Outputs that share an ID must conform to the CMAF
+	// switching set constraints.
+	SwitchingSetId *string
+
 	noSmithyDocumentSerde
 }
 
@@ -5870,6 +6180,9 @@ func (v *CmafIngestOutputSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NameModifier != nil {
 		s.WriteString(schemas.CmafIngestOutputSettings_NameModifier, *v.NameModifier)
 	}
+	if v.SwitchingSetId != nil {
+		s.WriteString(schemas.CmafIngestOutputSettings_SwitchingSetId, *v.SwitchingSetId)
+	}
 }
 func (v *CmafIngestOutputSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CmafIngestOutputSettings, func(s *smithy.Schema) error {
@@ -5877,6 +6190,9 @@ func (v *CmafIngestOutputSettings) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.CmafIngestOutputSettings_NameModifier:
 			v.NameModifier = new(string)
 			return d.ReadString(schemas.CmafIngestOutputSettings_NameModifier, v.NameModifier)
+		case schemas.CmafIngestOutputSettings_SwitchingSetId:
+			v.SwitchingSetId = new(string)
+			return d.ReadString(schemas.CmafIngestOutputSettings_SwitchingSetId, v.SwitchingSetId)
 		}
 		return nil
 	})
