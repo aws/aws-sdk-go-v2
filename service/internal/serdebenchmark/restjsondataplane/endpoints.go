@@ -17,6 +17,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/tracing"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
+	"net/http"
 	"net/url"
 	"os"
 	"strings"
@@ -231,6 +232,28 @@ var _ = rulesfn.StringSlice(nil)
 // EndpointParameters provides the parameters that influence how endpoints are
 // resolved.
 type EndpointParameters struct {
+	// The AWS region used to dispatch the request. Unused.
+	//
+	// Parameter is
+	// required.
+	//
+	// AWS::Region
+	Region *string
+
+	// Override the endpoint used to send this request. Unused.
+	//
+	// Parameter is
+	// required.
+	//
+	// SDK::Endpoint
+	Endpoint *string
+}
+
+// WithDefaults returns a shallow copy of EndpointParameterswith default values
+// applied to members where applicable.
+func (p EndpointParameters) WithDefaults() EndpointParameters {
+
+	return p
 }
 
 // EndpointResolverV2 provides the interface for resolving service endpoints.
@@ -243,13 +266,7 @@ type EndpointResolverV2 interface {
 }
 
 // resolver provides the implementation for resolving endpoints.
-//
-// This service has no modeled endpoint rules. The resolver falls back to the
-// client's BaseEndpoint; requests fail if neither BaseEndpoint nor a custom
-// EndpointResolverV2 is configured.
-type resolver struct {
-	baseEndpoint *string
-}
+type resolver struct{}
 
 func NewDefaultEndpointResolverV2() EndpointResolverV2 {
 	return &resolver{}
@@ -262,18 +279,19 @@ func (r *resolver) ResolveEndpoint(
 ) (
 	endpoint smithyendpoints.Endpoint, err error,
 ) {
-	if r.baseEndpoint == nil {
-		return endpoint, fmt.Errorf("no endpoint rules are defined for this service; " +
-			"set BaseEndpoint or a custom EndpointResolverV2 to make requests")
-	}
+	params = params.WithDefaults()
 
-	uri, err := url.Parse(*r.baseEndpoint)
+	uriString := "https://example.com"
+
+	uri, err := url.Parse(uriString)
 	if err != nil {
-		return endpoint, fmt.Errorf("parse BaseEndpoint %q: %w", *r.baseEndpoint, err)
+		return endpoint, fmt.Errorf("Failed to parse uri: %s", uriString)
 	}
 
-	endpoint.URI = *uri
-	return endpoint, nil
+	return smithyendpoints.Endpoint{
+		URI:     *uri,
+		Headers: http.Header{},
+	}, nil
 }
 
 type endpointParamsBinder interface {
@@ -282,6 +300,14 @@ type endpointParamsBinder interface {
 
 func bindEndpointParams(ctx context.Context, input interface{}, options Options) (*EndpointParameters, error) {
 	params := &EndpointParameters{}
+
+	region, err := bindRegion(options.Region)
+	if err != nil {
+		return nil, err
+	}
+	params.Region = region
+
+	params.Endpoint = options.BaseEndpoint
 
 	if b, ok := input.(endpointParamsBinder); ok {
 		b.bindEndpointParams(params)
