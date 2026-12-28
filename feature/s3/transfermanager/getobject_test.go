@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"reflect"
+	"runtime"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -838,4 +839,109 @@ func TestGetObjectUnequalParts(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestGetObjectReadWaitsForCapacityWithoutPolling(t *testing.T) {
+	const partSize = 1024
+	const partsCount = 4
+	gated := func(started chan<- struct{}, release <-chan struct{}, fn func(*s3testing.TransferManagerLoggingClient, *s3.GetObjectInput) (*s3.GetObjectOutput, error)) func(*s3testing.TransferManagerLoggingClient, *s3.GetObjectInput) (*s3.GetObjectOutput, error) {
+		return func(c *s3testing.TransferManagerLoggingClient, params *s3.GetObjectInput) (*s3.GetObjectOutput, error) {
+			select {
+			case started <- struct{}{}:
+			default:
+			}
+			<-release
+			return fn(c, params)
+		}
+	}
+	cases := map[string]struct {
+		getObjectType types.GetObjectType
+		getObjectFn   func(*s3testing.TransferManagerLoggingClient, *s3.GetObjectInput) (*s3.GetObjectOutput, error)
+	}{
+		"parts":  {getObjectType: types.GetObjectParts, getObjectFn: s3testing.UnequalPartGetObjectFn},
+		"ranges": {getObjectType: types.GetObjectRanges, getObjectFn: s3testing.RangeGetObjectFn},
+	}
+
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			partsData := make([][]byte, partsCount)
+			var expect []byte
+			for i := range partsData {
+				partsData[i] = bytes.Repeat([]byte{byte('A' + i)}, partSize)
+				expect = append(expect, partsData[i]...)
+			}
+
+			started := make(chan struct{}, 1)
+			release := make(chan struct{})
+			s3Client, _, _, _, _, _ := s3testing.NewDownloadClient()
+			s3Client.Data = expect
+			s3Client.PartsData = partsData
+			s3Client.PartsCount = partsCount
+			s3Client.GetObjectFn = gated(started, release, c.getObjectFn)
+
+			mgr := New(s3Client, func(o *Options) {
+				o.GetObjectType = c.getObjectType
+				o.PartSizeBytes = partSize
+				o.GetObjectBufferSize = 1
+			})
+
+			out, err := mgr.GetObject(context.Background(), &GetObjectInput{
+				Bucket: aws.String("bucket"),
+				Key:    aws.String("key"),
+			})
+			if err != nil {
+				t.Fatalf("expect no error getting object, got %v", err)
+			}
+
+			type result struct {
+				data []byte
+				err  error
+			}
+			done := make(chan result, 1)
+			go func() {
+				data, err := io.ReadAll(out.Body)
+				done <- result{data, err}
+			}()
+
+			// Every part download is held at the gate, so the dispatcher reaches
+			// its capacity and has nothing to do until a part arrives.
+			<-started
+			if !waitForDispatcherBlocked(5 * time.Second) {
+				close(release)
+				<-done
+				t.Fatalf("expect dispatcher to block on a channel receive while parts download, it kept running")
+			}
+			close(release)
+
+			res := <-done
+			if res.err != nil {
+				t.Fatalf("expect no error reading body, got %v", res.err)
+			}
+			if !bytes.Equal(expect, res.data) {
+				t.Fatalf("expect downloaded object to equal the assembled parts")
+			}
+		})
+	}
+}
+
+// waitForDispatcherBlocked reports whether the goroutine running
+// concurrentReader.Read is parked on a channel receive before the timeout.
+// A dispatcher that polls for capacity stays running or runnable instead.
+func waitForDispatcherBlocked(timeout time.Duration) bool {
+	deadline := time.Now().Add(timeout)
+	buf := make([]byte, 1<<20)
+	for time.Now().Before(deadline) {
+		n := runtime.Stack(buf, true)
+		for _, g := range strings.Split(string(buf[:n]), "\n\n") {
+			if !strings.Contains(g, "(*concurrentReader).Read(") {
+				continue
+			}
+			header, _, _ := strings.Cut(g, "\n")
+			if strings.Contains(header, "[chan receive") {
+				return true
+			}
+		}
+		runtime.Gosched()
+	}
+	return false
 }
