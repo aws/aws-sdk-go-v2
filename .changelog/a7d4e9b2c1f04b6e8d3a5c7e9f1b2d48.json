@@ -1,0 +1,8 @@
+{
+    "id": "a7d4e9b2-c1f0-4b6e-8d3a-5c7e9f1b2d48",
+    "type": "announcement",
+    "description": "BREAKFIX: A download response whose Content-Range range has more than one hyphen, such as \"bytes 0-5-10/100\", now returns an error. It was previously parsed using only the first two numbers.",
+    "modules": [
+        "feature/s3/transfermanager"
+    ]
+}
