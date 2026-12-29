@@ -831,6 +831,10 @@ type uploader struct {
 	objectSize int64
 	remaining  io.Reader
 
+	// failContext, if set, is used for failure cleanup in place of the context
+	// of the upload, which the caller may have canceled to abort the upload.
+	failContext context.Context
+
 	progressEmitter *singleObjectProgressEmitter
 }
 
@@ -978,6 +982,10 @@ func (u *uploader) nextReader(ctx context.Context) (io.Reader, int, func(), erro
 
 func (u *uploader) freshContext(ctx context.Context) (context.Context, context.CancelFunc) {
 	if u.options.FailTimeout <= 0 {
+		if u.failContext != nil {
+			return u.failContext, func() {}
+		}
+
 		return ctx, func() {}
 	}
 	return context.WithTimeout(context.Background(), u.options.FailTimeout)

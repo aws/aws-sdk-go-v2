@@ -1,0 +1,8 @@
+{
+    "id": "2a57ede3-3d1e-4831-950c-b0402469b4d7",
+    "type": "bugfix",
+    "description": "Cancel ongoing transfers in `UploadDirectory` and `DownloadDirectory` when the failure policy returns an error.",
+    "modules": [
+        "feature/s3/transfermanager"
+    ]
+}
