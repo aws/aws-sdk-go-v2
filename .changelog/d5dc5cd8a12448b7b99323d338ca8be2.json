@@ -1,0 +1,8 @@
+{
+    "id": "d5dc5cd8-a124-48b7-b993-23d338ca8be2",
+    "type": "bugfix",
+    "description": "Stop retrying `InvalidToken` errors. Retry `ExpiredTokenException` as well as `ExpiredToken`, only when the called operation does not model the error.",
+    "modules": [
+        "."
+    ]
+}

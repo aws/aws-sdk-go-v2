@@ -603,6 +603,74 @@ func TestRetry2026StandardMode(t *testing.T) {
 				},
 			},
 		},
+		{
+			name:            "unmodeled ExpiredToken is retried",
+			exponentialBase: 1,
+			steps: []retryTestStep{
+				{
+					response: retryTestResponse{statusCode: 400, errorCode: "ExpiredToken", generic: true},
+					expected: retryTestExpected{outcome: retryOutcomeRetryRequest, retryQuota: uintPtr(486), delay: 50 * time.Millisecond},
+				},
+				{
+					response: retryTestResponse{statusCode: 200},
+					expected: retryTestExpected{outcome: retryOutcomeSuccess, retryQuota: uintPtr(500)},
+				},
+			},
+		},
+		{
+			name:            "unmodeled ExpiredTokenException is retried",
+			exponentialBase: 1,
+			steps: []retryTestStep{
+				{
+					response: retryTestResponse{statusCode: 400, errorCode: "ExpiredTokenException", generic: true},
+					expected: retryTestExpected{outcome: retryOutcomeRetryRequest, retryQuota: uintPtr(486), delay: 50 * time.Millisecond},
+				},
+				{
+					response: retryTestResponse{statusCode: 200},
+					expected: retryTestExpected{outcome: retryOutcomeSuccess, retryQuota: uintPtr(500)},
+				},
+			},
+		},
+		{
+			name:            "modeled ExpiredToken is not retried",
+			exponentialBase: 1,
+			steps: []retryTestStep{
+				{
+					response: retryTestResponse{statusCode: 400, errorCode: "ExpiredToken", modeled: true},
+					expected: retryTestExpected{outcome: retryOutcomeFailRequest, retryQuota: uintPtr(500)},
+				},
+			},
+		},
+		{
+			name:            "modeled ExpiredTokenException is not retried",
+			exponentialBase: 1,
+			steps: []retryTestStep{
+				{
+					response: retryTestResponse{statusCode: 400, errorCode: "ExpiredTokenException", modeled: true},
+					expected: retryTestExpected{outcome: retryOutcomeFailRequest, retryQuota: uintPtr(500)},
+				},
+			},
+		},
+		{
+			name:            "unmodeled InvalidToken is not retried",
+			exponentialBase: 1,
+			steps: []retryTestStep{
+				{
+					response: retryTestResponse{statusCode: 400, errorCode: "InvalidToken", generic: true},
+					expected: retryTestExpected{outcome: retryOutcomeFailRequest, retryQuota: uintPtr(500)},
+				},
+			},
+		},
+		{
+			name:            "modeled InvalidToken is not retried",
+			exponentialBase: 1,
+			steps: []retryTestStep{
+				{
+					response: retryTestResponse{statusCode: 400, errorCode: "InvalidToken", modeled: true},
+					expected: retryTestExpected{outcome: retryOutcomeFailRequest, retryQuota: uintPtr(500)},
+				},
+			},
+		},
 	}
 
 	for _, tc := range cases {
