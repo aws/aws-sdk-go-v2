@@ -566,6 +566,10 @@ type downloader struct {
 	writer *internalio.AsyncWriterAt
 
 	directIO bool
+
+	// failContext, if set, is used for failure reporting in place of the
+	// context of the download, which the caller may have canceled to abort it.
+	failContext context.Context
 }
 
 func (d *downloader) download(ctx context.Context) (*DownloadObjectOutput, error) {
@@ -956,6 +960,10 @@ func (d *downloader) checkContiguous() error {
 
 func (d *downloader) freshContext(ctx context.Context) (context.Context, context.CancelFunc) {
 	if d.options.FailTimeout <= 0 {
+		if d.failContext != nil {
+			return d.failContext, func() {}
+		}
+
 		return ctx, func() {}
 	}
 	return context.WithTimeout(context.Background(), d.options.FailTimeout)

@@ -179,9 +179,13 @@ func TestDownloadDirectoryCancelsOngoingDownloadsOnFailure(t *testing.T) {
 	}}
 	client := &blockingClient{TransferManagerLoggingClient: logging, inFlight: make(chan struct{}, 1)}
 	dir := t.TempDir()
+	listener := &mockListener{}
+	mgr := New(client, func(o *Options) {
+		o.ObjectProgressListeners.Register(listener)
+	})
 
 	var policy countingPolicy
-	_, err := New(client).DownloadDirectory(context.Background(), &DownloadDirectoryInput{
+	_, err := mgr.DownloadDirectory(context.Background(), &DownloadDirectoryInput{
 		Bucket:        aws.String("bucket"),
 		Destination:   aws.String(dir),
 		FailurePolicy: &policy,
@@ -201,5 +205,20 @@ func TestDownloadDirectoryCancelsOngoingDownloadsOnFailure(t *testing.T) {
 	}
 	if len(entries) != 0 {
 		t.Errorf("expect no files, got %v", entries)
+	}
+
+	// the canceled download fails on its first request, before the object
+	// emitter has its input, so match the event by its error
+	var canceledFailed []*ObjectTransferFailedEvent
+	for _, event := range listener.failed {
+		if errors.Is(event.Error, context.Canceled) {
+			canceledFailed = append(canceledFailed, event)
+		}
+	}
+	if len(canceledFailed) != 1 {
+		t.Errorf("expect one failed event for the canceled download, got %d", len(canceledFailed))
+	}
+	if n := len(listener.failed); n != 2 {
+		t.Errorf("expect failed events for both downloads, got %d", n)
 	}
 }

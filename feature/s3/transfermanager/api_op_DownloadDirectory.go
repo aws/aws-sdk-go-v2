@@ -323,7 +323,8 @@ func (d *directoryDownloader) downloadSingleObject(ctx, downloadCtx context.Cont
 
 	// Options are not forwarded here: d.options.Concurrency is the object worker
 	// count, and reusing it for parts would put workers^2 requests in flight.
-	out, err := d.c.DownloadObject(downloadCtx, mapDownloadObjectInput(input, file))
+	object := downloader{in: mapDownloadObjectInput(input, file), options: d.c.options.Copy(), failContext: ctx}
+	out, err := object.download(downloadCtx)
 	closeErr := file.Close()
 	if closeErr != nil {
 		d.setErr(fmt.Errorf("error when closing file %s: %v", data.path, closeErr))
