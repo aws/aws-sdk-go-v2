@@ -2245,7 +2245,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration for the new graph. Specify <code>provisionedGraph</code> to create a provisioned graph with dedicated, always-available compute, or <code>graphSession</code> to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration for the new graph. Specify <code>provisionedGraph</code> to create a provisioned graph with dedicated, always-available compute, or <code>graphSession</code> to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.</p>",
+                        "smithy.api#required": {}
                     }
                 }
             },
@@ -2308,7 +2310,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "endpoint": {
@@ -2926,7 +2930,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "endpoint": {
@@ -4118,7 +4124,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "endpoint": {
@@ -5294,7 +5302,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 }
             },
@@ -6704,7 +6714,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "endpoint": {
@@ -6851,7 +6863,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "deletionProtection": {
@@ -6938,7 +6952,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "endpoint": {
@@ -7423,7 +7439,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "endpoint": {
@@ -7750,7 +7768,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "endpoint": {
@@ -8201,6 +8221,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>"
                     }
+                },
+                "replicaCount": {
+                    "target": "com.amazonaws.neptunegraph#ReplicaCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p> <important> <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p> </important>"
+                    }
                 }
             },
             "traits": {
@@ -8262,7 +8288,9 @@
                 "computeConfiguration": {
                     "target": "com.amazonaws.neptunegraph#ComputeConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "endpoint": {

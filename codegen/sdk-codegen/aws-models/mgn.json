@@ -1828,6 +1828,16 @@
                 "smithy.api#uniqueItems": {}
             }
         },
+        "com.amazonaws.mgn#AvailabilityZoneID": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 32
+                },
+                "smithy.api#pattern": "^[a-z]+[0-9](-[a-z0-9]+)*-(az|wlz)[0-9]+$"
+            }
+        },
         "com.amazonaws.mgn#BandwidthThrottling": {
             "type": "long",
             "traits": {
@@ -12631,6 +12641,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The construct-type-specific behavioral configuration. Returned by Get, and by List when includeConfiguration is true.</p>"
                     }
+                },
+                "resourceConfiguration": {
+                    "target": "com.amazonaws.mgn#ResourceConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details of the AWS resource that the construct represents.</p>"
+                    }
                 }
             },
             "traits": {
@@ -14506,6 +14522,20 @@
                     "max": 19
                 },
                 "smithy.api#pattern": "^i-[0-9a-zA-Z]{17}$"
+            }
+        },
+        "com.amazonaws.mgn#ResourceConfiguration": {
+            "type": "structure",
+            "members": {
+                "subnet": {
+                    "target": "com.amazonaws.mgn#SubnetConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details of the subnet, if the construct is a subnet.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Details of the AWS resource that a mapper segment construct represents.</p>"
             }
         },
         "com.amazonaws.mgn#ResourceNotFoundException": {
@@ -17128,6 +17158,20 @@
                 "smithy.api#range": {
                     "min": 1
                 }
+            }
+        },
+        "com.amazonaws.mgn#SubnetConfiguration": {
+            "type": "structure",
+            "members": {
+                "availabilityZoneID": {
+                    "target": "com.amazonaws.mgn#AvailabilityZoneID",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the subnet's Availability Zone.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Details of a subnet construct.</p>"
             }
         },
         "com.amazonaws.mgn#SubnetID": {
