@@ -2,4 +2,4 @@ POST /identities/CompleteResourceTokenAuth
 
 Content-Type: application/json
 
-{"sessionUri":"__SessionUri__","userIdentifier":{"userToken":"__UserIdentifierMemberUserToken__"}}
+{"completionCode":"__CompletionCode__","sessionUri":"__SessionUri__","userIdentifier":{"userToken":"__UserIdentifierMemberUserToken__"}}

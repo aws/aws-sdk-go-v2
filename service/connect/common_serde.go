@@ -6,6 +6,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/connect/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/connect/types"
 	smithy "github.com/aws/smithy-go"
+	"time"
 )
 
 func serializeContactMetricValue(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ContactMetricValue) {
@@ -382,6 +383,46 @@ func serializeReferenceSummary(s smithy.ShapeSerializer, schema *smithy.Schema, 
 	}
 }
 
+func serializeRelatedEventSourceAttributeCondition(s smithy.ShapeSerializer, schema *smithy.Schema, v types.RelatedEventSourceAttributeCondition) {
+	switch vv := v.(type) {
+	case *types.RelatedEventSourceAttributeConditionMemberBooleanCondition:
+		s.WriteUnion(schema, schemas.RelatedEventSourceAttributeCondition_BooleanCondition)
+		s.WriteStruct(schemas.RelatedEventSourceAttributeCondition_BooleanCondition)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.RelatedEventSourceAttributeConditionMemberNumberCondition:
+		s.WriteUnion(schema, schemas.RelatedEventSourceAttributeCondition_NumberCondition)
+		s.WriteStruct(schemas.RelatedEventSourceAttributeCondition_NumberCondition)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.RelatedEventSourceAttributeConditionMemberStringCondition:
+		s.WriteUnion(schema, schemas.RelatedEventSourceAttributeCondition_StringCondition)
+		s.WriteStruct(schemas.RelatedEventSourceAttributeCondition_StringCondition)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeRelationshipCardinalityReduction(s smithy.ShapeSerializer, schema *smithy.Schema, v types.RelationshipCardinalityReduction) {
+	switch vv := v.(type) {
+	case *types.RelationshipCardinalityReductionMemberAggregateReduction:
+		s.WriteUnion(schema, schemas.RelationshipCardinalityReduction_AggregateReduction)
+		s.WriteStruct(schemas.RelationshipCardinalityReduction_AggregateReduction)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.RelationshipCardinalityReductionMemberSingleEventSelection:
+		s.WriteUnion(schema, schemas.RelationshipCardinalityReduction_SingleEventSelection)
+		s.WriteStruct(schemas.RelationshipCardinalityReduction_SingleEventSelection)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeServiceQuotaExceededExceptionReason(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ServiceQuotaExceededExceptionReason) {
 	switch vv := v.(type) {
 	case *types.ServiceQuotaExceededExceptionReasonMemberAttachedFileServiceQuotaExceededExceptionReason:
@@ -747,6 +788,42 @@ func deserializeReferenceSummary(d smithy.ShapeDeserializer, s *smithy.Schema, v
 			return vv.Deserialize(d)
 		case schemas.ReferenceSummary_VoicemailRecordingRedacted:
 			vv := &types.ReferenceSummaryMemberVoicemailRecordingRedacted{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeRelatedEventSourceAttributeCondition(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.RelatedEventSourceAttributeCondition) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.RelatedEventSourceAttributeCondition_BooleanCondition:
+			vv := &types.RelatedEventSourceAttributeConditionMemberBooleanCondition{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.RelatedEventSourceAttributeCondition_NumberCondition:
+			vv := &types.RelatedEventSourceAttributeConditionMemberNumberCondition{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.RelatedEventSourceAttributeCondition_StringCondition:
+			vv := &types.RelatedEventSourceAttributeConditionMemberStringCondition{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeRelationshipCardinalityReduction(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.RelationshipCardinalityReduction) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.RelationshipCardinalityReduction_AggregateReduction:
+			vv := &types.RelationshipCardinalityReductionMemberAggregateReduction{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.RelationshipCardinalityReduction_SingleEventSelection:
+			vv := &types.RelationshipCardinalityReductionMemberSingleEventSelection{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -2268,6 +2345,16 @@ func serializeEvaluationTranscriptPointsOfInterest(s smithy.ShapeSerializer, sch
 	s.CloseList()
 }
 
+func serializeEventAggregateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.EventAggregate) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeExecutionRecordList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExecutionRecord) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -3354,6 +3441,26 @@ func serializeReferenceTypes(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 	s.CloseList()
 }
 
+func serializeRelatedEventSourceConditionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RelatedEventSourceCondition) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeRelatedEventSourceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RelatedEventSource) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeReplicationFindingsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ReplicationFinding) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -3760,6 +3867,14 @@ func serializeSlaFieldValueUnionList(s smithy.ShapeSerializer, schema *smithy.Sc
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeSnapshotTimesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []time.Time) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteTime(schema.ListMember(), vv)
 	}
 	s.CloseList()
 }
@@ -7707,6 +7822,28 @@ func deserializeEvaluationTranscriptPointsOfInterest(d smithy.ShapeDeserializer,
 	})
 }
 
+func deserializeEventAggregateList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.EventAggregate) error {
+	*v = make([]types.EventAggregate, 0)
+	var vv types.EventAggregate
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.EventAggregate
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.EventAggregate{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeExecutionRecordList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ExecutionRecord) error {
 	*v = make([]types.ExecutionRecord, 0)
 	var vv types.ExecutionRecord
@@ -10222,6 +10359,50 @@ func deserializeReferenceTypes(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	})
 }
 
+func deserializeRelatedEventSourceConditionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.RelatedEventSourceCondition) error {
+	*v = make([]types.RelatedEventSourceCondition, 0)
+	var vv types.RelatedEventSourceCondition
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RelatedEventSourceCondition
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.RelatedEventSourceCondition{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRelatedEventSourceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.RelatedEventSource) error {
+	*v = make([]types.RelatedEventSource, 0)
+	var vv types.RelatedEventSource
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RelatedEventSource
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.RelatedEventSource{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeReplicationFindingsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ReplicationFinding) error {
 	*v = make([]types.ReplicationFinding, 0)
 	var vv types.ReplicationFinding
@@ -11150,6 +11331,27 @@ func deserializeSlaFieldValueUnionList(d smithy.ShapeDeserializer, s *smithy.Sch
 
 		vv = types.FieldValueUnion{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeSnapshotTimesList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]time.Time) error {
+	*v = make([]time.Time, 0)
+	var vv time.Time
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero time.Time
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadTime(s.ListMember(), &vv); err != nil {
 			return err
 		}
 

@@ -2419,6 +2419,32 @@ func (PrivilegeMode) Values() []PrivilegeMode {
 	}
 }
 
+type PropagatedHeadersEncoding string
+
+// Enum values for PropagatedHeadersEncoding
+const (
+	// The gateway adds each propagated header and query parameter field to the
+	// context object as a nested JSON object. This is the default. Dynamically typed
+	// runtimes, such as Python, can use this value or JSON_STRING .
+	PropagatedHeadersEncodingJsonNested PropagatedHeadersEncoding = "JSON_NESTED"
+	// The gateway adds each propagated header and query parameter field to the
+	// context object as a string that contains the serialized JSON object, so the
+	// gateway sends every value in the context object as a string. Use this value with
+	// strongly typed runtimes, such as the Java managed runtime.
+	PropagatedHeadersEncodingJsonString PropagatedHeadersEncoding = "JSON_STRING"
+)
+
+// Values returns all known values for PropagatedHeadersEncoding. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PropagatedHeadersEncoding) Values() []PropagatedHeadersEncoding {
+	return []PropagatedHeadersEncoding{
+		"JSON_NESTED",
+		"JSON_STRING",
+	}
+}
+
 type Provider string
 
 // Enum values for Provider

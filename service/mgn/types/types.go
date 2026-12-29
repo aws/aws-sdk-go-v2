@@ -5557,6 +5557,9 @@ type NetworkMigrationMapperSegmentConstruct struct {
 	// The properties and configuration of the construct.
 	Properties map[string]string
 
+	// Details of the AWS resource that the construct represents.
+	ResourceConfiguration *ResourceConfiguration
+
 	// The timestamp when the construct was last updated.
 	UpdatedAt *time.Time
 
@@ -5600,6 +5603,11 @@ func (v *NetworkMigrationMapperSegmentConstruct) SerializeMembers(s smithy.Shape
 	if v.Properties != nil {
 		serializeConstructProperties(s, schemas.NetworkMigrationMapperSegmentConstruct_properties, v.Properties)
 	}
+	if v.ResourceConfiguration != nil {
+		s.WriteStruct(schemas.NetworkMigrationMapperSegmentConstruct_resourceConfiguration)
+		v.ResourceConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.NetworkMigrationMapperSegmentConstruct_updatedAt, *v.UpdatedAt)
 	}
@@ -5634,6 +5642,9 @@ func (v *NetworkMigrationMapperSegmentConstruct) Deserialize(d smithy.ShapeDeser
 			return d.ReadString(schemas.NetworkMigrationMapperSegmentConstruct_name, v.Name)
 		case schemas.NetworkMigrationMapperSegmentConstruct_properties:
 			return deserializeConstructProperties(d, schemas.NetworkMigrationMapperSegmentConstruct_properties, &v.Properties)
+		case schemas.NetworkMigrationMapperSegmentConstruct_resourceConfiguration:
+			v.ResourceConfiguration = &ResourceConfiguration{}
+			return v.ResourceConfiguration.Deserialize(d)
 		case schemas.NetworkMigrationMapperSegmentConstruct_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.NetworkMigrationMapperSegmentConstruct_updatedAt, v.UpdatedAt)
@@ -6842,6 +6853,39 @@ func (v *ReplicationConfigurationTemplate) Deserialize(d smithy.ShapeDeserialize
 		case schemas.ReplicationConfigurationTemplate_useFipsEndpoint:
 			v.UseFipsEndpoint = new(bool)
 			return d.ReadBool(schemas.ReplicationConfigurationTemplate_useFipsEndpoint, v.UseFipsEndpoint)
+		}
+		return nil
+	})
+}
+
+// Details of the AWS resource that a mapper segment construct represents.
+type ResourceConfiguration struct {
+
+	// Details of the subnet, if the construct is a subnet.
+	Subnet *SubnetConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Subnet != nil {
+		s.WriteStruct(schemas.ResourceConfiguration_subnet)
+		v.Subnet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResourceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceConfiguration_subnet:
+			v.Subnet = &SubnetConfiguration{}
+			return v.Subnet.Deserialize(d)
 		}
 		return nil
 	})
@@ -8305,6 +8349,37 @@ func (v *StorageConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.StorageType = StorageType(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// Details of a subnet construct.
+type SubnetConfiguration struct {
+
+	// The ID of the subnet's Availability Zone.
+	AvailabilityZoneID *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SubnetConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubnetConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubnetConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneID != nil {
+		s.WriteString(schemas.SubnetConfiguration_availabilityZoneID, *v.AvailabilityZoneID)
+	}
+}
+func (v *SubnetConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubnetConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubnetConfiguration_availabilityZoneID:
+			v.AvailabilityZoneID = new(string)
+			return d.ReadString(schemas.SubnetConfiguration_availabilityZoneID, v.AvailabilityZoneID)
 		}
 		return nil
 	})

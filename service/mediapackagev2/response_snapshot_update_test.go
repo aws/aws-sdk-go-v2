@@ -388,6 +388,9 @@ func TestUpdateResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		ModifiedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1148,6 +1151,9 @@ func TestUpdateResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		ModifiedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -2290,6 +2296,9 @@ func TestUpdateResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		ModifiedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),

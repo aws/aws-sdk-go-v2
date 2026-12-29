@@ -3015,6 +3015,11 @@ func TestCheckResponseSnapshot_GetNetworkMigrationMapperSegmentConstruct(t *test
 					},
 				},
 			},
+			ResourceConfiguration: &types.ResourceConfiguration{
+				Subnet: &types.SubnetConfiguration{
+					AvailabilityZoneID: ptr.String("__AvailabilityZoneID__"),
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetNetworkMigrationMapperSegmentConstruct.response")
@@ -4273,6 +4278,11 @@ func TestCheckResponseSnapshot_ListNetworkMigrationMapperSegmentConstructs(t *te
 						},
 					},
 				},
+				ResourceConfiguration: &types.ResourceConfiguration{
+					Subnet: &types.SubnetConfiguration{
+						AvailabilityZoneID: ptr.String("__AvailabilityZoneID__"),
+					},
+				},
 			},
 			{
 				ConstructID:   ptr.String("__ConstructID__"),
@@ -4305,6 +4315,11 @@ func TestCheckResponseSnapshot_ListNetworkMigrationMapperSegmentConstructs(t *te
 								"__Member__",
 							},
 						},
+					},
+				},
+				ResourceConfiguration: &types.ResourceConfiguration{
+					Subnet: &types.SubnetConfiguration{
+						AvailabilityZoneID: ptr.String("__AvailabilityZoneID__"),
 					},
 				},
 			},

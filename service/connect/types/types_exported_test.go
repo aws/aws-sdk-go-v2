@@ -462,6 +462,54 @@ var _ *types.DateReference
 var _ *types.EmailReference
 var _ *types.VoicemailAnalysisReference
 
+func ExampleRelatedEventSourceAttributeCondition_outputUsage() {
+	var union types.RelatedEventSourceAttributeCondition
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.RelatedEventSourceAttributeConditionMemberBooleanCondition:
+		_ = v.Value // Value is types.MetricFilterBooleanCondition
+
+	case *types.RelatedEventSourceAttributeConditionMemberNumberCondition:
+		_ = v.Value // Value is types.MetricFilterNumberCondition
+
+	case *types.RelatedEventSourceAttributeConditionMemberStringCondition:
+		_ = v.Value // Value is types.MetricFilterStringCondition
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.MetricFilterBooleanCondition
+var _ *types.MetricFilterNumberCondition
+var _ *types.MetricFilterStringCondition
+
+func ExampleRelationshipCardinalityReduction_outputUsage() {
+	var union types.RelationshipCardinalityReduction
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.RelationshipCardinalityReductionMemberAggregateReduction:
+		_ = v.Value // Value is types.AggregateReduction
+
+	case *types.RelationshipCardinalityReductionMemberSingleEventSelection:
+		_ = v.Value // Value is types.SingleEventSelection
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AggregateReduction
+var _ *types.SingleEventSelection
+
 func ExampleServiceQuotaExceededExceptionReason_outputUsage() {
 	var union types.ServiceQuotaExceededExceptionReason
 	// type switches can be used to check the union value

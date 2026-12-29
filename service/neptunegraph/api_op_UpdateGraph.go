@@ -58,6 +58,13 @@ type UpdateGraphInput struct {
 	// access to graphs is IAM authenticated. ( true to enable, or false to disable.
 	PublicConnectivity *bool
 
+	// The number of replicas to run for the graph in other Availability Zones. For
+	// example, set this to 2 to run two replicas alongside the primary.
+	//
+	// Additional charges equivalent to the m-NCUs selected for the graph apply for
+	// each replica.
+	ReplicaCount *int32
+
 	noSmithyDocumentSerde
 }
 
@@ -83,6 +90,9 @@ func (v *UpdateGraphInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PublicConnectivity != nil {
 		s.WriteBool(schemas.UpdateGraphInput_publicConnectivity, *v.PublicConnectivity)
 	}
+	if v.ReplicaCount != nil {
+		s.WriteInt32(schemas.UpdateGraphInput_replicaCount, *v.ReplicaCount)
+	}
 }
 func (in *UpdateGraphInput) bindEndpointParams(p *EndpointParameters) {
 
@@ -96,6 +106,12 @@ type UpdateGraphOutput struct {
 	// This member is required.
 	Arn *string
 
+	// The compute configuration of the graph: either a provisioned graph or a graph
+	// session.
+	//
+	// This member is required.
+	ComputeConfiguration types.ComputeConfiguration
+
 	// The unique identifier of the graph.
 	//
 	// This member is required.
@@ -108,10 +124,6 @@ type UpdateGraphOutput struct {
 
 	// The build number of the graph.
 	BuildNumber *string
-
-	// The compute configuration of the graph: either a provisioned graph or a graph
-	// session.
-	ComputeConfiguration types.ComputeConfiguration
 
 	// The time at which the graph was created.
 	CreateTime *time.Time

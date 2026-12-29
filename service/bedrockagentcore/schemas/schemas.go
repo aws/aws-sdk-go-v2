@@ -247,6 +247,7 @@ var ePIud,
 	es3J3, eF5nk, eIKmF, eVX73, esxK4, ekKR9,
 	eiW4F, eDmdn, eikVo,
 	eg7hc, er5dI, e6VWd,
+	eA8tL,
 	emlxR, eX0xW, eDeEZ,
 	eXMou,
 	el4gi, e7mKj, e8qu1,
@@ -903,7 +904,7 @@ var ePIud,
 	ezikE, eYtBO,
 	eBvX1, eQu7I, eiaCg, eXVlL, efxr9, eNX08, eGPo2,
 	ega0J, eg31p, ewmK5,
-	evM9b, e1ESD, e9lXk,
+	evM9b, e1ESD, e9lXk, e1sTg,
 	euKM8,
 	ejamE, etPB1, ewHMA, eEXlS, eaTqC, eD1W6, eiwTp, e3VrN, enQNO, eeN86, eIP8F,
 	eufXK, ekftg, eCR46, e0MVE, edmKk, eNvUJ, eoUKE,
@@ -1259,6 +1260,7 @@ var if7nd = n("CoinbaseCdpPaymentRequestBodyType")
 var is3J3 = n("CoinbaseCdpTokenRequestInput")
 var iiW4F = n("CoinbaseCdpTokenResponseOutput")
 var ig7hc = n("CommandExecutionStatus")
+var iA8tL = n("CompletionCode")
 var imlxR = n("ConfidenceInterval")
 var iXMou = n("ConfigurationBundleArn")
 var il4gi = n("ConfigurationBundleRef")
@@ -2926,7 +2928,7 @@ var m77VT = l(&sCkmL, &suua3, &sBuKV, &slJVI, &srYHJ)
 var mzikE = l(&sYtBO)
 var mBvX1 = l(&sQu7I, &siaCg, &sXVlL, &sfxr9, &sNX08, &sGPo2)
 var mga0J = l(&sg31p, &swmK5)
-var mvM9b = l(&s1ESD, &s9lXk)
+var mvM9b = l(&s1ESD, &s9lXk, &s1sTg)
 var mjamE = lh(&hjamE, &stPB1, &swHMA, &sEXlS, &saTqC, &sD1W6, &siwTp, &s3VrN, &snQNO, &seN86, &sIP8F)
 var mufXK = l(&skftg, &sCR46, &s0MVE, &sdmKk, &sNvUJ, &soUKE)
 var mBd6s = l(&sUvUM, &sx9kL, &s3uR8, &s1smO, &sUQyU, &s48ac)
@@ -3698,6 +3700,7 @@ var sikVo = f("walletAuthToken", &i4i8b, nil, &t85, ks, &eikVo)
 var sg7hc = s(&ig7hc, &mg7hc, nil, ke, &eg7hc)
 var sr5dI = f("COMPLETED", &pUnit, nil, nil, kT, &er5dI)
 var s6VWd = f("TIMED_OUT", &pUnit, nil, nil, kT, &e6VWd)
+var sA8tL = s(&iA8tL, nil, &t84, ks, &eA8tL)
 var smlxR = s(&imlxR, &mmlxR, nil, kT, &emlxR)
 var sX0xW = f("lower", &pDouble, nil, nil, kx, &eX0xW)
 var sDeEZ = f("upper", &pDouble, nil, nil, kx, &eDeEZ)
@@ -5670,6 +5673,7 @@ var swmK5 = f("capture", &iYW5S, &mYW5S, nil, kT, &ewmK5)
 var svM9b = s(&ivM9b, &mvM9b, nil, kT, &evM9b)
 var s1ESD = f("userIdentifier", &iMvAj, &mMvAj, nil, kU, &e1ESD)
 var s9lXk = f("sessionUri", &iYvKf, nil, nil, ks, &e9lXk)
+var s1sTg = f("completionCode", &iA8tL, nil, &t85, ks, &e1sTg)
 var suKM8 = s(&iuKM8, nil, nil, kT, &euKM8)
 var sjamE = s(&ijamE, &mjamE, nil, kT, &ejamE)
 var stPB1 = f("name", &i7b7d, nil, nil, ks, &etPB1)
@@ -7128,6 +7132,8 @@ var CoinbaseCdpTokenResponseOutput_walletAuthToken = &sikVo
 var CommandExecutionStatus = &sg7hc
 var CommandExecutionStatus_COMPLETED = &sr5dI
 var CommandExecutionStatus_TIMED_OUT = &s6VWd
+
+var _CompletionCode = &sA8tL
 
 var ConfidenceInterval = &smlxR
 var ConfidenceInterval_lower = &sX0xW
@@ -9757,6 +9763,7 @@ var CapturePaymentIntentResponse_capture = &swmK5
 var CompleteResourceTokenAuthRequest = &svM9b
 var CompleteResourceTokenAuthRequest_userIdentifier = &s1ESD
 var CompleteResourceTokenAuthRequest_sessionUri = &s9lXk
+var CompleteResourceTokenAuthRequest_completionCode = &s1sTg
 
 var CompleteResourceTokenAuthResponse = &suKM8
 

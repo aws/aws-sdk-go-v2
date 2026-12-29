@@ -10017,6 +10017,25 @@ func validateAgentFirst(v *types.AgentFirst) error {
 	}
 }
 
+func validateAggregateReduction(v *types.AggregateReduction) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AggregateReduction"}
+	if v.Aggregates == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Aggregates"))
+	} else if v.Aggregates != nil {
+		if err := validateEventAggregateList(v.Aggregates); err != nil {
+			invalidParams.AddNested("Aggregates", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAiAgentInput(v *types.AiAgentInput) error {
 	if v == nil {
 		return nil
@@ -12174,6 +12193,44 @@ func validateEvaluationReviewNotificationRecipientList(v []types.EvaluationRevie
 	}
 }
 
+func validateEventAggregate(v *types.EventAggregate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EventAggregate"}
+	if v.MetricName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricName"))
+	}
+	if v.Alias == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Alias"))
+	}
+	if v.Stat == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Stat"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEventAggregateList(v []types.EventAggregate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EventAggregateList"}
+	for i := range v {
+		if err := validateEventAggregate(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateEventBridgeActionDefinition(v *types.EventBridgeActionDefinition) error {
 	if v == nil {
 		return nil
@@ -13519,6 +13576,143 @@ func validateReference(v *types.Reference) error {
 	}
 }
 
+func validateRelatedEventSource(v *types.RelatedEventSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RelatedEventSource"}
+	if v.Alias == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Alias"))
+	}
+	if v.Relationship == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Relationship"))
+	}
+	if v.Conditions != nil {
+		if err := validateRelatedEventSourceConditionList(v.Conditions); err != nil {
+			invalidParams.AddNested("Conditions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RelationshipCardinalityReduction != nil {
+		if err := validateRelationshipCardinalityReduction(v.RelationshipCardinalityReduction); err != nil {
+			invalidParams.AddNested("RelationshipCardinalityReduction", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRelatedEventSourceAttributeCondition(v types.RelatedEventSourceAttributeCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RelatedEventSourceAttributeCondition"}
+	switch uv := v.(type) {
+	case *types.RelatedEventSourceAttributeConditionMemberBooleanCondition:
+		if err := validateMetricFilterBooleanCondition(&uv.Value); err != nil {
+			invalidParams.AddNested("[BooleanCondition]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.RelatedEventSourceAttributeConditionMemberNumberCondition:
+		if err := validateMetricFilterNumberCondition(&uv.Value); err != nil {
+			invalidParams.AddNested("[NumberCondition]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.RelatedEventSourceAttributeConditionMemberStringCondition:
+		if err := validateMetricFilterStringCondition(&uv.Value); err != nil {
+			invalidParams.AddNested("[StringCondition]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRelatedEventSourceCondition(v *types.RelatedEventSourceCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RelatedEventSourceCondition"}
+	if v.Attribute == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Attribute"))
+	}
+	if v.Condition == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Condition"))
+	} else if v.Condition != nil {
+		if err := validateRelatedEventSourceAttributeCondition(v.Condition); err != nil {
+			invalidParams.AddNested("Condition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRelatedEventSourceConditionList(v []types.RelatedEventSourceCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RelatedEventSourceConditionList"}
+	for i := range v {
+		if err := validateRelatedEventSourceCondition(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRelatedEventSourceList(v []types.RelatedEventSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RelatedEventSourceList"}
+	for i := range v {
+		if err := validateRelatedEventSource(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRelationshipCardinalityReduction(v types.RelationshipCardinalityReduction) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RelationshipCardinalityReduction"}
+	switch uv := v.(type) {
+	case *types.RelationshipCardinalityReductionMemberAggregateReduction:
+		if err := validateAggregateReduction(&uv.Value); err != nil {
+			invalidParams.AddNested("[AggregateReduction]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.RelationshipCardinalityReductionMemberSingleEventSelection:
+		if err := validateSingleEventSelection(&uv.Value); err != nil {
+			invalidParams.AddNested("[SingleEventSelection]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRoutingProfileManualAssignmentQueueConfig(v *types.RoutingProfileManualAssignmentQueueConfig) error {
 	if v == nil {
 		return nil
@@ -14159,6 +14353,21 @@ func validateSignInDistributionList(v []types.SignInDistribution) error {
 		if err := validateSignInDistribution(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSingleEventSelection(v *types.SingleEventSelection) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SingleEventSelection"}
+	if len(v.SelectedPosition) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("SelectedPosition"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -16021,6 +16230,11 @@ func validateOpCreateMetricInput(v *CreateMetricInput) error {
 	}
 	if len(v.Unit) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Unit"))
+	}
+	if v.RelatedEventSources != nil {
+		if err := validateRelatedEventSourceList(v.RelatedEventSources); err != nil {
+			invalidParams.AddNested("RelatedEventSources", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -18790,12 +19004,6 @@ func validateOpGetMetricDataV2Input(v *GetMetricDataV2Input) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetMetricDataV2Input"}
 	if v.ResourceArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
-	}
-	if v.StartTime == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("StartTime"))
-	}
-	if v.EndTime == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("EndTime"))
 	}
 	if v.Filters == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Filters"))
@@ -22305,6 +22513,11 @@ func validateOpUpdateMetricContentInput(v *UpdateMetricContentInput) error {
 	if v.MetricCalculation != nil {
 		if err := validateMetricCalculation(v.MetricCalculation); err != nil {
 			invalidParams.AddNested("MetricCalculation", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RelatedEventSources != nil {
+		if err := validateRelatedEventSourceList(v.RelatedEventSources); err != nil {
+			invalidParams.AddNested("RelatedEventSources", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

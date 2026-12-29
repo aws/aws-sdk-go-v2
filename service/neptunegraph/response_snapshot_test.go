@@ -1589,6 +1589,7 @@ func TestCheckResponseSnapshot_UpdateGraph(t *testing.T) {
 			},
 		},
 		DeletionProtection: ptr.Bool(true),
+		ReplicaCount:       ptr.Int32(1),
 	})
 	if err != nil {
 		t.Fatal(err)

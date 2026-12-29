@@ -136,6 +136,8 @@ var ey86I,
 	ein10, efRly,
 	eKUWJ, eSppT, e8IQy, eY0BF, exu1x, eaUct,
 	eS7Aa, erqzV, ek9ev, exsZs, e4cje, ePPMK,
+	ezayX, e5fWB, ersAu,
+	elUQR, ewFak,
 	ezLbG, ejQEh, eTX1O, eaKhf, eiVZ0,
 	e8LAX, eFiDl,
 	epoml, eXki9,
@@ -168,7 +170,7 @@ var ey86I,
 	eADK1, e25GX,
 	eC116, esAPj, eYvO8,
 	esgWv, era5Z, etH3x,
-	eElKd, eYRzo, epVoc, ewqCD, eS4sI, ehu31, eODIi, eKAXL,
+	eElKd, eYRzo, epVoc, ewqCD, eS4sI, ehu31, eODIi, eKAXL, exsIP,
 	e8x6v, ePjM5, eLbFZ, erEtm, eyDMc smithy.SchemaExtensions
 
 var iy86I = n("CreateCluster")
@@ -267,6 +269,8 @@ var iaupK = n("ValidationExceptionField")
 var iin10 = n("ValidationExceptionFieldList")
 var iKUWJ = n("ValidationExceptionReason")
 var iS7Aa = n("VersionAction")
+var izayX = n("VersionEntryRequest")
+var ilUQR = n("VersionEntryRequestList")
 var izLbG = n("VersionEntryResponse")
 var i8LAX = n("VersionEntryResponseList")
 var ipoml = n("VersionList")
@@ -419,6 +423,8 @@ var maupK = l(&sAgyP, &sfV2R)
 var min10 = l(&sfRly)
 var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &sxu1x, &saUct)
 var mS7Aa = l(&srqzV, &sk9ev, &sxsZs, &s4cje, &sPPMK)
+var mzayX = l(&s5fWB, &srsAu)
+var mlUQR = l(&swFak)
 var mzLbG = l(&sjQEh, &sTX1O, &saKhf, &siVZ0)
 var m8LAX = l(&sFiDl)
 var mpoml = l(&sXki9)
@@ -451,7 +457,7 @@ var m7zGa = l(&stlEs, &sZ46d, &sppeJ, &sGOUI, &svgUC)
 var mADK1 = l(&s25GX)
 var mC116 = l(&ssAPj, &sYvO8)
 var msgWv = l(&sra5Z, &stH3x)
-var mElKd = l(&sYRzo, &spVoc, &swqCD, &sS4sI, &shu31, &sODIi, &sKAXL)
+var mElKd = l(&sYRzo, &spVoc, &swqCD, &sS4sI, &shu31, &sODIi, &sKAXL, &sxsIP)
 var m8x6v = l(&sPjM5, &sLbFZ, &srEtm, &syDMc)
 
 var hJYuu = smithy.MemberHash{Seed: 4, Slots: []uint16{
@@ -697,6 +703,11 @@ var sk9ev = f("ALLOW", &pUnit, nil, nil, kT, &ek9ev)
 var sxsZs = f("DRAIN", &pUnit, nil, nil, kT, &exsZs)
 var s4cje = f("CANCEL", &pUnit, nil, nil, kT, &e4cje)
 var sPPMK = f("DECOMMISSION", &pUnit, nil, nil, kT, &ePPMK)
+var szayX = s(&izayX, &mzayX, nil, kT, &ezayX)
+var s5fWB = f("version", &i2eVo, nil, nil, ks, &e5fWB)
+var srsAu = f("action", &iS7Aa, &mS7Aa, nil, ke, &ersAu)
+var slUQR = s(&ilUQR, &mlUQR, nil, kL, &elUQR)
+var swFak = f("member", &izayX, &mzayX, nil, kT, &ewFak)
 var szLbG = s(&izLbG, &mzLbG, nil, kT, &ezLbG)
 var sjQEh = f("version", &i2eVo, nil, nil, ks, &ejQEh)
 var sTX1O = f("action", &iS7Aa, &mS7Aa, nil, ke, &eTX1O)
@@ -865,6 +876,7 @@ var sS4sI = f("clientToken", &iMQq9, nil, nil, ks, &eS4sI)
 var shu31 = f("multiRegionProperties", &ipSsB, &mpSsB, nil, kT, &ehu31)
 var sODIi = f("recoveryPeriodInDays", &ixEqV, nil, nil, ki, &eODIi)
 var sKAXL = f("metricGroups", &iN2Cb, &mN2Cb, nil, kL, &eKAXL)
+var sxsIP = f("versions", &ilUQR, &mlUQR, nil, kL, &exsIP)
 var s8x6v = s(&i8x6v, &m8x6v, nil, kT, &e8x6v)
 var sPjM5 = f("identifier", &iccpY, nil, nil, ks, &ePjM5)
 var sLbFZ = f("arn", &ijaGr, nil, nil, ks, &eLbFZ)
@@ -1184,6 +1196,13 @@ var VersionAction_DRAIN = &sxsZs
 var VersionAction_CANCEL = &s4cje
 var VersionAction_DECOMMISSION = &sPPMK
 
+var VersionEntryRequest = &szayX
+var VersionEntryRequest_version = &s5fWB
+var VersionEntryRequest_action = &srsAu
+
+var _VersionEntryRequestList = &slUQR
+var _VersionEntryRequestList_member = &swFak
+
 var VersionEntryResponse = &szLbG
 var VersionEntryResponse_version = &sjQEh
 var VersionEntryResponse_action = &sTX1O
@@ -1384,6 +1403,7 @@ var UpdateClusterInput_clientToken = &sS4sI
 var UpdateClusterInput_multiRegionProperties = &shu31
 var UpdateClusterInput_recoveryPeriodInDays = &sODIi
 var UpdateClusterInput_metricGroups = &sKAXL
+var UpdateClusterInput_versions = &sxsIP
 
 var UpdateClusterOutput = &s8x6v
 var UpdateClusterOutput_identifier = &sPjM5

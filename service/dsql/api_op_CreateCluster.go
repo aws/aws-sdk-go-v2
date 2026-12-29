@@ -106,7 +106,8 @@ type CreateClusterInput struct {
 	// only once. For example:
 	//
 	// version-upgrades Makes the cluster eligible for a major version upgrade. To
-	// upgrade the cluster, use the Aurora DSQL console.
+	// upgrade the cluster, specify versions in UpdateCluster or use the Aurora DSQL
+	// console. For more information, see [Upgrading cluster versions in Aurora DSQL]in the Aurora DSQL User Guide.
 	//
 	// preview-versions You can create the cluster on a preview major version. You
 	// must specify the preview version in versions .
@@ -122,6 +123,11 @@ type CreateClusterInput struct {
 	//   preview-versions together with source .
 	//
 	// You can't add or remove early-access features after you create the cluster.
+	//
+	// For more information, see [Early-access features and ephemeral clusters in Aurora DSQL] in the Aurora DSQL User Guide.
+	//
+	// [Early-access features and ephemeral clusters in Aurora DSQL]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html
+	// [Upgrading cluster versions in Aurora DSQL]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html
 	EarlyAccess []string
 
 	// The amount of time that the cluster exists before Aurora DSQL deletes it

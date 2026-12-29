@@ -2467,6 +2467,25 @@ func (EvaluationType) Values() []EvaluationType {
 	}
 }
 
+type EventPosition string
+
+// Enum values for EventPosition
+const (
+	EventPositionFirst EventPosition = "FIRST"
+	EventPositionLast  EventPosition = "LAST"
+)
+
+// Values returns all known values for EventPosition. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EventPosition) Values() []EventPosition {
+	return []EventPosition{
+		"FIRST",
+		"LAST",
+	}
+}
+
 type EventSourceName string
 
 // Enum values for EventSourceName
@@ -3347,6 +3366,25 @@ func (MetricFilterStringConditionComparison) Values() []MetricFilterStringCondit
 	return []MetricFilterStringConditionComparison{
 		"MATCHES_ANY",
 		"MATCHES_NONE",
+	}
+}
+
+type MetricResultType string
+
+// Enum values for MetricResultType
+const (
+	MetricResultTypeInterval MetricResultType = "INTERVAL"
+	MetricResultTypeSnapshot MetricResultType = "SNAPSHOT"
+)
+
+// Values returns all known values for MetricResultType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MetricResultType) Values() []MetricResultType {
+	return []MetricResultType{
+		"INTERVAL",
+		"SNAPSHOT",
 	}
 }
 
@@ -5128,6 +5166,25 @@ func (RehydrationType) Values() []RehydrationType {
 	return []RehydrationType{
 		"ENTIRE_PAST_SESSION",
 		"FROM_SEGMENT",
+	}
+}
+
+type RelationshipCardinality string
+
+// Enum values for RelationshipCardinality
+const (
+	RelationshipCardinalityToOne  RelationshipCardinality = "TO_ONE"
+	RelationshipCardinalityToMany RelationshipCardinality = "TO_MANY"
+)
+
+// Values returns all known values for RelationshipCardinality. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RelationshipCardinality) Values() []RelationshipCardinality {
+	return []RelationshipCardinality{
+		"TO_ONE",
+		"TO_MANY",
 	}
 }
 

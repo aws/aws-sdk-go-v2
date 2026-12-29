@@ -1,0 +1,8 @@
+{
+    "id": "a9da2a3e-9dd2-4dbf-ab42-dd28c66ee1a1",
+    "type": "feature",
+    "description": "This feature adds an option to MediaPackage v2 TS origin endpoints to write the SAMPLE-AES audio setup information and transport stream timestamp in a single ID3 tag in packed audio segments",
+    "modules": [
+        "service/mediapackagev2"
+    ]
+}

@@ -8521,10 +8521,88 @@ func TestUpdateResponseSnapshot_DescribeMetric(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
-			DefaultStat:                              ptr.String("__DefaultStat__"),
-			SupportsPreaggregateCalculation:          true,
-			SupportsCustomCalculation:                true,
-			PrimaryEventSource:                       ptr.String("__PrimaryEventSource__"),
+			DefaultStat:                     ptr.String("__DefaultStat__"),
+			SupportsPreaggregateCalculation: true,
+			SupportsCustomCalculation:       true,
+			PrimaryEventSource:              ptr.String("__PrimaryEventSource__"),
+			RelatedEventSources: []types.RelatedEventSource{
+				{
+					Alias:                   ptr.String("__Alias__"),
+					ParentAlias:             ptr.String("__ParentAlias__"),
+					Relationship:            ptr.String("__Relationship__"),
+					RelationshipCardinality: types.RelationshipCardinality("TO_ONE"),
+					Conditions: []types.RelatedEventSourceCondition{
+						{
+							Attribute: ptr.String("__Attribute__"),
+							Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+								Value: types.MetricFilterNumberCondition{
+									Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+							},
+						},
+						{
+							Attribute: ptr.String("__Attribute__"),
+							Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+								Value: types.MetricFilterNumberCondition{
+									Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+							},
+						},
+					},
+					RelationshipCardinalityReduction: &types.RelationshipCardinalityReductionMemberSingleEventSelection{
+						Value: types.SingleEventSelection{
+							SelectedPosition:  types.EventPosition("FIRST"),
+							PositionAttribute: ptr.String("__PositionAttribute__"),
+						},
+					},
+				},
+				{
+					Alias:                   ptr.String("__Alias__"),
+					ParentAlias:             ptr.String("__ParentAlias__"),
+					Relationship:            ptr.String("__Relationship__"),
+					RelationshipCardinality: types.RelationshipCardinality("TO_ONE"),
+					Conditions: []types.RelatedEventSourceCondition{
+						{
+							Attribute: ptr.String("__Attribute__"),
+							Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+								Value: types.MetricFilterNumberCondition{
+									Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+							},
+						},
+						{
+							Attribute: ptr.String("__Attribute__"),
+							Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+								Value: types.MetricFilterNumberCondition{
+									Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+									Values: []float64{
+										1.0,
+										1.0,
+									},
+								},
+							},
+						},
+					},
+					RelationshipCardinalityReduction: &types.RelationshipCardinalityReductionMemberSingleEventSelection{
+						Value: types.SingleEventSelection{
+							SelectedPosition:  types.EventPosition("FIRST"),
+							PositionAttribute: ptr.String("__PositionAttribute__"),
+						},
+					},
+				},
+			},
 			PrimaryEventSourceEffectiveTimestampType: ptr.String("__PrimaryEventSourceEffectiveTimestampType__"),
 			CreatedTime:                              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreatedUser: &types.CreatedByInfoMemberConnectUserArn{
@@ -11232,6 +11310,7 @@ func TestUpdateResponseSnapshot_GetMetricDataV2(t *testing.T) {
 		NextToken: ptr.String("__NextToken__"),
 		MetricResults: []types.MetricResultV2{
 			{
+				MetricResultType: types.MetricResultType("INTERVAL"),
 				Dimensions: map[string]string{
 					"key0": "__Value__",
 				},
@@ -11314,6 +11393,7 @@ func TestUpdateResponseSnapshot_GetMetricDataV2(t *testing.T) {
 				},
 			},
 			{
+				MetricResultType: types.MetricResultType("INTERVAL"),
 				Dimensions: map[string]string{
 					"key0": "__Value__",
 				},
@@ -20112,10 +20192,88 @@ func TestUpdateResponseSnapshot_SearchMetrics(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
-				DefaultStat:                              ptr.String("__DefaultStat__"),
-				SupportsPreaggregateCalculation:          true,
-				SupportsCustomCalculation:                true,
-				PrimaryEventSource:                       ptr.String("__PrimaryEventSource__"),
+				DefaultStat:                     ptr.String("__DefaultStat__"),
+				SupportsPreaggregateCalculation: true,
+				SupportsCustomCalculation:       true,
+				PrimaryEventSource:              ptr.String("__PrimaryEventSource__"),
+				RelatedEventSources: []types.RelatedEventSource{
+					{
+						Alias:                   ptr.String("__Alias__"),
+						ParentAlias:             ptr.String("__ParentAlias__"),
+						Relationship:            ptr.String("__Relationship__"),
+						RelationshipCardinality: types.RelationshipCardinality("TO_ONE"),
+						Conditions: []types.RelatedEventSourceCondition{
+							{
+								Attribute: ptr.String("__Attribute__"),
+								Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+									Value: types.MetricFilterNumberCondition{
+										Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+										Values: []float64{
+											1.0,
+											1.0,
+										},
+									},
+								},
+							},
+							{
+								Attribute: ptr.String("__Attribute__"),
+								Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+									Value: types.MetricFilterNumberCondition{
+										Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+										Values: []float64{
+											1.0,
+											1.0,
+										},
+									},
+								},
+							},
+						},
+						RelationshipCardinalityReduction: &types.RelationshipCardinalityReductionMemberSingleEventSelection{
+							Value: types.SingleEventSelection{
+								SelectedPosition:  types.EventPosition("FIRST"),
+								PositionAttribute: ptr.String("__PositionAttribute__"),
+							},
+						},
+					},
+					{
+						Alias:                   ptr.String("__Alias__"),
+						ParentAlias:             ptr.String("__ParentAlias__"),
+						Relationship:            ptr.String("__Relationship__"),
+						RelationshipCardinality: types.RelationshipCardinality("TO_ONE"),
+						Conditions: []types.RelatedEventSourceCondition{
+							{
+								Attribute: ptr.String("__Attribute__"),
+								Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+									Value: types.MetricFilterNumberCondition{
+										Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+										Values: []float64{
+											1.0,
+											1.0,
+										},
+									},
+								},
+							},
+							{
+								Attribute: ptr.String("__Attribute__"),
+								Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+									Value: types.MetricFilterNumberCondition{
+										Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+										Values: []float64{
+											1.0,
+											1.0,
+										},
+									},
+								},
+							},
+						},
+						RelationshipCardinalityReduction: &types.RelationshipCardinalityReductionMemberSingleEventSelection{
+							Value: types.SingleEventSelection{
+								SelectedPosition:  types.EventPosition("FIRST"),
+								PositionAttribute: ptr.String("__PositionAttribute__"),
+							},
+						},
+					},
+				},
 				PrimaryEventSourceEffectiveTimestampType: ptr.String("__PrimaryEventSourceEffectiveTimestampType__"),
 				CreatedTime:                              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				CreatedUser: &types.CreatedByInfoMemberConnectUserArn{
@@ -20264,10 +20422,88 @@ func TestUpdateResponseSnapshot_SearchMetrics(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
-				DefaultStat:                              ptr.String("__DefaultStat__"),
-				SupportsPreaggregateCalculation:          true,
-				SupportsCustomCalculation:                true,
-				PrimaryEventSource:                       ptr.String("__PrimaryEventSource__"),
+				DefaultStat:                     ptr.String("__DefaultStat__"),
+				SupportsPreaggregateCalculation: true,
+				SupportsCustomCalculation:       true,
+				PrimaryEventSource:              ptr.String("__PrimaryEventSource__"),
+				RelatedEventSources: []types.RelatedEventSource{
+					{
+						Alias:                   ptr.String("__Alias__"),
+						ParentAlias:             ptr.String("__ParentAlias__"),
+						Relationship:            ptr.String("__Relationship__"),
+						RelationshipCardinality: types.RelationshipCardinality("TO_ONE"),
+						Conditions: []types.RelatedEventSourceCondition{
+							{
+								Attribute: ptr.String("__Attribute__"),
+								Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+									Value: types.MetricFilterNumberCondition{
+										Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+										Values: []float64{
+											1.0,
+											1.0,
+										},
+									},
+								},
+							},
+							{
+								Attribute: ptr.String("__Attribute__"),
+								Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+									Value: types.MetricFilterNumberCondition{
+										Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+										Values: []float64{
+											1.0,
+											1.0,
+										},
+									},
+								},
+							},
+						},
+						RelationshipCardinalityReduction: &types.RelationshipCardinalityReductionMemberSingleEventSelection{
+							Value: types.SingleEventSelection{
+								SelectedPosition:  types.EventPosition("FIRST"),
+								PositionAttribute: ptr.String("__PositionAttribute__"),
+							},
+						},
+					},
+					{
+						Alias:                   ptr.String("__Alias__"),
+						ParentAlias:             ptr.String("__ParentAlias__"),
+						Relationship:            ptr.String("__Relationship__"),
+						RelationshipCardinality: types.RelationshipCardinality("TO_ONE"),
+						Conditions: []types.RelatedEventSourceCondition{
+							{
+								Attribute: ptr.String("__Attribute__"),
+								Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+									Value: types.MetricFilterNumberCondition{
+										Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+										Values: []float64{
+											1.0,
+											1.0,
+										},
+									},
+								},
+							},
+							{
+								Attribute: ptr.String("__Attribute__"),
+								Condition: &types.RelatedEventSourceAttributeConditionMemberNumberCondition{
+									Value: types.MetricFilterNumberCondition{
+										Comparison: types.MetricFilterNumberConditionComparison("LESSER"),
+										Values: []float64{
+											1.0,
+											1.0,
+										},
+									},
+								},
+							},
+						},
+						RelationshipCardinalityReduction: &types.RelationshipCardinalityReductionMemberSingleEventSelection{
+							Value: types.SingleEventSelection{
+								SelectedPosition:  types.EventPosition("FIRST"),
+								PositionAttribute: ptr.String("__PositionAttribute__"),
+							},
+						},
+					},
+				},
 				PrimaryEventSourceEffectiveTimestampType: ptr.String("__PrimaryEventSourceEffectiveTimestampType__"),
 				CreatedTime:                              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				CreatedUser: &types.CreatedByInfoMemberConnectUserArn{

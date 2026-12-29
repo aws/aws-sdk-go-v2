@@ -529,6 +529,41 @@ func validateTimespec(v *types.Timespec) error {
 	}
 }
 
+func validateVersionEntryRequest(v *types.VersionEntryRequest) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VersionEntryRequest"}
+	if v.Version == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Version"))
+	}
+	if len(v.Action) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Action"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVersionEntryRequestList(v []types.VersionEntryRequest) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VersionEntryRequestList"}
+	for i := range v {
+		if err := validateVersionEntryRequest(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateVersionList(v []types.CreateClusterVersionEntry) error {
 	if v == nil {
 		return nil
@@ -807,6 +842,11 @@ func validateOpUpdateClusterInput(v *UpdateClusterInput) error {
 	if v.MetricGroups != nil {
 		if err := validateMetricGroupRequestList(v.MetricGroups); err != nil {
 			invalidParams.AddNested("MetricGroups", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Versions != nil {
+		if err := validateVersionEntryRequestList(v.Versions); err != nil {
+			invalidParams.AddNested("Versions", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

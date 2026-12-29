@@ -604,6 +604,26 @@ func (ResourceTypeNotFound) Values() []ResourceTypeNotFound {
 	}
 }
 
+type SampleAesAudioSetupInformationTag string
+
+// Enum values for SampleAesAudioSetupInformationTag
+const (
+	SampleAesAudioSetupInformationTagSeparate              SampleAesAudioSetupInformationTag = "SEPARATE"
+	SampleAesAudioSetupInformationTagCombinedWithTimestamp SampleAesAudioSetupInformationTag = "COMBINED_WITH_TIMESTAMP"
+)
+
+// Values returns all known values for SampleAesAudioSetupInformationTag. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SampleAesAudioSetupInformationTag) Values() []SampleAesAudioSetupInformationTag {
+	return []SampleAesAudioSetupInformationTag{
+		"SEPARATE",
+		"COMBINED_WITH_TIMESTAMP",
+	}
+}
+
 type ScteFilter string
 
 // Enum values for ScteFilter
@@ -934,6 +954,8 @@ const (
 	ValidationExceptionTypeMultiviewFilterSourceCountMismatch                     ValidationExceptionType = "MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH"
 	ValidationExceptionTypeMultiviewSourceChannelLimitExceeded                    ValidationExceptionType = "MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED"
 	ValidationExceptionTypeMultiviewTsUseAudioRenditionGroupDisabled              ValidationExceptionType = "MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED"
+	ValidationExceptionTypeTsId3ConfigurationIncompatibleContainerType            ValidationExceptionType = "TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE"
+	ValidationExceptionTypeTsId3ConfigurationIncompatibleInputType                ValidationExceptionType = "TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE"
 )
 
 // Values returns all known values for ValidationExceptionType. Note that this can
@@ -1080,5 +1102,7 @@ func (ValidationExceptionType) Values() []ValidationExceptionType {
 		"MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH",
 		"MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED",
 		"MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED",
+		"TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE",
+		"TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE",
 	}
 }

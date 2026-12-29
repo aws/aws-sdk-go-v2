@@ -172,6 +172,7 @@ var eaC3h,
 	eYNTJ,
 	eHm5j, ez06h,
 	eqNsf, eC3Rs,
+	eLmO4,
 	e7kyw,
 	exlkB,
 	eFXf9,
@@ -407,7 +408,7 @@ var eaC3h,
 	evksE,
 	e4t7q,
 	efh7J, eVOWQ, e952U, eYacX, e0hAf, ekawy, eH2n3, eSmAA, ecYhb, er4AV, eWHQD, efrpT, eeGsk, eDYbA, eG2xk, epPnf,
-	e7aBy, e75pd, e8nEW, ePHR6, eccKw, e8QKw, eM1te, eF1ys, eubFM, eP6dC, efvPn, euaZw,
+	e7aBy, e75pd, e8nEW, ePHR6, eccKw, e8QKw, eM1te, eF1ys, eubFM, eP6dC, efvPn, euaZw, eYgop,
 	edLl3, eGynz,
 	e2LQX,
 	eXIOu, eAo8V,
@@ -471,6 +472,7 @@ var eaC3h,
 	etnWl,
 	efPKv, e2pAV,
 	e6TOP,
+	ecnTW, ecjeg,
 	evunP, ezfzD, eupZF, eZmpz, eG52Y,
 	eoY9E,
 	eu34P, eQo96, e0axV, eLJnk,
@@ -542,6 +544,7 @@ var eaC3h,
 	ekpP5,
 	eA2RR,
 	eEodn,
+	egH0O, eEpf2,
 	eKBDv,
 	enU9A,
 	eZ7sN, eliN7,
@@ -894,6 +897,7 @@ var i48s7 = n("AssociationCidrList")
 var iYNTJ = n("AssociationUserProvidedID")
 var iHm5j = n("AssociationUserProvidedIDList")
 var iqNsf = n("AssociationVmUUIDList")
+var iLmO4 = n("AvailabilityZoneID")
 var i7kyw = n("BandwidthThrottling")
 var ixlkB = n("BootMode")
 var iFXf9 = n("BoundedString")
@@ -1193,6 +1197,7 @@ var i2Fq4 = n("ReplicationServersSecurityGroupsIDs")
 var itnWl = n("ReplicationType")
 var ifPKv = n("ReplicationTypes")
 var i6TOP = n("ReplicatorID")
+var icnTW = n("ResourceConfiguration")
 var ivunP = n("ResourceNotFoundException")
 var ioY9E = n("S3BucketName")
 var iu34P = n("S3BucketSource")
@@ -1264,6 +1269,7 @@ var itZrR = n("StorageConfiguration")
 var ikpP5 = n("StorageType")
 var iA2RR = n("StorageVirtualMachineId")
 var iEodn = n("StrictlyPositiveInteger")
+var igH0O = n("SubnetConfiguration")
 var iKBDv = n("SubnetID")
 var inU9A = n("TagKey")
 var iZ7sN = n("TagKeys")
@@ -1985,7 +1991,7 @@ var m6xEe = l(&sc0AZ)
 var m2kW6 = lh(&h2kW6, &sDcXt, &skJMD, &sAWTu, &sjOMw, &sjTI1, &sXZXu, &svpqK, &sJgdF, &sRdxL, &stUhf, &sSeGP, &sZDkA)
 var mpJLu = l(&s67YC)
 var mfh7J = lh(&hfh7J, &sVOWQ, &s952U, &sYacX, &s0hAf, &skawy, &sH2n3, &sSmAA, &scYhb, &sr4AV, &sWHQD, &sfrpT, &seGsk, &sDYbA, &sG2xk, &spPnf)
-var m7aBy = lh(&h7aBy, &s75pd, &s8nEW, &sPHR6, &sccKw, &s8QKw, &sM1te, &sF1ys, &subFM, &sP6dC, &sfvPn, &suaZw)
+var m7aBy = lh(&h7aBy, &s75pd, &s8nEW, &sPHR6, &sccKw, &s8QKw, &sM1te, &sF1ys, &subFM, &sP6dC, &sfvPn, &suaZw, &sYgop)
 var mdLl3 = l(&sGynz)
 var mXIOu = l(&sAo8V)
 var mhMya = l(&sth8B, &sjFMy, &sTyzi, &sT8N6, &s1LcN, &sGFAC, &sHbEL)
@@ -2022,6 +2028,7 @@ var mw0gd = l(&sLOC9)
 var m1BnI = l(&skoR8)
 var m2Fq4 = l(&siKZc)
 var mfPKv = l(&s2pAV)
+var mcnTW = l(&scjeg)
 var mvunP = l(&szfzD, &supZF, &sZmpz, &sG52Y)
 var mu34P = l(&sQo96, &s0axV, &sLJnk)
 var mMRnk = l(&sCWeo, &s2xfU, &sWqRP)
@@ -2063,6 +2070,7 @@ var mCUpU = l(&sxN2c, &sLuAX, &sO13M, &sqoSz, &ss1A0)
 var mO7vO = l(&st3Bh)
 var m886x = l(&skAPe)
 var mtZrR = l(&syjwm, &sZmQk)
+var mgH0O = l(&sEpf2)
 var mZ7sN = l(&sliN7)
 var mKRKN = l(&sH8Qe, &sr0GT)
 var mWLDU = l(&sCXbC, &sapgB, &sdzky, &sPo0p)
@@ -2285,9 +2293,9 @@ var hfh7J = smithy.MemberHash{Seed: 33, Slots: []uint16{
 	13, 9, 10, 0, 0, 0, 0, 0, 3, 15, 0, 0, 1, 0, 0, 11, 2, 0, 6, 4, 0, 12, 14, 0,
 	0, 0, 0, 8, 0, 0, 7, 5,
 }}
-var h7aBy = smithy.MemberHash{Seed: 5, Slots: []uint16{
-	4, 0, 0, 0, 0, 0, 0, 0, 2, 10, 0, 0, 5, 0, 0, 0, 7, 0, 0, 6, 0, 0, 11, 0,
-	0, 0, 1, 9, 0, 8, 0, 3,
+var h7aBy = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	10, 5, 2, 0, 0, 0, 3, 11, 0, 0, 12, 0, 0, 0, 0, 0, 8, 0, 4, 7, 0, 1, 0, 0,
+	9, 0, 0, 0, 0, 6, 0, 0,
 }}
 var hBwBq = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	10, 0, 2, 5, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 7, 6, 0, 1, 4, 0, 0, 0, 0, 0,
@@ -2528,6 +2536,7 @@ var sHm5j = s(&iHm5j, &mHm5j, nil, kL, &eHm5j)
 var sz06h = f("member", &iYNTJ, nil, nil, ks, &ez06h)
 var sqNsf = s(&iqNsf, &mqNsf, nil, kL, &eqNsf)
 var sC3Rs = f("member", &i45Hs, nil, nil, ks, &eC3Rs)
+var sLmO4 = s(&iLmO4, nil, nil, ks, &eLmO4)
 var s7kyw = s(&i7kyw, nil, nil, kl, &e7kyw)
 var sxlkB = s(&ixlkB, nil, nil, ks, &exlkB)
 var sFXf9 = s(&iFXf9, nil, nil, ks, &eFXf9)
@@ -3186,6 +3195,7 @@ var subFM = f("updatedAt", &pTimestamp, nil, nil, kt, &eubFM)
 var sP6dC = f("properties", &iOF3h, &mOF3h, nil, kM, &eP6dC)
 var sfvPn = f("enrichedProperties", &iaDTW, &maDTW, nil, kM, &efvPn)
 var suaZw = f("configuration", &iPg9P, &mPg9P, nil, kU, &euaZw)
+var sYgop = f("resourceConfiguration", &icnTW, &mcnTW, nil, kT, &eYgop)
 var sdLl3 = s(&idLl3, &mdLl3, nil, kL, &edLl3)
 var sGynz = f("member", &i7aBy, &m7aBy, nil, kT, &eGynz)
 var s2LQX = s(&i2LQX, nil, nil, ks, &e2LQX)
@@ -3359,6 +3369,8 @@ var stnWl = s(&itnWl, nil, nil, ks, &etnWl)
 var sfPKv = s(&ifPKv, &mfPKv, nil, kL, &efPKv)
 var s2pAV = f("member", &itnWl, nil, nil, ks, &e2pAV)
 var s6TOP = s(&i6TOP, nil, nil, ks, &e6TOP)
+var scnTW = s(&icnTW, &mcnTW, nil, kT, &ecnTW)
+var scjeg = f("subnet", &igH0O, &mgH0O, nil, kT, &ecjeg)
 var svunP = s(&ivunP, &mvunP, &t112, kT, &evunP)
 var szfzD = f("message", &iRweW, nil, nil, ks, &ezfzD)
 var supZF = f("code", &iRweW, nil, nil, ks, &eupZF)
@@ -3552,6 +3564,8 @@ var sZmQk = f("fsxOntapConfiguration", &ifwuM, &mfwuM, nil, kT, &eZmQk)
 var skpP5 = s(&ikpP5, nil, nil, ks, &ekpP5)
 var sA2RR = s(&iA2RR, nil, nil, ks, &eA2RR)
 var sEodn = s(&iEodn, nil, nil, ki, &eEodn)
+var sgH0O = s(&igH0O, &mgH0O, nil, kT, &egH0O)
+var sEpf2 = f("availabilityZoneID", &iLmO4, nil, nil, ks, &eEpf2)
 var sKBDv = s(&iKBDv, nil, nil, ks, &eKBDv)
 var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
 var sZ7sN = s(&iZ7sN, &mZ7sN, &t113, kL, &eZ7sN)
@@ -4758,6 +4772,8 @@ var _AssociationUserProvidedIDList_member = &sz06h
 var _AssociationVmUUIDList = &sqNsf
 var _AssociationVmUUIDList_member = &sC3Rs
 
+var _AvailabilityZoneID = &sLmO4
+
 var _BandwidthThrottling = &s7kyw
 
 var _BootMode = &sxlkB
@@ -5651,6 +5667,7 @@ var NetworkMigrationMapperSegmentConstruct_updatedAt = &subFM
 var NetworkMigrationMapperSegmentConstruct_properties = &sP6dC
 var NetworkMigrationMapperSegmentConstruct_enrichedProperties = &sfvPn
 var NetworkMigrationMapperSegmentConstruct_configuration = &suaZw
+var NetworkMigrationMapperSegmentConstruct_resourceConfiguration = &sYgop
 
 var _NetworkMigrationMapperSegmentConstructs = &sdLl3
 var _NetworkMigrationMapperSegmentConstructs_member = &sGynz
@@ -5887,6 +5904,9 @@ var _ReplicationTypes = &sfPKv
 var _ReplicationTypes_member = &s2pAV
 
 var _ReplicatorID = &s6TOP
+
+var ResourceConfiguration = &scnTW
+var ResourceConfiguration_subnet = &scjeg
 
 var ResourceNotFoundException = &svunP
 var ResourceNotFoundException_message = &szfzD
@@ -6151,6 +6171,9 @@ var _StorageType = &skpP5
 var _StorageVirtualMachineId = &sA2RR
 
 var _StrictlyPositiveInteger = &sEodn
+
+var SubnetConfiguration = &sgH0O
+var SubnetConfiguration_availabilityZoneID = &sEpf2
 
 var _SubnetID = &sKBDv
 

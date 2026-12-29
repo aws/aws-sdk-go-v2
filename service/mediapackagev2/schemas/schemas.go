@@ -188,6 +188,7 @@ var eM35m,
 	eoY9E,
 	eg8ht, eKB3e, e2FwM,
 	epOni,
+	e5h7G, eQPFB, e2gHe,
 	eczMf, eCZSY, e5gef, e28P2,
 	efwuZ, e3Rxu, eK3Ga,
 	eeuOp, eEo0H, eyf9W, eFtJB, ezvkE, e2qtT, eVSuF, e9qAA, evUuo, e2P6S, e1Xxz, emnrJ, e5Uj8, eE5cd, eEkwy, eOTbT, enb8i, e7xEH, e9FQ5, ebFQB,
@@ -195,7 +196,7 @@ var eM35m,
 	en0Ql, ehJKj, eskVH,
 	eNmxE, e8Ns1, elA8z,
 	evWWM, eWHnR, ereAq, eP3d0,
-	evzOd, esp2e, efRyo, elCme, e4urj, egRfE, epYZA, eiYbD, eaOYq,
+	evzOd, esp2e, efRyo, elCme, e4urj, egRfE, epYZA, eiYbD, eaOYq, e3Syo,
 	e0a0b, eCqnO,
 	eieLO, eA4lJ, ezXfR, efWVj, emxnu, eKQYw, eDS9c, e6O4Z, eEf8v,
 	eC45v, erxZ0, ev1OT,
@@ -208,10 +209,11 @@ var eM35m,
 	eH8rv,
 	eOkKV, emGb8,
 	e769x, eINDG, eTBOt,
+	eQETT, ewyXu,
 	eQrO6, eTWUz, ebbYc,
 	ex7Hx, eB8P6, eUGWk,
 	eOfYK, ed9Ix, e7hme,
-	eHMxw, eELU5, esi68, eKVST, eN3mz, e6F4J, eQ549, er0jH, eBi6y, eWl5W, enEwC, eBDpU, elrUT, e8Hf4, eDe1n, eNdSt, ezJiS, e6MWR, eFz6t, eMEnI, e3KYM, eVsHf, eYC8x, edfGV, epTuy, ewvkp, e9p3f, eHU3J, eZZDO, eipry, eulbm, e4r3z, eaKfq, eF4Pu, eJnVT, ee7pf, eHSJD, eTpWX, eybUJ, eVaWw, epCKc, eUO10, e7akb, eXTQ4, eYXwI, eU9pX, exrHE, eLVti, elmgY, euGK5, eSkPT, exT2I, eZu72, eznLv, eBuog, e8Tqy, ehfDX, eSs9Q, eRCkP, eNpxP, ellFV, eekyu, e2jHv, eKObH, eX6we, eD7mH, eR3yB, e469x, ePgxI, ecj0g, eTXzG, emCB5, e2mZg, epB2N, eHxd5, eGrwd, eZmvT, enxwH, eXF5B, eE55G, eb1q2, egVG1, endLZ, eoOms, ezmE9, eBdIH, eZ0Fo, ea2E0, e1CUk, eAmxl, eBzWm, e7GwU, ebppu, e3WCX, ezxwt, efGjy, eOaZN, eB3oc, e0l5l, eWBsD, er57q, eMFCl, elwD7, efwEa, eRPQ1, eXWGl, e7rE4, e2j1J, efBvJ, eE8sU, eJrDK, eUZZ4, esa4M, efuFC, e7Qd9, eo9dT, ec4m7, ecQgz, ewvid, eIvt7, edAx9, eIjTb, er2hx, eKGrM, es6KO, eJOIC, epaOC, eQ52u, ePtdD, e2f39, epPwz, ed4Ar, eyotJ, eMngH, elKPa, eu0Zw, e0qzL, ebgoa, egWTH,
+	eHMxw, eELU5, esi68, eKVST, eN3mz, e6F4J, eQ549, er0jH, eBi6y, eWl5W, enEwC, eBDpU, elrUT, e8Hf4, eDe1n, eNdSt, ezJiS, e6MWR, eFz6t, eMEnI, e3KYM, eVsHf, eYC8x, edfGV, epTuy, ewvkp, e9p3f, eHU3J, eZZDO, eipry, eulbm, e4r3z, eaKfq, eF4Pu, eJnVT, ee7pf, eHSJD, eTpWX, eybUJ, eVaWw, epCKc, eUO10, e7akb, eXTQ4, eYXwI, eU9pX, exrHE, eLVti, elmgY, euGK5, eSkPT, exT2I, eZu72, eznLv, eBuog, e8Tqy, ehfDX, eSs9Q, eRCkP, eNpxP, ellFV, eekyu, e2jHv, eKObH, eX6we, eD7mH, eR3yB, e469x, ePgxI, ecj0g, eTXzG, emCB5, e2mZg, epB2N, eHxd5, eGrwd, eZmvT, enxwH, eXF5B, eE55G, eb1q2, egVG1, endLZ, eoOms, ezmE9, eBdIH, eZ0Fo, ea2E0, e1CUk, eAmxl, eBzWm, e7GwU, ebppu, e3WCX, ezxwt, efGjy, eOaZN, eB3oc, e0l5l, eWBsD, er57q, eMFCl, elwD7, efwEa, eRPQ1, eXWGl, e7rE4, e2j1J, efBvJ, eE8sU, eJrDK, eUZZ4, esa4M, efuFC, e7Qd9, eo9dT, ec4m7, ecQgz, ewvid, eIvt7, edAx9, eIjTb, er2hx, eKGrM, es6KO, eJOIC, epaOC, eQ52u, ePtdD, e2f39, epPwz, ed4Ar, eyotJ, eMngH, elKPa, eu0Zw, e0qzL, ebgoa, egWTH, eWktN, egj8x,
 	eSmgd, eWlTL, eiZpA, eMFdJ, eZCjQ, eCimW,
 	etYcG,
 	encDv, eLSVe, eco99, eDJuo, enu6f,
@@ -419,6 +421,7 @@ var ilRzl = n("ResourceTypeNotFound")
 var ioY9E = n("S3BucketName")
 var ig8ht = n("S3DestinationConfig")
 var ipOni = n("S3DestinationPath")
+var i5h7G = n("SampleAesAudioSetupInformationTag")
 var iczMf = n("Scte")
 var ifwuZ = n("ScteDash")
 var ieuOp = n("ScteFilter")
@@ -439,6 +442,7 @@ var i3suJ = n("TagMap")
 var iH8rv = n("TagValue")
 var iOkKV = n("ThrottlingException")
 var i769x = n("TsEncryptionMethod")
+var iQETT = n("TsId3Configuration")
 var iQrO6 = n("UriPathType")
 var ix7Hx = n("UriSeparator")
 var iOfYK = n("ValidationException")
@@ -724,6 +728,7 @@ var mochP = lh(&hochP, &sZkvQ, &sLDzR, &sdKkE, &svGw9, &syNB2, &sWDYD, &sJzPu, &
 var mvunP = l(&sYgrR, &slE40)
 var mlRzl = l(&s6LZU, &siERf, &s13fq, &s03p3)
 var mg8ht = l(&sKB3e, &s2FwM)
+var m5h7G = l(&sQPFB, &s2gHe)
 var mczMf = l(&sCZSY, &s5gef, &s28P2)
 var mfwuZ = l(&s3Rxu, &sK3Ga)
 var meuOp = lh(&heuOp, &sEo0H, &syf9W, &sFtJB, &szvkE, &s2qtT, &sVSuF, &s9qAA, &svUuo, &s2P6S, &s1Xxz, &smnrJ, &s5Uj8, &sE5cd, &sEkwy, &sOTbT, &snb8i, &s7xEH, &s9FQ5, &sbFQB)
@@ -731,7 +736,7 @@ var mJAqP = l(&sZTNG)
 var mn0Ql = l(&shJKj, &sskVH)
 var mNmxE = l(&s8Ns1, &slA8z)
 var mvWWM = l(&sWHnR, &sreAq, &sP3d0)
-var mvzOd = l(&ssp2e, &sfRyo, &slCme, &s4urj, &sgRfE, &spYZA, &siYbD, &saOYq)
+var mvzOd = lh(&hvzOd, &ssp2e, &sfRyo, &slCme, &s4urj, &sgRfE, &spYZA, &siYbD, &saOYq, &s3Syo)
 var m0a0b = l(&sCqnO)
 var mieLO = l(&sA4lJ, &szXfR, &sfWVj, &smxnu, &sKQYw, &sDS9c, &s6O4Z, &sEf8v)
 var mC45v = l(&srxZ0, &sv1OT)
@@ -741,10 +746,11 @@ var mB7IJ = l(&suv5f)
 var m3suJ = l(&sKVhH, &sC7qN)
 var mOkKV = l(&smGb8)
 var m769x = l(&sINDG, &sTBOt)
+var mQETT = l(&swyXu)
 var mQrO6 = l(&sTWUz, &sbbYc)
 var mx7Hx = l(&sB8P6, &sUGWk)
 var mOfYK = l(&sd9Ix, &s7hme)
-var mHMxw = lh(&hHMxw, &sELU5, &ssi68, &sKVST, &sN3mz, &s6F4J, &sQ549, &sr0jH, &sBi6y, &sWl5W, &snEwC, &sBDpU, &slrUT, &s8Hf4, &sDe1n, &sNdSt, &szJiS, &s6MWR, &sFz6t, &sMEnI, &s3KYM, &sVsHf, &sYC8x, &sdfGV, &spTuy, &swvkp, &s9p3f, &sHU3J, &sZZDO, &sipry, &sulbm, &s4r3z, &saKfq, &sF4Pu, &sJnVT, &se7pf, &sHSJD, &sTpWX, &sybUJ, &sVaWw, &spCKc, &sUO10, &s7akb, &sXTQ4, &sYXwI, &sU9pX, &sxrHE, &sLVti, &slmgY, &suGK5, &sSkPT, &sxT2I, &sZu72, &sznLv, &sBuog, &s8Tqy, &shfDX, &sSs9Q, &sRCkP, &sNpxP, &sllFV, &sekyu, &s2jHv, &sKObH, &sX6we, &sD7mH, &sR3yB, &s469x, &sPgxI, &scj0g, &sTXzG, &smCB5, &s2mZg, &spB2N, &sHxd5, &sGrwd, &sZmvT, &snxwH, &sXF5B, &sE55G, &sb1q2, &sgVG1, &sndLZ, &soOms, &szmE9, &sBdIH, &sZ0Fo, &sa2E0, &s1CUk, &sAmxl, &sBzWm, &s7GwU, &sbppu, &s3WCX, &szxwt, &sfGjy, &sOaZN, &sB3oc, &s0l5l, &sWBsD, &sr57q, &sMFCl, &slwD7, &sfwEa, &sRPQ1, &sXWGl, &s7rE4, &s2j1J, &sfBvJ, &sE8sU, &sJrDK, &sUZZ4, &ssa4M, &sfuFC, &s7Qd9, &so9dT, &sc4m7, &scQgz, &swvid, &sIvt7, &sdAx9, &sIjTb, &sr2hx, &sKGrM, &ss6KO, &sJOIC, &spaOC, &sQ52u, &sPtdD, &s2f39, &spPwz, &sd4Ar, &syotJ, &sMngH, &slKPa, &su0Zw, &s0qzL, &sbgoa, &sgWTH)
+var mHMxw = lh(&hHMxw, &sELU5, &ssi68, &sKVST, &sN3mz, &s6F4J, &sQ549, &sr0jH, &sBi6y, &sWl5W, &snEwC, &sBDpU, &slrUT, &s8Hf4, &sDe1n, &sNdSt, &szJiS, &s6MWR, &sFz6t, &sMEnI, &s3KYM, &sVsHf, &sYC8x, &sdfGV, &spTuy, &swvkp, &s9p3f, &sHU3J, &sZZDO, &sipry, &sulbm, &s4r3z, &saKfq, &sF4Pu, &sJnVT, &se7pf, &sHSJD, &sTpWX, &sybUJ, &sVaWw, &spCKc, &sUO10, &s7akb, &sXTQ4, &sYXwI, &sU9pX, &sxrHE, &sLVti, &slmgY, &suGK5, &sSkPT, &sxT2I, &sZu72, &sznLv, &sBuog, &s8Tqy, &shfDX, &sSs9Q, &sRCkP, &sNpxP, &sllFV, &sekyu, &s2jHv, &sKObH, &sX6we, &sD7mH, &sR3yB, &s469x, &sPgxI, &scj0g, &sTXzG, &smCB5, &s2mZg, &spB2N, &sHxd5, &sGrwd, &sZmvT, &snxwH, &sXF5B, &sE55G, &sb1q2, &sgVG1, &sndLZ, &soOms, &szmE9, &sBdIH, &sZ0Fo, &sa2E0, &s1CUk, &sAmxl, &sBzWm, &s7GwU, &sbppu, &s3WCX, &szxwt, &sfGjy, &sOaZN, &sB3oc, &s0l5l, &sWBsD, &sr57q, &sMFCl, &slwD7, &sfwEa, &sRPQ1, &sXWGl, &s7rE4, &s2j1J, &sfBvJ, &sE8sU, &sJrDK, &sUZZ4, &ssa4M, &sfuFC, &s7Qd9, &so9dT, &sc4m7, &scQgz, &swvid, &sIvt7, &sdAx9, &sIjTb, &sr2hx, &sKGrM, &ss6KO, &sJOIC, &spaOC, &sQ52u, &sPtdD, &s2f39, &spPwz, &sd4Ar, &syotJ, &sMngH, &slKPa, &su0Zw, &s0qzL, &sbgoa, &sgWTH, &sWktN, &sgj8x)
 var mSmgd = l(&sWlTL, &siZpA, &sMFdJ, &sZCjQ, &sCimW)
 var mncDv = l(&sLSVe, &sco99, &sDJuo, &snu6f)
 var mbcxh = l(&sTl8q, &sgXlV, &sWpo2, &s0FZ6, &sejnD, &sri20, &sj0My, &sDClY)
@@ -843,9 +849,13 @@ var heuOp = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	0, 6, 0, 0, 15, 0, 3, 0, 7, 0, 0, 16, 0, 0, 0, 0, 0, 0, 9, 17, 0, 0, 4, 0,
 	18, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 14,
 }}
+var hvzOd = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 6, 5, 0, 0, 1, 3, 0, 0, 0, 0, 0, 0, 2, 7,
+	0, 0, 0, 4, 0, 0, 0, 8,
+}}
 var hHMxw = smithy.MemberHash{Seed: 1612, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 82, 113, 94, 0, 96, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 92, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 69,
+	0, 0, 92, 0, 0, 0, 140, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 69,
 	0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 99, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 89,
 	0, 0, 0, 0, 0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 43, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -865,7 +875,7 @@ var hHMxw = smithy.MemberHash{Seed: 1612, Slots: []uint16{
 	0, 114, 0, 5, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 116, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	90, 0, 28, 0, 0, 0, 44, 0, 135, 54, 0, 0, 0, 0, 132, 56, 93, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 45, 0, 0, 0, 102, 47, 80, 0, 0, 0, 0, 0, 0, 0, 87, 0, 105, 0, 0, 0, 0,
+	0, 0, 0, 45, 0, 0, 0, 102, 47, 80, 0, 0, 0, 0, 0, 0, 0, 87, 0, 105, 139, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 74, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 12,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -1422,6 +1432,9 @@ var sg8ht = s(&ig8ht, &mg8ht, nil, kT, &eg8ht)
 var sKB3e = f("BucketName", &ioY9E, nil, nil, ks, &eKB3e)
 var s2FwM = f("DestinationPath", &ipOni, nil, nil, ks, &e2FwM)
 var spOni = s(&ipOni, nil, nil, ks, &epOni)
+var s5h7G = s(&i5h7G, &m5h7G, nil, ke, &e5h7G)
+var sQPFB = f("SEPARATE", &pUnit, nil, nil, kT, &eQPFB)
+var s2gHe = f("COMBINED_WITH_TIMESTAMP", &pUnit, nil, nil, kT, &e2gHe)
 var sczMf = s(&iczMf, &mczMf, nil, kT, &eczMf)
 var sCZSY = f("ScteFilter", &iJAqP, &mJAqP, nil, kL, &eCZSY)
 var s5gef = f("ScteInSegments", &ivWWM, &mvWWM, nil, ke, &e5gef)
@@ -1470,6 +1483,7 @@ var sgRfE = f("TsIncludeDvbSubtitles", &pBoolean, nil, nil, kz, &egRfE)
 var spYZA = f("Scte", &iczMf, &mczMf, nil, kT, &epYZA)
 var siYbD = f("Encryption", &iyPeB, &myPeB, nil, kT, &eiYbD)
 var saOYq = f("OutputTimestampMode", &iR5qn, &mR5qn, nil, ke, &eaOYq)
+var s3Syo = f("TsId3Configuration", &iQETT, &mQETT, nil, kT, &e3Syo)
 var s0a0b = s(&i0a0b, &m0a0b, &t36, kT, &e0a0b)
 var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
 var sieLO = s(&iieLO, &mieLO, nil, kT, &eieLO)
@@ -1503,6 +1517,8 @@ var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
 var s769x = s(&i769x, &m769x, nil, ke, &e769x)
 var sINDG = f("AES_128", &pUnit, nil, nil, kT, &eINDG)
 var sTBOt = f("SAMPLE_AES", &pUnit, nil, nil, kT, &eTBOt)
+var sQETT = s(&iQETT, &mQETT, nil, kT, &eQETT)
+var swyXu = f("SampleAesAudioSetupInformationTag", &i5h7G, &m5h7G, nil, ke, &ewyXu)
 var sQrO6 = s(&iQrO6, &mQrO6, nil, ke, &eQrO6)
 var sTWUz = f("LEAF", &pUnit, nil, nil, kT, &eTWUz)
 var sbbYc = f("ROOT", &pUnit, nil, nil, kT, &ebbYc)
@@ -1651,6 +1667,8 @@ var su0Zw = f("MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE", &pUnit, nil, nil, kT, &eu
 var s0qzL = f("MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH", &pUnit, nil, nil, kT, &e0qzL)
 var sbgoa = f("MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &ebgoa)
 var sgWTH = f("MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED", &pUnit, nil, nil, kT, &egWTH)
+var sWktN = f("TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE", &pUnit, nil, nil, kT, &eWktN)
+var sgj8x = f("TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE", &pUnit, nil, nil, kT, &egj8x)
 var sSmgd = s(&iSmgd, &mSmgd, nil, kT, &eSmgd)
 var sWlTL = f("ChannelGroupName", &iSKtp, nil, &t39, ks, &eWlTL)
 var siZpA = f("ChannelName", &iSKtp, nil, &t39, ks, &eiZpA)
@@ -2653,6 +2671,10 @@ var S3DestinationConfig_DestinationPath = &s2FwM
 
 var _S3DestinationPath = &spOni
 
+var SampleAesAudioSetupInformationTag = &s5h7G
+var SampleAesAudioSetupInformationTag_SEPARATE = &sQPFB
+var SampleAesAudioSetupInformationTag_COMBINED_WITH_TIMESTAMP = &s2gHe
+
 var Scte = &sczMf
 var Scte_ScteFilter = &sCZSY
 var Scte_ScteInSegments = &s5gef
@@ -2708,6 +2730,7 @@ var Segment_TsIncludeDvbSubtitles = &sgRfE
 var Segment_Scte = &spYZA
 var Segment_Encryption = &siYbD
 var Segment_OutputTimestampMode = &saOYq
+var Segment_TsId3Configuration = &s3Syo
 
 var ServiceQuotaExceededException = &s0a0b
 var ServiceQuotaExceededException_Message = &sCqnO
@@ -2753,6 +2776,9 @@ var ThrottlingException_Message = &smGb8
 var TsEncryptionMethod = &s769x
 var TsEncryptionMethod_AES_128 = &sINDG
 var TsEncryptionMethod_SAMPLE_AES = &sTBOt
+
+var TsId3Configuration = &sQETT
+var TsId3Configuration_SampleAesAudioSetupInformationTag = &swyXu
 
 var UriPathType = &sQrO6
 var UriPathType_LEAF = &sTWUz
@@ -2905,6 +2931,8 @@ var ValidationExceptionType_MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE = &su0Zw
 var ValidationExceptionType_MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH = &s0qzL
 var ValidationExceptionType_MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED = &sbgoa
 var ValidationExceptionType_MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED = &sgWTH
+var ValidationExceptionType_TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE = &sWktN
+var ValidationExceptionType_TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE = &sgj8x
 
 var CancelHarvestJobRequest = &sSmgd
 var CancelHarvestJobRequest_ChannelGroupName = &sWlTL

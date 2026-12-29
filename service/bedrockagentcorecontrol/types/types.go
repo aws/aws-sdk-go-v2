@@ -15222,6 +15222,24 @@ type McpLambdaTargetConfiguration struct {
 	// This member is required.
 	ToolSchema ToolSchema
 
+	// Specifies how the gateway encodes propagated headers and query parameters in
+	// the Lambda context object. The gateway adds propagated headers and query
+	// parameters to the context object as the bedrockAgentCorePropagatedHeaders and
+	// bedrockAgentCorePropagatedQueryParameters fields. If you don't specify a value,
+	// the gateway uses JSON_NESTED .
+	//
+	// If your Lambda function uses a strongly typed runtime, such as the Java managed
+	// runtime, you must set this value to JSON_STRING so that your function can parse
+	// each propagated field into a typed object. If you use JSON_NESTED with a
+	// strongly typed runtime, the function fails before your handler runs. To resolve
+	// the failure, update the target and set this value to JSON_STRING . When you
+	// update the target and include the Lambda configuration, omitting this field
+	// resets the encoding to JSON_NESTED . For more information about propagated
+	// headers and query parameters encoding, see [Propagated headers and query parameters encoding].
+	//
+	// [Propagated headers and query parameters encoding]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-lambda.html#gateway-lambda-propagated-headers-encoding
+	PropagatedHeadersEncoding PropagatedHeadersEncoding
+
 	noSmithyDocumentSerde
 }
 
@@ -15235,6 +15253,9 @@ func (v *McpLambdaTargetConfiguration) SerializeMembers(s smithy.ShapeSerializer
 	if v.LambdaArn != nil {
 		s.WriteString(schemas.McpLambdaTargetConfiguration_lambdaArn, *v.LambdaArn)
 	}
+	if v.PropagatedHeadersEncoding != "" {
+		s.WriteString(schemas.McpLambdaTargetConfiguration_propagatedHeadersEncoding, string(v.PropagatedHeadersEncoding))
+	}
 	if v.ToolSchema != nil {
 		serializeToolSchema(s, schemas.McpLambdaTargetConfiguration_toolSchema, v.ToolSchema)
 	}
@@ -15245,6 +15266,13 @@ func (v *McpLambdaTargetConfiguration) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.McpLambdaTargetConfiguration_lambdaArn:
 			v.LambdaArn = new(string)
 			return d.ReadString(schemas.McpLambdaTargetConfiguration_lambdaArn, v.LambdaArn)
+		case schemas.McpLambdaTargetConfiguration_propagatedHeadersEncoding:
+			var ev string
+			if err := d.ReadString(schemas.McpLambdaTargetConfiguration_propagatedHeadersEncoding, &ev); err != nil {
+				return err
+			}
+			v.PropagatedHeadersEncoding = PropagatedHeadersEncoding(ev)
+			return nil
 		case schemas.McpLambdaTargetConfiguration_toolSchema:
 			return deserializeToolSchema(d, schemas.McpLambdaTargetConfiguration_toolSchema, &v.ToolSchema)
 		}

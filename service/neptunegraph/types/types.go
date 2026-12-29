@@ -727,6 +727,12 @@ type GraphSummary struct {
 	// This member is required.
 	Arn *string
 
+	// The compute configuration of the graph: either a provisioned graph or a graph
+	// session.
+	//
+	// This member is required.
+	ComputeConfiguration ComputeConfiguration
+
 	// The unique identifier of the graph.
 	//
 	// This member is required.
@@ -736,10 +742,6 @@ type GraphSummary struct {
 	//
 	// This member is required.
 	Name *string
-
-	// The compute configuration of the graph: either a provisioned graph or a graph
-	// session.
-	ComputeConfiguration ComputeConfiguration
 
 	// If true , deletion protection is enabled for the graph.
 	DeletionProtection *bool

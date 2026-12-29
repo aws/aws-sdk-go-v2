@@ -1184,6 +1184,41 @@ func (v *AgentStatusSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A cardinality reduction that reduces the related rows to a single row of named
+// aggregate values.
+type AggregateReduction struct {
+
+	// The aggregates computed over the related rows. Beyond $EXISTS , the metric can
+	// read only the aliases defined here from the related event source. Each Alias
+	// must be unique within the list.
+	//
+	// This member is required.
+	Aggregates []EventAggregate
+
+	noSmithyDocumentSerde
+}
+
+func (v *AggregateReduction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AggregateReduction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AggregateReduction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Aggregates != nil {
+		serializeEventAggregateList(s, schemas.AggregateReduction_Aggregates, v.Aggregates)
+	}
+}
+func (v *AggregateReduction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AggregateReduction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AggregateReduction_Aggregates:
+			return deserializeEventAggregateList(d, schemas.AggregateReduction_Aggregates, &v.Aggregates)
+		}
+		return nil
+	})
+}
+
 // Information about an AI agent that a security profile allows access to for
 // Agent-to-Agent authorization.
 type AIAgent struct {
@@ -1529,7 +1564,7 @@ type AnalyticsBooleanFilterCondition struct {
 	// This member is required.
 	Comparison AnalyticsBooleanConditionComparison
 
-	// The filter key.
+	// The filter key. Valid values: Q_CONNECT_ENABLED .
 	//
 	// This member is required.
 	Key *string
@@ -1704,6 +1739,26 @@ type AnalyticsDashboardDefinition struct {
 	Description *string
 
 	// The filters that users viewing the dashboard can change.
+	//
+	// Valid filter options: AGENT | AGENT_STATUS | AI_AGENT_NAME | AI_AGENT_TYPE |
+	// AI_PROMPT_TYPE | AI_TOOL_NAME | AI_USE_CASE | AGENT_HIERARCHY_LEVEL_ONE |
+	// AGENT_HIERARCHY_LEVEL_TWO | AGENT_HIERARCHY_LEVEL_THREE |
+	// AGENT_HIERARCHY_LEVEL_FOUR | AGENT_HIERARCHY_LEVEL_FIVE | ASSIGNED_USER | BOT_ID
+	// | BOT_LOCALE | BOT_VERSION | CAMPAIGN | CAMPAIGN_DELIVERY_EVENT_TYPE |
+	// CASE_STATUS | CASE_TEMPLATE_ARN | CHANNEL | CONTACT_CATEGORY | CONTACT_STATE |
+	// contact/segmentAttributes/connect:Subtype |
+	// contact/segmentAttributes/connect:ValidationTestType |
+	// contact/segmentAttributes/connect:WorkloadType | CURRENT_ACTIVE_SLOTS |
+	// CURRENT_AGENT_ADHERENCE_STATUS | CURRENT_AGENT_SCHEDULED_ACTIVITY |
+	// CURRENT_AGENT_ADHERENCE_STATUS_DURATION | CURRENT_AGENT_SCHEDULE_ADHERENCE |
+	// CURRENT_SLOTS_ACTIVE | DELIVERY_DISPOSITION | EMAIL_ADDRESS |
+	// EVALUATED_PARTICIPANT_ID | EVALUATED_PARTICIPANT_TYPE | EVALUATION_FORM |
+	// EVALUATION_QUESTION | EVALUATION_SECTION | EVALUATION_SOURCE | EVALUATOR_ID |
+	// FLOW_TYPE | FLOWS_MODULE_RESOURCE_ID | FLOWS_RESOURCE_ID | INITIATING_FLOW |
+	// LAST_UPDATED_USER | LIFETIME_VALUE | PERFORMED_BY_USER_ARN | PROFICIENCY |
+	// Q_CONNECT_ENABLED | QUEUE | REPEAT_CALLER | ROUTING_PROFILE |
+	// ROUTING_STEP_EXPRESSION | SLA_NAME | SLA_STATUS | TELEPHONE_NUMBER | TEST_CASE
+	// | TEST_CASE_EXECUTION_RESULT |
 	FilterOptions []AnalyticsFilterOption
 
 	// The filters applied to all widgets on the dashboard.
@@ -2175,6 +2230,26 @@ type AnalyticsDashboardWidget struct {
 	Description *string
 
 	// The filters that users viewing an inline widget can change.
+	//
+	// Valid filter options: AGENT | AGENT_STATUS | AI_AGENT_NAME | AI_AGENT_TYPE |
+	// AI_PROMPT_TYPE | AI_TOOL_NAME | AI_USE_CASE | AGENT_HIERARCHY_LEVEL_ONE |
+	// AGENT_HIERARCHY_LEVEL_TWO | AGENT_HIERARCHY_LEVEL_THREE |
+	// AGENT_HIERARCHY_LEVEL_FOUR | AGENT_HIERARCHY_LEVEL_FIVE | ASSIGNED_USER | BOT_ID
+	// | BOT_LOCALE | BOT_VERSION | CAMPAIGN | CAMPAIGN_DELIVERY_EVENT_TYPE |
+	// CASE_STATUS | CASE_TEMPLATE_ARN | CHANNEL | CONTACT_CATEGORY | CONTACT_STATE |
+	// contact/segmentAttributes/connect:Subtype |
+	// contact/segmentAttributes/connect:ValidationTestType |
+	// contact/segmentAttributes/connect:WorkloadType | CURRENT_ACTIVE_SLOTS |
+	// CURRENT_AGENT_ADHERENCE_STATUS | CURRENT_AGENT_SCHEDULED_ACTIVITY |
+	// CURRENT_AGENT_ADHERENCE_STATUS_DURATION | CURRENT_AGENT_SCHEDULE_ADHERENCE |
+	// CURRENT_SLOTS_ACTIVE | DELIVERY_DISPOSITION | EMAIL_ADDRESS |
+	// EVALUATED_PARTICIPANT_ID | EVALUATED_PARTICIPANT_TYPE | EVALUATION_FORM |
+	// EVALUATION_QUESTION | EVALUATION_SECTION | EVALUATION_SOURCE | EVALUATOR_ID |
+	// FLOW_TYPE | FLOWS_MODULE_RESOURCE_ID | FLOWS_RESOURCE_ID | INITIATING_FLOW |
+	// LAST_UPDATED_USER | LIFETIME_VALUE | PERFORMED_BY_USER_ARN | PROFICIENCY |
+	// Q_CONNECT_ENABLED | QUEUE | REPEAT_CALLER | ROUTING_PROFILE |
+	// ROUTING_STEP_EXPRESSION | SLA_NAME | SLA_STATUS | TELEPHONE_NUMBER | TEST_CASE
+	// | TEST_CASE_EXECUTION_RESULT |
 	FilterOptions []AnalyticsFilterOption
 
 	// The identifier of the saved widget to link.
@@ -2874,6 +2949,10 @@ type AnalyticsMetricFilterCondition struct {
 
 	// The alias of the metric.
 	//
+	// Valid metrics for filtering include: CURRENT_ACTIVE_SLOTS |
+	// CURRENT_AGENT_ADHERENCE_STATUS_DURATION | CURRENT_AGENT_SCHEDULE_ADHERENCE |
+	// CURRENT_SLOTS_ACTIVE .
+	//
 	// This member is required.
 	MetricAlias *string
 
@@ -2929,7 +3008,8 @@ type AnalyticsNumberFilterCondition struct {
 	// This member is required.
 	Comparison AnalyticsNumberConditionComparison
 
-	// The filter key.
+	// The filter key. Valid values are a predefined attribute key, followed by a
+	// double colon and a value. An example is Language::English .
 	//
 	// This member is required.
 	Key *string
@@ -2939,7 +3019,7 @@ type AnalyticsNumberFilterCondition struct {
 	// This member is required.
 	Values []float64
 
-	// The type of the filter key.
+	// The type of the filter key. Valid values: PROFICIENCY .
 	FilterKeyType *string
 
 	// The unit of the values. Valid values: SECONDS | MINUTES | HOURS | DAYS .
@@ -3011,10 +3091,30 @@ type AnalyticsStringFilterCondition struct {
 
 	// The filter key.
 	//
+	// Valid filter keys: AGENT | AGENT_STATUS | AI_AGENT_NAME | AI_AGENT_TYPE |
+	// AI_PROMPT_TYPE | AI_TOOL_NAME | AI_USE_CASE | AGENT_HIERARCHY_LEVEL_ONE |
+	// AGENT_HIERARCHY_LEVEL_TWO | AGENT_HIERARCHY_LEVEL_THREE |
+	// AGENT_HIERARCHY_LEVEL_FOUR | AGENT_HIERARCHY_LEVEL_FIVE | ASSIGNED_USER | BOT_ID
+	// | BOT_LOCALE | BOT_VERSION | CAMPAIGN | CAMPAIGN_DELIVERY_EVENT_TYPE |
+	// CASE_STATUS | CASE_TEMPLATE_ARN | CHANNEL | CONTACT_CATEGORY | CONTACT_STATE |
+	// contact/segmentAttributes/connect:Subtype |
+	// contact/segmentAttributes/connect:ValidationTestType |
+	// contact/segmentAttributes/connect:WorkloadType | CURRENT_AGENT_ADHERENCE_STATUS
+	// | CURRENT_AGENT_SCHEDULED_ACTIVITY | DELIVERY_DISPOSITION | EMAIL_ADDRESS |
+	// EVALUATED_PARTICIPANT_ID | EVALUATED_PARTICIPANT_TYPE | EVALUATION_FORM |
+	// EVALUATION_QUESTION | EVALUATION_SECTION | EVALUATION_SOURCE | EVALUATOR_ID |
+	// FLOW_TYPE | FLOWS_MODULE_RESOURCE_ID | FLOWS_RESOURCE_ID | INITIATING_FLOW |
+	// LAST_UPDATED_USER | LIFETIME_VALUE | PERFORMED_BY_USER_ARN | QUEUE |
+	// REPEAT_CALLER | ROUTING_PROFILE | ROUTING_STEP_EXPRESSION | SLA_NAME |
+	// SLA_STATUS | TELEPHONE_NUMBER | TEST_CASE | TEST_CASE_EXECUTION_RESULT |
+	//
+	// Other valid values include user defined predefined attribute keys that have
+	// been enabled to be used for analytics.
+	//
 	// This member is required.
 	Key *string
 
-	// The type of the filter key.
+	// The type of the filter key. Valid values: PROFICIENCY .
 	FilterKeyType *string
 
 	// The values to compare against.
@@ -3070,6 +3170,10 @@ func (v *AnalyticsStringFilterCondition) Deserialize(d smithy.ShapeDeserializer)
 type AnalyticsTagFilterCondition struct {
 
 	// The resource type that the tags belong to.
+	//
+	// Valid resource types: AGENT | CONTACT_CATEGORY | EVALUATION_FORM | EVALUATOR_ID
+	// | FLOWS_RESOURCE_ID | FLOWS_MODULE_RESOURCE_ID | INITIATING_FLOW | QUEUE |
+	// ROUTING_PROFILE | TEST_CASE |
 	//
 	// This member is required.
 	ResourceType *string
@@ -3641,6 +3745,10 @@ type AnalyticsWidgetMetricConfiguration struct {
 	DataSegments []AnalyticsDataSegment
 
 	// The default resource type of the widget.
+	//
+	// Valid resource types: AGENT | CONTACT_CATEGORY | EVALUATION_FORM | EVALUATOR_ID
+	// | FLOWS_RESOURCE_ID | FLOWS_MODULE_RESOURCE_ID | INITIATING_FLOW | QUEUE |
+	// ROUTING_PROFILE | TEST_CASE |
 	DefaultResourceType *string
 
 	// The filters applied to the widget data.
@@ -6226,7 +6334,25 @@ type CalculationComponent struct {
 	MetricId *string
 
 	// The name of an AWS-managed metric used in this calculation component (for
-	// example, CONTACTS_HANDLED ). Mutually exclusive with MetricId .
+	// example, CONTACTS_HANDLED ). Mutually exclusive with MetricId . When the metric
+	// has RelatedEventSources , every component must use MetricName , not MetricId ,
+	// in one of these forms:
+	//
+	//   - The name of an AWS-managed metric of the primary event source, such as
+	//   FLOW_DURATION_MS , reads that metric.
+	//
+	//   - . reads an AWS-managed metric of a related event source that has a TO_ONE
+	//   relationship or uses SingleEventSelection , for example
+	//   CONTACT.CONTACTS_HANDLED .
+	//
+	//   - . reads an aggregate Alias of a related event source that uses
+	//   AggregateReduction .
+	//
+	//   - .$COUNT returns the number of related rows of a related event source that
+	//   has a TO_MANY relationship and no RelationshipCardinalityReduction .
+	//
+	// A bare $COUNT isn't supported. .$EXISTS is valid only as a metric filter key,
+	// not as a component.
 	MetricName *string
 
 	noSmithyDocumentSerde
@@ -19178,6 +19304,65 @@ func (v *EvaluatorUserUnionMemberConnectUserArn) Deserialize(d smithy.ShapeDeser
 	return d.ReadString(schemas.EvaluatorUserUnion_ConnectUserArn, &v.Value)
 }
 
+// A named aggregate computed over the rows of a related event source.
+type EventAggregate struct {
+
+	// The alias for the aggregated value, which must be unique within this related
+	// event source. The aggregated value is exposed as a named attribute qualified by
+	// the related event source's Alias , for example . .
+	//
+	// This member is required.
+	Alias *string
+
+	// The name of the AWS-managed metric on the related event source to aggregate,
+	// specified without an Alias prefix. Stat must be one of the metric's
+	// SupportedStats .
+	//
+	// This member is required.
+	MetricName *string
+
+	// The aggregate statistic to apply. Valid values: SUM | AVG | MIN | MAX .
+	//
+	// This member is required.
+	Stat *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EventAggregate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventAggregate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EventAggregate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alias != nil {
+		s.WriteString(schemas.EventAggregate_Alias, *v.Alias)
+	}
+	if v.MetricName != nil {
+		s.WriteString(schemas.EventAggregate_MetricName, *v.MetricName)
+	}
+	if v.Stat != nil {
+		s.WriteString(schemas.EventAggregate_Stat, *v.Stat)
+	}
+}
+func (v *EventAggregate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EventAggregate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EventAggregate_Alias:
+			v.Alias = new(string)
+			return d.ReadString(schemas.EventAggregate_Alias, v.Alias)
+		case schemas.EventAggregate_MetricName:
+			v.MetricName = new(string)
+			return d.ReadString(schemas.EventAggregate_MetricName, v.MetricName)
+		case schemas.EventAggregate_Stat:
+			v.Stat = new(string)
+			return d.ReadString(schemas.EventAggregate_Stat, v.Stat)
+		}
+		return nil
+	})
+}
+
 // The EventBridge action definition.
 type EventBridgeActionDefinition struct {
 
@@ -23852,6 +24037,20 @@ type MetricCalculation struct {
 	// The formula expression that defines how the metric is calculated. Uses
 	// component aliases (for example, 100 * SUM(M1) / SUM(M2) ).
 	//
+	// When the metric has RelatedEventSources , the formula must follow these rules:
+	//
+	//   - Wrap every component in a statistic, for example SUM(M1) .
+	//
+	//   - Use every declared component.
+	//
+	//   - Comparisons aren't allowed inside a statistic.
+	//
+	//   - COUNT and DISTINCT_COUNT take exactly one component.
+	//
+	//   - A statistic applies to a component or an arithmetic expression of
+	//   components. Don't wrap a single component in extra parentheses, for example use
+	//   SUM(M1) , not SUM((M1)) .
+	//
 	// This member is required.
 	Calculation *string
 
@@ -23975,7 +24174,7 @@ type MetricDefinition struct {
 	SupportsCustomCalculation bool
 
 	// Specifies whether the metric can be used inside aggregating statistical
-	// functions (SUM, AVG, etc.) in custom metric calculations.
+	// functions, such as SUM and AVG, in custom metric calculations.
 	//
 	// This member is required.
 	SupportsPreaggregateCalculation bool
@@ -24028,7 +24227,9 @@ type MetricDefinition struct {
 	// POSITIVE , NEUTRAL , NEGATIVE .
 	PositiveTrendIndicator TrendIndicator
 
-	// The primary event source for the metric data.
+	// The primary event source for the metric data. For a custom metric with
+	// non-empty RelatedEventSources , this is the value that you specified. For other
+	// custom metrics, Amazon Connect infers it from the first calculation component.
 	PrimaryEventSource *string
 
 	// The timestamp type that determines where the metric appears on a time series.
@@ -24036,6 +24237,12 @@ type MetricDefinition struct {
 
 	// The minimum interval, in seconds, between data refreshes for this metric.
 	RefreshRate int64
+
+	// The related event sources that the metric joins onto its primary event source.
+	// Calculation components and metric filters can read a related event source's
+	// attributes, qualified by its Alias , alongside the primary event source's own
+	// attributes.
+	RelatedEventSources []RelatedEventSource
 
 	// The publish status of the metric. Valid values: PUBLISHED | SAVED .
 	Status MetricStatus
@@ -24118,6 +24325,9 @@ func (v *MetricDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.RefreshRate != 0 {
 		s.WriteInt64(schemas.MetricDefinition_RefreshRate, v.RefreshRate)
+	}
+	if v.RelatedEventSources != nil {
+		serializeRelatedEventSourceList(s, schemas.MetricDefinition_RelatedEventSources, v.RelatedEventSources)
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.MetricDefinition_Status, string(v.Status))
@@ -24203,6 +24413,8 @@ func (v *MetricDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.MetricDefinition_PrimaryEventSourceEffectiveTimestampType, v.PrimaryEventSourceEffectiveTimestampType)
 		case schemas.MetricDefinition_RefreshRate:
 			return d.ReadInt64(schemas.MetricDefinition_RefreshRate, &v.RefreshRate)
+		case schemas.MetricDefinition_RelatedEventSources:
+			return deserializeRelatedEventSourceList(d, schemas.MetricDefinition_RelatedEventSources, &v.RelatedEventSources)
 		case schemas.MetricDefinition_Status:
 			var ev string
 			if err := d.ReadString(schemas.MetricDefinition_Status, &ev); err != nil {
@@ -24241,7 +24453,25 @@ func (v *MetricDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 // restrict the data included in the metric computation.
 type MetricFilter struct {
 
-	// The key identifying the field to filter on.
+	// The key identifying the field to filter on. Without RelatedEventSources , use a
+	// filter key that the component's metric supports. When the metric has
+	// RelatedEventSources , use one of these forms:
+	//
+	//   - To filter on an attribute of the primary event source, use a filter key
+	//   that the component's metric supports. These filters are supported only when
+	//   PrimaryEventSource is contact_record .
+	//
+	//   - . filters on an attribute of a related event source that has a TO_ONE
+	//   relationship or uses SingleEventSelection .
+	//
+	//   - . filters on an aggregate Alias of a related event source that uses
+	//   AggregateReduction . Use a NumberCondition .
+	//
+	//   - .$COUNT filters on the number of related rows. Use a NumberCondition . The
+	//   related event source must have a TO_MANY relationship and no
+	//   RelationshipCardinalityReduction .
+	//
+	//   - .$EXISTS filters on whether any related row exists. Use a BooleanCondition .
 	//
 	// This member is required.
 	MetricFilterKey *string
@@ -24603,8 +24833,17 @@ type MetricResultV2 struct {
 	// The dimension for the metrics.
 	Dimensions map[string]string
 
-	// The interval period with the start and end time for the metrics.
+	// The interval period with the start and end time for the metrics. For a result
+	// with a MetricResultType of SNAPSHOT , StartTime and EndTime both equal the
+	// snapshot time.
 	MetricInterval *MetricInterval
+
+	// The type of the result. INTERVAL means that the result covers the time range
+	// from StartTime to EndTime . SNAPSHOT means that the result is the value at one
+	// timestamp from SnapshotTimes .
+	//
+	// Valid values: INTERVAL | SNAPSHOT
+	MetricResultType MetricResultType
 
 	noSmithyDocumentSerde
 }
@@ -24627,6 +24866,9 @@ func (v *MetricResultV2) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MetricInterval.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.MetricResultType != "" {
+		s.WriteString(schemas.MetricResultV2_MetricResultType, string(v.MetricResultType))
+	}
 }
 func (v *MetricResultV2) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MetricResultV2, func(s *smithy.Schema) error {
@@ -24638,6 +24880,13 @@ func (v *MetricResultV2) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.MetricResultV2_MetricInterval:
 			v.MetricInterval = &MetricInterval{}
 			return v.MetricInterval.Deserialize(d)
+		case schemas.MetricResultV2_MetricResultType:
+			var ev string
+			if err := d.ReadString(schemas.MetricResultV2_MetricResultType, &ev); err != nil {
+				return err
+			}
+			v.MetricResultType = MetricResultType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -24651,6 +24900,9 @@ type MetricSearchCriteria struct {
 
 	// A boolean search condition for Search APIs.
 	BooleanCondition *BooleanCondition
+
+	// A datetime search condition for Search APIs.
+	DateTimeCondition *DateTimeCondition
 
 	// A list of conditions to be met, where at least one condition must be satisfied.
 	OrConditions []MetricSearchCriteria
@@ -24676,6 +24928,11 @@ func (v *MetricSearchCriteria) SerializeMembers(s smithy.ShapeSerializer) {
 		v.BooleanCondition.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.DateTimeCondition != nil {
+		s.WriteStruct(schemas.MetricSearchCriteria_DateTimeCondition)
+		v.DateTimeCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.OrConditions != nil {
 		serializeMetricSearchConditionList(s, schemas.MetricSearchCriteria_OrConditions, v.OrConditions)
 	}
@@ -24693,6 +24950,9 @@ func (v *MetricSearchCriteria) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.MetricSearchCriteria_BooleanCondition:
 			v.BooleanCondition = &BooleanCondition{}
 			return v.BooleanCondition.Deserialize(d)
+		case schemas.MetricSearchCriteria_DateTimeCondition:
+			v.DateTimeCondition = &DateTimeCondition{}
+			return v.DateTimeCondition.Deserialize(d)
 		case schemas.MetricSearchCriteria_OrConditions:
 			return deserializeMetricSearchConditionList(d, schemas.MetricSearchCriteria_OrConditions, &v.OrConditions)
 		case schemas.MetricSearchCriteria_StringCondition:
@@ -31444,6 +31704,264 @@ func (v *ReferenceSummaryMemberVoicemailRecordingRedacted) Deserialize(d smithy.
 	return v.Value.Deserialize(d)
 }
 
+// An event source that the metric joins onto its primary event source, or onto
+// another related event source, to add attributes to the metric. Calculation
+// components and metric filters read these attributes, qualified by the related
+// event source's Alias .
+type RelatedEventSource struct {
+
+	// The identifier for this related event source. This value qualifies the
+	// attributes contributed by the source, so it must be unique within the metric
+	// definition and distinct from the attribute names of the primary event source.
+	// Later related event sources can refer to this source by setting their
+	// ParentAlias to this value.
+	//
+	// This member is required.
+	Alias *string
+
+	// The relationship that joins this related event source. For example,
+	// FLOW_EVENT.CONTACT joins a flow event to its contact. Valid values:
+	// CONTACT.EVALUATIONS , CONTACT.FLOW_EVENTS , EVALUATION.CONTACT , and
+	// FLOW_EVENT.CONTACT . The relationship starts from the primary event source, or
+	// from the parent related event source if you provide ParentAlias . Several
+	// related event sources can use the same relationship, and each one is joined
+	// separately under its own Alias .
+	//
+	// This member is required.
+	Relationship *string
+
+	// The conditions on the related event source's attributes that determine which
+	// related rows belong to each row of the primary event source.
+	Conditions []RelatedEventSourceCondition
+
+	// The Alias of an earlier related event source to join from. If omitted, the
+	// source is joined onto the metric's primary event source.
+	ParentAlias *string
+
+	// The cardinality of the relationship, derived from Relationship . Amazon Connect
+	// returns this value in responses and ignores it if you provide it in a request.
+	// Valid values: TO_ONE | TO_MANY .
+	RelationshipCardinality RelationshipCardinality
+
+	// How the metric reduces the related rows to a single value for each row of the
+	// primary event source. You can't provide this field for a TO_ONE relationship.
+	// It is optional for a TO_MANY relationship. If you don't provide it, the metric
+	// can read only .$COUNT and .$EXISTS from the related event source.
+	RelationshipCardinalityReduction RelationshipCardinalityReduction
+
+	noSmithyDocumentSerde
+}
+
+func (v *RelatedEventSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RelatedEventSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RelatedEventSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alias != nil {
+		s.WriteString(schemas.RelatedEventSource_Alias, *v.Alias)
+	}
+	if v.Conditions != nil {
+		serializeRelatedEventSourceConditionList(s, schemas.RelatedEventSource_Conditions, v.Conditions)
+	}
+	if v.ParentAlias != nil {
+		s.WriteString(schemas.RelatedEventSource_ParentAlias, *v.ParentAlias)
+	}
+	if v.Relationship != nil {
+		s.WriteString(schemas.RelatedEventSource_Relationship, *v.Relationship)
+	}
+	if v.RelationshipCardinality != "" {
+		s.WriteString(schemas.RelatedEventSource_RelationshipCardinality, string(v.RelationshipCardinality))
+	}
+	if v.RelationshipCardinalityReduction != nil {
+		serializeRelationshipCardinalityReduction(s, schemas.RelatedEventSource_RelationshipCardinalityReduction, v.RelationshipCardinalityReduction)
+	}
+}
+func (v *RelatedEventSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RelatedEventSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RelatedEventSource_Alias:
+			v.Alias = new(string)
+			return d.ReadString(schemas.RelatedEventSource_Alias, v.Alias)
+		case schemas.RelatedEventSource_Conditions:
+			return deserializeRelatedEventSourceConditionList(d, schemas.RelatedEventSource_Conditions, &v.Conditions)
+		case schemas.RelatedEventSource_ParentAlias:
+			v.ParentAlias = new(string)
+			return d.ReadString(schemas.RelatedEventSource_ParentAlias, v.ParentAlias)
+		case schemas.RelatedEventSource_Relationship:
+			v.Relationship = new(string)
+			return d.ReadString(schemas.RelatedEventSource_Relationship, v.Relationship)
+		case schemas.RelatedEventSource_RelationshipCardinality:
+			var ev string
+			if err := d.ReadString(schemas.RelatedEventSource_RelationshipCardinality, &ev); err != nil {
+				return err
+			}
+			v.RelationshipCardinality = RelationshipCardinality(ev)
+			return nil
+		case schemas.RelatedEventSource_RelationshipCardinalityReduction:
+			return deserializeRelationshipCardinalityReduction(d, schemas.RelatedEventSource_RelationshipCardinalityReduction, &v.RelationshipCardinalityReduction)
+		}
+		return nil
+	})
+}
+
+// A condition applied to an attribute of a related event source.
+//
+// The following types satisfy this interface:
+//
+//	RelatedEventSourceAttributeConditionMemberBooleanCondition
+//	RelatedEventSourceAttributeConditionMemberNumberCondition
+//	RelatedEventSourceAttributeConditionMemberStringCondition
+type RelatedEventSourceAttributeCondition interface {
+	isRelatedEventSourceAttributeCondition()
+}
+
+// A boolean comparison condition.
+type RelatedEventSourceAttributeConditionMemberBooleanCondition struct {
+	Value MetricFilterBooleanCondition
+
+	noSmithyDocumentSerde
+}
+
+func (*RelatedEventSourceAttributeConditionMemberBooleanCondition) isRelatedEventSourceAttributeCondition() {
+}
+func (v *RelatedEventSourceAttributeConditionMemberBooleanCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RelatedEventSourceAttributeCondition_BooleanCondition)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RelatedEventSourceAttributeConditionMemberBooleanCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A numeric comparison condition.
+type RelatedEventSourceAttributeConditionMemberNumberCondition struct {
+	Value MetricFilterNumberCondition
+
+	noSmithyDocumentSerde
+}
+
+func (*RelatedEventSourceAttributeConditionMemberNumberCondition) isRelatedEventSourceAttributeCondition() {
+}
+func (v *RelatedEventSourceAttributeConditionMemberNumberCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RelatedEventSourceAttributeCondition_NumberCondition)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RelatedEventSourceAttributeConditionMemberNumberCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A string comparison condition.
+type RelatedEventSourceAttributeConditionMemberStringCondition struct {
+	Value MetricFilterStringCondition
+
+	noSmithyDocumentSerde
+}
+
+func (*RelatedEventSourceAttributeConditionMemberStringCondition) isRelatedEventSourceAttributeCondition() {
+}
+func (v *RelatedEventSourceAttributeConditionMemberStringCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RelatedEventSourceAttributeCondition_StringCondition)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RelatedEventSourceAttributeConditionMemberStringCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A condition on an attribute of a related event source. Conditions determine
+// which related rows belong to each row of the primary event source.
+type RelatedEventSourceCondition struct {
+
+	// An attribute of the related event source, specified without an Alias prefix.
+	//
+	// This member is required.
+	Attribute *string
+
+	// The condition that the attribute's value must meet.
+	//
+	// This member is required.
+	Condition RelatedEventSourceAttributeCondition
+
+	noSmithyDocumentSerde
+}
+
+func (v *RelatedEventSourceCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RelatedEventSourceCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RelatedEventSourceCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attribute != nil {
+		s.WriteString(schemas.RelatedEventSourceCondition_Attribute, *v.Attribute)
+	}
+	if v.Condition != nil {
+		serializeRelatedEventSourceAttributeCondition(s, schemas.RelatedEventSourceCondition_Condition, v.Condition)
+	}
+}
+func (v *RelatedEventSourceCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RelatedEventSourceCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RelatedEventSourceCondition_Attribute:
+			v.Attribute = new(string)
+			return d.ReadString(schemas.RelatedEventSourceCondition_Attribute, v.Attribute)
+		case schemas.RelatedEventSourceCondition_Condition:
+			return deserializeRelatedEventSourceAttributeCondition(d, schemas.RelatedEventSourceCondition_Condition, &v.Condition)
+		}
+		return nil
+	})
+}
+
+// How the metric reduces a TO_MANY related event source to a single value for
+// each row of the primary event source.
+//
+// The following types satisfy this interface:
+//
+//	RelationshipCardinalityReductionMemberAggregateReduction
+//	RelationshipCardinalityReductionMemberSingleEventSelection
+type RelationshipCardinalityReduction interface {
+	isRelationshipCardinalityReduction()
+}
+
+// Reduce the related rows to a single row of named aggregate values.
+type RelationshipCardinalityReductionMemberAggregateReduction struct {
+	Value AggregateReduction
+
+	noSmithyDocumentSerde
+}
+
+func (*RelationshipCardinalityReductionMemberAggregateReduction) isRelationshipCardinalityReduction() {
+}
+func (v *RelationshipCardinalityReductionMemberAggregateReduction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RelationshipCardinalityReduction_AggregateReduction)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RelationshipCardinalityReductionMemberAggregateReduction) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Keep a single related row, chosen by its position.
+type RelationshipCardinalityReductionMemberSingleEventSelection struct {
+	Value SingleEventSelection
+
+	noSmithyDocumentSerde
+}
+
+func (*RelationshipCardinalityReductionMemberSingleEventSelection) isRelationshipCardinalityReduction() {
+}
+func (v *RelationshipCardinalityReductionMemberSingleEventSelection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RelationshipCardinalityReduction_SingleEventSelection)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RelationshipCardinalityReductionMemberSingleEventSelection) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Details about the status of the replication of a source Connect Customer
 // instance across Amazon Web Services Regions. Use these details to understand the
 // general status of a given replication. For information about why a replication
@@ -35293,6 +35811,55 @@ func (v *SignInDistribution) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SignInDistribution_Region:
 			v.Region = new(string)
 			return d.ReadString(schemas.SignInDistribution_Region, v.Region)
+		}
+		return nil
+	})
+}
+
+// A cardinality reduction that keeps a single related row, chosen by its position.
+type SingleEventSelection struct {
+
+	// The position of the related row to keep, in ascending order of PositionAttribute
+	// . Valid values: FIRST | LAST .
+	//
+	// This member is required.
+	SelectedPosition EventPosition
+
+	// The attribute that orders the rows of the related event source. Omit this
+	// field, or specify the related event source's default timestamp attribute. If you
+	// omit it, the rows are ordered by that default timestamp.
+	PositionAttribute *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SingleEventSelection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SingleEventSelection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SingleEventSelection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PositionAttribute != nil {
+		s.WriteString(schemas.SingleEventSelection_PositionAttribute, *v.PositionAttribute)
+	}
+	if v.SelectedPosition != "" {
+		s.WriteString(schemas.SingleEventSelection_SelectedPosition, string(v.SelectedPosition))
+	}
+}
+func (v *SingleEventSelection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SingleEventSelection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SingleEventSelection_PositionAttribute:
+			v.PositionAttribute = new(string)
+			return d.ReadString(schemas.SingleEventSelection_PositionAttribute, v.PositionAttribute)
+		case schemas.SingleEventSelection_SelectedPosition:
+			var ev string
+			if err := d.ReadString(schemas.SingleEventSelection_SelectedPosition, &ev); err != nil {
+				return err
+			}
+			v.SelectedPosition = EventPosition(ev)
+			return nil
 		}
 		return nil
 	})
@@ -41891,5 +42458,7 @@ func (*UnknownUnionMember) isPredefinedAttributeValues()                        
 func (*UnknownUnionMember) isRealtimeContactAnalysisSegment()                     {}
 func (*UnknownUnionMember) isRealTimeContactAnalysisTimeData()                    {}
 func (*UnknownUnionMember) isReferenceSummary()                                   {}
+func (*UnknownUnionMember) isRelatedEventSourceAttributeCondition()               {}
+func (*UnknownUnionMember) isRelationshipCardinalityReduction()                   {}
 func (*UnknownUnionMember) isServiceQuotaExceededExceptionReason()                {}
 func (*UnknownUnionMember) isUpdateParticipantRoleConfigChannelInfo()             {}

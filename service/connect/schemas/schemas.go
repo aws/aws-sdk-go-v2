@@ -519,6 +519,8 @@ var ejQBO,
 	e1CS7, eeR0I, eAbl6, eFIUM,
 	eSfQc, efCat,
 	eSreQ,
+	eXFuM, eRQ8q,
+	elN7D,
 	e9gbB, ewLPP, eKMBU,
 	eo5nr,
 	e6dYx, euEAh, eOuCS, eImLZ,
@@ -1214,8 +1216,12 @@ var ejQBO,
 	e1CHa, ewu2E, englQ,
 	eMslO, elrZF, exFTN,
 	eeN0A, etwoD,
+	eZf7L, evm1p, eU2If, eZvcm,
+	e7VIY, e2n6J,
+	eydhD,
 	ex90v, e1WXe,
 	ep4gP,
+	esrut, eBgEU, ejgfC,
 	eoFu6, eUw2p, e1Io4, eh9dv, eCMl0, euiFw, e8ZBv, ex80V, eiYAB, eqnzG, e3vbC, edzaK, e0FfB, eEFTr, equWw, e1UAq, eUI5n, excdu, eM7YP, eR1C1, eRIR5,
 	eZrqn, eT3ay, eMfHt, eoxHa, eB6Lk, ehuRD,
 	ey97G, eoiev,
@@ -1455,7 +1461,7 @@ var ejQBO,
 	e4g8m, eC1Rf, eKl35,
 	eD32R, esu1N,
 	eaSzc, elKuq, eBv6x,
-	e51Zm, eLHjK, eS19f, efafH, ema5U, ePbCD, eW4yT, eW9nB, eXYE4, egFbO, eRLlw, e2H1a, ehSfW, ensS7, ejSPW, e0CBu, exed2, ewlGl, ecV2c, e7w7w, eo4PE, eJ1jB, ed2Ke, eFkot, ezjNm, eGTnR, e5Dvr, eczuz,
+	e51Zm, eLHjK, eS19f, efafH, ema5U, ePbCD, eW4yT, eW9nB, eXYE4, egFbO, eRLlw, e2H1a, ehSfW, ensS7, ejSPW, e0CBu, exed2, ewlGl, ecV2c, e7w7w, eo4PE, eOXD7, eJ1jB, ed2Ke, eFkot, ezjNm, eGTnR, e5Dvr, eczuz,
 	eXIoN,
 	ebXU7,
 	eDRWZ, ezTF4, e32iV, eStxA, eRfNB, ePBKn,
@@ -1476,9 +1482,10 @@ var ejQBO,
 	etfSC,
 	eOOMn,
 	ewc7T, eTH92,
-	eKZ76, e9ZkH, eaS15, eS708,
+	e73G0, encNc, eVeac,
+	eKZ76, ejy6o, e9ZkH, eaS15, eS708,
 	eIOTo, ekN8v,
-	epc3v, edaO7, eDjju, evg6y, er6CS,
+	epc3v, edaO7, eDjju, evg6y, er6CS, ek56Q,
 	eSqy0, eREfB,
 	eUmSJ, eFVIw,
 	eLfKi, ezyn1, e0DED,
@@ -1828,6 +1835,14 @@ var ejQBO,
 	eBeaJ,
 	ep3uH,
 	eBQwL, eAbwJ, eQXWc,
+	eCLOU, enInt, e6wFl, eeupv, eeKjT, eeMqC, eskQo,
+	eYaIb, e7uOj, eCTAA, e4HGz,
+	epf8A, eZ0yv, e3dXR,
+	ebx4z, eU8FQ,
+	eyryX, esWsO,
+	e5Fzy, ep0AB, erSt3,
+	edTU6, eRwpy, elGad,
+	eknLB,
 	e98v2, eAOpT, eIlCm, eiNQj,
 	eWMm1, e5PmU, eYYMI, epqrC, ejvuy, eaBcW, efkf1, eBJS1, ecsQV,
 	eP6AK,
@@ -1995,6 +2010,7 @@ var ejQBO,
 	e6WIy, e9EUu,
 	ewEBD, epAwM, eDIhW,
 	ej9hS, ecdx1,
+	eLc2X, ebkcw, et4lC,
 	efqPN, es6cg,
 	euWri, em09Y, eIhyR,
 	eqa1J, eZZ5f, eVn0v, eOzqs,
@@ -2005,6 +2021,7 @@ var ejQBO,
 	egWcF,
 	ezZnZ, eeCd1,
 	er52A,
+	eO040, ebbfE,
 	etqDq,
 	epXPs, e6LEs, eLTqI,
 	eSgfH, eK1BI, eu7zC, eFNcV, eW6wa, esVYH, e5Q2q, e07nu,
@@ -2392,7 +2409,7 @@ var ejQBO,
 	eokI9, eePsK, en4fq,
 	e0R26, evGkA, e8IpC, eaUC0, eh1aa, ebqUI, ebqb0, eh7Wc,
 	eGIIJ, egDfL, eWnWy,
-	eyWxN, e9yXC, eyGDT, eRhus, e36gP, ekuFs, eJH34, eC9gs, ePIdX, eXu4f,
+	eyWxN, e9yXC, eyGDT, eRhus, e36gP, ekuFs, eO9Vm, e9k29, eJH34, eC9gs, ePIdX, eXu4f,
 	e4y7X, ehfzf, eFvqD,
 	eTFyB, ePDKw, eZfcB, eqy2g, eS40q, ecVYX, ebcxF, ehcrL, eJufw,
 	eXWMd, ezpkf, eJvAn,
@@ -2637,7 +2654,7 @@ var ejQBO,
 	ebp4T, eW3Nb, eyTP4, eQwSd,
 	ecl93, eAeFV, eGqRT, emQvs, egJ5Y, eLrMA, e60SW, eynr0, eZnJY,
 	ed4TS, eaEqU, eEVZC,
-	e5iZR, eawZZ, etr3Z, eRYlM, egjQa, eq239, etosv, eGrA2, eXIZe, eCKJb,
+	e5iZR, eawZZ, etr3Z, eRYlM, eLwUO, egjQa, eq239, etosv, eGrA2, eXIZe, eCKJb,
 	ex3H3, eLjeB, eNjg2,
 	eFM55, eIZpb, elcPg,
 	e9Gua, e7ZDt, eDk14, e7azK,
@@ -2996,7 +3013,7 @@ var ejQBO,
 	eWSwI, ecMYo, euYON, evsNx, eABRp, e56ml, eZZYh, eqzdb, eOMbu, eK2Ca, eEk4B,
 	eKZ0Y, eWEsS, eG6d4, erG5d, eb81k,
 	eHBTw, eygq1, eo497, eC6G9, er2C3, e7egR,
-	esVgA, e5e0p, eAFO5, ezdH8, eN9ul, eRvU3,
+	esVgA, e5e0p, eAFO5, ezdH8, eN9ul, eRvU3, eyK5m, es4Cl,
 	etWGH,
 	e0bor, eML2b, efsO5, eCin0, exQlI,
 	etQCh,
@@ -3536,6 +3553,8 @@ var iMbMg = n("AgentStatusSummaryList")
 var i1CS7 = n("AgentStatusType")
 var iSfQc = n("AgentStatusTypes")
 var iSreQ = n("AgentUsername")
+var iXFuM = n("AggregateReduction")
+var ilN7D = n("AggregateStat")
 var i9gbB = n("AIAgent")
 var io5nr = n("AiAgentId")
 var i6dYx = n("AiAgentInfo")
@@ -4231,8 +4250,12 @@ var iGNuN = n("EvaluationTranscriptPointsOfInterest")
 var i1CHa = n("EvaluationTranscriptType")
 var iMslO = n("EvaluationType")
 var ieN0A = n("EvaluatorUserUnion")
+var iZf7L = n("EventAggregate")
+var i7VIY = n("EventAggregateList")
+var iydhD = n("EventAttributeName")
 var ix90v = n("EventBridgeActionDefinition")
 var ip4gP = n("EventBridgeActionName")
+var isrut = n("EventPosition")
 var ioFu6 = n("EventSourceName")
 var iZrqn = n("ExecutionRecord")
 var iy97G = n("ExecutionRecordList")
@@ -4493,6 +4516,7 @@ var iz62W = n("MetricInterval")
 var itfSC = n("MetricName")
 var iOOMn = n("MetricNameV2")
 var iwc7T = n("MetricResultsV2")
+var i73G0 = n("MetricResultType")
 var iKZ76 = n("MetricResultV2")
 var iIOTo = n("MetricSearchConditionList")
 var ipc3v = n("MetricSearchCriteria")
@@ -4845,6 +4869,14 @@ var iwx37 = n("RefreshTokenDuration")
 var iBeaJ = n("RegionName")
 var ip3uH = n("RegistrationId")
 var iBQwL = n("RehydrationType")
+var iCLOU = n("RelatedEventSource")
+var iYaIb = n("RelatedEventSourceAttributeCondition")
+var ipf8A = n("RelatedEventSourceCondition")
+var ibx4z = n("RelatedEventSourceConditionList")
+var iyryX = n("RelatedEventSourceList")
+var i5Fzy = n("RelationshipCardinality")
+var idTU6 = n("RelationshipCardinalityReduction")
+var iknLB = n("RelationshipName")
 var i98v2 = n("ReplicationConfiguration")
 var iWMm1 = n("ReplicationFinding")
 var iP6AK = n("ReplicationFindingMessage")
@@ -5012,6 +5044,7 @@ var ieDqX = n("SessionInactivityDurationMinutes")
 var i6WIy = n("SignInConfig")
 var iwEBD = n("SignInDistribution")
 var ij9hS = n("SignInDistributionList")
+var iLc2X = n("SingleEventSelection")
 var ifqPN = n("SingleSelectOptions")
 var iuWri = n("SingleSelectQuestionAutomationRule")
 var iqa1J = n("SingleSelectQuestionRuleCategoryAutomation")
@@ -5022,6 +5055,7 @@ var iHtjp = n("SlaFieldValueUnionList")
 var igWcF = n("SlaName")
 var izZnZ = n("SlaType")
 var ir52A = n("Slug")
+var iO040 = n("SnapshotTimesList")
 var itqDq = n("SnapshotVersion")
 var ipXPs = n("Sort")
 var iSgfH = n("SortableFieldName")
@@ -7445,6 +7479,7 @@ var mmPH0 = l(&sLXPZ, &sNw3k, &sjHuu, &sc8tm, &serru, &sw7B1)
 var mMbMg = l(&sCxLk)
 var m1CS7 = l(&seR0I, &sAbl6, &sFIUM)
 var mSfQc = l(&sfCat)
+var mXFuM = l(&sRQ8q)
 var m9gbB = l(&swLPP, &sKMBU)
 var m6dYx = l(&suEAh, &sOuCS, &sImLZ)
 var mPwSd = l(&sqrCP)
@@ -7970,7 +8005,10 @@ var mGNuN = l(&siFOD)
 var m1CHa = l(&swu2E, &snglQ)
 var mMslO = l(&slrZF, &sxFTN)
 var meN0A = l(&stwoD)
+var mZf7L = l(&svm1p, &sU2If, &sZvcm)
+var m7VIY = l(&s2n6J)
 var mx90v = l(&s1WXe)
+var msrut = l(&sBgEU, &sjgfC)
 var moFu6 = lh(&hoFu6, &sUw2p, &s1Io4, &sh9dv, &sCMl0, &suiFw, &s8ZBv, &sx80V, &siYAB, &sqnzG, &s3vbC, &sdzaK, &s0FfB, &sEFTr, &squWw, &s1UAq, &sUI5n, &sxcdu, &sM7YP, &sR1C1, &sRIR5)
 var mZrqn = l(&sT3ay, &sMfHt, &soxHa, &sB6Lk, &shuRD)
 var my97G = l(&soiev)
@@ -8128,7 +8166,7 @@ var mDiZf = l(&s7hRq, &sADrf)
 var m4g8m = l(&sC1Rf, &sKl35)
 var mD32R = l(&ssu1N)
 var maSzc = l(&slKuq, &sBv6x)
-var m51Zm = lh(&h51Zm, &sLHjK, &sS19f, &sfafH, &sma5U, &sPbCD, &sW4yT, &sW9nB, &sXYE4, &sgFbO, &sRLlw, &s2H1a, &shSfW, &snsS7, &sjSPW, &s0CBu, &sxed2, &swlGl, &scV2c, &s7w7w, &so4PE, &sJ1jB, &sd2Ke, &sFkot, &szjNm, &sGTnR, &s5Dvr, &sczuz)
+var m51Zm = lh(&h51Zm, &sLHjK, &sS19f, &sfafH, &sma5U, &sPbCD, &sW4yT, &sW9nB, &sXYE4, &sgFbO, &sRLlw, &s2H1a, &shSfW, &snsS7, &sjSPW, &s0CBu, &sxed2, &swlGl, &scV2c, &s7w7w, &so4PE, &sOXD7, &sJ1jB, &sd2Ke, &sFkot, &szjNm, &sGTnR, &s5Dvr, &sczuz)
 var mDRWZ = l(&szTF4, &s32iV, &sStxA, &sRfNB, &sPBKn)
 var mMEQw = l(&sWITQ)
 var moABG = l(&sO7rh, &sdLXi)
@@ -8143,9 +8181,10 @@ var m5UoE = l(&sK9qb)
 var mJZ1c = l(&sVOcd)
 var mz62W = l(&sdtNd, &sUYbB, &s0kVJ)
 var mwc7T = l(&sTH92)
-var mKZ76 = l(&s9ZkH, &saS15, &sS708)
+var m73G0 = l(&sncNc, &sVeac)
+var mKZ76 = l(&sjy6o, &s9ZkH, &saS15, &sS708)
 var mIOTo = l(&skN8v)
-var mpc3v = l(&sdaO7, &sDjju, &svg6y, &sr6CS)
+var mpc3v = l(&sdaO7, &sDjju, &svg6y, &sr6CS, &sk56Q)
 var mSqy0 = l(&sREfB)
 var mUmSJ = l(&sFVIw)
 var mLfKi = l(&szyn1, &s0DED)
@@ -8394,6 +8433,13 @@ var m2TY1 = l(&s48L6)
 var m3190 = lh(&h3190, &sSYub, &s331q, &sLDT2, &sqJJk, &swJJJ, &sosAk, &sCJlR, &sIT4L, &s8mln, &sPeqy, &s3MfW, &sKPxv, &ssowl, &sMIAx, &sLKf0)
 var mjqRK = l(&s4bce)
 var mBQwL = l(&sAbwJ, &sQXWc)
+var mCLOU = l(&snInt, &s6wFl, &seupv, &seKjT, &seMqC, &sskQo)
+var mYaIb = l(&s7uOj, &sCTAA, &s4HGz)
+var mpf8A = l(&sZ0yv, &s3dXR)
+var mbx4z = l(&sU8FQ)
+var myryX = l(&ssWsO)
+var m5Fzy = l(&sp0AB, &srSt3)
+var mdTU6 = l(&sRwpy, &slGad)
 var m98v2 = l(&sAOpT, &sIlCm, &siNQj)
 var mWMm1 = l(&s5PmU, &sYYMI, &spqrC, &sjvuy, &saBcW, &sfkf1, &sBJS1, &scsQV)
 var mXfg2 = l(&sdVyK)
@@ -8514,6 +8560,7 @@ var mZr1J = l(&s8Uej)
 var m6WIy = l(&s9EUu)
 var mwEBD = l(&spAwM, &sDIhW)
 var mj9hS = l(&scdx1)
+var mLc2X = l(&sbkcw, &st4lC)
 var mfqPN = l(&ss6cg)
 var muWri = l(&sm09Y, &sIhyR)
 var mqa1J = l(&sZZ5f, &sVn0v, &sOzqs)
@@ -8521,6 +8568,7 @@ var mhAXd = l(&slgAt, &syaLc)
 var mU1F8 = l(&s3ntK)
 var mHtjp = l(&sGWD0)
 var mzZnZ = l(&seCd1)
+var mO040 = l(&sbbfE)
 var mpXPs = l(&s6LEs, &sLTqI)
 var mSgfH = l(&sK1BI, &su7zC, &sFNcV, &sW6wa, &ssVYH, &s5Q2q, &s07nu)
 var mUAS0 = l(&s3j2g, &sDAXC)
@@ -8808,7 +8856,7 @@ var mB2gY = l(&smUW4, &sLiS0, &s6g1q, &sibqu, &s4H8c, &sGkK7, &sxxHN)
 var mokI9 = l(&sePsK, &sn4fq)
 var m0R26 = l(&svGkA, &s8IpC, &saUC0, &sh1aa, &sbqUI, &sbqb0, &sh7Wc)
 var mGIIJ = l(&sgDfL, &sWnWy)
-var myWxN = lh(&hyWxN, &s9yXC, &syGDT, &sRhus, &s36gP, &skuFs, &sJH34, &sC9gs, &sPIdX, &sXu4f)
+var myWxN = lh(&hyWxN, &s9yXC, &syGDT, &sRhus, &s36gP, &skuFs, &sO9Vm, &s9k29, &sJH34, &sC9gs, &sPIdX, &sXu4f)
 var m4y7X = l(&shfzf, &sFvqD)
 var mTFyB = l(&sPDKw, &sZfcB, &sqy2g, &sS40q, &scVYX, &sbcxF, &shcrL, &sJufw)
 var mXWMd = l(&szpkf, &sJvAn)
@@ -9022,7 +9070,7 @@ var mIbz1 = l(&sZWF0, &sqaL5, &ssg17)
 var mbp4T = l(&sW3Nb, &syTP4, &sQwSd)
 var mcl93 = l(&sAeFV, &sGqRT, &smQvs, &sgJ5Y, &sLrMA, &s60SW, &synr0, &sZnJY)
 var md4TS = l(&saEqU, &sEVZC)
-var m5iZR = lh(&h5iZR, &sawZZ, &str3Z, &sRYlM, &sgjQa, &sq239, &stosv, &sGrA2, &sXIZe, &sCKJb)
+var m5iZR = lh(&h5iZR, &sawZZ, &str3Z, &sRYlM, &sLwUO, &sgjQa, &sq239, &stosv, &sGrA2, &sXIZe, &sCKJb)
 var mx3H3 = l(&sLjeB, &sNjg2)
 var mFM55 = l(&sIZpb, &slcPg)
 var m9Gua = l(&s7ZDt, &sDk14, &s7azK)
@@ -9345,7 +9393,7 @@ var mkmDZ = l(&shrkF, &sHLCp, &srwq9, &sT4GL, &sSg8j, &sitg9)
 var mWSwI = lh(&hWSwI, &scMYo, &suYON, &svsNx, &sABRp, &s56ml, &sZZYh, &sqzdb, &sOMbu, &sK2Ca, &sEk4B)
 var mKZ0Y = l(&sWEsS, &sG6d4, &srG5d, &sb81k)
 var mHBTw = l(&sygq1, &so497, &sC6G9, &sr2C3, &s7egR)
-var msVgA = l(&s5e0p, &sAFO5, &szdH8, &sN9ul, &sRvU3)
+var msVgA = l(&s5e0p, &sAFO5, &szdH8, &sN9ul, &sRvU3, &syK5m, &ss4Cl)
 var m0bor = l(&sML2b, &sfsO5, &sCin0, &sxQlI)
 var maR2T = l(&s0ILz, &sVWpB, &snm60)
 var m5xG9 = l(&sIa6w, &sw76C, &sMuCp)
@@ -9641,10 +9689,10 @@ var hMKTf = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	7, 0, 0, 0, 9, 0, 3, 0, 8, 0, 0, 10, 0, 0, 0, 0, 0, 0, 2, 11, 0, 0, 0, 0,
 	5, 6, 0, 1, 0, 0, 0, 4,
 }}
-var h51Zm = smithy.MemberHash{Seed: 57, Slots: []uint16{
-	0, 0, 25, 19, 0, 0, 0, 21, 24, 0, 0, 0, 20, 0, 4, 0, 5, 0, 7, 6, 0, 0, 0, 11,
-	16, 10, 9, 0, 8, 0, 27, 0, 0, 0, 0, 22, 0, 0, 0, 0, 23, 18, 15, 0, 14, 0, 1, 0,
-	0, 13, 0, 0, 0, 17, 12, 0, 0, 2, 0, 0, 26, 0, 3, 0,
+var h51Zm = smithy.MemberHash{Seed: 612, Slots: []uint16{
+	0, 0, 10, 0, 1, 16, 4, 0, 0, 3, 0, 0, 20, 0, 27, 0, 0, 17, 0, 0, 2, 28, 0, 8,
+	25, 23, 0, 14, 0, 0, 0, 24, 26, 0, 0, 13, 7, 0, 11, 9, 0, 0, 0, 0, 0, 0, 0, 19,
+	0, 0, 18, 0, 22, 0, 0, 21, 5, 0, 0, 12, 0, 6, 0, 15,
 }}
 var hauXq = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 5, 0, 4, 0, 1, 0, 0, 9, 8, 0, 0, 0, 0, 0, 6, 3, 0, 0, 0, 0,
@@ -9955,8 +10003,8 @@ var hkjgQ = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 1, 9, 0, 0, 0, 0, 0,
 }}
 var hyWxN = smithy.MemberHash{Seed: 1, Slots: []uint16{
-	0, 9, 0, 2, 0, 0, 0, 4, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0,
-	0, 0, 0, 0, 6, 5, 1, 8,
+	0, 11, 0, 2, 0, 0, 0, 4, 6, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 9, 0, 0, 7,
+	0, 0, 0, 0, 8, 5, 1, 10,
 }}
 var hrLzo = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 2, 8, 0, 6, 5, 9, 0, 0, 0, 7, 0, 0, 10, 0, 0, 0, 0, 4, 0, 0,
@@ -9995,8 +10043,8 @@ var hQ78X = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	10, 0, 0, 6, 0, 0, 0, 0,
 }}
 var h5iZR = smithy.MemberHash{Seed: 4, Slots: []uint16{
-	5, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 0, 0, 9, 0, 0, 0, 0, 0, 0,
-	0, 7, 0, 0, 8, 6, 0, 3,
+	6, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 0, 0, 10, 0, 0, 0, 0, 0, 0,
+	0, 8, 0, 0, 9, 7, 4, 3,
 }}
 var hdccI = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	4, 0, 0, 14, 0, 10, 0, 13, 0, 5, 0, 0, 0, 0, 6, 0, 9, 12, 3, 1, 7, 0, 0, 8,
@@ -10644,6 +10692,9 @@ var sFIUM = f("OFFLINE", &pUnit, nil, nil, kT, &eFIUM)
 var sSfQc = s(&iSfQc, &mSfQc, nil, kL, &eSfQc)
 var sfCat = f("member", &i1CS7, &m1CS7, nil, ke, &efCat)
 var sSreQ = s(&iSreQ, nil, nil, ks, &eSreQ)
+var sXFuM = s(&iXFuM, &mXFuM, nil, kT, &eXFuM)
+var sRQ8q = f("Aggregates", &i7VIY, &m7VIY, nil, kL, &eRQ8q)
+var slN7D = s(&ilN7D, nil, nil, ks, &elN7D)
 var s9gbB = s(&i9gbB, &m9gbB, nil, kT, &e9gbB)
 var swLPP = f("Arn", &iv8pW, nil, nil, ks, &ewLPP)
 var sKMBU = f("Type", &iKG5W, &mKG5W, nil, ke, &eKMBU)
@@ -13053,9 +13104,19 @@ var slrZF = f("STANDARD", &pUnit, nil, nil, kT, &elrZF)
 var sxFTN = f("CALIBRATION", &pUnit, nil, nil, kT, &exFTN)
 var seN0A = s(&ieN0A, &meN0A, nil, kU, &eeN0A)
 var stwoD = f("ConnectUserArn", &iv8pW, nil, nil, ks, &etwoD)
+var sZf7L = s(&iZf7L, &mZf7L, nil, kT, &eZf7L)
+var svm1p = f("MetricName", &iydhD, nil, nil, ks, &evm1p)
+var sU2If = f("Alias", &ikLtf, nil, nil, ks, &eU2If)
+var sZvcm = f("Stat", &ilN7D, nil, nil, ks, &eZvcm)
+var s7VIY = s(&i7VIY, &m7VIY, nil, kL, &e7VIY)
+var s2n6J = f("member", &iZf7L, &mZf7L, nil, kT, &e2n6J)
+var sydhD = s(&iydhD, nil, nil, ks, &eydhD)
 var sx90v = s(&ix90v, &mx90v, nil, kT, &ex90v)
 var s1WXe = f("Name", &ip4gP, nil, nil, ks, &e1WXe)
 var sp4gP = s(&ip4gP, nil, nil, ks, &ep4gP)
+var ssrut = s(&isrut, &msrut, nil, ke, &esrut)
+var sBgEU = f("FIRST", &pUnit, nil, nil, kT, &eBgEU)
+var sjgfC = f("LAST", &pUnit, nil, nil, kT, &ejgfC)
 var soFu6 = s(&ioFu6, &moFu6, nil, ke, &eoFu6)
 var sUw2p = f("OnPostCallAnalysisAvailable", &pUnit, nil, nil, kT, &eUw2p)
 var s1Io4 = f("OnRealTimeCallAnalysisAvailable", &pUnit, nil, nil, kT, &e1Io4)
@@ -13823,6 +13884,7 @@ var swlGl = f("DefaultStat", &iiUpE, nil, nil, ks, &ewlGl)
 var scV2c = f("SupportsPreaggregateCalculation", &iwdGW, nil, nil, kz, &ecV2c)
 var s7w7w = f("SupportsCustomCalculation", &iYtCs, nil, nil, kz, &e7w7w)
 var so4PE = f("PrimaryEventSource", &iyLqu, nil, nil, ks, &eo4PE)
+var sOXD7 = f("RelatedEventSources", &iyryX, &myryX, nil, kL, &eOXD7)
 var sJ1jB = f("PrimaryEventSourceEffectiveTimestampType", &ivZnP, nil, nil, ks, &eJ1jB)
 var sd2Ke = f("CreatedTime", &inIVj, nil, nil, kt, &ed2Ke)
 var sFkot = f("CreatedUser", &ivxrK, &mvxrK, nil, kU, &eFkot)
@@ -13879,7 +13941,11 @@ var stfSC = s(&itfSC, nil, nil, ks, &etfSC)
 var sOOMn = s(&iOOMn, nil, nil, ks, &eOOMn)
 var swc7T = s(&iwc7T, &mwc7T, nil, kL, &ewc7T)
 var sTH92 = f("member", &iKZ76, &mKZ76, nil, kT, &eTH92)
+var s73G0 = s(&i73G0, &m73G0, nil, ke, &e73G0)
+var sncNc = f("INTERVAL", &pUnit, nil, nil, kT, &encNc)
+var sVeac = f("SNAPSHOT", &pUnit, nil, nil, kT, &eVeac)
 var sKZ76 = s(&iKZ76, &mKZ76, nil, kT, &eKZ76)
+var sjy6o = f("MetricResultType", &i73G0, &m73G0, nil, ke, &ejy6o)
 var s9ZkH = f("Dimensions", &ieFe1, &meFe1, nil, kM, &e9ZkH)
 var saS15 = f("MetricInterval", &iz62W, &mz62W, nil, kT, &eaS15)
 var sS708 = f("Collections", &iD32R, &mD32R, nil, kL, &eS708)
@@ -13890,6 +13956,7 @@ var sdaO7 = f("OrConditions", &iIOTo, nil, nil, kL, &edaO7)
 var sDjju = f("AndConditions", &iIOTo, nil, nil, kL, &eDjju)
 var svg6y = f("StringCondition", &iaS9w, &maS9w, nil, kT, &evg6y)
 var sr6CS = f("BooleanCondition", &ipr8c, &mpr8c, nil, kT, &er6CS)
+var sk56Q = f("DateTimeCondition", &iIRIp, &mIRIp, nil, kT, &ek56Q)
 var sSqy0 = s(&iSqy0, &mSqy0, nil, kT, &eSqy0)
 var sREfB = f("TagFilter", &ixhmf, &mxhmf, nil, kT, &eREfB)
 var sUmSJ = s(&iUmSJ, &mUmSJ, nil, kL, &eUmSJ)
@@ -15140,6 +15207,31 @@ var sp3uH = s(&ip3uH, nil, nil, ks, &ep3uH)
 var sBQwL = s(&iBQwL, &mBQwL, nil, ke, &eBQwL)
 var sAbwJ = f("ENTIRE_PAST_SESSION", &pUnit, nil, nil, kT, &eAbwJ)
 var sQXWc = f("FROM_SEGMENT", &pUnit, nil, nil, kT, &eQXWc)
+var sCLOU = s(&iCLOU, &mCLOU, nil, kT, &eCLOU)
+var snInt = f("Alias", &ikLtf, nil, nil, ks, &enInt)
+var s6wFl = f("ParentAlias", &ikLtf, nil, nil, ks, &e6wFl)
+var seupv = f("Relationship", &iknLB, nil, nil, ks, &eeupv)
+var seKjT = f("RelationshipCardinality", &i5Fzy, &m5Fzy, nil, ke, &eeKjT)
+var seMqC = f("Conditions", &ibx4z, &mbx4z, nil, kL, &eeMqC)
+var sskQo = f("RelationshipCardinalityReduction", &idTU6, &mdTU6, nil, kU, &eskQo)
+var sYaIb = s(&iYaIb, &mYaIb, nil, kU, &eYaIb)
+var s7uOj = f("NumberCondition", &ijGN7, &mjGN7, nil, kT, &e7uOj)
+var sCTAA = f("StringCondition", &iBSwb, &mBSwb, nil, kT, &eCTAA)
+var s4HGz = f("BooleanCondition", &iMEQw, &mMEQw, nil, kT, &e4HGz)
+var spf8A = s(&ipf8A, &mpf8A, nil, kT, &epf8A)
+var sZ0yv = f("Attribute", &iydhD, nil, nil, ks, &eZ0yv)
+var s3dXR = f("Condition", &iYaIb, &mYaIb, nil, kU, &e3dXR)
+var sbx4z = s(&ibx4z, &mbx4z, nil, kL, &ebx4z)
+var sU8FQ = f("member", &ipf8A, &mpf8A, nil, kT, &eU8FQ)
+var syryX = s(&iyryX, &myryX, nil, kL, &eyryX)
+var ssWsO = f("member", &iCLOU, &mCLOU, nil, kT, &esWsO)
+var s5Fzy = s(&i5Fzy, &m5Fzy, nil, ke, &e5Fzy)
+var sp0AB = f("TO_ONE", &pUnit, nil, nil, kT, &ep0AB)
+var srSt3 = f("TO_MANY", &pUnit, nil, nil, kT, &erSt3)
+var sdTU6 = s(&idTU6, &mdTU6, nil, kU, &edTU6)
+var sRwpy = f("SingleEventSelection", &iLc2X, &mLc2X, nil, kT, &eRwpy)
+var slGad = f("AggregateReduction", &iXFuM, &mXFuM, nil, kT, &elGad)
+var sknLB = s(&iknLB, nil, nil, ks, &eknLB)
 var s98v2 = s(&i98v2, &m98v2, nil, kT, &e98v2)
 var sAOpT = f("ReplicationStatusSummaryList", &iNUNH, &mNUNH, nil, kL, &eAOpT)
 var sIlCm = f("SourceRegion", &iWIKK, nil, nil, ks, &eIlCm)
@@ -15617,6 +15709,9 @@ var spAwM = f("Region", &iWIKK, nil, nil, ks, &epAwM)
 var sDIhW = f("Enabled", &iQ92R, nil, nil, kz, &eDIhW)
 var sj9hS = s(&ij9hS, &mj9hS, nil, kL, &ej9hS)
 var scdx1 = f("member", &iwEBD, &mwEBD, nil, kT, &ecdx1)
+var sLc2X = s(&iLc2X, &mLc2X, nil, kT, &eLc2X)
+var sbkcw = f("SelectedPosition", &isrut, &msrut, nil, ke, &ebkcw)
+var st4lC = f("PositionAttribute", &iydhD, nil, nil, ks, &et4lC)
 var sfqPN = s(&ifqPN, &mfqPN, nil, kL, &efqPN)
 var ss6cg = f("member", &iI16Y, nil, nil, ks, &es6cg)
 var suWri = s(&iuWri, &muWri, nil, kT, &euWri)
@@ -15638,6 +15733,8 @@ var sgWcF = s(&igWcF, nil, nil, ks, &egWcF)
 var szZnZ = s(&izZnZ, &mzZnZ, nil, ke, &ezZnZ)
 var seCd1 = f("CASE_FIELD", &pUnit, nil, nil, kT, &eeCd1)
 var sr52A = s(&ir52A, nil, nil, ks, &er52A)
+var sO040 = s(&iO040, &mO040, nil, kL, &eO040)
+var sbbfE = f("member", &inIVj, nil, nil, kt, &ebbfE)
 var stqDq = s(&itqDq, nil, nil, ks, &etqDq)
 var spXPs = s(&ipXPs, &mpXPs, nil, kT, &epXPs)
 var s6LEs = f("FieldName", &iSgfH, &mSgfH, nil, ke, &e6LEs)
@@ -16962,6 +17059,8 @@ var syGDT = f("Name", &itfSC, nil, nil, ks, &eyGDT)
 var sRhus = f("MetricCalculation", &iDiZf, &mDiZf, nil, kT, &eRhus)
 var s36gP = f("Unit", &iPUmK, &mPUmK, nil, ke, &e36gP)
 var skuFs = f("Status", &iLfKi, &mLfKi, nil, ke, &ekuFs)
+var sO9Vm = f("RelatedEventSources", &iyryX, &myryX, nil, kL, &eO9Vm)
+var s9k29 = f("PrimaryEventSource", &iyLqu, nil, nil, ks, &e9k29)
 var sJH34 = f("ClientToken", &iMQq9, nil, nil, ks, &eJH34)
 var sC9gs = f("Description", &iXIoN, nil, nil, ks, &eC9gs)
 var sPIdX = f("PositiveTrendIndicator", &irNPN, &mrNPN, nil, ke, &ePIdX)
@@ -17809,6 +17908,7 @@ var s5iZR = s(&i5iZR, &m5iZR, nil, kT, &e5iZR)
 var sawZZ = f("ResourceArn", &iv8pW, nil, nil, ks, &eawZZ)
 var str3Z = f("StartTime", &inIVj, nil, nil, kt, &etr3Z)
 var sRYlM = f("EndTime", &inIVj, nil, nil, kt, &eRYlM)
+var sLwUO = f("SnapshotTimes", &iO040, &mO040, nil, kL, &eLwUO)
 var sgjQa = f("Interval", &i5GzJ, &m5GzJ, nil, kT, &egjQa)
 var sq239 = f("Filters", &iZlMt, &mZlMt, nil, kL, &eq239)
 var stosv = f("Groupings", &iuhBh, &muhBh, nil, kL, &etosv)
@@ -19417,6 +19517,8 @@ var sAFO5 = f("MetricId", &iD7wp, nil, &t436, ks, &eAFO5)
 var szdH8 = f("MetricCalculation", &iDiZf, &mDiZf, nil, kT, &ezdH8)
 var sN9ul = f("Unit", &iPUmK, &mPUmK, nil, ke, &eN9ul)
 var sRvU3 = f("PositiveTrendIndicator", &irNPN, &mrNPN, nil, ke, &eRvU3)
+var syK5m = f("RelatedEventSources", &iyryX, &myryX, nil, kL, &eyK5m)
+var ss4Cl = f("PrimaryEventSource", &iyLqu, nil, nil, ks, &es4Cl)
 var stWGH = s(&itWGH, nil, nil, kT, &etWGH)
 var s0bor = s(&i0bor, &m0bor, nil, kT, &e0bor)
 var sML2b = f("InstanceId", &iIBhK, nil, &t436, ks, &eML2b)
@@ -20802,6 +20904,11 @@ var _AgentStatusTypes = &sSfQc
 var _AgentStatusTypes_member = &sfCat
 
 var _AgentUsername = &sSreQ
+
+var AggregateReduction = &sXFuM
+var AggregateReduction_Aggregates = &sRQ8q
+
+var _AggregateStat = &slN7D
 
 var AIAgent = &s9gbB
 var AIAgent_Arn = &swLPP
@@ -23907,10 +24014,24 @@ var EvaluationType_CALIBRATION = &sxFTN
 var EvaluatorUserUnion = &seN0A
 var EvaluatorUserUnion_ConnectUserArn = &stwoD
 
+var EventAggregate = &sZf7L
+var EventAggregate_MetricName = &svm1p
+var EventAggregate_Alias = &sU2If
+var EventAggregate_Stat = &sZvcm
+
+var _EventAggregateList = &s7VIY
+var _EventAggregateList_member = &s2n6J
+
+var _EventAttributeName = &sydhD
+
 var EventBridgeActionDefinition = &sx90v
 var EventBridgeActionDefinition_Name = &s1WXe
 
 var _EventBridgeActionName = &sp4gP
+
+var EventPosition = &ssrut
+var EventPosition_FIRST = &sBgEU
+var EventPosition_LAST = &sjgfC
 
 var EventSourceName = &soFu6
 var EventSourceName_OnPostCallAnalysisAvailable = &sUw2p
@@ -24918,6 +25039,7 @@ var MetricDefinition_DefaultStat = &swlGl
 var MetricDefinition_SupportsPreaggregateCalculation = &scV2c
 var MetricDefinition_SupportsCustomCalculation = &s7w7w
 var MetricDefinition_PrimaryEventSource = &so4PE
+var MetricDefinition_RelatedEventSources = &sOXD7
 var MetricDefinition_PrimaryEventSourceEffectiveTimestampType = &sJ1jB
 var MetricDefinition_CreatedTime = &sd2Ke
 var MetricDefinition_CreatedUser = &sFkot
@@ -24995,7 +25117,12 @@ var _MetricNameV2 = &sOOMn
 var _MetricResultsV2 = &swc7T
 var _MetricResultsV2_member = &sTH92
 
+var MetricResultType = &s73G0
+var MetricResultType_INTERVAL = &sncNc
+var MetricResultType_SNAPSHOT = &sVeac
+
 var MetricResultV2 = &sKZ76
+var MetricResultV2_MetricResultType = &sjy6o
 var MetricResultV2_Dimensions = &s9ZkH
 var MetricResultV2_MetricInterval = &saS15
 var MetricResultV2_Collections = &sS708
@@ -25008,6 +25135,7 @@ var MetricSearchCriteria_OrConditions = &sdaO7
 var MetricSearchCriteria_AndConditions = &sDjju
 var MetricSearchCriteria_StringCondition = &svg6y
 var MetricSearchCriteria_BooleanCondition = &sr6CS
+var MetricSearchCriteria_DateTimeCondition = &sk56Q
 
 var MetricSearchFilter = &sSqy0
 var MetricSearchFilter_TagFilter = &sREfB
@@ -26608,6 +26736,39 @@ var RehydrationType = &sBQwL
 var RehydrationType_ENTIRE_PAST_SESSION = &sAbwJ
 var RehydrationType_FROM_SEGMENT = &sQXWc
 
+var RelatedEventSource = &sCLOU
+var RelatedEventSource_Alias = &snInt
+var RelatedEventSource_ParentAlias = &s6wFl
+var RelatedEventSource_Relationship = &seupv
+var RelatedEventSource_RelationshipCardinality = &seKjT
+var RelatedEventSource_Conditions = &seMqC
+var RelatedEventSource_RelationshipCardinalityReduction = &sskQo
+
+var RelatedEventSourceAttributeCondition = &sYaIb
+var RelatedEventSourceAttributeCondition_NumberCondition = &s7uOj
+var RelatedEventSourceAttributeCondition_StringCondition = &sCTAA
+var RelatedEventSourceAttributeCondition_BooleanCondition = &s4HGz
+
+var RelatedEventSourceCondition = &spf8A
+var RelatedEventSourceCondition_Attribute = &sZ0yv
+var RelatedEventSourceCondition_Condition = &s3dXR
+
+var _RelatedEventSourceConditionList = &sbx4z
+var _RelatedEventSourceConditionList_member = &sU8FQ
+
+var _RelatedEventSourceList = &syryX
+var _RelatedEventSourceList_member = &ssWsO
+
+var RelationshipCardinality = &s5Fzy
+var RelationshipCardinality_TO_ONE = &sp0AB
+var RelationshipCardinality_TO_MANY = &srSt3
+
+var RelationshipCardinalityReduction = &sdTU6
+var RelationshipCardinalityReduction_SingleEventSelection = &sRwpy
+var RelationshipCardinalityReduction_AggregateReduction = &slGad
+
+var _RelationshipName = &sknLB
+
 var ReplicationConfiguration = &s98v2
 var ReplicationConfiguration_ReplicationStatusSummaryList = &sAOpT
 var ReplicationConfiguration_SourceRegion = &sIlCm
@@ -27252,6 +27413,10 @@ var SignInDistribution_Enabled = &sDIhW
 var _SignInDistributionList = &sj9hS
 var _SignInDistributionList_member = &scdx1
 
+var SingleEventSelection = &sLc2X
+var SingleEventSelection_SelectedPosition = &sbkcw
+var SingleEventSelection_PositionAttribute = &st4lC
+
 var _SingleSelectOptions = &sfqPN
 var _SingleSelectOptions_member = &ss6cg
 
@@ -27282,6 +27447,9 @@ var SlaType = &szZnZ
 var SlaType_CASE_FIELD = &seCd1
 
 var _Slug = &sr52A
+
+var _SnapshotTimesList = &sO040
+var _SnapshotTimesList_member = &sbbfE
 
 var _SnapshotVersion = &stqDq
 
@@ -28994,6 +29162,8 @@ var CreateMetricRequest_Name = &syGDT
 var CreateMetricRequest_MetricCalculation = &sRhus
 var CreateMetricRequest_Unit = &s36gP
 var CreateMetricRequest_Status = &skuFs
+var CreateMetricRequest_RelatedEventSources = &sO9Vm
+var CreateMetricRequest_PrimaryEventSource = &s9k29
 var CreateMetricRequest_ClientToken = &sJH34
 var CreateMetricRequest_Description = &sC9gs
 var CreateMetricRequest_PositiveTrendIndicator = &sPIdX
@@ -30086,6 +30256,7 @@ var GetMetricDataV2Request = &s5iZR
 var GetMetricDataV2Request_ResourceArn = &sawZZ
 var GetMetricDataV2Request_StartTime = &str3Z
 var GetMetricDataV2Request_EndTime = &sRYlM
+var GetMetricDataV2Request_SnapshotTimes = &sLwUO
 var GetMetricDataV2Request_Interval = &sgjQa
 var GetMetricDataV2Request_Filters = &sq239
 var GetMetricDataV2Request_Groupings = &stosv
@@ -32053,6 +32224,8 @@ var UpdateMetricContentRequest_MetricId = &sAFO5
 var UpdateMetricContentRequest_MetricCalculation = &szdH8
 var UpdateMetricContentRequest_Unit = &sN9ul
 var UpdateMetricContentRequest_PositiveTrendIndicator = &sRvU3
+var UpdateMetricContentRequest_RelatedEventSources = &syK5m
+var UpdateMetricContentRequest_PrimaryEventSource = &ss4Cl
 
 var UpdateMetricContentResponse = &stWGH
 

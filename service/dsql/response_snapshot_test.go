@@ -748,6 +748,16 @@ func TestCheckResponseSnapshot_UpdateCluster(t *testing.T) {
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
 			},
 		},
+		Versions: []types.VersionEntryRequest{
+			{
+				Version: ptr.String("__Version__"),
+				Action:  types.VersionAction("DEFAULT"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+				Action:  types.VersionAction("DEFAULT"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)

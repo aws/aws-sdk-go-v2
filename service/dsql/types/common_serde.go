@@ -181,6 +181,16 @@ func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smi
 	s.CloseList()
 }
 
+func serializeVersionEntryRequestList(s smithy.ShapeSerializer, schema *smithy.Schema, v []VersionEntryRequest) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeVersionEntryResponseList(s smithy.ShapeSerializer, schema *smithy.Schema, v []VersionEntryResponse) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -365,6 +375,28 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 		}
 
 		vv = ValidationExceptionField{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeVersionEntryRequestList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]VersionEntryRequest) error {
+	*v = make([]VersionEntryRequest, 0)
+	var vv VersionEntryRequest
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero VersionEntryRequest
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = VersionEntryRequest{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

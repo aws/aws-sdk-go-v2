@@ -444,6 +444,9 @@ func TestCheckRequestSnapshot_CreateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		ClientToken:            ptr.String("__ClientToken__"),
 		Description:            ptr.String("__Description__"),
@@ -1605,6 +1608,9 @@ func TestCheckRequestSnapshot_UpdateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		Description:            ptr.String("__Description__"),
 		StartoverWindowSeconds: ptr.Int32(1),
@@ -2230,6 +2236,9 @@ func TestUpdateRequestSnapshot_CreateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		ClientToken:            ptr.String("__ClientToken__"),
 		Description:            ptr.String("__Description__"),
@@ -3391,6 +3400,9 @@ func TestUpdateRequestSnapshot_UpdateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		Description:            ptr.String("__Description__"),
 		StartoverWindowSeconds: ptr.Int32(1),

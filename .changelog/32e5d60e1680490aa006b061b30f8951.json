@@ -1,0 +1,8 @@
+{
+    "id": "32e5d60e-1680-490a-a006-b061b30f8951",
+    "type": "feature",
+    "description": "Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster",
+    "modules": [
+        "service/dsql"
+    ]
+}

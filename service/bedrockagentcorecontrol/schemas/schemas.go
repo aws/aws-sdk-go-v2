@@ -853,7 +853,7 @@ var e6Z7Q,
 	em6wp, euHoD, eqbr9,
 	egF2t, e3Tvg, ee9Nc, ehrOw, eEMSE, ev90x, et7VV, eTEo2,
 	e5Q4B,
-	er05A, eBWpD, evLgP,
+	er05A, eBWpD, evLgP, emLkH,
 	e7LVk, efJ9l, e01EG, eyW7f, e7q6r,
 	em6Xb,
 	eNtLA, eQAVl,
@@ -1051,6 +1051,7 @@ var e6Z7Q,
 	eg4wW, e5EpT,
 	eWNx0, eGO9P, eHpep,
 	ec24Y,
+	ekpLc, e6K1Z, eCmLe,
 	eappz, edIA5, eM9vW, eBbSG,
 	eDMMn, eQ2Jt, eXYYh, e8M4J, evXR6,
 	eIci5, eUujR, eoX3H,
@@ -2706,6 +2707,7 @@ var iZvsr = n("PrivateKeyJwtConfig")
 var ig4wW = n("PrivateKeySource")
 var iWNx0 = n("PrivilegeMode")
 var ic24Y = n("Prompt")
+var ikpLc = n("PropagatedHeadersEncoding")
 var iappz = n("ProtocolConfiguration")
 var iDMMn = n("Provider")
 var iIci5 = n("ProviderPrefix")
@@ -4361,7 +4363,7 @@ var m8lvw = l(&sqEZf)
 var mUA4j = l(&s82Dn)
 var mm6wp = l(&suHoD, &sqbr9)
 var mgF2t = l(&s3Tvg, &se9Nc, &shrOw, &sEMSE, &sv90x, &st7VV, &sTEo2)
-var mr05A = l(&sBWpD, &svLgP)
+var mr05A = l(&sBWpD, &svLgP, &smLkH)
 var m7LVk = l(&sfJ9l, &s01EG, &syW7f, &s7q6r)
 var mNtLA = l(&sQAVl)
 var m3oHf = l(&sYfut, &s0MEd, &sdGCG, &sUbtS, &smwUH, &sCUgc)
@@ -4502,6 +4504,7 @@ var m4B5v = l(&s24IV)
 var mZvsr = l(&sXaRm, &szCCk, &sM6Tz, &s9DYR)
 var mg4wW = l(&s5EpT)
 var mWNx0 = l(&sGO9P, &sHpep)
+var mkpLc = l(&s6K1Z, &sCmLe)
 var mappz = l(&sdIA5, &sM9vW, &sBbSG)
 var mDMMn = l(&sQ2Jt, &sXYYh, &s8M4J, &svXR6)
 var mIci5 = l(&sUujR, &soX3H)
@@ -7470,6 +7473,7 @@ var s5Q4B = s(&i5Q4B, nil, &t178, ks, &e5Q4B)
 var sr05A = s(&ir05A, &mr05A, nil, kT, &er05A)
 var sBWpD = f("lambdaArn", &iooAp, nil, nil, ks, &eBWpD)
 var svLgP = f("toolSchema", &i0y2U, &m0y2U, nil, kU, &evLgP)
+var smLkH = f("propagatedHeadersEncoding", &ikpLc, &mkpLc, nil, ke, &emLkH)
 var s7LVk = s(&i7LVk, &m7LVk, nil, kT, &e7LVk)
 var sfJ9l = f("endpoint", &pString, nil, nil, ks, &efJ9l)
 var s01EG = f("mcpToolSchema", &iA3Oz, &mA3Oz, nil, kU, &e01EG)
@@ -8135,6 +8139,9 @@ var sWNx0 = s(&iWNx0, &mWNx0, nil, ke, &eWNx0)
 var sGO9P = f("STANDARD", &pUnit, nil, nil, kT, &eGO9P)
 var sHpep = f("PRIVILEGED", &pUnit, nil, nil, kT, &eHpep)
 var sc24Y = s(&ic24Y, nil, &t178, ks, &ec24Y)
+var skpLc = s(&ikpLc, &mkpLc, nil, ke, &ekpLc)
+var s6K1Z = f("JSON_NESTED", &pUnit, nil, nil, kT, &e6K1Z)
+var sCmLe = f("JSON_STRING", &pUnit, nil, nil, kT, &eCmLe)
 var sappz = s(&iappz, &mappz, nil, kT, &eappz)
 var sdIA5 = f("serverProtocol", &i8HvR, &m8HvR, nil, ke, &edIA5)
 var sM9vW = f("port", &igp8K, nil, nil, ki, &eM9vW)
@@ -13752,6 +13759,7 @@ var _McpInstructions = &s5Q4B
 var McpLambdaTargetConfiguration = &sr05A
 var McpLambdaTargetConfiguration_lambdaArn = &sBWpD
 var McpLambdaTargetConfiguration_toolSchema = &svLgP
+var McpLambdaTargetConfiguration_propagatedHeadersEncoding = &smLkH
 
 var McpServerTargetConfiguration = &s7LVk
 var McpServerTargetConfiguration_endpoint = &sfJ9l
@@ -14614,6 +14622,10 @@ var PrivilegeMode_STANDARD = &sGO9P
 var PrivilegeMode_PRIVILEGED = &sHpep
 
 var _Prompt = &sc24Y
+
+var PropagatedHeadersEncoding = &skpLc
+var PropagatedHeadersEncoding_JSON_NESTED = &s6K1Z
+var PropagatedHeadersEncoding_JSON_STRING = &sCmLe
 
 var ProtocolConfiguration = &sappz
 var ProtocolConfiguration_serverProtocol = &sdIA5

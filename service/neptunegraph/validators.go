@@ -877,7 +877,9 @@ func validateOpCreateGraphInput(v *CreateGraphInput) error {
 			invalidParams.AddNested("VectorSearchConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
-	if v.ComputeConfiguration != nil {
+	if v.ComputeConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ComputeConfiguration"))
+	} else if v.ComputeConfiguration != nil {
 		if err := validateComputeConfiguration(v.ComputeConfiguration); err != nil {
 			invalidParams.AddNested("ComputeConfiguration", err.(smithy.InvalidParamsError))
 		}
@@ -1213,7 +1215,9 @@ func validateOpRestoreGraphFromSnapshotInput(v *RestoreGraphFromSnapshotInput) e
 	if v.GraphName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("GraphName"))
 	}
-	if v.ComputeConfiguration != nil {
+	if v.ComputeConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ComputeConfiguration"))
+	} else if v.ComputeConfiguration != nil {
 		if err := validateComputeConfiguration(v.ComputeConfiguration); err != nil {
 			invalidParams.AddNested("ComputeConfiguration", err.(smithy.InvalidParamsError))
 		}

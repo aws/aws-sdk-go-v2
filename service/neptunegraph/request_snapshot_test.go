@@ -1255,6 +1255,7 @@ func TestCheckRequestSnapshot_UpdateGraph(t *testing.T) {
 			},
 		},
 		DeletionProtection: ptr.Bool(true),
+		ReplicaCount:       ptr.Int32(1),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2327,6 +2328,7 @@ func TestUpdateRequestSnapshot_UpdateGraph(t *testing.T) {
 			},
 		},
 		DeletionProtection: ptr.Bool(true),
+		ReplicaCount:       ptr.Int32(1),
 	}
 	body := &bytes.Buffer{}
 	method := ""

@@ -72,6 +72,12 @@ type DeleteGraphOutput struct {
 	// This member is required.
 	Arn *string
 
+	// The compute configuration of the graph: either a provisioned graph or a graph
+	// session.
+	//
+	// This member is required.
+	ComputeConfiguration types.ComputeConfiguration
+
 	// The unique identifier of the graph.
 	//
 	// This member is required.
@@ -84,10 +90,6 @@ type DeleteGraphOutput struct {
 
 	// The build number associated with the graph.
 	BuildNumber *string
-
-	// The compute configuration of the graph: either a provisioned graph or a graph
-	// session.
-	ComputeConfiguration types.ComputeConfiguration
 
 	// The time at which the graph was created.
 	CreateTime *time.Time

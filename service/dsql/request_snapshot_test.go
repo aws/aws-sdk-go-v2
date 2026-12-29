@@ -713,6 +713,16 @@ func TestCheckRequestSnapshot_UpdateCluster(t *testing.T) {
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
 			},
 		},
+		Versions: []types.VersionEntryRequest{
+			{
+				Version: ptr.String("__Version__"),
+				Action:  types.VersionAction("DEFAULT"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+				Action:  types.VersionAction("DEFAULT"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1241,6 +1251,16 @@ func TestUpdateRequestSnapshot_UpdateCluster(t *testing.T) {
 			},
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+		},
+		Versions: []types.VersionEntryRequest{
+			{
+				Version: ptr.String("__Version__"),
+				Action:  types.VersionAction("DEFAULT"),
+			},
+			{
+				Version: ptr.String("__Version__"),
+				Action:  types.VersionAction("DEFAULT"),
 			},
 		},
 	}

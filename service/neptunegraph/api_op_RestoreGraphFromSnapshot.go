@@ -30,6 +30,15 @@ func (c *Client) RestoreGraphFromSnapshot(ctx context.Context, params *RestoreGr
 
 type RestoreGraphFromSnapshotInput struct {
 
+	// The compute configuration for the restored graph. A snapshot can be restored
+	// into either a provisioned graph or a graph session, regardless of the compute
+	// type of the source graph. A snapshot taken from a provisioned graph can be
+	// restored into a graph session as long as the data in the snapshot fits within
+	// the graph session.
+	//
+	// This member is required.
+	ComputeConfiguration types.ComputeConfiguration
+
 	// A name for the new Neptune Analytics graph to be created from the snapshot.
 	//
 	// The name must contain from 1 to 63 letters, numbers, or hyphens, and its first
@@ -43,13 +52,6 @@ type RestoreGraphFromSnapshotInput struct {
 	//
 	// This member is required.
 	SnapshotIdentifier *string
-
-	// The compute configuration for the restored graph. A snapshot can be restored
-	// into either a provisioned graph or a graph session, regardless of the compute
-	// type of the source graph. A snapshot taken from a provisioned graph can be
-	// restored into a graph session as long as the data in the snapshot fits within
-	// the graph session.
-	ComputeConfiguration types.ComputeConfiguration
 
 	// A value that indicates whether the graph has deletion protection enabled. The
 	// graph can't be deleted when deletion protection is enabled.
@@ -126,6 +128,12 @@ type RestoreGraphFromSnapshotOutput struct {
 	// This member is required.
 	Arn *string
 
+	// The compute configuration of the graph: either a provisioned graph or a graph
+	// session.
+	//
+	// This member is required.
+	ComputeConfiguration types.ComputeConfiguration
+
 	// The unique identifier of the graph.
 	//
 	// This member is required.
@@ -138,10 +146,6 @@ type RestoreGraphFromSnapshotOutput struct {
 
 	// The build number of the graph.
 	BuildNumber *string
-
-	// The compute configuration of the graph: either a provisioned graph or a graph
-	// session.
-	ComputeConfiguration types.ComputeConfiguration
 
 	// The time at which the graph was created.
 	CreateTime *time.Time

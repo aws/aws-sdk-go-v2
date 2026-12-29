@@ -42,6 +42,14 @@ func (c *Client) CreateGraph(ctx context.Context, params *CreateGraphInput, optF
 
 type CreateGraphInput struct {
 
+	// The compute configuration for the new graph. Specify provisionedGraph to create
+	// a provisioned graph with dedicated, always-available compute, or graphSession
+	// to create a graph session that uses ephemeral compute bootstrapped on demand
+	// when a query is sent, and is subject to cold start latency.
+	//
+	// This member is required.
+	ComputeConfiguration types.ComputeConfiguration
+
 	// A name for the new Neptune Analytics graph to be created.
 	//
 	// The name must contain from 1 to 63 letters, numbers, or hyphens, and its first
@@ -50,12 +58,6 @@ type CreateGraphInput struct {
 	//
 	// This member is required.
 	GraphName *string
-
-	// The compute configuration for the new graph. Specify provisionedGraph to create
-	// a provisioned graph with dedicated, always-available compute, or graphSession
-	// to create a graph session that uses ephemeral compute bootstrapped on demand
-	// when a query is sent, and is subject to cold start latency.
-	ComputeConfiguration types.ComputeConfiguration
 
 	// Indicates whether or not to enable deletion protection on the graph. The graph
 	// can’t be deleted when deletion protection is enabled. ( true or false ).
@@ -142,6 +144,12 @@ type CreateGraphOutput struct {
 	// This member is required.
 	Arn *string
 
+	// The compute configuration of the graph: either a provisioned graph or a graph
+	// session.
+	//
+	// This member is required.
+	ComputeConfiguration types.ComputeConfiguration
+
 	// The ID of the graph.
 	//
 	// This member is required.
@@ -158,10 +166,6 @@ type CreateGraphOutput struct {
 
 	// The build number of the graph software.
 	BuildNumber *string
-
-	// The compute configuration of the graph: either a provisioned graph or a graph
-	// session.
-	ComputeConfiguration types.ComputeConfiguration
 
 	// The time when the graph was created.
 	CreateTime *time.Time

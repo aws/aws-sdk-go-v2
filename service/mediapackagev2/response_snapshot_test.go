@@ -428,6 +428,9 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		ModifiedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -865,6 +868,9 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		ClientToken:            ptr.String("__ClientToken__"),
 		Description:            ptr.String("__Description__"),
@@ -1605,6 +1611,9 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		ModifiedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -2791,6 +2800,9 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		ModifiedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -3228,6 +3240,9 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 				},
 			},
 			OutputTimestampMode: types.OutputTimestampMode("PASSTHROUGH"),
+			TsId3Configuration: &types.TsId3Configuration{
+				SampleAesAudioSetupInformationTag: types.SampleAesAudioSetupInformationTag("SEPARATE"),
+			},
 		},
 		Description:            ptr.String("__Description__"),
 		StartoverWindowSeconds: ptr.Int32(1),

@@ -37,9 +37,9 @@ type DescribeMetricInput struct {
 	// This member is required.
 	InstanceId *string
 
-	// The identifier of the metric to describe. Adding the $SAVED qualifier will
-	// describe the saved version of the metric. Adding $LATEST or omitting a
-	// qualifier will describe the published version.
+	// The identifier of the metric to describe. Add the $SAVED qualifier to describe
+	// the saved version of the metric. Add the $LATEST qualifier or omit a qualifier
+	// to describe the published version.
 	//
 	// This member is required.
 	MetricId *string

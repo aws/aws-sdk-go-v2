@@ -488,7 +488,8 @@ func TestCheckRequestSnapshot_CompleteResourceTokenAuth(t *testing.T) {
 		UserIdentifier: &types.UserIdentifierMemberUserToken{
 			Value: "__UserIdentifierMemberUserToken__",
 		},
-		SessionUri: ptr.String("__SessionUri__"),
+		SessionUri:     ptr.String("__SessionUri__"),
+		CompletionCode: ptr.String("__CompletionCode__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3842,7 +3843,8 @@ func TestUpdateRequestSnapshot_CompleteResourceTokenAuth(t *testing.T) {
 		UserIdentifier: &types.UserIdentifierMemberUserToken{
 			Value: "__UserIdentifierMemberUserToken__",
 		},
-		SessionUri: ptr.String("__SessionUri__"),
+		SessionUri:     ptr.String("__SessionUri__"),
+		CompletionCode: ptr.String("__CompletionCode__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""

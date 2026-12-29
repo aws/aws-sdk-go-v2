@@ -239,7 +239,7 @@ var epY78,
 	eSplO,
 	esgWv, era5Z, etH3x,
 	eXYR6,
-	etZcZ, egyGn, e7ebj, e0968, eypfu, eaOiV,
+	etZcZ, egyGn, e7ebj, e0968, eypfu, eaOiV, eqS91,
 	eCBzL, eCkkA, eRs0O, eWtwM, eHCmi, euVeX, eXnan, e2DZR, elPKe, exEgG, eNsgv, eXOmX, eOgM0, eZQP1, ewYt2, e7wlt, eUNLC smithy.SchemaExtensions
 
 var ipY78 = n("CancelExportTask")
@@ -706,7 +706,7 @@ var msJUM = l(&swA3B)
 var mDIQ6 = lh(&hDIQ6, &sEAT7, &stXba, &swJ36, &s5rcK, &sBgod, &sYpex, &s1TQY, &sqMQl, &sh2hQ, &sq3Xz, &sWJUi, &skviQ, &sSLpp, &sruuv, &sTM39, &s3fVA)
 var mC116 = l(&ssAPj, &sYvO8)
 var msgWv = l(&sra5Z, &stH3x)
-var mtZcZ = l(&sgyGn, &s7ebj, &s0968, &sypfu, &saOiV)
+var mtZcZ = l(&sgyGn, &s7ebj, &s0968, &sypfu, &saOiV, &sqS91)
 var mCBzL = lh(&hCBzL, &sCkkA, &sRs0O, &sWtwM, &sHCmi, &suVeX, &sXnan, &s2DZR, &slPKe, &sxEgG, &sNsgv, &sXOmX, &sOgM0, &sZQP1, &swYt2, &s7wlt, &sUNLC)
 
 var hcSDU = smithy.MemberHash{Seed: 2, Slots: []uint16{
@@ -1535,6 +1535,7 @@ var s7ebj = f("publicConnectivity", &pBoolean, nil, nil, kz, &e7ebj)
 var s0968 = f("provisionedMemory", &idYqv, nil, nil, ki, &e0968)
 var sypfu = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &eypfu)
 var saOiV = f("deletionProtection", &pBoolean, nil, nil, kz, &eaOiV)
+var sqS91 = f("replicaCount", &ibhPx, nil, nil, ki, &eqS91)
 var sCBzL = s(&iCBzL, &mCBzL, nil, kT, &eCBzL)
 var sCkkA = f("id", &i70DY, nil, nil, ks, &eCkkA)
 var sRs0O = f("name", &iTxWo, nil, nil, ks, &eRs0O)
@@ -2499,6 +2500,7 @@ var UpdateGraphInput_publicConnectivity = &s7ebj
 var UpdateGraphInput_provisionedMemory = &s0968
 var UpdateGraphInput_computeConfiguration = &sypfu
 var UpdateGraphInput_deletionProtection = &saOiV
+var UpdateGraphInput_replicaCount = &sqS91
 
 var UpdateGraphOutput = &sCBzL
 var UpdateGraphOutput_id = &sCkkA

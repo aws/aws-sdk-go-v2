@@ -37,8 +37,8 @@ type UpdateMetricContentInput struct {
 	// This member is required.
 	InstanceId *string
 
-	// The identifier of the metric to update. Adding the $SAVED qualifier will update
-	// the saved version of the metric. Adding $LATEST or omitting a qualifier will
+	// The identifier of the metric to update. Add the $SAVED qualifier to update the
+	// saved version of the metric. Add the $LATEST qualifier or omit a qualifier to
 	// update the published version.
 	//
 	// This member is required.
@@ -50,6 +50,18 @@ type UpdateMetricContentInput struct {
 	// How an increase in the metric value should be interpreted. Valid values:
 	// POSITIVE , NEUTRAL , NEGATIVE .
 	PositiveTrendIndicator types.TrendIndicator
+
+	// The event source whose rows the metric computes values for, for example
+	// contact_record . You must provide it if RelatedEventSources in the request is
+	// non-empty, and you can't provide it otherwise. If you omit both this field and
+	// RelatedEventSources , the primary event source remains unchanged.
+	PrimaryEventSource *string
+
+	// The related event sources that the metric joins onto its primary event source.
+	// Each related event source contributes attributes to the metric, qualified by its
+	// Alias . If you omit this field, the existing related event sources remain
+	// unchanged. An empty list removes all related event sources.
+	RelatedEventSources []types.RelatedEventSource
 
 	// The updated display unit for the metric.
 	Unit types.MetricUnit
@@ -77,6 +89,12 @@ func (v *UpdateMetricContentInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.PositiveTrendIndicator != "" {
 		s.WriteString(schemas.UpdateMetricContentRequest_PositiveTrendIndicator, string(v.PositiveTrendIndicator))
+	}
+	if v.PrimaryEventSource != nil {
+		s.WriteString(schemas.UpdateMetricContentRequest_PrimaryEventSource, *v.PrimaryEventSource)
+	}
+	if v.RelatedEventSources != nil {
+		serializeRelatedEventSourceList(s, schemas.UpdateMetricContentRequest_RelatedEventSources, v.RelatedEventSources)
 	}
 	if v.Unit != "" {
 		s.WriteString(schemas.UpdateMetricContentRequest_Unit, string(v.Unit))

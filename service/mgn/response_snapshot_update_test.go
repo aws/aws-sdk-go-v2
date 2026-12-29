@@ -2812,6 +2812,11 @@ func TestUpdateResponseSnapshot_GetNetworkMigrationMapperSegmentConstruct(t *tes
 					},
 				},
 			},
+			ResourceConfiguration: &types.ResourceConfiguration{
+				Subnet: &types.SubnetConfiguration{
+					AvailabilityZoneID: ptr.String("__AvailabilityZoneID__"),
+				},
+			},
 		},
 	}
 	proto := restjson1.New(schemas.ApplicationMigrationService)
@@ -3963,6 +3968,11 @@ func TestUpdateResponseSnapshot_ListNetworkMigrationMapperSegmentConstructs(t *t
 						},
 					},
 				},
+				ResourceConfiguration: &types.ResourceConfiguration{
+					Subnet: &types.SubnetConfiguration{
+						AvailabilityZoneID: ptr.String("__AvailabilityZoneID__"),
+					},
+				},
 			},
 			{
 				ConstructID:   ptr.String("__ConstructID__"),
@@ -3995,6 +4005,11 @@ func TestUpdateResponseSnapshot_ListNetworkMigrationMapperSegmentConstructs(t *t
 								"__Member__",
 							},
 						},
+					},
+				},
+				ResourceConfiguration: &types.ResourceConfiguration{
+					Subnet: &types.SubnetConfiguration{
+						AvailabilityZoneID: ptr.String("__AvailabilityZoneID__"),
 					},
 				},
 			},

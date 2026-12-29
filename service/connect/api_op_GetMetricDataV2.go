@@ -66,13 +66,6 @@ func (c *Client) GetMetricDataV2(ctx context.Context, params *GetMetricDataV2Inp
 
 type GetMetricDataV2Input struct {
 
-	// The timestamp, in UNIX Epoch time format, at which to end the reporting
-	// interval for the retrieval of historical metrics data. The time must be later
-	// than the start time timestamp. It cannot be later than the current timestamp.
-	//
-	// This member is required.
-	EndTime *time.Time
-
 	// Filtering is an operation that selects records that match a set of specified
 	// criteria. By narrowing the dataset before aggregation, filters ensure that only
 	// relevant records are included in the computation.
@@ -344,6 +337,13 @@ type GetMetricDataV2Input struct {
 	// Valid groupings and filters: CASE_TEMPLATE_ARN, CASE_STATUS
 	//
 	// UI name: [Average case resolution time]
+	//
+	// AVG_CONNECTED_TO_AGENT_TIME_OBSERVED Unit: Seconds
+	//
+	// Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+	// contact/segmentAttributes/connect:Subtype
+	//
+	// UI name: [Average connected to agent time (observed)]
 	//
 	// AVG_CONTACT_DURATION Unit: Seconds
 	//
@@ -802,6 +802,20 @@ type GetMetricDataV2Input struct {
 	//
 	// UI name: [Average non-talk time]
 	//
+	// AVG_PAUSE_TIME_OBSERVED Unit: Seconds
+	//
+	// Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+	// contact/segmentAttributes/connect:Subtype
+	//
+	// UI name: [Average pause time (observed)]
+	//
+	// AVG_QUEUE_TIME_OBSERVED Unit: Seconds
+	//
+	// Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+	// contact/segmentAttributes/connect:Subtype
+	//
+	// UI name: [Average queue time (observed)]
+	//
 	// AVG_QUEUE_ANSWER_TIME Unit: Seconds
 	//
 	// Valid groupings and filters: Queue, Channel, Routing Profile, Feature,
@@ -1005,6 +1019,27 @@ type GetMetricDataV2Input struct {
 	//
 	// Feature is a valid filter but not a valid grouping.
 	//
+	// CONTACTS_CONNECTED_TO_AGENT_OBSERVED Unit: Count
+	//
+	// Supports SnapshotTimes . A request with SnapshotTimes returns the number of
+	// contacts connected to an agent at each timestamp.
+	//
+	// Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+	// contact/segmentAttributes/connect:Subtype
+	//
+	// UI name: [Contacts connected to agent (observed)]
+	//
+	// CONTACTS_DEFERRED_SERVICE_LEVEL_OBSERVED Unit: Percent
+	//
+	// Threshold: For ThresholdValue , enter any whole number from 1 to 604800
+	// (inclusive), in seconds. For Comparison , you can use LT (for "Less than") or
+	// LTE (for "Less than equal").
+	//
+	// Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+	// contact/segmentAttributes/connect:Subtype
+	//
+	// UI name: [Contacts deferred service level (observed)]
+	//
 	// CONTACTS_HANDLED Unit: Count
 	//
 	// Valid metric filter key: INITIATION_METHOD , DISCONNECT_REASON
@@ -1026,12 +1061,41 @@ type GetMetricDataV2Input struct {
 	//
 	// UI name: [Contacts handled (connected to agent timestamp)]
 	//
+	// CONTACTS_INITIATED_OBSERVED Unit: Count
+	//
+	// Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+	// contact/segmentAttributes/connect:Subtype
+	//
+	// UI name: [Contacts initiated (observed)]
+	//
+	// CONTACTS_IN_QUEUE_OBSERVED Unit: Count
+	//
+	// Supports SnapshotTimes . A request with SnapshotTimes returns the number of
+	// contacts in queue at each timestamp.
+	//
+	// Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+	// contact/segmentAttributes/connect:Subtype
+	//
+	// UI name: [Contacts in queue (observed)]
+	//
 	// CONTACTS_HOLD_ABANDONS Unit: Count
 	//
 	// Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent
 	// Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect
 	//
 	// UI name: [Contacts hold disconnect]
+	//
+	// CONTACTS_ON_PAUSE_OBSERVED Unit: Count
+	//
+	// Applies to tasks only.
+	//
+	// Supports SnapshotTimes . A request with SnapshotTimes returns the number of
+	// contacts on pause at each timestamp.
+	//
+	// Valid groupings and filters: Queue, Channel, Routing Profile, Agent,
+	// contact/segmentAttributes/connect:Subtype
+	//
+	// UI name: [Contacts on pause (observed)]
 	//
 	// CONTACTS_ON_HOLD_AGENT_DISCONNECT Unit: Count
 	//
@@ -1784,10 +1848,12 @@ type GetMetricDataV2Input struct {
 	// [Active AI Agents]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#active-ai-agents
 	// [Average agent talk time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-talk-time
 	// [Recipients attempted]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#recipients-attempted
+	// [Contacts on pause (observed)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-on-pause-observed
 	// [AI Agent Invocation Count]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-invocations
 	// [Average agent interruption time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interruption-time
 	// [AI Agent Response Helpful]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-response-helpful
 	// [Contacts transferred out]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out
+	// [Contacts connected to agent (observed)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-connected-to-agent-observed
 	// [Campaign send attempts]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-send-attempts
 	// [Average conversation close time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-conversation-close-time
 	// [Proactive Intents Answered]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-answered
@@ -1830,6 +1896,7 @@ type GetMetricDataV2Input struct {
 	// [Agent answer rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-answer-rate
 	// [Evaluations performed]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluations-performed
 	// [Proactive Intent Engagement Rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-engagement-rate
+	// [Contacts in queue (observed)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-in-queue-observed
 	// [Average agent pause time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-pause-time
 	// [Campaign contacts abandoned after X rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-contacts-abandoned-after-x-rate
 	// [Average queue abandon time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-queue-abandon-time
@@ -1841,6 +1908,7 @@ type GetMetricDataV2Input struct {
 	// [Average agent concurrency]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-concurrency
 	// [AI Agent Invocation Success]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-invocation-success
 	// [Average contact duration]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-contact-duration
+	// [Contacts initiated (observed)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-initiated-observed
 	// [Non-adherent time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#non-adherent-time
 	// [Average agent interaction and customer hold time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interaction-and-customer-hold-time
 	// [Average agent response time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-response-time-agent
@@ -1867,8 +1935,10 @@ type GetMetricDataV2Input struct {
 	// [Create an evaluation form]: https://docs.aws.amazon.com/connect/latest/adminguide/create-evaluation-forms.html
 	// [Average agent messages]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-messages
 	// [Flows started]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-started
+	// [Average pause time (observed)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-pause-time-observed
 	// [Average contacts per case]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-contacts-per-case
 	// [AI Tool Invocation Success]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-invocation-success
+	// [Contacts deferred service level (observed)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-deferred-service-level-observed
 	// [Agent talk time percent]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-talk-time-percent
 	// [Metrics definition]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html
 	// [AI Prompt Invocation Success]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-prompt-invocation-success
@@ -1880,6 +1950,8 @@ type GetMetricDataV2Input struct {
 	// [Contacts queued (enqueue timestamp)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-queued-by-enqueue
 	// [Agent average contact first response wait time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-average-contact-first-response-wait-time
 	// [Online time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#online-time
+	// [Average connected to agent time (observed)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-connected-to-agent-time-observed
+	// [Average queue time (observed)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-queue-time-observed
 	// [Knowledge Content References]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#knowledge-content-references
 	// [Evaluated self-service resolution rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-self-service-resolution-rate
 	// [Agent interaction time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-interaction-time
@@ -1935,14 +2007,11 @@ type GetMetricDataV2Input struct {
 	// This member is required.
 	ResourceArn *string
 
-	// The timestamp, in UNIX Epoch time format, at which to start the reporting
-	// interval for the retrieval of historical metrics data. The time must be before
-	// the end time timestamp. The start and end time depends on the IntervalPeriod
-	// selected. By default the time range between start and end time is 35 days.
-	// Historical metrics are available for 3 months.
-	//
-	// This member is required.
-	StartTime *time.Time
+	// The timestamp, in UNIX Epoch time format, at which to end the reporting
+	// interval for the retrieval of historical metrics data. The time must be later
+	// than the start time timestamp. It cannot be later than the current timestamp.
+	// Required unless you specify SnapshotTimes .
+	EndTime *time.Time
 
 	// The grouping applied to the metrics that are returned. For example, when
 	// results are grouped by queue, the metrics returned are grouped by queue. The
@@ -1989,7 +2058,8 @@ type GetMetricDataV2Input struct {
 	// Required: No
 	Groupings []string
 
-	// The interval period and timezone to apply to returned metrics.
+	// The interval period and timezone to apply to returned metrics. You cannot
+	// specify Interval with SnapshotTimes .
 	//
 	//   - IntervalPeriod : An aggregated grouping applied to request metrics. Valid
 	//   IntervalPeriod values are: FIFTEEN_MIN | THIRTY_MIN | HOUR | DAY | WEEK |
@@ -2029,6 +2099,26 @@ type GetMetricDataV2Input struct {
 	// response in the next request to retrieve the next set of results.
 	NextToken *string
 
+	// A list of timestamps, in UNIX Epoch time format, at which to return the value
+	// of each metric. Specify SnapshotTimes instead of StartTime , EndTime , and
+	// Interval . The list must contain 1 to 100 timestamps. A timestamp cannot be in
+	// the future, and the earliest timestamp must be within the last 30 days.
+	// Duplicate timestamps are removed. The response contains one result for each
+	// timestamp, and each result has a MetricResultType of SNAPSHOT .
+	//
+	// The following metrics support SnapshotTimes : CONTACTS_IN_QUEUE_OBSERVED ,
+	// CONTACTS_CONNECTED_TO_AGENT_OBSERVED , and CONTACTS_ON_PAUSE_OBSERVED . A
+	// request that includes any other metric returns an error.
+	SnapshotTimes []time.Time
+
+	// The timestamp, in UNIX Epoch time format, at which to start the reporting
+	// interval for the retrieval of historical metrics data. The time must be before
+	// the end time timestamp. The start and end time depends on the IntervalPeriod
+	// selected. By default the time range between start and end time is 35 days.
+	// Historical metrics are available for 3 months. Required unless you specify
+	// SnapshotTimes .
+	StartTime *time.Time
+
 	noSmithyDocumentSerde
 }
 
@@ -2064,6 +2154,9 @@ func (v *GetMetricDataV2Input) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ResourceArn != nil {
 		s.WriteString(schemas.GetMetricDataV2Request_ResourceArn, *v.ResourceArn)
+	}
+	if v.SnapshotTimes != nil {
+		serializeSnapshotTimesList(s, schemas.GetMetricDataV2Request_SnapshotTimes, v.SnapshotTimes)
 	}
 	if v.StartTime != nil {
 		s.WriteTime(schemas.GetMetricDataV2Request_StartTime, *v.StartTime)

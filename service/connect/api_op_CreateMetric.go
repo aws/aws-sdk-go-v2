@@ -69,6 +69,23 @@ type CreateMetricInput struct {
 	// POSITIVE , NEUTRAL , NEGATIVE .
 	PositiveTrendIndicator types.TrendIndicator
 
+	// The event source whose rows the metric computes values for. Valid values:
+	// contact_record , contact_evaluation_record , and contact_flow_events . You must
+	// provide it if RelatedEventSources is non-empty, and you can't provide it
+	// otherwise. If you omit it, Amazon Connect infers the primary event source from
+	// the first calculation component.
+	PrimaryEventSource *string
+
+	// The related event sources that the metric joins onto its primary event source.
+	// Each related event source adds data to the metric. Calculation components and
+	// metric filters refer to that data with the related event source's Alias as a
+	// prefix. A metric can use at most three related event sources, and each related
+	// event source can be at most two relationships away from the primary event
+	// source. If you omit this field, the metric uses only its primary event source.
+	// When you provide related event sources, each calculation component must name its
+	// metric with MetricName , not MetricId .
+	RelatedEventSources []types.RelatedEventSource
+
 	// The publish status of the metric. Set to PUBLISHED to make the metric available
 	// for use in dashboards and reports, or SAVED to keep it in draft state.
 	Status types.MetricStatus
@@ -106,6 +123,12 @@ func (v *CreateMetricInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.PositiveTrendIndicator != "" {
 		s.WriteString(schemas.CreateMetricRequest_PositiveTrendIndicator, string(v.PositiveTrendIndicator))
+	}
+	if v.PrimaryEventSource != nil {
+		s.WriteString(schemas.CreateMetricRequest_PrimaryEventSource, *v.PrimaryEventSource)
+	}
+	if v.RelatedEventSources != nil {
+		serializeRelatedEventSourceList(s, schemas.CreateMetricRequest_RelatedEventSources, v.RelatedEventSources)
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.CreateMetricRequest_Status, string(v.Status))

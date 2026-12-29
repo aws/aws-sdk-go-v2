@@ -36,8 +36,8 @@ type UpdateMetricMetadataInput struct {
 	// This member is required.
 	InstanceId *string
 
-	// The identifier of the metric to update. Adding the $SAVED qualifier will update
-	// the saved version of the metric. Adding $LATEST or omitting a qualifier will
+	// The identifier of the metric to update. Add the $SAVED qualifier to update the
+	// saved version of the metric. Add the $LATEST qualifier or omit a qualifier to
 	// update the published version.
 	//
 	// This member is required.

@@ -915,6 +915,68 @@ func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
+// A major version of a cluster and the action for that version, in an
+// UpdateCluster request.
+type VersionEntryRequest struct {
+
+	// The action for the version. You can specify the following actions:
+	//
+	// DEFAULT The version accepts connections and is the default for new connections.
+	// Exactly one version in the list must have this action.
+	//
+	// ALLOW The version accepts connections that request it, but isn't the default.
+	//
+	// DRAIN The version stops accepting new connections and ends existing connections.
+	//
+	// DECOMMISSION Aurora DSQL retires the version permanently. You can't undo this
+	// action.
+	//
+	// You can't specify CANCEL , which appears only in responses. To cancel an
+	// upgrade, omit the new version from the list.
+	//
+	// This member is required.
+	Action VersionAction
+
+	// The major version, such as MVR.2026.1 .
+	//
+	// This member is required.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *VersionEntryRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VersionEntryRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VersionEntryRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.VersionEntryRequest_action, string(v.Action))
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.VersionEntryRequest_version, *v.Version)
+	}
+}
+func (v *VersionEntryRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VersionEntryRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VersionEntryRequest_action:
+			var ev string
+			if err := d.ReadString(schemas.VersionEntryRequest_action, &ev); err != nil {
+				return err
+			}
+			v.Action = VersionAction(ev)
+			return nil
+		case schemas.VersionEntryRequest_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.VersionEntryRequest_version, v.Version)
+		}
+		return nil
+	})
+}
+
 // A major version of a cluster, with the most recent action for that version and
 // the status of the action.
 type VersionEntryResponse struct {
