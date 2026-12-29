@@ -413,11 +413,15 @@ func (u *directoryUploader) uploadSingleFile(ctx, uploadCtx context.Context, dat
 	if u.in.Callback != nil {
 		u.in.Callback.UpdateRequest(input)
 	}
-	object := uploader{in: input, options: u.c.options.Copy(), failContext: ctx}
+	object := uploader{in: input, options: u.c.options.Copy(), callerContext: ctx}
 	out, err := object.upload(uploadCtx)
 	if err != nil {
 		// canceled by us, this isn't a failure of its own to report
 		if u.terminated.Load() && errors.Is(err, context.Canceled) {
+			// the caller needs the upload ID to clean up the parts
+			if object.abortFailed {
+				u.joinErr(fmt.Errorf("error when aborting upload of file %s: %w", data.path, err))
+			}
 			return
 		}
 
@@ -454,6 +458,13 @@ func (u *directoryUploader) setErr(err error) {
 	if u.err == nil || (isCancellationError(u.err) && !isCancellationError(err)) {
 		u.err = err
 	}
+}
+
+func (u *directoryUploader) joinErr(err error) {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+
+	u.err = errors.Join(u.err, err)
 }
 
 func (u *directoryUploader) getErr() error {

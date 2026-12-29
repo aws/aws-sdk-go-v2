@@ -1,0 +1,8 @@
+{
+    "id": "6b1f0c52-8e0d-4f57-9a43-2d7c9b0e4a15",
+    "type": "bugfix",
+    "description": "Wrap the context error when a wait for S3 Express credentials is canceled.",
+    "modules": [
+        "service/s3"
+    ]
+}

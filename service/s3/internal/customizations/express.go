@@ -37,7 +37,7 @@ func (v *ExpressIdentityResolver) GetIdentity(ctx context.Context, props smithy.
 
 	creds, err := v.Provider.Retrieve(ctx, bucket)
 	if err != nil {
-		return nil, fmt.Errorf("get credentials: %v", err)
+		return nil, fmt.Errorf("get credentials: %w", err)
 	}
 
 	return &internalauthsmithy.CredentialsAdapter{Credentials: creds}, nil

@@ -831,9 +831,12 @@ type uploader struct {
 	objectSize int64
 	remaining  io.Reader
 
-	// failContext, if set, is used for failure cleanup in place of the context
-	// of the upload, which the caller may have canceled to abort the upload.
-	failContext context.Context
+	// callerContext, if set, is used for failure cleanup and progress listeners
+	// in place of the context of the upload, which may be canceled to abort it.
+	callerContext context.Context
+
+	// abortFailed reports that the parts of a failed upload were left behind.
+	abortFailed bool
 
 	progressEmitter *singleObjectProgressEmitter
 }
@@ -874,7 +877,8 @@ func (u *uploader) upload(ctx context.Context) (*UploadObjectOutput, error) {
 
 func (u *uploader) init() error {
 	u.progressEmitter = &singleObjectProgressEmitter{
-		Listeners: u.options.ObjectProgressListeners,
+		Listeners:     u.options.ObjectProgressListeners,
+		callerContext: u.callerContext,
 	}
 	if err := u.initSize(); err != nil {
 		return err
@@ -982,8 +986,8 @@ func (u *uploader) nextReader(ctx context.Context) (io.Reader, int, func(), erro
 
 func (u *uploader) freshContext(ctx context.Context) (context.Context, context.CancelFunc) {
 	if u.options.FailTimeout <= 0 {
-		if u.failContext != nil {
-			return u.failContext, func() {}
+		if u.callerContext != nil {
+			return u.callerContext, func() {}
 		}
 
 		return ctx, func() {}
@@ -1212,6 +1216,7 @@ func (u *multiUploader) fail(ctx context.Context, clientOptions ...func(*s3.Opti
 	if err != nil {
 		// Upload workers have finished; retain both failure causes.
 		u.err = errors.Join(err, u.err)
+		u.abortFailed = true
 	}
 }
 

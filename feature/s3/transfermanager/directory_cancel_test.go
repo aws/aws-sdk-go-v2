@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -27,6 +28,9 @@ type blockingClient struct {
 
 	inFlight chan struct{}
 	canceled atomic.Bool
+
+	// blockBody blocks the download of "large" in the body read, not in GetObject.
+	blockBody bool
 }
 
 func (c *blockingClient) block(ctx context.Context) error {
@@ -78,16 +82,23 @@ func (c *blockingClient) GetObject(ctx context.Context, in *s3.GetObjectInput, o
 	if aws.ToString(in.Key) == "small" {
 		return nil, c.fail()
 	}
-	if err := c.block(ctx); err != nil {
+	var body io.Reader = strings.NewReader("x")
+	if c.blockBody {
+		body = readerFunc(func([]byte) (int, error) { return 0, c.block(ctx) })
+	} else if err := c.block(ctx); err != nil {
 		return nil, err
 	}
 
 	return &s3.GetObjectOutput{
-		Body:          io.NopCloser(strings.NewReader("x")),
+		Body:          io.NopCloser(body),
 		ContentLength: aws.Int64(1),
 		PartsCount:    aws.Int32(1),
 	}, nil
 }
+
+type readerFunc func([]byte) (int, error)
+
+func (f readerFunc) Read(p []byte) (int, error) { return f(p) }
 
 // countingPolicy terminates on any failure and counts the failures it is given.
 type countingPolicy struct {
@@ -172,16 +183,26 @@ func TestUploadDirectoryCancelsOngoingUploadsOnFailure(t *testing.T) {
 }
 
 func TestDownloadDirectoryCancelsOngoingDownloadsOnFailure(t *testing.T) {
+	for name, blockBody := range map[string]bool{"in GetObject": false, "in body read": true} {
+		t.Run(name, func(t *testing.T) {
+			testDownloadDirectoryCancel(t, blockBody)
+		})
+	}
+}
+
+func testDownloadDirectoryCancel(t *testing.T, blockBody bool) {
 	logging, _, _, _, _, _ := s3testing.NewDownloadClient()
 	logging.ListObjectsData = [][]s3types.Object{{
 		{Key: aws.String("large")},
 		{Key: aws.String("small")},
 	}}
-	client := &blockingClient{TransferManagerLoggingClient: logging, inFlight: make(chan struct{}, 1)}
+	client := &blockingClient{TransferManagerLoggingClient: logging, inFlight: make(chan struct{}, 1), blockBody: blockBody}
 	dir := t.TempDir()
 	listener := &mockListener{}
 	mgr := New(client, func(o *Options) {
 		o.ObjectProgressListeners.Register(listener)
+		// the last attempt returns the body read error itself
+		o.PartBodyMaxRetries = 1
 	})
 
 	var policy countingPolicy
@@ -207,7 +228,7 @@ func TestDownloadDirectoryCancelsOngoingDownloadsOnFailure(t *testing.T) {
 		t.Errorf("expect no files, got %v", entries)
 	}
 
-	// the canceled download fails on its first request, before the object
+	// a download canceled in GetObject fails on its first request, before the object
 	// emitter has its input, so match the event by its error
 	var canceledFailed []*ObjectTransferFailedEvent
 	for _, event := range listener.failed {
@@ -220,5 +241,118 @@ func TestDownloadDirectoryCancelsOngoingDownloadsOnFailure(t *testing.T) {
 	}
 	if n := len(listener.failed); n != 2 {
 		t.Errorf("expect failed events for both downloads, got %d", n)
+	}
+}
+
+func TestUploadDirectoryReportsFailedAbort(t *testing.T) {
+	dir := t.TempDir()
+	for file, size := range map[string]int{"large": 20, "small": 1} {
+		if err := os.WriteFile(filepath.Join(dir, file), make([]byte, size), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	errAbort := errors.New("abort failed")
+	logging, _, _ := s3testing.NewUploadLoggingClient(nil)
+	logging.AbortMultipartUploadFn = func(*s3testing.TransferManagerLoggingClient, *s3.AbortMultipartUploadInput) (*s3.AbortMultipartUploadOutput, error) {
+		return nil, errAbort
+	}
+	client := &blockingClient{TransferManagerLoggingClient: logging, inFlight: make(chan struct{}, 1)}
+	mgr := New(client, func(o *Options) {
+		o.PartSizeBytes = 10
+		o.MultipartUploadThreshold = 10
+	})
+
+	_, err := mgr.UploadDirectory(context.Background(), &UploadDirectoryInput{
+		Bucket: aws.String("bucket"),
+		Source: aws.String(dir),
+	})
+	if !errors.Is(err, errAbort) {
+		t.Errorf("expect %v, got %v", errAbort, err)
+	}
+	if err == nil || !strings.Contains(err.Error(), errSmallTransfer.Error()) {
+		t.Errorf("expect error %v, got %v", errSmallTransfer, err)
+	}
+	var uploadErr MultipartUploadError
+	if !errors.As(err, &uploadErr) || uploadErr.UploadID() != "UPLOAD-ID" {
+		t.Errorf("expect the upload ID, got %v", err)
+	}
+}
+
+type contextListener struct {
+	mu   sync.Mutex
+	ctxs []context.Context
+}
+
+func (l *contextListener) add(ctx context.Context) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.ctxs = append(l.ctxs, ctx)
+}
+
+func (l *contextListener) OnObjectTransferStart(ctx context.Context, _ *ObjectTransferStartEvent) {
+	l.add(ctx)
+}
+
+func (l *contextListener) OnObjectBytesTransferred(ctx context.Context, _ *ObjectBytesTransferredEvent) {
+	l.add(ctx)
+}
+
+func (l *contextListener) OnObjectTransferComplete(ctx context.Context, _ *ObjectTransferCompleteEvent) {
+	l.add(ctx)
+}
+
+func TestDirectoryProgressListenerContext(t *testing.T) {
+	upload, _, _ := s3testing.NewUploadLoggingClient(nil)
+	download, _, _, _, _, _ := s3testing.NewDownloadClient()
+	download.ListObjectsData = [][]s3types.Object{{{Key: aws.String("file")}}}
+	download.Data = []byte("x")
+	download.GetObjectFn = s3testing.NonRangeGetObjectFn
+
+	cases := map[string]func(context.Context, *contextListener, string) error{
+		"upload": func(ctx context.Context, l *contextListener, dir string) error {
+			if err := os.WriteFile(filepath.Join(dir, "file"), []byte("x"), 0o600); err != nil {
+				return err
+			}
+
+			_, err := New(upload, func(o *Options) { o.ObjectProgressListeners.Register(l) }).
+				UploadDirectory(ctx, &UploadDirectoryInput{Bucket: aws.String("bucket"), Source: aws.String(dir)})
+			return err
+		},
+		"download": func(ctx context.Context, l *contextListener, dir string) error {
+			_, err := New(download, func(o *Options) { o.ObjectProgressListeners.Register(l) }).
+				DownloadDirectory(ctx, &DownloadDirectoryInput{Bucket: aws.String("bucket"), Destination: aws.String(dir)})
+			return err
+		},
+	}
+
+	for name, transfer := range cases {
+		t.Run(name, func(t *testing.T) {
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			var listener contextListener
+			if err := transfer(ctx, &listener, t.TempDir()); err != nil {
+				t.Fatal(err)
+			}
+
+			if n := len(listener.ctxs); n != 3 {
+				t.Fatalf("expect 3 events, got %d", n)
+			}
+			for _, got := range listener.ctxs {
+				if got != ctx {
+					t.Errorf("expect the caller's context, got %v (err %v)", got, got.Err())
+				}
+			}
+		})
+	}
+}
+
+func TestDownloaderKeepsErrorOverCancellation(t *testing.T) {
+	var d downloader
+	d.setErr(context.Canceled)
+	d.setErr(errSmallTransfer)
+	d.setErr(context.Canceled)
+	if err := d.getErr(); err != errSmallTransfer {
+		t.Errorf("expect %v, got %v", errSmallTransfer, err)
 	}
 }
