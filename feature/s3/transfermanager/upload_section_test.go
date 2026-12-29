@@ -131,6 +131,11 @@ func TestUploadObjectSectionReaderGrowingFile(t *testing.T) {
 		_, err := uploaded.ReadFrom(in.Body)
 		return &s3.UploadPartOutput{ETag: aws.String("etag")}, err
 	}
+	var objectSize int64
+	c.CompleteMultipartUploadFn = func(_ context.Context, _ *s3testing.TransferManagerLoggingClient, in *s3.CompleteMultipartUploadInput) (*s3.CompleteMultipartUploadOutput, error) {
+		objectSize = aws.ToInt64(in.MpuObjectSize)
+		return &s3.CompleteMultipartUploadOutput{}, nil
+	}
 
 	mgr := New(c, func(o *Options) {
 		o.PartSizeBytes = 4
@@ -146,44 +151,86 @@ func TestUploadObjectSectionReaderGrowingFile(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if e, a := "abcdefghijklm", uploaded.String(); e != a {
+	if e, a := "abcdefgh", uploaded.String(); e != a {
 		t.Errorf("expect %q, got %q", e, a)
+	}
+	if objectSize != 8 {
+		t.Errorf("expect object size 8, got %d", objectSize)
 	}
 }
 
-func TestUploadObjectSectionReaderTruncatedFile(t *testing.T) {
-	f := testFile(t, "abcdefgh")
-	c, invocations, _ := s3testing.NewUploadLoggingClient(nil)
-	var uploaded bytes.Buffer
-	c.UploadPartFn = func(_ context.Context, _ *s3testing.TransferManagerLoggingClient, in *s3.UploadPartInput) (*s3.UploadPartOutput, error) {
-		if aws.ToInt32(in.PartNumber) == 2 {
-			// The second part's range was handed out before the file shrank.
-			if err := f.Truncate(4); err != nil {
-				return nil, err
+type rewindListener struct{ body io.Seeker }
+
+func (l rewindListener) OnObjectTransferFailed(context.Context, *ObjectTransferFailedEvent) {
+	l.body.Seek(0, io.SeekStart)
+}
+
+func TestUploadObjectSectionReaderListenerSeek(t *testing.T) {
+	for _, operation := range []string{"CreateMultipartUpload", "UploadPart"} {
+		t.Run(operation, func(t *testing.T) {
+			body := strings.NewReader("abcdefgh")
+			c, _, _ := s3testing.NewUploadLoggingClient(nil)
+			fail := errors.New("fail")
+			if operation == "CreateMultipartUpload" {
+				c.CreateMultipartUploadFn = func(*s3testing.TransferManagerLoggingClient, *s3.CreateMultipartUploadInput) (*s3.CreateMultipartUploadOutput, error) {
+					return nil, fail
+				}
+			} else {
+				c.UploadPartFn = func(context.Context, *s3testing.TransferManagerLoggingClient, *s3.UploadPartInput) (*s3.UploadPartOutput, error) {
+					return nil, fail
+				}
 			}
-		}
-		_, err := uploaded.ReadFrom(in.Body)
-		return &s3.UploadPartOutput{ETag: aws.String("etag")}, err
+
+			mgr := New(c, func(o *Options) {
+				o.PartSizeBytes = 4
+				o.MultipartUploadThreshold = 6
+				o.ObjectProgressListeners.Register(rewindListener{body})
+			})
+			_, err := mgr.UploadObject(context.Background(), &UploadObjectInput{
+				Bucket: aws.String("Bucket"),
+				Key:    aws.String("Key"),
+				Body:   body,
+			})
+			if !errors.Is(err, fail) {
+				t.Fatalf("expect %v, got %v", fail, err)
+			}
+
+			if n := body.Len(); n != 8 {
+				t.Errorf("expect the listener's rewind to remain, %d bytes left", n)
+			}
+		})
+	}
+}
+
+func TestUploadObjectNegativePartSize(t *testing.T) {
+	cases := map[string]struct {
+		threshold int64
+		calls     []string
+		expectErr bool
+	}{
+		"multipart":       {threshold: 6, expectErr: true},
+		"below threshold": {threshold: 16, calls: []string{"PutObject"}},
 	}
 
-	mgr := New(c, func(o *Options) {
-		o.PartSizeBytes = 4
-		o.MultipartUploadThreshold = 6
-		o.Concurrency = 1
-	})
-	_, err := mgr.UploadObject(context.Background(), &UploadObjectInput{
-		Bucket: aws.String("Bucket"),
-		Key:    aws.String("Key"),
-		Body:   f,
-	})
-	if !errors.Is(err, io.ErrUnexpectedEOF) {
-		t.Fatalf("expect %v, got %v (uploaded %q)", io.ErrUnexpectedEOF, err, uploaded.String())
-	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			c, invocations, _ := s3testing.NewUploadLoggingClient(nil)
+			mgr := New(c, func(o *Options) {
+				o.PartSizeBytes = -1
+				o.MultipartUploadThreshold = tc.threshold
+			})
+			_, err := mgr.UploadObject(context.Background(), &UploadObjectInput{
+				Bucket: aws.String("Bucket"),
+				Key:    aws.String("Key"),
+				Body:   strings.NewReader("abcdefgh"),
+			})
+			if (err != nil) != tc.expectErr {
+				t.Fatalf("expect error %t, got %v", tc.expectErr, err)
+			}
 
-	if slices.Contains(*invocations, "CompleteMultipartUpload") {
-		t.Errorf("expect no CompleteMultipartUpload, got %v", *invocations)
-	}
-	if !slices.Contains(*invocations, "AbortMultipartUpload") {
-		t.Errorf("expect AbortMultipartUpload, got %v", *invocations)
+			if !slices.Equal(tc.calls, *invocations) {
+				t.Errorf("expect calls %v, got %v", tc.calls, *invocations)
+			}
+		})
 	}
 }

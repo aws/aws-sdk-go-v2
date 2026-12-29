@@ -854,14 +854,11 @@ func (u *uploader) upload(ctx context.Context) (*UploadObjectOutput, error) {
 			)
 		}}
 
-	source, err := newSectionSource(u.in.Body, u.options.MultipartUploadThreshold)
+	source, err := newSectionSource(u.in.Body, u.objectSize, u.options.MultipartUploadThreshold)
 	if err != nil {
 		return nil, fmt.Errorf("unable to initialize upload: %w", err)
 	}
-	if source != nil {
-		u.source = source
-		defer source.syncOffset()
-	}
+	u.source = source
 
 	r, n, cleanUp, err := u.nextReader(ctx)
 
@@ -995,12 +992,12 @@ func (u *uploader) nextReader(ctx context.Context) (io.Reader, int, func(), erro
 }
 
 func (u *uploader) nextSection() (io.Reader, int, func(), error) {
-	size, err := u.source.size()
-	if err != nil {
-		return nil, 0, func() {}, err
+	// a non-positive part size would read as the end of the body
+	if u.options.PartSizeBytes <= 0 {
+		return nil, 0, func() {}, fmt.Errorf("part size must be greater than 0")
 	}
 
-	n := min(size-u.source.offset, u.options.PartSizeBytes)
+	n := min(u.source.end-u.source.offset, u.options.PartSizeBytes)
 	if n <= 0 {
 		return nil, 0, func() {}, io.EOF
 	}
@@ -1038,16 +1035,17 @@ type readerAtSeeker interface {
 // copied into the part pool.
 type sectionSource struct {
 	body   readerAtSeeker
-	size   func() (int64, error)
 	offset int64
+	end    int64
 }
 
-// newSectionSource returns nil if body must be consumed through Read.
+// newSectionSource returns nil if body must be consumed through Read. size is
+// the number of bytes left in body, the upload stops there even if body grows.
 //
 // The type switch is deliberately limited to concrete types. A caller type that
 // embeds one of them and overrides Read still satisfies io.ReaderAt, and using
 // ReadAt on it would skip the override.
-func newSectionSource(body io.Reader, threshold int64) (*sectionSource, error) {
+func newSectionSource(body io.Reader, size, threshold int64) (*sectionSource, error) {
 	var src sectionSource
 	switch r := body.(type) {
 	case *os.File:
@@ -1057,21 +1055,15 @@ func newSectionSource(body io.Reader, threshold int64) (*sectionSource, error) {
 		}
 
 		src.body = r
-		src.size = func() (int64, error) {
-			info, err := r.Stat()
-			if err != nil {
-				return 0, err
-			}
-
-			return info.Size(), nil
-		}
 	case *bytes.Reader:
 		src.body = r
-		src.size = func() (int64, error) { return r.Size(), nil }
 	case *strings.Reader:
 		src.body = r
-		src.size = func() (int64, error) { return r.Size(), nil }
 	default:
+		return nil, nil
+	}
+
+	if size <= 0 || size < threshold {
 		return nil, nil
 	}
 
@@ -1080,22 +1072,19 @@ func newSectionSource(body io.Reader, threshold int64) (*sectionSource, error) {
 		return nil, err
 	}
 
-	size, err := src.size()
-	if err != nil {
-		return nil, err
-	}
-
-	if size-offset <= 0 || size-offset < threshold {
-		return nil, nil
-	}
-
 	src.offset = offset
+	src.end = offset + size
 	return &src, nil
 }
 
 // syncOffset leaves the Body positioned after the last part handed out, as
-// consuming it through Read would.
+// consuming it through Read would. It must run before progress listeners see
+// the outcome, since they may seek the Body themselves.
 func (s *sectionSource) syncOffset() {
+	if s == nil {
+		return
+	}
+
 	// The upload result is already decided, so a failed seek has no effect on it.
 	_, _ = s.body.Seek(s.offset, io.SeekStart)
 }
@@ -1162,6 +1151,7 @@ func (u *multiUploader) upload(ctx context.Context, firstBuf io.Reader, firstBuf
 		append(clientOptions, loc.WrapClient())...)
 	if err != nil {
 		cleanup()
+		u.source.syncOffset()
 		freshCtx, cancel := u.freshContext(ctx)
 		defer cancel()
 		u.progressEmitter.Failed(freshCtx, err)
@@ -1211,6 +1201,7 @@ func (u *multiUploader) upload(ctx context.Context, firstBuf io.Reader, firstBuf
 	// close the channel, wait for workers and complete upload
 	close(ch)
 	u.wg.Wait()
+	u.source.syncOffset()
 	completeOut := u.complete(ctx, clientOptions...)
 
 	if err := u.geterr(); err != nil {

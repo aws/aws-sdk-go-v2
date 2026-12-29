@@ -1,0 +1,8 @@
+{
+    "id": "71261b85-f5cd-445b-b3ea-38d9cf138570",
+    "type": "bugfix",
+    "description": "Multipart uploads of an `*os.File`, `*bytes.Reader`, or `*strings.Reader` now read each part while it is being sent. Truncating a file during the upload now fails it with `io.ErrUnexpectedEOF` rather than failing at the server.",
+    "modules": [
+        "feature/s3/transfermanager"
+    ]
+}
