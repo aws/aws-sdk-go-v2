@@ -3,6 +3,7 @@ package transfermanager
 import (
 	"bytes"
 	"context"
+	"errors"
 	"io"
 	"os"
 	"path/filepath"
@@ -82,7 +83,7 @@ func TestUploadObjectSectionReader(t *testing.T) {
 			c, _, _ := s3testing.NewUploadLoggingClient(nil)
 			var parts []string
 			c.UploadPartFn = func(_ context.Context, _ *s3testing.TransferManagerLoggingClient, in *s3.UploadPartInput) (*s3.UploadPartOutput, error) {
-				if _, ok := in.Body.(*io.SectionReader); ok != tc.sections {
+				if _, ok := in.Body.(*partSection); ok != tc.sections {
 					t.Errorf("expect section reader %t, got %T", tc.sections, in.Body)
 				}
 				b, err := io.ReadAll(in.Body)
@@ -147,5 +148,42 @@ func TestUploadObjectSectionReaderGrowingFile(t *testing.T) {
 
 	if e, a := "abcdefghijklm", uploaded.String(); e != a {
 		t.Errorf("expect %q, got %q", e, a)
+	}
+}
+
+func TestUploadObjectSectionReaderTruncatedFile(t *testing.T) {
+	f := testFile(t, "abcdefgh")
+	c, invocations, _ := s3testing.NewUploadLoggingClient(nil)
+	var uploaded bytes.Buffer
+	c.UploadPartFn = func(_ context.Context, _ *s3testing.TransferManagerLoggingClient, in *s3.UploadPartInput) (*s3.UploadPartOutput, error) {
+		if aws.ToInt32(in.PartNumber) == 2 {
+			// The second part's range was handed out before the file shrank.
+			if err := f.Truncate(4); err != nil {
+				return nil, err
+			}
+		}
+		_, err := uploaded.ReadFrom(in.Body)
+		return &s3.UploadPartOutput{ETag: aws.String("etag")}, err
+	}
+
+	mgr := New(c, func(o *Options) {
+		o.PartSizeBytes = 4
+		o.MultipartUploadThreshold = 6
+		o.Concurrency = 1
+	})
+	_, err := mgr.UploadObject(context.Background(), &UploadObjectInput{
+		Bucket: aws.String("Bucket"),
+		Key:    aws.String("Key"),
+		Body:   f,
+	})
+	if !errors.Is(err, io.ErrUnexpectedEOF) {
+		t.Fatalf("expect %v, got %v (uploaded %q)", io.ErrUnexpectedEOF, err, uploaded.String())
+	}
+
+	if slices.Contains(*invocations, "CompleteMultipartUpload") {
+		t.Errorf("expect no CompleteMultipartUpload, got %v", *invocations)
+	}
+	if !slices.Contains(*invocations, "AbortMultipartUpload") {
+		t.Errorf("expect AbortMultipartUpload, got %v", *invocations)
 	}
 }

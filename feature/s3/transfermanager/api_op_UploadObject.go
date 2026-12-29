@@ -1005,9 +1005,28 @@ func (u *uploader) nextSection() (io.Reader, int, func(), error) {
 		return nil, 0, func() {}, io.EOF
 	}
 
-	r := io.NewSectionReader(u.source.body, u.source.offset, n)
+	r := &partSection{io.NewSectionReader(u.source.body, u.source.offset, n)}
 	u.source.offset += n
 	return r, int(n), func() {}, nil
+}
+
+// partSection is a part read in place from the Body. It fails a read that
+// ends before the part's range does, as happens when the file is truncated
+// while the part is in flight, so the shorter content is never uploaded.
+type partSection struct {
+	*io.SectionReader
+}
+
+func (p *partSection) Read(b []byte) (int, error) {
+	n, err := p.SectionReader.Read(b)
+	if err == io.EOF {
+		if pos, serr := p.SectionReader.Seek(0, io.SeekCurrent); serr != nil {
+			return n, serr
+		} else if pos < p.SectionReader.Size() {
+			return n, io.ErrUnexpectedEOF
+		}
+	}
+	return n, err
 }
 
 type readerAtSeeker interface {
