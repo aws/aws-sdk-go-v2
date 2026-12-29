@@ -1,0 +1,8 @@
+{
+    "id": "b91fd9bc-97b9-4711-9e7d-1e76d405afd4",
+    "type": "bugfix",
+    "description": "Reduce `UploadObject` memory use for multipart uploads of an `*os.File`, `*bytes.Reader`, or `*strings.Reader` body by reading parts directly from it instead of copying them into buffers.",
+    "modules": [
+        "feature/s3/transfermanager"
+    ]
+}

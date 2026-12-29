@@ -8,7 +8,9 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -830,6 +832,7 @@ type uploader struct {
 	partPool   bytesBufferPool
 	objectSize int64
 	remaining  io.Reader
+	source     *sectionSource
 
 	progressEmitter *singleObjectProgressEmitter
 }
@@ -851,6 +854,15 @@ func (u *uploader) upload(ctx context.Context) (*UploadObjectOutput, error) {
 			)
 		}}
 
+	source, err := newSectionSource(u.in.Body, u.options.MultipartUploadThreshold)
+	if err != nil {
+		return nil, fmt.Errorf("unable to initialize upload: %w", err)
+	}
+	if source != nil {
+		u.source = source
+		defer source.syncOffset()
+	}
+
 	r, n, cleanUp, err := u.nextReader(ctx)
 
 	if err == io.EOF {
@@ -860,8 +872,10 @@ func (u *uploader) upload(ctx context.Context) (*UploadObjectOutput, error) {
 		return nil, err
 	}
 
-	u.partPool = newDefaultSlicePool(u.options.PartSizeBytes, u.options.Concurrency+1) // only create the caching pool for multipart upload
-	defer u.partPool.Close()
+	if u.source == nil {
+		u.partPool = newDefaultSlicePool(u.options.PartSizeBytes, u.options.Concurrency+1) // only create the caching pool for multipart upload
+		defer u.partPool.Close()
+	}
 	mu := multiUploader{
 		uploader: u,
 	}
@@ -937,6 +951,10 @@ func (u *uploader) singleUpload(ctx context.Context, r io.Reader, sz int, cleanU
 
 // nextReader reads the next chunk of data from input Body
 func (u *uploader) nextReader(ctx context.Context) (io.Reader, int, func(), error) {
+	if u.source != nil {
+		return u.nextSection()
+	}
+
 	if u.remaining == nil {
 		// Read up to the threshold to decide whether to use multipart upload.
 		u.remaining = u.in.Body
@@ -974,6 +992,93 @@ func (u *uploader) nextReader(ctx context.Context) (io.Reader, int, func(), erro
 		u.partPool.Put(part)
 	}
 	return bytes.NewReader(part[0:n]), n, cleanup, err
+}
+
+func (u *uploader) nextSection() (io.Reader, int, func(), error) {
+	size, err := u.source.size()
+	if err != nil {
+		return nil, 0, func() {}, err
+	}
+
+	n := min(size-u.source.offset, u.options.PartSizeBytes)
+	if n <= 0 {
+		return nil, 0, func() {}, io.EOF
+	}
+
+	r := io.NewSectionReader(u.source.body, u.source.offset, n)
+	u.source.offset += n
+	return r, int(n), func() {}, nil
+}
+
+type readerAtSeeker interface {
+	io.ReaderAt
+	io.Seeker
+}
+
+// sectionSource is a Body whose parts are read in place instead of being
+// copied into the part pool.
+type sectionSource struct {
+	body   readerAtSeeker
+	size   func() (int64, error)
+	offset int64
+}
+
+// newSectionSource returns nil if body must be consumed through Read.
+//
+// The type switch is deliberately limited to concrete types. A caller type that
+// embeds one of them and overrides Read still satisfies io.ReaderAt, and using
+// ReadAt on it would skip the override.
+func newSectionSource(body io.Reader, threshold int64) (*sectionSource, error) {
+	var src sectionSource
+	switch r := body.(type) {
+	case *os.File:
+		info, err := r.Stat()
+		if err != nil || !info.Mode().IsRegular() {
+			return nil, nil
+		}
+
+		src.body = r
+		src.size = func() (int64, error) {
+			info, err := r.Stat()
+			if err != nil {
+				return 0, err
+			}
+
+			return info.Size(), nil
+		}
+	case *bytes.Reader:
+		src.body = r
+		src.size = func() (int64, error) { return r.Size(), nil }
+	case *strings.Reader:
+		src.body = r
+		src.size = func() (int64, error) { return r.Size(), nil }
+	default:
+		return nil, nil
+	}
+
+	offset, err := src.body.Seek(0, io.SeekCurrent)
+	if err != nil {
+		return nil, err
+	}
+
+	size, err := src.size()
+	if err != nil {
+		return nil, err
+	}
+
+	if size-offset <= 0 || size-offset < threshold {
+		return nil, nil
+	}
+
+	src.offset = offset
+	return &src, nil
+}
+
+// syncOffset leaves the Body positioned after the last part handed out, as
+// consuming it through Read would.
+func (s *sectionSource) syncOffset() {
+	// The upload result is already decided, so a failed seek has no effect on it.
+	_, _ = s.body.Seek(s.offset, io.SeekStart)
 }
 
 func (u *uploader) freshContext(ctx context.Context) (context.Context, context.CancelFunc) {
