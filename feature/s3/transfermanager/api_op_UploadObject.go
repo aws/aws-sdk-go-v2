@@ -835,8 +835,8 @@ type uploader struct {
 	// in place of the context of the upload, which may be canceled to abort it.
 	callerContext context.Context
 
-	// abortFailed reports that the parts of a failed upload were left behind.
-	abortFailed bool
+	// abortErr is set when the parts of a failed upload were left behind.
+	abortErr error
 
 	progressEmitter *singleObjectProgressEmitter
 }
@@ -1216,7 +1216,7 @@ func (u *multiUploader) fail(ctx context.Context, clientOptions ...func(*s3.Opti
 	if err != nil {
 		// Upload workers have finished; retain both failure causes.
 		u.err = errors.Join(err, u.err)
-		u.abortFailed = true
+		u.abortErr = &multipartUploadError{err: err, uploadID: aws.ToString(u.uploadID)}
 	}
 }
 

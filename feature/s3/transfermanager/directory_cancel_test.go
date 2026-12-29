@@ -277,6 +277,9 @@ func TestUploadDirectoryReportsFailedAbort(t *testing.T) {
 	if !errors.As(err, &uploadErr) || uploadErr.UploadID() != "UPLOAD-ID" {
 		t.Errorf("expect the upload ID, got %v", err)
 	}
+	if errors.Is(err, context.Canceled) {
+		t.Errorf("expect no cancellation error, got %v", err)
+	}
 }
 
 type contextListener struct {

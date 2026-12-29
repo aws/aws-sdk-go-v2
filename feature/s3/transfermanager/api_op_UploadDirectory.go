@@ -133,6 +133,8 @@ type directoryUploader struct {
 	filesFailed   atomic.Int64
 
 	err error
+	// abortErr is kept apart from err so that setErr can't overwrite it
+	abortErr error
 
 	// cancel cancels the ongoing uploads, terminated reports that it was called.
 	cancel     context.CancelFunc
@@ -202,6 +204,9 @@ func (u *directoryUploader) uploadDirectory(ctx context.Context) (*UploadDirecto
 	close(ch)
 	u.wg.Wait()
 
+	if u.abortErr != nil {
+		u.err = errors.Join(u.err, u.abortErr)
+	}
 	if u.err != nil {
 		freshCtx, cancel := u.freshContext(ctx)
 		defer cancel()
@@ -419,8 +424,8 @@ func (u *directoryUploader) uploadSingleFile(ctx, uploadCtx context.Context, dat
 		// canceled by us, this isn't a failure of its own to report
 		if u.terminated.Load() && errors.Is(err, context.Canceled) {
 			// the caller needs the upload ID to clean up the parts
-			if object.abortFailed {
-				u.joinErr(fmt.Errorf("error when aborting upload of file %s: %w", data.path, err))
+			if object.abortErr != nil {
+				u.addAbortErr(fmt.Errorf("error when aborting upload of file %s: %w", data.path, object.abortErr))
 			}
 			return
 		}
@@ -460,11 +465,11 @@ func (u *directoryUploader) setErr(err error) {
 	}
 }
 
-func (u *directoryUploader) joinErr(err error) {
+func (u *directoryUploader) addAbortErr(err error) {
 	u.mu.Lock()
 	defer u.mu.Unlock()
 
-	u.err = errors.Join(u.err, err)
+	u.abortErr = errors.Join(u.abortErr, err)
 }
 
 func (u *directoryUploader) getErr() error {
