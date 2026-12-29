@@ -46,7 +46,12 @@ func (c *blockingClient) block(ctx context.Context) error {
 
 func (c *blockingClient) fail() error {
 	<-c.inFlight
-	c.inFlight <- struct{}{}
+	// another part of the blocked transfer may already have refilled the
+	// channel, so do not wait for room
+	select {
+	case c.inFlight <- struct{}{}:
+	default:
+	}
 	return errSmallTransfer
 }
 
@@ -124,9 +129,11 @@ func TestUploadDirectoryCancelsOngoingUploadsOnFailure(t *testing.T) {
 
 			logging, calls, _ := s3testing.NewUploadLoggingClient(nil)
 			client := &blockingClient{TransferManagerLoggingClient: logging, inFlight: make(chan struct{}, 1)}
+			listener := &mockListener{}
 			mgr := New(client, func(o *Options) {
 				o.PartSizeBytes = 10
 				o.MultipartUploadThreshold = 10
+				o.ObjectProgressListeners.Register(listener)
 			})
 
 			var policy countingPolicy
@@ -146,6 +153,19 @@ func TestUploadDirectoryCancelsOngoingUploadsOnFailure(t *testing.T) {
 			}
 			if !slices.Equal(c.expectCalls, *calls) {
 				t.Errorf("expect calls %v, got %v", c.expectCalls, *calls)
+			}
+
+			var largeFailed []*ObjectTransferFailedEvent
+			for _, event := range listener.failed {
+				if in, ok := event.Input.(*UploadObjectInput); ok && aws.ToString(in.Key) == "large" {
+					largeFailed = append(largeFailed, event)
+				}
+			}
+			if len(largeFailed) != 1 {
+				t.Fatalf("expect one failed event for the canceled upload, got %d", len(largeFailed))
+			}
+			if err := largeFailed[0].Error; !errors.Is(err, context.Canceled) {
+				t.Errorf("expect failed event error %v, got %v", context.Canceled, err)
 			}
 		})
 	}
