@@ -497,3 +497,39 @@ func (m *mockGenericAPIErrorWrapper) Error() string {
 	return fmt.Sprintf("status %d: %v", m.status, m.err)
 }
 func (m *mockGenericAPIErrorWrapper) Unwrap() error { return m.err }
+
+func TestDefaultRetryables_InvalidCredentials(t *testing.T) {
+	cases := map[string]struct {
+		Err    error
+		Expect aws.Ternary
+	}{
+		"unmodeled ExpiredToken": {
+			Err:    &smithy.GenericAPIError{Code: "ExpiredToken"},
+			Expect: aws.TrueTernary,
+		},
+		"wrapped unmodeled ExpiredTokenException": {
+			Err:    fmt.Errorf("wrapped, %w", &smithy.GenericAPIError{Code: "ExpiredTokenException"}),
+			Expect: aws.TrueTernary,
+		},
+		"modeled ExpiredToken": {
+			Err:    &mockModeledAPIError{code: "ExpiredToken"},
+			Expect: aws.UnknownTernary,
+		},
+		"modeled ExpiredTokenException": {
+			Err:    &mockModeledAPIError{code: "ExpiredTokenException"},
+			Expect: aws.UnknownTernary,
+		},
+		"unmodeled InvalidToken": {
+			Err:    &smithy.GenericAPIError{Code: "InvalidToken"},
+			Expect: aws.UnknownTernary,
+		},
+	}
+
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			if e, a := c.Expect, IsErrorRetryables(DefaultRetryables).IsErrorRetryable(c.Err); e != a {
+				t.Errorf("expect %v, got %v", e, a)
+			}
+		})
+	}
+}
