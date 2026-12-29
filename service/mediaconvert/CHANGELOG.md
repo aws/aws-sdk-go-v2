@@ -1,3 +1,8 @@
+# v1.112.1 (2026-12-29)
+
+* **Dependency Update**: Update to smithy-go v1.33.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.112.0 (2026-12-28)
 
 * **Feature**: This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile.

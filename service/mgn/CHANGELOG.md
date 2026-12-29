@@ -1,3 +1,9 @@
+# v1.62.0 (2026-12-29)
+
+* **Feature**: AWS Transform for migrations now returns the Availability Zone ID of each subnet in network migration mapper segment constructs, so you can see the zone that a subnet is placed in.
+* **Dependency Update**: Update to smithy-go v1.33.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.61.4 (2026-12-28)
 
 * **Dependency Update**: Update to smithy-go v1.33.0.

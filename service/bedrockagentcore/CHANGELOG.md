@@ -1,3 +1,9 @@
+# v1.67.0 (2026-12-29)
+
+* **Feature**: Adds a completionCode parameter to CompleteResourceTokenAuth. Pass back the single-use code that is appended to the authorization redirect, so that completing a session requires having received that redirect rather than only knowing the session URI.
+* **Dependency Update**: Update to smithy-go v1.33.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.66.1 (2026-12-28)
 
 * **Dependency Update**: Update to smithy-go v1.33.0.

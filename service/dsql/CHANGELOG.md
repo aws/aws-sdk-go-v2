@@ -1,3 +1,9 @@
+# v1.29.0 (2026-12-29)
+
+* **Feature**: Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster
+* **Dependency Update**: Update to smithy-go v1.33.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.28.1 (2026-12-28)
 
 * **Dependency Update**: Update to smithy-go v1.33.0.

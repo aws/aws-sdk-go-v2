@@ -1,3 +1,9 @@
+# v1.56.0 (2026-12-29)
+
+* **Feature**: This feature adds an option to MediaPackage v2 TS origin endpoints to write the SAMPLE-AES audio setup information and transport stream timestamp in a single ID3 tag in packed audio segments
+* **Dependency Update**: Update to smithy-go v1.33.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.55.4 (2026-12-28)
 
 * **Dependency Update**: Update to smithy-go v1.33.0.

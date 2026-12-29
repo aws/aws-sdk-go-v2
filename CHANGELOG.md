@@ -1,3 +1,27 @@
+# Release (2026-12-29)
+
+## General Highlights
+* **Dependency Update**: Update to smithy-go v1.33.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2`: v1.51.4
+  * **Bug Fix**: Stop retrying `InvalidToken` errors. Retry `ExpiredTokenException` as well as `ExpiredToken`, only when the called operation does not model the error.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcore`: [v1.67.0](service/bedrockagentcore/CHANGELOG.md#v1670-2026-12-29)
+  * **Feature**: Adds a completionCode parameter to CompleteResourceTokenAuth. Pass back the single-use code that is appended to the authorization redirect, so that completing a session requires having received that redirect rather than only knowing the session URI.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol`: [v1.92.0](service/bedrockagentcorecontrol/CHANGELOG.md#v1920-2026-12-29)
+  * **Feature**: Amazon Bedrock AgentCore Gateway Lambda targets now support an optional propagatedHeadersEncoding setting which now optionally passes propagated headers and query parameters as strings to strongly typed functions.
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.227.0](service/connect/CHANGELOG.md#v12270-2026-12-29)
+  * **Feature**: Amazon Connect custom metrics can now read data from related event sources via RelatedEventSources and PrimaryEventSource in CreateMetric and UpdateMetricContent. DescribeMetric and SearchMetrics return them. GetMetricDataV2 adds SnapshotTimes to return select metrics at specific instants.
+* `github.com/aws/aws-sdk-go-v2/service/dsql`: [v1.29.0](service/dsql/CHANGELOG.md#v1290-2026-12-29)
+  * **Feature**: Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster
+* `github.com/aws/aws-sdk-go-v2/service/mediapackagev2`: [v1.56.0](service/mediapackagev2/CHANGELOG.md#v1560-2026-12-29)
+  * **Feature**: This feature adds an option to MediaPackage v2 TS origin endpoints to write the SAMPLE-AES audio setup information and transport stream timestamp in a single ID3 tag in packed audio segments
+* `github.com/aws/aws-sdk-go-v2/service/mgn`: [v1.62.0](service/mgn/CHANGELOG.md#v1620-2026-12-29)
+  * **Feature**: AWS Transform for migrations now returns the Availability Zone ID of each subnet in network migration mapper segment constructs, so you can see the zone that a subnet is placed in.
+* `github.com/aws/aws-sdk-go-v2/service/neptunegraph`: [v1.35.0](service/neptunegraph/CHANGELOG.md#v1350-2026-12-29)
+  * **Feature**: Adds support for updating replicaCount on provisioned graphs and updates validations for new fields introduced with Graph Sessions.
+
 # Release (2026-12-28)
 
 ## General Highlights

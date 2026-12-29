@@ -1,3 +1,8 @@
+# v0.6.12 (2026-12-29)
+
+* **Dependency Update**: Update to smithy-go v1.33.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v0.6.11 (2026-12-28)
 
 * **Announcement**: BREAKFIX: A download response whose Content-Range range has more than one hyphen, such as "bytes 0-5-10/100", now returns an error. It was previously parsed using only the first two numbers.

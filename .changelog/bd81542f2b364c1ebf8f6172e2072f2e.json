@@ -1,8 +1,0 @@
-{
-    "id": "bd81542f-2b36-4c1e-bf8f-6172e2072f2e",
-    "type": "feature",
-    "description": "Amazon Bedrock AgentCore Gateway Lambda targets now support an optional propagatedHeadersEncoding setting which now optionally passes propagated headers and query parameters as strings to strongly typed functions.",
-    "modules": [
-        "service/bedrockagentcorecontrol"
-    ]
-}

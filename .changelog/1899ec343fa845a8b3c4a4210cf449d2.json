@@ -1,8 +1,0 @@
-{
-    "id": "1899ec34-3fa8-45a8-b3c4-a4210cf449d2",
-    "type": "feature",
-    "description": "Amazon Connect custom metrics can now read data from related event sources via RelatedEventSources and PrimaryEventSource in CreateMetric and UpdateMetricContent. DescribeMetric and SearchMetrics return them. GetMetricDataV2 adds SnapshotTimes to return select metrics at specific instants.",
-    "modules": [
-        "service/connect"
-    ]
-}

@@ -1,3 +1,9 @@
+# v1.92.0 (2026-12-29)
+
+* **Feature**: Amazon Bedrock AgentCore Gateway Lambda targets now support an optional propagatedHeadersEncoding setting which now optionally passes propagated headers and query parameters as strings to strongly typed functions.
+* **Dependency Update**: Update to smithy-go v1.33.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.91.1 (2026-12-28)
 
 * **Dependency Update**: Update to smithy-go v1.33.0.

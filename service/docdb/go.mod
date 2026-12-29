@@ -3,11 +3,11 @@ module github.com/aws/aws-sdk-go-v2/service/docdb
 go 1.25
 
 require (
-	github.com/aws/aws-sdk-go-v2 v1.51.3
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.21
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.21
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.33
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.21
+	github.com/aws/aws-sdk-go-v2 v1.51.4
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.22
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.22
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.34
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.22
 	github.com/aws/smithy-go v1.33.1
 )
 
