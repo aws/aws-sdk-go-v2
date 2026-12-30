@@ -1,3 +1,8 @@
+# v1.228.0 (2026-12-30)
+
+* **Feature**: Amazon Connect now supports agent proficiency levels from 0 to 10. New SearchTaskTemplates API allows for users to search for task templates based on task template name, task template description, field names, and field descriptions. CreateTaskTemplate now supports tag-on-create capabilities.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.227.0 (2026-12-29)
 
 * **Feature**: Amazon Connect custom metrics can now read data from related event sources via RelatedEventSources and PrimaryEventSource in CreateMetric and UpdateMetricContent. DescribeMetric and SearchMetrics return them. GetMetricDataV2 adds SnapshotTimes to return select metrics at specific instants.

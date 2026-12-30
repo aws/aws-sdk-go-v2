@@ -1,3 +1,8 @@
+# v1.57.0 (2026-12-30)
+
+* **Feature**: This feature adds managedLogs and the S3 log encryptionKeyArn to job template monitoring configuration.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.56.5 (2026-12-29)
 
 * **Dependency Update**: Update to smithy-go v1.33.1.

@@ -1,3 +1,7 @@
+# v1.62.1 (2026-12-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.62.0 (2026-12-29)
 
 * **Feature**: AWS Transform for migrations now returns the Availability Zone ID of each subnet in network migration mapper segment constructs, so you can see the zone that a subnet is placed in.

@@ -1,3 +1,30 @@
+# Release (2026-12-30)
+
+## General Highlights
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2`: v1.51.5
+  * **Bug Fix**: Measure the adaptive retry mode's request send rate with the monotonic clock, so a step of the system clock no longer holds a client near the minimum send rate of 0.5 requests a second.
+* `github.com/aws/aws-sdk-go-v2/credentials`: [v1.22.6](credentials/CHANGELOG.md#v1226-2026-12-30)
+  * **Bug Fix**: Time out an unanswered STS, SSO, login, or container credential request after one minute when the context has no deadline, so that it no longer blocks all later credential refreshes.
+* `github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager`: [v0.6.13](feature/s3/transfermanager/CHANGELOG.md#v0613-2026-12-30)
+  * **Bug Fix**: Cancel ongoing transfers in `UploadDirectory` and `DownloadDirectory` when the failure policy returns an error.
+  * **Bug Fix**: Multipart uploads of an `*os.File` now upload the size the file had when `UploadObject` was called. Data appended during the upload is not included, rather than causing the upload to fail at the server.
+  * **Bug Fix**: Multipart uploads of an `*os.File`, `*bytes.Reader`, or `*strings.Reader` no longer advance the `Body` position while parts are being uploaded. The position is updated once the upload finishes. Use progress listeners to track an upload.
+  * **Bug Fix**: Multipart uploads of an `*os.File`, `*bytes.Reader`, or `*strings.Reader` now read each part while it is being sent. Truncating a file during the upload now fails it with `io.ErrUnexpectedEOF` rather than failing at the server.
+  * **Bug Fix**: Reduce `UploadObject` memory use for multipart uploads of an `*os.File`, `*bytes.Reader`, or `*strings.Reader` body by reading parts directly from it instead of copying them into buffers.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol`: [v1.93.0](service/bedrockagentcorecontrol/CHANGELOG.md#v1930-2026-12-30)
+  * **Feature**: Prompt Caching support for custom evaluators
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.228.0](service/connect/CHANGELOG.md#v12280-2026-12-30)
+  * **Feature**: Amazon Connect now supports agent proficiency levels from 0 to 10. New SearchTaskTemplates API allows for users to search for task templates based on task template name, task template description, field names, and field descriptions. CreateTaskTemplate now supports tag-on-create capabilities.
+* `github.com/aws/aws-sdk-go-v2/service/emrcontainers`: [v1.57.0](service/emrcontainers/CHANGELOG.md#v1570-2026-12-30)
+  * **Feature**: This feature adds managedLogs and the S3 log encryptionKeyArn to job template monitoring configuration.
+* `github.com/aws/aws-sdk-go-v2/service/s3`: [v1.119.6](service/s3/CHANGELOG.md#v11196-2026-12-30)
+  * **Bug Fix**: Wrap the context error when a wait for S3 Express credentials is canceled.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.304.0](service/sagemaker/CHANGELOG.md#v13040-2026-12-30)
+  * **Feature**: Adds the SecurityConfig parameter to CreateHub and DescribeHub to encrypt hub content with a customer managed AWS KMS key. Adds the IncludedData parameter to DescribeHubContent. Set it to MetadataOnly to retrieve metadata without decrypt permission on the key (default AllData returns full content).
+
 # Release (2026-12-29)
 
 ## General Highlights

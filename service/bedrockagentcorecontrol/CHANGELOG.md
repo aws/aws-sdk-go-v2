@@ -1,3 +1,8 @@
+# v1.93.0 (2026-12-30)
+
+* **Feature**: Prompt Caching support for custom evaluators
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.92.0 (2026-12-29)
 
 * **Feature**: Amazon Bedrock AgentCore Gateway Lambda targets now support an optional propagatedHeadersEncoding setting which now optionally passes propagated headers and query parameters as strings to strongly typed functions.

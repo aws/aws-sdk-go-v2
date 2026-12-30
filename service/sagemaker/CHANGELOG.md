@@ -1,3 +1,8 @@
+# v1.304.0 (2026-12-30)
+
+* **Feature**: Adds the SecurityConfig parameter to CreateHub and DescribeHub to encrypt hub content with a customer managed AWS KMS key. Adds the IncludedData parameter to DescribeHubContent. Set it to MetadataOnly to retrieve metadata without decrypt permission on the key (default AllData returns full content).
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.303.1 (2026-12-29)
 
 * **Dependency Update**: Update to smithy-go v1.33.1.

@@ -3,9 +3,9 @@ module github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue
 go 1.25
 
 require (
-	github.com/aws/aws-sdk-go-v2 v1.51.4
-	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.76.5
-	github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.50.5
+	github.com/aws/aws-sdk-go-v2 v1.51.5
+	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.76.6
+	github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.50.6
 )
 
 require github.com/aws/smithy-go v1.33.1

@@ -1,8 +1,0 @@
-{
-    "id": "7e3b3cfa-eb20-471f-ab75-f16d4c0bca79",
-    "type": "bugfix",
-    "description": "Multipart uploads of an `*os.File`, `*bytes.Reader`, or `*strings.Reader` no longer advance the `Body` position while parts are being uploaded. The position is updated once the upload finishes. Use progress listeners to track an upload.",
-    "modules": [
-        "feature/s3/transfermanager"
-    ]
-}

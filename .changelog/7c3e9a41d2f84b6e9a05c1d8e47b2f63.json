@@ -1,8 +1,0 @@
-{
-    "id": "7c3e9a41-d2f8-4b6e-9a05-c1d8e47b2f63",
-    "type": "bugfix",
-    "description": "Measure the adaptive retry mode's request send rate with the monotonic clock, so a step of the system clock no longer holds a client near the minimum send rate of 0.5 requests a second.",
-    "modules": [
-        "."
-    ]
-}

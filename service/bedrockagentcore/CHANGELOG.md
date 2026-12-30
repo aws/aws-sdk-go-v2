@@ -1,3 +1,7 @@
+# v1.67.1 (2026-12-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.67.0 (2026-12-29)
 
 * **Feature**: Adds a completionCode parameter to CompleteResourceTokenAuth. Pass back the single-use code that is appended to the authorization redirect, so that completing a session requires having received that redirect rather than only knowing the session URI.

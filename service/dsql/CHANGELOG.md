@@ -1,3 +1,7 @@
+# v1.29.1 (2026-12-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.29.0 (2026-12-29)
 
 * **Feature**: Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster

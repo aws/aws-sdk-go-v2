@@ -1,3 +1,7 @@
+# v1.35.1 (2026-12-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.35.0 (2026-12-29)
 
 * **Feature**: Adds support for updating replicaCount on provisioned graphs and updates validations for new fields introduced with Graph Sessions.

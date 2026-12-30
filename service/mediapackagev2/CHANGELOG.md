@@ -1,3 +1,7 @@
+# v1.56.1 (2026-12-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.56.0 (2026-12-29)
 
 * **Feature**: This feature adds an option to MediaPackage v2 TS origin endpoints to write the SAMPLE-AES audio setup information and transport stream timestamp in a single ID3 tag in packed audio segments

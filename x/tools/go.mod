@@ -3,10 +3,10 @@ module github.com/aws/aws-sdk-go-v2/x/tools
 go 1.25
 
 require (
-	github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue v1.21.35
-	github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue v1.20.35
-	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.76.5
-	github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.50.5
+	github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue v1.21.36
+	github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue v1.20.36
+	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.76.6
+	github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.50.6
 )
 
 require github.com/aws/smithy-go v1.33.1 // indirect
