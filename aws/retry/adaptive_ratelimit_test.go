@@ -245,6 +245,51 @@ func TestAdaptiveRateLimit_Update(t *testing.T) {
 	}
 }
 
+func TestAdaptiveRateLimit_SystemClockStep(t *testing.T) {
+	// A step of the system clock moves the wall reading but not the elapsed
+	// time, and must not change the rates the limiter computes.
+	base := time.Unix(1000, 0)
+	run := func(step time.Duration) (measured, fill []float64) {
+		var elapsed, wallStep time.Duration
+		sdk.NowTime = func() time.Time { return base.Add(elapsed + wallStep) }
+		defer func() { sdk.NowTime = time.Now }()
+
+		a := newAdaptiveRateLimit()
+		a.since = func(time.Time) time.Duration { return elapsed }
+		update := func(throttled bool) {
+			a.Update(throttled)
+			measured = append(measured, a.measuredTxRate)
+			fill = append(fill, a.fillRate)
+		}
+
+		// A throttle, then one request every 10 s for 100 s.
+		update(true)
+		for i := 0; i < 10; i++ {
+			elapsed += 10 * time.Second
+			update(false)
+		}
+		// The system clock steps, then 10 requests a second for 10 s.
+		wallStep = step
+		for i := 0; i < 100; i++ {
+			elapsed += 100 * time.Millisecond
+			update(false)
+		}
+		return measured, fill
+	}
+
+	expectMeasured, expectFill := run(0)
+	for _, step := range []time.Duration{-30 * time.Second, 30 * time.Second} {
+		measured, fill := run(step)
+		for i := range expectFill {
+			if !floatEqual(expectMeasured[i], measured[i]) || !floatEqual(expectFill[i], fill[i]) {
+				t.Errorf("system clock stepped %v: update %d measured rate %v fill rate %v, expect %v and %v as with no step",
+					step, i, measured[i], fill[i], expectMeasured[i], expectFill[i])
+				break
+			}
+		}
+	}
+}
+
 func TestSecondsFloat64(t *testing.T) {
 	actual := secondsFloat64(5 * time.Second)
 	if e, a := 5.0, actual; e != a {
