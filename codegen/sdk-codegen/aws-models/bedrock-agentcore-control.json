@@ -2948,6 +2948,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p> Additional model-specific request fields to customize model behavior beyond the standard inference configuration. </p>"
                     }
+                },
+                "promptCachingConfig": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PromptCachingConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p> The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>. </p>"
+                    }
                 }
             },
             "traits": {
@@ -16994,7 +17000,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Returns the account's service-defined default Agent Insight Store. The\nlogical default exists for every enrolled account; its backing state may be\ninitialized on first access.",
+                "smithy.api#documentation": "<p>Gets the default Agent Insight Store for your account. AgentCore provides one Agent Insight Store for each account, so you don't create it yourself.</p>",
                 "smithy.api#http": {
                     "method": "GET",
                     "uri": "/agent-insight-stores/{agentInsightStoreId}"
@@ -25610,7 +25616,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Lists the account's service-defined default Agent Insight Store. The\nsingleton backing state may be initialized on first access.",
+                "smithy.api#documentation": "<p>Lists the Agent Insight Stores in your account. Each account has one default Agent Insight Store, so the response contains at most one store.</p>",
                 "smithy.api#http": {
                     "method": "POST",
                     "uri": "/agent-insight-stores"
@@ -29555,7 +29561,7 @@
                 "disableMcpListToolsPagination": {
                     "target": "smithy.api#Boolean",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to <code>false</code> or omitted, the gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html\">UpdateGateway</a>.</p>"
+                        "smithy.api#documentation": "<p>Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>, the gateway returns the complete list of tools (up to 200) in a single response without a pagination cursor. When set to <code>false</code> or omitted, the gateway returns tools in paginated responses. To set this value to <code>true</code>, the account must be allowlisted. The <code>tools/list</code> request with pagination disabled fails if the gateway has more than 200 tools. For information about changing this value on an existing gateway, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html\">UpdateGateway</a>.</p>"
                     }
                 },
                 "listingFailureMode": {
@@ -32051,6 +32057,12 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#ReasoningConfiguration",
                     "traits": {
                         "smithy.api#documentation": "<p> The reasoning configuration for reasoning models. Non-reasoning models ignore this configuration. </p>"
+                    }
+                },
+                "promptCachingConfig": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PromptCachingConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p> The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>. </p>"
                     }
                 }
             },
@@ -34615,6 +34627,44 @@
                     "max": 30000
                 },
                 "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PromptCachingConfiguration": {
+            "type": "structure",
+            "members": {
+                "mode": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PromptCachingMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p> The prompt caching mode for the evaluator's model calls. Valid values are:</p> <ul> <li> <p> <code>MODEL_DEFAULT</code> – The service doesn't add cache points, and the model's own caching behavior applies.</p> </li> <li> <p> <code>SERVICE_MANAGED</code> – The service manages prompt caching for the evaluator's model calls.</p> </li> <li> <p> <code>DISABLED</code> – The service turns off prompt caching for models that support it.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p> This configuration controls how prompt caching applies to an evaluator's model calls. </p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PromptCachingMode": {
+            "type": "enum",
+            "members": {
+                "MODEL_DEFAULT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MODEL_DEFAULT"
+                    }
+                },
+                "SERVICE_MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SERVICE_MANAGED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
             }
         },
         "com.amazonaws.bedrockagentcorecontrol#PropagatedHeadersEncoding": {
@@ -39379,7 +39429,7 @@
                 "refreshBeforeExpirySeconds": {
                     "target": "com.amazonaws.bedrockagentcorecontrol#RefreshBeforeExpirySeconds",
                     "traits": {
-                        "smithy.api#documentation": "<p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>",
+                        "smithy.api#documentation": "<p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token.</p>",
                         "smithy.api#required": {}
                     }
                 }
