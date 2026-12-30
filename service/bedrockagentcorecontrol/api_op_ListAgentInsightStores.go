@@ -11,8 +11,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Lists the account's service-defined default Agent Insight Store. The singleton
-// backing state may be initialized on first access.
+// Lists the Agent Insight Stores in your account. Each account has one default
+// Agent Insight Store, so the response contains at most one store.
 func (c *Client) ListAgentInsightStores(ctx context.Context, params *ListAgentInsightStoresInput, optFns ...func(*Options)) (*ListAgentInsightStoresOutput, error) {
 	if params == nil {
 		params = &ListAgentInsightStoresInput{}

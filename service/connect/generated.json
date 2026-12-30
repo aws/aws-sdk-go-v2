@@ -313,6 +313,7 @@
         "api_op_SearchRoutingProfiles.go",
         "api_op_SearchRules.go",
         "api_op_SearchSecurityProfiles.go",
+        "api_op_SearchTaskTemplates.go",
         "api_op_SearchTestCases.go",
         "api_op_SearchUserHierarchyGroups.go",
         "api_op_SearchUsers.go",

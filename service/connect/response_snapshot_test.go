@@ -6132,6 +6132,9 @@ func TestCheckResponseSnapshot_CreateTaskTemplate(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -27755,6 +27758,217 @@ func TestCheckResponseSnapshot_SearchSecurityProfiles(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_SearchTaskTemplates(t *testing.T) {
+	want := &SearchTaskTemplatesOutput{
+		TaskTemplates: []types.TaskTemplateSearchSummary{
+			{
+				Id:               ptr.String("__Id__"),
+				Arn:              ptr.String("__Arn__"),
+				InstanceId:       ptr.String("__InstanceId__"),
+				Name:             ptr.String("__Name__"),
+				Description:      ptr.String("__Description__"),
+				Status:           types.TaskTemplateStatus("ACTIVE"),
+				ContactFlowId:    ptr.String("__ContactFlowId__"),
+				SelfAssignFlowId: ptr.String("__SelfAssignFlowId__"),
+				Fields: []types.TaskTemplateField{
+					{
+						Id: &types.TaskTemplateFieldIdentifier{
+							Name: ptr.String("__Name__"),
+						},
+						Description: ptr.String("__Description__"),
+						Type:        types.TaskTemplateFieldType("NAME"),
+						SingleSelectOptions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Id: &types.TaskTemplateFieldIdentifier{
+							Name: ptr.String("__Name__"),
+						},
+						Description: ptr.String("__Description__"),
+						Type:        types.TaskTemplateFieldType("NAME"),
+						SingleSelectOptions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:               ptr.String("__Id__"),
+				Arn:              ptr.String("__Arn__"),
+				InstanceId:       ptr.String("__InstanceId__"),
+				Name:             ptr.String("__Name__"),
+				Description:      ptr.String("__Description__"),
+				Status:           types.TaskTemplateStatus("ACTIVE"),
+				ContactFlowId:    ptr.String("__ContactFlowId__"),
+				SelfAssignFlowId: ptr.String("__SelfAssignFlowId__"),
+				Fields: []types.TaskTemplateField{
+					{
+						Id: &types.TaskTemplateFieldIdentifier{
+							Name: ptr.String("__Name__"),
+						},
+						Description: ptr.String("__Description__"),
+						Type:        types.TaskTemplateFieldType("NAME"),
+						SingleSelectOptions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Id: &types.TaskTemplateFieldIdentifier{
+							Name: ptr.String("__Name__"),
+						},
+						Description: ptr.String("__Description__"),
+						Type:        types.TaskTemplateFieldType("NAME"),
+						SingleSelectOptions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken:             ptr.String("__NextToken__"),
+		ApproximateTotalCount: ptr.Int64(1),
+	}
+	status, header, body, err := serdeRespReadSnapshot("SearchTaskTemplates.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SearchTaskTemplates(context.Background(), &SearchTaskTemplatesInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+		SearchFilter: &types.TaskTemplateSearchFilter{
+			AttributeFilter: &types.ControlPlaneAttributeFilter{
+				OrConditions: []types.CommonAttributeAndCondition{
+					{
+						TagConditions: []types.TagCondition{
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+						},
+					},
+					{
+						TagConditions: []types.TagCondition{
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+						},
+					},
+				},
+				AndCondition: &types.CommonAttributeAndCondition{
+					TagConditions: []types.TagCondition{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+				},
+				TagCondition: &types.TagCondition{
+					TagKey:   ptr.String("__TagKey__"),
+					TagValue: ptr.String("__TagValue__"),
+				},
+			},
+			TaskTemplateAttributeFilter: &types.TaskTemplateAttributeFilter{
+				OrConditions: []types.TaskTemplateAttributeAndCondition{
+					{
+						TagConditions: []types.TagCondition{
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+						},
+					},
+					{
+						TagConditions: []types.TagCondition{
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+						},
+					},
+				},
+				AndCondition: &types.TaskTemplateAttributeAndCondition{
+					TagConditions: []types.TagCondition{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+				},
+				TagCondition: &types.TagCondition{
+					TagKey:   ptr.String("__TagKey__"),
+					TagValue: ptr.String("__TagValue__"),
+				},
+			},
+		},
+		SearchCriteria: &types.TaskTemplateSearchCriteria{
+			OrConditions: []types.TaskTemplateSearchCriteria{
+				{},
+				{},
+			},
+			AndConditions: []types.TaskTemplateSearchCriteria{
+				{},
+				{},
+			},
+			StringCondition: &types.StringCondition{
+				FieldName:      ptr.String("__FieldName__"),
+				Value:          ptr.String("__Value__"),
+				ComparisonType: types.StringComparisonType("STARTS_WITH"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SearchTaskTemplates.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_SearchTestCases(t *testing.T) {
 	want := &SearchTestCasesOutput{
 		TestCases: []types.TestCase{
@@ -37164,6 +37378,9 @@ func TestCheckResponseSnapshot_Error_PropertyValidationException(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

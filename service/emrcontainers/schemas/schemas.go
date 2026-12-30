@@ -134,9 +134,9 @@ var eBw5g,
 	elvAg, eXahC, eHTxu,
 	eDfp4, eaJZA, eZkCX,
 	e8Si3,
-	ecJWt, eNnBD, eLWqs, eiIJu,
+	ecJWt, eNnBD, eLWqs, eiIJu, eDhup,
 	eztdy,
-	ePGH9, eo3ht,
+	ePGH9, eo3ht, eVZKf,
 	eDmqh, epG36, env4c,
 	e1Q3p,
 	eTMv8,
@@ -574,8 +574,8 @@ var mS7Ip = l(&sZ0P7, &sKwr9)
 var mt5pA = l(&sGKD8, &sGEYk, &sB8Pz, &s0mh8, &swpsD)
 var mlvAg = l(&sXahC, &sHTxu)
 var mDfp4 = l(&saJZA, &sZkCX)
-var mcJWt = l(&sNnBD, &sLWqs, &siIJu)
-var mPGH9 = l(&so3ht)
+var mcJWt = l(&sNnBD, &sLWqs, &siIJu, &sDhup)
+var mPGH9 = l(&so3ht, &sVZKf)
 var mDmqh = l(&spG36, &snv4c)
 var mE9qX = l(&sue9j)
 var mvunP = l(&szfzD)
@@ -906,9 +906,11 @@ var scJWt = s(&icJWt, &mcJWt, nil, kT, &ecJWt)
 var sNnBD = f("persistentAppUI", &iXgH1, nil, nil, ks, &eNnBD)
 var sLWqs = f("cloudWatchMonitoringConfiguration", &ilvAg, &mlvAg, nil, kT, &eLWqs)
 var siIJu = f("s3MonitoringConfiguration", &iPGH9, &mPGH9, nil, kT, &eiIJu)
+var sDhup = f("managedLogs", &iS7Ip, &mS7Ip, nil, kT, &eDhup)
 var sztdy = s(&iztdy, nil, nil, ks, &eztdy)
 var sPGH9 = s(&iPGH9, &mPGH9, nil, kT, &ePGH9)
 var so3ht = f("logUri", &iYbkE, nil, nil, ks, &eo3ht)
+var sVZKf = f("encryptionKeyArn", &iNyb9, nil, nil, ks, &eVZKf)
 var sDmqh = s(&iDmqh, &mDmqh, nil, ke, &eDmqh)
 var spG36 = f("ENABLED", &pUnit, nil, nil, kT, &epG36)
 var snv4c = f("DISABLED", &pUnit, nil, nil, kT, &env4c)
@@ -1549,11 +1551,13 @@ var ParametricMonitoringConfiguration = &scJWt
 var ParametricMonitoringConfiguration_persistentAppUI = &sNnBD
 var ParametricMonitoringConfiguration_cloudWatchMonitoringConfiguration = &sLWqs
 var ParametricMonitoringConfiguration_s3MonitoringConfiguration = &siIJu
+var ParametricMonitoringConfiguration_managedLogs = &sDhup
 
 var _ParametricReleaseLabel = &sztdy
 
 var ParametricS3MonitoringConfiguration = &sPGH9
 var ParametricS3MonitoringConfiguration_logUri = &so3ht
+var ParametricS3MonitoringConfiguration_encryptionKeyArn = &sVZKf
 
 var PersistentAppUI = &sDmqh
 var PersistentAppUI_ENABLED = &spG36

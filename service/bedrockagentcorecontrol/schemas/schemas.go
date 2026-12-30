@@ -311,7 +311,7 @@ var e6Z7Q,
 	eFw9d, ebZyo,
 	eBy84, eRK74, e1bVf, eVvtY, eHZ2K,
 	efLbt,
-	eRIdC, eJr28, ezG4v, eqgZU,
+	eRIdC, eJr28, ezG4v, eqgZU, e0xYy,
 	eaOVx,
 	exoWZ,
 	eR4Pk, ewC7I,
@@ -950,7 +950,7 @@ var e6Z7Q,
 	eeLsn, erNNJ, e1PrY, eVotI, eHDu4, e9m0y, eiK5U, eTOK5, evpoN, eDIEY, emlC3, evzvN,
 	eAO8Y, eq37S,
 	eeYG3, exis6, etXOT,
-	eq3Y8, egWf3, eO2pp, eBEjq, e3Pzq, eBgvy,
+	eq3Y8, egWf3, eO2pp, eBEjq, e3Pzq, eBgvy, eJKo6,
 	exe8z, epU0u, eWofk,
 	eEDWB, espVR,
 	epSXn,
@@ -1051,6 +1051,8 @@ var e6Z7Q,
 	eg4wW, e5EpT,
 	eWNx0, eGO9P, eHpep,
 	ec24Y,
+	ejkCk, eRfBP,
+	efPCN, e0vCT, eMfMO, eA34m,
 	ekpLc, e6K1Z, eCmLe,
 	eappz, edIA5, eM9vW, eBbSG,
 	eDMMn, eQ2Jt, eXYYh, e8M4J, evXR6,
@@ -2707,6 +2709,8 @@ var iZvsr = n("PrivateKeyJwtConfig")
 var ig4wW = n("PrivateKeySource")
 var iWNx0 = n("PrivilegeMode")
 var ic24Y = n("Prompt")
+var ijkCk = n("PromptCachingConfiguration")
+var ifPCN = n("PromptCachingMode")
 var ikpLc = n("PropagatedHeadersEncoding")
 var iappz = n("ProtocolConfiguration")
 var iDMMn = n("Provider")
@@ -3988,7 +3992,7 @@ var mjQEy = l(&sYM5V, &s1lAg)
 var ma6cs = l(&sZ7H7)
 var mFw9d = l(&sbZyo)
 var mBy84 = l(&sRK74, &s1bVf, &sVvtY, &sHZ2K)
-var mRIdC = l(&sJr28, &szG4v, &sqgZU)
+var mRIdC = l(&sJr28, &szG4v, &sqgZU, &s0xYy)
 var mR4Pk = l(&swC7I)
 var mSA14 = l(&sE1Pq, &srAAW)
 var mGsg4 = l(&sAViL, &sOVjh)
@@ -4432,7 +4436,7 @@ var mCHqI = l(&staDx, &saYO4, &slcvi, &seFPC, &sczao, &scRqX, &sScHb)
 var meLsn = lh(&heLsn, &srNNJ, &s1PrY, &sVotI, &sHDu4, &s9m0y, &siK5U, &sTOK5, &svpoN, &sDIEY, &smlC3, &svzvN)
 var mAO8Y = l(&sq37S)
 var meYG3 = l(&sxis6, &stXOT)
-var mq3Y8 = l(&sgWf3, &sO2pp, &sBEjq, &s3Pzq, &sBgvy)
+var mq3Y8 = l(&sgWf3, &sO2pp, &sBEjq, &s3Pzq, &sBgvy, &sJKo6)
 var mxe8z = l(&spU0u, &sWofk)
 var mEDWB = l(&sspVR)
 var mDs9a = l(&sktOE)
@@ -4504,6 +4508,8 @@ var m4B5v = l(&s24IV)
 var mZvsr = l(&sXaRm, &szCCk, &sM6Tz, &s9DYR)
 var mg4wW = l(&s5EpT)
 var mWNx0 = l(&sGO9P, &sHpep)
+var mjkCk = l(&sRfBP)
+var mfPCN = l(&s0vCT, &sMfMO, &sA34m)
 var mkpLc = l(&s6K1Z, &sCmLe)
 var mappz = l(&sdIA5, &sM9vW, &sBbSG)
 var mDMMn = l(&sQ2Jt, &sXYYh, &s8M4J, &svXR6)
@@ -5880,6 +5886,7 @@ var sRIdC = s(&iRIdC, &mRIdC, nil, kT, &eRIdC)
 var sJr28 = f("modelId", &iA2tj, nil, nil, ks, &eJr28)
 var szG4v = f("inferenceConfig", &iGFDb, &mGFDb, nil, kT, &ezG4v)
 var sqgZU = f("additionalModelRequestFields", &imVfQ, nil, nil, kd, &eqgZU)
+var s0xYy = f("promptCachingConfig", &ijkCk, &mjkCk, nil, kT, &e0xYy)
 var saOVx = s(&iaOVx, nil, nil, ks, &eaOVx)
 var sxoWZ = s(&ixoWZ, nil, nil, ks, &exoWZ)
 var sR4Pk = s(&iR4Pk, &mR4Pk, nil, kL, &eR4Pk)
@@ -7790,6 +7797,7 @@ var sO2pp = f("maxOutputTokens", &pInteger, nil, nil, ki, &eO2pp)
 var sBEjq = f("temperature", &pFloat, nil, nil, kf, &eBEjq)
 var s3Pzq = f("topP", &pFloat, nil, nil, kf, &e3Pzq)
 var sBgvy = f("reasoning", &iDpqL, &mDpqL, nil, kT, &eBgvy)
+var sJKo6 = f("promptCachingConfig", &ijkCk, &mjkCk, nil, kT, &eJKo6)
 var sxe8z = s(&ixe8z, &mxe8z, nil, ke, &exe8z)
 var spU0u = f("LINUX_X86_64", &pUnit, nil, nil, kT, &epU0u)
 var sWofk = f("LINUX_ARM64", &pUnit, nil, nil, kT, &eWofk)
@@ -8139,6 +8147,12 @@ var sWNx0 = s(&iWNx0, &mWNx0, nil, ke, &eWNx0)
 var sGO9P = f("STANDARD", &pUnit, nil, nil, kT, &eGO9P)
 var sHpep = f("PRIVILEGED", &pUnit, nil, nil, kT, &eHpep)
 var sc24Y = s(&ic24Y, nil, &t178, ks, &ec24Y)
+var sjkCk = s(&ijkCk, &mjkCk, nil, kT, &ejkCk)
+var sRfBP = f("mode", &ifPCN, &mfPCN, nil, ke, &eRfBP)
+var sfPCN = s(&ifPCN, &mfPCN, nil, ke, &efPCN)
+var s0vCT = f("MODEL_DEFAULT", &pUnit, nil, nil, kT, &e0vCT)
+var sMfMO = f("SERVICE_MANAGED", &pUnit, nil, nil, kT, &eMfMO)
+var sA34m = f("DISABLED", &pUnit, nil, nil, kT, &eA34m)
 var skpLc = s(&ikpLc, &mkpLc, nil, ke, &ekpLc)
 var s6K1Z = f("JSON_NESTED", &pUnit, nil, nil, kT, &e6K1Z)
 var sCmLe = f("JSON_STRING", &pUnit, nil, nil, kT, &eCmLe)
@@ -11624,6 +11638,7 @@ var BedrockEvaluatorModelConfig = &sRIdC
 var BedrockEvaluatorModelConfig_modelId = &sJr28
 var BedrockEvaluatorModelConfig_inferenceConfig = &szG4v
 var BedrockEvaluatorModelConfig_additionalModelRequestFields = &sqgZU
+var BedrockEvaluatorModelConfig_promptCachingConfig = &s0xYy
 
 var _BranchName = &saOVx
 
@@ -14173,6 +14188,7 @@ var OpenResponsesEvaluatorModelConfig_maxOutputTokens = &sO2pp
 var OpenResponsesEvaluatorModelConfig_temperature = &sBEjq
 var OpenResponsesEvaluatorModelConfig_topP = &s3Pzq
 var OpenResponsesEvaluatorModelConfig_reasoning = &sBgvy
+var OpenResponsesEvaluatorModelConfig_promptCachingConfig = &sJKo6
 
 var OperatingSystem = &sxe8z
 var OperatingSystem_LINUX_X86_64 = &spU0u
@@ -14622,6 +14638,14 @@ var PrivilegeMode_STANDARD = &sGO9P
 var PrivilegeMode_PRIVILEGED = &sHpep
 
 var _Prompt = &sc24Y
+
+var PromptCachingConfiguration = &sjkCk
+var PromptCachingConfiguration_mode = &sRfBP
+
+var PromptCachingMode = &sfPCN
+var PromptCachingMode_MODEL_DEFAULT = &s0vCT
+var PromptCachingMode_SERVICE_MANAGED = &sMfMO
+var PromptCachingMode_DISABLED = &sA34m
 
 var PropagatedHeadersEncoding = &skpLc
 var PropagatedHeadersEncoding_JSON_NESTED = &s6K1Z

@@ -2419,6 +2419,27 @@ func (PrivilegeMode) Values() []PrivilegeMode {
 	}
 }
 
+type PromptCachingMode string
+
+// Enum values for PromptCachingMode
+const (
+	PromptCachingModeModelDefault   PromptCachingMode = "MODEL_DEFAULT"
+	PromptCachingModeServiceManaged PromptCachingMode = "SERVICE_MANAGED"
+	PromptCachingModeDisabled       PromptCachingMode = "DISABLED"
+)
+
+// Values returns all known values for PromptCachingMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PromptCachingMode) Values() []PromptCachingMode {
+	return []PromptCachingMode{
+		"MODEL_DEFAULT",
+		"SERVICE_MANAGED",
+		"DISABLED",
+	}
+}
+
 type PropagatedHeadersEncoding string
 
 // Enum values for PropagatedHeadersEncoding

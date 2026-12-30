@@ -1,0 +1,8 @@
+{
+    "id": "1377f977-056d-40eb-afee-782313f91b36",
+    "type": "feature",
+    "description": "Prompt Caching support for custom evaluators",
+    "modules": [
+        "service/bedrockagentcorecontrol"
+    ]
+}

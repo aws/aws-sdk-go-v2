@@ -47,6 +47,12 @@ type CreateHubInput struct {
 	// The Amazon S3 storage configuration for the hub.
 	S3StorageConfig *types.HubS3StorageConfig
 
+	// The security configuration for the hub, including the customer managed key that
+	// encrypts hub content. If you don't specify a customer managed key, an Amazon Web
+	// Services owned key encrypts hub content. You can't add, change, or remove the
+	// key after you create the hub.
+	SecurityConfig *types.HubSecurityConfig
+
 	// Any tags to associate with the hub.
 	Tags []types.Tag
 
@@ -75,6 +81,11 @@ func (v *CreateHubInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.S3StorageConfig != nil {
 		s.WriteStruct(schemas.CreateHubRequest_S3StorageConfig)
 		v.S3StorageConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SecurityConfig != nil {
+		s.WriteStruct(schemas.CreateHubRequest_SecurityConfig)
+		v.SecurityConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.Tags != nil {

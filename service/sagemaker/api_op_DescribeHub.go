@@ -97,6 +97,11 @@ type DescribeHubOutput struct {
 	// The Amazon S3 storage configuration for the hub.
 	S3StorageConfig *types.HubS3StorageConfig
 
+	// The security configuration used to protect hub content, including the customer
+	// managed key that encrypts it. If the hub uses an Amazon Web Services owned key,
+	// the response doesn't include SecurityConfig .
+	SecurityConfig *types.HubSecurityConfig
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -152,6 +157,11 @@ func (v *DescribeHubOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.S3StorageConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.SecurityConfig != nil {
+		s.WriteStruct(schemas.DescribeHubResponse_SecurityConfig)
+		v.SecurityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *DescribeHubOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeHubResponse, func(s *smithy.Schema) error {
@@ -195,6 +205,9 @@ func (v *DescribeHubOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DescribeHubResponse_S3StorageConfig:
 			v.S3StorageConfig = &types.HubS3StorageConfig{}
 			return v.S3StorageConfig.Deserialize(d)
+		case schemas.DescribeHubResponse_SecurityConfig:
+			v.SecurityConfig = &types.HubSecurityConfig{}
+			return v.SecurityConfig.Deserialize(d)
 		}
 		return nil
 	})

@@ -1727,6 +1727,10 @@ type BedrockEvaluatorModelConfig struct {
 	// evaluation, including temperature, token limits, and sampling settings.
 	InferenceConfig *InferenceConfiguration
 
+	//  The prompt caching configuration for the evaluator's model calls. If you don't
+	// specify this configuration, the default mode is MODEL_DEFAULT .
+	PromptCachingConfig *PromptCachingConfiguration
+
 	noSmithyDocumentSerde
 }
 
@@ -1748,6 +1752,11 @@ func (v *BedrockEvaluatorModelConfig) SerializeMembers(s smithy.ShapeSerializer)
 	if v.ModelId != nil {
 		s.WriteString(schemas.BedrockEvaluatorModelConfig_modelId, *v.ModelId)
 	}
+	if v.PromptCachingConfig != nil {
+		s.WriteStruct(schemas.BedrockEvaluatorModelConfig_promptCachingConfig)
+		v.PromptCachingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *BedrockEvaluatorModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BedrockEvaluatorModelConfig, func(s *smithy.Schema) error {
@@ -1767,6 +1776,9 @@ func (v *BedrockEvaluatorModelConfig) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.BedrockEvaluatorModelConfig_modelId:
 			v.ModelId = new(string)
 			return d.ReadString(schemas.BedrockEvaluatorModelConfig_modelId, v.ModelId)
+		case schemas.BedrockEvaluatorModelConfig_promptCachingConfig:
+			v.PromptCachingConfig = &PromptCachingConfiguration{}
+			return v.PromptCachingConfig.Deserialize(d)
 		}
 		return nil
 	})
@@ -15100,9 +15112,12 @@ type MCPGatewayConfiguration struct {
 
 	// Specifies whether the gateway disables pagination for the Model Context
 	// Protocol (MCP) tools/list operation. When set to true , the gateway returns the
-	// complete list of tools in a single response without a pagination cursor. When
-	// set to false or omitted, the gateway returns tools in paginated responses. For
-	// information about changing this value on an existing gateway, see [UpdateGateway].
+	// complete list of tools (up to 200) in a single response without a pagination
+	// cursor. When set to false or omitted, the gateway returns tools in paginated
+	// responses. To set this value to true , the account must be allowlisted. The
+	// tools/list request with pagination disabled fails if the gateway has more than
+	// 200 tools. For information about changing this value on an existing gateway, see
+	// [UpdateGateway].
 	//
 	// [UpdateGateway]: https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html
 	DisableMcpListToolsPagination *bool
@@ -18003,6 +18018,10 @@ type OpenResponsesEvaluatorModelConfig struct {
 	// visible output and reasoning tokens.
 	MaxOutputTokens *int32
 
+	//  The prompt caching configuration for the evaluator's model calls. If you don't
+	// specify this configuration, the default mode is MODEL_DEFAULT .
+	PromptCachingConfig *PromptCachingConfiguration
+
 	//  The reasoning configuration for reasoning models. Non-reasoning models ignore
 	// this configuration.
 	Reasoning *ReasoningConfiguration
@@ -18031,6 +18050,11 @@ func (v *OpenResponsesEvaluatorModelConfig) SerializeMembers(s smithy.ShapeSeria
 	if v.ModelId != nil {
 		s.WriteString(schemas.OpenResponsesEvaluatorModelConfig_modelId, *v.ModelId)
 	}
+	if v.PromptCachingConfig != nil {
+		s.WriteStruct(schemas.OpenResponsesEvaluatorModelConfig_promptCachingConfig)
+		v.PromptCachingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Reasoning != nil {
 		s.WriteStruct(schemas.OpenResponsesEvaluatorModelConfig_reasoning)
 		v.Reasoning.SerializeMembers(s)
@@ -18052,6 +18076,9 @@ func (v *OpenResponsesEvaluatorModelConfig) Deserialize(d smithy.ShapeDeserializ
 		case schemas.OpenResponsesEvaluatorModelConfig_modelId:
 			v.ModelId = new(string)
 			return d.ReadString(schemas.OpenResponsesEvaluatorModelConfig_modelId, v.ModelId)
+		case schemas.OpenResponsesEvaluatorModelConfig_promptCachingConfig:
+			v.PromptCachingConfig = &PromptCachingConfiguration{}
+			return v.PromptCachingConfig.Deserialize(d)
 		case schemas.OpenResponsesEvaluatorModelConfig_reasoning:
 			v.Reasoning = &ReasoningConfiguration{}
 			return v.Reasoning.Deserialize(d)
@@ -20707,6 +20734,53 @@ func (v *PrivateKeySourceMemberKmsKeySource) Serialize(s smithy.ShapeSerializer)
 }
 func (v *PrivateKeySourceMemberKmsKeySource) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
+}
+
+//	This configuration controls how prompt caching applies to an evaluator's model
+//
+// calls.
+type PromptCachingConfiguration struct {
+
+	//  The prompt caching mode for the evaluator's model calls. Valid values are:
+	//
+	//   - MODEL_DEFAULT – The service doesn't add cache points, and the model's own
+	//   caching behavior applies.
+	//
+	//   - SERVICE_MANAGED – The service manages prompt caching for the evaluator's
+	//   model calls.
+	//
+	//   - DISABLED – The service turns off prompt caching for models that support it.
+	//
+	// This member is required.
+	Mode PromptCachingMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *PromptCachingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PromptCachingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PromptCachingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.PromptCachingConfiguration_mode, string(v.Mode))
+	}
+}
+func (v *PromptCachingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PromptCachingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PromptCachingConfiguration_mode:
+			var ev string
+			if err := d.ReadString(schemas.PromptCachingConfiguration_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = PromptCachingMode(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The protocol configuration for an agent runtime. This structure defines how the
@@ -25178,7 +25252,7 @@ type TokenRefreshConfigType struct {
 	// Identity attempts to obtain a new access token. When the remaining lifetime of a
 	// stored access token is at or below this value, AgentCore Identity no longer
 	// returns the stored access token from the token vault. Instead, AgentCore
-	// Identity attempts to obtain a new access token. Valid values are 0 to 3600.
+	// Identity attempts to obtain a new access token.
 	//
 	// This member is required.
 	RefreshBeforeExpirySeconds *int32

@@ -21254,6 +21254,111 @@ func TestUpdateResponseSnapshot_SearchSecurityProfiles(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_SearchTaskTemplates(t *testing.T) {
+	want := &SearchTaskTemplatesOutput{
+		TaskTemplates: []types.TaskTemplateSearchSummary{
+			{
+				Id:               ptr.String("__Id__"),
+				Arn:              ptr.String("__Arn__"),
+				InstanceId:       ptr.String("__InstanceId__"),
+				Name:             ptr.String("__Name__"),
+				Description:      ptr.String("__Description__"),
+				Status:           types.TaskTemplateStatus("ACTIVE"),
+				ContactFlowId:    ptr.String("__ContactFlowId__"),
+				SelfAssignFlowId: ptr.String("__SelfAssignFlowId__"),
+				Fields: []types.TaskTemplateField{
+					{
+						Id: &types.TaskTemplateFieldIdentifier{
+							Name: ptr.String("__Name__"),
+						},
+						Description: ptr.String("__Description__"),
+						Type:        types.TaskTemplateFieldType("NAME"),
+						SingleSelectOptions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Id: &types.TaskTemplateFieldIdentifier{
+							Name: ptr.String("__Name__"),
+						},
+						Description: ptr.String("__Description__"),
+						Type:        types.TaskTemplateFieldType("NAME"),
+						SingleSelectOptions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:               ptr.String("__Id__"),
+				Arn:              ptr.String("__Arn__"),
+				InstanceId:       ptr.String("__InstanceId__"),
+				Name:             ptr.String("__Name__"),
+				Description:      ptr.String("__Description__"),
+				Status:           types.TaskTemplateStatus("ACTIVE"),
+				ContactFlowId:    ptr.String("__ContactFlowId__"),
+				SelfAssignFlowId: ptr.String("__SelfAssignFlowId__"),
+				Fields: []types.TaskTemplateField{
+					{
+						Id: &types.TaskTemplateFieldIdentifier{
+							Name: ptr.String("__Name__"),
+						},
+						Description: ptr.String("__Description__"),
+						Type:        types.TaskTemplateFieldType("NAME"),
+						SingleSelectOptions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Id: &types.TaskTemplateFieldIdentifier{
+							Name: ptr.String("__Name__"),
+						},
+						Description: ptr.String("__Description__"),
+						Type:        types.TaskTemplateFieldType("NAME"),
+						SingleSelectOptions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken:             ptr.String("__NextToken__"),
+		ApproximateTotalCount: ptr.Int64(1),
+	}
+	proto := restjson1.New(schemas.AmazonConnectService)
+	opSchema := smithy.NewOperationSchema(schemas.SearchTaskTemplates, schemas.SearchTaskTemplatesResponse, schemas.SearchTaskTemplatesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("SearchTaskTemplates.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_SearchTestCases(t *testing.T) {
 	want := &SearchTestCasesOutput{
 		TestCases: []types.TestCase{

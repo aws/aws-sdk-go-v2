@@ -4796,6 +4796,9 @@ func TestCheckResponseSnapshot_CreateHub(t *testing.T) {
 		S3StorageConfig: &types.HubS3StorageConfig{
 			S3OutputPath: ptr.String("__S3OutputPath__"),
 		},
+		SecurityConfig: &types.HubSecurityConfig{
+			KmsKeyId: ptr.String("__KmsKeyId__"),
+		},
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -18054,6 +18057,9 @@ func TestCheckResponseSnapshot_DescribeHub(t *testing.T) {
 		S3StorageConfig: &types.HubS3StorageConfig{
 			S3OutputPath: ptr.String("__S3OutputPath__"),
 		},
+		SecurityConfig: &types.HubSecurityConfig{
+			KmsKeyId: ptr.String("__KmsKeyId__"),
+		},
 		HubStatus:        types.HubStatus("InService"),
 		FailureReason:    ptr.String("__FailureReason__"),
 		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -18166,6 +18172,7 @@ func TestCheckResponseSnapshot_DescribeHubContent(t *testing.T) {
 		HubContentType:    types.HubContentType("Model"),
 		HubContentName:    ptr.String("__HubContentName__"),
 		HubContentVersion: ptr.String("__HubContentVersion__"),
+		IncludedData:      types.IncludedData("AllData"),
 	})
 	if err != nil {
 		t.Fatal(err)

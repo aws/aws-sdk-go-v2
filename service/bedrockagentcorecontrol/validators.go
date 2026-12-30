@@ -4061,6 +4061,11 @@ func validateBedrockEvaluatorModelConfig(v *types.BedrockEvaluatorModelConfig) e
 	if v.ModelId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ModelId"))
 	}
+	if v.PromptCachingConfig != nil {
+		if err := validatePromptCachingConfiguration(v.PromptCachingConfig); err != nil {
+			invalidParams.AddNested("PromptCachingConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -8297,6 +8302,11 @@ func validateOpenResponsesEvaluatorModelConfig(v *types.OpenResponsesEvaluatorMo
 	if v.ModelId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ModelId"))
 	}
+	if v.PromptCachingConfig != nil {
+		if err := validatePromptCachingConfiguration(v.PromptCachingConfig); err != nil {
+			invalidParams.AddNested("PromptCachingConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -8639,6 +8649,21 @@ func validatePrivateKeySource(v types.PrivateKeySource) error {
 			invalidParams.AddNested("[kmsKeySource]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePromptCachingConfiguration(v *types.PromptCachingConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PromptCachingConfiguration"}
+	if len(v.Mode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

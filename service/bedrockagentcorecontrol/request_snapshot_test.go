@@ -1299,6 +1299,9 @@ func TestCheckRequestSnapshot_CreateEvaluator(t *testing.T) {
 							},
 						},
 						AdditionalModelRequestFields: document.NewLazyDocument("__Document__"),
+						PromptCachingConfig: &types.PromptCachingConfiguration{
+							Mode: types.PromptCachingMode("MODEL_DEFAULT"),
+						},
 					},
 				},
 			},
@@ -7047,6 +7050,9 @@ func TestCheckRequestSnapshot_UpdateEvaluator(t *testing.T) {
 							},
 						},
 						AdditionalModelRequestFields: document.NewLazyDocument("__Document__"),
+						PromptCachingConfig: &types.PromptCachingConfiguration{
+							Mode: types.PromptCachingMode("MODEL_DEFAULT"),
+						},
 					},
 				},
 			},
@@ -10277,6 +10283,9 @@ func TestUpdateRequestSnapshot_CreateEvaluator(t *testing.T) {
 							},
 						},
 						AdditionalModelRequestFields: document.NewLazyDocument("__Document__"),
+						PromptCachingConfig: &types.PromptCachingConfiguration{
+							Mode: types.PromptCachingMode("MODEL_DEFAULT"),
+						},
 					},
 				},
 			},
@@ -16025,6 +16034,9 @@ func TestUpdateRequestSnapshot_UpdateEvaluator(t *testing.T) {
 							},
 						},
 						AdditionalModelRequestFields: document.NewLazyDocument("__Document__"),
+						PromptCachingConfig: &types.PromptCachingConfiguration{
+							Mode: types.PromptCachingMode("MODEL_DEFAULT"),
+						},
 					},
 				},
 			},

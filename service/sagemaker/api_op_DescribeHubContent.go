@@ -12,6 +12,11 @@ import (
 )
 
 // Describe the content of a hub.
+//
+// To read hub content metadata without kms:Decrypt permission on the hub's
+// customer managed key in KMS, set IncludedData to MetadataOnly . The default is
+// AllData , which returns the full hub content. If the hub uses a customer managed
+// key, you need kms:Decrypt permission on the key for AllData .
 func (c *Client) DescribeHubContent(ctx context.Context, params *DescribeHubContentInput, optFns ...func(*Options)) (*DescribeHubContentOutput, error) {
 	if params == nil {
 		params = &DescribeHubContentInput{}
@@ -47,6 +52,30 @@ type DescribeHubContentInput struct {
 	// The version of the content to describe.
 	HubContentVersion *string
 
+	// The hub content data to include in the response. Use this parameter to call
+	// DescribeHubContent without kms:Decrypt permission on the hub's customer managed
+	// key in KMS.
+	//
+	//   - AllData : Returns the full hub content, including the full
+	//   HubContentDocument and HubContentMarkdown . If the hub uses a customer managed
+	//   key, you need kms:Decrypt permission on the key. This is the default.
+	//
+	//   - MetadataOnly : Returns a HubContentDocument that holds only the document
+	//   fields that a customer managed key doesn't protect, and no HubContentMarkdown
+	//   . For hub content encrypted with a customer managed key, it also returns no
+	//   HubContentDependencies . The response includes every other member that AllData
+	//   returns. This option makes no call to the key, so you don't need any KMS
+	//   permission. For the document fields that it returns, see HubContentDocument .
+	//
+	// If you don't specify a value, SageMaker returns AllData .
+	//
+	// If a hub that another account shares with you uses a customer managed key,
+	// SageMaker doesn't support MetadataOnly for DataSet content in that hub and
+	// returns a ValidationException . To read that content, set IncludedData to
+	// AllData . For that read, you need kms:Decrypt permission on the hub's customer
+	// managed key.
+	IncludedData types.IncludedData
+
 	noSmithyDocumentSerde
 }
 
@@ -68,6 +97,9 @@ func (v *DescribeHubContentInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.HubName != nil {
 		s.WriteString(schemas.DescribeHubContentRequest_HubName, *v.HubName)
+	}
+	if v.IncludedData != "" {
+		s.WriteString(schemas.DescribeHubContentRequest_IncludedData, string(v.IncludedData))
 	}
 }
 
@@ -95,6 +127,15 @@ type DescribeHubContentOutput struct {
 
 	// The hub content document that describes information about the hub content such
 	// as type, associated containers, scripts, and more.
+	//
+	// When you set IncludedData to MetadataOnly in the request, HubContentDocument
+	// holds only the document fields that a customer managed key doesn't protect, and
+	// can be an empty JSON object ( {} ). For JsonDoc content, SageMaker returns
+	// SubType , ArtifactType , and Metadata , and doesn't return JsonContent . For
+	// other content types, SageMaker returns at most the top-level Metadata object.
+	//
+	// To retrieve the complete document, set IncludedData to AllData or omit the
+	// parameter.
 	//
 	// This member is required.
 	HubContentDocument *string

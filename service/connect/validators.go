@@ -6050,6 +6050,26 @@ func (m *validateOpSearchSecurityProfiles) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpSearchTaskTemplates struct {
+}
+
+func (*validateOpSearchTaskTemplates) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSearchTaskTemplates) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SearchTaskTemplatesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSearchTaskTemplatesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpSearchTestCases struct {
 }
 
@@ -9496,6 +9516,10 @@ func addOpSearchRulesValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpSearchSecurityProfilesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSearchSecurityProfiles{}, middleware.After)
+}
+
+func addOpSearchTaskTemplatesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSearchTaskTemplates{}, middleware.After)
 }
 
 func addOpSearchTestCasesValidationMiddleware(stack *middleware.Stack) error {
@@ -20856,6 +20880,21 @@ func validateOpSearchSecurityProfilesInput(v *SearchSecurityProfilesInput) error
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "SearchSecurityProfilesInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpSearchTaskTemplatesInput(v *SearchTaskTemplatesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SearchTaskTemplatesInput"}
 	if v.InstanceId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
 	}

@@ -26829,6 +26829,45 @@ func (v *HubS3StorageConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The security settings for a hub, such as the customer managed key that encrypts
+// hub content.
+type HubSecurityConfig struct {
+
+	// The Key Management Service (KMS) customer managed key that encrypts hub
+	// content. The key must be an enabled, symmetric encryption, customer managed key
+	// in the same Amazon Web Services Region as the hub. In a CreateHub request, you
+	// can specify a key ID, key ARN, alias name, or alias ARN. For a key in another
+	// account, specify a key ARN or an alias ARN. DescribeHub returns the key ARN.
+	// For more information about key identifiers, see [Key identifiers (KeyId)].
+	//
+	// [Key identifiers (KeyId)]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id
+	KmsKeyId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HubSecurityConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HubSecurityConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HubSecurityConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.HubSecurityConfig_KmsKeyId, *v.KmsKeyId)
+	}
+}
+func (v *HubSecurityConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HubSecurityConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HubSecurityConfig_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.HubSecurityConfig_KmsKeyId, v.KmsKeyId)
+		}
+		return nil
+	})
+}
+
 // Defines under what conditions SageMaker creates a human loop. Used within [CreateFlowDefinition]. See [HumanLoopActivationConditionsConfig]
 // for the required format of activation conditions.
 //

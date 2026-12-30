@@ -4649,6 +4649,9 @@ func TestUpdateResponseSnapshot_GetEvaluator(t *testing.T) {
 							},
 						},
 						AdditionalModelRequestFields: document.NewLazyDocument("__Document__"),
+						PromptCachingConfig: &types.PromptCachingConfiguration{
+							Mode: types.PromptCachingMode("MODEL_DEFAULT"),
+						},
 					},
 				},
 			},

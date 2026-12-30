@@ -10105,6 +10105,9 @@ func TestUpdateResponseSnapshot_DescribeHub(t *testing.T) {
 		S3StorageConfig: &types.HubS3StorageConfig{
 			S3OutputPath: ptr.String("__S3OutputPath__"),
 		},
+		SecurityConfig: &types.HubSecurityConfig{
+			KmsKeyId: ptr.String("__KmsKeyId__"),
+		},
 		HubStatus:        types.HubStatus("InService"),
 		FailureReason:    ptr.String("__FailureReason__"),
 		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),

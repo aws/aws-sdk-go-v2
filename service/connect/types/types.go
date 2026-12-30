@@ -36946,6 +36946,96 @@ func (v *TaskAttachment) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A list of conditions which would be applied together with an AND condition.
+type TaskTemplateAttributeAndCondition struct {
+
+	// A leaf node condition which can be used to specify a tag condition.
+	TagConditions []TagCondition
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaskTemplateAttributeAndCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskTemplateAttributeAndCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskTemplateAttributeAndCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TagConditions != nil {
+		serializeTagAndConditionList(s, schemas.TaskTemplateAttributeAndCondition_TagConditions, v.TagConditions)
+	}
+}
+func (v *TaskTemplateAttributeAndCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskTemplateAttributeAndCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskTemplateAttributeAndCondition_TagConditions:
+			return deserializeTagAndConditionList(d, schemas.TaskTemplateAttributeAndCondition_TagConditions, &v.TagConditions)
+		}
+		return nil
+	})
+}
+
+// An object that can be used to specify Tag conditions inside the SearchFilter .
+// This accepts an OR of AND input, expressed as a list of lists, where:
+//
+//   - The top level list specifies conditions that need to be applied with OR
+//     operator.
+//
+//   - The inner list specifies conditions that need to be applied with AND
+//     operator.
+type TaskTemplateAttributeFilter struct {
+
+	// A list of conditions which would be applied together with an AND condition.
+	AndCondition *TaskTemplateAttributeAndCondition
+
+	// A list of conditions which would be applied together with an OR condition.
+	OrConditions []TaskTemplateAttributeAndCondition
+
+	// A leaf node condition which can be used to specify a tag condition, for
+	// example, HAVE BPO = 123 .
+	TagCondition *TagCondition
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaskTemplateAttributeFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskTemplateAttributeFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskTemplateAttributeFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AndCondition != nil {
+		s.WriteStruct(schemas.TaskTemplateAttributeFilter_AndCondition)
+		v.AndCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OrConditions != nil {
+		serializeTaskTemplateAttributeOrConditionList(s, schemas.TaskTemplateAttributeFilter_OrConditions, v.OrConditions)
+	}
+	if v.TagCondition != nil {
+		s.WriteStruct(schemas.TaskTemplateAttributeFilter_TagCondition)
+		v.TagCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TaskTemplateAttributeFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskTemplateAttributeFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskTemplateAttributeFilter_AndCondition:
+			v.AndCondition = &TaskTemplateAttributeAndCondition{}
+			return v.AndCondition.Deserialize(d)
+		case schemas.TaskTemplateAttributeFilter_OrConditions:
+			return deserializeTaskTemplateAttributeOrConditionList(d, schemas.TaskTemplateAttributeFilter_OrConditions, &v.OrConditions)
+		case schemas.TaskTemplateAttributeFilter_TagCondition:
+			v.TagCondition = &TagCondition{}
+			return v.TagCondition.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Describes constraints that apply to the template fields.
 type TaskTemplateConstraints struct {
 
@@ -37319,6 +37409,259 @@ func (v *TaskTemplateMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = TaskTemplateStatus(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// The search criteria to be used to return task templates.
+type TaskTemplateSearchCriteria struct {
+
+	// A list of conditions which would be applied together with an AND condition.
+	AndConditions []TaskTemplateSearchCriteria
+
+	// A list of conditions which would be applied together with an OR condition.
+	OrConditions []TaskTemplateSearchCriteria
+
+	// A leaf node condition which can be used to specify a string condition.
+	StringCondition *StringCondition
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaskTemplateSearchCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskTemplateSearchCriteria)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskTemplateSearchCriteria) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AndConditions != nil {
+		serializeTaskTemplateSearchConditionList(s, schemas.TaskTemplateSearchCriteria_AndConditions, v.AndConditions)
+	}
+	if v.OrConditions != nil {
+		serializeTaskTemplateSearchConditionList(s, schemas.TaskTemplateSearchCriteria_OrConditions, v.OrConditions)
+	}
+	if v.StringCondition != nil {
+		s.WriteStruct(schemas.TaskTemplateSearchCriteria_StringCondition)
+		v.StringCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TaskTemplateSearchCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskTemplateSearchCriteria, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskTemplateSearchCriteria_AndConditions:
+			return deserializeTaskTemplateSearchConditionList(d, schemas.TaskTemplateSearchCriteria_AndConditions, &v.AndConditions)
+		case schemas.TaskTemplateSearchCriteria_OrConditions:
+			return deserializeTaskTemplateSearchConditionList(d, schemas.TaskTemplateSearchCriteria_OrConditions, &v.OrConditions)
+		case schemas.TaskTemplateSearchCriteria_StringCondition:
+			v.StringCondition = &StringCondition{}
+			return v.StringCondition.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Filters to be applied to search results.
+type TaskTemplateSearchFilter struct {
+
+	// An object that can be used to specify Tag conditions inside the SearchFilter .
+	// This accepts an OR or AND (List of List) input where:
+	//
+	//   - The top level list specifies conditions that need to be applied with OR
+	//   operator.
+	//
+	//   - The inner list specifies conditions that need to be applied with AND
+	//   operator.
+	AttributeFilter *ControlPlaneAttributeFilter
+
+	// An object that can be used to specify Tag conditions inside the SearchFilter .
+	//
+	// This accepts an OR of AND input, expressed as a list of lists, where:
+	//
+	//   - The top level list specifies conditions that need to be applied with OR
+	//   operator.
+	//
+	//   - The inner list specifies conditions that need to be applied with AND
+	//   operator.
+	//
+	// Only one of AttributeFilter or TaskTemplateAttributeFilter can be specified in
+	// the SearchFilter . A combination of both is not supported.
+	TaskTemplateAttributeFilter *TaskTemplateAttributeFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaskTemplateSearchFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskTemplateSearchFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskTemplateSearchFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeFilter != nil {
+		s.WriteStruct(schemas.TaskTemplateSearchFilter_AttributeFilter)
+		v.AttributeFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TaskTemplateAttributeFilter != nil {
+		s.WriteStruct(schemas.TaskTemplateSearchFilter_TaskTemplateAttributeFilter)
+		v.TaskTemplateAttributeFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TaskTemplateSearchFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskTemplateSearchFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskTemplateSearchFilter_AttributeFilter:
+			v.AttributeFilter = &ControlPlaneAttributeFilter{}
+			return v.AttributeFilter.Deserialize(d)
+		case schemas.TaskTemplateSearchFilter_TaskTemplateAttributeFilter:
+			v.TaskTemplateAttributeFilter = &TaskTemplateAttributeFilter{}
+			return v.TaskTemplateAttributeFilter.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about the task template.
+type TaskTemplateSearchSummary struct {
+
+	// The Amazon Resource Name (ARN) of the task template.
+	//
+	// This member is required.
+	Arn *string
+
+	// A unique identifier for the task template.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the task template.
+	//
+	// This member is required.
+	Name *string
+
+	// The identifier of the flow that runs by default when a task is created by
+	// referencing this template.
+	ContactFlowId *string
+
+	// The timestamp when the task template was created.
+	CreatedTime *time.Time
+
+	// The description of the task template.
+	Description *string
+
+	// Fields that are part of the template.
+	Fields []TaskTemplateField
+
+	// The identifier of the Connect Customer instance.
+	InstanceId *string
+
+	// The timestamp when the task template was last modified.
+	LastModifiedTime *time.Time
+
+	// The ContactFlowId for the flow that will be run if this template is used to
+	// create a self-assigned task.
+	SelfAssignFlowId *string
+
+	// Marks a template as ACTIVE or INACTIVE for a task to refer to it. Tasks can
+	// only be created from ACTIVE templates. If a template is marked as INACTIVE ,
+	// then a task that refers to this template cannot be created.
+	Status TaskTemplateStatus
+
+	// The tags used to organize, track, or control access for this resource.
+	Tags map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaskTemplateSearchSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaskTemplateSearchSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaskTemplateSearchSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.TaskTemplateSearchSummary_Arn, *v.Arn)
+	}
+	if v.ContactFlowId != nil {
+		s.WriteString(schemas.TaskTemplateSearchSummary_ContactFlowId, *v.ContactFlowId)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.TaskTemplateSearchSummary_CreatedTime, *v.CreatedTime)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.TaskTemplateSearchSummary_Description, *v.Description)
+	}
+	if v.Fields != nil {
+		serializeTaskTemplateFields(s, schemas.TaskTemplateSearchSummary_Fields, v.Fields)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.TaskTemplateSearchSummary_Id, *v.Id)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.TaskTemplateSearchSummary_InstanceId, *v.InstanceId)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.TaskTemplateSearchSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TaskTemplateSearchSummary_Name, *v.Name)
+	}
+	if v.SelfAssignFlowId != nil {
+		s.WriteString(schemas.TaskTemplateSearchSummary_SelfAssignFlowId, *v.SelfAssignFlowId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.TaskTemplateSearchSummary_Status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.TaskTemplateSearchSummary_Tags, v.Tags)
+	}
+}
+func (v *TaskTemplateSearchSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaskTemplateSearchSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaskTemplateSearchSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.TaskTemplateSearchSummary_Arn, v.Arn)
+		case schemas.TaskTemplateSearchSummary_ContactFlowId:
+			v.ContactFlowId = new(string)
+			return d.ReadString(schemas.TaskTemplateSearchSummary_ContactFlowId, v.ContactFlowId)
+		case schemas.TaskTemplateSearchSummary_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.TaskTemplateSearchSummary_CreatedTime, v.CreatedTime)
+		case schemas.TaskTemplateSearchSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.TaskTemplateSearchSummary_Description, v.Description)
+		case schemas.TaskTemplateSearchSummary_Fields:
+			return deserializeTaskTemplateFields(d, schemas.TaskTemplateSearchSummary_Fields, &v.Fields)
+		case schemas.TaskTemplateSearchSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.TaskTemplateSearchSummary_Id, v.Id)
+		case schemas.TaskTemplateSearchSummary_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.TaskTemplateSearchSummary_InstanceId, v.InstanceId)
+		case schemas.TaskTemplateSearchSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.TaskTemplateSearchSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.TaskTemplateSearchSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TaskTemplateSearchSummary_Name, v.Name)
+		case schemas.TaskTemplateSearchSummary_SelfAssignFlowId:
+			v.SelfAssignFlowId = new(string)
+			return d.ReadString(schemas.TaskTemplateSearchSummary_SelfAssignFlowId, v.SelfAssignFlowId)
+		case schemas.TaskTemplateSearchSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.TaskTemplateSearchSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = TaskTemplateStatus(ev)
+			return nil
+		case schemas.TaskTemplateSearchSummary_Tags:
+			return deserializeTagMap(d, schemas.TaskTemplateSearchSummary_Tags, &v.Tags)
 		}
 		return nil
 	})
@@ -39494,7 +39837,11 @@ type UserProficiency struct {
 	// This member is required.
 	AttributeValue *string
 
-	// The level of the proficiency. The valid values are 1, 2, 3, 4 and 5.
+	// The level of the proficiency. Valid values are whole numbers from 0 to 10:
+	//
+	//   - 0 - The lowest proficiency level.
+	//
+	//   - 10 - The highest proficiency level.
 	//
 	// This member is required.
 	Level *float32

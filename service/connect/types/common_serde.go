@@ -4012,6 +4012,16 @@ func serializeTaskAttachments(s smithy.ShapeSerializer, schema *smithy.Schema, v
 	s.CloseList()
 }
 
+func serializeTaskTemplateAttributeOrConditionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TaskTemplateAttributeAndCondition) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeTaskTemplateDefaultFieldValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TaskTemplateDefaultFieldValue) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -4033,6 +4043,26 @@ func serializeTaskTemplateFields(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeTaskTemplateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TaskTemplateMetadata) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeTaskTemplateSearchConditionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TaskTemplateSearchCriteria) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeTaskTemplateSearchSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TaskTemplateSearchSummary) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -11682,6 +11712,28 @@ func deserializeTaskAttachments(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	})
 }
 
+func deserializeTaskTemplateAttributeOrConditionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]TaskTemplateAttributeAndCondition) error {
+	*v = make([]TaskTemplateAttributeAndCondition, 0)
+	var vv TaskTemplateAttributeAndCondition
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TaskTemplateAttributeAndCondition
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = TaskTemplateAttributeAndCondition{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeTaskTemplateDefaultFieldValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]TaskTemplateDefaultFieldValue) error {
 	*v = make([]TaskTemplateDefaultFieldValue, 0)
 	var vv TaskTemplateDefaultFieldValue
@@ -11739,6 +11791,50 @@ func deserializeTaskTemplateList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 		}
 
 		vv = TaskTemplateMetadata{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTaskTemplateSearchConditionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]TaskTemplateSearchCriteria) error {
+	*v = make([]TaskTemplateSearchCriteria, 0)
+	var vv TaskTemplateSearchCriteria
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TaskTemplateSearchCriteria
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = TaskTemplateSearchCriteria{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTaskTemplateSearchSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]TaskTemplateSearchSummary) error {
+	*v = make([]TaskTemplateSearchSummary, 0)
+	var vv TaskTemplateSearchSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TaskTemplateSearchSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = TaskTemplateSearchSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

@@ -90,6 +90,10 @@ type CreateTaskTemplateInput struct {
 	// then a task that refers to this template cannot be created.
 	Status types.TaskTemplateStatus
 
+	// The tags used to organize, track, or control access for this resource. For
+	// example, { "Tags": {"key1":"value1", "key2":"value2"} }.
+	Tags map[string]string
+
 	noSmithyDocumentSerde
 }
 
@@ -138,6 +142,9 @@ func (v *CreateTaskTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.CreateTaskTemplateRequest_Status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateTaskTemplateRequest_Tags, v.Tags)
 	}
 }
 

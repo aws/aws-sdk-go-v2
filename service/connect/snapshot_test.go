@@ -3722,6 +3722,18 @@ func TestCheckSnapshot_SearchSecurityProfiles(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_SearchTaskTemplates(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchTaskTemplates(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SearchTaskTemplates")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_SearchTestCases(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SearchTestCases(context.Background(), nil, func(o *Options) {
@@ -8742,6 +8754,18 @@ func TestUpdateSnapshot_SearchSecurityProfiles(t *testing.T) {
 	_, err := svc.SearchSecurityProfiles(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "SearchSecurityProfiles")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SearchTaskTemplates(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchTaskTemplates(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SearchTaskTemplates")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

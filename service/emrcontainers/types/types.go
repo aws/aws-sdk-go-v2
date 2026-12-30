@@ -1547,6 +1547,11 @@ type ParametricMonitoringConfiguration struct {
 	//  Monitoring configurations for CloudWatch.
 	CloudWatchMonitoringConfiguration *ParametricCloudWatchMonitoringConfiguration
 
+	// The managed logs configuration for the job run. Use this parameter to configure
+	// managed logs settings, such as whether logs can be retained by Amazon Web
+	// Services and the encryption key to use, through job template parameters.
+	ManagedLogs *ManagedLogs
+
 	//  Monitoring configurations for the persistent application UI.
 	PersistentAppUI *string
 
@@ -1568,6 +1573,11 @@ func (v *ParametricMonitoringConfiguration) SerializeMembers(s smithy.ShapeSeria
 		v.CloudWatchMonitoringConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.ManagedLogs != nil {
+		s.WriteStruct(schemas.ParametricMonitoringConfiguration_managedLogs)
+		v.ManagedLogs.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.PersistentAppUI != nil {
 		s.WriteString(schemas.ParametricMonitoringConfiguration_persistentAppUI, *v.PersistentAppUI)
 	}
@@ -1583,6 +1593,9 @@ func (v *ParametricMonitoringConfiguration) Deserialize(d smithy.ShapeDeserializ
 		case schemas.ParametricMonitoringConfiguration_cloudWatchMonitoringConfiguration:
 			v.CloudWatchMonitoringConfiguration = &ParametricCloudWatchMonitoringConfiguration{}
 			return v.CloudWatchMonitoringConfiguration.Deserialize(d)
+		case schemas.ParametricMonitoringConfiguration_managedLogs:
+			v.ManagedLogs = &ManagedLogs{}
+			return v.ManagedLogs.Deserialize(d)
 		case schemas.ParametricMonitoringConfiguration_persistentAppUI:
 			v.PersistentAppUI = new(string)
 			return d.ReadString(schemas.ParametricMonitoringConfiguration_persistentAppUI, v.PersistentAppUI)
@@ -1600,6 +1613,10 @@ func (v *ParametricMonitoringConfiguration) Deserialize(d smithy.ShapeDeserializ
 // parameters to be specified within.
 type ParametricS3MonitoringConfiguration struct {
 
+	// The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs
+	// stored in Amazon S3, specified using job template parameters.
+	EncryptionKeyArn *string
+
 	// Amazon S3 destination URI for log publishing.
 	LogUri *string
 
@@ -1613,6 +1630,9 @@ func (v *ParametricS3MonitoringConfiguration) Serialize(s smithy.ShapeSerializer
 }
 
 func (v *ParametricS3MonitoringConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionKeyArn != nil {
+		s.WriteString(schemas.ParametricS3MonitoringConfiguration_encryptionKeyArn, *v.EncryptionKeyArn)
+	}
 	if v.LogUri != nil {
 		s.WriteString(schemas.ParametricS3MonitoringConfiguration_logUri, *v.LogUri)
 	}
@@ -1620,6 +1640,9 @@ func (v *ParametricS3MonitoringConfiguration) SerializeMembers(s smithy.ShapeSer
 func (v *ParametricS3MonitoringConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ParametricS3MonitoringConfiguration, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ParametricS3MonitoringConfiguration_encryptionKeyArn:
+			v.EncryptionKeyArn = new(string)
+			return d.ReadString(schemas.ParametricS3MonitoringConfiguration_encryptionKeyArn, v.EncryptionKeyArn)
 		case schemas.ParametricS3MonitoringConfiguration_logUri:
 			v.LogUri = new(string)
 			return d.ReadString(schemas.ParametricS3MonitoringConfiguration_logUri, v.LogUri)

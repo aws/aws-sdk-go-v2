@@ -1,0 +1,8 @@
+{
+    "id": "8d2c5375-1d15-48b4-829c-de7f1da0fae1",
+    "type": "feature",
+    "description": "This feature adds managedLogs and the S3 log encryptionKeyArn to job template monitoring configuration.",
+    "modules": [
+        "service/emrcontainers"
+    ]
+}

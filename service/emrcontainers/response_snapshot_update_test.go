@@ -517,7 +517,12 @@ func TestUpdateResponseSnapshot_DescribeJobTemplate(t *testing.T) {
 							LogStreamNamePrefix: ptr.String("__LogStreamNamePrefix__"),
 						},
 						S3MonitoringConfiguration: &types.ParametricS3MonitoringConfiguration{
-							LogUri: ptr.String("__LogUri__"),
+							LogUri:           ptr.String("__LogUri__"),
+							EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
+						},
+						ManagedLogs: &types.ManagedLogs{
+							AllowAWSToRetainLogs: types.AllowAWSToRetainLogs("ENABLED"),
+							EncryptionKeyArn:     ptr.String("__EncryptionKeyArn__"),
 						},
 					},
 				},
@@ -1047,7 +1052,12 @@ func TestUpdateResponseSnapshot_ListJobTemplates(t *testing.T) {
 								LogStreamNamePrefix: ptr.String("__LogStreamNamePrefix__"),
 							},
 							S3MonitoringConfiguration: &types.ParametricS3MonitoringConfiguration{
-								LogUri: ptr.String("__LogUri__"),
+								LogUri:           ptr.String("__LogUri__"),
+								EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
+							},
+							ManagedLogs: &types.ManagedLogs{
+								AllowAWSToRetainLogs: types.AllowAWSToRetainLogs("ENABLED"),
+								EncryptionKeyArn:     ptr.String("__EncryptionKeyArn__"),
 							},
 						},
 					},
@@ -1120,7 +1130,12 @@ func TestUpdateResponseSnapshot_ListJobTemplates(t *testing.T) {
 								LogStreamNamePrefix: ptr.String("__LogStreamNamePrefix__"),
 							},
 							S3MonitoringConfiguration: &types.ParametricS3MonitoringConfiguration{
-								LogUri: ptr.String("__LogUri__"),
+								LogUri:           ptr.String("__LogUri__"),
+								EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
+							},
+							ManagedLogs: &types.ManagedLogs{
+								AllowAWSToRetainLogs: types.AllowAWSToRetainLogs("ENABLED"),
+								EncryptionKeyArn:     ptr.String("__EncryptionKeyArn__"),
 							},
 						},
 					},

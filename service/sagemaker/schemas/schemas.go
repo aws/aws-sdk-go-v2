@@ -1605,6 +1605,7 @@ var eNPrG,
 	exGZV, eqdPE,
 	erHEU,
 	egL0P, erFUa,
+	ej9vG, eN4c4,
 	eW2Z3, epend, eNAZf, eKo8q, eJvmy,
 	eKPzE, eAK5k, eftzR, eSgMB, eu2np, ekR9s, eGh4E, eqezr,
 	eZqCU,
@@ -3195,7 +3196,7 @@ var eNPrG,
 	eYoRd, eQ2af, ea2b0,
 	e0PzK, eBYfk, efrb8, eGvOK, eJdoU, eI0Ll,
 	eOwLw, ejfnv, eB71E,
-	eP2ZW, edScZ, e4sUx, e4Lea, enElB, ejqnA, ea0vy,
+	eP2ZW, edScZ, e4sUx, e4Lea, enElB, ejqnA, eh3Oj, ea0vy,
 	eoTiX, eACgt,
 	e2ALW, eb6Wh, eqdve, es4Sz,
 	eFqMC, eoLQH,
@@ -3459,10 +3460,10 @@ var eNPrG,
 	emtDZ, eHfzV, eRibG, ecW3e, eCXhw, edH56, e2GMk, ej6r8, eFRTP, e7CCp, eqZ60,
 	e5SgS, eqjId,
 	epYwH, eHoMj, exVS8, elsnU, eFmnn, eZmFh, erTlz, epqZu, e86hp, eAXRI, eLjAi,
-	eNoDw, ecm3W, eTiLh, e5V7M, eozzz,
+	eNoDw, ecm3W, eTiLh, e5V7M, eozzz, elAsl,
 	eo2w7, enZXt, eircZ, eRNnK, eHTaW, eSNEp, eDdMq, eNWI6, eWid0, ewmKW, edLaq, em3Ju, eofAo, ecom3, efKdS, erQyA, e3ls2, eiiY6, eGYDF, eHPUL, eJ3Iz, eFxjw, eSBJq,
 	em8E4, eYQp3,
-	eaw9Y, ettSN, eEGJT, et0pz, eDhBf, eCTp6, eZpEE, eXcQP, eDKrN, e8OUt, eii38, ep0ry, eNCQ9,
+	eaw9Y, ettSN, eEGJT, et0pz, eDhBf, eCTp6, eZpEE, evu8B, eXcQP, eDKrN, e8OUt, eii38, ep0ry, eNCQ9,
 	eJ8hZ, eU8Vn,
 	ecIuV, e240D, emcrd, eCtlV, el7vk, e7J1l,
 	e1LK8, en70k,
@@ -5520,6 +5521,7 @@ var ix1FX = n("HubNameOrArn")
 var ixGZV = n("HubS3StorageConfig")
 var irHEU = n("HubSearchKeyword")
 var igL0P = n("HubSearchKeywordList")
+var ij9vG = n("HubSecurityConfig")
 var iW2Z3 = n("HubSortBy")
 var iKPzE = n("HubStatus")
 var iZqCU = n("HumanLoopActivationConditions")
@@ -8640,6 +8642,7 @@ var mZ7AL = l(&sJuSL, &szxoS, &sI6jg, &soS8W, &sNgEI, &s0eWW, &swZyI, &s3Xkb)
 var mHl3P = l(&sneJP)
 var mxGZV = l(&sqdPE)
 var mgL0P = l(&srFUa)
+var mj9vG = l(&sN4c4)
 var mW2Z3 = l(&spend, &sNAZf, &sKo8q, &sJvmy)
 var mKPzE = l(&sAK5k, &sftzR, &sSgMB, &su2np, &skR9s, &sGh4E, &sqezr)
 var mgyfA = l(&sIs05)
@@ -9718,7 +9721,7 @@ var mNTic = l(&sbSh1, &sNZQR, &s5MvF, &ssTxI, &sov2M, &sJo7S, &sRjQg)
 var mYoRd = l(&sQ2af, &sa2b0)
 var m0PzK = l(&sBYfk, &sfrb8, &sGvOK, &sJdoU, &sI0Ll)
 var mOwLw = l(&sjfnv, &sB71E)
-var mP2ZW = l(&sdScZ, &s4sUx, &s4Lea, &snElB, &sjqnA, &sa0vy)
+var mP2ZW = l(&sdScZ, &s4sUx, &s4Lea, &snElB, &sjqnA, &sh3Oj, &sa0vy)
 var moTiX = l(&sACgt)
 var m2ALW = l(&sb6Wh, &sqdve, &ss4Sz)
 var mFqMC = l(&soLQH)
@@ -9970,10 +9973,10 @@ var mjbo9 = l(&sbhwU)
 var mmtDZ = lh(&hmtDZ, &sHfzV, &sRibG, &scW3e, &sCXhw, &sdH56, &s2GMk, &sj6r8, &sFRTP, &s7CCp, &sqZ60)
 var m5SgS = l(&sqjId)
 var mpYwH = lh(&hpYwH, &sHoMj, &sxVS8, &slsnU, &sFmnn, &sZmFh, &srTlz, &spqZu, &s86hp, &sAXRI, &sLjAi)
-var mNoDw = l(&scm3W, &sTiLh, &s5V7M, &sozzz)
+var mNoDw = l(&scm3W, &sTiLh, &s5V7M, &sozzz, &slAsl)
 var mo2w7 = lh(&ho2w7, &snZXt, &sircZ, &sRNnK, &sHTaW, &sSNEp, &sDdMq, &sNWI6, &sWid0, &swmKW, &sdLaq, &sm3Ju, &sofAo, &scom3, &sfKdS, &srQyA, &s3ls2, &siiY6, &sGYDF, &sHPUL, &sJ3Iz, &sFxjw, &sSBJq)
 var mm8E4 = l(&sYQp3)
-var maw9Y = lh(&haw9Y, &sttSN, &sEGJT, &st0pz, &sDhBf, &sCTp6, &sZpEE, &sXcQP, &sDKrN, &s8OUt, &sii38, &sp0ry, &sNCQ9)
+var maw9Y = lh(&haw9Y, &sttSN, &sEGJT, &st0pz, &sDhBf, &sCTp6, &sZpEE, &svu8B, &sXcQP, &sDKrN, &s8OUt, &sii38, &sp0ry, &sNCQ9)
 var mJ8hZ = l(&sU8Vn)
 var mcIuV = l(&s240D, &smcrd, &sCtlV, &sl7vk, &s7J1l)
 var m1LK8 = l(&sn70k)
@@ -11924,8 +11927,8 @@ var ho2w7 = smithy.MemberHash{Seed: 28, Slots: []uint16{
 	0, 0, 0, 14, 0, 0, 2, 8, 0, 0, 0, 19, 0, 0, 0, 0,
 }}
 var haw9Y = smithy.MemberHash{Seed: 6, Slots: []uint16{
-	0, 0, 0, 0, 0, 3, 0, 0, 5, 0, 1, 4, 8, 2, 9, 0, 6, 12, 0, 0, 11, 0, 0, 7,
-	0, 10, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 3, 0, 0, 5, 0, 1, 4, 9, 2, 10, 0, 6, 13, 0, 0, 12, 7, 0, 8,
+	0, 11, 0, 0, 0, 0, 0, 0,
 }}
 var hEHWP = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 0, 0, 1, 4, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 12, 7, 0, 0, 0, 11,
@@ -16545,6 +16548,8 @@ var sqdPE = f("S3OutputPath", &ilNns, nil, nil, ks, &eqdPE)
 var srHEU = s(&irHEU, nil, nil, ks, &erHEU)
 var sgL0P = s(&igL0P, &mgL0P, nil, kL, &egL0P)
 var srFUa = f("member", &irHEU, nil, nil, ks, &erFUa)
+var sj9vG = s(&ij9vG, &mj9vG, nil, kT, &ej9vG)
+var sN4c4 = f("KmsKeyId", &iKbe2, nil, nil, ks, &eN4c4)
 var sW2Z3 = s(&iW2Z3, &mW2Z3, nil, ke, &eW2Z3)
 var spend = f("HUB_NAME", &pUnit, nil, nil, kT, &epend)
 var sNAZf = f("CREATION_TIME", &pUnit, nil, nil, kT, &eNAZf)
@@ -22904,6 +22909,7 @@ var s4sUx = f("HubDescription", &iQD72, nil, nil, ks, &e4sUx)
 var s4Lea = f("HubDisplayName", &io3sc, nil, nil, ks, &e4Lea)
 var snElB = f("HubSearchKeywords", &igL0P, &mgL0P, nil, kL, &enElB)
 var sjqnA = f("S3StorageConfig", &ixGZV, &mxGZV, nil, kT, &ejqnA)
+var sh3Oj = f("SecurityConfig", &ij9vG, &mj9vG, nil, kT, &eh3Oj)
 var sa0vy = f("Tags", &ivT8A, &mvT8A, nil, kL, &ea0vy)
 var soTiX = s(&ioTiX, &moTiX, nil, kT, &eoTiX)
 var sACgt = f("HubArn", &iQXG9, nil, nil, ks, &eACgt)
@@ -24160,6 +24166,7 @@ var scm3W = f("HubName", &ix1FX, nil, nil, ks, &ecm3W)
 var sTiLh = f("HubContentType", &iQ0Bq, &mQ0Bq, nil, ke, &eTiLh)
 var s5V7M = f("HubContentName", &iSQqo, nil, nil, ks, &e5V7M)
 var sozzz = f("HubContentVersion", &iDF9h, nil, nil, ks, &eozzz)
+var slAsl = f("IncludedData", &iTay7, &mTay7, nil, ke, &elAsl)
 var so2w7 = s(&io2w7, &mo2w7, nil, kT, &eo2w7)
 var snZXt = f("HubContentName", &iSQqo, nil, nil, ks, &enZXt)
 var sircZ = f("HubContentArn", &iwU7u, nil, nil, ks, &eircZ)
@@ -24192,6 +24199,7 @@ var st0pz = f("HubDisplayName", &io3sc, nil, nil, ks, &et0pz)
 var sDhBf = f("HubDescription", &iQD72, nil, nil, ks, &eDhBf)
 var sCTp6 = f("HubSearchKeywords", &igL0P, &mgL0P, nil, kL, &eCTp6)
 var sZpEE = f("S3StorageConfig", &ixGZV, &mxGZV, nil, kT, &eZpEE)
+var svu8B = f("SecurityConfig", &ij9vG, &mj9vG, nil, kT, &evu8B)
 var sXcQP = f("HubStatus", &iKPzE, &mKPzE, nil, ke, &eXcQP)
 var sDKrN = f("FailureReason", &i9PO8, nil, nil, ks, &eDKrN)
 var s8OUt = f("CreationTime", &inIVj, nil, nil, kt, &e8OUt)
@@ -32736,6 +32744,9 @@ var _HubSearchKeyword = &srHEU
 var _HubSearchKeywordList = &sgL0P
 var _HubSearchKeywordList_member = &srFUa
 
+var HubSecurityConfig = &sj9vG
+var HubSecurityConfig_KmsKeyId = &sN4c4
+
 var HubSortBy = &sW2Z3
 var HubSortBy_HUB_NAME = &spend
 var HubSortBy_CREATION_TIME = &sNAZf
@@ -40685,6 +40696,7 @@ var CreateHubRequest_HubDescription = &s4sUx
 var CreateHubRequest_HubDisplayName = &s4Lea
 var CreateHubRequest_HubSearchKeywords = &snElB
 var CreateHubRequest_S3StorageConfig = &sjqnA
+var CreateHubRequest_SecurityConfig = &sh3Oj
 var CreateHubRequest_Tags = &sa0vy
 
 var CreateHubResponse = &soTiX
@@ -42205,6 +42217,7 @@ var DescribeHubContentRequest_HubName = &scm3W
 var DescribeHubContentRequest_HubContentType = &sTiLh
 var DescribeHubContentRequest_HubContentName = &s5V7M
 var DescribeHubContentRequest_HubContentVersion = &sozzz
+var DescribeHubContentRequest_IncludedData = &slAsl
 
 var DescribeHubContentResponse = &so2w7
 var DescribeHubContentResponse_HubContentName = &snZXt
@@ -42240,6 +42253,7 @@ var DescribeHubResponse_HubDisplayName = &st0pz
 var DescribeHubResponse_HubDescription = &sDhBf
 var DescribeHubResponse_HubSearchKeywords = &sCTp6
 var DescribeHubResponse_S3StorageConfig = &sZpEE
+var DescribeHubResponse_SecurityConfig = &svu8B
 var DescribeHubResponse_HubStatus = &sXcQP
 var DescribeHubResponse_FailureReason = &sDKrN
 var DescribeHubResponse_CreationTime = &s8OUt

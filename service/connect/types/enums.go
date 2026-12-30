@@ -5628,6 +5628,7 @@ const (
 	StringComparisonTypeStartsWith StringComparisonType = "STARTS_WITH"
 	StringComparisonTypeContains   StringComparisonType = "CONTAINS"
 	StringComparisonTypeExact      StringComparisonType = "EXACT"
+	StringComparisonTypeRelevance  StringComparisonType = "RELEVANCE"
 )
 
 // Values returns all known values for StringComparisonType. Note that this can be
@@ -5639,6 +5640,7 @@ func (StringComparisonType) Values() []StringComparisonType {
 		"STARTS_WITH",
 		"CONTAINS",
 		"EXACT",
+		"RELEVANCE",
 	}
 }
 

@@ -4650,6 +4650,9 @@ func TestCheckRequestSnapshot_CreateHub(t *testing.T) {
 		S3StorageConfig: &types.HubS3StorageConfig{
 			S3OutputPath: ptr.String("__S3OutputPath__"),
 		},
+		SecurityConfig: &types.HubSecurityConfig{
+			KmsKeyId: ptr.String("__KmsKeyId__"),
+		},
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -13682,6 +13685,7 @@ func TestCheckRequestSnapshot_DescribeHubContent(t *testing.T) {
 		HubContentType:    types.HubContentType("Model"),
 		HubContentName:    ptr.String("__HubContentName__"),
 		HubContentVersion: ptr.String("__HubContentVersion__"),
+		IncludedData:      types.IncludedData("AllData"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -29226,6 +29230,9 @@ func TestUpdateRequestSnapshot_CreateHub(t *testing.T) {
 		S3StorageConfig: &types.HubS3StorageConfig{
 			S3OutputPath: ptr.String("__S3OutputPath__"),
 		},
+		SecurityConfig: &types.HubSecurityConfig{
+			KmsKeyId: ptr.String("__KmsKeyId__"),
+		},
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -38258,6 +38265,7 @@ func TestUpdateRequestSnapshot_DescribeHubContent(t *testing.T) {
 		HubContentType:    types.HubContentType("Model"),
 		HubContentName:    ptr.String("__HubContentName__"),
 		HubContentVersion: ptr.String("__HubContentVersion__"),
+		IncludedData:      types.IncludedData("AllData"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
