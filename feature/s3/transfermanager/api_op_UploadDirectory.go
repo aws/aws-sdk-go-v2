@@ -230,6 +230,11 @@ type fileEntry struct {
 	path string
 }
 
+type folder struct {
+	path string
+	info os.FileInfo
+}
+
 // traverse recursively visits each folder and sends each
 // valid file's request to worker goroutines.
 //
@@ -237,7 +242,7 @@ type fileEntry struct {
 // used to detect symlinks that would create an infinite loop by pointing back
 // to a directory that is already being recursed into. Two sibling symlinks
 // that resolve to the same directory are each traversed independently.
-func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, ancestors []os.FileInfo) {
+func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, ancestors []folder) {
 	if u.getErr() != nil {
 		return
 	}
@@ -263,7 +268,7 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 		// look like one, on a bind mount or where file IDs aren't unique.
 		if isLink {
 			for _, ancestor := range ancestors {
-				if os.SameFile(ancestor, fileInfo) {
+				if os.SameFile(ancestor.info, fileInfo) && leadsBack(ancestor.path, path) {
 					u.setErr(fmt.Errorf("traversed duplicate path %s", path))
 					return
 				}
@@ -274,7 +279,7 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 			u.setErr(fmt.Errorf("error when traversing folder %s: %v", path, err))
 			return
 		}
-		ancestors = append(ancestors, fileInfo)
+		ancestors = append(ancestors, folder{path, fileInfo})
 		for _, f := range subFiles {
 			u.traverse(filepath.Join(path, f), key, ch, ancestors)
 		}
@@ -284,6 +289,22 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 		}
 		ch <- fileEntry{key, path}
 	}
+}
+
+// leadsBack returns whether link, which is below ancestor, leads back to it.
+// Some file systems give all files the same ID, so os.SameFile isn't enough.
+// If link does lead back, the same link is there again below itself.
+func leadsBack(ancestor, link string) bool {
+	rel, err := filepath.Rel(ancestor, link)
+	if err != nil {
+		return true
+	}
+	target, err := os.Readlink(link)
+	if err != nil {
+		return true
+	}
+	again, err := os.Readlink(filepath.Join(link, rel))
+	return err == nil && again == target
 }
 
 // stat returns the info of the file at path, or of the file it links to when
