@@ -1,0 +1,8 @@
+{
+    "id": "d878dd41-14ee-49dd-a67b-e6fcbcf231f3",
+    "type": "bugfix",
+    "description": "Time out an unanswered STS, SSO, login, or container credential request after one minute when the context has no deadline, so that it no longer blocks all later credential refreshes.",
+    "modules": [
+        "credentials"
+    ]
+}
