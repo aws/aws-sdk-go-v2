@@ -1,0 +1,8 @@
+{
+    "id": "49ba4772-c0ed-4808-81e9-23885946335c",
+    "type": "bugfix",
+    "description": "Retry requests that fail because the server sent an HTTP/2 GOAWAY and closed the connection before the response was fully read.",
+    "modules": [
+        "."
+    ]
+}
