@@ -1,0 +1,8 @@
+{
+    "id": "583054df-a467-4f72-abee-ae310c7c38f3",
+    "type": "bugfix",
+    "description": "Multipart uploads of an `*os.File` now upload the size the file had when `UploadObject` was called. Data appended during the upload is not included, rather than causing the upload to fail at the server.",
+    "modules": [
+        "feature/s3/transfermanager"
+    ]
+}
