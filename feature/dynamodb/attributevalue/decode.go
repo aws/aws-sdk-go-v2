@@ -4,6 +4,7 @@ import (
 	"encoding"
 	"fmt"
 	"reflect"
+	"sort"
 	"strconv"
 	"time"
 
@@ -708,12 +709,78 @@ func (d *Decoder) decodeMap(avMap map[string]types.AttributeValue, v reflect.Val
 		fields := unionStructFields(v.Type(), structFieldOptions{
 			TagKey: d.options.TagKey,
 		})
-		for k, av := range avMap {
-			if f, ok := fields.FieldByName(k); ok {
-				fv := decoderFieldByIndex(v, f.Index)
-				if err := d.decode(av, fv, f.tag); err != nil {
-					return err
+
+		// Check whether two attributes resolve to the same field, which
+		// happens when attribute names differ only by case. Decoding in
+		// map iteration order would then be nondeterministic, since the
+		// attribute visited last would win.
+		var stackSeen [256]bool
+		seen := stackSeen[:]
+		if len(fields.fields) > len(stackSeen) {
+			seen = make([]bool, len(fields.fields))
+		}
+		collision := false
+		for k := range avMap {
+			pos, _, ok := fields.fieldByNameMatchPos(k)
+			if !ok {
+				continue
+			}
+			if seen[pos] {
+				collision = true
+				break
+			}
+			seen[pos] = true
+		}
+
+		if !collision {
+			// Fast path: every field is written at most once, so decoding
+			// in map iteration order is already deterministic.
+			for k, av := range avMap {
+				if f, ok := fields.FieldByName(k); ok {
+					fv := decoderFieldByIndex(v, f.Index)
+					if err := d.decode(av, fv, f.tag); err != nil {
+						return err
+					}
 				}
+			}
+			return nil
+		}
+
+		// Slow path: decode in sorted name order so the result never
+		// depends on map iteration order. An attribute whose name matches
+		// a field name exactly shadows attributes that only match the
+		// same field case-insensitively; when several attributes match a
+		// field only case-insensitively, the lexicographically last name
+		// wins.
+		type resolved struct {
+			name  string
+			av    types.AttributeValue
+			pos   int
+			exact bool
+		}
+		matches := make([]resolved, 0, len(avMap))
+		exactFields := map[int]struct{}{}
+		for k, av := range avMap {
+			pos, exact, ok := fields.fieldByNameMatchPos(k)
+			if !ok {
+				continue
+			}
+			if exact {
+				exactFields[pos] = struct{}{}
+			}
+			matches = append(matches, resolved{name: k, av: av, pos: pos, exact: exact})
+		}
+		sort.Slice(matches, func(i, j int) bool { return matches[i].name < matches[j].name })
+		for _, m := range matches {
+			if !m.exact {
+				if _, shadowed := exactFields[m.pos]; shadowed {
+					continue
+				}
+			}
+			f := fields.fields[m.pos]
+			fv := decoderFieldByIndex(v, f.Index)
+			if err := d.decode(m.av, fv, f.tag); err != nil {
+				return err
 			}
 		}
 	}

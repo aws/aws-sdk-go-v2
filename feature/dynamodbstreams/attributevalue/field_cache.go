@@ -39,13 +39,31 @@ func (f *cachedFields) All() []field {
 }
 
 func (f *cachedFields) FieldByName(name string) (field, bool) {
-	if i, ok := f.fieldsByName[name]; ok {
-		return f.fields[i], ok
+	fld, _, ok := f.fieldByNameMatch(name)
+	return fld, ok
+}
+
+// fieldByNameMatch returns the field matching name, reporting whether the
+// match was exact. An exact match is preferred; otherwise the first field
+// whose name is equal to name under case folding is returned.
+func (f *cachedFields) fieldByNameMatch(name string) (fld field, exact bool, ok bool) {
+	pos, exact, ok := f.fieldByNameMatchPos(name)
+	if !ok {
+		return field{}, false, false
 	}
-	for _, f := range f.fields {
-		if strings.EqualFold(f.Name, name) {
-			return f, true
+	return f.fields[pos], exact, true
+}
+
+// fieldByNameMatchPos is fieldByNameMatch returning the field's position in
+// f.fields instead of the field itself.
+func (f *cachedFields) fieldByNameMatchPos(name string) (pos int, exact bool, ok bool) {
+	if i, ok := f.fieldsByName[name]; ok {
+		return i, true, ok
+	}
+	for i, fld := range f.fields {
+		if strings.EqualFold(fld.Name, name) {
+			return i, false, true
 		}
 	}
-	return field{}, false
+	return 0, false, false
 }
