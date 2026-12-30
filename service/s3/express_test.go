@@ -75,6 +75,17 @@ func (m *mockCreds) Retrieve(ctx context.Context) (aws.Credentials, error) {
 	}, nil
 }
 
+func TestS3Express_SessionProviderDoesNotExposeClientMethodSet(t *testing.T) {
+	client := New(Options{Region: "us-west-2"})
+	provider, ok := client.options.ExpressCredentials.(*defaultS3ExpressCredentialsProvider)
+	if !ok || provider.client == nil {
+		t.Fatal("expected a bound default S3 Express credentials provider")
+	}
+	if _, ok := provider.client.(*Client); ok {
+		t.Fatal("S3 Express provider exposes the full S3 client method set")
+	}
+}
+
 func TestS3Express_Retrieve(t *testing.T) {
 	sdk.NowTime = func() time.Time {
 		return time.Unix(0, 0)
