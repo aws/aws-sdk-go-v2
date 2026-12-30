@@ -7,7 +7,6 @@ import (
 	"strconv"
 	"testing"
 	"time"
-	"unsafe"
 
 	"github.com/aws/aws-sdk-go-v2/internal/sdk"
 )
@@ -247,18 +246,16 @@ func TestAdaptiveRateLimit_Update(t *testing.T) {
 }
 
 func TestAdaptiveRateLimit_SystemClockStep(t *testing.T) {
-	// time.Now() carries a wall reading and a monotonic one. A step of the
-	// system clock (a time service correcting it, an operator setting it) moves
-	// the wall reading only, and must not change the rates the limiter computes.
-	// The rate buckets follow the wall clock's phase, so start at a fixed one.
-	now := time.Now()
-	base := withWallStep(t, now, 250*time.Millisecond-time.Duration(now.Nanosecond()))
+	// A step of the system clock moves the wall reading but not the elapsed
+	// time, and must not change the rates the limiter computes.
+	base := time.Unix(1000, 0)
 	run := func(step time.Duration) (measured, fill []float64) {
 		var elapsed, wallStep time.Duration
-		sdk.NowTime = func() time.Time { return withWallStep(t, base.Add(elapsed), wallStep) }
+		sdk.NowTime = func() time.Time { return base.Add(elapsed + wallStep) }
 		defer func() { sdk.NowTime = time.Now }()
 
 		a := newAdaptiveRateLimit()
+		a.since = func(time.Time) time.Duration { return elapsed }
 		update := func(throttled bool) {
 			a.Update(throttled)
 			measured = append(measured, a.measuredTxRate)
@@ -291,35 +288,6 @@ func TestAdaptiveRateLimit_SystemClockStep(t *testing.T) {
 			}
 		}
 	}
-}
-
-// withWallStep returns tm, which must carry a monotonic reading, with its wall
-// reading moved by d and its monotonic reading kept, as after a step of the
-// system clock. The time package offers no way to build one, so this edits the
-// wall field (see the time.Time struct) and checks the result.
-func withWallStep(t *testing.T, tm time.Time, d time.Duration) time.Time {
-	type timeLayout struct {
-		wall uint64
-		ext  int64
-		loc  *time.Location
-	}
-	const (
-		hasMonotonic = 1 << 63
-		nsecMask     = 1<<30 - 1
-		nsecShift    = 30
-	)
-	out := tm
-	l := (*timeLayout)(unsafe.Pointer(&out))
-	if l.wall&hasMonotonic == 0 {
-		t.Fatalf("withWallStep: %v has no monotonic reading", tm)
-	}
-	sec := int64(l.wall << 1 >> (nsecShift + 1))
-	ns := sec*int64(time.Second) + int64(l.wall&nsecMask) + int64(d)
-	l.wall = hasMonotonic | uint64(ns/int64(time.Second))<<nsecShift | uint64(ns%int64(time.Second))
-	if out.UnixNano() != tm.UnixNano()+int64(d) || out.Sub(tm) != 0 {
-		t.Fatalf("withWallStep: time.Time layout not as expected")
-	}
-	return out
 }
 
 func TestSecondsFloat64(t *testing.T) {
