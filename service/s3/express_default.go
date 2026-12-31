@@ -23,10 +23,11 @@ const s3ExpressRefreshWindow = 1 * time.Minute
 type cacheKey struct {
 	CredentialsHash string // hmac(sigv4 akid, sigv4 secret)
 	Bucket          string
+	Region          string
 }
 
 func (c cacheKey) Slug() string {
-	return fmt.Sprintf("%s%s", c.CredentialsHash, c.Bucket)
+	return fmt.Sprintf("%s%s/%s", c.CredentialsHash, c.Bucket, c.Region)
 }
 
 type sessionCredsCache struct {
@@ -63,6 +64,7 @@ type defaultS3ExpressCredentialsProvider struct {
 	cache         *sessionCredsCache
 	refreshWindow time.Duration
 	v4creds       aws.CredentialsProvider // underlying credentials used for CreateSession
+	region        string                  // region used for CreateSession
 }
 
 type createSessionAPIClient interface {
@@ -98,6 +100,7 @@ func (p *defaultS3ExpressCredentialsProvider) Retrieve(ctx context.Context, buck
 	key := cacheKey{
 		CredentialsHash: gethmac(v4creds.AccessKeyID, v4creds.SecretAccessKey),
 		Bucket:          bucket,
+		Region:          p.region,
 	}
 	creds, ok := p.cache.Get(key)
 	if !ok || creds.Expired() {
@@ -137,6 +140,7 @@ func (p *defaultS3ExpressCredentialsProvider) retrieve(ctx context.Context, key 
 		o.Credentials = aws.CredentialsProviderFunc(func(context.Context) (aws.Credentials, error) {
 			return v4creds, nil
 		})
+		o.Region = p.region
 	})
 	if err != nil {
 		return aws.Credentials{}, err

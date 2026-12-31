@@ -25,6 +25,7 @@ func finalizeExpressCredentials(o *Options, c *Client) {
 			cache:         p.cache,
 			refreshWindow: p.refreshWindow,
 			v4creds:       o.Credentials,
+			region:        o.Region,
 		}
 		o.ExpressCredentials = bound
 		c.options.ExpressCredentials = bound
@@ -32,10 +33,13 @@ func finalizeExpressCredentials(o *Options, c *Client) {
 }
 
 // Operation config finalizer: update the sigv4 credentials on the default
-// express provider in case it changed to ensure different cache keys
+// express provider in case it changed to ensure different cache keys, and the
+// region so that CreateSession goes to the same one as the operation
 func finalizeOperationExpressCredentials(o *Options, c Client) {
 	if p, ok := o.ExpressCredentials.(*defaultS3ExpressCredentialsProvider); ok {
-		o.ExpressCredentials = p.CloneWithBaseCredentials(o.Credentials)
+		clone := p.CloneWithBaseCredentials(o.Credentials)
+		clone.region = o.Region
+		o.ExpressCredentials = clone
 	}
 }
 
