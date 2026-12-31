@@ -630,6 +630,8 @@ func (d *Decoder) decodeList(avList []types.AttributeValue, v reflect.Value) err
 		if v.IsNil() || v.Cap() < len(avList) {
 			// What about if ignoring nil/empty values?
 			v.Set(reflect.MakeSlice(v.Type(), 0, len(avList)))
+		} else if len(avList) == 0 {
+			v.SetLen(0)
 		}
 	case reflect.Array:
 		// Limited to capacity of existing array.
