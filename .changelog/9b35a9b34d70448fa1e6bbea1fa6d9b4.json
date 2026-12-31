@@ -1,0 +1,18 @@
+{
+    "id": "9b35a9b3-4d70-448f-a1e6-bbea1fa6d9b4",
+    "type": "bugfix",
+    "description": "Fix event stream operations blocking forever when they fail before the request is sent, such as on a credentials or input validation error. The error is now returned.",
+    "modules": [
+        "service/assurance",
+        "service/bedrockagentcore",
+        "service/bedrockagentruntime",
+        "service/bedrockruntime",
+        "service/connecthealth",
+        "service/context",
+        "service/devopsagent",
+        "service/healthlake",
+        "service/polly",
+        "service/sagemakergatewayruntime",
+        "service/sagemakerruntimehttp2"
+    ]
+}
