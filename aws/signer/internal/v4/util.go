@@ -2,7 +2,7 @@ package v4
 
 import (
 	"net/url"
-	"sort"
+	"slices"
 	"strings"
 )
 
@@ -104,25 +104,29 @@ func EncodeQuery(query url.Values) string {
 		value string
 	}
 
+	var size int
 	params := make([]queryParam, 0, len(query))
 	for key, values := range query {
 		encodedKey := encodeQueryComponent(key)
 		for _, value := range values {
-			params = append(params, queryParam{
-				key:   encodedKey,
-				value: encodeQueryComponent(value),
-			})
+			encodedValue := encodeQueryComponent(value)
+			params = append(params, queryParam{encodedKey, encodedValue})
+			size += len(encodedKey) + len(encodedValue) + 2 // '=' and '&'
 		}
 	}
+	if len(params) == 0 {
+		return ""
+	}
 
-	sort.Slice(params, func(i, j int) bool {
-		if params[i].key != params[j].key {
-			return params[i].key < params[j].key
+	slices.SortFunc(params, func(a, b queryParam) int {
+		if a.key != b.key {
+			return strings.Compare(a.key, b.key)
 		}
-		return params[i].value < params[j].value
+		return strings.Compare(a.value, b.value)
 	})
 
 	var canonical strings.Builder
+	canonical.Grow(size - 1) // No trailing '&'.
 	for i, param := range params {
 		if i > 0 {
 			canonical.WriteByte('&')
