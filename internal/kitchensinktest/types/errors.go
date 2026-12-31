@@ -57,3 +57,105 @@ func (v *ItemNotFound) Deserialize(d smithy.ShapeDeserializer) error {
 		return nil
 	})
 }
+
+type RetryableTraitError struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *RetryableTraitError) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *RetryableTraitError) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *RetryableTraitError) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "RetryableTraitError"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *RetryableTraitError) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *RetryableTraitError) SmithySchema() *smithy.Schema { return schemas.RetryableTraitError }
+
+func (v *RetryableTraitError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RetryableTraitError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RetryableTraitError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.RetryableTraitError_message, *v.Message)
+	}
+}
+func (v *RetryableTraitError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RetryableTraitError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RetryableTraitError_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.RetryableTraitError_message, v.Message)
+		}
+		return nil
+	})
+}
+
+type ThrottlingRetryableTraitError struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *ThrottlingRetryableTraitError) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *ThrottlingRetryableTraitError) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *ThrottlingRetryableTraitError) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "ThrottlingRetryableTraitError"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *ThrottlingRetryableTraitError) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ThrottlingRetryableTraitError) SmithySchema() *smithy.Schema {
+	return schemas.ThrottlingRetryableTraitError
+}
+
+func (v *ThrottlingRetryableTraitError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ThrottlingRetryableTraitError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ThrottlingRetryableTraitError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ThrottlingRetryableTraitError_message, *v.Message)
+	}
+}
+func (v *ThrottlingRetryableTraitError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ThrottlingRetryableTraitError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ThrottlingRetryableTraitError_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ThrottlingRetryableTraitError_message, v.Message)
+		}
+		return nil
+	})
+}

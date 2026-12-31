@@ -51,8 +51,10 @@ var e9wAJ,
 	eXRmh, e1swu,
 	etjye, edQLz,
 	eUIS8, ePteu,
+	eSgpS, eeXW8,
 	e9JtW, exzJ7,
 	el1tB, eecsO, exHjg,
+	eRnOy, eYEjm,
 	euooE, evhEP, eh7lW,
 	eFKOB,
 	emJkQ,
@@ -82,8 +84,10 @@ var iMVrs = n("ItemNotFound")
 var iXRmh = n("ListValueStruct")
 var itjye = n("MapValueStruct")
 var iUIS8 = n("MessageEvent")
+var iSgpS = n("RetryableTraitError")
 var i9JtW = n("SparseStringList")
 var il1tB = n("SparseStringMap")
+var iRnOy = n("ThrottlingRetryableTraitError")
 var iuooE = n("GetItemInput")
 var iFKOB = n("GetItemOutput")
 var imJkQ = n("GetListsInput")
@@ -99,8 +103,10 @@ var pString = p("String")
 
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
 var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}, &smithytraits.Retryable{Throttling: false}}}
+var t4 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}, &smithytraits.Retryable{Throttling: true}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}}
 
 var mzgJD = l(&sQ7g6)
 var mpJIB = l(&swZGs, &sWhRX)
@@ -113,8 +119,10 @@ var mMVrs = l(&sZq2G)
 var mXRmh = l(&s1swu)
 var mtjye = l(&sdQLz)
 var mUIS8 = l(&sPteu)
+var mSgpS = l(&seXW8)
 var m9JtW = l(&sxzJ7)
 var ml1tB = l(&secsO, &sxHjg)
+var mRnOy = l(&sYEjm)
 var muooE = l(&svhEP, &sh7lW)
 var mC6NK = l(&sVw26, &scWkz, &sNpnx, &sUi0Z)
 var mrdo9 = l(&sdzgS, &swoCs, &sLh1F, &sE9Pf)
@@ -153,14 +161,18 @@ var stjye = s(&itjye, &mtjye, nil, kT, &etjye)
 var sdQLz = f("name", &pString, nil, nil, ks, &edQLz)
 var sUIS8 = s(&iUIS8, &mUIS8, nil, kT, &eUIS8)
 var sPteu = f("body", &pString, nil, nil, ks, &ePteu)
+var sSgpS = s(&iSgpS, &mSgpS, &t3, kT, &eSgpS)
+var seXW8 = f("message", &pString, nil, nil, ks, &eeXW8)
 var s9JtW = s(&i9JtW, &m9JtW, nil, kL, &e9JtW)
 var sxzJ7 = f("member", &pString, nil, nil, ks, &exzJ7)
 var sl1tB = s(&il1tB, &ml1tB, nil, kM, &el1tB)
 var secsO = f("key", &pString, nil, nil, ks, &eecsO)
 var sxHjg = f("value", &pString, nil, nil, ks, &exHjg)
+var sRnOy = s(&iRnOy, &mRnOy, &t4, kT, &eRnOy)
+var sYEjm = f("message", &pString, nil, nil, ks, &eYEjm)
 var suooE = s(&iuooE, &muooE, nil, kT, &euooE)
 var svhEP = f("item", &ir3CN, nil, nil, kT, &evhEP)
-var sh7lW = f("id", &pString, nil, &t3, ks, &eh7lW)
+var sh7lW = f("id", &pString, nil, &t5, ks, &eh7lW)
 var sFKOB = s(&iFKOB, nil, nil, kT, &eFKOB)
 var smJkQ = s(&imJkQ, nil, nil, kT, &emJkQ)
 var sC6NK = s(&iC6NK, &mC6NK, nil, kT, &eC6NK)
@@ -179,7 +191,7 @@ var ssG8X = f("data", &pString, nil, nil, ks, &esG8X)
 var s3bMU = s(&i3bMU, nil, nil, kT, &e3bMU)
 var sqqpb = s(&iqqpb, nil, nil, kT, &eqqpb)
 var sEHHL = s(&iEHHL, &mEHHL, nil, kT, &eEHHL)
-var sLFTs = f("events", &irQYq, &mrQYq, &t4, kU, &eLFTs)
+var sLFTs = f("events", &irQYq, &mrQYq, &t6, kU, &eLFTs)
 
 var GetItem = &s9wAJ
 
@@ -231,12 +243,18 @@ var MapValueStruct_name = &sdQLz
 var MessageEvent = &sUIS8
 var MessageEvent_body = &sPteu
 
+var RetryableTraitError = &sSgpS
+var RetryableTraitError_message = &seXW8
+
 var _SparseStringList = &s9JtW
 var _SparseStringList_member = &sxzJ7
 
 var _SparseStringMap = &sl1tB
 var _SparseStringMap_key = &secsO
 var _SparseStringMap_value = &sxHjg
+
+var ThrottlingRetryableTraitError = &sRnOy
+var ThrottlingRetryableTraitError_message = &sYEjm
 
 var GetItemInput = &suooE
 var GetItemInput_item = &svhEP

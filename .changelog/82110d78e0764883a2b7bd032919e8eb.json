@@ -1,0 +1,9 @@
+{
+    "id": "82110d78-e076-4883-a2b7-bd032919e8eb",
+    "type": "feature",
+    "collapse": false,
+    "description": "Honor the smithy.api#retryable trait in the standard and adaptive retryers. Modeled errors with the trait are retried, and those with throttling set are treated as throttling errors for retry cost, backoff, and adaptive rate limiting.",
+    "modules": [
+        "."
+    ]
+}
