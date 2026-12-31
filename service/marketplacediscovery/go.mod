@@ -7,7 +7,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.23
 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.23
 	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.23
-	github.com/aws/smithy-go v1.33.1
+	github.com/aws/smithy-go v1.34.0
 )
 
 replace github.com/aws/aws-sdk-go-v2 => ../../

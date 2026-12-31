@@ -411,7 +411,7 @@ func (c *Client) invokeEventStreamOperation(
 	results := make(chan PartialResult, 1)
 	ctx = context.WithValue(ctx, partialResultChan{}, results)
 	go func() {
-		_, _, asyncErr := decorated.Handle(ctx, params)
+		asyncOutput, asyncMetadata, asyncErr := decorated.Handle(ctx, params)
 		if asyncErr != nil {
 			span.SetProperty("exception.type", fmt.Sprintf("%T", asyncErr))
 			span.SetProperty("exception.message", asyncErr.Error())
@@ -434,6 +434,14 @@ func (c *Client) invokeEventStreamOperation(
 			span.SetStatus(tracing.SpanStatusOK)
 		} else {
 			span.SetStatus(tracing.SpanStatusError)
+		}
+
+		// Unblock the caller if the operation ended without
+		// handing off a result. A full buffer means the caller
+		// already has one to read.
+		select {
+		case results <- PartialResult{Output: asyncOutput, Metadata: asyncMetadata, Error: asyncErr}:
+		default:
 		}
 	}()
 	res := <-results

@@ -154,7 +154,10 @@ func (m *eventStreamBuild_opOutputStreamMiddleware) HandleBuild(ctx context.Cont
 	out, metadata, err = next.HandleBuild(ctx, in)
 	res, ok := middleware.GetEventStreamOutputToMetadata[OutputStreamOutput](&metadata)
 	if !ok {
-		return out, metadata, fmt.Errorf("expected to find an object of type OutputStreamOutput on metadata, none was found. Metadata %v. Additionally %w", metadata, err)
+		if err != nil {
+			return out, metadata, err
+		}
+		return out, metadata, fmt.Errorf("expected to find an object of type OutputStreamOutput on metadata, none was found. Metadata %v", metadata)
 	}
 	if err != nil {
 		// fail the event stream because the middleware failed

@@ -171,7 +171,10 @@ func (m *eventStreamBuild_opDuplexStreamWithInitialMessagesMiddleware) HandleBui
 	out, metadata, err = next.HandleBuild(ctx, in)
 	res, ok := middleware.GetEventStreamOutputToMetadata[DuplexStreamWithInitialMessagesOutput](&metadata)
 	if !ok {
-		return out, metadata, fmt.Errorf("expected to find an object of type DuplexStreamWithInitialMessagesOutput on metadata, none was found. Metadata %v. Additionally %w", metadata, err)
+		if err != nil {
+			return out, metadata, err
+		}
+		return out, metadata, fmt.Errorf("expected to find an object of type DuplexStreamWithInitialMessagesOutput on metadata, none was found. Metadata %v", metadata)
 	}
 	if err != nil {
 		// fail the event stream because the middleware failed
