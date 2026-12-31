@@ -1,6 +1,7 @@
 package retry
 
 import (
+	"errors"
 	"fmt"
 	"net"
 	"net/url"
@@ -112,6 +113,20 @@ func TestRetryConnectionErrors(t *testing.T) {
 		"other connection refused": {
 			Retryable: aws.UnknownTernary,
 			Err:       fmt.Errorf("connection refused"),
+		},
+		"http2 GOAWAY": {
+			Retryable: aws.TrueTernary,
+			Err: &smithy.DeserializationError{Err: fmt.Errorf(
+				"failed to decode response body, %w",
+				errors.New("http2: server sent GOAWAY and closed the connection; LastStreamID=19999, ErrCode=NO_ERROR, debug=\"\""),
+			)},
+		},
+		"deserialization error invalid character": {
+			Retryable: aws.UnknownTernary,
+			Err: &smithy.DeserializationError{Err: fmt.Errorf(
+				"failed to decode response body, %w",
+				errors.New("invalid character '<' looking for beginning of value"),
+			)},
 		},
 		"nil error connection reset": {
 			Retryable: aws.UnknownTernary,

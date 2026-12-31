@@ -127,6 +127,12 @@ func (r RetryableConnectionError) IsErrorRetryable(err error) aws.Ternary {
 		// see #2737
 		retryable = true
 
+	case strings.Contains(err.Error(), "http2: server sent GOAWAY and closed the connection"):
+		// The server gracefully shut down the HTTP/2 connection, e.g. while a
+		// response body was being read. The stdlib's http2GoAwayError is not
+		// exported, so it can only be matched by message.
+		retryable = true
+
 	case errors.As(err, &urlErr):
 		// Refused connections should be retried as the service may not yet be
 		// running on the port. Go TCP dial considers refused connections as
