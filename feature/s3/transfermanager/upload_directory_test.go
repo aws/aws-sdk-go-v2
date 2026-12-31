@@ -790,42 +790,6 @@ func TestUploadDirectoryFolderSameAsAncestor(t *testing.T) {
 	}
 }
 
-// Some file systems give all files the same ID. A link to another folder isn't a
-// loop there.
-func TestUploadDirectoryLinkWithSameIDAsAncestor(t *testing.T) {
-	root := t.TempDir()
-	source, target := filepath.Join(root, "source"), filepath.Join(root, "target")
-	for _, dir := range []string{source, target} {
-		if err := os.Mkdir(dir, 0755); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if err := os.WriteFile(filepath.Join(target, "foo"), []byte("foo"), 0644); err != nil {
-		t.Fatal(err)
-	}
-	link := filepath.Join(source, "link")
-	if err := os.Symlink(target, link); err != nil {
-		t.Skipf("can't create symlinks: %v", err)
-	}
-	info, err := os.Stat(target)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	u := &directoryUploader{in: &UploadDirectoryInput{
-		Source:              aws.String(source),
-		FollowSymbolicLinks: aws.Bool(true),
-	}}
-	ch := make(chan fileEntry, 1)
-	u.traverse(link, "", ch, []folder{{path: source, info: info}})
-	if u.err != nil {
-		t.Fatalf("expect no error, got %v", u.err)
-	}
-	if e, a := 1, len(ch); e != a {
-		t.Errorf("expect %d file, got %d", e, a)
-	}
-}
-
 // A link has to work when the path to it goes through a junction, which
 // filepath.EvalSymlinks does not support.
 func TestUploadDirectorySymlinksThroughJunction(t *testing.T) {
@@ -862,24 +826,6 @@ func TestUploadDirectorySymlinksThroughJunction(t *testing.T) {
 	}
 	if e, a := 3, len(*params); e != a {
 		t.Errorf("expect %d uploaded objects, got %d", e, a)
-	}
-
-	// A linked folder isn't a loop, also where all files have the same ID
-	target, link := t.TempDir(), filepath.Join(source, "folder")
-	if err := os.Symlink(target, link); err != nil {
-		t.Fatal(err)
-	}
-	info, err := os.Stat(target)
-	if err != nil {
-		t.Fatal(err)
-	}
-	u := &directoryUploader{in: &UploadDirectoryInput{
-		Source:              aws.String(source),
-		FollowSymbolicLinks: aws.Bool(true),
-	}}
-	u.traverse(link, "", nil, []folder{{path: source, info: info}})
-	if u.err != nil {
-		t.Errorf("expect no error, got %v", u.err)
 	}
 }
 

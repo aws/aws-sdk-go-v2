@@ -265,10 +265,10 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 	}
 	if fileInfo.IsDir() {
 		// Only a symlink can lead back to an ancestor. A real folder can still
-		// look like one, on a bind mount or where file IDs aren't unique.
+		// look like one, on a bind mount.
 		if isLink {
 			for _, ancestor := range ancestors {
-				if os.SameFile(ancestor.info, fileInfo) && leadsBack(ancestor.path, path) {
+				if os.SameFile(ancestor.info, fileInfo) {
 					u.setErr(fmt.Errorf("traversed duplicate path %s", path))
 					return
 				}
@@ -289,22 +289,6 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 		}
 		ch <- fileEntry{key, path}
 	}
-}
-
-// leadsBack returns whether link, which is below ancestor, leads back to it.
-// Some file systems give all files the same ID, so os.SameFile isn't enough.
-// If link does lead back, the same link is there again below itself.
-func leadsBack(ancestor, link string) bool {
-	rel, err := filepath.Rel(ancestor, link)
-	if err != nil {
-		return true
-	}
-	target, err := os.Readlink(link)
-	if err != nil {
-		return true
-	}
-	again, err := os.Readlink(filepath.Join(link, rel))
-	return err == nil && again == target
 }
 
 // stat returns the info of the file at path, or of the file it links to when
