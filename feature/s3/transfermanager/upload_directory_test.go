@@ -853,7 +853,7 @@ func TestUploadDirectoryFolderSameAsAncestor(t *testing.T) {
 		FollowSymbolicLinks: aws.Bool(true),
 	}}
 	ch := make(chan fileEntry, 1)
-	u.traverse(source, "", ch, []folder{{path: source, info: info}})
+	u.traverse(source, "", ch, []os.FileInfo{info})
 	if u.err != nil {
 		t.Fatalf("expect no error, got %v", u.err)
 	}

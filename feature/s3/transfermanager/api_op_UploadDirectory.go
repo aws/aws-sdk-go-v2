@@ -230,11 +230,6 @@ type fileEntry struct {
 	path string
 }
 
-type folder struct {
-	path string
-	info os.FileInfo
-}
-
 // traverse recursively visits each folder and sends each
 // valid file's request to worker goroutines.
 //
@@ -242,7 +237,7 @@ type folder struct {
 // used to detect symlinks that would create an infinite loop by pointing back
 // to a directory that is already being recursed into. Two sibling symlinks
 // that resolve to the same directory are each traversed independently.
-func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, ancestors []folder) {
+func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, ancestors []os.FileInfo) {
 	if u.getErr() != nil {
 		return
 	}
@@ -268,7 +263,7 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 		// look like one, on a bind mount.
 		if isLink {
 			for _, ancestor := range ancestors {
-				if os.SameFile(ancestor.info, fileInfo) {
+				if os.SameFile(ancestor, fileInfo) {
 					u.setErr(fmt.Errorf("traversed duplicate path %s", path))
 					return
 				}
@@ -279,7 +274,7 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 			u.setErr(fmt.Errorf("error when traversing folder %s: %v", path, err))
 			return
 		}
-		ancestors = append(ancestors, folder{path, fileInfo})
+		ancestors = append(ancestors, fileInfo)
 		for _, f := range subFiles {
 			u.traverse(filepath.Join(path, f), key, ch, ancestors)
 		}
