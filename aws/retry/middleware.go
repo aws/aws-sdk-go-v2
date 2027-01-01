@@ -147,7 +147,9 @@ func (r *Attempt) HandleFinalize(ctx context.Context, in smithymiddle.FinalizeIn
 
 		span.End()
 
-		attemptClockSkew, _ = awsmiddle.GetAttemptSkew(attemptResult.ResponseMetadata)
+		if attemptSkew, ok := awsmiddle.GetAttemptSkew(attemptResult.ResponseMetadata); ok {
+			attemptClockSkew = attemptSkew
+		}
 
 		// AttemptResult Retried states that the attempt was not successful, and
 		// should be retried.
