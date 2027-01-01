@@ -15,6 +15,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	awsmiddle "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/aws/ratelimit"
+	internalcontext "github.com/aws/aws-sdk-go-v2/internal/context"
 	"github.com/aws/aws-sdk-go-v2/internal/sdk"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
@@ -696,6 +697,116 @@ func observedSkewMetadata(t *testing.T, skew time.Duration) middleware.Metadata 
 	)
 
 	return md
+}
+
+func TestAttemptClockSkewRetainedWithoutCandidate(t *testing.T) {
+	restoreSleep := sdk.TestingUseNopSleep()
+	defer restoreSleep()
+
+	cases := []struct {
+		name         string
+		metadata     middleware.Metadata
+		wantNextSkew time.Duration
+	}{
+		{
+			name:         "absent Date",
+			metadata:     responseMetadataWithoutSkew(t, nil, 0),
+			wantNextSkew: time.Hour,
+		},
+		{
+			name: "malformed Date",
+			metadata: responseMetadataWithoutSkew(t, http.Header{
+				"Date": []string{"not-a-date"},
+			}, 0),
+			wantNextSkew: time.Hour,
+		},
+		{
+			name: "cached response",
+			metadata: responseMetadataWithoutSkew(t, http.Header{
+				"Date": []string{"Wed, 01 Jan 2025 00:00:00 GMT"},
+				"Age":  []string{"60"},
+			}, 0),
+			wantNextSkew: time.Hour,
+		},
+		{
+			name: "slow response",
+			metadata: responseMetadataWithoutSkew(t, http.Header{
+				"Date": []string{"Wed, 01 Jan 2025 00:00:00 GMT"},
+			}, 16*time.Minute),
+			wantNextSkew: time.Hour,
+		},
+		{
+			name:         "valid zero-skew candidate",
+			metadata:     observedSkewMetadata(t, 0),
+			wantNextSkew: 0,
+		},
+	}
+
+	for _, tt := range cases {
+		t.Run(tt.name, func(t *testing.T) {
+			clientSkew := &atomic.Int64{}
+			clientSkew.Store(time.Hour.Nanoseconds())
+			am := NewAttemptMiddleware(NewStandard(func(o *StandardOptions) {
+				o.MaxAttempts = 2
+				o.Backoff = BackoffDelayerFunc(func(int, error) (time.Duration, error) {
+					return 0, nil
+				})
+			}), func(v interface{}) interface{} { return v }, func(a *Attempt) {
+				a.ClientSkew = clientSkew
+			})
+
+			var observed []time.Duration
+			_, _, err := am.HandleFinalize(context.Background(), middleware.FinalizeInput{}, middleware.FinalizeHandlerFunc(
+				func(ctx context.Context, in middleware.FinalizeInput) (
+					middleware.FinalizeOutput, middleware.Metadata, error,
+				) {
+					observed = append(observed, internalcontext.GetAttemptSkewContext(ctx))
+					if len(observed) == 1 {
+						return middleware.FinalizeOutput{}, tt.metadata, mockRetryableError{b: true}
+					}
+					return middleware.FinalizeOutput{}, tt.metadata, nil
+				}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(observed) != 2 || observed[0] != time.Hour || observed[1] != tt.wantNextSkew {
+				t.Fatalf("attempt skew = %v, want [%v %v]", observed, time.Hour, tt.wantNextSkew)
+			}
+		})
+	}
+}
+
+// responseMetadataWithoutSkew runs RecordResponseTiming for a response that
+// must not produce a candidate, including when its round trip is too slow.
+func responseMetadataWithoutSkew(t *testing.T, header http.Header, elapsed time.Duration) middleware.Metadata {
+	t.Helper()
+
+	responseAt := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
+	restore := sdk.TestingUseReferenceTime(responseAt)
+	defer restore()
+
+	_, metadata, err := awsmiddle.RecordResponseTiming{}.HandleDeserialize(
+		context.Background(),
+		middleware.DeserializeInput{},
+		middleware.DeserializeHandlerFunc(func(ctx context.Context, in middleware.DeserializeInput) (
+			middleware.DeserializeOutput, middleware.Metadata, error,
+		) {
+			if elapsed > 0 {
+				sdk.TestingUseReferenceTime(responseAt.Add(elapsed))
+			}
+			return middleware.DeserializeOutput{RawResponse: &smithyhttp.Response{Response: &http.Response{
+				StatusCode: 200,
+				Header:     header,
+			}}}, middleware.Metadata{}, nil
+		}),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if skew, ok := awsmiddle.GetAttemptSkew(metadata); ok {
+		t.Fatalf("test setup produced unexpected skew candidate %v", skew)
+	}
+	return metadata
 }
 
 // TestRetryDelayAttemptValue verifies that the attempt value passed to
