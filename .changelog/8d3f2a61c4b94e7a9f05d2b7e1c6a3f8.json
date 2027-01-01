@@ -1,0 +1,8 @@
+{
+    "id": "8d3f2a61-c4b9-4e7a-9f05-d2b7e1c6a3f8",
+    "type": "bugfix",
+    "description": "Fix `UploadDirectory` with `FollowSymbolicLinks` so relative symbolic links are resolved from the folder that contains them. A file reached through a link with a relative target is now opened at the link's path, so `Name()` on the `*os.File` body passed to `Callback` returns that path, and a broken link now fails the upload instead of uploading a nearby file with the same name.",
+    "modules": [
+        "feature/s3/transfermanager"
+    ]
+}
