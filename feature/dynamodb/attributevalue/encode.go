@@ -597,6 +597,11 @@ func mapKeyAsString(keyVal reflect.Value, fieldTag tag) (keyStr string, err erro
 		}
 	}()
 
+	// Named string keys may implement TextMarshaler or customize fmt.Sprint.
+	if keyVal.Type() == reflect.TypeFor[string]() {
+		return keyVal.String(), nil
+	}
+
 	if k, ok := keyVal.Interface().(encoding.TextMarshaler); ok {
 		b, err := k.MarshalText()
 		if err != nil {
