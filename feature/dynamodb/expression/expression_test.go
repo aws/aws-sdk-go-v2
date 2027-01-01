@@ -1,6 +1,7 @@
 package expression
 
 import (
+	"fmt"
 	"reflect"
 	"strings"
 	"testing"
@@ -792,6 +793,14 @@ func TestBuildExpressionString(t *testing.T) {
 		err                exprErrorMode
 	}{
 		{
+			name: "adjacent placeholders with multi-digit aliases",
+			input: exprNode{
+				names:   []string{"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "a"},
+				fmtExpr: "($n$n$n$n$n$n$n$n$n$n$n$n)",
+			},
+			expectedExpression: "(#0#1#2#3#4#5#6#7#8#9#10#0)",
+		},
+		{
 			name: "basic name",
 			input: exprNode{
 				names:   []string{"foo"},
@@ -1094,6 +1103,24 @@ func TestAliasPath(t *testing.T) {
 
 				if e, a := c.expected, str; e != a {
 					t.Errorf("expect %v, got %v", e, a)
+				}
+			}
+		})
+	}
+}
+
+func BenchmarkBuildIn(b *testing.B) {
+	for _, n := range []int{1, 10, 100} {
+		b.Run(fmt.Sprintf("values=%d", n), func(b *testing.B) {
+			values := make([]OperandBuilder, n)
+			for i := range values {
+				values[i] = Value(i)
+			}
+			builder := NewBuilder().WithFilter(Name("id").In(values[0], values[1:]...))
+			b.ReportAllocs()
+			for b.Loop() {
+				if _, err := builder.Build(); err != nil {
+					b.Fatal(err)
 				}
 			}
 		})

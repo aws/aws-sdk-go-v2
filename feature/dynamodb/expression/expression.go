@@ -3,6 +3,7 @@ package expression
 import (
 	"fmt"
 	"sort"
+	"strings"
 
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 )
@@ -529,15 +530,18 @@ func (en exprNode) buildExpressionString(aliasList *aliasList) (string, error) {
 		name, value, children int
 	}{}
 
-	formattedExpression := en.fmtExpr
-
-	for i := 0; i < len(formattedExpression); {
-		if formattedExpression[i] != '$' {
-			i++
-			continue
+	var result strings.Builder
+	remaining := en.fmtExpr
+	for {
+		literal, escape, found := strings.Cut(remaining, "$")
+		if !found {
+			if result.Len() == 0 {
+				return remaining, nil
+			}
+			result.WriteString(remaining)
+			return result.String(), nil
 		}
-
-		if i == len(formattedExpression)-1 {
+		if len(escape) == 0 {
 			return "", fmt.Errorf("buildexprNode error: invalid escape character")
 		}
 
@@ -545,7 +549,7 @@ func (en exprNode) buildExpressionString(aliasList *aliasList) (string, error) {
 		var err error
 		// if an escaped character is found, substitute it with the proper alias
 		// TODO consider AST instead of string in the future
-		switch formattedExpression[i+1] {
+		switch escape[0] {
 		case 'n':
 			alias, err = substitutePath(index.name, en, aliasList)
 			if err != nil {
@@ -568,13 +572,19 @@ func (en exprNode) buildExpressionString(aliasList *aliasList) (string, error) {
 			index.children++
 
 		default:
-			return "", fmt.Errorf("buildexprNode error: invalid escape rune %#v", formattedExpression[i+1])
+			return "", fmt.Errorf("buildexprNode error: invalid escape rune %#v", escape[0])
 		}
-		formattedExpression = formattedExpression[:i] + alias + formattedExpression[i+2:]
-		i += len(alias)
+		// A node containing just one placeholder needs no buffer.
+		if len(en.fmtExpr) == 2 {
+			return alias, nil
+		}
+		if result.Len() == 0 {
+			result.Grow(len(en.fmtExpr))
+		}
+		result.WriteString(literal)
+		result.WriteString(alias)
+		remaining = escape[1:]
 	}
-
-	return formattedExpression, nil
 }
 
 // substitutePath substitutes the escaped character $n with the appropriate
