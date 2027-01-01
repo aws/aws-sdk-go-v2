@@ -778,8 +778,8 @@ func (c *fileNameCapture) UpdateRequest(in *UploadObjectInput) {
 }
 
 // A link whose chain only has absolute targets is opened at the file it leads
-// to, so Callback sees the same file name it did before relative links were
-// fixed. That also works for chains longer than the OS follows.
+// to, so Callback sees the target's path as the file name. That also works for
+// chains longer than the OS follows.
 func TestUploadDirectoryAbsoluteLinkOpensTarget(t *testing.T) {
 	for _, recursive := range []bool{true, false} {
 		t.Run(fmt.Sprintf("recursive=%v", recursive), func(t *testing.T) {

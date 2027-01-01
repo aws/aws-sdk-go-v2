@@ -291,8 +291,9 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 // a symlink. The info is nil for a symlink that isn't followed.
 //
 // A link whose chain only has absolute targets is opened at the file it leads
-// to, as before relative links were resolved by the OS, so the name of the
-// opened file stays the same for those links.
+// to, so Name() on the body passed to Callback is the target's path. Walking
+// the chain here also allows chains longer than the OS follows. Other links
+// are opened at their own path and followed by the OS.
 func (u *directoryUploader) stat(path string) (info os.FileInfo, target string, isLink bool, err error) {
 	info, err = os.Lstat(path)
 	if err != nil || info.Mode()&os.ModeSymlink == 0 {
