@@ -174,7 +174,7 @@ func (u *directoryUploader) uploadDirectory(ctx context.Context) (*UploadDirecto
 			}
 
 			path := filepath.Join(aws.ToString(u.in.Source), f)
-			fileInfo, _, err := u.stat(path)
+			fileInfo, target, _, err := u.stat(path)
 			if err != nil {
 				u.setErr(fmt.Errorf("error when stating file %s: %v", path, err))
 				break
@@ -187,9 +187,9 @@ func (u *directoryUploader) uploadDirectory(ctx context.Context) (*UploadDirecto
 				continue
 			}
 			if kp := aws.ToString(u.in.KeyPrefix); kp == "" {
-				ch <- fileEntry{f, path}
+				ch <- fileEntry{f, target}
 			} else {
-				ch <- fileEntry{kp + "/" + f, path}
+				ch <- fileEntry{kp + "/" + f, target}
 			}
 		}
 	}
@@ -247,7 +247,7 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 		return
 	}
 
-	fileInfo, isLink, err := u.stat(path)
+	fileInfo, target, isLink, err := u.stat(path)
 	if err != nil {
 		u.setErr(fmt.Errorf("error when stating file %s: %v", path, err))
 		return
@@ -287,23 +287,60 @@ func (u *directoryUploader) traverse(path, keyPrefix string, ch chan fileEntry, 
 		if u.in.Filter != nil && !u.in.Filter.FilterFile(path) {
 			return
 		}
-		ch <- fileEntry{key, path}
+		ch <- fileEntry{key, target}
 	}
 }
 
 // stat returns the info of the file at path, or of the file it links to when
-// FollowSymbolicLinks is enabled, and whether path is a symlink. The info is
-// nil for a symlink that isn't followed.
-func (u *directoryUploader) stat(path string) (info os.FileInfo, isLink bool, err error) {
+// FollowSymbolicLinks is enabled, the path to open it at, and whether path is
+// a symlink. The info is nil for a symlink that isn't followed.
+//
+// A link whose chain only has absolute targets is opened at the file it leads
+// to, as before relative links were resolved by the OS, so the name of the
+// opened file stays the same for those links.
+func (u *directoryUploader) stat(path string) (info os.FileInfo, target string, isLink bool, err error) {
 	info, err = os.Lstat(path)
 	if err != nil || info.Mode()&os.ModeSymlink == 0 {
-		return info, false, err
+		return info, path, false, err
 	}
 	if !aws.ToBool(u.in.FollowSymbolicLinks) {
-		return nil, true, nil
+		return nil, path, true, nil
+	}
+	target, info, err = absoluteTarget(path)
+	if err != nil || target != "" {
+		return info, target, true, err
 	}
 	info, err = os.Stat(path)
-	return info, true, err
+	return info, path, true, err
+}
+
+// absoluteTarget returns the file that link leads to and its info when every
+// link on the way has an absolute target. It returns an empty path when one
+// of them is relative.
+func absoluteTarget(link string) (string, os.FileInfo, error) {
+	path := link
+	visited := map[string]struct{}{path: {}}
+	for {
+		dst, err := os.Readlink(path)
+		if err != nil {
+			return "", nil, err
+		}
+		if !filepath.IsAbs(dst) {
+			return "", nil, nil
+		}
+		path = dst
+		if _, seen := visited[path]; seen {
+			return "", nil, fmt.Errorf("traversed duplicate path: %s", path)
+		}
+		info, err := os.Lstat(path)
+		if err != nil {
+			return "", nil, err
+		}
+		if info.Mode()&os.ModeSymlink == 0 {
+			return path, info, nil
+		}
+		visited[path] = struct{}{}
+	}
 }
 
 // traverseFolder returns subfiles at this level

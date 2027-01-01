@@ -764,6 +764,78 @@ func TestUploadDirectoryBrokenSymlink(t *testing.T) {
 	}
 }
 
+type fileNameCapture struct {
+	mu    sync.Mutex
+	names map[string]string // key -> name of the opened file
+}
+
+func (c *fileNameCapture) UpdateRequest(in *UploadObjectInput) {
+	if f, ok := in.Body.(*os.File); ok {
+		c.mu.Lock()
+		c.names[aws.ToString(in.Key)] = f.Name()
+		c.mu.Unlock()
+	}
+}
+
+// A link whose chain only has absolute targets is opened at the file it leads
+// to, so Callback sees the same file name it did before relative links were
+// fixed. That also works for chains longer than the OS follows.
+func TestUploadDirectoryAbsoluteLinkOpensTarget(t *testing.T) {
+	for _, recursive := range []bool{true, false} {
+		t.Run(fmt.Sprintf("recursive=%v", recursive), func(t *testing.T) {
+			root := t.TempDir()
+			source, store := filepath.Join(root, "src"), filepath.Join(root, "store")
+			for _, dir := range []string{source, store} {
+				if err := os.Mkdir(dir, 0755); err != nil {
+					t.Fatal(err)
+				}
+			}
+			target := filepath.Join(store, "abc")
+			if err := os.WriteFile(target, []byte("abc"), 0644); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(source, "foo"), []byte("foo"), 0644); err != nil {
+				t.Fatal(err)
+			}
+			expect := map[string]string{"foo": filepath.Join(source, "foo")}
+			prev := target
+			for i := 0; i < 45; i++ {
+				link := filepath.Join(source, fmt.Sprintf("link%02d", i))
+				if err := os.Symlink(prev, link); err != nil {
+					t.Skipf("can't create symlinks: %v", err)
+				}
+				expect[filepath.Base(link)] = target
+				prev = link
+			}
+			// a chain with a relative hop is left to the OS and opened at the link
+			if err := os.Symlink("abc", filepath.Join(store, "relative")); err != nil {
+				t.Fatal(err)
+			}
+			mixed := filepath.Join(source, "mixed")
+			if err := os.Symlink(filepath.Join(store, "relative"), mixed); err != nil {
+				t.Fatal(err)
+			}
+			expect["mixed"] = mixed
+
+			capture := &fileNameCapture{names: map[string]string{}}
+			s3Client, _ := s3testing.NewUploadDirectoryClient(nil)
+			_, err := New(s3Client).UploadDirectory(context.Background(), &UploadDirectoryInput{
+				Bucket:              aws.String("mock-bucket"),
+				Source:              aws.String(source),
+				FollowSymbolicLinks: aws.Bool(true),
+				Recursive:           aws.Bool(recursive),
+				Callback:            capture,
+			})
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if e, a := expect, capture.names; !reflect.DeepEqual(e, a) {
+				t.Errorf("expect opened files to be %v, got %v", e, a)
+			}
+		})
+	}
+}
+
 // A bind mount can make a real folder look like one of its ancestors. That
 // isn't a loop, so only links are compared.
 func TestUploadDirectoryFolderSameAsAncestor(t *testing.T) {
