@@ -119,9 +119,22 @@ func (w *AsyncWriterAt) Error() error {
 
 // Start spins up write workers. Subsequent calls are no-ops.
 func (w *AsyncWriterAt) Start() {
+	w.start(numWriteWorkers, nil)
+}
+
+// StartSingle starts one worker for an object that fits in a single buffer
+// from pool. Call it before borrowing or queuing any buffers on this writer.
+func (w *AsyncWriterAt) StartSingle(pool BufferPool) {
+	w.start(1, pool)
+}
+
+func (w *AsyncWriterAt) start(workers int, pool BufferPool) {
 	w.startOnce.Do(func() {
-		w.workers.Add(numWriteWorkers)
-		for range numWriteWorkers {
+		if pool != nil {
+			w.bufs = pool
+		}
+		w.workers.Add(workers)
+		for range workers {
 			go func() {
 				defer w.workers.Done()
 				w.doWrites()

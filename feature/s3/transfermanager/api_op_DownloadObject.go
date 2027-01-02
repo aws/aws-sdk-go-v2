@@ -1,6 +1,7 @@
 package transfermanager
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -883,6 +884,7 @@ func (d *downloader) tryDownloadChunk(ctx context.Context, params *s3.GetObjectI
 	})
 
 	var initErr error
+	var smallObject bool
 	d.totalBytesOnce.Do(func() {
 		d.setTotalBytes(out)
 		d.emitter.Start(ctx, d.in, d.totalBytes-d.offset)
@@ -892,8 +894,15 @@ func (d *downloader) tryDownloadChunk(ctx context.Context, params *s3.GetObjectI
 				initErr = err
 				return
 			}
+		} else if d.in.Range == nil && d.options.PartSizeBytes > smallWriteSize &&
+			d.totalBytes > 0 && d.totalBytes < smallWriteSize && aws.ToInt64(out.ContentLength) == d.totalBytes &&
+			(out.PartsCount == nil || *out.PartsCount == 1) {
+			// Only the first response for an entire object can use this path.
+			smallObject = out.ContentRange == nil || *out.ContentRange == fmt.Sprintf("bytes 0-%d/%d", d.totalBytes-1, d.totalBytes)
 		}
-		d.writer.Start()
+		if !smallObject {
+			d.writer.Start()
+		}
 	})
 	if initErr != nil {
 		return nil, initErr
@@ -901,7 +910,11 @@ func (d *downloader) tryDownloadChunk(ctx context.Context, params *s3.GetObjectI
 
 	var n int64
 	defer out.Body.Close()
-	n, err = chunk.ReadFrom(out.Body)
+	if smallObject {
+		n, err = d.readSmallObject(chunk, out.Body)
+	} else {
+		n, err = chunk.ReadFrom(out.Body)
+	}
 	if err != nil {
 		return nil, &errReadingBody{err: err}
 	}
@@ -909,6 +922,33 @@ func (d *downloader) tryDownloadChunk(ctx context.Context, params *s3.GetObjectI
 	d.written.Add(n)
 	d.emitter.BytesTransferred(ctx, n)
 	return out, nil
+}
+
+const smallWriteSize = 64 * 1024
+
+// readSmallObject commits a single write only after the complete body has
+// reached EOF. A retry or an inconsistent body uses the normal buffer size.
+func (d *downloader) readSmallObject(chunk *dlChunk, body io.Reader) (int64, error) {
+	pool := internalio.Pools.Pool(smallWriteSize)
+	buf := pool.Get().([]byte)
+	n, err := readChunk(body, buf)
+	if err == io.EOF && int64(n) == d.totalBytes {
+		d.writer.StartSingle(pool)
+		d.writer.WriteAt(buf, n, 0, nil)
+		return int64(n), nil
+	}
+
+	// The first response initializes the writer, even if the body needs a retry.
+	d.writer.Start()
+	defer pool.Put(buf)
+	if err != nil && err != io.EOF {
+		return 0, err
+	}
+	prefix := bytes.NewReader(buf[:n])
+	if err == io.EOF {
+		return chunk.ReadFrom(prefix)
+	}
+	return chunk.ReadFrom(io.MultiReader(prefix, body))
 }
 
 // setTotalBytes is a thread-safe setter for setting the total byte status.
