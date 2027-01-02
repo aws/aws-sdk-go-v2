@@ -1410,3 +1410,126 @@ func TestDownloadObjectMalformedContentRange(t *testing.T) {
 		})
 	}
 }
+
+type smallDownloadWriter struct {
+	data     []byte
+	capacity int
+	writes   int
+}
+
+func (w *smallDownloadWriter) WriteAt(b []byte, off int64) (int, error) {
+	if off != 0 || len(b) != len(w.data) {
+		return 0, fmt.Errorf("unexpected write of %d bytes at %d", len(b), off)
+	}
+	w.capacity = cap(b)
+	w.writes++
+	return copy(w.data, b), nil
+}
+
+func TestDownloadObjectSmallBuffer(t *testing.T) {
+	data := randomBytes(1, 1024)
+	for _, mode := range []types.GetObjectType{types.GetObjectParts, types.GetObjectRanges} {
+		t.Run(string(mode), func(t *testing.T) {
+			client := &s3testing.TransferManagerLoggingClient{Data: data, GetObjectFn: s3testing.RangeGetObjectFn}
+			if mode == types.GetObjectParts {
+				client.GetObjectFn = partsGetObjectFn(data, []int{len(data)})
+			}
+			w := &smallDownloadWriter{data: make([]byte, len(data))}
+			mgr := New(client, func(o *Options) { o.GetObjectType = mode })
+			_, err := mgr.DownloadObject(context.Background(), &DownloadObjectInput{
+				Bucket: aws.String("bucket"), Key: aws.String("key"), WriterAt: w,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			checkBytes(t, w.data, data)
+			if w.capacity > 64*1024 {
+				t.Fatalf("got %d bytes of buffer capacity for a %d-byte object", w.capacity, len(data))
+			}
+		})
+	}
+}
+
+func TestDownloadObjectSmallBufferReadError(t *testing.T) {
+	data := randomBytes(1, 1024)
+	client := &s3testing.TransferManagerLoggingClient{Data: data}
+	client.GetObjectFn = func(c *s3testing.TransferManagerLoggingClient, p *s3.GetObjectInput) (*s3.GetObjectOutput, error) {
+		out, err := s3testing.RangeGetObjectFn(c, p)
+		if err == nil && c.GetObjectInvocations == 1 {
+			// A checksum failure can arrive after the last byte of the object.
+			out.Body = io.NopCloser(io.MultiReader(bytes.NewReader(make([]byte, len(data))), iotest.ErrReader(io.ErrUnexpectedEOF)))
+		}
+		return out, err
+	}
+	w := &smallDownloadWriter{data: make([]byte, len(data))}
+	mgr := New(client, func(o *Options) { o.GetObjectType = types.GetObjectRanges })
+	_, err := mgr.DownloadObject(context.Background(), &DownloadObjectInput{
+		Bucket: aws.String("bucket"), Key: aws.String("key"), WriterAt: w,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkBytes(t, w.data, data)
+	if client.GetObjectInvocations != 2 || w.writes != 1 {
+		t.Fatalf("got %d requests and %d writes, want two requests and one write", client.GetObjectInvocations, w.writes)
+	}
+}
+
+func TestDownloadObjectSmallBufferWriteError(t *testing.T) {
+	data := randomBytes(1, 1024)
+	for _, mode := range []types.GetObjectType{types.GetObjectParts, types.GetObjectRanges} {
+		t.Run(string(mode), func(t *testing.T) {
+			for _, writeErr := range []error{nil, io.ErrClosedPipe} {
+				client := &s3testing.TransferManagerLoggingClient{Data: data, GetObjectFn: s3testing.RangeGetObjectFn}
+				if mode == types.GetObjectParts {
+					client.GetObjectFn = partsGetObjectFn(data, []int{len(data)})
+				}
+				mgr := New(client, func(o *Options) { o.GetObjectType = mode })
+				_, err := mgr.DownloadObject(context.Background(), &DownloadObjectInput{
+					Bucket: aws.String("bucket"), Key: aws.String("key"), WriterAt: &failingWriterAt{err: writeErr},
+				})
+				want := writeErr
+				if want == nil {
+					want = io.ErrShortWrite
+				}
+				if !errors.Is(err, want) {
+					t.Fatalf("got %v, want %v", err, want)
+				}
+			}
+		})
+	}
+}
+
+// An ignored range or incorrect length can send more than a small buffer
+// before the response fails. Never let the failed attempt leave extra bytes.
+func TestDownloadObjectSmallBufferRetry(t *testing.T) {
+	for _, explicitRange := range []bool{true, false} {
+		t.Run(fmt.Sprintf("range=%v", explicitRange), func(t *testing.T) {
+			data := randomBytes(1, 1024)
+			client := &s3testing.TransferManagerLoggingClient{Data: data}
+			w := types.NewWriteAtBuffer(nil)
+			in := &DownloadObjectInput{Bucket: aws.String("bucket"), Key: aws.String("key"), WriterAt: w}
+			if explicitRange {
+				client.Data = randomBytes(2, 100013)
+				in.Range = aws.String("bytes=70-1093")
+				data = client.Data[70:1094]
+			}
+			client.GetObjectFn = func(c *s3testing.TransferManagerLoggingClient, p *s3.GetObjectInput) (*s3.GetObjectOutput, error) {
+				if c.GetObjectInvocations == 1 {
+					out, err := s3testing.NonRangeGetObjectFn(c, p)
+					if err != nil {
+						return nil, err
+					}
+					out.Body = io.NopCloser(io.MultiReader(bytes.NewReader(make([]byte, 70000)), iotest.ErrReader(io.ErrUnexpectedEOF)))
+					return out, nil
+				}
+				return s3testing.RangeGetObjectFn(c, p)
+			}
+			mgr := New(client, func(o *Options) { o.GetObjectType = types.GetObjectRanges })
+			if _, err := mgr.DownloadObject(context.Background(), in); err != nil {
+				t.Fatal(err)
+			}
+			checkBytes(t, w.Bytes(), data)
+		})
+	}
+}
